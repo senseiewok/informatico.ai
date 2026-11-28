@@ -975,7 +975,16 @@ class ThisWeekTests(unittest.TestCase):
             self.assertEqual([i for i, s in enumerate(slides) if "hidden" not in s.attrs], [0], rel)
             for slide, item in zip(slides, B.INFORMATICO_SPOTLIGHT_ROTATION):
                 title = slide.find("h3", "tp-spotlight-slide-title").find("a")
-                self.assertEqual(title.attrs["data-en"], item["title_en"], rel)
+                # Phase 3: an essay with a plain headline shows it, with the rotation's technical title beneath
+                # in small type; a classic or the Time & Gravity series keeps its own title and has no second line.
+                shown = B.spotlight_titles(item)
+                self.assertEqual((title.attrs["data-en"], title.attrs["data-es"]), (shown["title_en"], shown["title_es"]), rel)
+                tech = slide.find("p", "tp-spotlight-tech")
+                if shown["tech_en"]:
+                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (item["title_en"], item["title_es"]), rel)
+                else:
+                    self.assertIsNone(tech, rel)
+                    self.assertEqual(title.attrs["data-en"], item["title_en"], rel)
                 self.assertTrue(resolves(rel, title.attrs["href"]), f"{rel}: {title.attrs['href']}")
                 # The module copies a slide's href into "Start reading" only when it matches this pattern.
                 self.assertRegex(title.attrs["href"], r"^(?:\.\.?/)*[a-z0-9-]+(?:/[a-z0-9-]+)*/$", rel)
@@ -992,7 +1001,14 @@ class ThisWeekTests(unittest.TestCase):
             self.assertEqual([i for i, c in enumerate(coming) if "hidden" not in c.attrs], [1, 2, 3], rel)
             for item_node, item in zip(coming, B.INFORMATICO_SPOTLIGHT_ROTATION):
                 link = item_node.find("a", "tp-coming-title")
-                self.assertEqual(link.attrs["data-en"], item["title_en"], rel)
+                shown = B.spotlight_titles(item)
+                self.assertEqual((link.attrs["data-en"], link.attrs["data-es"]), (shown["title_en"], shown["title_es"]), rel)
+                tech = item_node.find("span", "tp-coming-tech")
+                if shown["tech_en"]:
+                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (item["title_en"], item["title_es"]), rel)
+                else:
+                    self.assertIsNone(tech, rel)
+                    self.assertEqual(link.attrs["data-en"], item["title_en"], rel)
                 self.assertTrue(resolves(rel, link.attrs["href"]), f"{rel}: {link.attrs['href']}")
             note = desk.find("p", "tp-coming-note")
             self.assertIn("already on the site", note.attrs["data-en"], rel)

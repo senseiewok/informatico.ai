@@ -47,6 +47,7 @@ from folios.city_tools import (  # noqa: E402  (the Toolbox's second kind of ent
     validate_city_tool,
 )
 from folios.seo_copy import BOUNTY_SEO, BRAND, FOLIO_SEO, HUB_SEO, PILLAR_SEO, TOOLCHAIN_SEO  # noqa: E402
+from folios.headlines import HEADLINES  # noqa: E402
 from folios.timegravity import PAGES as TIMEGRAVITY_PAGES, TRACK_DATE as TIMEGRAVITY_DATE, TRACK_MAP as TIMEGRAVITY_TRACK_MAP  # noqa: E402
 from toolchain_uga import BOUNDARY_EN, BOUNDARY_ES, generate_folio_assets  # noqa: E402
 
@@ -82,6 +83,21 @@ def plate_src(prefix: str, slug: str) -> str:
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def plain_headline(slug: str) -> tuple[str, str] | None:
+    """(English, es-MX) plain headline of an essay from tools/folios/headlines.py, or None when the page keeps
+    its own title (classics, Time & Gravity, cross-scale essays, city tools, guides)."""
+    entry = HEADLINES.get(slug)
+    return (entry["headline_en"], entry["headline_es"]) if entry else None
+
+
+def render_headline_eyebrow(slug: str) -> str:
+    """The plain headline as a visible line above an essay's technical <h1>. The <h1> itself is not changed."""
+    pair = plain_headline(slug)
+    if pair is None:
+        return ""
+    return f'<p class="tp-headline-eyebrow" data-en="{esc(pair[0])}" data-es="{esc(pair[1])}">{esc(pair[0])}</p>\n      '
 
 
 def kernel_verdict_html(folio: dict) -> str:
@@ -373,6 +389,7 @@ def update_catalogs() -> dict:
             item["reading_time"] = lf.get("reading_time", "12 MIN READ")
             item["word_count"] = lf.get("word_count", "2,500 WORDS")
             item["scite"] = lf.get("scite", {})
+            item["headline"], item["headline_es"] = plain_headline(item["slug"])
             if lf.get("parent_folios"):
                 item["parent_folios"] = lf["parent_folios"]
             if lf.get("lineage_mode"):
@@ -1687,7 +1704,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}" data-plate-prefix="{rel_res}/plates/">
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
-      <h1 class="tp-h1" data-en="{esc(title_c)}" data-es="{esc(title_es_c)}">{esc(title_c)}</h1>
+      {render_headline_eyebrow(slug)}<h1 class="tp-h1" data-en="{esc(title_c)}" data-es="{esc(title_es_c)}">{esc(title_c)}</h1>
       <p class="tp-standfirst" data-en="{esc(sub_c)}" data-es="{esc(sub_es_c)}">{esc(sub_c)}</p>
       <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
         <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
@@ -2185,11 +2202,13 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             title_en = decf_title(f["title"])
             title_es = decf_title(es_meta["title_es"])
             cur = ' aria-current="page"' if slug == active_slug else ""
-            search = esc(f"{f['folio_id']} {title_en} {title_es}".lower())
+            # The list shows the plain headline; the technical titles stay searchable.
+            head_en, head_es = plain_headline(slug)
+            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es}".lower())
             items.append(
                 f'<li data-contents-item data-search="{search}"><a href="{_href(rel_res, p_key + "/" + slug + "/")}"{cur}>'
                 f'<span class="tp-contents-id">{esc(f["folio_id"])}</span> '
-                f'<span class="tp-contents-title" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</span></a></li>'
+                f'<span class="tp-contents-title" data-en="{esc(head_en)}" data-es="{esc(head_es)}">{esc(head_en)}</span></a></li>'
             )
         items_html = "\n            ".join(items)
         en, es = PILLAR_SHORT_TITLES[p_key], PILLAR_SHORT_TITLES_ES[p_key]
@@ -2207,22 +2226,24 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     for b in BOUNTY_FOLIOS:
         b_slug = b["slug"]
         b_cur = ' aria-current="page"' if b_slug == active_slug else ""
-        b_search = esc(f"{b['folio_id']} {b['bounty_id']} {b['title']} {b['title_es']}".lower())
+        b_head_en, b_head_es = plain_headline(b_slug)
+        b_search = esc(f"{b['folio_id']} {b['bounty_id']} {b_head_en} {b_head_es} {b['title']} {b['title_es']}".lower())
         bounty_items.append(
             f'<li data-contents-bounty-item data-search="{b_search}"><a href="{_href(rel_res, "bounties/" + b_slug + "/")}"{b_cur}>'
             f'<span class="tp-contents-id">{esc(b["folio_id"])} · {esc(b["bounty_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(b["title"])}" data-es="{esc(b["title_es"])}">{esc(b["title"])}</span></a></li>'
+            f'<span class="tp-contents-title" data-en="{esc(b_head_en)}" data-es="{esc(b_head_es)}">{esc(b_head_en)}</span></a></li>'
         )
     bounty_items_html = "\n            ".join(bounty_items)
     tool_items = []
     for t in TOOLCHAIN_FOLIOS:
         t_slug = t["slug"]
         t_cur = ' aria-current="page"' if t_slug == active_slug else ""
-        t_search = esc(f"{t['folio_id']} {t['tool_id']} {t['title']} {t['title_es']}".lower())
+        t_head_en, t_head_es = plain_headline(t_slug)
+        t_search = esc(f"{t['folio_id']} {t['tool_id']} {t_head_en} {t_head_es} {t['title']} {t['title_es']}".lower())
         tool_items.append(
             f'<li data-contents-bounty-item data-search="{t_search}"><a href="{_href(rel_res, "toolchain/" + t_slug + "/")}"{t_cur}>'
             f'<span class="tp-contents-id">{esc(t["folio_id"])} · {esc(t["tool_id"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(t["title"])}" data-es="{esc(t["title_es"])}">{esc(t["title"])}</span></a></li>'
+            f'<span class="tp-contents-title" data-en="{esc(t_head_en)}" data-es="{esc(t_head_es)}">{esc(t_head_en)}</span></a></li>'
         )
     tool_items_html = "\n            ".join(tool_items)
     city_items = []
@@ -2328,11 +2349,11 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
         rt_en, rt_es = short_reading_time(slug)
         cur = ' aria-current="page"' if slug == active_slug else ""
         loading = "eager" if i < eager else "lazy"
-        title_en = decf_title(f["title"])
-        title_es = decf_title(es_meta["title_es"])
-        dek_en = decf_title(f["subtitle"])
-        dek_es = decf_title(es_meta["subtitle_es"])
-        alt = decf_title(PLATE_CAPTIONS.get(slug, {}).get("alt", title_en))
+        # Plain headline first; the technical title (the essay's <h1>) sits beneath it in small type.
+        title_en, title_es = plain_headline(slug)
+        dek_en = decf_title(f["title"])
+        dek_es = decf_title(es_meta["title_es"])
+        alt = decf_title(PLATE_CAPTIONS.get(slug, {}).get("alt", dek_en))
         # A folio with no plate on disk gets a text-only card on purpose: never an empty image box.
         has_plate = plate_exists(slug)
         thumb = (
@@ -2343,7 +2364,7 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
         cards.append(
             f"""        <a class="tp-rack-card{'' if has_plate else ' tp-rack-card-textonly'}" href="{href_prefix}{slug}/" data-folio-slug="{esc(slug)}" data-folio-volume="{get_folio_volume(slug)[0]}"{cur}>{thumb}
           <strong class="tp-rack-title" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</strong>
-          <span class="tp-rack-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
+          <span class="tp-rack-dek tp-rack-dek-tech" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
           <span class="tp-rack-top"><span class="tp-rack-badge" data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span><span class="tp-rack-id">{esc(f["folio_id"])}</span></span>
         </a>"""
         )
@@ -2742,6 +2763,7 @@ def render_bounty_crucible_section(rel_res: str = ".") -> str:
         bid = b["bounty_id"]
         title_en = f"{fid} · {b['title']}"
         title_es = f"{fid} · {b['title_es']}"
+        head_en, head_es = plain_headline(slug)
 
         comp_links = []
         for idx_c, (cf_pillar, cf_slug, cf_label, _cf_title) in enumerate(b["companion_folios"][:2]):
@@ -2767,7 +2789,8 @@ def render_bounty_crucible_section(rel_res: str = ".") -> str:
             <span class="tp-bounty-badge" data-en="{esc(b['badge_en'])}" data-es="{esc(b['badge_es'])}">{esc(b["badge_en"])}</span>
             <span class="tp-bounty-pillar" data-en="{esc(b['pillar_label_en'])}" data-es="{esc(b['pillar_label_es'])}">{esc(b["pillar_label_en"])}</span>
           </div>
-          <h3 class="tp-bounty-title"><a href="{b_href}" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</a></h3>
+          <h3 class="tp-bounty-title"><a href="{b_href}" data-en="{esc(head_en)}" data-es="{esc(head_es)}">{esc(head_en)}</a></h3>
+          <p class="tp-bounty-tech" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</p>
           <div class="tp-bounty-spec-strip">
             <code>{esc(b["governing_law"])}</code>
             <span class="tp-bounty-pass-pill" data-en="{esc(b['pass_pill_en'])}" data-es="{esc(b['pass_pill_es'])}">{esc(b["pass_pill_en"])}</span>
@@ -3380,18 +3403,18 @@ def render_bounties_hub(catalog: dict, lang: str = "en") -> str:
         plate_slug = b["plate_slug"]
         rt_en = b.get("reading_time", "15 MIN READ").lower().replace("min read", "min read")
         rt_es = rt_en.replace("min read", "min de lectura")
-        # Only the short code (B.01) shows, in the card's small grey meta line (tp-rack-id), as on the section hubs.
-        t_card_en = b["title"]
-        t_card_es = b["title_es"]
-        dek_en = b["subtitle"]
-        dek_es = b["subtitle_es"]
+        # The code and bounty id stay in the card's small grey meta line (tp-rack-id), not at the head of the title.
+        # Plain headline first; the technical title sits beneath it in small type.
+        t_card_en, t_card_es = plain_headline(slug)
+        dek_en = b["title"]
+        dek_es = b["title_es"]
         alt = PLATE_CAPTIONS.get(plate_slug, {}).get("alt", b["title"])
         rack_cards.append(
             f"""        <a class="tp-rack-card" href="./{slug}/" data-folio-slug="{esc(slug)}">
           <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb" src="{plate_src('../plates/', plate_slug)}" width="640" height="360" loading="{loading}" decoding="async" alt="{esc(alt)}"></span>
           <span class="tp-rack-top"><span class="tp-rack-id">{esc(fid)}</span><span class="tp-rack-badge" data-en="{esc(rt_en)}" data-es="{esc(rt_es)}">{esc(rt_en)}</span></span>
           <strong class="tp-rack-title" data-en="{esc(t_card_en)}" data-es="{esc(t_card_es)}">{esc(t_card_en)}</strong>
-          <span class="tp-rack-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
+          <span class="tp-rack-dek tp-rack-dek-tech" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
         </a>"""
         )
     cards_html = "\n".join(rack_cards)
@@ -4040,7 +4063,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
 <div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}">
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(bounty['pillar_label_en'])}" data-es="{esc(bounty['pillar_label_es'])}">{esc(bounty['pillar_label_en'])}</span> · {esc(fid)} ({esc(bid)}) · <span data-en="{esc(rt_en)}" data-es="{esc(rt_es)}">{esc(rt_en)}</span></p>
-      <h1 class="tp-h1" data-en="{esc(bounty['title'])}" data-es="{esc(bounty['title_es'])}">{esc(bounty['title'])}</h1>
+      {render_headline_eyebrow(slug)}<h1 class="tp-h1" data-en="{esc(bounty['title'])}" data-es="{esc(bounty['title_es'])}">{esc(bounty['title'])}</h1>
       <p class="tp-standfirst" data-en="{esc(bounty['subtitle'])}" data-es="{esc(bounty['subtitle_es'])}">{esc(bounty['subtitle'])}</p>
       <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
         <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
@@ -4552,6 +4575,7 @@ def render_toolchain_section(rel_res: str = ".", include_city_group: bool = True
         tid = t["tool_id"]
         title_en = f"{fid} · {t['title']}"
         title_es = f"{fid} · {t['title_es']}"
+        head_en, head_es = plain_headline(slug)
         fmts_str = " · ".join(f.upper() for f in t["formats"])
 
         comp_links = []
@@ -4574,7 +4598,8 @@ def render_toolchain_section(rel_res: str = ".", include_city_group: bool = True
             <span class="tp-bounty-badge" data-en="{esc(t['badge_en'])}" data-es="{esc(t['badge_es'])}">{esc(t["badge_en"])}</span>
             <span class="tp-bounty-pillar" data-en="{esc(t['pillar_label_en'])}" data-es="{esc(t['pillar_label_es'])}">{esc(t["pillar_label_en"])}</span>
           </div>
-          <h3 class="tp-bounty-title"><a href="{t_href}" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</a></h3>
+          <h3 class="tp-bounty-title"><a href="{t_href}" data-en="{esc(head_en)}" data-es="{esc(head_es)}">{esc(head_en)}</a></h3>
+          <p class="tp-bounty-tech" data-en="{esc(title_en)}" data-es="{esc(title_es)}">{esc(title_en)}</p>
           <div class="tp-bounty-spec-strip">
             <code>{esc(t["governing_law"])}</code>
             <span class="tp-bounty-pass-pill" data-en="{esc(t['pass_pill_en'])}" data-es="{esc(t['pass_pill_es'])}">{esc(t["pass_pill_en"])}</span>
@@ -4940,18 +4965,18 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
         plate_slug = t["plate_slug"]
         rt_en = t.get("reading_time", "15 MIN READ").lower()
         rt_es = rt_en.replace("min read", "min de lectura")
-        # Only the short code (X.06) shows, in the card's small grey meta line (tp-rack-id), as on the section hubs.
-        t_card_en = t["title"]
-        t_card_es = t["title_es"]
-        dek_en = t["subtitle"]
-        dek_es = t["subtitle_es"]
+        # The code and tool id stay in the card's small grey meta line (tp-rack-id), not at the head of the title.
+        # Plain headline first; the technical title sits beneath it in small type.
+        t_card_en, t_card_es = plain_headline(slug)
+        dek_en = t["title"]
+        dek_es = t["title_es"]
         alt = PLATE_CAPTIONS.get(plate_slug, {}).get("alt", t["title"])
         rack_cards.append(
             f"""        <a class="tp-rack-card" href="./{slug}/" data-folio-slug="{esc(slug)}">
           <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb" src="{plate_src('../plates/', plate_slug)}" width="640" height="360" loading="{loading}" decoding="async" alt="{esc(alt)}"></span>
           <span class="tp-rack-top"><span class="tp-rack-id">{esc(fid)}</span><span class="tp-rack-badge" data-en="{esc(rt_en)}" data-es="{esc(rt_es)}">{esc(rt_en)}</span></span>
           <strong class="tp-rack-title" data-en="{esc(t_card_en)}" data-es="{esc(t_card_es)}">{esc(t_card_en)}</strong>
-          <span class="tp-rack-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
+          <span class="tp-rack-dek tp-rack-dek-tech" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</span>
         </a>"""
         )
     cards_html = "\n".join(rack_cards)
@@ -5278,7 +5303,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 <div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}">
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(tool['pillar_label_en'])}" data-es="{esc(tool['pillar_label_es'])}">{esc(tool['pillar_label_en'])}</span> · {esc(fid)} ({esc(tid)}) · <span data-en="{esc(rt_en)}" data-es="{esc(rt_es)}">{esc(rt_en)}</span></p>
-      <h1 class="tp-h1" data-en="{esc(tool['title'])}" data-es="{esc(tool['title_es'])}">{esc(tool['title'])}</h1>
+      {render_headline_eyebrow(slug)}<h1 class="tp-h1" data-en="{esc(tool['title'])}" data-es="{esc(tool['title_es'])}">{esc(tool['title'])}</h1>
       <p class="tp-standfirst" data-en="{esc(tool['subtitle'])}" data-es="{esc(tool['subtitle_es'])}">{esc(tool['subtitle'])}</p>
       <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
         <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
@@ -5905,6 +5930,17 @@ def _minutes_label(raw: str) -> tuple[str, str]:
     return f"{m.group(1)} min read", f"{m.group(1)} min de lectura"
 
 
+def spotlight_titles(item: dict) -> dict:
+    """What a cover feature shows as its title. An essay with a plain headline (tools/folios/headlines.py) shows
+    the headline, with the rotation's technical title beneath in small type; the classics and the Time & Gravity
+    series keep their own title and have no second line."""
+    slug = item["href"].strip("/").rpartition("/")[2]
+    pair = plain_headline(slug)
+    if pair is None:
+        return {"title_en": item["title_en"], "title_es": item["title_es"], "tech_en": "", "tech_es": ""}
+    return {"title_en": pair[0], "title_es": pair[1], "tech_en": item["title_en"], "tech_es": item["title_es"]}
+
+
 def _spotlight_story(item: dict) -> dict:
     """Section name, reading time and standfirst for one cover feature, read from that essay's own record:
     its plain-words box (folios, bounties, toolbox), its standfirst (Time & Gravity) or its deck (classics)."""
@@ -5964,6 +6000,17 @@ def render_cover_rotating_spotlight_and_schedule(rel_res: str = ".") -> str:
     for idx, item in enumerate(INFORMATICO_SPOTLIGHT_ROTATION):
         href = _href(rel_res, item["href"])
         story = _spotlight_story(item)
+        shown = spotlight_titles(item)
+        slide_tech = (
+            f'\n              <p class="tp-spotlight-tech" data-en="{esc(shown["tech_en"])}" data-es="{esc(shown["tech_es"])}">{esc(shown["tech_en"])}</p>'
+            if shown["tech_en"]
+            else ""
+        )
+        coming_tech = (
+            f'\n              <span class="tp-coming-tech" data-en="{esc(shown["tech_en"])}" data-es="{esc(shown["tech_es"])}">{esc(shown["tech_en"])}</span>'
+            if shown["tech_en"]
+            else ""
+        )
         if item["plate_kind"] == "png":
             img_url = f"{p_prefix}{item['plate_slug']}.png?v={_png_sha8(item['plate_slug'])}"
             w_attr, h_attr = "1200", "630"
@@ -5978,7 +6025,7 @@ def render_cover_rotating_spotlight_and_schedule(rel_res: str = ".") -> str:
             </figure>
             <div class="tp-spotlight-copy">
               <p class="tp-spotlight-kicker" data-en="{esc(story['kicker_en'])}" data-es="{esc(story['kicker_es'])}">{esc(story['kicker_en'])}</p>
-              <h3 class="tp-spotlight-slide-title"><a href="{href}" data-en="{esc(item['title_en'])}" data-es="{esc(item['title_es'])}">{esc(item['title_en'])}</a></h3>
+              <h3 class="tp-spotlight-slide-title"><a href="{href}" data-en="{esc(shown['title_en'])}" data-es="{esc(shown['title_es'])}">{esc(shown['title_en'])}</a></h3>{slide_tech}
               <p class="tp-spotlight-dek" data-en="{esc(story['stand_en'])}" data-es="{esc(story['stand_es'])}">{esc(story['stand_en'])}</p>
               <a class="tp-cta tp-cta-primary" href="{href}" data-en="Read this essay →" data-es="Leer este ensayo →">Read this essay →</a>
             </div>
@@ -5987,7 +6034,7 @@ def render_cover_rotating_spotlight_and_schedule(rel_res: str = ".") -> str:
         coming_hidden = "" if 1 <= idx <= COMING_NEXT_COUNT else " hidden"
         coming_html.append(
             f"""            <li class="tp-coming-item" data-coming-slot="{idx}"{coming_hidden}>
-              <a class="tp-coming-title" href="{href}" data-en="{esc(item['title_en'])}" data-es="{esc(item['title_es'])}">{esc(item['title_en'])}</a>
+              <a class="tp-coming-title" href="{href}" data-en="{esc(shown['title_en'])}" data-es="{esc(shown['title_es'])}">{esc(shown['title_en'])}</a>{coming_tech}
               <span class="tp-coming-section" data-en="{esc(story['section_en'])}" data-es="{esc(story['section_es'])}">{esc(story['section_en'])}</span>
             </li>"""
         )

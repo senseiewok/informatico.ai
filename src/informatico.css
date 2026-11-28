@@ -7577,6 +7577,55 @@
     background-color: var(--tp-ink);
     color: var(--tp-vellum);
   }
+
+  /* Plain headlines (magazine pass, phase 3): a card, the cover and the Contents list lead with the plain
+     headline from tools/folios/headlines.py; the technical title sits beneath it in small grey sans-serif.
+     On the essay page the headline is a line above the unchanged technical <h1>. */
+  .tp-body .tp-rack-dek-tech {
+    margin-top: 0.35rem;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-headline-eyebrow {
+    max-width: 46ch;
+    margin: 0.5rem 0 0.45rem;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--tp-ink);
+  }
+  .tp-this-week .tp-spotlight-tech {
+    margin: -0.2rem 0 0.6rem;
+    max-width: 52ch;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-coming-tech {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.76rem;
+    line-height: 1.35;
+    color: var(--tp-slate);
+  }
+  .tp-bounty-tech {
+    margin: 0;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-body .tp-bounty-title {
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
 }
 
   /* Phone width: a long file name, link or label must wrap inside its column instead of widening it.
