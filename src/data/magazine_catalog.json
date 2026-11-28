@@ -136,7 +136,7 @@
           "summary": "Scite index entry for Brinkman 1949 (DOI 10.1007/BF02120313), as recorded 2026-11-08: 3,126 citing publications (18 supporting, 1,456 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How water seeps through a sponge or a brick",
-        "headline_es": "El límite donde el agua queda atrapada"
+        "headline_es": "Cómo se mueve el agua en una esponja o un ladrillo"
       },
       {
         "folio_id": "E.02",
@@ -391,7 +391,7 @@
           "retracted": false,
           "summary": "Scite index entry for Yang & Sheng 2017 (DOI 10.1146/annurev-matsci-070616-124032), as recorded 2026-11-08: 658 citing publications (4 supporting, 307 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
-        "headline": "The spiral maze that absorbs deep sound",
+        "headline": "Thin panels that absorb deep sound",
         "headline_es": "Paneles delgados que absorben el sonido grave"
       },
       {
@@ -761,7 +761,7 @@
           "summary": "Scite index entry for ASCE/SEI 7-22 (DOI 10.1061/9780784415788), as recorded 2026-11-08: 445 citing publications (0 supporting, 57 mentioning, 0 contrasting) and no retraction notice. These counts describe that one standard, not this folio."
         },
         "headline": "Giving a building something like bent knees",
-        "headline_es": "Aisladores que dan al edificio algo parecido a rodillas"
+        "headline_es": "Darle a un edificio algo parecido a rodillas flexionadas"
       },
       {
         "folio_id": "E.07",
@@ -1114,7 +1114,7 @@
           "retracted": false,
           "summary": "Scite index entry for Jonkers et al. 2010 (DOI 10.1016/j.ecoleng.2008.12.036), fetched 2026-11-08: 1,593 citing publications (17 supporting, 817 mentioning, 4 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
-        "headline": "Can dormant bacteria make concrete self-healing?",
+        "headline": "Can dormant bacteria seal cracks in concrete?",
         "headline_es": "¿Pueden unas esporas sellar las fisuras del concreto?"
       },
       {
@@ -1235,7 +1235,7 @@
           "retracted": false,
           "summary": "Scite index entry for Roussel 2018 (DOI 10.1016/j.cemconres.2018.04.005), fetched 2026-11-08: 1,283 citing publications (4 supporting, 532 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
-        "headline": "A glue gun the size of a construction crane",
+        "headline": "Printing with mortar, layer upon layer, no mold",
         "headline_es": "Imprimir con mortero, capa por capa y sin cimbra"
       },
       {
@@ -1479,7 +1479,7 @@
           "summary": "Scite index entry for Ames, Xu, Grizzle & Tabuada 2017 (DOI 10.1109/TAC.2016.2638961), checked 2026-11-08: 3,385 citing publications (8 supporting, 2,361 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Teaching batteries to act like spinning machines",
-        "headline_es": "La red eléctrica es una bicicleta tándem gigante"
+        "headline_es": "Baterías que se comportan como máquinas giratorias"
       },
       {
         "folio_id": "E.13",
@@ -1711,7 +1711,7 @@
           "summary": "Scite Smart Citation Index entry for van Genuchten 1980, \"A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils\" (Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x), fetched 2026-11-21: 27,857 citing records (105 supporting, 12,669 mentioning, 4 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
         },
         "headline": "Why damp soil can hold a steep hillside",
-        "headline_es": "El tirón capilar que sostiene una ladera empinada"
+        "headline_es": "El tirón capilar que puede sostener una ladera empinada"
       },
       {
         "folio_id": "E.15",
@@ -1827,7 +1827,7 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index entry for Bažant 1984, \"Size Effect in Blunt Fracture: Concrete, Rock, Metal\" (Journal of Engineering Mechanics, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)), fetched 2026-11-21: 1,772 citing records (35 supporting, 707 mentioning, 1 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
         },
-        "headline": "Why a big girder splits at lower stress",
+        "headline": "The cushion concrete keeps ahead of a crack",
         "headline_es": "El colchón que el concreto guarda ante una grieta"
       },
       {
@@ -1945,7 +1945,7 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index entry for Melville & Chiew 1999, \"Time Scale for Local Scour at Bridge Piers\" (Journal of Hydraulic Engineering, DOI 10.1061/(ASCE)0733-9429(1999)125:1(59)), fetched 2026-11-21: 851 citing records (26 supporting, 420 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
         },
-        "headline": "What a bridge pier does to the river around it",
+        "headline": "The horseshoe of water that sweeps riverbed sand",
         "headline_es": "La herradura de agua que arrastra la arena del lecho"
       }
     ],
@@ -2203,7 +2203,7 @@
           }
         ],
         "headline": "A hall roofed with short boards, not trunks",
-        "headline_es": "Tramos cortos que juntos salvan un claro mayor"
+        "headline_es": "Salas amplias cubiertas con tablas cortas, no troncos"
       },
       {
         "folio_id": "A.03",
@@ -2331,7 +2331,7 @@
             "unit": " K"
           }
         ],
-        "headline": "Can a ventilated glass cavity carry heat away?",
+        "headline": "Can warm air rise out before it heats the room?",
         "headline_es": "¿Sube el aire caliente antes de calentar el cuarto?"
       },
       {
@@ -2566,7 +2566,7 @@
           "summary": "Scite index entry for Eyring, Reverberation Time in \"Dead\" Rooms (DOI 10.1121/1.1915175), checked 2026-11-21: 217 citing publications (4 supporting, 84 mentioning, 0 contrasting) and no retraction notice. Does not check this folio's numbers."
         },
         "headline": "Why talking in a tiled bathroom is tiring",
-        "headline_es": "El eco largo que no deja seguir una plática"
+        "headline_es": "Por qué cansa platicar en un baño con azulejos"
       },
       {
         "folio_id": "A.06",
@@ -2913,7 +2913,7 @@
           "retracted": false,
           "summary": "Scite index entry for Raman et al., Passive radiative cooling below ambient air temperature under direct sunlight (DOI 10.1038/nature13883), checked 2026-11-21: 3,807 citing publications (15 supporting, 2,649 mentioning, 1 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
         },
-        "headline": "Can a roof stay cooler than the air at noon?",
+        "headline": "The sky window where heat escapes to space",
         "headline_es": "La ventana por donde el calor escapa al espacio"
       },
       {
@@ -3291,7 +3291,7 @@
           "retracted": false,
           "summary": "Scite index entry for Akbarzadeh, Van Mele & Block, On the equilibrium of funicular polyhedral frames and convex polyhedral force diagrams (DOI 10.1016/j.cad.2015.01.006), checked 2026-11-08: 93 citing publications (0 supporting, 55 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
         },
-        "headline": "Why a flat concrete slab needs steel bars",
+        "headline": "The vault that makes its blocks press together",
         "headline_es": "La bóveda que hace que sus bloques se empujen"
       },
       {
@@ -3414,7 +3414,7 @@
           "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-21] for Mandal et al., Hierarchically porous polymer coatings for highly efficient passive daytime radiative cooling (DOI 10.1126/science.aat9513): 2,339 citing publications (distinct from statement tallies: 24 supporting, 1,653 mentioning, 4 contrasting) and no retraction notice. Those counts describe that paper, not this folio's untested pairing."
         },
         "headline": "A canopy of short struts and taut cables",
-        "headline_es": "Cables delgados, gran tracción y poco peso"
+        "headline_es": "Una cubierta de barras cortas y una red de cables"
       },
       {
         "folio_id": "A.13",
@@ -3529,7 +3529,7 @@
           "summary": "Scite Smart Citation index entry for Ramm & Mehlhorn, On shape finding methods and ultimate load analyses of reinforced concrete shells (Engineering Structures, 1991, DOI 10.1016/0141-0296(91)90050-M), checked 2026-11-20: 51 citing publications (0 supporting, 12 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's idealized spherical-cap model."
         },
         "headline": "Why a thin dome can snap like a soda can",
-        "headline_es": "Cómo buscó Heinz Isler la geometría de sus cubiertas"
+        "headline_es": "Por qué un techo muy esbelto puede pandearse de golpe"
       },
       {
         "folio_id": "A.14",
@@ -3770,7 +3770,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,173 citing publications (76 supporting, 5,055 mentioning, 0 contrasting) on Seifert stochastic thermodynamics & molecular machines."
         },
         "headline": "A cell gate that runs like a tiny motor",
-        "headline_es": "Una compuerta con motor y cadena de bicicleta"
+        "headline_es": "La compuerta celular que funciona como un motor pequeño"
       },
       {
         "category_code": "P",
@@ -3893,7 +3893,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 186 citing publications (13 supporting, 196 mentioning, 0 contrasting) on mucociliary metachronal wave hydrodynamics and Blake Stokeslet arrays."
         },
         "headline": "Tiny hairs that coordinate without nerves",
-        "headline_es": "Una ola coordinada como la del estadio de futbol"
+        "headline_es": "Pelitos diminutos que se coordinan sin nervios"
       },
       {
         "category_code": "P",
@@ -4016,7 +4016,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,778 citing publications (36 supporting, 1,783 mentioning, 3 contrasting) on non-linear rheology and viscoelastic microrheology of biological biopolymer hydrogels."
         },
         "headline": "Mucus as a dense, tangled fishing net",
-        "headline_es": "Cuando la malla abierta se vuelve fieltro tupido"
+        "headline_es": "El moco como una red de pescar enredada"
       },
       {
         "category_code": "P",
@@ -4139,7 +4139,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 933 citing publications (22 supporting, 1,034 mentioning, 0 contrasting) on two-gel osmotic competition and periciliary brush compression in CF."
         },
         "headline": "The airway surface as a mattress and a blanket",
-        "headline_es": "La esponja que le quita el agua al colchón"
+        "headline_es": "Las vías respiratorias: un colchón bajo una sábana"
       },
       {
         "category_code": "P",
@@ -4258,7 +4258,7 @@
         "volume_code": "VOL. 03",
         "word_count": "4,650 WORDS",
         "headline": "How a proton ghosts through a thinned wall",
-        "headline_es": "Un protón tan ligero que actúa como una onda"
+        "headline_es": "Un protón que atraviesa una pared delgada como una onda"
       },
       {
         "category_code": "P",
@@ -4377,7 +4377,7 @@
         "volume_code": "VOL. 03",
         "word_count": "4,650 WORDS",
         "headline": "The garden hose that glides through bamboo",
-        "headline_es": "Cómo una cadena se desliza como una serpiente"
+        "headline_es": "La manguera que se desliza entre los bambúes"
       },
       {
         "category_code": "P",
@@ -4728,7 +4728,7 @@
         "volume_code": "VOL. 05",
         "word_count": "4,650 WORDS",
         "headline": "A fine thread that breaks into identical drops",
-        "headline_es": "La gota que se estira hasta formar un cono"
+        "headline_es": "Un hilo finísimo que se divide en gotas idénticas"
       },
       {
         "category_code": "P",
@@ -4848,7 +4848,7 @@
         "volume_code": "VOL. 05",
         "word_count": "4,650 WORDS",
         "headline": "A one-way highway for light",
-        "headline_es": "La luz que rodea un obstáculo y sigue su camino"
+        "headline_es": "Una autopista de un solo sentido para la luz"
       },
       {
         "folio_id": "P.11",
@@ -5353,7 +5353,7 @@
           "summary": "Scite index entry for Conrey 1989 (DOI 10.1515/crll.1989.399.1), checked 2026-11-08: 230 citing publications (1 supporting, 12 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How are the primes spread along the number line?",
-        "headline_es": "Los primos, ladrillos de los números enteros"
+        "headline_es": "¿Cómo se reparten los primos en la recta numérica?"
       },
       {
         "folio_id": "M.03",
@@ -5481,7 +5481,7 @@
           "summary": "Scite index entry for Romera-Paredes et al. 2023 (DOI 10.1038/s41586-023-06924-6), checked 2026-11-08: 797 citing publications (0 supporting, 349 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
-        "headline_es": "Entre más cartas eliges, más difícil es evitar un trío"
+        "headline_es": "¿Cuántos objetos antes de que un patrón sea inevitable?"
       },
       {
         "folio_id": "M.04",
@@ -5714,7 +5714,7 @@
           "summary": "Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), checked 2026-11-08: 378 citing publications (0 supporting, 90 mentioning, 0 contrasting). The entry also lists a correction notice (DOI 10.1038/s41586-024-07115-7). These counts describe that one paper, not this folio."
         },
         "headline": "A helper line, and the rules apply again",
-        "headline_es": "Un motor que aplica reglas y otro que sugiere puntos"
+        "headline_es": "Una línea auxiliar y las reglas vuelven a servir"
       },
       {
         "folio_id": "M.06",
@@ -5831,7 +5831,7 @@
           "summary": "Scite index entry for Williams 2018 (DOI 10.1137/15M1024524), checked 2026-11-08: 148 citing publications (0 supporting, 100 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "The shortest route between every pair of towns",
-        "headline_es": "Cuando revisar cada conexión se vuelve un problema"
+        "headline_es": "La ruta más corta entre cada par de ciudades"
       },
       {
         "folio_id": "M.07",
@@ -6312,8 +6312,8 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index [observed: Scite ML citation classification, accessed 2026-11-24]: 0 retractions; 2,459 citing publications (8 supporting, 2,256 mentioning, 1 contrasting citation statements) for Edelsbrunner, Letscher & Zomorodian 2002 (DOI 10.1007/s00454-002-2885-2). Counts describe that paper, not this folio."
         },
-        "headline": "How wide passages stand out as longer bars",
-        "headline_es": "Los conductos amplios dejan barras más largas"
+        "headline": "Can water cross a sponge from side to side?",
+        "headline_es": "¿Puede el agua cruzar una esponja de lado a lado?"
       },
       {
         "folio_id": "M.11",
@@ -6434,7 +6434,7 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 555 citing publications (13 supporting, 914 mentioning, 2 contrasting) for Bourgain & Demeter, The proof of the l^2 Decoupling Conjecture (2015), a harmonic analysis background paper. It is not the source of the Guth–Maynard or Wang–Zahl results."
         },
-        "headline": "Can you turn a car around on a postage stamp?",
+        "headline": "How small a patch can you turn a car around in?",
         "headline_es": "¿Cuánto espacio necesita una aguja para girar?"
       },
       {
@@ -6675,7 +6675,7 @@
           "summary": "Scite Smart Citation Index entry for Lovasz 1979, \"On the Shannon capacity of a graph\" (IEEE Transactions on Information Theory, DOI 10.1109/TIT.1979.1055985), fetched 2026-11-21: 1,779 citing publications (15 supporting, 1,482 mentioning, 0 contrasting) and zero retraction notices. These counts describe that foundational paper, not this folio."
         },
         "headline": "For zero mistakes, skip the neighboring letters",
-        "headline_es": "Un canal ruidoso que confunde letras vecinas"
+        "headline_es": "Para transmitir sin error, evita las letras vecinas"
       },
       {
         "folio_id": "M.14",
@@ -6909,7 +6909,7 @@
           "summary": "Scite Smart Citation Index entry for Ramsey 1930, \"On a Problem of Formal Logic\" (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264), fetched 2026-11-21: 2,255 citing publications (4 supporting, 845 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
         },
         "headline": "Chaos has a size limit",
-        "headline_es": "Entre suficientes puntos aparece un grupo de un color"
+        "headline_es": "El desorden tiene un tamaño máximo"
       },
       {
         "folio_id": "M.16",
@@ -7027,7 +7027,7 @@
           "summary": "Scite Smart Citation Index entry for Roth 1953, \"On Certain Sets of Integers\" (Journal of the London Mathematical Society, DOI 10.1112/jlms/s1-28.1.104), fetched 2026-11-24 [observed: Scite ML citation classification, accessed 2026-11-24]: 666 citing publications, with 4 supporting, 451 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that foundational paper rather than this folio."
         },
         "headline": "How many numbers before an evenly spaced trio?",
-        "headline_es": "Tres números con el de en medio justo a la mitad"
+        "headline_es": "¿Cuántos números caben sin un trío equiespaciado?"
       }
     ]
   },

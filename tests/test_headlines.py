@@ -6,14 +6,16 @@ and es-MX, kept in tools/folios/headlines.py with a sentence from the essay that
 
 - the data: one entry for each of the 72 in-scope essays and none besides; length limits; the words a headline may
   not use; no duplicates; English and Spanish differ; a headline is not the SEO title or the technical title; at
-  most half are grammatical questions;
-- the grounding: each support is found word for word in the visible text of the built essay page in its own
-  language, inside the plain-words box, the subtitle or the <h1>, and is not itself a hype sentence;
+  most half are grammatical questions, in each language;
+- the grounding: each support quote (one, or two where one sentence does not carry the headline) is found word
+  for word in the visible text of the built essay page in its own language, inside the plain-words box, the
+  subtitle or the <h1>, and is not itself a hype sentence;
 - the surfaces: cards, cover fronts, This week's essay / Read next and the Contents list show the headline with
   the technical title kept beneath or in search; an essay page shows the headline as a line above its <h1>;
 - what must not move: the <h1>, <title>, og:title and JSON-LD headline of every essay.
 
-Whether a support really entails its headline is a reading judgment that no test here makes.
+Whether a support really entails its headline, and whether the English and the Spanish headline of one essay
+tell the same idea, are reading judgments that no test here makes.
 The pages are read with html.parser (the Node tree from tests/test_magazine_cover.py), never with regex tag filters.
 """
 from __future__ import annotations
@@ -24,13 +26,15 @@ import sys
 import unittest
 from pathlib import Path
 
-from tests.test_magazine_cover import Node, page
+from tests.test_magazine_cover import (
+    DESKTOP, PHONE, Node, _load_csp_header, find_chrome, page, serve_with_headers, sync_playwright,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "tools"))
 import build_longform_folios as B  # noqa: E402
-from folios.headlines import EN_MAX, ES_MAX, HEADLINES, SUPPORT_MIN  # noqa: E402
+from folios.headlines import EN_MAX, ES_MAX, HEADLINES, SUPPORT_MIN, supports  # noqa: E402
 from folios.seo_copy import BOUNTY_SEO, BRAND, FOLIO_SEO, TOOLCHAIN_SEO  # noqa: E402
 
 LANGS = (("en", ""), ("es", "es-mx/"))
@@ -43,22 +47,24 @@ SEO_OF = {**FOLIO_SEO, **BOUNTY_SEO, **TOOLCHAIN_SEO}
 
 # Words a headline may not use. Hype and promises first, then health claims, prize words that could read as won,
 # superlatives, and "you can build/design/certify".
+# Stems, not word lists: "safe" also stops "safety", "garant" also stops "garantía", and an accent left off
+# ("magica", "unico") is still the same word.
 BANNED_EN = re.compile(
-    r"\b(?:revolutionary|breakthroughs?|secrets?|magic(?:al)?|unlock(?:s|ed|ing)?|game-changing|finally|solved|"
-    r"proves?|proven|guarantees?|guaranteed|safe|safely|safest|never\s+fails?|democrati[sz]\w*|the\s+truth\s+about|"
-    r"cures?|cured|treatments?|therap(?:y|ies)|medicines?|patients?|diseases?|healthy|health|"
+    r"\b(?:revolutionary|breakthroughs?|secrets?|magic\w*|unlock(?:s|ed|ing)?|game-changing|finally|solv\w*|"
+    r"proves?|proven|guarantee\w*|safe\w*|secur\w*|never\s+fails?|democrati[sz]\w*|the\s+truth\s+about|"
+    r"cures?|cured|curing|heal\w*|treatments?|therap(?:y|ies)|medicines?|patients?|diseases?|"
     r"prizes?|awards?|bount(?:y|ies)|winners?|wins?|won|winning|xprize|"
     r"first|only|best|"
     r"you\s+can\s+(?:build|design|certify))\b",
     re.I,
 )
 BANNED_ES = re.compile(
-    r"\b(?:revolucionari[oa]s?|secret[oa]s?|mágic[oa]s?|magia|desbloque\w*|por\s+fin|finalmente|resuelt[oa]s?|"
-    r"demuestran?|demostrad[oa]s?|garantizan?|garantizad[oa]s?|segur[oa]s?|nunca\s+fallan?|democratiz\w*|"
+    r"\b(?:revolucionari[oa]s?|secret[oa]s?|m[áa]gic\w*|magia|desbloque\w*|por\s+fin|finalmente|resuelt[oa]s?|"
+    r"demuestran?|demostrad[oa]s?|garant\w*|segur\w*|nunca\s+fallan?|democratiz\w*|"
     r"la\s+verdad\s+sobre|"
-    r"curas?|curan?|tratamientos?|terapias?|medicinas?|medicamentos?|pacientes?|enfermedad(?:es)?|salud|"
-    r"premios?|galard\w*|ganador(?:a|es|as)?|gan[óa]|ganan|xprize|"
-    r"primer[oa]?s?|únic[oa]s?|mejor(?:es)?|"
+    r"cur(?:a|e|o|ar)\w*|cur[óé]|tratamientos?|terapias?|medicinas?|medicamentos?|pacientes?|enfermedad(?:es)?|salud|"
+    r"premios?|galard\w*|gan(?:a|ó|o|e)\w*|xprize|"
+    r"primer[oa]?s?|[úu]nic\w*|mejor(?:es)?|"
     r"puedes\s+(?:construir|diseñar|certificar)|ustedes)\b",
     re.I,
 )
@@ -91,15 +97,21 @@ def hero(slug: str, prefix: str) -> Node:
     return mount.find("section", "tp-hero")
 
 
-def support_zones(slug: str, prefix: str) -> list[str]:
-    """The visible text of the three places a support may be quoted from: the technical <h1>, the subtitle and
-    the plain-words box. Entities are already unescaped by the parser; whitespace is collapsed."""
+def support_zone_nodes(slug: str, prefix: str) -> dict[str, list[Node]]:
+    """The three places a support may be quoted from, by kind: the technical <h1>, the subtitle and the
+    plain-words box."""
     root = page(essay_rel(slug, prefix))
     mount = root.by_id("tp-folio-mount")
-    zones = [n.text() for n in root.find_all("h1")]
-    zones += [n.text() for n in hero(slug, prefix).find_all("p", "tp-standfirst")]
-    zones += [n.text() for n in mount.find_all("div", "tp-plain-bridge-box")]
-    return zones
+    return {
+        "h1": root.find_all("h1"),
+        "standfirst": hero(slug, prefix).find_all("p", "tp-standfirst"),
+        "plain": mount.find_all("div", "tp-plain-bridge-box"),
+    }
+
+
+def support_zones(slug: str, prefix: str) -> list[str]:
+    """The visible text of those places. Entities are already unescaped by the parser; whitespace is collapsed."""
+    return [n.text() for nodes in support_zone_nodes(slug, prefix).values() for n in nodes]
 
 
 class HeadlineDataTests(unittest.TestCase):
@@ -113,8 +125,18 @@ class HeadlineDataTests(unittest.TestCase):
         for slug, entry in HEADLINES.items():
             self.assertEqual(sorted(entry), ["headline_en", "headline_es", "support_en", "support_es"], slug)
             for key, value in entry.items():
-                self.assertEqual(value, value.strip(), f"{slug}.{key}")
-                self.assertNotIn("  ", value, f"{slug}.{key}")
+                if key.startswith("support_") and not isinstance(value, str):
+                    # Two quotes where one sentence does not carry the whole headline; never a longer list.
+                    self.assertIsInstance(value, tuple, f"{slug}.{key}")
+                    self.assertEqual(len(value), 2, f"{slug}.{key}")
+                    self.assertEqual(len(set(value)), 2, f"{slug}.{key}")
+                for text in ((value,) if isinstance(value, str) else value):
+                    self.assertIsInstance(text, str, f"{slug}.{key}")
+                    self.assertEqual(text, text.strip(), f"{slug}.{key}")
+                    self.assertNotIn("  ", text, f"{slug}.{key}")
+            for lang in ("en", "es"):
+                self.assertIsInstance(entry[f"headline_{lang}"], str, slug)
+                self.assertGreaterEqual(len(supports(slug, lang)), 1, slug)
 
     def test_length_and_shape(self) -> None:
         for slug, entry in HEADLINES.items():
@@ -158,13 +180,25 @@ class HeadlineDataTests(unittest.TestCase):
             "How to build a safe vault", "The first roof that cools itself", "A prize-winning concrete slab",
             "You can design a vault today", "The truth about bridges", "A cure for cracked concrete",
             "The only way to pump concrete", "A breakthrough in number theory", "Magic paint for cars",
+            "Safety in every vault", "A grid that solves itself", "Concrete that heals its cracks",
+            "The healing of a cracked slab", "How to secure a lock", "A magical paint for cars",
+            "Solving the arch", "A guaranteed dry basement",
         )
         planted_es = (
             "El secreto del arco de piedra", "Un problema por fin resuelto", "La prueba que garantiza el candado",
             "Cómo hacer una bóveda segura", "El primer techo que se enfría solo", "La losa que ganó un premio",
             "Puedes diseñar una bóveda hoy", "La verdad sobre los puentes", "Un tratamiento para el concreto",
             "El único modo de bombear concreto", "Pintura mágica para autos", "Imaginen ustedes un canal ruidoso",
+            "Una garantía contra las grietas", "Cómo curar el concreto", "La losa que ganaron los ingenieros",
+            "Pintura magica para autos", "El unico modo de bombear", "Seguridad total en la bóveda",
+            "Los ingenieros que ganan con la losa", "Un concreto que se cura solo",
         )
+        # Ordinary words that share letters with a stem stay allowed.
+        for text in ("Aletas de fachada que se curvan sin motores", "Curved concrete roofs from ordinary flat lumber",
+                     "Wood strips that curl open with the weather", "Una bicicleta tándem gigante",
+                     "How do atomic bounces become smooth currents?", "El cuarto que se calienta"):
+            self.assertIsNone(BANNED_EN.search(text), text)
+            self.assertIsNone(BANNED_ES.search(text), text)
         for text in planted_en:
             self.assertIsNotNone(BANNED_EN.search(text), text)
         for text in planted_es:
@@ -194,46 +228,82 @@ class HeadlineDataTests(unittest.TestCase):
                 for other in (seo_en, seo_es, h1.attrs["data-en"], h1.attrs["data-es"]):
                     self.assertNotEqual(text.casefold(), other.casefold(), slug)
 
-    def test_at_most_half_are_grammatical_questions(self) -> None:
+    def test_at_most_half_are_grammatical_questions_in_each_language(self) -> None:
         for key in ("headline_en", "headline_es"):
             questions = [slug for slug, e in HEADLINES.items() if is_question(e[key])]
-            self.assertLessEqual(len(questions), len(HEADLINES) // 2, f"{key}: {len(questions)} questions")
+            self.assertLessEqual(2 * len(questions), len(HEADLINES), f"{key}: {len(questions)} questions")
             self.assertGreater(len(questions), 0, key)
+        self.assertTrue(is_question("¿Puede el agua cruzar una esponja de lado a lado?"))
+        self.assertFalse(is_question("Why a stone arch stays up"))
 
 
 class HeadlineGroundingTests(unittest.TestCase):
     def test_each_support_is_word_for_word_on_its_own_language_page(self) -> None:
-        for slug, entry in HEADLINES.items():
+        for slug in HEADLINES:
             for lang, prefix in LANGS:
-                support = entry[f"support_{lang}"]
-                self.assertGreaterEqual(len(support), SUPPORT_MIN, f"{slug} {lang}: support is too short")
                 zones = support_zones(slug, prefix)
-                self.assertGreaterEqual(len(zones), 3, f"{slug} {lang}: h1, subtitle and plain-words box expected")
-                self.assertTrue(
-                    any(support in zone for zone in zones),
-                    f"{slug} {lang}: support is not in the h1, subtitle or plain-words box: {support!r}",
-                )
+                for quote in supports(slug, lang):
+                    self.assertGreaterEqual(len(quote), SUPPORT_MIN, f"{slug} {lang}: support is too short: {quote!r}")
+                    # Every quote, not just one of them.
+                    self.assertTrue(
+                        any(quote in zone for zone in zones),
+                        f"{slug} {lang}: support is not in the h1, subtitle or plain-words box: {quote!r}",
+                    )
+
+    def test_every_page_has_one_h1_a_subtitle_and_a_plain_words_box(self) -> None:
+        for slug in HEADLINES:
+            for lang, prefix in LANGS:
+                nodes = support_zone_nodes(slug, prefix)
+                self.assertEqual(len(nodes["h1"]), 1, f"{slug} {lang}: exactly one h1 expected")
+                self.assertGreaterEqual(len(nodes["standfirst"]), 1, f"{slug} {lang}: no subtitle")
+                self.assertGreaterEqual(len(nodes["plain"]), 1, f"{slug} {lang}: no plain-words box")
+                for kind, found in nodes.items():
+                    for node in found:
+                        self.assertGreater(len(node.text()), 20, f"{slug} {lang}: empty {kind}")
 
     def test_a_support_is_not_found_on_the_other_language_page_by_accident(self) -> None:
         """The two supports are chosen independently: each belongs to its own language's page."""
-        for slug, entry in HEADLINES.items():
-            self.assertNotEqual(entry["support_en"], entry["support_es"], slug)
-            self.assertFalse(any(entry["support_es"] in z for z in support_zones(slug, "")), f"{slug}: es support on the EN page")
-            self.assertFalse(any(entry["support_en"] in z for z in support_zones(slug, "es-mx/")), f"{slug}: en support on the es-MX page")
+        for slug in HEADLINES:
+            en, es = supports(slug, "en"), supports(slug, "es")
+            self.assertFalse(set(en) & set(es), slug)
+            for quote in es:
+                self.assertFalse(any(quote in z for z in support_zones(slug, "")), f"{slug}: es support on the EN page")
+            for quote in en:
+                self.assertFalse(any(quote in z for z in support_zones(slug, "es-mx/")), f"{slug}: en support on the es-MX page")
 
     def test_no_support_is_a_hype_sentence(self) -> None:
-        for slug, entry in HEADLINES.items():
+        for slug in HEADLINES:
             for lang in ("en", "es"):
-                hit = SUPPORT_HYPE.search(entry[f"support_{lang}"])
-                self.assertIsNone(hit, f"{slug} {lang}: {hit.group(0) if hit else ''!r} in the support")
+                for quote in supports(slug, lang):
+                    hit = SUPPORT_HYPE.search(quote)
+                    self.assertIsNone(hit, f"{slug} {lang}: {hit.group(0) if hit else ''!r} in the support")
 
     def test_the_support_is_not_the_headline_quoting_itself(self) -> None:
-        """The eyebrow is on the page too; a support must come from the essay, not from the headline line."""
-        for slug in HEADLINES:
-            for _lang, prefix in LANGS:
+        """The headline is printed on the page too, as the line above the <h1>. A support has to come from the
+        essay's own text: the headline line is outside every place a support is read from, and no quote is the
+        headline handed back. (An essay sentence may contain the headline's words, as M.15's does; then the quote
+        is that longer sentence.)"""
+        for slug, entry in HEADLINES.items():
+            for lang, prefix in LANGS:
+                where = f"{slug} {lang}"
+                headline = entry[f"headline_{lang}"]
                 eyebrow = hero(slug, prefix).find("p", "tp-headline-eyebrow")
-                for zone_node in page(essay_rel(slug, prefix)).find_all("div", "tp-plain-bridge-box"):
-                    self.assertNotIn(eyebrow, list(zone_node.walk()), slug)
+                self.assertIsNotNone(eyebrow, f"{where}: the page has no headline line")
+                self.assertEqual(eyebrow.text(), headline, where)
+                zone_nodes = [n for found in support_zone_nodes(slug, prefix).values() for n in found]
+                for zone in zone_nodes:
+                    self.assertIsNot(zone, eyebrow, where)
+                    self.assertFalse(any(n is eyebrow for n in zone.walk()), f"{where}: the headline line is inside <{zone.tag}>")
+                    self.assertNotIn("tp-headline-eyebrow", zone.classes, where)
+                # The walk above can find a node: the eyebrow is found inside the hero it sits in.
+                self.assertTrue(any(n is eyebrow for n in hero(slug, prefix).walk()), where)
+                # Nothing but the eyebrow itself carries the headline as its whole text.
+                for zone in zone_nodes:
+                    self.assertNotEqual(zone.text().casefold(), headline.casefold(), where)
+                for quote in supports(slug, lang):
+                    self.assertNotEqual(quote.casefold().strip(" .?¿"), headline.casefold().strip(" .?¿"), where)
+                    if headline.casefold() in quote.casefold():
+                        self.assertGreater(len(quote), len(headline) + 10, f"{where}: the quote is only the headline")
 
 
 class HeadlineSurfaceTests(unittest.TestCase):
@@ -266,8 +336,16 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 tech_en, tech_es = self._technical(slug)
                 self.assertEqual((dek.attrs["data-en"], dek.attrs["data-es"]), (tech_en, tech_es), f"{rel}: {slug}")
                 self.assertEqual(dek.text(), tech_es if lang == "es" else tech_en, f"{rel}: {slug}")
+                # In this order: headline, then the technical title straight after it, then the meta line.
                 order = [c.classes[0] for c in card.elements() if "tp-rack-thumb-wrap" not in c.classes]
-                self.assertEqual(sorted(order), ["tp-rack-dek", "tp-rack-title", "tp-rack-top"], f"{rel}: {slug}")
+                # (Open-problem and toolbox hub cards keep their meta line first in the markup; CSS order places it.)
+                family = (
+                    ["tp-rack-top", "tp-rack-title", "tp-rack-dek"] if SECTION_OF[slug] in ("bounties", "toolchain")
+                    else ["tp-rack-title", "tp-rack-dek", "tp-rack-top"]
+                )
+                self.assertEqual(order, family, f"{rel}: {slug}")
+                kids = card.elements()
+                self.assertIs(kids[kids.index(title) + 1], dek, f"{rel}: {slug}")
         self.assertEqual(sorted(seen), sorted(HEADLINES))
         for slug, n in seen.items():
             # A pillar essay has a card on the cover and on its pillar hub; B and X essays on their own hub.
@@ -289,7 +367,8 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 tech_en, tech_es = self._technical(slug)
                 self.assertTrue(tech.attrs["data-en"].endswith(" · " + tech_en), f"{rel}: {slug}")
                 self.assertTrue(tech.attrs["data-es"].endswith(" · " + tech_es), f"{rel}: {slug}")
-                self.assertIs(card.elements()[card.elements().index(tech) - 1], link.parent, f"{rel}: {slug}")
+                kids = card.elements()
+                self.assertIs(kids[kids.index(link.parent) + 1], tech, f"{rel}: {slug}: technical title is not straight after the headline")
         self.assertGreaterEqual(seen, 2 * 14 * 2)
 
     def test_this_weeks_essay_and_read_next_show_the_headline_for_in_scope_essays(self) -> None:
@@ -311,11 +390,16 @@ class HeadlineSurfaceTests(unittest.TestCase):
                     for node in (title, link):
                         self.assertEqual((node.attrs["data-en"], node.attrs["data-es"]), (entry["headline_en"], entry["headline_es"]), slug)
                         self.assertEqual(node.text(), entry[f"headline_{lang}"], slug)
+                    # The technical title is the essay's own <h1>, the same words its card shows.
+                    tech = self._technical(slug)
                     for node in (slide_tech, coming_tech):
-                        self.assertEqual((node.attrs["data-en"], node.attrs["data-es"]), (item["title_en"], item["title_es"]), slug)
-                    # Beneath, not above: the technical line follows the title.
+                        self.assertEqual((node.attrs["data-en"], node.attrs["data-es"]), tech, slug)
+                        self.assertEqual(node.text(), tech[1] if lang == "es" else tech[0], slug)
+                    # Beneath, not above: the technical line comes straight after the title.
                     siblings = slide.find("div", "tp-spotlight-copy").elements()
-                    self.assertEqual(siblings.index(slide_tech), siblings.index(title.parent) + 1, slug)
+                    self.assertIs(siblings[siblings.index(title.parent) + 1], slide_tech, slug)
+                    siblings = item_node.elements()
+                    self.assertIs(siblings[siblings.index(link) + 1], coming_tech, slug)
                 else:
                     self.assertEqual(title.attrs["data-en"], item["title_en"], slug)
                     self.assertEqual(link.attrs["data-en"], item["title_en"], slug)
@@ -328,10 +412,38 @@ class HeadlineSurfaceTests(unittest.TestCase):
             shown = B.spotlight_titles(item)
             slug = item["href"].strip("/").rpartition("/")[2]
             if slug in HEADLINES:
-                self.assertEqual(shown["title_en"], HEADLINES[slug]["headline_en"])
-                self.assertEqual(shown["tech_es"], item["title_es"])
+                self.assertEqual((shown["title_en"], shown["title_es"]), (HEADLINES[slug]["headline_en"], HEADLINES[slug]["headline_es"]))
+                self.assertEqual((shown["tech_en"], shown["tech_es"]), self._technical(slug), slug)
             else:
                 self.assertEqual(shown, {"title_en": item["title_en"], "title_es": item["title_es"], "tech_en": "", "tech_es": ""})
+
+    def test_a_card_and_the_cover_feature_of_one_essay_show_the_same_technical_title(self) -> None:
+        """The cover feature takes the technical title from the essay record, not from its own rotation list."""
+        for rel, lang in (("index.html", "en"), ("es-mx/index.html", "es")):
+            root = page(rel)
+            on_cards = {
+                card.attrs["data-folio-slug"]: card.find("span", "tp-rack-dek-tech")
+                for card in root.find_all("a", "tp-rack-card") if card.attrs.get("data-folio-slug") in HEADLINES
+            }
+            fronts = {}
+            for card in root.find_all("article", "tp-bounty-card"):
+                slug = card.find("h3", "tp-bounty-title").find("a").attrs["href"].rstrip("/").rpartition("/")[2]
+                fronts[slug] = card.find("p", "tp-bounty-tech")
+            desk = root.by_id("tp-featured-edition-desk")
+            compared = 0
+            for slide, item in zip(desk.find_all("article", "tp-spotlight-slide"), B.INFORMATICO_SPOTLIGHT_ROTATION):
+                slug = item["href"].strip("/").rpartition("/")[2]
+                if slug not in HEADLINES:
+                    continue
+                tech = slide.find("p", "tp-spotlight-tech")
+                for key in ("data-en", "data-es"):
+                    if slug in on_cards:
+                        compared += 1
+                        self.assertEqual(tech.attrs[key], on_cards[slug].attrs[key], f"{rel}: {slug}")
+                    else:
+                        compared += 1
+                        self.assertTrue(fronts[slug].attrs[key].endswith(" · " + tech.attrs[key]), f"{rel}: {slug}")
+            self.assertGreaterEqual(compared, 6, rel)
 
     def test_contents_drawer_shows_the_headline_and_keeps_the_technical_title_searchable(self) -> None:
         pages = [
@@ -450,11 +562,89 @@ class HeadlineSurfaceTests(unittest.TestCase):
         tech = rule(".tp-body .tp-rack-dek-tech {")
         self.assertIn("font-size: 0.78rem", tech)
         self.assertIn("color: var(--tp-slate)", tech)
+        # The older three-line clamp on .tp-rack-dek does not reach the technical title: it is shown whole.
+        self.assertIn("display: block", tech)
+        self.assertIn("-webkit-line-clamp: unset", tech)
+        self.assertIn("overflow: visible", tech)
         eyebrow = rule(".tp-headline-eyebrow {")
         self.assertIn("font-family: var(--font-serif", eyebrow)
         self.assertNotIn("display: none", eyebrow)
         for selector in (".tp-this-week .tp-spotlight-tech {", ".tp-coming-tech {", ".tp-bounty-tech {"):
             self.assertIn("color: var(--tp-slate)", rule(selector), selector)
+
+
+TECH_LINES_JS = """() => [...document.querySelectorAll('.tp-rack-card .tp-rack-dek-tech')].map((dek) => {
+  const card = dek.closest('.tp-rack-card'), style = getComputedStyle(dek);
+  const box = dek.getBoundingClientRect(), cardBox = card.getBoundingClientRect();
+  const range = document.createRange();
+  range.selectNodeContents(dek);
+  const ink = range.getBoundingClientRect();
+  return {
+    slug: card.dataset.folioSlug, text: dek.textContent.trim(), want: dek.dataset[document.documentElement.lang.startsWith('es') ? 'es' : 'en'],
+    display: style.display, clamp: style.webkitLineClamp, overflow: style.overflowY, ellipsis: style.textOverflow,
+    scrollHeight: dek.scrollHeight, clientHeight: dek.clientHeight, scrollWidth: dek.scrollWidth, clientWidth: dek.clientWidth,
+    inkBottom: ink.bottom, inkRight: ink.right, bottom: box.bottom, right: box.right, height: box.height,
+    cardBottom: cardBox.bottom, cardRight: cardBox.right, cardOverflow: getComputedStyle(card).overflowY,
+  };
+})"""
+
+
+@unittest.skipIf(sync_playwright is None, "Playwright is not installed in this Python")
+class TechnicalTitleNotClippedBrowserTests(unittest.TestCase):
+    """Measured in a browser: on every card, at phone and desktop width and in both languages, the technical
+    title under the headline is shown whole (no line clamp, nothing cut by its own box or by the card)."""
+
+    ROUTES = ("", "engineering/", "architecture/", "physics/", "math/", "bounties/", "toolchain/")
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.chrome = find_chrome()
+        if not cls.chrome:
+            raise unittest.SkipTest("no Chromium found (set CHROME_PATH)")
+        cls.httpd, cls.base = serve_with_headers(SRC, {"Content-Security-Policy": _load_csp_header()})
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch(
+            executable_path=cls.chrome, headless=True, args=["--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]
+        )
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.browser.close()
+        cls.pw.stop()
+        cls.httpd.shutdown()
+        cls.httpd.server_close()
+
+    def test_no_technical_title_is_clipped_on_a_card(self) -> None:
+        measured: set[tuple[str, str]] = set()
+        for viewport, mobile in ((PHONE, True), (DESKTOP, False)):
+            self.assertIn(viewport["width"], (390, 1440))
+            ctx = self.browser.new_context(viewport=viewport, is_mobile=mobile, has_touch=mobile)
+            try:
+                for prefix, lang in (("", "en"), ("es-mx/", "es")):
+                    for route in self.ROUTES:
+                        tab = ctx.new_page()
+                        tab.goto(self.base + prefix + route, wait_until="load")
+                        tab.wait_for_function("document.getElementById('tp-contents') && document.getElementById('tp-contents').dataset.bound === 'true'")
+                        rows = tab.evaluate(TECH_LINES_JS)
+                        tab.close()
+                        self.assertGreaterEqual(len(rows), 6, f"{prefix}{route} at {viewport['width']}")
+                        for r in rows:
+                            where = f"{prefix}{route} at {viewport['width']}: {r['slug']}"
+                            measured.add((r["slug"], lang))
+                            self.assertEqual(r["text"], r["want"], where)
+                            self.assertGreater(r["height"], 8, f"{where}: the technical title is not shown")
+                            self.assertLessEqual(r["scrollHeight"], r["clientHeight"] + 1, f"{where}: cut off below")
+                            self.assertEqual(r["clamp"], "none", where)
+                            self.assertEqual(r["overflow"], "visible", where)
+                            self.assertLessEqual(r["scrollWidth"], r["clientWidth"] + 1, f"{where}: cut off at the side")
+                            self.assertLessEqual(r["inkBottom"], r["bottom"] + 1, f"{where}: text runs below its box")
+                            self.assertLessEqual(r["inkRight"], r["right"] + 1, f"{where}: text runs past its box")
+                            self.assertLessEqual(r["bottom"], r["cardBottom"] + 1, f"{where}: runs out of the card")
+                            self.assertLessEqual(r["right"], r["cardRight"] + 1, f"{where}: runs out of the card")
+            finally:
+                ctx.close()
+        self.assertEqual({s for s, _lang in measured}, set(HEADLINES))
+        self.assertEqual(len(measured), 2 * len(HEADLINES))
 
 
 if __name__ == "__main__":

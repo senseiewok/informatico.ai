@@ -3782,6 +3782,10 @@ REVAMP_CSS = r"""
      headline from tools/folios/headlines.py; the technical title sits beneath it in small grey sans-serif.
      On the essay page the headline is a line above the unchanged technical <h1>. */
   .tp-body .tp-rack-dek-tech {
+    /* Shown whole: the three-line clamp on .tp-rack-dek would cut a long technical title mid-phrase. */
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
     margin-top: 0.35rem;
     font-family: var(--tp-font-ui, system-ui, sans-serif);
     font-size: 0.78rem;

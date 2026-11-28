@@ -5932,13 +5932,26 @@ def _minutes_label(raw: str) -> tuple[str, str]:
 
 def spotlight_titles(item: dict) -> dict:
     """What a cover feature shows as its title. An essay with a plain headline (tools/folios/headlines.py) shows
-    the headline, with the rotation's technical title beneath in small type; the classics and the Time & Gravity
-    series keep their own title and have no second line."""
-    slug = item["href"].strip("/").rpartition("/")[2]
+    the headline, with the technical title beneath in small type. That technical title is read from the essay's
+    own record (the text of its <h1>), so a card and the cover feature of one essay show the same words. The
+    classics and the Time & Gravity series keep their own title and have no second line."""
+    section, _, rest = item["href"].partition("/")
+    slug = rest.strip("/").rpartition("/")[2]
     pair = plain_headline(slug)
     if pair is None:
         return {"title_en": item["title_en"], "title_es": item["title_es"], "tech_en": "", "tech_es": ""}
-    return {"title_en": pair[0], "title_es": pair[1], "tech_en": item["title_en"], "tech_es": item["title_es"]}
+    tech_en, tech_es = essay_technical_title(section, slug)
+    return {"title_en": pair[0], "title_es": pair[1], "tech_en": tech_en, "tech_es": tech_es}
+
+
+def essay_technical_title(section: str, slug: str) -> tuple[str, str]:
+    """(English, es-MX) technical title of an in-scope essay, exactly as its page <h1> carries it."""
+    if section in NEW_FOLIOS:
+        folio = next(f for f in NEW_FOLIOS[section] if f["slug"] == slug)
+        es_meta = get_folio_es_meta(slug, folio, folio["colophon"])
+        return decf_title(folio["title"]), decf_title(es_meta["title_es"])
+    rec = (BOUNTY_BY_SLUG if section == "bounties" else TOOLCHAIN_BY_SLUG)[slug]
+    return rec["title"], rec["title_es"]
 
 
 def _spotlight_story(item: dict) -> dict:

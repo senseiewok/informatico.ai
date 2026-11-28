@@ -975,13 +975,17 @@ class ThisWeekTests(unittest.TestCase):
             self.assertEqual([i for i, s in enumerate(slides) if "hidden" not in s.attrs], [0], rel)
             for slide, item in zip(slides, B.INFORMATICO_SPOTLIGHT_ROTATION):
                 title = slide.find("h3", "tp-spotlight-slide-title").find("a")
-                # Phase 3: an essay with a plain headline shows it, with the rotation's technical title beneath
-                # in small type; a classic or the Time & Gravity series keeps its own title and has no second line.
+                # Phase 3: an essay with a plain headline shows it, with the essay's own technical title (its
+                # <h1>) beneath in small type; a classic or the Time & Gravity series keeps its own title and
+                # has no second line.
                 shown = B.spotlight_titles(item)
                 self.assertEqual((title.attrs["data-en"], title.attrs["data-es"]), (shown["title_en"], shown["title_es"]), rel)
                 tech = slide.find("p", "tp-spotlight-tech")
                 if shown["tech_en"]:
-                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (item["title_en"], item["title_es"]), rel)
+                    h1 = page(item["href"].strip("/") + "/index.html").find("h1")
+                    essay_title = (h1.attrs["data-en"], h1.attrs["data-es"])
+                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), essay_title, rel)
+                    self.assertEqual((shown["tech_en"], shown["tech_es"]), essay_title, rel)
                 else:
                     self.assertIsNone(tech, rel)
                     self.assertEqual(title.attrs["data-en"], item["title_en"], rel)
@@ -1005,7 +1009,8 @@ class ThisWeekTests(unittest.TestCase):
                 self.assertEqual((link.attrs["data-en"], link.attrs["data-es"]), (shown["title_en"], shown["title_es"]), rel)
                 tech = item_node.find("span", "tp-coming-tech")
                 if shown["tech_en"]:
-                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (item["title_en"], item["title_es"]), rel)
+                    h1 = page(item["href"].strip("/") + "/index.html").find("h1")
+                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (h1.attrs["data-en"], h1.attrs["data-es"]), rel)
                 else:
                     self.assertIsNone(tech, rel)
                     self.assertEqual(link.attrs["data-en"], item["title_en"], rel)
