@@ -7601,5 +7601,29 @@
     "total_smart_citations": 1212,
     "unclassified": 62,
     "year": 2018
+  },
+  "doi:10.1016/0045-7825(74)90045-0": {
+    "fetched": "2026-11-28",
+    "first_author": "Schek",
+    "found": true,
+    "journal": "Computer Methods in Applied Mechanics and Engineering",
+    "title": "The force density method for form finding and computation of general networks",
+    "year": 1974
+  },
+  "doi:10.1007/bf00532146": {
+    "fetched": "2026-11-28",
+    "first_author": "Linkwitz",
+    "found": true,
+    "journal": "Ingenieur-Archiv",
+    "title": "Einige Bemerkungen zur Berechnung von vorgespannten Seilnetzkonstruktionen",
+    "year": 1971
+  },
+  "doi:10.1016/j.ijsolstr.2012.08.008": {
+    "fetched": "2026-11-28",
+    "first_author": "Veenendaal",
+    "found": true,
+    "journal": "International Journal of Solids and Structures",
+    "title": "An overview and comparison of structural form finding methods for general networks",
+    "year": 2012
   }
 }

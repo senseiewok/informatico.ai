@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plain headlines for the 72 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
+"""Plain headlines for the 73 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
 
-One entry per essay: 58 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
+One entry per essay: 59 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
 classics, the Time & Gravity steps and the cross-scale essays keep their own titles and have no entry here.
 
 Each entry holds four fields:
@@ -221,6 +221,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Cascarones de concreto colados sobre tablas rectas",
         "support_en": "That geometric trick let Candela's crews build dramatic curved concrete roofs using ordinary flat lumber instead of custom curved carpentry.",
         "support_es": "Ese principio geométrico permitió que las cuadrillas de Félix Candela en México armaran cimbras con tablas comunes de pino rectas para colar cascarones de concreto de apenas 40 mm de espesor.",
+    },
+    "a15": {
+        "headline_en": "A hanging net's shape from straight-line math",
+        "headline_es": "La forma de una red colgante con ecuaciones lineales",
+        "support_en": "The whole bowl comes out of one set of straight-line equations, with no trial and error.",
+        "support_es": "Toda la forma sale de un solo sistema de ecuaciones lineales, sin tanteos.",
     },
     # ------------------------------------------------------------------ Physics
     "p01": {

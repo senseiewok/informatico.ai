@@ -4,7 +4,7 @@
 Every essay a first-time reader meets on a card has a short plain headline above its technical title, in English
 and es-MX, kept in tools/folios/headlines.py with a sentence from the essay that carries it. This file holds:
 
-- the data: one entry for each of the 72 in-scope essays and none besides; length limits; the words a headline may
+- the data: one entry for each of the 73 in-scope essays and none besides; length limits; the words a headline may
   not use; no duplicates; English and Spanish differ; a headline is not the SEO title or the technical title; at
   most half are grammatical questions, in each language;
 - the grounding: each support quote (one, or two where one sentence does not carry the headline) is found word
@@ -118,12 +118,12 @@ def support_zones(slug: str, prefix: str) -> list[str]:
 
 class HeadlineDataTests(unittest.TestCase):
     def test_every_in_scope_essay_has_an_entry_and_nothing_else_does(self) -> None:
-        self.assertEqual(len(SECTION_OF), 72)
+        self.assertEqual(len(SECTION_OF), 73)
         self.assertEqual(sorted(HEADLINES), sorted(SECTION_OF))
         counts = {s: sum(1 for v in SECTION_OF.values() if v == s) for s in set(SECTION_OF.values())}
         self.assertEqual(counts["bounties"], 6)
         self.assertEqual(counts["toolchain"], 8)
-        self.assertEqual(sum(n for s, n in counts.items() if s not in ("bounties", "toolchain")), 58)
+        self.assertEqual(sum(n for s, n in counts.items() if s not in ("bounties", "toolchain")), 59)
         for slug, entry in HEADLINES.items():
             self.assertEqual(sorted(entry), ["headline_en", "headline_es", "support_en", "support_es"], slug)
             for key, value in entry.items():
@@ -309,7 +309,7 @@ class HeadlineGroundingTests(unittest.TestCase):
 
 
 class HeadlineSurfaceTests(unittest.TestCase):
-    # The 58 essay cards left the cover in phase 2; the cover names essays on its four section fronts instead.
+    # The 59 essay cards left the cover in phase 2; the cover names essays on its four section fronts instead.
     COVERS = [(f"{prefix}index.html", lang) for lang, prefix in LANGS]
     HUBS = [(f"{prefix}{rel}", lang) for lang, prefix in LANGS for rel in (
         "engineering/index.html", "architecture/index.html", "physics/index.html", "math/index.html",
@@ -608,7 +608,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 entry = HEADLINES[f["slug"]]
                 self.assertEqual((f["headline"], f["headline_es"]), (entry["headline_en"], entry["headline_es"]), f["slug"])
                 self.assertNotEqual(f["headline"], f["title"], f["slug"])
-        self.assertEqual(seen, 58)
+        self.assertEqual(seen, 59)
 
     def test_small_type_for_the_technical_title_and_a_serif_eyebrow(self) -> None:
         css = " ".join((SRC / "informatico.css").read_text(encoding="utf-8").split())

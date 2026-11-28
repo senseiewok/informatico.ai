@@ -197,6 +197,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Cascarones Reglados de Félix Candela y Cortante",
         "Cómo tablas rectas cimbran paraguas de concreto en paraboloide hiperbólico, y dónde el modelo de cortante de Pucher encuentra su límite de borde.",
     ),
+    "a15": (
+        "Cable Nets and the Force Density Method",
+        "How fixing each cable's force per metre turns a tension net's hanging shape into linear equations, worked on a model net. An explanation, not a design method.",
+        "Redes de Cables y Densidad de Fuerzas",
+        "Cómo fijar la fuerza por metro de cada cable vuelve lineal la forma colgante de una red a tensión, con una red modelo. Explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",

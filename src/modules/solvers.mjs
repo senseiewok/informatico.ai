@@ -1604,6 +1604,50 @@ export function initPlateSolvers(scope = document) {
         if (qLbl) qLbl.textContent = `${qTot.toFixed(2)} kPa`;
         return;
       }
+      if (slug === "a15") {
+        // Folio A.15 force density cable net (30 m square, 10 x 10 bays, edge nodes fixed, one q in every bar).
+        // The sag equations are linear in w / q, so the centre sag is A15_SAG_COEFF * w L^2 / q, and the steepest
+        // edge bar drops A15_EDGE_DROP_COEFF * w / q over its 3 m plan length. Both constants come from
+        // skills/architecture/a15/verify_a15_force_density_net.py, which fails if they drift from its solve.
+        const A15_SAG_COEFF = 0.073098;
+        const A15_EDGE_DROP_COEFF = 25.945;
+        const qD = v0;
+        const wL = v1;
+        const spanM = 30.0;
+        const bayM = 3.0;
+        const sag = (A15_SAG_COEFF * wL * spanM * spanM) / Math.max(1e-9, qD);
+        const dzEdge = (A15_EDGE_DROP_COEFF * wL) / Math.max(1e-9, qD);
+        const sMax = qD * Math.sqrt(bayM * bayM + dzEdge * dzEdge);
+        const A15_POISSON_K = 0.07367;
+        const zCont = (A15_POISSON_K * wL * spanM * spanM) / Math.max(1e-9, qD);
+        const spanRatio = spanM / Math.max(1e-9, sag);
+        if (riseLabel) riseLabel.textContent = `${qD.toFixed(0)} kN/m`;
+        if (loadLabel) loadLabel.textContent = `${wL.toFixed(2)} kN/m²`;
+        if (inlineRise) inlineRise.textContent = `q = ${qD.toFixed(0)} kN/m`;
+        if (thrustOut) thrustOut.textContent = `${sag.toFixed(3)} m (Sag / Span 1/${spanRatio.toFixed(1)})`;
+        if (kernOut) kernOut.textContent = `${sMax.toFixed(2)} kN (Edge Bar · All Bars in Tension)`;
+        if (outR2) outR2.textContent = `${zCont.toFixed(3)} m (z_c = 0.07367 w L² / q)`;
+        if (statusOut) statusOut.textContent = "0.992 (10 × 10 Bays · Same for Every q and w)";
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+        const net = document.getElementById("tp-a15-net");
+        if (net) {
+          const k = Math.min(2.0, sag / 1.974);
+          net.setAttribute("transform", `translate(0 60) scale(1 ${k.toFixed(4)}) translate(0 -60)`);
+        }
+        const spanLbl = document.getElementById("tp-a15-span-lbl");
+        if (spanLbl) spanLbl.textContent = `L = 30.0 m · q = ${qD.toFixed(0)} kN/m · w = ${wL.toFixed(2)} kN/m² · sag ${sag.toFixed(3)} m`;
+        const sagBar = document.getElementById("tp-a15-sag-bar");
+        const forceBar = document.getElementById("tp-a15-force-bar");
+        const sagLbl = document.getElementById("tp-a15-sag-lbl");
+        const forceLbl = document.getElementById("tp-a15-force-lbl");
+        const sagH = Math.max(4, Math.min(130, Math.round((sag / 1.974) * 48)));
+        const forceH = Math.max(4, Math.min(130, Math.round((sMax / 30.99) * 31)));
+        if (sagBar) { sagBar.setAttribute("y", String(168 - sagH)); sagBar.setAttribute("height", String(sagH)); }
+        if (forceBar) { forceBar.setAttribute("y", String(168 - forceH)); forceBar.setAttribute("height", String(forceH)); }
+        if (sagLbl) { sagLbl.setAttribute("y", String(160 - sagH)); sagLbl.textContent = `${sag.toFixed(3)} m`; }
+        if (forceLbl) { forceLbl.setAttribute("y", String(160 - forceH)); forceLbl.textContent = `${sMax.toFixed(2)} kN`; }
+        return;
+      }
       if (slug === "a14") {
         // Folio A.14 idealized Pucher membrane shear model: N_xy = q_0 a b / (2 h), sigma_1,2 = +/- N_xy / t.
         const aM = v0;

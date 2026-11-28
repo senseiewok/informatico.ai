@@ -131,6 +131,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "a hyperbolic paraboloid saddle carries uniform vertical load as constant in-plane membrane shear, resolving into equal principal tension and compression with minimal bending",
         "es": "un paraboloide hiperbólico transmite carga uniforme como cortante constante de membrana, resuelto en tensiones principales iguales de tracción y compresión con flexión mínima",
     },
+    "a15": {
+        "en": "fixing each cable's force divided by its length makes every knot's balance linear, so the hanging shape of the whole net comes from one set of linear equations",
+        "es": "al fijar la fuerza de cada cable dividida entre su longitud, el equilibrio de cada nudo se vuelve lineal y la forma colgante de toda la red sale de un solo sistema de ecuaciones lineales",
+    },
     # Physics (P.01 - P.12)
     "p01": {
         "en": "equilibrium fluctuation covariance tracks entropy curvature, while chemical affinity equals thermal energy times the log ratio of forward to reverse transition rates",
