@@ -7625,5 +7625,29 @@
     "journal": "International Journal of Solids and Structures",
     "title": "An overview and comparison of structural form finding methods for general networks",
     "year": 2012
+  },
+  "doi:10.1080/14786448208628425": {
+    "fetched": "2026-11-28",
+    "first_author": "Rayleigh",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "XX.\n                    <i>On the equilibrium of liquid conducting masses charged with electricity</i>",
+    "year": 1882
+  },
+  "doi:10.1103/physrevlett.79.217": {
+    "fetched": "2026-11-28",
+    "first_author": "Gañán-Calvo",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Cone-Jet Analytical Extension of Taylor's Electrostatic Solution and the Asymptotic Universal Scaling Laws in Electrospraying",
+    "year": 1997
+  },
+  "doi:10.1126/science.2675315": {
+    "fetched": "2026-11-28",
+    "first_author": "Fenn",
+    "found": true,
+    "journal": "Science",
+    "title": "Electrospray Ionization for Mass Spectrometry of Large Biomolecules",
+    "year": 1989
   }
 }
