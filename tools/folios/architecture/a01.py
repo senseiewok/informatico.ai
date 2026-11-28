@@ -236,7 +236,7 @@ DISPATCH = {'kicker': 'FRONTIER TECTONIC DISPATCH · THRUST NETWORK ANALYSIS (TN
 META_3D = ('Heyman Biaxial Catenary Masonry Groin Vault',
  'X: Vault Span L (18 m) · Z: Transverse Bay · Y: Inverted Funicular Thrust Line & Kern Envelope')
 
-ES_TRANSLATION = {'title_es': 'Superficies Foniculares de Empuje, Duales de Maxwell–Cremona y Tectónica Nodal 1:5',
+ES_TRANSLATION = {'title_es': 'Superficies Funiculares de Empuje, Duales de Maxwell–Cremona y Tectónica Nodal 1:5',
  'subtitle_es': 'Cómo una bóveda de piedra a compresión pura se sostiene cuando su línea de empuje queda dentro de la mampostería (teorema de seguridad de Heyman), revisada aquí con la regla clásica, más estricta, del tercio medio (|e| ≤ t/6), junto con un nodo de arranque ilustrativo a escala 1:5 cuya superficie interior se modela por encima del punto de rocío.',
  'why_es': 'Una cadena colgante adopta por gravedad una forma de tracción pura; al invertirla como un arco de '
            'piedra (catenaria invertida de Hooke), toda la estructura trabaja en compresión pura sin doblarse.',
