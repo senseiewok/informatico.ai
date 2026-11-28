@@ -1376,6 +1376,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("BAJANTE", "Columna central hueca que capta el agua de lluvia en el paraguas invertido", "Acto III"),
         ],
     },
+    "a15": {
+        "title_en": "Folio A.15 · Cable Nets & the Force Density Method Crossword",
+        "title_es": "Folio A.15 · Crucigrama de Redes de Cables y Densidad de Fuerzas",
+        "en": [
+            ("DENSITY", "Force density: a bar's force divided by its length, fixed in advance", "Act II"),
+            ("LINEAR", "What fixing every force density makes the node equilibrium equations", "Act II"),
+            ("TENSION", "The only force a cable can carry, and the state of every bar when all q are positive", "Act I"),
+            ("SAG", "How far the model net's centre hangs below its edges: 1.974 m", "Act II"),
+            ("POISSON", "The equation the sag obeys in the continuous limit, with right side -w / q", "Act II"),
+            ("NODE", "A knot of the net; 81 of them are free in the model", "Act II"),
+        ],
+        "es": [
+            ("DENSIDAD", "Fuerza de una barra dividida entre su longitud, fijada de antemano", "Acto II"),
+            ("LINEAL", "Cómo queda el equilibrio de los nodos al fijar todas las densidades de fuerza", "Acto II"),
+            ("TENSION", "La única fuerza que puede llevar un cable", "Acto I"),
+            ("FLECHA", "Cuánto baja el centro de la red modelo: 1.974 m", "Acto II"),
+            ("POISSON", "Ecuación que cumple la flecha en el límite continuo", "Acto II"),
+            ("NODO", "Cada nudo de la red; 81 están libres en el modelo", "Acto II"),
+        ],
+    },
     "p11": {
         "title_en": "Folio P.11 · Surface-Code Quantum Error Correction & FeMoCo Nitrogen Catalysis Crossword",
         "title_es": "Folio P.11 · Crucigrama de Corrección Cuántica de Superficie y Catálisis de Nitrógeno",

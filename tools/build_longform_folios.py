@@ -262,11 +262,11 @@ VOLUMES_SPEC = [
         "volume": 7,
         "code": "VOL. 07",
         "roman": "Volume VII",
-        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, GRAPH CAPACITY, SPHERE PACKING, RAMSEY & 3-AP BOUNDS · 10 FOLIOS",
-        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Shannon Capacity, Sphere Packing, Ramsey & 3-AP Bounds",
-        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), and Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window).",
+        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, GRAPH CAPACITY, SPHERE PACKING, RAMSEY & 3-AP BOUNDS · 11 FOLIOS",
+        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Shannon Capacity, Sphere Packing, Ramsey & 3-AP Bounds",
+        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), and Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window).",
         "cadence": "Verifier-gated Living Edition release",
-        "folios": ["e13", "e14", "e15", "e16", "a13", "a14", "m13", "m14", "m15", "m16"],
+        "folios": ["e13", "e14", "e15", "e16", "a13", "a14", "a15", "m13", "m14", "m15", "m16"],
     },
 ]
 
@@ -1689,7 +1689,24 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         if py_filename
         else "permiten inspeccionar los controles y las cifras de referencia directamente en el navegador."
     )
-    return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}" data-plate-prefix="{rel_res}/plates/">
+    # A folio without a plate on disk (A.15, 2026-11-28) gets no lead figure, rather than a broken image
+    # with a note calling it an AI-generated illustration.
+    lead_figure_html = (
+        f"""<figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(slug)}" role="group" aria-label="Lead illustration for Folio {esc(fid)}">
+      <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', slug)}" data-plate-slug="{esc(slug)}" width="1280" height="720" alt="{esc(plate_alt_c)}" loading="eager" fetchpriority="high" decoding="async">
+      <figcaption class="tp-editorial-caption">
+        {esc(plate_caption_c)}
+        <details class="tp-plate-provenance-details">
+          <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
+          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
+        </details>
+      </figcaption>
+    </figure>"""
+        if plate_exists(slug)
+        else ""
+    )
+    plate_prefix_attr = f' data-plate-prefix="{rel_res}/plates/"' if plate_exists(slug) else ""
+    return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
       <h1 class="tp-h1" data-en="{esc(title_c)}" data-es="{esc(title_es_c)}">{esc(title_c)}</h1>
@@ -1700,16 +1717,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
       </div>
     </section>
 
-    <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{esc(slug)}" role="group" aria-label="Lead illustration for Folio {esc(fid)}">
-      <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', slug)}" data-plate-slug="{esc(slug)}" width="1280" height="720" alt="{esc(plate_alt_c)}" loading="eager" fetchpriority="high" decoding="async">
-      <figcaption class="tp-editorial-caption">
-        {esc(plate_caption_c)}
-        <details class="tp-plate-provenance-details">
-          <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
-        </details>
-      </figcaption>
-    </figure>
+    {lead_figure_html}
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
@@ -2445,7 +2453,8 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
     slug = folio["slug"]
     canon, seo_title, seo_desc = build_folio_seo_meta(pillar, folio, True, lang)
     t_en, _d_en, t_es, _d_es = FOLIO_SEO[slug]
-    image = f"https://informatico.ai/plates/{esc(slug)}.jpg"
+    # A folio without its own plate shares the pillar hub's image instead of a missing file.
+    image = f"https://informatico.ai/plates/{esc(slug if plate_exists(slug) else folios[0]['slug'])}.jpg"
     crumbs = [
         (BRAND, page_url("", lang)),
         (PILLAR_SHORT_TITLES_ES[pillar] if es else PILLAR_SHORT_TITLES[pillar], page_url(f"{pillar}/", lang)),
