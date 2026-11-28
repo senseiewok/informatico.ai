@@ -19,8 +19,8 @@ PRIZE_VERDICT = re.compile(r"(XPRIZE|Holcim|Cooling Prize|IStructE|Erd\u0151s|AI
 # The readout labels are matched as printed (PASS, FAIL, APROBADO); the ordinary words in any case. "Gate" alone
 # is not here (an essay title says "Four-Gate Operator Sieve"); PRIZE_VERDICT catches it next to a prize name.
 VERDICT_WORD = re.compile(
-    r"\b(?:PASS(?:ED)?|FAIL(?:ED)?|APROBADO|(?i:verdict|veredicto|w[oi]n|winner|winning|gan[oó]|ganador(?:a|es)?|"
-    r"award(?:ed)?|galard[oó]n(?:ado)?|premiad[oa]))\b"
+    r"\b(?:PASS(?:ED)?|FAIL(?:ED)?|APROBADO|(?i:verdicts?|veredictos?|w[oi]n|wins|winners?|winning|gan[oó]|ganador(?:a|es|as)?|"
+    r"award(?:ed)?|galard[oó]n(?:ado)?|premiad[oa]s?))\b"
 )
 PRIZE_NAME = re.compile(r"XPRIZE|Holcim|Cooling Prize|IStructE|AIMO|Erd\u0151s")
 COVERS = (SRC / "index.html", SRC / "es-mx" / "index.html")
@@ -37,6 +37,7 @@ class _Collector(HTMLParser):
         # data-search values (the Contents drawer's search text) are kept apart: a reader does not see them.
         self.search: list[str] = []
         self.depth = 0
+        self.stack: list[str] = []  # open tags inside the element, so a stray end tag cannot close it early
         self.skip = 0
         self.found = 0
         self.strings: list[str] = []
@@ -45,9 +46,11 @@ class _Collector(HTMLParser):
         attrs = dict(attrs)
         if self.depth == 0 and tag == self.tag and (self.ident is None or attrs.get("id") == self.ident):
             self.depth = 1
+            self.stack = [tag]
             self.found += 1
         elif self.depth and tag not in VOID:
-            self.depth += 1
+            self.stack.append(tag)
+            self.depth = len(self.stack)
         if self.depth:
             if tag in ("script", "style"):
                 self.skip += 1
@@ -64,10 +67,13 @@ class _Collector(HTMLParser):
                     self.strings.append(value)
 
     def handle_endtag(self, tag):
-        if self.depth and tag not in VOID:
+        # Close up to the matching open tag, as a browser does; an end tag with no open match is ignored.
+        if self.depth and tag not in VOID and tag in self.stack:
             if tag in ("script", "style") and self.skip:
                 self.skip -= 1
-            self.depth -= 1
+            while self.stack and self.stack.pop() != tag:
+                pass
+            self.depth = len(self.stack)
 
     def handle_data(self, data):
         if self.depth and not self.skip and data.strip():
@@ -118,13 +124,17 @@ class BountyBoundaryTests(unittest.TestCase):
         magazine pass of 2026-11-28. It does not look at the masthead or the Contents drawer; those are covered
         by test_cover_contents_drawer_may_name_prizes_but_never_a_verdict and
         test_no_label_reads_as_a_prize_verdict."""
-        named = re.compile(r"XPRIZE|Holcim|Cooling Prize|IStructE|AIMO|Erd\u0151s Problem|\$\s?\d|\bPASS\b|APROBADO|\bw[oi]n\b|\bgan[oó]\b|award", re.I)
+        named = re.compile(
+            r"XPRIZE|Holcim|Cooling Prize|IStructE|AIMO|Erd\u0151s Problem|\$\s?\d|\bawards?\b|\bpassed\b|\bfailed\b"
+            r"|\baprobad[oa]s?\b|galard[oó]n(?:ad[oa]s?)?|\bganaron\b|\bfinalist(?:a|as|s)?\b",
+            re.I,
+        )
         for page in COVERS:
             html = page.read_text(encoding="utf-8")
             strings = strings_in(html, "main")
             self.assertGreater(len(strings), 150, page)
             for text in strings:
-                hit = named.search(text)
+                hit = named.search(text) or VERDICT_WORD.search(text)
                 self.assertIsNone(hit, f"{page}: {hit.group(0) if hit else ''!r} in {text!r}")
             main = html[html.index("<main"):html.index("</main>")]
             self.assertIn('href="bounties/"', main, page)
@@ -208,6 +218,18 @@ class BountyBoundaryTests(unittest.TestCase):
             if path.suffix != ".mjs":
                 self.assertIn("1073.45", text, path)
 
+
+
+class CollectorTests(unittest.TestCase):
+    def test_stray_end_tag_does_not_close_the_element_early(self) -> None:
+        html = "<main><p>one</div></p><p>two</p></main><p>outside</p>"
+        self.assertEqual(strings_in(html, "main"), ["one", "two"])
+
+    def test_verdict_words_and_their_innocent_neighbours(self) -> None:
+        for text in ("Verdict: PASSED", "FAILED", "Veredicto", "winners", "ganador", "premiados", "awarded"):
+            self.assertIsNotNone(VERDICT_WORD.search(text), text)
+        for text in ("pulls the tires toward the asphalt", "lets air pass through", "a pass-through duct", "Holcim Awards"):
+            self.assertIsNone(VERDICT_WORD.search(text), text)
 
 if __name__ == "__main__":
     unittest.main()

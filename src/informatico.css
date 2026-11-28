@@ -7296,6 +7296,41 @@
   .tp-page-cover .tp-cover-ctas .tp-cta:not(.tp-cta-primary)::after {
     content: "\00a0\2192";
   }
+  /* Touch: a text link keeps its look but gets a 44px-tall hit area. Vertical padding on an inline box does not
+     move the line it sits in. Buttons (.tp-cta, inline-flex) get a min-height instead. The slim header gets
+     the page gutter. */
+  @media (max-width: 860px) {
+    .tp-body .tp-text-link {
+      padding-block: 0.85rem;
+    }
+    .tp-page-cover a.tp-cta,
+    .tp-page-cover button.tp-cta,
+    .tp-page-hub a.tp-cta {
+      min-height: 44px;
+    }
+    /* Two links stacked in one paragraph: padded inline boxes would overlap, so each becomes its own row. */
+    .tp-body .tp-cover-coders .tp-text-link {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding-block: 0;
+    }
+    .tp-masthead-slim .tp-masthead-inner {
+      padding-inline: 1rem;
+    }
+    .tp-masthead-slim .tp-tool-btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+  @media (max-width: 420px) {
+    .tp-masthead-slim .tp-masthead-inner {
+      gap: 0.5rem;
+    }
+    .tp-masthead-slim .tp-brand-title {
+      font-size: 0.85rem;
+    }
+  }
   .tp-cover-ctas,
   .tp-series-rack-ctas {
     align-items: center;

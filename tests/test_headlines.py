@@ -116,6 +116,34 @@ def support_zones(slug: str, prefix: str) -> list[str]:
     return [n.text() for nodes in support_zone_nodes(slug, prefix).values() for n in nodes]
 
 
+# A support quote that starts right after one of these words says the opposite of what it seems to say.
+NEGATIONS = frozenset(
+    "not no never cannot can't nor unable without neither hardly rarely fails fail failed "
+    "sin nunca ni tampoco jamás nadie ningún ninguna ninguno nada apenas".split()
+)
+
+
+def quoted_in(quote: str, zone: str) -> bool:
+    """True when the quote appears in the zone as whole words (no letter or digit glued to either end) and none of
+    the words before it in the same clause is a negation ("no evidence that", "do not", "No hay evidencia de que")."""
+    start = zone.find(quote)
+    while start != -1:
+        end = start + len(quote)
+        glued_before = start > 0 and zone[start - 1].isalnum() and quote[0].isalnum()
+        glued_after = end < len(zone) and zone[end].isalnum() and quote[-1].isalnum()
+        # Only the same sentence counts: "Arches do not stand. Vaults stand ..." is fine for "Vaults stand".
+        lead = re.split(r"[.?!,:;]\s", zone[max(0, start - 160):start])[-1]
+        lead = re.sub(r"\bno obstante\b", "", lead, flags=re.I)  # "however", not a negation
+        before = [w.strip(".,;:¿?¡!()\"'«»—").lower().replace("’", "'") for w in lead.split()]
+        negated = NEGATIONS.intersection(before) or any(
+            w.endswith("n't") or w.startswith(("non-", "no-")) for w in before
+        ) or quote.lower().startswith(("non-", "no-"))
+        if not glued_before and not glued_after and not negated:
+            return True
+        start = zone.find(quote, start + 1)
+    return False
+
+
 class HeadlineDataTests(unittest.TestCase):
     def test_every_in_scope_essay_has_an_entry_and_nothing_else_does(self) -> None:
         self.assertEqual(len(SECTION_OF), 73)
@@ -248,9 +276,24 @@ class HeadlineGroundingTests(unittest.TestCase):
                     self.assertGreaterEqual(len(quote), SUPPORT_MIN, f"{slug} {lang}: support is too short: {quote!r}")
                     # Every quote, not just one of them.
                     self.assertTrue(
-                        any(quote in zone for zone in zones),
-                        f"{slug} {lang}: support is not in the h1, subtitle or plain-words box: {quote!r}",
+                        any(quoted_in(quote, zone) for zone in zones),
+                        f"{slug} {lang}: support is not in the h1, subtitle or plain-words box as whole words "
+                        f"with no negation just before it: {quote!r}",
                     )
+
+    def test_quote_match_needs_whole_words_and_no_negation_before_it(self) -> None:
+        page = "The spores are unable to seal narrow gaps. Arches do not stand for centuries. Vaults stand for centuries."
+        self.assertFalse(quoted_in("able to seal narrow gaps", page))  # starts inside a word
+        self.assertFalse(quoted_in("The spores are unable to seal narrow ga", page))  # ends inside a word
+        self.assertFalse(quoted_in("stand for centuries. Vaults", "Arches do not stand for centuries. Vaults"))
+        self.assertTrue(quoted_in("Vaults stand for centuries.", page))
+        self.assertFalse(quoted_in("el concreto sella sus fisuras", "No hay evidencia de que el concreto sella sus fisuras"))
+        self.assertTrue(quoted_in("el concreto sella sus fisuras", "Se observa que el concreto sella sus fisuras"))
+        self.assertTrue(quoted_in("al hacer un techo esbelto", "No obstante, al hacer un techo esbelto"))
+        self.assertFalse(quoted_in("seal its own cracks", "Concrete doesn’t seal its own cracks"))
+        self.assertFalse(quoted_in("reflective roof stays cool", "A non-reflective roof stays cool"))
+        self.assertFalse(quoted_in("the concrete seals", "There is no evidence in any of the trials that the concrete seals"))
+        self.assertTrue(quoted_in("the strips curl with the weather", "Without motors, the strips curl with the weather"))
 
     def test_every_page_has_one_h1_a_subtitle_and_a_plain_words_box(self) -> None:
         for slug in HEADLINES:
