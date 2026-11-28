@@ -994,7 +994,7 @@
           "summary": "Scite index entry for Mair, Taylor & Bracegirdle 1993 (DOI 10.1680/geot.1993.43.2.315), fetched 2026-11-08: 575 citing publications (6 supporting, 183 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Digging a subway is like draining an hourglass",
-        "headline_es": "Un túnel de metro se parece a un reloj de arena"
+        "headline_es": "Excavar el metro se parece a vaciar un reloj de arena"
       },
       {
         "folio_id": "E.09",
@@ -2203,7 +2203,7 @@
           }
         ],
         "headline": "A hall roofed with short boards, not trunks",
-        "headline_es": "Salas amplias cubiertas con tablas cortas, no troncos"
+        "headline_es": "Salas amplias techadas con tablas cortas, sin troncos"
       },
       {
         "folio_id": "A.03",
@@ -2450,7 +2450,7 @@
           "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for Pellegrino & Calladine, Matrix analysis of statically and kinematically indeterminate frameworks (DOI 10.1016/0020-7683(86)90014-4): 833 citing publications (distinct from statement tallies: 1 supporting, 499 mentioning, 0 contrasting) and no retraction notice. That paper analyzes pin-jointed framework matrices; it says nothing about gerberettes or this folio's assumed numbers."
         },
         "headline": "Why some buildings are built inside out",
-        "headline_es": "Columnas y ductos por fuera de la fachada"
+        "headline_es": "Por qué algunos edificios llevan el esqueleto por fuera"
       },
       {
         "folio_id": "A.05",
@@ -3036,7 +3036,7 @@
           "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-24] for Timoshenko, Analysis of Bi-Metal Thermostats (DOI 10.1364/JOSA.11.000233): 2,504 citing publications (distinct from statement tallies: 48 supporting, 1,478 mentioning, 0 contrasting) and no retraction notice. Counts describe that 1925 paper, not this wood model."
         },
         "headline": "Wood strips that curl open with the weather",
-        "headline_es": "Aletas de fachada que se curvan sin motores"
+        "headline_es": "Aletas de fachada que se curvan con el clima"
       },
       {
         "folio_id": "A.10",
@@ -3158,7 +3158,7 @@
           "summary": "Scite index entry for Schenk & Guest, Geometry of Miura-folded metamaterials (DOI 10.1073/pnas.1217998110), checked 2026-11-08: 1,086 citing publications (10 supporting, 770 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
         },
         "headline": "Could one push unfold every blind at once?",
-        "headline_es": "Una pantalla solar plegable con un solo actuador"
+        "headline_es": "¿Puede un solo actuador mover toda una pantalla solar?"
       },
       {
         "folio_id": "A.11",
@@ -4258,7 +4258,7 @@
         "volume_code": "VOL. 03",
         "word_count": "4,650 WORDS",
         "headline": "How a proton ghosts through a thinned wall",
-        "headline_es": "Un protón que atraviesa una pared delgada como una onda"
+        "headline_es": "El protón que cruza como onda una pared delgada"
       },
       {
         "category_code": "P",
@@ -4490,7 +4490,7 @@
         "volume_code": "VOL. 04",
         "word_count": "4,650 WORDS",
         "headline": "Why race cars stick to the road",
-        "headline_es": "Por qué un auto de carreras se pega al asfalto"
+        "headline_es": "Por qué un auto de carreras se pega al suelo"
       },
       {
         "category_code": "P",
@@ -4609,7 +4609,7 @@
         "volume_code": "VOL. 04",
         "word_count": "4,650 WORDS",
         "headline": "The color that changes as you walk past",
-        "headline_es": "Pinturas de auto que cambian de color con el ángulo"
+        "headline_es": "El color que cambia según el ángulo desde donde mires"
       },
       {
         "category_code": "P",
@@ -4964,7 +4964,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 4,235 citing publications (34 supporting, 3,799 mentioning, 3 contrasting) — Primary topological protection anchor (Haldane & Raghu 2008, DOI 10.1103/PhysRevLett.100.013904; Wang et al. 2009, DOI 10.1038/nature08293; Löwdin quantum tunneling DOI 10.1103/revmodphys.35.724) extended to fault-tolerant quantum stabilizers."
         },
         "headline": "The soil microbes that make fertilizer gently",
-        "headline_es": "Bacterias del suelo que trabajan a temperatura ambiente"
+        "headline_es": "Bacterias que hacen fertilizante a temperatura ambiente"
       },
       {
         "folio_id": "P.12",
@@ -5087,7 +5087,7 @@
           "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 363 citing publications (5 supporting, 305 mentioning, 0 contrasting) — Primary continuum fluid mechanics anchor (Benamou & Brenier 2000, DOI 10.1007/s002110050002; Onsager reciprocity DOI 10.1103/physrev.37.405; Katz aerodynamics DOI 10.1146/annurev.fluid.38.050304.092016) united with Deng–Hani–Ma (arXiv:2503.01800)."
         },
         "headline": "How do atomic bounces become smooth currents?",
-        "headline_es": "¿Cómo pasan los choques de átomos a ser un fluido?"
+        "headline_es": "¿Cómo se convierten los choques de átomos en un fluido?"
       }
     ],
     "math": [
@@ -5481,7 +5481,7 @@
           "summary": "Scite index entry for Romera-Paredes et al. 2023 (DOI 10.1038/s41586-023-06924-6), checked 2026-11-08: 797 citing publications (0 supporting, 349 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
-        "headline_es": "¿Cuántos objetos antes de que un patrón sea inevitable?"
+        "headline_es": "¿Cuántos objetos puedes juntar sin un patrón inevitable?"
       },
       {
         "folio_id": "M.04",
@@ -6190,7 +6190,7 @@
           "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-11-22]: 0 retractions; 2,137 citing publications (19 supporting, 2,121 mentioning, 0 contrasting citation statements) for Benamou & Brenier 2000 (DOI 10.1007/s002110050002). Counts describe that paper, not this folio."
         },
         "headline": "Sliding each grain of sand along a straight path",
-        "headline_es": "Tratar una imagen como arena fina"
+        "headline_es": "Deslizar cada grano de arena en línea recta"
       },
       {
         "folio_id": "M.10",
@@ -6434,8 +6434,8 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 555 citing publications (13 supporting, 914 mentioning, 2 contrasting) for Bourgain & Demeter, The proof of the l^2 Decoupling Conjecture (2015), a harmonic analysis background paper. It is not the source of the Guth–Maynard or Wang–Zahl results."
         },
-        "headline": "How small a patch can you turn a car around in?",
-        "headline_es": "¿Cuánto espacio necesita una aguja para girar?"
+        "headline": "How tightly can lines in every direction pack?",
+        "headline_es": "¿Qué tanto se encogen agujas en todas direcciones?"
       },
       {
         "folio_id": "M.12",
@@ -6558,7 +6558,7 @@
           "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) for Regev, On lattices, learning with errors, random linear codes, and cryptography (Journal of the ACM, 2009), the paper behind the LWE problem used in ML-KEM."
         },
         "headline": "What a proof checker can and cannot promise",
-        "headline_es": "Lo que un verificador de pruebas promete, y lo que no"
+        "headline_es": "Lo que revisa un asistente de demostración, y lo que no"
       },
       {
         "folio_id": "M.13",

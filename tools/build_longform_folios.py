@@ -1910,8 +1910,8 @@ PILLAR_NAV_LABELS = {
 # Plain-language pillar promises shown on the cover and on each pillar hub (no folio codes, no jargon stacks).
 PILLAR_HOOKS = {
     "engineering": (
-        "How cities stand, breathe and move: hospitals that stay still in an earthquake, tunnel boring machines under old brick streets, bridges that outsmart the wind, and concrete that repairs itself.",
-        "Cómo se sostienen, respiran y se mueven las ciudades: hospitales que permanecen quietos durante un sismo, tuneladoras bajo calles antiguas, puentes que vencen al viento y concreto que se repara solo.",
+        "How cities stand, breathe and move: buildings on bearings that let the ground move beneath them, tunnel boring machines under old brick streets, bridges the wind can set twisting, and concrete that may seal its own fine cracks.",
+        "Cómo se sostienen, respiran y se mueven las ciudades: edificios sobre apoyos que dejan que el suelo se mueva debajo, tuneladoras bajo calles antiguas, puentes que el viento puede torcer y concreto que podría sellar sus fisuras finas.",
     ),
     "architecture": (
         "Light, color and living envelopes: Barragán's courtyards, roofs that send heat straight to the night sky, stone vaults that stand for centuries, and skins that open and close with the air.",

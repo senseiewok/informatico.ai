@@ -79,7 +79,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "e08": {
         "headline_en": "Digging a subway is like draining an hourglass",
-        "headline_es": "Un túnel de metro se parece a un reloj de arena",
+        "headline_es": "Excavar el metro se parece a vaciar un reloj de arena",
         "support_en": "digging a subway tunnel under a busy city works like drawing sand from an hourglass base.",
         "support_es": "excavar un túnel de metro bajo una ciudad activa se parece a sacar arena de la base de un reloj de arena.",
     },
@@ -146,7 +146,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "a02": {
         "headline_en": "A hall roofed with short boards, not trunks",
-        "headline_es": "Salas amplias cubiertas con tablas cortas, no troncos",
+        "headline_es": "Salas amplias techadas con tablas cortas, sin troncos",
         "support_en": "Timber builders apply the same weave to roof halls with short boards instead of giant tree trunks.",
         "support_es": "En la arquitectura en madera se aplica el mismo tejido para cubrir salas amplias con tablas cortas en lugar de troncos enormes.",
     },
@@ -158,7 +158,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "a04": {
         "headline_en": "Why some buildings are built inside out",
-        "headline_es": "Columnas y ductos por fuera de la fachada",
+        "headline_es": "Por qué algunos edificios llevan el esqueleto por fuera",
         "support_en": "Moving columns, braces, and service shafts outside the glass wall turns that layout inside out.",
         "support_es": "Al llevar columnas y ductos fuera de la fachada (Rice 1994), el esqueleto se separa del relleno cambiante",
     },
@@ -188,13 +188,13 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "a09": {
         "headline_en": "Wood strips that curl open with the weather",
-        "headline_es": "Aletas de fachada que se curvan sin motores",
+        "headline_es": "Aletas de fachada que se curvan con el clima",
         "support_en": "Shaped as small exterior facade flaps, such wooden strips curl open and closed with changing weather using no motor, sensor, or wire.",
         "support_es": "Colocadas como aletas de fachada, esas tiras se curvan con el clima sin motores ni cables.",
     },
     "a10": {
         "headline_en": "Could one push unfold every blind at once?",
-        "headline_es": "Una pantalla solar plegable con un solo actuador",
+        "headline_es": "¿Puede un solo actuador mover toda una pantalla solar?",
         "support_en": "Because every crease in the ideal rigid pattern moves in lockstep, one edge displacement could unfold the whole array instead of driving separate blinds",
         "support_es": "Este folio explora una pantalla solar plegable movida por un solo actuador en lugar de decenas de motores",
     },
@@ -214,7 +214,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Why a thin dome can snap like a soda can",
         "headline_es": "Por qué un techo muy esbelto puede pandearse de golpe",
         "support_en": "A thin concrete dome rarely crushes under its own weight; instead, like an aluminum soda can pressed from the top, a tiny inward dent can make the whole dome suddenly snap inward long before the concrete itself is stressed.",
-        "support_es": "el riesgo principal no es que el concreto se aplaste bajo su propio peso, sino que una pequeña hendidura hacia adentro provoque un pandeo repentino mucho antes de agotar la resistencia del material.",
+        "support_es": "al hacer un techo tan esbelto como el cascarón de un huevo a gran escala, el riesgo principal no es que el concreto se aplaste bajo su propio peso, sino que una pequeña hendidura hacia adentro provoque un pandeo repentino mucho antes de agotar la resistencia del material.",
     },
     "a14": {
         "headline_en": "Curved concrete roofs from ordinary flat lumber",
@@ -255,7 +255,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "p05": {
         "headline_en": "How a proton ghosts through a thinned wall",
-        "headline_es": "Un protón que atraviesa una pared delgada como una onda",
+        "headline_es": "El protón que cruza como onda una pared delgada",
         "support_en": "Squeezing the bridge thins the wall, allowing the proton to ghost directly through the barrier to perform the edit in a millisecond.",
         "support_es": (
             "Pero a nivel subatómico, un protón es tan ligero que actúa como una onda de sonido.",
@@ -270,15 +270,15 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "p07": {
         "headline_en": "Why race cars stick to the road",
-        "headline_es": "Por qué un auto de carreras se pega al asfalto",
+        "headline_es": "Por qué un auto de carreras se pega al suelo",
         "support_en": "Fast-moving air creates low pressure, creating a strong suction that pulls the tires firmly into the asphalt.",
         "support_es": "Cuando el aire viaja más rápido, su presión cae en picada y crea una poderosa succión que pega las llantas al suelo.",
     },
     "p08": {
         "headline_en": "The color that changes as you walk past",
-        "headline_es": "Pinturas de auto que cambian de color con el ángulo",
+        "headline_es": "El color que cambia según el ángulo desde donde mires",
         "support_en": "Because the distance through that thin film changes depending on the angle you look from, the color shifts as you walk past.",
-        "support_es": "Cómo las ondas electromagnéticas transversales (λ ∈ [380, 780] nm) producen cambio de color angular en pinturas automotrices de mica-TiO₂ frente a la serenidad invariante de los muros de cal de Luis Barragán.",
+        "support_es": "Como el trayecto a través de esa película cambia según el ángulo desde donde mires, el tono se transforma",
     },
     "p09": {
         "headline_en": "A fine thread that breaks into identical drops",
@@ -294,13 +294,16 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "p11": {
         "headline_en": "The soil microbes that make fertilizer gently",
-        "headline_es": "Bacterias del suelo que trabajan a temperatura ambiente",
+        "headline_es": "Bacterias que hacen fertilizante a temperatura ambiente",
         "support_en": "Yet right under our feet, tiny soil microbes make that same fertilizer gently at room temperature.",
-        "support_es": "Sin embargo, bajo nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a temperatura ambiente y sin contaminar.",
+        "support_es": (
+            "consideren que la mitad del nitrógeno en nuestros cuerpos proviene de gigantescas fábricas industriales que queman combustibles fósiles a cuatrocientos cincuenta grados para producir fertilizantes.",
+            "Sin embargo, bajo nuestros pies, diminutas bacterias del suelo realizan esa misma tarea química a temperatura ambiente y sin contaminar.",
+        ),
     },
     "p12": {
         "headline_en": "How do atomic bounces become smooth currents?",
-        "headline_es": "¿Cómo pasan los choques de átomos a ser un fluido?",
+        "headline_es": "¿Cómo se convierten los choques de átomos en un fluido?",
         "support_en": "For one hundred and twenty-five years, there was no rigorous derivation of how reversible atomic bounces produce smooth, irreversible fluid currents.",
         "support_es": "Durante ciento veinticinco años, la ciencia no tenía una derivación matemáticamente rigurosa de cómo los choques reversibles de átomos individuales se transforman en las ecuaciones continuas e irreversibles de los fluidos.",
     },
@@ -319,7 +322,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "m03": {
         "headline_en": "How many items before a pattern is unavoidable?",
-        "headline_es": "¿Cuántos objetos antes de que un patrón sea inevitable?",
+        "headline_es": "¿Cuántos objetos puedes juntar sin un patrón inevitable?",
         "support_en": "the cap set problem asks how many items you can put together before an unwanted pattern becomes unavoidable.",
         "support_es": "¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable?",
     },
@@ -355,7 +358,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "m09": {
         "headline_en": "Sliding each grain of sand along a straight path",
-        "headline_es": "Tratar una imagen como arena fina",
+        "headline_es": "Deslizar cada grano de arena en línea recta",
         "support_en": "Optimal transport instead treats brightness or probability weight like fine sand and slides each grain along a straight path.",
         "support_es": "El transporte óptimo trata el peso de cada imagen como arena fina y desliza cada grano en línea recta.",
     },
@@ -366,14 +369,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "Sostengan ustedes una esponja de cocina seca frente a una lámpara de escritorio. ¿Puede cruzar el agua de un lado al otro?",
     },
     "m11": {
-        "headline_en": "How small a patch can you turn a car around in?",
-        "headline_es": "¿Cuánto espacio necesita una aguja para girar?",
-        "support_en": "By making thousands of microscopic forward and backward maneuvers, could you turn your car all the way around without ever leaving a patch of pavement smaller than a postage stamp?",
-        "support_es": "En 1917, Sōichi Kakeya preguntó qué tan pequeña puede ser una región donde se pueda girar una aguja por completo",
+        "headline_en": "How tightly can lines in every direction pack?",
+        "headline_es": "¿Qué tanto se encogen agujas en todas direcciones?",
+        "support_en": "In three dimensions, this question asks how tightly you can pack lines pointing in every conceivable direction.",
+        "support_es": "los matemáticos se preguntaron si en tres dimensiones este conjunto de agujas apuntando en todas direcciones podía encogerse en una superficie plana",
     },
     "m12": {
         "headline_en": "What a proof checker can and cannot promise",
-        "headline_es": "Lo que un verificador de pruebas promete, y lo que no",
+        "headline_es": "Lo que revisa un asistente de demostración, y lo que no",
         "support_en": "Machine-checked proof systems can inspect mathematical arguments step by step, but they check only what has been formalised; no tool guarantees that a lock will never fail.",
         "support_es": "Los asistentes de demostración formal como Lean 4 revisan paso a paso los argumentos que alguien ha formalizado, pero no garantizan que un candado nunca falle.",
     },
@@ -422,7 +425,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "b03": {
         "headline_en": "The middle of a slab carries little stress",
-        "headline_es": "El centro de una losa que casi no trabaja",
+        "headline_es": "El centro de la losa casi no trabaja",
         "support_en": "Inside a solid bending slab, concrete near the middle carries little stress compared with the top and bottom faces.",
         "support_es": "No obstante, en una losa plana convencional, la mayor parte del material en el centro casi no realiza trabajo estructural",
     },
@@ -450,7 +453,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     # ------------------------------------------------------------------ For makers: 3D tools
     "x01": {
         "headline_en": "A 3D model is a paper lantern of triangles",
-        "headline_es": "Un modelo 3D es como una linterna de triángulos planos",
+        "headline_es": "Un modelo 3D: una linterna hueca de triángulos planos",
         "support_en": "Think of a digital three-dimensional model like a hollow paper lantern built from flat triangles.",
         "support_es": (
             "Imaginen una linterna hueca armada con pequeños triángulos planos de cartulina.",
@@ -465,13 +468,13 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "x03": {
         "headline_en": "A vault kit for the small architecture studio",
-        "headline_es": "Bóvedas sin licencias caras, para talleres chicos",
+        "headline_es": "Un kit de bóvedas para pequeños estudios de arquitectura",
         "support_en": "The Small Architecture Studio's Vault, Timber & Reciprocal Frame Kit: Equilibrium to Open CAD",
-        "support_es": "Para un taller independiente de arquitectura de una a cinco personas, calcular una bóveda curva o una cubierta recíproca de madera solía requerir costosas licencias de software privativo fuera del alcance presupuestal.",
+        "support_es": "El Kit de Bóvedas, Madera y Marcos Recíprocos para Pequeños Estudios de Arquitectura",
     },
     "x04": {
         "headline_en": "How simple creases turn a sheet into a facade",
-        "headline_es": "De una hoja de papel a una celosía rígida",
+        "headline_es": "Pliegues que convierten una hoja en una celosía rígida",
         "support_en": "Folding a flat sheet of paper into a three-dimensional accordion screen reveals how simple geometric creases can transform a flexible surface into a rigid, self-supporting facade.",
         "support_es": "Doblar una hoja de papel en pliegues tipo acordeón revela cómo trazos geométricos precisos transforman una lámina flexible en una celosía rígida y autoportante.",
     },
