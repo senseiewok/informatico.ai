@@ -1101,8 +1101,8 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "title_es": "Folio P.09 · Crucigrama de Conos de Taylor y Aerosoles Monodispersos",
         "en": [
             ("TAYLOR", "Sir Geoffrey, whose 1964 cone balances electrostatic stress against Laplace pressure at a half-angle of 49.3 degrees", "Act III"),
-            ("DROPLET", "Droplet of 2.42 microns in the folio's model at 1.20 microliters per minute; how much cargo survives spraying is not modelled", "Act III"),
-            ("CHARGE", "Droplet charge ratio, 0.68 of the Rayleigh limit in the folio's model", "Act III"),
+            ("DROPLET", "Fixed reference droplet of 2.42 microns in the folio's model at 1.20 microliters per minute; how much cargo survives spraying is not modelled", "Act III"),
+            ("CHARGE", "Droplet charge ratio, an assumed 0.68 of the Rayleigh limit in the folio's model", "Act III"),
             ("PLUME", "Cloud of fine droplets from the cone-jet; the folio does not model how much encapsulated cargo survives spraying", "Act III"),
             ("CONE", "Cone whose half-angle follows from P_1/2(cos theta) = 0, about 49.3 degrees", "Act III"),
             ("JET", "Thin liquid microjet that leaves the cone tip before varicose breakup into droplets", "Act III"),
@@ -1110,8 +1110,8 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "es": [
             ("TAYLOR", "Sir Geoffrey, cuyo cono de 1964 equilibra el esfuerzo electrostático con la presión de Laplace en un semiángulo de 49.3 grados", "Acto III"),
             ("AEROSOL", "Niebla de gotas micrométricas; el folio no modela cuánta carga encapsulada sobrevive al rociado", "Acto III"),
-            ("CARGA", "Razón de carga de la gota, 0.68 del límite de Rayleigh en el modelo del folio", "Acto III"),
-            ("GOTA", "Gota de 2.42 micrómetros en el modelo del folio con 1.20 microlitros por minuto", "Acto III"),
+            ("CARGA", "Razón de carga de la gota, un 0.68 supuesto del límite de Rayleigh en el modelo del folio", "Acto III"),
+            ("GOTA", "Gota de referencia fija de 2.42 micrómetros en el modelo del folio con 1.20 microlitros por minuto", "Acto III"),
             ("CONO", "Cono cuyo semiángulo sale de P_1/2(cos theta) = 0, unos 49.3 grados", "Acto III"),
             ("RED", "Boquilla o malla de nebulización; el folio no modela cuánta carga encapsulada sobrevive al rociado", "Acto III"),
         ],

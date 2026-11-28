@@ -296,10 +296,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "Como el trayecto a través de esa película cambia según el ángulo desde donde mires, el tono se transforma",
     },
     "p09": {
-        "headline_en": "A fine thread that breaks into identical drops",
-        "headline_es": "Un hilo finísimo que se divide en gotas idénticas",
-        "support_en": "Once the pull balances liquid surface tension, an ultra-fine thread whispers from the cone tip, breaking cleanly into millions of identical droplets.",
-        "support_es": "la punta emite un hilo finísimo que se divide en millones de gotas microscópicas idénticas.",
+        "headline_en": "A fine thread that breaks into even drops",
+        "headline_es": "Un hilo finísimo que se divide en gotas casi uniformes",
+        "support_en": "Once the pull balances liquid surface tension, an ultra-fine thread whispers from the cone tip, breaking into a mist of droplets of nearly one size.",
+        "support_es": "la punta emite un hilo finísimo que se divide en gotas de tamaño casi uniforme.",
     },
     "p10": {
         "headline_en": "A one-way highway for light",

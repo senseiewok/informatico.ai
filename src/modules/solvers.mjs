@@ -2790,12 +2790,13 @@ export function initPlateSolvers(scope = document) {
         if (atpOut) atpOut.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
         if (vmOut) vmOut.textContent = `K = ${kCond.toFixed(2)} S/m`;
         if (inlineAtp) inlineAtp.textContent = `Q = ${qFlow.toFixed(2)} μL/min`;
-        const dDrop = 2.42 * Math.pow(qFlow / 1.20, 0.5) * Math.pow(0.45 / Math.max(0.04, kCond), 0.167);
-        const qRatio = Math.min(1.12, 0.68 * Math.pow(kCond / 0.45, 0.22));
-        const inWindow = dDrop >= 1.4 && dDrop <= 3.8 && qRatio < 0.98;
+        // 2.42 μm is a fixed reference at Q = 1.20 μL/min, K = 0.45 S/m, rescaled by the Gañán-Calvo exponents.
+        const dDrop = 2.42 * Math.pow(qFlow / 1.20, 0.5) * Math.pow(0.45 / Math.max(0.04, kCond), 1 / 6);
+        const qRatio = 0.68; // assumed, not computed
+        const inWindow = dDrop >= 1.5 && dDrop <= 3.5;
         if (effOut) effOut.textContent = `49.29° (P_{1/2} Zero)`;
-        if (ratioOut) ratioOut.textContent = `${dDrop.toFixed(2)} μm (${dDrop >= 1.4 && dDrop <= 3.8 ? "Bronchial Window" : "Outside Bronchial Window"})`;
-        if (outR2) outR2.textContent = `${qRatio.toFixed(2)} (${qRatio < 1.0 ? "< 1.00 Stable" : "≥ 1.00 Fission"})`;
+        if (ratioOut) ratioOut.textContent = `${dDrop.toFixed(2)} μm (${Math.abs(qFlow - 1.20) < 1e-9 && Math.abs(kCond - 0.45) < 1e-9 ? "fixed reference, " : ""}${inWindow ? "in" : "outside"} 1.5–3.5 μm window)`;
+        if (outR2) outR2.textContent = `${qRatio.toFixed(2)} (assumed, not computed)`;
         if (statusOut) statusOut.textContent = inWindow ? "INSIDE MODEL WINDOW" : "OUTSIDE MODEL WINDOW";
         return;
       }

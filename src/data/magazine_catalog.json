@@ -4731,12 +4731,12 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "Q = 1.20 μL/min · K = 0.45 S/m ⇒ d_drop = 2.42 μm · q/q_R = 0.68",
-          "bridge": "Completes P.03/P.04/P.06 · Intact 65 nm LNP Nebulization → Bronchial Generations 4–16",
+          "benchmarks": "Q = 1.20 μL/min · K = 0.45 S/m ⇒ d_drop = 2.42 μm (fixed reference) · q/q_R = 0.68 (assumed)",
+          "bridge": "Follows P.03/P.04/P.06 · Spraying step only; cargo survival not modelled",
           "identifier": "P.09 · Taylor Cone EHD & Rayleigh Aerosol Physics",
           "kernels": "Taylor P_{1/2}(cos θ_0) = 0 (49.3°) · Rayleigh Limit q_R · Gañán-Calvo Jet"
         },
-        "current_edition": "REV 1.0",
+        "current_edition": "REV 1.1",
         "date_published": "2026-11-03",
         "date_redated": "2026-11-03",
         "folio_id": "P.09",
@@ -4744,15 +4744,15 @@
         "governing_law_latex": "P_{1/2}(\\cos\\theta_0) = 0 \\;\\Longrightarrow\\; \\theta_T = 49.3^\\circ, \\\\ q_R = 8\\pi\\sqrt{\\varepsilon_0 \\gamma R^3}, \\quad d_{\\mathrm{drop}} \\sim \\left(\\frac{\\rho \\varepsilon_0 Q^3}{\\gamma K}\\right)^{1/6}",
         "kernel_verdict": "Partial: 1 of 4 readouts recomputed",
         "kernel_verdict_es": "Parcial: 1 de 4 lecturas recalculadas",
-        "lineage_mode": "REFERENCE_COMPLETION · Completes P.03 Viscoelastic Shear, P.04 Electrostatic Donnan Fields & P.06 4.5 kb Payloads",
+        "lineage_mode": "REFERENCE_COMPLETION · Follows P.03 Viscoelastic Shear, P.04 Electrostatic Donnan Fields & P.06 4.5 kb Payloads",
         "parent_folios": [
           "P.03",
           "P.04",
           "P.06"
         ],
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "primary_kernel": "src/modules/solvers.mjs",
+        "reading_time": "21 MIN READ",
         "readouts": [
           {
             "label": "Taylor Half-Angle (θ_T)",
@@ -4760,23 +4760,29 @@
           },
           {
             "label": "Monodisperse Droplet (d_drop)",
-            "value": "2.42 μm (Bronchial Window)"
+            "value": "2.42 μm (fixed reference, in 1.5–3.5 μm window)"
           },
           {
             "label": "Rayleigh Charge Ratio (q/q_R)",
-            "value": "0.68 (< 1.00 Stable)"
+            "value": "0.68 (assumed, not computed)"
           },
           {
-            "label": "Aerosol & LNP Verdict",
+            "label": "Droplet-Size Window Verdict",
             "value": "INSIDE MODEL WINDOW"
           }
         ],
         "revisions": [
           {
+            "date": "2026-11-28",
+            "edition": "REV 1.1",
+            "opus": "Grounding pass: Taylor zero recomputed (130.7099°, 49.29°); the Gañán-Calvo scale with water properties gives 0.36 μm at the benchmark, so the 2.42 μm reference is labelled as fixed; charge ratio labelled as assumed.",
+            "summary": "REV 1.1 (2026-11-28): removed an invented 1964 laboratory scene, two citations unrelated to electrospray, unsourced nebulizer figures and a \"verified\" device claim; fixed the capillary time formula; labelled fixed and assumed readouts; added DOIs for Rayleigh, Gañán-Calvo and Fenn; added the not-a-device-design boundary."
+          },
+          {
             "date": "2026-11-03",
             "edition": "REV 1.0",
             "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified root of Legendre function P_{1/2}(cos 130.7099 deg) = 0 -> alpha_T = 49.29 deg and Rayleigh limit scaling.",
-            "summary": "REV 1.0 (Published 2026-11-03): Volume V electrohydrodynamic aerosol physics monograph completing Folios P.03, P.04 & P.06 via Sir Geoffrey Taylor's 1964 cone theorem (DOI 10.1098/rspa.1964.0151) and Rayleigh fission bounds."
+            "summary": "REV 1.0 (Published 2026-11-03): Volume V electrohydrodynamic aerosol physics monograph following Folios P.03, P.04 & P.06 via Sir Geoffrey Taylor's 1964 cone theorem (DOI 10.1098/rspa.1964.0151) and Rayleigh fission bounds."
           }
         ],
         "scite": {
@@ -4794,17 +4800,17 @@
           "kicker": "SIDENOTE P.09-A · WHY LEGENDRE ORDER ν = 1/2 FIXES 49.3 DEGREES"
         },
         "sidenote_2": {
-          "body": "Conventional jet nebulizers recycle 99% of the dose against baffles, shearing LNP bilayers; single-pass Taylor-cone and palladium vibrating-mesh orifices preserve 4.5 kb CFTR mRNA integrity.",
-          "kicker": "SIDENOTE P.09-B · COMPLETING FOLIOS P.03 & P.06 FOR INHALED CF GENE THERAPY"
+          "body": "This folio models droplet size and charge only. How much encapsulated mRNA survives spraying is not modelled; it has to be measured for each formulation and device.",
+          "kicker": "SIDENOTE P.09-B · WHAT THIS FOLIO DOES NOT MODEL"
         },
         "skill": {
           "description": "AI-agnostic fluid and electrohydrodynamic physics skill for Sir Geoffrey Taylor's 49.3-degree cone (P_{1/2}(cos theta_0) = 0), Lord Rayleigh's droplet fission limit, and Ganan-Calvo monodisperse aerosol scaling.",
           "filename": "taylor-cone-ehd-rayleigh-aerosol-SKILL.md",
           "name": "taylor-cone-ehd-rayleigh-aerosol",
           "rules": [
-            "Verify Taylor cone onset voltage V_onset ~ sqrt(gamma * d_nozzle / epsilon_0) and equilibrium half-angle alpha_T = 49.29 deg from P_{1/2}(cos(pi - alpha_T)) = 0.",
-            "Compute Ganan-Calvo cone-jet droplet diameter d_drop ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) and verify 1.5 um <= MMAD <= 3.5 um for tracheobronchial targeting.",
-            "Enforce Rayleigh fissility stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3) and Weber shear stability We_shear < We_crit to prevent LNP rupture."
+            "This folio is an explanation, not a device design or medical advice; none of its numbers may be used to build, test or dose an inhaler. Verify the equilibrium half-angle alpha_T = 49.29 deg from P_{1/2}(cos(pi - alpha_T)) = 0.",
+            "Compute the Ganan-Calvo scale d ~ (rho * epsilon_0 * Q^3 / (gamma * K_cond))^(1/6) and state its assumed prefactor and fluid properties; with water (rho = 1000 kg/m^3, gamma = 0.072 N/m) and prefactor 1 it gives 0.36 um at Q = 1.20 uL/min, K = 0.45 S/m. The page's 2.42 um is a fixed reference, not this value.",
+            "Check Rayleigh stability q < q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3); the page holds q / q_R at an assumed 0.68 and does not compute it."
           ]
         },
         "sliders": [
@@ -4827,25 +4833,25 @@
         ],
         "slug": "p09",
         "spec_plate": {
-          "body": "Precision aerosol generator maintaining aerodynamic mass median diameter MMAD = 2.0–3.2 μm, geometric standard deviation GSD ≤ 1.25, and post-nebulization mRNA encapsulation efficiency ≥ 95%.",
-          "division": "PULMONARY AEROSOL BIOPHYSICS / USP <1601>",
-          "meta": "Taylor (1964) DOI 10.1098/rspa.1964.0151 & Next-Generation Impactor (NGI) verified",
+          "body": "Target specification, not a tested device: aerodynamic mass median diameter MMAD = 2.0–3.2 μm, geometric standard deviation GSD ≤ 1.25, and post-nebulization mRNA encapsulation efficiency ≥ 95%.",
+          "division": "PULMONARY AEROSOL BIOPHYSICS",
+          "meta": "Illustrative targets; no source",
           "title": "Low-Shear Electrohydrodynamic & Vibrating-Mesh Monodisperse LNP Nebulizer"
         },
-        "status_badge": "EHD AEROSOL PHYSICS · REV 1.0",
+        "status_badge": "EHD AEROSOL PHYSICS · REV 1.1",
         "steps": [
           "Stage 1 (Taylor Equipotential Cone Equilibrium, DOI 10.1098/rspa.1964.0151): Balancing Maxwell electrostatic stress ½ ε_0 E_n² against Laplace pressure γ cot α / r fixes P_{1/2}(cos 130.7°) = 0 and θ_T = 49.3°.",
-          "Stage 2 (Gañán-Calvo Apex Cone-Jet Necking): Charge relaxation τ_e = ε / K accelerates a sub-micrometer liquid microjet from the cone tip without high-shear wall cavitation.",
-          "Stage 3 (Monodisperse Capillary Breakup in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m, jet varicose breakup yields d_drop = 2.42 μm (GSD = 1.18) for deep bronchial deposition.",
-          "Stage 4 (Rayleigh Fission Guard & Intact 4.5 kb mRNA Survival, Continuing P.06): Holds droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modelled here."
+          "Stage 2 (Gañán-Calvo Apex Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge relaxation τ_e = ε / K sets how fast charge reaches the surface as a thin jet leaves the cone tip.",
+          "Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.",
+          "Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modelled here."
         ],
         "subtitle": "Completing the biophysical delivery sequence of Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor's P_{1/2}(cos θ_0) = 0 equilibrium cone and Rayleigh charge limits govern precision aerosol generation.",
         "title": "Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision Monodisperse Aerosol Jet Physics",
         "volume": 5,
         "volume_code": "VOL. 05",
-        "word_count": "4,650 WORDS",
-        "headline": "A fine thread that breaks into identical drops",
-        "headline_es": "Un hilo finísimo que se divide en gotas idénticas"
+        "word_count": "4,450 WORDS",
+        "headline": "A fine thread that breaks into even drops",
+        "headline_es": "Un hilo finísimo que se divide en gotas casi uniformes"
       },
       {
         "category_code": "P",
