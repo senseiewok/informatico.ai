@@ -34,6 +34,8 @@ class _Collector(HTMLParser):
     def __init__(self, tag: str, ident: str | None = None) -> None:
         super().__init__(convert_charrefs=True)
         self.tag, self.ident = tag, ident
+        # data-search values (the Contents drawer's search text) are kept apart: a reader does not see them.
+        self.search: list[str] = []
         self.depth = 0
         self.skip = 0
         self.found = 0
@@ -52,6 +54,8 @@ class _Collector(HTMLParser):
             for name in ("data-en", "data-es", "alt", "aria-label", "title"):
                 if attrs.get(name):
                     self.strings.append(attrs[name])
+            if attrs.get("data-search"):
+                self.search.append(attrs["data-search"])
 
     def handle_startendtag(self, tag, attrs):
         if self.depth:
@@ -77,6 +81,16 @@ def strings_in(html: str, tag: str, ident: str | None = None) -> list[str]:
     if parser.found != 1:
         raise AssertionError(f"expected one <{tag}{' id=' + ident if ident else ''}>, found {parser.found}")
     return parser.strings
+
+
+def search_strings_in(html: str, tag: str, ident: str | None = None) -> list[str]:
+    """The data-search values inside one element: what the Contents drawer matches a typed query against."""
+    parser = _Collector(tag, ident)
+    parser.feed(html)
+    parser.close()
+    if parser.found != 1:
+        raise AssertionError(f"expected one <{tag}{' id=' + ident if ident else ''}>, found {parser.found}")
+    return parser.search
 
 
 class BountyBoundaryTests(unittest.TestCase):
@@ -117,16 +131,27 @@ class BountyBoundaryTests(unittest.TestCase):
             self.assertNotIn("tp-bounty-crucible", main, page)
 
     def test_cover_contents_drawer_may_name_prizes_but_never_a_verdict(self) -> None:
-        """A decision, written down: the site-wide Contents drawer (<dialog id="tp-contents">) lists every essay
-        by its title, so on the cover too it names prizes and their sums ("$5M XPRIZE Quantum Applications").
-        That is navigation and is allowed. What it must never carry is a word that reads as a result: a verdict,
-        a pass, a win or an award."""
+        """A decision, written down: the site-wide Contents drawer (<dialog id="tp-contents">) lists every essay.
+        Since the plain headlines (magazine pass, phase 3) it shows each essay's headline, and the technical
+        title, which may name a prize and its sum ("$5M XPRIZE Quantum Applications"), stays in the entry's
+        search text so a reader can still find the essay by it. That is navigation and is allowed, shown or
+        searched. What neither may carry is a word that reads as a result: a verdict, a pass, a win or an
+        award."""
         for page in COVERS:
-            strings = strings_in(page.read_text(encoding="utf-8"), "dialog", "tp-contents")
-            self.assertTrue([s for s in strings if PRIZE_NAME.search(s)], f"{page}: the drawer lists the bounty essays by title")
+            html = page.read_text(encoding="utf-8")
+            strings = strings_in(html, "dialog", "tp-contents")
+            search = search_strings_in(html, "dialog", "tp-contents")
+            self.assertGreater(len(strings), 72, page)
+            self.assertGreater(len(search), 72, page)
+            named = [s for s in search if re.search(PRIZE_NAME.pattern, s, re.I)]
+            self.assertGreaterEqual(len(named), 4, f"{page}: the bounty essays can be found by their prize's name")
             for text in strings:
                 hit = VERDICT_WORD.search(text)
                 self.assertIsNone(hit, f"{page}: {hit.group(0) if hit else ''!r} in the Contents drawer: {text!r}")
+            # The search text is lower case, so the readout labels are matched in any case there.
+            for text in search:
+                hit = re.search(VERDICT_WORD.pattern, text, re.I)
+                self.assertIsNone(hit, f"{page}: {hit.group(0) if hit else ''!r} in the Contents search text: {text!r}")
         for bad in ("XPRIZE Carbon: PASS", "Ganador del Holcim", "Award-winning vault", "Erdős #30 Verdict", "Veredicto", "we won"):
             self.assertIsNotNone(VERDICT_WORD.search(bad), bad)
         for fine in ("$5M XPRIZE Quantum Applications", "Global Cooling Prize", "Holcim Awards 2025 names", "Passive cooling", "The Four-Gate Operator Sieve"):

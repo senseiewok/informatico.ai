@@ -10,8 +10,10 @@ and es-MX, kept in tools/folios/headlines.py with a sentence from the essay that
 - the grounding: each support quote (one, or two where one sentence does not carry the headline) is found word
   for word in the visible text of the built essay page in its own language, inside the plain-words box, the
   subtitle or the <h1>, and is not itself a hype sentence;
-- the surfaces: cards, cover fronts, This week's essay / Read next and the Contents list show the headline with
-  the technical title kept beneath or in search; an essay page shows the headline as a line above its <h1>;
+- the surfaces: hub cards, the four section fronts on the cover (magazine pass, phase 2), This week's essay /
+  Read next and the Contents list show the headline with the technical title kept beneath or in search; an
+  essay page shows the headline as a line above its <h1>; the cover's "More to explore" row names sections,
+  not essays, and is not covered here;
 - what must not move: the <h1>, <title>, og:title and JSON-LD headline of every essay.
 
 Whether a support really entails its headline, and whether the English and the Spanish headline of one essay
@@ -307,8 +309,10 @@ class HeadlineGroundingTests(unittest.TestCase):
 
 
 class HeadlineSurfaceTests(unittest.TestCase):
+    # The 58 essay cards left the cover in phase 2; the cover names essays on its four section fronts instead.
+    COVERS = [(f"{prefix}index.html", lang) for lang, prefix in LANGS]
     HUBS = [(f"{prefix}{rel}", lang) for lang, prefix in LANGS for rel in (
-        "index.html", "engineering/index.html", "architecture/index.html", "physics/index.html", "math/index.html",
+        "engineering/index.html", "architecture/index.html", "physics/index.html", "math/index.html",
         "bounties/index.html", "toolchain/index.html",
     )]
 
@@ -348,10 +352,60 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 self.assertIs(kids[kids.index(title) + 1], dek, f"{rel}: {slug}")
         self.assertEqual(sorted(seen), sorted(HEADLINES))
         for slug, n in seen.items():
-            # A pillar essay has a card on the cover and on its pillar hub; B and X essays on their own hub.
-            self.assertEqual(n, 4 if SECTION_OF[slug] not in ("bounties", "toolchain") else 2, slug)
+            # Every essay has one card, on its own section's hub, in each language.
+            self.assertEqual(n, 2, slug)
+        for rel, _lang in self.COVERS:
+            self.assertFalse(page(rel).find("main").find_all("a", "tp-rack-card"), f"{rel}: essay cards are back on the cover")
 
-    def test_cover_fronts_for_open_problems_and_tools_lead_with_the_headline(self) -> None:
+    def test_cover_section_fronts_show_the_headline_with_the_technical_title_beneath(self) -> None:
+        """The four section fronts on the cover: the lead essay and each of the three links under it show the
+        plain headline, and straight after it the essay's technical title (its own <h1>), as a card does."""
+        seen: list[str] = []
+        for rel, lang in self.COVERS:
+            fronts = page(rel).find("section", "tp-fronts").find_all("section", "tp-front")
+            self.assertEqual([f.attrs["data-track"] for f in fronts], list(B.COVER_FRONTS), rel)
+            for front in fronts:
+                pillar = front.attrs["data-track"]
+                pick = B.COVER_FRONTS[pillar]
+                lead = front.find("article", "tp-front-lead")
+                rows = [(pick["lead"], lead.find("h3", "tp-front-title"), lead.find("p", "tp-front-tech"), lead)]
+                items = front.find("ul", "tp-front-list").find_all("li", "tp-front-item")
+                self.assertEqual(len(items), len(pick["links"]), rel)
+                for slug, item in zip(pick["links"], items):
+                    rows.append((slug, item.find("a", "tp-front-link"), item.find("span", "tp-front-tech"), item))
+                for slug, head, tech, box in rows:
+                    where = f"{rel}: {slug}"
+                    self.assertIn(slug, HEADLINES, where)
+                    seen.append(slug)
+                    link = head if head.tag == "a" else head.find("a")
+                    self.assertEqual(link.attrs["href"], f"{pillar}/{slug}/", where)
+                    entry = HEADLINES[slug]
+                    self.assertEqual((link.attrs["data-en"], link.attrs["data-es"]), (entry["headline_en"], entry["headline_es"]), where)
+                    self.assertEqual(link.text(), entry[f"headline_{lang}"], where)
+                    self.assertIsNotNone(tech, f"{where}: no technical title under the headline")
+                    tech_en, tech_es = self._technical(slug)
+                    self.assertEqual((tech.attrs["data-en"], tech.attrs["data-es"]), (tech_en, tech_es), where)
+                    self.assertEqual(tech.text(), tech_es if lang == "es" else tech_en, where)
+                    self.assertNotEqual(tech.text(), link.text(), where)
+                    kids = box.elements()
+                    self.assertIs(kids[kids.index(head) + 1], tech, f"{where}: technical title is not straight after the headline")
+                    # One headline and one technical title for each essay named, no second copy.
+                    self.assertEqual(len(box.find_all(None, "tp-front-tech")), 1, where)
+                # The same words as that essay's card on its hub.
+                hub = page(rel.replace("index.html", f"{pillar}/index.html"))
+                cards = {c.attrs.get("data-folio-slug"): c for c in hub.find_all("a", "tp-rack-card")}
+                for slug, head, tech, _box in rows:
+                    card = cards[slug]
+                    link = head if head.tag == "a" else head.find("a")
+                    self.assertEqual(card.find("strong", "tp-rack-title").text(), link.text(), f"{rel}: {slug}")
+                    self.assertEqual(card.find("span", "tp-rack-dek-tech").text(), tech.text(), f"{rel}: {slug}")
+        self.assertEqual(len(seen), 2 * 4 * 4)
+        self.assertEqual(len(set(seen)), 4 * 4)
+
+    def test_feature_cards_for_open_problems_and_tools_lead_with_the_headline(self) -> None:
+        """The feature cards (tp-bounty-card) on the Bounties and Toolbox hubs. They left the cover in phase 2."""
+        for rel, _lang in self.COVERS:
+            self.assertFalse(page(rel).find("main").find_all("article", "tp-bounty-card"), rel)
         seen = 0
         for rel, lang in self.HUBS:
             for card in page(rel).find_all("article", "tp-bounty-card"):
@@ -369,7 +423,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 self.assertTrue(tech.attrs["data-es"].endswith(" · " + tech_es), f"{rel}: {slug}")
                 kids = card.elements()
                 self.assertIs(kids[kids.index(link.parent) + 1], tech, f"{rel}: {slug}: technical title is not straight after the headline")
-        self.assertGreaterEqual(seen, 2 * 14 * 2)
+        self.assertEqual(seen, 14 * 2)
 
     def test_this_weeks_essay_and_read_next_show_the_headline_for_in_scope_essays(self) -> None:
         in_scope = 0
@@ -418,17 +472,23 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 self.assertEqual(shown, {"title_en": item["title_en"], "title_es": item["title_es"], "tech_en": "", "tech_es": ""})
 
     def test_a_card_and_the_cover_feature_of_one_essay_show_the_same_technical_title(self) -> None:
-        """The cover feature takes the technical title from the essay record, not from its own rotation list."""
-        for rel, lang in (("index.html", "en"), ("es-mx/index.html", "es")):
+        """The cover feature takes the technical title from the essay record, not from its own rotation list.
+        The card is the essay's card on its own section's hub; an open problem or a tool also has a feature
+        card there, whose small line ends with the same title."""
+        for rel, lang in self.COVERS:
             root = page(rel)
-            on_cards = {
-                card.attrs["data-folio-slug"]: card.find("span", "tp-rack-dek-tech")
-                for card in root.find_all("a", "tp-rack-card") if card.attrs.get("data-folio-slug") in HEADLINES
-            }
-            fronts = {}
-            for card in root.find_all("article", "tp-bounty-card"):
-                slug = card.find("h3", "tp-bounty-title").find("a").attrs["href"].rstrip("/").rpartition("/")[2]
-                fronts[slug] = card.find("p", "tp-bounty-tech")
+            on_cards, fronts = {}, {}
+            for hub_rel, hub_lang in self.HUBS:
+                if hub_lang != lang:
+                    continue
+                hub = page(hub_rel)
+                for card in hub.find_all("a", "tp-rack-card"):
+                    if card.attrs.get("data-folio-slug") in HEADLINES:
+                        on_cards[card.attrs["data-folio-slug"]] = card.find("span", "tp-rack-dek-tech")
+                for card in hub.find_all("article", "tp-bounty-card"):
+                    slug = card.find("h3", "tp-bounty-title").find("a").attrs["href"].rstrip("/").rpartition("/")[2]
+                    fronts[slug] = card.find("p", "tp-bounty-tech")
+            self.assertEqual(sorted(on_cards), sorted(HEADLINES), rel)
             desk = root.by_id("tp-featured-edition-desk")
             compared = 0
             for slide, item in zip(desk.find_all("article", "tp-spotlight-slide"), B.INFORMATICO_SPOTLIGHT_ROTATION):
@@ -437,11 +497,9 @@ class HeadlineSurfaceTests(unittest.TestCase):
                     continue
                 tech = slide.find("p", "tp-spotlight-tech")
                 for key in ("data-en", "data-es"):
-                    if slug in on_cards:
-                        compared += 1
-                        self.assertEqual(tech.attrs[key], on_cards[slug].attrs[key], f"{rel}: {slug}")
-                    else:
-                        compared += 1
+                    compared += 1
+                    self.assertEqual(tech.attrs[key], on_cards[slug].attrs[key], f"{rel}: {slug}")
+                    if slug in fronts:
                         self.assertTrue(fronts[slug].attrs[key].endswith(" · " + tech.attrs[key]), f"{rel}: {slug}")
             self.assertGreaterEqual(compared, 6, rel)
 
@@ -562,10 +620,18 @@ class HeadlineSurfaceTests(unittest.TestCase):
         tech = rule(".tp-body .tp-rack-dek-tech {")
         self.assertIn("font-size: 0.78rem", tech)
         self.assertIn("color: var(--tp-slate)", tech)
-        # The older three-line clamp on .tp-rack-dek does not reach the technical title: it is shown whole.
-        self.assertIn("display: block", tech)
-        self.assertIn("-webkit-line-clamp: unset", tech)
-        self.assertIn("overflow: visible", tech)
+        # Nothing clamps .tp-rack-dek since phase 2 (tests/test_magazine_cover.py holds that for every card
+        # rule), so the technical title needs no reset of its own and is shown whole.
+        for banned in ("line-clamp", "overflow", "max-height", "nowrap", "display: none"):
+            self.assertNotIn(banned, tech)
+        self.assertIn(
+            " .tp-front-tech { margin: -0.25rem 0 0.6rem; max-width: 62ch; font-family: var(--tp-font-ui, system-ui, sans-serif); "
+            "font-size: 0.8rem; line-height: 1.4; color: var(--tp-slate); }",
+            css,
+        )
+        self.assertIn("display: block", rule(".tp-front-item .tp-front-tech {"))
+        # Smaller than the headline it sits under, on a card and on a front.
+        self.assertIn("font-size: 1.05rem", rule(".tp-front-link {"))
         eyebrow = rule(".tp-headline-eyebrow {")
         self.assertIn("font-family: var(--font-serif", eyebrow)
         self.assertNotIn("display: none", eyebrow)
@@ -573,14 +639,16 @@ class HeadlineSurfaceTests(unittest.TestCase):
             self.assertIn("color: var(--tp-slate)", rule(selector), selector)
 
 
-TECH_LINES_JS = """() => [...document.querySelectorAll('.tp-rack-card .tp-rack-dek-tech')].map((dek) => {
-  const card = dek.closest('.tp-rack-card'), style = getComputedStyle(dek);
+TECH_LINES_JS = """([lineSel, boxSel]) => [...document.querySelectorAll(lineSel)].map((dek) => {
+  const card = dek.closest(boxSel), style = getComputedStyle(dek);
   const box = dek.getBoundingClientRect(), cardBox = card.getBoundingClientRect();
   const range = document.createRange();
   range.selectNodeContents(dek);
   const ink = range.getBoundingClientRect();
   return {
-    slug: card.dataset.folioSlug, text: dek.textContent.trim(), want: dek.dataset[document.documentElement.lang.startsWith('es') ? 'es' : 'en'],
+    slug: card.dataset.folioSlug || card.querySelector('a[href]').getAttribute('href').replace(/\\/$/, '').split('/').pop(),
+    headPx: parseFloat(getComputedStyle(card.querySelector('.tp-rack-title, .tp-front-title, .tp-front-link')).fontSize),
+    px: parseFloat(style.fontSize), text: dek.textContent.trim(), want: dek.dataset[document.documentElement.lang.startsWith('es') ? 'es' : 'en'],
     display: style.display, clamp: style.webkitLineClamp, overflow: style.overflowY, ellipsis: style.textOverflow,
     scrollHeight: dek.scrollHeight, clientHeight: dek.clientHeight, scrollWidth: dek.scrollWidth, clientWidth: dek.clientWidth,
     inkBottom: ink.bottom, inkRight: ink.right, bottom: box.bottom, right: box.right, height: box.height,
@@ -591,10 +659,17 @@ TECH_LINES_JS = """() => [...document.querySelectorAll('.tp-rack-card .tp-rack-d
 
 @unittest.skipIf(sync_playwright is None, "Playwright is not installed in this Python")
 class TechnicalTitleNotClippedBrowserTests(unittest.TestCase):
-    """Measured in a browser: on every card, at phone and desktop width and in both languages, the technical
-    title under the headline is shown whole (no line clamp, nothing cut by its own box or by the card)."""
+    """Measured in a browser: on every hub card and on the cover's four section fronts, at phone and desktop
+    width and in both languages, the technical title under the headline is shown whole (no line clamp, nothing
+    cut by its own box or by the card) and is set smaller than the headline."""
 
-    ROUTES = ("", "engineering/", "architecture/", "physics/", "math/", "bounties/", "toolchain/")
+    # (route, selector of the technical line, selector of the box that holds it, fewest lines expected)
+    ROUTES = (
+        ("", ".tp-front-lead .tp-front-tech, .tp-front-item .tp-front-tech", ".tp-front-lead, .tp-front-item", 16),
+    ) + tuple(
+        (hub, ".tp-rack-card .tp-rack-dek-tech", ".tp-rack-card", 6)
+        for hub in ("engineering/", "architecture/", "physics/", "math/", "bounties/", "toolchain/")
+    )
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -616,21 +691,25 @@ class TechnicalTitleNotClippedBrowserTests(unittest.TestCase):
 
     def test_no_technical_title_is_clipped_on_a_card(self) -> None:
         measured: set[tuple[str, str]] = set()
+        on_cover: set[tuple[str, str]] = set()
         for viewport, mobile in ((PHONE, True), (DESKTOP, False)):
             self.assertIn(viewport["width"], (390, 1440))
             ctx = self.browser.new_context(viewport=viewport, is_mobile=mobile, has_touch=mobile)
             try:
                 for prefix, lang in (("", "en"), ("es-mx/", "es")):
-                    for route in self.ROUTES:
+                    for route, line_sel, box_sel, fewest in self.ROUTES:
                         tab = ctx.new_page()
                         tab.goto(self.base + prefix + route, wait_until="load")
                         tab.wait_for_function("document.getElementById('tp-contents') && document.getElementById('tp-contents').dataset.bound === 'true'")
-                        rows = tab.evaluate(TECH_LINES_JS)
+                        rows = tab.evaluate(TECH_LINES_JS, [line_sel, box_sel])
                         tab.close()
-                        self.assertGreaterEqual(len(rows), 6, f"{prefix}{route} at {viewport['width']}")
+                        self.assertGreaterEqual(len(rows), fewest, f"{prefix}{route} at {viewport['width']}")
+                        if not route:
+                            self.assertEqual(len(rows), 16, f"{prefix}{route}: four fronts, a lead and three links each")
                         for r in rows:
                             where = f"{prefix}{route} at {viewport['width']}: {r['slug']}"
-                            measured.add((r["slug"], lang))
+                            (measured if route else on_cover).add((r["slug"], lang))
+                            self.assertLess(r["px"], r["headPx"], f"{where}: the technical title is not the smaller line")
                             self.assertEqual(r["text"], r["want"], where)
                             self.assertGreater(r["height"], 8, f"{where}: the technical title is not shown")
                             self.assertLessEqual(r["scrollHeight"], r["clientHeight"] + 1, f"{where}: cut off below")
@@ -645,6 +724,8 @@ class TechnicalTitleNotClippedBrowserTests(unittest.TestCase):
                 ctx.close()
         self.assertEqual({s for s, _lang in measured}, set(HEADLINES))
         self.assertEqual(len(measured), 2 * len(HEADLINES))
+        front_slugs = {s for pick in B.COVER_FRONTS.values() for s in (pick["lead"],) + tuple(pick["links"])}
+        self.assertEqual(on_cover, {(s, lang) for s in front_slugs for lang in ("en", "es")})
 
 
 if __name__ == "__main__":

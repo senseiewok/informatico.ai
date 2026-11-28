@@ -283,7 +283,9 @@ class CoverHeroTests(unittest.TestCase):
         )
 
 
-FRONT_TEXT_CLASSES = ("tp-front-name", "tp-front-title", "tp-front-dek", "tp-front-time", "tp-front-link", "tp-front-all")
+FRONT_TEXT_CLASSES = (
+    "tp-front-name", "tp-front-title", "tp-front-tech", "tp-front-dek", "tp-front-time", "tp-front-link", "tp-front-all",
+)
 MORE_TEXT_CLASSES = ("tp-more-title", "tp-more-desc", "tp-more-links")
 
 
@@ -357,8 +359,16 @@ class CoverFrontsTests(unittest.TestCase):
                 self.assertEqual(title.attrs["href"], f"{pillar}/{pick['lead']}/", rel)
                 self.assertEqual(figure.attrs["href"], title.attrs["href"], rel)
                 self.assertTrue(resolves(rel, title.attrs["href"]), rel)
-                self.assertEqual(title.attrs["data-en"], B.decf_title(by_slug[pick["lead"]]["title"]), rel)
+                # Phase 3: the plain headline leads; the essay's own technical title sits straight beneath it.
+                self.assertEqual((title.attrs["data-en"], title.attrs["data-es"]), B.plain_headline(pick["lead"]), rel)
                 self.assertEqual(title.text(), title.attrs["data-es" if lang == "es" else "data-en"], rel)
+                tech = lead.find("p", "tp-front-tech")
+                self.assertEqual(tech.attrs["data-en"], B.decf_title(by_slug[pick["lead"]]["title"]), rel)
+                self.assertEqual(tech.text(), tech.attrs["data-es" if lang == "es" else "data-en"], rel)
+                self.assertEqual(
+                    [c.classes[0] for c in lead.elements()],
+                    ["tp-front-figure", "tp-front-title", "tp-front-tech", "tp-front-dek", "tp-front-time"], rel,
+                )
                 time = lead.find("p", "tp-front-time")
                 self.assertEqual((time.attrs["data-en"], time.attrs["data-es"]), B.short_reading_time(pick["lead"]), rel)
 
@@ -367,8 +377,11 @@ class CoverFrontsTests(unittest.TestCase):
                 for slug, item in zip(pick["links"], items):
                     link = item.find("a", "tp-front-link")
                     self.assertTrue(resolves(rel, link.attrs["href"]), rel)
-                    self.assertEqual(link.attrs["data-en"], B.decf_title(by_slug[slug]["title"]), rel)
-                    self.assertTrue(link.attrs["data-es"].strip(), rel)
+                    self.assertEqual((link.attrs["data-en"], link.attrs["data-es"]), B.plain_headline(slug), rel)
+                    link_tech = item.find("span", "tp-front-tech")
+                    self.assertEqual(link_tech.attrs["data-en"], B.decf_title(by_slug[slug]["title"]), rel)
+                    self.assertTrue(link_tech.attrs["data-es"].strip(), rel)
+                    self.assertEqual([c.classes[0] for c in item.elements()], ["tp-front-link", "tp-front-tech", "tp-front-time"], rel)
                     t = item.find("span", "tp-front-time")
                     self.assertEqual((t.attrs["data-en"], t.attrs["data-es"]), B.short_reading_time(slug), rel)
 

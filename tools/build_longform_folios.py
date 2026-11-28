@@ -6314,18 +6314,23 @@ def render_cover_films_section(rel_res: str = ".", films: list[dict] | None = No
 
 
 def _front_essay(pillar: str, slug: str) -> dict:
-    """Title, link, reading time and plate for one essay named on a section front, read from the catalogue."""
+    """Plain headline, technical title, link and reading time for one essay named on a section front. The
+    headline comes from tools/folios/headlines.py; the rest is read from the catalogue."""
     folio = next((f for f in NEW_FOLIOS[pillar] if f["slug"] == slug), None)
     if folio is None:
         raise ValueError(f"COVER_FRONTS: {pillar}: no essay {slug!r}")
     if any(item["href"] == f"{pillar}/{slug}/" for item in INFORMATICO_SPOTLIGHT_ROTATION):
         raise ValueError(f"COVER_FRONTS: {slug} is already in the weekly rotation")
-    es_meta = get_folio_es_meta(slug, folio, folio["colophon"])
     rt_en, rt_es = short_reading_time(slug)
+    # Plain headline first; the technical title (the essay's own <h1>) sits beneath it in small type, as on cards.
+    head_en, head_es = plain_headline(slug)
+    tech_en, tech_es = essay_technical_title(pillar, slug)
     return {
         "href": f"{pillar}/{slug}/",
-        "title_en": decf_title(folio["title"]),
-        "title_es": decf_title(es_meta["title_es"]),
+        "title_en": head_en,
+        "title_es": head_es,
+        "tech_en": tech_en,
+        "tech_es": tech_es,
         "rt_en": rt_en,
         "rt_es": rt_es,
     }
@@ -6333,7 +6338,8 @@ def _front_essay(pillar: str, slug: str) -> dict:
 
 def render_cover_fronts(catalog: dict, lang: str = "en") -> str:
     """The four section fronts on the cover: a section name, one lead essay with its picture and its own opening
-    words, three more headlines, and a link to the whole section. Picks come from COVER_FRONTS; every word
+    words, three more headlines, and a link to the whole section. Each essay shows its plain headline with its
+    technical title beneath in small type, as the hub cards do. Picks come from COVER_FRONTS; every word
     shown about an essay is read from that essay (the standfirst through _spotlight_story), and the counts come
     from the catalogue. Nothing here is clamped or cut: a long title or a longer Spanish line simply wraps."""
     fronts = []
@@ -6350,7 +6356,7 @@ def render_cover_fronts(catalog: dict, lang: str = "en") -> str:
         for slug in pick["links"]:
             e = _front_essay(p_key, slug)
             links.append(
-                f"""          <li class="tp-front-item"><a class="tp-front-link" href="{e['href']}" data-en="{esc(e['title_en'])}" data-es="{esc(e['title_es'])}">{esc(e['title_en'])}</a> <span class="tp-front-time" data-en="{e['rt_en']}" data-es="{e['rt_es']}">{e['rt_en']}</span></li>"""
+                f"""          <li class="tp-front-item"><a class="tp-front-link" href="{e['href']}" data-en="{esc(e['title_en'])}" data-es="{esc(e['title_es'])}">{esc(e['title_en'])}</a> <span class="tp-front-tech" data-en="{esc(e['tech_en'])}" data-es="{esc(e['tech_es'])}">{esc(e['tech_en'])}</span> <span class="tp-front-time" data-en="{e['rt_en']}" data-es="{e['rt_es']}">{e['rt_en']}</span></li>"""
             )
         links_html = "\n".join(links)
         n = len(folios)
@@ -6360,6 +6366,7 @@ def render_cover_fronts(catalog: dict, lang: str = "en") -> str:
         <article class="tp-front-lead">
           <a class="tp-front-figure" href="{lead['href']}" tabindex="-1" aria-hidden="true"><img class="tp-front-img" src="{plate_src('plates/', lead_slug)}" width="1280" height="720" loading="lazy" decoding="async" alt=""></a>
           <h3 class="tp-front-title"><a href="{lead['href']}" data-en="{esc(lead['title_en'])}" data-es="{esc(lead['title_es'])}">{esc(lead['title_en'])}</a></h3>
+          <p class="tp-front-tech" data-en="{esc(lead['tech_en'])}" data-es="{esc(lead['tech_es'])}">{esc(lead['tech_en'])}</p>
           <p class="tp-front-dek" data-en="{esc(story['stand_en'])}" data-es="{esc(story['stand_es'])}">{esc(story['stand_en'])}</p>
           <p class="tp-front-time" data-en="{lead['rt_en']}" data-es="{lead['rt_es']}">{lead['rt_en']}</p>
         </article>

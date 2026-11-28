@@ -3622,6 +3622,20 @@ REVAMP_CSS = r"""
   .tp-body a.tp-more-title:hover {
     text-decoration: underline;
   }
+  /* The technical title under a plain headline (phase 3): small grey sans-serif, shown whole. */
+  .tp-front-tech {
+    margin: -0.25rem 0 0.6rem;
+    max-width: 62ch;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-front-item .tp-front-tech {
+    display: block;
+    margin: 0.25rem 0 0;
+    font-size: 0.78rem;
+  }
   .tp-front-dek {
     margin: 0 0 0.55rem;
     max-width: 62ch;
@@ -3782,10 +3796,7 @@ REVAMP_CSS = r"""
      headline from tools/folios/headlines.py; the technical title sits beneath it in small grey sans-serif.
      On the essay page the headline is a line above the unchanged technical <h1>. */
   .tp-body .tp-rack-dek-tech {
-    /* Shown whole: the three-line clamp on .tp-rack-dek would cut a long technical title mid-phrase. */
-    display: block;
-    -webkit-line-clamp: unset;
-    overflow: visible;
+    /* Shown whole: nothing clamps .tp-rack-dek since phase 2, so no reset is needed here. */
     margin-top: 0.35rem;
     font-family: var(--tp-font-ui, system-ui, sans-serif);
     font-size: 0.78rem;
