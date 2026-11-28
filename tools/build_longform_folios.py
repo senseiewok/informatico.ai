@@ -389,7 +389,10 @@ def update_catalogs() -> dict:
             item["reading_time"] = lf.get("reading_time", "12 MIN READ")
             item["word_count"] = lf.get("word_count", "2,500 WORDS")
             item["scite"] = lf.get("scite", {})
-            item["headline"], item["headline_es"] = plain_headline(item["slug"])
+            pair = plain_headline(item["slug"])
+            if pair is None:
+                raise KeyError(f"{item['slug']}: add a plain headline to tools/folios/headlines.py")
+            item["headline"], item["headline_es"] = pair
             if lf.get("parent_folios"):
                 item["parent_folios"] = lf["parent_folios"]
             if lf.get("lineage_mode"):
@@ -1918,12 +1921,12 @@ PILLAR_NAV_LABELS = {
 # Plain-language pillar promises shown on the cover and on each pillar hub (no folio codes, no jargon stacks).
 PILLAR_HOOKS = {
     "engineering": (
-        "How cities stand, breathe and move: buildings on bearings that let the ground move beneath them, tunnel boring machines under old brick streets, bridges the wind can set twisting, and concrete that may seal its own fine cracks.",
-        "Cómo se sostienen, respiran y se mueven las ciudades: edificios sobre apoyos que dejan que el suelo se mueva debajo, tuneladoras bajo calles antiguas, puentes que el viento puede torcer y concreto que podría sellar sus fisuras finas.",
+        "How cities stand, breathe and move: buildings on bearings that let the ground move beneath them, tunnel boring machines under historic brick buildings, bridges the wind can set twisting, and concrete that may seal its own fine cracks.",
+        "Cómo se sostienen, respiran y se mueven las ciudades: edificios sobre apoyos que dejan que el suelo se mueva debajo, tuneladoras bajo edificios históricos de ladrillo, puentes que el viento puede torcer y concreto que podría sellar sus fisuras finas.",
     ),
     "architecture": (
-        "Light, color and living envelopes: Barragán's courtyards, roofs that send heat straight to the night sky, stone vaults that stand for centuries, and skins that open and close with the air.",
-        "Luz, color y envolventes vivas: los patios de Barragán, techos que envían el calor directo al cielo nocturno, bóvedas de piedra que duran siglos y pieles que se abren y cierran con el aire.",
+        "Light, color and living envelopes: Barragán's courtyards, roofs that could shed heat to the sky even at noon, stone vaults that stand for centuries, and skins that open and close with the air.",
+        "Luz, color y envolventes vivas: los patios de Barragán, techos que podrían irradiar calor al cielo incluso a mediodía, bóvedas de piedra que duran siglos y pieles que se abren y cierran con el aire.",
     ),
     "physics": (
         "The physics hiding in plain sight: Formula 1 ground effect, why pearlescent paint shifts color across a fender, the flow of soft matter, and how waves of light build the colors we see.",
@@ -2816,7 +2819,7 @@ def render_bounty_crucible_section(rel_res: str = ".") -> str:
     return f"""    <section id="tp-bounty-crucible" class="tp-bounty-crucible" aria-labelledby="bounty-crucible-heading">
       <div class="tp-bounty-header">
         <p class="tp-kicker" data-en="Special Feature · 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06)" data-es="Especial · 6 Folios de Grandes Retos y Problemas Abiertos (B.01–B.06)">Special Feature · 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06)</p>
-        <h2 id="bounty-crucible-heading" class="tp-h2"><a href="{bounties_hub_href}" data-en="Grand Challenges &amp; Open Problems: Six Essays, Each with a Model to Try and Code You Can Rerun" data-es="Grandes Retos y Problemas Abiertos: Seis Ensayos, Cada Uno con un Modelo para Probar y Código que Puedes Volver a Ejecutar">Grand Challenges &amp; Open Problems: Six Essays, Each with a Model to Try and Code You Can Rerun</a></h2>
+        <h2 id="bounty-crucible-heading" class="tp-h2"><a href="{bounties_hub_href}" data-en="Grand Challenges &amp; Open Problems: Six Essays, Each with a Model to Try and Code You Can Rerun" data-es="Grandes retos y problemas abiertos: seis ensayos, cada uno con un modelo para probar y código que puedes volver a correr">Grand Challenges &amp; Open Problems: Six Essays, Each with a Model to Try and Code You Can Rerun</a></h2>
         <p class="tp-standfirst" data-en="Checked on 2026-11-15 against the competitions' current notices: six dedicated Folios (B.01–B.06 at /bounties/b01/ through /bounties/b06/) track which avenues remain active (Erdős Problem #30, Unitary Foundation rolling microgrants and Metriq, and PhysLean PRs) alongside concluded milestones (AIMO closed Sept 2026, XPRIZE Carbon 2025, Holcim 2025, Global Cooling 2021), each paired with a live counterfactual workbench and zero-dependency Python verifier." data-es="Revisado el 2026-11-15 contra los avisos vigentes de cada certamen: seis Folios dedicados (B.01–B.06 en /es-mx/bounties/b01/ a /es-mx/bounties/b06/) distinguen las vías que siguen activas (el Problema #30 de Erdős, las microbecas continuas de Unitary Foundation y Metriq, y los PR en PhysLean) de los hitos concluidos (AIMO cerró en sept. de 2026, XPRIZE Carbon 2025, Holcim 2025, Global Cooling 2021), cada uno con un laboratorio contrafactual en vivo y un verificador en Python sin dependencias.">Checked on 2026-11-15 against the competitions' current notices: six dedicated Folios (B.01–B.06 at /bounties/b01/ through /bounties/b06/) track which avenues remain active (Erdős Problem #30, Unitary Foundation rolling microgrants and Metriq, and PhysLean PRs) alongside concluded milestones (AIMO closed Sept 2026, XPRIZE Carbon 2025, Holcim 2025, Global Cooling 2021), each paired with a live counterfactual workbench and zero-dependency Python verifier.</p>
       </div>
 
@@ -3450,7 +3453,7 @@ def render_bounties_hub(catalog: dict, lang: str = "en") -> str:
       </div>
     </section>
     <section class="tp-builders-box" aria-labelledby="builders-heading">
-      <h2 id="builders-heading" class="tp-h2" data-en="For builders: run the examples yourself" data-es="Para quienes programan: corre los ejemplos tú mismo">For builders: run the examples yourself</h2>
+      <h2 id="builders-heading" class="tp-h2" data-en="For builders: run the examples yourself" data-es="Para quienes programan: corre los ejemplos por tu cuenta">For builders: run the examples yourself</h2>
       <div class="tp-studio-quickstart" role="region" aria-label="30-Second Bounty Quick-Start Guide">
         <div class="tp-studio-quickstart-head">
           <span class="tp-studio-quickstart-badge" data-en="⚡ 30-SECOND BOUNTY QUICK-START · WORKED EXAMPLES &amp; PYTHON HARNESSES" data-es="⚡ GUÍA RÁPIDA DE 30 SEGUNDOS · EJEMPLOS DESARROLLADOS Y CÓDIGO PYTHON">⚡ 30-SECOND BOUNTY QUICK-START · WORKED EXAMPLES &amp; PYTHON HARNESSES</span>
@@ -4567,8 +4570,8 @@ TOOLBOX_HEADING_EN = (
     "a Checking Script for Each CAD Folio & Guides for Small Studios"
 )
 TOOLBOX_HEADING_ES = (
-    "Tecnología y Herramientas · La Caja de Herramientas: Archivos Descargables STEP, 3MF, GLB y DXF, "
-    "un Script de Revisión para Cada Folio CAD y Guías para Pequeños Despachos"
+    "Tecnología y herramientas · La caja de herramientas: archivos descargables STEP, 3MF, GLB y DXF, "
+    "un script de revisión para cada folio CAD y guías para despachos pequeños"
 )
 
 
@@ -4624,9 +4627,9 @@ def render_toolchain_section(rel_res: str = ".", include_city_group: bool = True
     cards_joined = "\n\n".join(cards_html_list)
     return f"""    <section id="tp-toolchain-toolbox" class="tp-bounty-crucible" aria-labelledby="toolchain-toolbox-heading">
       <div class="tp-bounty-header">
-        <p class="tp-kicker" data-en="Special Feature · Tech &amp; Tools · The 3D CAD, Open BIM &amp; Small-Studio Toolbox (X.01–X.08)" data-es="Especial · Tecnología y Herramientas · Caja de Herramientas 3D, CAD Abierto y Pequeños Despachos (X.01–X.08)">Special Feature · Tech &amp; Tools · The 3D CAD, Open BIM &amp; Small-Studio Toolbox (X.01–X.08)</p>
+        <p class="tp-kicker" data-en="Special Feature · Tech &amp; Tools · The 3D CAD, Open BIM &amp; Small-Studio Toolbox (X.01–X.08)" data-es="Especial · Tecnología y herramientas · Caja de herramientas 3D, CAD abierto y despachos pequeños (X.01–X.08)">Special Feature · Tech &amp; Tools · The 3D CAD, Open BIM &amp; Small-Studio Toolbox (X.01–X.08)</p>
         <h2 id="toolchain-toolbox-heading" class="tp-h2"><a href="{toolchain_hub_href}" data-en="{esc(TOOLBOX_HEADING_EN)}" data-es="{esc(TOOLBOX_HEADING_ES)}">{esc(TOOLBOX_HEADING_EN)}</a></h2>
-        <p class="tp-standfirst" data-en="Eight dedicated 3D CAD, fabrication, and open-tool Folios (X.01–X.08 at /toolchain/x01/ through /toolchain/x08/) built to empower small architecture studios, independent civil and mechanical engineers, physicists, and math makers. Every CAD Folio ships the Python script that generates its files, downloadable neutral files (.glb, .step, .3mf, .dxf) with a list of checksums, a live 3D viewer in the browser, a checking script that must fail when a defect is planted, and a portable SKILL.md companion." data-es="Ocho Folios dedicados de CAD 3D, fabricación y herramientas abiertas (X.01–X.08 en /es-mx/toolchain/x01/ a /es-mx/toolchain/x08/) diseñados para empoderar a pequeños despachos de arquitectura, ingenieros independientes, físicos y makers matemáticos. Cada Folio CAD incluye el script de Python que genera sus archivos, archivos neutros descargables (.glb, .step, .3mf, .dxf) con una lista de sumas de verificación, un visor 3D en vivo en el navegador, un script de revisión que debe fallar cuando se le introduce un defecto a propósito y su SKILL.md portátil.">Eight dedicated 3D CAD, fabrication, and open-tool Folios (X.01–X.08 at /toolchain/x01/ through /toolchain/x08/) built to empower small architecture studios, independent civil and mechanical engineers, physicists, and math makers. Every CAD Folio ships the Python script that generates its files, downloadable neutral files (.glb, .step, .3mf, .dxf) with a list of checksums, a live 3D viewer in the browser, a checking script that must fail when a defect is planted, and a portable SKILL.md companion.</p>
+        <p class="tp-standfirst" data-en="Eight dedicated 3D CAD, fabrication, and open-tool Folios (X.01–X.08 at /toolchain/x01/ through /toolchain/x08/) built to empower small architecture studios, independent civil and mechanical engineers, physicists, and math makers. Every CAD Folio ships the Python script that generates its files, downloadable neutral files (.glb, .step, .3mf, .dxf) with a list of checksums, a live 3D viewer in the browser, a checking script that must fail when a defect is planted, and a portable SKILL.md companion." data-es="Ocho Folios dedicados de CAD 3D, fabricación y herramientas abiertas (X.01–X.08 en /es-mx/toolchain/x01/ a /es-mx/toolchain/x08/) diseñados para empoderar a pequeños despachos de arquitectura, ingenieros independientes, físicos y creadores con formación matemática. Cada Folio CAD incluye el script de Python que genera sus archivos, archivos neutros descargables (.glb, .step, .3mf, .dxf) con una lista de sumas de verificación, un visor 3D en vivo en el navegador, un script de revisión que debe fallar cuando se le introduce un defecto a propósito y su SKILL.md portátil.">Eight dedicated 3D CAD, fabrication, and open-tool Folios (X.01–X.08 at /toolchain/x01/ through /toolchain/x08/) built to empower small architecture studios, independent civil and mechanical engineers, physicists, and math makers. Every CAD Folio ships the Python script that generates its files, downloadable neutral files (.glb, .step, .3mf, .dxf) with a list of checksums, a live 3D viewer in the browser, a checking script that must fail when a defect is planted, and a portable SKILL.md companion.</p>
       </div>
 
       <div class="tp-toolchain-boundary-banner" role="note" aria-label="Educational Geometry Boundary">
@@ -4938,7 +4941,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
     seo_desc = d_es if es else d_en
     canon = page_url("toolchain/", lang)
     title_en = "Tech & Tools · The 3D CAD, Open BIM & Small-Studio Toolbox"
-    title_es = "Tecnología y Herramientas · Caja de Herramientas 3D, CAD Abierto y Pequeños Despachos"
+    title_es = "Tecnología y herramientas · Caja de herramientas 3D, CAD abierto y despachos pequeños"
     hook_en = (
         "Eight standalone 3D CAD and open-toolchain monographs (X.01–X.08) empowering boutique architecture studios, "
         "independent civil and mechanical engineers, physicists, and math makers. Every CAD Folio ships the Python script that "
@@ -4947,7 +4950,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
     )
     hook_es = (
         "Ocho monografías dedicadas de CAD 3D y herramientas abiertas (X.01–X.08) diseñadas para empoderar a pequeños despachos de arquitectura, "
-        "ingenieros civiles y mecánicos independientes, físicos y makers matemáticos. Cada Folio CAD incluye el script de Python que genera "
+        "ingenieros civiles y mecánicos independientes, físicos y creadores con formación matemática. Cada Folio CAD incluye el script de Python que genera "
         "sus archivos, archivos neutros descargables 3D/2D (.glb, .step, .3mf, .dxf) con una lista de sumas de verificación, "
         "un visor 3D en vivo en el navegador, un script de revisión que debe fallar cuando se le introduce un defecto a propósito "
         "y su SKILL.md portátil."
@@ -5021,7 +5024,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
       </div>
     </section>
     <section class="tp-builders-box" aria-labelledby="builders-heading">
-      <h2 id="builders-heading" class="tp-h2" data-en="For builders: open the files and run the scripts yourself" data-es="Para quienes construyen y programan: abre los archivos y corre los scripts tú mismo">For builders: open the files and run the scripts yourself</h2>
+      <h2 id="builders-heading" class="tp-h2" data-en="For builders: open the files and run the scripts yourself" data-es="Para quienes construyen y programan: abre los archivos y corre los scripts por tu cuenta">For builders: open the files and run the scripts yourself</h2>
       <div class="tp-studio-quickstart" role="region" aria-label="30-Second Studio Quick-Start Guide">
         <div class="tp-studio-quickstart-head">
           <span class="tp-studio-quickstart-badge" data-en="⚡ 30-SECOND STUDIO QUICK-START · ZERO PAID SOFTWARE REQUIRED" data-es="⚡ GUÍA RÁPIDA DE 30 SEGUNDOS · CERO SOFTWARE DE PAGO">⚡ 30-SECOND STUDIO QUICK-START · ZERO PAID SOFTWARE REQUIRED</span>
@@ -5886,8 +5889,13 @@ COVER_FRONTS: dict[str, dict] = {
 # in the middle of a citation or a name.
 _NO_BREAK_ABBREVIATIONS = (
     "al.", "e.g.", "i.e.", "cf.", "vs.", "approx.", "Approx.", "aprox.", "Aprox.", "p.", "ej.", "EE.", "UU.",
-    "Dr.", "Dra.", "Sr.", "Sra.", "Fig.", "fig.", "etc.",
+    "Dr.", "Dra.", "Sr.", "Sra.", "Fig.", "fig.", "etc.", "St.", "Mr.", "Mrs.", "Mt.", "Prof.", "Eq.", "Ch.",
+    "pp.", "máx.", "mín.", "Cd.", "Ing.", "Arq.", "Av.", "Sta.", "Sto.", "Gral.", "Lic.", "Mtro.", "Gen.",
+    "Rev.", "Phys.", "Lett.", "Jr.", "Inc.", "Vol.",
 )
+# After a sentence end the next sentence must open with a capital or an opening mark. A sentence that opens
+# with a digit or a symbol also stops the build: fail closed, and reword or quote another opening.
+_SENTENCE_START_RE = re.compile(r"[A-ZÁÉÍÓÚÑÜ¿¡\"«“(]")
 # "No." and "núm." are abbreviations only before a number ("No. 5"); "No." alone is a whole sentence.
 _SENTENCE_END_RE = re.compile(
     "".join(rf"(?<!\b{re.escape(a)})" for a in _NO_BREAK_ABBREVIATIONS)
@@ -5924,8 +5932,18 @@ def _standfirst_excerpt(text: str, max_chars: int = 280) -> str:
     out = parts[0]
     if len(out) > max_chars:
         raise ValueError(f"standfirst: the first sentence is {len(out)} characters (limit {max_chars}): {out!r}")
+    used = 1
     if len(parts) > 1 and len(out) + 1 + len(parts[1]) <= max_chars and _balanced(f"{out} {parts[1]}"):
         out = f"{out} {parts[1]}"
+        used = 2
+    # Fail closed on an abbreviation the list does not know ("St. Peter's", "6 a. m. ya"): the text after a
+    # real sentence end starts with a capital or an opening mark, so a lowercase start means the cut is wrong.
+    for nxt in parts[1:used + 1]:
+        if not _SENTENCE_START_RE.match(nxt):
+            raise ValueError(
+                f"standfirst: the text after a cut starts {nxt[:20]!r}, so the cut may be an unknown abbreviation "
+                f"or a sentence opening with a digit or symbol; check it and add the abbreviation: {out!r}"
+            )
     if not _balanced(out):
         raise ValueError(f"standfirst would cut a bracket in half: {out!r}")
     return out
@@ -6407,7 +6425,7 @@ def render_cover_more_row() -> str:
     steps = _tg_steps()
     items = (
         ("bounties/", sec["bounties"], ("Open problems and prize challenges, explained", "Problemas abiertos y retos con premio, explicados")),
-        ("toolchain/", sec["toolchain"], ("Open 3D files for small studios", "Archivos 3D abiertos para estudios pequeños")),
+        ("toolchain/", sec["toolchain"], ("Open 3D files for small studios", "Archivos 3D abiertos para despachos pequeños")),
         ("timegravity/", sec["timegravity"], (
             f"A {steps}-step series · Why a higher clock runs faster",
             f"Una serie de {steps} pasos · Por qué un reloj a mayor altura avanza más rápido",

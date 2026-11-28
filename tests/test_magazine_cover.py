@@ -43,6 +43,11 @@ import build_longform_folios as B  # noqa: E402
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 COVERS = (("index.html", "en"), ("es-mx/index.html", "es"))
 PILLARS = ("engineering", "architecture", "physics", "math")
+# A citation in running text: "(Heyman 1966)", "(see Kubelka 1948)", "(e.g. Heyman 1966)" or "Kubelka (1948)".
+CITATION = re.compile(
+    r"\([^()]*\b[A-ZÁÉÍÓÚÅÖÄÜ][\w'’-]+[^()]*\b(?:1[6-9]|20)\d\d[a-z]?\b[^()]*\)"
+    r"|\b[A-ZÁÉÍÓÚÅÖÄÜ][\w'’-]+(?: et al\.)?[ \u00a0][(\[](?:1[6-9]|20)\d\d[a-z]?[)\]]"
+)
 CODE_RE = re.compile(r"\b(?:[AEMPBXT]|CC|ES)\.\d{2}\b")
 BUILDER_WORDS = ("SKILL.md", "verifier", "verificador", "clone", "clon ", "planted", "plantado")
 MACHINERY_WORDS = (
@@ -437,15 +442,21 @@ class CoverFrontsTests(unittest.TestCase):
                 )
                 self.assertLess(max(len(en), len(es_text)) / min(len(en), len(es_text)), 1.6, f"{slug}: {en!r} / {es_text!r}")
                 for text in (en, es_text):
-                    self.assertIsNone(re.search(r"\(\s*[A-ZÁÉÍÓÚ][^()]*\b(?:1[6-9]|20)\d\d\b[^()]*\)", text), f"{slug}: a citation in {text!r}")
+                    self.assertIsNone(CITATION.search(text), f"{slug}: a citation in {text!r}")
 
     def test_no_cover_standfirst_carries_a_doi(self) -> None:
         """A standfirst is an opening picture, not a reference: none on the cover (the four fronts and every
         slide of the weekly rotation, in both languages) contains "DOI" or a DOI's "10." prefix."""
-        doi = re.compile(r"\bDOI\b|\b10\.\d", re.I)
+        doi = re.compile(r"\bDOI\b|\b10\.\d{4,9}/", re.I)  # a DOI prefix is 10.NNNN/; "a 10.5 m span" is not one
         self.assertIsNotNone(doi.search("(Kubelka 1948, DOI 10.1364/JOSA.38.000448)"))
         self.assertIsNotNone(doi.search("see 10.1016/j.cemconres.2004.12.012"))
         self.assertIsNone(doi.search("About 10 parts in 110.5"))
+        self.assertIsNone(doi.search("a 10.5 m span"))
+        for cited in ("(Heyman 1966)", "(see Kubelka 1948)", "(e.g. Heyman 1966)", "Kubelka (1948) showed",
+                      "(Heyman 1966a)", "Kubelka [1948]", "(Ångström 1868)"):
+            self.assertIsNotNone(CITATION.search(cited), cited)
+        for plain in ("built in 1966", "(about 1,966 tonnes)", "the 1966 flood (a big one)"):
+            self.assertIsNone(CITATION.search(plain), plain)
         for rel, _lang in COVERS:
             root = page(rel)
             deks = root.find_all("p", "tp-front-dek") + root.by_id("tp-featured-edition-desk").find_all("p", "tp-spotlight-dek")
@@ -461,7 +472,7 @@ class CoverFrontsTests(unittest.TestCase):
         self.assertEqual(steps, 14)
         expected = [
             ("bounties/", names["bounties"], ("Open problems and prize challenges, explained", "Problemas abiertos y retos con premio, explicados")),
-            ("toolchain/", names["toolchain"], ("Open 3D files for small studios", "Archivos 3D abiertos para estudios pequeños")),
+            ("toolchain/", names["toolchain"], ("Open 3D files for small studios", "Archivos 3D abiertos para despachos pequeños")),
             ("timegravity/", names["timegravity"], (
                 f"A {steps}-step series · Why a higher clock runs faster",
                 f"Una serie de {steps} pasos · Por qué un reloj a mayor altura avanza más rápido",
@@ -756,10 +767,10 @@ class HubPlainWordsTests(unittest.TestCase):
         checks that folio's file set and fails under a planted defect; the heading now says that, and this test
         holds it to the catalogue and to the scripts on disk."""
         self.assertIn("a Checking Script for Each CAD Folio", B.TOOLBOX_HEADING_EN)
-        self.assertIn("un Script de Revisión para Cada Folio CAD", B.TOOLBOX_HEADING_ES)
-        self.assertIn("Archivos Descargables STEP, 3MF, GLB y DXF", B.TOOLBOX_HEADING_ES)
-        for word in ("Each File", "Cada Archivo", "Check for"):
-            self.assertNotIn(word, B.TOOLBOX_HEADING_EN + B.TOOLBOX_HEADING_ES)
+        self.assertIn("un script de revisión para cada folio CAD", B.TOOLBOX_HEADING_ES)
+        self.assertIn("archivos descargables STEP, 3MF, GLB y DXF", B.TOOLBOX_HEADING_ES)
+        for word in ("Each File", "cada archivo", "Check for"):
+            self.assertNotIn(word, B.TOOLBOX_HEADING_EN + B.TOOLBOX_HEADING_ES.lower())
         formats: set[str] = set()
         for tool in B.TOOLCHAIN_FOLIOS:
             scripts = list((ROOT / "skills" / "toolchain" / tool["slug"]).glob("verify_*.py"))
@@ -788,7 +799,7 @@ class HubPlainWordsTests(unittest.TestCase):
             # One term for small studios in the page's own headings and sentences (essay titles keep theirs).
             for node in (hero.find("h1"), hero.find("p", "tp-kicker"), link, root.by_id("tp-toolchain-toolbox").find("p", "tp-kicker")):
                 self.assertNotIn("Pequeños Estudios", node.attrs["data-es"], rel)
-            self.assertIn("Pequeños Despachos", hero.find("h1").attrs["data-es"], rel)
+            self.assertIn("despachos pequeños", hero.find("h1").attrs["data-es"], rel)
             charters = [n.attrs["data-es"] for n in root.find_all("span") if "FOSS" in n.attrs.get("data-es", "")]
             self.assertGreaterEqual(len(charters), 2, rel)
             for text in charters:
@@ -818,10 +829,10 @@ class HubPlainWordsTests(unittest.TestCase):
         """The quick-start steps ("Run python ...") opened the Bounties and Toolbox hubs, above the essays. They
         now follow the essay cards, under a heading a first-time reader can skip past."""
         headings = {
-            "bounties": ("For builders: run the examples yourself", "Para quienes programan: corre los ejemplos tú mismo"),
+            "bounties": ("For builders: run the examples yourself", "Para quienes programan: corre los ejemplos por tu cuenta"),
             "toolchain": (
                 "For builders: open the files and run the scripts yourself",
-                "Para quienes construyen y programan: abre los archivos y corre los scripts tú mismo",
+                "Para quienes construyen y programan: abre los archivos y corre los scripts por tu cuenta",
             ),
         }
         for hub, want in headings.items():
@@ -1055,7 +1066,7 @@ class ThisWeekTests(unittest.TestCase):
         self.assertEqual(B._standfirst_excerpt("En palabras sencillas, una red es una bicicleta. Rueda."), "Una red es una bicicleta. Rueda.")
         self.assertEqual(B._standfirst_excerpt("To picture this mystery, imagine a car. It turns."), "Imagine a car. It turns.")
         self.assertEqual(B._standfirst_excerpt("One  sentence only"), "One sentence only")
-        long_second = "Short first. " + "x" * 300 + "."
+        long_second = "Short first. " + "X" * 300 + "."
         self.assertEqual(B._standfirst_excerpt(long_second), "Short first.")
         self.assertEqual(B._standfirst_excerpt("About 1.09 parts. Is it physics? Yes."), "About 1.09 parts. Is it physics?")
         # The reported cut: "... calcite crystal network (Cultrone et al." on the Architecture front.
@@ -1064,6 +1075,28 @@ class ThisWeekTests(unittest.TestCase):
             "Paint is a mirror. Lime turns to calcite (Cultrone et al. 2004).",
         )
         self.assertEqual(B._standfirst_excerpt("Arches stand. J. Heyman said so. Yes."), "Arches stand. J. Heyman said so.")
+
+    def test_time_and_gravity_rotation_slide_spells_the_real_step_count(self) -> None:
+        # The T.00 slide keeps its own series title (no plain headline), so its typed count is checked here.
+        steps = B._tg_steps()
+        word_en, word_es = B._number_words(steps)
+        slide = next(s for s in B.INFORMATICO_SPOTLIGHT_ROTATION if s["code"] == "T.00")
+        self.assertIn(f"{word_en.capitalize()} Steps", slide["title_en"])
+        self.assertIn(f"{word_es.capitalize()} Pasos", slide["title_es"])
+        self.assertIn(f"{steps} Steps", slide["disc_en"])
+        self.assertIn(f"{steps} Pasos", slide["disc_es"])
+        self.assertEqual(slide["folio_id"], f"T.00–T.{steps - 1:02d}")
+
+    def test_standfirst_excerpt_fails_closed_on_an_unknown_abbreviation(self) -> None:
+        # Known ones are kept whole; an abbreviation nobody listed stops the build instead of a silent cut.
+        self.assertEqual(
+            B._standfirst_excerpt("Arches stand. The dome of St. Peter's is thin. End."),
+            "Arches stand. The dome of St. Peter's is thin.",
+        )
+        self.assertEqual(B._standfirst_excerpt("See Eq. 4 here. It holds. End."), "See Eq. 4 here. It holds.")
+        for text in ("El concreto fragua. A las 6 a. m. ya soporta carga. Fin.", "Built c. 1900 in stone. It stands."):
+            with self.assertRaises(ValueError, msg=text):
+                B._standfirst_excerpt(text)
 
     def test_standfirst_excerpt_does_not_stop_at_an_abbreviation(self) -> None:
         cases = (

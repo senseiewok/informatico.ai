@@ -57,9 +57,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "El aire viciado que sale transfiere su calor y humedad al aire fresco que entra del exterior, sin que las corrientes se mezclen en ningún momento.",
     },
     "e05": {
-        "headline_en": "Why the ground keeps sinking for years",
+        "headline_en": "Why soft wet ground sinks slowly under a load",
         "headline_es": "Por qué la arcilla saturada se asienta poco a poco",
-        "support_en": "Over months or years, water seeps out and solid grains press closer together, lowering the ground surface.",
+        "support_en": (
+            "Imagine setting a heavy stone block onto soft river mud whose tiny spaces are brimming with groundwater.",
+            "Over months or years, water seeps out and solid grains press closer together, lowering the ground surface.",
+        ),
         "support_es": "Bajo una sobrecarga sobre arcilla saturada, el agua casi incompresible recibe primero el peso porque los poros frenan su salida; conforme drena, los granos se reacomodan y producen asentamiento.",
     },
     "e06": {
@@ -73,9 +76,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "e07": {
         "headline_en": "Why do bridges twist in the wind?",
-        "headline_es": "¿Por qué las ráfagas tuercen el tablero de un puente?",
+        "headline_es": "¿Por qué el viento puede torcer un puente?",
         "support_en": "Swirling air starts pushing in rhythm with the natural twist of the deck, adding energy on every cycle.",
-        "support_es": "Las ráfagas cotidianas tuercen el tablero y el amortiguamiento del acero suele apagarlas.",
+        "support_es": (
+            "Las ráfagas cotidianas tuercen el tablero y el amortiguamiento del acero suele apagarlas.",
+            "Sobre una velocidad crítica ese margen puede perderse",
+        ),
     },
     "e08": {
         "headline_en": "Digging a subway is like draining an hourglass",
@@ -170,7 +176,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "a06": {
         "headline_en": "A reed bed that filters sink and shower water",
-        "headline_es": "Carrizos que filtran el agua gris para el riego",
+        "headline_es": "Carrizos que filtran el agua gris con sus raíces",
         "support_en": "Outside, buried gravel beds planted with sturdy reeds filter sink and shower water through their root zones.",
         "support_es": "Afuera, lechos enterrados de grava con carrizos filtran el agua gris mediante sus raíces para reutilizarla en inodoros y riego.",
     },
@@ -193,9 +199,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "Colocadas como aletas de fachada, esas tiras se curvan con el clima sin motores ni cables.",
     },
     "a10": {
-        "headline_en": "Could one push unfold every blind at once?",
+        "headline_en": "Could one push unfold a facade's solar shading?",
         "headline_es": "¿Puede un solo actuador mover toda una pantalla solar?",
-        "support_en": "Because every crease in the ideal rigid pattern moves in lockstep, one edge displacement could unfold the whole array instead of driving separate blinds",
+        "support_en": (
+            "Because every crease in the ideal rigid pattern moves in lockstep, one edge displacement could unfold the whole array instead of driving separate blinds",
+            "could drive mashrabiya-inspired solar shading",
+        ),
         "support_es": "Este folio explora una pantalla solar plegable movida por un solo actuador en lugar de decenas de motores",
     },
     "a11": {
@@ -328,7 +337,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "m03": {
         "headline_en": "How many items before a pattern is unavoidable?",
-        "headline_es": "¿Cuántos objetos puedes juntar sin un patrón inevitable?",
+        "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?",
         "support_en": "the cap set problem asks how many items you can put together before an unwanted pattern becomes unavoidable.",
         "support_es": "¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable?",
     },
@@ -376,7 +385,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     "m11": {
         "headline_en": "How tightly can lines in every direction pack?",
-        "headline_es": "¿Qué tanto se encogen agujas en todas direcciones?",
+        "headline_es": "¿Qué tanto se encogen agujas que apuntan a todos lados?",
         "support_en": "In three dimensions, this question asks how tightly you can pack lines pointing in every conceivable direction.",
         "support_es": "los matemáticos se preguntaron si en tres dimensiones este conjunto de agujas apuntando en todas direcciones podía encogerse en una superficie plana",
     },

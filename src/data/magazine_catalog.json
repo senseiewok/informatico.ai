@@ -637,7 +637,7 @@
           "retracted": false,
           "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-08] for Gavin, Cadogan & Casey (2009), Shaft Capacity of Continuous Flight Auger Piles in Sand (DOI 10.1061/(ASCE)GT.1943-5606.0000073). It records 39 citing publications (distinct from statement tallies: 0 supporting, 3 mentioning, 0 contrasting) and no retraction notice. That paper reports sand tests, not this folio's assumed clay factors."
         },
-        "headline": "Why the ground keeps sinking for years",
+        "headline": "Why soft wet ground sinks slowly under a load",
         "headline_es": "Por qué la arcilla saturada se asienta poco a poco"
       },
       {
@@ -878,7 +878,7 @@
           "summary": "Scite index entry for Raissi, Perdikaris & Karniadakis 2019 (DOI 10.1016/j.jcp.2018.10.045), fetched 2026-11-21: 25,907 citing publications (65 supporting, 13,014 mentioning, 4 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Why do bridges twist in the wind?",
-        "headline_es": "¿Por qué las ráfagas tuercen el tablero de un puente?"
+        "headline_es": "¿Por qué el viento puede torcer un puente?"
       },
       {
         "folio_id": "E.08",
@@ -2682,7 +2682,7 @@
           "summary": "Scite index entry for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514), checked 2026-11-08: 1,371 citing publications (66 supporting, 1,217 mentioning, 3 contrasting) and no retraction notice. The book is about treatment wetlands, not clinical disinfection."
         },
         "headline": "A reed bed that filters sink and shower water",
-        "headline_es": "Carrizos que filtran el agua gris para el riego"
+        "headline_es": "Carrizos que filtran el agua gris con sus raíces"
       },
       {
         "folio_id": "A.07",
@@ -3157,7 +3157,7 @@
           "retracted": false,
           "summary": "Scite index entry for Schenk & Guest, Geometry of Miura-folded metamaterials (DOI 10.1073/pnas.1217998110), checked 2026-11-08: 1,086 citing publications (10 supporting, 770 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
         },
-        "headline": "Could one push unfold every blind at once?",
+        "headline": "Could one push unfold a facade's solar shading?",
         "headline_es": "¿Puede un solo actuador mover toda una pantalla solar?"
       },
       {
@@ -5598,7 +5598,7 @@
           "summary": "Scite index entry for Romera-Paredes et al. 2023 (DOI 10.1038/s41586-023-06924-6), checked 2026-11-08: 797 citing publications (0 supporting, 349 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
-        "headline_es": "¿Cuántos objetos puedes juntar sin un patrón inevitable?"
+        "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?"
       },
       {
         "folio_id": "M.04",
@@ -6552,7 +6552,7 @@
           "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 555 citing publications (13 supporting, 914 mentioning, 2 contrasting) for Bourgain & Demeter, The proof of the l^2 Decoupling Conjecture (2015), a harmonic analysis background paper. It is not the source of the Guth–Maynard or Wang–Zahl results."
         },
         "headline": "How tightly can lines in every direction pack?",
-        "headline_es": "¿Qué tanto se encogen agujas en todas direcciones?"
+        "headline_es": "¿Qué tanto se encogen agujas que apuntan a todos lados?"
       },
       {
         "folio_id": "M.12",
