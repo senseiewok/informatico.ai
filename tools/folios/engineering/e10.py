@@ -45,7 +45,7 @@ FOLIO = {'folio_id': 'E.10',
            'printhead breaks colloidal links; this folio takes an illustrative initial yield stress '
            'τ_{0,0} = 420 Pa at deposition.',
            'Stage 2 (Roussel Linear Thixotropic Structuration): At rest, flocculation and early '
-           'hydration rebuild static yield stress, modelled as τ_0(t) = τ_{0,0} + A_thix t (A_thix '
+           'hydration rebuild static yield stress, modeled as τ_0(t) = τ_{0,0} + A_thix t (A_thix '
            '= 0.85 Pa/s). The linear law is a short-time approximation; over longer times strength '
            'can grow faster than linearly.',
            'Stage 3 (Plastic Yield vs. Suiker Buckling): The bottom layer must resist gravity shear '
@@ -184,7 +184,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
               'one recent study, Bašková et al. 2023). In 2018, Nicolas Roussel (Cement and '
               'Concrete Research, DOI 10.1016/j.cemconres.2018.04.005) set out rheological '
               'requirements for printable concretes, and A. S. J. Suiker (International Journal of '
-              'Mechanical Sciences, DOI 10.1016/j.ijmecsci.2018.01.010) analysed the mechanical '
+              'Mechanical Sciences, DOI 10.1016/j.ijmecsci.2018.01.010) analyzed the mechanical '
               'failure of printed walls by plastic collapse and elastic buckling. Fresh mortar must '
               'maintain low '
               'dynamic yield stress while subjected to high shear inside the pump slickline, yet '
@@ -268,8 +268,8 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                    "must increase static yield stress according to Nicolas Roussel's linear "
                    'thixotropic law tau_0(t) = tau_{0,0} + A_thix t. Plastic stability requires '
                    'A_thix > rho g v_build / sqrt(3). However, satisfying yield capacity does not '
-                   'guarantee stability: slender unsupported walls can also fail by self-weight '
-                   'elastic buckling, which Suiker (2018) analysed and which also limits height; '
+                   'keep a wall stable on its own: slender unsupported walls can also fail by self-weight '
+                   'elastic buckling, which Suiker (2018) analyzed and which also limits height; '
                    'it is not computed on this page. The critical buildable height is the smaller '
                    'of the plastic and buckling limits, and this page computes only the plastic '
                    'one. Worked example (this folio\'s numbers, ρ = 2,200 '

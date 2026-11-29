@@ -18,7 +18,7 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e04/ (
 
 ## How it works, in four stages
 - Stage 1 (Balanced Counter-Current Flow, C_r = 1.0): At NTU = 7.5, sensible effectiveness reaches ε_s = NTU / (1 + NTU) = 7.5 / 8.5 = 88.2%.
-- Stage 2 (Membrane Vapor Permeation): Water vapor dissolves into and diffuses across a dense hydrophilic membrane. The page assumes a 25 μm membrane with Bi_m = 0.26, illustrative values; how well a real membrane holds back other gases depends on the product and was not modelled.
+- Stage 2 (Membrane Vapor Permeation): Water vapor dissolves into and diffuses across a dense hydrophilic membrane. The page assumes a 25 μm membrane with Bi_m = 0.26, illustrative values; how well a real membrane holds back other gases depends on the product and was not modeled.
 - Stage 3 (Frost Threshold): Moving moisture across the membrane lowers the dew point of the exhaust stream, so frost starts at colder outdoor temperatures. The page uses a simple linear estimate, T_frost = −3.0 − 9.5 (ε_l / 79.4%) °C, which gives −12.5 °C at the defaults; it is an illustration, not a psychrometric calculation.
 - Stage 4 (Channel Geometry): Fully developed laminar flow between wide parallel plates has Nu ≈ 7.54 at constant wall temperature. The core pressure drop of 118 Pa at 2.1 m/s is a fixed illustrative value.
 
