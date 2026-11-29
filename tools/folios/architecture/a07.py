@@ -144,21 +144,20 @@ LONGFORM_DATA = {'reading_time': '20 MIN READ',
                'Diffuse Radiosity',
  'act1_dropcap': 'In Casa Gilardi in Tacubaya, Mexico City (1976), a yellow-glazed corridor leads to '
                  'an indoor pool where a freestanding red wall rises from the water against blue '
-                 'walls (Zanco 2001; Coelho 2015, DOI 10.4000/ambiances.606). Trained as an '
-                 'engineer in Guadalajara, Luis Barragán worked with saturated mineral walls and '
-                 'enclosed gardens (Zanco 2001), receiving the 1980 Pritzker Architecture Prize '
-                 'with an acceptance speech on beauty, silence, and serenity (Barragán 1980). '
+                 'walls (Zanco 2001; Coelho 2015, DOI 10.4000/ambiances.606). Luis Barragán '
+                 'trained as an engineer in Guadalajara and worked with saturated mineral walls '
+                 'and enclosed gardens (Zanco 2001). He received the 1980 Pritzker Architecture '
+                 'Prize, with an acceptance speech on beauty, silence, and serenity (Barragán 1980). '
                  "Painter Jesús 'Chucho' Reyes Ferreira and sculptor Mathias Goeritz—whose 1953 "
                  "manifesto framed 'emotional architecture'—shaped his palette and spatial work "
                  '(Zanco 2001; Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x).',
- 'act1_plain_bridge': 'Everyday picture: shiny acrylic paint behaves like a shallow mirror, throwing '
+ 'act1_plain_bridge': 'In plain words: shiny acrylic paint behaves like a shallow mirror, throwing '
                       'glare off a flat plastic film. In the design model here, rough lime plaster '
-                      'carbonates into a porous calcite crystal network (Cultrone et al. 2005, DOI '
-                      '10.1016/j.cemconres.2004.12.012) that scatters daylight across interior '
-                      'grains (Kubelka 1948, DOI 10.1364/JOSA.38.000448). When two matte colored '
-                      'walls face each other across a courtyard or pool (Zanco 2001; Coelho 2015, '
-                      'DOI 10.4000/ambiances.606), mutual diffuse reflection could transfer color '
-                      'between surfaces (Goral et al. 1984, DOI 10.1145/800031.808601).',
+                      'carbonates into a porous calcite crystal network (Cultrone et al. 2005) '
+                      'that scatters daylight across interior grains (Kubelka 1948). When two '
+                      'matte colored walls face each other across a courtyard or pool (Zanco 2001; '
+                      'Coelho 2015), mutual diffuse reflection could transfer color between '
+                      'surfaces (Goral et al. 1984).',
  'act1_body': 'Across Casa Estudio (1948), Torres de Satélite (1957–58, with Goeritz; Pelletier '
               '2008, DOI 10.1111/j.1531-314X.2008.00234.x), Cuadra San Cristóbal (1966–68), and '
               'Casa Gilardi (1976; Coelho 2015, DOI 10.4000/ambiances.606), Barragán paired large '
@@ -391,11 +390,10 @@ ES_TRANSLATION = {'title_es': 'Tectónica Cromática de Luis Barragán, Radiosid
            'radiosidad difusa (Goral et al. 1984, DOI 10.1145/800031.808601).',
  'plain_es': 'En el modelo de esta ficha, la pintura acrílica brillante genera reflejos especulares, '
              'mientras que un aplanado mate de cal apagada carbonata en cristales porosos de '
-             'calcita (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012) que dispersan '
-             'la luz (Kubelka 1948, DOI 10.1364/JOSA.38.000448). Cuando dos muros mate se '
-             'enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001; Coelho 2015, DOI '
-             '10.4000/ambiances.606), la reflexión difusa mutua podría transferir color entre '
-             'superficies (Goral et al. 1984, DOI 10.1145/800031.808601).',
+             'calcita (Cultrone et al. 2005) que dispersan la luz (Kubelka 1948). Cuando dos '
+             'muros mate se enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001; '
+             'Coelho 2015), la reflexión difusa mutua podría transferir color entre superficies '
+             '(Goral et al. 1984).',
  'deep_es': 'El modelo acopla la dispersión de Kubelka–Munk (1948, DOI 10.1364/JOSA.38.000448; '
             '1954, DOI 10.1364/JOSA.44.000330) con la radiosidad difusa entre superficies (Goral '
             'et al. 1984, DOI 10.1145/800031.808601; Cohen y Greenberg 1985, DOI '
