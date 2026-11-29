@@ -6821,7 +6821,7 @@
         "governing_law_latex": "\\Delta_d \\le \\mathrm{Vol}\\left(B_d(r_{\\mathrm{cut}}/2)\\right) \\frac{f(0)}{\\hat{f}(0)}, \\\\ f(x) \\le 0 \\;(|x| \\ge r_{\\mathrm{cut}}), \\quad \\hat{f}(t) \\ge 0, \\\\ \\Delta_8 = \\frac{\\pi^4}{384}, \\quad \\Delta_{24} = \\frac{\\pi^{12}}{12!}",
         "colophon": {
           "identifier": "M.14 · Sphere Packing, Cohn–Elkies LP & Open Gaps · REV 1.0",
-          "kernels": "Laguerre–Gaussian Fourier Eigenbasis · Descartes Shift Check · Golay G_24 Leech Enumeration",
+          "kernels": "Laguerre–Gaussian Fourier Eigenbasis · Coefficient Sign Check · Golay G_24 Leech Enumeration",
           "benchmarks": "Offline model values: Δ_8(E_8) = 0.253670 (τ_8 = 240; deg-5 LP 0.303541) · Δ_24(Λ_24) = 0.001930 (τ_24 = 196,560; deg-5 LP 0.008955) · d=4 open gap (0.616850 vs 0.672477)",
           "bridge": "Synthesizes M.09/M.12"
         },
@@ -6845,9 +6845,9 @@
         ],
         "steps": [
           "Stage 1 (Lattice Geometry & Kissing Numbers from d = 2 to d = 24): Packing equal spheres in Euclidean space asks what fraction of volume non-overlapping balls can fill. In dimension 2 the hexagonal lattice A_2 fills π/√12 ≈ 0.906900 with 6 neighbors; in dimension 3, Hales et al. (2017, DOI 10.1017/fmp.2017.1) completed the formal Flyspeck check of the Kepler conjecture at π/(3√2) ≈ 0.740480 with 12 neighbors. In dimension 4, the checkerboard lattice D_4 has density π²/16 ≈ 0.616850 and Musin (2008, DOI 10.4007/annals.2008.168.1) settled the kissing number at τ_4 = 24, yet packing optimality in dimension 4 remains open.",
-          "Stage 2 (Cohn–Elkies Fourier Linear Programming Duality): Cohn and Elkies (2003, DOI 10.4007/annals.2003.157.689) showed that any radial Schwartz function f with f(0) = f̂(0) > 0, dual non-negativity f̂(t) ≥ 0 everywhere, and primal non-positivity f(x) ≤ 0 for |x| ≥ r_cut yields an upper bound Δ_d ≤ Vol(B_d(r_cut/2)) · f(0)/f̂(0) via the Poisson summation formula. Writing f in the Fourier eigenbasis ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²) with exact eigenvalue (−1)^k lets our offline verifier construct rational Laguerre–Gaussian test polynomials whose shifted polynomial P(u_cut + w) has every coefficient ≤ 0.",
-          "Stage 3 (Viazovska’s Modular Magic Functions in d = 8 and d = 24): In 2017, Viazovska (DOI 10.4007/annals.2017.185.3.7) constructed an infinite modular-form eigenfunction matching the E_8 root lattice (τ_8 = 240, Δ_8 = π⁴/384 ≈ 0.253670) with double roots at every non-minimal shell √(2k). Days later, Cohn, Kumar, Miller, Radchenko, and Viazovska (DOI 10.4007/annals.2017.185.3.8) extended the modular construction to the 24-dimensional Leech lattice Λ_24 (Δ_24 = π¹²/12! ≈ 0.001930, τ_24 = 196,560 minimal vectors built from the 759 octads of the extended binary Golay code G_24), and later established universal optimality across radial potentials (2022, DOI 10.4007/annals.2022.196.3.3).",
-          "Stage 4 (Open Hypothesis, Tier T0–T2, and Falsification Condition): Hypothesis (Tier T0–T2): finite-degree Laguerre–Gaussian test functions shrink the Cohn–Elkies upper bound monotonically from degree 3 to degree 5 (0.346486 → 0.303541 in d = 8; 0.087466 → 0.008955 in d = 24; 0.700415 → 0.672477 in d = 4), yet leave a roughly 9.0% gap above D_4 in dimension 4 while recent preprints push high-dimensional lower bounds upward via graph independence (arXiv:2312.10026) and stochastic ellipsoids (arXiv:2504.05042). This polynomial gap hypothesis would be falsified if an explicit non-lattice packing in dimension 4 exceeded π²/16 or if an admissible degree-5 Laguerre polynomial dropped below 0.616850; our deterministic checks inspect finite dimensions only and do not re-derive the asymptotic preprint bounds."
+          "Stage 2 (Cohn–Elkies Fourier Linear Programming Bound): Cohn and Elkies (2003, DOI 10.4007/annals.2003.157.689) developed a linear programming bound for sphere packing. In the form used here: a radial Schwartz function f with f̂(0) > 0, f̂(t) ≥ 0 everywhere and f(x) ≤ 0 for |x| ≥ r_cut gives Δ_d ≤ Vol(B_d(r_cut/2)) · f(0)/f̂(0). The functions ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²) are Fourier eigenfunctions with eigenvalue (−1)^k, which lets our offline verifier build such an f from rational polynomials and check it exactly.",
+          "Stage 3 (Dimensions 8 and 24): Viazovska (2017, DOI 10.4007/annals.2017.185.3.7) showed that no packing of unit balls in ℝ^8 is denser than the E_8 lattice packing (τ_8 = 240, Δ_8 = π⁴/384 ≈ 0.253670). Building on that result, Cohn, Kumar, Miller, Radchenko and Viazovska (2017, DOI 10.4007/annals.2017.185.3.8) showed that the Leech lattice Λ_24 is the densest packing of congruent spheres in ℝ^24 (Δ_24 = π¹²/12! ≈ 0.001930, τ_24 = 196,560), using an auxiliary function for the linear programming bound. In 2022 the same five authors showed that E_8 and Λ_24 are universally optimal: they minimize energy for every potential that is a completely monotonic function of squared distance (DOI 10.4007/annals.2022.196.3.3).",
+          "Stage 4 (What this page computes, and what stays open): Our hand-picked degree-3 and degree-5 test functions give valid, unoptimized bounds: 0.346486 and 0.303541 in d = 8, 0.087466 and 0.008955 in d = 24, 0.700415 and 0.672477 in d = 4, where the degree-5 bound sits 9.02% above D_4’s π²/16 ≈ 0.616850. No admissible function can go below π²/16, since D_4 attains it. Whether any packing of ℝ^4 beats D_4 is open."
         ],
         "readouts": [
           {
@@ -6860,7 +6860,7 @@
           },
           {
             "label": "Polynomial-to-Lattice Ratio",
-            "value": "1.1966x (Viazovska modular limit: 1.0000x)"
+            "value": "1.1966x (E_8 density, shown optimal: 1.0000x)"
           },
           {
             "label": "Dimension Optimality Status",
@@ -6870,12 +6870,12 @@
         "spec_plate": {
           "division": "COMBINATORIAL & HARMONIC GEOMETRY / COHN–ELKIES LINEAR PROGRAMMING",
           "title": "Exact Rational Laguerre–Gaussian Bounds, E_8 & Golay G_24 Leech Lattice Enumeration",
-          "body": "Offline verification specification: under the Fourier transform f̂(t) = ∫ f(x) exp(−2πi x·t) dx, radial eigenfunctions L_k^(d/2−1)(2π|x|²) exp(−π|x|²) carry eigenvalue (−1)^k. Setting P̂(u) = (u + α)∏(u − s_j)² in exact rational arithmetic guarantees f̂(t) ≥ 0, while checking that every coefficient of shifted P(u_cut + w) is ≤ 0 establishes f(x) ≤ 0 for |x| ≥ r_cut. Finite-degree bounds (M = 3, 5) strictly bound lattice densities from above without reaching the infinite modular-form optimum.",
+          "body": "Offline verification specification: under the Fourier transform f̂(t) = ∫ f(x) exp(−2πi x·t) dx, radial eigenfunctions L_k^(d/2−1)(2π|x|²) exp(−π|x|²) carry eigenvalue (−1)^k. Setting P̂(u) = (u + α)∏(u − s_j)² in exact rational arithmetic guarantees f̂(t) ≥ 0, while checking that every coefficient of shifted P(u_cut + w) is ≤ 0 shows f(x) ≤ 0 for |x| ≥ r_cut. The degree-3 and degree-5 functions bound the density of every packing from above, but stay above the lattice densities.",
           "meta": "Primary anchors: Rogers 1958 (DOI 10.1112/plms/s3-8.4.609) · Cohn & Elkies 2003 (DOI 10.4007/annals.2003.157.689) · Musin 2008 (DOI 10.4007/annals.2008.168.1) · Viazovska 2017 (DOI 10.4007/annals.2017.185.3.7) · CKMRV 2017 (DOI 10.4007/annals.2017.185.3.8)"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE M.14-A · FOURIER EIGENVALUE PARITY & WHY ODD POLYNOMIAL DEGREE MATTERS",
-          "body": "In the Laguerre–Gaussian radial basis ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²), even-index modes have Fourier eigenvalue +1 while odd-index modes have eigenvalue −1. Choosing an odd-degree dual polynomial P̂(u) = (u + α)∏(u − s_j)² keeps P̂(u) ≥ 0 everywhere on [0, ∞) via positive leading term +u^(2m+1), while the (−1)^(2m+1) flip drives the primal polynomial P(u) → −∞ as u → ∞ so f(x) ≤ 0 holds past r_cut."
+          "body": "In the Laguerre–Gaussian radial basis ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²), even-index modes have Fourier eigenvalue +1 while odd-index modes have eigenvalue −1. The dual polynomial P̂(u) = (u + α)∏(u − s_j)² with α > 0 is ≥ 0 on [0, ∞) because every factor is. Its degree is odd, so the sign flip on odd modes gives the primal polynomial P(u) the leading term −u^(2m+1), so P is eventually negative; the coefficient check on P(u_cut + w) then shows f(x) ≤ 0 for all |x| ≥ r_cut."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.14-B · FROM THE 24-BIT GOLAY CODE G_24 TO 196,560 LEECH SPHERES",
@@ -6886,10 +6886,11 @@
           "name": "sphere-packing-cohn-elkies",
           "description": "AI-agnostic harmonic analysis and lattice geometry skill for Cohn-Elkies Fourier linear programming bounds, Laguerre-Gaussian radial eigenfunctions, E8 and Leech lattice kissing counts, and open packing gaps.",
           "rules": [
-            "Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry exact eigenvalue (-1)^k.",
+            "Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry eigenvalue (-1)^k.",
             "Check primal non-positivity f(x) <= 0 for |x| >= r_cut algebraically in exact rational arithmetic by checking that every coefficient of the shifted polynomial P(u_cut + w) is <= 0.",
             "Distinguish settled kissing numbers from open packing densities: Musin (2008) settled tau_4 = 24 in dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.",
-            "Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as unrefereed high-dimensional scaling bounds separate from fixed-dimension finite checks."
+            "Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.",
+            "An admissible function bounds every packing, so its bound can never fall below the density of a known packing (pi^2/16 in d = 4); a computed bound below that means a bug, not a discovery."
           ]
         },
         "revisions": [

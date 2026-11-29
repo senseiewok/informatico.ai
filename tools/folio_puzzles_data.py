@@ -1505,7 +1505,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("GOLAY", "Extended 24-bit binary code G24 whose 759 weight-8 octads construct the Leech lattice", "Act III"),
             ("LAGUERRE", "Orthogonal polynomial family whose Gaussians are radial Fourier eigenfunctions", "Act II"),
             ("KISSING", "Maximum number of unit spheres that can touch a central sphere without overlapping", "Act I"),
-            ("KEPLER", "Astronomer whose 1611 pyramid-stacking conjecture in 3D was formally checked in 2017", "Act I"),
+            ("KEPLER", "Astronomer whose name the 3D stacking conjecture bears; a machine-checked proof was published in 2017", "Act I"),
         ],
         "es": [
             ("RETICULO", "Malla periódica de centros de esferas como A2, D4, E8 o la red de Leech en dimensión 24", "Acto I"),
@@ -1513,7 +1513,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("GOLAY", "Código binario extendido G24 de 4,096 palabras cuyas 759 octadas construyen Leech", "Acto III"),
             ("LAGUERRE", "Polinomios ortogonales cuyas gaussianas son eigenfunciones radiales de Fourier", "Acto II"),
             ("BESO", "Número máximo de esferas idénticas que tocan una esfera central sin traslape", "Acto I"),
-            ("KEPLER", "Astrónomo cuya conjetura de apilamiento de 1611 en 3D se formalizó en 2017", "Acto I"),
+            ("KEPLER", "Astrónomo que da nombre a la conjetura de apilamiento en 3D, con demostración formal publicada en 2017", "Acto I"),
         ],
     },
     "m15": {
