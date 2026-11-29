@@ -183,6 +183,14 @@
     "title": "A Note on Elkin’s Improvement of Behrend’s Construction",
     "year": 2010
   },
+  "doi:10.1007/978-0-387-74642-5": {
+    "fetched": "2026-11-29",
+    "first_author": "Soifer",
+    "found": true,
+    "journal": "Springer New York",
+    "title": "The Mathematical Coloring Book",
+    "year": 2009
+  },
   "doi:10.1007/978-3-030-79876-5_37": {
     "fetched": "2026-11-10",
     "first_author": "Moura",
@@ -206,6 +214,14 @@
     "journal": "International Journal of Fracture",
     "title": "Determination of fracture energy, process zone length and brittleness number from size effect, with application to rock and concrete",
     "year": 1990
+  },
+  "doi:10.1007/bf00532146": {
+    "fetched": "2026-11-28",
+    "first_author": "Linkwitz",
+    "found": true,
+    "journal": "Ingenieur-Archiv",
+    "title": "Einige Bemerkungen zur Berechnung von vorgespannten Seilnetzkonstruktionen",
+    "year": 1971
   },
   "doi:10.1007/bf01418933": {
     "fetched": "2026-11-04",
@@ -439,6 +455,14 @@
     "title": "Stability of Persistence Diagrams",
     "year": 2007
   },
+  "doi:10.1007/s00454-019-00058-1": {
+    "fetched": "2026-11-29",
+    "first_author": "Exoo",
+    "found": true,
+    "journal": "Discrete & Computational Geometry",
+    "title": "The Chromatic Number of the Plane is At Least 5: A New Proof",
+    "year": 2019
+  },
   "doi:10.1007/s11856-011-0061-1": {
     "fetched": "2026-11-24",
     "first_author": "Elkin",
@@ -502,6 +526,14 @@
     "journal": "Solar Energy",
     "title": "The radiative cooling of selective surfaces",
     "year": 1975
+  },
+  "doi:10.1016/0045-7825(74)90045-0": {
+    "fetched": "2026-11-28",
+    "first_author": "Schek",
+    "found": true,
+    "journal": "Computer Methods in Applied Mechanics and Engineering",
+    "title": "The force density method for form finding and computation of general networks",
+    "year": 1974
   },
   "doi:10.1016/0097-3165(75)90071-0": {
     "fetched": "2026-11-21",
@@ -815,6 +847,14 @@
     "title": "Mechanical performance of wall structures in 3D printing processes: Theory, design tools and experiments",
     "year": 2018
   },
+  "doi:10.1016/j.ijsolstr.2012.08.008": {
+    "fetched": "2026-11-28",
+    "first_author": "Veenendaal",
+    "found": true,
+    "journal": "International Journal of Solids and Structures",
+    "title": "An overview and comparison of structural form finding methods for general networks",
+    "year": 2012
+  },
   "doi:10.1016/j.ipl.2018.11.006": {
     "fetched": "2026-11-21",
     "first_author": "Polak",
@@ -943,6 +983,14 @@
     "title": "EnergyPlus: creating a new-generation building energy simulation program",
     "year": 2001
   },
+  "doi:10.1016/s1385-7258(51)50053-7": {
+    "fetched": "2026-11-29",
+    "first_author": "de Bruijn",
+    "found": true,
+    "journal": "Indagationes Mathematicae (Proceedings)",
+    "title": "A Colour Problem for Infinite Graphs and a Problem in the Theory of Relations",
+    "year": 1951
+  },
   "doi:10.1017/9781108778633": {
     "fetched": "2026-11-20",
     "first_author": "Hull",
@@ -982,6 +1030,14 @@
     "journal": "Forum of Mathematics, Pi",
     "title": "A FORMAL PROOF OF THE KEPLER CONJECTURE",
     "year": 2017
+  },
+  "doi:10.1017/s0008439500025765": {
+    "fetched": "2026-11-29",
+    "first_author": "",
+    "found": true,
+    "journal": "Canadian Mathematical Bulletin",
+    "title": "Solutions",
+    "year": 1961
   },
   "doi:10.1017/s0305004100032680": {
     "fetched": "2026-11-14",
@@ -1791,6 +1847,14 @@
     "title": "XLV. <i>On reciprocal figures and diagrams of forces</i>",
     "year": 1864
   },
+  "doi:10.1080/14786448208628425": {
+    "fetched": "2026-11-28",
+    "first_author": "Rayleigh",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "XX.\n                    <i>On the equilibrium of liquid conducting masses charged with electricity</i>",
+    "year": 1882
+  },
   "doi:10.1080/2151237x.2006.10129220": {
     "fetched": "2026-11-24",
     "first_author": "Kallay",
@@ -2567,6 +2631,14 @@
     "title": "Observing the Progressive Decoherence of the “Meter” in a Quantum Measurement",
     "year": 1996
   },
+  "doi:10.1103/physrevlett.79.217": {
+    "fetched": "2026-11-28",
+    "first_author": "Gañán-Calvo",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Cone-Jet Analytical Extension of Taylor's Electrostatic Solution and the Asymptotic Universal Scaling Laws in Electrospraying",
+    "year": 1997
+  },
   "doi:10.1103/physrevlett.80.2245": {
     "fetched": "2026-11-09",
     "first_author": "Wootters",
@@ -3095,6 +3167,14 @@
     "title": "Around-the-World Atomic Clocks: Observed Relativistic Time Gains",
     "year": 1972
   },
+  "doi:10.1126/science.2675315": {
+    "fetched": "2026-11-28",
+    "first_author": "Fenn",
+    "found": true,
+    "journal": "Science",
+    "title": "Electrospray Ionization for Mass Spectrometry of Large Biomolecules",
+    "year": 1989
+  },
   "doi:10.1126/science.aaa3974": {
     "fetched": "2026-11-04",
     "first_author": "Kim",
@@ -3494,6 +3574,14 @@
     "journal": "International Journal of Space Structures",
     "title": "An Overview of Historical and Contemporary Concrete Shells, Their Construction and Factors in Their General Disappearance",
     "year": 2015
+  },
+  "doi:10.1260/0266351991494722": {
+    "fetched": "2026-11-29",
+    "first_author": "Barnes",
+    "found": true,
+    "journal": "International Journal of Space Structures",
+    "title": "Form Finding and Analysis of Tension Structures by Dynamic Relaxation",
+    "year": 1999
   },
   "doi:10.12942/lrr-2003-1": {
     "fetched": "2026-11-08",
@@ -3998,6 +4086,14 @@
     "journal": "Canadian Journal of Mathematics",
     "title": "Combinatorial Relations and Chromatic Graphs",
     "year": 1955
+  },
+  "doi:10.4171/jems/236": {
+    "fetched": "2026-11-29",
+    "first_author": "de Oliveira Filho",
+    "found": true,
+    "journal": "Journal of the European Mathematical Society",
+    "title": "Fourier analysis, linear programming, and densities of distance avoiding sets in $\\mathbb{R}^n$",
+    "year": 2010
   },
   "doi:10.4324/9780080556000": {
     "fetched": "2026-11-04",
@@ -4617,6 +4713,18 @@
     "unclassified": 1,
     "year": 2010
   },
+  "scite:10.1007/978-0-387-74642-5": {
+    "citing_publications": 371,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "mentioning": 77,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 80,
+    "unclassified": 3
+  },
   "scite:10.1007/978-3-030-79876-5_37": {
     "citing_publications": 685,
     "classification_provenance": "Scite ML citation classification",
@@ -4782,6 +4890,18 @@
     "total_smart_citations": 2266,
     "unclassified": 1,
     "year": 2002
+  },
+  "scite:10.1007/s00454-019-00058-1": {
+    "citing_publications": 49,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "mentioning": 30,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 30,
+    "unclassified": 0
   },
   "scite:10.1016/0020-7683(86)90014-4": {
     "citing_publications": 833,
@@ -5109,6 +5229,18 @@
     "unclassified": 36,
     "year": 2001
   },
+  "scite:10.1016/s1385-7258(51)50053-7": {
+    "citing_publications": 327,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "mentioning": 161,
+    "retracted": false,
+    "supporting": 1,
+    "total_smart_citations": 176,
+    "unclassified": 14
+  },
   "scite:10.1017/cbo9781107050310": {
     "citing_publications": 484,
     "contrasting": 0,
@@ -5136,6 +5268,18 @@
     "total_smart_citations": 257,
     "unclassified": 6,
     "year": 2017
+  },
+  "scite:10.1017/s0008439500025765": {
+    "citing_publications": 3,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
   },
   "scite:10.1021/acscatal.0c04525": {
     "citing_publications": 1009,
@@ -5660,6 +5804,7 @@
   },
   "scite:10.1080/10867651.1996.10487458": {
     "citing_publications": 313,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-24",
     "found": true,
@@ -5667,11 +5812,11 @@
     "retracted": false,
     "supporting": 0,
     "total_smart_citations": 138,
-    "unclassified": 1,
-    "classification_provenance": "Scite ML citation classification"
+    "unclassified": 1
   },
   "scite:10.1080/2151237x.2006.10129220": {
     "citing_publications": 15,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-24",
     "found": true,
@@ -5679,8 +5824,7 @@
     "retracted": false,
     "supporting": 0,
     "total_smart_citations": 4,
-    "unclassified": 0,
-    "classification_provenance": "Scite ML citation classification"
+    "unclassified": 0
   },
   "scite:10.1086/148307": {
     "citing_publications": 2869,
@@ -6680,6 +6824,7 @@
   },
   "scite:10.1109/mcg.1984.6429334": {
     "citing_publications": 121,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-24",
     "found": true,
@@ -6687,8 +6832,7 @@
     "retracted": false,
     "supporting": 0,
     "total_smart_citations": 10,
-    "unclassified": 0,
-    "classification_provenance": "Scite ML citation classification"
+    "unclassified": 0
   },
   "scite:10.1109/tac.2016.2638961": {
     "citing_publications": 3385,
@@ -7018,6 +7162,7 @@
   },
   "scite:10.1145/2461912.2461957": {
     "citing_publications": 296,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-24",
     "found": true,
@@ -7025,11 +7170,11 @@
     "retracted": false,
     "supporting": 0,
     "total_smart_citations": 26,
-    "unclassified": 0,
-    "classification_provenance": "Scite ML citation classification"
+    "unclassified": 0
   },
   "scite:10.1145/2601097.2601157": {
     "citing_publications": 187,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-24",
     "found": true,
@@ -7037,8 +7182,7 @@
     "retracted": false,
     "supporting": 0,
     "total_smart_citations": 24,
-    "unclassified": 0,
-    "classification_provenance": "Scite ML citation classification"
+    "unclassified": 0
   },
   "scite:10.1145/3372885.3373824": {
     "citing_publications": 458,
@@ -7452,6 +7596,18 @@
     "unclassified": 0,
     "year": 2025
   },
+  "scite:10.4171/jems/236": {
+    "citing_publications": 49,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "mentioning": 61,
+    "retracted": false,
+    "supporting": 3,
+    "total_smart_citations": 64,
+    "unclassified": 0
+  },
   "scite:10.48550/arxiv.2205.01833": {
     "citing_publications": 575,
     "contrasting": 0,
@@ -7601,61 +7757,5 @@
     "total_smart_citations": 1212,
     "unclassified": 62,
     "year": 2018
-  },
-  "doi:10.1016/0045-7825(74)90045-0": {
-    "fetched": "2026-11-28",
-    "first_author": "Schek",
-    "found": true,
-    "journal": "Computer Methods in Applied Mechanics and Engineering",
-    "title": "The force density method for form finding and computation of general networks",
-    "year": 1974
-  },
-  "doi:10.1007/bf00532146": {
-    "fetched": "2026-11-28",
-    "first_author": "Linkwitz",
-    "found": true,
-    "journal": "Ingenieur-Archiv",
-    "title": "Einige Bemerkungen zur Berechnung von vorgespannten Seilnetzkonstruktionen",
-    "year": 1971
-  },
-  "doi:10.1016/j.ijsolstr.2012.08.008": {
-    "fetched": "2026-11-28",
-    "first_author": "Veenendaal",
-    "found": true,
-    "journal": "International Journal of Solids and Structures",
-    "title": "An overview and comparison of structural form finding methods for general networks",
-    "year": 2012
-  },
-  "doi:10.1080/14786448208628425": {
-    "fetched": "2026-11-28",
-    "first_author": "Rayleigh",
-    "found": true,
-    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
-    "title": "XX.\n                    <i>On the equilibrium of liquid conducting masses charged with electricity</i>",
-    "year": 1882
-  },
-  "doi:10.1103/physrevlett.79.217": {
-    "fetched": "2026-11-28",
-    "first_author": "Gañán-Calvo",
-    "found": true,
-    "journal": "Physical Review Letters",
-    "title": "Cone-Jet Analytical Extension of Taylor's Electrostatic Solution and the Asymptotic Universal Scaling Laws in Electrospraying",
-    "year": 1997
-  },
-  "doi:10.1126/science.2675315": {
-    "fetched": "2026-11-28",
-    "first_author": "Fenn",
-    "found": true,
-    "journal": "Science",
-    "title": "Electrospray Ionization for Mass Spectrometry of Large Biomolecules",
-    "year": 1989
-  },
-  "doi:10.1260/0266351991494722": {
-    "fetched": "2026-11-29",
-    "first_author": "Barnes",
-    "found": true,
-    "journal": "International Journal of Space Structures",
-    "title": "Form Finding and Analysis of Tension Structures by Dynamic Relaxation",
-    "year": 1999
   }
 }

@@ -379,6 +379,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Progresiones de Tres Términos y Esferas",
         "Cómo los cascarones esféricos de Behrend, el método del círculo de Roth y el cribado de Kelley y Meka acotan conjuntos sin progresiones de tres términos.",
     ),
+    "m17": (
+        "Chromatic Number of the Plane & Moser Spindles",
+        "How the seven-vertex Moser spindle, a seven-color hexagonal tiling and finite five-chromatic graphs frame the open Hadwiger–Nelson window.",
+        "Número Cromático del Plano y Husos de Moser",
+        "Cómo el huso de Moser de siete vértices, un mosaico hexagonal de siete colores y grafos finitos de cinco colores acotan la ventana de Hadwiger–Nelson.",
+    ),
 }
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).

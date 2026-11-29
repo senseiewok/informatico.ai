@@ -2264,10 +2264,91 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m16", barrierOut.textContent);
         return;
       }
+      if (slug === "m17") {
+        // Folio M.17: Hadwiger-Nelson chromatic number of the plane.
+        // Constants match skills/math/m17/verify_m17_plane_chromatic.py, which fails if they drift.
+        const M17_HEX_GAP_RATIO = 1.322876; // sqrt(7) / 2
+        const M17_D_MIN = 0.755929; // 2 / sqrt(7)
+        const M17_THETA_STAR_DEG = 33.557310; // 2 * arcsin(1 / (2 * sqrt(3)))
+        const dTile = parseFloat(mathPrimeInput.value);
+        const thetaDeg = parseFloat(mathClauseInput.value);
+        const dSame = M17_HEX_GAP_RATIO * dTile;
+        const marginIn = 1.0 - dTile;
+        const marginSame = dSame - 1.0;
+        const margin = Math.min(marginIn, marginSame);
+        const valid7 = dTile < 1.0 && dSame > 1.0;
+        const chordLen = 2.0 * Math.sqrt(3.0) * Math.sin(((thetaDeg * Math.PI) / 180.0) / 2.0);
+        const chordDelta = Math.abs(chordLen - 1.0);
+        const regimeText = valid7
+          ? "Valid 7-Coloring"
+          : (dTile >= 1.0 ? "Unit Pair Inside One Tile" : "Same-Color Clash Across Tiles");
+
+        if (primeLabel) primeLabel.textContent = `d = ${dTile.toFixed(2)}`;
+        if (clauseLabel) clauseLabel.textContent = `θ = ${thetaDeg.toFixed(2)}°`;
+        if (inlinePrime) inlinePrime.textContent = `d = ${dTile.toFixed(2)}`;
+        if (barrierOut) {
+          barrierOut.textContent = `d_same = ${dSame.toFixed(4)} (d_in = ${dTile.toFixed(4)} · ratio √7/2 = 1.3229)`;
+        }
+        if (fluxOut) {
+          const sign = margin >= 0 ? "+" : "";
+          fluxOut.textContent = `Margin ${sign}${margin.toFixed(4)} · ${regimeText} (window ${M17_D_MIN.toFixed(4)} < d < 1.0000)`;
+        }
+        if (ethOut) {
+          const lockLbl = chordDelta < 0.005
+            ? "unit edge closed"
+            : (chordLen < 1.0 ? "tips inside 1" : (thetaDeg < 59.5 ? "tips apart, 12 3-col." : "tips apart"));
+          ethOut.textContent = `L_tip(${thetaDeg.toFixed(2)}°) = ${chordLen.toFixed(4)} (${lockLbl} · θ* = ${M17_THETA_STAR_DEG.toFixed(4)}°)`;
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · Moser (7v, 11e, 384 4-col.) · Golomb (10v, 18e, 2,280 4-col.) · Open χ(ℝ²) ∈ {5, 6, 7}";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", valid7 ? "false" : "true");
+
+        const mapBarH = (val) => Math.max(8, Math.min(130, Math.round((val / 1.8) * 124)));
+        const hIn = mapBarH(dTile);
+        const hSame = mapBarH(dSame);
+        const hChord = mapBarH(chordLen);
+        const dinBar = document.getElementById("tp-m17-din-bar");
+        const dsameBar = document.getElementById("tp-m17-dsame-bar");
+        const chordBar = document.getElementById("tp-m17-chord-bar");
+        const dinLbl = document.getElementById("tp-m17-din-lbl");
+        const dsameLbl = document.getElementById("tp-m17-dsame-lbl");
+        const chordLbl = document.getElementById("tp-m17-chord-lbl");
+        const m17Status = document.getElementById("tp-m17-status-lbl");
+        if (dinBar) {
+          dinBar.setAttribute("y", String(176 - hIn));
+          dinBar.setAttribute("height", String(hIn));
+        }
+        if (dsameBar) {
+          dsameBar.setAttribute("y", String(176 - hSame));
+          dsameBar.setAttribute("height", String(hSame));
+        }
+        if (chordBar) {
+          chordBar.setAttribute("y", String(176 - hChord));
+          chordBar.setAttribute("height", String(hChord));
+        }
+        if (dinLbl) {
+          dinLbl.setAttribute("y", String(170 - hIn));
+          dinLbl.textContent = dTile.toFixed(4);
+        }
+        if (dsameLbl) {
+          dsameLbl.setAttribute("y", String(170 - hSame));
+          dsameLbl.textContent = dSame.toFixed(4);
+        }
+        if (chordLbl) {
+          chordLbl.setAttribute("y", String(170 - hChord));
+          chordLbl.textContent = chordLen.toFixed(4);
+        }
+        if (m17Status) {
+          m17Status.textContent = `d = ${dTile.toFixed(2)} · d_same = ${dSame.toFixed(4)} · ${regimeText} · L_tip = ${chordLen.toFixed(4)}`;
+        }
+        if (barrierOut) syncSvgStageTelemetry("m17", barrierOut.textContent);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

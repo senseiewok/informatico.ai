@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 60-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 60,
+  "title": "Informatico.ai — 7-Volume, 61-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 61,
   "pillars": {
     "engineering": [
       {
@@ -7268,6 +7268,124 @@
         },
         "headline": "How many numbers before an evenly spaced trio?",
         "headline_es": "¿Cuántos números caben sin un trío equiespaciado?"
+      },
+      {
+        "folio_id": "M.17",
+        "slug": "m17",
+        "pillar": "math",
+        "category_code": "M",
+        "parent_folios": [
+          "M.13",
+          "M.14",
+          "M.15",
+          "M.16"
+        ],
+        "lineage_mode": "CONTINUATION · Extends M.13 Graph Capacity, M.14 Sphere Packing & M.15 Ramsey Bounds",
+        "title": "The Chromatic Number of the Plane: Moser Spindles, Hexagonal Tilings & the Open {5, 6, 7} Window",
+        "subtitle": "How a seven-vertex unit-distance linkage rules out three colors on the flat plane, how a periodic seven-color hexagonal tiling opens a diameter window from 0.7559 to 1, and how finite five-chromatic graphs narrow the open Hadwiger–Nelson question to five, six, or seven colors.",
+        "date_published": "2026-11-29",
+        "date_redated": "2026-11-29",
+        "current_edition": "REV 1.0",
+        "status_badge": "DISCRETE GEOMETRY BOUNDS · REV 1.0",
+        "primary_kernel": "skills/math/m17/verify_m17_plane_chromatic.py",
+        "governing_law": "5 ≤ χ(ℝ²) ≤ 7 · d_in = d < 1 < d_same = (√7 / 2) d  ⇔  d ∈ (2 / √7, 1) · L_tip(θ) = 2 √3 sin(θ / 2) = 1 at θ* = 2 arcsin(1 / (2 √3))",
+        "colophon": {
+          "identifier": "M.17 · Chromatic Number of the Plane & Hadwiger–Nelson Bounds · REV 1.0",
+          "kernels": "Moser Spindle (7v, 11e) · Golomb Graph (10v, 18e) · 7-Color Hexagonal Tiling Gap · Exhaustive Backtracking",
+          "benchmarks": "Computed offline: Moser (7v, 11e, 0 three-colorings, 384 four-colorings, α = 2, 7/α = 3.5) · Golomb (10v, 18e, 0 three-colorings, 2,280 four-colorings, α = 4) · Hex tiling d_min = 0.7559, d_bal = 0.8610, d_same(0.88) = 1.1641 · θ* = 33.5573°",
+          "bridge": "Extends M.13/M.14/M.15/M.16 · Finite unit-distance obstructions, lattice tilings and open combinatorial gaps"
+        },
+        "sliders": [
+          {
+            "label": "Hexagon Tile Diameter (d)",
+            "min": 0.5,
+            "max": 1.1,
+            "step": 0.01,
+            "value": 0.88,
+            "unit": "d = "
+          },
+          {
+            "label": "Spindle Rotation Angle (θ)",
+            "min": 10.0,
+            "max": 55.0,
+            "step": 0.01,
+            "value": 33.56,
+            "unit": "°"
+          }
+        ],
+        "steps": [
+          "Stage 1 (Compactness and the Four-Color Floor, 1951–1961): Coloring every point of the infinite Euclidean plane without a monochromatic pair at distance one reduces to finite subgraphs through the compactness theorem of de Bruijn and Erdős (1951, DOI 10.1016/S1385-7258(51)50053-7). In this folio's verifier, the seven-vertex, eleven-edge Moser spindle (Moser & Moser 1961, DOI 10.1017/S0008439500025765) is built from two 60-degree unit rhombi rotated apart by θ* = 2 arcsin(1 / (2√3)) ≈ 33.5573°. Exhaustive backtracking finds 0 proper 3-colorings and 384 proper 4-colorings, whereas dropping the eleventh tip-to-tip edge immediately allows 12 proper 3-colorings.",
+          "Stage 2 (Comparing Moser and Golomb Four-Chromatic Obstructions): The folio's verifier also builds the ten-vertex, eighteen-edge Golomb unit-distance graph from a center, a regular unit hexagon on the unit circle, and an inner unit equilateral triangle of circumradius 1/√3 rotated by ψ = arccos(1 / (2√3)) ≈ 73.2213°. Exhaustive search counts 0 proper 3-colorings and 2,280 proper 4-colorings. Yet the two graphs differ sharply in packing ratio: the Moser spindle has independence number α = 2 (ratio |V|/α = 7/2 = 3.5), while the Golomb graph has α = 4 (ratio 10/4 = 2.5 < 3) and still forces four colors through structural coupling.",
+          "Stage 3 (The Seven-Color Hexagonal Ceiling and Its Open Diameter Window): Tiling the plane with half-open flat-top regular hexagons of diameter d = 2r on the dual triangular lattice and coloring cell (i, j) by (i − 2j) mod 7 puts the nearest matching centers at distance √21 r. Measuring the minimum polygon-to-polygon distance between matching hexagons gives d_same(d) = (√7 / 2) d ≈ 1.3229 d, wider than the circumcircle lower bound ((√21 − 2) / 2) d ≈ 1.2913 d. Requiring d_in = d < 1 < d_same opens the interval d ∈ (2/√7, 1) ≈ (0.7559, 1.0000), balanced at d_bal = 4 / (2 + √7) ≈ 0.8610. Exhaustive search over all periodic linear lattice k-colorings of regular hexagons shows d_same / d_in ≤ 0.5000 for k = 4 or 5 and √3 / 2 ≈ 0.8660 for k = 6.",
+          "Stage 4 (Five-Chromatic Finite Graphs and the Open {5, 6, 7} Window, 2018–2020): Aubrey de Grey (2018, arXiv:1804.02385) announced a family of finite unit-distance graphs in the plane that are not 4-colorable, with the smallest reported graph having 1,581 vertices, lifting the lower bound to five. Exoo and Ismailescu (2020, DOI 10.1007/s00454-019-00058-1; preprint arXiv:1805.00157) published an alternate construction showing any 4-coloring of the plane contains a monochromatic unit pair. Using clausal proof minimization, Heule (2018, arXiv:1805.12181) reported 553-vertex 5-chromatic graphs, and Parts (2020, arXiv:2010.12665) reported a 509-vertex, 2,442-edge graph. Separately, de Oliveira Filho and Vallentin (2010, DOI 10.4171/JEMS/236) used Fourier analysis and linear programming to bound the upper density of measurable distance-avoiding sets in ℝ^n, a distinct measurable-coloring setting. Whether χ(ℝ²) equals 5, 6, or 7 remains open."
+        ],
+        "readouts": [
+          {
+            "label": "Same-Color Hexagon Gap (d_same)",
+            "value": "d_same = 1.1641 (d_in = 0.8800 · ratio √7/2 = 1.3229)"
+          },
+          {
+            "label": "7-Color Tiling Margin & Regime",
+            "value": "Margin +0.1200 · Valid 7-Coloring (window 0.7559 < d < 1.0000)"
+          },
+          {
+            "label": "Spindle Tip-to-Tip Chord L_tip(θ)",
+            "value": "L_tip(33.56°) = 1.0001 (unit edge closed · θ* = 33.5573°)"
+          },
+          {
+            "label": "Finite Obstructions & Open Window (Fixed Text)",
+            "value": "Fixed Text · Moser (7v, 11e, 384 4-col.) · Golomb (10v, 18e, 2,280 4-col.) · Open χ(ℝ²) ∈ {5, 6, 7}"
+          }
+        ],
+        "spec_plate": {
+          "division": "MODEL PLATE · HADWIGER–NELSON UNIT-DISTANCE BOUNDS",
+          "title": "Moser Spindle (7v, 11e), Golomb Graph (10v, 18e) & 7-Color Hexagonal Tiling",
+          "body": "Offline Python verification (skills/math/m17/verify_m17_plane_chromatic.py) recomputes planar coordinates, exhaustive 3- and 4-coloring counts, independence numbers, and vertex-to-segment polygon distances for the periodic 7-color hexagonal tiling (rule (i − 2j) mod 7). Published 5-chromatic graph vertex counts (1,581; 553; 509) are attributed to their cited abstracts and are not reconstructed by the small-graph verifier on this page.",
+          "meta": "References: de Bruijn & Erdős 1951 (DOI 10.1016/S1385-7258(51)50053-7) · Moser & Moser 1961 (DOI 10.1017/S0008439500025765) · Soifer 2009 (DOI 10.1007/978-0-387-74642-5) · de Oliveira Filho & Vallentin 2010 (DOI 10.4171/JEMS/236) · Exoo & Ismailescu 2020 (DOI 10.1007/s00454-019-00058-1)"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE M.17-A · WHY HEXAGONS BEAT THEIR CIRCUMCIRCLES",
+          "body": "Replacing each hexagon by its circumscribed disk of diameter d gives a conservative gap of ((√21 − 2) / 2) d ≈ 1.2913 d and a tighter lower bound d > 0.7744. Because a regular hexagon sits inside its circumcircle, measuring polygon-to-polygon vertex separation recovers (√7 / 2) d ≈ 1.3229 d and widens the valid diameter window down to d > 2/√7 ≈ 0.7559."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE M.17-B · NOT A PLANAR MAP-COLORING PROBLEM",
+          "body": "Four colors suffice for every planar map of countries sharing borders, yet five or more are needed here. The reason is simple: edges in the unit-distance graph connect every pair of points one unit apart and cross freely in the plane, so the graph is far from planar."
+        },
+        "skill": {
+          "filename": "plane-chromatic-number-SKILL.md",
+          "name": "plane-chromatic-number",
+          "description": "AI-agnostic skill for Hadwiger–Nelson unit-distance bounds: Moser spindle and Golomb graph backtracking, 7-color hexagonal tiling boundary gaps, and separating ordinary χ(ℝ²) from measurable density bounds.",
+          "rules": [
+            "Keep the ordinary chromatic number χ(ℝ²) ∈ {5, 6, 7} separate from measurable chromatic bounds and density linear programs such as de Oliveira Filho & Vallentin (2010).",
+            "When constructing the 7-color periodic hexagonal tiling on the 60-degree dual lattice e_1 = r(3/2, √3/2), e_2 = r(0, √3), use (i − 2j) mod 7 (not (i + 2j) mod 7, which collides at offset (2, −1)).",
+            "Compute polygon-to-polygon distance d_same = (√7 / 2) d for regular hexagons of diameter d so the valid open window is d ∈ (2/√7, 1) ≈ (0.7559, 1.0000), and note half-open boundary assignment.",
+            "Verify every finite unit-distance graph by checking all edge lengths to machine precision and running exhaustive backtracking before claiming χ ≥ 4, and state plainly which larger 5-chromatic counts come from cited abstracts rather than local computation."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-11-29",
+            "summary": "REV 1.0 (Published 2026-11-29): Volume VII Mathematics folio on the Hadwiger–Nelson chromatic number of the plane, pairing Moser spindle and Golomb graph backtracking with the 7-color hexagonal tiling gap window and 2018–2020 five-chromatic abstracts.",
+            "opus": "Independent verification: all five cited DOIs resolved on Crossref and Scite on 2026-11-29 with zero retraction notices; arXiv abstracts (1804.02385, 1805.00157, 1805.12181, 2010.12665) were read and cited strictly for what those abstracts state. All geometric coordinates, coloring counts, independence numbers, and tiling gaps are recomputed offline by skills/math/m17/verify_m17_plane_chromatic.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "16 MIN READ",
+        "word_count": "3,400 WORDS",
+        "scite": {
+          "doi": "10.1007/s00454-019-00058-1",
+          "fetched_on": "2026-11-29",
+          "citing_publications": 49,
+          "supporting": 0,
+          "mentioning": 30,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite Smart Citation Index entry for Exoo & Ismailescu, \"The Chromatic Number of the Plane is At Least 5: A New Proof\" (Discrete & Computational Geometry, DOI 10.1007/s00454-019-00058-1), fetched 2026-11-29 [observed: Scite ML citation classification, accessed 2026-11-29]: 49 citing publications, with 0 supporting, 30 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that paper rather than this folio."
+        },
+        "headline": "How many colors keep unit-spaced points apart?",
+        "headline_es": "¿Cuántos colores separan puntos a distancia uno?"
       }
     ]
   },
@@ -7391,9 +7509,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY & 3-AP BOUNDS · 12 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey & 3-AP Bounds",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), and Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP & PLANE CHROMATIC BOUNDS · 13 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP & Plane Chromatic Bounds",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), and Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -7407,7 +7525,8 @@
         "m13",
         "m14",
         "m15",
-        "m16"
+        "m16",
+        "m17"
       ]
     }
   ]

@@ -1576,6 +1576,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("CUERDA", "Segmento recto entre dos puntos distintos de una esfera cuyo punto medio cae en el interior", "Acto II"),
         ],
     },
+    "m17": {
+        "title_en": "Folio M.17 · Chromatic Number of the Plane & Hadwiger–Nelson Crossword",
+        "title_es": "Folio M.17 · Crucigrama del Número Cromático del Plano y Hadwiger–Nelson",
+        "en": [
+            ("SPINDLE", "Seven-vertex, eleven-edge Moser unit-distance linkage that rules out 3-colorings", "Act I"),
+            ("HEXAGON", "Regular six-sided tile whose 7-color periodic lattice separates unit pairs inside d in (2/sqrt(7), 1)", "Act II"),
+            ("GOLOMB", "Ten-vertex, eighteen-edge unit-distance graph with 2,280 four-colorings and independence number 4", "Act II"),
+            ("RHOMBUS", "Four-vertex unit frame made of two equilateral triangles whose long diagonal has length sqrt(3)", "Act II"),
+            ("CHORD", "Tip-to-tip segment of length 2*sqrt(3)*sin(theta/2) closing the eleventh unit edge at 33.5573 degrees", "Act II"),
+            ("PLANE", "Infinite Euclidean surface whose chromatic number remains open in {5, 6, 7}", "Act I"),
+        ],
+        "es": [
+            ("HEXAGONO", "Polígono regular de seis lados cuyo mosaico periódico de siete colores acota el techo del plano", "Acto II"),
+            ("MOSAICO", "Recubrimiento periódico con regla (i − 2j) mod 7 cuya brecha mínima es (raíz de 7 / 2) d", "Acto II"),
+            ("ROMBO", "Marco de cuatro vértices formado por dos triángulos equiláteros unidos por un lado unidad", "Acto II"),
+            ("HUSO", "Enlace rígido de Moser con siete vértices y once aristas que descarta tres colores", "Acto I"),
+            ("GOLOMB", "Grafo de distancia unidad de diez vértices y dieciocho aristas con 2,280 coloraciones en cuatro colores", "Acto II"),
+            ("PLANO", "Superficie euclidiana infinita cuyo número cromático sigue abierto en {5, 6, 7}", "Acto I"),
+        ],
+    },
     "cc01": {
         "title_en": "CC.01 · Golf GTI Chassis, Boost & Transaxle Crossword",
         "title_es": "CC.01 · Crucigrama de Chasis, Turbo y Transmisión del Golf GTI",

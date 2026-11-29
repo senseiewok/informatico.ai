@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 60 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 61 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (102 SKILL.md companions, 53 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (103 SKILL.md companions, 54 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -98,6 +98,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [M.14 Sphere Packing, Cohn–Elkies Bounds & Open Gaps](https://informatico.ai/math/m14/): How Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and Laguerre bounds meet open gaps in dimension four.
 - [M.15 Diagonal Ramsey Numbers & the Book Algorithm](https://informatico.ai/math/m15/): How Paley quadratic residues, Erdős random coin-flip floors and the 2026 book algorithm frame diagonal Ramsey numbers, with R(5, 5) open in [43, 46].
 - [M.16 Three-Term Progressions & Behrend Spheres](https://informatico.ai/math/m16/): How Felix Behrend's curved high-dimensional shells, Klaus Roth's circle method and Kelley–Meka sifting bound sets free of three-term progressions.
+- [M.17 Chromatic Number of the Plane & Moser Spindles](https://informatico.ai/math/m17/): How the seven-vertex Moser spindle, a seven-color hexagonal tiling and finite five-chromatic graphs frame the open Hadwiger–Nelson window.
 
 ## Grand Challenges & Open Problems Crucible (B.01–B.06)
 
