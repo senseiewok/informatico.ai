@@ -1870,7 +1870,7 @@ export function initPlateSolvers(scope = document) {
         }
         if (ethOut) {
           ethOut.textContent = dVal === 8
-            ? `${ratio.toFixed(4)}x (Viazovska modular limit: 1.0000x)`
+            ? `${ratio.toFixed(4)}x (E_8 density, shown optimal: 1.0000x)`
             : dVal === 24
               ? `${ratio.toFixed(4)}x (CKMRV modular limit: 1.0000x)`
               : ceApprox
