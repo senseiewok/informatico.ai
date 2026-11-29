@@ -6,6 +6,18 @@ SLUG = 'e10'
 
 PILLAR = 'engineering'
 
+_SCITE = {'doi': '10.1016/j.cemconres.2018.04.005',
+          'fetched_on': '2026-11-29',
+          'citing_publications': 1330,
+          'supporting': 6,
+          'mentioning': 544,
+          'contrasting': 0,
+          'retracted': False,
+          'summary': 'Scite index entry for Roussel 2018 (DOI 10.1016/j.cemconres.2018.04.005), '
+                     'fetched 2026-11-29: 1,330 citing publications (6 supporting, 544 '
+                     'mentioning, 0 contrasting citation statements) and no retraction notice. '
+                     'These counts describe that one paper, not this folio.'}
+
 FOLIO = {'folio_id': 'E.10',
  'slug': 'e10',
  'pillar': 'engineering',
@@ -16,18 +28,21 @@ FOLIO = {'folio_id': 'E.10',
  'title': '3D Concrete Printing (3DCP) Extrusion Rheology & Buildability: Roussel Thixotropic '
           'Structuration, Elastic Buckling vs. Plastic Collapse & Robotic Toolpath Control',
  'subtitle': "Continuing Folio E.02's concrete slickline rheology and A.01's funicular shells: how "
-             "Nicolas Roussel's thixotropic structuration rate A_thix and Suiker's buckling laws "
-             'govern formwork-free robotic construction.',
+             "Nicolas Roussel's thixotropic structuration rate A_thix and Suiker's buckling analysis "
+             'frame formwork-free robotic extrusion. An explanation, not a design method.',
  'date_published': '2026-11-03',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.1',
  'status_badge': '3DCP ADDITIVE CIVIL · REV 1.1',
- 'primary_kernel': 'tools/continuum_verify.py',
+ 'primary_kernel': 'tools/folios/engineering/e10.py',
+ 'kernel_verdict': 'Not independently verified',
+ 'kernel_verdict_es': 'Sin verificación independiente',
  'governing_law': 'τ_0(t) = τ_{0,0} + A_thix t · H_plast = √3 τ_0(t)/(ρg) (von Mises)',
  'colophon': {'identifier': 'E.10 · 3D Concrete Printing Rheology & Buildability',
               'kernels': 'Roussel Thixotropy A_thix · Suiker Elastic Buckling vs. Plastic Collapse',
-              'benchmarks': 'Model, ρ = 2,200 kg/m³ assumed: A_thix = 0.85 Pa/s < ρ g v_build/√3 = '
-                            '5.5 Pa/s at v_build = 1.6 m/hr ⇒ base yields at H ≈ 0.04 m',
+              'benchmarks': 'Model (ρ = 2,200 kg/m³, g = 9.81 m/s², τ_{0,0} = 420 Pa assumed): '
+                            'A_thix = 0.85 Pa/s < ρ g v_build/√3 = 5.5 Pa/s at v_build = 1.6 m/hr '
+                            '⇒ base yields at H ≈ 0.04 m',
               'bridge': 'Continues E.02/A.01'},
  'sliders': [{'label': 'Thixotropic Structuration Rate (A_thix)',
               'min': 0.2,
@@ -41,62 +56,66 @@ FOLIO = {'folio_id': 'E.10',
               'step': 0.1,
               'value': 1.6,
               'unit': ' m/hr'}],
- 'steps': ['Stage 1 (Nozzle Shear Rejuvenation, Continuing E.02): High shear inside the robotic '
-           'printhead breaks colloidal links; this folio takes an illustrative initial yield stress '
-           'τ_{0,0} = 420 Pa at deposition.',
-           'Stage 2 (Roussel Linear Thixotropic Structuration): At rest, flocculation and early '
-           'hydration rebuild static yield stress, modeled as τ_0(t) = τ_{0,0} + A_thix t (A_thix '
-           '= 0.85 Pa/s). The linear law is a short-time approximation; over longer times strength '
-           'can grow faster than linearly.',
-           'Stage 3 (Plastic Yield vs. Suiker Buckling): The bottom layer must resist gravity shear '
-           'τ_b = ρ g H / √3 (the von Mises criterion). With ρ = 2,200 kg/m³ (assumed) and '
-           'v_build = 1.6 m/hr, gravity shear grows at 5.5 Pa/s against A_thix = 0.85 Pa/s, so '
-           'in this model the base yields at H ≈ 0.04 m. Self-weight elastic buckling (Suiker '
-           '2018) also limits wall height; it is not computed on this page.',
-           'Stage 4 (Corrugated Funicular Toolpath, Continuing A.01): Corrugating the toolpath '
-           'raises the wall\'s second moment of area and so its buckling resistance; this folio '
-           'does not compute by how much, or how much cement it saves.'],
- 'readouts': [{'label': 'Plastic Collapse Height (model, defaults)',
+ 'steps': ['Stage 1 (Nozzle Shear Rejuvenation, Continuing E.02): High shear inside the printhead '
+           'breaks flocculated particle links; this folio assumes an illustrative initial static '
+           'yield stress τ_{0,0} = 420 Pa right after deposition.',
+           'Stage 2 (Roussel Linear Thixotropic Structuration): At rest, static yield stress is '
+           'modeled as τ_0(t) = τ_{0,0} + A_thix t (default A_thix = 0.85 Pa/s), a short-time '
+           'linear idealization.',
+           'Stage 3 (Plastic Yield vs. Uncomputed Buckling): Combining τ_0(t) with von Mises base '
+           'shear τ_b = ρ g H / √3 at assumed ρ = 2,200 kg/m³ and g = 9.81 m/s² gives gravity '
+           'shear rate 5.54 Pa/s (5.5 Pa/s displayed) at v_build = 1.6 m/hr, so the base yields '
+           'after 89.6 s at H ≈ 0.04 m. Elastic buckling (Suiker 2018) is not computed here.',
+           'Stage 4 (Corrugated Toolpath Concept, Continuing A.01): Curving or corrugating a wall '
+           'increases its second moment of area against buckling; this folio computes neither '
+           'buckling height nor material savings.'],
+ 'readouts': [{'label': 'Plastic Collapse Height (model)',
                'value': 'H ≈ 0.04 m (ρ = 2,200 kg/m³ assumed)'},
               {'label': 'Structuration vs. Gravity Shear Rate',
                'value': 'A_thix 0.85 < ρgv/√3 ≈ 5.5 Pa/s'},
-              {'label': 'Governing Failure Mode (model)',
-               'value': 'PLASTIC YIELD (buckling not computed)'},
+              {'label': 'Governing Failure Mode (fixed label)',
+               'value': 'PLASTIC YIELD (fixed text; buckling not computed)'},
               {'label': 'Model Buildability Status',
                'value': 'NOT BUILDABLE AT THESE SETTINGS (model)'}],
- 'spec_plate': {'division': 'CSI MASTERFORMAT 03 30 00 (filing label)',
-                'title': 'Robotic 3D-Printed Structural Concrete Walls with Active Nozzle '
-                         'Acceleration (Design Study)',
-                'body': 'Design study: formwork-free robotic extrusion of a low-clinker '
-                        'limestone-calcined-clay (LC3) mortar with an inline set accelerator, '
-                        'inline rheometry and optical layer-width sensing. Not a tested or '
-                        'specified system.',
-                'meta': 'Rheology: Roussel (2018) DOI 10.1016/j.cemconres.2018.04.005 · Interlayer '
-                        'bond f_t ≥ 1.8 MPa is a design assumption'},
- 'sidenote_1': {'kicker': 'SIDENOTE E.10-A · CONTINUING FOLIO E.02 FROM PIPE FLOW TO FREE STANDING '
+ 'spec_plate': {'division': 'CSI MASTERFORMAT 03 30 00 (FILING LABEL)',
+                'title': 'Robotic 3D-Printed Concrete Walls with Inline Set Acceleration',
+                'body': 'Illustration only, not a project specification or design method: '
+                        'formwork-free robotic extrusion of a low-clinker mortar with an inline '
+                        'set accelerator, rheometry, and layer-width sensing. None of this page\'s '
+                        'numbers may be used on a real structure.',
+                'meta': 'Illustration · Roussel (2018) DOI 10.1016/j.cemconres.2018.04.005 · '
+                        'Interlayer bond f_t ≥ 1.8 MPa is an assumed figure, not tested'},
+ 'sidenote_1': {'kicker': 'SIDENOTE E.10-A · CONTINUING FOLIO E.02 FROM PIPE FLOW TO EXTRUDED '
                           'WALL',
-                'body': 'While Folio E.02 minimized τ_0 to reduce slickline pumping pressure, a '
-                        'printed wall needs the opposite at rest. In the linear model, steady '
-                        'printing needs A_thix > ρ g v_build / √3: about 5.5 Pa/s at 1.6 m/hr for '
-                        'ρ = 2,200 kg/m³, or a maximum rate of about 0.25 m/hr at A_thix = 0.85 '
-                        'Pa/s.'},
- 'sidenote_2': {'kicker': 'SIDENOTE E.10-B · COLD-JOINT GUARD (DESIGN ASSUMPTION)',
-                'body': 'Layer cycle time t_cycle should stay below the time the surface stays '
-                        'workable, here an assumed t_open = 18 min, to limit weak cold joints '
-                        'between layers. The 18 min figure is illustrative, not from a standard.'},
+                'body': 'Folio E.02 lowered τ_0 to ease pumping; an extruded bead needs τ_0(t) to '
+                        'grow at rest. With assumed ρ = 2,200 kg/m³, g = 9.81 m/s², and τ_{0,0} = '
+                        '420 Pa, steady linear printing requires A_thix ≥ ρ g v_build / √3: at '
+                        'least 5.54 Pa/s at 1.6 m/hr, or v_build below 0.25 m/hr (0.246 m/hr) at '
+                        'A_thix = 0.85 Pa/s.'},
+ 'sidenote_2': {'kicker': 'SIDENOTE E.10-B · COLD-JOINT TIME LIMIT (ILLUSTRATIVE ASSUMPTION)',
+                'body': 'Layer cycle time t_cycle = L_perim / v_nozzle must stay within the '
+                        'workable open time (here an illustrative t_open = 18 min, neither '
+                        'computed by the solver nor taken from a standard) to avoid weak cold '
+                        'joints.'},
  'skill': {'filename': '3dcp-roussel-thixotropy-buildability-SKILL.md',
            'name': '3dcp-roussel-thixotropy-buildability',
            'description': 'AI-agnostic additive civil engineering skill for 3D Concrete Printing '
-                          '(3DCP) Roussel thixotropic structuration (tau_0(t) = tau_00 + A_thix * '
-                          't), plastic yield collapse, and Suiker elastic wall buckling.',
-           'rules': ['Evaluate static yield stress evolution tau_0(t) = tau_00 + A_thix * t and '
-                     'require A_thix > (rho * g * v_build) / sqrt(3) to prevent bottom-layer '
-                     'plastic collapse.',
+                          '(3DCP) Roussel thixotropic structuration, plastic yield collapse, and '
+                          'Suiker elastic wall buckling. Explanation, not a design method; none '
+                          'of its numbers may be used on a real structure.',
+           'rules': ['Explanation, not a design method: none of this folio\'s assumed numbers '
+                     '(rho = 2,200 kg/m^3, g = 9.81 m/s^2, tau_00 = 420 Pa, A_thix = 0.85 Pa/s, '
+                     'v_build = 1.6 m/hr, H_plast = 0.04 m, t_open = 18 min, f_t = 1.8 MPa) may '
+                     'be used on a real structure.',
+                     'Evaluate linear static yield stress tau_0(t) = tau_00 + A_thix * t against '
+                     'von Mises base gravity shear rate (rho * g * v) / sqrt(3) with v = v_build / '
+                     '3600 in m/s; when A_thix < (rho * g * v) / sqrt(3), plastic collapse occurs '
+                     'at H_plast = v * tau_00 / ((rho * g * v) / sqrt(3) - A_thix).',
                      'Remember that self-weight elastic buckling (Suiker 2018) also limits wall '
-                     'height; this folio does not compute it, so its H_crit is the '
-                     'plastic-collapse height H_plast only.',
-                     'Verify interlayer cycle time t_cycle = L_perim / v_nozzle stays below open '
-                     'time t_open to prevent interfacial cold joints.']},
+                     'height; this folio does not compute buckling, so its solver reports H_plast '
+                     'only.',
+                     'Treat interlayer cycle time t_cycle = L_perim / v_nozzle < t_open as a '
+                     'qualitative cold-joint check; the page solver does not compute t_cycle.']},
  'revisions': [{'edition': 'REV 1.1',
                 'date': '2026-11-14',
                 'summary': 'REV 1.1 (Grounding pass 2026-11-14): The headline figures H_crit = 2.84 '
@@ -123,213 +142,168 @@ FOLIO = {'folio_id': 'E.10',
                         'formula.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1016/j.cemconres.2018.04.005',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 1283,
-           'supporting': 4,
-           'mentioning': 532,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Roussel 2018 (DOI 10.1016/j.cemconres.2018.04.005), '
-                      'fetched 2026-11-08: 1,283 citing publications (4 supporting, 532 '
-                      'mentioning, 0 contrasting) and no retraction notice. These counts describe '
-                      'that one paper, not this folio.'}}
+ 'reading_time': '20 MIN READ',
+ 'word_count': '4,350 WORDS',
+ 'scite': dict(_SCITE)}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '20 MIN READ',
+ 'word_count': '4,350 WORDS',
  'parent_folios': ['E.02', 'A.01'],
  'lineage_mode': 'CONTINUATION · Continues E.02 Herschel–Bulkley Pumping & A.01 Funicular Shell '
                  'Geometry',
- 'scite': {'doi': '10.1016/j.cemconres.2018.04.005',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 1283,
-           'supporting': 4,
-           'mentioning': 532,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Roussel 2018 (DOI 10.1016/j.cemconres.2018.04.005), '
-                      'fetched 2026-11-08: 1,283 citing publications (4 supporting, 532 '
-                      'mentioning, 0 contrasting) and no retraction notice. These counts describe '
-                      'that one paper, not this folio.'},
+ 'scite': dict(_SCITE),
  'act1_title': 'Act I — Continuing Folio E.02 & A.01: When Pumped Concrete Leaves the Pipe Without '
                'Formwork',
- 'act1_dropcap': 'At the University of Southern California, Behrokh Khoshnevis developed Contour '
-                 'Crafting, a computer-controlled process that extrudes cementitious material layer '
-                 'by layer to build walls without conventional formwork; he described it in '
-                 'Automation in Construction in 2004 (Khoshnevis 2004). Pumping mortar through '
-                 'hoses was long-standing practice, but asking fresh paste to hold its own shape the '
-                 'moment it leaves the nozzle raises a rheological puzzle. If the cement is fluid '
-                 'enough to flow '
-                 'through narrow pumps without jamming, what invisible physical mechanism allowed '
-                 'it to stiffen within seconds on the print bed to support the weight of '
-                 'subsequent layers?',
- 'act1_plain_bridge': 'In plain words, three-dimensional concrete printing is like using an '
-                      'industrial hot glue gun the size of a construction crane. In traditional '
-                      'construction, building a concrete wall requires building a wooden or steel '
-                      'mold first, pouring wet concrete inside, waiting days for it to harden, and '
-                      'then tearing the wood away. One recent study puts formwork at about a '
-                      'quarter of the cost of a concrete structure on average (Bašková et al. '
-                      '2023), and it generates timber waste. Robotic printing eliminates the '
-                      'mold entirely by squeezing fresh mortar through a robotic nozzle layer upon '
-                      'layer. But this creates a delicate balancing act. Inside the delivery hose, '
-                      'the mortar must flow smoothly like toothpaste so the pump does not jam. The '
-                      'instant it lands on the wall, it must stiffen like setting clay so it does '
-                      'not squash outward or buckle under the weight of fifty layers stacked above '
-                      'it. Robotic toolpaths control printing speed and can place material only '
-                      'where it is needed, which may save cement in curved walls.',
- 'act1_body': 'Traditional cast-in-place concrete construction depends on timber and steel '
-              'formwork, a substantial share of structural cost (about a quarter on average in '
-              'one recent study, Bašková et al. 2023). In 2018, Nicolas Roussel (Cement and '
-              'Concrete Research, DOI 10.1016/j.cemconres.2018.04.005) set out rheological '
-              'requirements for printable concretes, and A. S. J. Suiker (International Journal of '
-              'Mechanical Sciences, DOI 10.1016/j.ijmecsci.2018.01.010) analyzed the mechanical '
-              'failure of printed walls by plastic collapse and elastic buckling. Fresh mortar must '
-              'maintain low '
-              'dynamic yield stress while subjected to high shear inside the pump slickline, yet '
-              'undergo rapid reversible thixotropic structuration the moment it exits the '
-              'extrusion nozzle. As the robotic printhead deposits successive layers, the growing '
-              'wall faces two competing failure modes: plastic collapse of the bottom layer when '
-              'self-weight gravity shear exceeds the evolving static yield stress, and global '
-              'elastic buckling when slender wall height exceeds the Suiker stability limit. '
-              'Linking set-accelerator dosing to vertical print speed is one way engineers try to '
-              'stay inside that window.',
- 'act1_stakes': 'The real-world stakes of 3D concrete printing extend across urban affordability, '
-                'material sustainability, and structural safety. If an operator misjudges the '
-                'setting kinetics of a printable mortar, the consequences on the job site are '
-                'immediate. Extruding material too quickly causes the fresh bottom layers to yield '
-                'under the accumulating weight, bulging outward in a sudden plastic collapse that '
-                'ruins the entire component. Conversely, printing too slowly allows the top '
-                'surface of the preceding layer to dry and form an inert skin before the next bead '
-                'arrives, producing an unbonded cold joint that splits apart under shear loads. '
-                'Beyond structural collapse, a larger hope for additive manufacturing is lower '
-                'carbon: depositing concrete only where stresses require it could reduce the '
-                'cement used, though this folio does not quantify the saving. Getting there needs '
-                'close coordination between robot motion and the changing rheology of hydrating '
-                'cement.',
- 'pullquote': '"Robotic 3D concrete printing lives inside a narrow rheological window: fluid '
-              'enough inside the nozzle to extrude without tearing, yet stiffening fast enough on '
-              'the bed to carry the layers above it without collapse or buckling."',
+ 'act1_dropcap': 'At the University of Southern California in 2004, engineer Behrokh Khoshnevis '
+                 'described a gantry nozzle called Contour Crafting that extrudes wet cement paste '
+                 'into layered wall beads without timber forms. Builders had pumped fresh mortar '
+                 'through steel hoses for decades, yet casting a wall still depended on carpenters '
+                 'erecting rigid molds to hold the liquid mix in place until hydration hardened it. '
+                 'Removing that mold creates an immediate conflict between pumping and standing. '
+                 'Inside the hose, the paste must stay fluid enough to move under moderate pump '
+                 'pressure without plugging the line. Seconds after leaving the moving nozzle, '
+                 'that same bead has to carry its own weight and every fresh layer stacked on top '
+                 'of it. If the bottom bead stays too soft, gravity squashes it outward; if the '
+                 'rising wall grows too slender, the whole stack leans and buckles sideways.',
+ 'act1_plain_bridge': 'In plain words, three-dimensional concrete printing works like a giant '
+                      'robotic caulking gun laying down mortar ribbons. Conventional concrete '
+                      'walls need timber or steel molds built first, filled with wet mix, and '
+                      'stripped away days later. Formwork and carpentry labor can add substantial '
+                      'cost and waste depending on the building shape and contractor plan. '
+                      'Robotic printing eliminates the mold entirely by squeezing fresh mortar '
+                      'through a robotic nozzle layer upon layer. Inside the hose, the mortar must '
+                      'slide smoothly like toothpaste so the pump does not jam. Once laid down, '
+                      'the bottom ribbon must stiffen fast enough to hold the weight of upper '
+                      'ribbons without squashing flat or folding sideways. Curving the path may '
+                      'also stiffen thin walls, though savings are not measured here. This page '
+                      'explains the idea; it is not a design method, and none of its numbers apply '
+                      'to a real wall.',
+ 'act1_body': 'In cast-in-place construction, formwork cost varies widely with structural shape, '
+              'complexity, and contractor planning rather than sitting at a single fixed share '
+              '(Bašková et al. 2023, DOI 10.3390/buildings13071794). To print without forms, '
+              'Nicolas Roussel examined the origins of cement-paste thixotropy (Roussel et al. '
+              '2012, DOI 10.1016/j.cemconres.2011.09.004) and set out rheological requirements '
+              'for printable concretes (2018, DOI 10.1016/j.cemconres.2018.04.005), while A. S. J. '
+              'Suiker (2018, DOI 10.1016/j.ijmecsci.2018.01.010) analyzed competing printed-wall '
+              'failures by plastic collapse and elastic buckling. In this folio\'s reasoning, '
+              'extruded mortar faces a race between resting strength build-up and the rising dead '
+              'weight of upper layers, alongside slender-wall buckling that this page does not '
+              'compute. This folio is an explanation, not a design method, and none of its numbers '
+              'may be used on a real structure. CSI MasterFormat 03 30 00 is named only as a '
+              'filing label.',
+ 'act1_stakes': 'When vertical climb outpaces resting strength build-up, the bottom layer yields '
+                'under self-weight shear and bulges outward in plastic collapse. Slender '
+                'unbraced walls can also buckle elastically even when base shear stays below yield '
+                '(Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010). Slowing the robot too much '
+                'creates the opposite fault: an exposed bead can dry before the next pass returns, '
+                'leaving a weak cold joint between layers. Placing mortar only along needed load '
+                'paths could lower clinker use in principle, though this folio computes neither '
+                'carbon savings nor structural capacity.',
+ 'pullquote': '"Extruded mortar sits in a tight race: fluid enough under shear to clear the '
+              'nozzle, yet stiffening fast enough at rest to resist self-weight collapse."',
  'chronology': [('2004',
-                 'Behrokh Khoshnevis describes Contour Crafting, robotic extrusion for automated '
-                 'construction, in Automation in Construction (DOI 10.1016/j.autcon.2003.08.012).'),
+                 'Behrokh Khoshnevis describes Contour Crafting robotic extrusion in Automation '
+                 'in Construction (DOI 10.1016/j.autcon.2003.08.012).'),
                 ('2012',
-                 'Roussel, Ovarlez, Garrault and Brumaud examine the origins of thixotropy in '
+                 'Roussel, Ovarlez, Garrault & Brumaud examine the origins of thixotropy in '
                  'fresh cement pastes (DOI 10.1016/j.cemconres.2011.09.004).'),
                 ('2018',
-                 'Roussel sets out rheological requirements for printable concretes in Cement '
-                 'and Concrete Research (DOI 10.1016/j.cemconres.2018.04.005); Suiker analyses '
-                 'printed-wall collapse and buckling (DOI 10.1016/j.ijmecsci.2018.01.010).'),
-                ('2026',
-                 'This folio proposes closed-loop accelerator dosing tied to inline rheometry and '
-                 'buckling checks (a design idea, not a deployed system).')],
- 'act2_title': 'Act II — How It Actually Works: Roussel Thixotropic Structuration vs. Plastic '
-               'Collapse & Elastic Buckling',
- 'act2_analogy': 'Everyday analogy: Imagine decorating a tall birthday cake with butter frosting. '
-                 'If the frosting is too soft and warm when piped from the bag, the bottom tier '
-                 'squashes into a messy bulge under the weight above. If you stack narrow wafer '
-                 'cookies too high, the tower stays stiff but suddenly sways and folds sideways. '
-                 'Thixotropy is the secret stiffness that allows the frosting to flow easily '
-                 'through the nozzle, yet firm up within seconds of landing on the cake.',
- 'act2_plain_primer': 'To explore the physical boundaries of 3D concrete printing, our interactive '
-                      'simulation provides two primary controls. The first control is the '
-                      'Thixotropic Structuration Rate, which dictates how quickly the fresh mortar '
-                      'stiffens after leaving the nozzle. At low rates, the material remains soft '
-                      'and vulnerable to being crushed by the weight of upper layers. Sliding this '
-                      'rate higher accelerates the formation of microscopic chemical bonds, '
-                      "rapidly boosting the bottom layer's load capacity. The second control is "
-                      'the Robotic Vertical Build Rate, which sets how fast the printer climbs as '
-                      'it deposits successive layers. Printing at high vertical speeds tests the '
-                      "material's limits: if the gantry stacks fresh layers faster than the bottom "
-                      'can gain strength, the wall fails through either plastic crushing or '
-                      'elastic buckling. Adjusting both sliders reveals the printable operating '
-                      'window where the wall rises steadily and remains upright without forms.',
- 'distill_diagram': {'analogy_title': 'Piping Frosting on a Layer Cake',
-                     'analogy_sub': 'Material must flow under nozzle pressure yet stand tall when '
-                                    'placed',
+                 'Roussel sets out rheological requirements for printable concretes (DOI '
+                 '10.1016/j.cemconres.2018.04.005); Suiker analyzes printed-wall plastic collapse '
+                 'and elastic buckling (DOI 10.1016/j.ijmecsci.2018.01.010).'),
+                ('2023',
+                 'Bašková et al. model how formwork planning and building geometry affect concrete '
+                 'construction cost (DOI 10.3390/buildings13071794).')],
+ 'act2_title': 'Act II — How It Actually Works: Roussel Thixotropic Structuration vs. Base '
+               'Gravity Shear',
+ 'act2_analogy': 'Pipe warm buttercream frosting from a pastry bag into a tall ring on a cake '
+                 'stand. Soft frosting glides easily through the tip, yet if you stack rings too '
+                 'fast the bottom bead squashes outward under the weight above. The analogy stops '
+                 'at chemistry and slenderness: frosting firms as fat cools, whereas cement paste '
+                 'rebuilds yield stress through particle flocculation and early hydration while '
+                 'tall thin walls can also buckle elastically.',
+ 'act2_plain_primer': 'Two sliders drive the reduced linear model below, while the third readout '
+                      'card stays fixed text because elastic buckling is not computed here. '
+                      'Thixotropic Structuration Rate sets how fast resting mortar gains yield '
+                      'strength from 0.20 to 2.00 pascals per second, and Robotic Vertical Build '
+                      'Rate sets how fast wall height climbs from 0.6 to 3.8 meters per hour. '
+                      'With this page\'s assumed density and gravity, self-weight shear grows '
+                      'faster than resting strength at every slider combination: even at 2.00 '
+                      'pascals per second and 0.6 meters per hour, gravity shear rises at about '
+                      '2.1 pascals per second, capping plastic collapse height near 0.91 meters '
+                      'and keeping the status at NOT BUILDABLE AT THESE SETTINGS (model). Steady '
+                      'linear printing would need faster set acceleration or a climb below 0.25 '
+                      'meters per hour at the default rate.',
+ 'distill_diagram': {'analogy_title': 'Piping Buttercream Into a Tall Ring',
+                     'analogy_sub': 'Paste flows under nozzle shear yet must stiffen at rest',
                      'force_a_title': 'Thixotropic Structuration (A_thix)',
-                     'force_a_sub': 'Rate at which resting mortar rebuilds internal static yield '
-                                    'stress',
+                     'force_a_sub': 'Resting rate at which mortar rebuilds static yield stress',
                      'force_b_title': 'Vertical Build Rate (v_build)',
-                     'force_b_sub': 'Rate at which accumulating self-weight adds gravity shear to '
-                                    'base',
-                     'threshold_title': 'Suiker Elastic Buckling vs. Plastic Collapse',
-                     'threshold_pass': 'Printable: Bottom layer resists shear while wall avoids '
-                                       'buckling',
-                     'threshold_fail': 'Failure: Base layer squashes flat or slender wall folds '
-                                       'sideways'},
- 'act2_intuition': 'In robotic 3D concrete printing, an extrusion nozzle deposits a filament of '
-                   'width b at a vertical build rate v_build. At time t following the placement of '
-                   'the first layer, accumulated wall height reaches H(t) = v_build t, generating '
-                   'a vertical gravity stress at the base sigma_v(t) = rho g H(t) and a '
-                   'corresponding von Mises shear stress tau_bottom(t) = rho g v_build t / sqrt(3). '
-                   'To prevent bottom-layer plastic collapse, rest-state colloidal flocculation '
-                   "must increase static yield stress according to Nicolas Roussel's linear "
-                   'thixotropic law tau_0(t) = tau_{0,0} + A_thix t. Plastic stability requires '
-                   'A_thix > rho g v_build / sqrt(3). However, satisfying yield capacity does not '
-                   'keep a wall stable on its own: slender unsupported walls can also fail by self-weight '
-                   'elastic buckling, which Suiker (2018) analyzed and which also limits height; '
-                   'it is not computed on this page. The critical buildable height is the smaller '
-                   'of the plastic and buckling limits, and this page computes only the plastic '
-                   'one. Worked example (this folio\'s numbers, ρ = 2,200 '
-                   'kg/m³ assumed): at v_build = 1.6 m/hr gravity shear grows at 21,582 x 4.44e-4 / '
-                   '1.732 = 5.5 Pa/s, far above A_thix = 0.85 Pa/s, so τ_{0,0} = 420 Pa is used up '
-                   'after 420 / (5.5 - 0.85) = 90 s and the base yields at H ≈ 0.04 m. Even at the '
-                   "slider limits (A_thix = 2.0 Pa/s, v_build = 0.6 m/hr) the model's plastic limit "
-                   'is about 0.9 m. Real mixes and the full Roussel and Suiker analyses include '
-                   'effects this simple linear model leaves out.',
- 'act2_deepening': 'At the nanoscale level, thixotropic structuration arises from reversible '
-                   'physical coagulation between cement particles. Inside the delivery hose, high '
-                   'shear rates overcome interparticle van der Waals attraction, breaking '
-                   'colloidal clusters and aligning hydrate grains to create a low-viscosity '
-                   'lubrication layer along the pipe boundary. The instant shear ceases upon '
-                   'deposition, colloidal particles re-flocculate within seconds, forming an '
-                   'initial physical percolation network that establishes static yield stress '
-                   'tau_{0,0}. Over subsequent minutes, early chemical hydration nucleates '
-                   'ettringite and calcium-silicate-hydrate (C-S-H) bridges at particle contact '
-                   'points, which the model approximates as linear structuration at rate A_thix. '
-                   'That linear law describes short times; over longer times later work reports '
-                   'faster, roughly exponential strength growth. Toolpath geometry also matters '
-                   'for buckling: a corrugated or curved wall has a larger second moment of area '
-                   'I than a flat wall of the same material volume, which raises the Suiker '
-                   'buckling height. How large the gain is depends on the geometry; this folio '
-                   'does not compute it.',
- 'walkthrough': ['Experiment 1 (Thixotropic Structuration Rate A_thix): Drag Thixotropic Build-Up '
-                 'Rate A_thix from 0.25 Pa/s up to 1.80 Pa/s. Watch bottom-layer yield capacity '
-                 'tau_0(t) overtake gravity shear stress rho*g*H/sqrt(3) and lift critical '
-                 'buildable height H_crit.',
-                 'Experiment 2 (Robotic Vertical Build Velocity v_build): Increase Vertical Print '
-                 'Rate v_build from 0.8 m/hr to 3.6 m/hr. Watch gravity shear outpace structuration '
-                 'and the plastic-collapse height fall. (In the linear model of this folio, with ρ = '
-                 '2,200 kg/m³, no slider setting allows steady unlimited printing.)',
-                 'Experiment 3 (From E.02 Pipe Shear to Formwork-Free Shell): Step through Stages '
-                 '1 to 4 to trace nozzle shear rejuvenation, colloidal C-S-H flocculation, plastic '
-                 'vs. buckling bifurcation, and funicular corrugation stiffening.'],
- 'act4_title': 'Act IV — Robotic Additive Construction, Archive Continuity & Upstream Discovery '
-               'Threads',
- 'act4_human_ai': "By combining Folio E.02's inline pump pressure telemetry with Folio A.01's "
-                  "funicular corrugation geometry and Roussel's A_thix structuration model, "
-                  'printers could in principle adjust accelerator dosing in real time to print '
-                  'ribbed shells with less cement. This is a proposal; the folio does not '
-                  'quantify the saving.',
- 'act4_deepening': 'One direction for additive construction is closed-loop printing, where '
-                   'software coordinates material chemistry and robot motion as the print goes. '
-                   'Printheads could carry laser profilers and inline sensors to measure filament '
-                   'geometry and stiffness soon after deposition; if a temperature rise sped up '
-                   'hydration, a controller could change travel speed or retarder dosing to avoid '
-                   'cold joints. Topology optimization could also be combined with funicular '
-                   'toolpath planning to design hollow, self-bracing columns that use less material '
-                   'than solid walls. These are research directions, not practices this folio '
-                   'sources. Key open research questions include long-term durability '
-                   'under environmental freeze-thaw cycles, automating the continuous placement of '
-                   'high-tensile reinforcement within printed filaments, and establishing '
-                   'international structural testing standards for formwork-free additive '
-                   'construction. Pairing computational rheology with robotics could make '
-                   'lower-carbon, freer architectural forms practical.',
- 'cf_bridge': 'Standalone Additive Civil Construction Flagship & Thread Continuation (E.02 -> '
-              'E.10): Written for civil, structural, and construction robotics engineers '
-              'interested in 3D-printed concrete.',
+                     'force_b_sub': 'Climb rate adding dead-weight von Mises shear to the base',
+                     'threshold_title': 'Linear Base Yield Criterion (Buckling Uncomputed)',
+                     'threshold_pass': 'Steady Linear Window: Needs A_thix ≥ ρgv/√3 (above slider '
+                                       'range without accelerator)',
+                     'threshold_fail': 'Base Plastic Yield: Across slider range A_thix < ρgv/√3 '
+                                       'caps height at H_plast'},
+ 'act2_intuition': 'At time t after the first bead is placed at vertical build rate v_build, wall '
+                   'height is H(t) = v_build t, vertical base stress is σ_v(t) = ρ g H(t), and '
+                   'the von Mises base shear stress is τ_b(t) = ρ g v_build t / √3. Pairing that '
+                   'von Mises shear rate with Roussel\'s short-time linear structuration law '
+                   'τ_0(t) = τ_{0,0} + A_thix t (2018, DOI 10.1016/j.cemconres.2018.04.005) and '
+                   'this page\'s assumed constants ρ = 2,200 kg/m³, g = 9.81 m/s², and τ_{0,0} = '
+                   '420 Pa is the folio\'s own reduced model. Avoiding plastic yield for '
+                   'arbitrary height in this linear model requires A_thix ≥ ρ g v_build / √3; '
+                   'whenever A_thix < ρ g v_build / √3, initial strength τ_{0,0} is exhausted at '
+                   't_yield = τ_{0,0} / (ρ g v_build / √3 − A_thix) and plastic collapse occurs at '
+                   'H_plast = v_build t_yield. At the defaults (A_thix = 0.85 Pa/s, v_build = 1.6 '
+                   'm/hr = 4.444 × 10⁻⁴ m/s), ρ g v_build / √3 = 5.54 Pa/s (5.5 Pa/s on the '
+                   'readout), giving t_yield = 420 / (5.538 − 0.85) = 89.6 s and H_plast = 0.0398 '
+                   'm (0.04 m displayed). Even at the most favorable slider corner (A_thix = 2.00 '
+                   'Pa/s, v_build = 0.6 m/hr), ρ g v_build / √3 = 2.08 Pa/s exceeds A_thix and '
+                   'H_plast = 0.91 m. Slender walls can also buckle elastically (Suiker 2018, DOI '
+                   '10.1016/j.ijmecsci.2018.01.010); buckling is not computed here.',
+ 'act2_deepening': 'Roussel et al. (2012, DOI 10.1016/j.cemconres.2011.09.004; 3 contrasting '
+                   'citation statements in Scite alongside 12 supporting and 413 mentioning) '
+                   'examined how colloidal flocculation and early hydrate bridges govern '
+                   'short-term cement-paste thixotropy. Inside a pump and nozzle, shear breaks '
+                   'reversible particle links; once the bead comes to rest, flocculation '
+                   'establishes τ_{0,0} and ongoing hydration raises yield stress at rate A_thix '
+                   '(Roussel 2018, DOI 10.1016/j.cemconres.2018.04.005). Because the unaccelerated '
+                   'linear law yields H_plast ≤ 0.91 m across this page\'s slider bounds, raising '
+                   'taller walls at practical climb speeds in this simplified picture requires '
+                   'either higher resting build-up—such as dosing a set accelerator at the '
+                   'nozzle—or slower vertical staging, while still checking Suiker elastic '
+                   'buckling and interlayer bond.',
+ 'walkthrough': ['Experiment 1 (Structuration Rate Sweep at Default Climb): Drag Thixotropic '
+                 'Structuration Rate A_thix from 0.25 Pa/s to 1.80 Pa/s at v_build = 1.6 m/hr '
+                 '(ρgv/√3 ≈ 5.5 Pa/s). Because A_thix stays below 5.5 Pa/s, H rises only from '
+                 '0.04 m (0.035 m) to 0.05 m (0.050 m) and the status stays NOT BUILDABLE AT '
+                 'THESE SETTINGS (model).',
+                 'Experiment 2 (Climb Speed & Extreme Corner): At A_thix = 0.85 Pa/s, raise '
+                 'Robotic Vertical Build Rate v_build from 0.8 m/hr to 3.6 m/hr: ρgv/√3 climbs '
+                 'from 2.8 Pa/s to 12.5 Pa/s and H drops from 0.05 m to 0.04 m. At the corner '
+                 'A_thix = 2.00 Pa/s and v_build = 0.6 m/hr (2.1 Pa/s), H reaches 0.91 m while '
+                 'Readout 3 stays fixed text.',
+                 'Experiment 3 (4-Stage Mechanism Stepper): Step through Stages 1 to 4 to trace '
+                 'assumed τ_{0,0} = 420 Pa deposition, linear A_thix build-up, von Mises base '
+                 'yield at H ≈ 0.04 m, and uncomputed buckling concepts.'],
+ 'act4_title': 'Act IV — Robotic Additive Construction, Archive Continuity & Open Questions',
+ 'act4_human_ai': "Linking Folio E.02's slickline rheology and Folio A.01's funicular geometry "
+                  "with Roussel's structuration framework (DOI 10.1016/j.cemconres.2018.04.005) "
+                  'suggests an untested control proposal: inline nozzle rheometry could adjust '
+                  'accelerator dosing or climb rate when resting build-up lags dead-weight shear. '
+                  'Citation counts were checked via Scite (Nicholson et al. 2021, DOI '
+                  '10.1162/qss_a_00146).',
+ 'act4_deepening': 'Closed-loop additive construction remains an open engineering problem rather '
+                   'than settled site practice. A research controller might pair optical bead-width '
+                   'checks with inline yield-stress estimates, slowing gantry climb or adjusting '
+                   'admixture feed before base bulging or cold joints develop. Open questions '
+                   'include nonlinear hydration beyond the linear A_thix regime, coupled 3D '
+                   'buckling of curved shells (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010), '
+                   'continuous tensile reinforcement across printed layers, and freeze-thaw '
+                   'durability. None of these effects are modeled or tested on this page.',
+ 'cf_bridge': 'Standalone Additive Civil Construction Folio (E.02 + A.01 -> E.10): Written as an '
+              'explanatory model for civil, structural, and construction robotics readers.',
  'sources': ['Roussel, N. (2018). Rheological requirements for printable concretes. Cement and '
              'Concrete Research, 112, 76–85. DOI: 10.1016/j.cemconres.2018.04.005.',
              'Suiker, A. S. J. (2018). Mechanical performance of wall structures in 3D printing '
@@ -350,9 +324,9 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              'context of citations and classifies their intent using deep learning '
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
              '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="3D Concrete '
-        'Printing robotic extrusion layer stack and Roussel thixotropic structuration vs plastic '
-        'collapse and elastic buckling diagram">\n'
+ 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Static schematic of 3D '
+        'concrete printing layer stack and linear Roussel yield stress overtaken by steeper base '
+        'gravity shear">\n'
         '            <line x1="40" y1="188" x2="640" y2="188" stroke="currentColor" '
         'stroke-opacity="0.3"/>\n'
         '            <g id="tp-e10-wall-stack" transform="translate(185, 188)">\n'
@@ -371,82 +345,70 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         'fill="var(--tp-minium)"/>\n'
         '            </g>\n'
         '            <text x="52" y="26" font-size="10.5" font-weight="600" '
-        'fill="currentColor">3DCP Filament Stack &amp; Active Nozzle</text>\n'
-        '            <text id="tp-e10-svg-wall-text" x="52" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">Model at defaults: base yields at H ≈ 0.04 m</text>\n'
+        'fill="currentColor">3DCP Filament Stack (Static Schematic)</text>\n'
+        '            <text id="tp-e10-svg-wall-text" x="52" y="206" font-size="9.5" '
+        'fill="var(--tp-verdigris)">Defaults (ρ=2,200, g=9.81, τ_00=420): H ≈ 0.04 m</text>\n'
         '            <line x1="350" y1="24" x2="350" y2="195" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
         '            <text x="368" y="26" font-size="10" font-weight="600" '
-        'fill="currentColor">Roussel Yield τ_0(t) vs. Gravity Shear &amp; Buckling</text>\n'
-        '            <line id="tp-e10-thix-line" x1="380" y1="168" x2="625" y2="54" '
+        'fill="currentColor">Linear τ_0(t) vs. Steeper Gravity Shear (Schematic)</text>\n'
+        '            <line id="tp-e10-thix-line" x1="380" y1="142" x2="625" y2="112" '
         'stroke="var(--tp-verdigris)" stroke-width="2.8"/>\n'
-        '            <line id="tp-e10-grav-line" x1="380" y1="176" x2="625" y2="96" '
+        '            <line id="tp-e10-grav-line" x1="380" y1="176" x2="625" y2="48" '
         'stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5,3"/>\n'
-        '            <path id="tp-e10-buck-curve" d="M 380 176 Q 510 140 625 68" fill="none" '
-        'stroke="var(--tp-prussian)" stroke-width="2"/>\n'
-        '            <circle id="tp-e10-op-dot" cx="515" cy="105" r="6" '
-        'fill="var(--tp-verdigris)"/>\n'
-        '            <text x="382" y="62" font-size="9.5" fill="var(--tp-verdigris)">Thixotropic '
-        'Strength τ_0(t) = τ_{0,0} + A_thix t</text>\n'
-        '            <text id="tp-e10-mode-text" x="382" y="206" font-size="10" '
-        'fill="var(--tp-prussian)">Needs A_thix &gt; ρgv/√3 ≈ 5.5 Pa/s (model, ρ = 2,200 kg/m³)</text>\n'
+        '            <path id="tp-e10-buck-curve" d="M 380 176 Q 510 150 625 88" fill="none" '
+        'stroke="var(--tp-prussian)" stroke-width="1.8" stroke-opacity="0.65"/>\n'
+        '            <circle id="tp-e10-op-dot" cx="445" cy="134" r="5.5" '
+        'fill="var(--tp-minium)"/>\n'
+        '            <text x="382" y="60" font-size="9.5" fill="var(--tp-minium)">Gravity shear '
+        'ρgv/√3 ≈ 5.5 Pa/s overtakes τ_0(t)</text>\n'
+        '            <text id="tp-e10-mode-text" x="382" y="206" font-size="9.5" '
+        'fill="var(--tp-prussian)">Buckling curve illustrative only (not computed here)</text>\n'
         '          </svg>'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a robotic 3D concrete printing nozzle extruding a '
-        'corrugated funicular mortar wall with Roussel thixotropic yield-stress contours and laser '
-        'buildability telemetry would look like (artistic impression, not a measured structure)',
+PLATE_CAPTION = {'alt': 'Robotic concrete printing nozzle extruding layered mortar ribbons along a curved wall',
  'caption': 'Conceptual Vision Plate E.10-V (Imagining What It Would Look Like) · Artistic '
-            'additive-construction visualization (continuing Folios E.02 & A.01) imagining a '
-            'robotic 3DCP printhead extruding formwork-free corrugated concrete layers governed by '
-            'Roussel thixotropic structuration and Suiker buckling stability.'}
+            'impression imagining a robotic 3DCP nozzle extruding layered mortar; elastic buckling '
+            'is not computed on this page, and none of its numbers apply to a real structure.'}
 
 DISPATCH = {'kicker': 'FRONTIER ADDITIVE CONSTRUCTION DISPATCH · CONTINUING E.02 & A.01 · 3D CONCRETE '
            'PRINTING',
- 'headline': 'Roussel Thixotropic Structuration vs. Self-Weight: A Simple Model of '
+ 'headline': 'Roussel Thixotropic Structuration vs. Self-Weight: An Explanatory Model of '
              'Formwork-Free 3D Concrete Printing',
  'body': "Picking up from Folio E.02's Herschel–Bulkley slickline pumping and Folio A.01's "
-         "funicular shells, this folio uses Nicolas Roussel's printability criterion (Cem. Concr. "
-         "Res. DOI 10.1016/j.cemconres.2018.04.005) and Suiker's buckling analysis to show how "
-         'yield build-up A_thix must outpace self-weight. At its default values the simple model '
-         'predicts early plastic collapse.'}
+         "funicular shells, this folio pairs Nicolas Roussel's linear structuration law (DOI "
+         "10.1016/j.cemconres.2018.04.005) with von Mises base shear alongside Suiker's buckling "
+         'context (DOI 10.1016/j.ijmecsci.2018.01.010). Across its unaccelerated slider range, '
+         'gravity shear outpaces A_thix and predicts early plastic collapse.'}
 
-META_3D = ('Roussel 3DCP Thixotropic Buildability & Buckling Surface',
- 'X: Vertical Print Rate v_build · Z: Structuration A_thix · Y: Critical Buildable Height H_crit')
+META_3D = ('Roussel 3DCP Thixotropic Buildability & Base Shear Surface',
+ 'X: Vertical Print Rate v_build · Z: Structuration A_thix · Y: Model Plastic Collapse Height H_plast')
 
 ES_TRANSLATION = {'title_es': 'Reología de Extrusión e Imprimibilidad en Impresión 3D de Concreto (3DCP): '
              'Estructuración Tixotrópica de Roussel, Pandeo Elástico vs. Colapso Plástico y '
              'Control Robótico',
  'subtitle_es': 'Continuando los Folios E.02 y A.01: cómo la tasa de estructuración tixotrópica '
-                'A_thix de Nicolas Roussel y las leyes de pandeo de Suiker gobiernan la '
-                'construcción robótica sin cimbra.',
- 'why_es': 'Al decorar un pastel alto sin molde, si el betún está demasiado blando la base se '
-           'aplasta por su propio peso (colapso plástico), y si la pared es muy esbelta se dobla '
-           'de lado (pandeo elástico); la tixotropía mide qué tan rápido se endurece al salir de '
-           'la boquilla.',
- 'plain_es': 'En palabras sencillas, la impresión tridimensional de concreto funciona como una '
-             'pistola gigante de silicón montada sobre un brazo robótico. En la construcción '
-             'convencional, levantar un muro exige armar moldes de madera o acero, vaciar el '
-             'concreto húmedo, esperar varios días a que endurezca y retirar la cimbra, lo cual '
-             'genera enormes costos y desperdicio de madera. La impresión robótica elimina la '
-             'cimbra por completo depositando cordones de mortero capa por capa. No obstante, esto '
-             'plantea un reto físico extraordinario: dentro de las mangueras de bombeo, el '
-             'material debe fluir suavemente como pasta de dientes para no atascar la máquina; '
-             'pero en cuanto sale por la boquilla, debe endurecerse rápidamente como plastilina '
-             'firme para soportar el peso de decenas de capas colocadas encima sin aplastarse ni '
-             'ladearse. Ajustando la velocidad de impresión y la química del fraguado, los robots '
-             'pueden levantar muros curvos y colocar material solo donde hace falta, lo que podría '
-             'ahorrar cemento; este folio no cuantifica ese ahorro.',
- 'deep_es': 'La viabilidad de la impresión 3D de concreto está gobernada por la competencia entre '
-            'dos fenómenos mecánicos: la tasa de estructuración tixotrópica y la velocidad '
-            'vertical de acumulación de carga. Conforme el robot deposita capas consecutivas, el '
-            'peso propio genera un esfuerzo cortante que tiende a aplastar la base del muro. Si la '
-            'tasa tixotrópica A_thix es insuficiente, ocurre un colapso plástico en el cordón '
-            'inferior. Por otro lado, si la pared es muy esbelta, el sistema alcanza el límite '
-            'crítico de pandeo elástico de Suiker y se dobla lateralmente. Para mantener la '
-            'estabilidad hay que operar dentro de una ventana reológica donde la resistencia '
-            'crezca más rápido que el esfuerzo cortante sin exceder el tiempo de unión entre '
-            'capas. Con los valores de este folio (y una densidad supuesta de 2,200 kg/m³), el '
-            'cortante por peso propio crece a 5.5 Pa/s frente a A_thix = 0.85 Pa/s, así que el '
-            'modelo predice que la base cede a unos 0.04 m de altura. Este folio propone, sin '
-            'haberlo probado, ajustar en tiempo real la dosificación de acelerantes con sensores '
-            'en la boquilla.'}
+                'A_thix de Nicolas Roussel y el análisis de pandeo de Suiker enmarcan la extrusión '
+                'robótica sin cimbra. Una explicación, no un método de diseño.',
+ 'why_es': 'Al formar un anillo alto de betún con manga pastelera, la pasta sale suave, pero si '
+           'apilas capas rápido el cordón inferior se aplasta. La analogía termina en la química '
+           'y la esbeltez: el mortero flocula e hidrata cemento, y un muro delgado puede '
+           'pandearse.',
+ 'plain_es': 'En palabras sencillas, la impresión 3D de concreto funciona como una pistola '
+             'gigante de calafateo en un brazo robótico. En obra tradicional se arman moldes de '
+             'madera o acero, se vacía la mezcla y días después se retira la cimbra. Su costo '
+             'varía según la forma del edificio y la planeación de obra. La impresión robótica '
+             'elimina la cimbra por completo depositando cordones de mortero capa por capa. En '
+             'la manguera, el mortero debe fluir sin tapar la bomba. Al salir, el cordón inferior '
+             'debe endurecerse a tiempo para cargar las capas superiores sin aplastarse ni '
+             'doblarse. Curvar el trazo aporta rigidez, sin medir aquí ahorro de cemento. Esta '
+             'página es una explicación; no es un método de diseño, y ninguno de sus números '
+             'aplica a una estructura real.',
+ 'deep_es': 'En este modelo lineal reducido (con ρ = 2,200 kg/m³, g = 9.81 m/s² y τ_{0,0} = 420 '
+            'Pa supuestos), el cortante de von Mises en la base sube a ρ g v_build / √3 frente a '
+            'τ_0(t) = τ_{0,0} + A_thix t (Roussel 2018, DOI 10.1016/j.cemconres.2018.04.005). Con '
+            'A_thix = 0.85 Pa/s y v_build = 1.6 m/h, el cortante crece a 5.54 Pa/s (5.5 Pa/s en '
+            'pantalla), agota τ_{0,0} en 89.6 s y colapsa a H ≈ 0.04 m. En todo el rango de ambos '
+            'controles, el cortante supera a A_thix —aun en 2.00 Pa/s y 0.6 m/h (2.08 Pa/s), H '
+            'llega a 0.91 m—, y la tercera tarjeta queda como texto fijo porque el pandeo '
+            'elástico (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010) no se calcula aquí.'}

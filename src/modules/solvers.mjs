@@ -2464,6 +2464,7 @@ export function initPlateSolvers(scope = document) {
         if (deffOut) deffOut.textContent = `A_thix ${aThix.toFixed(2)} ${yields ? "<" : "≥"} ρgv/√3 ≈ ${rate.toFixed(1)} Pa/s`;
         if (percOut) percOut.textContent = yields ? "NOT BUILDABLE AT THESE SETTINGS (model)" : "NO PLASTIC COLLAPSE (model; buckling not checked)";
         if (percBox) percBox.setAttribute("data-alert", yields ? "true" : "false");
+        if (kappaOut) syncSvgStageTelemetry("e10", kappaOut.textContent);
         return;
       }
       if (slug === "e11") {
@@ -2813,7 +2814,7 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e16"].includes(getActiveSlug() || "e01")) updateEng();
+    if (["e01", "e10", "e16"].includes(getActiveSlug() || "e01")) updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

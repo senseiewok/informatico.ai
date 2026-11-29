@@ -5064,17 +5064,31 @@
     "unclassified": 0,
     "year": 2016
   },
-  "scite:10.1016/j.cemconres.2018.04.005": {
-    "citing_publications": 1283,
-    "contrasting": 0,
-    "fetched": "2026-11-08",
+  "scite:10.1016/j.cemconres.2011.09.004": {
+    "citing_publications": 1064,
+    "contrasting": 3,
+    "fetched": "2026-11-29",
     "found": true,
     "journal": "Cement and Concrete Research",
-    "mentioning": 532,
+    "mentioning": 413,
     "retracted": false,
-    "supporting": 4,
+    "supporting": 12,
+    "title": "The origins of thixotropy of fresh cement pastes",
+    "total_smart_citations": 435,
+    "unclassified": 7,
+    "year": 2012
+  },
+  "scite:10.1016/j.cemconres.2018.04.005": {
+    "citing_publications": 1330,
+    "contrasting": 0,
+    "fetched": "2026-11-29",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "mentioning": 544,
+    "retracted": false,
+    "supporting": 6,
     "title": "Rheological requirements for printable concretes",
-    "total_smart_citations": 538,
+    "total_smart_citations": 552,
     "unclassified": 2,
     "year": 2018
   },
