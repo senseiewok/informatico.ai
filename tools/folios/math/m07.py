@@ -551,6 +551,6 @@ ES_TRANSLATION = {
     ),
     'bridge_es': (
         'Monografía educativa independiente, no un método de diseño vehicular ni clínico, sin '
-        'asesoramiento médico ni de ingeniería.'
+        'asesoría médica ni de ingeniería.'
     ),
 }
