@@ -579,7 +579,7 @@ def build_cf_scripts() -> list[dict]:
                     "es",
                 ),
                 normalize_scientific_speech(
-                    "Límite clínico y epistémico: Investigación independiente, no asesoramiento médico. Sensei Ewok Research Lab no promete curas ni tratamientos clínicos.",
+                    "Límite clínico y epistémico: Investigación independiente, no asesoría médica. Sensei Ewok Research Lab no promete curas ni tratamientos clínicos.",
                     "es",
                 ),
             ]
