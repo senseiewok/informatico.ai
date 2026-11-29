@@ -602,7 +602,7 @@ def budget_table(page: dict) -> str:
     )
     return f"""        <h3 id="budget" data-en="Uncertainty budget for the net term (metrology habit, GUM style)" data-es="Presupuesto de incertidumbre del término neto (hábito metrológico, estilo GUM)">Uncertainty budget for the net term (metrology habit, GUM style)</h3>
         {bi("p", "Each input's stated 1σ uncertainty is propagated numerically to the net term and the contributions are combined in quadrature. c is exact by definition. The ground clock's rotation, which the first-order sum leaves out and the Schwarzschild path includes, is listed for comparison.", "La incertidumbre 1σ declarada de cada entrada se propaga numéricamente al término neto y las contribuciones se combinan en cuadratura. c es exacta por definición. La rotación del reloj en tierra, que la suma de primer orden omite y el camino de Schwarzschild incluye, se lista para comparar.")}
-        <div class="tp-table-wrap">
+        <div class="tp-table-wrap" tabindex="0" role="region" aria-label="Uncertainty budget for the GPS net clock term">
           <table class="tp-table tg-ledger-table" aria-label="Uncertainty budget for the GPS net clock term">
             <thead><tr>{bi("th", "Input", "Entrada")}{bi("th", "Value (SI)", "Valor (SI)")}{bi("th", "1σ", "1σ")}{bi("th", "Contribution to net (µs/day)", "Contribución al neto (µs/día)")}</tr></thead>
             <tbody>
@@ -2404,7 +2404,7 @@ def proposals_table(page: dict) -> str:
               "ningún testigo se ha medido.")
     body = "\n              ".join(rows)
     return f"""        <figure class="tp-distill-figure" role="group" aria-label="Table T.05-P Published geometries on the map" data-tg-figure="proposals-table">
-          <div class="tp-table-wrap">
+          <div class="tp-table-wrap" tabindex="0" role="region" aria-label="Published gravitationally induced entanglement geometries on the two-model map">
             <table class="tp-table tg-ledger-table" aria-label="Published gravitationally induced entanglement geometries on the two-model map">
               <thead>{head}</thead>
               <tbody>
@@ -2474,7 +2474,7 @@ def hardware_table(page: dict) -> str:
               "por una teoría extrapolada, no un hallazgo sobre experimento alguno.")
     body = "\n              ".join(rows)
     return f"""        <figure class="tp-distill-figure" role="group" aria-label="Table T.05-H The dephasing thresholds as ceilings" data-tg-figure="hardware-table">
-          <div class="tp-table-wrap">
+          <div class="tp-table-wrap" tabindex="0" role="region" aria-label="Pressure and internal-temperature ceilings for the quantum and hybrid channels at the 2024 geometries">
             <table class="tp-table tg-ledger-table" aria-label="Pressure and internal-temperature ceilings for the quantum and hybrid channels at the 2024 geometries">
               <thead>{head}</thead>
               <tbody>
@@ -2574,7 +2574,7 @@ def ledger_table(page: dict) -> str:
     fetched = ", ".join(sorted(fetched_dates)) or "—"
     return f"""        <h3 id="ledger" data-en="Grounding ledger rows cited on this page" data-es="Filas del libro de registro citadas en esta página">Grounding ledger rows cited on this page</h3>
         {bi("p", "Every row below resolves in the site's offline Crossref cache. The lint derives what each set of rows can carry; a person decided the label on each claim above. Rows pass a review date and the build fails until someone rereads the source.", "Cada fila de abajo resuelve en la caché Crossref sin conexión del sitio. El lint deriva lo que cada conjunto de filas puede sostener; una persona decidió la etiqueta de cada afirmación de arriba. Las filas tienen fecha de revisión y la construcción falla hasta que alguien relea la fuente.")}
-        <div class="tp-table-wrap">
+        <div class="tp-table-wrap" tabindex="0" role="region" aria-label="Ledger rows for {page['code']}">
           <table class="tp-table tg-ledger-table" aria-label="Ledger rows for {page['code']}">
             <thead><tr>
               {bi("th", "Row", "Fila")}{bi("th", "Row label", "Etiqueta de la fila")}{bi("th", "Source", "Fuente")}<th>DOI</th>{bi("th", "Collaboration", "Colaboración")}{bi("th", "Kind", "Tipo")}{bi("th", "Scite: supporting · contrasting · mentioning / citing", "Scite: apoyo · contraste · mención / citantes")}{bi("th", "Review by", "Revisar antes de")}
