@@ -1396,6 +1396,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("NODO", "Cada nudo de la red; 81 están libres en el modelo", "Acto II"),
         ],
     },
+    "a16": {
+        "title_en": "Folio A.16 · Dynamic Relaxation & Kinetic Damping Crossword",
+        "title_es": "Folio A.16 · Crucigrama de Relajación Dinámica y Amortiguamiento Cinético",
+        "en": [
+            ("KINETIC", "The kind of energy watched for a peak, so the velocities can be zeroed", "Act II"),
+            ("MASS", "Fictitious at each knot: it sets the pace but not the final shape", "Act II"),
+            ("LIMIT", "The largest stable time step, 2 times the root of mass over the largest eigenvalue", "Act II"),
+            ("RESIDUAL", "The out-of-balance force at a knot, driven below 1e-9 kN", "Act II"),
+            ("DAMPING", "Taking the swing's energy away so the net comes to rest", "Act I"),
+            ("STEP", "Reference value 0.10 s, which is 0.44 of the limit", "Act II"),
+        ],
+        "es": [
+            ("CINETICA", "La energía cuyo pico se vigila para poner las velocidades en cero", "Acto II"),
+            ("MASA", "Ficticia en cada nudo: fija el ritmo pero no la forma final", "Acto II"),
+            ("LIMITE", "El mayor paso de tiempo estable, 0.2264 s con m = 1 t", "Acto II"),
+            ("RESIDUO", "La fuerza desbalanceada en un nudo, llevada por debajo de 1e-9 kN", "Acto II"),
+            ("PASO", "Valor de referencia de 0.10 s, que es 0.44 del límite", "Acto II"),
+            ("NODO", "Cada nudo de la red; 81 están libres en el modelo", "Acto II"),
+        ],
+    },
     "p11": {
         "title_en": "Folio P.11 · Surface-Code Quantum Error Correction & FeMoCo Nitrogen Catalysis Crossword",
         "title_es": "Folio P.11 · Crucigrama de Corrección Cuántica de Superficie y Catálisis de Nitrógeno",

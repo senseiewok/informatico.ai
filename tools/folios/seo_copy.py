@@ -203,6 +203,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Redes de Cables y Densidad de Fuerzas",
         "Cómo fijar la fuerza por metro de cada cable vuelve lineal la forma colgante de una red a tensión, con una red modelo. Explicación, no método de diseño.",
     ),
+    "a16": (
+        "Dynamic Relaxation for Cable Nets",
+        "How a cable net's shape is found by letting it settle, with kinetic damping and a time-step limit, worked on a model net. An explanation, not a design method.",
+        "Relajación Dinámica de Redes de Cables",
+        "Cómo se encuentra la forma de una red de cables dejándola asentarse, con amortiguamiento cinético y un límite de paso. Explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",

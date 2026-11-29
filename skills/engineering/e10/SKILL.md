@@ -18,7 +18,7 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e10/ (
 
 ## How it works, in four stages
 - Stage 1 (Nozzle Shear Rejuvenation, Continuing E.02): High shear inside the robotic printhead breaks colloidal links; this folio takes an illustrative initial yield stress τ_{0,0} = 420 Pa at deposition.
-- Stage 2 (Roussel Linear Thixotropic Structuration): At rest, flocculation and early hydration rebuild static yield stress, modelled as τ_0(t) = τ_{0,0} + A_thix t (A_thix = 0.85 Pa/s). The linear law is a short-time approximation; over longer times strength can grow faster than linearly.
+- Stage 2 (Roussel Linear Thixotropic Structuration): At rest, flocculation and early hydration rebuild static yield stress, modeled as τ_0(t) = τ_{0,0} + A_thix t (A_thix = 0.85 Pa/s). The linear law is a short-time approximation; over longer times strength can grow faster than linearly.
 - Stage 3 (Plastic Yield vs. Suiker Buckling): The bottom layer must resist gravity shear τ_b = ρ g H / √3 (the von Mises criterion). With ρ = 2,200 kg/m³ (assumed) and v_build = 1.6 m/hr, gravity shear grows at 5.5 Pa/s against A_thix = 0.85 Pa/s, so in this model the base yields at H ≈ 0.04 m. Self-weight elastic buckling (Suiker 2018) also limits wall height; it is not computed on this page.
 - Stage 4 (Corrugated Funicular Toolpath, Continuing A.01): Corrugating the toolpath raises the wall's second moment of area and so its buckling resistance; this folio does not compute by how much, or how much cement it saves.
 

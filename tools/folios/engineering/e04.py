@@ -43,7 +43,7 @@ FOLIO = {'folio_id': 'E.04',
            'Stage 2 (Membrane Vapor Permeation): Water vapor dissolves into and diffuses across '
            'a dense hydrophilic membrane. The page assumes a 25 μm membrane with Bi_m = 0.26, '
            'illustrative values; how well a real membrane holds back other gases depends on the '
-           'product and was not modelled.',
+           'product and was not modeled.',
            'Stage 3 (Frost Threshold): Moving moisture across the membrane lowers the dew point '
            'of the exhaust stream, so frost starts at colder outdoor temperatures. The page '
            'uses a simple linear estimate, T_frost = −3.0 − 9.5 (ε_l / 79.4%) °C, which gives '
@@ -94,7 +94,7 @@ FOLIO = {'folio_id': 'E.04',
                            'were withdrawn as unsourced. A '
                            'chronology entry that dated the 1960 Journal of Applied Mechanics '
                            'record to 1986 was corrected, the invented 1915 and 1955 scenes were '
-                           'replaced with plain dates, and the frost limit is now labelled as an '
+                           'replaced with plain dates, and the frost limit is now labeled as an '
                            'illustrative linear estimate.',
                 'opus': 'Review: every DOI in the folio was checked in Crossref and the Scite '
                         'index on 2026-11-14, and the repository names with the GitHub API. No '
@@ -104,8 +104,7 @@ FOLIO = {'folio_id': 'E.04',
                 'date': '2026-11-02',
                 'summary': 'REV 1.1 (Redated 2026-11-02): Verified Kays & London counter-current '
                            'enthalpy recovery (epsilon = NTU / (1 + NTU), CSI 23 72 23) and '
-                           'selective vapor permeation across polymer membranes with 4-Seat '
-                           'Multi-Lineage Council review.',
+                           'selective vapor permeation across polymer membranes.',
                 'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): checked that '
                         'epsilon_s = 88.2% (NTU = 7.5) and epsilon_l = 79.4% follow from the page '
                         'formula. The word "Verified" in this note and the note below is '
@@ -184,7 +183,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
               'outdoor air across sub-micron channels. Sensible energy conducts across the polymer '
               'skin while moisture dissolves into hydrophilic domains and diffuses down the '
               'vapor pressure gradient. Dense membranes are meant to keep the two air streams '
-              'apart; how much air, odour or contaminant still crosses is a property of each '
+              'apart; how much air, odor or contaminant still crosses is a property of each '
               'product and has to be measured. Recovering heat and moisture this way can reduce '
               'heating and cooling loads.',
  'act1_stakes': 'Designing an energy recovery ventilator with sensible-only equations misses '
@@ -258,7 +257,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                    'regardless of membrane size. Channel shape and membrane sorptivity set how '
                    'many transfer units a real core reaches; in this model, the default NTU = 7.5 '
                    'gives 88.2% sensible effectiveness. Real cores report lower or higher figures '
-                   'depending on airflow and design, and their frost behaviour must be tested.',
+                   'depending on airflow and design, and their frost behavior must be tested.',
  'act2_deepening': 'The coupled transfer of sensible heat and water vapor involves intricate '
                    'conjugate boundary layer mechanics on either side of the selective membrane. '
                    'Within the narrow flow channels, developing velocity and thermal boundary '

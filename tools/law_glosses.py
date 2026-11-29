@@ -135,6 +135,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "fixing each cable's force divided by its length makes every knot's balance linear, so the hanging shape of the whole net comes from one set of linear equations",
         "es": "al fijar la fuerza de cada cable dividida entre su longitud, el equilibrio de cada nudo se vuelve lineal y la forma colgante de toda la red sale de un solo sistema de ecuaciones lineales",
     },
+    "a16": {
+        "en": "letting a net swing and removing its energy each time it moves fastest brings it to the same shape the equations give, as long as each time step stays below a limit set by the stiffest mode",
+        "es": "dejar oscilar una red y quitarle energía cada vez que va más rápido la lleva a la misma forma que dan las ecuaciones, siempre que cada paso de tiempo se mantenga por debajo de un límite fijado por el modo más rígido",
+    },
     # Physics (P.01 - P.12)
     "p01": {
         "en": "equilibrium fluctuation covariance tracks entropy curvature, while chemical affinity equals thermal energy times the log ratio of forward to reverse transition rates",
