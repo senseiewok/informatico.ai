@@ -7265,6 +7265,42 @@
     font-size: 1.18rem;
   }
 
+  /* Phone fixes (2026-11-28): large-phone masthead, readable wide tables. */
+  /* Large phones (up to 480 px, e.g. 430 px): the Contents label ("Contenido") pushed the theme button off
+     screen, so the button shows its icon only up to 480 px, and the row tightens. */
+  @media (max-width: 480px) {
+    .tp-masthead-slim .tp-masthead-inner {
+      gap: 0.5rem;
+    }
+    .tp-masthead-slim .tp-brand-title {
+      font-size: 0.85rem;
+    }
+    .tp-masthead-slim .tp-contents-btn [data-en] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+  /* Tables: a cell may break inside a long word (a DOI) only when the word alone is wider than the cell
+     ("break-word" does not shrink a column's minimum width the way "anywhere" does). So a wide table keeps
+     readable columns and scrolls sideways in its .tp-table-wrap instead of stacking letters one per line. */
+  .tp-body .tp-table th,
+  .tp-body .tp-table td {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  /* In the Time & Gravity ledger tables, row codes and DOI links read as one token: one line each (the table
+     scrolls in its focusable wrapper instead). Other tables keep wrapping their paths and values. */
+  .tp-body .tg-ledger-table td:first-child > code,
+  .tp-body .tg-ledger-table td > .tp-cite-link {
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: nowrap;
+  }
+
   /* Magazine pass, phase 2 (2026-11-28): warm paper, fewer boxes, four section fronts on the cover.
      Nothing on a front or in the "More to explore" row is clamped or cut: text wraps and rows size to content. */
   .tp-masthead.tp-masthead-slim {
@@ -7321,14 +7357,6 @@
     .tp-masthead-slim .tp-tool-btn {
       min-height: 44px;
       min-width: 44px;
-    }
-  }
-  @media (max-width: 420px) {
-    .tp-masthead-slim .tp-masthead-inner {
-      gap: 0.5rem;
-    }
-    .tp-masthead-slim .tp-brand-title {
-      font-size: 0.85rem;
     }
   }
   .tp-cover-ctas,
