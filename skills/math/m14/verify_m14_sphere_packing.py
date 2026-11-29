@@ -19,6 +19,7 @@ import json
 import math
 import sys
 from fractions import Fraction
+from pathlib import Path
 
 
 def laguerre_coeffs_exact(k: int, alpha: Fraction) -> list[Fraction]:
@@ -176,7 +177,7 @@ def verify_cohn_elkies_bound(
             u_hi = mid
     u_cut = u_hi
 
-    # 4. Symbolic Descartes tail check: expand P(u_cut + w) and verify EVERY coefficient <= 0
+    # 4. Coefficient sign check: expand P(u_cut + w) and verify EVERY coefficient <= 0, so P(u) <= 0 for all u >= u_cut
     shifted = shift_poly_exact(p_poly, u_cut)
     if any(coef > 0 for coef in shifted) or shifted[-1] >= 0:
         raise ValueError(f"Shifted polynomial P(u_cut + w) in d={d} has positive coefficient: {shifted}")
@@ -201,18 +202,12 @@ def verify_cohn_elkies_bound(
 
 def verify_golay_g24_and_leech_kissing() -> dict:
     """Generate all 4,096 codewords of the extended binary Golay code G24 and count Leech minimal vectors."""
-    # Canonical 12x12 circulant complement adjacency matrix B_12 (from residues mod 11 + infinity)
+    # Generator matrix [I_12 | B]. Rows 0..10 of B: entry (i, j) is 1 when j == i or (j - i) mod 11 is a
+    # quadratic non-residue mod 11, plus a 1 in the border column 11 (weight 7, so each generator row has
+    # weight 8). Row 11 of B is eleven 1s and a 0 (weight 11, generator row weight 12). The weight
+    # enumerator check below is what checks this is the extended binary Golay code.
     qr11 = {1, 3, 4, 5, 9}
     b_rows: list[int] = []
-    # Row 0..10: column 11 is 1; columns 0..10 have 1 iff (j - i) mod 11 not in qr11?
-    # Standard construction: S has 0 on diagonal? No: 1 on diagonal and 1 at non-residues, or 0 at residues:
-    # Let M_{i,j} = 1 if i == j or (j - i) mod 11 not in qr11; wait: quadratic residue matrix:
-    # Standard G_24 matrix [I_12 | A] where A has row 0..10 = cyclic shifts of [0,1,1,1,0,1,1,0,1,0,0]?
-    # Wait: let's verify exact self-duality (G * G^T = 0 mod 2) and min weight 8!
-    # For Paley-type B_12 of size 12: top-left 11x11 has c_{i,j} = 1 if (j-i)%11 in qr11 else 0, bordered by 1s with 0 in bottom-right!
-    # Wait: let's check weight of rows of A: each of first 11 rows has 5 ones in 11x11 + 1 in border = 6, wait 6 + 1 = 7 (odd, not 8)!
-    # For self-dual doubly-even G24, each row of A must have weight 7 (so [1 | 7] = 8) or 11!
-    # Take complement of Paley 11x11 (weight 11 - 5 = 6 ones, or 0 on diagonal -> 6 ones + 1 in border = 7 ones!).
     for i in range(11):
         row = 0
         for j in range(11):
@@ -298,6 +293,47 @@ def run_verification(planted_defect: bool = False) -> dict:
         lat_d = lattices[lat_key]["density"]
         if not (b5 < b3 and lat_d < b5):
             raise AssertionError(f"Expected lattice < deg5 < deg3 in {d_key}: {lat_d}, {b5}, {b3}")
+
+    # The values the folio page prints, checked against what this script computes.
+    printed_bounds = {
+        "d4_deg3": 0.700415, "d4_deg5": 0.672477,
+        "d8_deg3": 0.346486, "d8_deg5": 0.303541,
+        "d24_deg3": 0.087466, "d24_deg5": 0.008955,
+    }
+    for key, shown in printed_bounds.items():
+        got = bounds[key]["density_upper_bound"]
+        if abs(got - shown) > 5e-7:
+            raise AssertionError(f"Page prints {shown} for {key}, verifier computes {got}")
+    printed_densities = {"d2_A2": 0.906900, "d3_D3": 0.740480, "d4_D4": 0.616850, "d8_E8": 0.253670, "d24_Leech": 0.001930}
+    for key, shown in printed_densities.items():
+        got = lattices[key]["density"]
+        if abs(got - shown) > 5e-7:
+            raise AssertionError(f"Page prints density {shown} for {key}, verifier computes {got}")
+    printed_ratios = [  # (bound key, lattice key, ratio text the page prints, decimals it rounds to)
+        ("d8_deg3", "d8_E8", "1.3659", 4),
+        ("d8_deg5", "d8_E8", "1.1966", 4),
+        ("d24_deg3", "d24_Leech", "45.3", 1),
+        ("d24_deg5", "d24_Leech", "4.64", 2),
+    ]
+    for b_key, l_key, shown, places in printed_ratios:
+        got = bounds[b_key]["density_upper_bound"] / lattices[l_key]["density"]
+        if f"{got:.{places}f}" != shown:
+            raise AssertionError(f"Page prints ratio {shown} for {b_key}/{l_key}, verifier computes {got:.6f}")
+    gap_pct = (bounds["d4_deg5"]["density_upper_bound"] / lattices["d4_D4"]["density"] - 1) * 100
+    if f"{gap_pct:.2f}%" != "9.02%":
+        raise AssertionError(f"Page prints a 9.02% gap in d = 4, verifier computes {gap_pct:.4f}%")
+    if f"{bounds['d8_deg5']['r_cut']:.4f}" != "1.6683":
+        raise AssertionError(f"Page prints r_cut 1.6683 for d8_deg5, verifier computes {bounds['d8_deg5']['r_cut']}")
+
+    # Each checked value must also appear in the folio source, so a page edit cannot drift from this script.
+    folio_src = Path(__file__).resolve().parents[3] / "tools" / "folios" / "math" / "m14.py"
+    if folio_src.is_file():
+        text = folio_src.read_text(encoding="utf-8")
+        expected = [f"{v:.6f}" for v in printed_bounds.values()] + [f"{v:.6f}" for v in printed_densities.values()]
+        expected += [r[2] for r in printed_ratios] + ["9.02%", "1.6683"]
+        missing = [s for s in expected if s not in text]
+        if missing:
+            raise AssertionError(f"Values checked here are missing from the folio source: {missing}")
 
     return {
         "status": "PASS",
