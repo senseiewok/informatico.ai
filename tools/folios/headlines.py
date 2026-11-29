@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Plain headlines for the 73 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
+"""Plain headlines for the 74 essays a first-time reader meets on a card (magazine pass, phase 3, 2026-11-28).
 
-One entry per essay: 59 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
+One entry per essay: 60 pillar essays (E, A, P, M), 6 open-problem essays (B) and 8 toolbox guides (X). The
 classics, the Time & Gravity steps and the cross-scale essays keep their own titles and have no entry here.
 
 Each entry holds four fields:
@@ -183,8 +183,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "a07": {
         "headline_en": "Can two walls lend each other color?",
         "headline_es": "¿Pueden dos muros prestarse el color?",
-        "support_en": "When two matte colored walls face each other across a courtyard or pool (Zanco 2001; Coelho 2015, DOI 10.4000/ambiances.606), mutual diffuse reflection could transfer color between surfaces",
-        "support_es": "Cuando dos muros mate se enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001; Coelho 2015, DOI 10.4000/ambiances.606), la reflexión difusa mutua podría transferir color entre superficies",
+        "support_en": "When two matte colored walls face each other across a courtyard or pool (Zanco 2001; Coelho 2015), mutual diffuse reflection could transfer color between surfaces",
+        "support_es": "Cuando dos muros mate se enfrentan en un patio o alberca como la Casa Gilardi (Zanco 2001; Coelho 2015), la reflexión difusa mutua podría transferir color entre superficies",
     },
     "a08": {
         "headline_en": "The sky window where heat escapes to space",
@@ -236,6 +236,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "La forma de una red colgante con ecuaciones lineales",
         "support_en": "The whole bowl comes out of one set of straight-line equations, with no trial and error.",
         "support_es": "Toda la forma sale de un solo sistema de ecuaciones lineales, sin tanteos.",
+    },
+    "a16": {
+        "headline_en": "Let a hanging net settle on its own",
+        "headline_es": "Dejar que una red colgante se acomode sola",
+        "support_en": "Let the net swing, and each time it is moving fastest, stop it dead and let it go again.",
+        "support_es": "Se suelta la red, y cada vez que va más rápido, se detiene en seco y se vuelve a soltar.",
     },
     # ------------------------------------------------------------------ Physics
     "p01": {

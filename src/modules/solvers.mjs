@@ -1604,6 +1604,49 @@ export function initPlateSolvers(scope = document) {
         if (qLbl) qLbl.textContent = `${qTot.toFixed(2)} kPa`;
         return;
       }
+      if (slug === "a16") {
+        // Folio A.16 dynamic relaxation of the A.15 model net (30 m square, 10 x 10 bays, w = 0.30 kN/m2 fixed).
+        // The undamped explicit update is stable below dt_max = 2 sqrt(m / lambda_max), with lambda_max = A16_LAMBDA_COEFF * q
+        // (4 (1 + cos(pi / 10)) = 7.804226), and the converged sag is A16_SAG_COEFF * w L^2 / q (the A.15 solve). Both
+        // constants come from skills/architecture/a16/verify_a16_dynamic_relaxation.py, which fails if they drift.
+        const A16_LAMBDA_COEFF = 7.804226;
+        const A16_SAG_COEFF = 0.073098;
+        const qD = v0;
+        const mT = v1;
+        const dtRef = 0.1;
+        const wL = 0.3;
+        const spanM = 30.0;
+        const dtMax = 2.0 * Math.sqrt(Math.max(1e-9, mT) / (A16_LAMBDA_COEFF * Math.max(1e-9, qD)));
+        const ratio = dtRef / dtMax;
+        const sag = (A16_SAG_COEFF * wL * spanM * spanM) / Math.max(1e-9, qD);
+        const stable = ratio < 1.0;
+        if (riseLabel) riseLabel.textContent = `${qD.toFixed(0)} kN/m`;
+        if (loadLabel) loadLabel.textContent = `${mT.toFixed(2)} t`;
+        if (inlineRise) inlineRise.textContent = `q = ${qD.toFixed(0)} kN/m`;
+        if (thrustOut) thrustOut.textContent = `${dtMax.toFixed(4)} s (Δt_max = 2 √(m / λ_max))`;
+        if (kernOut) kernOut.textContent = `${ratio.toFixed(2)} × the Limit · ${stable ? "Stable" : "Unstable"}`;
+        if (outR2) outR2.textContent = `${sag.toFixed(3)} m (Sag / Span 1/${(spanM / Math.max(1e-9, sag)).toFixed(1)})`;
+        if (statusOut) statusOut.textContent = "231 steps (30 Restores · q = 10 kN/m · m = 1 t · Δt = 0.10 s)";
+        if (statusBox) statusBox.setAttribute("data-alert", stable ? "false" : "true");
+        const net = document.getElementById("tp-a16-net");
+        if (net) {
+          const k = Math.min(2.0, sag / 1.974);
+          net.setAttribute("transform", `translate(0 60) scale(1 ${k.toFixed(4)}) translate(0 -60)`);
+        }
+        const spanLbl = document.getElementById("tp-a16-span-lbl");
+        if (spanLbl) spanLbl.textContent = `L = 30.0 m · q = ${qD.toFixed(0)} kN/m · m = ${mT.toFixed(2)} t · sag ${sag.toFixed(3)} m`;
+        const limBar = document.getElementById("tp-a16-lim-bar");
+        const sagBar = document.getElementById("tp-a16-sag-bar");
+        const limLbl = document.getElementById("tp-a16-lim-lbl");
+        const sagLbl = document.getElementById("tp-a16-sag-lbl");
+        const limH = Math.max(4, Math.min(130, Math.round((dtMax / 0.2264) * 48)));
+        const sagH = Math.max(4, Math.min(130, Math.round((sag / 1.974) * 48)));
+        if (limBar) { limBar.setAttribute("y", String(168 - limH)); limBar.setAttribute("height", String(limH)); }
+        if (sagBar) { sagBar.setAttribute("y", String(168 - sagH)); sagBar.setAttribute("height", String(sagH)); }
+        if (limLbl) { limLbl.setAttribute("y", String(160 - limH)); limLbl.textContent = `${dtMax.toFixed(4)} s`; }
+        if (sagLbl) { sagLbl.setAttribute("y", String(160 - sagH)); sagLbl.textContent = `${sag.toFixed(3)} m`; }
+        return;
+      }
       if (slug === "a15") {
         // Folio A.15 force density cable net (30 m square, 10 x 10 bays, edge nodes fixed, one q in every bar).
         // The sag equations are linear in w / q, so the centre sag is A15_SAG_COEFF * w L^2 / q, and the steepest

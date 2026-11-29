@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 59-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 59,
+  "title": "Informatico.ai — 7-Volume, 60-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 60,
   "pillars": {
     "engineering": [
       {
@@ -3763,6 +3763,122 @@
         },
         "headline": "A hanging net's shape from straight-line math",
         "headline_es": "La forma de una red colgante con ecuaciones lineales"
+      },
+      {
+        "folio_id": "A.16",
+        "slug": "a16",
+        "pillar": "architecture",
+        "category_code": "A",
+        "parent_folios": [
+          "A.15",
+          "A.01"
+        ],
+        "lineage_mode": "CONTINUATION · Continues A.15 Cable Nets & the Force Density Method and A.01 Funicular Thrust Surfaces",
+        "title": "Dynamic Relaxation: Letting a Cable Net Settle by Itself, and the Time-Step Limit That Keeps It Honest",
+        "subtitle": "Continuing A.15: the same 30 m model net is found a second way, by giving every knot a fictitious mass, letting the net swing and removing its energy until it stops. The result matches the direct solve (centre sag 1.974 m), and a closed-form limit, 0.2264 s at q = 10 kN/m and m = 1 t, says how large the time step may be.",
+        "date_published": "2026-11-29",
+        "date_redated": "2026-11-29",
+        "current_edition": "REV 1.0",
+        "status_badge": "DYNAMIC RELAXATION · REV 1.0",
+        "primary_kernel": "skills/architecture/a16/verify_a16_dynamic_relaxation.py",
+        "governing_law": "m dv/dt = R(z) = w a² − D z · Δt < Δt_max = 2 √(m / λ_max) · λ_max = 4 q (1 + cos(π / N)) (z = sag measured downward)",
+        "colophon": {
+          "identifier": "A.16 · Dynamic Relaxation & Kinetic Damping · REV 1.0",
+          "kernels": "Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit",
+          "benchmarks": "Model values (not measurements): L = 30.0 m · 10 × 10 bays (a = 3.0 m) · q = 10 kN/m · w = 0.30 kN/m² · m = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · centre sag 1.974 m · 231 steps with 30 restores · best viscous factor 0.22 needs 187 steps",
+          "bridge": "Continues A.15 · A solution method for the same linear model, not a design method"
+        },
+        "sliders": [
+          {
+            "label": "Force Density in Every Bar (q)",
+            "min": 5.0,
+            "max": 30.0,
+            "step": 1.0,
+            "value": 10.0,
+            "unit": " kN/m"
+          },
+          {
+            "label": "Fictitious Mass at Each Knot (m)",
+            "min": 0.25,
+            "max": 4.0,
+            "step": 0.25,
+            "value": 1.0,
+            "unit": " t"
+          }
+        ],
+        "steps": [
+          "Stage 1 (Settling Instead of Solving): Folio A.15 found the net's shape by solving linear equations. Dynamic relaxation finds the same shape by letting an imagined dynamic system move: each knot gets a fictitious mass, the out-of-balance force accelerates it, and energy is removed until nothing moves. Barnes (1999, DOI 10.1260/0266351991494722) describes numerical procedures based on dynamic relaxation with kinetic damping for the form finding and analysis of cable nets and grid shells; Veenendaal and Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) compare form-finding methods for general networks.",
+          "Stage 2 (The Update and Its Speed Limit): For the sag z of each free knot, the out-of-balance force is R = w a² − q (4 z − sum of the four neighbours). The folio's own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. The matrix D = q (4 I − neighbour sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, and the undamped update stays bounded only below Δt_max = 2 √(m / λ_max) = 0.2264 s for m = 1 t. The verifier finds λ_max by power iteration, matches the closed form, and shows growth at 1.02 times the limit.",
+          "Stage 3 (Stopping the Swing): With no energy removed, the net keeps swinging: the undamped run in the verifier had not settled after 3,000 steps. Kinetic damping watches the total kinetic energy; when it passes a peak, the folio's version goes back to the position where the fastest step began, sets every velocity to zero and lets go again. At Δt = 0.10 s this reaches a largest residual under 1e-9 kN in 231 steps with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the centre).",
+          "Stage 4 (What the Model Does Not Say): A viscous factor scanned in steps of 0.01 does better here: 0.22 needs 187 steps, but only because the scan was run; kinetic damping needed no tuning. Some larger kinetic steps fail in this implementation: Δt = 0.12 s still converges in 196 steps, but at 0.15 s and 0.20 s it did not reach the tolerance in 5,000 steps. The model is linear, so the direct solve is cheaper at this size. It leaves out cable stretch, wind, snow, ponding, connections and supports."
+        ],
+        "readouts": [
+          {
+            "label": "Time-Step Limit (Δt_max)",
+            "value": "0.2264 s (Δt_max = 2 √(m / λ_max))"
+          },
+          {
+            "label": "Reference Step Δt = 0.10 s",
+            "value": "0.44 × the Limit · Stable"
+          },
+          {
+            "label": "Converged Centre Sag (Same as A.15)",
+            "value": "1.974 m (Sag / Span 1/15.2)"
+          },
+          {
+            "label": "Kinetic-Damping Steps (Fixed Text)",
+            "value": "231 steps (30 Restores · q = 10 kN/m · m = 1 t · Δt = 0.10 s)"
+          }
+        ],
+        "spec_plate": {
+          "division": "MODEL PLATE · DYNAMIC RELAXATION OF A SAGGING NET",
+          "title": "Square Cable Net, 10 × 10 Bays, Edge Nodes Fixed (Model Net)",
+          "body": "An explanation of dynamic relaxation on the idealized 30.0 m square net of Folio A.15: one force density q = 10 kN/m in every bar, a uniform vertical load w = 0.30 kN/m² lumped at the nodes, a fictitious mass m = 1 t at each free node. It finds the same shape in equilibrium as the direct solve. It is not a design method, and none of its numbers may be used on a real structure.",
+          "meta": "References: Barnes 1999 (DOI 10.1260/0266351991494722) · Veenendaal & Block 2012 (DOI 10.1016/j.ijsolstr.2012.08.008) · Schek 1974 (DOI 10.1016/0045-7825(74)90045-0) · Model values, not measurements"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE A.16-A · WHAT THE MASS IS FOR",
+          "body": "The fictitious mass has no physical meaning: no real knot weighs 1 t in this model. It only sets how fast the imagined net responds. Doubling m raises the time-step limit by √2 (0.2264 s to 0.3202 s) and leaves the final shape untouched, because at rest the motion terms vanish and only w a² − D z = 0 is left."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE A.16-B · WHERE THE METHOD IS PUBLISHED",
+          "body": "Barnes's 1999 paper in the International Journal of Space Structures is titled Form finding and analysis of tension structures by dynamic relaxation (DOI 10.1260/0266351991494722); its abstract describes procedures based on dynamic relaxation with kinetic damping for cable nets and grid shells. This folio cites it for that subject only: the update rule, the restore-to-peak detail and every number on this page are the folio's own and are recomputed by its verifier."
+        },
+        "skill": {
+          "filename": "dynamic-relaxation-cable-net-SKILL.md",
+          "name": "dynamic-relaxation-cable-net",
+          "description": "AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net: fictitious masses, an explicit update, a closed-form time-step limit from the largest eigenvalue, and a check against a direct solve. An explanation, not a design method.",
+          "rules": [
+            "This is an explanation of a solution method, not a design method; none of its numbers may be used on a real structure.",
+            "Compute the out-of-balance force R at every free node, update v ← v + (Δt / m) R and z ← z + Δt v, and keep Δt below 2 √(m / λ_max) where λ_max is the largest eigenvalue of the force density matrix.",
+            "Remove energy with kinetic damping (go back to the position where the fastest step began and zero the velocities) or a tuned viscous factor, and say which was used and how many steps it needed.",
+            "Check the relaxed shape against a direct solve of the same equations, check the residual at every free node, and state any time step at which the method failed to converge."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-11-29",
+            "summary": "REV 1.0 (Published 2026-11-29): Volume VII Architecture folio continuing A.15 with dynamic relaxation and kinetic damping on the same 10 × 10 bay model net, a closed-form time-step limit, and a comparison with tuned viscous damping.",
+            "opus": "Independent verification: the cited DOI 10.1260/0266351991494722 was matched to its title, author, journal and year through the Scite index on 2026-11-29 (no retraction notices; the abstract was read, the full text was not available to this run, so it is cited for its subject only), and every number on the page is recomputed offline by skills/architecture/a16/verify_a16_dynamic_relaxation.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "24 MIN READ",
+        "word_count": "5,600 WORDS",
+        "scite": {
+          "doi": "10.1260/0266351991494722",
+          "fetched_on": "2026-11-29",
+          "citing_publications": 485,
+          "supporting": 0,
+          "mentioning": 212,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite index entry for Barnes, Form finding and analysis of tension structures by dynamic relaxation (International Journal of Space Structures 14(2), 89–104, 1999, DOI 10.1260/0266351991494722), checked 2026-11-29: 485 citing publications; 220 citation statements in the index, 212 of them classified as mentioning, none as supporting or contrasting; no retraction notice. Counts describe that paper, not this folio's model."
+        },
+        "headline": "Let a hanging net settle on its own",
+        "headline_es": "Dejar que una red colgante se acomode sola"
       }
     ],
     "physics": [
@@ -7275,9 +7391,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, GRAPH CAPACITY, SPHERE PACKING, RAMSEY & 3-AP BOUNDS · 11 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Shannon Capacity, Sphere Packing, Ramsey & 3-AP Bounds",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), and Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY & 3-AP BOUNDS · 12 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey & 3-AP Bounds",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), and Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -7287,6 +7403,7 @@
         "a13",
         "a14",
         "a15",
+        "a16",
         "m13",
         "m14",
         "m15",

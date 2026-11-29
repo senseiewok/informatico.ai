@@ -7649,5 +7649,13 @@
     "journal": "Science",
     "title": "Electrospray Ionization for Mass Spectrometry of Large Biomolecules",
     "year": 1989
+  },
+  "doi:10.1260/0266351991494722": {
+    "fetched": "2026-11-29",
+    "first_author": "Barnes",
+    "found": true,
+    "journal": "International Journal of Space Structures",
+    "title": "Form Finding and Analysis of Tension Structures by Dynamic Relaxation",
+    "year": 1999
   }
 }
