@@ -55,7 +55,17 @@ for _t in TOOLCHAIN_FOLIOS:
         "caption": f"Plate {_t['folio_id']}-V · Dedicated Studio & Workshop Plate for {_t['tool_id']} ({_t['title']}). Governing geometric law: {_t['governing_law']}.",
     }
 
+from .plate_alts import PLATE_ALT_MAX, PLATE_ALTS  # noqa: E402
+
+# Plain alt text (what is visible, at most 125 characters) replaces the older concept-naming alts. The caption and
+# provenance note keep the "imagining what it would look like" disclaimer.
+for _slug, _alt in PLATE_ALTS.items():
+    if _slug in PLATE_CAPTIONS:
+        PLATE_CAPTIONS[_slug] = {**PLATE_CAPTIONS[_slug], "alt": _alt}
+
 __all__ = [
+    "PLATE_ALTS",
+    "PLATE_ALT_MAX",
     "BOUNDARY_EN",
     "BOUNDARY_ES",
     "BOUNTY_BY_SLUG",

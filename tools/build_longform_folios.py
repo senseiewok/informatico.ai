@@ -29,6 +29,7 @@ from folios import (  # noqa: E402
     FOLIOS_BY_PILLAR as NEW_FOLIOS,
     FRONTIER_DISCOVERY_DISPATCHES,
     LONGFORM,
+    PLATE_ALTS,
     PLATE_CAPTIONS,
 )
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
@@ -57,6 +58,7 @@ SITE = "https://informatico.ai/"
 ES_PREFIX = "es-mx/"
 
 
+import functools
 import hashlib
 
 _PLATE_SHA8_CACHE: dict[str, str] = {}
@@ -79,6 +81,65 @@ def plate_exists(slug: str) -> bool:
 def plate_src(prefix: str, slug: str) -> str:
     """Build cache-busted plate image URL '<prefix><slug>.jpg?v=<sha8>' to defeat stale 7-day browser disk cache."""
     return f"{prefix}{esc(slug)}.jpg?v={plate_sha8(slug)}"
+
+
+# Responsive plates (council 2026-11-29). tools/build_plate_variants.py writes <slug>-640/960/1280.avif beside each
+# JPEG. A page offers them through <picture>; the JPEG stays as the fallback and as the social-preview image.
+# `sizes` follows measured layout: the lead image fills about 95% of the page up to 1280 px, and rack cards are
+# one column on a phone and 275 to 350 px wide from 641 px up (measured at 768, 1100, 1351 and 1920 px).
+PLATE_VARIANT_WIDTHS = (640, 960, 1280)
+PLATE_SIZES = {
+    "tp-editorial-img": "(min-width: 1350px) 1280px, 95vw",
+    "tp-rack-thumb": "(min-width: 641px) 350px, 94vw",
+}
+_IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
+_PLATE_JPG_RE = re.compile(r'(?<![\w-])src="([^"]*?)([A-Za-z0-9_-]+)\.jpg\?v=[0-9a-f]+"')  # not data-src=
+_PICTURE_BLOCK_RE = re.compile(r"(<picture>.*?</picture>)", re.S)
+_VARIANT_SHA8_CACHE: dict[str, str] = {}
+
+
+def _variant_sha8(slug: str, width: int) -> str | None:
+    name = f"{slug}-{width}.avif"
+    if name not in _VARIANT_SHA8_CACHE:
+        path = ROOT / "src" / "plates" / name
+        _VARIANT_SHA8_CACHE[name] = hashlib.sha256(path.read_bytes()).hexdigest()[:8] if path.is_file() else ""
+    return _VARIANT_SHA8_CACHE[name] or None
+
+
+def picturize_plates(html: str) -> str:
+    """Wrap each editorial-plate <img> that has AVIF variants on disk in <picture>; leave every other image alone."""
+
+    def wrap(match: "re.Match[str]") -> str:
+        tag = match.group(0)
+        cls = re.search(r'class="([^"]*)"', tag)
+        src = _PLATE_JPG_RE.search(tag)
+        if not cls or not src:
+            return tag
+        sizes = next((v for k, v in PLATE_SIZES.items() if k in cls.group(1).split()), None)
+        if sizes is None:
+            return tag
+        prefix, slug = src.group(1), src.group(2)
+        parts = []
+        for width in PLATE_VARIANT_WIDTHS:
+            sha = _variant_sha8(slug, width)
+            if sha is None:
+                return tag  # any missing variant: keep the plain JPEG, never a half-built srcset
+            parts.append(f"{prefix}{slug}-{width}.avif?v={sha} {width}w")
+        return f'<picture><source type="image/avif" srcset="{", ".join(parts)}" sizes="{sizes}">{tag}</picture>'
+
+    # Idempotent: an <img> already inside a <picture> is left alone, so running this twice never nests wrappers.
+    pieces = _PICTURE_BLOCK_RE.split(html)
+    return "".join(p if i % 2 else _IMG_TAG_RE.sub(wrap, p) for i, p in enumerate(pieces))
+
+
+def picturized(render):
+    """Decorator for a page renderer: its returned HTML gets responsive plates."""
+
+    @functools.wraps(render)
+    def inner(*args, **kwargs):
+        return picturize_plates(render(*args, **kwargs))
+
+    return inner
 
 
 def esc(text: str) -> str:
@@ -1579,7 +1640,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     if slug == "a04":
         utopia_companion_html = f"""
         <figure class="tp-editorial-figure tp-utopia-companion" data-editorial-plate="utopian-city-future" role="group" aria-label="Conceptual visualization imagining a speculative plug-in megastructure">
-          <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="Conceptual visualization imagining what a speculative plug-in megastructure with replaceable service capsules on an exposed perimeter frame might look like (artistic impression, not a measured structure)" loading="lazy" decoding="async">
+          <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="{esc(PLATE_ALTS['utopian-city-future'])}" loading="lazy" decoding="async">
           <figcaption class="tp-editorial-caption">
             <strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.
             <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A and Plate A.04-B below come from <code>tools/folios/architecture/a04.py</code>.</span>
@@ -2352,6 +2413,12 @@ def render_site_footer(rel_res: str) -> str:
     </footer>"""
 
 
+# Hub pages show a grid of card thumbnails. Only the first row is above the fold on a phone or a laptop, so only
+# those load eagerly; the rest wait until they scroll near. (Council 2026-11-29: a hub used to fetch every card's
+# full-size JPEG at once.) tests/test_plate_images.py holds the per-page ceiling.
+HUB_EAGER_CARDS = 3
+
+
 def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_prefix: str, active_slug: str = "", eager: int = 0) -> str:
     cards = []
     for i, f in enumerate(folios):
@@ -2459,6 +2526,7 @@ def _ld(ld_type: str, headline: str, desc: str, url: str, lang: str = "en", *, i
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
 
+@picturized
 def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dict, lang: str = "en") -> str:
     rel_root, rel_res = "../..", "../.."
     es = lang == "es"
@@ -2674,6 +2742,7 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     </section>"""
 
 
+@picturized
 def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str = "en") -> str:
     rel_root, rel_res = "..", ".."
     es = lang == "es"
@@ -2685,7 +2754,7 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     head = render_head(seo_title, seo_desc, f"{pillar}/", "website", image,
                        rel_root, rel_res, _ld("CollectionPage", title_es if es else title_en, seo_desc, canon, lang,
                                               image=image, crumbs=crumbs), lang)
-    cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=len(folios))
+    cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=HUB_EAGER_CARDS)
     n = len(folios)
     steps = _tg_steps()
     if pillar == "physics":
@@ -3373,6 +3442,7 @@ def write_bounty_skills() -> None:
         (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # the proof harness lives under bounties/
 
 
+@picturized
 def render_bounties_hub(catalog: dict, lang: str = "en") -> str:
     """Render the standalone Bounties Hub at /bounties/index.html and /es-mx/bounties/index.html."""
     rel_root, rel_res = "..", ".."
@@ -3411,7 +3481,7 @@ def render_bounties_hub(catalog: dict, lang: str = "en") -> str:
     for i, b in enumerate(BOUNTY_FOLIOS):
         slug = b["slug"]
         fid = b["folio_id"]
-        loading = "eager" if i < 6 else "lazy"
+        loading = "eager" if i < HUB_EAGER_CARDS else "lazy"
         plate_slug = b["plate_slug"]
         rt_en = b.get("reading_time", "15 MIN READ").lower().replace("min read", "min read")
         rt_es = rt_en.replace("min read", "min de lectura")
@@ -3769,6 +3839,7 @@ def render_bounty_crucible_svg(bounty: dict) -> str:
     </svg>"""
 
 
+@picturized
 def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> str:
     """Render a standalone 5-Act Bounty Monograph at /bounties/b01..b06/index.html and /es-mx/bounties/b01..b06/index.html."""
     rel_root, rel_res = "../..", "../.."
@@ -4932,6 +5003,7 @@ def write_city_tool_assets(tool: dict) -> None:
     (files / "downloads.json").write_bytes((json.dumps({"tool": slug, "files": entries}, indent=2) + "\n").encode("utf-8"))
 
 
+@picturized
 def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
     """Render the standalone Tech & Tools Hub at /toolchain/index.html and /es-mx/toolchain/index.html."""
     rel_root, rel_res = "..", ".."
@@ -4973,7 +5045,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
     for i, t in enumerate(TOOLCHAIN_FOLIOS):
         slug = t["slug"]
         fid = t["folio_id"]
-        loading = "eager" if i < 6 else "lazy"
+        loading = "eager" if i < HUB_EAGER_CARDS else "lazy"
         plate_slug = t["plate_slug"]
         rt_en = t.get("reading_time", "15 MIN READ").lower()
         rt_es = rt_en.replace("min read", "min de lectura")
@@ -5060,6 +5132,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
 """
 
 
+@picturized
 def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     """Render a standalone 5-Act Toolbox Monograph at /toolchain/x01..x06/index.html and /es-mx/toolchain/x01..x06/index.html."""
     rel_root, rel_res = "../..", "../.."
@@ -6503,7 +6576,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
         )
     # The hero's media slot: the click-to-play intro film while it has a YouTube ID, the conceptual illustration otherwise.
     hero_media = render_cover_film_player(".") or f"""      <figure class="tp-cover-figure">
-        <img src="{plate_src('plates/', 'utopian-city-future')}" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="Conceptual illustration imagining what a city built with these ideas would look like: light space frames, vertical gardens and robots at work (artistic impression, not a design).">
+        <img src="{plate_src('plates/', 'utopian-city-future')}" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" alt="{esc(PLATE_ALTS['utopian-city-future'])}">
         <figcaption data-en="Conceptual illustration imagining what a city built with these ideas would look like. An artistic impression, not a design." data-es="Ilustración conceptual que imagina cómo se vería una ciudad construida con estas ideas. Una impresión artística, no un diseño.">Conceptual illustration imagining what a city built with these ideas would look like. An artistic impression, not a design.</figcaption>
       </figure>"""
 
@@ -6619,7 +6692,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
     rosette_svg = _render_65_rosette_svg()
     # The hero's media slot: the sister lab's click-to-play trailer while it has a YouTube ID, Plate 0-A otherwise.
     hero_media = render_about_film_player(rel_res) or f"""      <figure class="tp-cover-figure">
-        <img src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" width="1024" height="576" loading="eager" decoding="async" alt="Architectural cross-section of a sun-lit engineering atelier and civic infrastructure span.">
+        <img src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" width="1024" height="576" loading="eager" decoding="async" alt="{esc(PLATE_ALTS['utopian-city-future'])}">
         <figcaption data-en="Plate 0-A · Shared Verification Atelier. Civil trusses, porous media, and biomolecular frames share one deterministic verification harness across Informatico.ai and senseiewok.ai." data-es="Lámina 0-A · Taller de Verificación Compartido. Armaduras civiles, medios porosos y marcos biomoleculares comparten un mismo arnés determinista en Informatico.ai y senseiewok.ai.">Plate 0-A · Shared Verification Atelier. Civil trusses, porous media, and biomolecular frames share one deterministic verification harness across Informatico.ai and senseiewok.ai.</figcaption>
       </figure>"""
 
@@ -6838,31 +6911,31 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
 
       <div class="tz-bridge-grid">
         <a class="tz-bridge-card tz-bridge-card-featured" href="https://senseiewok.ai/" target="_blank" rel="noopener noreferrer">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" width="640" height="360" loading="lazy" decoding="async" alt="Architectural cross-section of a sun-lit engineering atelier and civic infrastructure span.">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['utopian-city-future'])}">
           <span class="tz-bridge-kicker" data-en="SENSEIEWOK.AI · HOMEPAGE &amp; LAB OVERVIEW" data-es="SENSEIEWOK.AI · PORTADA Y PANORAMA DEL LABORATORIO">SENSEIEWOK.AI · HOMEPAGE &amp; LAB OVERVIEW</span>
           <strong class="tz-bridge-title" data-en="Sensei Ewok CF Lab · Open Research Platform &rarr;" data-es="Sensei Ewok CF Lab · Plataforma de Investigación Abierta &rarr;">Sensei Ewok CF Lab · Open Research Platform &rarr;</strong>
           <span class="tz-bridge-desc" data-en="Explore the 40 five-act CF monographs, 3D CFTR molecular workbenches, and primary evidence catalog on the main homepage." data-es="Explora las 40 monografías de FQ en cinco actos, las mesas de trabajo moleculares 3D de CFTR y el catálogo de evidencia primaria en la portada principal.">Explore the 40 five-act CF monographs, 3D CFTR molecular workbenches, and primary evidence catalog on the main homepage.</span>
         </a>
         <a class="tz-bridge-card" href="https://senseiewok.ai/cf/cftr/c01/" target="_blank" rel="noopener noreferrer">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'a04')}" width="640" height="360" loading="lazy" decoding="async" alt="Architectural space-frame truss geometry and structural node bracing diagram.">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'a04')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['a04'])}">
           <span class="tz-bridge-kicker" data-en="MONOGRAPH C.01 · STRUCTURAL MECHANICS" data-es="MONOGRAFÍA C.01 · MECÁNICA ESTRUCTURAL">MONOGRAPH C.01 · STRUCTURAL MECHANICS</span>
           <strong class="tz-bridge-title" data-en="The Nanoscale Valve &amp; Dual-Site Allostery at Position 508 &rarr;" data-es="La Válvula a Nanoescala y Alostería Dual en la Posición 508 &rarr;">The Nanoscale Valve &amp; Dual-Site Allostery at Position 508 &rarr;</strong>
           <span class="tz-bridge-desc" data-en="How two small-molecule wedges brace a 1,480-residue protein truss across 53 Å and 42 Å lever arms." data-es="Cómo dos cuñas moleculares arriostran una armadura proteica de 1,480 residuos a través de brazos de palanca de 53 Å y 42 Å.">How two small-molecule wedges brace a 1,480-residue protein truss across 53 Å and 42 Å lever arms.</span>
         </a>
         <a class="tz-bridge-card" href="https://senseiewok.ai/cf/delivery/d01/" target="_blank" rel="noopener noreferrer">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'p03')}" width="640" height="360" loading="lazy" decoding="async" alt="Porous media percolation and fluid transport cross-section.">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'p03')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['p03'])}">
           <span class="tz-bridge-kicker" data-en="MONOGRAPH D.01 · POROUS TRANSPORT" data-es="MONOGRAFÍA D.01 · TRANSPORTE POROSO">MONOGRAPH D.01 · POROUS TRANSPORT</span>
           <strong class="tz-bridge-title" data-en="The Viscoelastic Hydrogel Sieve &amp; Nanoparticle Percolation &rarr;" data-es="El Tamiz de Hidrogel Viscoelástico y Percolación de Nanopartículas &rarr;">The Viscoelastic Hydrogel Sieve &amp; Nanoparticle Percolation &rarr;</strong>
           <span class="tz-bridge-desc" data-en="Why a dehydrated mucin mesh acts like a 65 nm steric filter and how neutral brush coatings slip through." data-es="Por qué una malla de mucina deshidratada actúa como un filtro estérico de 65 nm y cómo la cruzan los recubrimientos neutros.">Why a dehydrated mucin mesh acts like a 65 nm steric filter and how neutral brush coatings slip through.</span>
         </a>
         <a class="tz-bridge-card" href="https://senseiewok.ai/cf/ptc/g01/" target="_blank" rel="noopener noreferrer">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'm12')}" width="640" height="360" loading="lazy" decoding="async" alt="Information theory and error-correcting code parity check diagram.">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'm12')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['m12'])}">
           <span class="tz-bridge-kicker" data-en="MONOGRAPH G.01 · CODING &amp; READTHROUGH" data-es="MONOGRAFÍA G.01 · CODIFICACIÓN Y LECTURA">MONOGRAPH G.01 · CODING &amp; READTHROUGH</span>
           <strong class="tz-bridge-title" data-en="Premature Stop Signals &amp; the Last 8% Genotype Gap &rarr;" data-es="Señales de Paro Prematuro y la Brecha del Último 8% &rarr;">Premature Stop Signals &amp; the Last 8% Genotype Gap &rarr;</strong>
           <span class="tz-bridge-desc" data-en="What happens when a genetic sequence hits a premature termination codon before the valve is built." data-es="Qué ocurre cuando una secuencia genética encuentra un codón de paro prematuro antes de construir la válvula.">What happens when a genetic sequence hits a premature termination codon before the valve is built.</span>
         </a>
         <a class="tz-bridge-card" href="../toolchain/proof-observatory/">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'm01')}" width="640" height="360" loading="lazy" decoding="async" alt="Formal deductive proof graph and invariant verification lattice.">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'm01')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['m01'])}">
           <span class="tz-bridge-kicker" data-en="PROOF OBSERVATORY · LEAN 4" data-es="OBSERVATORIO DE PRUEBAS · LEAN 4">PROOF OBSERVATORY · LEAN 4</span>
           <strong class="tz-bridge-title" data-en="Lean 4 Formal Proofs &amp; Trusted Kernel Replay &rarr;" data-es="Pruebas Formales en Lean 4 y Reproducción del Núcleo &rarr;">Lean 4 Formal Proofs &amp; Trusted Kernel Replay &rarr;</strong>
           <span class="tz-bridge-desc" data-en="How machine-checked deduction in Lean 4 inspires zero-hand-waving verification across our research notes." data-es="Cómo la deducción verificada por máquina en Lean 4 inspira la verificación sin cabos sueltos en nuestras notas.">How machine-checked deduction in Lean 4 inspires zero-hand-waving verification across our research notes.</span>
@@ -7160,6 +7233,20 @@ def render_not_found() -> str:
 
 _VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"})
 _URL_ATTR = re.compile(r'(\s)(href|src|data-plate-prefix|data-audio-src|data-audio-src-es)(=(["\']))(.*?)(\4)')
+_SRCSET_ATTR = re.compile(r'(\s)(srcset)(=(["\']))(.*?)(\4)')
+
+
+def _es_shift_srcset(value: str) -> str:
+    """A srcset is a comma-separated list of "address width" entries; each address is a file, so each shifts."""
+    entries = []
+    for entry in value.split(","):
+        parts = entry.strip().split(None, 1)
+        if parts:
+            parts[0] = _es_shift_url("srcset", parts[0])
+        entries.append(" ".join(parts))
+    return ", ".join(entries)
+
+
 _ARIA_LABEL_ATTR = re.compile(r'(\saria-label=")[^"]*(")')
 
 
@@ -7195,7 +7282,8 @@ class _SpanishStatic(html.parser.HTMLParser):
     def _start(self, raw: str) -> str:
         if not self.shift:
             return raw
-        return _URL_ATTR.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + _es_shift_url(m.group(2), m.group(5)) + m.group(6), raw)
+        raw = _URL_ATTR.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + _es_shift_url(m.group(2), m.group(5)) + m.group(6), raw)
+        return _SRCSET_ATTR.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + _es_shift_srcset(m.group(5)) + m.group(6), raw)
 
     def handle_starttag(self, tag, attrs):
         raw = self.get_starttag_text() or ""
