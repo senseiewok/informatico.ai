@@ -154,7 +154,7 @@ CHIMERA_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 )
 
 _BINARY_SUFFIXES = frozenset(
-    {".jpg", ".jpeg", ".png", ".mp3", ".woff2", ".ico", ".pyc", ".webp", ".glb", ".3mf", ".step", ".dxf"}
+    {".jpg", ".jpeg", ".png", ".mp3", ".woff2", ".ico", ".pyc", ".webp", ".avif", ".glb", ".3mf", ".step", ".dxf"}
 )
 
 

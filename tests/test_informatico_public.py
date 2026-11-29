@@ -91,7 +91,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
             Path("tools/build_longform_folios.py"),
         }
         for p in ROOT.rglob("*"):
-            if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts or p.suffix in (".jpg", ".png", ".mp3", ".woff2", ".ico", ".pyc", ".webp", ".glb", ".3mf"):
+            if not p.is_file() or ".git" in p.parts or "__pycache__" in p.parts or p.suffix in (".jpg", ".png", ".mp3", ".woff2", ".ico", ".pyc", ".webp", ".avif", ".glb", ".3mf"):
                 continue
             if p.name in ("test_informatico_public.py", ".gitignore", "deploy.local.json"):
                 continue

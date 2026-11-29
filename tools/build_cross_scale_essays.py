@@ -694,17 +694,21 @@ def generate_essay_plates() -> dict[str, str]:
     hashes["essay10"] = hashlib.sha256(p10_bytes).hexdigest()[:8]
 
     # Plate 11: essay11.png (Seven-Gate Crown Sieve: deep navy/gold/cyan entire UV erf(r/2l_*) + Spin(10) 16-state chiral wheel + null-horizon cone & 8x7 crown matrix)
-    navy_outer = (10, 20, 38)
-    navy_bg = (15, 29, 54)
-    navy_card = (21, 39, 70)
-    navy_rule = (48, 82, 124)
-    gold = (224, 178, 76)
-    gold_hi = (246, 214, 124)
-    cyan = (58, 202, 222)
-    emerald = (46, 186, 138)
-    crimson = (218, 76, 64)
-    amber = (230, 146, 56)
-    ivory_line = (222, 230, 242)
+    # Redrawn 2026-11-29 on the same paper ground as essay01-10 (it was the one dark panel among the cream diagrams),
+    # and with colors that stay apart for red-green color-blind readers: Okabe-Ito blue / bluish green / vermillion /
+    # orange, with a failed gate also drawn as a smaller dot so color is never the only cue. The names keep their
+    # old meaning in the code that follows; only the values changed.
+    navy_outer = stone
+    navy_bg = vellum
+    navy_card = (252, 251, 247)
+    navy_rule = (150, 160, 176)
+    gold = (168, 116, 8)
+    gold_hi = (196, 134, 0)
+    cyan = (0, 114, 178)
+    emerald = (0, 128, 96)
+    crimson = (213, 94, 0)
+    amber = (204, 140, 20)
+    ivory_line = (62, 72, 92)
 
     b11 = _make_canvas(w, h, navy_outer)
     _fill_rect(b11, w, h, 28, 28, 1172, 602, navy_bg)
@@ -823,7 +827,7 @@ def generate_essay_plates() -> dict[str, str]:
                 if g_i == 6:
                     _draw_ring(b11, w, h, gx_c, ry_c, 14.5, 2.6, cyan)
             else:
-                _draw_disc(b11, w, h, gx_c, ry_c, 5.8, emerald if ok_g else crimson, 0.92)
+                _draw_disc(b11, w, h, gx_c, ry_c, 5.8 if ok_g else 4.0, cyan if ok_g else crimson, 0.95)
 
     p11_bytes = _encode_png(w, h, b11)
     (PLATES_DIR / "essay11.png").write_bytes(p11_bytes)
