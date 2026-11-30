@@ -292,6 +292,7 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
     const mountEl = plate.closest("[data-folio-id]") || document.getElementById("tp-folio-mount");
     const folioId = (mountEl && mountEl.getAttribute("data-folio-id")) || "";
     const folioCat = folioId ? folioId.charAt(0).toUpperCase() : "M";
+    const isMathPlate = folioId.charAt(0).toUpperCase() === "M";
 
     const isTwoPanelCf = Boolean(
       svg && svg.querySelector("#tp-c01-rescue-curve, #tp-c02-pcl-rect, #tp-c03-lnp-1, #tp-c04-surge-curve, #tp-c05-edit-curve, #tp-c06-cosh-curve")
@@ -1084,7 +1085,8 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       // Auto-detect extremal p = 2 knockout on M.01 or explicit knockout button
       const s0Val = sliders[0] ? parseFloat(sliders[0].value) : 5;
       const isAutoP2Knockout = folioId === "M.01" && s0Val <= 2.01;
-      const effectiveKnockout = knockoutActive || isAutoP2Knockout;
+      // Math plates show no generic knockout state: it was not tied to any folio's mathematics.
+      const effectiveKnockout = !isMathPlate && (knockoutActive || isAutoP2Knockout);
       plate.classList.toggle("is-svg-knockout-active", effectiveKnockout);
       if (qedVerdictLabel) {
         if (effectiveKnockout) {
@@ -1303,8 +1305,12 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       stepper.appendChild(sweepBtn);
       stepper.appendChild(loupeBtn);
       stepper.appendChild(attractorBtn);
-      stepper.appendChild(qWefBtn);
-      stepper.appendChild(knockoutBtn);
+      // The generic Quantum (QEC epsilon_L) lens and Counterfactual knockout are left off math plates:
+      // their values are not computed from any math folio's mathematics.
+      if (!isMathPlate) {
+        stepper.appendChild(qWefBtn);
+        stepper.appendChild(knockoutBtn);
+      }
       stepper.appendChild(resetBtn);
     }
   });
