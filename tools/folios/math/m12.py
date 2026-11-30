@@ -153,8 +153,8 @@ FOLIO = {'folio_id': 'M.12',
                         'q = 3329 and n = 256 do match FIPS 203.)'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '67 MIN READ',
+ 'word_count': '14,800 WORDS',
  'scite': {'doi': '10.1145/1568318.1568324',
            'fetched_on': '2026-11-08',
            'citing_publications': 2512,
@@ -168,8 +168,8 @@ FOLIO = {'folio_id': 'M.12',
                       'cryptography (Journal of the ACM, 2009), the paper behind the LWE '
                       'problem used in ML-KEM.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '67 MIN READ',
+ 'word_count': '14,800 WORDS',
  'parent_folios': ['M.01', 'M.03', 'M.06'],
  'lineage_mode': 'SYNTHESIS · Synthesizes M.01 Lean 4 Modularity, M.03 Tensor Rank & M.06 '
                  'Fine-Grained Complexity',
@@ -430,12 +430,12 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         'Data), Not a Security Audit</text>\n'
         '          </svg>'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a 768-dimensional post-quantum crystal lattice '
-        'vault interlocked with a glowing Lean 4 formal proof dependency graph would look like '
-        '(artistic impression, not a measured structure)',
- 'caption': 'Conceptual Vision Plate M.12-V (Imagining What It Would Look Like) · Artistic '
-            'mathematical visualization (synthesizing Folios M.01, M.03 & M.06) imagining a Lean '
-            '4 proof dependency graph beside a NIST FIPS 203 Module-LWE post-quantum lattice.'}
+PLATE_CAPTION = {'alt': 'Clear glass block holding a three-dimensional lattice of fine points with one glowing teal '
+        'node and one amber node.',
+ 'caption': 'Conceptual Vision Plate M.12-V (Imagining What It Would Look Like) · AI-generated '
+            'illustration of a three-dimensional point lattice inside a glass block with teal '
+            'and amber lit nodes: a loose, futuristic picture of lattice geometry. It is not a '
+            'cryptographic key or a security proof.'}
 
 DISPATCH = {'kicker': 'FRONTIER LEAN 4 FORMAL VERIFICATION & POST-QUANTUM CRYPTO DISPATCH · '
            'ANTHROPICS/FORMAL-MATH',
