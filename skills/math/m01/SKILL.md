@@ -14,17 +14,17 @@ A plain-text companion to the essay at https://informatico.ai/math/m01/ (`M.01 �
 ## Rules the essay derives
 1. Verify Frey curve semistability for prime exponent p >= 3 vs counterfactual p = 2 Pythagorean collapse (3^2 + 4^2 = 5^2).
 2. Enforce Taylor-Wiles auxiliary prime patching R_Q = T_Q and cusp-form dimension dim S_2(Gamma_0(2)) = 0.
-3. Bound #3-SAT worst-case time by Impagliazzo-Paturi-Zane sunflower sparsification 2^(s_3 * n) near alpha_c = 4.26.
+3. Treat s_3 in the Impagliazzo-Paturi-Zane sparsification bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH.
 
 ## How it works, in four stages
 - Stage 1 (Frey Curve & Semistability): Maps a^p + b^p = c^p to a semistable elliptic curve E/Q with minimal discriminant Δ_E = 2^(-8)(abc)^(2p).
-- Stage 2 (Ribet Level-Lowering): Establishes that the mod-p Galois representation ρ_{E,p} is modular of level N = 2, creating a high-energy deductive bottleneck.
+- Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself comes from Wiles and Taylor-Wiles (Stage 3).
 - Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make the comparison of R and T tractable. The folio draws this as a barrier falling from 8.39 to 3.59 in kcal/mol-style units; those two numbers are illustrative model values, not quantities found in the mathematics.
 - Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where dim S_2(Γ_0(2)) = 0 closes the proof.
 
 ## Reference values stated in the essay
 - **Effective Peak Barrier (model)**: `3.59 vs 8.39 (illustrative units)`
-- **Alluvial Hypothesis Flux (model)**: `68.4% (illustrative)`
+- **Alluvial Hypothesis Flux (model)**: `68.4% (illustrative model value, not computed here)`
 - **#3-SAT Claim in formal-math/eth**: `2^o(n) stated by its README (not checked here)`
 - **Lean 4 Repository Statement**: `29,511 theorems per README (not built here)`
 

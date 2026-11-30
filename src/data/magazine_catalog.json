@@ -5463,7 +5463,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.5",
         "status_badge": "REDATED REV 1.5",
-        "primary_kernel": "tools/discovery/formal_proof_thermodynamic_landscape.py",
+        "primary_kernel": "tools/folios/math/m01.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.01 · Modularity & Counting",
           "kernels": "FLT · Taylor-Wiles R=T · #3-SAT sparsification",
@@ -5490,7 +5492,7 @@
         ],
         "steps": [
           "Stage 1 (Frey Curve & Semistability): Maps a^p + b^p = c^p to a semistable elliptic curve E/Q with minimal discriminant Δ_E = 2^(-8)(abc)^(2p).",
-          "Stage 2 (Ribet Level-Lowering): Establishes that the mod-p Galois representation ρ_{E,p} is modular of level N = 2, creating a high-energy deductive bottleneck.",
+          "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself comes from Wiles and Taylor-Wiles (Stage 3).",
           "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make the comparison of R and T tractable. The folio draws this as a barrier falling from 8.39 to 3.59 in kcal/mol-style units; those two numbers are illustrative model values, not quantities found in the mathematics.",
           "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where dim S_2(Γ_0(2)) = 0 closes the proof."
         ],
@@ -5501,7 +5503,7 @@
           },
           {
             "label": "Alluvial Hypothesis Flux (model)",
-            "value": "68.4% (illustrative)"
+            "value": "68.4% (illustrative model value, not computed here)"
           },
           {
             "label": "#3-SAT Claim in formal-math/eth",
@@ -5514,7 +5516,7 @@
         ],
         "sidenote_1": {
           "kicker": "SIDENOTE M.01-A · COUNTERFACTUAL P = 2",
-          "body": "For exponent 2 the equation has solutions, such as 3² + 4² = 5², so the argument must fail there, and it does: the Frey-curve contradiction is only available for exponents of 3 and above. In the folio's model the flux readout drops to 3.2% at p = 2, an illustrative value. Comparing this with a truncated ion channel is a loose analogy and nothing more."
+          "body": "For exponent 2 the equation has solutions, such as 3² + 4² = 5², so the argument must fail there, and it does: the Frey-curve contradiction is only available for exponents of 3 and above. Comparing this with a truncated ion channel is a loose analogy and nothing more."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.01-B · A LOOSE ANALOGY WITH TWO-SITE CORRECTION",
@@ -5527,7 +5529,7 @@
           "rules": [
             "Verify Frey curve semistability for prime exponent p >= 3 vs counterfactual p = 2 Pythagorean collapse (3^2 + 4^2 = 5^2).",
             "Enforce Taylor-Wiles auxiliary prime patching R_Q = T_Q and cusp-form dimension dim S_2(Gamma_0(2)) = 0.",
-            "Bound #3-SAT worst-case time by Impagliazzo-Paturi-Zane sunflower sparsification 2^(s_3 * n) near alpha_c = 4.26."
+            "Treat s_3 in the Impagliazzo-Paturi-Zane sparsification bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH."
           ]
         },
         "revisions": [
@@ -5584,8 +5586,8 @@
           "retracted": false,
           "summary": "Scite index entry for Wiles 1995 (DOI 10.2307/2118559), checked 2026-11-08: 2,170 citing publications (8 supporting, 1,292 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
-        "headline": "The gaps you get when packing cubes into a cube",
-        "headline_es": "Los huecos inevitables al apilar bloques en un cubo"
+        "headline": "Two cubes never sum to a cube, but three can",
+        "headline_es": "Dos cubos nunca suman otro cubo, pero tres sí pueden"
       },
       {
         "folio_id": "M.02",
@@ -5598,7 +5600,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "REDATED REV 1.4",
-        "primary_kernel": "tools/discovery/formal_proof_thermodynamic_landscape.py",
+        "primary_kernel": "tools/folios/math/m02.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.02 · Analytic Number Theory",
           "kernels": "Zero-density estimates · Large Sieve · Zeta23 (README statement)",
@@ -6090,7 +6094,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/discovery/formal_proof_thermodynamic_landscape.py",
+        "primary_kernel": "tools/folios/math/m06.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.06 · Fine-Grained Complexity & PRM",
           "kernels": "Williams APSP · 3SUM · Step-Level PRM",
@@ -6119,15 +6125,15 @@
           "Stage 1 (Min-Plus Distance Product): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) over n = 4,096 vertices.",
           "Stage 2 (Razborov-Smolensky Polynomial Batching): Williams uses Razborov-Smolensky polynomials over F_2 to reduce a min-plus product to a relatively small number of rectangular matrix products (SIAM J. Comput. 2018, abstract).",
           "Stage 3 (Step-Level Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision significantly outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).",
-          "Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations; 14.8 is an assumed divisor that no theorem implies. A 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result."
+          "Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations. In the folio's own model, with assumed per-step probabilities, a 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result, and Lightman et al. make no such claim."
         ],
         "readouts": [
           {
-            "label": "Assumed Speedup Divisor",
-            "value": "14.8× at n = 4,096 (assumed, illustrative)"
+            "label": "Naive Cubic Count at n = 4,096",
+            "value": "4,096³ = 6.87 × 10^10 operations (arithmetic)"
           },
           {
-            "label": "20-Step Chain Validity (model)",
+            "label": "20-Step Chain Validity (assumed model values)",
             "value": "94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)"
           },
           {
@@ -6817,7 +6823,9 @@
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "LEAN 4 & POST-QUANTUM · REV 1.1",
-        "primary_kernel": "tools/formal_verifier.py",
+        "primary_kernel": "tools/folios/math/m12.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "b = A s + e (mod q) · q = 3329 · n = 256 · k ∈ {2, 3, 4} (NIST FIPS 203)",
         "governing_law_latex": "b = A s + e \\pmod{q}, \\\\ q = 3329, \\quad n = 256, \\\\ k \\in \\{2,3,4\\} \\;(\\text{NIST FIPS 203})",
         "colophon": {
@@ -6837,8 +6845,8 @@
           },
           {
             "label": "Centered Binomial Noise Width (η_noise)",
-            "min": 1,
-            "max": 4,
+            "min": 2,
+            "max": 3,
             "step": 1,
             "value": 2,
             "unit": "η = "
@@ -6847,7 +6855,7 @@
         "steps": [
           "Stage 1 (Shor's Quantum Period-Finding): Shor's 1994 algorithm would let a large fault-tolerant quantum computer (Folio P.11) find the period r of a^x mod N in time polynomial in log N, which would break RSA and elliptic-curve cryptography. No quantum computer able to do this for cryptographic key sizes has been reported.",
           "Stage 2 (Module Learning With Errors, NIST FIPS 203 ML-KEM): The public key b = A s + e (mod q = 3329) over the ring R_q = ℤ_q[X]/(X²⁵⁶ + 1) hides the secret s behind small centered binomial noise e. Its security rests on the presumed hardness of module lattice problems; Regev (2009) showed that plain LWE is at least as hard, under a quantum reduction, as certain worst-case lattice problems.",
-          "Stage 3 (What anthropics/formal-math says it contains): The README of anthropics/formal-math, read on 2026-11-28, lists four Lean 4 projects: zeta23 (Alpöge–Furman on zeta zeros), 3sum-apsp (Alman–Vassilevska Williams on 3SUM and APSP), eth, described there as an algorithm for counting k-CNF solutions that refutes the Exponential Time Hypothesis, and vp-vnp. This site has not built or checked any of them. Claims about named Lean files in earlier editions are withdrawn.",
+          "Stage 3 (What anthropics/formal-math says it contains): The README of anthropics/formal-math, read on 2026-11-28, lists four Lean 4 projects: zeta23 (Alpöge–Furman on zeta zeros), 3sum-apsp (Alman–Vassilevska Williams on 3SUM and APSP), eth, described there as an algorithm for counting k-CNF solutions that refutes the Exponential Time Hypothesis, and vp-vnp, described there as showing VP ≠ VNP. The README credits eth and vp-vnp to \"Claude\". This site has not built or checked any of them. Claims about named Lean files in earlier editions are withdrawn.",
           "Stage 4 (Implementation): open-quantum-safe/liboqs is an open-source library of post-quantum algorithms. Formal proofs about mathematics do not by themselves make an implementation bug-free; verifying cryptographic code is a separate task."
         ],
         "readouts": [
@@ -6880,7 +6888,7 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.12-B · WHAT THE ANTHROPICS/FORMAL-MATH README LISTS",
-          "body": "The README of https://github.com/anthropics/formal-math, read on 2026-11-28, lists four projects: zeta23, 3sum-apsp, eth and vp-vnp. For eth it states a deterministic algorithm that counts satisfying assignments of every k-CNF (m ≥ 2 clauses, n ≥ 4 variables) in 2^O(min{k²n log log n/√log n, km/√log m}) steps, which it says refutes the Exponential Time Hypothesis. That is an extraordinary claim; this site reports it as the repository's statement and has not checked it. The README of https://github.com/anthropics/fermats-last-theorem, read the same day, describes it as a separate Lean 4 repository holding a machine-checked proof of Fermat's Last Theorem."
+          "body": "The README of https://github.com/anthropics/formal-math, read on 2026-11-28, lists four projects: zeta23, 3sum-apsp, eth and vp-vnp. For eth it states a deterministic algorithm that counts satisfying assignments of every k-CNF (m ≥ 2 clauses, n ≥ 4 variables) in 2^O(min{k²n log log n/√log n, km/√log m}) steps, which it says refutes the Exponential Time Hypothesis; for vp-vnp it states \"VP ≠ VNP\". It credits both projects to \"Claude\". These are extraordinary claims; this site reports them as the repository's statements and has not checked them. The README of https://github.com/anthropics/fermats-last-theorem, read the same day, describes it as a separate Lean 4 repository holding a machine-checked proof of Fermat's Last Theorem."
         },
         "skill": {
           "filename": "lean4-complexity-mlkem-lattice-SKILL.md",

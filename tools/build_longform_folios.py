@@ -524,7 +524,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
     # Default SVG if not in lf (m01, a01, e01 have canonical interactive SVGs)
     if slug == "m01":
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-math-svg-title">
-            <title id="tp-math-svg-title">Five-stage Lean 4 Fermat's Last Theorem activation barrier profile and Taylor-Wiles bridge reduction</title>
+            <title id="tp-math-svg-title">Five-stage Lean 4 Fermat's Last Theorem activation barrier profile and Taylor-Wiles bridge reduction (illustration, not data)</title>
+            <text x="60" y="20" font-size="10" fill="currentColor" fill-opacity="0.7">Illustration, not data</text>
             <line x1="50" y1="190" x2="640" y2="190" stroke="currentColor" stroke-opacity="0.3" />
             <polyline points="70,155 190,120 320,95 460,42 590,170" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="5,4" />
             <polyline points="70,155 190,120 320,108 460,115 590,175" fill="none" stroke="var(--tp-prussian)" stroke-width="3" />
@@ -538,8 +539,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <text x="290" y="210" font-size="11" fill="currentColor">3. Langlands</text>
             <text x="415" y="210" font-size="11" fill="currentColor">4. Taylor-Wiles (R=T)</text>
             <text x="560" y="210" font-size="11" fill="currentColor">5. QED</text>
-            <text x="410" y="32" font-size="11" fill="var(--tp-minium)">Unbridged Peak: 8.39 kcal/mol</text>
-            <text x="395" y="142" font-size="11" fill="var(--tp-prussian)">Bridged Peak: 3.59 kcal/mol (-4.80)</text>
+            <text x="410" y="32" font-size="11" fill="var(--tp-minium)">Unbridged peak: 8.39 (model value)</text>
+            <text x="395" y="142" font-size="11" fill="var(--tp-prussian)">Bridged peak: 3.59 (model value)</text>
           </svg>"""
     elif slug == "a01":
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-arch-svg-title">
