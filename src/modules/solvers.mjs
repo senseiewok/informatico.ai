@@ -1827,8 +1827,10 @@ export function initPlateSolvers(scope = document) {
     mathPrimeInput.dataset.bound = "true";
     const updateMath = () => {
       const slug = getActiveSlug() || "m01";
-      const v0 = parseFloat(mathPrimeInput.value) || 5.0;
-      const v1 = parseFloat(mathClauseInput.value) || 4.26;
+      const p0 = parseFloat(mathPrimeInput.value);
+      const p1 = parseFloat(mathClauseInput.value);
+      const v0 = Number.isFinite(p0) ? p0 : 5.0;
+      const v1 = Number.isFinite(p1) ? p1 : 4.26;
 
       const pLabel = document.getElementById("tp-math-prime-val");
       const cLabel = document.getElementById("tp-math-clause-val");
@@ -1842,7 +1844,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m01: ["p = ", "α = "], m03: ["n = ", "rank = "], m04: ["K = ", "d_R = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m01: ["p = ", "α = "], m03: ["n = ", "rank = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -1865,6 +1867,46 @@ export function initPlateSolvers(scope = document) {
           if (pkText) pkText.textContent = `PMP Co-State Taper (P_k = ${t0} \u2192 Convex-Loss Arc)`;
           if (modesText) modesText.textContent = `${modesInt} Modes`;
         }
+        return;
+      }
+
+      if (slug === "m04") {
+        // Folio M.04: Polynomial Freiman-Ruzsa coset ceilings (teorth/pfr README) & uniform self-doubling bound.
+        const kRaw = parseFloat(mathPrimeInput.value);
+        const drRaw = parseFloat(mathClauseInput.value);
+        const kStep = Number.isFinite(kRaw) ? Math.max(6, Math.min(40, Math.round(kRaw * 5.0))) : 12;
+        const drStep = Number.isFinite(drRaw) ? Math.max(2, Math.min(60, Math.round(drRaw * 20.0))) : 17;
+        const kVal = kStep / 5.0;
+        const drVal = drStep / 20.0;
+        if (pLabel) pLabel.textContent = `K = ${kVal.toFixed(1)}`;
+        if (cLabel) cLabel.textContent = `d_R = ${drVal.toFixed(2)}`;
+        if (inlineP) inlineP.textContent = `K = ${kVal.toFixed(1)}`;
+
+        const fmtComma = (n) => Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const coset12 = fmtComma(2.0 * Math.pow(kVal, 12.0));
+        const coset11 = fmtComma(2.0 * Math.pow(kVal, 11.0));
+        const log2K = Math.log2(kVal);
+        const strictFeasible = drVal < log2K - 1e-9;
+
+        if (barrierOut) {
+          barrierOut.textContent = `≤ ${coset12} cosets (⌊2·K¹²⌋ at K = ${kVal.toFixed(1)} · Liao README ⌊2·K¹¹⌋ = ${coset11})`;
+        }
+        if (fluxOut) {
+          if (strictFeasible) {
+            const slack = log2K - drVal;
+            fluxOut.textContent = `d_R = ${drVal.toFixed(2)} < log₂(${kVal.toFixed(1)}) = ${log2K.toFixed(4)} bits (slack +${slack.toFixed(4)} bits; strict in F₂ⁿ)`;
+          } else {
+            fluxOut.textContent = `d_R = ${drVal.toFixed(2)} ≥ log₂(${kVal.toFixed(1)}) = ${log2K.toFixed(4)} bits (impossible for uniform U_A)`;
+          }
+        }
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · 22,028,942 ordered pairs (4,694 × 4,693; Lean progress not checked)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · Finite F₂⁴ has 65,535 nonempty sets (307 cosets); teorth/pfr not built here";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", strictFeasible ? "false" : "true");
+        if (barrierOut) syncSvgStageTelemetry("m04", barrierOut.textContent);
         return;
       }
 
@@ -2264,10 +2306,91 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m16", barrierOut.textContent);
         return;
       }
+      if (slug === "m17") {
+        // Folio M.17: Hadwiger-Nelson chromatic number of the plane.
+        // Constants match skills/math/m17/verify_m17_plane_chromatic.py, which fails if they drift.
+        const M17_HEX_GAP_RATIO = 1.322876; // sqrt(7) / 2
+        const M17_D_MIN = 0.755929; // 2 / sqrt(7)
+        const M17_THETA_STAR_DEG = 33.557310; // 2 * arcsin(1 / (2 * sqrt(3)))
+        const dTile = parseFloat(mathPrimeInput.value);
+        const thetaDeg = parseFloat(mathClauseInput.value);
+        const dSame = M17_HEX_GAP_RATIO * dTile;
+        const marginIn = 1.0 - dTile;
+        const marginSame = dSame - 1.0;
+        const margin = Math.min(marginIn, marginSame);
+        const valid7 = dTile < 1.0 && dSame > 1.0;
+        const chordLen = 2.0 * Math.sqrt(3.0) * Math.sin(((thetaDeg * Math.PI) / 180.0) / 2.0);
+        const chordDelta = Math.abs(chordLen - 1.0);
+        const regimeText = valid7
+          ? "Valid 7-Coloring"
+          : (dTile >= 1.0 ? "Unit Pair Inside One Tile" : "Same-Color Clash Across Tiles");
+
+        if (pLabel) pLabel.textContent = `d = ${dTile.toFixed(2)}`;
+        if (cLabel) cLabel.textContent = `θ = ${thetaDeg.toFixed(2)}°`;
+        if (inlineP) inlineP.textContent = `d = ${dTile.toFixed(2)}`;
+        if (barrierOut) {
+          barrierOut.textContent = `d_same = ${dSame.toFixed(4)} (d_in = ${dTile.toFixed(4)} · ratio √7/2 = 1.3229)`;
+        }
+        if (fluxOut) {
+          const sign = margin >= 0 ? "+" : "";
+          fluxOut.textContent = `Margin ${sign}${margin.toFixed(4)} · ${regimeText} (window ${M17_D_MIN.toFixed(4)} < d < 1.0000)`;
+        }
+        if (ethOut) {
+          const lockLbl = chordDelta < 0.005
+            ? "unit edge closed"
+            : (chordLen < 1.0 ? "tips inside 1" : (thetaDeg < 59.5 ? "tips apart, 12 3-col." : "tips apart"));
+          ethOut.textContent = `L_tip(${thetaDeg.toFixed(2)}°) = ${chordLen.toFixed(4)} (${lockLbl} · θ* = ${M17_THETA_STAR_DEG.toFixed(4)}°)`;
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · Moser (7v, 11e, 384 4-col.) · Golomb (10v, 18e, 2,280 4-col.) · Open χ(ℝ²) ∈ {5, 6, 7}";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", valid7 ? "false" : "true");
+
+        const mapBarH = (val) => Math.max(8, Math.min(130, Math.round((val / 1.8) * 124)));
+        const hIn = mapBarH(dTile);
+        const hSame = mapBarH(dSame);
+        const hChord = mapBarH(chordLen);
+        const dinBar = document.getElementById("tp-m17-din-bar");
+        const dsameBar = document.getElementById("tp-m17-dsame-bar");
+        const chordBar = document.getElementById("tp-m17-chord-bar");
+        const dinLbl = document.getElementById("tp-m17-din-lbl");
+        const dsameLbl = document.getElementById("tp-m17-dsame-lbl");
+        const chordLbl = document.getElementById("tp-m17-chord-lbl");
+        const m17Status = document.getElementById("tp-m17-status-lbl");
+        if (dinBar) {
+          dinBar.setAttribute("y", String(176 - hIn));
+          dinBar.setAttribute("height", String(hIn));
+        }
+        if (dsameBar) {
+          dsameBar.setAttribute("y", String(176 - hSame));
+          dsameBar.setAttribute("height", String(hSame));
+        }
+        if (chordBar) {
+          chordBar.setAttribute("y", String(176 - hChord));
+          chordBar.setAttribute("height", String(hChord));
+        }
+        if (dinLbl) {
+          dinLbl.setAttribute("y", String(170 - hIn));
+          dinLbl.textContent = dTile.toFixed(4);
+        }
+        if (dsameLbl) {
+          dsameLbl.setAttribute("y", String(170 - hSame));
+          dsameLbl.textContent = dSame.toFixed(4);
+        }
+        if (chordLbl) {
+          chordLbl.setAttribute("y", String(170 - hChord));
+          chordLbl.textContent = chordLen.toFixed(4);
+        }
+        if (m17Status) {
+          m17Status.textContent = `d = ${dTile.toFixed(2)} · d_same = ${dSame.toFixed(4)} · ${regimeText} · L_tip = ${chordLen.toFixed(4)}`;
+        }
+        if (barrierOut) syncSvgStageTelemetry("m17", barrierOut.textContent);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)
@@ -2383,6 +2506,7 @@ export function initPlateSolvers(scope = document) {
         if (deffOut) deffOut.textContent = `A_thix ${aThix.toFixed(2)} ${yields ? "<" : "≥"} ρgv/√3 ≈ ${rate.toFixed(1)} Pa/s`;
         if (percOut) percOut.textContent = yields ? "NOT BUILDABLE AT THESE SETTINGS (model)" : "NO PLASTIC COLLAPSE (model; buckling not checked)";
         if (percBox) percBox.setAttribute("data-alert", yields ? "true" : "false");
+        if (kappaOut) syncSvgStageTelemetry("e10", kappaOut.textContent);
         return;
       }
       if (slug === "e11") {
@@ -2732,7 +2856,7 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e16"].includes(getActiveSlug() || "e01")) updateEng();
+    if (["e01", "e10", "e16"].includes(getActiveSlug() || "e01")) updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

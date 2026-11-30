@@ -253,6 +253,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "cyclic Fourier sums count three-term arithmetic progressions while high-dimensional spherical shells without base carries bound progression-free subsets from below",
         "es": "las sumas cíclicas de Fourier cuentan progresiones aritméticas de tres términos mientras cascarones esféricos sin acarreos acotan por debajo los conjuntos libres de tríos",
     },
+    "m17": {
+        "en": "finite unit-distance linkages force at least five plane colors while a periodic seven-color hexagonal tiling separates same-color points beyond unit length inside an open diameter window",
+        "es": "enlaces finitos de distancia unidad exigen al menos cinco colores en el plano mientras un mosaico hexagonal periódico de siete colores separa puntos iguales más allá de uno en una ventana de diámetro",
+    },
     # Bounties (B.01 - B.06)
     "b01": {
         "en": "a Sidon set has all pairwise sums distinct, limiting how many elements can fit inside an interval up to roughly the square root of its size",

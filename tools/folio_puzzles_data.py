@@ -1042,9 +1042,9 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "en": [
             ("ROUSSEL", "Nicolas, who set out rheological requirements for printable concretes in 2018 and a linear thixotropic structuration law", "Act I"),
             ("NOZZLE", "Printhead exit where fresh mortar, after high shear, must stiffen quickly enough to hold the layers above", "Act I"),
-            ("LAYER", "Deposited filament; in the model, the bottom layer faces a gravity shear that grows at 5.5 Pa/s", "Act III"),
+            ("LAYER", "Deposited filament; with assumed density 2,200 kg/m³, g = 9.81 m/s², and 1.6 m/hr climb, model base shear grows at 5.5 Pa/s", "Act III"),
             ("BUCKLE", "Self-weight elastic failure of slender printed walls, analysed by Suiker (2018) and not computed on this page", "Act III"),
-            ("YIELD", "Stress at which material starts to flow; the model compares base yielding by the von Mises criterion with structuration at 0.85 Pa/s", "Act III"),
+            ("YIELD", "Stress at which material starts to flow; with assumed initial 420 Pa, the model compares von Mises base shear with structuration at 0.85 Pa/s", "Act III"),
             ("PUMP", "Line in which fresh mortar must keep a low dynamic yield stress under high shear before it exits the nozzle", "Act I"),
         ],
         "es": [
@@ -1053,7 +1053,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PANDEO", "Falla elástica por peso propio de muros impresos esbeltos, analizada por Suiker (2018) y no calculada en esta página", "Acto III"),
             ("ROBOT", "Brazo que sostiene el cabezal de impresión; en el modelo, la velocidad de construcción es de 1.6 m/h", "Acto III"),
             ("FLUJO", "Movimiento del mortero fresco por la boquilla; debe mantener bajo su esfuerzo de fluencia dinámico bajo alto cortante", "Acto I"),
-            ("PESO", "Peso propio de las capas superiores; en el modelo, la base cede por cortante gravitacional a una altura de unos 0.04 m", "Acto III"),
+            ("PESO", "Peso propio de las capas superiores; con 2,200 kg/m³, g = 9.81 m/s² y 420 Pa supuestos, el modelo cede a unos 0.04 m", "Acto III"),
         ],
     },
     "a09": {
@@ -1574,6 +1574,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("CASCARON", "Capa esférica de radio fijo donde Behrend concentró vectores reticulares sin progresiones", "Acto I"),
             ("CRIBADO", "Método en espacio físico introducido por Kelley y Meka en 2023 para cotas cuasi-polinomiales", "Acto II"),
             ("CUERDA", "Segmento recto entre dos puntos distintos de una esfera cuyo punto medio cae en el interior", "Acto II"),
+        ],
+    },
+    "m17": {
+        "title_en": "Folio M.17 · Chromatic Number of the Plane & Hadwiger–Nelson Crossword",
+        "title_es": "Folio M.17 · Crucigrama del Número Cromático del Plano y Hadwiger–Nelson",
+        "en": [
+            ("SPINDLE", "Seven-vertex, eleven-edge Moser unit-distance linkage that rules out 3-colorings", "Act I"),
+            ("HEXAGON", "Regular six-sided tile whose 7-color periodic lattice separates unit pairs inside d in (2/sqrt(7), 1)", "Act II"),
+            ("GOLOMB", "Ten-vertex, eighteen-edge unit-distance graph with 2,280 four-colorings and independence number 4", "Act II"),
+            ("RHOMBUS", "Four-vertex unit frame made of two equilateral triangles whose long diagonal has length sqrt(3)", "Act II"),
+            ("CHORD", "Tip-to-tip segment of length 2*sqrt(3)*sin(theta/2) closing the eleventh unit edge at 33.5573 degrees", "Act II"),
+            ("PLANE", "Infinite Euclidean surface whose chromatic number remains open in {5, 6, 7}", "Act I"),
+        ],
+        "es": [
+            ("HEXAGONO", "Polígono regular de seis lados cuyo mosaico periódico de siete colores acota el techo del plano", "Acto II"),
+            ("MOSAICO", "Recubrimiento periódico con regla (i − 2j) mod 7 cuya brecha mínima es (raíz de 7 / 2) d", "Acto II"),
+            ("ROMBO", "Marco de cuatro vértices formado por dos triángulos equiláteros unidos por un lado unidad", "Acto II"),
+            ("HUSO", "Enlace rígido de Moser con siete vértices y once aristas que descarta tres colores", "Acto I"),
+            ("GOLOMB", "Grafo de distancia unidad de diez vértices y dieciocho aristas con 2,280 coloraciones en cuatro colores", "Acto II"),
+            ("PLANO", "Superficie euclidiana infinita cuyo número cromático sigue abierto en {5, 6, 7}", "Acto I"),
         ],
     },
     "cc01": {

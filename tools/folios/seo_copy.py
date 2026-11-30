@@ -72,9 +72,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e10": (
         "3D Concrete Printing: Extrusion and Buildability",
-        "How Nicolas Roussel's thixotropic structuration and Suiker's buckling analysis bear on whether a printed concrete wall can stand without formwork.",
+        "How Roussel's thixotropic build-up and Suiker's buckling analysis frame 3D concrete printing without formwork; an explanation, not a design method.",
         "Impresión 3D de Concreto: Extrusión e Imprimibilidad",
-        "Cómo la estructuración tixotrópica de Nicolas Roussel y el pandeo de Suiker se relacionan con que un muro de concreto impreso se sostenga sin cimbra.",
+        "Cómo la tixotropía de Roussel y el pandeo de Suiker enmarcan la impresión 3D de concreto sin cimbra; una explicación, no un método de diseño.",
     ),
     "e11": (
         "SIMP Topology Optimization and Inerter Damping",
@@ -378,6 +378,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "How Felix Behrend's curved high-dimensional shells, Klaus Roth's circle method and Kelley–Meka sifting bound sets free of three-term progressions.",
         "Progresiones de Tres Términos y Esferas",
         "Cómo los cascarones esféricos de Behrend, el método del círculo de Roth y el cribado de Kelley y Meka acotan conjuntos sin progresiones de tres términos.",
+    ),
+    "m17": (
+        "Chromatic Number of the Plane & Moser Spindles",
+        "How the seven-vertex Moser spindle, a seven-color hexagonal tiling and finite five-chromatic graphs frame the open Hadwiger–Nelson window.",
+        "Número Cromático del Plano y Husos de Moser",
+        "Cómo el huso de Moser de siete vértices, un mosaico hexagonal de siete colores y grafos finitos de cinco colores acotan la ventana de Hadwiger–Nelson.",
     ),
 }
 

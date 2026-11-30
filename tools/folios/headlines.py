@@ -428,6 +428,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "How many whole numbers from one up to a chosen ceiling can we keep without forming even a single evenly spaced trio?",
         "support_es": "¿Cuántos números desde uno hasta un tope elegido podemos conservar sin formar ni un solo trío equiespaciado?",
     },
+    "m17": {
+        "headline_en": "How many colors keep unit-spaced points apart?",
+        "headline_es": "¿Cuántos colores separan puntos a distancia uno?",
+        "support_en": "Seven hexagonal tiles narrower than one unit keep every matching pair farther apart, while finite unit-distance graphs push the floor to five colors.",
+        "support_es": "Siete losetas hexagonales más estrechas que una unidad mantienen más lejos a cada par del mismo color, mientras grafos finitos de distancia unidad elevan el piso a cinco colores.",
+    },
     # ------------------------------------------------------------------ Open problems
     "b01": {
         "headline_en": "How many numbers fit before two sums collide?",
