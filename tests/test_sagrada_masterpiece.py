@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.classics import cc02 as C  # noqa: E402
 
-EN = SRC / "classics" / C.SLUG / "index.html"
-ES = SRC / "es-mx" / "classics" / C.SLUG / "index.html"
+EN = SRC / "architecture" / C.SLUG / "index.html"
+ES = SRC / "es-mx" / "architecture" / C.SLUG / "index.html"
 CSS = SRC / "sagrada-familia.css"
 JS = SRC / "modules" / "sagrada-familia.mjs"
 PLATE = SRC / "plates" / "cc02.png"
@@ -258,14 +258,14 @@ class SagradaMasterpieceTests(unittest.TestCase):
 
     def test_site_hub_arch_rack_sitemap_and_llms_integration(self) -> None:
         xml = (SRC / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(f"<loc>https://informatico.ai/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"<loc>https://informatico.ai/es-mx/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"https://informatico.ai/classics/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>https://informatico.ai/architecture/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"<loc>https://informatico.ai/es-mx/architecture/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"https://informatico.ai/architecture/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
         arch = (SRC / "architecture" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="../classics/sagrada-familia/"', arch)
+        self.assertIn('href="../architecture/sagrada-familia/"', arch)
         self.assertIn('class="tp-rack-thumb tp-rack-thumb-series"', arch)
         hub = (SRC / "index.html").read_text(encoding="utf-8")
-        self.assertIn('href="classics/sagrada-familia/"', hub)
+        self.assertIn('href="architecture/sagrada-familia/"', hub)
 
 
 if __name__ == "__main__":

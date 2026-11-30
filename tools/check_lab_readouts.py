@@ -19,6 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
+sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features are not folios)
+
 PILLARS = (("engineering", "e"), ("architecture", "a"), ("physics", "p"), ("math", "m"))
 
 SWEEP_JS = """async () => {
@@ -46,7 +49,7 @@ def pages() -> list[str]:
         f"/{pillar}/{d.name}/"
         for pillar, _code in PILLARS
         for d in sorted((SRC / pillar).iterdir())
-        if d.is_dir()
+        if d.is_dir() and SPECIAL_FEATURES.get(d.name) != pillar
     ]
 
 

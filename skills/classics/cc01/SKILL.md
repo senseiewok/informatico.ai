@@ -11,7 +11,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 > **Límite (`ES-MX`):** Educación, no consejo de compra, de modificación ni de manejo. Toda entrada que no sea una cifra con fuente es un valor de MODELO, elegido para mostrar el mecanismo, y no es una medición de ningún Golf. Las declaraciones de Volkswagen se atribuyen a Volkswagen; los artículos explican mecanismos en general y no probaron estos autos. Sin afiliación ni respaldo de Volkswagen AG.
 
 ## 1. Page and files
-- **Page**: https://informatico.ai/classics/golf-gti/#part-6 (Spanish: https://informatico.ai/es-mx/classics/golf-gti/#part-6)
+- **Page**: https://informatico.ai/engineering/golf-gti/#part-6 (Spanish: https://informatico.ai/es-mx/engineering/golf-gti/#part-6)
 - **Models**: `tools/folios/classics/cc01_mechanics.py` (diff split, lap average speed, quarter-car eigenfrequencies, plus Model 4 `corner_load_and_yaw` & Model 5 `dct_shift_kinematics` used by the page builder)
 - **Content and data**: `tools/folios/classics/cc01.py` (lap table, sources, copy)
 - **Builder**: `python tools/build_cult_classics.py`

@@ -11,7 +11,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 > **Límite (`ES-MX`):** Educación, no consejo de compra, modificación ni manejo en pista. Toda entrada que no sea una cifra con fuente es un valor de MODELO, elegido para mostrar el mecanismo, y no es una medición de ningún MINI. Las declaraciones de BMW/MINI se atribuyen a BMW Group y MINI USA; los artículos revisados por pares explican mecánica general y no probaron un Mini. Sin afiliación ni respaldo de BMW AG, MINI ni John Cooper Works.
 
 ## 1. Page and files
-- **Page**: https://informatico.ai/classics/mini-jcw/#part-5 (Spanish: https://informatico.ai/es-mx/classics/mini-jcw/#part-5)
+- **Page**: https://informatico.ai/engineering/mini-jcw/#part-5 (Spanish: https://informatico.ai/es-mx/engineering/mini-jcw/#part-5)
 - **Models**: `tools/folios/classics/cc03_mechanics.py` (used by the page builder)
 - **Content and data**: `tools/folios/classics/cc03.py` (Brands Hatch Indy table, North American vs. EU/Mexico specs, sources, copy)
 - **Builder**: `python tools/build_mini_jcw.py`

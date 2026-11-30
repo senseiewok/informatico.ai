@@ -24,8 +24,8 @@ from folios.classics import cc02_mechanics as M  # noqa: E402  (inputs only; for
 
 PINNED_SHA256 = "b3c88a4fd9e97ea0115dca545b13de44b24215238e59e7448060e42984c625c3"
 PAGES = (
-    ROOT / "src" / "classics" / "sagrada-familia" / "index.html",
-    ROOT / "src" / "es-mx" / "classics" / "sagrada-familia" / "index.html",
+    ROOT / "src" / "architecture" / "sagrada-familia" / "index.html",
+    ROOT / "src" / "es-mx" / "architecture" / "sagrada-familia" / "index.html",
 )
 
 FLAG_ARG = next((arg for arg in sys.argv[1:] if arg.startswith("--planted-defect")), "")

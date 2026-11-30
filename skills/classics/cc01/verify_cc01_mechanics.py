@@ -36,7 +36,7 @@ from folios.classics import cc01 as C  # noqa: E402  (data only)
 from folios.classics import cc01_mechanics as M  # noqa: E402  (MODEL inputs only; formulas are re-derived here)
 
 PINNED_SHA256 = "9f1bf87dfd68a9208fb89aae8ca46f3a0dd11fd11ef09c1926751ae06aa58e5b"
-PAGES = (ROOT / "src" / "classics" / "golf-gti" / "index.html", ROOT / "src" / "es-mx" / "classics" / "golf-gti" / "index.html")
+PAGES = (ROOT / "src" / "engineering" / "golf-gti" / "index.html", ROOT / "src" / "es-mx" / "engineering" / "golf-gti" / "index.html")
 
 arg = next((a for a in sys.argv[1:] if a.startswith("--planted-defect")), "")
 DEFECT = (arg.split("=", 1)[1] if "=" in arg else "lsd-direction") if arg else ""

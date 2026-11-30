@@ -32,6 +32,7 @@ from folios import (  # noqa: E402
     PLATE_ALTS,
     PLATE_CAPTIONS,
 )
+from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
@@ -2254,15 +2255,15 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
           <section class="tp-contents-series" aria-label="Cult Classics">
             <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Applied Mechanics · Cult Classics" data-es="Mecánica Aplicada · Clásicos de Culto">Applied Mechanics · Cult Classics</a></h3>
             <ol>
-            <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'classics/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
-            <li data-contents-bounty-item data-search="cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch"><a href="{_href(rel_res, 'classics/mini-jcw/')}"{' aria-current="page"' if active_slug == "mini-jcw" else ""}><span class="tp-contents-id">CC.03</span> <span class="tp-contents-title" data-en="Wheels at the Corners: MINI to F56 JCW" data-es="Ruedas en las esquinas: del Mini al F56 JCW">Wheels at the Corners: MINI to F56 JCW</span></a></li>
+            <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'engineering/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
+            <li data-contents-bounty-item data-search="cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch"><a href="{_href(rel_res, 'engineering/mini-jcw/')}"{' aria-current="page"' if active_slug == "mini-jcw" else ""}><span class="tp-contents-id">CC.03</span> <span class="tp-contents-title" data-en="Wheels at the Corners: MINI to F56 JCW" data-es="Ruedas en las esquinas: del Mini al F56 JCW">Wheels at the Corners: MINI to F56 JCW</span></a></li>
             </ol>
           </section>"""
     arch_series_html = f"""
           <section class="tp-contents-series" aria-label="Architecture Cult Classics">
-            <h3><a href="{_href(rel_res, 'classics/sagrada-familia/')}" data-en="Architecture · Cult Classics" data-es="Arquitectura · Clásicos de Culto">Architecture · Cult Classics</a></h3>
+            <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Cult Classics" data-es="Arquitectura · Clásicos de Culto">Architecture · Cult Classics</a></h3>
             <ol>
-            <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'classics/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
+            <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'architecture/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
             </ol>
           </section>"""
     cols = []
@@ -2655,8 +2656,8 @@ def render_cult_classics_rack(rel_res: str, section_id: str = "cult-classics") -
     from folios.classics import cc03 as CC03  # noqa: E402
     _t1, d1_en, _t1_es, d1_es = CC01.SEO
     _t3, d3_en, _t3_es, d3_es = CC03.SEO
-    href1 = _href(rel_res, f"classics/{CC01.SLUG}/")
-    href3 = _href(rel_res, f"classics/{CC03.SLUG}/")
+    href1 = _href(rel_res, f"engineering/{CC01.SLUG}/")
+    href3 = _href(rel_res, f"engineering/{CC03.SLUG}/")
     plate1 = _href(rel_res, "plates/cc01.png")
     plate3 = _href(rel_res, "plates/cc03.png")
     heading_id = f"{section_id}-heading"
@@ -2685,7 +2686,7 @@ def render_architecture_classics_rack(rel_res: str) -> str:
     """Architecture showcase on /architecture/: the CC.02 Sagrada Família feature (tools/folios/classics/cc02.py)."""
     from folios.classics import cc02 as CC02  # noqa: E402
     t_en, d_en, t_es, d_es = CC02.SEO
-    href = _href(rel_res, f"classics/{CC02.SLUG}/")
+    href = _href(rel_res, f"architecture/{CC02.SLUG}/")
     plate = _href(rel_res, "plates/cc02.png")
     return f"""
     <section class="tp-issue-rack tp-series-rack" aria-labelledby="cult-classics-arch-heading" id="cult-classics-arch">
@@ -5755,7 +5756,7 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
         "folio_id": "CC.02",
         "disc_en": "Cult Classics · Architecture",
         "disc_es": "Clásicos de Culto · Arquitectura",
-        "href": "classics/sagrada-familia/",
+        "href": "architecture/sagrada-familia/",
         "plate_kind": "png",
         "plate_slug": "cc02",
         "title_en": "One Stone Forest, Eight Moves: La Sagrada Família (1882–2026)",
@@ -5831,7 +5832,7 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
         "folio_id": "CC.01",
         "disc_en": "Cult Classics · Applied Mechanics",
         "disc_es": "Clásicos de Culto · Mecánica Aplicada",
-        "href": "classics/golf-gti/",
+        "href": "engineering/golf-gti/",
         "plate_kind": "png",
         "plate_slug": "cc01",
         "title_en": "One Brief, Eight Answers: the Golf GTI as an Engineering Story",
@@ -5850,7 +5851,7 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
         "folio_id": "CC.03",
         "disc_en": "Cult Classics · Applied Mechanics",
         "disc_es": "Clásicos de Culto · Mecánica Aplicada",
-        "href": "classics/mini-jcw/",
+        "href": "engineering/mini-jcw/",
         "plate_kind": "png",
         "plate_slug": "cc03",
         "title_en": "Wheels at the Corners: MINI to F56 John Cooper Works Hot Chili",
@@ -6030,13 +6031,28 @@ def _minutes_label(raw: str) -> tuple[str, str]:
     return f"{m.group(1)} min read", f"{m.group(1)} min de lectura"
 
 
+# special features that now live under their pillar: slug -> pillar (from the registry)
+CLASSIC_SLUGS = SPECIAL_FEATURES
+
+
+def _section_and_slug(href: str) -> tuple[str, str]:
+    """(section, slug) of a cover or schedule href. The three classics live under their pillar
+    (engineering/golf-gti/, engineering/mini-jcw/, architecture/sagrada-familia/) but keep their own
+    "classics" record and cover section name."""
+    section, _, rest = href.partition("/")
+    slug = rest.strip("/")
+    if CLASSIC_SLUGS.get(slug) == section:
+        return "classics", slug
+    return section, slug
+
+
 def spotlight_titles(item: dict) -> dict:
     """What a cover feature shows as its title. An essay with a plain headline (tools/folios/headlines.py) shows
     the headline, with the technical title beneath in small type. That technical title is read from the essay's
     own record (the text of its <h1>), so a card and the cover feature of one essay show the same words. The
     classics and the Time & Gravity series keep their own title and have no second line."""
-    section, _, rest = item["href"].partition("/")
-    slug = rest.strip("/").rpartition("/")[2]
+    section, slug = _section_and_slug(item["href"])
+    slug = slug.rpartition("/")[2]
     pair = plain_headline(slug)
     if pair is None:
         return {"title_en": item["title_en"], "title_es": item["title_es"], "tech_en": "", "tech_es": ""}
@@ -6057,8 +6073,7 @@ def essay_technical_title(section: str, slug: str) -> tuple[str, str]:
 def _spotlight_story(item: dict) -> dict:
     """Section name, reading time and standfirst for one cover feature, read from that essay's own record:
     its plain-words box (folios, bounties, toolbox), its standfirst (Time & Gravity) or its deck (classics)."""
-    section, _, rest = item["href"].partition("/")
-    slug = rest.strip("/")
+    section, slug = _section_and_slug(item["href"])
     if section in NEW_FOLIOS:
         folio = next(f for f in NEW_FOLIOS[section] if f["slug"] == slug)
         es_meta = get_folio_es_meta(slug, folio, folio["colophon"])
@@ -6485,9 +6500,9 @@ def render_cover_fronts(catalog: dict, lang: str = "en") -> str:
 
 # The classics named in the "More to explore" row: (href, EN, es-MX). Names only, as their own pages give them.
 COVER_CLASSICS_LINKS: tuple[tuple[str, str, str], ...] = (
-    ("classics/golf-gti/", "the Golf GTI", "el Golf GTI"),
-    ("classics/sagrada-familia/", "La Sagrada Família", "La Sagrada Família"),
-    ("classics/mini-jcw/", "the MINI JCW", "el MINI JCW"),
+    ("engineering/golf-gti/", "the Golf GTI", "el Golf GTI"),
+    ("architecture/sagrada-familia/", "La Sagrada Família", "La Sagrada Família"),
+    ("engineering/mini-jcw/", "the MINI JCW", "el MINI JCW"),
 )
 
 
@@ -7060,9 +7075,9 @@ def render_research_sitemap(catalog: dict) -> str:
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc02 as CC02  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
-    entries.append((f"classics/{CC01.SLUG}/", CC01.DATE))
-    entries.append((f"classics/{CC02.SLUG}/", CC02.DATE))
-    entries.append((f"classics/{CC03.SLUG}/", CC03.DATE))
+    entries.append((f"engineering/{CC01.SLUG}/", CC01.DATE))
+    entries.append((f"architecture/{CC02.SLUG}/", CC02.DATE))
+    entries.append((f"engineering/{CC03.SLUG}/", CC03.DATE))
     entries.append(("about/", newest_all))
 
     blocks = [
@@ -7186,9 +7201,9 @@ def render_llms_txt(catalog: dict) -> str:
     from folios.classics import cc03 as CC03  # noqa: E402
     lines.append("## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)")
     lines.append("")
-    lines.append(f"- [{CC01.CODE} {CC01.SEO[0]}]({page_url('classics/' + CC01.SLUG + '/')}): {CC01.SEO[1]}")
-    lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url('classics/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
-    lines.append(f"- [{CC03.CODE} {CC03.SEO[0]}]({page_url('classics/' + CC03.SLUG + '/')}): {CC03.SEO[1]}")
+    lines.append(f"- [{CC01.CODE} {CC01.SEO[0]}]({page_url(SPECIAL_FEATURES[CC01.SLUG] + '/' + CC01.SLUG + '/')}): {CC01.SEO[1]}")
+    lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url(SPECIAL_FEATURES[CC02.SLUG] + '/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
+    lines.append(f"- [{CC03.CODE} {CC03.SEO[0]}]({page_url(SPECIAL_FEATURES[CC03.SLUG] + '/' + CC03.SLUG + '/')}): {CC03.SEO[1]}")
     lines.append("")
     lines.append("## About Informatico.ai & the Shared Verification Engine (Essay Zero)")
     lines.append("")
