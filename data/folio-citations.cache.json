@@ -1,6 +1,6 @@
 {
   "doi:10.1002/2015wr017937": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Robins",
     "found": true,
     "journal": "Water Resources Research",
@@ -62,6 +62,14 @@
     "journal": "Annalen der Physik",
     "title": "Grundlinien einer Theorie der Farbenmetrik im Tagessehen",
     "year": 1920
+  },
+  "doi:10.1002/cjce.5450640302": {
+    "fetched": "2026-11-30",
+    "first_author": "Jackson",
+    "found": true,
+    "journal": "The Canadian Journal of Chemical Engineering",
+    "title": "The permeability of fibrous porous media",
+    "year": 1986
   },
   "doi:10.1002/col.1049": {
     "fetched": "2026-11-21",
@@ -288,7 +296,7 @@
     "year": 1996
   },
   "doi:10.1007/bf02120313": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Brinkman",
     "found": true,
     "journal": "Flow, Turbulence and Combustion",
@@ -1072,7 +1080,7 @@
     "year": 1961
   },
   "doi:10.1017/s0305004100032680": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Broadbent",
     "found": true,
     "journal": "Mathematical Proceedings of the Cambridge Philosophical Society",
@@ -2103,6 +2111,14 @@
     "title": "Viscosity solutions of Hamilton-Jacobi equations",
     "year": 1983
   },
+  "doi:10.1090/s0025-5718-1968-0242392-2": {
+    "fetched": "2026-11-30",
+    "first_author": "Chorin",
+    "found": true,
+    "journal": "Mathematics of Computation",
+    "title": "Numerical solution of the Navier-Stokes equations",
+    "year": 1968
+  },
   "doi:10.1090/s0273-0979-09-01249-x": {
     "fetched": "2026-11-24",
     "first_author": "Carlsson",
@@ -2398,6 +2414,22 @@
     "journal": "Physical Review D",
     "title": "LISA pathfinder appreciably constrains collapse models",
     "year": 2017
+  },
+  "doi:10.1103/physreve.81.066110": {
+    "fetched": "2026-11-30",
+    "first_author": "Shahidzadeh-Bonn",
+    "found": true,
+    "journal": "Physical Review E",
+    "title": "Damage in porous media due to salt crystallization",
+    "year": 2010
+  },
+  "doi:10.1103/physreve.87.052107": {
+    "fetched": "2026-11-30",
+    "first_author": "Wang",
+    "found": true,
+    "journal": "Physical Review E",
+    "title": "Bond and site percolation in three dimensions",
+    "year": 2013
   },
   "doi:10.1103/physrevlett.100.013904": {
     "fetched": "2026-11-04",
@@ -2725,6 +2757,14 @@
     "found": true,
     "journal": "Physical Review Letters",
     "title": "Gravity in the Randall-Sundrum Brane World",
+    "year": 2000
+  },
+  "doi:10.1103/physrevlett.85.4104": {
+    "fetched": "2026-11-30",
+    "first_author": "Newman",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Efficient Monte Carlo Algorithm and High-Precision Results for Percolation",
     "year": 2000
   },
   "doi:10.1103/physrevlett.90.160401": {
@@ -4064,7 +4104,7 @@
     "year": 2010
   },
   "doi:10.3989/mc.2025.379124": {
-    "fetched": "2026-11-21",
+    "fetched": "2026-11-30",
     "first_author": "Parra-Fernández",
     "found": true,
     "journal": "Materiales de Construcción",
@@ -4894,16 +4934,16 @@
     "unclassified": 1
   },
   "scite:10.1007/bf02120313": {
-    "citing_publications": 3126,
+    "citing_publications": 3184,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Flow Turbulence and Combustion",
-    "mentioning": 1456,
+    "mentioning": 1468,
     "retracted": false,
     "supporting": 18,
     "title": "A calculation of the viscous force exerted by a flowing fluid on a dense swarm of particles",
-    "total_smart_citations": 1485,
+    "total_smart_citations": 1497,
     "unclassified": 11,
     "year": 1949
   },

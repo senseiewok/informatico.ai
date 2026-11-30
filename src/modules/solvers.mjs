@@ -3010,18 +3010,23 @@ export function initPlateSolvers(scope = document) {
       const dEffRatio = percolating ? Math.pow((phi - phiC) / (1.0 - phiC), 1.3) : 0.0;
 
       if (phiLabel) phiLabel.textContent = "φ = " + phi.toFixed(3);
-      if (radLabel) radLabel.textContent = "a_f = " + radiusNm.toFixed(1);
+      if (radLabel) radLabel.textContent = "a_f = " + radiusNm.toFixed(1) + " nm";
       if (inlinePhi) inlinePhi.textContent = "φ = " + phi.toFixed(3);
       if (kappaOut) kappaOut.textContent = brinkmanLen.toFixed(2) + " nm";
       if (deffOut) deffOut.textContent = dEffRatio.toFixed(3) + " D_0";
       // Slot 3 is the percolation regime; slot 4 (Helmholtz-Hodge) is a stated property and is not touched.
       if (outR2) outR2.textContent = percolating ? "SUPERCRITICAL (φ > 0.5927, model)" : "SUBCRITICAL (φ ≤ 0.5927, model)";
+      const e01Caption = document.getElementById("tp-e01-svg-caption");
+      if (e01Caption) {
+        e01Caption.textContent = "Porosity Void Fraction φ · Brinkman Screening √κ = " + brinkmanLen.toFixed(2) + " nm";
+      }
       if (engPoint) {
         const cx = Math.round(60 + ((phi - 0.45) / 0.47) * 530);
-        const cy = percolating ? Math.round(180 - dEffRatio * 145) : 185;
+        const cy = percolating ? Math.round(185 - dEffRatio * 198) : 185;
         engPoint.setAttribute("cx", String(cx));
         engPoint.setAttribute("cy", String(cy));
       }
+      if (kappaOut) syncSvgStageTelemetry("e01", "Brinkman Screening (√κ): " + kappaOut.textContent);
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);

@@ -570,16 +570,23 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <text x="145" y="214" font-size="11" fill="currentColor">1:50 Vault Section (L = 18.0 m · Middle-Third Kern |e| ≤ t/6 = 100 mm)</text>
           </svg>"""
     elif slug == "e01":
-        svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-eng-svg-title">
+        _e01_segs = ["M 60 185", "L 221 185"]
+        for _k in range(1, 35):
+            _p = 0.5927 + (0.92 - 0.5927) * (_k / 34.0)
+            _x = 60.0 + ((_p - 0.45) / 0.47) * 530.0
+            _y = 185.0 - (((_p - 0.5927) / (1.0 - 0.5927)) ** 1.3) * 198.0
+            _e01_segs.append(f"L {_x:.1f} {_y:.1f}")
+        _e01_d = " ".join(_e01_segs)
+        svg_html = f"""<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-eng-svg-title">
             <title id="tp-eng-svg-title">Stokes-Brinkman screening profile and Broadbent-Hammersley percolation threshold at phi_c = 0.5927</title>
             <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" stroke-opacity="0.35" />
             <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" stroke-opacity="0.35" />
-            <line x1="295" y1="25" x2="295" y2="185" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5,4" />
-            <path d="M 60 185 L 295 185 Q 410 150 590 36" fill="none" stroke="var(--tp-verdigris)" stroke-width="3" />
-            <circle id="tp-svg-eng-point" cx="415" cy="128" r="7" fill="var(--tp-prussian)" />
-            <text x="95" y="168" font-size="11" fill="var(--tp-minium)">Subcritical Arrested (φ &lt; φ_c = 0.5927)</text>
-            <text x="335" y="54" font-size="11" fill="var(--tp-verdigris)">Supercritical Percolating Backbone (D_eff / D_0 &gt; 0)</text>
-            <text x="215" y="206" font-size="11" fill="currentColor">Porosity Void Fraction φ · Brinkman Screening √κ = 13.09 nm</text>
+            <line x1="221" y1="25" x2="221" y2="185" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5,4" />
+            <path id="tp-svg-stage-1" data-custom-curve="1" d="{_e01_d}" fill="none" stroke="var(--tp-verdigris)" stroke-width="3" />
+            <circle id="tp-svg-eng-point" cx="364" cy="141" r="7" fill="var(--tp-prussian)" />
+            <text x="68" y="168" font-size="10.5" fill="var(--tp-minium)">Subcritical (φ ≤ 0.5927)</text>
+            <text x="234" y="44" font-size="11" fill="var(--tp-verdigris)">Supercritical Backbone (D_eff / D_0 &gt; 0)</text>
+            <text id="tp-e01-svg-caption" x="215" y="206" font-size="11" fill="currentColor">Porosity Void Fraction φ · Brinkman Screening √κ = 13.09 nm</text>
           </svg>"""
     else:
         svg_html = lf.get("svg", "")
@@ -855,7 +862,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <div class="tp-control-group">
               <label for="tp-eng-phi">
                 <span>{esc(sl0["label"])}</span>
-                <span id="tp-eng-phi-val">{"phi = 0.720" if slug == "e01" else esc(_fmt_sl(sl0))}</span>
+                <span id="tp-eng-phi-val">{"φ = 0.720" if slug == "e01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-eng-phi" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
@@ -1628,7 +1635,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     elif pillar == "cf":
         inline_scrub = f'<span id="tp-inline-cf" data-target-slider="{esc(sl0_inline.get("id", ""))}" class="tp-scrub">{esc(sl0_short)} = {esc(sl0_v)}</span>'
     else:
-        inline_scrub = f'<span id="tp-inline-phi" class="tp-scrub">{"phi = 0.720" if slug == "e01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-phi" class="tp-scrub">{"φ = 0.720" if slug == "e01" else esc(sl0_txt)}</span>'
 
     plate_html = decf_title(render_Controls_for_pillar(pillar, folio, lf))
 

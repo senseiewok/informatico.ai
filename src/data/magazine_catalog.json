@@ -10,12 +10,14 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Stokes–Brinkman Porous Continuum, Helmholtz–Hodge Decomposition, and Percolation",
-        "subtitle": "How viscous shear and Darcy drag balance over the Brinkman screening length √κ across porous limestone, capillary-active mortars, and consolidated geotechnical strata.",
+        "subtitle": "How viscous shear and Darcy drag balance across the Brinkman boundary layer in porous limestone, lime mortars, and granular strata. An explanation, not a design method.",
         "date_published": "2026-10-22",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "CIVIL & CONTINUUM · REV 1.4",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "tools/folios/engineering/e01.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "μ ∇²u − (μ/κ)u = ∇p · φ_c = 0.5927 · u = −∇Φ + ∇×Ψ",
         "colophon": {
           "identifier": "E.01 · Brinkman & Percolation · CSI 03 30 00 / 07 16 00",
@@ -42,10 +44,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Supercritical Open Matrix, φ = 0.72): In the lattice model, connected pore channels span the domain; with a_f = 12 nm the Brinkman screening length is √κ = a_f φ^(3/2) / (2(1 − φ)) = 13.09 nm.",
-          "Stage 2 (Critical Percolation Backbone, φ → 0.5927): Tortuous dead-end branches multiply; transport restricts to a fractal spanning cluster. The value 0.5927 is the site-percolation threshold of the two-dimensional square lattice, used here as the model's threshold.",
-          "Stage 3 (Subcritical Arrest, φ < 0.5927): In the lattice model the open sites no longer connect across the domain, so its macroscopic conductivity is zero. Real three-dimensional pore networks stay connected at much lower porosity.",
-          "Stage 4 (Discrete Helmholtz-Hodge Decomposition): Separates velocity into curl-free pressure drive (−∇Φ) and divergence-free pore eddies (∇×Ψ)."
+          "Stage 1 (Supercritical Open Matrix, φ = 0.720): Open sites span the 2D grid; with c_K = 1, μ_eff = μ, and a_f = 12.0 nm, √κ = a_f φ^(3/2) / (2(1 − φ)) = 13.09 nm.",
+          "Stage 2 (Critical Backbone, φ → 0.5927): Near the 2D square-lattice site threshold 0.59274621(13) (DOI 10.1103/PhysRevLett.85.4104), paths narrow to a spanning cluster.",
+          "Stage 3 (Subcritical Arrest, φ ≤ 0.5927): Open sites disconnect on the 2D grid (0.000 D_0); 3D simple-cubic site percolation connects down to 0.3116 (DOI 10.1103/PhysRevE.87.052107).",
+          "Stage 4 (Helmholtz-Hodge Split): Splits incompressible velocity into −∇Φ and ∇×Ψ (cf. Chorin 1968, DOI 10.1090/S0025-5718-1968-0242392-2); stated by definition, not computed here."
         ],
         "readouts": [
           {
@@ -68,25 +70,25 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 03 30 00 / 07 16 00",
           "title": "Capillary-Active Mineral Lime Mortar & Breathable Silicate Coating",
-          "body": "Illustrative design sketch, not a tested product: a mortar and coating with an open, connected pore structure, intended to dry by capillary transport and so reduce the risk of salt-crystallization damage in masonry. The values φ = 0.68 and μ-value ≤ 8 are design targets chosen to sit above this page's model threshold; they were not measured.",
-          "meta": "Design sketch · a hygrothermal simulation to EN 15026 would be the next step; none was run"
+          "body": "Illustration only, not a tested product or design method: a porous lime repair mortar and silicate coating (mortar porosity and strength compared in Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124). Inputs φ = 0.68 and μ ≤ 8 sit above the 2D lattice threshold; none may be used on a real structure.",
+          "meta": "Illustration · EN 15026 assessment not run; CSI numbers classify trade scope"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.01-A · AN ANALOGY FROM BIOLOGY",
-          "body": ""
+          "kicker": "SIDENOTE E.01-A · ASSUMED CONSTANTS & 2D VS. 3D GRIDS",
+          "body": "Assuming c_K = 1 ignores packing geometry in fibrous beds (DOI 10.1002/cjce.5450640302), and 2D percolation arrests at 0.5927 versus 0.3116 in 3D (DOI 10.1103/PhysRevE.87.052107)."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.01-B · SPECIFICATION PLATE · CSI 03 30 00 / 07 16 00",
-          "body": "Design sketch of a capillary-active mineral lime mortar and breathable silicate coating (design targets φ = 0.68, μ ≤ 8). Real lime mortars usually have total porosities well below 0.5; the high value follows from the page's two-dimensional lattice model, not from a mix design."
+          "body": "Illustrative mortar inputs (φ = 0.68, μ ≤ 8), not a mix design. Aerial lime mortars are more porous and weaker than hydraulic lime and cement mixes (DOI 10.3989/mc.2025.379124)."
         },
         "skill": {
           "filename": "porous-brinkman-percolation-SKILL.md",
           "name": "porous-brinkman-percolation",
-          "description": "AI-agnostic continuum and porous-media engineering skill for Darcy-Brinkman momentum screening, Helmholtz-Hodge decomposition, and continuum percolation (phi_c = 0.5927).",
+          "description": "AI-agnostic continuum and porous-media engineering guide for Darcy-Brinkman momentum screening, discrete projection, and lattice percolation (phi_c = 0.5927). Explanation, not a design method; none of its numbers may be used on a real structure.",
           "rules": [
-            "Brinkman Screening Length: sqrt(kappa) = a_f * phi^(3/2) / (2 * (1 - phi)) from mu * nabla^2(u) - (mu/kappa)*u = nabla(p).",
-            "Lattice Percolation Threshold (model): compare porosity phi with phi_c = 0.5927, the site threshold of the 2D square lattice; the model scales effective diffusivity as ((phi - phi_c) / (1 - phi_c))^1.30. State that this is a lattice idealization; a real material needs its own measured threshold.",
-            "Discrete Helmholtz-Hodge Decomposition: Separate face-centered flux into L2-orthogonal curl-free potential gradient and divergence-free recirculation."
+            "Explanation, not a design method: none of this folio's assumed numbers (phi_c = 0.5927, c_K = 1, mu_eff = mu, sqrt(kappa) = 13.09 nm, D_eff/D_0 = 0.220, or phi = 0.68) may be used on a real structure.",
+            "Brinkman Screening Length (assumed c_K = 1, mu_eff = mu, d_f = 2 a_f): pairs Brinkman's screening scale (1949, DOI 10.1007/BF02120313) with Carman-Kozeny permeability to give sqrt(kappa) = a_f * phi^(3/2) / (2 * (1 - phi)); real permeability depends on packing (DOI 10.1002/cjce.5450640302).",
+            "Lattice Percolation & Fixed Projection Card: compare phi with 2D square-lattice phi_c = 0.5927 (DOI 10.1103/PhysRevLett.85.4104; 3D cubic is 0.3116, DOI 10.1103/PhysRevE.87.052107) via ((phi - phi_c) / (1 - phi_c))^1.30; the Helmholtz-Hodge card is fixed text, not computed."
           ]
         },
         "revisions": [
@@ -94,7 +96,7 @@
             "edition": "REV 1.4",
             "date": "2026-11-14",
             "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. A chronology entry that credited a 2009 work to Brinkman and Bear was removed: the DOI it carried (10.1007/BF02120313) is Brinkman's own 1949 paper. A claim that optimal-transport software had shown a result about percolation was withdrawn. The threshold 0.5927 is identified as the square-lattice site value, and the walkthrough numbers were recomputed from the stated formula (8.73 nm and 19.64 nm).",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository names with the GitHub API. No simulation was run for this folio; the numbers are outputs of the closed-form model on the page."
+            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14 (re-checked 2026-11-30), and the repository names with the GitHub API. No simulation was run for this folio; the numbers are outputs of the closed-form model on the page."
           },
           {
             "edition": "REV 1.3",
@@ -123,17 +125,17 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,300 WORDS",
         "scite": {
           "doi": "10.1007/BF02120313",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 3126,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 3184,
           "supporting": 18,
-          "mentioning": 1456,
+          "mentioning": 1468,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Brinkman 1949 (DOI 10.1007/BF02120313), as recorded 2026-11-08: 3,126 citing publications (18 supporting, 1,456 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Brinkman 1949 (DOI 10.1007/BF02120313), fetched 2026-11-30: 3,184 citing publications (18 supporting, 1,468 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How water seeps through a sponge or a brick",
         "headline_es": "Cómo se mueve el agua en una esponja o un ladrillo"
