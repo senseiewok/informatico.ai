@@ -143,6 +143,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         ),
         "support_es": "Esa columna de agua baja hacia el lecho, gira alrededor de ambos costados como una herradura y arrastra la arena suelta fuera del hueco.",
     },
+    "e17": {
+        "headline_en": "Sea salt creeps faster when concrete is young",
+        "headline_es": "La sal marina entra más rápido en concreto joven",
+        "support_en": "fresh concrete lets dissolved sea salt move inward relatively quickly through open water-filled pores during early years.",
+        "support_es": "el concreto joven deja pasar la sal marina disuelta con relativa rapidez por sus poros llenos de agua en los primeros años.",
+    },
     # ------------------------------------------------------------------ Architecture
     "a01": {
         "headline_en": "Why a stone arch stays up",

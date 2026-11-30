@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 61-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 61,
+  "title": "Informatico.ai — 7-Volume, 62-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 62,
   "pillars": {
     "engineering": [
       {
@@ -1950,6 +1950,125 @@
         },
         "headline": "The horseshoe of water that sweeps riverbed sand",
         "headline_es": "La herradura de agua que arrastra la arena del lecho"
+      },
+      {
+        "folio_id": "E.17",
+        "slug": "e17",
+        "pillar": "engineering",
+        "category_code": "E",
+        "parent_folios": [
+          "E.01",
+          "E.09",
+          "E.15",
+          "E.16"
+        ],
+        "lineage_mode": "CONTINUATION · Continues E.01 Porous Transport, E.09 Crack Mineralization, E.15 Concrete Fracture & E.16 Bridge Substructures",
+        "title": "Chloride Diffusion in Marine Concrete: Time-Transformed Fickian Ingress, the Aging-Exponent Trap & Open Threshold Dispersion",
+        "subtitle": "Continuing E.01 porous transport, E.09 crack healing, E.15 fracture scaling, and E.16 river substructures with an explanation of how time-integrated chloride diffusion differs from instantaneous aging shortcuts, checked against an independent finite-difference solver while keeping real durability limits open.",
+        "date_published": "2026-11-30",
+        "date_redated": "2026-11-30",
+        "current_edition": "REV 1.0",
+        "status_badge": "CHLORIDE DIFFUSION · REV 1.0",
+        "primary_kernel": "skills/engineering/e17/verify_e17_chloride_diffusion.py",
+        "governing_law": "∂C/∂t = D(t) ∂²C/∂x² · D(s) = D_0 (t_0 / s)^m · τ_int(t) = [D_0 t_0^m / (1 − m)] (t^(1−m) − t_0^(1−m)) · C(x, Δt) = C_0 + (C_s − C_0) erfc(x / [2 √τ_int(t)])",
+        "colophon": {
+          "identifier": "E.17 · Marine Concrete Chloride Diffusion & Aging Integral · REV 1.0",
+          "kernels": "Fickian Semi-Infinite Error Function · Kirchhoff Time-Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
+          "benchmarks": "Model values (assumed x_c = 50.0 mm, t_0 = 28.0 d, D_0 = 10.0 × 10⁻¹² m²/s = 315.576 mm²/yr, C_0 = 0.05%, C_s = 0.80%, assumed marker C_ref = 0.40%, m = 0.30, Δt = 50.0 yr): C_int = 0.4487% (FD 0.4487%) vs. plug-in C_plug = 0.3926% · Δt_int* = 32.57 yr vs. plug-in 53.26 yr (1.635×) · 25-yr plateau C_plat = 0.4558%",
+          "bridge": "Continues E.01/E.09/E.15/E.16 · An explanation of a simplified model, not a design method"
+        },
+        "sliders": [
+          {
+            "label": "Aging Exponent",
+            "min": 0.0,
+            "max": 0.65,
+            "step": 0.05,
+            "value": 0.3,
+            "unit": "m = "
+          },
+          {
+            "label": "Marine Exposure Duration",
+            "min": 5.0,
+            "max": 100.0,
+            "step": 5.0,
+            "value": 50.0,
+            "unit": " yr"
+          }
+        ],
+        "steps": [
+          "Stage 1 (Semi-Infinite Fickian Diffusion & Time-Scale Reduction): Collepardi, Marcialis, and Turriziani (1972, DOI 10.1111/j.1151-2916.1972.tb13424.x) framed chloride penetration into cement pastes and concretes, followed by long-term concentration modeling in Mangat and Molloy (1994, DOI 10.1007/BF02473426) and fly-ash and slag diffusion modeling in Thomas and Bamforth (1999, DOI 10.1016/S0008-8846(98)00192-6). In our folio's 1D semi-infinite formulation ∂C/∂t = D(t) ∂²C/∂x² on x ≥ 0 for concrete exposed at age t_0 = 28.0 d (0.07666 yr, 1 yr = 365.25 d) with assumed D_0 = 10.0 × 10⁻¹² m²/s = 315.576 mm²/yr, defining cumulative diffusion age τ_int(t) = ∫_{t_0}^t D(s) ds reduces the equation to ∂C/∂τ = ∂²C/∂x² with closed-form profile C_int(x, Δt) = C_0 + (C_s − C_0) erfc(x / [2 √τ_int(t)]).",
+          "Stage 2 (Integrated Aging Law vs. the Instantaneous Plug-In Shortcut): Tang Luping and Gulikers (2007, DOI 10.1016/j.cemconres.2007.01.006) examined the mathematics of time-dependent apparent chloride diffusion coefficients in concrete. Integrating D(s) = D_0 (t_0 / s)^m from t_0 to t = t_0 + Δt gives τ_int(t) = [D_0 t_0^m / (1 − m)] (t^(1−m) − t_0^(1−m)) for 0 < m < 1, whereas substituting instantaneous D(t) into D(t) Δt gives τ_plug(t) = D_0 (t_0 / t)^m Δt, omitting 1 / (1 − m) so τ_plug / τ_int approaches 1 − m at large t / t_0. At assumed cover x_c = 50.0 mm, C_0 = 0.05%, C_s = 0.80%, m = 0.30, and Δt = 50.0 yr (t = 50.0767 yr), τ_int = 3,194.83 mm² yields C_int = 0.4487% (crossing assumed comparison marker C_ref = 0.40% at Δt_int* = 32.57 yr), while τ_plug = 2,257.12 mm² yields C_plug = 0.3926% (delaying the modeled 0.40% crossing to Δt_plug* = 53.26 yr, 1.635× longer).",
+          "Stage 3 (Independent Rannacher–Crank–Nicolson PDE Verification & Hydration Plateau): Without calling erfc or τ_int, skills/engineering/e17/verify_e17_chloride_diffusion.py integrates ∂C/∂t = D(t) ∂²C/∂x² directly on a 1.0 mm spatial grid out to L_max ≥ 11 √(D_0 Δt) using four backward-Euler Rannacher startup steps and 500 log-spaced Crank–Nicolson tridiagonal solves, matching C_int(50.0 mm, 50.0 yr) to 0.44873% vs. 0.44873% (and 0.63377% at m = 0.00, 0.27879% at m = 0.50). Arresting hydration decay at concrete age t_plat = 25.0 yr via piecewise τ_plat(t) = τ_int(t_plat) + D(t_plat)(t − t_plat) raises modeled 50-year cover chloride to 0.4558% (FD 0.45577%) and 100-year chloride from 0.5182% to 0.5386%.",
+          "Stage 4 (Open Durability Questions, Tier T1–T2 Hypothesis, and Falsification Conditions): Hypothesis (Tier T1–T2): in uncracked, isothermal, permanently saturated concrete governed by power-law diffusivity decay D(s) = D_0 (t_0 / s)^m, cumulative diffusive transport follows τ_int(t) rather than D(t) Δt, and omitting the 1 / (1 − m) integral factor overpredicts time to reach any fixed concentration marker by a factor exceeding (1 / (1 − m))^(1/(1−m)) − ε at long exposures. Three documented physical realities falsify using this 1D curve as a service-life predictor: (1) Szweda et al. (2023, DOI 10.3390/ma16020637, open-access abstract) report 2.8-fold (ASTM C1202-97), 3.8-fold (NT BUILD 492), and 3.5-fold (NT BUILD 443) test dispersion across twenty concrete mixes relative to a thermodynamic migration model; (2) Xu et al. (2024, DOI 10.3390/ma17133296, open-access abstract) summarize how crack width, dry-wet cycles, temperature, humidity, water-binder ratio, and additives alter chloride diffusion; and (3) critical chloride content in reinforced concrete (reviewed by Angst et al. 2009, DOI 10.1016/j.cemconres.2009.08.006) resists any single fixed threshold."
+        ],
+        "readouts": [
+          {
+            "label": "Cover Chloride at x_c = 50 mm",
+            "value": "C_int = 0.449% · Plug-In 0.393% (Plat. 0.456%, model)"
+          },
+          {
+            "label": "Time to Assumed 0.40% Marker",
+            "value": "Δt_int* = 32.6 yr vs. Plug-In 53.3 yr (1.64×, model)"
+          },
+          {
+            "label": "Cumulative Diffusion τ Ratio",
+            "value": "τ_int = 3,195 mm² · τ_plug / τ_int = 0.706 (model)"
+          },
+          {
+            "label": "Assumed 0.40% Marker Status",
+            "value": "INTEGRATED ABOVE 0.40% · PLUG-IN BELOW (model)"
+          }
+        ],
+        "spec_plate": {
+          "division": "CONCRETE TRANSPORT / ILLUSTRATIVE MODEL (FILING LABEL · NOT A DESIGN METHOD)",
+          "title": "1D Semi-Infinite Time-Transformed Chloride Diffusion & Rannacher–Crank–Nicolson Parity Model",
+          "body": "An explanation of a simplified 1D diffusion equation, not a structural or durability design method (ACI 318 / fib Model Code / EN 206) and not a condition assessment: evaluates illustrative mass-percent chloride profiles at assumed cover x_c = 50.0 mm for initial exposure age t_0 = 28.0 d (0.07666 yr), reference D_0 = 10.0 × 10⁻¹² m²/s (315.576 mm²/yr, 1 yr = 365.25 d), background C_0 = 0.05%, surface C_s = 0.80%, assumed comparison marker C_ref = 0.40%, and optional hydration arrest at age t_plat = 25.0 yr. Flexural cracking, capillary wick sorption under splash and dry-wet cycles, nonlinear Friedel-salt binding, multi-ion Nernst–Planck migration, reinforcement pit propagation, and spalling fall outside this 2-slider model. None of its numbers may be used on a real structure.",
+          "meta": "Bibliographic & OA anchors: Collepardi et al. 1972 (DOI 10.1111/j.1151-2916.1972.tb13424.x) · Mangat & Molloy 1994 (DOI 10.1007/BF02473426) · Thomas & Bamforth 1999 (DOI 10.1016/S0008-8846(98)00192-6) · Tang Luping & Gulikers 2007 (DOI 10.1016/j.cemconres.2007.01.006) · Angst et al. 2009 (DOI 10.1016/j.cemconres.2009.08.006) · Szweda et al. 2023 (DOI 10.3390/ma16020637) · Xu et al. 2024 (DOI 10.3390/ma17133296) · Assumed model values, not field core data"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE E.17-A · CONCRETE AGE t VS. EXPOSURE DURATION Δt AND PIECEWISE PLATEAU CONTINUITY",
+          "body": "In ∂C/∂t = D(t) ∂²C/∂x², s denotes concrete age measured from casting, so first wetting at t_0 = 28.0 d (0.07666 yr) followed by exposure Δt = 50.0 yr places inspection at concrete age t = t_0 + Δt = 50.0767 yr (evaluating at t = 50.0 yr instead shifts C_int slightly from 0.4487% to 0.4486%). Likewise, when hydration aging is arrested at concrete age t_plat = 25.0 yr, cumulative diffusion must be integrated piecewise as τ_plat(t) = τ_int(t_plat) + D(t_plat)(t − t_plat); multiplying D(t_plat) by total exposure Δt drops the faster early-age integral and fails our verifier's bad-plateau check."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE E.17-B · RANNACHER STARTUP FOR STEP-BOUNDARY CRANK–NICOLSON CHECKS",
+          "body": "Imposing a step jump from C_0 = 0.05% inside x > 0 to C_s = 0.80% at x = 0 at t = t_0+ excites weakly damped high-wavenumber modes in pure Crank–Nicolson (θ = 0.5) when early diffusivity makes the Courant ratio D Δt / Δx² large. Preceding 500 log-spaced Crank–Nicolson steps with four backward-Euler Rannacher startup steps (θ = 1.0) and placing the far boundary past 11 √(D_0 Δt) preserves 0.05% ≤ C ≤ 0.80% everywhere and matches the closed-form erfc profile within 10⁻⁵ mass-percent."
+        },
+        "skill": {
+          "filename": "marine-concrete-chloride-diffusion-SKILL.md",
+          "name": "marine-concrete-chloride-diffusion",
+          "description": "AI-agnostic civil engineering skill for time-transformed Fickian chloride diffusion in marine concrete, comparing integrated power-law diffusivity decay against instantaneous plug-in shortcuts and an independent Rannacher Crank-Nicolson finite-difference solver. An explanation of a simplified model, not a design method.",
+          "rules": [
+            "This is an explanation of a simplified 1D mathematical diffusion model, not a structural or durability design method; none of its numbers may be used on a real structure.",
+            "Distinguish concrete age t = t_0 + Δt from exposure duration Δt, enforce 0 <= m < 1 and positive t_0, D_0, x_c, and Δt, and convert D_0 from m^2/s to mm^2/yr explicitly using 31,557,600 s per 365.25-day Julian year.",
+            "Integrate time-dependent diffusivity D(s) = D_0 (t_0 / s)^m across [t_0, t_0 + Δt] as τ_int(t) = [D_0 t_0^m / (1 - m)] (t^(1-m) - t_0^(1-m)) for m > 0 rather than substituting instantaneous D(t) * Δt, and integrate any hydration-arrest plateau t_plat piecewise.",
+            "Check closed-form erfc evaluations against an independent finite-difference PDE solver with Rannacher backward-Euler startup steps and far-field domain length L_max >= 10 sqrt(D_0 Δt).",
+            "Treat any comparison concentration C_ref as an illustrative curve marker rather than a fixed depassivation threshold, noting test-method dispersion (Szweda et al. 2023), cracking and dry-wet cycles (Xu et al. 2024), and threshold variability (Angst et al. 2009)."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-11-30",
+            "summary": "REV 1.0 (Published 2026-11-30): Volume VII Civil Engineering folio continuing E.01, E.09, E.15, and E.16 with time-transformed Fickian chloride diffusion, quantification of the instantaneous plug-in aging error, independent Rannacher–Crank–Nicolson PDE verification, and open test-dispersion and threshold boundaries.",
+            "opus": "Independent verification: all seven cited DOIs resolved on Crossref, OpenAlex, and Scite on 2026-11-30 with zero retraction notices; the 1972–2009 papers are cited strictly for their bibliographic subjects, while Szweda et al. (2023) and Xu et al. (2024) are cited strictly for what their open-access Europe PMC abstracts state. All concentrations, times, and finite-difference PDE checks are recomputed offline by skills/engineering/e17/verify_e17_chloride_diffusion.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "21 MIN READ",
+        "word_count": "4,650 WORDS",
+        "scite": {
+          "doi": "10.1016/j.cemconres.2007.01.006",
+          "fetched_on": "2026-11-30",
+          "citing_publications": 381,
+          "supporting": 1,
+          "mentioning": 86,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite Smart Citation Index entry for Tang Luping & Gulikers 2007, \"On the mathematics of time-dependent apparent chloride diffusion coefficient in concrete\" (Cement and Concrete Research, DOI 10.1016/j.cemconres.2007.01.006), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 381 citing publications, with 1 supporting, 86 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that paper rather than this folio."
+        },
+        "headline": "Sea salt creeps faster when concrete is young",
+        "headline_es": "La sal marina entra más rápido en concreto joven"
       }
     ],
     "architecture": [
@@ -7514,15 +7633,16 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP & PLANE CHROMATIC BOUNDS · 13 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP & Plane Chromatic Bounds",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), and Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP & PLANE CHROMATIC BOUNDS · 14 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP & Plane Chromatic Bounds",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), and Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
         "e14",
         "e15",
         "e16",
+        "e17",
         "a13",
         "a14",
         "a15",

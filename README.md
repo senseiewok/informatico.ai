@@ -36,12 +36,12 @@
 
 ## What this is
 
-`Informatico.ai` is an open-access, zero-build bilingual publication (`English` and `Mexican Spanish`). Counted on `2026-11-29`, the repository publishes **61 Pillar Folios** across Volumes I–VII: **Civil Engineering (`E.01–E.16`)**, **Architecture (`A.01–A.16`)**, **Physics & Quantum (`P.01–P.12`)**, and **Mathematics (`M.01–M.17`)**. Alongside them sit **6 Grand Challenges (`B.01–B.06`)**, **8 Toolbox CAD folios (`X.01–X.08`)**, **2 companion guides**, **14 Time & Gravity pages (`T.00–T.13`)**, **12 Cross-Scale Essays (`ES.01–ES.12`)**, **3 Cult Classics (`CC.01–CC.03`)**, and **Essay Zero (`/about/`)**. Across `src/sitemap.xml` (`230` pages), `skills/` holds `103` plain-text `SKILL.md` companions and `54` Python verifiers (run by `skills/verify_all_48_folios.py`) alongside `140` bilingual narration tracks (`70` folios).
+`Informatico.ai` is an open-access, zero-build bilingual publication (`English` and `Mexican Spanish`). Counted on `2026-11-30`, the repository publishes **62 Pillar Folios** across Volumes I–VII: **Civil Engineering (`E.01–E.17`)**, **Architecture (`A.01–A.16`)**, **Physics & Quantum (`P.01–P.12`)**, and **Mathematics (`M.01–M.17`)**. Alongside them sit **6 Grand Challenges (`B.01–B.06`)**, **8 Toolbox CAD folios (`X.01–X.08`)**, **2 companion guides**, **14 Time & Gravity pages (`T.00–T.13`)**, **12 Cross-Scale Essays (`ES.01–ES.12`)**, **3 Cult Classics (`CC.01–CC.03`)**, and **Essay Zero (`/about/`)**. Across `src/sitemap.xml` (`232` pages), `skills/` holds `104` plain-text `SKILL.md` companions and `55` Python verifiers (run by `skills/verify_all_48_folios.py`) alongside `140` bilingual narration tracks (`70` folios).
 
 Every essay pairs:
 1. **5-Pace Human Distillation Ladder & Primary Sources**: History comes first, followed by an *"In Plain Words · Extra-Easy Explanation"* bridge and a tactile everyday analogy. A contextual 3-panel SVG (`Plate D`) sits beside clickable DOIs checked offline against the Crossref registry (`data/folio-citations.cache.json`).
 2. **Zero-Build Interactive SVG + WebGL2 Workbenches & 3D GLB Inspector**: Every folio uses 5-layer declarative SVG (`document.createElementNS`) and analytical Ray-AABB WebGL2 surfaces. A zero-dependency WebGL2 `.glb` inspector (`src/modules/glb-viewer.mjs`) pairs with a **Counterfactual Axiom / Planted-Defect Knockout (`⚡`)** mode.
-3. **Portable `SKILL.md` Companions, Neutral CAD Files & Verifiers**: The 48 Volumes I–VI pillar and 6 grand-challenge folios ship plain-text `SKILL.md` companions whose values live in the essay. Python verifiers that fail under `--planted-defect` ship with Volume VII (`E.13–E.16`, `A.13–A.16`, `M.13–M.17`), Cult Classics (`CC.01–CC.03`), the Toolbox (`X.01–X.08`), Time & Gravity (`T.01–T.13`), and Cross-Scale Essays (`ES.01–ES.12`). On `2026-11-13`, 54 generated placeholder scripts were removed from `skills/` after printing `PASS` without computing anything; earlier files stay in git history, and every verifier kept by [`skills/verify_all_48_folios.py`](skills/verify_all_48_folios.py) computes and fails under `--planted-defect`. All `SKILL.md` files (`Claude Code`, `GitHub Copilot`, `Cursor`, `Antigravity`, `Codex`, local `Ollama` models), Python generators (`make_x01.py..make_x07.py`), and verifiers live under [`skills/`](skills/).
+3. **Portable `SKILL.md` Companions, Neutral CAD Files & Verifiers**: The 48 Volumes I–VI pillar and 6 grand-challenge folios ship plain-text `SKILL.md` companions whose values live in the essay. Python verifiers that fail under `--planted-defect` ship with Volume VII (`E.13–E.17`, `A.13–A.16`, `M.13–M.17`), Cult Classics (`CC.01–CC.03`), the Toolbox (`X.01–X.08`), Time & Gravity (`T.01–T.13`), and Cross-Scale Essays (`ES.01–ES.12`). On `2026-11-13`, 54 generated placeholder scripts were removed from `skills/` after printing `PASS` without computing anything; earlier files stay in git history, and every verifier kept by [`skills/verify_all_48_folios.py`](skills/verify_all_48_folios.py) computes and fails under `--planted-defect`. All `SKILL.md` files (`Claude Code`, `GitHub Copilot`, `Cursor`, `Antigravity`, `Codex`, local `Ollama` models), Python generators (`make_x01.py..make_x07.py`), and verifiers live under [`skills/`](skills/).
 
 What this is not: a clinic, a structural stamping service, or a prize entry. These educational models are not stamped engineering drawings or medical advice. The arch and plumb line at the top of this page are an emblem. Their hanging helix echoes the shared thread with cystic fibrosis research, not a diagram of a gene, a protein, a building, or a treatment.
 
@@ -99,7 +99,7 @@ Sensei Ewok
 ## Quick Verification Commands (Python 3.10+, Zero Third-Party Dependencies)
 
 ```bash
-# 1. Run every verifier under skills/ (49 verifiers pass and fail under --planted-defect)
+# 1. Run every verifier under skills/ (55 verifiers pass and fail under --planted-defect)
 python skills/verify_all_48_folios.py
 
 # 2. Run all 7 Toolbox 3D CAD generators, byte-level verifiers, and claim gates
@@ -111,7 +111,7 @@ python timegravity/run_all_timegravity.py
 # 4. Run all 6 Grand-Challenge & Discovery Crucible benchmark harnesses (6/6 PASS)
 python bounties/run_all_bounties.py
 
-# 5. Verify all 70 folios and companion tracks against the offline Crossref DOI cache (fail=0)
+# 5. Verify all 76 folios and companion tracks against the offline Crossref DOI cache (fail=0)
 python tools/check_folio_citations.py --offline
 
 # 6. Run grounding guards across folio sources, solvers, and public pages (0 findings)
@@ -163,7 +163,7 @@ A **4-Seat Multi-Family Council** ([`src/data/bounty_crucible_council_ledger.jso
 | **`BOUNTY-P2`** | **Symbolic & Spectral Physics** | **`MilesCranmer/PySR` Pareto Symbolic Regression + `dynamicslab/pysindy` STLSQ + `DedalusProject/dedalus` + `google/jax-md` (open-source repos, no cash purse)** | [`bounties/bounty_p2_pysr_pysindy_pde_discovery.py`](bounties/bounty_p2_pysr_pysindy_pde_discovery.py) | [P.12](https://informatico.ai/physics/p12/), [P.02](https://informatico.ai/physics/p02/), [E.07](https://informatico.ai/engineering/e07/), [M.07](https://informatico.ai/math/m07/) |
 | **`BOUNTY-M2`** | **Formal Physics & Quantum MPS** | **`HEPLean/PhysLean` Standard Model Anomaly Cancellation (active Lean 4 PRs, no cash purse) + `itensor/ITensors.jl` + `netket/netket`** | [`bounties/bounty_m2_physlean_itensor_quantum_gauge.py`](bounties/bounty_m2_physlean_itensor_quantum_gauge.py) | [M.01](https://informatico.ai/math/m01/), [P.11](https://informatico.ai/physics/p11/), [M.11](https://informatico.ai/math/m11/), [M.12](https://informatico.ai/math/m12/) |
 
-> **Grounding & GitHub Cryptographic Publishing Proof (`T0–T3` Truth Boundary):** These interactive monographs and scripts are open educational syntheses and reproducible benchmark harnesses—not claims of having won cash prizes. Every benchmark harness (`BOUNTY-M1`, `BOUNTY-P1`, `BOUNTY-E1`, `BOUNTY-A1`, `BOUNTY-P2`, `BOUNTY-M2`) and all 48 Volumes I–VI Pillar Folios are cryptographically anchored to the public Git Merkle tree of [`senseiewok/informatico.ai`](https://github.com/senseiewok/informatico.ai/commit/1d9bebaf7bb60348d942f3cb05916305fc304ef0), while subsequent commits on `main` anchor Volume VII (`E.13–E.16`, `A.13–A.14`, `M.13–M.15`), `X.07`, and Time & Gravity (`T.00–T.13`). See [`bounties/PUBLISHING_PROOF.md`](bounties/PUBLISHING_PROOF.md) for the commit verification protocol (`git rev-parse HEAD` + `python bounties/run_all_bounties.py` + `python skills/verify_all_48_folios.py`), and [`src/data/bounty_submission_outreach_kit.md`](src/data/bounty_submission_outreach_kit.md) for audited participation routes (`2026-11-15`).
+> **Grounding & GitHub Cryptographic Publishing Proof (`T0–T3` Truth Boundary):** These interactive monographs and scripts are open educational syntheses and reproducible benchmark harnesses—not claims of having won cash prizes. Every benchmark harness (`BOUNTY-M1`, `BOUNTY-P1`, `BOUNTY-E1`, `BOUNTY-A1`, `BOUNTY-P2`, `BOUNTY-M2`) and all 48 Volumes I–VI Pillar Folios are cryptographically anchored to the public Git Merkle tree of [`senseiewok/informatico.ai`](https://github.com/senseiewok/informatico.ai/commit/1d9bebaf7bb60348d942f3cb05916305fc304ef0), while subsequent commits on `main` anchor Volume VII (`E.13–E.17`, `A.13–A.16`, `M.13–M.17`), `X.07`, and Time & Gravity (`T.00–T.13`). See [`bounties/PUBLISHING_PROOF.md`](bounties/PUBLISHING_PROOF.md) for the commit verification protocol (`git rev-parse HEAD` + `python bounties/run_all_bounties.py` + `python skills/verify_all_48_folios.py`), and [`src/data/bounty_submission_outreach_kit.md`](src/data/bounty_submission_outreach_kit.md) for audited participation routes (`2026-11-15`).
 
 ---
 
@@ -174,7 +174,7 @@ A **4-Seat Multi-Family Council** ([`src/data/bounty_crucible_council_ledger.jso
 
 ---
 
-## Complete Catalog of 59 Pillar Folios (`Volumes I–VII`)
+## Complete Catalog of 62 Pillar Folios (`Volumes I–VII`)
 
 | Folio | Live Interactive Monograph (`EN` / `ES-MX`) | Primary Anchor DOI | Portable `SKILL.md` (plain text) |
 | :--- | :--- | :--- | :--- |
@@ -194,6 +194,7 @@ A **4-Seat Multi-Family Council** ([`src/data/bounty_crucible_council_ledger.jso
 | **E.14** (VOL. 07) | [Unsaturated Soil Suction Stress, van Genuchten–Mualem Water Retention & Rainfall-Induced Infinite-Slope Instability](https://informatico.ai/engineering/e14/) ([ES-MX](https://informatico.ai/es-mx/engineering/e14/)) | [`DOI:10.2136/sssaj1980.03615995004400050002x`](https://doi.org/10.2136/sssaj1980.03615995004400050002x) | [`SKILL.md`](skills/engineering/e14/SKILL.md) |
 | **E.15** (VOL. 07) | [Quasi-Brittle Concrete Fracture, Bažant Size Effect Law & Hillerborg Process-Zone Scaling](https://informatico.ai/engineering/e15/) ([ES-MX](https://informatico.ai/es-mx/engineering/e15/)) | [`DOI:10.1061/(ASCE)0733-9399(1984)110:4(518)`](https://doi.org/10.1061/(ASCE)0733-9399(1984)110:4(518)) | [`SKILL.md`](skills/engineering/e15/SKILL.md) |
 | **E.16** (VOL. 07) | [Bridge Pier Local Scour, Shields Sediment Threshold & Flood-Duration Time-Scale Lag](https://informatico.ai/engineering/e16/) ([ES-MX](https://informatico.ai/es-mx/engineering/e16/)) | [`DOI:10.1061/(ASCE)0733-9429(1999)125:1(59)`](https://doi.org/10.1061/(ASCE)0733-9429(1999)125:1(59)) | [`SKILL.md`](skills/engineering/e16/SKILL.md) |
+| **E.17** (VOL. 07) | [Chloride Diffusion in Marine Concrete: Time-Transformed Fickian Ingress, the Aging-Exponent Trap & Open Threshold Dispersion](https://informatico.ai/engineering/e17/) ([ES-MX](https://informatico.ai/es-mx/engineering/e17/)) | [`DOI:10.1016/j.cemconres.2007.01.006`](https://doi.org/10.1016/j.cemconres.2007.01.006) | [`SKILL.md`](skills/engineering/e17/SKILL.md) |
 | **A.01** (VOL. 01) | [Funicular Thrust Surfaces, Maxwell–Cremona Duals, and 1:5 Nodal Tectonics](https://informatico.ai/architecture/a01/) ([ES-MX](https://informatico.ai/es-mx/architecture/a01/)) | [`DOI:10.1017/CBO9781107050310`](https://doi.org/10.1017/CBO9781107050310) | [`SKILL.md`](skills/architecture/a01/SKILL.md) |
 | **A.02** (VOL. 01) | [Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery](https://informatico.ai/architecture/a02/) ([ES-MX](https://informatico.ai/es-mx/architecture/a02/)) | [`DOI:10.1016/j.jobe.2019.100867`](https://doi.org/10.1016/j.jobe.2019.100867) | [`SKILL.md`](skills/architecture/a02/SKILL.md) |
 | **A.03** (VOL. 02) | [Double-Skin Facade Buoyancy Stack Ventilation, Cavity Plumes, and 1:5 Acoustic Damper Louvers](https://informatico.ai/architecture/a03/) ([ES-MX](https://informatico.ai/es-mx/architecture/a03/)) | [`DOI:10.1016/j.enbuild.2006.03.013`](https://doi.org/10.1016/j.enbuild.2006.03.013) | [`SKILL.md`](skills/architecture/a03/SKILL.md) |
@@ -238,6 +239,7 @@ A **4-Seat Multi-Family Council** ([`src/data/bounty_crucible_council_ledger.jso
 | **M.14** (VOL. 07) | [Sphere Packing in Dimensions 3, 4, 8 & 24: Cohn–Elkies Bounds, Modular Functions & Open Gaps](https://informatico.ai/math/m14/) ([ES-MX](https://informatico.ai/es-mx/math/m14/)) | [`DOI:10.4007/annals.2003.157.689`](https://doi.org/10.4007/annals.2003.157.689) | [`SKILL.md`](skills/math/m14/SKILL.md) |
 | **M.15** (VOL. 07) | [Diagonal Ramsey Numbers: Paley Colorings, Erdős Random Floors, the Book Algorithm & Open Gaps](https://informatico.ai/math/m15/) ([ES-MX](https://informatico.ai/es-mx/math/m15/)) | [`DOI:10.1112/plms/s2-30.1.264`](https://doi.org/10.1112/plms/s2-30.1.264) | [`SKILL.md`](skills/math/m15/SKILL.md) |
 | **M.16** (VOL. 07) | [Three-Term Arithmetic Progressions: Behrend Spheres, Fourier Bias & Kelley–Meka Bounds](https://informatico.ai/math/m16/) ([ES-MX](https://informatico.ai/es-mx/math/m16/)) | [`DOI:10.1112/jlms/s1-28.1.104`](https://doi.org/10.1112/jlms/s1-28.1.104) | [`SKILL.md`](skills/math/m16/SKILL.md) |
+| **M.17** (VOL. 07) | [The Chromatic Number of the Plane: Moser Spindles, Hexagonal Tilings & the Open {5, 6, 7} Window](https://informatico.ai/math/m17/) ([ES-MX](https://informatico.ai/es-mx/math/m17/)) | [`DOI:10.1007/s00454-019-00058-1`](https://doi.org/10.1007/s00454-019-00058-1) | [`SKILL.md`](skills/math/m17/SKILL.md) |
 
 ---
 

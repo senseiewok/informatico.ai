@@ -93,7 +93,7 @@ def run(cmd: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
 class TimeGravityTrackTests(unittest.TestCase):
     def test_folio_count_is_still_48_and_the_track_sits_beside_it(self) -> None:
         count = sum(1 for p in ("math", "physics", "engineering", "architecture") for d in (RESEARCH / p).iterdir() if d.is_dir())
-        self.assertEqual(count, 61)  # +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(count, 62)  # +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertFalse((RESEARCH / "physics" / "t01").exists(), "T pages must not live inside a pillar")
         self.assertTrue((TG / "index.html").is_file())
         self.assertTrue((TG / "t01" / "index.html").is_file())
@@ -310,7 +310,7 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn("(https://informatico.ai/timegravity/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t01/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t13/)", llms)
-        self.assertIn("103 SKILL.md companions", llms)  # +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
+        self.assertIn("104 SKILL.md companions", llms)  # +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
         self.assertLess(llms.index("timegravity/t02/"), llms.index("timegravity/t01/"))
         self.assertIn("## Time & Gravity", llms)
 

@@ -112,6 +112,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Socavación en Pilas de Puente y Avenidas",
         "Cómo el umbral de Shields, la socavación de Sheppard-Melville y el factor temporal de Melville-Chiew modelan fosas en pilas de puentes fluviales.",
     ),
+    "e17": (
+        "Marine Concrete Chloride Diffusion & Aging",
+        "How time-integrated Fickian diffusion and aging exponents model salt ingress toward concrete steel bars; an explanation, not a design method.",
+        "Difusión de Cloruros en Concreto Marino",
+        "Cómo la difusión fickiana integrada en el tiempo modela el ingreso de sal hacia el acero del concreto; una explicación, no un método de diseño.",
+    ),
     # ---- Pillar II: Architecture
     "a01": (
         "Funicular Thrust Surfaces in Stone and Timber Shells",
