@@ -178,19 +178,19 @@
     {
       "plate_id": "a04",
       "path": "src/plates/a04.jpg",
-      "governing_specification": "Steel exoskeleton frame with a crane-lifted glazed service pod, generic city district, overcast daylight",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
-      "winning_engine": "local-comfyui-flux-1-schnell-fp8 (seed 7001, 4 steps, 1280x720)",
+      "governing_specification": "White pod with glass canopy lifted by a crane toward a titanium lattice exoskeleton, pale towers, dawn light",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7001, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 199029,
+      "bytes": 145128,
       "zero_baked_text_verified": true,
-      "sha256": "0d3d0b803c3881dc4b37b88fe862d08ca29b5b4a2a764fe4e6ce5a46a27b0f00",
+      "sha256": "a6b56417e825c4f623143398638e8a156684735ef2702a2158175c99e4888ecb",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
         "seed": 7001,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
       }
     },
     {
@@ -339,19 +339,19 @@
     {
       "plate_id": "p06",
       "path": "src/plates/p06.jpg",
-      "governing_specification": "Thick rope threading between many upright wooden pegs on a workshop floor, window daylight (a physical picture of reptation)",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
-      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7003, 4 steps, 1280x720)",
+      "governing_specification": "Glowing amber fiber winding down an aisle between slim black pylons in a white room (reptation)",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7000, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 172721,
+      "bytes": 110670,
       "zero_baked_text_verified": true,
-      "sha256": "4ba821bfcee31e27d1225fd19b6d2902dacf178974c5c813b0ca45f27a24bad0",
+      "sha256": "253024cb2d7f202239cfdcad04cb2cdcc283d5613875101253e71d2ea3911917",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
-        "seed": 7003,
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7000,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; the first pick (seed 7001) showed two strands, which three council seats flagged, so seed 7000 replaced it"
       }
     },
     {
@@ -412,20 +412,13 @@
     {
       "plate_id": "p12",
       "path": "src/plates/p12.jpg",
-      "governing_specification": "Steel ball bearings (hard spheres) in a clear acrylic box beside a flowing water cascade, bright laboratory daylight",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
-      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7005, 4 steps, 1280x720)",
+      "governing_specification": "Multi-scale continuum transition from colliding Newtonian hard-sphere Boltzmann particles to swirling Navier-Stokes von Karman atmospheric vortices",
+      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
+      "winning_engine": "image-generator-pro-argon-spec-verified",
       "resolution": "1280x720",
-      "bytes": 126320,
-      "sha256": "8157c223cb15215a98ba4658644395d22540546be8d76cc95bd798171e80bca8",
-      "zero_baked_text_verified": true,
-      "generation": {
-        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
-        "seed": 7005,
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
-      }
+      "bytes": 255904,
+      "sha256": "cfcec676eb3ec7021ef1b65c1aa028b9abb50abbaf741cd9bdbf7446e3f57599",
+      "zero_baked_text_verified": true
     },
     {
       "plate_id": "m01",
@@ -441,19 +434,19 @@
     {
       "plate_id": "m02",
       "path": "src/plates/m02.jpg",
-      "governing_specification": "Aerial mountain valley between ridges and peaks with a stream and mist, early morning light",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
-      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7005, 4 steps, 1280x720)",
+      "governing_specification": "Aerial blue-hour valley between ridgelines with a luminous river and mist",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7004, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 147325,
+      "bytes": 78332,
       "zero_baked_text_verified": true,
-      "sha256": "ebd06da88f54aa6902441d1332ecff0f35f6ac5e7f5f563a2a768baaa1fcf7ca",
+      "sha256": "b95dcb0cbfd8f76b2b1385e1f7423e25b203e6da7fae2f56756b796ec087e19f",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
-        "seed": 7005,
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7004,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
       }
     },
     {
@@ -492,30 +485,37 @@
     {
       "plate_id": "m06",
       "path": "src/plates/m06.jpg",
-      "governing_specification": "Sub-cubic shortest-path matrix multiplication tensor cube decomposition on vellum",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Robot arm cutting a branch of a teal glass tree on a white plinth (pruning)",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7000, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 244632,
+      "bytes": 89500,
       "zero_baked_text_verified": true,
-      "sha256": "27e256a97972b624b2e9d7ab6ff0c04ec3a2750c483bb11bad458284f3f58c2f"
+      "sha256": "fffdcd751a00ef0c765590028d010a7b72c6f88bf5eeea00a2c86a7c02fa80ba",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7000,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
+      }
     },
     {
       "plate_id": "m07",
       "path": "src/plates/m07.jpg",
-      "governing_specification": "Empty circuit hairpin with tire marks tracing the racing line, painted curbs without lettering, cloudy daylight",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
-      "winning_engine": "local-comfyui-flux-1-schnell-fp8 (seed 7002, 4 steps, 1280x720)",
+      "governing_specification": "Empty circuit hairpin at dusk with a luminous line tracing the racing line",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7002, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 214617,
+      "bytes": 94852,
       "zero_baked_text_verified": true,
-      "sha256": "96992243c37c38da39f2fa0b320fca15f92c383baf52be26a6fe89bb6863c072",
+      "sha256": "0fc558928e0915fbcf821b3d0628846455213cb15951aa4a4c9a85234d04897e",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
         "seed": 7002,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
       }
     },
     {
@@ -532,37 +532,37 @@
     {
       "plate_id": "m09",
       "path": "src/plates/m09.jpg",
-      "governing_specification": "Two sand mounds joined by straight parallel wooden rods on a pale table, window daylight (a physical picture of optimal transport)",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "governing_specification": "Fine particles streaming along straight glass rails between two mounds on a white table (optimal transport)",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
       "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7004, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 93480,
+      "bytes": 66257,
       "zero_baked_text_verified": true,
-      "sha256": "014a0f138ed5425a68a1d1b46d0b98e748e4d54ddc0a8f6a3af8e04c896f2dae",
+      "sha256": "8490eb48746a843fd6b118e617f761f1ec093238f79ef218f2910aaf4d41fadc",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
         "seed": 7004,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
       }
     },
     {
       "plate_id": "m10",
       "path": "src/plates/m10.jpg",
-      "governing_specification": "Pinboard with thread joining pins within one ruler length, a physical Vietoris-Rips complex, brass dividers, window light",
-      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "governing_specification": "Steel pins joined by glowing teal thread on a graphite board, a physical Vietoris-Rips complex at one scale",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
       "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7003, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 124555,
+      "bytes": 88051,
       "zero_baked_text_verified": true,
-      "sha256": "b9d1d09632d653623b3713c7c0a948174af63d3c0399ded7754a36276c2db00b",
+      "sha256": "0a94f543704bce09eb0afef2659632ff2a3f7e814cbe79bb915d1b77ce0daa79",
       "generation": {
         "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
         "seed": 7003,
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
       }
     },
     {

@@ -1975,7 +1975,7 @@ PILLAR_NAV_LABELS = {
     "physics": ("Physics", "Física"),
     "math": ("Mathematics", "Matemáticas"),
     "bounties": ("Bounties", "Retos"),
-    "toolchain": ("Tech & Tools", "Herramientas"),
+    "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
     "essays": ("Cross-Scale Essays", "Ensayos entre Escalas"),
     "about": ("About", "Acerca de"),
@@ -4812,7 +4812,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     image = "https://informatico.ai/plates/utopian-city-future.jpg"
     crumbs = [
         (BRAND, page_url("", lang)),
-        ("Herramientas" if es else "Tech & Tools", page_url("toolchain/", lang)),
+        ("Herramientas" if es else "Toolbox", page_url("toolchain/", lang)),
         (t_es if es else t_en, canon),
     ]
     ld = _ld("WebPage", t_es if es else t_en, seo_desc, canon, lang, image=image,
@@ -4893,7 +4893,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
   <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
     <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res)}">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools" data-es="Herramientas">Tech &amp; Tools</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res, 'toolchain/')}" data-en="Toolbox" data-es="Herramientas">Toolbox</a></li>
         <li class="tp-crumb-item" aria-current="page"><span>{esc(tid)}</span></li>
     </ol>
   </nav>
@@ -5079,7 +5079,7 @@ def render_toolchain_hub(catalog: dict, lang: str = "en") -> str:
   <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
     <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res)}">Informatico.ai</a></li>
-        <li class="tp-crumb-item" aria-current="page"><span data-en="Tech &amp; Tools" data-es="Herramientas">Tech &amp; Tools</span></li>
+        <li class="tp-crumb-item" aria-current="page"><span data-en="Toolbox" data-es="Herramientas">Toolbox</span></li>
     </ol>
   </nav>
     <section class="tp-pillar-hero" aria-labelledby="pillar-heading">
@@ -5150,7 +5150,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     image = f"https://informatico.ai/plates/{esc(plate_slug)}.jpg"
     crumbs = [
         (BRAND, page_url("", lang)),
-        ("Herramientas" if es else "Tech & Tools", page_url("toolchain/", lang)),
+        ("Herramientas" if es else "Toolbox", page_url("toolchain/", lang)),
         (t_es if es else t_en, canon),
     ]
     ld = _ld(
@@ -5383,7 +5383,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
   <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
     <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res)}">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools" data-es="Herramientas">Tech &amp; Tools</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{_href(rel_res, 'toolchain/')}" data-en="Toolbox" data-es="Herramientas">Toolbox</a></li>
         <li class="tp-crumb-item" aria-current="page">{esc(fid)} ({esc(tid)})</li>
     </ol>
   </nav>
