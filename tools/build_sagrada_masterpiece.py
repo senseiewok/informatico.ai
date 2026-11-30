@@ -25,7 +25,7 @@ from folios.classics import cc02_mechanics as M  # noqa: E402
 from folios.seo_copy import BRAND  # noqa: E402
 
 RESEARCH = ROOT / "src"
-PATH = f"classics/{C.SLUG}/"
+PATH = f"architecture/{C.SLUG}/"
 PLATE = RESEARCH / "plates" / "cc02.png"
 
 
@@ -1344,8 +1344,8 @@ def write_plate() -> None:
 def write_pages(catalog: dict | None = None) -> list[Path]:
     catalog = catalog or B.update_catalogs()
     write_plate()
-    en_dir = RESEARCH / "classics" / C.SLUG
-    es_dir = RESEARCH / B.ES_PREFIX.strip("/") / "classics" / C.SLUG
+    en_dir = RESEARCH / "architecture" / C.SLUG
+    es_dir = RESEARCH / B.ES_PREFIX.strip("/") / "architecture" / C.SLUG
     en_dir.mkdir(parents=True, exist_ok=True)
     es_dir.mkdir(parents=True, exist_ok=True)
     (en_dir / "index.html").write_text(render_page(catalog, "en"), encoding="utf-8")

@@ -15,6 +15,7 @@ RESEARCH = ROOT / "src"
 SKILLS = ROOT / "skills"
 BOUNTIES = ROOT / "bounties"
 sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 from folios.city_tools import CITY_TOOLS  # noqa: E402  (each city tool adds one page per language)
 
 
@@ -146,7 +147,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
         folio_count = 0
         for pillar in ("math", "physics", "engineering", "architecture"):
             for fdir in sorted((RESEARCH / pillar).iterdir()):
-                if not fdir.is_dir():
+                if not fdir.is_dir() or fdir.name in SPECIAL_FEATURES:
                     continue
                 folio_count += 1
                 slug = fdir.name

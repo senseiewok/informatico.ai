@@ -38,6 +38,7 @@ from tests.test_film_facade_browser import serve_with_headers
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 import build_longform_folios as B  # noqa: E402
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -63,7 +64,7 @@ DECK_ES = (
     "Cada uno tiene un modelo que puedes mover, y la mayoría empieza con una historia contada en palabras sencillas."
 )
 # Every family of pages the cover calls an essay or puts in "This week's essay" (Bounties are "6 essays" on a tile).
-ESSAY_FAMILIES = ("engineering", "architecture", "physics", "math", "bounties", "classics", "timegravity")
+ESSAY_FAMILIES = ("engineering", "architecture", "physics", "math", "bounties", "timegravity")
 
 
 class Node:
@@ -210,6 +211,8 @@ class CoverHeroTests(unittest.TestCase):
         count = 0
         for pillar in PILLARS:
             for folio_page in sorted((SRC / pillar).glob("*/index.html")):
+                if folio_page.parent.name in SPECIAL_FEATURES:
+                    continue  # special features are not folios (they have their own tests)
                 tree = parse(folio_page.read_text(encoding="utf-8"))
                 slug = folio_page.parent.name
                 count += 1
@@ -497,7 +500,7 @@ class CoverFrontsTests(unittest.TestCase):
             label = classics.find("span", "tp-more-title")
             self.assertEqual((label.attrs["data-en"], label.attrs["data-es"]), names["classics"], rel)
             links = classics.find("ul", "tp-more-links").find_all("a")
-            self.assertEqual([a.attrs["href"] for a in links], ["classics/golf-gti/", "classics/sagrada-familia/", "classics/mini-jcw/"], rel)
+            self.assertEqual([a.attrs["href"] for a in links], ["engineering/golf-gti/", "architecture/sagrada-familia/", "engineering/mini-jcw/"], rel)
             self.assertEqual([a.attrs["data-en"] for a in links], ["the Golf GTI", "La Sagrada Família", "the MINI JCW"], rel)
             for a in links:
                 self.assertTrue(resolves(rel, a.attrs["href"]), rel)

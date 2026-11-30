@@ -13,6 +13,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 SRC = ROOT / "src"
 SKILLS = ROOT / "skills"
 PILLARS = ("engineering", "architecture", "physics", "math")
@@ -44,6 +47,8 @@ def pillar_pages() -> list[tuple[str, str, Path]]:
     for pillar in PILLARS:
         for page in sorted((SRC / pillar).glob("*/index.html")):
             slug = page.parent.name
+            if slug in SPECIAL_FEATURES:
+                continue  # special features have their own verifier tests (skills/classics/)
             out.append((pillar, slug, page))
             twin = SRC / "es-mx" / pillar / slug / "index.html"
             if twin.is_file():

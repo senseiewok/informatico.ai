@@ -16,6 +16,7 @@ TG = RESEARCH / "timegravity"
 TG_ES = RESEARCH / "es-mx" / "timegravity"
 SKILLS = ROOT / "skills" / "timegravity"
 sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 
 import build_longform_folios as builder  # noqa: E402
 from folios.timegravity import BOUNDARY_EN, BOUNDARY_ES, HUB_ONLY_PHRASES, PAGES, TRACK_MAP  # noqa: E402
@@ -92,7 +93,7 @@ def run(cmd: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
 
 class TimeGravityTrackTests(unittest.TestCase):
     def test_folio_count_is_still_48_and_the_track_sits_beside_it(self) -> None:
-        count = sum(1 for p in ("math", "physics", "engineering", "architecture") for d in (RESEARCH / p).iterdir() if d.is_dir())
+        count = sum(1 for p in ("math", "physics", "engineering", "architecture") for d in (RESEARCH / p).iterdir() if d.is_dir() and d.name not in SPECIAL_FEATURES)
         self.assertEqual(count, 62)  # +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertFalse((RESEARCH / "physics" / "t01").exists(), "T pages must not live inside a pillar")
         self.assertTrue((TG / "index.html").is_file())

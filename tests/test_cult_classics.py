@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.classics import cc01 as C  # noqa: E402
 
-EN = SRC / "classics" / C.SLUG / "index.html"
-ES = SRC / "es-mx" / "classics" / C.SLUG / "index.html"
+EN = SRC / "engineering" / C.SLUG / "index.html"
+ES = SRC / "es-mx" / "engineering" / C.SLUG / "index.html"
 CSS = SRC / "cult-classics.css"
 JS = SRC / "modules" / "cult-classics.mjs"
 PHOTO = SRC / C.EGG["image"]
@@ -210,9 +210,9 @@ class CultClassicPages(unittest.TestCase):
 
     def test_sitemap_and_llms_list_the_feature(self):
         xml = (SRC / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(f"<loc>https://informatico.ai/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"<loc>https://informatico.ai/es-mx/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"https://informatico.ai/classics/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>https://informatico.ai/engineering/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"<loc>https://informatico.ai/es-mx/engineering/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"https://informatico.ai/engineering/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
 
     def test_revamp_monograph_sections_audio_crossword_and_racks(self):
         en_html = EN.read_text(encoding="utf-8")
@@ -253,8 +253,8 @@ class CultClassicPages(unittest.TestCase):
         for p in (SRC / "index.html", SRC / "es-mx" / "index.html"):
             txt = p.read_text(encoding="utf-8")
             self.assertNotIn('id="cult-classics"', txt)
-            for slug in ("golf-gti", "sagrada-familia", "mini-jcw"):
-                self.assertIn(f'class="tp-text-link" href="classics/{slug}/"', txt)
+            for slug, pillar in (("golf-gti", "engineering"), ("sagrada-familia", "architecture"), ("mini-jcw", "engineering")):
+                self.assertIn(f'class="tp-text-link" href="{pillar}/{slug}/"', txt)
         audio_js = (SRC / "modules" / "article-audio.mjs").read_text(encoding="utf-8")
         self.assertIn("GTI_ACT_DEFS", audio_js)
         self.assertIn("sanitizeAudioTrackPath", audio_js)
@@ -285,6 +285,13 @@ class CultClassicPages(unittest.TestCase):
             self.assertIn("visualización conceptual", pl["alt_es"].lower())
             self.assertIn("conceptual visualization", pl["caption_en"].lower())
             self.assertIn("visualización conceptual", pl["caption_es"].lower())
+
+
+class RetiredClassicsFolders(unittest.TestCase):
+    def test_old_classics_folders_are_gone(self):
+        # the three features moved under their pillar on 2026-11-29; a build must not bring the old folders back
+        self.assertFalse((SRC / "classics").exists())
+        self.assertFalse((SRC / "es-mx" / "classics").exists())
 
 
 if __name__ == "__main__":
