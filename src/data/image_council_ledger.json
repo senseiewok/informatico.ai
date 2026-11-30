@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 71,
-  "magazine_plates_count": 71,
+  "total_plates_replaced": 72,
+  "magazine_plates_count": 72,
   "council_seats": [
     "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -13,57 +13,82 @@
     {
       "plate_id": "e01",
       "path": "src/plates/e01.jpg",
-      "governing_specification": "Macro Roman pozzolanic mortar & terracotta brick aggregate with capillary pore percolation",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Clear glass slab of packed white beads with a single amber percolation stream winding top to bottom",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 310381,
+      "bytes": 126831,
       "zero_baked_text_verified": true,
-      "sha256": "3cf4f3ba945ad287d569649210a3fc99ef3a8994b13fdffec2f3250a6f391870"
+      "sha256": "9fd64589cb24cda4e420755f3364525d0c368c27a773b8ef73318e10e9be2ff9",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e02",
       "path": "src/plates/e02.jpg",
-      "governing_specification": "High-rise concrete pumping steel slickline cutaway showing central plug-flow core",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Cutaway brushed steel pipe on a white block showing a stiff grey concrete core crossed by a fine teal line",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 352831,
+      "bytes": 184025,
       "zero_baked_text_verified": true,
-      "sha256": "75f6bd1a42e02f20e6f7fbcfc8d932b753fc951f58e95b5369baedd4f97279ef"
+      "sha256": "b158a09dde2d36069a8ce746de567fe56e38df166871d467d10b0956e7808e34",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e03",
       "path": "src/plates/e03.jpg",
-      "governing_specification": "Acoustic Helmholtz resonator metamaterial concrete seawall cutaway",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Grid of white composite tiles with concentric coiled channels and faintly teal-lit central openings",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 347335,
+      "bytes": 158063,
       "zero_baked_text_verified": true,
-      "sha256": "cbdd6dad333674f583c784c743d43bab5c5187398b6e31b8f62774096d867c74"
+      "sha256": "910d9f3e3808eb206e36f36e78c58330ca0a71f2b6ae86519682d3bdb09e3ad1",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e04",
       "path": "src/plates/e04.jpg",
-      "governing_specification": "Counter-current sensible and latent enthalpy recovery exchanger core",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Stacked white membrane plates in a brushed titanium frame with teal and amber layers and corner frost",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 288846,
+      "bytes": 160493,
       "zero_baked_text_verified": true,
-      "sha256": "da5774dc75223da14b5bc5261e0227b5bdb3a0021481c31324389db783592dd3"
+      "sha256": "23a0e7a925f605409f76d18414b506d73f8051ab4954516a4520ca816fa613e5",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e05",
       "path": "src/plates/e05.jpg",
-      "governing_specification": "Continuous Flight Auger (CFA) piling rig drilling stratified clay and bedrock",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Glass column of layered soil with a steel spiral auger and grey grout below the bore",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 293488,
+      "bytes": 95997,
       "zero_baked_text_verified": true,
-      "sha256": "04f8dc95c73854630ce6b3ab99b0e6d96d66e70d87cf5d7e5fa553358faff165"
+      "sha256": "d91336a0627556bf4ddd18f7da8e1b8c062baca95469c7c8b8aa3ca7114175a1",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e06",
@@ -90,24 +115,34 @@
     {
       "plate_id": "e08",
       "path": "src/plates/e08.jpg",
-      "governing_specification": "Earth-Pressure-Balance Tunnel Boring Machine (EPB-TBM) cutaway beneath brick city",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Glass block of dark soil with a miniature steel TBM and a teal-traced Gaussian surface settlement trough",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 339235,
+      "bytes": 172273,
       "zero_baked_text_verified": true,
-      "sha256": "19fee28d6ad826b24a7c7c89652d5a9c72a54170a4da106e42f64da5a209b0a0"
+      "sha256": "e9ad37a4da21662e794bc37757221d3bfdb39e0356b5ec460b049d89693defc6",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e09",
       "path": "src/plates/e09.jpg",
-      "governing_specification": "Macro fractured concrete with translucent autogenous calcite crystal needles bridging crack",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "White concrete cube on glass with a hairline crack, water droplet, crystal cavity, and teal plane",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 369435,
+      "bytes": 161063,
       "zero_baked_text_verified": true,
-      "sha256": "bb5dc9f48241713923978e9e99a1cc94c045f54edcba36aa80d989fdf385a417"
+      "sha256": "83a7ff085a5a69577aa6e8b3250106deec8d33081e8bef22781c25c1c1f142ea",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e10",
@@ -123,13 +158,18 @@
     {
       "plate_id": "e11",
       "path": "src/plates/e11.jpg",
-      "governing_specification": "Formwork-free SIMP trabecular vaulted concrete slab with Michell funicular ribs and precision ball-screw flywheel inerter damper in high-bay structural lab",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Branching white structural column carrying a clear glass slab in a blue-hour gallery",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 250311,
-      "sha256": "9ae6b0b067db011bd4c23821d7a364093a7fa36722d9642720a01aabdc1197bc",
-      "zero_baked_text_verified": true
+      "bytes": 190105,
+      "zero_baked_text_verified": true,
+      "sha256": "e6530102bd1e3b90c390ab5734eb94b6b9527f8687418546e3b2b73d4e073e39",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e12",
@@ -145,35 +185,50 @@
     {
       "plate_id": "a01",
       "path": "src/plates/a01.jpg",
-      "governing_specification": "Limestone masonry funicular arch studio model with hanging brass Hooke catenary chain",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Stone voussoir arch on a white plinth with a fine teal thrust line inside the stones",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 249465,
+      "bytes": 132347,
       "zero_baked_text_verified": true,
-      "sha256": "6c124e87575daf8a9a1b0c78912ef052e7baf8b796c09aa5d812f717b21e6c64"
+      "sha256": "ff05cd6e6444407f0bec923125a1b4dc90fd7767ff978924bf6b0c646852a031",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a02",
       "path": "src/plates/a02.jpg",
-      "governing_specification": "Reciprocal Japanese timber gridshell joinery with oak pegs in warm sunlight",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Woven toroidal ring of interlocking pale timber beams on a white plinth with warm joint light",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 268863,
+      "bytes": 141698,
       "zero_baked_text_verified": true,
-      "sha256": "b2b1101ce23648a19e7a7896b28a7769612465786f29a3ea9eef9cbb1ea17aff"
+      "sha256": "252d4349bb60d86bdde1bc803efe4818c9ae41d7cfaed23826d53caa8057ecf7",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a03",
       "path": "src/plates/a03.jpg",
-      "governing_specification": "Bioclimatic double-skin glass facade cutaway with buoyant thermal stack chimney",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Cutaway double-skin glass facade model with angled louvers and rising amber buoyancy plume",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 294575,
+      "bytes": 133078,
       "zero_baked_text_verified": true,
-      "sha256": "3e012a34ba70ddd45600e5e44b4651d082c558a563c6d04201111c5ba8640667"
+      "sha256": "4fa0bb584c833895760c546bf09fb2a433cd95152997556767da912a8f077ca8",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a04",
@@ -196,90 +251,146 @@
     {
       "plate_id": "a05",
       "path": "src/plates/a05.jpg",
-      "governing_specification": "Stepped coffered timber auditorium ceiling engineered for Sabine acoustic diffusion",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "White composite stepped square-well acoustic diffuser panel with cool teal recess shading",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 298661,
+      "bytes": 153487,
       "zero_baked_text_verified": true,
-      "sha256": "50e6ca454bb7c01a2a7cdd0e2d160c535eef25da8c982d4906a5d2278603008b"
+      "sha256": "cedb2eaf393cc5de49685f614c807817235539abe7a204c2c8151717a07c7fbc",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a06",
       "path": "src/plates/a06.jpg",
-      "governing_specification": "Net-zero rainwater harvesting courtyard vault and mineral filtration cistern",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Indoor gravel reed bed in a glass trough piped to a blue-lit steel UV-C cylinder in a white room",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 337710,
+      "bytes": 232409,
       "zero_baked_text_verified": true,
-      "sha256": "f81c03235d301f2f5dc46249e6a4162a3c6c7bbb43715266d187949297c62bd8"
+      "sha256": "63f1d2927397191885f89806cbb275eb9709452336d29a6604ff23c6642ec80e",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a07",
       "path": "src/plates/a07.jpg",
-      "governing_specification": "Luis Barragán Rosa Mexicano stucco courtyard wall, golden light corridor & cobalt pool",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Smooth pink and ochre walls beside a cobalt reflecting pool crossed by a diagonal blade of daylight",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 334272,
+      "bytes": 122673,
       "zero_baked_text_verified": true,
-      "sha256": "5b90769c0e756ee8cf494eafc51017c075dc38a5e3982470f501b736e1c5efb0"
+      "sha256": "875ae13c5e50ebeacb576d7f5dd9b9f78cbcc4158160d965b503948a4cafddef",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a08",
       "path": "src/plates/a08.jpg",
-      "governing_specification": "Desert courtyard pavilion with mirror-white photonic sky-cooling roof & reflecting pool",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "White paneled radiative sky-cooling roof with seam frost under a blue-hour sky",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 304889,
+      "bytes": 141474,
       "zero_baked_text_verified": true,
-      "sha256": "ccc2549aba11801247088e0d3c83d44e8216dfe8c387dfcd020e2b57a5bd05bf"
+      "sha256": "7a12bc9369a034e49264e48565df0c138440d23e06f6d01911cfee2d584d802a",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a09",
       "path": "src/plates/a09.jpg",
-      "governing_specification": "Hygroscopic beech wood veneer petals curving open on a sunlit alpine glass facade",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "White-framed timber skins grading from curled open to flat at blue hour",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 278005,
+      "bytes": 218245,
       "zero_baked_text_verified": true,
-      "sha256": "b5252ec78726fe869e38d65ddbf79d4c7c4441c37827b51dc32ec30e6c799582"
+      "sha256": "dcaa8bc83471dda502720e8b46254f4a3169e3550ebf53ac2d5b758d9b5e3fff",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a10",
       "path": "src/plates/a10.jpg",
-      "governing_specification": "Kinetic Miura-ori origami bronze and perforated timber facade casting diamond shadows",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Folded white Miura-ori panels in a brushed steel pavilion frame over a line-lit floor at blue hour",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 388281,
+      "bytes": 219976,
       "zero_baked_text_verified": true,
-      "sha256": "baff2f103dc4c53ce8b06d92b86f2fcce6bec6fe47b2fa76377999bbb955fb24"
+      "sha256": "fa1aa403270928ac59f198ca52a711056395bde018cfd9094b82132ad1f55c74",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a11",
       "path": "src/plates/a11.jpg",
-      "governing_specification": "Catalan Guastavino herringbone terracotta-tile and dry-stacked limestone funicular vault with suspended 3D Maxwell-Rankine reciprocal force polyhedron",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Two refractive glass polyhedra side by side on a white plinth with teal-lit edges",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 317883,
-      "sha256": "12dd1b2e711385156eb5a4fc2b4887c304aff967e84758720b93dffdd697f22d",
-      "zero_baked_text_verified": true
+      "bytes": 151904,
+      "zero_baked_text_verified": true,
+      "sha256": "90bde5780a5c22377ca57f7fadcb123ac11c840f2462dbba1cd9bc3fac40a737",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "a12",
       "path": "src/plates/a12.jpg",
-      "governing_specification": "Long-span floating-compression tensegrity cable-strut dome clad in 8-13 um radiative sky-cooling membrane over sunlit civic botanical courtyard",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Slender steel strut-and-cable dome model on a white plinth against matte graphite",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 333555,
-      "sha256": "de1da28f19f448b5062c2b58e2bc6f303ac03b6cd4bdd382e96ff722ff053218",
-      "zero_baked_text_verified": true
+      "bytes": 147293,
+      "zero_baked_text_verified": true,
+      "sha256": "5c8045f1ffaf3982dcf78773a0423db652e0480574d8b6385196f1c8ea0252e2",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
+    },
+    {
+      "plate_id": "a13",
+      "path": "src/plates/a13.jpg",
+      "governing_specification": "Hanging dark fabric membrane in a steel frame beside a white shell cast on black stone",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 144117,
+      "zero_baked_text_verified": true,
+      "sha256": "82bc58fcaaa64e6d826785f3d309bfad2bb4431f55f55aada2438d1a3629f297",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p01",
@@ -295,46 +406,66 @@
     {
       "plate_id": "p02",
       "path": "src/plates/p02.jpg",
-      "governing_specification": "Airway epithelial periciliary brush cilia beating in metachronal wave beneath mucus layer",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Rows of white fibers sweeping in a metachronal wave with pale beads on dark slate",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 270799,
+      "bytes": 225212,
       "zero_baked_text_verified": true,
-      "sha256": "2f06ca449decddd372c053ecc85060653d81a797e71034a65eea5e4295cfb72b"
+      "sha256": "8dea9ecc1ec041fd23cf6e3ef6928da98477516fb3321472b337b419ac99027c",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p03",
       "path": "src/plates/p03.jpg",
-      "governing_specification": "Biopolymer mucin hydrogel mesh with diffusing zwitterionic lipid nanoparticles",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Glass cube of tangled translucent fibers on dark slate with a teal bead and wandering path",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 325222,
+      "bytes": 204906,
       "zero_baked_text_verified": true,
-      "sha256": "9304d97135d4cae9189ed5f11f4a47f95b5fa8148580b697d2e2e750af7553e6"
+      "sha256": "c177e3df522a170266d8cd8329c96c09ea5a7fa97aef27ade36ae534ac586ade",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p04",
       "path": "src/plates/p04.jpg",
-      "governing_specification": "Viscoelastic yield-stress airway mucus plug clearance in bronchial lumen",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Speckled clear gel swollen on the left and collapsed flat on the right on glass and brushed metal",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 273862,
+      "bytes": 152972,
       "zero_baked_text_verified": true,
-      "sha256": "b8a6498ceccd2d282045b6d84e5665ee4da0c5555fc83e9d2054755c060d219b"
+      "sha256": "1c2b35a898397888199d71738d6a6810cf70276c1827569b2c25c735dd303f27",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p05",
       "path": "src/plates/p05.jpg",
-      "governing_specification": "Quantum WKB wavepacket tunneling through glowing potential energy barrier",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Teal glass sphere in a brushed steel hollow beside a ridge with a second sphere beyond it",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 195062,
+      "bytes": 132735,
       "zero_baked_text_verified": true,
-      "sha256": "96dba7e1ecb86028cce9891c16d264e75e74cdf23b9702eb1c72ecb4ea58f4e6"
+      "sha256": "f2a04a1580db0a540af306e26190c396f64a16628622e82944456e30749b50b0",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p06",
@@ -357,13 +488,18 @@
     {
       "plate_id": "p07",
       "path": "src/plates/p07.jpg",
-      "governing_specification": "2026 Formula 1 car in dark wind tunnel with cyan/emerald Venturi ground-effect streamlines",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Unmarked white aerodynamic buck on wind-tunnel struts with teal underfloor Venturi smoke",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 298504,
+      "bytes": 160369,
       "zero_baked_text_verified": true,
-      "sha256": "7d89149171745a874020da3969602028a3b17d166826a19967d790140a1080ca"
+      "sha256": "4bb88f74ab8ef588ee9f015530968332a6408dd5904bfb14eff9cee66e6b383c",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p08",
@@ -390,13 +526,18 @@
     {
       "plate_id": "p10",
       "path": "src/plates/p10.jpg",
-      "governing_specification": "Sapphire honeycomb photonic crystal slab guiding emerald-cyan chiral edge laser around defect",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Hexagonal array of clear glass rods on black optical bench with a teal beam turning along the outer corner",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 261863,
+      "bytes": 137099,
       "zero_baked_text_verified": true,
-      "sha256": "1cbadd9b4025167d8de22f73ac1eabc2c0547e9360a143343a8a06f4272001f0"
+      "sha256": "8bcf537c9f574781b83114a18d9f02193b156bc4bb8255da45a20bbad23eb729",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "p11",
@@ -412,13 +553,18 @@
     {
       "plate_id": "p12",
       "path": "src/plates/p12.jpg",
-      "governing_specification": "Multi-scale continuum transition from colliding Newtonian hard-sphere Boltzmann particles to swirling Navier-Stokes von Karman atmospheric vortices",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Glass cube of motion-blurred bouncing chrome spheres beside a smooth water sheet on brushed steel",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 255904,
-      "sha256": "cfcec676eb3ec7021ef1b65c1aa028b9abb50abbaf741cd9bdbf7446e3f57599",
-      "zero_baked_text_verified": true
+      "bytes": 155295,
+      "zero_baked_text_verified": true,
+      "sha256": "63b2899e2e54751e72c4ed0180896538fd85d804b0e8809ccf72a05e1e26deb5",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "m01",
@@ -474,13 +620,18 @@
     {
       "plate_id": "m05",
       "path": "src/plates/m05.jpg",
-      "governing_specification": "AlphaGeometry neuro-symbolic Euclidean circle-and-chord geometric construction on vellum",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Clear glass disc on a white plinth etched with a circle and inscribed triangle crossed by an amber line",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 920655,
+      "bytes": 113869,
       "zero_baked_text_verified": true,
-      "sha256": "127651d236dbcb5ec3e872646a1c2ff21349a2b72395b6760a391dfc5ecd55b2"
+      "sha256": "a779b0c173f38013c8747edef59606c5500e35cce2245c880a54e151f557e262",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "m06",
@@ -521,30 +672,33 @@
     {
       "plate_id": "m08",
       "path": "src/plates/m08.jpg",
-      "governing_specification": "Schrödinger Riemannian color manifold horn with glowing geodesic path on vellum",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "White light beam through a glass prism dispersing into a curved spectrum across a pale curved surface",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 957724,
+      "bytes": 112495,
       "zero_baked_text_verified": true,
-      "sha256": "31c2308bfae326c147d0851dd2fca06fdb132f5711fe526b2087e821a7d3b619"
+      "sha256": "ff0f2621ef4e4e0895788d79b0b464571bd7e72e530f259259368d5e1ad5c23c",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "m09",
       "path": "src/plates/m09.jpg",
-      "governing_specification": "Fine particles streaming along straight glass rails between two mounds on a white table (optimal transport)",
+      "governing_specification": "Two pale powder mounds linked by fine grains along straight titanium rails on a glossy white table",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7004, 4 steps, 1280x720)",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 66257,
+      "bytes": 94734,
       "zero_baked_text_verified": true,
-      "sha256": "8490eb48746a843fd6b118e617f761f1ec093238f79ef218f2910aaf4d41fadc",
+      "sha256": "98b6e482b729c682b93a2c8a4d9f1e53f57216d3b365aee6b6ee7d3d665c0cad",
       "generation": {
-        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
-        "selection": "1 of 8 candidates (8 seeds, klein, structured futuristic prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
-        "seed": 7004,
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic direction set by the maintainer on 2026-11-29; replaces the documentary plate merged in PR 194 (and, for p09, p10, m06 and b05, the earlier generated plate)"
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
       }
     },
     {
@@ -568,24 +722,34 @@
     {
       "plate_id": "m11",
       "path": "src/plates/m11.jpg",
-      "governing_specification": "3D Besicovitch-Kakeya directional laser light-tube needle bush intersecting through optical prisms in mist-filled darkroom with wave diffraction fringes",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Compact cluster of randomly oriented clear glass rods around an amber core on a white plinth",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 220857,
-      "sha256": "22aaa520ab901b912b9f9924b209a0e30880cad340e6c3acab6a4a5bd3c9d22f",
-      "zero_baked_text_verified": true
+      "bytes": 227162,
+      "zero_baked_text_verified": true,
+      "sha256": "37d70b32d6f321d32731aaf8a15ad524c50bf1d96be30e946dc9393bb12c5180",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "m12",
       "path": "src/plates/m12.jpg",
-      "governing_specification": "8x8x8 optical flint-glass crystal lattice suspended by copper-gold filaments pierced by coherent laser beam with coral-amber Gaussian LWE noise halo",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Glass block holding a 3D lattice of fine points with one teal node and one amber node",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 260716,
-      "sha256": "fd271b510e89d26dc9dc220e82dd5ed8146f5acb49841b7332ddedba847d1f09",
-      "zero_baked_text_verified": true
+      "bytes": 190721,
+      "zero_baked_text_verified": true,
+      "sha256": "6fa1a97302971c62fcfce2fc8b8bbea3f1ef3d938a4979928b01a4f09605caa4",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "b01",
@@ -634,13 +798,18 @@
     {
       "plate_id": "b05",
       "path": "src/plates/b05.jpg",
-      "governing_specification": "Acrylic fluid-dynamics flume with emerald-and-amber laser sheet illuminating von Karman vortex street past brass cylinder",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Polished brass cylinder in a clear underlit water channel shedding an alternating blue vortex street",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 218086,
+      "bytes": 169707,
       "zero_baked_text_verified": true,
-      "sha256": "9f11f04dd2e8dd0b9494c79f2ddb5df6383c4a2c3c9371598b44a269e832ed56"
+      "sha256": "55e4fda96548eb1bc035dbc15d6cff14201f79f8aec06a67c7a5c1730e3da5af",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "b06",
@@ -733,13 +902,18 @@
     {
       "plate_id": "e13",
       "path": "src/plates/e13.jpg",
-      "governing_specification": "Geological cutaway block with stratified limestone overburden, arching Prussian-slate caprock seal, porous sandstone reservoir with verdigris CO2 plume diffusion around perforated steel wellbore, and 60-degree dipping crystalline basement fault",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Cutaway dark caprock and sandstone block with a steel injection well and teal plume",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 160879,
+      "bytes": 180441,
       "zero_baked_text_verified": true,
-      "sha256": "c33cbbc40fa4efdd66e350aff4fa1bed1ff68c29b79f4ddb2fe2a60cd715c822"
+      "sha256": "0fe290c27e32658372d0b095e36a564015cbe7c2a4403f87c28c554c0ed9f138",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e14",
@@ -788,24 +962,34 @@
     {
       "plate_id": "a14",
       "path": "src/plates/a14.jpg",
-      "governing_specification": "Tactile studio photograph on honed warm limestone workbench under raking 4500K north daylight: matte pale-gray cast-concrete 4-quadrant inverted hypar umbrella shell scale model with thin upturned edges and straight-line rulings over a carved stone catch-basin beside an uncast straight-slat basswood hypar formwork cradle and ungraduated brass dividers",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Thin concrete saddle-shaped umbrella shell on a single column in blue-hour light",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 147872,
+      "bytes": 176433,
       "zero_baked_text_verified": true,
-      "sha256": "9fd412d60fa2a715a9127673b13a9d0055fb63bba15cd088861875cd22bcecbf"
+      "sha256": "a2749f9c48770a94d28cec8bf798b9a4b423951799d82b0a483063843197a229",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "e16",
       "path": "src/plates/e16.jpg",
-      "governing_specification": "Weathered two-meter circular concrete highway bridge pier beneath overhead girder in a shallow gravel-and-sand river at low-water inspection, showing an upstream crescent-shaped horseshoe scour pit in verdigris-and-slate water refraction and downstream sand-gravel wake ripples",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-pro-spec-verified",
+      "governing_specification": "Smooth white cylindrical pier in clear shallow water at blue hour with a circular gravel scour bowl",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 292646,
+      "bytes": 245786,
       "zero_baked_text_verified": true,
-      "sha256": "016f9e0cfd72bbbc9782a1ec46d7493b43aefd829c71024b7e3861f9bc5f2db7"
+      "sha256": "f70ae80ac841b97fbd6ee58eb79e68f9d15bbcb08d053ed45605ba7ad7585477",
+      "generation": {
+        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+      }
     },
     {
       "plate_id": "m15",
