@@ -1047,6 +1047,14 @@
     "title": "Percolation processes",
     "year": 1957
   },
+  "doi:10.1017/s0963548309990642": {
+    "fetched": "2026-11-29",
+    "first_author": "Tao",
+    "found": true,
+    "journal": "Combinatorics, Probability and Computing",
+    "title": "Sumset and Inverse Sumset Theory for Shannon Entropy",
+    "year": 2010
+  },
   "doi:10.1021/acscatal.0c04525": {
     "fetched": "2026-11-07",
     "first_author": "Chanussot",
@@ -3775,6 +3783,14 @@
     "title": "A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils",
     "year": 1980
   },
+  "doi:10.2140/apde.2012.5.627": {
+    "fetched": "2026-11-29",
+    "first_author": "Sanders",
+    "found": true,
+    "journal": "Analysis & PDE",
+    "title": "On the Bogolyubov–Ruzsa lemma",
+    "year": 2012
+  },
   "doi:10.2140/ent.2023.2.15": {
     "fetched": "2026-11-24",
     "first_author": "Bloom",
@@ -4048,7 +4064,7 @@
     "year": 2022
   },
   "doi:10.4007/annals.2025.201.2.5": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-29",
     "first_author": "Gowers",
     "found": true,
     "journal": "Annals of Mathematics",

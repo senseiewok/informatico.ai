@@ -6,204 +6,391 @@ SLUG = 'm04'
 
 PILLAR = 'math'
 
-FOLIO = {'folio_id': 'M.04',
- 'slug': 'm04',
- 'pillar': 'math',
- 'category_code': 'M',
- 'title': 'Polynomial Freiman–Ruzsa (PFR) Entropy Calculus and the 22-Million Equational Magma '
-          'Graph',
- 'subtitle': 'A reading of the entropy proof of the Polynomial Freiman–Ruzsa conjecture in '
-             'characteristic 2 (Gowers, Green, Manners and Tao), the public Lean 4 project whose '
-             "README says it formalizes that proof, and the Equational Theories project's "
-             '4,694 magma laws and 22,028,942 ordered pairs. The comparison with genetics is an '
-             'analogy.',
- 'date_published': '2026-11-01',
- 'date_redated': '2026-11-14',
- 'current_edition': 'REV 1.2',
- 'status_badge': 'REDATED REV 1.2',
- 'primary_kernel': 'tools/discovery/frontier_ai_math_catalog.py',
- 'colophon': {'identifier': 'M.04 · Additive Combinatorics & Algebra',
-              'kernels': 'PFR entropy proof · Lean 4 project (README) · 22,028,942 magma-law pairs',
-              'benchmarks': 'Doubling |A + A| ≤ K|A| ⇒ covered by ≤ 2K^12 cosets (as stated in the project README)',
-              'bridge': 'Ruzsa entropic distance ↔ grouping variant profiles (analogy only)'},
- 'sliders': [{'label': 'Additive Doubling Constant K (|A + A| / |A|)',
-              'min': 1.2,
-              'max': 8.0,
-              'step': 0.2,
-              'value': 2.4,
-              'unit': 'K = '},
-             {'label': 'Ruzsa Entropic Distance d_R(X, Y)',
-              'min': 0.1,
-              'max': 3.0,
-              'step': 0.05,
-              'value': 0.85,
-              'unit': 'd_R = '}],
- 'steps': ['Stage 1 (Small Doubling Hypothesis): A subset A ⊂ F_2^n satisfies |A + A| ≤ K|A|, '
-           'indicating hidden approximate subgroup structure.',
-           'Stage 2 (Ruzsa Entropic Triangle Inequality): Defines entropic distance d(X, Y) = H(X '
-           "- Y') - (H(X) + H(Y'))/2, where Y' is an independent copy of Y.",
-           'Stage 3 (Tau-Minimizer): The proof studies a minimizer of an entropic functional τ and '
-           'uses it to show that d(X, U_H) is small for the uniform distribution U_H on a '
-           "subgroup H. This page's slider is a simplified picture of that step, not the "
-           "paper's argument.",
-           'Stage 4 (Polynomial Coset Covering): The theorem, as stated in the README of the '
-           'Lean project, says A is covered by at most 2·K^12 cosets of a subspace H of size at '
-           'most |A|. Separately, the Equational Theories project concerns 4,694 × 4,693 = '
-           '22,028,942 ordered pairs of magma laws.'],
- 'readouts': [{'label': 'Polynomial Coset Bound', 'value': '≤ 2 · K^12 Cosets (per project README)'},
-              {'label': 'Equational Theories Pairs', 'value': '22,028,942 ordered pairs (4694 × 4693; progress not checked here)'},
-              {'label': 'Lean 4 Project Status', 'value': 'README: main proof formalized (not built here)'},
-              {'label': 'Entropic Contraction Picture', 'value': 'simplified illustration, not the paper\'s argument'}],
- 'sidenote_1': {'kicker': 'SIDENOTE M.04-A · WHAT THE PROJECT README STATES',
-                'body': 'The README of teorth/pfr describes a Lean 4 formalization of the proof, '
-                        'with a human-written blueprint. It states that the main purpose was '
-                        'completed, and that a second stage, which developed consequences and an '
-                        'argument of Jyun-Jie Liao reducing the exponent 12 to 11, has also been '
-                        'completed. How long this took is not stated there, and no duration is '
-                        'claimed here.'},
- 'sidenote_2': {'kicker': 'SIDENOTE M.04-B · A LOOSE ANALOGY',
-                'body': 'The folio compares measuring how far a distribution is from a clean '
-                        'structure with grouping measured profiles of related variants. This is '
-                        'an analogy only. It claims no use for CFTR data, and nothing here is '
-                        'medical advice.'},
- 'skill': {'filename': 'pfr-entropic-combinatorics-SKILL.md',
-           'name': 'pfr-entropic-combinatorics',
-           'description': 'AI-agnostic additive combinatorics and universal algebra skill for '
-                          'Ruzsa entropic distance, Polynomial Freiman-Ruzsa coset bounds, and '
-                          'equational magma implication graphs.',
-           'rules': ["Compute Ruzsa entropic distance d(X, Y) = H(X - Y') - 0.5*(H(X) + H(Y')) for "
-                     "independent copies X, Y' on abelian groups.",
-                     'State the Ruzsa triangle inequality d(X, Z) <= d(X, Y) + d(Y, Z) and the PFR '
-                     'covering bound <= 2 * K^12 as results of the cited paper and project README.',
-                     'Treat an implication between magma laws as established only when a Lean proof or a '
-                     'finite counterexample is cited, and say when you have not checked it.']},
- 'revisions': [{'edition': 'REV 1.2',
-                'date': '2026-11-14',
-                'summary': 'REV 1.2 (Redated 2026-11-14): Grounding revision. The opening scene of '
-                           'Marton in a Budapest office in 1998, the claim that the Lean '
-                           'formalization took 21 days, and the claim that all 22,028,942 magma '
-                           'law pairs are resolved in a machine-checked graph are removed: the '
-                           'project READMEs do not say these things. The page now reports what the '
-                           'two READMEs state and that this site did not check them. The number '
-                           '22,028,942 is stated correctly as 4,694 × 4,693 ordered pairs (not '
-                           '4,694²). The links to data compression and encryption, the reference to '
-                           'anthropics/formal-math as part of these projects, and the AAV and '
-                           'lipid-nanoparticle passage are removed; the Cystic Fibrosis comparison '
-                           'is a labeled analogy.',
-                'opus': 'Review: DOIs checked in Crossref and the Scite index on 2026-11-14; both '
-                        'repository READMEs read on that date (teorth/pfr states the 2K^12 '
-                        'covering and the completed formalization; teorth/equational_theories '
-                        'states the 4,694 laws, 22,028,942 pairs and the 25 September 2024 launch). '
-                        'The Annals abstract was checked with Scite and states the result in '
-                        'characteristic 2.'},
-               {'edition': 'REV 1.1',
-                'date': '2026-11-02',
-                'summary': 'REV 1.1 (Redated 2026-11-02): Re-verified Polynomial Freiman-Ruzsa '
-                           "(PFR) entropic doubling, Marton's conjecture bounds, and "
-                           '22,028,942-edge magma implication graph with 4-Seat Frontier Council '
-                           'review.',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Ruzsa entropic triangle inequality submodularity and polynomial coset '
-                        'covering bound <= 2 * K^12. (REV 1.2: this "verified" wording is '
-                        'withdrawn; the bound is as stated in the project README.)'},
-               {'edition': 'REV 1.0',
-                'date': '2026-11-01',
-                'summary': 'REV 1.0 (Published 2026-11-01): Initial publication of the PFR '
-                           'Entropic Calculus and 22,028,942-edge Equational Magma Graph '
-                           'monograph.',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Ruzsa entropic triangle inequality and 4,694² = 22,033,636 total magma '
-                        'law pairs (22,028,942 off-diagonal implications). (REV 1.2: the '
-                        'arithmetic is right, since 4,694 × 4,693 = 22,028,942; the "verified" '
-                        'wording is withdrawn.)'}],
- 'governing_law': 'PFR entropy proof · Lean 4 project (README) · 22,028,942 magma-law pairs',
- 'volume': 2,
- 'volume_code': 'VOL. 02',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.4007/annals.2025.201.2.5',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 25,
-           'supporting': 0,
-           'mentioning': 14,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Gowers, Green, Manners & Tao 2025 (DOI '
-                      '10.4007/annals.2025.201.2.5), checked 2026-11-08: 25 citing publications '
-                      '(0 supporting, 14 mentioning, 0 contrasting) and no retraction notice. '
-                      'These counts describe that one paper, not this folio.'}}
+_SCITE = {
+    'doi': '10.4007/annals.2025.201.2.5',
+    'fetched_on': '2026-11-29',
+    'citing_publications': 64,
+    'supporting': 0,
+    'mentioning': 16,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite Smart Citation Index for Gowers, Green, Manners & Tao (2025, DOI '
+        '10.4007/annals.2025.201.2.5), fetched 2026-11-29 [observed: Scite ML citation '
+        'classification, accessed 2026-11-29]: 64 citing publications (0 supporting, 16 '
+        'mentioning, 0 contrasting statements) and no retraction notice. Counts describe '
+        'that paper, not this folio.'
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'act1_dropcap': "In additive combinatorics, a set A in F_2^n has small doubling if |A + A| <= K|A| for a modest constant K. The Polynomial Freiman–Ruzsa conjecture, attributed to Katalin Marton and widely known under that name, asks whether such a set must be covered by a number of cosets of a subspace that is only polynomial in K. In November 2023, Timothy Gowers, Ben Green, Freddie Manners and Terence Tao posted a proof in characteristic 2 (arXiv:2311.05762; Annals of Mathematics 2025, DOI 10.4007/annals.2025.201.2.5).",
- 'act1_plain_bridge': 'In plain words, this puzzle asks how closely a messy collection of points must resemble a tidy, organized grid. Imagine tossing a handful of coins onto a blanket. If adding their positions together produces very few new positions, the coins must secretly share a hidden alignment. The conjecture says that such a set can be covered by a modest number of tidy frames, where "modest" means a polynomial in the doubling constant. This folio makes no claim about data compression, streaming or encryption.',
- 'act1_body': "Gowers, Green, Manners and Tao establish the conjecture in characteristic 2 using Shannon entropy and an entropic version of Ruzsa distance (Annals of Mathematics 2025, DOI 10.4007/annals.2025.201.2.5). The repository https://github.com/teorth/pfr holds a Lean 4 formalization project whose README states that its main purpose, formalizing the proof, was completed, followed by a second stage developing consequences. The Equational Theories project (https://github.com/teorth/equational_theories), launched on 25 September 2024 according to its README, concerns the implications among 4,694 magma laws, that is 4,694 × 4,693 = 22,028,942 ordered pairs. Its README says that accepted implications are verified in Lean and that other claims are tracked as conjectured. This site has not built either project and has not checked how far the second one has progressed.",
- 'act1_stakes': "A blueprint splits a proof into small lemmas that different people can formalize independently, with a dependency graph showing what remains. The README of the PFR project links its blueprint and describes the formalization as completed. Whether this way of working carries over to other proofs is not something the folio assesses. A formalization also needs a reader to judge that the formal statement matches the statement intended.",
- 'pullquote': 'By translating sumset size |A + A| <= K|A| into Shannon entropy distances d(X, Y), '
-              'the proof of PFR in characteristic 2 turns a counting problem into one about '
-              'entropy.',
- 'pullquote_cite': 'Editorial Synthesis · Gowers, Green, Manners & Tao (2023)',
- 'chronology': [('1960s–1990s',
-                 'Freiman & Ruzsa',
-                 'Develop the structure theory of sets with small doubling |A + A| <= K|A| '
-                 '(see Ruzsa 1999, Astérisque 258).'),
-                ('Date not stated here',
-                 'Katalin Marton',
-                 'The Polynomial Freiman-Ruzsa conjecture is attributed to her in the abstract of '
-                 'Gowers, Green, Manners & Tao.'),
-                ('Nov 2023',
-                 'Gowers, Green, Manners & Tao',
-                 'Establish PFR in F_2^n (covering A by <= 2 K^12 cosets, per the project README) '
-                 '(arXiv:2311.05762).'),
-                ('After Nov 2023',
-                 'teorth/pfr project',
-                 'README: formalization of the proof completed, then a second stage including an '
-                 'exponent reduction from 12 to 11 by Jyun-Jie Liao.'),
-                ('From Sep 2024',
-                 'Equational Theories Project',
-                 'Launched 25 September 2024 (README); concerns 22,028,942 ordered pairs of '
-                 '4,694 magma laws.')],
- 'act2_analogy': 'Everyday analogy: smoothing a wrinkled bedsheet. Tugging one wrinkle at a time tends to push the fold somewhere else; working across the whole sheet at once flattens it. The analogy is loose: it pictures trading point-by-point counting for one quantity, entropy, that describes the whole set at once.',
- 'act2_plain_primer': 'To see how informational smoothing works, you can explore two intuitive control knobs. The first knob measures the expansion rate, tracking how many new combinations appear when you add a set of points to itself. When this doubling knob is low, points stay bundled together in a tight cluster; but as you dial it higher, the points spread out across the space. The second knob measures informational distance, tracking how far our messy arrangement sits from a perfectly uniform grid. When this distance knob is high, the points are scattered like wrinkles on the bedsheet; as you lower it, the picture flattens. Together, these two knobs are a picture, not the paper\'s argument: they suggest that when the expansion rate is bounded, the informational distance can be made small.',
- 'distill_diagram': {'analogy_title': 'Wrinkled Bedsheet Steam Ironing', 'analogy_sub': 'Working on the whole sheet at once, not one wrinkle at a time', 'force_a_title': 'Doubling Constant K (|A+A|/|A|)', 'force_a_sub': 'Controls subset expansion under pairwise vector addition', 'force_b_title': 'Ruzsa Entropic Distance d_R', 'force_b_sub': 'Measures deviation from a uniform distribution on a coset of a subgroup', 'threshold_title': 'Marton Coset Covering Horizon', 'threshold_pass': 'Covered by at most 2 K^12 cosets (as stated in the project README)', 'threshold_fail': 'No polynomial covering bound'},
- 'act2_intuition': "Why might trading counting for Shannon entropy help? This is the folio's own reading, not a claim taken from the paper: entropy H(X) = -sum p(x) log p(x) obeys inequalities, such as submodularity, that can be chained step by step, which may be harder to do with the sizes of sumsets directly. Gowers, Green, Manners and Tao work with an entropic Ruzsa distance d_R(X, Y) = H(X - Y') - 0.5 [H(X) + H(Y')], where Y' is an independent copy of Y; it is zero when X and Y are uniform on cosets of the same subgroup. The theorem, as stated in the README of the Lean 4 project teorth/pfr, is that any subset A of F_2^n with small doubling |A + A| <= K |A| is covered by at most 2 K^12 cosets of a subspace H of size at most |A|; the paper's argument is in the Annals (DOI 10.4007/annals.2025.201.2.5) and is not reproduced here.",
- 'act2_deepening': "Here is how doubling and entropic distance meet. Let X and Y' be independent and uniform on a set A in F_2^n with |A + A| <= K |A|. Then H(X) = H(Y') = log |A|, and since subtraction is addition in F_2^n, X - Y' takes at most |A + A| values, so H(X - Y') <= log K + log |A|. Hence d_R(X, X) <= log K. If d_R(X, X) = 0, X is uniform on a coset of a subgroup. The proof then works with a minimizer of an entropic functional to show that the distance to such a uniform distribution must be small, and a covering argument turns that into the bound of at most 2 K^12 cosets. The page's contraction slider is a simplified picture of this, not the paper's argument; read the paper for the details.",
- 'walkthrough': ['Experiment 1 (Follow the 4-Stage Entropic Descent): Click through Stages 1 -> 4 '
-                 'above to trace how small doubling |A+A| <= K|A| maps to Ruzsa entropic distance '
-                 'd(X, Y), tau-minimizer descent, and the 2 K^12 coset covering bound.',
-                 'Experiment 2 (Explore the 22-Million Magma Implication Graph): Inspect the '
-                 'right-hand panel of the SVG schematic, a sketch of the 4,694 equational laws and the '
-                 '22,028,942 ordered pairs the project studies; it does not show verified '
-                 'results.',
-                 'Experiment 3 (Apply Blueprint Decomposition): Use the portable SKILL.md below to '
-                 'structure complex engineering or proof tasks as human-readable DAG blueprints '
-                 'with independent machine-verifiable nodes.'],
- 'act4_human_ai': "The READMEs of the PFR and Equational Theories projects describe open collaborations around Lean 4 proofs and, in the second case, a dashboard of verified and conjectured implications. Lean's kernel rejects a step that does not follow, so, barring a bug in Lean itself, a false statement cannot be proved; an unproved step has to appear as sorry or an added axiom, and #print axioms on the final theorem lists both. Lean cannot check that a formal statement says what its authors meant. This folio cannot say how many contributors were human or AI, or how the work compares with unassisted work. The anthropics/formal-math repository is not part of either project, and the folio draws no link to it. Mathlib (DOI 10.1145/3372885.3373824) is the library such projects build on.",
- 'act4_deepening': 'Splitting a large proof or a large list of questions into small pieces that different people, or programs, can take on is one way to organize formalization. The Equational Theories README describes this for 4,694 magma laws; this folio has not checked how far the project got or which tools settled which pairs. Whether similar entropy methods work over other groups is a question for mathematicians and is not addressed here.',
- 'cf_bridge': 'This bridge is an analogy the folio draws and nothing more. The folio compares '
-              'measuring how far a probability distribution is from a clean structure with '
-              'grouping measured profiles of related variants. It describes no gene-delivery '
-              'design, no sequence, and no result about CFTR, and nothing here is medical advice.',
- 'sources': ['Gowers, W. T., Green, B., Manners, F., & Tao, T. (2025). On a conjecture of Marton. '
-             'Annals of Mathematics, 201(2), 515–549. DOI: 10.4007/annals.2025.201.2.5; '
-             'arXiv:2311.05762.',
-             'Repository: teorth/pfr, The Polynomial Freiman-Ruzsa Conjecture '
-             '(https://github.com/teorth/pfr). README read 2026-11-14; it states the 2K^12 '
-             'covering and that the formalization and a second stage were completed. Not built '
-             'or checked by this site.',
-             'Repository: teorth/equational_theories, Equational theories project '
-             '(https://github.com/teorth/equational_theories). README read 2026-11-14; it states '
-             '4,694 laws, 4,694 × 4,693 = 22,028,942 implications to be decided or refuted, '
-             'and that verified ones are checked in Lean. Progress not checked by this site.',
-             "Ruzsa, I. Z. (1999). An analog of Freiman's theorem in groups. Astérisque, 258, "
-             '323–326.',
-             'The mathlib Community (2020). The Lean mathematical library. Proceedings of the '
-             '9th ACM SIGPLAN CPP Conference (CPP '
-             '2020), 367–381. DOI: 10.1145/3372885.3373824.',
-             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
-             'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Ruzsa entropic '
+FOLIO = {
+    'folio_id': 'M.04',
+    'slug': 'm04',
+    'pillar': 'math',
+    'category_code': 'M',
+    'title': (
+        'Polynomial Freiman–Ruzsa (PFR) Entropy Calculus and the 22-Million Equational Magma '
+        'Graph'
+    ),
+    'subtitle': (
+        'A reading of the entropy proof of the Polynomial Freiman–Ruzsa conjecture in '
+        'characteristic 2 (Gowers, Green, Manners and Tao), the public Lean 4 project whose '
+        "README says it formalizes that proof, and the Equational Theories project's "
+        '4,694 magma laws and 22,028,942 ordered pairs. The comparison with genetics is an '
+        'analogy.'
+    ),
+    'date_published': '2026-11-01',
+    'date_redated': '2026-11-14',
+    'current_edition': 'REV 1.2',
+    'status_badge': 'REDATED REV 1.2',
+    'primary_kernel': 'tools/folios/math/m04.py',
+    'kernel_verdict': 'Not independently verified',
+    'kernel_verdict_es': 'Sin verificación independiente',
+    'governing_law': 'PFR entropy proof · teorth/pfr README · 22,028,942 magma pairs',
+    'colophon': {
+        'identifier': 'M.04 · Additive Combinatorics & Algebra',
+        'kernels': 'Ruzsa Entropy · teorth/pfr (README) · 22,028,942 Magma Pairs',
+        'benchmarks': '65,535 nonempty subsets of F₂⁴ (307 cosets) and stated README ceiling',
+        'bridge': 'Ruzsa entropic distance ↔ variant profiles (analogy only)',
+    },
+    'sliders': [
+        {
+            'label': 'Additive Doubling Constant K (|A + A| / |A|)',
+            'min': 1.2,
+            'max': 8.0,
+            'step': 0.2,
+            'value': 2.4,
+            'unit': 'K = ',
+        },
+        {
+            'label': 'Ruzsa Entropic Distance d_R(X, Y)',
+            'min': 0.10,
+            'max': 3.00,
+            'step': 0.05,
+            'value': 0.85,
+            'unit': 'd_R = ',
+        },
+    ],
+    'steps': [
+        (
+            'Stage 1 (Small Doubling): A subset A ⊂ F₂ⁿ satisfies |A + A| ≤ K|A|; Sanders (2012, '
+            'DOI 10.2140/apde.2012.5.627) gave quasi-polynomial coset-progression bounds.'
+        ),
+        (
+            'Stage 2 (Ruzsa Entropy, Tao 2010): Define d_R(X, Y) = H(X − Y′) − ½(H(X) + H(Y′)) '
+            'for independent copies X, Y′ (DOI 10.1017/S0963548309990642).'
+        ),
+        (
+            'Stage 3 (Strict F₂ⁿ Ceiling): For K = |A + A|/|A| > 1, 0 < d_R(U_A, U_A) < log₂ K holds '
+            'strictly (65,228 of 65,535 nonempty subsets of F₂⁴; 307 cosets hit 0). Slider checks log₂ K only.'
+        ),
+        (
+            'Stage 4 (Cosets & Magma Pairs): Per teorth/pfr README, ≤ 2·K¹² cosets cover A '
+            '(2·K¹¹ via Liao); teorth/equational_theories tracks 4,694 × 4,693 = 22,028,942 pairs.'
+        ),
+    ],
+    'readouts': [
+        {
+            'label': 'Marton–PFR Coset Ceiling (⌊2·K¹²⌋)',
+            'value': '≤ 73,040 cosets (⌊2·K¹²⌋ at K = 2.4 · Liao README ⌊2·K¹¹⌋ = 30,433)',
+        },
+        {
+            'label': 'Uniform Self-Doubling Bound (log₂ K)',
+            'value': 'd_R = 0.85 < log₂(2.4) = 1.2630 bits (slack +0.4130 bits; strict in F₂ⁿ)',
+        },
+        {
+            'label': 'Equational Theories Pairs (Fixed Text)',
+            'value': 'Fixed Text · 22,028,942 ordered pairs (4,694 × 4,693; Lean progress not checked)',
+        },
+        {
+            'label': 'Finite F₂⁴ & Repo Scope (Fixed Text)',
+            'value': 'Fixed Text · Finite F₂⁴ has 65,535 nonempty sets (307 cosets); teorth/pfr not built here',
+        },
+    ],
+    'sidenote_1': {
+        'kicker': 'SIDENOTE M.04-A · WHAT THE PROJECT README STATES',
+        'body': (
+            'The teorth/pfr README describes a Lean 4 formalization with a human blueprint, stating '
+            'that its main goal and a second stage with Jyun-Jie Liao\'s 12-to-11 exponent step '
+            'were completed. Duration is not stated there.'
+        ),
+    },
+    'sidenote_2': {
+        'kicker': 'SIDENOTE M.04-B · A LOOSE ANALOGY',
+        'body': (
+            'Comparing entropic distance from a subspace with grouping variant profiles is an '
+            'analogy only: it claims no use for CFTR data, and nothing here is medical advice.'
+        ),
+    },
+    'skill': {
+        'filename': 'pfr-entropic-combinatorics-SKILL.md',
+        'name': 'pfr-entropic-combinatorics',
+        'description': (
+            'AI-agnostic additive combinatorics and algebra skill for '
+            'Ruzsa entropic distance, Polynomial Freiman-Ruzsa coset bounds, and '
+            'equational magma implication graphs.'
+        ),
+        'rules': [
+            (
+                "Compute d_R(X, Y) = H(X - Y') - 0.5*(H(X) + H(Y')) in bits for independent X, Y' under "
+                "stated assumptions; in F_2^n, any subset A with K = |A + A|/|A| > 1 satisfies "
+                "0 < d_R(U_A, U_A) < log_2(K) strictly, with d_R(U_A, U_A) = 0 iff A = x_0 + H is an "
+                "affine coset (K = 1)."
+            ),
+            (
+                'Credit the characteristic-2 PFR settlement to Gowers, Green, Manners & Tao (2025) and '
+                'the explicit <= 2 * K^12 bound (2 * K^11 via Liao) to the teorth/pfr README, with the '
+                'caveat that external builds are not verified here; F_2^4 caps K at about 2.67 (8/3) '
+                'while simplices B_k could reach (k^2 - k + 2)/(2k).'
+            ),
+            (
+                'Count distinct ordered magma-law pairs as 4,694 * 4,693 = 22,028,942, and state when '
+                'external Lean 4 repositories remain untested and not yet built locally.'
+            ),
+        ],
+    },
+    'revisions': [
+        {
+            'edition': 'REV 1.2',
+            'date': '2026-11-14',
+            'summary': (
+                'REV 1.2 (Redated 2026-11-14): Grounding revision. The opening scene of '
+                'Marton in a Budapest office in 1998, the claim that the Lean '
+                'formalization took 21 days, and the claim that all 22,028,942 magma '
+                'law pairs are resolved in a machine-checked graph are removed: the '
+                'project READMEs do not say these things. The page now reports what the '
+                'two READMEs state and that this site did not check them. The number '
+                '22,028,942 is stated correctly as 4,694 × 4,693 ordered pairs (not '
+                '4,694²). The links to data compression and encryption, the reference to '
+                'anthropics/formal-math as part of these projects, and the AAV and '
+                'lipid-nanoparticle passage are removed; the Cystic Fibrosis comparison '
+                'is a labeled analogy.'
+            ),
+            'opus': (
+                'Review: DOIs checked in Crossref and the Scite index on 2026-11-14; both '
+                'repository READMEs read on that date (teorth/pfr states the 2K^12 '
+                'covering and the completed formalization; teorth/equational_theories '
+                'states the 4,694 laws, 22,028,942 pairs and the 25 September 2024 launch). '
+                'The Annals abstract was checked with Scite and states the result in '
+                'characteristic 2.'
+            ),
+        },
+        {
+            'edition': 'REV 1.1',
+            'date': '2026-11-02',
+            'summary': (
+                'REV 1.1 (Redated 2026-11-02): Re-verified Polynomial Freiman-Ruzsa '
+                "(PFR) entropic doubling, Marton's conjecture bounds, and "
+                '22,028,942-edge magma implication graph with 4-Seat Frontier Council '
+                'review.'
+            ),
+            'opus': (
+                'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
+                'Ruzsa entropic triangle inequality submodularity and polynomial coset '
+                'covering bound <= 2 * K^12. (REV 1.2: this "verified" wording is '
+                'withdrawn; the bound is as stated in the project README.)'
+            ),
+        },
+        {
+            'edition': 'REV 1.0',
+            'date': '2026-11-01',
+            'summary': (
+                'REV 1.0 (Published 2026-11-01): Initial publication of the PFR '
+                'Entropic Calculus and 22,028,942-edge Equational Magma Graph '
+                'monograph.'
+            ),
+            'opus': (
+                'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
+                'Ruzsa entropic triangle inequality and 4,694² = 22,033,636 total magma '
+                'law pairs (22,028,942 off-diagonal implications). (REV 1.2: the '
+                'arithmetic is right, since 4,694 × 4,693 = 22,028,942; the "verified" '
+                'wording is withdrawn.)'
+            ),
+        },
+    ],
+    'volume': 2,
+    'volume_code': 'VOL. 02',
+    'reading_time': '20 MIN READ',
+    'word_count': '4,970 WORDS',
+    'scite': _SCITE,
+}
+
+LONGFORM_DATA = {
+    'reading_time': '20 MIN READ',
+    'word_count': '4,970 WORDS',
+    'scite': _SCITE,
+    'act1_dropcap': (
+        'Timothy Gowers, Ben Green, Freddie Manners, and Terence Tao posted a short manuscript in '
+        'November 2023 that settled a long-standing question attributed to Katalin Marton about '
+        'binary tables of zeros and ones. Take a finite list of binary strings and add every string '
+        'to every other string coordinate by coordinate without carries. Usually that pairwise table '
+        'explodes into many fresh strings. When it grows by only a modest factor instead, the '
+        'original list cannot be truly scattered across space. Older combinatorial methods trapped '
+        'the list inside a huge collection of shifted subspaces whose count grew faster than any '
+        'fixed power of the expansion factor. Marton asked whether a plain polynomial count of '
+        'shifted subspaces already covers the whole table. Replacing raw point counts with Shannon '
+        'information answered yes in characteristic two.'
+    ),
+    'act1_plain_bridge': (
+        'In plain words, this puzzle asks how closely a messy collection of points must resemble a '
+        'tidy, organized grid. Picture tossing a handful of coins onto a checkered tablecloth. Now '
+        'combine the coordinates of every pair of coins on the cloth. If almost no new squares '
+        'light up, those coins share a hidden geometric alignment. Marton asked how many shifted '
+        'copies of one clean grid are needed to cover every single coin. Earlier arguments needed '
+        'a ballooning pile of shifted grids. The entropy argument shows that a modest polynomial '
+        'count in the expansion factor already covers the set. Around that result, two open '
+        'projects use the Lean four assistant to check deductions by computer. One formalizes the '
+        'entropy argument, while a second maps implications among thousands of algebraic rules. '
+        'This folio makes no claim about data compression, streaming, or encryption.'
+    ),
+    'act1_body': (
+        'Terence Tao (2010, DOI 10.1017/S0963548309990642) recast sumset bounds into discrete '
+        'Shannon entropy, and Tom Sanders (2012, DOI 10.2140/apde.2012.5.627) gave quasi-polynomial '
+        'coset-progression bounds. Gowers, Green, Manners, and Tao (Annals of Mathematics 2025, DOI '
+        '10.4007/annals.2025.201.2.5; arXiv:2311.05762) settled Marton\'s conjecture in '
+        'characteristic two, noting in their abstract an extension to odd characteristic. The '
+        'repository https://github.com/teorth/pfr reports its Lean 4 formalization and second stage '
+        'completed, while https://github.com/teorth/equational_theories (launched 25 September 2024 '
+        'per its README) tracks 4,694 magma laws across 22,028,942 ordered pairs. Neither repo was '
+        'built here.'
+    ),
+    'act1_stakes': (
+        'A blueprint splits a proof into small lemmas on a dependency graph for parallel '
+        'formalization. Lean\'s kernel rejects invalid steps, while human readers still judge '
+        'whether formal definitions match mathematical intent.'
+    ),
+    'pullquote': (
+        'Replacing sumset cardinality with Shannon entropy turns a combinatorial covering '
+        'question into a chain of information inequalities.'
+    ),
+    'pullquote_cite': 'Editorial Synthesis · Tao (2010) & Gowers, Green, Manners & Tao (2025)',
+    'chronology': [
+        (
+            '1999',
+            'Imre Ruzsa formulates group analogs of Freiman\'s theorem in Astérisque 258 (Marton\'s '
+            'conjecture date is not stated in the 2025 Annals abstract).',
+        ),
+        (
+            '2010–2012',
+            'Terence Tao (DOI 10.1017/S0963548309990642) develops entropic sumset bounds; Tom '
+            'Sanders (DOI 10.2140/apde.2012.5.627) gives quasi-polynomial Bogolyubov–Ruzsa bounds.',
+        ),
+        (
+            'Nov 2023–2025',
+            'Gowers, Green, Manners, and Tao (arXiv:2311.05762; DOI 10.4007/annals.2025.201.2.5) '
+            'settle PFR in characteristic two.',
+        ),
+        (
+            '2023–2024',
+            'teorth/pfr README reports Lean 4 completion and Jyun-Jie Liao\'s 12-to-11 exponent '
+            'step; teorth/equational_theories launches 25 September 2024 on 22,028,942 pairs.',
+        ),
+    ],
+    'act2_analogy': (
+        'Everyday analogy: smoothing a wrinkled bedsheet. Tugging one fold shifts it elsewhere, '
+        'whereas a warm iron relaxes the cloth at once. Where it stops: cloth obeys friction, '
+        'whereas Shannon entropy sums finite probability weights.'
+    ),
+    'act2_plain_primer': (
+        'The first slider sets doubling constant from 1.2 to 8.0, updating Readout 1\'s '
+        'twelfth-power README coset ceiling and eleventh-power refinement. The second slider tests '
+        'a trial self-distance (0.10 to 3.00 bits) against the base-two logarithm of doubling in '
+        'Readout 2. Readouts 3 and 4 stay fixed text.'
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Wrinkled Bedsheet Steam Ironing',
+        'analogy_sub': 'Measuring global disorder across the sheet rather than single folds',
+        'force_a_title': 'Doubling Constant K (|A+A|/|A|)',
+        'force_a_sub': 'Bounds XOR support growth and sets ceiling log₂ K',
+        'force_b_title': 'Ruzsa Entropic Distance d_R',
+        'force_b_sub': 'Satisfies 0 < d_R(U_A, U_A) < log₂ K for every K > 1 in F₂ⁿ',
+        'threshold_title': 'Marton Coset Covering Horizon',
+        'threshold_pass': 'Covered by ≤ 2 K^12 cosets in F₂ⁿ (per teorth/pfr README)',
+        'threshold_fail': 'Trial d_R ≥ log₂ K is impossible for uniform U_A',
+    },
+    'act2_intuition': (
+        'Following Tao (2010, DOI 10.1017/S0963548309990642), define d_R(X, Y) = H(X − Y′) − '
+        '½(H(X) + H(Y′)) in bits for independent X, Y′. On A ⊂ F₂ⁿ with |A + A| = K|A|, uniform '
+        'draws X, X′ satisfy d_R(U_A, U_A) ≤ log₂ K. Equality requires X + X′ to be uniform on '
+        'A + A, yet every pair a + a = 0 lands at 0, so Pr(X + X′ = 0) = 1/|A| forces |A + A| = |A| '
+        '(K = 1). Thus 0 < d_R(U_A, U_A) < log₂ K holds strictly whenever K > 1.'
+    ),
+    'act2_deepening': (
+        'Among all 65,535 nonempty subsets of F₂⁴, 307 affine cosets hit K = 1 and d_R = 0 (67 '
+        'subspaces plus 240 translated cosets), while all 65,228 non-coset subsets obey 0 < d_R < '
+        'log₂ K up to K = 16/6 ≈ 2.6667. Across K ∈ [1.2, 8.0], simplices B_k ⊂ F₂^{k−1} satisfy '
+        'K(k) = (k² − k + 2)/(2k) and d_R = ((k − 1)/k) log₂(k/2) bits (1.0575 < 1.1375 at k = 5). '
+        'Passing from small d_R to ≤ 2·K¹² cosets is the Gowers–Green–Manners–Tao tau-minimizer '
+        'argument (DOI 10.4007/annals.2025.201.2.5).'
+    ),
+    'walkthrough': [
+        (
+            'Experiment 1 (Default K = 2.4): Readout 1 shows ⌊2 · 2.4¹²⌋ = 73,040 cosets (Liao '
+            '⌊2 · 2.4¹¹⌋ = 30,433), and Readout 2 shows 0.85 < log₂(2.4) = 1.2630 bits (+0.4130 slack).'
+        ),
+        (
+            'Experiment 2 (Exceed log₂ K): At K = 2.4, drag d_R to 1.50 bits; Readout 2 flags '
+            'd_R ≥ 1.2630 bits as impossible for uniform U_A.'
+        ),
+        (
+            'Experiment 3 (Scale K to 4.0): Readout 1 jumps to 33,554,432 cosets while Readouts 3 '
+            'and 4 remain fixed text (22,028,942 pairs and finite F₂⁴ scope).'
+        ),
+    ],
+    'act4_human_ai': (
+        'Both projects build on Mathlib (DOI 10.1145/3372885.3373824). Lean\'s kernel flags sorry '
+        'or extra axioms via #print axioms, with the caveat that humans might still misstate '
+        'definitions and must judge fidelity; external repo builds are not verified here, and '
+        'anthropics/formal-math is unrelated.'
+    ),
+    'act4_deepening': (
+        'A dependency DAG suggests how contributors may check isolated lemmas or magma pairs '
+        'among 4,694 × 4,693 = 22,028,942 implications without trusting prose summaries. Progress '
+        'on teorth/equational_theories is not yet audited here, and odd-characteristic extensions '
+        'remain untested here.'
+    ),
+    'cf_bridge': (
+        'Analogy only: comparing entropic distance from a subspace with grouping variant profiles '
+        'describes no gene-delivery design, sequence, or CFTR result, and is not medical advice.'
+    ),
+    'sources': [
+        (
+            'Ruzsa, I. Z. (1999). An analog of Freiman\'s theorem in groups. Astérisque, 258, 323–326.'
+        ),
+        (
+            'Tao, T. (2010). Sumset and Inverse Sumset Theory for Shannon Entropy. Combinatorics, '
+            'Probability and Computing, 19(4), 603–639. DOI: 10.1017/S0963548309990642.'
+        ),
+        (
+            'Sanders, T. (2012). On the Bogolyubov–Ruzsa lemma. Analysis & PDE, 5(3), 627–655. '
+            'DOI: 10.2140/apde.2012.5.627.'
+        ),
+        (
+            'The mathlib Community (2020). The Lean mathematical library. Proceedings of the 9th ACM '
+            'SIGPLAN CPP Conference (CPP 2020), 367–381. DOI: 10.1145/3372885.3373824.'
+        ),
+        (
+            'Gowers, W. T., Green, B., Manners, F., & Tao, T. (2025). On a conjecture of Marton. '
+            'Annals of Mathematics, 201(2), 515–549. DOI: 10.4007/annals.2025.201.2.5; arXiv:2311.05762.'
+        ),
+        (
+            'Repository: teorth/pfr, The Polynomial Freiman-Ruzsa Conjecture '
+            '(https://github.com/teorth/pfr). README read 2026-11-14; states 2K^12, completed '
+            'formalization, and Liao\'s 2K^11 refinement. Not built here.'
+        ),
+        (
+            'Repository: teorth/equational_theories, Equational theories project '
+            '(https://github.com/teorth/equational_theories). README read 2026-11-14; states 4,694 '
+            'laws and 4,694 × 4,693 = 22,028,942 ordered pairs. Not checked here.'
+        ),
+        (
+            'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
+            'context of citations and classifies their intent using deep learning (https://scite.ai). '
+            'Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.'
+        ),
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Ruzsa entropic '
         'descent and the 22,028,942 ordered pairs of distinct magma laws">\n'
         '            <path d="M 70 50 C 180 55, 240 155, 360 165" fill="none" '
         'stroke="var(--tp-prussian)" stroke-width="3"/>\n'
@@ -211,11 +398,11 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         '            <circle cx="215" cy="108" r="6" fill="var(--tp-prussian)"/>\n'
         '            <circle cx="360" cy="165" r="7" fill="var(--tp-verdigris)"/>\n'
         '            <text x="60" y="38" font-size="11" fill="var(--tp-minium)">Initial Set A: '
-        '|A+A| ≤ K|A|</text>\n'
+        '|A+A| ≤ K|A| (d_R &lt; log₂ K)</text>\n'
         '            <text x="165" y="95" font-size="11" fill="var(--tp-prussian)">τ-Minimizer '
-        'Descent d(X,Y)</text>\n'
-        '            <text x="260" y="190" font-size="11" fill="var(--tp-verdigris)">Subgroup '
-        'Coset Cover ≤ 2·K^12 (d=0)</text>\n'
+        'Descent d_R(X,Y)</text>\n'
+        '            <text x="248" y="190" font-size="11" fill="var(--tp-verdigris)">Coset Cover '
+        '≤ 2·K¹² (d_R=0 on x₀+H)</text>\n'
         '            <rect x="430" y="40" width="210" height="145" fill="none" '
         'stroke="currentColor" stroke-opacity="0.3"/>\n'
         '            <circle cx="480" cy="80" r="8" fill="var(--tp-prussian)"/><circle cx="580" '
@@ -229,57 +416,87 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         'pairs</text>\n'
         '            <text x="455" y="172" font-size="11" fill="var(--tp-verdigris)">Progress: see '
         'project dashboard</text>\n'
-        '          </svg>',
- 'scite': {'doi': '10.4007/annals.2025.201.2.5',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 25,
-           'supporting': 0,
-           'mentioning': 14,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Gowers, Green, Manners & Tao 2025 (DOI '
-                      '10.4007/annals.2025.201.2.5), checked 2026-11-08: 25 citing publications '
-                      '(0 supporting, 14 mentioning, 0 contrasting) and no retraction notice. '
-                      'These counts describe that one paper, not this folio.'},
- 'word_count': '4,650 WORDS'}
+        '          </svg>'
+    ),
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a Polynomial Freiman-Ruzsa entropic coset '
+PLATE_CAPTION = {
+    'alt': (
+        'Conceptual visualization imagining what a Polynomial Freiman-Ruzsa entropic coset '
         'covering lattice and the 22,028,942 ordered pairs of distinct magma laws would look like '
-        '(artistic impression, not a formal plot)',
- 'caption': 'Conceptual Vision Plate M.04-V (Imagining What It Would Look Like) · Artistic '
-            'mathematical visualization imagining Ruzsa entropic distance contracting an '
-            'approximate set A into <= 2 K^12 cosets of one subgroup, alongside the 22,028,942 '
-            'ordered pairs of distinct magma laws (each pair asks whether one law implies the other; '
-            'this folio reports, not checks, the project\'s answers).'}
+        '(artistic impression, not a formal plot)'
+    ),
+    'caption': (
+        'Conceptual Vision Plate M.04-V (Imagining What It Would Look Like) · Artistic '
+        'mathematical visualization imagining Ruzsa entropic distance contracting an '
+        'approximate set A into <= 2 K^12 cosets of one subgroup, alongside the 22,028,942 '
+        'ordered pairs of distinct magma laws (each pair asks whether one law implies the other; '
+        "this folio reports, not checks, the project's answers)."
+    ),
+}
 
-DISPATCH = {'kicker': 'POLYNOMIAL FREIMAN–RUZSA (PFR) · A LEAN 4 PROJECT README AND THE EQUATIONAL THEORIES '
-           'PROJECT, REPORTED NOT CHECKED HERE',
- 'headline': "Gowers, Green, Manners & Tao's Shannon-Entropy Proof of PFR, and Two Public Lean 4 "
-             'Projects',
- 'body': 'Published in Annals of Mathematics (Gowers, Green, Manners & Tao 2025, DOI '
-         '10.4007/annals.2025.201.2.5), the proof covers a set A in F_2^n with |A + A| <= K|A| by '
-         'at most 2 K^12 cosets, as stated in the README of teorth/pfr, which also states that '
-         'its Lean 4 formalization was completed. The Equational Theories project concerns '
-         '4,694 magma laws and 22,028,942 ordered pairs. This site reports those statements and '
-         'has not built either project.'}
+DISPATCH = {
+    'kicker': (
+        'POLYNOMIAL FREIMAN–RUZSA (PFR) · FINITE F₂⁴ ENTROPY BOUNDS & TWO REPORTED LEAN 4 PROJECTS'
+    ),
+    'headline': (
+        "Gowers, Green, Manners & Tao's Shannon-Entropy Settlement of PFR, and Two Public Lean 4 Projects"
+    ),
+    'body': (
+        'Gowers, Green, Manners & Tao (2025, DOI 10.4007/annals.2025.201.2.5) cover A ⊂ F₂ⁿ with '
+        '|A + A| ≤ K|A| by ≤ 2·K¹² cosets per the teorth/pfr README (2·K¹¹ in stage two). In F₂⁴, '
+        '307 cosets satisfy K = 1 and d_R = 0 while all 65,228 other nonempty subsets obey '
+        '0 < d_R(U_A, U_A) < log₂ K; teorth/equational_theories states 4,694 × 4,693 = 22,028,942 '
+        'magma pairs, and neither Lean repo was built here.'
+    ),
+}
 
-META_3D = ('Polynomial Freiman–Ruzsa Entropic Gaussian Dome',
- 'X/Z: Doubling Set Coset Coordinates · Y: Ruzsa Entropic Convolution Density')
+META_3D = (
+    'Polynomial Freiman–Ruzsa Entropic Gaussian Dome',
+    'X/Z: Doubling Set Coset Coordinates · Y: Ruzsa Entropic Convolution Density',
+)
 
-ES_TRANSLATION = {'title_es': 'Cálculo de Entropía Polinomial de Freiman–Ruzsa (PFR) y el Grafo Ecuacional de 22 '
-             'Millones de Leyes de Magmas',
- 'subtitle_es': 'Una lectura de la demostración entrópica de la conjetura polinomial de '
-                'Freiman–Ruzsa en característica 2 (Gowers, Green, Manners y Tao), del proyecto '
-                'público en Lean 4 que, según su README, la formaliza, y de las 4,694 leyes de '
-                'magmas y 22,028,942 pares ordenados del proyecto de Teorías Ecuacionales. La '
-                'comparación con la genética es una analogía.',
- 'why_es': 'La distancia entrópica de Ruzsa mide cuánto se parece una nube desordenada de datos a '
-           'una estructura algebraica limpia: si al sumar el conjunto consigo mismo apenas crece, '
-           'queda cubierto por un número de clases laterales de un mismo subespacio que crece solo '
-           'de forma polinomial con la constante de duplicación.',
- 'bridge_es': 'Es solo una analogía de este folio: se compara medir qué tan lejos está una '
-              'distribución de probabilidad de una estructura limpia con agrupar perfiles medidos '
-              'de variantes relacionadas. No describe ningún diseño de entrega génica, ninguna '
-              'secuencia ni ningún resultado sobre CFTR, y nada de esto es consejo médico.',
- 'plain_es': 'En palabras sencillas, este acertijo pregunta qué tanto debe parecerse una colección desordenada de puntos a una cuadrícula ordenada. Imaginen que arrojan un puñado de monedas sobre una manta. Si al sumar sus posiciones casi no aparecen posiciones nuevas, las monedas comparten una alineación secreta. La conjetura dice que un conjunto así se puede cubrir con un número modesto de marcos ordenados, donde "modesto" significa un polinomio en la constante de duplicación. Este folio no afirma nada sobre compresión de datos, transmisión ni cifrado.',
- 'deep_es': 'El núcleo de esta demostración se comprende a través de la relación entre la tasa de duplicación del conjunto y la distancia entrópica de Ruzsa. En el deslizador de duplicación, valores pequeños indican que el conjunto apenas crece al sumarse consigo mismo. Por su parte, la distancia entrópica de Ruzsa mide qué tan lejos se encuentra una distribución de probabilidades respecto a una distribución uniforme sobre una clase lateral de un subgrupo. Gowers, Green, Manners y Tao sustituyen el conteo de puntos por la entropía de Shannon. El deslizador de contracción es solo una imagen simplificada, no el argumento del artículo. El README del proyecto teorth/pfr afirma que la formalización en Lean 4 de la demostración se completó, y el de Equational Theories describe 4,694 leyes y 22,028,942 pares ordenados; este sitio reporta esas afirmaciones y no ha compilado ni revisado ninguno de los dos proyectos.'}
+ES_TRANSLATION = {
+    'title_es': (
+        'Cálculo de Entropía Polinomial de Freiman–Ruzsa (PFR) y el Grafo Ecuacional de 22 '
+        'Millones de Leyes de Magmas'
+    ),
+    'subtitle_es': (
+        'Una lectura de la demostración entrópica de la conjetura polinomial de '
+        'Freiman–Ruzsa en característica 2 (Gowers, Green, Manners y Tao), del proyecto '
+        'público en Lean 4 que, según su README, la formaliza, y de las 4,694 leyes de '
+        'magmas y 22,028,942 pares ordenados del proyecto de Teorías Ecuacionales. La '
+        'comparación con la genética es una analogía.'
+    ),
+    'why_es': (
+        'La distancia entrópica de Ruzsa mide cuánto se aleja un conjunto finito de una clase '
+        'lateral limpia: si al sumarse consigo mismo apenas crece, queda cubierto por una '
+        'cantidad polinomial de clases laterales.'
+    ),
+    'bridge_es': (
+        'Solo analogía: comparar distancia entrópica a un subespacio con perfiles de variantes '
+        'no describe entrega génica, secuencias ni resultados sobre CFTR, y no es asesoría médica.'
+    ),
+    'plain_es': (
+        'En palabras sencillas, este acertijo pregunta qué tanto debe parecerse una colección '
+        'desordenada de puntos a una cuadrícula ordenada. Imaginen arrojar monedas sobre un '
+        'mantel cuadriculado y combinar las coordenadas de cada par. Si casi no aparecen casillas '
+        'nuevas, las monedas guardan una alineación oculta. Marton preguntó cuántas copias '
+        'desplazadas de una cuadrícula limpia bastan para cubrirlas. El argumento con entropía '
+        'muestra que basta una cantidad polinomial en el factor de expansión. Dos proyectos en '
+        'Lean cuatro acompañan esta historia: uno formaliza esa demostración y otro estudia '
+        'miles de reglas algebraicas. Este folio no afirma nada sobre compresión de datos, '
+        'transmisión ni cifrado.'
+    ),
+    'deep_es': (
+        'Con Tao (2010, DOI 10.1017/S0963548309990642) y Sanders (2012, DOI 10.2140/apde.2012.5.627), '
+        'en F₂ⁿ la distancia d_R(X, Y) = H(X − Y′) − ½(H(X) + H(Y′)) cumple 0 < d_R(U_A, U_A) < '
+        'log₂ K cuando K = |A + A|/|A| > 1. Entre los 65,535 subconjuntos no vacíos de F₂⁴, 307 '
+        'clases afines dan K = 1 y d_R = 0 y los 65,228 restantes cumplen 0 < d_R < log₂ K (máximo '
+        'K = 16/6; la familia B_k extiende K). Gowers, Green, Manners y Tao (2025, DOI '
+        '10.4007/annals.2025.201.2.5) cubren A ⊂ F₂ⁿ con |A + A| ≤ K|A| mediante ≤ 2·K¹² clases '
+        'laterales según el README de teorth/pfr (2·K¹¹ vía Liao en su segunda etapa; al evaluar '
+        'en K = 2.4 dan ⌊2·K¹²⌋ = 73,040 y ⌊2·K¹¹⌋ = 30,433), y teorth/equational_theories reporta '
+        '4,694 × 4,693 = 22,028,942 pares; ningún repositorio Lean se compiló aquí.'
+    ),
+}
