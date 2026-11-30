@@ -301,9 +301,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                  'of it).',
                  'Experiment 2 (Critical Strip Abscissa σ_zeta): Sweep Abscissa σ from 0.52 to '
                  "0.98. Compare Guth–Maynard's green 30/13 curve against Huxley's 12/5 and "
-                 "Ingham's 1940 barrier.",
-                 'Experiment 3 (Counterfactual ⚡): Click [⚡ Counterfactual] to replace the '
-                 'Guth–Maynard exponent with the older 12/5 exponent and compare the curves.'],
+                 "Ingham's 1940 barrier."],
  'act4_title': "Act IV — Imagining Humanity's Future: AI + Lean 4 Formal Blueprints",
  'act4_human_ai': 'Neither Wang–Zahl (arXiv:2502.17655) nor Guth–Maynard (arXiv:2405.20552) is '
                   'listed in the anthropics/formal-math README read on 2026-11-14. Read the same '

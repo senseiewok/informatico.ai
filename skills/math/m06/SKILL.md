@@ -20,11 +20,11 @@ A plain-text companion to the essay at https://informatico.ai/math/m06/ (`M.06 �
 - Stage 1 (Min-Plus Distance Product): Formulates All-Pairs Shortest Paths as (A ⋆ B)_{ij} = min_k (A_{ik} + B_{kj}) over n = 4,096 vertices.
 - Stage 2 (Razborov-Smolensky Polynomial Batching): Williams uses Razborov-Smolensky polynomials over F_2 to reduce a min-plus product to a relatively small number of rectangular matrix products (SIAM J. Comput. 2018, abstract).
 - Stage 3 (Step-Level Scoring): A process reward model scores each step of a solution. Lightman et al. report that process supervision significantly outperformed outcome supervision on problems from the MATH dataset (arXiv:2305.20050).
-- Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations; 14.8 is an assumed divisor that no theorem implies. A 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result.
+- Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations. In the folio's own model, with assumed per-step probabilities, a 20-step chain whose validity is the product of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a measured result, and Lightman et al. make no such claim.
 
 ## Reference values stated in the essay
-- **Assumed Speedup Divisor**: `14.8× at n = 4,096 (assumed, illustrative)`
-- **20-Step Chain Validity (model)**: `94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)`
+- **Naive Cubic Count at n = 4,096**: `4,096³ = 6.87 × 10^10 operations (arithmetic)`
+- **20-Step Chain Validity (assumed model values)**: `94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)`
 - **ETH Status (see M.01)**: `formal-math eth README states it refutes ETH (not checked here)`
 - **Verification Status**: `nothing verified by this site`
 

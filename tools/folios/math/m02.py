@@ -18,7 +18,9 @@ FOLIO = {'folio_id': 'M.02',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.4',
  'status_badge': 'REDATED REV 1.4',
- 'primary_kernel': 'tools/discovery/formal_proof_thermodynamic_landscape.py',
+ 'primary_kernel': 'tools/folios/math/m02.py',
+ 'kernel_verdict': 'Not independently verified',
+ 'kernel_verdict_es': 'Sin verificación independiente',
  'colophon': {'identifier': 'M.02 · Analytic Number Theory',
               'kernels': 'Zero-density estimates · Large Sieve · Zeta23 (README statement)',
               'benchmarks': 'Ingham-Huxley Zero-Density N(σ, T) ≪ T^(c(1-σ)+ε), total exponent 3/5 at σ = 3/4',
@@ -148,7 +150,7 @@ FOLIO = {'folio_id': 'M.02',
 LONGFORM_DATA = {'reading_time': '22 MIN READ',
  'act1_dropcap': 'In 1859, on his election as a corresponding member of the Berlin Academy of Sciences, Bernhard Riemann submitted an eight-page paper, "Über die Anzahl der Primzahlen unter einer gegebenen Grösse" (On the number of primes less than a given magnitude). It studies the zeta function as a function of a complex variable and ties the distribution of the primes to the places where that function is zero. In it Riemann remarked that it is very likely that all the non-trivial zeros lie on the vertical line Re(s) = 1/2. That statement is now called the Riemann Hypothesis, and it has not been proved.',
  'act1_plain_bridge': 'In plain words, Riemann asked how the primes are spread along the number line. Primes such as two, three, five and seven are the building blocks of whole numbers, since every whole number is a product of them. They look scattered at random, yet counting them is closely tied to where the zeta function vanishes. The Riemann Hypothesis says that all the non-trivial zeros sit on one line; it remains an open conjecture. Prime numbers are also used in public-key cryptography, but this folio makes no claim that any result discussed here makes a code safe or unsafe.',
- 'act1_body': 'While the Riemann Hypothesis remains unproved, number theorists including Albert Ingham, Hugh Montgomery and Martin Huxley established zero-density estimates: bounds on how many zeros can lie off the critical line, of the form N(sigma, T) <= T^(c(1-sigma) + eps) (Ingham 1940, DOI 10.1093/qmath/os-11.1.201; Huxley 1972, DOI 10.1007/BF01418933). Conrey showed that more than two-fifths of the zeros lie on the critical line (DOI 10.1515/crll.1989.399.1). More recently Guth and Maynard established new large value estimates for Dirichlet polynomials, which give the smaller exponent 30/13 in place of 12/5 (arXiv:2405.20552, DOI 10.4007/annals.2026.203.2.6; the folio does not state the range of sigma where it applies). The README of the repository anthropics/formal-math lists a Lean 4 project, zeta23, whose stated result is that more than two thirds of the zeros are simple and on the critical line (Alpöge and Furman, arXiv:2608.13637). This site has not built that project and does not check the mathematics.',
+ 'act1_body': 'While the Riemann Hypothesis remains unproved, number theorists including Albert Ingham, Hugh Montgomery and Martin Huxley established zero-density estimates: bounds on how many zeros can lie off the critical line, of the form N(sigma, T) <= T^(c(1-sigma) + eps) (Ingham 1940, DOI 10.1093/qmath/os-11.1.201; Huxley 1972, DOI 10.1007/BF01418933). Conrey showed that more than two-fifths of the zeros lie on the critical line (DOI 10.1515/crll.1989.399.1). The Alpöge–Furman abstract (arXiv:2608.13637) names 5/12 as the previous record; the results between Conrey\'s and that record are not covered on this page and were not verified here. More recently Guth and Maynard established new large value estimates for Dirichlet polynomials, which give the smaller exponent 30/13 in place of 12/5 (arXiv:2405.20552, DOI 10.4007/annals.2026.203.2.6; the folio does not state the range of sigma where it applies). The README of the repository anthropics/formal-math lists a Lean 4 project, zeta23, whose stated result is that more than two thirds of the zeros are simple and on the critical line (Alpöge and Furman, arXiv:2608.13637). The arXiv comments of that preprint say: "Proof discovered autonomously by Claude (Anthropic); verified and communicated by the listed authors." This site has not built that project and does not check the mathematics.',
  'act1_stakes': 'Analytic number theory proofs can run to dozens of dense pages, and a slip in an exponent or a remainder term can be hard to spot. A proof assistant such as Lean 4 checks each step against a small trusted kernel, which is why formalization is attractive for this kind of argument. Whether a particular repository delivers that depends on what is actually built and checked, and this site reports what repository READMEs state without having built them. A formalization also only shows that a statement follows from its assumptions; the statement itself still has to be read and judged by people.',
  'pullquote': 'Even without proving that off-line zeros cannot exist, bounding how many there can '
               'be is enough for many results about the primes.',
@@ -208,12 +210,15 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              'Guth, L., & Maynard, J. (2026). New large value estimates for Dirichlet polynomials. '
              'Annals of Mathematics, 203(2). DOI: 10.4007/annals.2026.203.2.6; arXiv:2405.20552.',
              'Alpöge, L., & Furman, R. (2026). More than two thirds of the zeta zeros are simple '
-             'and on the critical line. arXiv:2608.13637. Listed as the zeta23 project in '
+             'and on the critical line. arXiv:2608.13637 (arXiv comments: "Proof discovered '
+             'autonomously by Claude (Anthropic); verified and communicated by the listed '
+             'authors."). Listed as the zeta23 project in '
              'anthropics/formal-math (https://github.com/anthropics/formal-math); README read '
              '2026-11-14. Not built or checked by this site. The project also contains zeta23/Challenge/XiPrime.lean (zeros of ξ′), which this folio does not rely on.',
              'Repository: openai/math (https://github.com/openai/math), cited in an earlier edition '
-             'for a zero-free region result (zero-free in Re s > 7/8 for every Dirichlet '
-             'L-function); this site has not checked it.',
+             'for a zero-free region result. Its README, read 2026-11-29, mentions "the Re(s) > '
+             '11/12 zero-free region for the Riemann zeta function". A fixed zero-free region of '
+             'that kind would be an extraordinary claim; this site has not checked it.',
              'The mathlib Community (2020). The Lean mathematical library. CPP 2020, 367–381. '
              'DOI: 10.1145/3372885.3373824.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
@@ -221,7 +226,9 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
              '10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Ingham-Huxley '
-        'zero-density exponent crossover at sigma = 3/4">\n'
+        'zero-density exponent crossover at sigma = 3/4 (illustration, not to scale)">\n'
+        '            <text x="70" y="18" font-size="10" fill="currentColor" '
+        'fill-opacity="0.7">Illustration, not to scale</text>\n'
         '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" '
         'stroke-opacity="0.35"/>\n'
         '            <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" '
@@ -274,7 +281,7 @@ DISPATCH = {'kicker': 'ZERO-DENSITY ESTIMATES · A LEAN 4 REPOSITORY STATEMENT, 
          'lists a Lean 4 project, zeta23, for a more recent critical-line result. This site '
          'reports that statement and has not built the project or checked the mathematics.'}
 
-META_3D = ('Riemann Critical-Line Zero-Density Canyon',
+META_3D = ('Riemann Critical-Line Zero-Density Canyon (illustration, not data)',
  'X: Real Part σ - 1/2 · Z: Imaginary Height t · Y: Log-Modulus |ξ(s)| & Zero-Density Cliffs')
 
 ES_TRANSLATION = {'title_es': 'Estimaciones de Densidad de Ceros de la Función Zeta de Riemann y Desigualdades de '
@@ -291,4 +298,4 @@ ES_TRANSLATION = {'title_es': 'Estimaciones de Densidad de Ceros de la Función 
               'del generador. La teoría de números no dice nada sobre un canal CFTR real ni sobre '
               'ningún medicamento, y nada de esto es consejo médico.',
  'plain_es': 'En palabras sencillas, Bernhard Riemann se preguntó cómo están distribuidos los números primos a lo largo de la recta numérica. Los primos, como dos, tres, cinco y siete, son los ladrillos de los números enteros, porque todo entero se forma multiplicándolos. A simple vista parecen esparcidos al azar, pero contarlos está muy ligado a los lugares donde se anula la función zeta. La Hipótesis de Riemann dice que todos los ceros no triviales están sobre una misma recta; sigue siendo una conjetura abierta. Los números primos también se usan en la criptografía de clave pública, pero este folio no afirma que ningún resultado de los aquí tratados haga más seguro o menos seguro ningún código.',
- 'deep_es': 'Para comprender las cotas de densidad de ceros, conviene observar la relación entre la coordenada real sigma y la ventana de observación logarítmica. En el deslizador de sigma, cerca de la línea crítica las cotas son más débiles, y al desplazarse hacia la derecha el exponente baja. Al ampliar la ventana de observación, la gran criba limita la energía disponible: si un conjunto de frecuencias concentra energía en un punto, le queda menos para otras alturas. En sigma igual a tres cuartos, las cotas de Ingham y de Huxley dan el mismo exponente total, 0.600. Estas cotas limitan cuántos ceros pueden estar fuera de la línea crítica; no los descartan. El README de anthropics/formal-math afirma contener un proyecto en Lean 4 sobre un resultado reciente en la línea crítica; este sitio reporta esa afirmación y no ha compilado el proyecto ni revisado la matemática.'}
+ 'deep_es': 'Para comprender las cotas de densidad de ceros, conviene observar la relación entre la coordenada real sigma y la ventana de observación logarítmica. En el deslizador de sigma, cerca de la línea crítica las cotas son más débiles, y al desplazarse hacia la derecha el exponente baja. Al ampliar la ventana de observación, la gran criba limita la energía disponible: si un conjunto de frecuencias concentra energía en un punto, le queda menos para otras alturas. En sigma igual a tres cuartos, las cotas de Ingham y de Huxley dan el mismo exponente total, 0.600. Estas cotas limitan cuántos ceros pueden estar fuera de la línea crítica; no los descartan. El README de anthropics/formal-math afirma contener un proyecto en Lean 4 sobre un resultado reciente en la línea crítica; este sitio reporta esa afirmación y no ha compilado el proyecto ni revisado la matemática. Según los comentarios de arXiv del preprint de Alpöge y Furman (arXiv:2608.13637), la demostración fue descubierta de forma autónoma por Claude (Anthropic) y verificada y comunicada por los autores.'}

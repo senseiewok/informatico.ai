@@ -20,7 +20,9 @@ FOLIO = {'folio_id': 'M.06',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.2',
  'status_badge': 'REDATED REV 1.2',
- 'primary_kernel': 'tools/discovery/formal_proof_thermodynamic_landscape.py',
+ 'primary_kernel': 'tools/folios/math/m06.py',
+ 'kernel_verdict': 'Not independently verified',
+ 'kernel_verdict_es': 'Sin verificación independiente',
  'colophon': {'identifier': 'M.06 · Fine-Grained Complexity & PRM',
               'kernels': 'Williams APSP · 3SUM · Step-Level PRM',
               'benchmarks': 'SIAM 10.1137/15M1024524 · PRM800K (arXiv:2305.20050)',
@@ -46,12 +48,12 @@ FOLIO = {'folio_id': 'M.06',
            'Lightman et al. report that process supervision significantly outperformed outcome '
            'supervision on problems from the MATH dataset (arXiv:2305.20050).',
            'Stage 4 (Illustrative Numbers): The figures on this page are illustrative. A cubic '
-           'count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations; 14.8 is an assumed divisor '
-           'that no theorem implies. A 20-step chain whose validity is the product of per-step '
-           'probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of these is a '
-           'measured result.'],
- 'readouts': [{'label': 'Assumed Speedup Divisor', 'value': '14.8× at n = 4,096 (assumed, illustrative)'},
-              {'label': '20-Step Chain Validity (model)', 'value': '94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)'},
+           'count at n = 4,096 is 4,096³ = 6.87 × 10^10 operations. In the folio\'s own model, '
+           'with assumed per-step probabilities, a 20-step chain whose validity is the product '
+           'of per-step probabilities gives 0.9566^20 ≈ 41.2% and 0.99723^20 ≈ 94.6%. None of '
+           'these is a measured result, and Lightman et al. make no such claim.'],
+ 'readouts': [{'label': 'Naive Cubic Count at n = 4,096', 'value': '4,096³ = 6.87 × 10^10 operations (arithmetic)'},
+              {'label': '20-Step Chain Validity (assumed model values)', 'value': '94.6% vs 41.2% (from assumed per-step probabilities 0.99723 and 0.9566)'},
               {'label': 'ETH Status (see M.01)', 'value': 'formal-math eth README states it refutes ETH (not checked here)'},
               {'label': 'Verification Status', 'value': 'nothing verified by this site'}],
  'sidenote_1': {'kicker': 'SIDENOTE M.06-A · SIAM DOI 10.1137/15M1024524',
@@ -154,11 +156,12 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                'Complexity',
  'act1_dropcap': 'In the early 1970s Stephen Cook and Richard Karp showed how to separate problems that can be solved in polynomial time from NP-complete ones, which are believed to need far more. Polynomial time is not always fast enough: an algorithm that takes cubic time on a graph with n nodes needs about n^3 steps. Fine-grained complexity asks which polynomial exponents can be improved. Its central conjectures concern 3SUM, All-Pairs Shortest Paths (APSP) and the Strong Exponential Time Hypothesis. In 2010 Virginia Vassilevska Williams and Ryan Williams showed that APSP is subcubic-equivalent to several other problems (published in the Journal of the ACM, 2018, DOI 10.1145/3186893), and in 2018 Ryan Williams published an algorithm that takes a factor 2^(Ω(√log n)) off the cubic running time for APSP.',
  'act1_plain_bridge': 'In plain words, this research is about the shortest route between every pair of towns in a large road network. Checking every possible connection one by one takes a number of steps that grows roughly with the cube of the number of towns, which becomes a problem for big networks. For a long time nobody knew how to do substantially better than a modest saving. Williams showed how to save a factor that grows slowly with the size of the network, and a recent repository README states a much larger polynomial improvement, which this site has not checked. This folio makes no claim about navigation apps, logistics or genetics.',
- 'act1_body': "Ryan Williams's paper in the SIAM Journal on Computing (2018, DOI 10.1137/15M1024524) gives a randomized algorithm for the min-plus product, and so for APSP, that runs in time n^3/2^(Ω(√log n)) on the real RAM, where earlier algorithms took O(n^3/log^c n) for c ≤ 2. It applies Razborov-Smolensky polynomials to reduce the min-plus product to a relatively small number of rectangular matrix products over F_2, each computed by a method due to Coppersmith. The README of the repository anthropics/formal-math lists a 3sum-apsp project whose stated result, due to Alman and Vassilevska Williams (arXiv:2610.06783), is that 3SUM can be solved in O(n^1.9992) steps and APSP in O(n^2.99942) steps on integers of polynomial size; a later preprint by Chan (arXiv:2610.42012) refers to this result as announced by those authors. Both are reported statements: this site has not built the project or checked the proofs. Separately, Lightman et al. (arXiv:2305.20050) compare outcome supervision, which rewards only a final answer, with process supervision, which rewards each step, for models solving problems from the MATH dataset.",
+ 'act1_body': "Ryan Williams's paper in the SIAM Journal on Computing (2018, DOI 10.1137/15M1024524) gives a randomized algorithm for the min-plus product, and so for APSP, that runs in time n^3/2^(Ω(√log n)) on the real RAM, where earlier algorithms took O(n^3/log^c n) for c ≤ 2. It applies Razborov-Smolensky polynomials to reduce the min-plus product to a relatively small number of rectangular matrix products over F_2, each computed by a method due to Coppersmith. The README of the repository anthropics/formal-math lists a 3sum-apsp project whose stated result, due to Alman and Vassilevska Williams (arXiv:2610.06783), is that 3SUM can be solved in O(n^1.9992) steps and APSP in O(n^2.99942) steps on integers of polynomial size; the preprint's own abstract gives O(n^1.9992) for 3SUM and O(n^2.9995) for APSP. A later preprint by Chan, Itakura, Ma and Yu (arXiv:2610.42012) says these algorithms \"were found by Anthropic, as reported by Alman and Vassilevska Williams (2026)\". Both are reported statements: this site has not built the project or checked the proofs. Separately, Lightman et al. (arXiv:2305.20050) compare outcome supervision, which rewards only a final answer, with process supervision, which rewards each step, for models solving problems from the MATH dataset.",
  'act1_stakes': 'Fine-grained complexity ties the exact exponent of many problems to a few conjectures. Vassilevska Williams and Williams showed that APSP is subcubic-equivalent to several other problems (DOI 10.1145/3186893), and Gajentaan and Overmars showed that many problems in computational geometry are 3SUM-hard, meaning a truly subquadratic algorithm for any of them would give one for 3SUM (DOI 10.1016/0925-7721(95)00022-2). A statement that refutes one of these hypotheses is a very large claim and needs independent expert review. The folio sets this beside process supervision only as an analogy: in both cases a long chain is only as good as its steps.',
- 'pullquote': 'A long chain is only as reliable as its steps: if each of 20 steps is valid with '
-              'probability p, the whole chain is valid with probability p^20, which is why '
-              'step-level scoring is attractive.',
+ 'pullquote': 'A long chain is only as reliable as its steps: in this folio\'s own model, with '
+              'assumed independent steps, if each of 20 steps is valid with probability p, the '
+              'whole chain is valid with probability p^20, which is why step-level scoring is '
+              'attractive.',
  'chronology': [('1995',
                  'Gajentaan & Overmars introduce 3SUM-hardness in computational geometry '
                  '(DOI 10.1016/0925-7721(95)00022-2).'),
@@ -172,22 +175,20 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                  'Lightman et al. report that process supervision significantly outperforms '
                  'outcome supervision on MATH problems (arXiv:2305.20050).'),
                 ('2026',
-                 'Alman & Vassilevska Williams, as listed in the formal-math README, state '
-                 'O(n^1.9992) for 3SUM and O(n^2.99942) for APSP (arXiv:2610.06783); not checked '
-                 'by this site.')],
+                 'Alman & Vassilevska Williams (arXiv:2610.06783) give O(n^1.9992) for 3SUM and '
+                 'O(n^2.9995) for APSP in their abstract; the formal-math README states '
+                 'O(n^2.99942) for APSP. Chan, Itakura, Ma and Yu (arXiv:2610.42012) say the '
+                 'algorithms were "found by Anthropic". Not checked by this site.')],
  'act2_title': 'Act II — How It Actually Works: Razborov–Smolensky Polynomials + Step-Level PRM',
  'act2_analogy': 'Everyday analogy: Imagine planning connecting flights across four thousand regional airports during a holiday storm. If you inspect every single layover combination one by one, you must evaluate billions of possibilities, and your computer freezes. Instead, an experienced travel coordinator groups neighboring airports into regional hubs. By checking weather patterns across whole regional corridors at once, you rule out thousands of delayed connecting routes in a single pass, finding the fastest itinerary without getting overwhelmed.',
  'act2_plain_primer': 'To see how this batching shortcut works in practice, you can explore two intuitive control knobs. The first knob controls the grouping size, deciding how many regional cities or logical steps are bundled into each algebraic package. If you keep the grouping parameter at zero, the computer checks each connection individually, forcing the calculation into a slow, grinding crawl. But as you dial the grouping knob higher, the computer translates multiple comparisons into algebraic polynomials, evaluating hundreds of routes in parallel. The second knob measures constraint density, tracking how many overlapping rules or scheduling limits crowd into the network. When constraints are sparse, paths remain open and flexible. However, as constraint crowding approaches the critical boundary, conflict points multiply rapidly. The two knobs drive an illustration with assumed numbers; they are not measurements of any algorithm.',
- 'distill_diagram': {'analogy_title': 'Regional Airport Hub Routing', 'analogy_sub': 'Batching regional hubs eliminates dominated layovers in one pass', 'force_a_title': 'Polynomial Block Degree (d_poly)', 'force_a_sub': 'Compresses comparison blocks into low-degree polynomial systems', 'force_b_title': 'Constraint Clause Density (alpha)', 'force_b_sub': 'Clause crowding ratio driving fine-grained hardness transitions', 'threshold_title': 'Sub-Cubic Circuit Complexity Barrier', 'threshold_pass': 'Illustrative: an assumed 14.8x divisor at n = 4,096; modeled 20-step validity 94.6%', 'threshold_fail': 'Naive cubic search needs 4,096^3 = 6.87e10 operations'},
- 'act2_intuition': 'The classical Floyd–Warshall algorithm evaluates the min-plus distance product (A * B)_{ij} = min_k (A_{ik} + B_{kj}) across n vertices, using about n^3 comparisons. Ryan Williams applied Razborov–Smolensky polynomials to reduce the min-plus product to a relatively small number of rectangular matrix products over F_2 (SIAM Journal on Computing, DOI 10.1137/15M1024524), which gives a running time of n^3/2^(Ω(√log n)). That is an asymptotic statement with an unspecified constant, so it does not say what the speedup is at n = 4,096; the divisor 14.8 on this page is an assumed illustrative value. Separately, multi-step reasoning has an analogous issue: if each of 20 steps is valid independently with probability p, the whole chain is valid with probability p^20. With p = 0.9566 that is about 41.2%, and with p = 0.99723 about 94.6%. These are the two numbers the page shows; they come from the assumed per-step probabilities and are not measurements of any outcome-supervised or process-supervised model.',
+ 'distill_diagram': {'analogy_title': 'Regional Airport Hub Routing', 'analogy_sub': 'Batching regional hubs eliminates dominated layovers in one pass', 'force_a_title': 'Polynomial Block Degree (d_poly)', 'force_a_sub': 'Compresses comparison blocks into low-degree polynomial systems', 'force_b_title': 'Constraint Clause Density (alpha)', 'force_b_sub': 'Clause crowding ratio driving fine-grained hardness transitions', 'threshold_title': 'Sub-Cubic Circuit Complexity Barrier', 'threshold_pass': 'Illustrative: modeled 20-step validity 94.6% from an assumed per-step probability', 'threshold_fail': 'Naive cubic search needs 4,096^3 = 6.87e10 operations'},
+ 'act2_intuition': 'The classical Floyd–Warshall algorithm evaluates the min-plus distance product (A * B)_{ij} = min_k (A_{ik} + B_{kj}) across n vertices, using about n^3 comparisons. Ryan Williams applied Razborov–Smolensky polynomials to reduce the min-plus product to a relatively small number of rectangular matrix products over F_2 (SIAM Journal on Computing, DOI 10.1137/15M1024524), which gives a running time of n^3/2^(Ω(√log n)). That is an asymptotic statement with an unspecified constant, so it does not say what the speedup is at n = 4,096. Separately, multi-step reasoning has an analogous issue: if each of 20 steps is valid independently with probability p, the whole chain is valid with probability p^20. With p = 0.9566 that is about 41.2%, and with p = 0.99723 about 94.6%. These are the two numbers the page shows; they come from the assumed per-step probabilities and are not measurements of any outcome-supervised or process-supervised model.',
  'act2_deepening': 'Fine-grained reductions tie together three conjectures: the 3SUM hypothesis, the All-Pairs Shortest Paths conjecture and the Strong Exponential Time Hypothesis. Under those conjectures, computing the min-plus matrix product was believed to need about n^3 operations up to sub-polynomial factors. Williams does not contradict that belief, since his saving is a factor of 2^(Ω(√log n)), which is smaller than any polynomial in n. The README of the 3sum-apsp project states a polynomial saving for APSP, which would contradict the APSP conjecture; this site has not checked that claim. The page\'s sliders are illustrative controls: they are not parameters of Williams\'s algorithm and they do not model the satisfiability threshold.',
- 'walkthrough': ["Experiment 1 (Illustrative Divisor): With the assumed divisor 14.8, 6.87 × 10^10 "
-                 'naive cubic operations at n = 4,096 become about 4.6 × 10^9. The divisor is not '
-                 "implied by Williams's bound.",
-                 'Experiment 2 (Chain Validity): With assumed per-step probabilities 0.9566 and '
+ 'walkthrough': ['Experiment 1 (Chain Validity): With assumed per-step probabilities 0.9566 and '
                  '0.99723, a 20-step chain is valid with probability about 41.2% and 94.6% '
                  'respectively. These are model values, not measurements.',
-                 'Experiment 3 (Sliders): Drag the complexity slider alpha to see the '
+                 'Experiment 2 (Sliders): Drag the complexity slider alpha to see the '
                  'illustration change; it is not a measurement of any algorithm.'],
  'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
                'Bridge',
@@ -211,7 +212,12 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              'subcubic APSP via triangles in sparse lopsided graphs. arXiv:2610.06783. Listed as '
              'the 3sum-apsp project in anthropics/formal-math '
              '(https://github.com/anthropics/formal-math); README read 2026-11-14. Not built or '
-             'checked by this site. Referred to by Chan et al., arXiv:2610.42012.',
+             'checked by this site. The abstract gives O(n^1.9992) for 3SUM and O(n^2.9995) for '
+             'APSP; the README states O(n^2.99942) for APSP.',
+             'Chan, T. M., Itakura, R., Ma, Z., & Yu, Y. (2026). 3SUM Made Simpler (Without '
+             'Matrix Multiplication), k-SUM Hypothesis Refuted for Odd k, and Real 3SUM/APSP '
+             'Derandomized. arXiv:2610.42012. Its abstract says the 3SUM and APSP algorithms '
+             '"were found by Anthropic, as reported by Alman and Vassilevska Williams (2026)".',
              "Lightman, H., et al. (2023). Let's verify step by step (PRM800K). arXiv:2305.20050.",
              'The mathlib Community (2020). The Lean mathematical library (CPP 2020), '
              '367–381. DOI: 10.1145/3372885.3373824.',
@@ -223,7 +229,9 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
              '10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Sub-cubic APSP '
-        'circuit reduction and step-level PRM tree pruning">\n'
+        'circuit reduction and step-level PRM tree pruning (illustration, not data)">\n'
+        '            <text x="70" y="18" font-size="10" fill="currentColor" '
+        'fill-opacity="0.7">Illustration, not data</text>\n'
         '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" '
         'stroke-opacity="0.4"/>\n'
         '            <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" '
@@ -236,7 +244,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         '            <text x="275" y="42" font-size="11" fill="var(--tp-minium)">Naive '
         'Floyd-Warshall O(n^3) + Outcome-Only Search</text>\n'
         '            <text x="315" y="84" font-size="11" fill="var(--tp-verdigris)">Williams '
-        'Sub-Cubic APSP + Step-Level PRM (assumed 14.8x, illustrative)</text>\n'
+        'Sub-Cubic APSP + Step-Level PRM (illustrative)</text>\n'
         '            <text x="210" y="204" font-size="11" fill="currentColor">Graph / Proof '
         'Horizon n (up to 4,096 Nodes · 94.6% modeled)</text>\n'
         '          </svg>'}
@@ -260,7 +268,7 @@ DISPATCH = {'kicker': 'FINE-GRAINED COMPLEXITY & PROCESS SUPERVISION · WILLIAMS
          'outperformed outcome supervision on MATH problems. This site reports these results and '
          'has not checked the repository or the preprint.'}
 
-META_3D = ('Williams (min,+) Tropical Matrix Shortcut Trough',
+META_3D = ('Williams (min,+) Tropical Matrix Shortcut Trough (illustration, not data)',
  'X: Source Vertex Index i · Z: Target Vertex Index j · Y: Sub-Cubic Shortest-Path Potential')
 
 ES_TRANSLATION = {'title_es': 'Reducciones Subcúbicas de Grano Fino (3SUM → APSP) y Supervisión de Procesos Paso a '
@@ -280,4 +288,4 @@ ES_TRANSLATION = {'title_es': 'Reducciones Subcúbicas de Grano Fino (3SUM → A
               'y podar pronto. No afirma nada sobre cómo se diseñan las guías ni sobre ninguna '
               'velocidad, y nada de esto es consejo médico.',
  'plain_es': 'En palabras sencillas, esta investigación trata de la ruta más corta entre cada par de ciudades en una red grande de caminos. Revisar cada conexión posible una por una toma un número de pasos que crece aproximadamente con el cubo del número de ciudades, y eso se vuelve un problema en redes grandes. Durante mucho tiempo nadie supo cómo hacerlo sustancialmente mejor que con un ahorro modesto. Williams mostró cómo ahorrar un factor que crece lentamente con el tamaño de la red, y el README de un repositorio reciente afirma una mejora polinomial mucho mayor, que este sitio no ha revisado. Este folio no afirma nada sobre aplicaciones de navegación, logística ni genética.',
- 'deep_es': 'La idea se comprende con dos ejemplos ilustrativos. El algoritmo aleatorizado de Ryan Williams para APSP corre en tiempo n^3 / 2^(Ω(√log n)); es un enunciado asintótico con una constante no especificada, así que no dice cuál es la aceleración con n = 4,096: el divisor 14.8 de esta página es un valor supuesto e ilustrativo. Por otro lado, si cada uno de 20 pasos es válido con probabilidad p, la cadena completa es válida con probabilidad p^20: con p = 0.9566 resulta cerca de 41.2 %, y con p = 0.99723, cerca de 94.6 %. Son valores del modelo, no mediciones. El README del proyecto 3sum-apsp afirma un ahorro polinomial para APSP, lo que contradiría la conjetura de APSP; este sitio no ha revisado esa afirmación. Los deslizadores son controles ilustrativos y no parámetros del algoritmo de Williams.'}
+ 'deep_es': 'La idea se comprende con dos ejemplos ilustrativos. El algoritmo aleatorizado de Ryan Williams para APSP corre en tiempo n^3 / 2^(Ω(√log n)); es un enunciado asintótico con una constante no especificada, así que no dice cuál es la aceleración con n = 4,096. Por otro lado, si cada uno de 20 pasos es válido con probabilidad p, la cadena completa es válida con probabilidad p^20: con p = 0.9566 resulta cerca de 41.2 %, y con p = 0.99723, cerca de 94.6 %. Son valores del modelo, no mediciones. El README del proyecto 3sum-apsp afirma un ahorro polinomial para APSP, lo que contradiría la conjetura de APSP; este sitio no ha revisado esa afirmación. El resumen del preprint de Alman y Vassilevska Williams da O(n^2.9995) para APSP, y un preprint posterior de Chan, Itakura, Ma y Yu (arXiv:2610.42012) dice que esos algoritmos fueron encontrados por Anthropic, según lo reportado por Alman y Vassilevska Williams. Los deslizadores son controles ilustrativos y no parámetros del algoritmo de Williams.'}

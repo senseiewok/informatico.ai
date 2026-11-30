@@ -23,7 +23,9 @@ FOLIO = {'folio_id': 'M.12',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.1',
  'status_badge': 'LEAN 4 & POST-QUANTUM · REV 1.1',
- 'primary_kernel': 'tools/formal_verifier.py',
+ 'primary_kernel': 'tools/folios/math/m12.py',
+ 'kernel_verdict': 'Not independently verified',
+ 'kernel_verdict_es': 'Sin verificación independiente',
  'governing_law': 'b = A s + e (mod q) · q = 3329 · n = 256 · k ∈ {2, 3, 4} (NIST FIPS 203)',
  'governing_law_latex': r"b = A s + e \pmod{q}, \\ q = 3329, \quad n = 256, \\ k \in \{2,3,4\} \;(\text{NIST FIPS 203})",
  'colophon': {'identifier': 'M.12 · anthropics/formal-math (as stated in its READMEs) & NIST FIPS '
@@ -42,8 +44,8 @@ FOLIO = {'folio_id': 'M.12',
               'value': 3,
               'unit': 'k = '},
              {'label': 'Centered Binomial Noise Width (η_noise)',
-              'min': 1,
-              'max': 4,
+              'min': 2,
+              'max': 3,
               'step': 1,
               'value': 2,
               'unit': 'η = '}],
@@ -60,7 +62,8 @@ FOLIO = {'folio_id': 'M.12',
            'anthropics/formal-math, read on 2026-11-28, lists four Lean 4 projects: zeta23 '
            '(Alpöge–Furman on zeta zeros), 3sum-apsp (Alman–Vassilevska Williams on 3SUM and '
            'APSP), eth, described there as an algorithm for counting k-CNF solutions that '
-           'refutes the Exponential Time Hypothesis, and vp-vnp. This site has not built or '
+           'refutes the Exponential Time Hypothesis, and vp-vnp, described there as showing '
+           'VP ≠ VNP. The README credits eth and vp-vnp to "Claude". This site has not built or '
            'checked any of them. Claims about named Lean files in earlier editions are '
            'withdrawn.',
            'Stage 4 (Implementation): open-quantum-safe/liboqs is an open-source library of '
@@ -98,8 +101,9 @@ FOLIO = {'folio_id': 'M.12',
                         'counts satisfying assignments of every k-CNF (m ≥ 2 clauses, n ≥ 4 '
                         'variables) in 2^O(min{k²n log log '
                         'n/√log n, km/√log m}) steps, which it says refutes the Exponential Time '
-                        'Hypothesis. That is an extraordinary claim; this site reports it as the '
-                        "repository's statement and has not checked it. The README of "
+                        'Hypothesis; for vp-vnp it states "VP ≠ VNP". It credits both projects to '
+                        '"Claude". These are extraordinary claims; this site reports them as the '
+                        "repository's statements and has not checked them. The README of "
                         'https://github.com/anthropics/fermats-last-theorem, read the same day, '
                         "describes it as a separate Lean 4 repository holding a machine-checked "
                         "proof of Fermat's Last Theorem."},
@@ -311,13 +315,11 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                                        'reduction'},
  'walkthrough': ['Experiment 1 (Module-LWE Lattice Rank k): Switch Lattice Rank k across k = 2 '
                  '(ML-KEM-512, NIST category 1), k = 3 (ML-KEM-768, category 3), and k = 4 '
-                 '(ML-KEM-1024, category 5). Watch the model hardness curve rise; it is '
-                 'illustrative, not a security estimate.',
-                 'Experiment 2 (Binomial Lattice Noise Width η): Adjust Noise Width η from 1 to 4. '
-                 'Observe the trade-off between LWE cryptographic fog density and decryption '
-                 'failure margin.',
-                 'Experiment 3 (Quantum ⚛ & Counterfactual ⚡): Click [⚛ Quantum] and [⚡ '
-                 'Counterfactual] to inspect the ML-KEM lattice vector geometry.'],
+                 '(ML-KEM-1024, category 5). The slider changes only its label; the ML-KEM-768 '
+                 'readout quotes FIPS 203.',
+                 'Experiment 2 (Binomial Noise Width η): The slider offers η = 2 and η = 3, the '
+                 'values FIPS 203 uses (eta1 = 3 for ML-KEM-512 and 2 for the others; eta2 = 2). '
+                 'It changes only its label.'],
  'act4_title': "Act IV — Imagining Humanity's Future: Quantum-Resistant Privacy & "
                'Machine-Checked Mathematics',
  'act4_human_ai': 'Open-source post-quantum libraries '
@@ -348,7 +350,8 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
  'sources': ['Regev, O. (2009). On lattices, learning with errors, random linear codes, and '
              'cryptography. Journal of the ACM, 56(6), 1–40. DOI: 10.1145/1568318.1568324.',
              'anthropics/formal-math README (read 2026-11-28): projects zeta23, 3sum-apsp, eth '
-             'and vp-vnp. GitHub: https://github.com/anthropics/formal-math. '
+             'and vp-vnp; read again 2026-11-29: it credits eth and vp-vnp (VP ≠ VNP) to '
+             '"Claude". GitHub: https://github.com/anthropics/formal-math. '
              'Repository statements; not built by this site.',
              'anthropics/fermats-last-theorem README (read 2026-11-28): states a machine-checked '
              "Lean 4 proof of Fermat's Last Theorem. GitHub: "
@@ -370,7 +373,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              '10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Lean 4 '
         'repository panel and NIST FIPS 203 ML-KEM Module-LWE Post-Quantum '
-        'Crystal Lattice">\n'
+        'Crystal Lattice (illustration, not data)">\n'
         '            <line x1="35" y1="188" x2="645" y2="188" stroke="currentColor" '
         'stroke-opacity="0.3"/>\n'
         '            <text x="44" y="24" font-size="10.5" font-weight="600" '
@@ -424,8 +427,8 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         '            <text x="354" y="176" font-size="9.5" fill="var(--tp-prussian)">R_q = '
         'ℤ_3329[X]/(X²⁵⁶+1) · k = 3 (NIST Category 3)</text>\n'
         '            <text x="44" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">Volume VI Capstone · Teaching Diagram, Not a Security '
-        'Audit</text>\n'
+        'fill="var(--tp-verdigris)">Volume VI Capstone · Teaching Diagram (Illustration, Not '
+        'Data), Not a Security Audit</text>\n'
         '          </svg>'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a 768-dimensional post-quantum crystal lattice '
@@ -445,8 +448,8 @@ DISPATCH = {'kicker': 'FRONTIER LEAN 4 FORMAL VERIFICATION & POST-QUANTUM CRYPTO
          'refutes ETH) and the ML-KEM standard implemented in '
          'https://github.com/open-quantum-safe/liboqs.'}
 
-META_3D = ('Module-LWE Crystal Lattice Teaching Surface',
- 'X: Lattice Module Rank k · Z: Noise Width η · Y: Illustrative Hardness Curve (Not a Security Estimate)')
+META_3D = ('Module-LWE Crystal Lattice Teaching Surface (illustration, not data)',
+ 'X: Lattice Module Rank k · Z: Noise Width η · Y: Illustrative Surface (Not Data, Not a Security Estimate)')
 
 ES_TRANSLATION = {'title_es': 'Repositorios públicos de Lean 4 y NIST FIPS 203 (ML-KEM): lo que afirman, '
              'uno al lado del otro',
@@ -481,7 +484,8 @@ ES_TRANSLATION = {'title_es': 'Repositorios públicos de Lean 4 y NIST FIPS 203 
             'manteniendo los fallos de desencapsulado muy raros (2^-164.8 para ML-KEM-768, según '
             'la Tabla 1 de FIPS 203). Por separado, según su README consultado el 28 de '
             'noviembre de 2026, el repositorio anthropics/formal-math dice contener cuatro '
-            'proyectos de Lean 4 (zeta23, 3sum-apsp, eth y vp-vnp); este sitio no los ha '
+            'proyectos de Lean 4 (zeta23, 3sum-apsp, eth y vp-vnp) y atribuye a "Claude" '
+            'los proyectos eth y vp-vnp (este último afirma que VP ≠ VNP); este sitio no los ha '
             'compilado. Se retiran las afirmaciones de ediciones anteriores sobre archivos '
             'de Lean concretos. Ninguna de estas herramientas vuelve inquebrantable la '
             'privacidad: los retículos son la mejor apuesta actual, bien estudiada, no una '

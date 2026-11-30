@@ -336,10 +336,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     },
     # ------------------------------------------------------------------ Mathematics
     "m01": {
-        "headline_en": "The gaps you get when packing cubes into a cube",
-        "headline_es": "Los huecos inevitables al apilar bloques en un cubo",
-        "support_en": "But if you try to pack cubic blocks into a larger cube, solid geometry creates unavoidable corners and gaps.",
-        "support_es": "No obstante, al intentar apilar bloques tridimensionales para formar un cubo perfecto más grande, la geometría rígida deja huecos inevitables.",
+        "headline_en": "Two cubes never sum to a cube, but three can",
+        "headline_es": "Dos cubos nunca suman otro cubo, pero tres sí pueden",
+        "support_en": "But no two whole-number cubes add up to a third cube, even though three cubes can (3³ + 4³ + 5³ = 6³)",
+        "support_es": "No obstante, ningún par de cubos de números enteros suma otro cubo, aunque tres cubos sí pueden hacerlo (3³ + 4³ + 5³ = 6³)",
     },
     "m02": {
         "headline_en": "How are the primes spread along the number line?",
