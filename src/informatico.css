@@ -7764,3 +7764,109 @@
       --tp-sticky-stack: 7.2rem;
     }
   }
+
+/* Prototype: building line drawing + article spec lines (tools/folios/build_shadow.py). Opt-in per page. */
+@layer revamp {
+  :root { --tp-shadow-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M170 770Q160 450 190 130M330 770Q342 450 310 130M170 770L250 642M250 770L333 642M250 770L168 642M330 770L250 642M168 642L250 514M250 642L333 514M250 642L168 514M333 642L250 514M168 514L250 386M250 514L329 386M250 514L172 386M333 514L250 386M172 386L250 258M250 386L321 258M250 386L180 258M329 386L250 258M180 258L250 130M250 258L310 130M250 258L190 130M321 258L250 130M170 770L330 770M168 706L332 706M168 642L333 642M168 578L333 578M168 514L333 514M170 450L331 450M172 386L329 386M176 322L325 322M180 258L321 258M184 194L316 194M190 130L310 130M331 450H392V386H329M24 770V700Q74 652 124 700V770M24 700H124M140 130V770M134 130H146M134 770H146M137 194H143M137 258H143M137 322H143M137 386H143M137 450H143M137 514H143M137 578H143M137 642H143M137 706H143M0 770H400'/%3E%3C/svg%3E"); --tp-shadow-crane: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M270 84L254 98L270 112L254 126L270 140L254 154L270 168L254 182L270 196M254 84V196M270 84V196M196 84H396M262 44L196 84M262 44L396 84M262 44V84M338 84V150M334 150H342M330 79H346V89H330ZM196 84V98H218V84M196 130L180 92L226 110M186 130V120H206V130M226 110V118M220 118H232M226 118L238 134L226 150L214 134Z'/%3E%3Ccircle cx='196' cy='130' r='4'/%3E%3Ccircle cx='180' cy='92' r='4'/%3E%3Ccircle cx='226' cy='110' r='4'/%3E%3C/svg%3E"); --tp-shadow-pct: 16%; }
+  html[data-theme='blueprint'], html[data-theme='dark'], html[data-plate-theme='dark'] { --tp-shadow-pct: 14%; }
+
+  /* The still picture: the finished drawing, behind everything, never in the way of a click or a line of text.
+     ::before is the building, ::after the crane and robot arm. Illustration only; no text, no claims. */
+  body[data-build-shadow]::before,
+  body[data-build-shadow]::after {
+    content: "";
+    position: fixed;
+    inset: auto 4vw 0 auto;
+    height: min(calc(100svh - 4rem), 840px, 92vw);
+    aspect-ratio: 1 / 2;
+    z-index: -1;
+    pointer-events: none;
+    /* Pre-mixed and opaque, not an opacity: where the two layers cross, ink does not double. */
+    background-color: color-mix(in srgb, var(--tp-ink) var(--tp-shadow-pct), var(--tp-stone));
+    mask: var(--tp-shadow-mask) 0 0 / 100% 100% no-repeat;
+    -webkit-mask: var(--tp-shadow-mask) 0 0 / 100% 100% no-repeat;
+    contain: strict;
+  }
+  body[data-build-shadow]::after {
+    mask-image: var(--tp-shadow-crane);
+    -webkit-mask-image: var(--tp-shadow-crane);
+  }
+
+  /* The one movement: the construction front rises from the ground as the page scrolls, one step per diagrid node (about two floors).
+     The drawing below the front is revealed, and the crane and arm ride the same front, so it is one motion.
+     Only where scroll timelines exist and the reader has not asked for less motion. Otherwise: the finished drawing. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      body[data-build-shadow]::before,
+      body[data-build-shadow]::after {
+        animation: tp-build-up steps(8, end) both;
+        animation-duration: auto;
+        animation-timeline: scroll(root block);
+        animation-range: 0% 82%;
+      }
+      body[data-build-shadow].tp-page-folio::before,
+      body[data-build-shadow].tp-page-folio::after { animation-range: 0% 75%; }
+      body[data-build-shadow]::after { animation-name: tp-build-crane; }
+    }
+  }
+  @keyframes tp-build-up {
+    from { clip-path: inset(80.25% 0 0 0); }
+    to { clip-path: inset(16.25% 0 0 0); }
+  }
+  @keyframes tp-build-crane {
+    from { transform: translateY(64%); }
+    to { transform: translateY(0); }
+  }
+
+  /* In an article the sticky bars take the top 7.5rem, and on a phone the opaque cards hide the drawing: keep the
+     crane clear of the bars and skip the layers where nothing would show. */
+  body[data-build-shadow].tp-page-folio::before,
+  body[data-build-shadow].tp-page-folio::after { height: min(calc(100svh - 7.5rem), 840px, 92vw); }
+  @media (max-width: 759px) {
+    body[data-build-shadow] { --tp-shadow-pct: 10%; }
+    body[data-build-shadow]::before,
+    body[data-build-shadow]::after { height: min(calc(100svh - 4rem), 840px, 72vw); }
+    body[data-build-shadow].tp-page-folio::before,
+    body[data-build-shadow].tp-page-folio::after { display: none; }
+  }
+
+  /* Spec lines in an article: a dimension rule in the left margin with end caps and a tick every 5 rem, and a hairline with end ticks under the hero. Decorative: empty generated content, no text. */
+  @media (min-width: 1100px) {
+    body[data-build-shadow].tp-page-folio .tp-shell { position: relative; }
+    body[data-build-shadow].tp-page-folio .tp-shell::before {
+      content: "";
+      position: absolute;
+      top: 8rem;
+      bottom: 6rem;
+      left: calc(clamp(1.1rem, 2.4vw, 2.75rem) / 2 - 5px);
+      width: 11px;
+      pointer-events: none;
+      background:
+        linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 5px 0 / 1px 100% no-repeat,
+        linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 0 0 / 11px 1px no-repeat,
+        repeating-linear-gradient(to bottom, var(--tp-rule-strong) 0 1px, transparent 1px 5rem) 0 0 / 11px 100% no-repeat;
+    }
+  }
+  body[data-build-shadow].tp-page-folio .tp-hero { position: relative; padding-bottom: 1.25rem; }
+  body[data-build-shadow].tp-page-folio .tp-hero::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 0 4px / 100% 1px no-repeat,
+      linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 0 0 / 1px 9px no-repeat,
+      linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 100% 0 / 1px 9px no-repeat,
+      linear-gradient(var(--tp-rule-strong), var(--tp-rule-strong)) 50% 1px / 1px 7px no-repeat;
+  }
+
+  @media print, (forced-colors: active), (prefers-contrast: more) {
+    body[data-build-shadow]::before,
+    body[data-build-shadow]::after,
+    body[data-build-shadow].tp-page-folio .tp-shell::before,
+    body[data-build-shadow].tp-page-folio .tp-hero::after { display: none; }
+  }
+}

@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
+from .build_shadow import BUILD_SHADOW_CSS  # noqa: E402
+
 REVAMP_CSS = r"""
 /* Informatico.ai navigation & declutter revamp (2026-11): one slim header, Contents dialog, pager, quiet metadata. */
 @layer revamp {
@@ -6634,6 +6636,6 @@ def update_informatico_css() -> None:
     css = css.rstrip()
     if css.endswith("}"):
         css = css[:-1].rstrip() + "\n\n" + addition
-    css = css.rstrip() + "\n" + REVAMP_CSS
+    css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS
     css_path.write_text(css, encoding="utf-8")
 
