@@ -2381,7 +2381,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
-        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; 12 syntheses" aria-label="Search essays, bounties and tools">
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; {len(CROSS_SCALE_ESSAYS)} syntheses" aria-label="Search essays, bounties and tools">
         <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
       </div>
 {render_contents_sections(rel_res, active_pillar)}
@@ -2402,7 +2402,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 12 Standalone Syntheses (ES.01–ES.12)" data-es="Ensayos Destacados entre Escalas · 12 Síntesis Independientes (ES.01–ES.12)">Cross-Scale Featured Essays · 12 Standalone Syntheses (ES.01–ES.12)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 13 Standalone Syntheses (ES.01–ES.13)" data-es="Ensayos Destacados entre Escalas · 13 Síntesis Independientes (ES.01–ES.13)">Cross-Scale Featured Essays · 13 Standalone Syntheses (ES.01–ES.13)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -2762,8 +2762,8 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     n = len(cards)
     # The same sentence the section used to open and close with, without the list of methods in between
     # (each essay's own card names its method).
-    stand_en = f"{n} essays in four parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
-    stand_es = f"{n} ensayos en cuatro partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
+    stand_en = f"{n} essays in five parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
+    stand_es = f"{n} ensayos en cinco partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
     return f"""
     <section class="tp-cross-scale-showcase" id="cross-scale-essays" aria-labelledby="cross-scale-essays-heading">
       <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
@@ -7222,7 +7222,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.12)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.13)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:

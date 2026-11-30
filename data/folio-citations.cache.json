@@ -1095,6 +1095,14 @@
     "title": "Open Catalyst 2020 (OC20) Dataset and Community Challenges",
     "year": 2021
   },
+  "doi:10.1021/ma980922a": {
+    "fetched": "2026-11-30",
+    "first_author": "Amsden",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "An Obstruction-Scaling Model for Diffusion in Homogeneous Hydrogels",
+    "year": 1999
+  },
   "doi:10.1029/2000wr900090": {
     "fetched": "2026-11-21",
     "first_author": "Iverson",
@@ -1870,6 +1878,14 @@
     "journal": "Journal of Graphics Tools",
     "title": "Fast and Accurate Computation of Polyhedral Mass Properties",
     "year": 1996
+  },
+  "doi:10.1080/10867651.1997.10487472": {
+    "fetched": "2026-11-30",
+    "first_author": "Möller",
+    "found": true,
+    "journal": "Journal of Graphics Tools",
+    "title": "A Fast Triangle-Triangle Intersection Test",
+    "year": 1997
   },
   "doi:10.1080/14786440409463229": {
     "fetched": "2026-11-24",
@@ -3351,6 +3367,22 @@
     "title": "On lattices, learning with errors, random linear codes, and cryptography",
     "year": 2009
   },
+  "doi:10.1145/2185520.2185544": {
+    "fetched": "2026-11-30",
+    "first_author": "Stava",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Stress relief",
+    "year": 2012
+  },
+  "doi:10.1145/2461912.2461916": {
+    "fetched": "2026-11-30",
+    "first_author": "Jacobson",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Robust inside-outside segmentation using generalized winding numbers",
+    "year": 2013
+  },
   "doi:10.1145/2461912.2461957": {
     "fetched": "2026-11-24",
     "first_author": "Prévost",
@@ -3374,6 +3406,22 @@
     "journal": "ACM Transactions on Graphics",
     "title": "Spin-it",
     "year": 2014
+  },
+  "doi:10.1145/280814.280947": {
+    "fetched": "2026-11-30",
+    "first_author": "Amenta",
+    "found": true,
+    "journal": "Proceedings of the 25th annual conference on Computer graphics and interactive techniques  - SIGGRAPH '98",
+    "title": "A new Voronoi-based surface reconstruction algorithm",
+    "year": 1998
+  },
+  "doi:10.1145/2897824.2925901": {
+    "fetched": "2026-11-30",
+    "first_author": "Zhou",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Mesh arrangements for solid geometry",
+    "year": 2016
   },
   "doi:10.1145/3110268": {
     "fetched": "2026-11-14",
