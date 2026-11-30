@@ -70,6 +70,8 @@ export const STRINGS = Object.freeze({
       categoryCustom: "amber: author-declared",
       categoryNone: "neutral: no axioms",
       unrecognizedHeading: "I could not read this line",
+      unrecognizedNote:
+        "Tool A reads only #print axioms lines and shows all other pasted lines verbatim.",
       caption:
         "This draws what you pasted. It does not run Lean and it does not check anything.",
       svgTitle: (name) => `Axiom label diagram for ${name}`,
@@ -92,6 +94,8 @@ export const STRINGS = Object.freeze({
       colLean: "Lean natural numbers (0, 1, 2, ...)",
       colUsual: "Usual integer or fraction",
       colNote: "Plain difference",
+      comparisonTableLabel:
+        "Comparison table: Lean natural numbers (0, 1, 2, ...) versus usual arithmetic",
       undefinedDiv: "undefined (cannot divide by 0)",
       undefinedMod: "undefined (remainder by 0 is not defined)",
       diffSubTrunc:
@@ -190,6 +194,8 @@ export const STRINGS = Object.freeze({
       categoryCustom: "ámbar: declarado por el autor",
       categoryNone: "neutral: sin axiomas",
       unrecognizedHeading: "No pude leer esta línea",
+      unrecognizedNote:
+        "La herramienta A lee solo líneas de #print axioms y muestra tal cual el resto del texto pegado.",
       caption: "Esto dibuja lo que pegaste. No ejecuta Lean ni comprueba nada.",
       svgTitle: (name) => `Diagrama de etiqueta de axiomas para ${name}`,
       svgDesc: (name, summary) => `Suposiciones listadas para ${name}: ${summary}`,
@@ -211,6 +217,8 @@ export const STRINGS = Object.freeze({
       colLean: "Números naturales (0, 1, 2, ...) de Lean",
       colUsual: "Entero o fracción habitual",
       colNote: "Diferencia en palabras simples",
+      comparisonTableLabel:
+        "Tabla comparativa: números naturales (0, 1, 2, ...) de Lean frente a la aritmética habitual",
       undefinedDiv: "indefinida (no se puede dividir entre 0)",
       undefinedMod: "indefinida (el residuo entre 0 no está definido)",
       diffSubTrunc:
@@ -345,7 +353,9 @@ export async function verifyDataBundle(bundle) {
 }
 
 const NATIVE_LAST_SEGMENT = /^ax_\d+(?:_\d+)*$/;
-const NATIVE_TACTIC = /^[A-Za-z_][A-Za-z0-9_!?']*(?:\.[A-Za-z_][A-Za-z0-9_!?']*)*$/;
+const NATIVE_TACTIC = new RegExp(
+  "^[A-Za-z_][A-Za-z0-9_!?']*(?:\\.[A-Za-z_][A-Za-z0-9_!?']*)*$"
+);
 
 /**
  * True when `name` has the shape of the axiom Lean 4.36.0 adds for native
@@ -1273,16 +1283,17 @@ export async function mount(root, options = {}) {
     };
   }
 
+  const preloadSamples = options.preloadSamples !== false;
   const gridCheck = verifyNatGrid(payload.nat_arithmetic.pairs);
   const sampleAxiomText =
     (payload.axiom_cases.find((c) => c.id === "multi_sample") || payload.axiom_cases[0]).output;
   const sampleMsgText = payload.message_cases.map((c) => c.output).join("\n");
 
   const state = {
-    axiomText: sampleAxiomText,
+    axiomText: preloadSamples ? sampleAxiomText : "",
     a: 3,
     b: 5,
-    msgText: sampleMsgText,
+    msgText: preloadSamples ? sampleMsgText : "",
   };
 
   function buildAllTools() {
@@ -1369,7 +1380,12 @@ export async function mount(root, options = {}) {
               ),
               el(
                 "div",
-                { className: "mrt-table-wrap" },
+                {
+                  className: "mrt-table-wrap",
+                  role: "region",
+                  tabindex: "0",
+                  "aria-label": ta.tableCaption(entry.theorem),
+                },
                 el(
                   "table",
                   { className: "mrt-table" },
@@ -1399,6 +1415,7 @@ export async function mount(root, options = {}) {
               "div",
               { className: "mrt-unrecognized-box" },
               el("p", { className: "mrt-label" }, ta.unrecognizedHeading),
+              el("p", { className: "mrt-plain" }, ta.unrecognizedNote),
               el("pre", { className: "mrt-pre" }, parsed.unrecognized.join("\n")),
               el("p", { className: "mrt-caption" }, ta.caption)
             )
@@ -1597,7 +1614,12 @@ export async function mount(root, options = {}) {
 
       const compTable = el(
         "div",
-        { className: "mrt-table-wrap" },
+        {
+          className: "mrt-table-wrap",
+          role: "region",
+          tabindex: "0",
+          "aria-label": bStr.comparisonTableLabel,
+        },
         el(
           "table",
           { className: "mrt-table" },
@@ -1693,7 +1715,12 @@ export async function mount(root, options = {}) {
     const strip = payload.nat_arithmetic.counterexample_strip;
     const stripTable = el(
       "div",
-      { className: "mrt-table-wrap" },
+      {
+        className: "mrt-table-wrap",
+        role: "region",
+        tabindex: "0",
+        "aria-label": tb.stripCaption,
+      },
       el(
         "table",
         { className: "mrt-table" },

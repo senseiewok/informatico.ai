@@ -788,10 +788,10 @@ function respond(status, bundle) {
   globalThis.fetch = async () => ({ ok: status >= 200 && status < 300, status, json: async () => bundle });
 }
 
-async function mounted(lang, bundle, status = 200) {
+async function mounted(lang, bundle, status = 200, extraOpts = {}) {
   respond(status, bundle);
   const root = new FakeEl('div');
-  const api = await m.mount(root, { lang, dataUrl: 'data.json' });
+  const api = await m.mount(root, { lang, dataUrl: 'data.json', ...extraOpts });
   return { root, api };
 }
 
@@ -814,6 +814,16 @@ function describe(root) {
     sectionCount: sections.length,
     theoremBoxCaptions: secA ? byClass(secA, 'mrt-theorem-box').map((b) => byClass(b, 'mrt-caption').map((c) => c.textContent)) : [],
     unrecognizedBoxCaptions: secA ? byClass(secA, 'mrt-unrecognized-box').map((b) => byClass(b, 'mrt-caption').map((c) => c.textContent)) : [],
+    unrecognizedNotes: secA ? byClass(secA, 'mrt-unrecognized-box').flatMap((b) => byClass(b, 'mrt-plain').map((e) => e.textContent)) : [],
+    theoremCount: secA ? byClass(secA, 'mrt-theorem-box').length : 0,
+    messageCount: secC ? byClass(secC, 'mrt-message-box').length : 0,
+    toolAResultPlain: secA ? byClass(secA, 'mrt-results').flatMap((r) => byClass(r, 'mrt-plain').map((e) => e.textContent)) : [],
+    toolCResultPlain: secC ? byClass(secC, 'mrt-results').flatMap((r) => byClass(r, 'mrt-plain').map((e) => e.textContent)) : [],
+    tableWraps: byClass(root, 'mrt-table-wrap').map((w) => ({
+      role: w.getAttribute('role'),
+      tabindex: w.getAttribute('tabindex'),
+      ariaLabel: w.getAttribute('aria-label'),
+    })),
     categoryCells: secA ? byTag(secA, 'tbody').flatMap((tb) => tb.children.map((tr) => tr.children[2].textContent)) : [],
     limitB: secB ? byClass(secB, 'mrt-limit').map((e) => e.textContent) : [],
     limitC: secC ? byClass(secC, 'mrt-limit').map((e) => e.textContent) : [],
@@ -892,6 +902,15 @@ for (const lang of ['en', 'es']) {
     plain: byClass(secC, 'mrt-message-box').flatMap((b) => byClass(b, 'mrt-plain').map((e) => e.textContent)),
     verbatimLength: byClass(secC, 'mrt-message-box').map((b) => byTag(b, 'pre')[0].textContent.length),
   };
+}
+// preloadSamples: false starts Tool A and Tool C empty until Sample button is clicked.
+{
+  const { root } = await mounted('en', JSON.parse(BUNDLE_TEXT), 200, { preloadSamples: false });
+  out.emptyInit = describe(root);
+  const [secA, , secC] = byTag(root, 'section');
+  byTag(secA, 'button')[0].fire('click');
+  byTag(secC, 'button')[0].fire('click');
+  out.emptyAfterSample = describe(root);
 }
 out.styleWrites = globalThis.__styleWrites;
 console.log(JSON.stringify(out));
@@ -1042,6 +1061,36 @@ class MountRenderingTests(unittest.TestCase):
         self.assertTrue(c["live"].endswith(note))
         self.assertEqual(c["verbatimLength"], [20000])
         self.assertEqual(c["plain"], [STRINGS_CACHE()["en"]["toolC"]["unrecognizedLine"]])
+
+    def test_unrecognized_box_has_static_scope_note(self) -> None:
+        for lang in ("en", "es"):
+            expected = STRINGS_CACHE()[lang]["toolA"]["unrecognizedNote"]
+            self.assertEqual(self.out[lang]["unrecognizedNotes"], [expected], lang)
+
+    def test_table_wrappers_are_keyboard_focusable_regions_with_labels(self) -> None:
+        for lang in ("en", "es"):
+            wraps = self.out[lang]["tableWraps"]
+            self.assertEqual(len(wraps), self.out[lang]["tables"], lang)
+            self.assertGreaterEqual(len(wraps), 7, lang)
+            for w in wraps:
+                self.assertEqual(w["role"], "region", lang)
+                self.assertEqual(w["tabindex"], "0", lang)
+                self.assertTrue(w["ariaLabel"] and w["ariaLabel"].strip(), lang)
+        css = CSS_PATH.read_text(encoding="utf-8")
+        th_rule = next(decls for _, sel, decls in _css_rules(css) if sel == ".mrt-table th")
+        self.assertNotEqual(th_rule.get("white-space"), "nowrap")
+
+    def test_preload_samples_false_starts_empty_and_sample_button_loads(self) -> None:
+        empty = self.out["emptyInit"]
+        ta = STRINGS_CACHE()["en"]["toolA"]
+        tc = STRINGS_CACHE()["en"]["toolC"]
+        self.assertEqual(empty["theoremCount"], 0)
+        self.assertEqual(empty["messageCount"], 0)
+        self.assertIn(ta["emptyPrompt"], empty["toolAResultPlain"])
+        self.assertIn(tc["emptyPrompt"], empty["toolCResultPlain"])
+        after = self.out["emptyAfterSample"]
+        self.assertGreater(after["theoremCount"], 0)
+        self.assertGreater(after["messageCount"], 0)
 
 
 _STRINGS = None
