@@ -39,7 +39,7 @@ from tests.test_film_facade_browser import serve_with_headers
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 SECTION_KEYS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "about")
-SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Bounties", "Tech & Tools", "About")
+SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Bounties", "Toolbox", "About")
 SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Retos", "Herramientas", "Acerca de")
 PHONES = ((375, 812), (390, 844))
 # (name, route, the section the page belongs to, labels, list heading)

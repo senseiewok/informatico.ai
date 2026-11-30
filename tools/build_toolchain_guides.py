@@ -470,7 +470,7 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     image = f"https://informatico.ai/plates/{c_plate}.jpg" if (c_plate := card["plate"]) else "https://informatico.ai/plates/x01.jpg"
     crumbs = [
         (B.BRAND, B.page_url("", lang)),
-        ("Herramientas" if es else "Tech & Tools", B.page_url("toolchain/", lang)),
+        ("Herramientas" if es else "Toolbox", B.page_url("toolchain/", lang)),
         (t_es if es else t_en, canon),
     ]
     ld = B._ld(
@@ -496,7 +496,7 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
   <nav class="tp-breadcrumb-bar" aria-label="{B.esc(lbl_crumb)}">
     <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="{B._href(rel_res)}">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{B._href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools" data-es="Herramientas">Tech &amp; Tools</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="{B._href(rel_res, 'toolchain/')}" data-en="Toolbox" data-es="Herramientas">Toolbox</a></li>
         <li class="tp-crumb-item" aria-current="page">{bi("span", t_en, t_es)}</li>
     </ol>
   </nav>
