@@ -176,6 +176,15 @@ class FilmPosterTests(unittest.TestCase):
         on_disk = {p.relative_to(SRC).as_posix() for p in (SRC / "images" / "films").glob("*")}
         self.assertEqual(on_disk, listed)
 
+    def test_readme_names_poster_licenses_explicitly(self) -> None:
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        lines = [ln for ln in readme.splitlines() if ln.startswith("- **Film posters (exception)**:")]
+        self.assertEqual(len(lines), 1)
+        line = lines[0]
+        for required in ("cf-lab-trailer.webp", "follow-the-light.webp", "CC BY-SA 4.0", "informatico-intro.webp", "CC BY 4.0", "Section 2(b)(2)"):
+            self.assertIn(required, line)
+        self.assertRegex(line, r"`informatico-intro\.webp`[^;]*`CC BY 4\.0`")
+
 
 class FilmsSectionTests(unittest.TestCase):
     def test_fixture_hrefs_rel_and_no_iframe(self) -> None:

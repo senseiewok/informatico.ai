@@ -1,0 +1,1478 @@
+{
+  "payload": {
+    "axiom_cases": [
+      {
+        "command": [
+          "lean",
+          "axiom_none.lean"
+        ],
+        "exit_code": 0,
+        "id": "no_axioms",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'add_zero_example' does not depend on any axioms",
+        "source": "theorem add_zero_example (n : Nat) : n + 0 = n := rfl\n#print axioms add_zero_example\n",
+        "stderr": "",
+        "stdout": "'add_zero_example' does not depend on any axioms\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_standard.lean"
+        ],
+        "exit_code": 0,
+        "id": "standard_axioms",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'em_example' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "source": "theorem em_example (P : Prop) : P ∨ ¬P := Classical.em P\n#print axioms em_example\n",
+        "stderr": "",
+        "stdout": "'em_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_sorry.lean"
+        ],
+        "exit_code": 0,
+        "id": "sorry_axiom",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "axiom_sorry.lean:1:8: warning: declaration uses `sorry`\n'unfinished_example' depends on axioms: [sorryAx]",
+        "source": "theorem unfinished_example : 1 = 2 := by sorry\n#print axioms unfinished_example\n",
+        "stderr": "",
+        "stdout": "axiom_sorry.lean:1:8: warning: declaration uses `sorry`\n'unfinished_example' depends on axioms: [sorryAx]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_native.lean"
+        ],
+        "exit_code": 0,
+        "id": "native_axiom",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'native_example' depends on axioms: [native_example._native.native_decide.ax_1_1]",
+        "source": "theorem native_example : 2 + 2 = 4 := by native_decide\n#print axioms native_example\n",
+        "stderr": "",
+        "stdout": "'native_example' depends on axioms: [native_example._native.native_decide.ax_1_1]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_custom.lean"
+        ],
+        "exit_code": 0,
+        "id": "custom_axiom",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'uses_author_axiom' depends on axioms: [authorAssumption]",
+        "source": "axiom authorAssumption : 1 = 2\ntheorem uses_author_axiom : 1 = 2 := authorAssumption\n#print axioms uses_author_axiom\n",
+        "stderr": "",
+        "stdout": "'uses_author_axiom' depends on axioms: [authorAssumption]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_sample.lean"
+        ],
+        "exit_code": 0,
+        "id": "multi_sample",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "axiom_sample.lean:3:8: warning: declaration uses `sorry`\n'add_zero_example' does not depend on any axioms\n'em_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n'unfinished_example' depends on axioms: [sorryAx]\n'native_example' depends on axioms: [native_example._native.native_decide.ax_1_1]\n'uses_author_axiom' depends on axioms: [authorAssumption]",
+        "source": "theorem add_zero_example (n : Nat) : n + 0 = n := rfl\ntheorem em_example (P : Prop) : P ∨ ¬P := Classical.em P\ntheorem unfinished_example : 1 = 2 := by sorry\ntheorem native_example : 2 + 2 = 4 := by native_decide\naxiom authorAssumption : 1 = 2\ntheorem uses_author_axiom : 1 = 2 := authorAssumption\n#print axioms add_zero_example\n#print axioms em_example\n#print axioms unfinished_example\n#print axioms native_example\n#print axioms uses_author_axiom\n",
+        "stderr": "",
+        "stdout": "axiom_sample.lean:3:8: warning: declaration uses `sorry`\n'add_zero_example' does not depend on any axioms\n'em_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n'unfinished_example' depends on axioms: [sorryAx]\n'native_example' depends on axioms: [native_example._native.native_decide.ax_1_1]\n'uses_author_axiom' depends on axioms: [authorAssumption]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_alternative.lean"
+        ],
+        "exit_code": 0,
+        "id": "author_axiom_named_native",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'uses_alternative' depends on axioms: [alternative_choice]",
+        "source": "axiom alternative_choice : 1 = 2\ntheorem uses_alternative : 1 = 2 := alternative_choice\n#print axioms uses_alternative\n",
+        "stderr": "",
+        "stdout": "'uses_alternative' depends on axioms: [alternative_choice]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_wrapped.lean"
+        ],
+        "exit_code": 0,
+        "id": "wrapped_list",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'a_rather_long_theorem_name_that_uses_several_author_assumptions' depends on axioms: [first_author_assumption_about_widgets,\n fourth_author_assumption_about_widgets,\n second_author_assumption_about_widgets,\n third_author_assumption_about_widgets]",
+        "source": "axiom first_author_assumption_about_widgets : 1 = 1\naxiom second_author_assumption_about_widgets : 2 = 2\naxiom third_author_assumption_about_widgets : 3 = 3\naxiom fourth_author_assumption_about_widgets : 4 = 4\ntheorem a_rather_long_theorem_name_that_uses_several_author_assumptions :\n    1 = 1 ∧ 2 = 2 ∧ 3 = 3 ∧ 4 = 4 :=\n  ⟨first_author_assumption_about_widgets, second_author_assumption_about_widgets,\n   third_author_assumption_about_widgets, fourth_author_assumption_about_widgets⟩\n#print axioms a_rather_long_theorem_name_that_uses_several_author_assumptions\n",
+        "stderr": "",
+        "stdout": "'a_rather_long_theorem_name_that_uses_several_author_assumptions' depends on axioms: [first_author_assumption_about_widgets,\n fourth_author_assumption_about_widgets,\n second_author_assumption_about_widgets,\n third_author_assumption_about_widgets]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_apostrophe.lean"
+        ],
+        "exit_code": 0,
+        "id": "apostrophe_names",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'h''' does not depend on any axioms\n'k'' depends on axioms: [h']",
+        "source": "theorem h'' : True := trivial\naxiom h' : 1 = 2\ntheorem k' : 1 = 2 := h'\n#print axioms h''\n#print axioms k'\n",
+        "stderr": "",
+        "stdout": "'h''' does not depend on any axioms\n'k'' depends on axioms: [h']\n"
+      }
+    ],
+    "lean_short_version": "4.36.0",
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "message_cases": [
+      {
+        "command": [
+          "lean",
+          "msg_unknown_id.lean"
+        ],
+        "exit_code": 1,
+        "id": "unknown_identifier",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "msg_unknown_id.lean:1:31: error(lean.unknownIdentifier): Unknown identifier `stepB`",
+        "source": "theorem demo_missing : True := stepB\n",
+        "stderr": "",
+        "stdout": "msg_unknown_id.lean:1:31: error(lean.unknownIdentifier): Unknown identifier `stepB`\n"
+      },
+      {
+        "command": [
+          "lean",
+          "msg_unknown_const.lean"
+        ],
+        "exit_code": 1,
+        "id": "unknown_constant",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "msg_unknown_const.lean:1:14: error(lean.unknownIdentifier): Unknown constant `stepB`",
+        "source": "#print axioms stepB\n",
+        "stderr": "",
+        "stdout": "msg_unknown_const.lean:1:14: error(lean.unknownIdentifier): Unknown constant `stepB`\n"
+      },
+      {
+        "command": [
+          "lean",
+          "msg_unsolved_goals.lean"
+        ],
+        "exit_code": 1,
+        "id": "unsolved_goals",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "msg_unsolved_goals.lean:1:40: error: unsolved goals\nP : Prop\n⊢ P",
+        "source": "theorem demo_unsolved (P : Prop) : P := by\n  skip\n",
+        "stderr": "",
+        "stdout": "msg_unsolved_goals.lean:1:40: error: unsolved goals\nP : Prop\n⊢ P\n"
+      },
+      {
+        "command": [
+          "lean",
+          "msg_sorry.lean"
+        ],
+        "exit_code": 0,
+        "id": "declaration_uses_sorry",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "msg_sorry.lean:1:8: warning: declaration uses `sorry`",
+        "source": "theorem demo_sorry : 1 = 2 := by\n  sorry\n",
+        "stderr": "",
+        "stdout": "msg_sorry.lean:1:8: warning: declaration uses `sorry`\n"
+      },
+      {
+        "command": [
+          "lean",
+          "msg_type_mismatch.lean"
+        ],
+        "exit_code": 1,
+        "id": "unrecognized_type_mismatch",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "msg_type_mismatch.lean:1:36: error: Type mismatch\n  \"hello\"\nhas type\n  String\nbut is expected to have type\n  Nat\nmsg_type_mismatch.lean:1:0: error: type of theorem `demo_type_mismatch` is not a proposition\n  Nat",
+        "source": "theorem demo_type_mismatch : Nat := \"hello\"\n",
+        "stderr": "",
+        "stdout": "msg_type_mismatch.lean:1:36: error: Type mismatch\n  \"hello\"\nhas type\n  String\nbut is expected to have type\n  Nat\nmsg_type_mismatch.lean:1:0: error: type of theorem `demo_type_mismatch` is not a proposition\n  Nat\n"
+      }
+    ],
+    "nat_arithmetic": {
+      "counterexample_run": {
+        "command": [
+          "lean",
+          "nat_counterexample.lean"
+        ],
+        "exit_code": 0,
+        "id": "nat_sub_counterexample",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'nat_sub_counterexample' does not depend on any axioms\n0,0\n1,0\n2,0\n3,0\n4,0\n5,0\n6,1\n7,2\n8,3\n9,4\n10,5",
+        "source": "theorem nat_sub_counterexample : ∃ x : Nat, x - 5 = 0 ∧ x ≠ 5 := ⟨3, rfl, by decide⟩\n#print axioms nat_sub_counterexample\n#eval IO.println (String.intercalate \"\\n\" (\n  (List.range 11).map fun x => s!\"{x},{x - 5}\"\n))\n",
+        "stderr": "",
+        "stdout": "'nat_sub_counterexample' does not depend on any axioms\n0,0\n1,0\n2,0\n3,0\n4,0\n5,0\n6,1\n7,2\n8,3\n9,4\n10,5\n"
+      },
+      "counterexample_strip": [
+        {
+          "int_sub_5": -5,
+          "nat_sub_5": 0,
+          "x": 0
+        },
+        {
+          "int_sub_5": -4,
+          "nat_sub_5": 0,
+          "x": 1
+        },
+        {
+          "int_sub_5": -3,
+          "nat_sub_5": 0,
+          "x": 2
+        },
+        {
+          "int_sub_5": -2,
+          "nat_sub_5": 0,
+          "x": 3
+        },
+        {
+          "int_sub_5": -1,
+          "nat_sub_5": 0,
+          "x": 4
+        },
+        {
+          "int_sub_5": 0,
+          "nat_sub_5": 0,
+          "x": 5
+        },
+        {
+          "int_sub_5": 1,
+          "nat_sub_5": 1,
+          "x": 6
+        },
+        {
+          "int_sub_5": 2,
+          "nat_sub_5": 2,
+          "x": 7
+        },
+        {
+          "int_sub_5": 3,
+          "nat_sub_5": 3,
+          "x": 8
+        },
+        {
+          "int_sub_5": 4,
+          "nat_sub_5": 4,
+          "x": 9
+        },
+        {
+          "int_sub_5": 5,
+          "nat_sub_5": 5,
+          "x": 10
+        }
+      ],
+      "grid_run": {
+        "command": [
+          "lean",
+          "nat_grid.lean"
+        ],
+        "exit_code": 0,
+        "id": "nat_grid_0_to_12",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "0,0,0,0,0\n0,1,0,0,0\n0,2,0,0,0\n0,3,0,0,0\n0,4,0,0,0\n0,5,0,0,0\n0,6,0,0,0\n0,7,0,0,0\n0,8,0,0,0\n0,9,0,0,0\n0,10,0,0,0\n0,11,0,0,0\n0,12,0,0,0\n1,0,1,0,1\n1,1,0,1,0\n1,2,0,0,1\n1,3,0,0,1\n1,4,0,0,1\n1,5,0,0,1\n1,6,0,0,1\n1,7,0,0,1\n1,8,0,0,1\n1,9,0,0,1\n1,10,0,0,1\n1,11,0,0,1\n1,12,0,0,1\n2,0,2,0,2\n2,1,1,2,0\n2,2,0,1,0\n2,3,0,0,2\n2,4,0,0,2\n2,5,0,0,2\n2,6,0,0,2\n2,7,0,0,2\n2,8,0,0,2\n2,9,0,0,2\n2,10,0,0,2\n2,11,0,0,2\n2,12,0,0,2\n3,0,3,0,3\n3,1,2,3,0\n3,2,1,1,1\n3,3,0,1,0\n3,4,0,0,3\n3,5,0,0,3\n3,6,0,0,3\n3,7,0,0,3\n3,8,0,0,3\n3,9,0,0,3\n3,10,0,0,3\n3,11,0,0,3\n3,12,0,0,3\n4,0,4,0,4\n4,1,3,4,0\n4,2,2,2,0\n4,3,1,1,1\n4,4,0,1,0\n4,5,0,0,4\n4,6,0,0,4\n4,7,0,0,4\n4,8,0,0,4\n4,9,0,0,4\n4,10,0,0,4\n4,11,0,0,4\n4,12,0,0,4\n5,0,5,0,5\n5,1,4,5,0\n5,2,3,2,1\n5,3,2,1,2\n5,4,1,1,1\n5,5,0,1,0\n5,6,0,0,5\n5,7,0,0,5\n5,8,0,0,5\n5,9,0,0,5\n5,10,0,0,5\n5,11,0,0,5\n5,12,0,0,5\n6,0,6,0,6\n6,1,5,6,0\n6,2,4,3,0\n6,3,3,2,0\n6,4,2,1,2\n6,5,1,1,1\n6,6,0,1,0\n6,7,0,0,6\n6,8,0,0,6\n6,9,0,0,6\n6,10,0,0,6\n6,11,0,0,6\n6,12,0,0,6\n7,0,7,0,7\n7,1,6,7,0\n7,2,5,3,1\n7,3,4,2,1\n7,4,3,1,3\n7,5,2,1,2\n7,6,1,1,1\n7,7,0,1,0\n7,8,0,0,7\n7,9,0,0,7\n7,10,0,0,7\n7,11,0,0,7\n7,12,0,0,7\n8,0,8,0,8\n8,1,7,8,0\n8,2,6,4,0\n8,3,5,2,2\n8,4,4,2,0\n8,5,3,1,3\n8,6,2,1,2\n8,7,1,1,1\n8,8,0,1,0\n8,9,0,0,8\n8,10,0,0,8\n8,11,0,0,8\n8,12,0,0,8\n9,0,9,0,9\n9,1,8,9,0\n9,2,7,4,1\n9,3,6,3,0\n9,4,5,2,1\n9,5,4,1,4\n9,6,3,1,3\n9,7,2,1,2\n9,8,1,1,1\n9,9,0,1,0\n9,10,0,0,9\n9,11,0,0,9\n9,12,0,0,9\n10,0,10,0,10\n10,1,9,10,0\n10,2,8,5,0\n10,3,7,3,1\n10,4,6,2,2\n10,5,5,2,0\n10,6,4,1,4\n10,7,3,1,3\n10,8,2,1,2\n10,9,1,1,1\n10,10,0,1,0\n10,11,0,0,10\n10,12,0,0,10\n11,0,11,0,11\n11,1,10,11,0\n11,2,9,5,1\n11,3,8,3,2\n11,4,7,2,3\n11,5,6,2,1\n11,6,5,1,5\n11,7,4,1,4\n11,8,3,1,3\n11,9,2,1,2\n11,10,1,1,1\n11,11,0,1,0\n11,12,0,0,11\n12,0,12,0,12\n12,1,11,12,0\n12,2,10,6,0\n12,3,9,4,0\n12,4,8,3,0\n12,5,7,2,2\n12,6,6,2,0\n12,7,5,1,5\n12,8,4,1,4\n12,9,3,1,3\n12,10,2,1,2\n12,11,1,1,1\n12,12,0,1,0",
+        "source": "#eval IO.println (String.intercalate \"\\n\" (\n  (List.range 13).flatMap fun a =>\n    (List.range 13).map fun b =>\n      s!\"{a},{b},{a - b},{a / b},{a % b}\"\n))\n",
+        "stderr": "",
+        "stdout": "0,0,0,0,0\n0,1,0,0,0\n0,2,0,0,0\n0,3,0,0,0\n0,4,0,0,0\n0,5,0,0,0\n0,6,0,0,0\n0,7,0,0,0\n0,8,0,0,0\n0,9,0,0,0\n0,10,0,0,0\n0,11,0,0,0\n0,12,0,0,0\n1,0,1,0,1\n1,1,0,1,0\n1,2,0,0,1\n1,3,0,0,1\n1,4,0,0,1\n1,5,0,0,1\n1,6,0,0,1\n1,7,0,0,1\n1,8,0,0,1\n1,9,0,0,1\n1,10,0,0,1\n1,11,0,0,1\n1,12,0,0,1\n2,0,2,0,2\n2,1,1,2,0\n2,2,0,1,0\n2,3,0,0,2\n2,4,0,0,2\n2,5,0,0,2\n2,6,0,0,2\n2,7,0,0,2\n2,8,0,0,2\n2,9,0,0,2\n2,10,0,0,2\n2,11,0,0,2\n2,12,0,0,2\n3,0,3,0,3\n3,1,2,3,0\n3,2,1,1,1\n3,3,0,1,0\n3,4,0,0,3\n3,5,0,0,3\n3,6,0,0,3\n3,7,0,0,3\n3,8,0,0,3\n3,9,0,0,3\n3,10,0,0,3\n3,11,0,0,3\n3,12,0,0,3\n4,0,4,0,4\n4,1,3,4,0\n4,2,2,2,0\n4,3,1,1,1\n4,4,0,1,0\n4,5,0,0,4\n4,6,0,0,4\n4,7,0,0,4\n4,8,0,0,4\n4,9,0,0,4\n4,10,0,0,4\n4,11,0,0,4\n4,12,0,0,4\n5,0,5,0,5\n5,1,4,5,0\n5,2,3,2,1\n5,3,2,1,2\n5,4,1,1,1\n5,5,0,1,0\n5,6,0,0,5\n5,7,0,0,5\n5,8,0,0,5\n5,9,0,0,5\n5,10,0,0,5\n5,11,0,0,5\n5,12,0,0,5\n6,0,6,0,6\n6,1,5,6,0\n6,2,4,3,0\n6,3,3,2,0\n6,4,2,1,2\n6,5,1,1,1\n6,6,0,1,0\n6,7,0,0,6\n6,8,0,0,6\n6,9,0,0,6\n6,10,0,0,6\n6,11,0,0,6\n6,12,0,0,6\n7,0,7,0,7\n7,1,6,7,0\n7,2,5,3,1\n7,3,4,2,1\n7,4,3,1,3\n7,5,2,1,2\n7,6,1,1,1\n7,7,0,1,0\n7,8,0,0,7\n7,9,0,0,7\n7,10,0,0,7\n7,11,0,0,7\n7,12,0,0,7\n8,0,8,0,8\n8,1,7,8,0\n8,2,6,4,0\n8,3,5,2,2\n8,4,4,2,0\n8,5,3,1,3\n8,6,2,1,2\n8,7,1,1,1\n8,8,0,1,0\n8,9,0,0,8\n8,10,0,0,8\n8,11,0,0,8\n8,12,0,0,8\n9,0,9,0,9\n9,1,8,9,0\n9,2,7,4,1\n9,3,6,3,0\n9,4,5,2,1\n9,5,4,1,4\n9,6,3,1,3\n9,7,2,1,2\n9,8,1,1,1\n9,9,0,1,0\n9,10,0,0,9\n9,11,0,0,9\n9,12,0,0,9\n10,0,10,0,10\n10,1,9,10,0\n10,2,8,5,0\n10,3,7,3,1\n10,4,6,2,2\n10,5,5,2,0\n10,6,4,1,4\n10,7,3,1,3\n10,8,2,1,2\n10,9,1,1,1\n10,10,0,1,0\n10,11,0,0,10\n10,12,0,0,10\n11,0,11,0,11\n11,1,10,11,0\n11,2,9,5,1\n11,3,8,3,2\n11,4,7,2,3\n11,5,6,2,1\n11,6,5,1,5\n11,7,4,1,4\n11,8,3,1,3\n11,9,2,1,2\n11,10,1,1,1\n11,11,0,1,0\n11,12,0,0,11\n12,0,12,0,12\n12,1,11,12,0\n12,2,10,6,0\n12,3,9,4,0\n12,4,8,3,0\n12,5,7,2,2\n12,6,6,2,0\n12,7,5,1,5\n12,8,4,1,4\n12,9,3,1,3\n12,10,2,1,2\n12,11,1,1,1\n12,12,0,1,0\n"
+      },
+      "pairs": [
+        {
+          "a": 0,
+          "b": 0,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 2,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 3,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 4,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 5,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 6,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 7,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 8,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 9,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 10,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 11,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 0,
+          "b": 12,
+          "div": 0,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 0,
+          "div": 0,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 2,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 3,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 4,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 5,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 6,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 7,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 8,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 9,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 10,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 11,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 1,
+          "b": 12,
+          "div": 0,
+          "mod": 1,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 0,
+          "div": 0,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 2,
+          "b": 1,
+          "div": 2,
+          "mod": 0,
+          "sub": 1
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 3,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 4,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 5,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 6,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 7,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 8,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 9,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 10,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 11,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 2,
+          "b": 12,
+          "div": 0,
+          "mod": 2,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 0,
+          "div": 0,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 3,
+          "b": 1,
+          "div": 3,
+          "mod": 0,
+          "sub": 2
+        },
+        {
+          "a": 3,
+          "b": 2,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 3,
+          "b": 3,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 6,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 7,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 8,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 9,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 10,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 11,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 3,
+          "b": 12,
+          "div": 0,
+          "mod": 3,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 0,
+          "div": 0,
+          "mod": 4,
+          "sub": 4
+        },
+        {
+          "a": 4,
+          "b": 1,
+          "div": 4,
+          "mod": 0,
+          "sub": 3
+        },
+        {
+          "a": 4,
+          "b": 2,
+          "div": 2,
+          "mod": 0,
+          "sub": 2
+        },
+        {
+          "a": 4,
+          "b": 3,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 4,
+          "b": 4,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 5,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 6,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 7,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 8,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 9,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 10,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 11,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 4,
+          "b": 12,
+          "div": 0,
+          "mod": 4,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 0,
+          "div": 0,
+          "mod": 5,
+          "sub": 5
+        },
+        {
+          "a": 5,
+          "b": 1,
+          "div": 5,
+          "mod": 0,
+          "sub": 4
+        },
+        {
+          "a": 5,
+          "b": 2,
+          "div": 2,
+          "mod": 1,
+          "sub": 3
+        },
+        {
+          "a": 5,
+          "b": 3,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 5,
+          "b": 4,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 5,
+          "b": 5,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 6,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 8,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 9,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 10,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 11,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 5,
+          "b": 12,
+          "div": 0,
+          "mod": 5,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 0,
+          "div": 0,
+          "mod": 6,
+          "sub": 6
+        },
+        {
+          "a": 6,
+          "b": 1,
+          "div": 6,
+          "mod": 0,
+          "sub": 5
+        },
+        {
+          "a": 6,
+          "b": 2,
+          "div": 3,
+          "mod": 0,
+          "sub": 4
+        },
+        {
+          "a": 6,
+          "b": 3,
+          "div": 2,
+          "mod": 0,
+          "sub": 3
+        },
+        {
+          "a": 6,
+          "b": 4,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 6,
+          "b": 5,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 6,
+          "b": 6,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 7,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 8,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 9,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 10,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 11,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 6,
+          "b": 12,
+          "div": 0,
+          "mod": 6,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 0,
+          "div": 0,
+          "mod": 7,
+          "sub": 7
+        },
+        {
+          "a": 7,
+          "b": 1,
+          "div": 7,
+          "mod": 0,
+          "sub": 6
+        },
+        {
+          "a": 7,
+          "b": 2,
+          "div": 3,
+          "mod": 1,
+          "sub": 5
+        },
+        {
+          "a": 7,
+          "b": 3,
+          "div": 2,
+          "mod": 1,
+          "sub": 4
+        },
+        {
+          "a": 7,
+          "b": 4,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 7,
+          "b": 5,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 7,
+          "b": 6,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 7,
+          "b": 7,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 8,
+          "div": 0,
+          "mod": 7,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 9,
+          "div": 0,
+          "mod": 7,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 10,
+          "div": 0,
+          "mod": 7,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 11,
+          "div": 0,
+          "mod": 7,
+          "sub": 0
+        },
+        {
+          "a": 7,
+          "b": 12,
+          "div": 0,
+          "mod": 7,
+          "sub": 0
+        },
+        {
+          "a": 8,
+          "b": 0,
+          "div": 0,
+          "mod": 8,
+          "sub": 8
+        },
+        {
+          "a": 8,
+          "b": 1,
+          "div": 8,
+          "mod": 0,
+          "sub": 7
+        },
+        {
+          "a": 8,
+          "b": 2,
+          "div": 4,
+          "mod": 0,
+          "sub": 6
+        },
+        {
+          "a": 8,
+          "b": 3,
+          "div": 2,
+          "mod": 2,
+          "sub": 5
+        },
+        {
+          "a": 8,
+          "b": 4,
+          "div": 2,
+          "mod": 0,
+          "sub": 4
+        },
+        {
+          "a": 8,
+          "b": 5,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 8,
+          "b": 6,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 8,
+          "b": 7,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 8,
+          "b": 8,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 8,
+          "b": 9,
+          "div": 0,
+          "mod": 8,
+          "sub": 0
+        },
+        {
+          "a": 8,
+          "b": 10,
+          "div": 0,
+          "mod": 8,
+          "sub": 0
+        },
+        {
+          "a": 8,
+          "b": 11,
+          "div": 0,
+          "mod": 8,
+          "sub": 0
+        },
+        {
+          "a": 8,
+          "b": 12,
+          "div": 0,
+          "mod": 8,
+          "sub": 0
+        },
+        {
+          "a": 9,
+          "b": 0,
+          "div": 0,
+          "mod": 9,
+          "sub": 9
+        },
+        {
+          "a": 9,
+          "b": 1,
+          "div": 9,
+          "mod": 0,
+          "sub": 8
+        },
+        {
+          "a": 9,
+          "b": 2,
+          "div": 4,
+          "mod": 1,
+          "sub": 7
+        },
+        {
+          "a": 9,
+          "b": 3,
+          "div": 3,
+          "mod": 0,
+          "sub": 6
+        },
+        {
+          "a": 9,
+          "b": 4,
+          "div": 2,
+          "mod": 1,
+          "sub": 5
+        },
+        {
+          "a": 9,
+          "b": 5,
+          "div": 1,
+          "mod": 4,
+          "sub": 4
+        },
+        {
+          "a": 9,
+          "b": 6,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 9,
+          "b": 7,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 9,
+          "b": 8,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 9,
+          "b": 9,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 9,
+          "b": 10,
+          "div": 0,
+          "mod": 9,
+          "sub": 0
+        },
+        {
+          "a": 9,
+          "b": 11,
+          "div": 0,
+          "mod": 9,
+          "sub": 0
+        },
+        {
+          "a": 9,
+          "b": 12,
+          "div": 0,
+          "mod": 9,
+          "sub": 0
+        },
+        {
+          "a": 10,
+          "b": 0,
+          "div": 0,
+          "mod": 10,
+          "sub": 10
+        },
+        {
+          "a": 10,
+          "b": 1,
+          "div": 10,
+          "mod": 0,
+          "sub": 9
+        },
+        {
+          "a": 10,
+          "b": 2,
+          "div": 5,
+          "mod": 0,
+          "sub": 8
+        },
+        {
+          "a": 10,
+          "b": 3,
+          "div": 3,
+          "mod": 1,
+          "sub": 7
+        },
+        {
+          "a": 10,
+          "b": 4,
+          "div": 2,
+          "mod": 2,
+          "sub": 6
+        },
+        {
+          "a": 10,
+          "b": 5,
+          "div": 2,
+          "mod": 0,
+          "sub": 5
+        },
+        {
+          "a": 10,
+          "b": 6,
+          "div": 1,
+          "mod": 4,
+          "sub": 4
+        },
+        {
+          "a": 10,
+          "b": 7,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 10,
+          "b": 8,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 10,
+          "b": 9,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 10,
+          "b": 10,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 10,
+          "b": 11,
+          "div": 0,
+          "mod": 10,
+          "sub": 0
+        },
+        {
+          "a": 10,
+          "b": 12,
+          "div": 0,
+          "mod": 10,
+          "sub": 0
+        },
+        {
+          "a": 11,
+          "b": 0,
+          "div": 0,
+          "mod": 11,
+          "sub": 11
+        },
+        {
+          "a": 11,
+          "b": 1,
+          "div": 11,
+          "mod": 0,
+          "sub": 10
+        },
+        {
+          "a": 11,
+          "b": 2,
+          "div": 5,
+          "mod": 1,
+          "sub": 9
+        },
+        {
+          "a": 11,
+          "b": 3,
+          "div": 3,
+          "mod": 2,
+          "sub": 8
+        },
+        {
+          "a": 11,
+          "b": 4,
+          "div": 2,
+          "mod": 3,
+          "sub": 7
+        },
+        {
+          "a": 11,
+          "b": 5,
+          "div": 2,
+          "mod": 1,
+          "sub": 6
+        },
+        {
+          "a": 11,
+          "b": 6,
+          "div": 1,
+          "mod": 5,
+          "sub": 5
+        },
+        {
+          "a": 11,
+          "b": 7,
+          "div": 1,
+          "mod": 4,
+          "sub": 4
+        },
+        {
+          "a": 11,
+          "b": 8,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 11,
+          "b": 9,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 11,
+          "b": 10,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 11,
+          "b": 11,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        },
+        {
+          "a": 11,
+          "b": 12,
+          "div": 0,
+          "mod": 11,
+          "sub": 0
+        },
+        {
+          "a": 12,
+          "b": 0,
+          "div": 0,
+          "mod": 12,
+          "sub": 12
+        },
+        {
+          "a": 12,
+          "b": 1,
+          "div": 12,
+          "mod": 0,
+          "sub": 11
+        },
+        {
+          "a": 12,
+          "b": 2,
+          "div": 6,
+          "mod": 0,
+          "sub": 10
+        },
+        {
+          "a": 12,
+          "b": 3,
+          "div": 4,
+          "mod": 0,
+          "sub": 9
+        },
+        {
+          "a": 12,
+          "b": 4,
+          "div": 3,
+          "mod": 0,
+          "sub": 8
+        },
+        {
+          "a": 12,
+          "b": 5,
+          "div": 2,
+          "mod": 2,
+          "sub": 7
+        },
+        {
+          "a": 12,
+          "b": 6,
+          "div": 2,
+          "mod": 0,
+          "sub": 6
+        },
+        {
+          "a": 12,
+          "b": 7,
+          "div": 1,
+          "mod": 5,
+          "sub": 5
+        },
+        {
+          "a": 12,
+          "b": 8,
+          "div": 1,
+          "mod": 4,
+          "sub": 4
+        },
+        {
+          "a": 12,
+          "b": 9,
+          "div": 1,
+          "mod": 3,
+          "sub": 3
+        },
+        {
+          "a": 12,
+          "b": 10,
+          "div": 1,
+          "mod": 2,
+          "sub": 2
+        },
+        {
+          "a": 12,
+          "b": 11,
+          "div": 1,
+          "mod": 1,
+          "sub": 1
+        },
+        {
+          "a": 12,
+          "b": 12,
+          "div": 1,
+          "mod": 0,
+          "sub": 0
+        }
+      ]
+    },
+    "reference_cases": [
+      {
+        "command": [
+          "lean",
+          "ref_legacy_names.lean"
+        ],
+        "exit_code": 1,
+        "id": "legacy_compiler_names_absent",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "ref_legacy_names.lean:1:7: error(lean.unknownIdentifier): Unknown identifier `Lean.ofReduceBool`\nref_legacy_names.lean:2:7: error(lean.unknownIdentifier): Unknown identifier `Lean.trustCompiler`",
+        "source": "#check Lean.ofReduceBool\n#check Lean.trustCompiler\n",
+        "stderr": "",
+        "stdout": "ref_legacy_names.lean:1:7: error(lean.unknownIdentifier): Unknown identifier `Lean.ofReduceBool`\nref_legacy_names.lean:2:7: error(lean.unknownIdentifier): Unknown identifier `Lean.trustCompiler`\n"
+      }
+    ]
+  },
+  "sha256": "411fed9069757b4c663d4a9a242c6d3e6e7d04a48a5bc54cc8069d46b3d9c917"
+}

@@ -356,10 +356,10 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "El preprint de Hong Wang y Joshua Zahl sobre Kakeya en 3D y la estimación de densidad de ceros de Guth y Maynard, dos resultados independientes.",
     ),
     "m12": (
-        "Public Lean 4 Repositories and Post-Quantum ML-KEM",
-        "What the README of the public Lean 4 repository anthropics/formal-math says it contains, beside the NIST FIPS 203 lattice standard; none checked here.",
-        "Repositorios Lean 4 Públicos y ML-KEM Post-Cuántico",
-        "Lo que dice el README del repositorio público anthropics/formal-math que contiene, junto al estándar de retículos NIST FIPS 203; nada comprobado aquí.",
+        "Reading a Machine-Checked Proof, and ML-KEM",
+        "Six things to check before trusting a proof too long to read, what was checked in 2026, who made it possible; then, apart, the ML-KEM standard.",
+        "Cómo leer una demostración verificada, y ML-KEM",
+        "Seis cosas que revisar antes de confiar en una demostración enorme, lo que se verificó en 2026 y quiénes lo hicieron posible; aparte, el estándar ML-KEM.",
     ),
     "m13": (
         "Shannon Zero-Error Graph Capacity and Lovász Theta",

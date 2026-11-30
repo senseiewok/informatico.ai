@@ -198,7 +198,8 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
               'the spectral gap of its generator, and the folio places that picture beside '
               'zero-density bounds. Number theory says nothing about a real CFTR channel or about '
               'any drug, and nothing here is medical advice.',
- 'sources': ['Riemann, B. (1859). Über die Anzahl der Primzahlen unter einer gegebenen Grösse. '
+ 'sources': ['Series · Reading a machine-checked proof: M.12 (../m12/#reading-proof-m12) is the hub of a linked series; it explains how such proofs are checked and who made them possible. The other pages: M.01 (../m01/) and M.06 (../m06/).',
+             'Riemann, B. (1859). Über die Anzahl der Primzahlen unter einer gegebenen Grösse. '
              'Monatsberichte der Berliner Akademie.',
              'Ingham, A. E. (1940). On the estimation of N(σ, T). Quarterly Journal of '
              'Mathematics, os-11(1), 201–202. DOI: 10.1093/qmath/os-11.1.201.',
@@ -288,7 +289,7 @@ ES_TRANSLATION = {'title_es': 'Estimaciones de Densidad de Ceros de la Función 
              'Gran Criba',
  'subtitle_es': 'Estimaciones clásicas de densidad de ceros de la función zeta de Riemann y lo que '
                 'afirma el README de un repositorio público en Lean 4 sobre un resultado reciente '
-                'en la línea crítica. La comparación con la relajación de cadenas de Markov es una '
+                'en la recta crítica. La comparación con la relajación de cadenas de Markov es una '
                 'analogía de este folio.',
  'why_es': 'La Gran Criba de Montgomery–Halász trata las frecuencias como vectores casi '
            'ortogonales: si una señal concentra demasiada energía en una frecuencia, no puede '
@@ -298,4 +299,4 @@ ES_TRANSLATION = {'title_es': 'Estimaciones de Densidad de Ceros de la Función 
               'del generador. La teoría de números no dice nada sobre un canal CFTR real ni sobre '
               'ningún medicamento, y nada de esto es consejo médico.',
  'plain_es': 'En palabras sencillas, Bernhard Riemann se preguntó cómo están distribuidos los números primos a lo largo de la recta numérica. Los primos, como dos, tres, cinco y siete, son los ladrillos de los números enteros, porque todo entero se forma multiplicándolos. A simple vista parecen esparcidos al azar, pero contarlos está muy ligado a los lugares donde se anula la función zeta. La Hipótesis de Riemann dice que todos los ceros no triviales están sobre una misma recta; sigue siendo una conjetura abierta. Los números primos también se usan en la criptografía de clave pública, pero este folio no afirma que ningún resultado de los aquí tratados haga más seguro o menos seguro ningún código.',
- 'deep_es': 'Para comprender las cotas de densidad de ceros, conviene observar la relación entre la coordenada real sigma y la ventana de observación logarítmica. En el deslizador de sigma, cerca de la línea crítica las cotas son más débiles, y al desplazarse hacia la derecha el exponente baja. Al ampliar la ventana de observación, la gran criba limita la energía disponible: si un conjunto de frecuencias concentra energía en un punto, le queda menos para otras alturas. En sigma igual a tres cuartos, las cotas de Ingham y de Huxley dan el mismo exponente total, 0.600. Estas cotas limitan cuántos ceros pueden estar fuera de la línea crítica; no los descartan. El README de anthropics/formal-math afirma contener un proyecto en Lean 4 sobre un resultado reciente en la línea crítica; este sitio reporta esa afirmación y no ha compilado el proyecto ni revisado la matemática. Según los comentarios de arXiv del preprint de Alpöge y Furman (arXiv:2608.13637), la demostración fue descubierta de forma autónoma por Claude (Anthropic) y verificada y comunicada por los autores.'}
+ 'deep_es': 'Para comprender las cotas de densidad de ceros, conviene observar la relación entre la coordenada real sigma y la ventana de observación logarítmica. En el deslizador de sigma, cerca de la línea crítica las cotas son más débiles, y al desplazarse hacia la derecha el exponente baja. Al ampliar la ventana de observación, la gran criba limita la energía disponible: si un conjunto de frecuencias concentra energía en un punto, le queda menos para otras alturas. En sigma igual a tres cuartos, las cotas de Ingham y de Huxley dan el mismo exponente total, 0.600. Estas cotas limitan cuántos ceros pueden estar fuera de la línea crítica; no los descartan. El README de anthropics/formal-math afirma contener un proyecto en Lean 4 sobre un resultado reciente en la recta crítica; este sitio reporta esa afirmación y no ha compilado el proyecto ni revisado la matemática. Según los comentarios del preprint de Alpöge y Furman en arXiv (arXiv:2608.13637), Claude (Anthropic) descubrió la demostración de forma autónoma, y los autores la verificaron y la presentaron.'}

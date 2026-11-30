@@ -1477,8 +1477,8 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         ],
     },
     "m12": {
-        "title_en": "Folio M.12 · Public Lean 4 Repositories & Post-Quantum Lattices Crossword",
-        "title_es": "Folio M.12 · Crucigrama de Repositorios Lean 4 Públicos y Retículos Post-Cuánticos ML-KEM",
+        "title_en": "Folio M.12 · Reading a Machine-Checked Proof & ML-KEM Lattices Crossword",
+        "title_es": "Folio M.12 · Crucigrama: cómo leer una demostración verificada por máquina y los retículos ML-KEM",
         "en": [
             ("LATTICE", "Structure on which module-lattice problems are posed; NIST FIPS 203 (ML-KEM) rests its security on their presumed hardness", "Act III"),
             ("QUANTUM", "Kind of computer that Shor's 1994 algorithm would let break RSA and elliptic-curve cryptography; none able to do so has been reported", "Act III"),
