@@ -74,6 +74,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "equilibrium bridge-pier scour depth scales with pier width and flow Froude number, then reduces by a time-lag factor when flood duration is shorter than equilibrium",
         "es": "la socavación en equilibrio escala con el ancho de la pila y el número de Froude, y se reduce mediante un factor temporal cuando la crecida dura menos que el equilibrio",
     },
+    "e17": {
+        "en": "integrating decaying pore diffusivity over concrete age maps time-dependent chloride ingress onto a complementary error-function profile without dropping early-age transport",
+        "es": "integrar la difusividad decreciente a lo largo de la edad del concreto lleva el ingreso de cloruros a un perfil de función error complementaria sin omitir el transporte temprano",
+    },
     # Architecture (A.01 - A.14)
     "a01": {
         "en": "horizontal arch thrust grows with load and span squared over rise, and masonry stays in pure compression when the thrust line stays within the middle third",

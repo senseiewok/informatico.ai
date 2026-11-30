@@ -2830,6 +2830,167 @@ export function initPlateSolvers(scope = document) {
         }
         return;
       }
+      if (slug === "e17") {
+        // Folio E.17: Time-transformed Fickian chloride diffusion vs instantaneous plug-in shortcut.
+        // Assumed model parameters match skills/engineering/e17/verify_e17_chloride_diffusion.py.
+        const mVal = Number.isFinite(p0) ? Math.max(0.0, Math.min(0.65, p0)) : 0.30;
+        const dtYr = Number.isFinite(p1) ? Math.max(5.0, Math.min(100.0, p1)) : 50.0;
+        if (phiLabel) phiLabel.textContent = `m = ${mVal.toFixed(2)}`;
+        if (radLabel) radLabel.textContent = `${dtYr.toFixed(1)} yr`;
+        if (inlinePhi) inlinePhi.textContent = `m = ${mVal.toFixed(2)}`;
+
+        const E17_T0_YR = 28.0 / 365.25;
+        const E17_D0_MM2_YR = 10.0e-12 * 1.0e6 * 365.25 * 86400.0; // 315.576 mm^2/yr
+        const E17_XC_MM = 50.0;
+        const E17_C0 = 0.05;
+        const E17_CS = 0.80;
+        const E17_CREF = 0.40;
+        const E17_TPLAT_YR = 25.0;
+        const E17_TAU_STAR = 2359.123706; // (50 / (2 * erfc^-1(0.35 / 0.75)))^2
+
+        // Cody / Abramowitz-Stegun 7.1.26 rational Chebyshev erfc(z) for z >= 0 (max error < 1.5e-7)
+        const erfcPos = (z) => {
+          if (z <= 0.0) return 1.0;
+          if (z > 8.5) return 0.0;
+          const t = 1.0 / (1.0 + 0.3275911 * z);
+          const poly = (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+          return poly * Math.exp(-z * z);
+        };
+
+        const tAge = E17_T0_YR + dtYr;
+        let tauInt = E17_D0_MM2_YR * dtYr;
+        let tauPlug = E17_D0_MM2_YR * dtYr;
+        let tauPlat = E17_D0_MM2_YR * dtYr;
+        let dtIntStar = E17_TAU_STAR / E17_D0_MM2_YR;
+        let dtPlugStar = dtIntStar;
+
+        if (mVal > 1e-12) {
+          tauInt = ((E17_D0_MM2_YR * Math.pow(E17_T0_YR, mVal)) / (1.0 - mVal))
+            * (Math.pow(tAge, 1.0 - mVal) - Math.pow(E17_T0_YR, 1.0 - mVal));
+          tauPlug = E17_D0_MM2_YR * Math.pow(E17_T0_YR / tAge, mVal) * dtYr;
+          if (tAge <= E17_TPLAT_YR) {
+            tauPlat = tauInt;
+          } else {
+            const tauAtPlat = ((E17_D0_MM2_YR * Math.pow(E17_T0_YR, mVal)) / (1.0 - mVal))
+              * (Math.pow(E17_TPLAT_YR, 1.0 - mVal) - Math.pow(E17_T0_YR, 1.0 - mVal));
+            tauPlat = tauAtPlat + E17_D0_MM2_YR * Math.pow(E17_T0_YR / E17_TPLAT_YR, mVal) * (tAge - E17_TPLAT_YR);
+          }
+          const tIntStar = Math.pow(
+            Math.pow(E17_T0_YR, 1.0 - mVal) + ((1.0 - mVal) * E17_TAU_STAR) / (E17_D0_MM2_YR * Math.pow(E17_T0_YR, mVal)),
+            1.0 / (1.0 - mVal),
+          );
+          dtIntStar = tIntStar - E17_T0_YR;
+          let lo = E17_T0_YR;
+          let hi = Math.max(200.0, tIntStar * 16.0);
+          while (E17_D0_MM2_YR * Math.pow(E17_T0_YR / hi, mVal) * (hi - E17_T0_YR) < E17_TAU_STAR) {
+            hi *= 2.0;
+          }
+          for (let it = 0; it < 80; it += 1) {
+            const mid = 0.5 * (lo + hi);
+            if (E17_D0_MM2_YR * Math.pow(E17_T0_YR / mid, mVal) * (mid - E17_T0_YR) < E17_TAU_STAR) {
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+          dtPlugStar = 0.5 * (lo + hi) - E17_T0_YR;
+        }
+
+        const spanC = E17_CS - E17_C0;
+        const cInt = E17_C0 + spanC * erfcPos(E17_XC_MM / (2.0 * Math.sqrt(tauInt)));
+        const cPlug = E17_C0 + spanC * erfcPos(E17_XC_MM / (2.0 * Math.sqrt(tauPlug)));
+        const cPlat = E17_C0 + spanC * erfcPos(E17_XC_MM / (2.0 * Math.sqrt(tauPlat)));
+        const tauRatio = tauPlug / tauInt;
+        const timeRatio = dtPlugStar / dtIntStar;
+
+        const fmtYr = (yVal) => (yVal >= 1000.0 ? ">1,000 yr" : `${yVal.toFixed(1)} yr`);
+        if (kappaOut) {
+          kappaOut.textContent = `C_int = ${cInt.toFixed(3)}% · Plug-In ${cPlug.toFixed(3)}% (Plat. ${cPlat.toFixed(3)}%, model)`;
+        }
+        if (deffOut) {
+          deffOut.textContent = `Δt_int* = ${fmtYr(dtIntStar)} vs. Plug-In ${fmtYr(dtPlugStar)} (${timeRatio.toFixed(2)}×, model)`;
+        }
+        if (outR2) {
+          outR2.textContent = `τ_int = ${Math.round(tauInt).toLocaleString("en-US")} mm² · τ_plug / τ_int = ${tauRatio.toFixed(3)} (model)`;
+        }
+        const intAbove = cInt >= E17_CREF;
+        const plugAbove = cPlug >= E17_CREF;
+        if (percOut) {
+          percOut.textContent = intAbove && !plugAbove
+            ? "INTEGRATED ABOVE 0.40% · PLUG-IN BELOW (model)"
+            : intAbove && plugAbove
+              ? "BOTH ABOVE ASSUMED 0.40% MARKER (model)"
+              : "BELOW ASSUMED 0.40% MARKER (model)";
+        }
+        if (percBox) percBox.setAttribute("data-alert", intAbove ? "true" : "false");
+
+        const mapX = (xMm) => 48.0 + (xMm / 100.0) * 304.0;
+        const mapY = (cPct) => Math.max(30.0, Math.min(180.0, 180.0 - (cPct / 0.80) * 150.0));
+        const intCurve = document.getElementById("tp-e17-int-curve");
+        const plugCurve = document.getElementById("tp-e17-plug-curve");
+        if (intCurve || plugCurve) {
+          const ptsInt = [];
+          const ptsPlug = [];
+          for (let i = 0; i <= 10; i += 1) {
+            const xMm = i * 10.0;
+            const ci = E17_C0 + spanC * erfcPos(xMm / (2.0 * Math.sqrt(tauInt)));
+            const cp = E17_C0 + spanC * erfcPos(xMm / (2.0 * Math.sqrt(tauPlug)));
+            ptsInt.push(`${i === 0 ? "M" : "L"} ${mapX(xMm).toFixed(1)} ${mapY(ci).toFixed(1)}`);
+            ptsPlug.push(`${i === 0 ? "M" : "L"} ${mapX(xMm).toFixed(1)} ${mapY(cp).toFixed(1)}`);
+          }
+          if (intCurve) intCurve.setAttribute("d", ptsInt.join(" "));
+          if (plugCurve) plugCurve.setAttribute("d", ptsPlug.join(" "));
+        }
+        if (engPoint) {
+          engPoint.setAttribute("cx", "200");
+          engPoint.setAttribute("cy", String(Math.round(mapY(cInt))));
+        }
+        const plugPt = document.getElementById("tp-e17-plug-point");
+        if (plugPt) {
+          plugPt.setAttribute("cx", "200");
+          plugPt.setAttribute("cy", String(Math.round(mapY(cPlug))));
+        }
+        const mapBarH = (cPct) => Math.max(8, Math.min(136, Math.round((cPct / 0.80) * 136.0)));
+        const hInt = mapBarH(cInt);
+        const hPlug = mapBarH(cPlug);
+        const hPlat = mapBarH(cPlat);
+        const intBar = document.getElementById("tp-e17-int-bar");
+        const plugBar = document.getElementById("tp-e17-plug-bar");
+        const platBar = document.getElementById("tp-e17-plat-bar");
+        const intLbl = document.getElementById("tp-e17-int-lbl");
+        const plugLbl = document.getElementById("tp-e17-plug-lbl");
+        const platLbl = document.getElementById("tp-e17-plat-lbl");
+        const e17Status = document.getElementById("tp-e17-status-lbl");
+        if (intBar) {
+          intBar.setAttribute("y", String(176 - hInt));
+          intBar.setAttribute("height", String(hInt));
+        }
+        if (plugBar) {
+          plugBar.setAttribute("y", String(176 - hPlug));
+          plugBar.setAttribute("height", String(hPlug));
+        }
+        if (platBar) {
+          platBar.setAttribute("y", String(176 - hPlat));
+          platBar.setAttribute("height", String(hPlat));
+        }
+        if (intLbl) {
+          intLbl.setAttribute("y", String(170 - hInt));
+          intLbl.textContent = `${cInt.toFixed(3)}%`;
+        }
+        if (plugLbl) {
+          plugLbl.setAttribute("y", String(170 - hPlug));
+          plugLbl.textContent = `${cPlug.toFixed(3)}%`;
+        }
+        if (platLbl) {
+          platLbl.setAttribute("y", String(170 - hPlat));
+          platLbl.textContent = `${cPlat.toFixed(3)}%`;
+        }
+        if (e17Status) {
+          e17Status.textContent = `m = ${mVal.toFixed(2)} · Δt = ${dtYr.toFixed(1)} yr · C_int = ${cInt.toFixed(3)}% vs. Plug-In ${cPlug.toFixed(3)}% · Not a design method`;
+        }
+        if (kappaOut) syncSvgStageTelemetry("e17", kappaOut.textContent);
+        return;
+      }
 
       const phi = v0;
       const radiusNm = v1;
@@ -2856,7 +3017,7 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e10", "e16"].includes(getActiveSlug() || "e01")) updateEng();
+    if (["e01", "e10", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

@@ -1596,6 +1596,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PLANO", "Superficie euclidiana infinita cuyo número cromático sigue abierto en {5, 6, 7}", "Acto I"),
         ],
     },
+    "e17": {
+        "title_en": "Folio E.17 · Marine Concrete Chloride Diffusion & Aging Integral Crossword",
+        "title_es": "Folio E.17 · Crucigrama de Difusión de Cloruros e Integral de Envejecimiento",
+        "en": [
+            ("CHLORIDE", "Dissolved sea-salt anion migrating across assumed 50 mm concrete cover in our 1D model", "Act I"),
+            ("FICKIAN", "Concentration-gradient diffusion law reduced to constant coefficient via cumulative age tau_int", "Act II"),
+            ("COVER", "Assumed 50 mm concrete layer separating the wetted surface from embedded steel bars", "Act I"),
+            ("PLATEAU", "Assumed 25-year hydration-arrest age where diffusivity stops decaying in the piecewise check", "Act II"),
+            ("INTEGRAL", "Cumulative sum int D(s) ds retaining the 1 / (1 - m) factor omitted by D(t) * dt", "Act II"),
+            ("PORES", "Water-filled capillary channels in cement paste that narrow as hydration progresses", "Act I"),
+        ],
+        "es": [
+            ("CLORURO", "Ion de sal marina disuelto cuyo transporte hacia la varilla modela la ecuación 1D", "Acto I"),
+            ("INTEGRAL", "Suma acumulada de D(s) en el tiempo que conserva el factor 1 / (1 − m) del modelo", "Acto II"),
+            ("MESETA", "Edad supuesta de 25 años donde se detiene el envejecimiento en la prueba por tramos", "Acto II"),
+            ("POROS", "Conductos capilares de la pasta de cemento que se estrechan al avanzar la hidratación", "Acto I"),
+            ("VARILLA", "Barra de acero embebida a 50 mm supuestos de profundidad bajo la cara húmeda", "Acto I"),
+            ("ATAJO", "Sustitución instantánea D(t) Δt que omite el ingreso temprano cuando m es positivo", "Acto II"),
+        ],
+    },
     "cc01": {
         "title_en": "CC.01 · Golf GTI Chassis, Boost & Transaxle Crossword",
         "title_es": "CC.01 · Crucigrama de Chasis, Turbo y Transmisión del Golf GTI",

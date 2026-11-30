@@ -311,6 +311,14 @@
     "title": "Particle creation by black holes",
     "year": 1975
   },
+  "doi:10.1007/bf02473426": {
+    "fetched": "2026-11-30",
+    "first_author": "Mangat",
+    "found": true,
+    "journal": "Materials and Structures",
+    "title": "Prediction of long term chloride concentration in concrete",
+    "year": 1994
+  },
   "doi:10.1007/bf02579273": {
     "fetched": "2026-11-21",
     "first_author": "Grötschel",
@@ -727,6 +735,22 @@
     "title": "A thixotropy model for fresh fluid concretes: Theory, validation and applications",
     "year": 2006
   },
+  "doi:10.1016/j.cemconres.2007.01.006": {
+    "fetched": "2026-11-30",
+    "first_author": "Luping",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "title": "On the mathematics of time-dependent apparent chloride diffusion coefficient in concrete",
+    "year": 2007
+  },
+  "doi:10.1016/j.cemconres.2009.08.006": {
+    "fetched": "2026-11-30",
+    "first_author": "Angst",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "title": "Critical chloride content in reinforced concrete — A review",
+    "year": 2009
+  },
   "doi:10.1016/j.cemconres.2011.09.004": {
     "fetched": "2026-11-14",
     "first_author": "Roussel",
@@ -958,6 +982,14 @@
     "journal": "Molecular Therapy",
     "title": "Lentiviral-Vector-Based Dendritic Cell Vaccine Synergizes with Checkpoint Blockade to Clear Chronic Viral Infection",
     "year": 2020
+  },
+  "doi:10.1016/s0008-8846(98)00192-6": {
+    "fetched": "2026-11-30",
+    "first_author": "Thomas",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "title": "Modelling chloride diffusion in concrete",
+    "year": 1999
   },
   "doi:10.1016/s0020-0190(01)00229-0": {
     "fetched": "2026-11-21",
@@ -2879,6 +2911,14 @@
     "title": "A nontrivial lower bound on the shannon capacities of the complements of odd cycles",
     "year": 2003
   },
+  "doi:10.1111/j.1151-2916.1972.tb13424.x": {
+    "fetched": "2026-11-30",
+    "first_author": "Collepardi",
+    "found": true,
+    "journal": "Journal of the American Ceramic Society",
+    "title": "Penetration of Chloride Ions into Cement Pastes and Concretes",
+    "year": 1972
+  },
   "doi:10.1111/j.1531-314x.2006.00032.x": {
     "fetched": "2026-11-20",
     "first_author": "Mathews",
@@ -3927,6 +3967,22 @@
     "title": "Multi-Level Numerical Modelling and Analysis of Tile Vaults",
     "year": 2023
   },
+  "doi:10.3390/ma16020637": {
+    "fetched": "2026-11-30",
+    "first_author": "Szweda",
+    "found": true,
+    "journal": "Materials",
+    "title": "Comparison of Standardized Methods for Determining the Diffusion Coefficient of Chloride in Concrete with Thermodynamic Model of Migration",
+    "year": 2023
+  },
+  "doi:10.3390/ma17133296": {
+    "fetched": "2026-11-30",
+    "first_author": "Xu",
+    "found": true,
+    "journal": "Materials",
+    "title": "Factors Influencing Chloride Ion Diffusion in Reinforced Concrete Structures",
+    "year": 2024
+  },
   "doi:10.3390/ma6062182": {
     "fetched": "2026-11-20",
     "first_author": "Van Tittelboom",
@@ -4815,6 +4871,18 @@
     "total_smart_citations": 10406,
     "unclassified": 52
   },
+  "scite:10.1007/bf02473426": {
+    "citing_publications": 499,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 175,
+    "retracted": false,
+    "supporting": 3,
+    "total_smart_citations": 188,
+    "unclassified": 10
+  },
   "scite:10.1007/jhep01(2016)086": {
     "citing_publications": 816,
     "classification_provenance": "Scite ML citation classification",
@@ -5080,6 +5148,30 @@
     "unclassified": 0,
     "year": 2016
   },
+  "scite:10.1016/j.cemconres.2007.01.006": {
+    "citing_publications": 381,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 86,
+    "retracted": false,
+    "supporting": 1,
+    "total_smart_citations": 89,
+    "unclassified": 2
+  },
+  "scite:10.1016/j.cemconres.2009.08.006": {
+    "citing_publications": 1489,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 2,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 587,
+    "retracted": false,
+    "supporting": 7,
+    "total_smart_citations": 627,
+    "unclassified": 31
+  },
   "scite:10.1016/j.cemconres.2011.09.004": {
     "citing_publications": 1064,
     "contrasting": 3,
@@ -5230,6 +5322,18 @@
     "total_smart_citations": 449,
     "unclassified": 9,
     "year": 2011
+  },
+  "scite:10.1016/s0008-8846(98)00192-6": {
+    "citing_publications": 692,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 239,
+    "retracted": false,
+    "supporting": 6,
+    "total_smart_citations": 256,
+    "unclassified": 10
   },
   "scite:10.1016/s0022-5193(86)80098-4": {
     "citing_publications": 186,
@@ -6891,6 +6995,18 @@
     "total_smart_citations": 30,
     "year": 2017
   },
+  "scite:10.1111/j.1151-2916.1972.tb13424.x": {
+    "citing_publications": 523,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 198,
+    "retracted": false,
+    "supporting": 1,
+    "total_smart_citations": 202,
+    "unclassified": 3
+  },
   "scite:10.1112/plms/s3-8.4.609": {
     "citing_publications": 214,
     "contrasting": 0,
@@ -7527,6 +7643,30 @@
     "total_smart_citations": 1339,
     "unclassified": 39,
     "year": 1995
+  },
+  "scite:10.3390/ma16020637": {
+    "citing_publications": 27,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 26,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 26,
+    "unclassified": 0
+  },
+  "scite:10.3390/ma17133296": {
+    "citing_publications": 47,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "mentioning": 9,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 9,
+    "unclassified": 0
   },
   "scite:10.4007/annals.2003.157.689": {
     "citing_publications": 377,
