@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
+from folios.build_shadow import build_shadow_attr  # noqa: E402
 from folios import (  # noqa: E402
     FOLIO_3D_META,
     FOLIO_ES_TRANSLATIONS,
@@ -2547,7 +2548,7 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
              date_modified=folio.get("date_redated") or folio.get("date_published"), crumbs=crumbs)
     head = render_head(seo_title, seo_desc, f"{pillar}/{slug}/", "article", image, rel_root, rel_res, ld, lang)
     return f"""{head}
-<body class="tp-body tp-page-folio">
+<body class="tp-body tp-page-folio"{build_shadow_attr(pillar, slug)}>
 {render_masthead(rel_res, pillar, lang)}
 {render_contents_dialog(rel_res, catalog, folio["slug"], active_pillar=pillar)}
   <main id="main" class="tp-shell" tabindex="-1">
@@ -2777,7 +2778,7 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     kick_en = f"{n} essays" + (f" and a {steps}-step series" if pillar == "physics" else "")
     kick_es = f"{n} ensayos" + (f" y una serie de {steps} pasos" if pillar == "physics" else "")
     return f"""{head}
-<body class="tp-body tp-page-hub">
+<body class="tp-body tp-page-hub"{build_shadow_attr(pillar, None)}>
 {render_masthead(rel_res, pillar, lang)}
 {render_contents_dialog(rel_res, catalog, active_pillar=pillar)}
   <main id="main" class="tp-shell" tabindex="-1">
