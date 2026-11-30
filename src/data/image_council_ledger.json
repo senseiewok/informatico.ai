@@ -178,13 +178,20 @@
     {
       "plate_id": "a04",
       "path": "src/plates/a04.jpg",
-      "governing_specification": "High-Tech exposed steel exoskeleton with plug-in capsules and diagonal wind bracing",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Steel exoskeleton frame with a crane-lifted glazed service pod, generic city district, overcast daylight",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-1-schnell-fp8 (seed 7001, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 313474,
+      "bytes": 199029,
       "zero_baked_text_verified": true,
-      "sha256": "e42a97683157602673e3d4eb7b9e75f3fe5556b97dbee1fb4a52bd87a8be6b3f"
+      "sha256": "0d3d0b803c3881dc4b37b88fe862d08ca29b5b4a2a764fe4e6ce5a46a27b0f00",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7001,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "a05",
@@ -332,13 +339,20 @@
     {
       "plate_id": "p06",
       "path": "src/plates/p06.jpg",
-      "governing_specification": "De Gennes polymer tube reptation of long genomic DNA strand through nanopore",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Thick rope threading between many upright wooden pegs on a workshop floor, window daylight (a physical picture of reptation)",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7003, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 953829,
+      "bytes": 172721,
       "zero_baked_text_verified": true,
-      "sha256": "218ee267a2968bf8e839b1ab916f3ad025f2c221464e05e3d48f9f89c3e02b0a"
+      "sha256": "4ba821bfcee31e27d1225fd19b6d2902dacf178974c5c813b0ca45f27a24bad0",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7003,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "p07",
@@ -398,13 +412,20 @@
     {
       "plate_id": "p12",
       "path": "src/plates/p12.jpg",
-      "governing_specification": "Multi-scale continuum transition from colliding Newtonian hard-sphere Boltzmann particles to swirling Navier-Stokes von Karman atmospheric vortices",
-      "human_perceptual_grounding": "7_genre_creative_palette_top_pro_model_zero_text_zero_duplicate",
-      "winning_engine": "image-generator-pro-argon-spec-verified",
+      "governing_specification": "Steel ball bearings (hard spheres) in a clear acrylic box beside a flowing water cascade, bright laboratory daylight",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7005, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 255904,
-      "sha256": "cfcec676eb3ec7021ef1b65c1aa028b9abb50abbaf741cd9bdbf7446e3f57599",
-      "zero_baked_text_verified": true
+      "bytes": 126320,
+      "sha256": "8157c223cb15215a98ba4658644395d22540546be8d76cc95bd798171e80bca8",
+      "zero_baked_text_verified": true,
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7005,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "m01",
@@ -420,13 +441,20 @@
     {
       "plate_id": "m02",
       "path": "src/plates/m02.jpg",
-      "governing_specification": "Topographic critical-strip landscape with Riemann zeta prime-harmonic peaks on vellum",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Aerial mountain valley between ridges and peaks with a stream and mist, early morning light",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7005, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 922879,
+      "bytes": 147325,
       "zero_baked_text_verified": true,
-      "sha256": "f0614833ed6cc497c84ef610a4ea5c9f87404b943068c4a87cc86c6dfbb70c69"
+      "sha256": "ebd06da88f54aa6902441d1332ecff0f35f6ac5e7f5f563a2a768baaa1fcf7ca",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7005,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "m03",
@@ -475,13 +503,20 @@
     {
       "plate_id": "m07",
       "path": "src/plates/m07.jpg",
-      "governing_specification": "Sculpted carbon-fiber Formula 1 elevation circuit on obsidian with cyan/gold optical trajectory",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Empty circuit hairpin with tire marks tracing the racing line, painted curbs without lettering, cloudy daylight",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-1-schnell-fp8 (seed 7002, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 940376,
+      "bytes": 214617,
       "zero_baked_text_verified": true,
-      "sha256": "a849186f478e8b2b5b18ec6ac74d710d7b95067f42cbbebe96cc70fad43854b1"
+      "sha256": "96992243c37c38da39f2fa0b320fca15f92c383baf52be26a6fe89bb6863c072",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7002,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "m08",
@@ -497,24 +532,38 @@
     {
       "plate_id": "m09",
       "path": "src/plates/m09.jpg",
-      "governing_specification": "Sculpted dark slate 3D manifold with cyan and gold Gaussian peaks linked by Wasserstein streams",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Two sand mounds joined by straight parallel wooden rods on a pale table, window daylight (a physical picture of optimal transport)",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7004, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 164577,
+      "bytes": 93480,
       "zero_baked_text_verified": true,
-      "sha256": "e3e708a51fd783b565480af80a90c611d9e9751b76bc09696b80cbb77b222265"
+      "sha256": "014a0f138ed5425a68a1d1b46d0b98e748e4d54ddc0a8f6a3af8e04c896f2dae",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 8 candidates (8 seeds, klein, structured prompt): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7004,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "m10",
       "path": "src/plates/m10.jpg",
-      "governing_specification": "Tactile brass-sphere, silver-rod & cast amber glass Vietoris-Rips simplicial sculpture on stone",
-      "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "governing_specification": "Pinboard with thread joining pins within one ruler length, a physical Vietoris-Rips complex, brass dividers, window light",
+      "human_perceptual_grounding": "daylight_documentary_photography_no_emissive_color_no_pedestal_zero_wireframe_soup",
+      "winning_engine": "local-comfyui-flux-2-klein-4b (seed 7003, 4 steps, 1280x720)",
       "resolution": "1280x720",
-      "bytes": 1100152,
+      "bytes": 124555,
       "zero_baked_text_verified": true,
-      "sha256": "0d9e4aef9793652d5d442de8abbe1de6bd8777027e38b90b40c98e65969b44d0"
+      "sha256": "b9d1d09632d653623b3713c7c0a948174af63d3c0399ded7754a36276c2db00b",
+      "generation": {
+        "model_licence": "Apache-2.0 (Hugging Face model card, Comfy-Org repackage; file hashes checked)",
+        "selection": "1 of 12 candidates (6 seeds x 2 models): passed OCR (glm-ocr) and a local vision screen, then chosen by a person at full size",
+        "seed": 7003,
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "replaces a previous plate that the 2026-11-29 image council found neon, generic, duplicated or landmark-like"
+      }
     },
     {
       "plate_id": "m11",
