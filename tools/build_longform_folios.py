@@ -35,6 +35,7 @@ from folios import (  # noqa: E402
 from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
+from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
 from folios.toolchain_data import PILLAR_FOLIO_TO_TOOLCHAIN, TOOLCHAIN_BY_SLUG, TOOLCHAIN_FOLIOS  # noqa: E402
 from folios.city_tools import (  # noqa: E402  (the Toolbox's second kind of entry: first estimates, no CAD files)
@@ -242,6 +243,15 @@ def linkify_citations(escaped_text: str) -> str:
     out = re.sub(
         r'(?<![/>A-Za-z0-9_.-])((?:senseiewok|anthropics|teorth|openai|deepseek-ai|leanprover-community|microsoft|jwohlwend|ArcInstitute|facebookresearch|quantumlib|Qiskit|PennyLaneAI|qutip|pyscf|open-quantum-safe|PyPSA|FEniCS|compas-dev|NREL|PythonOT|sagemath|HEPLean|MilesCranmer|dynamicslab|DedalusProject|google|itensor|netket|openmm|unitaryfund|NVIDIA|tum-pbs)/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?)\b',
         r'<a class="tp-cite-link" href="https://github.com/\g<1>" target="_blank" rel="noopener noreferrer">\g<1></a>',
+        out,
+    )
+
+    # 7b. Series links between math folios written as "M.12 (../m12/#anchor)": same-pillar relative links, so the
+    # English and the es-mx page each stay in their own language (M.12 "Reading a machine-checked proof" series).
+    out = re.sub(
+        r"\bM\.(\d{2}) \(\.\./m(\d{2})/(#[A-Za-z0-9-]+)?\)",
+        lambda m: (f'<a class="tp-cite-link" href="../m{m.group(2)}/{m.group(3) or ""}">M.{m.group(1)}</a>'
+                   if m.group(1) == m.group(2) else m.group(0)),
         out,
     )
 
@@ -1784,6 +1794,15 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         else ""
     )
     plate_prefix_attr = f' data-plate-prefix="{rel_res}/plates/"' if plate_exists(slug) else ""
+    # M.12 carries the "Reading a machine-checked proof" section (four figures drawn by
+    # src/modules/m12-reading-proof.mjs from src/data/m12_reading_proof.json) ahead of its ML-KEM acts.
+    # The section sits just below the act jump bar, which keeps its eight pills (tests/test_magazine_cover.py).
+    reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
+    # M.12 was retitled to proof reading: the hero's "Why it matters" box speaks to that topic, and the ML-KEM
+    # "Why it matters" text moves to where the second topic begins (just before its acts).
+    hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (act2_analogy_c, why_es_c)
+    if slug == "m12":
+        reading_proof_html += m12_reading_proof.render_second_topic_intro(act2_analogy_c, why_es_c)
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
@@ -1791,7 +1810,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
       <p class="tp-standfirst" data-en="{esc(sub_c)}" data-es="{esc(sub_es_c)}">{esc(sub_c)}</p>
       <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
         <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
-        <p data-en="{esc(act2_analogy_c)}" data-es="{esc(why_es_c)}">{esc(act2_analogy_c)}</p>
+        <p data-en="{esc(hero_why_en)}" data-es="{esc(hero_why_es)}">{esc(hero_why_en)}</p>
       </div>
     </section>
 
@@ -1821,7 +1840,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
       </div>
     </details>
-
+{reading_proof_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
         {decf_title(utopia_companion_html)}
@@ -2088,8 +2107,11 @@ def page_url(path: str, lang: str = "en") -> str:
     return SITE + (ES_PREFIX if lang == "es" else "") + path
 
 
-def render_head(title: str, desc: str, path: str, og_type: str, og_image: str, rel_root: str, rel_res: str, ld_json: str, lang: str = "en") -> str:
-    """The <head>. English and Spanish each have their own address, canonical and reciprocal hreflang pair."""
+def render_head(title: str, desc: str, path: str, og_type: str, og_image: str, rel_root: str, rel_res: str, ld_json: str, lang: str = "en", extra_css: str = "") -> str:
+    """The <head>. English and Spanish each have their own address, canonical and reciprocal hreflang pair.
+
+    extra_css names one more stylesheet in src/ for a page that has its own (for example M.12's figures)."""
+    extra_css_link = f'\n  <link rel="stylesheet" href="{rel_res}/{extra_css}">' if extra_css else ""
     root_pfx = "" if rel_root in (".", "") else f"{rel_root}/"
     css_href = "informatico.css" if rel_res in (".", "") else f"{rel_res}/informatico.css"
     mod_href = "modules/main.mjs" if rel_res in (".", "") else f"{rel_res}/modules/main.mjs"
@@ -2127,7 +2149,7 @@ def render_head(title: str, desc: str, path: str, og_type: str, og_image: str, r
   <link rel="icon" href="{root_pfx}images/icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="{root_pfx}images/apple-touch-icon.png">
   <link rel="stylesheet" href="{root_pfx}styles.css">
-  <link rel="stylesheet" href="{css_href}">
+  <link rel="stylesheet" href="{css_href}">{extra_css_link}
   <link rel="modulepreload" href="{mod_href}">
   <script type="application/ld+json">{ld_json}</script>
 </head>"""
@@ -2545,7 +2567,15 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
     ld = _ld("ScholarlyArticle", t_es if es else t_en, seo_desc, canon, lang, image=image,
              date_published=folio.get("date_published"),
              date_modified=folio.get("date_redated") or folio.get("date_published"), crumbs=crumbs)
-    head = render_head(seo_title, seo_desc, f"{pillar}/{slug}/", "article", image, rel_root, rel_res, ld, lang)
+    has_reading_proof = slug == "m12"
+    # ?v= carries the first 12 hex digits of the data file's SHA-256, so a new data file (and the module and CSS
+    # built with it) is never served from a stale cache.
+    m12_ver = m12_reading_proof.asset_version() if has_reading_proof else ""
+    head = render_head(seo_title, seo_desc, f"{pillar}/{slug}/", "article", image, rel_root, rel_res, ld, lang,
+                       extra_css=f"{m12_reading_proof.CSS_FILE}?v={m12_ver}" if has_reading_proof else "")
+    extra_module = (
+        f'\n  <script type="module" src="{rel_res}/modules/{m12_reading_proof.MODULE_FILE}?v={m12_ver}"></script>' if has_reading_proof else ""
+    )
     return f"""{head}
 <body class="tp-body tp-page-folio">
 {render_masthead(rel_res, pillar, lang)}
@@ -2557,7 +2587,7 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
 {render_pager(rel_res, pillar, folios, folio)}
 {render_site_footer(rel_res)}
   </main>
-  <script type="module" src="{rel_res}/modules/main.mjs"></script>
+  <script type="module" src="{rel_res}/modules/main.mjs"></script>{extra_module}
 </body>
 </html>
 """

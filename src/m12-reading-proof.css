@@ -1,0 +1,789 @@
+/* Folio M.12, "Reading a machine-checked proof" (src/modules/m12-reading-proof.mjs draws the figures).
+   Colors come from the site tokens, so the paper, dark and high-contrast themes apply unchanged; the section adds
+   its own tokens (below) on top of them. Motion: the script animates with the Web Animations API only when reduced
+   motion is not requested; nothing here moves on its own. No inline styles anywhere (strict CSP:
+   style-src-attr 'none'). Strokes do not scale with the drawing (vector-effect: non-scaling-stroke), so a line is
+   1, 1.5 or 2 CSS pixels at every width. */
+
+.m12p {
+  /* Section tokens (visual polish spec, 2026-11-29), built on the site tokens. */
+  --m12-ink: var(--tp-ink);
+  --m12-muted: var(--tp-graphite);
+  --m12-quiet: #857e75;            /* meaningful thin strokes; 3:1 or more against the section backgrounds */
+  --m12-accent: var(--tp-prussian);
+  --m12-alert: var(--tp-minium);
+  --m12-amber: var(--tp-sienna);   /* an author-declared axiom only (with its words) */
+  --m12-credit: var(--tp-verdigris);
+  --m12-fs-small: 12px;            /* SVG type sizes, in user units; the module's FS constant matches */
+  --m12-fs-body: 13px;
+  --m12-fs-title: 14px;
+  --m12-space: 4px;                /* steps: 4 8 12 16 24 32 48 */
+  --m12-stroke: 1;
+  --m12-stroke-strong: 1.5;
+  --m12-stroke-alert: 2;
+  --m12-r-box: 6px;
+  --m12-r-pill: 999px;
+  --m12-r-cell: 2px;
+
+  max-width: 46rem;
+  margin: 2.5rem auto 3rem;
+  padding: 0 1rem;
+  color: var(--m12-ink);
+}
+
+:root[data-theme="blueprint"] .m12p,
+:root[data-theme="dark"] .m12p {
+  --m12-quiet: #827a70;
+}
+
+.m12p h2 {
+  margin-bottom: 0.6rem;
+}
+
+.m12p-lead {
+  font-size: 1.08rem;
+}
+
+.m12p-status {
+  margin: 1rem 0 0.35rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--tp-rule-strong);
+  border-left: 3px solid var(--m12-credit);
+  border-radius: var(--m12-r-cell);
+  background-color: var(--tp-vellum);
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.9rem;
+}
+
+.m12p-status.is-error {
+  border-left-color: var(--m12-alert);
+  color: var(--m12-alert);
+  font-weight: 600;
+}
+
+.m12p-hashline,
+.m12p-quote-src,
+.m12p-prov,
+.m12p-limit,
+.m12p-note,
+.m12p-legend {
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.86rem;
+  color: var(--m12-muted);
+  overflow-wrap: anywhere;
+}
+
+.m12p-figure {
+  margin: 3rem 0 0;
+}
+
+/* The figure is a field, not a framed box: spacing separates it; .m12p-limit is the only ruled block. */
+.m12p-fig {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border-radius: var(--m12-r-box);
+  background-color: var(--tp-vellum);
+}
+
+.m12p-fig figcaption {
+  margin-top: 1rem;
+}
+
+.m12p-limit {
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--m12-accent);
+  border-radius: var(--m12-r-cell);
+  background-color: var(--tp-prussian-soft);
+  color: var(--m12-ink);
+}
+
+.m12p-limit-k,
+.m12p-prov-k,
+.m12p-card-k,
+.m12p-console-k,
+.m12p-quote-label {
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-weight: 700;
+}
+
+.m12p-card-k,
+.m12p-console-k,
+.m12p-quote-label {
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--m12-muted);
+}
+
+.m12p-move-k {
+  color: var(--m12-accent);
+}
+
+.m12p-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.m12p-controls[hidden] {
+  display: none;
+}
+
+.m12p-btn {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--tp-rule-strong);
+  border-radius: var(--m12-r-pill);
+  background-color: var(--tp-stone);
+  color: var(--m12-ink);
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.m12p-btn[aria-pressed="true"] {
+  background-color: var(--m12-ink);
+  border-color: var(--m12-ink);
+  color: var(--tp-stone);
+  font-weight: 600;
+}
+
+.m12p-btn:focus-visible,
+.m12p-table td:focus-visible,
+.m12p-table th:focus-visible {
+  outline: 3px solid var(--m12-accent);
+  outline-offset: 2px;
+}
+
+/* 25.5rem holds a 340-unit drawing at about x1.2 on wide screens (it was x1.41 at 30rem). */
+.m12p-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 25.5rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.m12p-live {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+}
+
+.m12p-console,
+.m12p-quote {
+  margin: 0.25rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--tp-rule);
+  border-radius: var(--m12-r-cell);
+  background-color: var(--tp-stone);
+  color: var(--m12-ink);
+  font-family: var(--tp-font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* README paragraphs are reflowed by the builder; code (Challenge.lean, config.json, run.sh) keeps its lines. */
+.m12p-quote.is-prose {
+  white-space: normal;
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.88rem;
+}
+
+.m12p-cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.m12p-card {
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--m12-r-box);
+  background-color: var(--tp-vellum);
+}
+
+.m12p-cards > .m12p-card {
+  background-color: var(--tp-stone);
+}
+
+.m12p-band {
+  border-left: 3px solid var(--m12-accent);
+}
+
+.m12p-twin {
+  margin-top: 0.75rem;
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.86rem;
+}
+
+/* A flex summary loses the browser's disclosure triangle: draw a visible chevron so a closed group never looks like a bare heading. */
+.m12p-twin summary,
+.m12p-credit-group > summary,
+.m12p-people-band summary {
+  list-style: none;
+  gap: 0.5rem;
+}
+
+.m12p-twin summary::-webkit-details-marker,
+.m12p-credit-group > summary::-webkit-details-marker,
+.m12p-people-band summary::-webkit-details-marker {
+  display: none;
+}
+
+.m12p-twin summary::before,
+.m12p-credit-group > summary::before,
+.m12p-people-band summary::before {
+  content: "\25B8";
+  flex: none;
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.m12p-twin[open] > summary::before,
+.m12p-credit-group[open] > summary::before,
+.m12p-people-band[open] > summary::before {
+  content: "\25BE";
+}
+
+.m12p-twin summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--m12-accent);
+}
+
+.m12p-twin .tp-table-wrap {
+  overflow-x: auto;
+}
+
+.m12p-table caption {
+  text-align: left;
+  padding-bottom: 0.35rem;
+  color: var(--m12-muted);
+}
+
+.m12p-table tr.is-current {
+  background-color: var(--tp-prussian-soft);
+}
+
+/* SVG marks (classes set by the script; presentation attributes only for geometry and type size). */
+.m12p-svg text {
+  fill: var(--m12-ink);
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+}
+
+.m12p-svg .m12p-mono {
+  font-family: var(--tp-font-mono, ui-monospace, monospace);
+}
+
+.m12p-svg .m12p-muted {
+  fill: var(--m12-muted);
+}
+
+.m12p-svg rect,
+.m12p-svg circle,
+.m12p-svg line,
+.m12p-svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.m12p-node-box {
+  fill: var(--tp-stone);
+  stroke: var(--m12-ink);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-node-box.is-dashed {
+  stroke: var(--m12-quiet);
+  stroke-dasharray: 6 4;
+}
+
+.m12p-node.is-removed .m12p-node-box {
+  fill: none;
+  stroke: var(--m12-muted);
+  stroke-dasharray: 6 4;
+}
+
+.m12p-node.is-breaks .m12p-node-box {
+  stroke: var(--m12-alert);
+  stroke-width: var(--m12-stroke-alert);
+}
+
+.m12p-node.is-gap .m12p-node-box {
+  stroke: var(--m12-alert);
+  stroke-dasharray: 3 3;
+  stroke-width: var(--m12-stroke-alert);
+}
+
+.m12p-status-word {
+  font-weight: 700;
+}
+
+.m12p-node.is-breaks .m12p-status-word,
+.m12p-node.is-gap .m12p-status-word {
+  fill: var(--m12-alert);
+}
+
+.m12p-badge rect {
+  fill: var(--tp-vellum);
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-badge.is-red rect {
+  fill: var(--tp-minium-soft);
+  stroke: var(--m12-alert);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-svg .m12p-badge.is-red text {
+  fill: var(--m12-alert);
+  font-weight: 700;
+}
+
+/* Amber: an axiom the author declared (not a gap, not compiled code); always paired with its words. */
+.m12p-badge.is-amber rect {
+  fill: var(--tp-sienna-soft);
+  stroke: var(--m12-amber);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-svg .m12p-badge.is-amber text,
+.m12p-svg .m12p-axiom-word.is-amber {
+  fill: var(--m12-amber);
+  font-weight: 700;
+}
+
+.m12p-svg .m12p-axiom-word.is-red {
+  fill: var(--m12-alert);
+}
+
+.m12p-edge {
+  fill: none;
+  stroke: var(--m12-muted);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+/* Edges that draw in (knockout propagation) carry pathLength="100". */
+.m12p-edge[pathLength] {
+  stroke-dasharray: 100;
+}
+
+.m12p-leader {
+  fill: none;
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-arrowhead {
+  fill: var(--m12-muted);
+}
+
+.m12p-bar {
+  fill: var(--m12-muted);
+}
+
+.m12p-baseline {
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-tick {
+  stroke: var(--m12-muted);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-cell rect {
+  fill: none;
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-cell.is-on rect {
+  fill: var(--m12-accent);
+  stroke: var(--m12-accent);
+}
+
+.m12p-svg .m12p-cell.is-on text {
+  fill: var(--tp-stone);
+  font-weight: 700;
+}
+
+.m12p-cell.is-pending rect {
+  stroke-dasharray: 3 3;
+}
+
+.m12p-witness {
+  fill: none;
+  stroke: var(--m12-alert);
+  stroke-width: var(--m12-stroke-strong);
+  stroke-dasharray: 4 3;
+}
+
+/* ---- Credits, series, timeline, criteria, lanes, scale, trust card, people, sources (2026-11-29) ---- */
+
+.m12p-series,
+.m12p-credits,
+.m12p-sources,
+.m12p-callout,
+.m12p-second-topic {
+  margin: 1.5rem 0 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: var(--m12-r-box);
+  background-color: var(--tp-vellum);
+}
+
+.m12p-credits {
+  border-left: 3px solid var(--m12-credit);
+}
+
+.m12p-series ul,
+.m12p-credit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.92rem;
+}
+
+.m12p-series a,
+.m12p-credits a,
+.m12p-sources a,
+.m12p-fig a,
+.m12p-figure a {
+  color: var(--m12-accent);
+  overflow-wrap: anywhere;
+}
+
+.m12p-series-k {
+  margin: 0;
+  font-weight: 700;
+}
+
+.m12p-credit-group {
+  margin: 0.6rem 0 0;
+}
+
+.m12p-credit-group > summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-weight: 700;
+}
+
+.m12p-credit-list,
+.m12p-source-list,
+.m12p-credit-lines {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+
+/* One hanging-indent list: the name leads in the UI face, the line follows. */
+.m12p-credit-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.m12p-credit-list li {
+  padding-left: 1.1rem;
+  text-indent: -1.1rem;
+}
+
+.m12p-credit-list li > strong {
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-weight: 600;
+}
+
+.m12p-credit-list li,
+.m12p-source-list li {
+  margin: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.m12p-credit-src,
+.m12p-lic,
+.m12p-muted {
+  color: var(--m12-muted);
+  font-size: 0.86rem;
+}
+
+.m12p-credit {
+  font-family: var(--tp-font-ui, system-ui, sans-serif);
+  font-size: 0.82rem;
+  color: var(--m12-muted);
+  overflow-wrap: anywhere;
+}
+
+.m12p-credit-k {
+  font-weight: 700;
+  color: var(--m12-ink);
+}
+
+.m12p-callout,
+.m12p-second-topic {
+  border-left: 3px solid var(--m12-accent);
+  background-color: var(--tp-prussian-soft);
+}
+
+.m12p-callout blockquote {
+  margin: 0.3rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid var(--m12-ink);
+  font-size: 1.05rem;
+}
+
+.m12p-mark {
+  stroke: var(--m12-ink);
+  stroke-width: var(--m12-stroke-alert);
+}
+
+.m12p-mark.is-claim {
+  fill: var(--m12-ink);
+}
+
+.m12p-mark.is-check {
+  fill: var(--tp-vellum);
+}
+
+.m12p-mark.is-toolfix {
+  fill: var(--tp-stone);
+}
+
+.m12p-rail {
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-svg .m12p-month {
+  fill: var(--m12-muted);
+  letter-spacing: 0.04em;
+}
+
+.m12p-checklink {
+  fill: none;
+  stroke: var(--m12-accent);
+  stroke-width: var(--m12-stroke);
+  stroke-dasharray: 100;
+}
+
+.m12p-checklink.is-legend {
+  stroke-dasharray: none;
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-move {
+  fill: var(--tp-stone);
+  stroke: var(--m12-ink);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-band-rect {
+  fill: var(--tp-prussian-soft);
+  stroke: var(--m12-accent);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-lc.is-control text {
+  font-style: italic;
+}
+
+.m12p-scale-mark {
+  fill: var(--m12-ink);
+}
+
+.m12p-scale-mark.is-cited {
+  fill: var(--tp-vellum);
+  stroke: var(--m12-ink);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+/* Trust card: the word in each cell is the answer; the fill only repeats it. */
+.m12p-tcell {
+  fill: none;
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-tcell.is-yes {
+  fill: var(--m12-accent);
+  stroke: var(--m12-accent);
+}
+
+.m12p-tcell.is-partial {
+  fill: var(--tp-prussian-soft);
+  stroke: var(--m12-accent);
+}
+
+.m12p-tcell.is-not-stated {
+  stroke-dasharray: 3 3;
+}
+
+.m12p-svg .m12p-tv.is-yes text {
+  fill: var(--tp-stone);
+  font-weight: 700;
+}
+
+.m12p-pmark {
+  stroke: var(--m12-ink);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-pmark.is-person {
+  fill: var(--m12-ink);
+}
+
+.m12p-pmark.is-group {
+  fill: var(--tp-vellum);
+  stroke-width: var(--m12-stroke-alert);
+}
+
+.m12p-pmark-dot {
+  fill: var(--m12-ink);
+}
+
+.m12p-pmark.is-tool {
+  fill: var(--tp-stone);
+}
+
+.m12p-people-edge {
+  fill: none;
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke);
+}
+
+.m12p-legend-dashed {
+  stroke: var(--m12-quiet);
+  stroke-width: var(--m12-stroke-strong);
+  stroke-dasharray: 4 3;
+}
+
+.m12p-legend-gap {
+  fill: var(--tp-minium-soft);
+  stroke: var(--m12-alert);
+  stroke-width: var(--m12-stroke-strong);
+}
+
+.m12p-legend-hatch {
+  fill: none;
+  stroke: var(--m12-muted);
+  stroke-width: var(--m12-stroke);
+}
+
+/* Legend strip (shared marks and words) above the captions of the provenance figures. */
+.m12p-legend {
+  margin-top: 0.75rem;
+}
+
+.m12p-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m12p-legend-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.m12p-swatch {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+
+.m12p-people-stage svg {
+  max-width: 100%;
+}
+
+.m12p-people-list,
+.m12p-people-band {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+
+.m12p-people-list h4 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 0.95rem;
+}
+
+.m12p-people-band > li {
+  margin: 0.3rem 0;
+  overflow-wrap: anywhere;
+}
+
+.m12p-people-band summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--m12-accent);
+}
+
+.m12p-edges,
+.m12p-members {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.84rem;
+  color: var(--m12-muted);
+}
+
+.m12p-table q {
+  font-style: italic;
+}
+
+.m12p-srcmark {
+  text-decoration: none;
+}
+
+/* Phones: less frame padding so the drawings get the width (rendered SVG text stays at 11 px or more at 320 px);
+   the people picture is too dense to read at this width, and the ordered list (the same data) stands alone. */
+@media (max-width: 719px) {
+  .m12p {
+    padding: 0 0.5rem;
+  }
+
+  .m12p-fig {
+    padding: 0.5rem 0;
+  }
+
+  /* The drawing alone runs to the screen edges (the site shell keeps a 15 px gutter), so 12-unit SVG text renders
+     at 11 px or more on a 320 px screen. */
+  .m12p-stage {
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+    padding: 0 0.25rem;
+  }
+
+  .m12p-fig figcaption,
+  .m12p-fig > .m12p-controls,
+  .m12p-fig > .m12p-live,
+  .m12p-fig > .m12p-twin,
+  .m12p-fig > .m12p-legend,
+  .m12p-fig > .m12p-note,
+  .m12p-fig > .m12p-console,
+  .m12p-fig > .m12p-console-k {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .m12p-people-stage {
+    display: none;
+  }
+}

@@ -338,8 +338,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "m01": {
         "headline_en": "Two cubes never sum to a cube, but three can",
         "headline_es": "Dos cubos nunca suman otro cubo, pero tres sí pueden",
-        "support_en": "But no two whole-number cubes add up to a third cube, even though three cubes can (3³ + 4³ + 5³ = 6³)",
-        "support_es": "No obstante, ningún par de cubos de números enteros suma otro cubo, aunque tres cubos sí pueden hacerlo (3³ + 4³ + 5³ = 6³)",
+        "support_en": "But no two positive whole-number cubes add up to a third cube, even though three cubes can (3³ + 4³ + 5³ = 6³)",
+        "support_es": "No obstante, la suma de dos cubos de números enteros positivos nunca da otro cubo, aunque con tres cubos sí se puede (3³ + 4³ + 5³ = 6³)",
     },
     "m02": {
         "headline_en": "How are the primes spread along the number line?",
@@ -402,10 +402,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "los matemáticos se preguntaron si en tres dimensiones este conjunto de agujas apuntando en todas direcciones podía encogerse en una superficie plana",
     },
     "m12": {
-        "headline_en": "What a proof checker can and cannot promise",
-        "headline_es": "Lo que revisa un asistente de demostración, y lo que no",
-        "support_en": "Machine-checked proof systems can inspect mathematical arguments step by step, but they check only what has been formalised; no tool guarantees that a lock will never fail.",
-        "support_es": "Los asistentes de demostración formal como Lean 4 revisan paso a paso los argumentos que alguien ha formalizado, pero no garantizan que un candado nunca falle.",
+        "headline_en": "How can you trust a proof too long to read?",
+        "headline_es": "¿Cómo confiar en una demostración demasiado larga?",
+        "support_en": "six things to look at, what was checked in 2026, and the people who made it possible",
+        "support_es": "seis cosas que revisar, lo que se verificó en 2026 y las personas que lo hicieron posible",
     },
     "m13": {
         "headline_en": "For zero mistakes, skip the neighboring letters",
