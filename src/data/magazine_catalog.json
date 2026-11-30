@@ -6817,8 +6817,8 @@
           "M.06"
         ],
         "lineage_mode": "SYNTHESIS · Synthesizes M.01 Lean 4 Modularity, M.03 Tensor Rank & M.06 Fine-Grained Complexity",
-        "title": "Public Lean 4 Repositories and NIST FIPS 203 (ML-KEM): What They State, Side by Side",
-        "subtitle": "Synthesizing Folios M.01, M.03 and M.06: what the README of the public Lean 4 repository anthropics/formal-math, read on 2026-11-28, says it contains (including an eth project that the README says refutes the Exponential Time Hypothesis, a statement this site has not checked), set beside the module-lattice key encapsulation standard NIST FIPS 203 (ML-KEM).",
+        "title": "Reading a Machine-Checked Proof (Second Topic: The ML-KEM Lattice Standard)",
+        "subtitle": "How a reader can trust a proof too long to read: six things to look at, what was checked in 2026, and the people who made it possible. A second, separate topic follows below: the NIST FIPS 203 (ML-KEM) lattice standard.",
         "date_published": "2026-11-07",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
@@ -6928,8 +6928,8 @@
           "retracted": false,
           "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) for Regev, On lattices, learning with errors, random linear codes, and cryptography (Journal of the ACM, 2009), the paper behind the LWE problem used in ML-KEM."
         },
-        "headline": "What a proof checker can and cannot promise",
-        "headline_es": "Lo que revisa un asistente de demostración, y lo que no"
+        "headline": "How can you trust a proof too long to read?",
+        "headline_es": "¿Cómo confiar en una demostración demasiado larga?"
       },
       {
         "folio_id": "M.13",

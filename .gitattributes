@@ -10,3 +10,5 @@ data/folio-citations.cache.json text eol=lf
 src/data/image_council_ledger.json text eol=lf
 skills/toolchain/x08/*.py text eol=lf
 src/toolchain/x08/files/*.json text eol=lf
+# Folio M.12 checks this file's SHA-256 in the browser: its bytes must be the same on every checkout.
+src/data/m12_reading_proof.json text eol=lf

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Folio M.12 (MATH): Public Lean 4 Repositories and NIST FIPS 203 (ML-KEM): What They State, Side by Side."""
+"""Folio M.12 (MATH): Reading a Machine-Checked Proof (hub of a linked series with M.01, M.02 and M.06), followed by a
+second, separate topic: the NIST FIPS 203 (ML-KEM) lattice standard."""
 from __future__ import annotations
 
 SLUG = 'm12'
@@ -13,12 +14,10 @@ FOLIO = {'folio_id': 'M.12',
  'parent_folios': ['M.01', 'M.03', 'M.06'],
  'lineage_mode': 'SYNTHESIS · Synthesizes M.01 Lean 4 Modularity, M.03 Tensor Rank & M.06 '
                  'Fine-Grained Complexity',
- 'title': 'Public Lean 4 Repositories and NIST FIPS 203 (ML-KEM): What They State, Side by Side',
- 'subtitle': "Synthesizing Folios M.01, M.03 and M.06: what the README of the public Lean 4 "
-             'repository anthropics/formal-math, read on 2026-11-28, says it contains (including '
-             'an eth project that the README says refutes the Exponential Time Hypothesis, a '
-             'statement this site has not checked), set beside the module-lattice key encapsulation standard NIST FIPS 203 '
-             '(ML-KEM).',
+ 'title': 'Reading a Machine-Checked Proof (Second Topic: The ML-KEM Lattice Standard)',
+ 'subtitle': 'How a reader can trust a proof too long to read: six things to look at, what was checked in '
+             '2026, and the people who made it possible. A second, separate topic follows below: the '
+             'NIST FIPS 203 (ML-KEM) lattice standard.',
  'date_published': '2026-11-07',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.1',
@@ -234,7 +233,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                 'Formalising a reduction in Lean 4 removes one source of doubt: a theorem whose '
                 'proof uses no sorry and no extra axioms has been checked by the kernel, though '
                 'the statement may still not say what was intended. Moving from factoring to '
-                'module lattices is the current best judgment of how to resist quantum '
+                'module lattices is the current, well-studied judgment of how to resist quantum '
                 'attackers; it is a well-studied bet, not a guarantee.',
  'pullquote': '"Human intuition can be fooled by a long reduction or a subtle edge case. A '
               'proof assistant checks each formal step, but only for the statement as written, '
@@ -451,14 +450,11 @@ DISPATCH = {'kicker': 'FRONTIER LEAN 4 FORMAL VERIFICATION & POST-QUANTUM CRYPTO
 META_3D = ('Module-LWE Crystal Lattice Teaching Surface (illustration, not data)',
  'X: Lattice Module Rank k · Z: Noise Width η · Y: Illustrative Surface (Not Data, Not a Security Estimate)')
 
-ES_TRANSLATION = {'title_es': 'Repositorios públicos de Lean 4 y NIST FIPS 203 (ML-KEM): lo que afirman, '
-             'uno al lado del otro',
- 'subtitle_es': 'Sintetizando los Folios M.01, M.03 y M.06: lo que el README del repositorio '
-                'público de Lean 4 anthropics/formal-math, consultado el 28 de noviembre de 2026, '
-                'dice que contiene (incluido un proyecto eth que, según el README, refuta la '
-                'Hipótesis del Tiempo Exponencial, una afirmación que este sitio no ha '
-                'comprobado), junto al estándar de encapsulamiento de claves con retículos NIST '
-                'FIPS 203 (ML-KEM).',
+ES_TRANSLATION = {'title_es': 'Cómo leer una demostración verificada por máquina (segundo tema: el estándar de '
+             'retículos ML-KEM)',
+ 'subtitle_es': 'Cómo puede una persona confiar en una demostración demasiado larga para leerla: seis cosas '
+                'que revisar, lo que se verificó en 2026 y las personas que lo hicieron posible. Abajo sigue '
+                'un segundo tema, aparte: el estándar de retículos NIST FIPS 203 (ML-KEM).',
  'why_es': 'Un cartón de huevos en 768 dimensiones envuelto en niebla esconde la llave privada; '
            'hasta donde se sabe, ni una computadora cuántica encuentra el valle más cercano con '
            'eficiencia. Es una creencia bien estudiada, no una prueba.',
@@ -483,12 +479,11 @@ ES_TRANSLATION = {'title_es': 'Repositorios públicos de Lean 4 y NIST FIPS 203 
             'tiempo, el ancho del ruido inyecta una niebla controlada que oculta la clave privada '
             'manteniendo los fallos de desencapsulado muy raros (2^-164.8 para ML-KEM-768, según '
             'la Tabla 1 de FIPS 203). Por separado, según su README consultado el 28 de '
-            'noviembre de 2026, el repositorio anthropics/formal-math dice contener cuatro '
-            'proyectos de Lean 4 (zeta23, 3sum-apsp, eth y vp-vnp) y atribuye a "Claude" '
-            'los proyectos eth y vp-vnp (este último afirma que VP ≠ VNP); este sitio no los ha '
+            'noviembre de 2026, el repositorio anthropics/formal-math dice que contiene cuatro proyectos de Lean 4 (zeta23, 3sum-apsp, eth y vp-vnp) y atribuye a "Claude" '
+            'los proyectos eth y vp-vnp (según el README, este último muestra que VP ≠ VNP); este sitio no los ha '
             'compilado. Se retiran las afirmaciones de ediciones anteriores sobre archivos '
             'de Lean concretos. Ninguna de estas herramientas vuelve inquebrantable la '
-            'privacidad: los retículos son la mejor apuesta actual, bien estudiada, no una '
+            'privacidad: los retículos son una apuesta actual bien estudiada, no una '
             'garantía.',
  'bridge_es': 'Folio de cierre del Volumen VI (M.01 + M.03 + M.06 -> M.12), sobre matemáticas '
               'formales, complejidad de grano fino y criptografía post-cuántica.'}

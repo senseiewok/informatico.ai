@@ -4,7 +4,7 @@ description: AI-agnostic formal mathematics and cryptography skill for reading t
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
-# Public Lean 4 Repositories and NIST FIPS 203 (ML-KEM): What They State, Side by Side (Folio M.12)
+# Reading a Machine-Checked Proof (Second Topic: The ML-KEM Lattice Standard) (Folio M.12)
 
 A plain-text companion to the essay at https://informatico.ai/math/m12/ (`M.12 · anthropics/formal-math (as stated in its READMEs) & NIST FIPS 203 ML-KEM Lattices`, `REV 1.1`, redated `2026-11-14`).
 
