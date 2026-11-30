@@ -349,16 +349,17 @@ html[data-plate-theme="paper"] .mrt-root,
   stroke-width: 1.5;
 }
 
+/* SVG text size comes from each element's font-size attribute (viewBox
+   units, at least 15; see SVG_TEXT_UNITS in the module), so no font-size
+   here: a CSS font-size would override the attribute. */
 .mrt-svg-text {
   fill: var(--mrt-ink);
   font-family: var(--mrt-font-sans);
-  font-size: 13px;
 }
 
 .mrt-svg-mono {
   fill: var(--mrt-ink);
   font-family: var(--mrt-font-mono);
-  font-size: 13px;
 }
 
 .mrt-svg-badge-neutral {
@@ -383,8 +384,11 @@ html[data-plate-theme="paper"] .mrt-root,
   fill: var(--mrt-accent);
 }
 
+/* Usual integer bars are outlined, Lean Nat bars are solid (legend in the SVG). */
 .mrt-svg-bar-int {
-  fill: var(--mrt-muted);
+  fill: transparent;
+  stroke: var(--mrt-ink);
+  stroke-width: 1.5;
 }
 
 .mrt-svg-bar-mark {
@@ -540,6 +544,14 @@ html[data-plate-theme="paper"] .mrt-root,
   color: var(--mrt-muted);
   font-family: var(--mrt-font-mono);
   overflow-wrap: anywhere;
+}
+
+.mrt-note {
+  margin: 0;
+  font-size: 0.875rem;
+  padding: 0.45rem 0.7rem;
+  border: 1.5px dashed var(--mrt-amber-border);
+  color: var(--mrt-ink);
 }
 
 .mrt-plain {

@@ -15,9 +15,16 @@
  *   Standard axioms in Lean 4 core (`Init.Core` / `Init.Classical`):
  *     `propext`, `Classical.choice`, `Quot.sound`.
  *   Gap axiom: `sorryAx`.
- *   Compiled-code axioms: `Lean.ofReduceBool` and `Lean.trustCompiler` (Lean 4
- *   compiler-evaluation axioms documented in Lean 4 `Lean.Meta.CollectAxioms`;
- *   in Lean 4.36.0 `native_decide` also emits `<decl>._native.native_decide.ax_*`).
+ *   Native-evaluation axioms: Lean 4.36.0 `src/lean/Lean/Meta/Native.lean`
+ *   (`nativeEqTrue`, "the basis for `native_decide` and `bv_decide`") names
+ *   the axiom it adds with `mkAuxDeclName <| `_native ++ tacticName ++ `ax`,
+ *   which `lean` prints as `<decl>._native.<tactic>.ax_<n>_<m>`; the recorded
+ *   run prints `native_example._native.native_decide.ax_1_1`.
+ *   `Lean.ofReduceBool` and `Lean.trustCompiler` are not defined in Lean
+ *   4.36.0 (`#check` prints "Unknown identifier"; recorded in the data file
+ *   under `reference_cases`), so this module has no rule for them.
+ * - Long `depends on axioms` lists are wrapped by Lean: one name per line,
+ *   continuation lines start with a space (recorded case `wrapped_list`).
  * - Lean 4 natural-number arithmetic (`Init.Prelude` and `Init.Data.Nat.Basic`,
  *   verified against 169 `#eval` outputs from Lean 4.36.0):
  *     `Nat.sub`: subtraction truncates at 0 (`a - b = 0` when `a < b`).
@@ -29,7 +36,11 @@
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const STANDARD_AXIOMS = new Set(["propext", "Classical.choice", "Quot.sound"]);
-const COMPILER_AXIOMS = new Set(["Lean.ofReduceBool", "Lean.trustCompiler"]);
+
+/** Longest pasted text the tools read; the rest is left out with a visible note. */
+export const MAX_INPUT_CHARS = 20000;
+/** Text boxes re-render (and announce) once typing pauses for this long. */
+export const INPUT_DEBOUNCE_MS = 250;
 
 export const STRINGS = Object.freeze({
   en: Object.freeze({
@@ -38,6 +49,8 @@ export const STRINGS = Object.freeze({
     loadErrorFetch: "Could not load the recorded Lean 4.36.0 data file. Nothing is drawn.",
     loadErrorHash:
       "The SHA-256 checksum of the recorded Lean 4.36.0 data file did not match. Nothing is drawn.",
+    inputShortened: (max) =>
+      `Input shortened: only the first ${max.toLocaleString("en-US")} characters were read.`,
     toolA: Object.freeze({
       heading: "Tool A: Axiom-label maker",
       subtitle:
@@ -51,6 +64,11 @@ export const STRINGS = Object.freeze({
       toneSorryLabel: "unfinished: a gap",
       toneCompilerLabel: "trusts compiled code",
       toneCustomLabel: "an extra assumption declared by the author",
+      categoryNeutral: "neutral: standard axiom",
+      categorySorry: "red: unfinished",
+      categoryCompiler: "red: trusts compiled code",
+      categoryCustom: "amber: author-declared",
+      categoryNone: "neutral: no axioms",
       unrecognizedHeading: "I could not read this line",
       caption:
         "This draws what you pasted. It does not run Lean and it does not check anything.",
@@ -92,13 +110,15 @@ export const STRINGS = Object.freeze({
       selfCheckFailTitle: "Self-check mismatch against recorded Lean output",
       selfCheckFailBody: (n, total, ver, list) =>
         `Only ${n} of ${total} cases agreed with Lean ${ver} output. First mismatches: ${list}`,
+      mismatchItem: (a, b, exp, got) =>
+        `(${a}, ${b}): Lean printed (${exp.sub}, ${exp.div}, ${exp.mod}), this page computed (${got.sub}, ${got.div}, ${got.mod})`,
       exampleHeading: "Recorded Lean 4.36.0 example: x - 5 = 0 with x not equal to 5",
       exampleStatement:
         "There is a natural number x with x - 5 = 0 and x not equal to 5 (witness: x = 3).",
       exampleMeta: (cmd, code) => `Command: ${cmd} (exit code ${code})`,
       stripSvgTitle: "Comparison strip for x - 5 from x = 0 to 10 in natural numbers (0, 1, 2, ...)",
       stripSvgDesc:
-        "Horizontal bar comparison showing Lean natural numbers (0, 1, 2, ...) stopping at 0 for x = 0 to 5 while usual integers go from -5 to 0, then both match from 1 to 5.",
+        "Horizontal bar comparison showing Lean natural numbers (0, 1, 2, ...) stopping at 0 for x = 0 to 5 while usual integers go from -5 to 0, then both match from 1 to 5. Solid bars are Lean natural numbers; outlined bars are usual integers.",
       stripCaption: "Recorded Lean 4.36.0 values for x - 5 (x = 0 to 10)",
       colX: "x",
       colNatSub: "Lean Nat (x - 5)",
@@ -112,7 +132,7 @@ export const STRINGS = Object.freeze({
       heading: "Tool C: Lean message plainer",
       subtitle:
         "Paste Lean output to read plain descriptions of supported diagnostics without guessing causes or fixes.",
-      inputLabel: "Paste Lean compiler output",
+      inputLabel: "Paste Lean output",
       sampleButton: "Load recorded Lean 4.36.0 messages",
       clearButton: "Clear",
       emptyPrompt: "Paste Lean output or load the recorded Lean 4.36.0 messages.",
@@ -131,8 +151,8 @@ export const STRINGS = Object.freeze({
           : `Lean did not find a theorem or constant called ${name}.`,
       explainUnsolvedGoals: (loc) =>
         loc
-          ? `Lean stopped with unsolved goals still open at ${loc}.`
-          : "Lean stopped with unsolved goals still open.",
+          ? `Lean reported unsolved goals at ${loc}.`
+          : "Lean reported unsolved goals.",
       explainSorry: (loc) =>
         loc
           ? `Lean printed a warning that this declaration uses 'sorry' at ${loc}.`
@@ -149,10 +169,12 @@ export const STRINGS = Object.freeze({
     loadErrorFetch: "No se pudo cargar el archivo de datos de Lean 4.36.0. No se dibuja nada.",
     loadErrorHash:
       "La suma SHA-256 del archivo de datos de Lean 4.36.0 no coincidió. No se dibuja nada.",
+    inputShortened: (max) =>
+      `Texto recortado: solo se leyeron los primeros ${max.toLocaleString("en-US")} caracteres.`,
     toolA: Object.freeze({
       heading: "Herramienta A: Etiqueta de axiomas",
       subtitle:
-        "Pega líneas del comando #print axioms de Lean para ver como pastillas las suposiciones listadas de cada teorema.",
+        "Pega líneas del comando #print axioms de Lean para ver como etiquetas las suposiciones listadas de cada teorema.",
       inputLabel: "Pega aquí la salida de #print axioms de Lean",
       sampleButton: "Cargar muestra registrada de Lean 4.36.0",
       clearButton: "Limpiar",
@@ -161,7 +183,12 @@ export const STRINGS = Object.freeze({
       toneNeutralLabel: "axioma estándar",
       toneSorryLabel: "sin terminar: un hueco",
       toneCompilerLabel: "confía en código compilado",
-      toneCustomLabel: "una suposición adicional declarada por quien escribió la demostración",
+      toneCustomLabel: "una suposición adicional declarada por el autor",
+      categoryNeutral: "neutral: axioma estándar",
+      categorySorry: "rojo: sin terminar",
+      categoryCompiler: "rojo: confía en código compilado",
+      categoryCustom: "ámbar: declarado por el autor",
+      categoryNone: "neutral: sin axiomas",
       unrecognizedHeading: "No pude leer esta línea",
       caption: "Esto dibuja lo que pegaste. No ejecuta Lean ni comprueba nada.",
       svgTitle: (name) => `Diagrama de etiqueta de axiomas para ${name}`,
@@ -202,6 +229,8 @@ export const STRINGS = Object.freeze({
       selfCheckFailTitle: "Diferencia en la autocomprobación contra la salida de Lean",
       selfCheckFailBody: (n, total, ver, list) =>
         `Solo ${n} de ${total} casos coincidieron con Lean ${ver}. Primeras diferencias: ${list}`,
+      mismatchItem: (a, b, exp, got) =>
+        `(${a}, ${b}): Lean imprimió (${exp.sub}, ${exp.div}, ${exp.mod}), esta página calculó (${got.sub}, ${got.div}, ${got.mod})`,
       exampleHeading: "Ejemplo registrado en Lean 4.36.0: x - 5 = 0 con x distinto de 5",
       exampleStatement:
         "Existe un número natural x con x - 5 = 0 y x distinto de 5 (testigo: x = 3).",
@@ -209,7 +238,7 @@ export const STRINGS = Object.freeze({
       stripSvgTitle:
         "Franja comparativa de x - 5 para x = 0 a 10 en números naturales (0, 1, 2, ...)",
       stripSvgDesc:
-        "Barras horizontales que muestran los números naturales (0, 1, 2, ...) de Lean detenidos en 0 de x = 0 a 5 mientras los enteros habituales van de -5 a 0.",
+        "Barras horizontales que muestran los números naturales (0, 1, 2, ...) de Lean detenidos en 0 de x = 0 a 5 mientras los enteros habituales van de -5 a 0; luego ambos coinciden de 1 a 5. Las barras rellenas son los naturales de Lean; las barras con contorno son los enteros habituales.",
       stripCaption: "Valores registrados de Lean 4.36.0 para x - 5 (x = 0 a 10)",
       colX: "x",
       colNatSub: "Nat en Lean (x - 5)",
@@ -223,7 +252,7 @@ export const STRINGS = Object.freeze({
       heading: "Herramienta C: Lectura clara de mensajes de Lean",
       subtitle:
         "Pega salida de Lean para leer en palabras simples las clases de mensajes admitidas, sin adivinar causas ni proponer cambios.",
-      inputLabel: "Pega aquí la salida del núcleo o verificador de Lean",
+      inputLabel: "Pega aquí la salida del verificador de Lean",
       sampleButton: "Cargar mensajes registrados de Lean 4.36.0",
       clearButton: "Limpiar",
       emptyPrompt: "Pega mensajes de Lean o carga los mensajes registrados de Lean 4.36.0.",
@@ -242,8 +271,8 @@ export const STRINGS = Object.freeze({
           : `Lean no encontró un teorema o constante llamado ${name}.`,
       explainUnsolvedGoals: (loc) =>
         loc
-          ? `Lean se detuvo porque quedaron metas de demostración sin resolver en ${loc}.`
-          : "Lean se detuvo porque quedaron metas de demostración sin resolver.",
+          ? `Lean reportó metas de demostración sin resolver en ${loc}.`
+          : "Lean reportó metas de demostración sin resolver.",
       explainSorry: (loc) =>
         loc
           ? `Lean imprimió una advertencia de que esta declaración usa 'sorry' en ${loc}.`
@@ -315,7 +344,42 @@ export async function verifyDataBundle(bundle) {
   return { ok: true, reason: "ok", expected: bundle.sha256, actual };
 }
 
-/** Classify a single Lean axiom name per Tool A rules. */
+const NATIVE_LAST_SEGMENT = /^ax_\d+(?:_\d+)*$/;
+const NATIVE_TACTIC = /^[A-Za-z_][A-Za-z0-9_!?']*(?:\.[A-Za-z_][A-Za-z0-9_!?']*)*$/;
+
+/**
+ * True when `name` has the shape of the axiom Lean 4.36.0 adds for native
+ * evaluation (`Lean/Meta/Native.lean`, `nativeEqTrue`):
+ * `<decl>._native.<tactic>.ax_<n>[_<m>...]`, for example
+ * `native_example._native.native_decide.ax_1_1`. An author axiom whose name
+ * merely contains "native" (such as `alternative_choice`) does not match.
+ * Linear in the length of `name` (string scans, anchored checks).
+ */
+export function isNativeAxiomName(name) {
+  const s = String(name || "");
+  const lastDot = s.lastIndexOf(".");
+  if (lastDot < 0 || !NATIVE_LAST_SEGMENT.test(s.slice(lastDot + 1))) return false;
+  const head = s.slice(0, lastDot);
+  const marker = "._native.";
+  const k = head.lastIndexOf(marker);
+  let tactic;
+  if (k >= 1) {
+    tactic = head.slice(k + marker.length);
+  } else if (head.startsWith("_native.")) {
+    tactic = head.slice("_native.".length);
+  } else {
+    return false;
+  }
+  return NATIVE_TACTIC.test(tactic);
+}
+
+/**
+ * Classify a single Lean axiom name. One visual rule, shared with the M.12
+ * section: the three standard axioms are neutral; `sorryAx` is red
+ * ("unfinished: a gap"); native-evaluation axioms (see `isNativeAxiomName`)
+ * are red ("trusts compiled code"); any other axiom is amber ("an extra
+ * assumption declared by the author").
+ */
 export function classifyAxiom(name) {
   const trimmed = String(name || "").trim();
   if (STANDARD_AXIOMS.has(trimmed)) {
@@ -324,48 +388,136 @@ export function classifyAxiom(name) {
   if (trimmed === "sorryAx") {
     return { name: trimmed, tone: "red", roleKey: "toneSorryLabel" };
   }
-  if (trimmed.toLowerCase().includes("native") || COMPILER_AXIOMS.has(trimmed)) {
+  if (isNativeAxiomName(trimmed)) {
     return { name: trimmed, tone: "red", roleKey: "toneCompilerLabel" };
   }
   return { name: trimmed, tone: "amber", roleKey: "toneCustomLabel" };
 }
 
-const RE_NO_AXIOMS = new RegExp("^'([^']+)' does not depend on any axioms$");
-const RE_DEPENDS_AXIOMS = new RegExp("^'([^']+)' depends on axioms:\\s*\\[([^\\]]*)\\]$");
-const RE_AXIOM_TOKEN = new RegExp("^[^\\s,\\[\\]]+$");
+/** True for one Lean name as `#print axioms` prints it (plain or «escaped» parts). */
+function isAxiomName(tok) {
+  if (!tok) return false;
+  for (let i = 0; i < tok.length; i += 1) {
+    const ch = tok[i];
+    if (ch === "«") {
+      const close = tok.indexOf("»", i + 1);
+      if (close < 0) return false;
+      i = close;
+    } else if (ch === "»" || ch === "," || ch === "[" || ch === "]" || /\s/.test(ch)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Split "a, b, «c, d»" on commas outside «»; null when any piece is not a name. */
+function splitAxiomNames(listText) {
+  const out = [];
+  let start = 0;
+  let inGuillemets = false;
+  for (let i = 0; i <= listText.length; i += 1) {
+    const ch = listText[i];
+    if (ch === "«") inGuillemets = true;
+    else if (ch === "»") inGuillemets = false;
+    else if ((ch === "," && !inGuillemets) || i === listText.length) {
+      const tok = listText.slice(start, i).trim();
+      if (!isAxiomName(tok)) return null;
+      out.push(tok);
+      start = i + 1;
+    }
+  }
+  return out;
+}
+
+const NO_AXIOMS_SUFFIX = "' does not depend on any axioms";
+const DEPENDS_MARK = "' depends on axioms: [";
 
 /**
- * Parse lines pasted from `#print axioms`.
- * Only exact Lean `#print axioms` lines are recognized; all other non-empty
- * lines are returned verbatim in `unrecognized`.
+ * Parse text pasted from Lean 4.36.0 `#print axioms` (pure function, no DOM).
+ *
+ * Grammar accepted (each line trimmed; CRLF/CR read as LF; blank lines skipped):
+ *   none     := "'" NAME "' does not depend on any axioms"
+ *   depends  := "'" NAME "' depends on axioms: [" LIST "]"
+ *   wrapped  := "'" NAME "' depends on axioms: [" LIST ","
+ *               ( LIST "," )*          -- continuation lines
+ *               LIST "]"               -- last continuation line
+ *   LIST     := AX ( "," AX )*
+ *   NAME     := any non-empty text (apostrophes allowed, e.g. 'h''' for h'')
+ *   AX       := one or more characters other than space, comma, [ ] « »,
+ *               or «...» escaped parts
+ * Lean prints a wrapped list with one name per continuation line, each
+ * starting with a space (recorded case `wrapped_list`).
+ *
+ * Returns { theorems: [{ theorem, axioms: [classifyAxiom(...)], raw }],
+ *           unrecognized: [raw line, ...] }. Every non-blank line that does
+ * not fit the grammar (including every line of an unfinished wrapped list)
+ * is returned verbatim in `unrecognized`; nothing is guessed.
+ * Runs in time linear in the input length.
  */
 export function parseAxiomLines(text) {
-  const normalized = String(text || "").replace(/\r\n?/g, "\n");
+  const lines = String(text || "").replace(/\r\n?/g, "\n").split("\n");
   const theorems = [];
   const unrecognized = [];
-  for (const rawLine of normalized.split("\n")) {
+  let open = null; // { theorem, names, rawLines } while a wrapped list is open
+
+  function closeOpenAsUnrecognized() {
+    if (open) unrecognized.push(...open.rawLines);
+    open = null;
+  }
+
+  for (const rawLine of lines) {
     const line = rawLine.trim();
+    if (open) {
+      if (!line) {
+        closeOpenAsUnrecognized();
+        continue;
+      }
+      const closes = line.endsWith("]");
+      const body = closes ? line.slice(0, -1) : line.endsWith(",") ? line.slice(0, -1) : null;
+      const names = body === null ? null : splitAxiomNames(body);
+      if (!names) {
+        closeOpenAsUnrecognized();
+        // fall through: this line may start something new
+      } else {
+        open.names.push(...names);
+        open.rawLines.push(rawLine);
+        if (closes) {
+          theorems.push({
+            theorem: open.theorem,
+            axioms: open.names.map((n) => classifyAxiom(n)),
+            raw: open.rawLines.join("\n"),
+          });
+          open = null;
+        }
+        continue;
+      }
+    }
     if (!line) continue;
-    const mNone = RE_NO_AXIOMS.exec(line);
-    if (mNone) {
-      theorems.push({ theorem: mNone[1], axioms: [], raw: rawLine });
+    if (line.startsWith("'") && line.endsWith(NO_AXIOMS_SUFFIX) && line.length > NO_AXIOMS_SUFFIX.length + 1) {
+      theorems.push({ theorem: line.slice(1, -NO_AXIOMS_SUFFIX.length), axioms: [], raw: rawLine });
       continue;
     }
-    const mDep = RE_DEPENDS_AXIOMS.exec(line);
-    if (mDep) {
-      const inner = mDep[2].trim();
-      const rawTokens = inner ? inner.split(",").map((s) => s.trim()) : [];
-      if (rawTokens.length > 0 && rawTokens.every((tok) => RE_AXIOM_TOKEN.test(tok))) {
-        theorems.push({
-          theorem: mDep[1],
-          axioms: rawTokens.map((n) => classifyAxiom(n)),
-          raw: rawLine,
-        });
-        continue;
+    const mark = line.startsWith("'") ? line.indexOf(DEPENDS_MARK) : -1;
+    if (mark >= 2) {
+      const theorem = line.slice(1, mark);
+      const rest = line.slice(mark + DEPENDS_MARK.length);
+      if (rest.endsWith("]")) {
+        const names = splitAxiomNames(rest.slice(0, -1));
+        if (names) {
+          theorems.push({ theorem, axioms: names.map((n) => classifyAxiom(n)), raw: rawLine });
+          continue;
+        }
+      } else if (rest.endsWith(",")) {
+        const names = splitAxiomNames(rest.slice(0, -1));
+        if (names) {
+          open = { theorem, names, rawLines: [rawLine] };
+          continue;
+        }
       }
     }
     unrecognized.push(rawLine);
   }
+  closeOpenAsUnrecognized();
   return { theorems, unrecognized };
 }
 
@@ -460,74 +612,121 @@ export function verifyNatGrid(pairs) {
   return { total: pairs.length, agreed, mismatches };
 }
 
-const RE_DIAG_HEADER = new RegExp("^([^\\r\\n]+?):(\\d+):(\\d+):\\s+(error|warning|info)(?:\\([^)]+\\))?:\\s*(.*)$");
-const RE_UNKNOWN_ID = new RegExp("Unknown identifier [`']([^`']+)[`']");
-const RE_UNKNOWN_CONST = new RegExp("Unknown constant [`']([^`']+)[`']");
-const RE_UNSOLVED_GOALS = new RegExp("\\bunsolved goals\\b");
-const RE_DECL_SORRY = new RegExp("declaration uses [`']sorry[`']");
+/**
+ * Keep at most `max` characters of pasted text (without splitting a
+ * surrogate pair). Returns { text, shortened }.
+ */
+export function limitInput(text, max = MAX_INPUT_CHARS) {
+  const s = String(text || "");
+  if (s.length <= max) return { text: s, shortened: false };
+  let end = max;
+  const code = s.charCodeAt(end - 1);
+  if (code >= 0xd800 && code <= 0xdbff) end -= 1;
+  return { text: s.slice(0, end), shortened: true };
+}
 
-function classifyLeanMessageBlock(blockText) {
-  const firstLine = blockText.split("\n", 1)[0];
-  const hdr = RE_DIAG_HEADER.exec(firstLine);
-  const location = hdr ? `line ${hdr[2]}, column ${hdr[3]}` : null;
-  const locationEs = hdr ? `la línea ${hdr[2]}, columna ${hdr[3]}` : null;
+const SEVERITIES = ["error", "warning", "info"];
 
-  const mId = RE_UNKNOWN_ID.exec(firstLine);
-  if (mId) {
-    return {
-      kind: "unknown_identifier",
-      recognized: true,
-      name: mId[1],
-      location,
-      locationEs,
-      verbatim: blockText,
-    };
-  }
-  const mConst = RE_UNKNOWN_CONST.exec(firstLine);
-  if (mConst) {
-    return {
-      kind: "unknown_constant",
-      recognized: true,
-      name: mConst[1],
-      location,
-      locationEs,
-      verbatim: blockText,
-    };
-  }
-  if (RE_UNSOLVED_GOALS.test(firstLine)) {
-    return {
-      kind: "unsolved_goals",
-      recognized: true,
-      name: null,
-      location,
-      locationEs,
-      verbatim: blockText,
-    };
-  }
-  if (RE_DECL_SORRY.test(firstLine)) {
-    return {
-      kind: "declaration_uses_sorry",
-      recognized: true,
-      name: null,
-      location,
-      locationEs,
-      verbatim: blockText,
-    };
-  }
-  return {
-    kind: "unrecognized",
-    recognized: false,
-    name: null,
-    location,
-    locationEs,
-    verbatim: blockText,
-  };
+function isDigit(ch) {
+  return ch >= "0" && ch <= "9";
 }
 
 /**
- * Group pasted Lean output into diagnostic blocks and classify only the four
- * supported message patterns (`Unknown identifier`, `Unknown constant`,
- * `unsolved goals`, `declaration uses 'sorry'`). Never infers causes or fixes.
+ * Read Lean's diagnostic header `<file>:<line>:<col>: <severity>[(<code>)]: <text>`
+ * from one line, where severity is error, warning or info. Returns null when
+ * the line has no such header. Linear: each ": " is checked with bounded,
+ * anchored scans (digits backwards, at most 64 code characters forwards).
+ */
+export function parseDiagHeader(line) {
+  const s = String(line || "");
+  let i = s.indexOf(": ");
+  while (i >= 0) {
+    // backwards: ":<line>:<col>" right before ": "
+    let j = i - 1;
+    let colDigits = 0;
+    while (j >= 0 && colDigits <= 9 && isDigit(s[j])) { j -= 1; colDigits += 1; }
+    if (colDigits >= 1 && colDigits <= 9 && j >= 0 && s[j] === ":") {
+      let k = j - 1;
+      let lineDigits = 0;
+      while (k >= 0 && lineDigits <= 9 && isDigit(s[k])) { k -= 1; lineDigits += 1; }
+      if (lineDigits >= 1 && lineDigits <= 9 && k >= 1 && s[k] === ":") {
+        // forwards: severity, optional (code), then ":" and a space or end
+        const after = i + 2;
+        for (const sev of SEVERITIES) {
+          if (!s.startsWith(sev, after)) continue;
+          let p = after + sev.length;
+          let code = null;
+          if (s[p] === "(") {
+            const codeWindow = s.slice(p + 1, p + 66);
+            const rel = codeWindow.indexOf(")");
+            if (rel < 1 || rel > 64) continue;
+            const close = p + 1 + rel;
+            code = s.slice(p + 1, close);
+            if (/[\s()]/.test(code)) continue;
+            p = close + 1;
+          }
+          if (s[p] !== ":") continue;
+          if (p + 1 < s.length && s[p + 1] !== " ") continue;
+          return {
+            file: s.slice(0, k),
+            line: s.slice(k + 1, j),
+            col: s.slice(j + 1, i),
+            severity: sev,
+            code,
+            message: s.slice(p + 2),
+          };
+        }
+      }
+    }
+    i = s.indexOf(": ", i + 1);
+  }
+  return null;
+}
+
+const UNKNOWN_ID_PREFIX = "Unknown identifier `";
+const UNKNOWN_CONST_PREFIX = "Unknown constant `";
+
+function backtickedName(message, prefix) {
+  if (!message.startsWith(prefix) || !message.endsWith("`")) return null;
+  const name = message.slice(prefix.length, -1);
+  return name && !name.includes("`") ? name : null;
+}
+
+function classifyLeanMessageBlock(blockLines) {
+  const verbatim = blockLines.join("\n");
+  const hdr = parseDiagHeader(blockLines[0]);
+  const base = {
+    kind: "unrecognized",
+    recognized: false,
+    name: null,
+    location: hdr ? `line ${hdr.line}, column ${hdr.col}` : null,
+    locationEs: hdr ? `la línea ${hdr.line}, columna ${hdr.col}` : null,
+    verbatim,
+  };
+  // A message class is recognized only after Lean's own header, with the
+  // severity and exact wording Lean 4.36.0 printed in the recorded runs.
+  if (!hdr) return base;
+  const msg = hdr.message;
+  if (hdr.severity === "error") {
+    const idName = backtickedName(msg, UNKNOWN_ID_PREFIX);
+    if (idName) return { ...base, kind: "unknown_identifier", recognized: true, name: idName };
+    const constName = backtickedName(msg, UNKNOWN_CONST_PREFIX);
+    if (constName) return { ...base, kind: "unknown_constant", recognized: true, name: constName };
+    if (msg === "unsolved goals") return { ...base, kind: "unsolved_goals", recognized: true };
+  }
+  if (hdr.severity === "warning" && msg === "declaration uses `sorry`") {
+    return { ...base, kind: "declaration_uses_sorry", recognized: true };
+  }
+  return base;
+}
+
+/**
+ * Group pasted Lean output into blocks (a block starts at a line with Lean's
+ * diagnostic header; text before the first header is one block) and classify
+ * only the four supported message classes (`Unknown identifier`,
+ * `Unknown constant`, `unsolved goals`, `declaration uses 'sorry'`).
+ * Text without a header is never recognized. Never infers causes or fixes.
+ * Runs in time linear in the input length.
  */
 export function parseLeanMessages(text) {
   const normalized = String(text || "").replace(/\r\n?/g, "\n").trim();
@@ -535,20 +734,14 @@ export function parseLeanMessages(text) {
   const blocks = [];
   let current = [];
   for (const line of normalized.split("\n")) {
-    if (RE_DIAG_HEADER.test(line)) {
-      if (current.length > 0) {
-        blocks.push(current.join("\n"));
-      }
+    if (parseDiagHeader(line)) {
+      if (current.length > 0) blocks.push(current);
       current = [line];
-    } else if (current.length > 0) {
+    } else {
       current.push(line);
-    } else if (line.trim()) {
-      blocks.push(line);
     }
   }
-  if (current.length > 0) {
-    blocks.push(current.join("\n"));
-  }
+  if (current.length > 0) blocks.push(current);
   return blocks.map(classifyLeanMessageBlock);
 }
 
@@ -621,17 +814,28 @@ function wrapSvgText(text, maxChars) {
   return lines;
 }
 
+/*
+ * SVG text sizes, in viewBox units. Every SVG here has a 300-unit-wide
+ * viewBox and is drawn at the width of its container, so the rendered size
+ * is units * (container width / 300). At a 320 px viewport the narrowest
+ * container is about 240 px (scale 0.8), so 15 units render at about 12 px,
+ * above the 11 px floor. tests/test_math_reading_tools.py checks this.
+ */
+export const SVG_VIEWBOX_WIDTH = 300;
+export const SVG_TEXT_UNITS = 15;
+export const SVG_HEADING_UNITS = 16;
+
 function buildAxiomSvg(theoremEntry, dict, idPrefix) {
   const items =
     theoremEntry.axioms.length > 0
       ? theoremEntry.axioms.map((ax) => {
-          const roleLines = wrapSvgText(dict[ax.roleKey], 34);
+          const roleLines = wrapSvgText(dict[ax.roleKey], 30);
           return {
             name: ax.name,
             role: dict[ax.roleKey],
             roleLines,
             tone: ax.tone,
-            height: 32 + roleLines.length * 18,
+            height: 34 + roleLines.length * 20,
           };
         })
       : [{ name: dict.noAxiomsPill, role: "", roleLines: [], tone: "neutral", height: 34 }];
@@ -645,7 +849,7 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
 
   const svg = svgEl("svg", {
     class: "mrt-svg",
-    viewBox: `0 0 300 ${totalHeight}`,
+    viewBox: `0 0 ${SVG_VIEWBOX_WIDTH} ${totalHeight}`,
     role: "img",
     "aria-labelledby": `${titleId} ${descId}`,
   });
@@ -687,10 +891,10 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
         x: "12",
         y: "23",
         class: "mrt-svg-mono",
-        "font-size": "14",
+        "font-size": String(SVG_HEADING_UNITS),
         "font-weight": "700",
       },
-      truncateForSvg(theoremEntry.theorem, 31)
+      truncateForSvg(theoremEntry.theorem, 26)
     )
   );
 
@@ -717,12 +921,12 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
         "text",
         {
           x: "20",
-          y: String(y + 21),
+          y: String(y + 22),
           class: "mrt-svg-mono",
-          "font-size": "13",
+          "font-size": String(SVG_TEXT_UNITS),
           "font-weight": "600",
         },
-        truncateForSvg(item.name, 30)
+        truncateForSvg(item.name, 28)
       )
     );
     item.roleLines.forEach((rLine, lineIdx) => {
@@ -731,9 +935,9 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
           "text",
           {
             x: "20",
-            y: String(y + 41 + lineIdx * 18),
+            y: String(y + 44 + lineIdx * 20),
             class: "mrt-svg-text",
-            "font-size": "13",
+            "font-size": String(SVG_TEXT_UNITS),
           },
           rLine
         )
@@ -746,8 +950,10 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
 }
 
 function buildStripSvg(strip, dict, idPrefix) {
-  const rowH = 26;
-  const topPad = 36;
+  const rowH = 28;
+  const headerH = 36;
+  const legendH = 54;
+  const topPad = headerH + legendH;
   const totalH = topPad + strip.length * rowH + 14;
   const zeroX = 148;
   const unitPx = 15;
@@ -756,7 +962,7 @@ function buildStripSvg(strip, dict, idPrefix) {
 
   const svg = svgEl("svg", {
     class: "mrt-svg",
-    viewBox: `0 0 300 ${totalH}`,
+    viewBox: `0 0 ${SVG_VIEWBOX_WIDTH} ${totalH}`,
     role: "img",
     "aria-labelledby": `${titleId} ${descId}`,
   });
@@ -778,14 +984,45 @@ function buildStripSvg(strip, dict, idPrefix) {
       x: "0",
       y: "0",
       width: "300",
-      height: String(topPad),
+      height: String(headerH),
       class: "mrt-svg-header",
+    })
+  );
+  // Visible legend: solid bar = Lean Nat, outlined bar = usual integer, so
+  // the two bars differ by fill style and by label, not by colour alone.
+  svg.appendChild(
+    svgEl("rect", { x: "12", y: String(headerH + 10), width: "24", height: "9", class: "mrt-svg-bar-nat" })
+  );
+  svg.appendChild(
+    svgEl(
+      "text",
+      { x: "44", y: String(headerH + 20), class: "mrt-svg-text", "font-size": String(SVG_TEXT_UNITS) },
+      dict.colNatSub
+    )
+  );
+  svg.appendChild(
+    svgEl("rect", { x: "12", y: String(headerH + 34), width: "24", height: "9", class: "mrt-svg-bar-int" })
+  );
+  svg.appendChild(
+    svgEl(
+      "text",
+      { x: "44", y: String(headerH + 44), class: "mrt-svg-text", "font-size": String(SVG_TEXT_UNITS) },
+      dict.colIntSub
+    )
+  );
+  svg.appendChild(
+    svgEl("line", {
+      x1: "0",
+      y1: String(topPad),
+      x2: String(SVG_VIEWBOX_WIDTH),
+      y2: String(topPad),
+      class: "mrt-svg-rule",
     })
   );
   svg.appendChild(
     svgEl(
       "text",
-      { x: "10", y: "22", class: "mrt-svg-mono", "font-size": "13", "font-weight": "700" },
+      { x: "10", y: "23", class: "mrt-svg-mono", "font-size": String(SVG_TEXT_UNITS), "font-weight": "700" },
       "x"
     )
   );
@@ -794,10 +1031,10 @@ function buildStripSvg(strip, dict, idPrefix) {
       "text",
       {
         x: String(zeroX),
-        y: "22",
+        y: "23",
         "text-anchor": "middle",
         class: "mrt-svg-text",
-        "font-size": "13",
+        "font-size": String(SVG_TEXT_UNITS),
         "font-weight": "700",
       },
       "0"
@@ -808,10 +1045,10 @@ function buildStripSvg(strip, dict, idPrefix) {
       "text",
       {
         x: "290",
-        y: "22",
+        y: "23",
         "text-anchor": "end",
         class: "mrt-svg-mono",
-        "font-size": "13",
+        "font-size": String(SVG_TEXT_UNITS),
         "font-weight": "700",
       },
       "Nat / Int"
@@ -847,9 +1084,9 @@ function buildStripSvg(strip, dict, idPrefix) {
         "text",
         {
           x: "12",
-          y: String(y + 17),
+          y: String(y + 19),
           class: "mrt-svg-mono",
-          "font-size": "13",
+          "font-size": String(SVG_TEXT_UNITS),
           "font-weight": isWitness ? "700" : "400",
         },
         String(row.x)
@@ -860,18 +1097,18 @@ function buildStripSvg(strip, dict, idPrefix) {
       svg.appendChild(
         svgEl("rect", {
           x: String(zeroX - w),
-          y: String(y + 5),
+          y: String(y + 4),
           width: String(w),
-          height: "6",
+          height: "8",
           class: "mrt-svg-bar-int",
         })
       );
       svg.appendChild(
         svgEl("rect", {
           x: String(zeroX - 2),
-          y: String(y + 13),
+          y: String(y + 15),
           width: "4",
-          height: "7",
+          height: "8",
           class: "mrt-svg-bar-nat",
         })
       );
@@ -880,18 +1117,18 @@ function buildStripSvg(strip, dict, idPrefix) {
       svg.appendChild(
         svgEl("rect", {
           x: String(zeroX),
-          y: String(y + 5),
+          y: String(y + 4),
           width: String(w),
-          height: "6",
+          height: "8",
           class: "mrt-svg-bar-int",
         })
       );
       svg.appendChild(
         svgEl("rect", {
           x: String(zeroX),
-          y: String(y + 13),
+          y: String(y + 15),
           width: String(w),
-          height: "7",
+          height: "8",
           class: "mrt-svg-bar-nat",
         })
       );
@@ -911,10 +1148,10 @@ function buildStripSvg(strip, dict, idPrefix) {
         "text",
         {
           x: "290",
-          y: String(y + 17),
+          y: String(y + 19),
           "text-anchor": "end",
           class: "mrt-svg-mono",
-          "font-size": "13",
+          "font-size": String(SVG_TEXT_UNITS),
         },
         `${row.nat_sub_5} / ${row.int_sub_5}`
       )
@@ -925,6 +1162,47 @@ function buildStripSvg(strip, dict, idPrefix) {
 }
 
 let mountCounter = 0;
+
+const CATEGORY_KEY = Object.freeze({
+  toneNeutralLabel: "categoryNeutral",
+  toneSorryLabel: "categorySorry",
+  toneCompilerLabel: "categoryCompiler",
+  toneCustomLabel: "categoryCustom",
+});
+
+/**
+ * A polite live region that speaks once per settled result: `say(text)`
+ * waits INPUT_DEBOUNCE_MS (restarting on each call) and then writes the text
+ * only if it differs from what the region already holds.
+ */
+function makeAnnouncer(liveEl, signal) {
+  let timer = null;
+  signal.addEventListener("abort", () => clearTimeout(timer));
+  return {
+    say(text) {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (liveEl.textContent !== text) liveEl.textContent = text;
+      }, INPUT_DEBOUNCE_MS);
+    },
+  };
+}
+
+/** Run `fn` once typing pauses for INPUT_DEBOUNCE_MS; `now()` runs it at once. */
+function makeDebounced(fn, signal) {
+  let timer = null;
+  signal.addEventListener("abort", () => clearTimeout(timer));
+  return {
+    schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(fn, INPUT_DEBOUNCE_MS);
+    },
+    now() {
+      clearTimeout(timer);
+      fn();
+    },
+  };
+}
 
 /**
  * Mount Tools A, B, and C inside `root`.
@@ -1028,8 +1306,11 @@ export async function mount(root, options = {}) {
 
     function renderToolA(announceChange) {
       const ta = STRINGS[lang].toolA;
-      const parsed = parseAxiomLines(state.axiomText);
+      const limited = limitInput(state.axiomText);
+      const parsed = parseAxiomLines(limited.text);
       const nodes = [];
+      const shortenedNote = limited.shortened ? STRINGS[lang].inputShortened(MAX_INPUT_CHARS) : null;
+      if (shortenedNote) nodes.push(el("p", { className: "mrt-note" }, shortenedNote));
 
       if (parsed.theorems.length === 0 && parsed.unrecognized.length === 0) {
         nodes.push(el("p", { className: "mrt-plain" }, ta.emptyPrompt));
@@ -1062,7 +1343,7 @@ export async function mount(root, options = {}) {
                     {},
                     el("td", {}, el("code", {}, ax.name)),
                     el("td", {}, ta[ax.roleKey]),
-                    el("td", {}, ax.tone)
+                    el("td", {}, ta[CATEGORY_KEY[ax.roleKey]])
                   )
                 )
               : [
@@ -1071,7 +1352,7 @@ export async function mount(root, options = {}) {
                     {},
                     el("td", {}, ta.noAxiomsPill),
                     el("td", {}, "—"),
-                    el("td", {}, "neutral")
+                    el("td", {}, ta.categoryNone)
                   ),
                 ];
 
@@ -1130,15 +1411,17 @@ export async function mount(root, options = {}) {
       void resultsA.offsetWidth;
       resultsA.classList.add("mrt-result-updated");
       if (announceChange) {
-        liveA.textContent = ta.announce(parsed.theorems.length, parsed.unrecognized.length);
+        const msg = ta.announce(parsed.theorems.length, parsed.unrecognized.length);
+        liveA.textContent = shortenedNote ? `${msg} ${shortenedNote}` : msg;
       }
     }
+    const debouncedA = makeDebounced(() => renderToolA(true), signal);
 
     textareaA.addEventListener(
       "input",
       () => {
         state.axiomText = textareaA.value;
-        renderToolA(true);
+        debouncedA.schedule();
       },
       { signal }
     );
@@ -1153,7 +1436,7 @@ export async function mount(root, options = {}) {
       () => {
         state.axiomText = sampleAxiomText;
         textareaA.value = state.axiomText;
-        renderToolA(true);
+        debouncedA.now();
       },
       { signal }
     );
@@ -1168,7 +1451,7 @@ export async function mount(root, options = {}) {
       () => {
         state.axiomText = "";
         textareaA.value = "";
-        renderToolA(true);
+        debouncedA.now();
       },
       { signal }
     );
@@ -1246,6 +1529,7 @@ export async function mount(root, options = {}) {
       "aria-atomic": "true",
     });
     const resultsB = el("div", { className: "mrt-results" });
+    const announcerB = makeAnnouncer(liveB, signal);
 
     function renderToolB(announceChange) {
       const bStr = STRINGS[lang].toolB;
@@ -1259,10 +1543,11 @@ export async function mount(root, options = {}) {
         numB < 0 ||
         numB > 99
       ) {
+        // Shown in the box and spoken once, through liveB only (no role=alert here).
         resultsB.replaceChildren(
-          el("div", { className: "mrt-alert", role: "alert" }, el("p", { className: "mrt-plain" }, bStr.rangeError))
+          el("div", { className: "mrt-alert" }, el("p", { className: "mrt-plain" }, bStr.rangeError))
         );
-        if (announceChange) liveB.textContent = bStr.rangeError;
+        if (announceChange) announcerB.say(bStr.rangeError);
         return;
       }
 
@@ -1350,13 +1635,7 @@ export async function mount(root, options = {}) {
       void resultsB.offsetWidth;
       resultsB.classList.add("mrt-result-updated");
       if (announceChange) {
-        liveB.textContent = bStr.announce(
-          numA,
-          numB,
-          cmp.sub.lean,
-          cmp.div.lean,
-          cmp.mod.lean
-        );
+        announcerB.say(bStr.announce(numA, numB, cmp.sub.lean, cmp.div.lean, cmp.mod.lean));
       }
     }
 
@@ -1404,10 +1683,7 @@ export async function mount(root, options = {}) {
                 payload.lean_short_version,
                 gridCheck.mismatches
                   .slice(0, 3)
-                  .map(
-                    (m) =>
-                      `(${m.a}, ${m.b}) expected (${m.expected.sub}, ${m.expected.div}, ${m.expected.mod}) vs (${m.computed.sub}, ${m.computed.div}, ${m.computed.mod})`
-                  )
+                  .map((m) => tb.mismatchItem(m.a, m.b, m.expected, m.computed))
                   .join("; ")
               )
             )
@@ -1513,8 +1789,11 @@ export async function mount(root, options = {}) {
 
     function renderToolC(announceChange) {
       const tc = STRINGS[lang].toolC;
-      const items = parseLeanMessages(state.msgText);
+      const limited = limitInput(state.msgText);
+      const items = parseLeanMessages(limited.text);
       const nodes = [];
+      const shortenedNote = limited.shortened ? STRINGS[lang].inputShortened(MAX_INPUT_CHARS) : null;
+      if (shortenedNote) nodes.push(el("p", { className: "mrt-note" }, shortenedNote));
 
       if (items.length === 0) {
         nodes.push(el("p", { className: "mrt-plain" }, tc.emptyPrompt));
@@ -1551,7 +1830,8 @@ export async function mount(root, options = {}) {
           );
         }
         if (announceChange) {
-          liveC.textContent = tc.announce(items.length, recognizedCount);
+          const msg = tc.announce(items.length, recognizedCount);
+          liveC.textContent = shortenedNote ? `${msg} ${shortenedNote}` : msg;
         }
       }
 
@@ -1564,12 +1844,13 @@ export async function mount(root, options = {}) {
       void resultsC.offsetWidth;
       resultsC.classList.add("mrt-result-updated");
     }
+    const debouncedC = makeDebounced(() => renderToolC(true), signal);
 
     textareaC.addEventListener(
       "input",
       () => {
         state.msgText = textareaC.value;
-        renderToolC(true);
+        debouncedC.schedule();
       },
       { signal }
     );
@@ -1584,7 +1865,7 @@ export async function mount(root, options = {}) {
       () => {
         state.msgText = sampleMsgText;
         textareaC.value = state.msgText;
-        renderToolC(true);
+        debouncedC.now();
       },
       { signal }
     );
@@ -1599,7 +1880,7 @@ export async function mount(root, options = {}) {
       () => {
         state.msgText = "";
         textareaC.value = "";
-        renderToolC(true);
+        debouncedC.now();
       },
       { signal }
     );

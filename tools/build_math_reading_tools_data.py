@@ -178,6 +178,40 @@ def build_payload() -> dict:
             "#print axioms native_example\n"
             "#print axioms uses_author_axiom\n",
         ),
+        (
+            # An author axiom whose name happens to contain "native": Lean
+            # lists it like any other declared axiom, so it must stay amber.
+            "author_axiom_named_native",
+            "axiom_alternative.lean",
+            "axiom alternative_choice : 1 = 2\n"
+            "theorem uses_alternative : 1 = 2 := alternative_choice\n"
+            "#print axioms uses_alternative\n",
+        ),
+        (
+            # Lean wraps a long axiom list across lines (one name per line,
+            # continuation lines start with a space).
+            "wrapped_list",
+            "axiom_wrapped.lean",
+            "axiom first_author_assumption_about_widgets : 1 = 1\n"
+            "axiom second_author_assumption_about_widgets : 2 = 2\n"
+            "axiom third_author_assumption_about_widgets : 3 = 3\n"
+            "axiom fourth_author_assumption_about_widgets : 4 = 4\n"
+            "theorem a_rather_long_theorem_name_that_uses_several_author_assumptions :\n"
+            "    1 = 1 ∧ 2 = 2 ∧ 3 = 3 ∧ 4 = 4 :=\n"
+            "  ⟨first_author_assumption_about_widgets, second_author_assumption_about_widgets,\n"
+            "   third_author_assumption_about_widgets, fourth_author_assumption_about_widgets⟩\n"
+            "#print axioms a_rather_long_theorem_name_that_uses_several_author_assumptions\n",
+        ),
+        (
+            # Names with apostrophes: Lean prints them inside the same quotes.
+            "apostrophe_names",
+            "axiom_apostrophe.lean",
+            "theorem h'' : True := trivial\n"
+            "axiom h' : 1 = 2\n"
+            "theorem k' : 1 = 2 := h'\n"
+            "#print axioms h''\n"
+            "#print axioms k'\n",
+        ),
     ]
     axiom_cases = [
         _run_lean_case(cid, fname, src, lean_version)
@@ -245,6 +279,18 @@ def build_payload() -> dict:
         for cid, fname, src in message_sources
     ]
 
+    # Evidence only (not shown as a sample): the names Lean.ofReduceBool and
+    # Lean.trustCompiler are not defined in Lean 4.36.0, so the tool has no
+    # rule for them.
+    reference_cases = [
+        _run_lean_case(
+            "legacy_compiler_names_absent",
+            "ref_legacy_names.lean",
+            "#check Lean.ofReduceBool\n#check Lean.trustCompiler\n",
+            lean_version,
+        ),
+    ]
+
     return {
         "lean_short_version": lean_short,
         "lean_version": lean_version,
@@ -256,6 +302,7 @@ def build_payload() -> dict:
             "counterexample_strip": counterexample_strip,
         },
         "message_cases": message_cases,
+        "reference_cases": reference_cases,
     }
 
 

@@ -78,6 +78,45 @@
         "source": "theorem add_zero_example (n : Nat) : n + 0 = n := rfl\ntheorem em_example (P : Prop) : P ∨ ¬P := Classical.em P\ntheorem unfinished_example : 1 = 2 := by sorry\ntheorem native_example : 2 + 2 = 4 := by native_decide\naxiom authorAssumption : 1 = 2\ntheorem uses_author_axiom : 1 = 2 := authorAssumption\n#print axioms add_zero_example\n#print axioms em_example\n#print axioms unfinished_example\n#print axioms native_example\n#print axioms uses_author_axiom\n",
         "stderr": "",
         "stdout": "axiom_sample.lean:3:8: warning: declaration uses `sorry`\n'add_zero_example' does not depend on any axioms\n'em_example' depends on axioms: [propext, Classical.choice, Quot.sound]\n'unfinished_example' depends on axioms: [sorryAx]\n'native_example' depends on axioms: [native_example._native.native_decide.ax_1_1]\n'uses_author_axiom' depends on axioms: [authorAssumption]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_alternative.lean"
+        ],
+        "exit_code": 0,
+        "id": "author_axiom_named_native",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'uses_alternative' depends on axioms: [alternative_choice]",
+        "source": "axiom alternative_choice : 1 = 2\ntheorem uses_alternative : 1 = 2 := alternative_choice\n#print axioms uses_alternative\n",
+        "stderr": "",
+        "stdout": "'uses_alternative' depends on axioms: [alternative_choice]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_wrapped.lean"
+        ],
+        "exit_code": 0,
+        "id": "wrapped_list",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'a_rather_long_theorem_name_that_uses_several_author_assumptions' depends on axioms: [first_author_assumption_about_widgets,\n fourth_author_assumption_about_widgets,\n second_author_assumption_about_widgets,\n third_author_assumption_about_widgets]",
+        "source": "axiom first_author_assumption_about_widgets : 1 = 1\naxiom second_author_assumption_about_widgets : 2 = 2\naxiom third_author_assumption_about_widgets : 3 = 3\naxiom fourth_author_assumption_about_widgets : 4 = 4\ntheorem a_rather_long_theorem_name_that_uses_several_author_assumptions :\n    1 = 1 ∧ 2 = 2 ∧ 3 = 3 ∧ 4 = 4 :=\n  ⟨first_author_assumption_about_widgets, second_author_assumption_about_widgets,\n   third_author_assumption_about_widgets, fourth_author_assumption_about_widgets⟩\n#print axioms a_rather_long_theorem_name_that_uses_several_author_assumptions\n",
+        "stderr": "",
+        "stdout": "'a_rather_long_theorem_name_that_uses_several_author_assumptions' depends on axioms: [first_author_assumption_about_widgets,\n fourth_author_assumption_about_widgets,\n second_author_assumption_about_widgets,\n third_author_assumption_about_widgets]\n"
+      },
+      {
+        "command": [
+          "lean",
+          "axiom_apostrophe.lean"
+        ],
+        "exit_code": 0,
+        "id": "apostrophe_names",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "'h''' does not depend on any axioms\n'k'' depends on axioms: [h']",
+        "source": "theorem h'' : True := trivial\naxiom h' : 1 = 2\ntheorem k' : 1 = 2 := h'\n#print axioms h''\n#print axioms k'\n",
+        "stderr": "",
+        "stdout": "'h''' does not depend on any axioms\n'k'' depends on axioms: [h']\n"
       }
     ],
     "lean_short_version": "4.36.0",
@@ -1418,7 +1457,22 @@
           "sub": 0
         }
       ]
-    }
+    },
+    "reference_cases": [
+      {
+        "command": [
+          "lean",
+          "ref_legacy_names.lean"
+        ],
+        "exit_code": 1,
+        "id": "legacy_compiler_names_absent",
+        "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+        "output": "ref_legacy_names.lean:1:7: error(lean.unknownIdentifier): Unknown identifier `Lean.ofReduceBool`\nref_legacy_names.lean:2:7: error(lean.unknownIdentifier): Unknown identifier `Lean.trustCompiler`",
+        "source": "#check Lean.ofReduceBool\n#check Lean.trustCompiler\n",
+        "stderr": "",
+        "stdout": "ref_legacy_names.lean:1:7: error(lean.unknownIdentifier): Unknown identifier `Lean.ofReduceBool`\nref_legacy_names.lean:2:7: error(lean.unknownIdentifier): Unknown identifier `Lean.trustCompiler`\n"
+      }
+    ]
   },
-  "sha256": "ab57871a0d8761bb4173ee61892d74b195a08f1151f43302fdc87d2363eebee8"
+  "sha256": "411fed9069757b4c663d4a9a242c6d3e6e7d04a48a5bc54cc8069d46b3d9c917"
 }
