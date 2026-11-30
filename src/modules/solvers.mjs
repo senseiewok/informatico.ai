@@ -1413,12 +1413,14 @@ export function initPlateSolvers(scope = document) {
         if (inlineRise) inlineRise.textContent = `λ = ${lam.toFixed(2)}`;
         const mlap = vlap * (1.493 * lam) * (1.0 - lam);
         const util = (vlap / 18.4) * ((lam * (1.0 - lam)) / 0.1875) * 0.64;
+        const utilRoundedStr = util.toFixed(3);
+        const within = Number(utilRoundedStr) <= 1.0;
         const sf = 3.74 * (0.64 / Math.max(0.1, util));
         if (thrustOut) thrustOut.textContent = `${vlap.toFixed(1)} kN`;
         if (kernOut) kernOut.textContent = `${mlap.toFixed(2)} kN·m`;
-        if (outR2) outR2.textContent = `${util.toFixed(2)} ${util <= 1.0 ? "≤ 1.00 (model)" : "> 1.00 (model)"}`;
-        if (statusOut) statusOut.textContent = util <= 1.0 ? `SF = ${sf.toFixed(2)} (model value)` : "NOTCH SHEAR ABOVE CAPACITY (MODEL)";
-        if (statusBox) statusBox.setAttribute("data-alert", util <= 1.0 ? "false" : "true");
+        if (outR2) outR2.textContent = `${utilRoundedStr} ${within ? "≤ 1.000 (illustrative)" : "> 1.000 (illustrative)"}`;
+        if (statusOut) statusOut.textContent = within ? `SF = ${sf.toFixed(2)} (illustrative)` : "SURROGATE > 1.000 (ILLUSTRATIVE MODEL)";
+        if (statusBox) statusBox.setAttribute("data-alert", within ? "false" : "true");
         return;
       }
       if (slug === "a03") {
@@ -1823,7 +1825,7 @@ export function initPlateSolvers(scope = document) {
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
     const initArchSlug = getActiveSlug() || "a01";
-    if (initArchSlug === "a01" || initArchSlug === "a04") updateArch();
+    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04") updateArch();
   }
 
   // 4. Math Modularity, Spectral, Combinatorics, PFR, Neuro-Symbolic & Complexity Solvers (M.01-M.06)

@@ -559,14 +559,14 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "title_es": "Folio A.02 · Crucigrama de Retículas Recíprocas de Madera (Nexorades)",
         "en": [
             ("NEXORADE", "Reciprocal timber frame where each beam rests upon and supports its neighbor", "Act I"),
-            ("TIMBER", "Wood; the folio's members are GL28h larch and its notch checks follow the style of EN 1995-1-1 (Eurocode 5)", "Act III"),
+            ("TIMBER", "Wood; the folio models assumed GL28h larch bars and cites EN 1995-1-1 (Eurocode 5) for notched beams", "Act III"),
             ("VILLARD", "Medieval sketchbook author, de Honnecourt, whose floor grillages the folio cites among reciprocal frames", "Act I"),
             ("JOINT", "Notched lap connection; in the folio's model an assumed offset at each one gives the dome its rise", "Act III"),
             ("SPAN", "Distance a structure crosses; reciprocal frames let members shorter than the span cover it together", "Act I"),
             ("BEAM", "Short member that rests on its neighbor; Leonardo da Vinci drew such self-supporting arrangements of short poles", "Act I"),
         ],
         "es": [
-            ("MADERA", "Material de los miembros del folio (madera laminada de alerce GL28h); sus revisiones de muesca siguen el estilo de la norma EN 1995-1-1", "Acto III"),
+            ("MADERA", "Material de las barras supuestas del folio (alerce GL28h); el texto cita EN 1995-1-1 para vigas con muescas", "Acto III"),
             ("NEXOR", "Elemento corto que se apoya en su vecino; juntos cubren un claro mayor que cada pieza", "Acto I"),
             ("NUDO", "Unión de traslape con muesca; en el modelo del folio, un desnivel supuesto en cada uno da su elevación a la cúpula", "Acto III"),
             ("VIGA", "Pieza lineal que se apoya sobre su vecina y a la vez sostiene la siguiente", "Acto I"),
