@@ -577,7 +577,7 @@ class MobileContentsBrowserTests(unittest.TestCase):
 
     def test_in_page_jumps_land_below_the_masthead_and_the_jump_bar(self) -> None:
         # One page per kind of sticky stack: act bar, essay bar, Cult Classics rail, Time & Gravity bar, Spanish.
-        routes = ("math/m01/", "es-mx/physics/p01/", "essays/barriers-pores-clocks/", "classics/golf-gti/", "timegravity/t01/")
+        routes = ("math/m01/", "es-mx/physics/p01/", "essays/barriers-pores-clocks/", "engineering/golf-gti/", "timegravity/t01/")
         for width, height, phone in ((375, 812, True), (1280, 800, False)):
             ctx = self.browser.new_context(
                 viewport={"width": width, "height": height}, is_mobile=phone, has_touch=phone, reduced_motion="reduce"

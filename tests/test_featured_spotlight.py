@@ -70,7 +70,7 @@ class FeaturedSpotlightTests(unittest.TestCase):
         is_phys = [("physics" in r["disc_en"].lower() or r["href"].startswith(("physics/", "timegravity/"))) for r in rot]
         self.assertFalse(is_phys[0], rot[0]["code"])
         self.assertLessEqual(sum(is_phys), 2)
-        self.assertIn("classics/mini-jcw/", [r["href"] for r in rot])
+        self.assertIn("engineering/mini-jcw/", [r["href"] for r in rot])
         for rel in ("index.html", "es-mx/index.html"):
             ids = _scan(rel).ids
             order = [ids.index(i) for i in ("tp-featured-edition-desk", "pillar-engineering", "pillar-architecture", "pillar-physics", "pillar-math", "more-heading")]

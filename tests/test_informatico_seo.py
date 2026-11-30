@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 RESEARCH = SRC
 sys.path.insert(0, str(ROOT / "tools"))
+from folios.classics import SPECIAL_FEATURES  # noqa: E402  (special features live under a pillar but are not folios)
 
 import build_longform_folios as builder  # noqa: E402
 from folios.seo_copy import BOUNTY_SEO, FOLIO_SEO, HUB_SEO, PILLAR_SEO  # noqa: E402
@@ -119,7 +120,7 @@ def url_to_file(url: str) -> Path | None:
 
 class SeoCopyBudgets(unittest.TestCase):
     def test_every_essay_has_hand_written_copy_in_both_languages(self):
-        slugs = {d.name for p in PILLARS for d in (RESEARCH / p).iterdir() if d.is_dir()}
+        slugs = {d.name for p in PILLARS for d in (RESEARCH / p).iterdir() if d.is_dir() and d.name not in SPECIAL_FEATURES}
         self.assertEqual(len(slugs), 61)  # +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertEqual(set(FOLIO_SEO), slugs)
 
@@ -156,7 +157,7 @@ class SeoCopyBudgets(unittest.TestCase):
 class BuiltPages(unittest.TestCase):
     def test_45_pages_each_have_a_spanish_twin_with_reciprocal_hreflang(self):
         listed = pages()
-        self.assertEqual(len(listed), 74)  # +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(len(listed), 77)  # +3 special features moved under their pillar (2026-11-29); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         for path, en_file, es_file in listed:
             self.assertTrue(es_file.is_file(), f"missing Spanish twin of /{path}")
             en, es = parse(en_file), parse(es_file)
@@ -183,7 +184,7 @@ class BuiltPages(unittest.TestCase):
             es_html = es_file.read_text(encoding="utf-8")
             self.assertIn('data-es="Ingeniería">Ingeniería</a>', es_html, path)
             self.assertIn('id="tp-lang-toggle" class="tp-tool-btn" type="button" aria-pressed="true" aria-label="EN — Read in English" title="English">EN</button>', es_html, path)
-            if path.count("/") == 2:
+            if path.count("/") == 2 and path.split("/")[1] not in SPECIAL_FEATURES:  # folio-only interface parts
                 self.assertIn('data-es="Por qué importa">Por qué importa</span>', es_html, path)
                 self.assertIn('data-es="I · Historia">I · Historia</a>', es_html, path)
                 if (es_file.parents[3] / "plates" / f"{es_file.parent.name}.jpg").is_file():  # A.15 has no plate (2026-11-28)
@@ -192,7 +193,7 @@ class BuiltPages(unittest.TestCase):
     def test_head_text_comes_from_the_hand_written_copy(self):
         for p in PILLARS:
             for d in (RESEARCH / p).iterdir():
-                if not d.is_dir():
+                if not d.is_dir() or d.name in SPECIAL_FEATURES:
                     continue
                 t_en, d_en, t_es, d_es = FOLIO_SEO[d.name]
                 en, es = parse(d / "index.html"), parse(RESEARCH / "es-mx" / p / d.name / "index.html")

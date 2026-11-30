@@ -119,6 +119,17 @@ Options -Indexes
   RewriteRule ^cf(?:/(.*))?$ https://senseiewok.ai/cf/$1 [R=301,L,QSA]
   RewriteCond %{HTTP_HOST} ^informatico\.ai$ [NC]
   RewriteRule ^es(?:/(.*))?$ https://informatico.ai/es-mx/$1 [R=301,L]
+  # The three cult-classic features moved under their pillar (2026-11-29): the Golf GTI and the MINI JCW to
+  # /engineering/, La Sagrada Familia to /architecture/. The old addresses answer 301 so shared links keep working.
+  # Deploy order: upload the new pages first, then this file, then delete the old classics/ and es-mx/classics/ folders
+  # on the server (the deploy script only uploads, so stale copies would otherwise stay there).
+  # A link without a trailing slash may take two hops (the slash redirect, then this one).
+  RewriteCond %{HTTP_HOST} ^informatico\.ai$ [NC]
+  RewriteRule ^(es-mx/)?classics/golf-gti/?(?:index\.html)?$ https://informatico.ai/$1engineering/golf-gti/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^informatico\.ai$ [NC]
+  RewriteRule ^(es-mx/)?classics/mini-jcw/?(?:index\.html)?$ https://informatico.ai/$1engineering/mini-jcw/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^informatico\.ai$ [NC]
+  RewriteRule ^(es-mx/)?classics/sagrada-familia/?(?:index\.html)?$ https://informatico.ai/$1architecture/sagrada-familia/ [R=301,L]
   RewriteCond %{HTTP_HOST} ^informatico\.ai$ [NC]
   RewriteCond %{ENV:REDIRECT_STATUS} ^$
   RewriteCond %{QUERY_STRING} (?:^|&)lang=es(?:-mx)?(?:&|$) [NC]

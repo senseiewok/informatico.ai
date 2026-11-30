@@ -11,7 +11,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 > **Límite (`ES-MX`):** Monografía educativa independiente. Los valores marcados MODELO ilustran mecanismos geométricos y estructurales únicamente y no constituyen dictámenes ni cálculos de obra. Las dimensiones de la Basílica se atribuyen a Basílica de la Sagrada Família; los paneles pretensados a Ingenia / Arup; los artículos arbitrados se verificaron en Crossref y Scite el 2026-11-15 sin retractaciones.
 
 ## 1. Page and files
-- **Page**: https://informatico.ai/classics/sagrada-familia/#part-6 (Spanish: https://informatico.ai/es-mx/classics/sagrada-familia/#part-6)
+- **Page**: https://informatico.ai/architecture/sagrada-familia/#part-6 (Spanish: https://informatico.ai/es-mx/architecture/sagrada-familia/#part-6)
 - **Models**: `tools/folios/classics/cc02_mechanics.py` (used by the page builder)
 - **Content and data**: `tools/folios/classics/cc02.py` (eight historical moves, five generations relay, 41 sources, copy)
 - **Builder**: `python -X utf8 tools/build_sagrada_masterpiece.py`

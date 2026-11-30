@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.classics import cc03 as C  # noqa: E402
 
-EN = SRC / "classics" / C.SLUG / "index.html"
-ES = SRC / "es-mx" / "classics" / C.SLUG / "index.html"
+EN = SRC / "engineering" / C.SLUG / "index.html"
+ES = SRC / "es-mx" / "engineering" / C.SLUG / "index.html"
 CSS = SRC / "cult-classics.css"
 JS = SRC / "modules" / "cult-classics.mjs"
 PHOTO = SRC / C.EGG["image"]
@@ -277,9 +277,9 @@ class MiniJcwPages(unittest.TestCase):
 
     def test_sitemap_and_llms_list_the_feature(self) -> None:
         xml = (SRC / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(f"<loc>https://informatico.ai/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"<loc>https://informatico.ai/es-mx/classics/{C.SLUG}/</loc>", xml)
-        self.assertIn(f"https://informatico.ai/classics/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
+        self.assertIn(f"<loc>https://informatico.ai/engineering/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"<loc>https://informatico.ai/es-mx/engineering/{C.SLUG}/</loc>", xml)
+        self.assertIn(f"https://informatico.ai/engineering/{C.SLUG}/", (SRC / "llms.txt").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

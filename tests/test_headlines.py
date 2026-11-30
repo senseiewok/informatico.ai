@@ -550,7 +550,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
         pages = [
             ("index.html", "en"), ("es-mx/index.html", "es"), ("engineering/e07/index.html", "en"),
             ("es-mx/bounties/b01/index.html", "es"), ("toolchain/x03/index.html", "en"),
-            ("timegravity/index.html", "en"), ("es-mx/classics/golf-gti/index.html", "es"),
+            ("timegravity/index.html", "en"), ("es-mx/engineering/golf-gti/index.html", "es"),
             ("essays/index.html", "en"), ("toolchain/ai-loop/index.html", "en"), ("about/index.html", "en"),
         ]
         for rel, lang in pages:

@@ -28,8 +28,8 @@ from folios.classics import cc03_mechanics as M  # noqa: E402  (MODEL inputs onl
 
 PINNED_SHA256 = "1fe82316fc2e1f5164fb50eb958fbdcbc6422da35502eff48058a5a686bc9502"
 PAGES = (
-    ROOT / "src" / "classics" / "mini-jcw" / "index.html",
-    ROOT / "src" / "es-mx" / "classics" / "mini-jcw" / "index.html",
+    ROOT / "src" / "engineering" / "mini-jcw" / "index.html",
+    ROOT / "src" / "es-mx" / "engineering" / "mini-jcw" / "index.html",
 )
 
 arg = next((a for a in sys.argv[1:] if a.startswith("--planted-defect")), "")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build CC.03, the MINI -> F56 John Cooper Works Hot Chili cult-classic feature (/classics/mini-jcw/ & /es-mx/classics/mini-jcw/).
+"""Build CC.03, the MINI -> F56 John Cooper Works Hot Chili cult-classic feature (/engineering/mini-jcw/ & /es-mx/engineering/mini-jcw/).
 
 Content lives in tools/folios/classics/cc03.py and mechanics models live in tools/folios/classics/cc03_mechanics.py.
 This module lays out the HTML, generates the schematic SVGs (5-era MINI parade, sketched Brands Hatch parallax
@@ -26,7 +26,7 @@ from folios.classics import cc03_mechanics as M  # noqa: E402
 from folios.seo_copy import BRAND  # noqa: E402
 
 RESEARCH = ROOT / "src"
-PATH = f"classics/{C.SLUG}/"
+PATH = f"engineering/{C.SLUG}/"
 PLATE = RESEARCH / "plates" / "cc03.png"
 
 
@@ -842,8 +842,8 @@ def write_plate() -> None:
 def write_pages(catalog: dict | None = None) -> list[Path]:
     catalog = catalog or B.update_catalogs()
     write_plate()
-    en_dir = RESEARCH / "classics" / C.SLUG
-    es_dir = RESEARCH / B.ES_PREFIX.strip("/") / "classics" / C.SLUG
+    en_dir = RESEARCH / "engineering" / C.SLUG
+    es_dir = RESEARCH / B.ES_PREFIX.strip("/") / "engineering" / C.SLUG
     en_dir.mkdir(parents=True, exist_ok=True)
     es_dir.mkdir(parents=True, exist_ok=True)
     (en_dir / "index.html").write_text(render_page(catalog, "en"), encoding="utf-8")
