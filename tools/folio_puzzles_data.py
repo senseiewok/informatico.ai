@@ -1616,6 +1616,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("ATAJO", "Sustitución instantánea D(t) Δt que omite el ingreso temprano cuando m es positivo", "Acto II"),
         ],
     },
+    "m18": {
+        "title_en": "Folio M.18 · Planar Distinct Distances & 3D Line Lifts Crossword",
+        "title_es": "Folio M.18 · Crucigrama de Distancias Distintas y Rectas en 3D",
+        "en": [
+            ("HEXAGON", "Symmetric 60-degree Eisenstein patch H_3 packing 37 points into 15 distinct distances", "Act II"),
+            ("LATTICE", "Regular planar point array whose integer quadratic norms reuse pairwise spans", "Act I"),
+            ("RHOMBUS", "Unclipped 60-degree 6x6 parallelogram whose obtuse diagonal raises the span count to 20", "Act II"),
+            ("CROSSING", "Planar graph edge-intersection count bounded by e^3 / (64 v^2) when e is at least 4v", "Act IV"),
+            ("RULED", "Doubly curved or singly swept surface family controlled via Salmon's flecnode polynomial", "Act IV"),
+            ("MOTION", "Orientation-preserving planar rotation or translation lifting equal segments to 3D lines", "Act IV"),
+        ],
+        "es": [
+            ("PANAL", "Arreglo hexagonal compacto de sesenta grados donde 37 puntos generan 15 distancias", "Acto II"),
+            ("NORMA", "Forma cuadrática entera que mide longitudes al cuadrado sin redondeo de punto flotante", "Acto II"),
+            ("ROMBO", "Malla de sesenta grados sin recortar cuya diagonal obtusa eleva el conteo de 6x6 a 20", "Acto II"),
+            ("CRUCES", "Intersecciones de aristas acotadas por debajo cuando un grafo alcanza al menos cuatro aristas por vértice", "Acto IV"),
+            ("RECTAS", "Líneas afines en tres dimensiones parametrizadas por la cotangente de la mitad del giro", "Acto IV"),
+            ("REGLA", "Instrumento recto con el que el texto sencillo propone medir el tramo entre cada par de puntos", "Acto I"),
+        ],
+    },
     "cc01": {
         "title_en": "CC.01 · Golf GTI Chassis, Boost & Transaxle Crossword",
         "title_es": "CC.01 · Crucigrama de Chasis, Turbo y Transmisión del Golf GTI",

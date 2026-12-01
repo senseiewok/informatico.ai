@@ -391,6 +391,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Número Cromático del Plano y Husos de Moser",
         "Cómo el huso de Moser de siete vértices, un mosaico hexagonal de siete colores y grafos finitos de cinco colores acotan la ventana de Hadwiger–Nelson.",
     ),
+    "m18": (
+        "Distinct Distances in the Plane & Lattice Bounds",
+        "How square and hexagonal lattices, crossing-number incidences and rigid-motion line lifts in space frame the Erdős distinct distances problem.",
+        "Distancias Distintas en el Plano y Redes",
+        "Cómo las redes cuadradas y hexagonales, los cruces de grafos y los levantamientos de líneas en el espacio acotan las distancias de Erdős.",
+    ),
 }
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
@@ -415,9 +421,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "math": (
         "Mathematics Essays: Lean 4 Repositories & More | Informatico.ai",
-        "Sixteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.",
+        "Eighteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.",
         "Ensayos de Matemáticas: Repositorios Lean 4 y Más | Informatico.ai",
-        "Dieciséis ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y transporte.",
+        "Dieciocho ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y transporte.",
     ),
     "bounties": (
         "Grand Challenges & Open Problems Crucible | Informatico.ai",

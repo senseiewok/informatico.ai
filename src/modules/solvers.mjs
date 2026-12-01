@@ -2638,10 +2638,125 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m17", barrierOut.textContent);
         return;
       }
+      if (slug === "m18") {
+        // Folio M.18: Erdos distinct distances on square grid S_m vs clipped Eisenstein hexagon H_R.
+        // Exact integer quadratic norms match skills/math/m18/verify_m18_distinct_distances.py.
+        const mRaw = parseFloat(mathPrimeInput.value);
+        const rRaw = parseFloat(mathClauseInput.value);
+        const mSide = Number.isFinite(mRaw) ? Math.max(2, Math.min(20, Math.round(mRaw))) : 6;
+        const rHex = Number.isFinite(rRaw) ? Math.max(1, Math.min(10, Math.round(rRaw))) : 3;
+
+        const sqSet = new Set();
+        const rhombSet = new Set();
+        for (let dx = -(mSide - 1); dx <= mSide - 1; dx++) {
+          for (let dy = -(mSide - 1); dy <= mSide - 1; dy++) {
+            if (dx === 0 && dy === 0) continue;
+            if (dx >= 0 && dy >= 0) {
+              sqSet.add(dx * dx + dy * dy);
+            }
+            rhombSet.add(dx * dx + dx * dy + dy * dy);
+          }
+        }
+        const hexSet = new Set();
+        const maxDiff = 2 * rHex;
+        for (let da = -maxDiff; da <= maxDiff; da++) {
+          for (let db = -maxDiff; db <= maxDiff; db++) {
+            if (da === 0 && db === 0) continue;
+            if (Math.abs(da + db) <= maxDiff) {
+              hexSet.add(da * da + da * db + db * db);
+            }
+          }
+        }
+
+        const nSq = mSide * mSide;
+        const dSq = sqSet.size;
+        const dRhomb = rhombSet.size;
+        const sqRatio = (dSq * Math.sqrt(Math.log(nSq))) / nSq;
+        const twoCircleFloor = nSq === 2 ? 1 : Math.ceil(Math.sqrt((nSq - 2) / 2.0));
+
+        const nHex = 3 * rHex * (rHex + 1) + 1;
+        const dHex = hexSet.size;
+        const hexRatio = (dHex * Math.sqrt(Math.log(nHex))) / nHex;
+
+        const lnHex = Math.log(nHex);
+        const sqrtLnHex = Math.sqrt(lnHex);
+        const szekelyCurve = Math.pow(nHex, 0.8);
+        const gkCurve = nHex / lnHex;
+
+        if (pLabel) pLabel.textContent = `m = ${mSide}`;
+        if (cLabel) cLabel.textContent = `R = ${rHex}`;
+        if (inlineP) inlineP.textContent = `m = ${mSide}`;
+        if (barrierOut) {
+          barrierOut.textContent = `S_${mSide} (${nSq} pts): D_sq = ${dSq} · D_sq √(ln n)/n = ${sqRatio.toFixed(4)} · floor ⌈√((n−2)/2)⌉ = ${twoCircleFloor}`;
+        }
+        if (fluxOut) {
+          fluxOut.textContent = `H_${rHex} (${nHex} pts): D_hex = ${dHex} · D_hex √(ln n)/n = ${hexRatio.toFixed(4)} (unclipped ${mSide}×${mSide} rhombus: ${dRhomb})`;
+        }
+        if (ethOut) {
+          ethOut.textContent = `c = 1 curves (n = ${nHex}): n^(4/5) = ${szekelyCurve.toFixed(4)} · n/ln n = ${gkCurve.toFixed(4)} · √(ln n) = ${sqrtLnHex.toFixed(4)}`;
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · S_3 lift: 968 rot. + 280 trans. = 1,248 quads · Ω(n/log n) vs. O(n/√log n)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", hexRatio < sqRatio ? "false" : "true");
+
+        const barScale = Math.max(45.0, dSq, dHex, dRhomb, gkCurve);
+        const mapBarH = (val) => Math.max(8, Math.min(132, Math.round((val / barScale) * 124)));
+        const hSq = mapBarH(dSq);
+        const hHex = mapBarH(dHex);
+        const hRhomb = mapBarH(dRhomb);
+        const hGk = mapBarH(gkCurve);
+        const sqBar = document.getElementById("tp-m18-sq-bar");
+        const hexBar = document.getElementById("tp-m18-hex-bar");
+        const rhombBar = document.getElementById("tp-m18-rhomb-bar");
+        const gkBar = document.getElementById("tp-m18-gk-bar");
+        const sqLbl = document.getElementById("tp-m18-sq-lbl");
+        const hexLbl = document.getElementById("tp-m18-hex-lbl");
+        const rhombLbl = document.getElementById("tp-m18-rhomb-lbl");
+        const gkLbl = document.getElementById("tp-m18-gk-lbl");
+        const m18Status = document.getElementById("tp-m18-status-lbl");
+        if (sqBar) {
+          sqBar.setAttribute("y", String(176 - hSq));
+          sqBar.setAttribute("height", String(hSq));
+        }
+        if (hexBar) {
+          hexBar.setAttribute("y", String(176 - hHex));
+          hexBar.setAttribute("height", String(hHex));
+        }
+        if (rhombBar) {
+          rhombBar.setAttribute("y", String(176 - hRhomb));
+          rhombBar.setAttribute("height", String(hRhomb));
+        }
+        if (gkBar) {
+          gkBar.setAttribute("y", String(176 - hGk));
+          gkBar.setAttribute("height", String(hGk));
+        }
+        if (sqLbl) {
+          sqLbl.setAttribute("y", String(170 - hSq));
+          sqLbl.textContent = String(dSq);
+        }
+        if (hexLbl) {
+          hexLbl.setAttribute("y", String(170 - hHex));
+          hexLbl.textContent = String(dHex);
+        }
+        if (rhombLbl) {
+          rhombLbl.setAttribute("y", String(170 - hRhomb));
+          rhombLbl.textContent = String(dRhomb);
+        }
+        if (gkLbl) {
+          gkLbl.setAttribute("y", String(170 - hGk));
+          gkLbl.textContent = gkCurve.toFixed(2);
+        }
+        if (m18Status) {
+          m18Status.textContent = `S_${mSide} (${nSq} pts): ${dSq} spans · H_${rHex} (${nHex} pts): ${dHex} spans · ${mSide}×${mSide} rhombus: ${dRhomb} spans`;
+        }
+        if (barrierOut) syncSvgStageTelemetry("m18", barrierOut.textContent);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

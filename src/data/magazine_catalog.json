@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 62-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 62,
+  "title": "Informatico.ai — 7-Volume, 63-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 63,
   "pillars": {
     "engineering": [
       {
@@ -7527,6 +7527,124 @@
         },
         "headline": "How many colors keep unit-spaced points apart?",
         "headline_es": "¿Cuántos colores separan puntos a distancia uno?"
+      },
+      {
+        "folio_id": "M.18",
+        "slug": "m18",
+        "pillar": "math",
+        "category_code": "M",
+        "parent_folios": [
+          "M.11",
+          "M.14",
+          "M.16",
+          "M.17"
+        ],
+        "lineage_mode": "CONTINUATION · Extends M.11 Polynomial Partitioning, M.14 Lattice Norms & M.17 Planar Distance Graphs",
+        "title": "Distinct Distances in the Plane: Square vs. Hexagonal Lattices, Rigid-Motion Lifts & the Open Log-Root Gap",
+        "subtitle": "How integer norms on square and hexagonal lattices compress pairwise spans, how three-dimensional rigid-motion lines lift planar distances into space, and why a logarithmic root gap stays open.",
+        "date_published": "2026-12-01",
+        "date_redated": "2026-12-01",
+        "current_edition": "REV 1.0",
+        "status_badge": "INCIDENCE GEOMETRY BOUNDS · REV 1.0",
+        "primary_kernel": "skills/math/m18/verify_m18_distinct_distances.py",
+        "governing_law": "Ω(n / log n) ≤ g(n) ≤ O(n / √log n) · d_sq² = Δx² + Δy² · d_hex² = Δa² + Δa Δb + Δb² · D(P) ≥ n²(n − 1)² / Q(P)",
+        "colophon": {
+          "identifier": "M.18 · Planar Distinct Distances & 3D Rigid-Motion Line Lifts · REV 1.0",
+          "kernels": "Square Grid S_m · Eisenstein Hexagon H_R · Cauchy–Schwarz Quadruples · Rational 3D SE+(2) Line Lift",
+          "benchmarks": "Computed offline: S_6 (36 pts, D_sq = 19, Q = 115,120, CS floor = 14, D√(ln n)/n = 0.9991) · H_3 (37 pts, D_hex = 15, Q = 175,248, CS floor = 11, D√(ln n)/n = 0.7704, unclipped 6×6 rhombus = 20) · S_3 3D lift (5,184 quadruples: 968 finite-z rotations + 280 translations = 1,248, 0 false intersections)",
+          "bridge": "Extends M.11/M.14/M.16/M.17 · Quadratic integer norms, crossing-number incidences and 3D line partitioning"
+        },
+        "sliders": [
+          {
+            "label": "Square Grid Side (m)",
+            "min": 2,
+            "max": 20,
+            "step": 1,
+            "value": 6,
+            "unit": "m = "
+          },
+          {
+            "label": "Hexagon Lattice Radius (R)",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 3,
+            "unit": "R = "
+          }
+        ],
+        "steps": [
+          "Stage 1 (Two-Circle Intersections and Integer Lattice Ceilings): Pick any two distinct points p_1 and p_2 from an n-point planar set P with D = D(P) non-zero pairwise distances. Every remaining point lies on one of D concentric circles around p_1 and one of D concentric circles around p_2, and two distinct circles meet in at most 2 points, giving n − 2 ≤ 2 D² and the elementary floor D(P) ≥ ⌈√((n − 2)/2)⌉. On the upper side (Erdős 1946, DOI 10.2307/2305092), the m × m square grid S_m = {0..m − 1}² keeps squared distances inside integers Δx² + Δy² ≤ 2(m − 1)². At m = 6 (36 points), the 3–4–5 Pythagorean tie 0² + 5² = 3² + 4² = 25 drops 20 offset pairs to D_sq(6) = 19.",
+          "Stage 2 (Clipped Eisenstein Hexagons vs. Unclipped Rhombi): Replacing the square grid with the 60-degree triangular lattice (x, y) = (a + b/2, (√3/2) b) turns squared distances into Eisenstein integer norms Δa² + Δa Δb + Δb². Shape matters as much as lattice angle: an unclipped 6 × 6 sixty-degree rhombus {0..5}² stretches its obtuse diagonal to 3 × 5² = 75 and yields 20 distinct distances—one worse than S_6. Clipping to the symmetric hexagonal patch H_R = {|a|, |b|, |a + b| ≤ R} of n_hex = 3R(R + 1) + 1 points caps the norm at 4R²; at R = 3, H_3 holds 37 points yet determines 15 distinct distances (ratio D_hex √(ln 37) / 37 = 0.7704 vs. 0.9991 on S_6).",
+          "Stage 3 (Cauchy–Schwarz Quadruples and Crossing-Number Bounds): Writing m_r for the number of ordered point pairs at distance r > 0 gives ∑ m_r = n(n − 1) and equal-length quadruple count Q(P) = ∑ m_r². Cauchy–Schwarz yields D(P) ≥ n²(n − 1)² / Q(P), producing integer lower bounds of 14 on S_6 (Q = 115,120) and 11 on H_3 (Q = 175,248). To bound Q(P) or point-curve incidences on arbitrary point sets, Székely (1997, DOI 10.1017/S0963548397002976) combined Szemerédi–Trotter incidence geometry (1983, DOI 10.1007/BF02579194) with graph crossing numbers: Euler's planar edge ceiling e ≤ 3v − 6 gives cr(G) ≥ e − 3v + 6, and vertex sampling at p = 4v / e when e ≥ 4v yields cr(G) ≥ e³ / (64 v²).",
+          "Stage 4 (Elekes–Sharir–Guth–Katz 3D Rigid-Motion Line Lifts and the Open Gap): Elekes and Sharir (2011, DOI 10.1017/S0963548311000137; arXiv:1005.0982) mapped equal-length pairs (p, q) and (p', q') to orientation-preserving planar rigid motions carrying p to p' and q to q'. Parameterizing proper rotations by center (c_x, c_y) and z = cot(θ/2) sends (p, p') to an affine line ℓ_{p,p'}(z) in ℝ³. Across all 5,184 ordered pair-quadruples of S_3, this folio's rational verifier finds 0 false intersections and splits all 1,248 equal-length quadruples into 968 finite-z rotations (280 half-turns at z = 0) plus 280 parallel translations. Guth and Katz (2015, DOI 10.4007/annals.2015.181.1.2; arXiv:1011.4105) applied polynomial ham-sandwich partitioning and Salmon's flecnode polynomial on ruled surfaces to reach g(n) ≥ c n / log n, leaving the √(log n) gap to O(n / √log n) open."
+        ],
+        "readouts": [
+          {
+            "label": "Square Grid S_m Distances",
+            "value": "S_6 (36 pts): D_sq = 19 · D_sq √(ln n)/n = 0.9991 · floor ⌈√((n−2)/2)⌉ = 5"
+          },
+          {
+            "label": "Hexagonal Patch H_R Distances",
+            "value": "H_3 (37 pts): D_hex = 15 · D_hex √(ln n)/n = 0.7704 (unclipped 6×6 rhombus: 20)"
+          },
+          {
+            "label": "Unit-Prefactor Curves (c = 1 at n_hex)",
+            "value": "c = 1 curves (n = 37): n^(4/5) = 17.9706 · n/ln n = 10.2467 · √(ln n) = 1.9002"
+          },
+          {
+            "label": "3D Lift & Open Window (Fixed Text)",
+            "value": "Fixed Text · S_3 lift: 968 rot. + 280 trans. = 1,248 quads · Ω(n/log n) vs. O(n/√log n)"
+          }
+        ],
+        "spec_plate": {
+          "division": "MODEL PLATE · PLANAR DISTINCT DISTANCES & 3D LINE LIFTS",
+          "title": "Square Grid S_m, Hexagonal Eisenstein Patch H_R & Rational SE+(2) Line Intersections",
+          "body": "Offline Python verification (skills/math/m18/verify_m18_distinct_distances.py) recomputes integer squared-distance sets, Pythagorean collision witnesses, Cauchy–Schwarz quadruple floors, dense-graph crossing thresholds, and rational Fraction intersections of lifted rigid-motion lines across S_3. Asymptotic bounds Ω(n / log n) and O(n / √log n) carry unspecified positive constants; Readout 3 evaluates uncalibrated unit-prefactor (c = 1, natural-log) reference curves.",
+          "meta": "References: Erdős 1946 (DOI 10.2307/2305092) · Szemerédi & Trotter 1983 (DOI 10.1007/BF02579194) · Székely 1997 (DOI 10.1017/S0963548397002976) · Elekes & Sharir 2011 (DOI 10.1017/S0963548311000137) · Guth & Katz 2015 (DOI 10.4007/annals.2015.181.1.2)"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE M.18-A · WHY AN UNCLIPPED 60-DEGREE RHOMBUS LOSES TO A SQUARE",
+          "body": "Taking 0 ≤ a, b < 6 on the 60-degree basis produces 36 points, matching S_6 in size, yet stretches the obtuse corner-to-corner span to Δa² + Δa Δb + Δb² = 25 + 25 + 25 = 75 against 2 × 25 = 50 on the square. That extra reach adds high-norm values and lifts the count to 20 distances, whereas clipping to the symmetric hexagon |a|, |b|, |a + b| ≤ 3 caps norms at 36 and drops 37 points to 15."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE M.18-B · PURE TRANSLATIONS SIT AT INFINITE SLOPE IN THE 3D LIFT",
+          "body": "The line ℓ_{p,p'}(z) uses z = cot(θ/2) to record every proper rotation by θ ∈ (0, 2π) carrying p to p', including 180-degree half-turns at z = 0 around the midpoint (p + p')/2. When q − p equals q' − p', the motion is a pure translation (θ → 0, z → ∞): the two lifted lines share the direction (−Δy/2, Δx/2, 1) and stay parallel in ℝ³ rather than meeting at finite z."
+        },
+        "skill": {
+          "filename": "planar-distinct-distances-SKILL.md",
+          "name": "planar-distinct-distances",
+          "description": "AI-agnostic skill for Erdős distinct distances in the plane: integer norms on square grids and clipped Eisenstein hexagons, Cauchy–Schwarz quadruple bounds, crossing-number density guards, and rational 3D rigid-motion line lifts.",
+          "rules": [
+            "Deduplicate planar lattice distances via integer quadratic forms (Δx² + Δy² on Z² and Δa² + Δa Δb + Δb² on the 60-degree Eisenstein lattice) rather than floating-point square roots.",
+            "Clip finite 60-degree lattice samples to the symmetric hexagon H_R = {|a|, |b|, |a + b| ≤ R} (3R(R + 1) + 1 points) rather than an unclipped m × m rhombus, and state plainly that H_R is an upper-bound construction rather than a global minimum.",
+            "Enforce the edge-density guard e ≥ 4v before applying the cubic crossing-number bound cr(G) ≥ e³ / (64 v²), falling back to Euler's linear floor max(0, e − 3v + 6) on sparser graphs.",
+            "Separate unit-prefactor scaling curves (n / ln n and n / √(ln n) with c = 1) from asymptotic Ω and O theorems whose constants are not calibrated on small grids."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-01",
+            "summary": "REV 1.0 (Published 2026-12-01): Volume VII Mathematics folio on Erdős distinct distances in the plane, pairing integer norms on square grids and clipped Eisenstein hexagons with Cauchy–Schwarz quadruple bounds and rational 3D rigid-motion line intersections.",
+            "opus": "Independent verification: all seven cited DOIs resolved on Crossref and Scite on 2026-12-01 with zero retraction notices; preprint abstracts (arXiv:1005.0982, arXiv:1011.4105, arXiv:1102.5391) were read and cited strictly for what those abstracts state. All lattice counts, Pythagorean collisions, crossing guards, and 3D Fraction line intersections are recomputed offline by skills/math/m18/verify_m18_distinct_distances.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "16 MIN READ",
+        "word_count": "3,500 WORDS",
+        "scite": {
+          "doi": "10.4007/annals.2015.181.1.2",
+          "fetched_on": "2026-12-01",
+          "citing_publications": 546,
+          "supporting": 10,
+          "mentioning": 738,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite Smart Citation Index entry for Guth & Katz, \"On the Erdős distinct distances problem in the plane\" (Annals of Mathematics, DOI 10.4007/annals.2015.181.1.2), fetched 2026-12-01 [observed: Scite ML citation classification, accessed 2026-12-01]: 546 citing publications, with 10 supporting, 738 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that paper rather than this folio."
+        },
+        "headline": "Honeycomb pegs share more spans than squares",
+        "headline_es": "Las clavijas en panal repiten más distancias"
       }
     ]
   },
@@ -7650,9 +7768,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP & PLANE CHROMATIC BOUNDS · 14 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP & Plane Chromatic Bounds",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), and Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC & DISTINCT DISTANCES · 15 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic & Distinct Distances",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), and Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -7668,7 +7786,8 @@
         "m14",
         "m15",
         "m16",
-        "m17"
+        "m17",
+        "m18"
       ]
     }
   ]

@@ -440,6 +440,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "Seven hexagonal tiles narrower than one unit keep every matching pair farther apart, while finite unit-distance graphs push the floor to five colors.",
         "support_es": "Siete losetas hexagonales más estrechas que una unidad mantienen más lejos a cada par del mismo color, mientras grafos finitos de distancia unidad elevan el piso a cinco colores.",
     },
+    "m18": {
+        "headline_en": "Honeycomb pegs share more spans than squares",
+        "headline_es": "Las clavijas en panal repiten más distancias",
+        "support_en": "Thirty-seven pegs in a compact honeycomb patch share even more lengths than thirty-six pegs on a square grid, leaving fifteen spans instead of nineteen.",
+        "support_es": "Treinta y siete clavijas en un parche de panal repiten más distancias que treinta y seis clavijas en una cuadrícula cuadrada, dejando quince tramos en vez de diecinueve.",
+    },
     # ------------------------------------------------------------------ Open problems
     "b01": {
         "headline_en": "How many numbers fit before two sums collide?",
