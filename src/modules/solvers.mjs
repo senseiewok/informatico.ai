@@ -1871,7 +1871,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m01: ["p = ", "α = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -1894,6 +1894,137 @@ export function initPlateSolvers(scope = document) {
           if (pkText) pkText.textContent = `PMP Co-State Taper (P_k = ${t0} \u2192 Convex-Loss Arc)`;
           if (modesText) modesText.textContent = `${modesInt} Modes`;
         }
+        return;
+      }
+
+      if (slug === "m01") {
+        // Folio M.01: Exact Fermat exponent classification (p in [2, 11]) & Shimura genus dim S_2(Gamma_0(N)) (N in [2, 37]).
+        const pRaw = parseFloat(mathPrimeInput.value);
+        const nRaw = parseFloat(mathClauseInput.value);
+        const pVal = Number.isFinite(pRaw) ? Math.max(2, Math.min(11, Math.round(pRaw))) : 5;
+        const nVal = Number.isFinite(nRaw) ? Math.max(2, Math.min(37, Math.round(nRaw))) : 2;
+        if (pLabel) pLabel.textContent = `p = ${pVal}`;
+        if (cLabel) cLabel.textContent = `N = ${nVal}`;
+        if (inlineP) inlineP.textContent = `p = ${pVal}`;
+
+        const supDigits = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+        const toSup = (num) => String(num).split("").map((ch) => supDigits[ch] || ch).join("");
+
+        let expSummary = "";
+        if (pVal === 2) {
+          expSummary = "p = 2: 3² + 4² = 5² exists (Pythagorean; Fermat claim starts at p ≥ 3)";
+        } else if (pVal === 3) {
+          expSummary = "p = 3: Euler 1770 descent (16 ∤ 2³ blocks Frey 2⁻⁸ scaling; prime p ≥ 5 needed)";
+        } else if (pVal === 5 || pVal === 7 || pVal === 11) {
+          expSummary = `p = ${pVal} (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)${toSup(2 * pVal)} · Ribet level N = 2`;
+        } else if (pVal === 4) {
+          expSummary = "p = 4: Fermat infinite descent on x⁴ + y⁴ = z² (base case d = 4)";
+        } else if (pVal % 4 === 0) {
+          expSummary = `p = ${pVal}: reduces via (a${toSup(pVal / 4)})⁴ to d = 4 (Fermat infinite descent)`;
+        } else {
+          let oddPrime = pVal;
+          for (const q of [3, 5, 7, 11]) {
+            if (pVal % q === 0) {
+              oddPrime = q;
+              break;
+            }
+          }
+          const kQuot = pVal / oddPrime;
+          const tail = oddPrime === 3 ? "Euler 1770 case" : "Frey–Ribet–Wiles case";
+          expSummary = `p = ${pVal}: reduces via (a${toSup(kQuot)})${toSup(oddPrime)} to odd prime q = ${oddPrime} (${tail})`;
+        }
+
+        const gcdInt = (a, b) => {
+          let x = Math.abs(a);
+          let y = Math.abs(b);
+          while (y !== 0) {
+            const t = x % y;
+            x = y;
+            y = t;
+          }
+          return x;
+        };
+        const eulerPhi = (m) => {
+          let res = m;
+          let rem = m;
+          for (let f = 2; f * f <= rem; f += 1) {
+            if (rem % f === 0) {
+              while (rem % f === 0) rem = Math.floor(rem / f);
+              res -= Math.floor(res / f);
+            }
+          }
+          if (rem > 1) res -= Math.floor(res / rem);
+          return res;
+        };
+
+        let mu = 1;
+        let nu2 = nVal % 4 === 0 ? 0 : 1;
+        let nu3 = nVal % 9 === 0 ? 0 : 1;
+        let remN = nVal;
+        for (let q = 2; q * q <= remN; q += 1) {
+          if (remN % q === 0) {
+            let qPow = 1;
+            while (remN % q === 0) {
+              remN = Math.floor(remN / q);
+              qPow *= q;
+            }
+            mu *= Math.floor(qPow / q) * (q + 1);
+            if (nu2 !== 0) {
+              const chi4 = q === 2 ? 0 : q % 4 === 1 ? 1 : -1;
+              nu2 *= 1 + chi4;
+            }
+            if (nu3 !== 0) {
+              const chi3 = q === 3 ? 0 : q % 3 === 1 ? 1 : -1;
+              nu3 *= 1 + chi3;
+            }
+          }
+        }
+        if (remN > 1) {
+          const q = remN;
+          mu *= q + 1;
+          if (nu2 !== 0) {
+            const chi4 = q === 2 ? 0 : q % 4 === 1 ? 1 : -1;
+            nu2 *= 1 + chi4;
+          }
+          if (nu3 !== 0) {
+            const chi3 = q === 3 ? 0 : q % 3 === 1 ? 1 : -1;
+            nu3 *= 1 + chi3;
+          }
+        }
+
+        let nuInf = 0;
+        for (let d = 1; d <= nVal; d += 1) {
+          if (nVal % d === 0) {
+            nuInf += eulerPhi(gcdInt(d, Math.floor(nVal / d)));
+          }
+        }
+        const dimS2 = Math.floor((12 + mu - 3 * nu2 - 4 * nu3 - 6 * nuInf) / 12);
+        const cuspNote = dimS2 === 0 ? "zero cusp space" : "nonzero cusp forms";
+
+        if (barrierOut) {
+          barrierOut.textContent = expSummary;
+        }
+        if (fluxOut) {
+          fluxOut.textContent = `dim S₂(Γ₀(${nVal})) = ${dimS2} (μ = ${mu}, ν₂ = ${nu2}, ν₃ = ${nu3}, ν_∞ = ${nuInf}; ${cuspNote})`;
+        }
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · 2^o(n) stated by its README (not checked here)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · 29,511 theorems per README (not built here)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+        const stage5Dot = document.getElementById("tp-svg-stage-5");
+        if (stage4Dot) {
+          const usesFrey = pVal === 5 || pVal === 7 || pVal === 10 || pVal === 11;
+          stage4Dot.setAttribute("r", usesFrey ? "9" : "7");
+        }
+        if (stage5Dot) {
+          const closesAtZero = pVal >= 3 && dimS2 === 0;
+          stage5Dot.setAttribute("fill", closesAtZero ? "var(--tp-verdigris)" : "var(--tp-minium)");
+          stage5Dot.setAttribute("r", dimS2 === 0 ? "7" : "9");
+        }
+        syncSvgStageTelemetry("m01", `${expSummary} · dim S₂(Γ₀(${nVal})) = ${dimS2}`);
         return;
       }
 

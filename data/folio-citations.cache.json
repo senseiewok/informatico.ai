@@ -7741,16 +7741,16 @@
     "unclassified": 0
   },
   "scite:10.2307/2118559": {
-    "citing_publications": 2170,
+    "citing_publications": 2279,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Annals of Mathematics",
-    "mentioning": 1292,
+    "mentioning": 1306,
     "retracted": false,
     "supporting": 8,
     "title": "Modular Elliptic Curves and Fermat's Last Theorem",
-    "total_smart_citations": 1339,
+    "total_smart_citations": 1353,
     "unclassified": 39,
     "year": 1995
   },

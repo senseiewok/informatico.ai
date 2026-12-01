@@ -873,7 +873,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("RIBET", "Demostró en 1986 el descenso de nivel conocido como conjetura épsilon", "Acto I"),
             ("CURVA", "Curva elíptica semiestable que Frey asoció a un hipotético contraejemplo, y que no debería ser modular", "Acto I"),
             ("LEAN", "Asistente de demostración que usa un repositorio público cuyo README afirma contener una demostración formal completa del Último Teorema de Fermat (no comprobado aquí)", "Acto IV"),
-            ("PRIMO", "Los exponentes primos p desde 3 son los casos del argumento; para p = 2 sí hay soluciones, como 3² + 4² = 5²", "Acto III"),
+            ("PRIMO", "Los exponentes primos impares p desde 5 usan la curva semiestable de Frey; p = 3 cae por descenso cúbico y p = 2 admite 3² + 4² = 5²", "Acto III"),
         ],
     },
     "m02": {
