@@ -6,341 +6,432 @@ SLUG = 'a02'
 
 PILLAR = 'architecture'
 
-FOLIO = {'folio_id': 'A.02',
- 'slug': 'a02',
- 'pillar': 'architecture',
- 'category_code': 'A',
- 'title': 'Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery',
- 'subtitle': 'Structural kinematics of bolt-free reciprocal timber frames where each beam rests on its neighbor with '
-             'a vertical step at each lap, converting global shell thrust into localized bending.',
- 'date_published': '2026-10-25',
- 'date_redated': '2026-11-14',
- 'current_edition': 'REV 1.3',
- 'status_badge': 'REDATED REV 1.3',
- 'primary_kernel': 'tools/tectonic_verify.py',
- 'governing_law': 'M_lap = V_lap a (1 − λ) · τ_d ≤ k_v f_{v,d}',
- 'colophon': {'identifier': 'A.02 · Reciprocal Timber Gridshells',
-              'kernels': '1:50 Nexorade Bay + 1:5 Notched Lap Joint',
-              'benchmarks': 'Model values: M_lap = 5.15 kN·m (a = 0.373 m, λ = 0.25) · utilization 0.64 and SF 3.74 are illustrative',
-              'bridge': 'Reciprocal Load Sharing'},
- 'steps': ['Stage 1 (4-Valence Reciprocal Fan): Four GL28h larch members interlock in a pinwheel loop so '
-           'no more than two members meet at any point.',
-           'Stage 2 (Eccentricity-Induced Dome Rise): An assumed vertical offset e_z = 85 mm at each lap joint '
-           'tilts each member; repeated around the fan, this gives the dome its rise.',
-           'Stage 3 (Notch Shear & Bending Check, in the style of EN 1995-1-1): With V_lap = 18.4 kN, λ = 0.25 and an '
-           'assumed member length L = 1.493 m (a = λL = 0.373 m), M_lap = 18.4 × 0.373 × 0.75 = 5.15 kN·m. The '
-           'default notch utilization 0.64 is an illustrative baseline rescaled by the sliders below, not a full design check.',
-           'Stage 4 (1:5 CNC Dovetail Shear-Block Node): A proposed node in which hardwood beech dowels and EPDM gaskets '
-           'carry shear without exposed steel plates (design proposal, not tested).'],
- 'readouts': [{'label': 'Joint Shear Force (V_lap)', 'value': '18.4 kN'},
-              {'label': 'Induced Bending Moment (Model)', 'value': '5.15 kN·m'},
-              {'label': 'Notch Utilization (Illustrative)', 'value': '0.64 ≤ 1.00 (model)'},
-              {'label': 'Buckling Factor (Illustrative)', 'value': 'SF = 3.74 (model value)'}],
- 'spec_plate': {'division': 'CSI MASTERFORMAT 06 18 00 / 06 13 23',
-                'title': 'GL28h Larch Reciprocal Gridshell Member & Beech Shear-Key Kit (Node A-08)',
-                'body': '5-axis CNC-milled glued laminated larch timber with pre-compressed beechwood shear keys and '
-                        'concealed self-tapping full-thread reinforcement screws (f_{m,k} = 28 MPa, f_{v,k} = 3.5 '
-                        'MPa).',
-                'meta': 'Design proposal, not a product · EN 14080 is the glued-laminated timber product standard such members would need to meet'},
- 'sidenote_1': {'kicker': 'SIDENOTE A.02 · SHORT MEMBERS, NOTCHED LAPS',
-                'body': 'Reciprocal frames let members shorter than the span cover it together (Popovic Larsen 2007, DOI '
-                        '10.4324/9780080556000). The trade-off is bending and shear at every notch, which EN 1995-1-1 '
-                        'and notch-fracture reviews ask designers to check (Jockwer, Steiger, and Frangi 2014, DOI '
-                        '10.1061/(ASCE)ST.1943-541X.0000838).'},
- 'skill': {'filename': 'reciprocal-timber-nexorade-SKILL.md',
-           'name': 'reciprocal-timber-nexorade',
-           'description': 'AI-agnostic structural timber engineering skill for reciprocal gridshells (nexorades), '
-                          'engagement ratio kinematics, and Eurocode 5 notched lap joint verification.',
-           'rules': ['Compute reciprocal lap bending moment M_lap = V_lap * a * (1 - lambda_lap) for engagement ratio '
-                     'lambda_lap = a / L.',
-                     'Verify Eurocode 5 notched joint shear utilization tau_d / (k_v * f_{v,d}) <= 1.0 using effective '
-                     'depth h_eff.',
-                     'Provide full-thread self-tapping screw reinforcement perpendicular to grain where tension '
-                     'splitting stress exceeds f_{t,90,d}.']},
- 'revisions': [{'edition': 'REV 1.3',
-                'date': '2026-11-14',
-                'summary': 'REV 1.3 (Redated 2026-11-14): Grounding revision. The model does not prove gridshells safe; '
-                           'earlier SAFE / PASS claims, buckling claims from COMPAS, '
-                           'and an unsourced 60% embodied carbon reduction claim are withdrawn; '
-                           'the utilization 0.64 and SF 3.74 are now labeled illustrative values. The bending moment '
-                           'now states its assumed member length (L = 1.493 m), the invented Song and Leonardo scenes '
-                           'are replaced by a plain account.',
-                'opus': 'Review: references checked by DOI in Crossref and the Scite index; Scite search found no '
-                        'source for the 4x-6x span claim, so it was removed.'},
-               {'edition': 'REV 1.2',
-                'date': '2026-11-02',
-                'summary': 'REV 1.2 (Redated 2026-11-02): Added a notched lap joint shear utilization and a gridshell '
-                           'buckling factor SF = 3.74, with the portable reciprocal-timber-nexorade skill.',
-                'opus': 'Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier \'verified\' '
-                        'wording is withdrawn in REV 1.3: nothing was built, tested or checked against EN 1995-1-1.'},
-               {'edition': 'REV 1.1',
-                'date': '2026-11-01',
-                'summary': 'REV 1.1 (Redated 2026-11-01): Added CSI 06 18 00 CNC glulam specification plate and '
-                           'perpendicular-to-grain splitting reinforcement check.',
-                'opus': 'Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier \'verified\' '
-                        'wording for k_v = 0.78 and utilization 0.64 is withdrawn in REV 1.3: these are illustrative values.'},
-               {'edition': 'REV 1.0',
-                'date': '2026-10-25',
-                'summary': 'REV 1.0 (Published 2026-10-25): Initial publication of reciprocal nexorade kinematics and '
-                           '1:5 CNC lap joinery.',
-                'opus': 'Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier \'verified\' '
-                        'wording is withdrawn in REV 1.3.'}],
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1016/j.jobe.2019.100867',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 19,
-           'supporting': 0,
-           'mentioning': 8,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Asefi & Bahremandi-Tolou, Design challenges of reciprocal frame structures in architecture (DOI 10.1016/j.jobe.2019.100867), checked 2026-11-08: 19 citing publications (0 supporting, 8 mentioning, 0 contrasting) and no retraction notice. The paper reviews reciprocal frame design; it does not check this folio\'s numbers.'},
- 'volume': 1,
- 'volume_code': 'VOL. 01',
- 'sliders': [{'label': 'Reciprocal Engagement Ratio (λ = a / L)',
-              'min': 0.15,
-              'max': 0.45,
-              'step': 0.01,
-              'value': 0.25,
-              'unit': 'λ = '},
-             {'label': 'Notched Lap Shear Force (V_lap)',
-              'min': 8.0,
-              'max': 32.0,
-              'step': 0.4,
-              'value': 18.4,
-              'unit': ' kN'}]}
+_SCITE_RECORD = {
+    'doi': '10.1016/j.jobe.2019.100867',
+    'fetched_on': '2026-11-30',
+    'citing_publications': 19,
+    'supporting': 0,
+    'mentioning': 8,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30] for '
+        'Asefi & Bahremandi-Tolou, Design challenges of reciprocal frame structures in architecture '
+        '(DOI 10.1016/j.jobe.2019.100867): 19 citing publications (distinct from statement tallies: '
+        '0 supporting, 8 mentioning, 0 contrasting) and no retraction notice. '
+        "That paper reviews reciprocal frame geometry and joints; it does not check this folio's assumed numbers."
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'history_lead': 'In Northern Song China, timber "rainbow bridges" crossed the Bian River at Kaifeng as woven arches '
-                 'of short logs without river piers. One such bridge appears in the twelfth-century scroll Along the '
-                 'River During the Qingming Festival. Each log rests on its neighbors, so pieces shorter than the '
-                 'crossing carry the span together. Leonardo da Vinci later sketched similar self-supporting loops '
-                 'of short poles in sheets now bound in the Codex Atlanticus. Builders and engineers now call these '
-                 'mutually supporting loops reciprocal frames (Popovic Larsen 2007, DOI 10.4324/9780080556000); the form-finding literature also calls them nexorades (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011).',
- 'history_body': "From Villard de Honnecourt's medieval floor grillages and Leonardo da Vinci's Codex Atlanticus sketches "
-                 'to contemporary timber pavilions, reciprocal frames weave short bars into closed polygonal fans. '
-                 'Olga Popovic Larsen (2007, Reciprocal Frame Architecture, DOI 10.4324/9780080556000) explains how '
-                 'each member rests on the next so no node gathers many beams. Douthe and Baverel (2009, DOI '
-                 '10.1016/j.compstruc.2009.06.011) formulate nexorade geometry through dynamic relaxation, while '
-                 'Asefi and Bahremandi-Tolou (2019, DOI 10.1016/j.jobe.2019.100867) review architectural design '
-                 'challenges. Designers could pair open tools such as compas-dev/compas '
-                 '(https://github.com/compas-dev/compas; 3D graphic statics in DOI 10.1016/j.cad.2015.01.006) with '
-                 'EN 1995-1-1 timber checks. This folio does not run those tools and makes no embodied-carbon claim; '
-                 'its numbers come from the lap-moment formula shown.',
- 'pullquote': 'A reciprocal timber frame replaces the congested multi-axis steel node with a woven rhythm of short, '
-              'lap-jointed beams—where every member both supports its neighbor and is supported in return.',
- 'pullquote_cite': "Editorial Synthesis · From the Song Dynasty Rainbow Bridges & Da Vinci's Codex Atlanticus to "
-                   'Modern Timber Gridshells',
- 'chronology': [('11th–12th c.',
-                 'Northern Song Builders',
-                 'Woven timber rainbow bridges (hongqiao) cross the Bian River at Kaifeng without piers in the water.'),
-                ('c. 1480s–1510s',
-                 'Leonardo da Vinci',
-                 'Sketches self-supporting arrangements of short poles, later collected in the Codex Atlanticus.'),
-                ('1975',
-                 'Frei Otto & Ted Happold',
-                 'Erect the Mannheim Multihalle timber gridshell by lifting a flat hemlock lath lattice into a '
-                 'funicular shell.'),
-                ('2009–2011',
-                 'Douthe & Baverel; Gelez, Aubry & Vaudeville',
-                 'Apply dynamic relaxation to nexorade form-finding (DOI 10.1016/j.compstruc.2009.06.011) and study the bending resistance and stiffness of a simple nexorade (DOI 10.1260/0266-3511.26.4.331).'),
-                ('2026',
-                 'Informatico.ai Folio A.02',
-                 'A teaching model of the reciprocal lap moment, with an illustrative buckling factor (SF = 3.74) and '
-                 'an assumed joint stiffness.')],
- 'intuition_lead': 'Under gravity, a reciprocal frame couples member bending, shear, and joint flexibility across '
-                   'every bar in the loop (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). In '
-                   'slender timber shells, local joint splitting and elastic buckling can govern before '
-                   'compressive crushing. Here, an assumed vertical step e_z = 85 mm tilts each stacked bar to give '
-                   'the fan its rise, while the in-plane engagement arm a = lambda_lap * L enters this folio\'s '
-                   'simplified lap-moment formula M_lap = V_lap * a * (1 - lambda_lap) (for general reciprocal frame '
-                   'behavior, see Popovic Larsen 2007, DOI 10.4324/9780080556000, and Asefi and Bahremandi-Tolou '
-                   '2019, DOI 10.1016/j.jobe.2019.100867). With V_lap = 18.4 kN, lambda = 0.25, and assumed member '
-                   'length L = 1.493 m, a = 0.373 m and M_lap = 5.15 kN·m. EN 1995-1-1 checks notched shear as '
-                   'tau_d <= k_v * f_{v,d}; splitting at re-entrant notch corners is a documented failure mode '
-                   '(Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838) often reinforced '
-                   'with fully threaded self-tapping screws (Dietsch and Brandner 2015, DOI '
-                   '10.1016/j.conbuildmat.2015.04.028). Utilization 0.64 and buckling factor 3.74 are illustrative '
-                   'values, not a full design check by a qualified engineer.',
- 'intuition_body': 'In an Euler buckling estimate, critical load N_cr = pi^2 E I_eff / (k L_trib)^2 depends on the '
-                   'rotational stiffness K_phi of the lap joints. This folio assumes K_phi = 142 kN·m/rad for a screwed '
-                   'lap joint; that value is an assumption, not taken from a test or EN 1995-1-1. With illustrative '
-                   'N_cr = 1,280 kN against design force N_d = 342 kN, the ratio is 1,280 / 342 = 3.74. These are '
-                   'teaching values; the folio makes no claim about embodied carbon.',
- 'walkthrough': ['Experiment 1 (Sweep Engagement Ratio): Drag Slider 1 (λ = a / L) from 0.15 to 0.45 at V_lap = '
-                 '18.4 kN. Watch M_lap climb from 3.50 to 6.80 kN·m as the lap moves inward toward mid-span.',
-                 'Experiment 2 (Test the Surrogate Alert & Node): With λ = 0.25, raise Slider 2 (V_lap) to about 28.8 kN to see illustrative utilization pass 1.00, then inspect the 4-beam SVG weave below.',
-                 'Experiment 3 (Read the Companion Skill): Download reciprocal-timber-nexorade SKILL.md below; it '
-                 'summarizes the lap-moment formula, notch shear ratio, and screw-reinforcement rule as a study aid, '
-                 'not a design code.'],
- 'human_ai_shift': "Reciprocal frames are hard to adjust by hand because tilting one beam shifts every neighbor's "
-                   'elevation (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011). A designer could pair '
-                   'compas-dev/compas (https://github.com/compas-dev/compas; graphic statics in DOI '
-                   '10.1016/j.cad.2015.01.006) with FEniCS/dolfinx (DOI 10.1145/3524456) to explore geometry and '
-                   'prepare cutting data. This folio names those tools as options; it did not run them.',
- 'sources': ['Leonardo da Vinci (c. 1478–1519). Codex Atlanticus. Biblioteca Ambrosiana, Milan.',
-             'Otto, F., & Hennicke, J. (1974). IL 10: Gitterschalen / Grid Shells. Institute for Lightweight '
-             'Structures, Stuttgart.',
-             'Popovic Larsen, O. (2007). Reciprocal Frame Architecture. Architectural Press / Routledge. DOI: '
-             '10.4324/9780080556000.',
-             'Douthe, C., & Baverel, O. (2009). Design of nexorades or reciprocal frame systems with the dynamic '
-             'relaxation method. Computers & Structures, 87(21–22), 1296–1307. DOI: 10.1016/j.compstruc.2009.06.011.',
-             'Gelez, S., Aubry, S., & Vaudeville, B. (2011). Behavior of a Simple Nexorade or Reciprocal Frame '
-             'System. International Journal of Space Structures, 26(4), 331–342. DOI: 10.1260/0266-3511.26.4.331.',
-             'Jockwer, R., Steiger, R., & Frangi, A. (2014). State-of-the-Art Review of Approaches for the Design of '
-             'Timber Beams with Notches. Journal of Structural Engineering, 140(3). DOI: '
-             '10.1061/(ASCE)ST.1943-541X.0000838.',
-             'Dietsch, P., & Brandner, R. (2015). Self-tapping screws and threaded rods as reinforcement for '
-             'structural timber elements – A state-of-the-art report. Construction and Building Materials, 97, '
-             '78–89. DOI: 10.1016/j.conbuildmat.2015.04.028.',
-             'Asefi, M., & Bahremandi-Tolou, M. (2019). Design challenges of reciprocal frame structures in '
-             'architecture. Journal of Building Engineering, 26, 100867. DOI: 10.1016/j.jobe.2019.100867.',
-             'CEN (2004). EN 1995-1-1, Eurocode 5: Design of timber structures — Part 1-1: General — Common rules and '
-             'rules for buildings.',
-             'CEN (2013). EN 14080, Timber structures — Glued laminated timber and glued solid timber — Requirements.',
-             'Akbarzadeh, M., Van Mele, T., & Block, P. (2015). On the equilibrium of funicular polyhedral frames and '
-             'convex polyhedral force diagrams. Computer-Aided Design, 63, 118–128. DOI: 10.1016/j.cad.2015.01.006. '
-             '(Cited for graphic statics; compas-dev/compas, https://github.com/compas-dev/compas, is a separate '
-             'open-source framework.)',
-             'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). Construction of Arbitrary Order '
-             'Finite Element Degree-of-Freedom Maps on Polygonal and Polyhedral Cell Meshes (FEniCS/dolfinx, '
-             'https://github.com/FEniCS/dolfinx). ACM Transactions on Mathematical Software, 48(2), 18:1–18:23. DOI: '
-             '10.1145/3524456.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Reciprocal 4-beam nexorade weave and '
-        'Euler buckling margin">\n'
+FOLIO = {
+    'folio_id': 'A.02',
+    'slug': 'a02',
+    'pillar': 'architecture',
+    'category_code': 'A',
+    'title': 'Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery',
+    'subtitle': (
+        'An architectural and statics explanation, not a structural design method: how reciprocal '
+        'timber frames rest each short beam on its neighbor with a vertical lap step, and why '
+        'none of the teaching numbers here may be used on a real structure.'
+    ),
+    'date_published': '2026-10-25',
+    'date_redated': '2026-11-14',
+    'current_edition': 'REV 1.3',
+    'status_badge': 'REDATED REV 1.3',
+    'primary_kernel': 'tools/folios/architecture/a02.py',
+    'kernel_verdict': 'Not independently verified',
+    'kernel_verdict_es': 'Sin verificación independiente',
+    'governing_law': 'M_lap = V_lap a (1 − λ) (a = λL, L = 1.493 m assumed) · τ_d ≤ k_v f_{v,d}',
+    'colophon': {
+        'identifier': 'A.02 · Reciprocal Timber Gridshells · Teaching Model',
+        'kernels': '1:50 Nexorade Bay + 1:5 Notched Lap Joint (Illustrative)',
+        'benchmarks': (
+            'Model & illustrative values: M_lap = 5.15 kN·m (L = 1.493 m assumed, λ = 0.25) · '
+            'surrogates 0.640 and SF 3.74 illustrative'
+        ),
+        'bridge': 'Reciprocal Load Sharing (Teaching Explanation)',
+    },
+    'steps': [
+        (
+            'Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch members interlock in a '
+            'pinwheel loop so only two members meet at any lap.'
+        ),
+        (
+            'Stage 2 (Assumed Lap Step): An assumed vertical offset e_z = 85 mm at each lap tilts '
+            'every stacked bar to illustrate dome rise (not solved by the sliders).'
+        ),
+        (
+            'Stage 3 (Lap Bending Formula): Under assumed L = 1.493 m, V_lap = 18.4 kN, and '
+            'λ = 0.25 (a = 0.373 m), M_lap = V_lap a (1 − λ) = 5.15 kN·m; the 0.640 surrogate '
+            'scales with M_lap, not Eurocode 5 notch shear.'
+        ),
+        (
+            'Stage 4 (1:5 Shear-Block Concept Sketch): Untested node concept with beech dowels '
+            'and gaskets; no number here may size a real timber joint.'
+        ),
+    ],
+    'readouts': [
+        {'label': 'Joint Shear Force (V_lap)', 'value': '18.4 kN'},
+        {'label': 'Induced Bending Moment (Model)', 'value': '5.15 kN·m'},
+        {'label': 'Lap-Moment Surrogate (Illustrative)', 'value': '0.640 ≤ 1.000 (illustrative)'},
+        {'label': 'Surrogate Buckling Ratio (Illustrative)', 'value': 'SF = 3.74 (illustrative)'},
+    ],
+    'spec_plate': {
+        'division': 'CSI MASTERFORMAT 06 18 00 / 06 13 23 (CONCEPT NOTE, NOT A SPEC)',
+        'title': 'Concept Sketch: Glulam Reciprocal Member & Shear-Key Node A-08',
+        'body': (
+            'Untested architectural concept sketch for milled glulam larch bars with beech shear '
+            'keys and full-thread screws (illustrative f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa; '
+            'no number here may be used on a real structure).'
+        ),
+        'meta': 'Concept sketch only · not tested or certified · EN 14080 / EN 1995-1-1 cited for reference only',
+    },
+    'sidenote_1': {
+        'kicker': 'SIDENOTE A.02 · SHORT MEMBERS, NOTCHED LAPS',
+        'body': (
+            'Reciprocal frames span openings wider than any single bar (Popovic Larsen 2007, '
+            'DOI 10.4324/9780080556000). Every notch introduces bending and perpendicular-to-grain '
+            'splitting stress reviewed by Jockwer, Steiger, and Frangi (2014, DOI '
+            '10.1061/(ASCE)ST.1943-541X.0000838).'
+        ),
+    },
+    'skill': {
+        'filename': 'reciprocal-timber-nexorade-SKILL.md',
+        'name': 'reciprocal-timber-nexorade',
+        'description': (
+            'AI-agnostic teaching skill for reciprocal timber frame (nexorade) lap-moment statics '
+            'and moment-scaled surrogate readouts. Explanation only, not a structural design method.'
+        ),
+        'rules': [
+            (
+                'Scope: this skill is an explanation of a teaching model, not a structural design '
+                'method, and none of its numbers may be used on a real structure.'
+            ),
+            (
+                'Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio '
+                'lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * '
+                '(1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to '
+                '11.82 kN·m across the slider grid).'
+            ),
+            (
+                'Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes '
+                'util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares '
+                'the displayed 3-decimal value Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at '
+                'V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and '
+                '(0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util)).'
+            ),
+        ],
+    },
+    'revisions': [
+        {
+            'edition': 'REV 1.3',
+            'date': '2026-11-14',
+            'summary': (
+                'REV 1.3 (Redated 2026-11-14): Grounding pass. Withdrew earlier SAFE, COMPAS, '
+                '4x-6x span, and 60% carbon claims; stated assumed L = 1.493 m, labeled 0.640 and '
+                'SF = 3.74 as moment-scaled surrogates, and set the non-design boundary across '
+                'Act I, Spanish summary, and SKILL.md.'
+            ),
+            'opus': 'References checked in Crossref and Scite; browser slider thresholds verified.',
+        },
+        {
+            'edition': 'REV 1.2',
+            'date': '2026-11-02',
+            'summary': (
+                'REV 1.2 (Redated 2026-11-02): Added surrogate utilization 0.640, buckling ratio '
+                'SF = 3.74, and the companion skill.'
+            ),
+            'opus': 'Earlier verified wording withdrawn in REV 1.3; nothing was built or code-checked.',
+        },
+        {
+            'edition': 'REV 1.1',
+            'date': '2026-11-01',
+            'summary': 'REV 1.1 (Redated 2026-11-01): Added CSI 06 18 00 concept note and screw note.',
+            'opus': 'Earlier verified wording for k_v = 0.78 and 0.64 withdrawn in REV 1.3.',
+        },
+        {
+            'edition': 'REV 1.0',
+            'date': '2026-10-25',
+            'summary': 'REV 1.0 (Published 2026-10-25): Initial reciprocal nexorade teaching folio.',
+            'opus': 'Earlier verified wording withdrawn in REV 1.3.',
+        },
+    ],
+    'reading_time': '22 MIN READ',
+    'word_count': '3,960 WORDS',
+    'scite': dict(_SCITE_RECORD),
+    'volume': 1,
+    'volume_code': 'VOL. 01',
+    'sliders': [
+        {
+            'label': 'Reciprocal Engagement Ratio (λ = a / L)',
+            'min': 0.15,
+            'max': 0.45,
+            'step': 0.01,
+            'value': 0.25,
+            'unit': 'λ = ',
+        },
+        {
+            'label': 'Notched Lap Shear Force (V_lap)',
+            'min': 8.0,
+            'max': 32.0,
+            'step': 0.4,
+            'value': 18.4,
+            'unit': ' kN',
+        },
+    ],
+}
+
+_DROPCAP = (
+    'In Northern Song China, timber rainbow bridges arched across the Bian River at Kaifeng '
+    'using woven short logs, as depicted in the twelfth century handscroll Along the River During the Qingming Festival. '
+    'No stone piers stood in the water below. Each log rested upon its neighbors along a shared '
+    'timber loop so short pieces carried the wide river crossing together. Centuries later, '
+    'Leonardo da Vinci sketched self-supporting grids of short wooden poles on sheets now '
+    'preserved inside the Codex Atlanticus. Modern builders call these woven rings reciprocal '
+    'frames, while structural geometry researchers also call their spatial lattices nexorades. '
+    'Resting one bar partway along another bends the supporting wood away from its end supports. '
+    'This folio is an explanation, not a structural design method, and none of its numbers may be used on a real structure.'
+)
+
+_ACT1_BODY = (
+    "Olga Popovic Larsen (2007, DOI 10.4324/9780080556000) surveys Villard de Honnecourt's "
+    'medieval floor grillages alongside modern reciprocal frames where each short bar rests on '
+    'the next. Douthe and Baverel (2009, DOI 10.1016/j.compstruc.2009.06.011) solve nexorade '
+    'geometry by dynamic relaxation, and Asefi and Bahremandi-Tolou (2019, DOI '
+    '10.1016/j.jobe.2019.100867) review joint and erection constraints. Designers can explore '
+    'polyhedral equilibrium in compas-dev/compas (https://github.com/compas-dev/compas; '
+    'Akbarzadeh, Van Mele, and Block 2015, DOI 10.1016/j.cad.2015.01.006); this folio ran no '
+    'external software and makes no embodied-carbon claim.'
+)
+
+_INTUITION_LEAD = (
+    'Under gravity, a reciprocal loop couples bending, shear, and connection flexibility across '
+    'every bar (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). An assumed '
+    'vertical step e_z = 85 mm gives the fan its rise as fixed background geometry. For pin '
+    'contacts on an assumed member length L = 1.493 m, a downward lap force V_lap at arm a = λL gives '
+    'M_lap = V_lap a (1 − λ), which matches a symmetric pinwheel carrying nodal tip load '
+    'P = V_lap (1 − λ). At V_lap = 18.4 kN and λ = 0.25, a = 0.373 m and M_lap = 5.15 kN·m. '
+    'Eurocode 5 (EN 1995-1-1) checks notched shear via τ_d ≤ k_v f_{v,d}. Re-entrant notches '
+    'concentrate perpendicular-to-grain splitting stress (Jockwer, Steiger, and Frangi 2014, '
+    'DOI 10.1061/(ASCE)ST.1943-541X.0000838), and Dietsch and Brandner (2015, DOI '
+    '10.1016/j.conbuildmat.2015.04.028) review reinforcement with fully threaded self-tapping screws.'
+)
+
+_HUMAN_AI = (
+    'Tilting one bar in a nexorade shifts every neighbor in the closed loop (Douthe and Baverel '
+    '2009, DOI 10.1016/j.compstruc.2009.06.011). Teams could pair compas-dev/compas '
+    '(https://github.com/compas-dev/compas; DOI 10.1016/j.cad.2015.01.006) with finite-element '
+    'meshes in FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456) to study candidate '
+    'geometries; this folio names those libraries as options and ran neither.'
+)
+
+LONGFORM_DATA = {
+    'reading_time': '22 MIN READ',
+    'history_lead': _DROPCAP,
+    'history_body': _ACT1_BODY,
+    'pullquote': (
+        'A reciprocal timber frame replaces the multi-axis hub plate with a closed ring of '
+        'short, lap-jointed bars—where every beam supports its neighbor and bends in return.'
+    ),
+    'pullquote_cite': 'Editorial Synthesis · Song Rainbow Bridges, Codex Atlanticus & Timber Nexorades',
+    'chronology': [
+        (
+            '11th–12th c.',
+            'Northern Song Builders',
+            'Woven timber rainbow bridges cross the Bian River at Kaifeng without river piers (surveyed in Popovic Larsen 2007).',
+        ),
+        (
+            'c. 1478–1519',
+            'Leonardo da Vinci',
+            'Sketches self-supporting grids of short poles on sheets bound in the Codex Atlanticus.',
+        ),
+        (
+            '1974–1975',
+            'Frei Otto & Jörg Hennicke',
+            'Document timber gridshell form-finding and erection principles in IL 10: Gitterschalen.',
+        ),
+        (
+            '2009–2011',
+            'Douthe & Baverel; Gelez, Aubry & Vaudeville',
+            'Model nexorade geometry by dynamic relaxation (DOI 10.1016/j.compstruc.2009.06.011) and test nexorade stiffness (DOI 10.1260/0266-3511.26.4.331).',
+        ),
+        (
+            '2026',
+            'Informatico.ai Folio A.02',
+            'Teaching explanation of pin-contact lap moments (M_lap = 5.15 kN·m) and illustrative surrogates; not for structural design.',
+        ),
+    ],
+    'intuition_lead': _INTUITION_LEAD,
+    'intuition_body': (
+        'In an idealized Euler column estimate, N_cr = π² E I_eff / (k L_trib)² depends on joint '
+        'rotational stiffness K_φ. Here K_φ = 142 kN·m/rad, N_cr = 1,280 kN, and N_d = 342 kN '
+        '(ratio 1,280 / 342 = 3.74) are assumed teaching numbers, not tested or code-checked values.'
+    ),
+    'walkthrough': [
+        (
+            'Experiment 1 (Sweep Engagement Ratio): Drag Slider 1 (λ = a / L) from 0.15 to 0.45 '
+            'at V_lap = 18.4 kN; M_lap rises from 3.50 to 6.80 kN·m.'
+        ),
+        (
+            'Experiment 2 (Cross the Surrogate Threshold): At λ = 0.25, step Slider 2 from 28.4 '
+            'to 28.8 kN (above 28.75 kN) so the surrogate flips from 0.988 ≤ 1.000 to 1.002 > 1.000.'
+        ),
+        (
+            'Experiment 3 (Inspect the Companion Skill): Read reciprocal-timber-nexorade SKILL.md '
+            'below, which records the lap-moment equations and non-design scope.'
+        ),
+    ],
+    'human_ai_shift': _HUMAN_AI,
+    'sources': [
+        'Leonardo da Vinci (c. 1478–1519). Codex Atlanticus. Biblioteca Ambrosiana, Milan.',
+        'Otto, F., & Hennicke, J. (1974). IL 10: Gitterschalen / Grid Shells. Institute for Lightweight Structures, Stuttgart.',
+        'Popovic Larsen, O. (2007). Reciprocal Frame Architecture (including historical survey of Villard de Honnecourt floor grillages and rainbow bridges). Architectural Press / Routledge. DOI: 10.4324/9780080556000.',
+        'Douthe, C., & Baverel, O. (2009). Design of nexorades or reciprocal frame systems with the dynamic relaxation method. Computers & Structures, 87(21–22), 1296–1307. DOI: 10.1016/j.compstruc.2009.06.011.',
+        'Gelez, S., Aubry, S., & Vaudeville, B. (2011). Behavior of a Simple Nexorade or Reciprocal Frame System. International Journal of Space Structures, 26(4), 331–342. DOI: 10.1260/0266-3511.26.4.331.',
+        'Jockwer, R., Steiger, R., & Frangi, A. (2014). State-of-the-Art Review of Approaches for the Design of Timber Beams with Notches. Journal of Structural Engineering, 140(3). DOI: 10.1061/(ASCE)ST.1943-541X.0000838.',
+        'Dietsch, P., & Brandner, R. (2015). Self-tapping screws and threaded rods as reinforcement for structural timber elements – A state-of-the-art report. Construction and Building Materials, 97, 78–89. DOI: 10.1016/j.conbuildmat.2015.04.028.',
+        'Asefi, M., & Bahremandi-Tolou, M. (2019). Design challenges of reciprocal frame structures in architecture. Journal of Building Engineering, 26, 100867. DOI: 10.1016/j.jobe.2019.100867.',
+        'CEN (2004). EN 1995-1-1, Eurocode 5: Design of timber structures — Part 1-1: General — Common rules and rules for buildings.',
+        'CEN (2013). EN 14080, Timber structures — Glued laminated timber and glued solid timber — Requirements.',
+        'Akbarzadeh, M., Van Mele, T., & Block, P. (2015). On the equilibrium of funicular polyhedral frames and convex polyhedral force diagrams. Computer-Aided Design, 63, 118–128. DOI: 10.1016/j.cad.2015.01.006. (Cited for graphic statics; compas-dev/compas, https://github.com/compas-dev/compas, is a separate open-source framework.)',
+        'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). Construction of Arbitrary Order Finite Element Degree-of-Freedom Maps on Polygonal and Polyhedral Cell Meshes (FEniCS/dolfinx, https://github.com/FEniCS/dolfinx). ACM Transactions on Mathematical Software, 48(2), 18:1–18:23. DOI: 10.1145/3524456.',
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-labelledby="tp-a02-svg-title">\n'
+        '            <title id="tp-a02-svg-title">Schematic of 4-beam reciprocal pinwheel weave and illustrative buckling bars (not a design drawing)</title>\n'
         '            <g transform="translate(70, 20)">\n'
         '              <line x1="20" y1="50" x2="210" y2="50" stroke="var(--tp-prussian)" stroke-width="10"/>\n'
         '              <line x1="170" y1="15" x2="170" y2="175" stroke="var(--tp-minium)" stroke-width="10"/>\n'
         '              <line x1="230" y1="135" x2="40" y2="135" stroke="var(--tp-prussian)" stroke-width="10"/>\n'
         '              <line x1="80" y1="175" x2="80" y2="15" stroke="var(--tp-verdigris)" stroke-width="10"/>\n'
-        '              <circle cx="170" cy="50" r="5" fill="var(--tp-vellum)"/><circle cx="170" cy="135" r="5" '
-        'fill="var(--tp-vellum)"/>\n'
-        '              <circle cx="80" cy="135" r="5" fill="var(--tp-vellum)"/><circle cx="80" cy="50" r="5" '
-        'fill="var(--tp-vellum)"/>\n'
+        '              <circle cx="170" cy="50" r="5" fill="var(--tp-vellum)"/><circle cx="170" cy="135" r="5" fill="var(--tp-vellum)"/>\n'
+        '              <circle cx="80" cy="135" r="5" fill="var(--tp-vellum)"/><circle cx="80" cy="50" r="5" fill="var(--tp-vellum)"/>\n'
         '            </g>\n'
-        '            <text x="65" y="208" font-size="11" fill="currentColor">1:5 Reciprocal 4-Beam Lap Weave (K_φ = '
-        '142 kN·m/rad)</text>\n'
-        '            <rect x="380" y="45" width="250" height="135" fill="none" stroke="currentColor" '
-        'stroke-opacity="0.3"/>\n'
+        '            <text x="55" y="208" font-size="11" fill="currentColor">4-Beam Pinwheel Schematic (K_φ = 142 kN·m/rad assumed)</text>\n'
+        '            <rect x="380" y="45" width="250" height="135" fill="none" stroke="currentColor" stroke-opacity="0.3"/>\n'
         '            <rect x="415" y="135" width="65" height="32" fill="var(--tp-prussian)"/>\n'
         '            <rect x="525" y="65" width="65" height="102" fill="var(--tp-verdigris)"/>\n'
-        '            <text x="405" y="128" font-size="11" fill="var(--tp-prussian)">Demand: 342 kN</text>\n'
-        '            <text x="510" y="57" font-size="11" fill="var(--tp-verdigris)">N_cr: 1,280 kN (SF 3.74)</text>\n'
-        '          </svg>',
- 'scite': {'doi': '10.1016/j.jobe.2019.100867',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 19,
-           'supporting': 0,
-           'mentioning': 8,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Asefi & Bahremandi-Tolou, Design challenges of reciprocal frame structures in architecture (DOI 10.1016/j.jobe.2019.100867), checked 2026-11-08: 19 citing publications (0 supporting, 8 mentioning, 0 contrasting) and no retraction notice. The paper reviews reciprocal frame design; it does not check this folio\'s numbers.'},
- 'word_count': '4,650 WORDS',
- 'act1_dropcap': 'In Northern Song China, timber "rainbow bridges" crossed the Bian River at Kaifeng as woven arches '
-                 'of short logs without river piers. One such bridge appears in the twelfth-century scroll Along the '
-                 'River During the Qingming Festival. Each log rests on its neighbors, so pieces shorter than the '
-                 'crossing carry the span together. Leonardo da Vinci later sketched similar self-supporting loops '
-                 'of short poles in sheets now bound in the Codex Atlanticus. Builders and engineers now call these '
-                 'mutually supporting loops reciprocal frames (Popovic Larsen 2007, DOI 10.4324/9780080556000); the form-finding literature also calls them nexorades (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011).',
- 'act1_plain_bridge': 'Lay four wooden butter knives across an open coffee mug rim so each tip rests on the next '
-                      'blade. Press down in the center. The pinwheel locks firm over the opening even though no '
-                      'single knife reaches across on its own. Working together, short pieces bridge a wider gap. '
-                      'Timber builders apply the same weave to roof halls with short boards instead of giant tree '
-                      'trunks. Each beam leans on its neighbor at a simple notch, spreading weight without a '
-                      'crowded central hub.',
- 'act1_body': "From Villard de Honnecourt's medieval floor grillages and Leonardo da Vinci's Codex Atlanticus sketches "
-              'to contemporary timber pavilions, reciprocal frames weave short bars into closed polygonal fans. '
-              'Olga Popovic Larsen (2007, Reciprocal Frame Architecture, DOI 10.4324/9780080556000) explains how '
-              'each member rests on the next so no node gathers many beams. Douthe and Baverel (2009, DOI '
-              '10.1016/j.compstruc.2009.06.011) formulate nexorade geometry through dynamic relaxation, while '
-              'Asefi and Bahremandi-Tolou (2019, DOI 10.1016/j.jobe.2019.100867) review architectural design '
-              'challenges. Designers could pair open tools such as compas-dev/compas '
-              '(https://github.com/compas-dev/compas; 3D graphic statics in DOI 10.1016/j.cad.2015.01.006) with '
-              'EN 1995-1-1 timber checks. This folio does not run those tools and makes no embodied-carbon claim; '
-              'its numbers come from the lap-moment formula shown.',
- 'act1_stakes': 'Sizing reciprocal frames by eye risks joint rotation and splitting. In a reciprocal grid, member '
-                'bending, shear, and joint flexibility are tightly coupled, and how the members connect affects the stiffness and robustness of the whole (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). Cutting a '
-                'notch too deep severs tensile wood fibers and concentrates splitting stress perpendicular to the '
-                'grain (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838). Engineers '
-                'therefore check both notch shear and overall frame stability.',
- 'act2_analogy': 'Slide four interlocked butter knives across a mug rim farther inward from their tips, and each blade '
-                 'bends harder over a longer lever arm. Short pieces still bridge the rim, yet every lap carries '
-                 'sharper bending. Where the picture stops: kitchen knives are held only by friction and can slip apart, whereas notched '
-                 'timber beams have cut grain fibers that can split under heavy shear.',
- 'act2_plain_primer': 'Two sliders drive the teaching model below. The first slider sets the engagement ratio from '
-                      '0.15 near the beam tip to 0.45 toward mid-span. Moving the lap inward lengthens the bending '
-                      'lever and lifts the model moment from 3.50 to 6.80 kN·m at 18.4 kN. The second slider scales '
-                      'downward notch shear from 8.0 to 32.0 kN. The interactive script scales illustrative '
-                      'utilization proportionally with the lap moment from its 0.64 default, crossing 1.00 at about 28.8 kN when the engagement ratio is 0.25. It also scales the illustrative buckling factor inversely from 3.74. This '
-                      'surrogate scaling is a teaching aid, not a Eurocode 5 notch-shear or buckling calculation.',
- 'distill_diagram': {'analogy_title': 'Four Interlocked Knives Over Mug Rim',
-                     'analogy_sub': 'Mutual lap support spans wide openings with short pieces',
-                     'force_a_title': 'Engagement Ratio (λ = a/L)',
-                     'force_a_sub': 'Moves lap inward toward mid-span, raising lever arm and lap moment',
-                     'force_b_title': 'Lap Shear Force (V_lap)',
-                     'force_b_sub': 'Downward roof gravity load transferred across each notch',
-                     'threshold_title': 'Eurocode 5 Notch Shear Limit (τ_d <= k_v f_vd)',
-                     'threshold_pass': 'Within the model limit; self-tapping screws help resist splitting',
-                     'threshold_fail': 'Above model limit: notch shear rises; unreinforced wood can split along grain'},
- 'act2_intuition': 'Under gravity, a reciprocal frame couples member bending, shear, and joint flexibility across '
-                   'every bar in the loop (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). In '
-                   'slender timber shells, local joint splitting and elastic buckling can govern before '
-                   'compressive crushing. Here, an assumed vertical step e_z = 85 mm tilts each stacked bar to give '
-                   'the fan its rise, while the in-plane engagement arm a = lambda_lap * L enters this folio\'s '
-                   'simplified lap-moment formula M_lap = V_lap * a * (1 - lambda_lap) (for general reciprocal frame '
-                   'behavior, see Popovic Larsen 2007, DOI 10.4324/9780080556000, and Asefi and Bahremandi-Tolou '
-                   '2019, DOI 10.1016/j.jobe.2019.100867). With V_lap = 18.4 kN, lambda = 0.25, and assumed member '
-                   'length L = 1.493 m, a = 0.373 m and M_lap = 5.15 kN·m. EN 1995-1-1 checks notched shear as '
-                   'tau_d <= k_v * f_{v,d}; splitting at re-entrant notch corners is a documented failure mode '
-                   '(Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838) often reinforced '
-                   'with fully threaded self-tapping screws (Dietsch and Brandner 2015, DOI '
-                   '10.1016/j.conbuildmat.2015.04.028). Utilization 0.64 and buckling factor 3.74 are illustrative '
-                   'values, not a full design check by a qualified engineer.',
- 'act2_deepening': 'Engagement ratio lambda and lap shear V_lap jointly drive M_lap = V_lap * a * (1 - lambda), '
-                   'peaking as the lap approaches mid-span (lambda = 0.50). Because timber is orthotropic—stiff '
-                   'along the grain but weak in perpendicular tension and shear—high notch loads demand careful '
-                   'detailing and reinforcement. In addition, connection behavior affects the stiffness of the whole frame (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331); in the Euler estimate used here, a lower rotational joint stiffness K_phi gives a lower critical load.',
- 'act4_deepening': 'One proposal for practice, not current use: an architect could sketch the roof envelope while a '
-                   'dynamic-relaxation solver computes closed-loop nexorade kinematics (Douthe and Baverel 2009, DOI '
-                   '10.1016/j.compstruc.2009.06.011) and drafts five-axis toolpaths. Any output would still require '
-                   'EN 1995-1-1 verification by a qualified engineer. An open research question is whether in-line '
-                   'scanning during milling could detect knots and adjust notch positions to avoid weak grain.',
- 'act4_human_ai': "Reciprocal frames are hard to adjust by hand because tilting one beam shifts every neighbor's "
-                  'elevation (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011). A designer could pair '
-                  'compas-dev/compas (https://github.com/compas-dev/compas; graphic statics in DOI '
-                  '10.1016/j.cad.2015.01.006) with FEniCS/dolfinx (DOI 10.1145/3524456) to explore geometry and '
-                  'prepare cutting data. This folio names those tools as options; it did not run them.'}
+        '            <text x="398" y="128" font-size="11" fill="var(--tp-prussian)">Assumed: 342 kN</text>\n'
+        '            <text x="498" y="57" font-size="11" fill="var(--tp-verdigris)">Illustrative: 1,280 kN (SF 3.74)</text>\n'
+        '          </svg>'
+    ),
+    'scite': dict(_SCITE_RECORD),
+    'word_count': '3,960 WORDS',
+    'act1_dropcap': _DROPCAP,
+    'act1_plain_bridge': (
+        'Timber builders apply the same weave to roof halls with short boards instead of giant tree trunks. '
+        'Heavy steel hub plates disappear too. Each short wooden beam rests partway along the next bar around a closed ring. '
+        'Only two timber pieces cross at any single joint, keeping carpenter cuts straightforward. '
+        'Because one beam sits slightly higher than its neighbor at every crossing, the ring rises gently. '
+        'That geometry carries a real mechanical cost. '
+        'Each crossing pushes sideways across the supporting bar rather than straight down along the wood grain. '
+        'Cutting a seating notch also trims wood depth right where bending grows sharpest. '
+        'Moving the lap inward widens the covered opening while raising the bending lever arm inside each bar. '
+        'Every figure on this page illustrates that balance and never sizes real timber.'
+    ),
+    'act1_body': _ACT1_BODY,
+    'act1_stakes': (
+        'Connection stiffness and notch geometry govern reciprocal gridshells (Gelez, Aubry, and '
+        'Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). Deep notches sever wood fibers and '
+        'concentrate splitting stress perpendicular to grain (Jockwer, Steiger, and Frangi 2014, '
+        'DOI 10.1061/(ASCE)ST.1943-541X.0000838).'
+    ),
+    'act2_analogy': (
+        'Slide four interlocked butter knives across a mug rim farther inward from their tips, '
+        'and each blade flexes over a longer lever arm. Where the picture stops: smooth knives '
+        'hold by friction, whereas notched wood has cut fibers that can split along the grain.'
+    ),
+    'act2_plain_primer': (
+        'Two sliders drive the teaching script below. Slider 1 sets the engagement ratio from '
+        '0.15 near the beam end to 0.45 toward mid-span, raising moment from 3.50 to 6.80 kN·m '
+        'at 18.4 kN. Slider 2 varies lap force from 8.0 to 32.0 kN (1.52 to 11.82 kN·m across '
+        'the full grid). Readout 3 scales an illustrative 0.640 surrogate with bending moment—crossing '
+        '1.000 above 28.75 kN at ratio 0.25—rather than computing Eurocode 5 notch shear.'
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Four Interlocked Knives Over Mug Rim',
+        'analogy_sub': 'Mutual lap support spans wide openings with short pieces',
+        'force_a_title': 'Engagement Ratio (λ = a/L)',
+        'force_a_sub': 'Inward lap position lengthens lever arm and bending moment',
+        'force_b_title': 'Lap Shear Force (V_lap)',
+        'force_b_sub': 'Vertical contact force transferred across each lap joint',
+        'threshold_title': 'Moment Surrogate vs Notch Splitting Caveat',
+        'threshold_pass': 'Surrogate ≤ 1.000 in model; real wood still needs EN 1995-1-1 checks',
+        'threshold_fail': 'Surrogate > 1.000 in model; re-entrant notches risk grain splitting',
+    },
+    'act2_intuition': _INTUITION_LEAD,
+    'act2_deepening': (
+        'For fixed V_lap, M_lap = V_lap L λ (1 − λ) peaks as λ approaches 0.50. Because wood is '
+        'weak in perpendicular tension, re-entrant notches govern detailing. In the assumed Euler '
+        'estimate (K_φ = 142 kN·m/rad, N_cr = 1,280 kN, N_d = 342 kN), joint flexibility lowers '
+        'buckling capacity (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331).'
+    ),
+    'act4_deepening': (
+        'Untested proposal, not current practice: a dynamic-relaxation solver (Douthe and Baverel '
+        '2009, DOI 10.1016/j.compstruc.2009.06.011) could pair with grain-scanning mills to place '
+        'notches away from knots. Any real roof would still require full EN 1995-1-1 engineering.'
+    ),
+    'act4_human_ai': _HUMAN_AI,
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a 4-valence reciprocal timber gridshell (nexorade) with eccentric '
-        'notched lap joints and beechwood shear keys would look like (artistic impression, not a measured structure)',
- 'caption': 'Conceptual Vision Plate A.02-V (Imagining What It Would Look Like) · Artistic architectural cutaway '
-            'imagining a 4-valence GL28h larch reciprocal timber gridshell (nexorade) where eccentric notched lap '
-            'joints (M_lap = V_lap a (1 - lambda)) interlock without steel gusset plates.'}
+PLATE_CAPTION = {
+    'alt': (
+        'Conceptual visualization imagining what a 4-valence reciprocal timber gridshell (nexorade) '
+        'with eccentric notched lap joints and beechwood shear keys would look like (artistic '
+        'impression, not a measured structure)'
+    ),
+    'caption': (
+        'Conceptual Vision Plate A.02-V (Imagining What It Would Look Like) · Artistic cutaway '
+        'imagining a 4-valence larch reciprocal gridshell with notched lap joints (untested '
+        'artistic impression, not an engineered structure).'
+    ),
+}
 
-DISPATCH = {'kicker': 'FRONTIER TIMBER TECTONICS DISPATCH · RECIPROCAL NEXORADE GRIDSHELLS (EUROCODE 5)',
- 'headline': 'Reciprocal Timber Gridshells: Short Members, Mutual Support, and the Bending at Every Notch',
- 'body': "Building on Villard de Honnecourt's medieval floor frames and Olga Popovic Larsen's Reciprocal Frame "
-         'Architecture (DOI 10.4324/9780080556000; Douthe & Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011; '
-         'Asefi & Bahremandi-Tolou 2019, DOI 10.1016/j.jobe.2019.100867), this folio models a GL28h larch nexorade '
-         'with assumed eccentricity e_z = 85 mm, lap moment 5.15 kN·m, and illustrative values for notch '
-         'utilization (0.64) and buckling (SF = 3.74).'}
+DISPATCH = {
+    'kicker': 'TIMBER TECTONICS DISPATCH · RECIPROCAL NEXORADE LAP-MOMENT MODEL',
+    'headline': 'Reciprocal Timber Gridshells: Short Members, Mutual Support, and the Bending at Every Notch',
+    'body': (
+        'Drawing on Popovic Larsen (2007, DOI 10.4324/9780080556000), Douthe & Baverel (2009, '
+        'DOI 10.1016/j.compstruc.2009.06.011), and Asefi & Bahremandi-Tolou (2019, DOI '
+        '10.1016/j.jobe.2019.100867), this teaching model evaluates M_lap = 5.15 kN·m under '
+        'stated assumptions; no figure belongs on a real structure.'
+    ),
+}
 
-META_3D = ('Nexorade Reciprocal 4-Beam Pinwheel Gridshell',
- 'X/Z: Geodesic Timber Lattice Coordinates · Y: Reciprocal Lap-Joint Camber & Bending Moment')
+META_3D = (
+    'Nexorade Reciprocal 4-Beam Pinwheel Gridshell',
+    'X/Z: Geodesic Timber Lattice Coordinates · Y: Reciprocal Lap-Joint Camber & Bending Moment',
+)
 
-ES_TRANSLATION = {'title_es': 'Retículas Recíprocas de Madera (Nexorades), Momentos de Traslape Excéntrico y Ensambles de Corte 1:5',
- 'subtitle_es': 'Cinemática estructural de entramados recíprocos de madera sin placas ni pernos metálicos donde cada '
-                'viga descansa sobre su vecina con un desfase vertical en cada traslape, convirtiendo el empuje '
-                'global en flexión local.',
- 'why_es': 'Si cuatro cuchillos entrelazados sobre una taza se apoyan más hacia el centro de cada hoja, crecen el brazo de palanca y la flexión en cada apoyo. Donde termina la imagen: los cuchillos solo se sostienen por fricción y pueden resbalar, mientras que las vigas con muescas tienen fibras cortadas que pueden abrirse a lo largo del grano bajo cortante alto.',
- 'plain_es': 'Coloquen cuatro cuchillos de madera para mantequilla sobre la boca de una taza de café, con cada punta apoyada sobre la '
-             'hoja siguiente. Presionen el centro. El molinete se traba con firmeza aunque ningún cuchillo cruce la '
-             'taza por sí solo. Juntos, varios tramos cortos salvan un claro mayor. En la arquitectura en madera se '
-             'aplica el mismo tejido para cubrir salas amplias con tablas cortas en lugar de troncos enormes. Cada '
-             'viga se apoya en su vecina con una muesca sencilla, sin reunir muchas piezas en un solo nudo.',
- 'deep_es': 'Dos deslizadores controlan el modelo: la relación de traslape (de 0.15 cerca del extremo a 0.45 hacia '
-            'el centro) y el cortante en la muesca (de 8.0 a 32.0 kN). Mover el traslape hacia el centro eleva '
-            'M_lap de 3.50 a 6.80 kN·m con 18.4 kN (5.15 kN·m en el valor base λ = 0.25 y L = 1.493 m). La '
-            'geometría entrante de la muesca concentra cortante y tensión perpendicular al grano; por ello el '
-            'Eurocódigo 5 revisa estas zonas y suelen añadirse tornillos de rosca completa. Los deslizadores '
-            'reescalan la utilización ilustrativa desde 0.64 proporcionalmente con M_lap (superando 1.00 cerca de 28.8 kN con λ = 0.25) y el factor de pandeo inversamente desde 3.74; es una guía didáctica, no un cálculo de diseño.'}
+ES_TRANSLATION = {
+    'title_es': 'Retículas Recíprocas de Madera (Nexorades), Momentos de Traslape Excéntrico y Ensambles de Corte 1:5',
+    'subtitle_es': (
+        'Explicación arquitectónica y estática, no un método de diseño estructural: cómo cada '
+        'viga corta apoya sobre su vecina y por qué ninguna cifra aquí puede usarse en una estructura real.'
+    ),
+    'why_es': (
+        'Si cuatro cuchillos entrelazados sobre una taza se apoyan más lejos de la punta, cada '
+        'hoja se flexiona con mayor palanca. Donde termina la comparación: los cuchillos solo se '
+        'sostienen por fricción, mientras la madera muescada tiene fibras cortadas que pueden '
+        'abrirse a lo largo del grano.'
+    ),
+    'plain_es': (
+        'En la arquitectura en madera se aplica el mismo tejido para cubrir salas amplias con tablas cortas en lugar de troncos enormes. '
+        'También desaparecen las pesadas placas metálicas. Cada viga corta apoya en un punto intermedio de la siguiente en un anillo cerrado. '
+        'Solo dos piezas se cruzan en cada apoyo, simplificando cortes. '
+        'Como una viga queda un poco más alta que su vecina, el anillo sube. '
+        'Esa geometría tiene un costo mecánico. '
+        'Cada apoyo empuja de lado sobre la viga inferior en lugar de bajar por el grano. '
+        'Tallar una muesca de asiento también reduce el peralte justo donde crece la flexión. '
+        'Mover el traslape hacia adentro amplía el claro cubierto mientras eleva el brazo de palanca en cada barra. '
+        'Este folio es una explicación, no un método de diseño estructural, y ninguna cifra dimensiona madera real.'
+    ),
+    'deep_es': (
+        'Bajo L = 1.493 m supuesto, λ de 0.15 a 0.45 y V_lap de 8.0 a 32.0 kN dan M_lap = V_lap a (1 − λ) '
+        'de 1.52 a 11.82 kN·m (5.15 kN·m en λ = 0.25, V_lap = 18.4 kN; 3.50 a 6.80 kN·m al barrer λ). '
+        'El Eurocódigo 5 (EN 1995-1-1) revisa cortante en muescas y Dietsch y Brandner (2015, DOI '
+        '10.1016/j.conbuildmat.2015.04.028) reseñan refuerzos con tornillos de rosca completa. '
+        'El guion reescala el índice ilustrativo 0.640 con M_lap (cruzando 1.000 sobre 28.75 kN en λ = 0.25, '
+        'de modo que 28.8 kN muestra 1.002 > 1.000) y SF desde 3.74; ninguna cifra aquí puede usarse en una estructura real.'
+    ),
+}

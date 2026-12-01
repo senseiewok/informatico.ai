@@ -886,6 +886,86 @@ def generate_essay_plates() -> dict[str, str]:
     p12_bytes = _encode_png(w, h, b12)
     (PLATES_DIR / "essay12.png").write_bytes(p12_bytes)
     hashes["essay12"] = hashlib.sha256(p12_bytes).hexdigest()[:8]
+
+    # Plate 13: essay13.png (Embedding, Winding & Steric Sieves: self-intersecting U-channel w=+1/0/-1 chambers vs steric D_eff/D_0(xi), zero text)
+    # Drawn on the shared cream paper ground with Okabe-Ito color-blind-safe hues + redundant shape/dash/hatch cues.
+    oi_blue = (0, 114, 178)
+    oi_green = (0, 128, 96)
+    oi_vermillion = (213, 94, 0)
+    oi_amber = (204, 140, 20)
+    b13 = _make_canvas(w, h, stone)
+    _fill_rect(b13, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b13, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b13, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+    # Left panel: w_in = 46 mm self-intersecting U-channel cross-section (scale 8.5 px/mm, x=0 at 139, x=40 at 479; z=0 at 492, z=10 at 407, z=36 at 186)
+    ux0, ux40 = 139, 479
+    ux_m3, ux43 = 113, 505
+    uz0, uz10, uz36 = 492, 407, 186
+    # Uninverted floor chamber w = +1 ([0, 40] x [0, 10])
+    _fill_rect(b13, w, h, ux0, uz10, ux40, uz0, (212, 238, 228), 0.94)
+    # Cancelled overlap corners w = 0 ([-3, 0] and [40, 43] x [0, 10])
+    _fill_rect(b13, w, h, ux_m3, uz10, ux0, uz0, (246, 234, 204), 0.94)
+    _fill_rect(b13, w, h, ux40, uz10, ux43, uz0, (246, 234, 204), 0.94)
+    # Inverted upper side-wall chambers w = -1 ([-3, 0] and [40, 43] x [10, 36]) + diagonal hatch lines for non-color cue
+    _fill_rect(b13, w, h, ux_m3, uz36, ux0, uz10, (248, 220, 206), 0.92)
+    _fill_rect(b13, w, h, ux40, uz36, ux43, uz10, (248, 220, 206), 0.92)
+    for hy in range(uz36 + 14, uz10, 22):
+        _draw_line(b13, w, h, float(ux_m3 + 2), float(hy), float(ux0 - 2), float(max(uz36 + 2, hy - 14)), 1.6, oi_vermillion, 0.55)
+        _draw_line(b13, w, h, float(ux40 + 2), float(hy), float(ux43 - 2), float(max(uz36 + 2, hy - 14)), 1.6, oi_vermillion, 0.55)
+    # Outer nominal envelope [0, 40] x [0, 36]
+    _draw_line(b13, w, h, ux0, uz0, ux40, uz0, 3.6, oi_blue)
+    _draw_line(b13, w, h, ux0, uz0, ux0, uz36, 3.2, oi_blue, 0.9)
+    _draw_line(b13, w, h, ux40, uz0, ux40, uz36, 3.2, oi_blue, 0.9)
+    # Crossed inner-wall contour x = -3 and x = 43 with z = 10 floor step
+    _draw_line(b13, w, h, ux_m3, uz36, ux0, uz36, 3.4, oi_vermillion)
+    _draw_line(b13, w, h, ux40, uz36, ux43, uz36, 3.4, oi_vermillion)
+    _draw_line(b13, w, h, ux_m3, uz36, ux_m3, uz10, 3.8, oi_vermillion)
+    _draw_line(b13, w, h, ux43, uz36, ux43, uz10, 3.8, oi_vermillion)
+    _draw_line(b13, w, h, ux_m3, uz10, ux43, uz10, 3.2, oi_amber, 0.94)
+    # Seam self-intersection markers + 4 canonical chamber probes with distinct size/ring treatments
+    _draw_ring(b13, w, h, ux0, uz10, 11.5, 2.8, oi_vermillion)
+    _draw_ring(b13, w, h, ux40, uz10, 11.5, 2.8, oi_vermillion)
+    _draw_disc(b13, w, h, 309.0, 449.5, 10.0, oi_green)
+    _draw_ring(b13, w, h, 309.0, 449.5, 14.5, 2.2, ink, 0.85)
+    _draw_disc(b13, w, h, 126.0, 449.5, 6.5, oi_amber)
+    _draw_ring(b13, w, h, 126.0, 296.5, 8.5, 3.0, oi_vermillion)
+    _draw_disc(b13, w, h, 126.0, 296.5, 3.0, oi_vermillion)
+    _draw_ring(b13, w, h, 309.0, 296.5, 9.5, 2.6, oi_blue)
+
+    # Right panel: Steric hydrogel sieve D_eff/D_0(xi) across xi in [40, 220] nm with hard throat wall xi = d_p = 65 nm
+    rx13, ry13, rw13, rh13 = 668.0, 518.0, 444.0, 376.0
+    x_dp13 = rx13 + ((65.0 - 40.0) / 180.0) * rw13
+    _fill_rect(b13, w, h, int(rx13), int(ry13 - rh13), int(x_dp13), int(ry13), (248, 224, 212), 0.72)
+    for seg_y in range(int(ry13 - rh13), int(ry13), 16):
+        _draw_line(b13, w, h, x_dp13, float(seg_y), x_dp13, float(min(int(ry13), seg_y + 9)), 2.8, oi_vermillion, 0.9)
+    _draw_line(b13, w, h, rx13, ry13, rx13 + rw13, ry13, 2.8, ink, 0.9)
+    _draw_line(b13, w, h, rx13, ry13, rx13, ry13 - rh13 - 14.0, 2.8, ink, 0.9)
+    prev_g13 = None
+    for s_i in range(91):
+        xi_v = 40.0 + (s_i / 90.0) * 180.0
+        px13 = rx13 + ((xi_v - 40.0) / 180.0) * rw13
+        d_ratio = math.exp(-math.pi * ((32.5 + 3.5) / (xi_v + 7.0)) ** 2)
+        py13 = ry13 - d_ratio * rh13
+        if prev_g13 is not None:
+            if xi_v < 65.0:
+                if s_i % 2 == 1:
+                    _draw_line(b13, w, h, prev_g13[0], prev_g13[1], px13, py13, 3.6, oi_vermillion, 0.94)
+            else:
+                _draw_line(b13, w, h, prev_g13[0], prev_g13[1], px13, py13, 4.6, oi_green, 0.96)
+        prev_g13 = (px13, py13)
+    # Caged benchmark (55 nm: smaller hollow vermillion ring) vs passing benchmarks (120 nm, 200 nm: filled disc + outer ring)
+    bx_55 = rx13 + ((55.0 - 40.0) / 180.0) * rw13
+    by_55 = ry13 - math.exp(-math.pi * ((32.5 + 3.5) / (55.0 + 7.0)) ** 2) * rh13
+    _draw_ring(b13, w, h, bx_55, by_55, 7.5, 2.8, oi_vermillion)
+    for xi_bm, col_bm, r_disc, r_ring in ((120.0, oi_amber, 9.0, 14.0), (200.0, oi_green, 10.5, 16.0)):
+        bx13 = rx13 + ((xi_bm - 40.0) / 180.0) * rw13
+        dr_bm = math.exp(-math.pi * ((32.5 + 3.5) / (xi_bm + 7.0)) ** 2)
+        by13 = ry13 - dr_bm * rh13
+        _draw_disc(b13, w, h, bx13, by13, r_disc, col_bm)
+        _draw_ring(b13, w, h, bx13, by13, r_ring, 2.6, oi_blue)
+    p13_bytes = _encode_png(w, h, b13)
+    (PLATES_DIR / "essay13.png").write_bytes(p13_bytes)
+    hashes["essay13"] = hashlib.sha256(p13_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -1706,6 +1786,70 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "embedding_sieve":
+        svg_aria_en = "Interactive U-channel polyhedral self-intersection, generalized winding chambers, and hydrogel steric sieve observatory"
+        svg_aria_es = "Observatorio interactivo de autointersección poliedral en canal en U, cámaras de devanado generalizado y criba estérica de hidrogel"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        vol_init = "V = +24,480 mm³ (w ∈ {0,+1})"
+        wall_init = "t_min = 8.0 mm · 0 cruces" if is_es else "t_min = 8.0 mm · 0 hits"
+        gel_init = "c_pore = +135 nm · D/D₀ = 0.909"
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="embedding_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Polyhedral Winding &amp; Steric Clearance Observatory · ES.13" data-es="Observatorio Interactivo de Devanado Poliedral y Holgura Estérica · ES.13">Interactive Polyhedral Winding &amp; Steric Clearance Observatory · ES.13</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Positive Signed Volume vs. Disjoint Triangle Crossings, Complete Rays &amp; Steric Throat Slack" data-es="Volumen con Signo Positivo frente a Cruces Triangulares, Rayos Completos y Garganta Estérica">Positive Signed Volume vs. Disjoint Triangle Crossings, Complete Rays &amp; Steric Throat Slack</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 296" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="280" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="32" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · U-Channel Section (40 × 36 mm)" data-es="1 · Sección Canal U (40 × 36 mm)">1 · U-Channel Section (40 × 36 mm)</text>
+          <rect x="66" y="56" width="144" height="104" fill="none" stroke="var(--tp-ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <rect x="66" y="132" width="144" height="28" fill="var(--tp-verdigris)" fill-opacity="0.32" stroke="var(--tp-prussian)" stroke-width="1.6"/>
+          <rect data-es-wall="left" x="66" y="56" width="28.8" height="76" fill="var(--tp-verdigris)" fill-opacity="0.48" stroke="var(--tp-prussian)" stroke-width="1.6"/>
+          <rect data-es-wall="right" x="181.2" y="56" width="28.8" height="76" fill="var(--tp-verdigris)" fill-opacity="0.48" stroke="var(--tp-prussian)" stroke-width="1.6"/>
+          <text data-cs-read="chamber_tag" x="138" y="150" text-anchor="middle" fill="var(--tp-ink)" font-family="monospace" font-size="12">w = +1</text>
+
+          <text x="268" y="32" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Signed Divergence Volume" data-es="2 · Volumen con Signo">2 · Signed Divergence Volume</text>
+          <rect x="268" y="40" width="256" height="15" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="vol" x="268" y="40" width="174.1" height="15" rx="4" fill="var(--tp-prussian)"/>
+          <text data-cs-read="vol" x="268" y="71" fill="var(--tp-ink)" font-family="monospace" font-size="12">{vol_init}</text>
+
+          <text x="268" y="98" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Complete Ray &amp; Intersection Gate" data-es="3 · Rayos Completos e Intersecciones">3 · Complete Ray &amp; Intersection Gate</text>
+          <rect x="268" y="106" width="256" height="15" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="wall" x="268" y="106" width="170.7" height="15" rx="4" fill="var(--tp-verdigris)"/>
+          <text data-cs-read="wall" x="268" y="137" fill="var(--tp-ink)" font-family="monospace" font-size="12">{wall_init}</text>
+
+          <text x="24" y="186" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="4 · Steric Hydrogel Sieve D_eff / D₀(ξ) vs. Hard Throat ξ = d_p = 65 nm" data-es="4 · Criba Estérica D_eff / D₀(ξ) frente a Garganta Rígida ξ = d_p = 65 nm">4 · Steric Hydrogel Sieve D_eff / D₀(ξ) vs. Hard Throat ξ = d_p = 65 nm</text>
+          <rect x="28" y="196" width="69.4" height="70" fill="var(--tp-minium-soft)"/>
+          <line x1="97.4" y1="196" x2="97.4" y2="266" stroke="var(--tp-minium)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <line x1="28" y1="266" x2="528" y2="266" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="28" y1="196" x2="28" y2="266" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline data-es-gel-curve points="28,254 69,245 97,239 167,225 250,213 361,206 472,204 528,203" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.8"/>
+          <circle data-es-gel-dot cx="472.4" cy="204.2" r="5.8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="gel" x="268" y="256" fill="var(--tp-ink)" font-family="monospace" font-size="12">{gel_init}</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Inner slot width w_in (W_out = 40 mm)" data-es="Ancho interior w_in (W_out = 40 mm)">Inner slot width w_in (W_out = 40 mm)</span>
+            <strong data-cs-read="win">24 mm</strong>
+            <input type="range" min="8" max="48" step="2" value="24" data-cs-input="win">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Hydrogel mesh spacing ξ (d_p = 65 nm)" data-es="Espaciamiento de malla ξ (d_p = 65 nm)">Hydrogel mesh spacing ξ (d_p = 65 nm)</span>
+            <strong data-cs-read="xi">200 nm</strong>
+            <input type="range" min="40" max="220" step="5" value="200" data-cs-input="xi">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Nominal Wall Offset t_wall:" data-es="Espesor Nominal t_wall:">Nominal Wall Offset t_wall:</span> <strong data-cs-read="twall">8.0 mm</strong></div>
+            <div><span data-en="Winding Spectrum:" data-es="Espectro de Devanado:">Winding Spectrum:</span> <strong data-cs-read="wspec">w ∈ {{0, +1}}</strong></div>
+            <div><span data-en="Mesh Clearance Gate:" data-es="Compuerta de Pared:">Mesh Clearance Gate:</span> <strong data-cs-read="cgate" data-en="8.0 mm ≥ 4.0 mm (PASS)" data-es="8.0 mm ≥ 4.0 mm (PASA)">8.0 mm ≥ 4.0 mm (PASS)</strong></div>
+            <div><span data-en="Rigid Pore Gate:" data-es="Compuerta de Poro Rígido:">Rigid Pore Gate:</span> <strong data-cs-read="pgate" data-en="+135 nm &gt; 0 (PASS)" data-es="+135 nm &gt; 0 (PASA)">+135 nm &gt; 0 (PASS)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Volume / Ray Defect" data-es="Alternar Defecto de Volumen / Rayo Parcial">Toggle Naive Volume / Ray Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2037,11 +2181,13 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     cards_m2 = render_essay_cards(essays[3:6], rel_res, is_es=is_es)
     cards_m3 = render_essay_cards(essays[6:9], rel_res, is_es=is_es)
     cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
+    cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
     aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
+    aria_rack5 = "Movimiento V · Inmersión, Devanado y Cribas Estéricas" if is_es else "Movement V · Embedding, Winding & Steric Sieves"
 
     m2_section = ""
     if essays[3:6]:
@@ -2082,6 +2228,19 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </div>
     </section>"""
 
+    m5_section = ""
+    if essays[12:15]:
+        m5_section = f"""
+    <section class="tp-issue-rack" aria-label="{aria_rack5}">
+      <div class="tp-section-head">
+        <p class="tp-kicker" data-en="Movement V · Spatial Geometry &amp; Steric Sieves · ES.13" data-es="Movimiento V · Geometría Espacial y Cribas Estéricas · ES.13">Movement V · Spatial Geometry &amp; Steric Sieves · ES.13</p>
+        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Thin Necks, and Steric Clearance Sieves" data-es="Cámaras de Devanado Poliedral, Cuellos Delgados y Cribas de Holgura Estérica">Polyhedral Winding Chambers, Thin Necks, and Steric Clearance Sieves</h2>
+      </div>
+      <div class="tp-rack-grid">
+{cards_m5}
+      </div>
+    </section>"""
+
     return f"""{head}
 <body class="tp-body tp-page-hub">
 {B.render_masthead(rel_res, "physics", lang)}
@@ -2094,14 +2253,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 12 Standalone Essays · Four Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 12 Ensayos Independientes · Cuatro Movimientos y Verificación Formal">Featured Synthesis · 12 Standalone Essays · Four Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 13 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 13 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 13 Standalone Essays · Five Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Twelve standalone essays in four movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, and iso-P_o cycle-affinity gates—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, black-hole horizons, and nanoscale biological membranes." data-es="Doce ensayos independientes en cuatro movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas y las compuertas de afinidad cíclica iso-P_o— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, horizontes de agujeros negros y membranas biológicas a nanoescala.">Twelve standalone essays in four movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, and iso-P_o cycle-affinity gates—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, black-hole horizons, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Thirteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, and polyhedral winding / steric clearance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, black-hole horizons, and nanoscale biological membranes." data-es="Trece ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o y las cribas de devanado poliedral y holgura estérica— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, horizontes de agujeros negros y membranas biológicas a nanoescala.">Thirteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, and polyhedral winding / steric clearance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, black-hole horizons, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizontes y Relojes →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="cycle-affinity-tur-gates/" data-en="Read Coda · ES.12 Cycle Affinity &amp; Irreversible Gates →" data-es="Leer Coda · ES.12 Afinidad Cíclica y Compuertas →">Read Coda · ES.12 Cycle Affinity &amp; Irreversible Gates →</a>
+        <a class="tp-cta" href="embedding-winding-steric-sieve/" data-en="Enter Movement V · ES.13 Polyhedral Winding &amp; Steric Sieves →" data-es="Entrar al Movimiento V · ES.13 Devanado Poliedral y Cribas →">Enter Movement V · ES.13 Polyhedral Winding &amp; Steric Sieves →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
@@ -2113,7 +2272,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       <div class="tp-rack-grid">
 {cards_m1}
       </div>
-    </section>{m2_section}{m3_section}{m4_section}
+    </section>{m2_section}{m3_section}{m4_section}{m5_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>

@@ -1152,12 +1152,20 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
     syncSvgToControls();
 
     // 2. Bind Stepper Buttons to animate SVG Beacon + Tween Sliders to Stage Presets
-    const stagePresets = [
-      [0.24, 0.28],
-      [0.52, 0.45],
-      [0.78, 0.62],
-      [0.92, 0.35],
-    ];
+    const stagePresets =
+      folioId === "E.02"
+        ? [
+            [23 / 95, 0.3 / 7.5],
+            [23 / 95, 1.9 / 7.5],
+            [23 / 95, 3.5 / 7.5],
+            [10 / 95, 1.9 / 7.5],
+          ]
+        : [
+            [0.24, 0.28],
+            [0.52, 0.45],
+            [0.78, 0.62],
+            [0.92, 0.35],
+          ];
 
     stepBtns.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
@@ -1413,12 +1421,14 @@ export function initPlateSolvers(scope = document) {
         if (inlineRise) inlineRise.textContent = `λ = ${lam.toFixed(2)}`;
         const mlap = vlap * (1.493 * lam) * (1.0 - lam);
         const util = (vlap / 18.4) * ((lam * (1.0 - lam)) / 0.1875) * 0.64;
+        const utilRoundedStr = util.toFixed(3);
+        const within = Number(utilRoundedStr) <= 1.0;
         const sf = 3.74 * (0.64 / Math.max(0.1, util));
         if (thrustOut) thrustOut.textContent = `${vlap.toFixed(1)} kN`;
         if (kernOut) kernOut.textContent = `${mlap.toFixed(2)} kN·m`;
-        if (outR2) outR2.textContent = `${util.toFixed(2)} ${util <= 1.0 ? "≤ 1.00 (model)" : "> 1.00 (model)"}`;
-        if (statusOut) statusOut.textContent = util <= 1.0 ? `SF = ${sf.toFixed(2)} (model value)` : "NOTCH SHEAR ABOVE CAPACITY (MODEL)";
-        if (statusBox) statusBox.setAttribute("data-alert", util <= 1.0 ? "false" : "true");
+        if (outR2) outR2.textContent = `${utilRoundedStr} ${within ? "≤ 1.000 (illustrative)" : "> 1.000 (illustrative)"}`;
+        if (statusOut) statusOut.textContent = within ? `SF = ${sf.toFixed(2)} (illustrative)` : "SURROGATE > 1.000 (ILLUSTRATIVE MODEL)";
+        if (statusBox) statusBox.setAttribute("data-alert", within ? "false" : "true");
         return;
       }
       if (slug === "a03") {
@@ -1488,19 +1498,28 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a06") {
-        const tau = v0;
-        const hUv = v1;
+        const rawTau = parseFloat(archSpanInput.value);
+        const rawH = parseFloat(archLoadInput.value);
+        const tau = Number.isFinite(rawTau) && rawTau > 0 ? rawTau : 3.2;
+        const hUv = Number.isFinite(rawH) && rawH >= 0 ? rawH : 45.0;
         if (riseLabel) riseLabel.textContent = `${tau.toFixed(1)} d`;
         if (loadLabel) loadLabel.textContent = `${hUv.toFixed(0)} mJ/cm²`;
         if (inlineRise) inlineRise.textContent = `τ = ${tau.toFixed(1)} d`;
         const cOut = 3.0 + (140.0 - 3.0) * Math.exp(-1.12 * tau);
         const rem = ((140.0 - cOut) / 140.0) * 100.0;
         const logRed = 5.4 * (hUv / 45.0);
-        if (thrustOut) thrustOut.textContent = `${rem.toFixed(1)}% (140 → ${cOut.toFixed(1)} mg/L)`;
-        if (kernOut) kernOut.textContent = `${logRed.toFixed(1)}-Log (${hUv.toFixed(0)} mJ/cm²)`;
-        if (outR2) outR2.textContent = `60.0 °C (v = 0.65 m/s)`; // fixed design target, not computed
-        if (statusOut) statusOut.textContent = rem >= 85.0 && logRed >= 4.0 ? "MODEL VALUES ABOVE FOLIO TARGETS (85% BOD, 4-LOG)" : "MODEL VALUES BELOW FOLIO TARGETS (85% BOD, 4-LOG)";
-        if (statusBox) statusBox.setAttribute("data-alert", rem >= 85.0 && logRed >= 4.0 ? "false" : "true");
+        const remStr = rem.toFixed(1);
+        const logRedStr = logRed.toFixed(2);
+        const meetsTargets = Number(remStr) >= 85.0 && Number(logRedStr) >= 4.0;
+        if (thrustOut) thrustOut.textContent = `${remStr}% (140 → ${cOut.toFixed(1)} mg/L)`;
+        if (kernOut) kernOut.textContent = `${logRedStr}-Log (${hUv.toFixed(0)} mJ/cm²)`;
+        if (outR2) outR2.textContent = `60.0 °C · v = 0.65 m/s (fixed text)`;
+        if (statusOut) {
+          statusOut.textContent = meetsTargets
+            ? "AT OR ABOVE ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)"
+            : "BELOW ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)";
+        }
+        if (statusBox) statusBox.setAttribute("data-alert", meetsTargets ? "false" : "true");
         return;
       }
       if (slug === "a07") {
@@ -1778,30 +1797,41 @@ export function initPlateSolvers(scope = document) {
         return;
       }
 
-      const rise = v0;
-      const asym = v1;
+      const rawRise = parseFloat(archSpanInput.value);
+      const rawAsym = parseFloat(archLoadInput.value);
+      const rise = Number.isFinite(rawRise) && rawRise > 0 ? rawRise : 4.5;
+      const asym = Number.isFinite(rawAsym) && rawAsym >= 0 ? rawAsym : 0.032;
       const span = 18.0;
       const thickness = 0.6;
       const qLoad = 24.0;
       const thrustH = (qLoad * span * span) / (8.0 * rise);
-      const kernLimit = thickness / 6.0;
-      const safe = Math.abs(asym) <= kernLimit;
-      const safetyFactor = thickness / (2.0 * Math.max(Math.abs(asym), 0.005));
+      const asymMm = Math.round(Math.abs(asym) * 1000);
+      const kernMm = Math.round((thickness / 6.0) * 1000);
+      const safe = asymMm <= kernMm;
 
       if (riseLabel) riseLabel.textContent = rise.toFixed(2) + " m";
-      if (loadLabel) loadLabel.textContent = (asym * 1000).toFixed(0) + " mm";
+      if (loadLabel) loadLabel.textContent = asymMm + " mm";
       if (inlineRise) inlineRise.textContent = "f = " + rise.toFixed(2) + " m";
       if (thrustOut) thrustOut.textContent = thrustH.toFixed(1) + " kN";
-      if (kernOut) kernOut.textContent = (asym * 1000).toFixed(0) + " / 100 mm";
-      // Slot 3 is the middle-third check; slot 4 (thermal node) is a stated value and is not touched.
+      if (kernOut) kernOut.textContent = asymMm + " / " + kernMm + " mm";
+      // Slot 3 is the middle-third check (receives data-alert); slot 4 text (thermal node) is fixed illustrative text.
       if (outR2) {
-        outR2.textContent = safe
-          ? "INSIDE MIDDLE THIRD (SF " + safetyFactor.toFixed(2) + ")"
-          : "OUTSIDE MIDDLE THIRD (|e| > t/6, MODEL)";
+        if (!safe) {
+          outR2.textContent = "OUTSIDE MIDDLE THIRD (|e| > t/6, MODEL)";
+        } else if (asymMm === 0) {
+          outR2.textContent = "INSIDE MIDDLE THIRD (e = 0 mm, CENTERED)";
+        } else {
+          const safetyFactor = (thickness * 1000.0) / (2.0 * asymMm);
+          outR2.textContent = "INSIDE MIDDLE THIRD (SF " + safetyFactor.toFixed(2) + ")";
+        }
       }
+      const r2Box = document.getElementById("tp-readout-arch-r2-box");
+      if (r2Box) r2Box.setAttribute("data-alert", safe ? "false" : "true");
+      if (statusOut) statusOut.textContent = "T_si = 16.4 °C > T_dew = 9.3 °C";
+      if (statusBox) statusBox.setAttribute("data-alert", "false");
 
       if (archPath) {
-        const apexY = Math.round(175 - (rise - 2.5) * 24);
+        const apexY = Math.round(103 - (rise - 2.5) * 24);
         const shiftX = Math.round(260 + asym * 320);
         archPath.setAttribute("d", "M 60 190 Q " + shiftX + " " + apexY + " 460 190");
       }
@@ -1811,19 +1841,19 @@ export function initPlateSolvers(scope = document) {
       const cremonaPole = document.getElementById("tp-svg-cremona-pole");
       const cremonaLabel = document.getElementById("tp-svg-cremona-label");
       if (cremonaH && cremonaR1 && cremonaR2 && cremonaPole && cremonaLabel) {
-        const poleX = Math.max(4, Math.min(68, Math.round(95 - (thrustH / 216.0) * 80)));
+        const poleX = Math.max(4, Math.min(75, Math.round(95 - (thrustH / 216.0) * 50)));
         cremonaH.setAttribute("x1", String(poleX));
         cremonaR1.setAttribute("x1", String(poleX));
         cremonaR2.setAttribute("x1", String(poleX));
         cremonaPole.setAttribute("cx", String(poleX));
-        cremonaLabel.setAttribute("x", String(poleX));
+        cremonaLabel.setAttribute("x", "15");
         cremonaLabel.textContent = "O (H=" + thrustH.toFixed(0) + " kN)";
       }
     };
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
     const initArchSlug = getActiveSlug() || "a01";
-    if (initArchSlug === "a01" || initArchSlug === "a04") updateArch();
+    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04" || initArchSlug === "a06") updateArch();
   }
 
   // 4. Math Modularity, Spectral, Combinatorics, PFR, Neuro-Symbolic & Complexity Solvers (M.01-M.06)
@@ -1850,7 +1880,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m01: ["p = ", "α = "], m03: ["n = ", "rank = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -1873,6 +1903,178 @@ export function initPlateSolvers(scope = document) {
           if (pkText) pkText.textContent = `PMP Co-State Taper (P_k = ${t0} \u2192 Convex-Loss Arc)`;
           if (modesText) modesText.textContent = `${modesInt} Modes`;
         }
+        return;
+      }
+
+      if (slug === "m01") {
+        // Folio M.01: Exact Fermat exponent classification (p in [2, 11]) & Shimura genus dim S_2(Gamma_0(N)) (N in [2, 37]).
+        const pRaw = parseFloat(mathPrimeInput.value);
+        const nRaw = parseFloat(mathClauseInput.value);
+        const pVal = Number.isFinite(pRaw) ? Math.max(2, Math.min(11, Math.round(pRaw))) : 5;
+        const nVal = Number.isFinite(nRaw) ? Math.max(2, Math.min(37, Math.round(nRaw))) : 2;
+        if (pLabel) pLabel.textContent = `p = ${pVal}`;
+        if (cLabel) cLabel.textContent = `N = ${nVal}`;
+        if (inlineP) inlineP.textContent = `p = ${pVal}`;
+
+        const supDigits = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+        const toSup = (num) => String(num).split("").map((ch) => supDigits[ch] || ch).join("");
+
+        let expSummary = "";
+        if (pVal === 2) {
+          expSummary = "p = 2: 3² + 4² = 5² exists (Pythagorean; Fermat claim starts at p ≥ 3)";
+        } else if (pVal === 3) {
+          expSummary = "p = 3: Euler 1770 descent (16 ∤ 2³ blocks Frey 2⁻⁸ scaling; prime p ≥ 5 needed)";
+        } else if (pVal === 5 || pVal === 7 || pVal === 11) {
+          expSummary = `p = ${pVal} (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)${toSup(2 * pVal)} · Ribet level N = 2`;
+        } else if (pVal === 4) {
+          expSummary = "p = 4: Fermat infinite descent on x⁴ + y⁴ = z² (base case d = 4)";
+        } else if (pVal % 4 === 0) {
+          expSummary = `p = ${pVal}: reduces via (a${toSup(pVal / 4)})⁴ to d = 4 (Fermat infinite descent)`;
+        } else {
+          let oddPrime = pVal;
+          for (const q of [3, 5, 7, 11]) {
+            if (pVal % q === 0) {
+              oddPrime = q;
+              break;
+            }
+          }
+          const kQuot = pVal / oddPrime;
+          const tail = oddPrime === 3 ? "Euler 1770 case" : "Frey–Ribet–Wiles case";
+          expSummary = `p = ${pVal}: reduces via (a${toSup(kQuot)})${toSup(oddPrime)} to odd prime q = ${oddPrime} (${tail})`;
+        }
+
+        const gcdInt = (a, b) => {
+          let x = Math.abs(a);
+          let y = Math.abs(b);
+          while (y !== 0) {
+            const t = x % y;
+            x = y;
+            y = t;
+          }
+          return x;
+        };
+        const eulerPhi = (m) => {
+          let res = m;
+          let rem = m;
+          for (let f = 2; f * f <= rem; f += 1) {
+            if (rem % f === 0) {
+              while (rem % f === 0) rem = Math.floor(rem / f);
+              res -= Math.floor(res / f);
+            }
+          }
+          if (rem > 1) res -= Math.floor(res / rem);
+          return res;
+        };
+
+        let mu = 1;
+        let nu2 = nVal % 4 === 0 ? 0 : 1;
+        let nu3 = nVal % 9 === 0 ? 0 : 1;
+        let remN = nVal;
+        for (let q = 2; q * q <= remN; q += 1) {
+          if (remN % q === 0) {
+            let qPow = 1;
+            while (remN % q === 0) {
+              remN = Math.floor(remN / q);
+              qPow *= q;
+            }
+            mu *= Math.floor(qPow / q) * (q + 1);
+            if (nu2 !== 0) {
+              const chi4 = q === 2 ? 0 : q % 4 === 1 ? 1 : -1;
+              nu2 *= 1 + chi4;
+            }
+            if (nu3 !== 0) {
+              const chi3 = q === 3 ? 0 : q % 3 === 1 ? 1 : -1;
+              nu3 *= 1 + chi3;
+            }
+          }
+        }
+        if (remN > 1) {
+          const q = remN;
+          mu *= q + 1;
+          if (nu2 !== 0) {
+            const chi4 = q === 2 ? 0 : q % 4 === 1 ? 1 : -1;
+            nu2 *= 1 + chi4;
+          }
+          if (nu3 !== 0) {
+            const chi3 = q === 3 ? 0 : q % 3 === 1 ? 1 : -1;
+            nu3 *= 1 + chi3;
+          }
+        }
+
+        let nuInf = 0;
+        for (let d = 1; d <= nVal; d += 1) {
+          if (nVal % d === 0) {
+            nuInf += eulerPhi(gcdInt(d, Math.floor(nVal / d)));
+          }
+        }
+        const dimS2 = Math.floor((12 + mu - 3 * nu2 - 4 * nu3 - 6 * nuInf) / 12);
+        const cuspNote = dimS2 === 0 ? "zero cusp space" : "nonzero cusp forms";
+
+        if (barrierOut) {
+          barrierOut.textContent = expSummary;
+        }
+        if (fluxOut) {
+          fluxOut.textContent = `dim S₂(Γ₀(${nVal})) = ${dimS2} (μ = ${mu}, ν₂ = ${nu2}, ν₃ = ${nu3}, ν_∞ = ${nuInf}; ${cuspNote})`;
+        }
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · 2^o(n) stated by its README (not checked here)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · 29,511 theorems per README (not built here)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+        const stage5Dot = document.getElementById("tp-svg-stage-5");
+        if (stage4Dot) {
+          const usesFrey = pVal === 5 || pVal === 7 || pVal === 10 || pVal === 11;
+          stage4Dot.setAttribute("r", usesFrey ? "9" : "7");
+        }
+        if (stage5Dot) {
+          const closesAtZero = pVal >= 3 && dimS2 === 0;
+          stage5Dot.setAttribute("fill", closesAtZero ? "var(--tp-verdigris)" : "var(--tp-minium)");
+          stage5Dot.setAttribute("r", dimS2 === 0 ? "7" : "9");
+        }
+        syncSvgStageTelemetry("m01", `${expSummary} · dim S₂(Γ₀(${nVal})) = ${dimS2}`);
+        return;
+      }
+
+      if (slug === "m03") {
+        // Folio M.03: Ternary grid & affine 3-point line counts in F_3^n, plus 4x4 block-recursion exponent log_4(R).
+        const nRaw = parseFloat(mathPrimeInput.value);
+        const rRaw = parseFloat(mathClauseInput.value);
+        const nVal = Number.isFinite(nRaw) ? Math.max(3, Math.min(8, Math.round(nRaw))) : 8;
+        const rVal = Number.isFinite(rRaw) ? Math.max(46, Math.min(49, Math.round(rRaw))) : 48;
+        const supDigits = { 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸" };
+        const nSup = supDigits[nVal] || `^${nVal}`;
+        if (pLabel) pLabel.textContent = `n = ${nVal}`;
+        if (cLabel) cLabel.textContent = `R = ${rVal}`;
+        if (inlineP) inlineP.textContent = `n = ${nVal}`;
+
+        const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const ptsCount = Math.pow(3, nVal);
+        const linesCount = (ptsCount * (ptsCount - 1)) / 6;
+        const expLog4 = Math.log(rVal) / Math.log(4.0);
+        const strassenExp = Math.log2(7.0);
+
+        if (barrierOut) {
+          barrierOut.textContent = `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
+        }
+        if (fluxOut) {
+          if (rVal === 49) {
+            fluxOut.textContent = `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
+          } else if (rVal === 48) {
+            fluxOut.textContent = `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
+          } else {
+            fluxOut.textContent = `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
+          }
+        }
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", rVal >= 48 ? "false" : "true");
+        if (barrierOut) syncSvgStageTelemetry("m03", barrierOut.textContent);
         return;
       }
 
@@ -2396,7 +2598,7 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)
@@ -3008,18 +3210,23 @@ export function initPlateSolvers(scope = document) {
       const dEffRatio = percolating ? Math.pow((phi - phiC) / (1.0 - phiC), 1.3) : 0.0;
 
       if (phiLabel) phiLabel.textContent = "φ = " + phi.toFixed(3);
-      if (radLabel) radLabel.textContent = "a_f = " + radiusNm.toFixed(1);
+      if (radLabel) radLabel.textContent = "a_f = " + radiusNm.toFixed(1) + " nm";
       if (inlinePhi) inlinePhi.textContent = "φ = " + phi.toFixed(3);
       if (kappaOut) kappaOut.textContent = brinkmanLen.toFixed(2) + " nm";
       if (deffOut) deffOut.textContent = dEffRatio.toFixed(3) + " D_0";
       // Slot 3 is the percolation regime; slot 4 (Helmholtz-Hodge) is a stated property and is not touched.
       if (outR2) outR2.textContent = percolating ? "SUPERCRITICAL (φ > 0.5927, model)" : "SUBCRITICAL (φ ≤ 0.5927, model)";
+      const e01Caption = document.getElementById("tp-e01-svg-caption");
+      if (e01Caption) {
+        e01Caption.textContent = "Porosity Void Fraction φ · Brinkman Screening √κ = " + brinkmanLen.toFixed(2) + " nm";
+      }
       if (engPoint) {
         const cx = Math.round(60 + ((phi - 0.45) / 0.47) * 530);
-        const cy = percolating ? Math.round(180 - dEffRatio * 145) : 185;
+        const cy = percolating ? Math.round(185 - dEffRatio * 198) : 185;
         engPoint.setAttribute("cx", String(cx));
         engPoint.setAttribute("cy", String(cy));
       }
+      if (kappaOut) syncSvgStageTelemetry("e01", "Brinkman Screening (√κ): " + kappaOut.textContent);
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
@@ -3199,31 +3406,31 @@ export function initPlateSolvers(scope = document) {
   if (tau0Input && dpInput && tau0Input.dataset.bound !== "true") {
     tau0Input.dataset.bound = "true";
     const updateE02 = () => {
-      const tau0 = parseFloat(tau0Input.value) || 28.0;
-      const dpKpa = parseFloat(dpInput.value) || 2.4;
+      const rawTau0 = parseFloat(tau0Input.value);
+      const rawDp = parseFloat(dpInput.value);
+      const tau0 = Number.isFinite(rawTau0) && rawTau0 > 0 && rawTau0 <= 1e6 ? rawTau0 : 28.0;
+      const dpKpa = Number.isFinite(rawDp) && rawDp > 0 && rawDp <= 1e6 ? rawDp : 2.4;
       const pipeRadiusM = 0.0625;
       const dpPaM = dpKpa * 1000.0;
       const tauWall = (dpPaM * pipeRadiusM) / 2.0;
-      const plugRatio = Math.max(0.0, Math.min(1.0, tau0 / tauWall));
       const needsSuperplasticizer = tauWall <= tau0;
+      const plugRatio = needsSuperplasticizer ? 1.0 : Math.max(0.0, Math.min(1.0, tau0 / tauWall));
 
       const n = 0.65;
       const K = 8.5;
-      // Folio E.02 page model: full Herschel–Bulkley pipe flow, τ(r) = τ_w r / R, shear rate ((τ − τ_0)/K)^(1/n)
-      // outside the plug, Q = 2π ∫ u(r) r dr, integrated numerically. No wall lubrication layer is modelled.
+      const mExp = 1.0 / n;
+      const yd3PerM3 = 1.0 / Math.pow(0.9144, 3);
+      // Closed-form laminar Herschel–Bulkley pipe integral (Chilton & Stainsby 1998; reduces to Buckingham–Reiner at n = 1).
+      // Homogeneous suspension with assumed R = 62.5 mm, K = 8.5 Pa·s^n, n = 0.65; no wall lubrication layer is modeled.
       let qM3Hr = 0.0;
       if (!needsSuperplasticizer) {
-        const steps = 400;
-        const dr = pipeRadiusM / steps;
-        let u = 0.0;
-        let q = 0.0;
-        for (let i = steps; i > 0; i -= 1) {
-          const r = (i - 0.5) * dr;
-          const tau = (tauWall * r) / pipeRadiusM;
-          if (tau > tau0) u += Math.pow((tau - tau0) / K, 1.0 / n) * dr;
-          q += 2.0 * Math.PI * u * r * dr;
-        }
-        qM3Hr = q * 3600.0;
+        const om = 1.0 - plugRatio;
+        const radialMoment =
+          Math.pow(om, mExp + 3.0) / (mExp + 3.0) +
+          (2.0 * plugRatio * Math.pow(om, mExp + 2.0)) / (mExp + 2.0) +
+          (plugRatio * plugRatio * Math.pow(om, mExp + 1.0)) / (mExp + 1.0);
+        const qM3S = Math.PI * Math.pow(pipeRadiusM, 3) * Math.pow(tauWall / K, mExp) * radialMoment;
+        qM3Hr = qM3S * 3600.0;
       }
 
       const tau0Val = document.getElementById("tp-e02-tau0-val");
@@ -3235,12 +3442,26 @@ export function initPlateSolvers(scope = document) {
       const statusOut = document.getElementById("tp-e02-readout-status");
 
       const inlineTau0 = document.getElementById("tp-inline-tau0");
-      if (inlineTau0) inlineTau0.textContent = "tau_0 = " + tau0.toFixed(1) + " Pa";
+      if (inlineTau0) {
+        const tauText = "τ_0 = " + tau0.toFixed(1) + " Pa";
+        inlineTau0.textContent = tauText;
+        inlineTau0.setAttribute("aria-valuenow", String(tau0));
+        inlineTau0.setAttribute("aria-valuetext", tauText);
+      }
       if (tau0Val) tau0Val.textContent = tau0.toFixed(1) + " Pa";
       if (dpVal) dpVal.textContent = dpKpa.toFixed(2) + " kPa/m";
       if (wallOut) wallOut.textContent = tauWall.toFixed(1) + " Pa";
-      if (plugOut) plugOut.textContent = (plugRatio * 100).toFixed(1) + "% (" + (plugRatio * pipeRadiusM * 1000).toFixed(1) + " mm)";
-      if (flowOut) flowOut.textContent = needsSuperplasticizer ? "0.0 m³/hr (τ_w ≤ τ_0, model)" : qM3Hr.toFixed(1) + " m³/hr (" + (qM3Hr * 1.308).toFixed(1) + " yd³/hr) · model, K = 8.5 Pa·sⁿ, n = 0.65";
+      if (plugOut) plugOut.textContent = (plugRatio * 100.0).toFixed(1) + "% (" + (plugRatio * pipeRadiusM * 1000.0).toFixed(1) + " mm)";
+      if (flowOut) {
+        if (needsSuperplasticizer) {
+          flowOut.textContent = "0.0 m³/hr (τ_w ≤ τ_0, model)";
+        } else {
+          const qYd3Hr = qM3Hr * yd3PerM3;
+          const m3Str = qM3Hr < 0.05 ? "< 0.1" : qM3Hr.toFixed(1);
+          const yd3Str = qYd3Hr < 0.05 ? "< 0.1" : qYd3Hr.toFixed(1);
+          flowOut.textContent = m3Str + " m³/hr (" + yd3Str + " yd³/hr) · model, K = 8.5 Pa·sⁿ, n = 0.65";
+        }
+      }
       if (statusOut) {
         statusOut.textContent = needsSuperplasticizer
           ? "NOT MOBILIZED IN THE MODEL (τ_w ≤ τ_0)"
@@ -3255,32 +3476,41 @@ export function initPlateSolvers(scope = document) {
 
       if (plugCircle) {
         const svgPipeR = 64;
-        const rPix = needsSuperplasticizer ? svgPipeR : Math.max(6, Math.round(svgPipeR * plugRatio));
+        const rPix = needsSuperplasticizer ? svgPipeR : Math.max(4, Math.round(svgPipeR * plugRatio));
         plugCircle.setAttribute("r", String(rPix));
         plugCircle.setAttribute("fill", needsSuperplasticizer ? "var(--tp-minium)" : "var(--tp-prussian)");
       }
       if (plugRadiusText) {
         plugRadiusText.textContent = needsSuperplasticizer
           ? "Plug fills the pipe (τ_w ≤ τ_0, model)"
-          : "Plug Core: r_p = " + (plugRatio * pipeRadiusM * 1000).toFixed(1) + " mm (" + (plugRatio * 100).toFixed(0) + "% R)";
+          : "Plug Core: r_p = " + (plugRatio * pipeRadiusM * 1000.0).toFixed(1) + " mm (" + (plugRatio * 100.0).toFixed(1) + "% R)";
       }
       if (velocityProfilePath && velocityPlugLine) {
         if (needsSuperplasticizer) {
           velocityProfilePath.setAttribute("d", "M 480 50 L 480 170");
           velocityPlugLine.setAttribute("x1", "480");
           velocityPlugLine.setAttribute("x2", "480");
+          velocityPlugLine.setAttribute("y1", "50");
+          velocityPlugLine.setAttribute("y2", "170");
         } else {
-          const maxU = Math.min(130, Math.round(qM3Hr * 2.5));
+          const maxU = Math.max(2, Math.min(150, Math.round(21.0 * Math.pow(qM3Hr, 0.42))));
           const apexX = 480 + maxU;
-          const plugYTop = 110 - Math.round(50 * plugRatio);
-          const plugYBot = 110 + Math.round(50 * plugRatio);
+          const plugYTop = 110 - Math.round(60.0 * plugRatio);
+          const plugYBot = 110 + Math.round(60.0 * plugRatio);
+          const ctrlX = apexX;
+          const ctrlYTop = Math.round(50 + (plugYTop - 50) * 0.5);
+          const ctrlYBot = Math.round(170 - (170 - plugYBot) * 0.5);
           velocityPlugLine.setAttribute("x1", String(apexX));
           velocityPlugLine.setAttribute("x2", String(apexX));
           velocityPlugLine.setAttribute("y1", String(plugYTop));
           velocityPlugLine.setAttribute("y2", String(plugYBot));
-          velocityProfilePath.setAttribute("d", "M 480 50 Q " + (480 + maxU * 0.7) + " 80 " + apexX + " " + plugYTop + " L " + apexX + " " + plugYBot + " Q " + (480 + maxU * 0.7) + " 140 480 170");
+          velocityProfilePath.setAttribute(
+            "d",
+            "M 480 50 Q " + ctrlX + " " + ctrlYTop + " " + apexX + " " + plugYTop + " L " + apexX + " " + plugYBot + " Q " + ctrlX + " " + ctrlYBot + " 480 170"
+          );
         }
       }
+      if (wallOut) syncSvgStageTelemetry("e02", "Wall Shear Stress: " + wallOut.textContent);
     };
     tau0Input.addEventListener("input", updateE02);
     dpInput.addEventListener("input", updateE02);
