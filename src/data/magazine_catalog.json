@@ -10,12 +10,14 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Stokes–Brinkman Porous Continuum, Helmholtz–Hodge Decomposition, and Percolation",
-        "subtitle": "How viscous shear and Darcy drag balance over the Brinkman screening length √κ across porous limestone, capillary-active mortars, and consolidated geotechnical strata.",
+        "subtitle": "How viscous shear and Darcy drag balance across the Brinkman boundary layer in porous limestone, lime mortars, and granular strata. An explanation, not a design method.",
         "date_published": "2026-10-22",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "CIVIL & CONTINUUM · REV 1.4",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "tools/folios/engineering/e01.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "μ ∇²u − (μ/κ)u = ∇p · φ_c = 0.5927 · u = −∇Φ + ∇×Ψ",
         "colophon": {
           "identifier": "E.01 · Brinkman & Percolation · CSI 03 30 00 / 07 16 00",
@@ -42,10 +44,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Supercritical Open Matrix, φ = 0.72): In the lattice model, connected pore channels span the domain; with a_f = 12 nm the Brinkman screening length is √κ = a_f φ^(3/2) / (2(1 − φ)) = 13.09 nm.",
-          "Stage 2 (Critical Percolation Backbone, φ → 0.5927): Tortuous dead-end branches multiply; transport restricts to a fractal spanning cluster. The value 0.5927 is the site-percolation threshold of the two-dimensional square lattice, used here as the model's threshold.",
-          "Stage 3 (Subcritical Arrest, φ < 0.5927): In the lattice model the open sites no longer connect across the domain, so its macroscopic conductivity is zero. Real three-dimensional pore networks stay connected at much lower porosity.",
-          "Stage 4 (Discrete Helmholtz-Hodge Decomposition): Separates velocity into curl-free pressure drive (−∇Φ) and divergence-free pore eddies (∇×Ψ)."
+          "Stage 1 (Supercritical Open Matrix, φ = 0.720): Open sites span the 2D grid; with c_K = 1, μ_eff = μ, and a_f = 12.0 nm, √κ = a_f φ^(3/2) / (2(1 − φ)) = 13.09 nm.",
+          "Stage 2 (Critical Backbone, φ → 0.5927): Near the 2D square-lattice site threshold 0.59274621(13) (DOI 10.1103/PhysRevLett.85.4104), paths narrow to a spanning cluster.",
+          "Stage 3 (Subcritical Arrest, φ ≤ 0.5927): Open sites disconnect on the 2D grid (0.000 D_0); 3D simple-cubic site percolation connects down to 0.3116 (DOI 10.1103/PhysRevE.87.052107).",
+          "Stage 4 (Helmholtz-Hodge Split): Splits incompressible velocity into −∇Φ and ∇×Ψ (cf. Chorin 1968, DOI 10.1090/S0025-5718-1968-0242392-2); stated by definition, not computed here."
         ],
         "readouts": [
           {
@@ -68,25 +70,25 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 03 30 00 / 07 16 00",
           "title": "Capillary-Active Mineral Lime Mortar & Breathable Silicate Coating",
-          "body": "Illustrative design sketch, not a tested product: a mortar and coating with an open, connected pore structure, intended to dry by capillary transport and so reduce the risk of salt-crystallization damage in masonry. The values φ = 0.68 and μ-value ≤ 8 are design targets chosen to sit above this page's model threshold; they were not measured.",
-          "meta": "Design sketch · a hygrothermal simulation to EN 15026 would be the next step; none was run"
+          "body": "Illustration only, not a tested product or design method: a porous lime repair mortar and silicate coating (mortar porosity and strength compared in Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124). Inputs φ = 0.68 and μ ≤ 8 sit above the 2D lattice threshold; none may be used on a real structure.",
+          "meta": "Illustration · EN 15026 assessment not run; CSI numbers classify trade scope"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.01-A · AN ANALOGY FROM BIOLOGY",
-          "body": ""
+          "kicker": "SIDENOTE E.01-A · ASSUMED CONSTANTS & 2D VS. 3D GRIDS",
+          "body": "Assuming c_K = 1 ignores packing geometry in fibrous beds (DOI 10.1002/cjce.5450640302), and 2D percolation arrests at 0.5927 versus 0.3116 in 3D (DOI 10.1103/PhysRevE.87.052107)."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.01-B · SPECIFICATION PLATE · CSI 03 30 00 / 07 16 00",
-          "body": "Design sketch of a capillary-active mineral lime mortar and breathable silicate coating (design targets φ = 0.68, μ ≤ 8). Real lime mortars usually have total porosities well below 0.5; the high value follows from the page's two-dimensional lattice model, not from a mix design."
+          "body": "Illustrative mortar inputs (φ = 0.68, μ ≤ 8), not a mix design. Aerial lime mortars are more porous and weaker than hydraulic lime and cement mixes (DOI 10.3989/mc.2025.379124)."
         },
         "skill": {
           "filename": "porous-brinkman-percolation-SKILL.md",
           "name": "porous-brinkman-percolation",
-          "description": "AI-agnostic continuum and porous-media engineering skill for Darcy-Brinkman momentum screening, Helmholtz-Hodge decomposition, and continuum percolation (phi_c = 0.5927).",
+          "description": "AI-agnostic continuum and porous-media engineering guide for Darcy-Brinkman momentum screening, discrete projection, and lattice percolation (phi_c = 0.5927). Explanation, not a design method; none of its numbers may be used on a real structure.",
           "rules": [
-            "Brinkman Screening Length: sqrt(kappa) = a_f * phi^(3/2) / (2 * (1 - phi)) from mu * nabla^2(u) - (mu/kappa)*u = nabla(p).",
-            "Lattice Percolation Threshold (model): compare porosity phi with phi_c = 0.5927, the site threshold of the 2D square lattice; the model scales effective diffusivity as ((phi - phi_c) / (1 - phi_c))^1.30. State that this is a lattice idealization; a real material needs its own measured threshold.",
-            "Discrete Helmholtz-Hodge Decomposition: Separate face-centered flux into L2-orthogonal curl-free potential gradient and divergence-free recirculation."
+            "Explanation, not a design method: none of this folio's assumed numbers (phi_c = 0.5927, c_K = 1, mu_eff = mu, sqrt(kappa) = 13.09 nm, D_eff/D_0 = 0.220, or phi = 0.68) may be used on a real structure.",
+            "Brinkman Screening Length (assumed c_K = 1, mu_eff = mu, d_f = 2 a_f): pairs Brinkman's screening scale (1949, DOI 10.1007/BF02120313) with Carman-Kozeny permeability to give sqrt(kappa) = a_f * phi^(3/2) / (2 * (1 - phi)); real permeability depends on packing (DOI 10.1002/cjce.5450640302).",
+            "Lattice Percolation & Fixed Projection Card: compare phi with 2D square-lattice phi_c = 0.5927 (DOI 10.1103/PhysRevLett.85.4104; 3D cubic is 0.3116, DOI 10.1103/PhysRevE.87.052107) via ((phi - phi_c) / (1 - phi_c))^1.30; the Helmholtz-Hodge card is fixed text, not computed."
           ]
         },
         "revisions": [
@@ -94,7 +96,7 @@
             "edition": "REV 1.4",
             "date": "2026-11-14",
             "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. A chronology entry that credited a 2009 work to Brinkman and Bear was removed: the DOI it carried (10.1007/BF02120313) is Brinkman's own 1949 paper. A claim that optimal-transport software had shown a result about percolation was withdrawn. The threshold 0.5927 is identified as the square-lattice site value, and the walkthrough numbers were recomputed from the stated formula (8.73 nm and 19.64 nm).",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository names with the GitHub API. No simulation was run for this folio; the numbers are outputs of the closed-form model on the page."
+            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14 (re-checked 2026-11-30), and the repository names with the GitHub API. No simulation was run for this folio; the numbers are outputs of the closed-form model on the page."
           },
           {
             "edition": "REV 1.3",
@@ -123,17 +125,17 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,300 WORDS",
         "scite": {
           "doi": "10.1007/BF02120313",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 3126,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 3184,
           "supporting": 18,
-          "mentioning": 1456,
+          "mentioning": 1468,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Brinkman 1949 (DOI 10.1007/BF02120313), as recorded 2026-11-08: 3,126 citing publications (18 supporting, 1,456 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Brinkman 1949 (DOI 10.1007/BF02120313), fetched 2026-11-30: 3,184 citing publications (18 supporting, 1,468 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How water seeps through a sponge or a brick",
         "headline_es": "Cómo se mueve el agua en una esponja o un ladrillo"
@@ -144,18 +146,20 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Herschel–Bulkley Yield-Stress Rheology: High-Performance Concrete Pumping & Tremie Placement",
-        "subtitle": "How Eugene Bingham's and Winslow Herschel and Ronald Bulkley's yield-stress rheology describes pipe pressure drops, central plug-flow cores, and the risk of line blockage when concrete is pumped.",
+        "subtitle": "How Eugene Bingham's and Winslow Herschel and Ronald Bulkley's yield-stress rheology describes pipe pressure drops, central plug-flow cores, and the risk of line blockage when concrete is pumped. An explanation, not a design method.",
         "date_published": "2026-10-26",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "CIVIL & CONSTRUCTION · REV 1.4",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "tools/folios/engineering/e02.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "τ = τ_0 + K γ̇^n · r_p / R = τ_0 / τ_w · ΔP/L = 2τ_w/R",
         "colophon": {
           "identifier": "E.02 · Concrete Yield Rheology · CSI 03 30 00",
-          "kernels": "τ = τ_0 + K γ̇^n · Buckingham–Reiner Plug Flow",
+          "kernels": "τ = τ_0 + K γ̇^n · Herschel–Bulkley Plug Flow",
           "benchmarks": "Model values: 125 mm pipe · τ_w = 75.0 Pa and r_p/R = 37.3% at defaults",
-          "bridge": "Concrete Slickline"
+          "bridge": "Concrete Slickline ↔ Homogeneous Yield-Stress Pipe Flow"
         },
         "sliders": [
           {
@@ -176,10 +180,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Unmobilized Solid Arrest, τ_w ≤ τ_0): When wall shear stress falls below yield stress τ_0, the concrete locks into zero-flow solid arrest.",
-          "Stage 2 (Central Unsheared Plug Core, r ≤ r_p): For τ_w > τ_0, an unsheared solid plug of radius r_p/R = τ_0/τ_w translates along the pipe center.",
-          "Stage 3 (Annular Shear-Thinning Layer): Shear is confined to the annulus r_p < r ≤ R. The page uses a power-law index n = 0.65 and consistency K = 8.5 Pa·sⁿ, fixed illustrative values rather than measured ones.",
-          "Stage 4 (Polycarboxylate Dispersion): PCE superplasticizers disperse cement grains and lower the yield stress; how much depends on the mix and dose, and the page does not model a specific reduction."
+          "Stage 1 (Solid Arrest, τ_w ≤ τ_0): When wall shear stress stays at or below yield stress τ_0, the homogeneous pipe model remains at zero discharge.",
+          "Stage 2 (Unsheared Plug Core, r ≤ r_p): For τ_w > τ_0, a central core of radius r_p / R = τ_0 / τ_w (23.3 mm at defaults) translates without internal shear.",
+          "Stage 3 (Sheared Annulus, r_p < r ≤ R): Shear concentrates in the outer ring under assumed illustrative constants R = 62.5 mm, K = 8.5 Pa·sⁿ, and n = 0.65.",
+          "Stage 4 (Superplasticizer & Wall-Layer Note): Polycarboxylate admixtures lower yield stress, and real pumped concrete forms a paste wall film not modeled here."
         ],
         "readouts": [
           {
@@ -202,33 +206,33 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 03 30 00 / ACI 304.2R",
           "title": "High-Performance Concrete Slickline Pumping & Tremie Placement",
-          "body": "Illustrative design sketch, not a tested specification: a pumpable self-consolidating mix (target slump flow 650 mm, measured by the ASTM C1611 slump-flow test), a 125 mm steel line and a PCE superplasticizer, with the design rule that wall shear stress must exceed yield stress along the run.",
-          "meta": "Design sketch · ACI 304.2R is the ACI guide to placing concrete by pumping; no field data or telemetry stand behind this plate"
+          "body": "Illustration only, not a tested mix or design method: a self-consolidating concrete example (650 mm ASTM C1611 slump-flow figure, 125 mm steel pipe, polycarboxylate dispersant). None of these numbers may be used on a real structure.",
+          "meta": "Illustration · ACI 304.2R-17 named for context; no field data or telemetry stand behind this plate"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.02-A · PLUG FLOW KINEMATICS & BUCKINGHAM–REINER",
-          "body": "In the ideal yield-stress model, concrete in the central core r ≤ r_p sees shear stress below τ_0, so it does not shear: the core moves as one piece at velocity u_plug. Real pumped concrete also forms a thin paste-rich layer at the wall, which this simple model leaves out."
+          "kicker": "SIDENOTE E.02-A · HERSCHEL–BULKLEY (n ≠ 1) VS. BUCKINGHAM–REINER (n = 1)",
+          "body": "Buckingham–Reiner pipe flow applies when n = 1 (Bingham plastic). At assumed n = 0.65, this page evaluates the closed-form Herschel–Bulkley integral (DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)) and omits the paste-rich wall layer."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.02-B · SPECIFICATION PLATE · CSI 03 30 00 / ACI 304.2R",
-          "body": "Design sketch of a pumped self-consolidating concrete (target slump flow 650 mm, 125 mm steel line, PCE dispersant)."
+          "body": "Illustrative pumping inputs (650 mm slump-flow figure, 125 mm pipe), not a mix specification or field pumping rule."
         },
         "skill": {
           "filename": "herschel-bulkley-yield-rheology-SKILL.md",
           "name": "herschel-bulkley-yield-rheology",
-          "description": "AI-agnostic civil and non-Newtonian fluid mechanics skill for Herschel-Bulkley and Bingham concrete pumping rheology, plug-flow radius r_p/R = tau_0/tau_w, and thixotropic dispersion.",
+          "description": "AI-agnostic civil and non-Newtonian fluid mechanics guide for Herschel-Bulkley and Bingham pipe rheology and plug-flow kinematics (r_p/R = tau_0/tau_w). Explanation, not a design method; none of its numbers may be used on a real structure.",
           "rules": [
-            "Check slickline yield mobilization: pumping requires wall shear stress tau_w = (DeltaP * R)/(2L) > tau_0 (plug ratio r_p / R = tau_0 / tau_w < 1).",
-            "Evaluate Buckingham-Reiner volumetric flow multiplier Q / Q_Newtonian = 1 - (4/3)*(tau_0/tau_w) + (1/3)*(tau_0/tau_w)^4 for Bingham plastics.",
-            "Account for shear-thinning power-law index n < 1 in the sheared annulus, and state that real pumped concrete also forms a paste-rich lubrication layer at the wall that a homogeneous model leaves out."
+            "Explanation, not a design method: none of this folio's assumed numbers (R = 62.5 mm, K = 8.5 Pa*s^n, n = 0.65, tau_0 = 28.0 Pa, DeltaP/L = 2.40 kPa/m, Q = 6.6 m^3/hr, or 650 mm slump flow) may be used on a real structure.",
+            "Yield mobilization & plug core: flow in the homogeneous pipe model requires tau_w = (DeltaP * R)/(2L) > tau_0 (lockup at DeltaP/L <= 0.896 kPa/m for tau_0 = 28.0 Pa), with unsheared plug ratio r_p / R = tau_0 / tau_w.",
+            "Herschel-Bulkley vs. Buckingham-Reiner integral: integrate ((tau(r) - tau_0)/K)^(1/n) across r_p < r <= R (Chilton & Stainsby 1998, DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)), which reduces at n = 1 to Q = (pi R^3 tau_w / (4 K)) [1 - (4/3)(r_p/R) + (1/3)(r_p/R)^4] and omits concrete's wall lubrication layer."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.4",
             "date": "2026-11-14",
-            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The 2016 pumping paper is now credited to its real authors (Feys, Khayat & Khatib), the discharge readout was recomputed from the page model (not 48.2 m³/hr), and the invented 1922 laboratory scene was replaced with plain dates. A later review corrected the discharge to 6.6 m³/hr, the page model's full Herschel–Bulkley integral (the earlier 7.2 m³/hr rested on a hidden factor), described the wall lubrication layer as something the model leaves out, labelled the feedback argument as the folio's own inference, and softened outcome promises.",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository name with the GitHub API. No simulation, telemetry or field test stands behind this folio; its numbers come from the closed-form model on the page."
+            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. Credited the 2016 pumping paper to Feys, Khayat & Khatib, replaced the invented 1922 lab scene with plain dates, and recomputed model discharge to 6.6 m³/hr from the closed-form Herschel–Bulkley integral. Noted the omitted wall lubrication layer, labeled the feedback argument as this folio's inference, and softened outcome claims.",
+            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14 (re-checked 2026-11-30), and the repository name with the GitHub API. No simulation, telemetry, or field test stands behind this folio; its numbers come from the closed-form model on the page."
           },
           {
             "edition": "REV 1.3",
@@ -251,17 +255,17 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,350 WORDS",
         "scite": {
           "doi": "10.1016/j.cemconcomp.2015.11.002",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 151,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 154,
           "supporting": 0,
           "mentioning": 46,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Feys, Khayat & Khatib 2016 (DOI 10.1016/j.cemconcomp.2015.11.002), as recorded 2026-11-08: 151 citing publications (0 supporting, 46 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Feys, Khayat & Khatib 2016 (DOI 10.1016/j.cemconcomp.2015.11.002), fetched 2026-11-30: 154 citing publications (0 supporting, 46 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Why pumped concrete can lock into a solid plug",
         "headline_es": "Por qué puede bloquearse el concreto al bombearlo"
@@ -2078,24 +2082,26 @@
         "pillar": "architecture",
         "category_code": "A",
         "title": "Funicular Thrust Surfaces, Maxwell–Cremona Duals, and 1:5 Nodal Tectonics",
-        "subtitle": "How a compression-only stone vault stands when its thrust line stays inside the masonry (Heyman's safe theorem), checked here against the stricter classical middle-third rule (|e| ≤ t/6), with an illustrative 1:5 springer node whose inside surface is modeled as staying above the dew point.",
+        "subtitle": "An architectural and statics explanation, not a structural design method: how a stone vault stands when its thrust line stays inside the masonry, checked here against the classical middle-third rule, with an illustrative springer node.",
         "date_published": "2026-10-20",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "REDATED REV 1.4",
-        "primary_kernel": "tools/tectonic_verify.py",
-        "governing_law": "H = qL² / (8f) · |e| ≤ t/6",
+        "primary_kernel": "tools/folios/architecture/a01.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "H = qL² / (8f) (q = 24 kN/m, L = 18 m assumed) · |e| ≤ t/6",
         "colophon": {
-          "identifier": "A.01 · Vaults & Thermal Nodes",
-          "kernels": "1:50 Section + 1:5 Nodal Loupe",
-          "benchmarks": "Model: middle-third rule |e| ≤ t/6 (geometric factor ≥ 3)",
-          "bridge": "Illustrative thermal-bridge node (ISO 10211 / ISO 13788 calculation methods)"
+          "identifier": "A.01 · Vaults & Thermal Nodes · Teaching Model",
+          "kernels": "1:50 Vault Section + Illustrative 1:5 Springer Node",
+          "benchmarks": "Model: middle-third rule |e| ≤ t/6 = 100 mm (geometric factor SF ≥ 3.00)",
+          "bridge": "Illustrative thermal-bridge node (ISO 10211 / ISO 13788 definitions)"
         },
         "steps": [
-          "Stage 1 (Dead-Load Catenary): Under self-weight, the inverted catenary thrust line follows the center line of the vault (e = 0 mm).",
-          "Stage 2 (Asymmetric Haunch Load): Live load at the quarter-span shifts the funicular thrust line toward the extrados at the loaded haunch; at the default e = 32 mm the geometric factor is t/(2|e|) = 600/64 = 9.38.",
-          "Stage 3 (Maxwell-Cremona Reciprocal Dual): With q = 24 kN/m, L = 18 m and f = 4.5 m, the horizontal ray H = qL²/(8f) = 216.0 kN and the vertical reaction V = qL/2 = 216.0 kN close the force polygon.",
-          "Stage 4 (1:5 Springer Node A-04): A load-bearing thermal break with an assumed λ = 0.19 W/(m·K) is modeled as keeping the interior surface at T_si = 16.4 °C, above the dew point T_dew = 9.3 °C of air at 20 °C and 50% RH. T_si is a fixed illustrative value, not a calculated or measured one."
+          "Stage 1 (Dead-Load Catenary): Under uniform line load, a parabolic thrust curve passes along the center line of the vault (e = 0 mm, whole 600 mm joint in compression).",
+          "Stage 2 (Asymmetric Haunch Offset): At assumed thickness t = 600 mm and offset e = 32 mm, the geometric factor is SF = t/(2|e|) = 600/64 = 9.38 (≥ 3.00 inside the 100 mm middle third).",
+          "Stage 3 (Maxwell–Cremona Reciprocal Dual): Under assumed q = 24 kN/m, L = 18.0 m, and f = 4.50 m, horizontal thrust H = qL²/(8f) = 216.0 kN and vertical reaction V = qL/2 = 216.0 kN close the force polygon.",
+          "Stage 4 (1:5 Springer Node Concept): Assumed pad conductivity λ = 0.19 W/(m·K) pairs with a fixed illustrative surface temperature T_si = 16.4 °C above room dew point T_dew = 9.3 °C (20 °C, 50% RH); Readout 4 is fixed text, not solved by the sliders."
         ],
         "readouts": [
           {
@@ -2111,29 +2117,29 @@
             "value": "INSIDE MIDDLE THIRD (SF 9.38)"
           },
           {
-            "label": "Thermal Node (Illustrative)",
+            "label": "Thermal Node (Illustrative, Fixed)",
             "value": "T_si = 16.4 °C > T_dew = 9.3 °C"
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 05 12 00 / 07 21 00",
-          "title": "Load-Bearing Structural Thermal Break Module (Node A-04)",
-          "body": "Illustrative specification for a load-bearing thermal-break pad under a masonry vault springer. The compressive design resistance σ_Rd = 45 MPa and thermal conductivity λ = 0.19 W/(m·K) are design assumptions, not data from a tested product; ordinary concrete conducts heat several times better than this.",
-          "meta": "Design sketch only · no BIM or CAD files are published · not tested or certified to any standard"
+          "division": "CSI MASTERFORMAT 05 12 00 / 07 21 00 (CONCEPT NOTE, NOT A SPEC)",
+          "title": "Concept Sketch: Load-Bearing Thermal-Break Pad at Vault Springer (Node A-04)",
+          "body": "Untested concept sketch for a bearing pad beneath a masonry vault springer. Compressive resistance σ_Rd = 45 MPa and conductivity λ = 0.19 W/(m·K) are assumed model inputs, not tested product data, and no number here may be used on a real structure.",
+          "meta": "Concept sketch only · no BIM or CAD files published · not tested or certified to any standard"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.01 · HEYMAN'S SAFE THEOREM (1966)",
-          "body": "Jacques Heyman (1966, DOI 10.1016/0020-7683(66)90018-7) applied plastic theory to masonry: if any thrust line in equilibrium with the loads can be found that lies wholly within the masonry, the structure is safe. The middle-third rule |e| ≤ t/6 is an older and stricter condition that keeps the whole joint in compression; this folio uses it as its model target."
+          "body": "Jacques Heyman (1966, DOI 10.1016/0020-7683(66)90018-7) applied plastic limit theorems to masonry: under zero tension, high compressive capacity, and no sliding, a vault stands if an equilibrium thrust line lies inside the stone. The stricter middle-third rule |e| ≤ t/6 keeps the full joint compressed as this teaching model target."
         },
         "skill": {
           "filename": "tectonic-funicular-envelope-SKILL.md",
           "name": "tectonic-funicular-envelope",
-          "description": "AI-agnostic teaching skill for funicular vault graphic statics (middle-third rule |e| <= t/6 as the model target) and an illustrative 1:5 thermal-break node. Not a design method.",
+          "description": "AI-agnostic teaching skill for parabolic vault thrust statics (middle-third rule |e| <= t/6 as a teaching threshold) and an illustrative 1:5 thermal-break node. Explanation only, not a structural design method.",
           "rules": [
-            "Scope: this skill explains a teaching model. It is not a design method, and none of its numbers may be used on a real structure.",
-            "Horizontal Thrust: H = q * L^2 / (8 * f) under uniform line load q across span L and rise f.",
-            "Thrust-line check: compute the geometric factor SF = t / (2 * |e|). SF >= 3 means the thrust line is inside the middle third (|e| <= t / 6); SF = 1 means it has reached the edge, where a hinge can form. Report this as a model result, not as proof of safety.",
-            "1:5 Springer Thermal Node: check T_si > T_dew and the temperature factor f_Rsi = (T_si - T_e) / (T_i - T_e) defined in ISO 13788. The target f_Rsi >= 0.70 is this folio's own choice, not a requirement of the standard; state T_i, T_e and humidity with every result."
+            "Scope: this skill explains a teaching model. It is not a structural design method, and none of its numbers may be used on a real structure.",
+            "Horizontal thrust: under the stated assumptions q = 24 kN/m and span L = 18.0 m, compute H = q * L^2 / (8 * f), giving 216.0 kN at f = 4.50 m and spanning 388.8 kN (f = 2.50 m) down to 149.5 kN (f = 6.50 m).",
+            "Middle-third check: in integer millimeters for t = 600 mm (kern limit t/6 = 100 mm), solvers.mjs marks e = 0 mm as centered compression, computes SF = 600 / (2 * |e|_mm) for 0 < |e|_mm <= 100 (9.38 at 32 mm; 3.00 at 100 mm), and flags |e|_mm > 100 as outside the middle third (104 to 160 mm on the slider). Report this as a model estimate, not proof of structural safety.",
+            "1:5 springer thermal node: Readout 4 (T_si = 16.4 C > T_dew = 9.3 C at 20 C, 50% RH) is fixed illustrative text, not recomputed by the sliders; ISO 13788 defines f_Rsi = (T_si - T_e) / (T_i - T_e), while the f_Rsi >= 0.70 target is this folio's own convention, not a requirement of the standard."
           ]
         },
         "revisions": [
@@ -2169,16 +2175,16 @@
           }
         ],
         "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "word_count": "4,350 WORDS",
         "scite": {
           "doi": "10.1017/CBO9781107050310",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 484,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 501,
           "supporting": 7,
-          "mentioning": 282,
+          "mentioning": 284,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Heyman, The Stone Skeleton (DOI 10.1017/CBO9781107050310), checked 2026-11-08: 484 citing publications (7 supporting, 282 mentioning, 0 contrasting) and no retraction notice. The book is about masonry structures; it says nothing about the thermal node."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30] for Heyman, The Stone Skeleton (DOI 10.1017/CBO9781107050310): 501 citing publications (distinct from statement tallies: 7 supporting, 284 mentioning, 0 contrasting) and no retraction notice. That book covers masonry statics; it says nothing about the illustrative thermal node."
         },
         "volume": 1,
         "volume_code": "VOL. 01",
@@ -2209,24 +2215,26 @@
         "pillar": "architecture",
         "category_code": "A",
         "title": "Reciprocal Timber Gridshells (Nexorades), Eccentric Lap Moments, and 1:5 Shear-Block Joinery",
-        "subtitle": "Structural kinematics of bolt-free reciprocal timber frames where each beam rests on its neighbor with a vertical step at each lap, converting global shell thrust into localized bending.",
+        "subtitle": "An architectural and statics explanation, not a structural design method: how reciprocal timber frames rest each short beam on its neighbor with a vertical lap step, and why none of the teaching numbers here may be used on a real structure.",
         "date_published": "2026-10-25",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.3",
         "status_badge": "REDATED REV 1.3",
-        "primary_kernel": "tools/tectonic_verify.py",
-        "governing_law": "M_lap = V_lap a (1 − λ) · τ_d ≤ k_v f_{v,d}",
+        "primary_kernel": "tools/folios/architecture/a02.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "M_lap = V_lap a (1 − λ) (a = λL, L = 1.493 m assumed) · τ_d ≤ k_v f_{v,d}",
         "colophon": {
-          "identifier": "A.02 · Reciprocal Timber Gridshells",
-          "kernels": "1:50 Nexorade Bay + 1:5 Notched Lap Joint",
-          "benchmarks": "Model values: M_lap = 5.15 kN·m (a = 0.373 m, λ = 0.25) · utilization 0.64 and SF 3.74 are illustrative",
-          "bridge": "Reciprocal Load Sharing"
+          "identifier": "A.02 · Reciprocal Timber Gridshells · Teaching Model",
+          "kernels": "1:50 Nexorade Bay + 1:5 Notched Lap Joint (Illustrative)",
+          "benchmarks": "Model & illustrative values: M_lap = 5.15 kN·m (L = 1.493 m assumed, λ = 0.25) · surrogates 0.640 and SF 3.74 illustrative",
+          "bridge": "Reciprocal Load Sharing (Teaching Explanation)"
         },
         "steps": [
-          "Stage 1 (4-Valence Reciprocal Fan): Four GL28h larch members interlock in a pinwheel loop so no more than two members meet at any point.",
-          "Stage 2 (Eccentricity-Induced Dome Rise): An assumed vertical offset e_z = 85 mm at each lap joint tilts each member; repeated around the fan, this gives the dome its rise.",
-          "Stage 3 (Notch Shear & Bending Check, in the style of EN 1995-1-1): With V_lap = 18.4 kN, λ = 0.25 and an assumed member length L = 1.493 m (a = λL = 0.373 m), M_lap = 18.4 × 0.373 × 0.75 = 5.15 kN·m. The default notch utilization 0.64 is an illustrative baseline rescaled by the sliders below, not a full design check.",
-          "Stage 4 (1:5 CNC Dovetail Shear-Block Node): A proposed node in which hardwood beech dowels and EPDM gaskets carry shear without exposed steel plates (design proposal, not tested)."
+          "Stage 1 (4-Valence Reciprocal Fan): Four assumed GL28h larch members interlock in a pinwheel loop so only two members meet at any lap.",
+          "Stage 2 (Assumed Lap Step): An assumed vertical offset e_z = 85 mm at each lap tilts every stacked bar to illustrate dome rise (not solved by the sliders).",
+          "Stage 3 (Lap Bending Formula): Under assumed L = 1.493 m, V_lap = 18.4 kN, and λ = 0.25 (a = 0.373 m), M_lap = V_lap a (1 − λ) = 5.15 kN·m; the 0.640 surrogate scales with M_lap, not Eurocode 5 notch shear.",
+          "Stage 4 (1:5 Shear-Block Concept Sketch): Untested node concept with beech dowels and gaskets; no number here may size a real timber joint."
         ],
         "readouts": [
           {
@@ -2238,71 +2246,71 @@
             "value": "5.15 kN·m"
           },
           {
-            "label": "Notch Utilization (Illustrative)",
-            "value": "0.64 ≤ 1.00 (model)"
+            "label": "Lap-Moment Surrogate (Illustrative)",
+            "value": "0.640 ≤ 1.000 (illustrative)"
           },
           {
-            "label": "Buckling Factor (Illustrative)",
-            "value": "SF = 3.74 (model value)"
+            "label": "Surrogate Buckling Ratio (Illustrative)",
+            "value": "SF = 3.74 (illustrative)"
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 06 18 00 / 06 13 23",
-          "title": "GL28h Larch Reciprocal Gridshell Member & Beech Shear-Key Kit (Node A-08)",
-          "body": "5-axis CNC-milled glued laminated larch timber with pre-compressed beechwood shear keys and concealed self-tapping full-thread reinforcement screws (f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa).",
-          "meta": "Design proposal, not a product · EN 14080 is the glued-laminated timber product standard such members would need to meet"
+          "division": "CSI MASTERFORMAT 06 18 00 / 06 13 23 (CONCEPT NOTE, NOT A SPEC)",
+          "title": "Concept Sketch: Glulam Reciprocal Member & Shear-Key Node A-08",
+          "body": "Untested architectural concept sketch for milled glulam larch bars with beech shear keys and full-thread screws (illustrative f_{m,k} = 28 MPa, f_{v,k} = 3.5 MPa; no number here may be used on a real structure).",
+          "meta": "Concept sketch only · not tested or certified · EN 14080 / EN 1995-1-1 cited for reference only"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.02 · SHORT MEMBERS, NOTCHED LAPS",
-          "body": "Reciprocal frames let members shorter than the span cover it together (Popovic Larsen 2007, DOI 10.4324/9780080556000). The trade-off is bending and shear at every notch, which EN 1995-1-1 and notch-fracture reviews ask designers to check (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838)."
+          "body": "Reciprocal frames span openings wider than any single bar (Popovic Larsen 2007, DOI 10.4324/9780080556000). Every notch introduces bending and perpendicular-to-grain splitting stress reviewed by Jockwer, Steiger, and Frangi (2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838)."
         },
         "skill": {
           "filename": "reciprocal-timber-nexorade-SKILL.md",
           "name": "reciprocal-timber-nexorade",
-          "description": "AI-agnostic structural timber engineering skill for reciprocal gridshells (nexorades), engagement ratio kinematics, and Eurocode 5 notched lap joint verification.",
+          "description": "AI-agnostic teaching skill for reciprocal timber frame (nexorade) lap-moment statics and moment-scaled surrogate readouts. Explanation only, not a structural design method.",
           "rules": [
-            "Compute reciprocal lap bending moment M_lap = V_lap * a * (1 - lambda_lap) for engagement ratio lambda_lap = a / L.",
-            "Verify Eurocode 5 notched joint shear utilization tau_d / (k_v * f_{v,d}) <= 1.0 using effective depth h_eff.",
-            "Provide full-thread self-tapping screw reinforcement perpendicular to grain where tension splitting stress exceeds f_{t,90,d}."
+            "Scope: this skill is an explanation of a teaching model, not a structural design method, and none of its numbers may be used on a real structure.",
+            "Pin-contact lap moment: under assumed beam length L = 1.493 m and engagement ratio lambda_lap = a / L in [0.15, 0.45], compute M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m at V_lap = 18.4 kN, lambda_lap = 0.25; 1.52 to 11.82 kN·m across the slider grid).",
+            "Moment-scaled browser surrogates (not EN 1995-1-1 checks): solvers.mjs computes util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875), compares the displayed 3-decimal value Number(util.toFixed(3)) <= 1.0 (unrounded 1.0 at V_lap = 28.75 kN for lambda_lap = 0.25, so 28.8 kN reads 1.002 > 1.000 and (0.43, 22.0 kN) reads 1.000 <= 1.000), and scales SF = 3.74 * (0.64 / max(0.1, util))."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.3",
             "date": "2026-11-14",
-            "summary": "REV 1.3 (Redated 2026-11-14): Grounding revision. The model does not prove gridshells safe; earlier SAFE / PASS claims, buckling claims from COMPAS, and an unsourced 60% embodied carbon reduction claim are withdrawn; the utilization 0.64 and SF 3.74 are now labeled illustrative values. The bending moment now states its assumed member length (L = 1.493 m), the invented Song and Leonardo scenes are replaced by a plain account.",
-            "opus": "Review: references checked by DOI in Crossref and the Scite index; Scite search found no source for the 4x-6x span claim, so it was removed."
+            "summary": "REV 1.3 (Redated 2026-11-14): Grounding pass. Withdrew earlier SAFE, COMPAS, 4x-6x span, and 60% carbon claims; stated assumed L = 1.493 m, labeled 0.640 and SF = 3.74 as moment-scaled surrogates, and set the non-design boundary across Act I, Spanish summary, and SKILL.md.",
+            "opus": "References checked in Crossref and Scite; browser slider thresholds verified."
           },
           {
             "edition": "REV 1.2",
             "date": "2026-11-02",
-            "summary": "REV 1.2 (Redated 2026-11-02): Added a notched lap joint shear utilization and a gridshell buckling factor SF = 3.74, with the portable reciprocal-timber-nexorade skill.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3: nothing was built, tested or checked against EN 1995-1-1."
+            "summary": "REV 1.2 (Redated 2026-11-02): Added surrogate utilization 0.640, buckling ratio SF = 3.74, and the companion skill.",
+            "opus": "Earlier verified wording withdrawn in REV 1.3; nothing was built or code-checked."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-01",
-            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI 06 18 00 CNC glulam specification plate and perpendicular-to-grain splitting reinforcement check.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording for k_v = 0.78 and utilization 0.64 is withdrawn in REV 1.3: these are illustrative values."
+            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI 06 18 00 concept note and screw note.",
+            "opus": "Earlier verified wording for k_v = 0.78 and 0.64 withdrawn in REV 1.3."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-10-25",
-            "summary": "REV 1.0 (Published 2026-10-25): Initial publication of reciprocal nexorade kinematics and 1:5 CNC lap joinery.",
-            "opus": "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3."
+            "summary": "REV 1.0 (Published 2026-10-25): Initial reciprocal nexorade teaching folio.",
+            "opus": "Earlier verified wording withdrawn in REV 1.3."
           }
         ],
         "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "word_count": "3,960 WORDS",
         "scite": {
           "doi": "10.1016/j.jobe.2019.100867",
-          "fetched_on": "2026-11-08",
+          "fetched_on": "2026-11-30",
           "citing_publications": 19,
           "supporting": 0,
           "mentioning": 8,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Asefi & Bahremandi-Tolou, Design challenges of reciprocal frame structures in architecture (DOI 10.1016/j.jobe.2019.100867), checked 2026-11-08: 19 citing publications (0 supporting, 8 mentioning, 0 contrasting) and no retraction notice. The paper reviews reciprocal frame design; it does not check this folio's numbers."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30] for Asefi & Bahremandi-Tolou, Design challenges of reciprocal frame structures in architecture (DOI 10.1016/j.jobe.2019.100867): 19 citing publications (distinct from statement tallies: 0 supporting, 8 mentioning, 0 contrasting) and no retraction notice. That paper reviews reciprocal frame geometry and joints; it does not check this folio's assumed numbers."
         },
         "volume": 1,
         "volume_code": "VOL. 01",
@@ -2695,18 +2703,21 @@
         "slug": "a06",
         "pillar": "architecture",
         "category_code": "A",
-        "title": "Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation (Design Study)",
-        "subtitle": "How a modeled subsurface reed bed removes about 95% of greywater BOD_5 outside, while 60 °C recirculation and a 254 nm UV-C reactor are design targets meant to limit growth of opportunistic waterborne bacteria inside.",
+        "title": "Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation",
+        "subtitle": "An architectural and hydro-biological explanation, not a plumbing, wetland, or infection-control design method: how a modeled subsurface reed bed reduces greywater BOD_5 outdoors while a separate indoor loop pairs fixed 60 °C recirculation text with a 254 nm UV-C model.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "tools/folios/architecture/a06.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "C_out = C* + (C_in − C*)e^(−kτ) (C* = 3.0 mg/L, k = 1.12 d⁻¹ assumed) · 0.12 H_UV Log UV-C",
         "colophon": {
-          "identifier": "A.06 · Hydro-Tectonics",
-          "kernels": "Kadlec-Knight k-C* · Chick-Watson 5.4-Log UV-C",
-          "benchmarks": "Model values: 95.1% BOD_5 removal · 5.4-log UV-C design dose",
-          "bridge": "Biofilm-Control Plumbing"
+          "identifier": "A.06 · Hydro-Tectonics · Teaching Model",
+          "kernels": "Kadlec–Knight k-C* Model · Single-Slope 0.12 H_UV Log UV-C",
+          "benchmarks": "Model values: 95.1% BOD_5 removal (τ = 3.2 d) · 5.40-Log UV-C (45 mJ/cm²)",
+          "bridge": "Separate Outdoor Wetland & Indoor Recirculation Models"
         },
         "sliders": [
           {
@@ -2719,89 +2730,89 @@
           },
           {
             "label": "254 nm UV-C Reactor Fluence (H_UV)",
-            "min": 10.0,
-            "max": 80.0,
-            "step": 1.0,
-            "value": 45.0,
+            "min": 10,
+            "max": 80,
+            "step": 1,
+            "value": 45,
             "unit": " mJ/cm²"
           }
         ],
         "steps": [
-          "Stage 1 (Subsurface Horizontal Darcy Filtration): Greywater flows through washed basalt gravel (φ = 0.38, K_s = 120 m/d) with its water level 150 mm below the gravel surface and no open water surface (a 0.80 m deep bed: 0.65 m saturated below a 150 mm dry layer).",
-          "Stage 2 (Rhizosphere Biofilm Oxidation): Phragmites root-zone oxygen transfer drives Kadlec-Knight exponential BOD_5 decay from 140 mg/L to 6.8 mg/L (τ = 3.2 d) in the folio model, with the folio's assumed C* = 3.0 mg/L and k = 1.12 per day.",
-          "Stage 3 (Dead-Leg-Free 60 °C Potable Recirculation): Copper-silver / stainless manifold designed to target v ≥ 0.6 m/s and T ≥ 60 °C up to every point-of-use mixing valve (design target, not measured).",
-          "Stage 4 (254 nm UV-C Photolysis & Thermal Trap Purge): Delivers H = 45 mJ/cm² UV-C fluence (a 5.4-log reduction in the folio's Chick-Watson model) plus self-heating sink traps."
+          "Stage 1 (Subsurface Gravel Bed Context): Greywater flows horizontally beneath a 150 mm dry gravel cap over 0.65 m saturated depth (0.80 m total bed, assumed porosity φ = 0.38 and K_s = 120 m/d; Darcy seepage is not solved by the sliders).",
+          "Stage 2 (Kadlec–Knight k-C* Decay): Under assumed C_in = 140 mg/L, C* = 3.0 mg/L, and k = 1.12 d⁻¹, τ = 3.2 d gives C_out = 6.804 mg/L (6.8 mg/L, 95.1% removal; ≥ 85.0% from τ = 2.0 d upward).",
+          "Stage 3 (Separate Indoor Recirculation Note): Readout 3 shows fixed illustrative text of 60.0 °C and v = 0.65 m/s (above an illustrative 0.6 m/s floor) on an isolated potable loop; neither slider recomputes it.",
+          "Stage 4 (Single-Slope 254 nm UV-C Model): Assuming 0.12 log per mJ/cm², H_UV = 45 mJ/cm² gives 5.40-Log (3.96-Log at 33 mJ/cm² below target; ≥ 4.00-Log from 34 mJ/cm² upward)."
         ],
         "readouts": [
           {
-            "label": "Wetland BOD_5 Reduction",
+            "label": "Wetland BOD_5 Reduction (Model)",
             "value": "95.1% (140 → 6.8 mg/L)"
           },
           {
             "label": "UV-C Log Reduction (Model)",
-            "value": "5.4-Log (45 mJ/cm²)"
+            "value": "5.40-Log (45 mJ/cm²)"
           },
           {
-            "label": "Thermal Loop Design Target",
-            "value": "60.0 °C (v = 0.65 m/s)"
+            "label": "Potable Loop Target (Fixed Text)",
+            "value": "60.0 °C · v = 0.65 m/s (fixed text)"
           },
           {
-            "label": "Design Check (Model)",
-            "value": "MODEL VALUES ABOVE FOLIO TARGETS (85% BOD, 4-LOG)"
+            "label": "Illustrative Model Check",
+            "value": "AT OR ABOVE ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)"
           }
         ],
         "sidenote_1": {
-          "kicker": "SIDENOTE A.06-A · SUBSURFACE HYDRAULIC GRADE LINE",
-          "body": "Keeping the Darcy water table 150 mm below the gravel surface (a 0.80 m bed with 0.65 m saturated depth) is meant to limit mosquito breeding, odor, and human contact with untreated greywater."
+          "kicker": "SIDENOTE A.06-A · SUBSURFACE WATER LEVEL",
+          "body": "Keeping the water table 150 mm below dry gravel (0.65 m saturated in a 0.80 m bed) avoids open standing greywater."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.06-B · SPECIFICATION PLATE · CSI 22 13 00 / 22 42 00",
-          "body": "Offset drain clinical washbasin with an automated 65 °C thermal P-trap cycle, intended to reduce droplet dispersal from the drain. Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with a marker organism; this fixture is a design proposal and has not been tested."
+          "kicker": "SIDENOTE A.06-B · CSI 22 13 00 / 22 42 00 CONCEPT NOTE (NOT A SPEC)",
+          "body": "Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with GFP-expressing Escherichia coli. Any offset-drain fixture here is an untested concept sketch, not a spec or real design."
         },
         "skill": {
           "filename": "netzero-water-pathogen-plumbing-SKILL.md",
           "name": "netzero-water-pathogen-plumbing",
-          "description": "AI-agnostic architectural hydro-engineering skill for Kadlec-Knight subsurface constructed wetlands and biofilm-control clinical plumbing design targets.",
+          "description": "AI-agnostic teaching companion for Kadlec-Knight subsurface wetland kinetics and illustrative indoor UV-C and hot-water recirculation targets. Explanation only, not a plumbing, wetland, or infection-control design method.",
           "rules": [
-            "Size subsurface horizontal-flow wetlands via Darcy's law Q = K_s A_c S and Kadlec-Knight kinetics C_out = C* + (C_in - C*) exp(-k_v * tau).",
-            "This folio's own design target (not a standard or a clinical requirement): potable hot-water recirculation >= 60 C at velocity >= 0.6 m/s, with no stagnant dead-legs.",
-            "Apply the folio's design targets of a 4-log model reduction (254 nm UV-C fluence H >= 34 mJ/cm^2 at 0.12 log per mJ/cm^2) and non-splashing offset drains; report log reductions as model values, never as measured outcomes."
+            "Scope caveat (untested, not verified on hardware) — explanatory teaching model only, not a plumbing, wetland, or infection-control design method, and none of its numbers may be used on a real building or water system.",
+            "Outdoor wetland estimate — under stated assumptions (C_in = 140 mg/L, C* = 3.0 mg/L, k = 1.12 d^-1; Kadlec & Knight 1996 k-C* form vs P-k-C* in Kadlec & Wallace 2008, DOI 10.1201/9781420012514), C_out = 3.0 + 137 * exp(-1.12 * tau) estimates about 6.8 mg/L (95.1% removal) at tau = 3.2 d and meets 85.0% from tau = 2.0 d upward (87.4% vs 84.8% at 1.8 d); Darcy seepage Q = K_s * A_c * S is unmodeled.",
+            "Separate indoor potable caveat — Readout 3 (60.0 C, v = 0.65 m/s above an illustrative 0.6 m/s floor) is fixed text unchanged by either slider, and ASHRAE Standard 188 sets none of these untested estimates.",
+            "Single-slope UV-C arithmetic — under stated assumptions, logRed = 5.4 * (H_UV / 45) = 0.12 * H_UV gives 5.40-Log at 45 mJ/cm^2, 3.96-Log at 33 mJ/cm^2 (below 4.00-Log), and 4.08-Log at 34 mJ/cm^2; report log reductions as model estimates rather than measured outcomes."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.2",
             "date": "2026-11-14",
-            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the design eradicates pathogens and showed a zero-biofilm verdict; nothing here was measured, so those statements are withdrawn and every number is labeled as a model value. The opening scene about Käthe Seidel was not sourced and is replaced by a plain account. A later review corrected the title (the CSI 22 13 00 label and \"pathogen-control\" are removed), stated the assumed wetland constants and a consistent bed depth, and softened the readout verdict and the Spanish text.",
-            "opus": "Review: new references checked by DOI in Crossref and the Scite index."
+            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the concept eradicates pathogens and showed a zero-biofilm verdict; nothing here was measured, so those statements are withdrawn and every figure is labeled as a model or fixed illustrative value. An unsourced scene about Käthe Seidel is replaced by a plain account, assumed wetland and UV-C constants are stated beside the formulas, and explicit non-design boundaries are added.",
+            "opus": "Review: references checked by DOI in Crossref and the Scite index; model arithmetic recomputed."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-02",
-            "summary": "REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec-Knight BOD_5 greywater reduction and a 5.4-log Chick-Watson UV-C design dose with a 60 °C thermal loop.",
-            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.2: nothing was measured, and ASHRAE 188 does not prescribe this design."
+            "summary": "REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec–Knight BOD_5 greywater reduction and a 5.40-log single-slope UV-C calculation alongside fixed 60 °C text.",
+            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Earlier 'verified' wording is withdrawn in REV 1.2 because nothing was measured."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-01",
-            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph coupling net-zero subsurface greywater wetlands with clinical plumbing.",
-            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified inactivation' wording is withdrawn in REV 1.2: nothing was measured."
+            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph contrasting outdoor subsurface greywater wetlands with indoor hot-water and UV-C concepts.",
+            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Earlier 'verified inactivation' wording is withdrawn in REV 1.2."
           }
         ],
-        "governing_law": "C_out = C* + (C_in−C*)e^(−kτ) · 5.4-Log UV-C",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,400 WORDS",
         "scite": {
           "doi": "10.1201/9781420012514",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 1371,
-          "supporting": 66,
-          "mentioning": 1217,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 1444,
+          "supporting": 69,
+          "mentioning": 1245,
           "contrasting": 3,
           "retracted": false,
-          "summary": "Scite index entry for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514), checked 2026-11-08: 1,371 citing publications (66 supporting, 1,217 mentioning, 3 contrasting) and no retraction notice. The book is about treatment wetlands, not clinical disinfection."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514): 1,444 citing publications (distinct from statement tallies: 69 supporting, 1,245 mentioning, 3 contrasting) and no retraction notice. That book covers treatment wetlands, not indoor plumbing or clinical disinfection."
         },
         "headline": "A reed bed that filters sink and shower water",
         "headline_es": "Carrizos que filtran el agua gris con sus raíces"
@@ -5458,7 +5469,7 @@
         "pillar": "math",
         "category_code": "M",
         "title": "Modularity Lifting, Spectral Zero-Density Barriers, and #3-SAT Sparsification",
-        "subtitle": "A reading of the Taylor-Wiles patching argument behind Fermat's Last Theorem, and of a public Lean 4 repository that states it formalises the proof, drawn as an energy landscape. The landscape and the ion-channel comparison are this folio's own analogy.",
+        "subtitle": "A reading of the Taylor-Wiles patching argument behind Fermat's Last Theorem, and of a public Lean 4 repository that states it formalizes the proof, drawn as an energy landscape. The landscape and the ion-channel comparison are this folio's own analogy.",
         "date_published": "2026-10-18",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.5",
@@ -5469,12 +5480,12 @@
         "colophon": {
           "identifier": "M.01 · Modularity & Counting",
           "kernels": "FLT · Taylor-Wiles R=T · #3-SAT sparsification",
-          "benchmarks": "Model values only: barrier 8.39 → 3.59 (illustrative units) · no proof was built or checked here",
+          "benchmarks": "dim S₂(Γ₀(2)) = 0 (Shimura genus) · diagram barrier 8.39 → 3.59 (illustrative model values) · repository Lean proofs not built here",
           "bridge": "Taylor-Wiles R=T ↔ dual-corrector rescue (analogy only)"
         },
         "sliders": [
           {
-            "label": "Exponent Axiom Mutation (p = 2 Pythagorean vs p ≥ 3)",
+            "label": "Fermat Exponent (Prime vs Composite Power)",
             "min": 2,
             "max": 11,
             "step": 1,
@@ -5482,53 +5493,53 @@
             "unit": "p = "
           },
           {
-            "label": "ETH #3-SAT Clause Density (α = m / n)",
-            "min": 2.5,
-            "max": 6.0,
-            "step": 0.02,
-            "value": 4.26,
-            "unit": "α = "
+            "label": "Modular Level (Weight-Two Cusp Space)",
+            "min": 2,
+            "max": 37,
+            "step": 1,
+            "value": 2,
+            "unit": "N = "
           }
         ],
         "steps": [
-          "Stage 1 (Frey Curve & Semistability): Maps a^p + b^p = c^p to a semistable elliptic curve E/Q with minimal discriminant Δ_E = 2^(-8)(abc)^(2p).",
+          "Stage 1 (Frey Curve & Semistability): For odd prime p ≥ 5 with primitive a^p + b^p = c^p normalized so 2 | b and a ≡ -1 (mod 4), Frey's semistable elliptic curve E/Q has minimal discriminant Δ_E = 2^(-8)(abc)^(2p); Fermat descent handles d = 4 and classical cubic descent handles p = 3.",
           "Stage 2 (Ribet Level-Lowering): Ribet's theorem is conditional: if the mod-p Galois representation ρ_{E,p} is modular, then it arises at level N = 2. Modularity itself comes from Wiles and Taylor-Wiles (Stage 3).",
-          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make the comparison of R and T tractable. The folio draws this as a barrier falling from 8.39 to 3.59 in kcal/mol-style units; those two numbers are illustrative model values, not quantities found in the mathematics.",
-          "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where dim S_2(Γ_0(2)) = 0 closes the proof."
+          "Stage 3 (Taylor-Wiles R_Q = T_Q Patching): Auxiliary sets of primes Q_N make comparing R and T tractable. The p = 3 <-> p = 5 switch is Wiles's own argument (Wiles 1995), not part of the Taylor-Wiles paper. The diagram draws barrier heights 8.39 and 3.59 as illustrative model values, not quantities in the papers.",
+          "Stage 4 (Cusp Form Contradiction): Forces ρ_{E,p} into weight-2 cusp forms S_2(Γ_0(2)), where Shimura's genus formula gives dim S_2(Γ_0(2)) = 0 (while nonzero forms first appear at N = 11)."
         ],
         "readouts": [
           {
-            "label": "Effective Peak Barrier (model)",
-            "value": "3.59 vs 8.39 (illustrative units)"
+            "label": "Exponent Reduction & Frey Curve",
+            "value": "p = 5 (odd prime ≥ 5): Frey Δ_E = 2⁻⁸(abc)¹⁰ · Ribet level N = 2"
           },
           {
-            "label": "Alluvial Hypothesis Flux (model)",
-            "value": "68.4% (illustrative model value, not computed here)"
+            "label": "Weight-2 Cusp Space dim S₂(Γ₀(N))",
+            "value": "dim S₂(Γ₀(2)) = 0 (μ = 3, ν₂ = 1, ν₃ = 0, ν_∞ = 2; zero cusp space)"
           },
           {
-            "label": "#3-SAT Claim in formal-math/eth",
-            "value": "2^o(n) stated by its README (not checked here)"
+            "label": "#3-SAT Claim in formal-math/eth (Fixed Text)",
+            "value": "Fixed Text · 2^o(n) stated by its README (not checked here)"
           },
           {
-            "label": "Lean 4 Repository Statement",
-            "value": "29,511 theorems per README (not built here)"
+            "label": "Lean 4 Repository Statement (Fixed Text)",
+            "value": "Fixed Text · 29,511 theorems per README (not built here)"
           }
         ],
         "sidenote_1": {
-          "kicker": "SIDENOTE M.01-A · COUNTERFACTUAL P = 2",
-          "body": "For exponent 2 the equation has solutions, such as 3² + 4² = 5², so the argument must fail there, and it does: the Frey-curve contradiction is only available for exponents of 3 and above. Comparing this with a truncated ion channel is a loose analogy and nothing more."
+          "kicker": "SIDENOTE M.01-A · EXPONENTS 2, 3, 4 AND ODD PRIMES ≥ 5",
+          "body": "At exponent 2, 3² + 4² = 5² holds. Fermat handled fourth powers by infinite descent, and Euler's 1770 cubic descent (completed later via Eisenstein integers) handles p = 3. Under Frey's normalization gcd(a,b,c) = 1, 2 | b, a ≡ -1 (mod 4), minimal discriminant 2⁻⁸(abc)^(2p) needs odd prime p ≥ 5 so 16 | b^p. Comparing p = 2 with an ion channel is a loose analogy only."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.01-B · A LOOSE ANALOGY WITH TWO-SITE CORRECTION",
-          "body": "Fiedorczuk & Chen (2022, DOI 10.1126/science.ade2216; PDB 8EIQ) report that elexacaftor alone partially rectified interdomain assembly defects in Δ508 CFTR and did so fully when combined with a type I corrector. The folio borrows only the picture of two aids doing together what one cannot. No mathematics passes between number theory and protein folding."
+          "body": "Fiedorczuk & Chen (2022, DOI 10.1126/science.ade2216; PDB 8EIQ) report that elexacaftor partially rectified interdomain assembly defects in Δ508 CFTR and did so more completely when combined with a type I corrector. The folio borrows the picture of two aids working together; no mathematics passes between number theory and protein folding."
         },
         "skill": {
           "filename": "formal-math-modularity-SKILL.md",
           "name": "formal-math-modularity",
-          "description": "AI-agnostic formal mathematics skill for Lean 4 FLT modularity lifting (R=T), Ribet level-lowering, and #3-SAT sunflower sparsification.",
+          "description": "AI-agnostic formal mathematics skill for Fermat exponent reduction, Taylor-Wiles modularity lifting (R=T), Shimura weight-2 cusp-space dimension dim S_2(Gamma_0(N)), and worst-case #3-SAT sparsification.",
           "rules": [
-            "Verify Frey curve semistability for prime exponent p >= 3 vs counterfactual p = 2 Pythagorean collapse (3^2 + 4^2 = 5^2).",
-            "Enforce Taylor-Wiles auxiliary prime patching R_Q = T_Q and cusp-form dimension dim S_2(Gamma_0(2)) = 0.",
+            "Separate p = 2 (Pythagorean 3^2 + 4^2 = 5^2), d = 4 (Fermat descent), and p = 3 (cubic descent; 16 does not divide 2^3 when 2 || b) from odd primes p >= 5 normalized with gcd(a,b,c)=1, 2 | b, a == -1 (mod 4), where Frey curve semistability gives minimal discriminant 2^(-8)(abc)^(2p).",
+            "Compute dim S_2(Gamma_0(N)) via Shimura genus 1 + mu(N)/12 - nu_2(N)/4 - nu_3(N)/3 - nu_inf(N)/2, giving 0 at Ribet target level N = 2 and 1 first at N = 11.",
             "Treat s_3 in the Impagliazzo-Paturi-Zane sparsification bound 2^(s_3 * n) as a worst-case constant; the random 3-SAT threshold alpha_c = 4.26 plays no role in ETH."
           ]
         },
@@ -5536,7 +5547,7 @@
           {
             "edition": "REV 1.5",
             "date": "2026-11-14",
-            "summary": "REV 1.5 (Redated 2026-11-14): Grounding revision. Earlier editions said in the site's own voice that a 29,500-lemma Lean 4 proof was 'QED verified' with 'zero sorryAx', and that the Exponential Time Hypothesis had been refuted. Nobody at this site built or checked those repositories, so the page now reports only what their READMEs state (29,511 theorems for anthropics/fermats-last-theorem; a 2^o(n) #3-SAT algorithm for anthropics/formal-math/eth) and says so. The barrier values 8.39 and 3.59 and the flux percentages are labelled as illustrative model values and no longer cited to Wiles 1995. The opening scene of Fermat by a hearth in Castres and the claims that these results make encryption unbreakable are removed. The Cystic Fibrosis comparison is marked as an analogy and sourced to Fiedorczuk & Chen 2022.",
+            "summary": "REV 1.5 (Redated 2026-11-14): Grounding revision. Earlier editions said in the site's own voice that a 29,500-lemma Lean 4 proof was 'QED verified' with 'zero sorryAx', and that the Exponential Time Hypothesis had been refuted. Nobody at this site built or checked those repositories, so the page now reports only what their READMEs state (29,511 theorems for anthropics/fermats-last-theorem; a 2^o(n) #3-SAT algorithm for anthropics/formal-math/eth) and says so. The barrier values 8.39 and 3.59 and the flux percentages are labeled as illustrative model values and no longer cited to Wiles 1995. The opening scene of Fermat by a hearth in Castres and the claims that these results make encryption unbreakable are removed. The Cystic Fibrosis comparison is marked as an analogy and sourced to Fiedorczuk & Chen 2022.",
             "opus": "Review: every DOI checked in Crossref and the Scite index on 2026-11-14; both repository READMEs read on that date. Taylor & Wiles 1995 (DOI 10.2307/2118560), Impagliazzo, Paturi & Zane 2001 (DOI 10.1006/jcss.2001.1774) and Fiedorczuk & Chen 2022 (DOI 10.1126/science.ade2216) were added to the source list."
           },
           {
@@ -5574,17 +5585,17 @@
         "governing_law_latex": "a^p + b^p = c^p \\;(p \\ge 3) \\;\\Longrightarrow\\; R_{\\mathbb{Q}} \\cong \\mathbb{T}_{\\mathbb{Q}}, \\\\ \\dim\\,S_2(\\Gamma_0(2)) = 0",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,350 WORDS",
         "scite": {
           "doi": "10.2307/2118559",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 2170,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 2279,
           "supporting": 8,
-          "mentioning": 1292,
+          "mentioning": 1306,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Wiles 1995 (DOI 10.2307/2118559), checked 2026-11-08: 2,170 citing publications (8 supporting, 1,292 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Wiles 1995 (DOI 10.2307/2118559), checked 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 2,279 citing publications (8 supporting, 1,306 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Two cubes never sum to a cube, but three can",
         "headline_es": "Dos cubos nunca suman otro cubo, pero tres sí pueden"
@@ -5726,21 +5737,23 @@
         "pillar": "math",
         "category_code": "M",
         "title": "Extremal Cap Sets in F_3^n, Polynomial Method Upper Bounds, and Rank-48 Matrix Tensors",
-        "subtitle": "What two published Google DeepMind systems report about large cap sets in F_3^8 (FunSearch: a set of 512 points) and about multiplying 4×4 complex matrices with 48 scalar multiplications (AlphaEvolve). Any link to biology is an analogy.",
+        "subtitle": "What two published Google DeepMind systems report about large cap sets in eight ternary dimensions (FunSearch: 512 points) and four-by-four complex matrix multiplication in 48 scalar products (AlphaEvolve). Any link to biology is an analogy.",
         "date_published": "2026-10-29",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "REDATED REV 1.4",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "tools/folios/math/m03.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.03 · Extremal Combinatorics & Tensors",
-          "kernels": "FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products",
-          "benchmarks": "Ellenberg-Gijswijt o(2.756^n) · 512^(1/8) = 2.1810 (products)",
+          "kernels": "FunSearch Cap Set (512 in F₃⁸) · AlphaEvolve 48 complex products",
+          "benchmarks": "Ellenberg–Gijswijt o(2.756ⁿ) · 512^(1/8) = 2.1810 (products)",
           "bridge": "Line-free sets ↔ constrained sequence design (analogy only)"
         },
         "sliders": [
           {
-            "label": "Affine Dimension n in F_3^n (3 ≤ n ≤ 8)",
+            "label": "Affine Dimension n in F₃ⁿ (3 ≤ n ≤ 8)",
             "min": 3,
             "max": 8,
             "step": 1,
@@ -5748,61 +5761,61 @@
             "unit": "n = "
           },
           {
-            "label": "Tensor Border Rank Target (4×4 Matrix Multiplication)",
+            "label": "Scalar Multiplications R (4×4 Matrix Product)",
             "min": 46,
             "max": 49,
             "step": 1,
             "value": 48,
-            "unit": "rank = "
+            "unit": "R = "
           }
         ],
         "steps": [
-          "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F_3^n is a Cap Set if no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3).",
-          "Stage 2 (Croot-Lev-Pach & Ellenberg-Gijswijt Polynomial Method): The polynomial method bounds the size of a cap set in F_3^n by o(2.756^n) (Ellenberg-Gijswijt, Corollary 5).",
-          "Stage 3 (FunSearch Priority-Function Discovery): Romera-Paredes et al. report an evolutionary search over Python priority functions that found a 512-point cap set in F_3^8.",
-          "Stage 4 (AlphaEvolve 48-Product Procedure): The AlphaEvolve white paper reports a procedure for 4×4 complex matrices with 48 scalar multiplications, against the 49 that Strassen's 1969 method gives when applied twice (7² = 49)."
+          "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.",
+          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
+          "Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.",
+          "Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969)."
         ],
         "readouts": [
           {
-            "label": "F_3^8 Cap Set Size",
-            "value": "512 vectors (reported by FunSearch paper)"
+            "label": "Ternary Grid & Affine Lines (F₃ⁿ)",
+            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines"
           },
           {
-            "label": "Ellenberg-Gijswijt Base",
-            "value": "o(2.756^n) upper bound (Corollary 5)"
+            "label": "Block-Recursion Exponent (log₄ R)",
+            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)"
           },
           {
-            "label": "4×4 Matrix Multiplication Products",
-            "value": "48 < 49 (reported by AlphaEvolve, complex field)"
+            "label": "Reported Cap-Set Bounds (Fixed Text)",
+            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
           },
           {
-            "label": "Exponent if used recursively",
-            "value": "log_4(48) = 2.7925 (vs log_2(7) = 2.8074)"
+            "label": "4×4 Tensor & Scope (Fixed Text)",
+            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)"
           }
         ],
         "sidenote_1": {
           "kicker": "SIDENOTE M.03-A · NATURE DOI 10.1038/s41586-023-06924-6",
-          "body": "The Nature paper reports that FunSearch searches for programs that describe how to build a solution rather than for the solution itself, and that such programs tend to be more interpretable than raw solutions. Its Figure 4b shows the priority function that yields a cap set of 512 points in dimension 8."
+          "body": "Romera-Paredes et al. (2023) report that FunSearch searches for programs describing how to build a candidate rather than for raw coordinates, and Figure 4b gives the priority function producing 512 points in dimension 8."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.03-B · A LOOSE ANALOGY",
-          "body": "Choosing a sequence that avoids forbidden patterns can be compared in spirit with building a cap set, which avoids a forbidden pattern of three points. The folio draws that comparison only as an analogy. It names no real design method, and nothing here is medical advice."
+          "body": "Comparing sequence constraints with line-free cap sets is an analogy only: it names no real design method, remains untested on biology, and is not medical advice."
         },
         "skill": {
           "filename": "extremal-capset-tensor-rank-SKILL.md",
           "name": "extremal-capset-tensor-rank",
-          "description": "AI-agnostic extremal combinatorics and algebraic complexity skill for F_3^n Cap Sets, slice-rank polynomial upper bounds, and bilinear matrix multiplication tensor decompositions.",
+          "description": "AI-agnostic extremal combinatorics and algebraic complexity skill for F_3^n cap sets, slice-rank polynomial upper bounds, and bilinear matrix multiplication tensor decompositions.",
           "rules": [
-            "Check cap set three-term progression avoidance exactly: for all distinct x, y, z in S subset F_3^n, x + y + z != 0 (mod 3).",
-            "Quote the Ellenberg-Gijswijt bound as |S| = o(2.756^n) (their Corollary 5); the constant is the minimum over 0 < x < 1 of (1 + x + x^2)/x^(2/3), about 2.7551. Report the FunSearch F_3^8 size, 512, as the paper reports it.",
-            "Verify bilinear tensor decomposition sum_{r=1}^R (u_r . A)(v_r . B) w_r = A B exactly satisfies all n^6 Brent equations."
+            "Check cap-set line avoidance across all 3^n(3^n - 1)/6 three-point lines: for distinct x, y, z in S subset F_3^n, require x + y + z != 0 (mod 3) coordinatewise.",
+            "Quote the Ellenberg-Gijswijt bound as |S| = o(2.756^n) (Corollary 5), where min_{0 < x < 1} (1 + x + x^2)/x^(2/3) at x_0 = (sqrt(33) - 1)/8 is about 2.7551, and report the FunSearch F_3^8 size of 512 as stated in the paper.",
+            "Distinguish bilinear tensor rank R (non-commutative block-recursive over a ring) from border rank or commutative schemes when checking sum_{r=1}^R (u_r . A)(v_r . B) w_r = A B across all n^6 Brent equations."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.4",
             "date": "2026-11-14",
-            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The bound on cap sets is now quoted as the paper states it, o(2.756^n) (Ellenberg and Gijswijt, Corollary 5), instead of '3 · (2.755104)^n', and the formula for the constant is corrected. The opening scene about the invention of the card game SET is replaced by the fact that the 81 cards are the points of F_3^4, with Pellegrino 1970 for the maximum of 20. The 2.1810^n figure is labelled as what products of the 512-point set give, not as a proved floor, and the configuration count is corrected to about 10^779. The AlphaEvolve result is cited to its white paper (arXiv:2506.13131) and reported as a reported result. The claim that these methods inform CFTR mRNA design, and the reference to Lean files in anthropics/formal-math, are removed; the Cystic Fibrosis link is now a labelled analogy.",
+            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The bound on cap sets is now quoted as the paper states it, o(2.756^n) (Ellenberg and Gijswijt, Corollary 5), instead of '3 · (2.755104)^n', and the formula for the constant is corrected. The opening scene about the invention of the card game Set is replaced by the fact that the 81 cards are the points of F_3^4, with Pellegrino 1970 for the maximum of 20. The 2.1810^n figure is labeled as what products of the 512-point set give, not as a proved floor, and the configuration count is corrected to about 10^779. The AlphaEvolve result is cited to its white paper (arXiv:2506.13131) and reported as a reported result. The claim that these methods inform CFTR mRNA design, and the reference to Lean files in anthropics/formal-math, are removed; the Cystic Fibrosis link is now a labeled analogy.",
             "opus": "Review: DOIs checked in Crossref and the Scite index on 2026-11-14; the Ellenberg-Gijswijt statement and the 512-point FunSearch result were read in the papers through Scite full-text excerpts, and the AlphaEvolve abstract was read on arXiv. Pellegrino (1970) and Croot, Lev & Pach (2017) were added to the source list."
           },
           {
@@ -5833,17 +5846,17 @@
         "governing_law": "FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,500 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06924-6",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 797,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 1266,
           "supporting": 0,
-          "mentioning": 349,
+          "mentioning": 472,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Romera-Paredes et al. 2023 (DOI 10.1038/s41586-023-06924-6), checked 2026-11-08: 797 citing publications (0 supporting, 349 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 mentioning, 0 contrasting statements) and no retraction notice. Counts describe that paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
         "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?"
@@ -6916,8 +6929,8 @@
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "67 MIN READ",
+        "word_count": "14,800 WORDS",
         "scite": {
           "doi": "10.1145/1568318.1568324",
           "fetched_on": "2026-11-08",
@@ -7567,7 +7580,7 @@
       "roman": "Volume III",
       "kicker": "VOLUME III (VOL. 03) · GEOTECHNICAL/SEISMIC RESILIENCE, NET-ZERO WATER, QUANTUM TUNNELING & NEURO-SYMBOLIC AI · 8 FOLIOS",
       "title": "Terzaghi Deep Foundations, ASCE 7-22 Seismic Base Isolation, Net-Zero Water, Quantum Tunneling & Neuro-Symbolic AI",
-      "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C sterile plumbing, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
+      "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C recirculation models, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
       "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
       "folios": [
         "e05",

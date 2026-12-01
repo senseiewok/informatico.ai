@@ -2213,6 +2213,232 @@ function initCycleAffinity(root) {
   render();
 }
 
+function initEmbeddingSieve(root) {
+  const winInput = root.querySelector('[data-cs-input="win"]');
+  const xiInput = root.querySelector('[data-cs-input="xi"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const volBar = root.querySelector('[data-cs-bar="vol"]');
+  const wallBar = root.querySelector('[data-cs-bar="wall"]');
+  const leftWall = root.querySelector('[data-es-wall="left"]');
+  const rightWall = root.querySelector('[data-es-wall="right"]');
+  const gelCurve = root.querySelector("[data-es-gel-curve]");
+  const gelDot = root.querySelector("[data-es-gel-dot]");
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+  let knockout = false;
+
+  const W_OUT = 40.0;
+  const DEPTH = 30.0;
+  const HEIGHT = 36.0;
+  const T_FLOOR = 10.0;
+  const T_REQ = 4.0;
+  const D_P_NM = 65.0;
+  const R_F_NM = 3.5;
+
+  function ogstonRatio(xiNm) {
+    const r = (0.5 * D_P_NM + R_F_NM) / (xiNm + 2.0 * R_F_NM);
+    return Math.exp(-Math.PI * r * r);
+  }
+
+  // Pre-build smooth curve across xi in [40, 220] nm once (y = 266 bottom, height 70)
+  if (gelCurve) {
+    const pts = [];
+    for (let i = 0; i <= 60; i += 1) {
+      const xv = 40.0 + (i / 60.0) * 180.0;
+      const svgX = 28.0 + ((xv - 40.0) / 180.0) * 500.0;
+      const svgY = 266.0 - ogstonRatio(xv) * 70.0;
+      pts.push(`${svgX.toFixed(1)},${svgY.toFixed(1)}`);
+    }
+    gelCurve.setAttribute("points", pts.join(" "));
+  }
+
+  function render() {
+    const wIn = Number(winInput ? winInput.value : 24.0);
+    const xi = Number(xiInput ? xiInput.value : 200.0);
+    const isEs = lang() === "es";
+
+    const tWall = 0.5 * (W_OUT - wIn);
+    const vSigned = DEPTH * (W_OUT * HEIGHT - wIn * (HEIGHT - T_FLOOR));
+    const isPinch = wIn === W_OUT;
+    const isSelfInt = wIn > W_OUT;
+    const disjointHits = isPinch ? 58 : (isSelfInt ? 52 : 0);
+    const unmatchedRays = isPinch ? 30 : (isSelfInt ? 28 : 0);
+    const tMinComplete = (isPinch || isSelfInt) ? null : Math.min(tWall, T_FLOOR);
+    const tMinNaive = (isPinch || isSelfInt) ? T_FLOOR : Math.min(tWall, T_FLOOR);
+
+    const meshPass = knockout
+      ? (vSigned > 0 && tMinNaive >= T_REQ)
+      : (!isPinch && !isSelfInt && tMinComplete !== null && tMinComplete >= T_REQ);
+
+    const cPore = xi - D_P_NM;
+    const dRatio = ogstonRatio(xi);
+    const porePass = knockout ? (dRatio > 0.05) : (cPore > 0.0);
+
+    // Update live 2D U-channel cross-section walls (outer frame x = 66..210, width = 144 -> 3.6 px/mm)
+    const scale = 3.6;
+    if (leftWall && rightWall) {
+      if (tWall > 0) {
+        const wPx = Math.max(1.8, tWall * scale);
+        const col = tWall >= T_REQ ? "var(--tp-verdigris)" : "var(--tp-sienna)";
+        leftWall.setAttribute("x", "66");
+        leftWall.setAttribute("width", wPx.toFixed(1));
+        leftWall.setAttribute("fill", col);
+        rightWall.setAttribute("x", (210.0 - wPx).toFixed(1));
+        rightWall.setAttribute("width", wPx.toFixed(1));
+        rightWall.setAttribute("fill", col);
+      } else if (tWall === 0) {
+        leftWall.setAttribute("x", "65.0");
+        leftWall.setAttribute("width", "2.0");
+        leftWall.setAttribute("fill", "var(--tp-minium)");
+        rightWall.setAttribute("x", "209.0");
+        rightWall.setAttribute("width", "2.0");
+        rightWall.setAttribute("fill", "var(--tp-minium)");
+      } else {
+        const invPx = Math.abs(tWall) * scale;
+        leftWall.setAttribute("x", (66.0 - invPx).toFixed(1));
+        leftWall.setAttribute("width", invPx.toFixed(1));
+        leftWall.setAttribute("fill", "var(--tp-minium)");
+        rightWall.setAttribute("x", "210.0");
+        rightWall.setAttribute("width", invPx.toFixed(1));
+        rightWall.setAttribute("fill", "var(--tp-minium)");
+      }
+    }
+
+    if (reads.chamber_tag) {
+      reads.chamber_tag.textContent = isSelfInt ? "w = +1 / 0 / −1" : "w = +1";
+    }
+    if (reads.win) {
+      reads.win.textContent = `${wIn.toFixed(0)} mm`;
+    }
+    if (reads.twall) {
+      reads.twall.textContent = `${tWall >= 0 ? "" : "−"}${Math.abs(tWall).toFixed(1)} mm`;
+    }
+    if (reads.xi) {
+      reads.xi.textContent = `${xi.toFixed(0)} nm`;
+    }
+    if (reads.vol) {
+      const sign = vSigned >= 0 ? "+" : "";
+      const wTag = isSelfInt ? "w ∈ {−1,0,+1}" : "w ∈ {0,+1}";
+      reads.vol.textContent = `V = ${sign}${vSigned.toLocaleString("en-US")} mm³ (${wTag})`;
+    }
+    if (reads.wall) {
+      if (knockout && (isSelfInt || isPinch)) {
+        reads.wall.textContent = isEs
+          ? `t_ray = ${tMinNaive.toFixed(1)} mm (omite ${unmatchedRays} sin par)`
+          : `t_ray = ${tMinNaive.toFixed(1)} mm (ignores ${unmatchedRays} unmatched)`;
+      } else if (isPinch) {
+        reads.wall.textContent = isEs
+          ? "24 área nula · 58 cruces · 30 sin par"
+          : "24 zero-area · 58 hits · 30 unmatched";
+      } else if (isSelfInt) {
+        reads.wall.textContent = isEs
+          ? "52 cruces · 28 rayos sin par (FALLA)"
+          : "52 hits · 28 unmatched rays (FAIL)";
+      } else {
+        reads.wall.textContent = isEs
+          ? `t_min = ${tMinComplete.toFixed(1)} mm · 0 cruces`
+          : `t_min = ${tMinComplete.toFixed(1)} mm · 0 hits`;
+      }
+    }
+    if (reads.gel) {
+      const cSign = cPore >= 0 ? "+" : "";
+      reads.gel.textContent = `c_pore = ${cSign}${cPore.toFixed(0)} nm · D/D₀ = ${dRatio.toFixed(3)}`;
+    }
+    if (reads.wspec) {
+      reads.wspec.textContent = isSelfInt ? "w ∈ {−1, 0, +1}" : "w ∈ {0, +1}";
+    }
+    if (reads.cgate) {
+      if (knockout && (isSelfInt || isPinch)) {
+        reads.cgate.textContent = isEs ? "10.0 mm ≥ 4.0 mm (FALSO PASE)" : "10.0 mm ≥ 4.0 mm (FALSE-PASS)";
+      } else if (isPinch || isSelfInt) {
+        reads.cgate.textContent = isEs ? `Rechazado (${disjointHits} cruces)` : `Rejected (${disjointHits} hits)`;
+      } else if (tMinComplete < T_REQ) {
+        reads.cgate.textContent = isEs
+          ? `${tMinComplete.toFixed(1)} mm < 4.0 mm (DELGADO)`
+          : `${tMinComplete.toFixed(1)} mm < 4.0 mm (THIN)`;
+      } else {
+        reads.cgate.textContent = isEs
+          ? `${tMinComplete.toFixed(1)} mm ≥ 4.0 mm (PASA)`
+          : `${tMinComplete.toFixed(1)} mm ≥ 4.0 mm (PASS)`;
+      }
+    }
+    if (reads.pgate) {
+      const cSign = cPore >= 0 ? "+" : "";
+      if (knockout && cPore <= 0) {
+        reads.pgate.textContent = isEs
+          ? `D/D₀ = ${dRatio.toFixed(3)} (FALSO PASE)`
+          : `D/D₀ = ${dRatio.toFixed(3)} (FALSE-PASS)`;
+      } else if (cPore <= 0) {
+        reads.pgate.textContent = isEs
+          ? `${cSign}${cPore.toFixed(0)} nm ≤ 0 (ATRAPADO)`
+          : `${cSign}${cPore.toFixed(0)} nm ≤ 0 (CAGED)`;
+      } else {
+        reads.pgate.textContent = isEs
+          ? `${cSign}${cPore.toFixed(0)} nm > 0 (PASA)`
+          : `${cSign}${cPore.toFixed(0)} nm > 0 (PASS)`;
+      }
+    }
+
+    if (volBar) {
+      const volFrac = Math.max(0.04, Math.min(1.0, vSigned / 36000.0));
+      volBar.setAttribute("width", (volFrac * 256.0).toFixed(1));
+      volBar.setAttribute("fill", vSigned > 0 ? "var(--tp-prussian)" : "var(--tp-minium)");
+    }
+    if (wallBar) {
+      const wShown = knockout ? tMinNaive : (tMinComplete !== null ? tMinComplete : 0.5);
+      const wallFrac = Math.max(0.04, Math.min(1.0, wShown / 12.0));
+      wallBar.setAttribute("width", (wallFrac * 256.0).toFixed(1));
+      wallBar.setAttribute("fill", meshPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+    if (gelDot) {
+      const gx = 28.0 + ((xi - 40.0) / 180.0) * 500.0;
+      const gy = 266.0 - dRatio * 70.0;
+      gelDot.setAttribute("cx", gx.toFixed(1));
+      gelDot.setAttribute("cy", gy.toFixed(1));
+      gelDot.setAttribute("fill", porePass ? "var(--tp-prussian)" : "var(--tp-minium)");
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? "Defecto plantado activo: acepta V_signed > 0 junto con el mínimo positivo parcial de rayos (10.0 mm) y D/D₀ > 0 sin revisar autointersecciones ni holgura rígida c_pore."
+          : "Planted defect active: trusts V_signed > 0 plus partial positive-hit rays (10.0 mm) and smooth D/D₀ > 0 without checking disjoint triangle intersections or rigid slack c_pore.";
+        statusEl.setAttribute("data-state", "defect");
+      } else if (isSelfInt || isPinch) {
+        statusEl.textContent = isEs
+          ? `Autointersección o pellizco detectado: V_signed = +${vSigned.toLocaleString("en-US")} mm³ sigue positivo, pero aparecen ${disjointHits} cruces triangulares y ${unmatchedRays} rayos interiores sin par opuesto.`
+          : `Self-intersection or pinch detected: V_signed = +${vSigned.toLocaleString("en-US")} mm³ stays positive, yet rational predicates catch ${disjointHits} disjoint triangle hits and ${unmatchedRays} unmatched inward rays.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!meshPass || !porePass) {
+        statusEl.textContent = isEs
+          ? `Falla de holgura local: t_min = ${tMinComplete.toFixed(1)} mm (umbral 4.0 mm) y c_pore = ${cPore >= 0 ? "+" : ""}${cPore.toFixed(0)} nm separan cuellos estrechos o poros cerrados pese a promedios positivos.`
+          : `Local clearance failure: t_min = ${tMinComplete.toFixed(1)} mm (4.0 mm floor) and c_pore = ${cPore >= 0 ? "+" : ""}${cPore.toFixed(0)} nm catch narrow necks or rigid pore caging despite positive averages.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Admisible en ambas escalas: 0 cruces triangulares, 0 rayos sin par, t_min = ${tMinComplete.toFixed(1)} mm ≥ 4.0 mm y holgura estérica c_pore = +${cPore.toFixed(0)} nm > 0 (D/D₀ = ${dRatio.toFixed(3)}).`
+          : `Admissible across both scales: 0 disjoint triangle hits, 0 unmatched inward rays, t_min = ${tMinComplete.toFixed(1)} mm ≥ 4.0 mm, and steric pore slack c_pore = +${cPore.toFixed(0)} nm > 0 (D/D₀ = ${dRatio.toFixed(3)}).`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [winInput, xiInput].forEach((el) => { if (el) el.addEventListener("input", render); });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -2230,6 +2456,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="four_gate_sieve"]', initFourGateSieve);
   once('[data-cs-instrument="seven_gate_crown"]', initSevenGateCrown);
   once('[data-cs-instrument="cycle_affinity"]', initCycleAffinity);
+  once('[data-cs-instrument="embedding_sieve"]', initEmbeddingSieve);
 }
 
 initCrossScaleEssays(document);

@@ -30,12 +30,14 @@
  * inline styles, no eval. The pure functions are exported for tests (node runs them without a DOM).
  */
 
+import { classifyAxiom as classifyToolAxiom, parseAxiomLines } from "./math-reading-tools.mjs";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 /** The data file, with the first 12 hex digits of its expected SHA-256 as a cache-busting query. */
 const dataUrl = (sha) => new URL(`../data/m12_reading_proof.json?v=${String(sha).slice(0, 12)}`, import.meta.url);
 export const STANDARD_AXIOMS = Object.freeze(["propext", "Classical.choice", "Quot.sound"]);
-/** The three SVG type sizes (user units; matches --m12-fs-* in m12-reading-proof.css). Never below 12. */
-export const FS = Object.freeze({ small: 12, body: 13, title: 14 });
+/** The three SVG type sizes (user units; matches --m12-fs-* in m12-reading-proof.css). Never below 13.5 so rendered text stays >= 11 px at 320 px without negative-margin card bleed. */
+export const FS = Object.freeze({ small: 13.5, body: 14.5, title: 15.5 });
 /** Radii (user units; --m12-r-*): boxes, pills (half the height: SVG would clamp a large rx per axis and draw
  * elliptical ends), cells. */
 export const R = Object.freeze({ box: 6, pill: (h) => h / 2, cell: 2 });
@@ -59,7 +61,7 @@ const LABELS = {
       `Checked in this browser: data file hash matches; ${n} items re-checked for shape and internal agreement ` +
       "(Lean's printed text parsed again, quoted-file hashes, sources, numbers and runs).",
     hashBad: (want, got) =>
-      `The data file did not match its recorded SHA-256, so the figures are not drawn. Expected ${want}, got ${got}. ` +
+      `The data file did not match its recorded SHA-256 checksum (expected ${String(want).slice(0, 12)}…, got ${String(got).slice(0, 12)}…), so the figures are not drawn. ` +
       "The tables below were written when the page was built.",
     recheckBad: (bad, n) =>
       `The data file hash matches, but ${bad} of ${n} items failed the re-check for shape and internal agreement, so the figures are not drawn.`,
@@ -102,7 +104,10 @@ const LABELS = {
     decade: { 2: "100", 3: "1,000", 4: "10,000", 5: "100,000", 6: "1 million", 7: "10 million", 8: "100 million" },
     logNote: "Each step down is ten times more.",
     trustWords: { yes: "yes", partial: ["in", "part"], no: "no", "not stated": ["not", "stated"], quoted: "quoted" },
-    trustHeads: { who: ["who"], lean: ["Lean"], second: ["2nd", "kernel"], compared: ["compared"], human: ["human"], refereed: ["refereed"] },
+    trustHeads: { lean: ["Lean"], second: ["2nd", "kernel"], compared: ["compared"], human: ["human"], refereed: ["refereed"] },
+    criteriaHeadLeft: "Questions",
+    criteriaHeadRight: "Moves",
+    criteriaMovePrefix: "M",
     trustLegend: "Each cell says its answer in words; the fill repeats it: solid for yes, light for in part, an outline for no, a dashed outline for not stated.",
     legend: {
       person: "person",
@@ -137,7 +142,7 @@ const LABELS = {
       "forma y su concordancia interna (el texto que imprimió Lean, analizado otra vez, hashes de archivos citados, " +
       "fuentes, números y corridas).",
     hashBad: (want, got) =>
-      `El archivo de datos no coincidió con su SHA-256 guardado, así que las figuras no se dibujan. Se esperaba ${want} y se obtuvo ${got}. ` +
+      `El archivo de datos no coincidió con su suma SHA-256 guardada (se esperaba ${String(want).slice(0, 12)}… y se obtuvo ${String(got).slice(0, 12)}…), así que las figuras no se dibujan. ` +
       "Las tablas de abajo se escribieron al construir la página.",
     recheckBad: (bad, n) =>
       `El hash del archivo de datos coincide, pero ${bad} de ${n} elementos no pasaron la revisión de forma y concordancia interna, así que las figuras no se dibujan.`,
@@ -165,7 +170,7 @@ const LABELS = {
       looks_like_x_is_five: "existe un x con x − 5 = 0 y x ≠ 5",
     },
     misNote: "sin axiomas, y aun así no es el enunciado que querías",
-    axiomWords: { gap: "sin terminar: un hueco", native: "confía en código compilado", author: "una suposición extra que declaró el autor" },
+    axiomWords: { gap: "sin terminar: un hueco", native: "confía en código compilado", author: "una suposición extra declarada por la persona autora" },
     unreadTitle: "No pude leer esta línea",
     stepGloss: { stepA: "n + 0 = n", stepB: "0 + n = n", stepC: "0 + (0 + n) = n" },
     kind: { claim: "afirmación", check: "revisión de alguien más", toolfix: "arreglo de herramienta" },
@@ -180,7 +185,10 @@ const LABELS = {
     decade: { 2: "100", 3: "1,000", 4: "10,000", 5: "100,000", 6: "1 millón", 7: "10 millones", 8: "100 millones" },
     logNote: "Cada paso hacia abajo vale diez veces más.",
     trustWords: { yes: "sí", partial: ["en", "parte"], no: "no", "not stated": ["no se", "indica"], quoted: "cita" },
-    trustHeads: { who: ["quién"], lean: ["Lean"], second: ["2.º", "núcleo"], compared: ["cotejado"], human: ["humano"], refereed: ["arbitrado"] },
+    trustHeads: { lean: ["Lean"], second: ["2.º", "núcleo"], compared: ["cotejado"], human: ["humano"], refereed: ["arbitrado"] },
+    criteriaHeadLeft: "Preguntas",
+    criteriaHeadRight: "Pasos",
+    criteriaMovePrefix: "P",
     trustLegend: "Cada celda dice su respuesta con palabras; el relleno la repite: sólido para sí, claro para en parte, solo contorno para no, contorno punteado para no se indica.",
     legend: {
       person: "persona",
@@ -207,21 +215,22 @@ const LABELS = {
 
 /* ------------------------------------------------------------------ pure logic (no DOM) */
 
-/** A native axiom as Lean names it: <decl>._native.<tactic>.ax_<n>... */
-const NATIVE_RE = /\._native\.[^.\s]+\.ax_\S*$/;
+const ROLE_TO_KIND = Object.freeze({
+  toneNeutralLabel: "standard",
+  toneSorryLabel: "gap",
+  toneCompilerLabel: "native",
+  toneCustomLabel: "author",
+});
 
 /**
- * Axiom kinds (council decision with the axiom-label tool, 2026-11-29):
+ * Axiom kinds (delegated to math-reading-tools.mjs so one parser & classifier govern every page):
  *   standard (propext, Classical.choice, Quot.sound): neutral;
  *   gap (sorryAx): red, "unfinished: a gap";
  *   native (<decl>._native.<tactic>.ax_*): red, "trusts compiled code";
  *   author (any other axiom): amber, "an extra assumption declared by the author".
  */
 export function classifyAxiom(name) {
-  if (name === "sorryAx") return "gap";
-  if (NATIVE_RE.test(name)) return "native";
-  if (STANDARD_AXIOMS.includes(name)) return "standard";
-  return "author";
+  return ROLE_TO_KIND[classifyToolAxiom(name).roleKey] || "author";
 }
 
 /** Red is only for sorryAx and native axioms. */
@@ -235,33 +244,37 @@ export function isAmber(name) {
   return classifyAxiom(name) === "author";
 }
 
-const AXIOM_LINE_RE = /^'(.+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$/;
 /** A Lean message with a position (file:line:col: severity: ...) is a known kind of line, not an axiom line. */
 const MESSAGE_RE = /^[\w./-]+\.lean:\d+:\d+: /;
 
 /**
  * Lean's `#print axioms` lines -> { found: { theorem: [axioms] }, unread: [lines] }.
- * Theorem names may hold apostrophes (Lean prints 'h'' for h'); an axiom list that Lean wraps over several lines is
- * joined until its closing bracket. A line that looks like an axiom line (it starts with a quote or mentions axioms)
- * but cannot be read is returned verbatim in `unread`, never dropped silently.
+ * Delegates parsing to parseAxiomLines in math-reading-tools.mjs so wrapped lists, escaped names («...»),
+ * and apostrophes behave identically everywhere; any unreadable line that looks like an axiom report (starts
+ * with a quote or mentions axioms, excluding known Lean file:line:col diagnostics) is returned verbatim in `unread`.
  */
 export function parseAxiomsDetailed(output) {
+  const { theorems, unrecognized } = parseAxiomLines(output);
   const found = {};
+  for (const entry of theorems) {
+    found[entry.theorem] = entry.axioms.map((a) => a.name);
+  }
   const unread = [];
-  const lines = String(output).split("\n");
-  for (let i = 0; i < lines.length; i += 1) {
-    let line = lines[i].replace(/\r$/, "");
-    const raw = [line];
-    if (/^'.+' depends on axioms: \[/.test(line) && !/\]\s*$/.test(line)) {
-      while (i + 1 < lines.length && !/\]\s*$/.test(line)) {
-        i += 1;
-        raw.push(lines[i].replace(/\r$/, ""));
-        line = `${line.replace(/\s+$/, "")} ${lines[i].trim()}`.replace(/\[\s+/, "[");
-      }
+  let inBrokenWrap = false;
+  for (const line of unrecognized) {
+    if (!line.trim() || MESSAGE_RE.test(line)) {
+      inBrokenWrap = false;
+      continue;
     }
-    const m = AXIOM_LINE_RE.exec(line.trim() === line ? line : line.trimEnd());
-    if (m) found[m[1]] = m[2] ? m[2].split(",").map((s) => s.trim()).filter(Boolean) : [];
-    else if (line.trim() && !MESSAGE_RE.test(line) && (/^'/.test(line) || /axiom/i.test(line))) unread.push(...raw);
+    if (inBrokenWrap && /^\s+\S/.test(line)) {
+      unread.push(line);
+      continue;
+    }
+    inBrokenWrap = false;
+    if (/^'/.test(line) || /axiom/i.test(line)) {
+      unread.push(line);
+      if (/^'.+' depends on axioms: \[/.test(line)) inBrokenWrap = true;
+    }
   }
   return { found, unread };
 }
@@ -849,8 +862,8 @@ export function drawTimeline(stage, data, showLinks, animate) {
   const l = lang();
   const L = LABELS[l];
   const items = data.context.timeline.filter((t) => t.drawn);
-  const railX = 26;
-  const textX = 48;
+  const railX = 32;
+  const textX = 52;
   let y = 14;
   const pos = {};
   const body = svg("g");
@@ -864,8 +877,8 @@ export function drawTimeline(stage, data, showLinks, animate) {
       y += 20;
     }
     const day = `${Number(t.date.slice(8))} ${MONTHS[l][Number(t.date.slice(5, 7)) - 1]}`;
-    const title = wrap(t.title[l], 40);
-    const where = splitPath(t.where_label, 40);
+    const title = wrap(t.title[l], 38);
+    const where = splitPath(t.where_label, 38);
     const g = svg("g", { "data-event": t.id, "data-kind": t.kind });
     g.append(
       kindMark(t.kind, railX, y + 5),
@@ -875,7 +888,7 @@ export function drawTimeline(stage, data, showLinks, animate) {
     );
     body.append(g);
     pos[t.id] = y + 5;
-    y += 26 + title.length * 16 + where.length * 15 + 4;
+    y += 26 + title.length * 16 + where.length * 15 + 6;
   }
   const height = y + 6;
   const root = figureSvg(stage, `0 0 340 ${height}`, "m12p-timeline-svg");
@@ -883,10 +896,15 @@ export function drawTimeline(stage, data, showLinks, animate) {
   const links = svg("g", { "data-layer": "links" });
   const anims = [];
   if (showLinks) {
-    for (const t of items.filter((x) => x.checks && pos[x.checks] !== undefined)) {
+    const arcs = items.filter((x) => x.checks && pos[x.checks] !== undefined);
+    const seenTargets = {};
+    for (const t of arcs) {
       const y1 = pos[t.checks];
       const y2 = pos[t.id];
-      const d = `M${railX - 9} ${y2} C ${railX - 24} ${y2}, ${railX - 24} ${y1}, ${railX - 9} ${y1}`;
+      const lane = seenTargets[t.checks] || 0;
+      seenTargets[t.checks] = lane + 1;
+      const ctrlX = Math.max(4, railX - 18 - lane * 9);
+      const d = `M${railX - 9} ${y2} C ${ctrlX} ${y2}, ${ctrlX} ${y1}, ${railX - 9} ${y1}`;
       const path = svg("path", { class: "m12p-checklink", d, "data-link": `${t.id}->${t.checks}`, pathLength: 100 });
       links.append(path);
       if (animate) anims.push(path.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: KO_MOTION.edge, easing: KO_MOTION.easing, fill: "backwards" }));
@@ -910,15 +928,21 @@ export function fan(n, gap = 8) {
   return Array.from({ length: n }, (_, k) => (k - (n - 1) / 2) * gap);
 }
 
-/** Four criteria (left) joined to the six reading moves (right). A criterion with no move gets no line. */
+/** Four criteria (Questions A–D, left) joined to the six reading moves (M1–M6, right). Question B has no line. */
 export function drawCriteria(stage, data) {
   const l = lang();
+  const L = LABELS[l];
   const ctx = data.context;
-  const rowH = 46;
-  const height = ctx.moves.length * rowH + 16;
+  const topY = 28;
+  const rowH = 48;
+  const height = topY + ctx.moves.length * rowH + 10;
   const root = figureSvg(stage, `0 0 340 ${height}`, "m12p-criteria-svg");
-  const cY = (i) => 8 + (i + 0.5) * ((height - 16) / ctx.criteria.length);
-  const mY = (i) => 8 + (i + 0.5) * rowH;
+  root.append(
+    svg("text", { class: "m12p-muted", x: 6, y: 17, "font-size": FS.small, "font-weight": 700 }, [L.criteriaHeadLeft]),
+    svg("text", { class: "m12p-muted", x: 190, y: 17, "font-size": FS.small, "font-weight": 700 }, [L.criteriaHeadRight]),
+  );
+  const cY = (i) => topY + (i + 0.5) * ((height - topY - 10) / ctx.criteria.length);
+  const mY = (i) => topY + (i + 0.5) * rowH;
   // Line ends fan out 8 units apart at both ends, so no two curves meet in one point.
   const into = {};
   ctx.criteria.forEach((c) => c.moves.forEach((m) => (into[m] = (into[m] || 0) + 1)));
@@ -931,27 +955,29 @@ export function drawCriteria(stage, data) {
       const inOff = fan(into[m])[(seen[m] = (seen[m] || 0) + 1) - 1];
       const y1 = cY(i) + out[k];
       const y2 = mY(j) + inOff;
-      lines.append(svg("path", { class: "m12p-edge", d: `M150 ${y1} C 172 ${y1}, 168 ${y2}, 190 ${y2}`, "data-link": `${c.n}->${m}` }));
+      lines.append(svg("path", { class: "m12p-edge", d: `M146 ${y1} C 168 ${y1}, 168 ${y2}, 190 ${y2}`, "data-link": `${c.n}->${m}` }));
     });
   });
   root.append(lines);
   ctx.criteria.forEach((c, i) => {
-    const t = wrap(c.short[l], 16);
+    const t = wrap(c.short[l], 15);
+    const letter = String.fromCharCode(64 + c.n);
     root.append(
       svg("g", { "data-criterion": c.n, class: c.moves.length ? null : "is-unlinked" }, [
-        svg("rect", { class: c.moves.length ? "m12p-node-box" : "m12p-node-box is-dashed", x: 6, y: cY(i) - 20, width: 144, height: 40, rx: R.box }),
-        svg("text", { class: "m12p-mono", x: 20, y: cY(i), "dominant-baseline": "middle", "text-anchor": "middle", "font-size": FS.title, "font-weight": 700 }, [String(c.n)]),
-        textLines(34, cY(i) + 4 - (t.length - 1) * 7, t, { "font-size": FS.small }, 14),
+        svg("rect", { class: c.moves.length ? "m12p-node-box" : "m12p-node-box is-dashed", x: 4, y: cY(i) - 21, width: 142, height: 42, rx: R.box }),
+        svg("text", { class: "m12p-mono", x: 18, y: cY(i), "dominant-baseline": "middle", "text-anchor": "middle", "font-size": FS.title, "font-weight": 700 }, [letter]),
+        textLines(31, cY(i) + 4 - (t.length - 1) * 7, t, { "font-size": FS.small }, 14),
       ]),
     );
   });
   ctx.moves.forEach((m, j) => {
-    const t = wrap(m.name[l], 18);
+    const t = wrap(m.name[l], 15);
+    const pillText = `${L.criteriaMovePrefix}${m.n}`;
     root.append(
       svg("g", { "data-move": m.n }, [
-        svg("circle", { class: "m12p-move", cx: 202, cy: mY(j), r: 11 }),
-        svg("text", { class: "m12p-mono", x: 202, y: mY(j), "dominant-baseline": "middle", "text-anchor": "middle", "font-size": FS.small, "font-weight": 700 }, [String(m.n)]),
-        textLines(220, mY(j) + 4 - (t.length - 1) * 7, t, { "font-size": FS.small }, 14),
+        svg("rect", { class: "m12p-move", x: 190, y: mY(j) - 12, width: 28, height: 24, rx: R.pill(24) }),
+        svg("text", { class: "m12p-mono", x: 204, y: mY(j) + 1, "dominant-baseline": "middle", "text-anchor": "middle", "font-size": FS.small, "font-weight": 700 }, [pillText]),
+        textLines(224, mY(j) + 4 - (t.length - 1) * 7, t, { "font-size": FS.small }, 14),
       ]),
     );
   });
@@ -963,25 +989,25 @@ export function drawLanes(stage, data) {
   const L = LABELS[lang()];
   const lc = data.context.leanchecker;
   const run = data.chain.runs.none;
-  // Run pitch 44; every printed line is drawn whole (wrapped, never cut). The lanes grow with the longest output.
-  const pitch = 44;
-  const outLines = lc.runs.map((r) => wrap(r.output, 18));
+  // Run pitch 58; every printed line is drawn whole (wrapped, never cut). The lanes grow with the longest output.
+  const pitch = 58;
+  const outLines = lc.runs.map((r) => wrap(r.output, 16));
   const runY = [];
   let next = 70;
   outLines.forEach((lines) => {
     runY.push(next);
-    next = Math.max(next + pitch, next + 14 + lines.length * 14 + 8);
+    next = Math.max(next + pitch, next + 29 + lines.length * 15 + 8);
   });
   let laneEnd = next - 8;
   data.chain.theorems.forEach((n, i) => (laneEnd = Math.max(laneEnd, 84 + i * pitch)));
-  const laneH = Math.max(246, laneEnd + 10 - 6);
+  const laneH = Math.max(250, laneEnd + 10 - 6);
   const bandY = 6 + laneH + 4;
-  const band = wrap(L.laneBand, 48);
-  const height = bandY + 14 + band.length * 14 + 10;
+  const band = wrap(L.laneBand, 44);
+  const height = bandY + 14 + band.length * 15 + 10;
   const root = figureSvg(stage, `0 0 340 ${height}`, "m12p-lanes-svg");
   const lane = (x, title, cmd) => [
     svg("rect", { class: "m12p-node-box", x, y: 6, width: 160, height: laneH, rx: R.box }),
-    svg("text", { x: x + 10, y: 26, "font-size": FS.body, "font-weight": 700 }, [title]),
+    svg("text", { class: "m12p-mono", x: x + 10, y: 26, "font-size": FS.body, "font-weight": 700 }, [title]),
     svg("text", { class: "m12p-muted m12p-mono", x: x + 10, y: 44, "font-size": FS.small }, [cmd]),
   ];
   root.append(...lane(4, L.laneLean, "lean Chain.lean"), ...lane(176, L.laneChecker, "leanchecker Chain"));
@@ -989,7 +1015,7 @@ export function drawLanes(stage, data) {
     const ax = run.theorems[n].axioms;
     root.append(
       svg("text", { class: "m12p-mono", x: 14, y: 70 + i * pitch, "font-size": FS.small, "font-weight": 700, "data-lane": "lean" }, [n]),
-      svg("text", { class: "m12p-muted", x: 14, y: 84 + i * pitch, "font-size": FS.small }, [ax && ax.length ? ax.join(", ") : L.noAxioms]),
+      svg("text", { class: "m12p-muted", x: 14, y: 85 + i * pitch, "font-size": FS.small }, [ax && ax.length ? ax.join(", ") : L.noAxioms]),
     );
   });
   lc.runs.forEach((r, i) => {
@@ -997,13 +1023,14 @@ export function drawLanes(stage, data) {
     root.append(
       svg("g", { "data-lc": r.label, class: ok ? "m12p-lc" : "m12p-lc is-control" }, [
         svg("text", { class: "m12p-mono", x: 186, y: runY[i], "font-size": FS.small, "font-weight": 700 }, [`${L.lcRun[r.label] || r.label}: exit ${r.exit}`]),
-        textLines(186, runY[i] + 14, outLines[i], { class: "m12p-muted m12p-mono", "font-size": FS.small }, 14),
+        svg("text", { class: "m12p-muted m12p-mono", x: 186, y: runY[i] + 14, "font-size": FS.small }, [`(${r.seconds} s)`]),
+        textLines(186, runY[i] + 29, outLines[i], { class: "m12p-muted m12p-mono", "font-size": FS.small }, 15),
       ]),
     );
   });
   root.append(
     svg("rect", { class: "m12p-band-rect", x: 4, y: bandY, width: 332, height: height - bandY - 4, rx: R.box }),
-    textLines(14, bandY + 18, band, { "font-size": FS.small }, 14),
+    textLines(14, bandY + 18, band, { "font-size": FS.small }, 15),
   );
   stage.replaceChildren(root);
 }
@@ -1029,14 +1056,22 @@ export function drawScale(stage, data) {
   const l = lang();
   const L = LABELS[l];
   const items = data.context.scale.slice().sort((a, b) => a.value - b.value);
-  const top = 40;
-  const per = 62;
-  const axisX = 96;
+  const top = 44;
+  const per = 70;
+  const axisX = 104;
   const marksY = items.map((s) => logY(s.value, top, per));
-  // The value line sits at ly + 4; the description starts at ly + 20, 14 units per line; 10 units between labels.
-  const lines = items.map((s) => wrap((s.short || s.label)[l], 27));
-  const heights = lines.map((ls) => 20 + ls.length * 14);
-  const labelY = spreadLabels(marksY, heights, 10);
+  // Stagger closely spaced diamonds horizontally so adjacent marks (e.g. 13M vs 17.37M) never overlap each other or tick text.
+  const markX = items.map((_, i) => {
+    const closePrev = i > 0 && Math.abs(marksY[i] - marksY[i - 1]) < 14;
+    const closeNext = i + 1 < marksY.length && Math.abs(marksY[i + 1] - marksY[i]) < 14;
+    if (closePrev) return axisX + 6;
+    if (closeNext) return axisX - 6;
+    return axisX;
+  });
+  // The value line sits at ly + 4; the description starts at ly + 20, 15 units per line; 12 units between labels.
+  const lines = items.map((s) => wrap((s.short || s.label)[l], 25));
+  const heights = lines.map((ls) => 20 + ls.length * 15);
+  const labelY = spreadLabels(marksY, heights, 12);
   const last = labelY.length - 1;
   const bottom = Math.max(top + 6 * per, labelY[last] + heights[last]);
   const root = figureSvg(stage, `0 0 340 ${Math.ceil(bottom + 12)}`, "m12p-scale-svg");
@@ -1045,18 +1080,19 @@ export function drawScale(stage, data) {
     const y = top + (e - 2) * per;
     root.append(
       svg("line", { class: "m12p-baseline", x1: axisX - 6, x2: axisX + 6, y1: y, y2: y }),
-      svg("text", { class: "m12p-muted", x: axisX - 10, y: y + 4, "text-anchor": "end", "font-size": FS.small }, [L.decade[e]]),
+      svg("text", { class: "m12p-muted", x: axisX - 15, y: y + 4, "text-anchor": "end", "font-size": FS.small }, [L.decade[e]]),
     );
   }
   items.forEach((s, i) => {
     const my = marksY[i];
+    const mx = markX[i];
     const ly = labelY[i];
     root.append(
       svg("g", { "data-scale": s.id, "data-value": s.value }, [
-        svg("path", { class: "m12p-leader", d: `M${axisX + 7} ${my} L${axisX + 22} ${my} L${axisX + 30} ${ly}` }),
-        svg("rect", { class: s.check.kind === "cited" ? "m12p-scale-mark is-cited" : "m12p-scale-mark", x: axisX - 5, y: my - 5, width: 10, height: 10, transform: `rotate(45 ${axisX} ${my})` }),
-        svg("text", { class: "m12p-mono", x: axisX + 34, y: ly + 4, "font-size": FS.small, "font-weight": 700 }, [`${s.display ? s.display[l] : s.value.toLocaleString("en-US")} ${s.unit[l]}`]),
-        textLines(axisX + 34, ly + 20, lines[i], { class: "m12p-muted", "font-size": FS.small }, 14),
+        svg("path", { class: "m12p-leader", d: `M${mx + 8} ${my} L${axisX + 20} ${my} L${axisX + 28} ${ly}` }),
+        svg("rect", { class: s.check.kind === "cited" ? "m12p-scale-mark is-cited" : "m12p-scale-mark", x: mx - 5, y: my - 5, width: 10, height: 10, transform: `rotate(45 ${mx} ${my})` }),
+        svg("text", { class: "m12p-mono", x: axisX + 32, y: ly + 4, "font-size": FS.small, "font-weight": 700 }, [`${s.display ? s.display[l] : s.value.toLocaleString("en-US")} ${s.unit[l]}`]),
+        textLines(axisX + 32, ly + 20, lines[i], { class: "m12p-muted", "font-size": FS.small }, 15),
       ]),
     );
   });
@@ -1066,17 +1102,16 @@ export function drawScale(stage, data) {
 }
 
 /**
- * Trust card grid: rows are results, columns are the six questions. Each cell is a plain cell holding its answer in
- * words (yes / in part / no / not stated / quoted); the fill repeats the answer as a second cue only. Column heads
- * carry a short name above the number that the key below spells out. The viewBox grows with the wrapped key.
+ * Trust card grid: rows are results, columns are the five verification questions (the full six-column table below adds
+ * who found each result). Column heads alternate vertically on even/odd columns so wide labels never collide.
  */
-export const TRUST_LAYOUT = Object.freeze({ x0: 52, cw: 46, y0: 92, rh: 36, keyStep: 16, noteStep: 14, headY: 64, numY: 84 });
+export const TRUST_LAYOUT = Object.freeze({ x0: 66, cw: 54, y0: 84, rh: 36, keyStep: 17, headYEven: 18, headYOdd: 36, numY: 70 });
 
-export function trustLayout(rowCount, colCount, noteLines, T = TRUST_LAYOUT) {
+export function trustLayout(rowCount, keyLineCount, _unused = 0, T = TRUST_LAYOUT) {
   const gridEnd = T.y0 + rowCount * T.rh;
   const keyY = gridEnd + 22;
-  const noteY = keyY + colCount * T.keyStep + 6;
-  return { gridEnd, keyY, noteY, height: noteY + (noteLines - 1) * T.noteStep + 12 };
+  const height = keyY + Math.max(0, keyLineCount - 1) * T.keyStep + 14;
+  return { gridEnd, keyY, height };
 }
 
 export function drawTrust(stage, data) {
@@ -1084,17 +1119,16 @@ export function drawTrust(stage, data) {
   const L = LABELS[l];
   const T = TRUST_LAYOUT;
   const { rows, columns } = data.context.trust;
-  const note = wrap(L.trustLegend, 48);
-  const keyLines = columns.map((c, j) => wrap(`${j + 1} · ${c.title[l]}`, 48));
-  const lay = trustLayout(rows.length, keyLines.reduce((n, ls) => n + ls.length, 0), note.length);
+  const svgCols = columns.filter((c) => c.id !== "who");
+  const keyLines = svgCols.map((c, j) => wrap(`${j + 1} · ${c.title[l]}`, 42));
+  const lay = trustLayout(rows.length, keyLines.reduce((n, ls) => n + ls.length, 0));
   const root = figureSvg(stage, `0 0 340 ${lay.height}`, "m12p-trust-svg");
-  columns.forEach((c, j) => {
+  svgCols.forEach((c, j) => {
     const cx = T.x0 + j * T.cw + T.cw / 2;
-    // Column heads are short words set at an angle (they never collide, in either language), above the number
-    // that the key under the grid spells out.
-    const head = (L.trustHeads[c.id] || [c.id]).join(" ");
+    const headLines = L.trustHeads[c.id] || [c.id];
+    const baseHeadY = j % 2 === 0 ? T.headYEven : T.headYOdd;
     root.append(
-      svg("text", { x: cx - 2, y: T.headY, "font-size": FS.small, "font-weight": 700, transform: `rotate(-65 ${cx - 2} ${T.headY})`, "data-part": "trust-head" }, [head]),
+      textLines(cx, baseHeadY, headLines, { "text-anchor": "middle", "font-size": FS.small, "font-weight": 700, "data-part": "trust-head" }, 14),
       svg("text", { class: "m12p-muted m12p-mono", x: cx, y: T.numY, "text-anchor": "middle", "font-size": FS.small, "data-part": "trust-num" }, [String(j + 1)]),
     );
   });
@@ -1102,7 +1136,7 @@ export function drawTrust(stage, data) {
     const y = T.y0 + i * T.rh;
     const cy = y + T.rh / 2;
     root.append(svg("text", { x: 4, y: cy + 4, "font-size": FS.small, "font-weight": 700 }, [r.short]));
-    columns.forEach((c, j) => {
+    svgCols.forEach((c, j) => {
       const v = r.cells[c.id].value;
       const cx = T.x0 + j * T.cw + T.cw / 2;
       const word = L.trustWords[v];
@@ -1114,11 +1148,12 @@ export function drawTrust(stage, data) {
     });
   });
   let ky = lay.keyY;
-  keyLines.forEach((ls) => {
-    root.append(textLines(4, ky, ls, { class: "m12p-muted", "font-size": FS.small }, T.keyStep));
+  keyLines.forEach((ls, idx) => {
+    const attrs = { class: "m12p-muted", "font-size": FS.small };
+    if (idx === keyLines.length - 1) attrs["data-part"] = "trust-note";
+    root.append(textLines(4, ky, ls, attrs, T.keyStep));
     ky += ls.length * T.keyStep;
   });
-  root.append(textLines(4, lay.noteY, note, { class: "m12p-muted", "font-size": FS.small, "data-part": "trust-note" }, T.noteStep));
   stage.replaceChildren(root);
   return lay;
 }
@@ -1127,16 +1162,18 @@ export function drawTrust(stage, data) {
 export function drawPeople(stage, data) {
   const l = lang();
   const { bands, nodes, edges } = data.context.people;
-  const colW = 180;
-  const rowH = 40;
-  const top = 60;
+  const colW = 176;
+  const rowH = 42;
+  const bandTitles = bands.map((b) => wrap(b.title[l], 19));
+  const maxBandLines = Math.max(1, ...bandTitles.map((t) => t.length));
+  const top = 38 + maxBandLines * 16 + 18;
   const pos = {};
   let maxRows = 0;
   bands.forEach((b, i) => {
     const inBand = nodes.filter((n) => n.band === b.id);
     maxRows = Math.max(maxRows, inBand.length);
     inBand.forEach((n, k) => {
-      pos[n.id] = { x: 10 + i * colW + 10, y: top + k * rowH + 10 };
+      pos[n.id] = { x: 8 + i * colW + 10, y: top + k * rowH + 10 };
     });
   });
   const height = top + maxRows * rowH + 10;
@@ -1144,11 +1181,10 @@ export function drawPeople(stage, data) {
   const describedBy = stage.getAttribute("data-describedby");
   if (describedBy) root.setAttribute("aria-describedby", `${root.getAttribute("aria-describedby")} ${describedBy}`);
   bands.forEach((b, i) => {
-    const title = wrap(b.title[l], 24);
+    const title = bandTitles[i];
     root.append(
-      // The people drawing is 720 units wide and shown only from 720 px up (about x0.93), so its text uses 13 and 14.
-      textLines(10 + i * colW, 16, title, { "font-size": FS.title, "font-weight": 700 }, 15),
-      svg("text", { class: "m12p-muted", x: 10 + i * colW, y: 35 + (title.length - 1) * 15, "font-size": FS.body }, [b.years]),
+      textLines(8 + i * colW, 18, title, { "font-size": FS.title, "font-weight": 700 }, 16),
+      svg("text", { class: "m12p-muted", x: 8 + i * colW, y: 38 + (title.length - 1) * 16, "font-size": FS.body }, [b.years]),
     );
   });
   const eg = svg("g", { "data-layer": "edges" });
@@ -1171,7 +1207,8 @@ export function drawPeople(stage, data) {
       ? svg("rect", { class: "m12p-pmark is-tool", x: x - 8, y: y - 8, width: 16, height: 16, rx: R.cell })
       : svg("circle", { class: `m12p-pmark is-${n.shape}`, cx: x, cy: y, r: 8 });
     // Joined names (Darmon–Diamond–Taylor) may break after a dash; the dash stays on the first line.
-    const label = wrap(n.label.replace(/–/g, "– "), 20).map((x) => x.replace(/– /g, "–"));
+    const labelText = (l === "es" && n.label_es) ? n.label_es : n.label;
+    const label = wrap(labelText.replace(/–/g, "– "), 20).map((x) => x.replace(/– /g, "–"));
     root.append(
       svg("g", { "data-person": n.id, "data-shape": n.shape }, [
         mark,
@@ -1233,7 +1270,8 @@ function setStatus(root, text, isError) {
     el.textContent = text;
   }
   el.classList.toggle("is-error", Boolean(isError));
-  el.setAttribute("role", isError ? "alert" : "status");
+  if (isError) el.setAttribute("role", "alert");
+  else el.removeAttribute("role");
 }
 
 function freezeAt(anims, t) {
@@ -1268,12 +1306,21 @@ export function mountFigures(root, data, checked) {
   const consoleEl = root.querySelector('[data-m12-console="chain"] code');
   const koButtons = Array.from(root.querySelectorAll("[data-m12-ko]"));
   const readBtn = root.querySelector("[data-m12-read]");
+  const peopleDetails = root.querySelector("#m12p-people-details");
+  if (
+    peopleDetails &&
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(min-width: 720px)").matches
+  ) {
+    peopleDetails.open = false;
+  }
 
   const renderChain = (animate) => {
     const run = data.chain.runs[view.ko];
     const anims = drawChain(chainStage, data, view, animate && !reducedMotion());
     koButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-m12-ko") === view.ko)));
-    if (consoleEl) consoleEl.textContent = `${run.output}\n\n(exit code ${run.exit})`;
+    if (consoleEl) consoleEl.textContent = `${run.output.trimStart()}\n\n(exit code ${run.exit})`;
     root.querySelectorAll("#m12p-table-chain tbody tr").forEach((tr) => {
       const cur = tr.getAttribute("data-m12-run") === view.ko;
       tr.classList.toggle("is-current", cur);

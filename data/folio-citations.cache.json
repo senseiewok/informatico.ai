@@ -1,6 +1,6 @@
 {
   "doi:10.1002/2015wr017937": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Robins",
     "found": true,
     "journal": "Water Resources Research",
@@ -62,6 +62,14 @@
     "journal": "Annalen der Physik",
     "title": "Grundlinien einer Theorie der Farbenmetrik im Tagessehen",
     "year": 1920
+  },
+  "doi:10.1002/cjce.5450640302": {
+    "fetched": "2026-11-30",
+    "first_author": "Jackson",
+    "found": true,
+    "journal": "The Canadian Journal of Chemical Engineering",
+    "title": "The permeability of fibrous porous media",
+    "year": 1986
   },
   "doi:10.1002/col.1049": {
     "fetched": "2026-11-21",
@@ -232,7 +240,7 @@
     "year": 1971
   },
   "doi:10.1007/bf01432034": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Herschel",
     "found": true,
     "journal": "Kolloid-Zeitschrift",
@@ -288,7 +296,7 @@
     "year": 1996
   },
   "doi:10.1007/bf02120313": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Brinkman",
     "found": true,
     "journal": "Flow, Turbulence and Combustion",
@@ -712,7 +720,7 @@
     "year": 2011
   },
   "doi:10.1016/j.cemconcomp.2015.11.002": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Feys",
     "found": true,
     "journal": "Cement and Concrete Composites",
@@ -728,7 +736,7 @@
     "year": 2005
   },
   "doi:10.1016/j.cemconres.2006.05.025": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Roussel",
     "found": true,
     "journal": "Cement and Concrete Research",
@@ -896,7 +904,7 @@
     "year": 2019
   },
   "doi:10.1016/j.jobe.2019.100867": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Asefi",
     "found": true,
     "journal": "Journal of Building Engineering",
@@ -1040,7 +1048,7 @@
     "year": 2007
   },
   "doi:10.1017/cbo9781107050310": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Heyman",
     "found": true,
     "journal": "",
@@ -1072,7 +1080,7 @@
     "year": 1961
   },
   "doi:10.1017/s0305004100032680": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Broadbent",
     "found": true,
     "journal": "Mathematical Proceedings of the Cambridge Philosophical Society",
@@ -1094,6 +1102,14 @@
     "journal": "ACS Catalysis",
     "title": "Open Catalyst 2020 (OC20) Dataset and Community Challenges",
     "year": 2021
+  },
+  "doi:10.1021/ma980922a": {
+    "fetched": "2026-11-30",
+    "first_author": "Amsden",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "An Obstruction-Scaling Model for Diffusion in Homogeneous Hydrogels",
+    "year": 1999
   },
   "doi:10.1029/2000wr900090": {
     "fetched": "2026-11-21",
@@ -1551,6 +1567,14 @@
     "title": "Pier and Abutment Scour: Integrated Approach",
     "year": 1997
   },
+  "doi:10.1061/(asce)0733-9429(1998)124:5(522)": {
+    "fetched": "2026-11-30",
+    "first_author": "Chilton",
+    "found": true,
+    "journal": "Journal of Hydraulic Engineering",
+    "title": "Pressure Loss Equations for Laminar and Turbulent Non-Newtonian Pipe Flow",
+    "year": 1998
+  },
   "doi:10.1061/(asce)0733-9429(1999)125:1(59)": {
     "fetched": "2026-11-21",
     "first_author": "Melville",
@@ -1768,7 +1792,7 @@
     "year": 2015
   },
   "doi:10.1073/pnas.1517384113": {
-    "fetched": "2026-11-07",
+    "fetched": "2026-11-30",
     "first_author": "Brunton",
     "found": true,
     "journal": "Proceedings of the National Academy of Sciences",
@@ -1870,6 +1894,14 @@
     "journal": "Journal of Graphics Tools",
     "title": "Fast and Accurate Computation of Polyhedral Mass Properties",
     "year": 1996
+  },
+  "doi:10.1080/10867651.1997.10487472": {
+    "fetched": "2026-11-30",
+    "first_author": "Möller",
+    "found": true,
+    "journal": "Journal of Graphics Tools",
+    "title": "A Fast Triangle-Triangle Intersection Test",
+    "year": 1997
   },
   "doi:10.1080/14786440409463229": {
     "fetched": "2026-11-24",
@@ -2086,6 +2118,14 @@
     "journal": "Transactions of the American Mathematical Society",
     "title": "Viscosity solutions of Hamilton-Jacobi equations",
     "year": 1983
+  },
+  "doi:10.1090/s0025-5718-1968-0242392-2": {
+    "fetched": "2026-11-30",
+    "first_author": "Chorin",
+    "found": true,
+    "journal": "Mathematics of Computation",
+    "title": "Numerical solution of the Navier-Stokes equations",
+    "year": 1968
   },
   "doi:10.1090/s0273-0979-09-01249-x": {
     "fetched": "2026-11-24",
@@ -2382,6 +2422,22 @@
     "journal": "Physical Review D",
     "title": "LISA pathfinder appreciably constrains collapse models",
     "year": 2017
+  },
+  "doi:10.1103/physreve.81.066110": {
+    "fetched": "2026-11-30",
+    "first_author": "Shahidzadeh-Bonn",
+    "found": true,
+    "journal": "Physical Review E",
+    "title": "Damage in porous media due to salt crystallization",
+    "year": 2010
+  },
+  "doi:10.1103/physreve.87.052107": {
+    "fetched": "2026-11-30",
+    "first_author": "Wang",
+    "found": true,
+    "journal": "Physical Review E",
+    "title": "Bond and site percolation in three dimensions",
+    "year": 2013
   },
   "doi:10.1103/physrevlett.100.013904": {
     "fetched": "2026-11-04",
@@ -2709,6 +2765,14 @@
     "found": true,
     "journal": "Physical Review Letters",
     "title": "Gravity in the Randall-Sundrum Brane World",
+    "year": 2000
+  },
+  "doi:10.1103/physrevlett.85.4104": {
+    "fetched": "2026-11-30",
+    "first_author": "Newman",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Efficient Monte Carlo Algorithm and High-Precision Results for Percolation",
     "year": 2000
   },
   "doi:10.1103/physrevlett.90.160401": {
@@ -3351,6 +3415,22 @@
     "title": "On lattices, learning with errors, random linear codes, and cryptography",
     "year": 2009
   },
+  "doi:10.1145/2185520.2185544": {
+    "fetched": "2026-11-30",
+    "first_author": "Stava",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Stress relief",
+    "year": 2012
+  },
+  "doi:10.1145/2461912.2461916": {
+    "fetched": "2026-11-30",
+    "first_author": "Jacobson",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Robust inside-outside segmentation using generalized winding numbers",
+    "year": 2013
+  },
   "doi:10.1145/2461912.2461957": {
     "fetched": "2026-11-24",
     "first_author": "Prévost",
@@ -3374,6 +3454,22 @@
     "journal": "ACM Transactions on Graphics",
     "title": "Spin-it",
     "year": 2014
+  },
+  "doi:10.1145/280814.280947": {
+    "fetched": "2026-11-30",
+    "first_author": "Amenta",
+    "found": true,
+    "journal": "Proceedings of the 25th annual conference on Computer graphics and interactive techniques  - SIGGRAPH '98",
+    "title": "A new Voronoi-based surface reconstruction algorithm",
+    "year": 1998
+  },
+  "doi:10.1145/2897824.2925901": {
+    "fetched": "2026-11-30",
+    "first_author": "Zhou",
+    "found": true,
+    "journal": "ACM Transactions on Graphics",
+    "title": "Mesh arrangements for solid geometry",
+    "year": 2016
   },
   "doi:10.1145/3110268": {
     "fetched": "2026-11-14",
@@ -3424,7 +3520,7 @@
     "year": 2021
   },
   "doi:10.1145/3524456": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Scroggs",
     "found": true,
     "journal": "ACM Transactions on Mathematical Software",
@@ -3496,7 +3592,7 @@
     "year": 2020
   },
   "doi:10.1162/qss_a_00146": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Nicholson",
     "found": true,
     "journal": "Quantitative Science Studies",
@@ -3568,7 +3664,7 @@
     "year": 2018
   },
   "doi:10.1201/9781420012514": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Kadlec",
     "found": true,
     "journal": "",
@@ -3864,7 +3960,7 @@
     "year": 2017
   },
   "doi:10.21809/rilemtechlett.2016.15": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "De Schutter",
     "found": true,
     "journal": "RILEM Technical Letters",
@@ -4016,7 +4112,7 @@
     "year": 2010
   },
   "doi:10.3989/mc.2025.379124": {
-    "fetched": "2026-11-21",
+    "fetched": "2026-11-30",
     "first_author": "Parra-Fernández",
     "found": true,
     "journal": "Materiales de Construcción",
@@ -4846,16 +4942,16 @@
     "unclassified": 1
   },
   "scite:10.1007/bf02120313": {
-    "citing_publications": 3126,
+    "citing_publications": 3184,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Flow Turbulence and Combustion",
-    "mentioning": 1456,
+    "mentioning": 1468,
     "retracted": false,
     "supporting": 18,
     "title": "A calculation of the viscous force exerted by a flowing fluid on a dense swarm of particles",
-    "total_smart_citations": 1485,
+    "total_smart_citations": 1497,
     "unclassified": 11,
     "year": 1949
   },
@@ -5135,9 +5231,9 @@
     "year": 2017
   },
   "scite:10.1016/j.cemconcomp.2015.11.002": {
-    "citing_publications": 151,
+    "citing_publications": 154,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Cement and Concrete Composites",
     "mentioning": 46,
@@ -5376,16 +5472,16 @@
     "unclassified": 14
   },
   "scite:10.1017/cbo9781107050310": {
-    "citing_publications": 484,
+    "citing_publications": 501,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "",
-    "mentioning": 282,
+    "mentioning": 284,
     "retracted": false,
     "supporting": 7,
     "title": "The Stone Skeleton",
-    "total_smart_citations": 296,
+    "total_smart_citations": 298,
     "unclassified": 7,
     "year": 1995
   },
@@ -5684,16 +5780,16 @@
     "year": 2024
   },
   "scite:10.1038/s41586-023-06924-6": {
-    "citing_publications": 797,
+    "citing_publications": 1266,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Nature",
-    "mentioning": 349,
+    "mentioning": 472,
     "retracted": false,
     "supporting": 0,
     "title": "Mathematical discoveries from program search with large language models",
-    "total_smart_citations": 349,
+    "total_smart_citations": 472,
     "unclassified": 0,
     "year": 2023
   },
@@ -5799,6 +5895,20 @@
     "supporting": 314,
     "total_smart_citations": 4681,
     "unclassified": 9
+  },
+  "scite:10.1061/(asce)0733-9429(1998)124:5(522)": {
+    "citing_publications": 134,
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "journal": "Journal of Hydraulic Engineering",
+    "mentioning": 76,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Pressure Loss Equations for Laminar and Turbulent Non-Newtonian Pipe Flow",
+    "total_smart_citations": 78,
+    "unclassified": 1,
+    "year": 1998
   },
   "scite:10.1061/(asce)gt.1943-5606.0000073": {
     "citing_publications": 39,
@@ -7443,16 +7553,16 @@
     "year": 2020
   },
   "scite:10.1201/9781420012514": {
-    "citing_publications": 1371,
+    "citing_publications": 1444,
     "contrasting": 3,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "",
-    "mentioning": 1217,
+    "mentioning": 1245,
     "retracted": false,
-    "supporting": 66,
+    "supporting": 69,
     "title": "Treatment Wetlands",
-    "total_smart_citations": 1429,
+    "total_smart_citations": 1460,
     "unclassified": 143,
     "year": 2008
   },
@@ -7631,16 +7741,16 @@
     "unclassified": 0
   },
   "scite:10.2307/2118559": {
-    "citing_publications": 2170,
+    "citing_publications": 2279,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Annals of Mathematics",
-    "mentioning": 1292,
+    "mentioning": 1306,
     "retracted": false,
     "supporting": 8,
     "title": "Modular Elliptic Curves and Fermat's Last Theorem",
-    "total_smart_citations": 1339,
+    "total_smart_citations": 1353,
     "unclassified": 39,
     "year": 1995
   },

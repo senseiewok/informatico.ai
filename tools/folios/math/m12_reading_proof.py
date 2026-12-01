@@ -289,7 +289,7 @@ def _legend(figure: str) -> str:
 def _credit_fermat_backlink() -> str:
     """The short form of the Fermat-repository credit for a figure after the first full one."""
     return (f'{bi("span", "Fermat repository: Copyright 2026 Anthropic, PBC, Apache License 2.0; the full credit with its NOTICE names is under Credits and licenses below.", "Repositorio de Fermat: Copyright 2026 Anthropic, PBC, Apache License 2.0; el crédito completo con los nombres de su NOTICE está en Créditos y licencias, abajo.")} '
-            f'<a href="#m12p-sources" data-m12-backlink>{bi("span", "Go to the full credit and its NOTICE names", "Ir al crédito completo y a los nombres de su NOTICE")}</a>')
+            f'<a href="#m12p-sources" data-m12-backlink>{bi("span", "Go to the full credit and its NOTICE names", "Ir al crédito completo y a los nombres de su NOTICE")}</a>.')
 
 
 def _credit(ctx: dict, keys, notice: bool = False, changed: bool = False, commit: str = "", fermat_short: bool = False) -> str:
@@ -342,7 +342,8 @@ def _src_links_titled(ctx: dict, ids) -> str:
     out = []
     for i in ids:
         s = idx[i]
-        tip = f' title="{esc(s["owner"])} · {esc(s["note"])}"' if s.get("note") else f' title="{esc(s["owner"])}"'
+        note_en = _pair(s["note"])[0] if s.get("note") else ""
+        tip = f' title="{esc(s["owner"])} · {esc(note_en)}"' if note_en else f' title="{esc(s["owner"])}"'
         out.append(f'<a href="{esc(s["url"])}" rel="noopener noreferrer" data-m12-src="{esc(i)}"{tip}>{esc(s["title"])}</a>')
     return " · ".join(out)
 
@@ -370,12 +371,12 @@ def _credits_block(ctx: dict) -> str:
             )
         gid = f"m12p-credits-{esc(g['id'])}"
         strip.append(f'<li><a href="#{gid}">{bi("span", f"{gen} ({len(members)})", f"{ges} ({len(members)})")}</a></li>')
-        open_attr = " open" if n == 0 else ""
-        groups.append(f'        <details class="m12p-credit-group" id="{gid}" data-m12-credit-group="{esc(g["id"])}"{open_attr}>\n'
+        # Keep credit groups collapsed by default so phones reach Figure 1 well under 2,000 px.
+        groups.append(f'        <details class="m12p-credit-group" id="{gid}" data-m12-credit-group="{esc(g["id"])}">\n'
                       f'          {bi("summary", gen, ges)}\n        <ul class="m12p-credit-list">\n' + "\n".join(rows) + "\n        </ul>\n        </details>")
     body = "\n".join(groups)
     return f"""      <section class="m12p-credits" id="m12p-credits" aria-labelledby="m12p-credits-h" data-m12-credits>
-        {bi("h3", "Who this page stands on", "Sobre quiénes se apoya esta página", attrs=' id="m12p-credits-h"')}
+        {bi("h3", "Who this page stands on", "En quiénes se apoya esta página", attrs=' id="m12p-credits-h"')}
         {bi("p", "A machine-checked proof is the work of many people: the mathematicians whose ideas it follows, the volunteers who wrote the library under it, the builders of the checkers, and the people who read and re-ran the results. Each line below says what one of them did, as far as the linked source says, and the license where one applies. Every figure below carries its own credit line, and the full list of sources closes the section.", "Una demostración verificada por máquina es obra de muchas personas: los matemáticos cuyas ideas sigue, los voluntarios que escribieron la biblioteca sobre la que se apoya, quienes construyeron los verificadores y quienes leyeron y volvieron a correr los resultados. Cada línea de abajo dice lo que hizo cada quien, hasta donde lo dice la fuente enlazada, y la licencia cuando aplica. Cada figura de abajo trae su propia línea de crédito, y la lista completa de fuentes cierra la sección.")}
         <nav aria-label="Credit groups" data-aria-en="Credit groups" data-aria-es="Grupos de créditos"><ul class="m12p-credit-strip" data-m12-credit-strip>{"".join(strip)}</ul></nav>
 {body}
@@ -429,28 +430,30 @@ def _timeline_figure(ctx: dict, n: int) -> str:
 
 def _criteria_figure(ctx: dict, n: int) -> str:
     moves = {m["n"]: m for m in ctx["moves"]}
+    c_letters = {1: "A", 2: "B", 3: "C", 4: "D"}
     rows = []
     for c in ctx["criteria"]:
+        cid = c_letters.get(c["n"], str(c["n"]))
         mv_en = "; ".join(f"Move {m} · {moves[m]['name']['en']} (figure {moves[m]['figure']})" for m in c["moves"]) or "none on this page"
         mv_es = "; ".join(f"Paso {m} · {moves[m]['name']['es']} (figura {moves[m]['figure']})" for m in c["moves"]) or "ninguno en esta página"
         rows.append(
-            f'                  <tr data-m12-criterion="{esc(c["n"])}"><th scope="row">{esc(c["n"])}</th><td lang="en"><q>{esc(c["statement"])}</q></td>'
+            f'                  <tr data-m12-criterion="{esc(c["n"])}"><th scope="row">{esc(cid)}</th><td lang="en"><q>{esc(c["statement"])}</q></td>'
             f'<td lang="en"><q>{esc(c["xena"])}</q></td><td>{bi("span", c["plain"]["en"], c["plain"]["es"])}</td>'
             f'<td data-m12-moves="{esc(json.dumps(c["moves"]))}">{bi("span", mv_en, mv_es)}</td></tr>'
         )
     table = _twin("m12p-table-criteria", "The four criteria of the joint statement, the Xena Project questions they cite, and the moves on this page",
                   "Los cuatro criterios de la declaración conjunta, las preguntas del blog Xena Project que citan y los pasos de esta página",
-                  [("#", "#"), ("Joint statement (quoted)", "Declaración conjunta (cita)"), ("Xena Project question (quoted)", "Pregunta de Xena Project (cita)"),
+                  [("Question", "Pregunta"), ("Joint statement (quoted)", "Declaración conjunta (cita)"), ("Xena Project question (quoted)", "Pregunta de Xena Project (cita)"),
                    ("In plain words", "En palabras sencillas"), ("Moves on this page (our mapping)", "Pasos en esta página (nuestra correspondencia)")], rows)
     return f"""      <section class="m12p-figure" id="m12p-fig-criteria" aria-labelledby="m12p-fig-criteria-h">
         {bi("h3", f"{n} · Four questions, six moves", f"{n} · Cuatro preguntas, seis pasos", attrs=' id="m12p-fig-criteria-h"')}
-        {bi("p", "The Lean FRO and Mathlib statement on the Riemann Hypothesis rests on four criteria, which it takes from a Xena Project post of 12 November 2026. This page teaches six moves a reader can make, numbered in the order the figures below present them. The strip shows which moves help with which question. One question has no move of its own here, so no line leaves it: nothing on this page can run a whole library build for you. Move 1 answers none of the four on its own: it shows how the ingredient label of move 2 reacts when a lemma is missing.", "La declaración del Lean FRO y Mathlib sobre la hipótesis de Riemann se apoya en cuatro criterios, que toma de una entrada del blog Xena Project del 12 de noviembre de 2026. Esta página enseña seis pasos que puede dar quien lee, numerados en el orden en que los presentan las figuras de abajo. La franja muestra qué pasos ayudan con cada pregunta. Hay una pregunta sin un paso propio aquí, así que de ella no sale ninguna línea: nada en esta página puede compilar una biblioteca completa por ti. El paso 1 no responde por sí solo a ninguna de las cuatro: muestra cómo reacciona la etiqueta de ingredientes del paso 2 cuando falta un lema.")}
+        {bi("p", "The Lean FRO and Mathlib statement on the Riemann Hypothesis rests on four criteria, which it takes from a Xena Project post of 12 November 2026. This page teaches six moves a reader can make, labelled M1 to M6 in the order the figures below present them. The strip shows which moves help with which question (A to D). Question B has no move of its own here, so no line leaves it: nothing on this page can run a whole library build for you. Move 1 (M1) answers none of the four on its own: it shows how the ingredient label of Move 2 (M2) reacts when a lemma is missing.", "La declaración del Lean FRO y Mathlib sobre la hipótesis de Riemann se apoya en cuatro criterios, que toma de una entrada del blog Xena Project del 12 de noviembre de 2026. Esta página enseña seis pasos que puede dar quien lee, etiquetados P1 a P6 en el orden en que los presentan las figuras de abajo. La franja muestra qué pasos ayudan con cada pregunta (A a D). La pregunta B no tiene un paso propio aquí, así que de ella no sale ninguna línea: nada en esta página puede compilar una biblioteca completa por ti. El paso 1 (P1) no responde por sí solo a ninguna de las cuatro: muestra cómo reacciona la etiqueta de ingredientes del paso 2 (P2) cuando falta un lema.")}
         <figure class="m12p-fig">
-          {_stage("criteria", ("Four criteria joined to six reading moves", "Cuatro criterios unidos a seis pasos de lectura"), ("Left column: the four criteria of the joint statement, numbered 1 to 4. Right column: the six moves of this page, numbered 1 to 6 in page order. A line joins a criterion to each move that helps a reader with it; criterion 2 has no line.", "Columna izquierda: los cuatro criterios de la declaración conjunta, numerados del 1 al 4. Columna derecha: los seis pasos de esta página, numerados del 1 al 6 en el orden de la página. Una línea une cada criterio con cada paso que ayuda a revisarlo; el criterio 2 no tiene línea."))}
+          {_stage("criteria", ("Four questions joined to six reading moves", "Cuatro preguntas unidas a seis pasos de lectura"), ("Left column, Questions: the four criteria of the joint statement, labelled A to D. Right column, Moves: the six moves of this page, labelled M1 to M6 in page order. A line joins a question to each move that helps a reader with it; Question B has no line.", "Columna izquierda, Preguntas: los cuatro criterios de la declaración conjunta, de la A a la D. Columna derecha, Pasos: los seis pasos de esta página, de P1 a P6 en el orden de la página. Una línea une cada pregunta con cada paso que ayuda a revisarla; la pregunta B no tiene línea."))}
 {table}
           <figcaption>
 {_prov("The four criteria are quoted from the joint statement and the questions from the Xena Project post it cites. Which move helps with which criterion is this site's reading, not theirs.", "Los cuatro criterios se citan de la declaración conjunta y las preguntas, de la entrada de Xena Project que esta cita. Qué paso ayuda con cada criterio es la lectura de este sitio, no la de ellos.")}
-{_limit("Criterion 2 (the build compiles) needs the full build, which this site did not run for any of these proofs; the moves here only show what to look for. Passing all four means Lean accepts a proof of that statement, not that a person understands it.", "El criterio 2 (la compilación) requiere la compilación completa, que este sitio no corrió para ninguna de estas demostraciones; aquí los pasos solo muestran qué buscar. Cumplir los cuatro significa que Lean acepta una demostración de ese enunciado, no que una persona la entienda.")}
+{_limit("Question B (Criterion 2, the library compiles) needs the full build, which this site did not run for any of these proofs; the moves here only show what to look for. Passing all four means Lean accepts a proof of that statement, not that a person understands it.", "La pregunta B (criterio 2, la biblioteca compila) requiere la compilación completa, que este sitio no corrió para ninguna de estas demostraciones; aquí los pasos solo muestran qué buscar. Cumplir los cuatro significa que Lean acepta una demostración de ese enunciado, no que una persona la entienda.")}
           <p class="m12p-credit" data-m12-credit="rh_statement,xena_check">{bi("span", "Credit.", "Crédito.", "m12p-credit-k")} {bi("span", "Criteria quoted from the joint statement of the Lean FRO and the Mathlib Initiative (2026-11-21); questions quoted from the Xena Project post it cites, “…and the proof is checked in Lean” (2026-11-12). Short quotations with links; no license is stated on either page.", "Criterios citados de la declaración conjunta del Lean FRO y la Mathlib Initiative (2026-11-21); preguntas citadas de la entrada de Xena Project que esta cita, “…and the proof is checked in Lean” (2026-11-12). Citas breves con enlace; ninguna de las dos páginas indica una licencia.")} {_src_links(ctx, ["rh_statement", "xena_check"])}</p>
           </figcaption>
         </figure>
@@ -471,6 +474,7 @@ def _lanes_figure(ctx: dict, d: dict, n: int) -> str:
                   f"Corridas de leanchecker sobre la cadena de juguete compilada ({d['lean_version'].split(',')[0].replace('Lean (version ', 'Lean ')}, corrida del {d['run_date']})",
                   [("Command", "Comando"), ("Exit code", "Código de salida"), ("Printed", "Impreso"), ("Time", "Tiempo")], rows)
     doc = lc["doc"]
+    doc_display = doc["text"].replace('"environment hacking"', "‘environment hacking’")
     return f"""      <section class="m12p-figure" id="m12p-fig-lanes" aria-labelledby="m12p-fig-lanes-h">
         {bi("h3", f"{n} · A second checker, run here on the toy chain", f"{n} · Un segundo verificador, corrido aquí sobre la cadena de juguete", attrs=' id="m12p-fig-lanes-h"')}
         {bi("p", men, mes, "m12p-card-k m12p-move-k", mattrs)}
@@ -480,7 +484,7 @@ def _lanes_figure(ctx: dict, d: dict, n: int) -> str:
 {table}
           <figcaption>
 {_prov(f"Every line is a recorded run: the command, its exit code, what it printed and how long it took. The compile step was {lc['compile']['command']} (exit {lc['compile']['exit']}); Lean printed {none_ax} for the same file in figure 3.", f"Cada línea es una corrida registrada: el comando, su código de salida, lo que imprimió y cuánto tardó. La compilación fue {lc['compile']['command']} (salida {lc['compile']['exit']}); Lean imprimió los axiomas del mismo archivo en la figura 3.")}
-{_limit(f"leanchecker uses Lean's own kernel, so it is not an independent kernel like nanoda; its own source says: “{doc['text']}” ({doc['file']}, line {doc['line']}). A toy chain of three theorems shows how the tool is used, not that any large proof is correct.", f"leanchecker usa el propio núcleo de Lean, así que no es un núcleo independiente como nanoda; su propio código dice (en inglés): “{doc['text']}” ({doc['file']}, línea {doc['line']}). Una cadena de juguete de tres teoremas muestra cómo se usa la herramienta, no que una demostración grande sea correcta.")}
+{_limit(f"leanchecker uses Lean's own kernel, so it is not an independent kernel like nanoda; its own source says: “{doc_display}” ({doc['file']}, line {doc['line']}). A toy chain of three theorems shows how the tool is used, not that any large proof is correct.", f"leanchecker usa el propio núcleo de Lean, así que no es un núcleo independiente como nanoda; su propio código dice (en inglés): “{doc_display}” ({doc['file']}, línea {doc['line']}). Una cadena de juguete de tres teoremas muestra cómo se usa la herramienta, no que una demostración grande sea correcta.")}
 {_credit(ctx, ["leanchecker", "site_lean"])}
           </figcaption>
         </figure>
@@ -552,7 +556,7 @@ def _trust_figure(ctx: dict, n: int) -> str:
         {bi("h3", f"{n} · The trust card", f"{n} · La tarjeta de confianza", attrs=' id="m12p-fig-trust-h"')}
         {bi("p", "Six results from 2026, and six questions you can ask of each. Every cell says only what the result's own pages say; where they are silent, the cell says not stated. The same card is planned for the other pages of this series.", "Seis resultados de 2026 y seis preguntas que puedes hacerle a cada uno. Cada celda dice solo lo que dicen las páginas del propio resultado; donde no dicen nada, la celda dice no se indica. Está previsto que la misma tarjeta aparezca en las otras páginas de esta serie.")}
         <figure class="m12p-fig">
-          {_stage("trust", ("Trust card: six results and six questions", "Tarjeta de confianza: seis resultados y seis preguntas"), ("A grid with one row per result and one column per question. Each cell says its answer in words: yes, in part, no, not stated, or quoted when the cell quotes who found it. The fill repeats the answer: solid for yes, light for in part, an outline for no, a dashed outline for not stated.", "Una cuadrícula con una fila por resultado y una columna por pregunta. Cada celda dice su respuesta con palabras: sí, en parte, no, no se indica, o cita cuando la celda cita quién lo encontró. El relleno repite la respuesta: sólido para sí, claro para en parte, solo contorno para no, contorno punteado para no se indica."))}
+          {_stage("trust", ("Trust card: six results and five verification columns", "Tarjeta de confianza: seis resultados y cinco columnas de verificación"), ("A grid with one row per result and five columns (Lean, 2nd kernel, compared, human, refereed). Each cell says its answer in words: yes, in part, no, or not stated. The fill repeats the answer: solid for yes, light for in part, an outline for no, a dashed outline for not stated. The full six-column table below adds who found each result.", "Una cuadrícula con una fila por resultado y cinco columnas (Lean, 2.º núcleo, cotejado, humano, arbitrado). Cada celda dice su respuesta con palabras: sí, en parte, no o no se indica. El relleno repite la respuesta: sólido para sí, claro para en parte, solo contorno para no, contorno punteado para no se indica. La tabla completa de seis columnas abajo añade quién encontró cada resultado."))}
           {bi("p", "The full wording of every cell, with its source link, is in the table below.", "El texto completo de cada celda, con el enlace a su fuente, está en la tabla de abajo.", "m12p-note")}
 {table}
 {_legend("trust")}
@@ -578,25 +582,40 @@ def _people_list(ctx: dict) -> str:
             sen, ses = shape_words[nd["shape"]]
             out_edges = [e for e in edges if e["from"] == nd["id"] or e["to"] == nd["id"]]
             ed = "".join(
-                f'<li data-m12-edge="{esc(e["from"])}->{esc(e["to"])}">{bi("span", e["verb"]["en"], e["verb"]["es"])}: '
-                f'{esc(by_id[e["to"] if e["from"] == nd["id"] else e["from"]]["label"])}</li>' for e in out_edges)
+                (lambda target: (
+                    f'<li data-m12-edge="{esc(e["from"])}->{esc(e["to"])}">{bi("span", e["verb"]["en"], e["verb"]["es"])}: '
+                    f'{bi("span", target["label"], target.get("label_es", target["label"]))}</li>'
+                ))(by_id[e["to"] if e["from"] == nd["id"] else e["from"]])
+                for e in out_edges)
             edges_html = f'<ul class="m12p-edges">{ed}</ul>' if ed else ""
             note = f' {bi("span", nd["note"]["en"], nd["note"]["es"], "m12p-muted")}' if nd.get("note") else ""
             yen, yes_ = _pair(nd["year"])
-            head = (f'{bi("strong", nd["label"], nd["label"])} <span class="m12p-muted">({bi("span", f"{sen}, {yen}", f"{ses}, {yes_}")})</span> '
-                    f'{esc(nd["name"])}: {bi("span", nd["role"]["en"], nd["role"]["es"])}.{note} '
+            name_en, name_es = _pair(nd["name"])
+            head = (f'{bi("strong", nd["label"], nd.get("label_es", nd["label"]))} <span class="m12p-muted">({bi("span", f"{sen}, {yen}", f"{ses}, {yes_}")})</span> '
+                    f'{bi("span", name_en, name_es)}: {bi("span", nd["role"]["en"], nd["role"]["es"])}.{note} '
                     f'<a href="{esc(idx[nd["source"]]["url"])}" rel="noopener noreferrer">{bi("span", "source: " + idx[nd["source"]]["title"], "fuente: " + idx[nd["source"]]["title"])}</a>')
             if nd.get("members"):
                 # The entry's first line stays on the list number; the names open below it.
                 k = len(nd["members"])
-                mem = "".join(f"<li>{esc(m)}</li>" for m in nd["members"])
+                mem = "".join(f'<li>{bi("span", *_pair(m))}</li>' if isinstance(m, dict) else f"<li>{esc(m)}</li>" for m in nd["members"])
+                if nd["id"] == "imperial":
+                    sum_en = "Show the 17 names and group line its source prints"
+                    sum_es = "Mostrar los 17 nombres y la línea de grupo que imprime su fuente"
+                else:
+                    sum_en = f"Show the {k} names its source prints"
+                    sum_es = f"Mostrar los {k} nombres que imprime su fuente"
                 items.append(f'          <li data-m12-person="{esc(nd["id"])}" data-m12-shape="{esc(nd["shape"])}">{head}'
-                             f'<details>{bi("summary", f"Show the {k} names its source prints", f"Mostrar los {k} nombres que imprime su fuente")}<ul class="m12p-members">{mem}</ul></details>{edges_html}</li>')
+                             f'<details>{bi("summary", sum_en, sum_es)}<ul class="m12p-members">{mem}</ul></details>{edges_html}</li>')
             else:
                 items.append(f'          <li data-m12-person="{esc(nd["id"])}" data-m12-shape="{esc(nd["shape"])}">{head}{edges_html}</li>')
         ten, tes = _pair(band["title"])
         bands.append(f'        <li data-m12-band="{esc(band["id"])}">{bi("h4", f"{ten} ({band["years"]})", f"{tes} ({band["years"]})")}\n        <ol class="m12p-people-band">\n' + "\n".join(items) + "\n        </ol></li>")
-    return '      <ol class="m12p-people-list" id="m12p-people-list" data-m12-people-list>\n' + "\n".join(bands) + "\n      </ol>"
+    inner_ol = '      <ol class="m12p-people-list" id="m12p-people-list" data-m12-people-list>\n' + "\n".join(bands) + "\n      </ol>"
+    return (
+        '      <details class="m12p-twin m12p-people-twin" id="m12p-people-details" open>\n'
+        f'        {bi("summary", "Ordered list: people, groups and repository links", "Lista ordenada: personas, grupos y enlaces al repositorio")}\n'
+        f'{inner_ol}\n      </details>'
+    )
 
 
 def _people_figure(ctx: dict, n: int) -> str:
@@ -622,12 +641,23 @@ FLT_COMMIT_FOR_CREDIT = "6e837e75355538c7f80bab5b956861e86c4eacc2"
 def _sources_block(ctx: dict) -> str:
     items = []
     for s in ctx["sources"]:
-        note = f" · {esc(s['note'])}" if s.get("note") else ""
+        if s.get("note"):
+            nen, nes = _pair(s["note"])
+            note = f' · {bi("span", nen, nes)}'
+        else:
+            note = ""
         len_, les = _pair(s["licence"])
+        pub_en = f'published {s["published"]}' if s["published"] != "not stated" else "published: not stated"
+        if isinstance(s["published"], dict):
+            pub_en = f'published: {s["published"]["en"]}'
+            pub_es = f'publicado: {s["published"]["es"]}'
+        else:
+            pub_en = f'published {s["published"]}'
+            pub_es = f'publicado: no se indica' if s["published"] == "not stated" else f'publicado el {s["published"]}'
         items.append(
             f'        <li data-m12-source="{esc(s["id"])}"><a href="{esc(s["url"])}" rel="noopener noreferrer">{esc(s["title"])}</a> · '
             f'{esc(s["owner"])} · {bi("span", "license: " + len_, "licencia: " + les)} · '
-            f'{bi("span", "published " + s["published"], "publicado " + s["published"])} · {bi("span", "read " + s["read_on"], "leído el " + s["read_on"])}{note}</li>'
+            f'{bi("span", pub_en, pub_es)} · {bi("span", "read " + s["read_on"], "leído el " + s["read_on"])}{note}</li>'
         )
     lines = "".join(
         f'<li>{bi("span", v["en"], v["es"])}'
@@ -746,7 +776,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
           {_stage("chain", ("Three theorems, the names their proofs mention, and their ingredient labels", "Tres teoremas, los nombres que mencionan sus demostraciones y sus etiquetas de ingredientes"), ("stepA, stepB and stepC stacked from top to bottom. An arrow points from a theorem to the proof that names it, as Lean printed. Each box shows a status word and the axioms Lean printed for that theorem in the current run.", "stepA, stepB y stepC apilados de arriba abajo. Una flecha va de un teorema a la demostración que lo nombra, tal como Lean lo imprimió. Cada caja muestra una palabra de estado y los axiomas que Lean imprimió para ese teorema en la corrida actual."))}
           <p class="m12p-live" aria-live="polite" data-m12-live="chain"></p>
           {bi("p", "What Lean printed for this run", "Lo que Lean imprimió en esta corrida", "m12p-console-k")}
-          <pre class="m12p-console" lang="en" data-m12-console="chain"><code>{esc(none_run["output"])}</code></pre>
+          <pre class="m12p-console" lang="en" data-m12-console="chain"><code>{esc(none_run["output"].lstrip())}</code></pre>
 {chain_table}
           <figcaption>
 {_prov("Lean printed the axiom badges (#print axioms), the arrows (a short metaprogram in the same file prints the chain names each proof term mentions) and the console text. Which box says breaks is computed here, by matching the line number of each Lean error to the theorem declared on that line.", "Lean imprimió las insignias de axiomas (#print axioms), las flechas (un metaprograma breve en el mismo archivo imprime los nombres de la cadena que menciona cada término de demostración) y el texto de la consola. Qué caja dice falla se calcula aquí, haciendo coincidir el número de línea de cada error de Lean con el teorema declarado en esa línea.")}
@@ -854,7 +884,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
 {_series_nav(ctx)}
       {bi("p", f"The worked example is Fermat's Last Theorem. The README of anthropics/fermats-last-theorem says all {modules_n} modules of its Lean proof built. Each figure is drawn from something a tool printed ({ver} run on small files written for this page, or files read from that repository at one fixed commit) or from a page whose link it gives.", f"El ejemplo trabajado es el Último Teorema de Fermat. El README de anthropics/fermats-last-theorem dice que se compilaron los {modules_n} módulos de su demostración en Lean. Cada figura se dibuja a partir de algo que imprimió una herramienta ({ver} corrido sobre archivos pequeños escritos para esta página, o archivos leídos de ese repositorio en un commit fijo) o de una página cuyo enlace da.")}
       {bi("p", "This site did not rebuild that proof. Its README says the check needs Linux or macOS, and that its own build took 5 h 32 min at 96 jobs with a peak of 153 GB of memory. So the page quotes those checks and runs Lean only on toy files.", "Este sitio no volvió a compilar esa demostración. Su README dice que la verificación necesita Linux o macOS, y que su propia compilación tardó 5 h 32 min con 96 procesos y un pico de 153 GB de memoria. Por eso la página cita esas verificaciones y corre Lean solo sobre archivos de juguete.")}
-      <p class="m12p-status" data-m12-status role="status">{bi("span", "A script draws the figures after it checks the data file against the SHA-256 below. The table under each figure holds the same values and works without the script.", "Un script dibuja las figuras después de comprobar el archivo de datos contra el SHA-256 de abajo. La tabla bajo cada figura tiene los mismos valores y funciona sin el script.", attrs=" data-m12-status-text")}</p>
+      <p class="m12p-status" data-m12-status>{bi("span", "A script draws the figures after it checks the data file against the SHA-256 below. The table under each figure holds the same values and works without the script.", "Un script dibuja las figuras después de comprobar el archivo de datos contra el SHA-256 de abajo. La tabla bajo cada figura tiene los mismos valores y funciona sin el script.", attrs=" data-m12-status-text")}</p>
       <p class="m12p-hashline">{bi("span", "Data file", "Archivo de datos")} <a href="{rel_res}/data/m12_reading_proof.json?v={sha[:12]}"><code>m12_reading_proof.json</code></a> · SHA-256 <code data-m12-expected>{sha}</code> · <span>{esc(ver)}</span> · {bi("span", f"Lean runs and repository reads on {run_date}", f"corridas de Lean y lecturas del repositorio el {run_date}")}</p>
 {_credits_block(ctx)}
 {_timeline_figure(ctx, 1)}

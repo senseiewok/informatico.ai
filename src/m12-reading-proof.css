@@ -14,9 +14,9 @@
   --m12-alert: var(--tp-minium);
   --m12-amber: var(--tp-sienna);   /* an author-declared axiom only (with its words) */
   --m12-credit: var(--tp-verdigris);
-  --m12-fs-small: 12px;            /* SVG type sizes, in user units; the module's FS constant matches */
-  --m12-fs-body: 13px;
-  --m12-fs-title: 14px;
+  --m12-fs-small: 13.5px;          /* SVG type sizes, in user units; the module's FS constant matches */
+  --m12-fs-body: 14.5px;
+  --m12-fs-title: 15.5px;
   --m12-space: 4px;                /* steps: 4 8 12 16 24 32 48 */
   --m12-stroke: 1;
   --m12-stroke-strong: 1.5;
@@ -132,15 +132,19 @@
 }
 
 .m12p-btn {
-  min-height: 2.75rem;
-  min-width: 2.75rem;
-  padding: 0.45rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.55rem 0.95rem;
   border: 1px solid var(--tp-rule-strong);
   border-radius: var(--m12-r-pill);
   background-color: var(--tp-stone);
   color: var(--m12-ink);
   font-family: var(--tp-font-ui, system-ui, sans-serif);
   font-size: 0.92rem;
+  line-height: 1.2;
   cursor: pointer;
 }
 
@@ -186,6 +190,15 @@
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.m12p-console code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 /* README paragraphs are reflowed by the builder; code (Challenge.lean, config.json, run.sh) keeps its lines. */
@@ -265,6 +278,10 @@
   text-align: left;
   padding-bottom: 0.35rem;
   color: var(--m12-muted);
+}
+
+.m12p-table code {
+  font-size: 0.75rem;
 }
 
 .m12p-table tr.is-current {
@@ -540,7 +557,9 @@
   margin: 0.3rem 0;
   padding-left: 0.8rem;
   border-left: 2px solid var(--m12-ink);
-  font-size: 1.05rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  font-style: italic;
 }
 
 .m12p-mark {
@@ -752,35 +771,89 @@
   text-decoration: none;
 }
 
-/* Phones: less frame padding so the drawings get the width (rendered SVG text stays at 11 px or more at 320 px);
-   the people picture is too dense to read at this width, and the ordered list (the same data) stands alone. */
+/* Phones: keep SVGs strictly inside their card with no bleed; FS >= 13.5 units keeps rendered text >= 11 px
+   at 320 px. Compact pre-Figure-1 vertical spacing keeps Figure 1 well within reach on 320 px screens. */
 @media (max-width: 719px) {
   .m12p {
-    padding: 0 0.5rem;
+    margin: 1rem auto 2rem;
+    padding: 0;
+  }
+
+  .m12p > h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.2rem;
+  }
+
+  .m12p > p,
+  .m12p-lead {
+    margin: 0.3rem 0;
+    font-size: 0.85rem;
+    line-height: 1.32;
+  }
+
+  .m12p-series,
+  .m12p-credits {
+    margin: 0.4rem 0;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.78rem;
+    line-height: 1.28;
+  }
+
+  .m12p-credits h3 {
+    margin: 0 0 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .m12p-series p,
+  .m12p-credits > p {
+    margin: 0.18rem 0;
+    font-size: 0.78rem;
+    line-height: 1.28;
+  }
+
+  .m12p-series ul {
+    margin: 0.25rem 0;
+    gap: 0.2rem 0.5rem;
+  }
+
+  .m12p-credit-strip {
+    margin: 0.25rem 0;
+    gap: 0.2rem 0.45rem;
+  }
+
+  .m12p-credit-group {
+    margin: 0.15rem 0;
+  }
+
+  .m12p-credit-group > summary {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.35rem;
+    min-height: 44px;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .m12p-status,
+  .m12p-hashline,
+  .m12p-note {
+    margin: 0.28rem 0;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.76rem;
+    line-height: 1.28;
   }
 
   .m12p-fig {
-    padding: 0.5rem 0;
+    padding: 0.4rem 0;
+    overflow: hidden;
   }
 
-  /* The drawing alone runs to the screen edges (the site shell keeps a 15 px gutter), so 12-unit SVG text renders
-     at 11 px or more on a 320 px screen. */
   .m12p-stage {
-    margin-left: calc(50% - 50vw);
-    margin-right: calc(50% - 50vw);
-    padding: 0 0.25rem;
+    padding: 0;
   }
 
-  .m12p-fig figcaption,
-  .m12p-fig > .m12p-controls,
-  .m12p-fig > .m12p-live,
-  .m12p-fig > .m12p-twin,
-  .m12p-fig > .m12p-legend,
-  .m12p-fig > .m12p-note,
-  .m12p-fig > .m12p-console,
-  .m12p-fig > .m12p-console-k {
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
+  .m12p-stage svg {
+    overflow: hidden;
   }
 
   .m12p-people-stage {

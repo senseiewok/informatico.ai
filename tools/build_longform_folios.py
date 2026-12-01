@@ -313,7 +313,7 @@ VOLUMES_SPEC = [
         "roman": "Volume III",
         "kicker": "VOLUME III (VOL. 03) · GEOTECHNICAL/SEISMIC RESILIENCE, NET-ZERO WATER, QUANTUM TUNNELING & NEURO-SYMBOLIC AI · 8 FOLIOS",
         "title": "Terzaghi Deep Foundations, ASCE 7-22 Seismic Base Isolation, Net-Zero Water, Quantum Tunneling & Neuro-Symbolic AI",
-        "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C sterile plumbing, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
+        "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C recirculation models, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
         "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
         "folios": ["e05", "e06", "a05", "a06", "p05", "p06", "m05", "m06"],
     },
@@ -556,30 +556,37 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
     elif slug == "a01":
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-arch-svg-title">
             <title id="tp-arch-svg-title">1:50 Funicular Arch Middle-Third Kern and Maxwell-Cremona Reciprocal Force Polygon</title>
-            <path d="M 45 198 Q 260 22 475 198" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="26" />
-            <path d="M 55 192 Q 260 44 465 192" fill="none" stroke="var(--tp-verdigris)" stroke-opacity="0.45" stroke-width="10" />
-            <path id="tp-svg-thrust-line" d="M 60 190 Q 270 55 460 190" fill="none" stroke="var(--tp-minium)" stroke-width="3" />
+            <path data-custom-curve="1" d="M 45 198 Q 260 22 475 198" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="26" />
+            <path data-custom-curve="1" d="M 55 192 Q 260 44 465 192" fill="none" stroke="var(--tp-verdigris)" stroke-opacity="0.45" stroke-width="10" />
+            <path id="tp-svg-thrust-line" data-custom-curve="1" d="M 60 190 Q 270 55 460 190" fill="none" stroke="var(--tp-minium)" stroke-width="3" />
             <g transform="translate(525, 35)">
               <line x1="95" y1="20" x2="95" y2="140" stroke="var(--tp-prussian)" stroke-width="2.5" />
-              <line id="tp-svg-cremona-h" x1="30" y1="80" x2="95" y2="80" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="4,3" />
-              <line id="tp-svg-cremona-r1" x1="30" y1="80" x2="95" y2="20" stroke="var(--tp-verdigris)" stroke-width="2" />
-              <line id="tp-svg-cremona-r2" x1="30" y1="80" x2="95" y2="140" stroke="var(--tp-verdigris)" stroke-width="2" />
-              <circle id="tp-svg-cremona-pole" cx="30" cy="80" r="5" fill="var(--tp-minium)" />
+              <line id="tp-svg-cremona-h" x1="45" y1="80" x2="95" y2="80" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="4,3" />
+              <line id="tp-svg-cremona-r1" x1="45" y1="80" x2="95" y2="20" stroke="var(--tp-verdigris)" stroke-width="2" />
+              <line id="tp-svg-cremona-r2" x1="45" y1="80" x2="95" y2="140" stroke="var(--tp-verdigris)" stroke-width="2" />
+              <circle id="tp-svg-cremona-pole" cx="45" cy="80" r="5" fill="var(--tp-minium)" />
               <text id="tp-svg-cremona-label" x="15" y="162" font-size="11" fill="currentColor">O (H=216 kN)</text>
             </g>
             <text x="145" y="214" font-size="11" fill="currentColor">1:50 Vault Section (L = 18.0 m · Middle-Third Kern |e| ≤ t/6 = 100 mm)</text>
           </svg>"""
     elif slug == "e01":
-        svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-eng-svg-title">
+        _e01_segs = ["M 60 185", "L 221 185"]
+        for _k in range(1, 35):
+            _p = 0.5927 + (0.92 - 0.5927) * (_k / 34.0)
+            _x = 60.0 + ((_p - 0.45) / 0.47) * 530.0
+            _y = 185.0 - (((_p - 0.5927) / (1.0 - 0.5927)) ** 1.3) * 198.0
+            _e01_segs.append(f"L {_x:.1f} {_y:.1f}")
+        _e01_d = " ".join(_e01_segs)
+        svg_html = f"""<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-eng-svg-title">
             <title id="tp-eng-svg-title">Stokes-Brinkman screening profile and Broadbent-Hammersley percolation threshold at phi_c = 0.5927</title>
             <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" stroke-opacity="0.35" />
             <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" stroke-opacity="0.35" />
-            <line x1="295" y1="25" x2="295" y2="185" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5,4" />
-            <path d="M 60 185 L 295 185 Q 410 150 590 36" fill="none" stroke="var(--tp-verdigris)" stroke-width="3" />
-            <circle id="tp-svg-eng-point" cx="415" cy="128" r="7" fill="var(--tp-prussian)" />
-            <text x="95" y="168" font-size="11" fill="var(--tp-minium)">Subcritical Arrested (φ &lt; φ_c = 0.5927)</text>
-            <text x="335" y="54" font-size="11" fill="var(--tp-verdigris)">Supercritical Percolating Backbone (D_eff / D_0 &gt; 0)</text>
-            <text x="215" y="206" font-size="11" fill="currentColor">Porosity Void Fraction φ · Brinkman Screening √κ = 13.09 nm</text>
+            <line x1="221" y1="25" x2="221" y2="185" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="5,4" />
+            <path id="tp-svg-stage-1" data-custom-curve="1" d="{_e01_d}" fill="none" stroke="var(--tp-verdigris)" stroke-width="3" />
+            <circle id="tp-svg-eng-point" cx="364" cy="141" r="7" fill="var(--tp-prussian)" />
+            <text x="68" y="168" font-size="10.5" fill="var(--tp-minium)">Subcritical (φ ≤ 0.5927)</text>
+            <text x="234" y="44" font-size="11" fill="var(--tp-verdigris)">Supercritical Backbone (D_eff / D_0 &gt; 0)</text>
+            <text id="tp-e01-svg-caption" x="215" y="206" font-size="11" fill="currentColor">Porosity Void Fraction φ · Brinkman Screening √κ = 13.09 nm</text>
           </svg>"""
     else:
         svg_html = lf.get("svg", "")
@@ -671,7 +678,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <div class="tp-control-group">
               <label for="tp-arch-rise">
                 <span>{esc(sl0["label"])}</span>
-                <span id="tp-arch-rise-val">{esc(_fmt_sl(sl0))}</span>
+                <span id="tp-arch-rise-val">{"4.50 m" if slug == "a01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-arch-rise" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
@@ -692,7 +699,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
               <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
               <span id="tp-readout-kern" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
-            <div class="tp-readout-box">
+            <div{' id="tp-readout-arch-r2-box" data-alert="false"' if slug == "a01" else ""} class="tp-readout-box">
               <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
               <span id="tp-readout-arch-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
@@ -855,7 +862,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <div class="tp-control-group">
               <label for="tp-eng-phi">
                 <span>{esc(sl0["label"])}</span>
-                <span id="tp-eng-phi-val">{"phi = 0.720" if slug == "e01" else esc(_fmt_sl(sl0))}</span>
+                <span id="tp-eng-phi-val">{"φ = 0.720" if slug == "e01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-eng-phi" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
@@ -1614,7 +1621,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     sl0_v = sl0_inline.get("value", "")
     sl0_txt = f"{sl0_u}{sl0_v}" if sl0_u.rstrip().endswith("=") else f"{sl0_short} = {sl0_v}{sl0_u}"
     if slug == "e02":
-        inline_scrub = '<span id="tp-inline-tau0" class="tp-scrub">tau_0 = 28.0 Pa</span>'
+        inline_scrub = '<span id="tp-inline-tau0" class="tp-scrub">τ_0 = 28.0 Pa</span>'
     elif slug == "e05":
         inline_scrub = '<span id="tp-inline-surcharge" class="tp-scrub">Delta_q = 120 kPa</span>'
     elif slug == "e06":
@@ -1622,13 +1629,13 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     elif pillar == "math":
         inline_scrub = f'<span id="tp-inline-prime" class="tp-scrub">{"p = 5" if slug == "m01" else esc(sl0_txt)}</span>'
     elif pillar == "architecture":
-        inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else ("τ = 3.2 d" if slug == "a06" else esc(sl0_txt))}</span>'
     elif pillar == "physics":
         inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"Delta_mu_ATP = 18.4 k_BT" if slug == "p01" else esc(sl0_txt)}</span>'
     elif pillar == "cf":
         inline_scrub = f'<span id="tp-inline-cf" data-target-slider="{esc(sl0_inline.get("id", ""))}" class="tp-scrub">{esc(sl0_short)} = {esc(sl0_v)}</span>'
     else:
-        inline_scrub = f'<span id="tp-inline-phi" class="tp-scrub">{"phi = 0.720" if slug == "e01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-phi" class="tp-scrub">{"φ = 0.720" if slug == "e01" else esc(sl0_txt)}</span>'
 
     plate_html = decf_title(render_Controls_for_pillar(pillar, folio, lf))
 
@@ -1801,9 +1808,63 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
     # M.12 was retitled to proof reading: the hero's "Why it matters" box speaks to that topic, and the ML-KEM
     # "Why it matters" text moves to where the second topic begins (just before its acts).
-    hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (act2_analogy_c, why_es_c)
+    why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
+    hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
     if slug == "m12":
         reading_proof_html += m12_reading_proof.render_second_topic_intro(act2_analogy_c, why_es_c)
+        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of the ML-KEM topic" data-aria-en="Sections of the ML-KEM topic" data-aria-es="Secciones del tema ML-KEM">
+      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
+      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
+      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · ML-KEM Counterfactual" data-es="II.4 · Contrafactual ML-KEM">II.4 · ML-KEM Counterfactual</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
+      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
+      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
+    </nav>"""
+        audio_scope_html = (
+            '\n    <p class="tp-audio-scope m12p-note" '
+            'data-en="Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added." '
+            'data-es="Nota sobre el audio: la narración de arriba cubre solo el segundo tema (el estándar de retículos ML-KEM); se grabó antes de añadir la sección sobre cómo leer una demostración verificada por máquina.">'
+            'Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added.</p>'
+        )
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+      <summary class="tp-es-summary">
+        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
+      </summary>
+      <div class="tp-es-body">
+        <p><strong>Primera sección — Cómo leer una demostración verificada por máquina:</strong> la sección interactiva que abre este folio muestra seis pasos que quien lee puede revisar en una demostración en Lean 4 (quitar lemas, leer etiquetas de axiomas, detectar enunciados mal planteados, leer el archivo del enunciado, usar un segundo verificador y sellar el enunciado), una línea de tiempo de 2026, una tarjeta de confianza y las personas y bibliotecas detrás del ejemplo del Último Teorema de Fermat.</p>
+        <p><strong>Segundo tema (Actos I y II) — Historia ML-KEM, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa (ML-KEM):</strong> {esc(why_es_c)}</p>
+        {es_plain_html}
+        {es_deep_html}
+        <p><strong>Acto III (ML-KEM) — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) del segundo tema {es_act3_clause}</p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias del segundo tema siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+      </div>
+    </details>"""
+    else:
+        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
+      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
+      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
+      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · Knockout" data-es="II.4 · Contrafactual">II.4 · Knockout</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
+      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
+      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
+    </nav>"""
+        audio_scope_html = ""
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+      <summary class="tp-es-summary">
+        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
+      </summary>
+      <div class="tp-es-body">
+        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
+        {es_plain_html}
+        {es_deep_html}
+        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+      </div>
+    </details>"""
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
@@ -1817,30 +1878,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
 
     {lead_figure_html}
 
-    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
-      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
-      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
-      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
-      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · Knockout" data-es="II.4 · Contrafactual">II.4 · Knockout</a>
-      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
-      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
-      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
-      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
-    </nav>
-    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>
+{jump_nav_html}
+    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>{audio_scope_html}
 
-    <details class="tp-es-dossier" lang="es-MX">
-      <summary class="tp-es-summary">
-        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
-      </summary>
-      <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
-        {es_plain_html}
-        {es_deep_html}
-        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
-      </div>
-    </details>
+{es_dossier_html}
 {reading_proof_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
@@ -2381,7 +2422,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
-        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; 12 syntheses" aria-label="Search essays, bounties and tools">
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; {len(CROSS_SCALE_ESSAYS)} syntheses" aria-label="Search essays, bounties and tools">
         <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
       </div>
 {render_contents_sections(rel_res, active_pillar)}
@@ -2402,7 +2443,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 12 Standalone Syntheses (ES.01–ES.12)" data-es="Ensayos Destacados entre Escalas · 12 Síntesis Independientes (ES.01–ES.12)">Cross-Scale Featured Essays · 12 Standalone Syntheses (ES.01–ES.12)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 13 Standalone Syntheses (ES.01–ES.13)" data-es="Ensayos Destacados entre Escalas · 13 Síntesis Independientes (ES.01–ES.13)">Cross-Scale Featured Essays · 13 Standalone Syntheses (ES.01–ES.13)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -2762,8 +2803,8 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     n = len(cards)
     # The same sentence the section used to open and close with, without the list of methods in between
     # (each essay's own card names its method).
-    stand_en = f"{n} essays in four parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
-    stand_es = f"{n} ensayos en cuatro partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
+    stand_en = f"{n} essays in five parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
+    stand_es = f"{n} ensayos en cinco partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
     return f"""
     <section class="tp-cross-scale-showcase" id="cross-scale-essays" aria-labelledby="cross-scale-essays-heading">
       <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
@@ -7222,7 +7263,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.12)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.13)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:

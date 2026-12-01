@@ -432,6 +432,9 @@ html[data-plate-theme="paper"] .mrt-root,
 .mrt-table th {
   background-color: var(--mrt-surface-alt);
   font-weight: 600;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: normal;
 }
 
 .mrt-row-diff {

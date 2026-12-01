@@ -39,7 +39,7 @@ def load_informatico_folios() -> list[dict]:
             rec = dict(f)
             rec["id"] = f.get("folio_id", slug)
             rec["doi"] = (f.get("scite") or {}).get("doi", "")
-            rec["why_it_matters"] = lf.get("act2_analogy", "")
+            rec["why_it_matters"] = " ".join(filter(None, (lf.get("why_it_matters", ""), lf.get("act2_analogy", ""))))
             rec["act1_dropcap"] = lf.get("act1_dropcap", "")
             rec["act1_plain_bridge"] = lf.get("act1_plain_bridge", "")
             rec["act1_body"] = lf.get("act1_body", "")

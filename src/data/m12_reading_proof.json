@@ -367,14 +367,20 @@
     "published": "2026-09-04",
     "kind": "repository",
     "read_on": "2026-11-29",
-    "note": "commit 6e837e753555; repository created 2026-09-04"
+    "note": {
+     "en": "commit 6e837e753555; repository created 2026-09-04",
+     "es": "commit 6e837e753555; repositorio creado el 2026-09-04"
+    }
    },
    {
     "id": "flt_post",
     "title": "Formalizing Fermat's Last Theorem",
     "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
     "owner": "Anthropic",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-09-04",
     "kind": "post",
     "read_on": "2026-11-29",
@@ -385,7 +391,10 @@
     "title": "FLT: Anthropic has beaten me to it",
     "url": "https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/",
     "owner": "Xena Project blog",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-09-04",
     "kind": "post",
     "read_on": "2026-11-29",
@@ -396,7 +405,10 @@
     "title": "…and the proof is checked in Lean",
     "url": "https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/",
     "owner": "Xena Project blog",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-11-12",
     "kind": "post",
     "read_on": "2026-11-29",
@@ -407,55 +419,88 @@
     "title": "Lean verification of the Riemann Hypothesis (joint statement)",
     "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
     "owner": "Lean FRO and Mathlib Initiative",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-11-21",
     "kind": "post",
     "read_on": "2026-11-29",
-    "note": "source read through gh api from leanprover-community/blog, branch deploy"
+    "note": {
+     "en": "source read through gh api from leanprover-community/blog, branch deploy",
+     "es": "fuente leída con gh api desde leanprover-community/blog, rama deploy"
+    }
    },
    {
     "id": "grh_checks",
     "title": "RH Lean proof: verification files",
     "url": "https://math.mit.edu/~drew/grh/",
     "owner": "Andrew Sutherland (MIT)",
-    "licence": "not stated (link and short quotes)",
+    "licence": {
+     "en": "not stated (link and short quotes)",
+     "es": "no se indica (enlace y citas breves)"
+    },
     "published": "2026-11-27",
     "kind": "project page",
     "read_on": "2026-11-29",
-    "note": "the page says it was last updated 2026-11-27"
+    "note": {
+     "en": "the page says it was last updated 2026-11-27",
+     "es": "la página indica que su última actualización fue el 2026-11-27"
+    }
    },
    {
     "id": "alpoge_note",
     "title": "Announcement note (PDF)",
     "url": "https://alpo.ge/remark.pdf",
     "owner": "Levent Alpöge",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-11-20",
     "kind": "note",
     "read_on": "2026-11-29",
-    "note": "undated in its text; 2026-11-20 is the date the Lean FRO statement gives"
+    "note": {
+     "en": "undated in its text; 2026-11-20 is the date the Lean FRO statement gives",
+     "es": "sin fecha en su texto; 2026-11-20 es la fecha que da la declaración del Lean FRO"
+    }
    },
    {
     "id": "alpoge_site",
     "title": "Levent Alpöge (personal site)",
     "url": "https://alpo.ge/",
     "owner": "Levent Alpöge",
-    "licence": "not stated (link only)",
-    "published": "not stated",
+    "licence": {
+     "en": "not stated (link only)",
+     "es": "no se indica (solo enlace)"
+    },
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "project page",
     "read_on": "2026-11-29",
-    "note": "the page names Anthropic"
+    "note": {
+     "en": "the page names Anthropic",
+     "es": "la página nombra a Anthropic"
+    }
    },
    {
     "id": "zeta_post",
     "title": "Claude has improved on a longstanding lower bound for the fraction of zeros of the Riemann zeta function",
     "url": "https://www.anthropic.com/research/riemann-zeta",
     "owner": "Anthropic",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-08-10",
     "kind": "post",
     "read_on": "2026-11-29",
-    "note": "updated 2026-08-13"
+    "note": {
+     "en": "updated 2026-08-13",
+     "es": "actualizado el 2026-08-13"
+    }
    },
    {
     "id": "arxiv_zeta",
@@ -488,7 +533,10 @@
     "published": "2026-08-07",
     "kind": "repository file",
     "read_on": "2026-11-29",
-    "note": "first commit cac1c55684ee, 2026-08-07"
+    "note": {
+     "en": "first commit cac1c55684ee, 2026-08-07",
+     "es": "primer commit cac1c55684ee, 2026-08-07"
+    }
    },
    {
     "id": "fm_3sum",
@@ -521,7 +569,10 @@
     "published": "2026-11-23",
     "kind": "repository folder",
     "read_on": "2026-11-29",
-    "note": "merge commit 11b6c7e3c927, 2026-11-23"
+    "note": {
+     "en": "merge commit 11b6c7e3c927, 2026-11-23",
+     "es": "commit de fusión 11b6c7e3c927, 2026-11-23"
+    }
    },
    {
     "id": "arxiv_3sum",
@@ -532,7 +583,10 @@
     "published": "2026-10-05",
     "kind": "paper",
     "read_on": "2026-11-29",
-    "note": "the Claude credit is in the paper's text: https://arxiv.org/html/2610.06783v1"
+    "note": {
+     "en": "the Claude credit is in the paper's text: https://arxiv.org/html/2610.06783v1",
+     "es": "el crédito a Claude aparece en el texto del artículo: https://arxiv.org/html/2610.06783v1"
+    }
    },
    {
     "id": "oai_history",
@@ -543,14 +597,20 @@
     "published": "2026-10-26",
     "kind": "repository file",
     "read_on": "2026-11-29",
-    "note": "ETH entry under October 26, 2026; commit 42907c9e"
+    "note": {
+     "en": "ETH entry under October 26, 2026; VP ≠ VNP entry under November 23, 2026; commit 42907c9e",
+     "es": "entrada de ETH bajo el 26 de octubre de 2026; entrada de VP ≠ VNP bajo el 23 de noviembre de 2026; commit 42907c9e"
+    }
    },
    {
     "id": "lean_4331",
     "title": "Lean 4.33.1 release notes",
     "url": "https://lean-lang.org/doc/reference/latest/releases/v4.33.1/",
     "owner": "Lean FRO",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-08-21",
     "kind": "release notes",
     "read_on": "2026-11-29",
@@ -561,7 +621,10 @@
     "title": "Lean Now Ships with Verified Kernels",
     "url": "https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels",
     "owner": "Leonardo de Moura",
-    "licence": "not stated (short quotes with a link)",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
     "published": "2026-10-15",
     "kind": "post",
     "read_on": "2026-11-29",
@@ -572,8 +635,14 @@
     "title": "About the Lean FRO",
     "url": "https://lean-lang.org/fro/about/",
     "owner": "Lean FRO",
-    "licence": "not stated (short quotes with a link)",
-    "published": "not stated",
+    "licence": {
+     "en": "not stated (short quotes with a link)",
+     "es": "no se indica (citas breves con enlace)"
+    },
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "project page",
     "read_on": "2026-11-29",
     "note": ""
@@ -584,7 +653,10 @@
     "url": "https://github.com/leanprover/lean4/blob/master/LICENSES",
     "owner": "Lean FRO and contributors",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository file",
     "read_on": "2026-11-29",
     "note": ""
@@ -594,19 +666,34 @@
     "title": "Mathlib statistics",
     "url": "https://mathlib.org/mathlib_stats.html",
     "owner": "Mathlib community",
-    "licence": "not stated (counts quoted with a link)",
-    "published": "not stated",
+    "licence": {
+     "en": "not stated (counts quoted with a link)",
+     "es": "no se indica (conteos citados con enlace)"
+    },
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "project page",
     "read_on": "2026-11-29",
-    "note": "the page shows no as-of date"
+    "note": {
+     "en": "the page shows no as-of date",
+     "es": "la página no muestra fecha de corte"
+    }
    },
    {
     "id": "mathlib_maint",
     "title": "Mathlib maintainers",
     "url": "https://leanprover-community.github.io/teams/maintainers.html",
     "owner": "Lean community",
-    "licence": "not stated (link)",
-    "published": "not stated",
+    "licence": {
+     "en": "not stated (link)",
+     "es": "no se indica (enlace)"
+    },
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "project page",
     "read_on": "2026-11-29",
     "note": ""
@@ -617,7 +704,10 @@
     "url": "https://github.com/ImperialCollegeLondon/FLT",
     "owner": "Imperial College London FLT project",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository",
     "read_on": "2026-11-29",
     "note": ""
@@ -638,11 +728,17 @@
     "title": "The Equational Theories Project: Advancing Collaborative Mathematical Research at Scale (arXiv:2512.07087)",
     "url": "https://arxiv.org/abs/2512.07087",
     "owner": "Equational Theories Project contributors",
-    "licence": "CC BY 4.0 (paper); Apache-2.0 (repository)",
+    "licence": {
+     "en": "CC BY 4.0 (paper); Apache-2.0 (repository)",
+     "es": "CC BY 4.0 (artículo); Apache-2.0 (repositorio)"
+    },
     "published": "2025-12-08",
     "kind": "paper",
     "read_on": "2026-11-29",
-    "note": "repository README: launched on Sep 25, 2024 (https://github.com/teorth/equational_theories)"
+    "note": {
+     "en": "repository README: launched on Sep 25, 2024 (https://github.com/teorth/equational_theories)",
+     "es": "README del repositorio: iniciado el 25 de sep de 2024 (https://github.com/teorth/equational_theories)"
+    }
    },
    {
     "id": "pfr",
@@ -650,7 +746,10 @@
     "url": "https://github.com/teorth/pfr",
     "owner": "PFR formalization project",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository",
     "read_on": "2026-11-29",
     "note": ""
@@ -660,7 +759,10 @@
     "title": "Gowers, Green, Manners and Tao, On a conjecture of Marton (arXiv:2311.05762)",
     "url": "https://arxiv.org/abs/2311.05762",
     "owner": "W. T. Gowers, Ben Green, Freddie Manners, Terence Tao",
-    "licence": "not stated (cited, not quoted)",
+    "licence": {
+     "en": "not stated (cited, not quoted)",
+     "es": "no se indica (citado, no citado textualmente)"
+    },
     "published": "2023-11-09",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -671,11 +773,20 @@
     "title": "leanprover/comparator: contributors (GitHub)",
     "url": "https://github.com/leanprover/comparator/graphs/contributors",
     "owner": "GitHub",
-    "licence": "not stated (counts read with gh api)",
-    "published": "not stated",
+    "licence": {
+     "en": "not stated (counts read with gh api)",
+     "es": "no se indica (conteos leídos con gh api)"
+    },
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository page",
     "read_on": "2026-11-29",
-    "note": "gh api repos/leanprover/comparator/contributors: hargoniX (Henrik Böving) 70 commits, the next 23"
+    "note": {
+     "en": "gh api repos/leanprover/comparator/contributors: hargoniX (Henrik Böving) 70 commits, the next 23",
+     "es": "gh api repos/leanprover/comparator/contributors: hargoniX (Henrik Böving) 70 commits, el siguiente 23"
+    }
    },
    {
     "id": "nanoda",
@@ -683,7 +794,10 @@
     "url": "https://github.com/ammkrn/nanoda_lib",
     "owner": "Chris Bailey (per Lean's LICENSES)",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository",
     "read_on": "2026-11-29",
     "note": ""
@@ -694,10 +808,16 @@
     "url": "https://github.com/leanprover/comparator",
     "owner": "Lean FRO",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository",
     "read_on": "2026-11-29",
-    "note": "README: merged into core as of Lean v4.35.0 as lake comparator"
+    "note": {
+     "en": "README: merged into core as of Lean v4.35.0 as lake comparator",
+     "es": "README: integrado al núcleo desde Lean v4.35.0 como lake comparator"
+    }
    },
    {
     "id": "lean4checker",
@@ -705,10 +825,16 @@
     "url": "https://github.com/leanprover/lean4checker",
     "owner": "Kim Morrison",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository",
     "read_on": "2026-11-29",
-    "note": "README: now distributed as leanchecker with every Lean toolchain from v4.28.0"
+    "note": {
+     "en": "README: now distributed as leanchecker with every Lean toolchain from v4.28.0",
+     "es": "README: ahora se distribuye como leanchecker en cada cadena de herramientas de Lean desde la v4.28.0"
+    }
    },
    {
     "id": "fermat_scan",
@@ -729,7 +855,10 @@
     "title": "Wiles, Modular Elliptic Curves and Fermat's Last Theorem, Annals of Mathematics (1995)",
     "url": "https://doi.org/10.2307/2118559",
     "owner": "Andrew Wiles",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "1995-05",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -740,7 +869,10 @@
     "title": "Taylor and Wiles, Ring-Theoretic Properties of Certain Hecke Algebras, Annals of Mathematics (1995)",
     "url": "https://doi.org/10.2307/2118560",
     "owner": "Richard Taylor, Andrew Wiles",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "1995-05",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -751,18 +883,27 @@
     "title": "Ribet, On modular representations of Gal(Q̄/Q) arising from modular forms, Inventiones Mathematicae (1990)",
     "url": "https://doi.org/10.1007/BF01231195",
     "owner": "Kenneth A. Ribet",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "1990-12",
     "kind": "paper",
     "read_on": "2026-11-29",
-    "note": "its Crossref reference list cites Frey 1986 (Ann. Univ. Sarav. 1, 1–40), which has no DOI"
+    "note": {
+     "en": "its Crossref reference list cites Frey 1986 (Ann. Univ. Sarav. 1, 1–40), which has no DOI",
+     "es": "su lista de referencias en Crossref cita a Frey 1986 (Ann. Univ. Sarav. 1, 1–40), que no tiene DOI"
+    }
    },
    {
     "id": "doi_serre",
     "title": "Serre, Sur les représentations modulaires de degré 2 de Gal(Q̄/Q), Duke Mathematical Journal (1987)",
     "url": "https://doi.org/10.1215/S0012-7094-87-05413-5",
     "owner": "Jean-Pierre Serre",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "1987",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -773,7 +914,10 @@
     "title": "Darmon, Diamond and Taylor, Fermat's Last Theorem, Current Developments in Mathematics (1995)",
     "url": "https://doi.org/10.4310/CDM.1995.v1995.n1.a1",
     "owner": "Henri Darmon, Fred Diamond, Richard Taylor",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "1995",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -784,7 +928,10 @@
     "title": "Breuil, Conrad, Diamond and Taylor, On the modularity of elliptic curves over Q, J. Amer. Math. Soc. (2001)",
     "url": "https://doi.org/10.1090/S0894-0347-01-00370-8",
     "owner": "Christophe Breuil, Brian Conrad, Fred Diamond, Richard Taylor",
-    "licence": "publisher's terms (cited, not quoted)",
+    "licence": {
+     "en": "publisher's terms (cited, not quoted)",
+     "es": "términos editoriales (citado, no citado textualmente)"
+    },
     "published": "2001-05-15",
     "kind": "paper",
     "read_on": "2026-11-29",
@@ -796,10 +943,16 @@
     "url": "https://github.com/leanprover/lean4/blob/master/src/lean/LeanChecker.lean",
     "owner": "Lean FRO and contributors",
     "licence": "Apache-2.0",
-    "published": "not stated",
+    "published": {
+     "en": "not stated",
+     "es": "no se indica"
+    },
     "kind": "repository file",
     "read_on": "2026-11-29",
-    "note": "the docstring quoted was read from the installed v4.36.0 toolchain"
+    "note": {
+     "en": "the docstring quoted was read from the installed v4.36.0 toolchain",
+     "es": "la cadena de documentación citada se leyó de la cadena de herramientas v4.36.0 instalada"
+    }
    }
   ],
   "credit_lines": {
@@ -912,8 +1065,8 @@
     "group": "math",
     "name": "Gerhard Frey",
     "line": {
-     "en": "Showed how a solution to Fermat's equation would give an elliptic curve with unusual properties (1986).",
-     "es": "Mostró cómo una solución de la ecuación de Fermat daría una curva elíptica con propiedades inusuales (1986)."
+     "en": "Proposed an elliptic curve linking Fermat's equation to modularity (1986, named in the Fermat repository).",
+     "es": "Propuso una curva elíptica que vincula la ecuación de Fermat con la modularidad (1986, nombrado en el repositorio de Fermat)."
     },
     "licence": "",
     "sources": [
@@ -925,8 +1078,8 @@
     "group": "math",
     "name": "Jean-Pierre Serre",
     "line": {
-     "en": "Stated precise conjectures about the symmetries of such curves, which made the link testable (1987).",
-     "es": "Planteó conjeturas precisas sobre las simetrías de esas curvas, lo que permitió poner a prueba el vínculo (1987)."
+     "en": "Stated conjectures on mod-p Galois representations that linked such curves to modular forms (1987).",
+     "es": "Planteó conjeturas sobre representaciones de Galois mod p que vincularon esas curvas con las formas modulares (1987)."
     },
     "licence": "",
     "sources": [
@@ -1112,8 +1265,8 @@
      "es": "El Equational Theories Project y la formalización de PFR"
     },
     "line": {
-     "en": "Two human-led projects on the same tools: the first settled all 22,028,942 implications it studied, \"all validated\" in Lean; the second formalized the proof of Katalin Marton's Polynomial Freiman-Ruzsa conjecture by W. T. Gowers, Ben Green, Freddie Manners and Terence Tao.",
-     "es": "Dos proyectos dirigidos por personas con las mismas herramientas: el primero resolvió las 22,028,942 implicaciones que estudió, todas validadas en Lean; el segundo formalizó la demostración de la conjetura polinomial de Freiman-Ruzsa de Katalin Marton, obra de W. T. Gowers, Ben Green, Freddie Manners y Terence Tao."
+     "en": "Two human-led projects on the same tools: the first determined all 22,028,942 implication questions it studied, \"all validated\" in Lean; the second formalized the proof of Katalin Marton's Polynomial Freiman-Ruzsa conjecture by W. T. Gowers, Ben Green, Freddie Manners and Terence Tao.",
+     "es": "Dos proyectos dirigidos por personas con las mismas herramientas: el primero determinó las 22,028,942 preguntas de implicación que estudió, todas validadas en Lean; el segundo formalizó la demostración de la conjetura polinomial de Freiman-Ruzsa de Katalin Marton, obra de W. T. Gowers, Ben Green, Freddie Manners y Terence Tao."
     },
     "licence": "Apache-2.0",
     "sources": [
@@ -1378,14 +1531,14 @@
     "kind": "toolfix",
     "drawn": true,
     "title": {
-     "en": "Lean ships kernels proved consistent",
-     "es": "Lean incluye núcleos demostrados consistentes"
+     "en": "Lean ships additional verified kernels",
+     "es": "Lean incluye núcleos verificados adicionales"
     },
     "where": "https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels",
     "where_label": "leodemoura.github.io",
     "line": {
-     "en": "Leonardo de Moura writes that Lean v4.35.0 ships the con-leche and con-ron kernels, and that lake check --paranoid re-runs a project through all of its checkers.",
-     "es": "Leonardo de Moura escribe que Lean v4.35.0 incluye los núcleos con-leche y con-ron, y que lake check --paranoid vuelve a pasar un proyecto por todos sus verificadores."
+     "en": "Leonardo de Moura writes that Lean v4.35.0 ships with lake check, and Lean now ships four additional kernels (nanoda, lean4lean, con-leche, con-ron); lake check --paranoid runs all four plus a hardened official kernel. Claude implemented and proved con-leche consistent (relative to set theory); con-ron is its Rust translation checked against it with Aeneas.",
+     "es": "Leonardo de Moura escribe que Lean v4.35.0 incluye lake check, y que Lean ya trae cuatro núcleos adicionales (nanoda, lean4lean, con-leche y con-ron); lake check --paranoid corre los cuatro más una compilación endurecida del núcleo oficial. Claude implementó y demostró consistente con-leche (respecto a teoría de conjuntos); con-ron es su traducción a Rust comprobada contra él con Aeneas."
     },
     "careful": {
      "en": "He writes that con-leche \"is not bulletproof\": bugs in the compiler and runtime used to build it remain possible.",
@@ -1411,8 +1564,8 @@
      "es": "El repositorio de matemáticas de OpenAI publicó un artículo que afirma que la hipótesis del tiempo exponencial es falsa, y dice que un grupo de trabajo encabezado por Russell Impagliazzo, Ramamohan Paturi y Ryan Williams lo va a examinar."
     },
     "careful": {
-     "en": "A group that \"will examine and explain the proof\" has not yet reported. Two labs reaching the same claim is not two human checks.",
-     "es": "Un grupo que va a examinar y explicar la demostración todavía no ha informado. Que dos laboratorios lleguen a la misma afirmación no equivale a dos revisiones humanas."
+     "en": "No report from that working group is recorded in history.md as of 2026-11-29. Two labs reaching the same claim is not two human checks.",
+     "es": "Al 2026-11-29 no figura ningún informe de ese grupo en history.md. Que dos laboratorios lleguen a la misma afirmación no equivale a dos revisiones humanas."
     },
     "sources": [
      "oai_history"
@@ -1509,11 +1662,12 @@
      "es": "El repositorio formal-math de Anthropic agregó un artículo y una demostración en Lean que afirman VP ≠ VNP; el README dice que ambos los escribieron modelos de IA."
     },
     "careful": {
-     "en": "The README says no human mathematician has checked the proof, and that this does not settle P vs NP.",
-     "es": "El README dice que ningún matemático humano ha revisado la demostración, y que esto no resuelve P contra NP."
+     "en": "The README says no human mathematician has checked the proof, and that this does not settle P vs NP. OpenAI's history.md also lists \"VP and VNP are different\" on November 23; two labs reaching the same claim is not a human check.",
+     "es": "El README dice que ningún matemático humano ha revisado la demostración, y que esto no resuelve P contra NP. history.md de OpenAI también lista \"VP and VNP are different\" el 23 de noviembre; que dos laboratorios lleguen a la misma afirmación no equivale a una revisión humana."
     },
     "sources": [
-     "fm_vpvnp"
+     "fm_vpvnp",
+     "oai_history"
     ]
    },
    {
@@ -1876,8 +2030,8 @@
       "second": {
        "value": "yes",
        "text": {
-        "en": "nanoda: \"Checked 1052234 declarations with no errors\" (README)",
-        "es": "nanoda: \"Checked 1052234 declarations with no errors\" (README)"
+        "en": "nanoda: \"Checked 1052234 declarations with no errors\" (README, built \"with four small patches of our own\", speed/progress only)",
+        "es": "nanoda: \"Checked 1052234 declarations with no errors\" (README, compilado \"with four small patches of our own\", solo velocidad y progreso)"
        },
        "source": "flt_repo"
       },
@@ -2243,7 +2397,10 @@
      "band": "record",
      "shape": "person",
      "label": "Fermat's note",
-     "name": "Pierre de Fermat (a note printed under his name)",
+     "name": {
+      "en": "Pierre de Fermat (a note printed under his name)",
+      "es": "Pierre de Fermat (nota impresa bajo su nombre)"
+     },
      "role": {
       "en": "wrote the note; usually dated around 1637, printed 1670",
       "es": "escribió la nota; suele fecharse hacia 1637, impresa en 1670"
@@ -2252,7 +2409,8 @@
       "en": "printed 1670",
       "es": "impresa en 1670"
      },
-     "source": "fermat_scan"
+     "source": "fermat_scan",
+     "label_es": "Nota de Fermat"
     },
     {
      "id": "frey",
@@ -2261,8 +2419,8 @@
      "label": "Frey",
      "name": "Gerhard Frey",
      "role": {
-      "en": "showed how a solution gives an unusual curve",
-      "es": "mostró cómo una solución da una curva inusual"
+      "en": "proposed the elliptic curve linking FLT to modularity",
+      "es": "propuso la curva elíptica que vincula el UTF con la modularidad"
      },
      "year": "1986",
      "source": "flt_repo"
@@ -2274,8 +2432,8 @@
      "label": "Serre",
      "name": "Jean-Pierre Serre",
      "role": {
-      "en": "stated conjectures that made the link testable",
-      "es": "planteó conjeturas que permitieron poner a prueba el vínculo"
+      "en": "stated mod-p Galois conjectures behind the link",
+      "es": "planteó conjeturas sobre representaciones mod p detrás del vínculo"
      },
      "year": "1987",
      "source": "doi_serre"
@@ -2306,8 +2464,8 @@
      "year": "1995",
      "source": "doi_wiles",
      "note": {
-      "en": "The repository marks these authors \"not-contacted\".",
-      "es": "El repositorio marca a estos autores como \"not-contacted\"."
+      "en": "The repository marks this author \"not-contacted\".",
+      "es": "El repositorio marca a este autor como \"not-contacted\"."
      }
     },
     {
@@ -2315,7 +2473,10 @@
      "band": "proof",
      "shape": "person",
      "label": "Taylor–Wiles",
-     "name": "Richard Taylor and Andrew Wiles",
+     "name": {
+      "en": "Richard Taylor and Andrew Wiles",
+      "es": "Richard Taylor y Andrew Wiles"
+     },
      "role": {
       "en": "proved the Hecke-algebra step",
       "es": "demostraron el paso del álgebra de Hecke"
@@ -2362,7 +2523,10 @@
      "band": "proof",
      "shape": "group",
      "label": "Named inputs",
-     "name": "Inputs named at steps of PROOF-PATH.md",
+     "name": {
+      "en": "Inputs named at steps of PROOF-PATH.md (surnames only in source; first names added here)",
+      "es": "Entradas nombradas en pasos de PROOF-PATH.md (solo apellidos en la fuente; nombres propios agregados aquí)"
+     },
      "role": {
       "en": "results the Lean proof uses at named steps",
       "es": "resultados que la demostración en Lean usa en pasos con nombre"
@@ -2372,12 +2536,28 @@
       "es": "fechas no indicadas en PROOF-PATH.md"
      },
      "source": "flt_repo",
+     "label_es": "Entradas nombradas",
      "members": [
-      "Barry Mazur (irreducibility)",
-      "Robert Langlands and Jerrold Tunnell",
-      "Fred Diamond (R = T)",
-      "Pierre Deligne and Jean-Pierre Serre (a lifting lemma)",
-      "Ernst Kummer (regular primes, via flt-regular)"
+      {
+       "en": "Mazur (irreducibility; Barry Mazur)",
+       "es": "Mazur (irreducibilidad; Barry Mazur)"
+      },
+      {
+       "en": "Langlands-Tunnell (Robert Langlands, Jerrold Tunnell)",
+       "es": "Langlands-Tunnell (Robert Langlands, Jerrold Tunnell)"
+      },
+      {
+       "en": "Diamond (R = T; Fred Diamond)",
+       "es": "Diamond (R = T; Fred Diamond)"
+      },
+      {
+       "en": "Deligne-Serre (lifting lemma; Pierre Deligne, Jean-Pierre Serre)",
+       "es": "Deligne-Serre (lema de elevación; Pierre Deligne, Jean-Pierre Serre)"
+      },
+      {
+       "en": "Kummer (regular primes; Ernst Kummer, via flt-regular)",
+       "es": "Kummer (primos regulares; Ernst Kummer, vía flt-regular)"
+      }
      ]
     },
     {
@@ -2385,17 +2565,24 @@
      "band": "library",
      "shape": "group",
      "label": "Lean & Lean FRO",
-     "name": "Lean and the Lean FRO",
+     "name": {
+      "en": "Lean and the Lean FRO",
+      "es": "Lean y el Lean FRO"
+     },
      "role": {
       "en": "created and maintain Lean",
       "es": "crearon y mantienen Lean"
      },
      "year": "2013–2026",
      "source": "lean_fro",
+     "label_es": "Lean y el Lean FRO",
      "members": [
       "Leonardo de Moura",
       "Sebastian Ullrich",
-      "the Lean FRO"
+      {
+       "en": "the Lean FRO",
+       "es": "el Lean FRO"
+      }
      ]
     },
     {
@@ -2403,16 +2590,28 @@
      "band": "library",
      "shape": "group",
      "label": "Mathlib",
-     "name": "Mathlib and its contributors",
+     "name": {
+      "en": "Mathlib and its contributors",
+      "es": "Mathlib y sus colaboradores"
+     },
      "role": {
       "en": "wrote the shared library (772 contributors on 2026-11-29)",
       "es": "escribieron la biblioteca compartida (772 colaboradores el 2026-11-29)"
      },
-     "year": "2017–2026",
+     "year": {
+      "en": "date range not stated on stats page",
+      "es": "rango de fechas no indicado en la página de estadísticas"
+     },
      "source": "mathlib_stats",
      "members": [
-      "772 contributors (mathlib.org, 2026-11-29)",
-      "the maintainers listed at leanprover-community.github.io/teams/maintainers.html"
+      {
+       "en": "772 contributors (mathlib.org, 2026-11-29)",
+       "es": "772 colaboradores (mathlib.org, 2026-11-29)"
+      },
+      {
+       "en": "the maintainers listed at leanprover-community.github.io/teams/maintainers.html",
+       "es": "quienes mantienen Mathlib en leanprover-community.github.io/teams/maintainers.html"
+      }
      ]
     },
     {
@@ -2420,7 +2619,10 @@
      "band": "library",
      "shape": "group",
      "label": "Imperial FLT",
-     "name": "The Imperial College London FLT project",
+     "name": {
+      "en": "The Imperial College London FLT project",
+      "es": "El proyecto FLT de Imperial College London"
+     },
      "role": {
       "en": "led by Kevin Buzzard; route planned by Richard Taylor",
       "es": "dirigido por Kevin Buzzard; ruta planeada por Richard Taylor"
@@ -2448,7 +2650,10 @@
       "Michael Rothgang",
       "Pietro Monticone",
       "William Coram",
-      "and the FLT project contributors (NOTICE)"
+      {
+       "en": "and the FLT project contributors (NOTICE)",
+       "es": "y quienes colaboran en el proyecto FLT (NOTICE)"
+      }
      ]
     },
     {
@@ -2461,7 +2666,10 @@
       "en": "formalized Kummer's case (exponents 7, 11, 13)",
       "es": "formalizaron el caso de Kummer (exponentes 7, 11, 13)"
      },
-     "year": "2024",
+     "year": {
+      "en": "repo created 2021-10-25; arXiv 2024",
+      "es": "repo creado el 2021-10-25; arXiv 2024"
+     },
      "source": "flt_regular",
      "members": [
       "Alex Best",
@@ -2477,13 +2685,17 @@
      "band": "machine",
      "shape": "tool",
      "label": "AI agents",
-     "name": "AI agents (the README's words)",
+     "name": {
+      "en": "AI agents (the README's words)",
+      "es": "AI agents (palabras del README)"
+     },
      "role": {
       "en": "produced the Lean sources (README)",
       "es": "produjeron las fuentes de Lean (README)"
      },
      "year": "2026",
      "source": "flt_repo",
+     "label_es": "Agentes de IA",
      "note": {
       "en": "Anthropic's post names the model as Claude; the README says only \"AI agents\".",
       "es": "La publicación de Anthropic nombra el modelo como Claude; el README dice solo \"AI agents\"."
@@ -2524,7 +2736,11 @@
      "band": "machine",
      "shape": "tool",
      "label": "The Lean proof",
-     "name": "Fermat's Last Theorem in Lean 4 (anthropics/fermats-last-theorem)",
+     "label_es": "La demostración en Lean",
+     "name": {
+      "en": "Fermat's Last Theorem in Lean 4 (anthropics/fermats-last-theorem)",
+      "es": "Último Teorema de Fermat en Lean 4 (anthropics/fermats-last-theorem)"
+     },
      "role": {
       "en": "the checked artifact",
       "es": "el artefacto verificado"
@@ -2537,13 +2753,17 @@
      "band": "machine",
      "shape": "tool",
      "label": "Lean kernel",
-     "name": "Lean kernel (Lean 4.33.1)",
+     "name": {
+      "en": "Lean kernel (Lean 4.33.1)",
+      "es": "Núcleo de Lean (Lean 4.33.1)"
+     },
      "role": {
       "en": "checked every declaration (README)",
       "es": "verificó cada declaración (README)"
      },
      "year": "2026",
-     "source": "flt_repo"
+     "source": "flt_repo",
+     "label_es": "Núcleo de Lean"
     },
     {
      "id": "comparator",
