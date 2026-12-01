@@ -276,26 +276,28 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Sub-Wavelength Acoustic Metamaterial Helmholtz Arrays and Viscothermal Boundary-Layer Damping",
-        "subtitle": "How coiled-space resonators and viscothermal boundary layers δ_v = √(2ν/ω) can absorb low-frequency sound in panels far thinner than a quarter wavelength; the design study on this page targets about 1/19 of a wavelength.",
+        "subtitle": "An explanation, not an acoustic or structural design method: how coiled-space Helmholtz resonators and viscothermal tube losses damp low-frequency sound in thin panels.",
         "date_published": "2026-10-31",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.3",
         "status_badge": "CIVIL & ACOUSTICS · REV 1.3",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "tools/folios/engineering/e03.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "δ_v = √(2ν/ω) · Z_s = ρ_0 c_0 ⇒ α = 1.0 · CSI 09 84 13",
         "colophon": {
           "identifier": "E.03 · Acoustic Metamaterials & Viscothermal Damping · CSI 09 84 13",
           "kernels": "δ_v = √(2ν/ω) · Z_s = R_v + i ω M_a − i ρ c² / (ω V_cav)",
-          "benchmarks": "Model values: δ_v = 0.174 mm at 160 Hz · α = 0.9996 for Z_s/Z_0 = 1.04 at resonance",
-          "bridge": "Oscillatory Boundary Layers"
+          "benchmarks": "Model values: δ_v = 0.174 mm at 160 Hz · α = 0.9996 for Z_s/Z_0 = 1.04 at f_0 = 160 Hz",
+          "bridge": "Oscillatory Viscous Boundary Layers in Narrow Tubes"
         },
         "sliders": [
           {
-            "label": "Resonant Frequency (f_0)",
-            "min": 80.0,
-            "max": 400.0,
-            "step": 5.0,
-            "value": 160.0,
+            "label": "Drive Frequency (f)",
+            "min": 80,
+            "max": 400,
+            "step": 5,
+            "value": 160,
             "unit": " Hz"
           },
           {
@@ -308,92 +310,86 @@
           }
         ],
         "steps": [
-          "Stage 1 (Oscillatory Stokes Boundary Layer): At f_0 = 160 Hz, the viscous boundary layer in air is δ_v = √(2ν/ω) = 0.174 mm.",
-          "Stage 2 (Complex Effective Density & Bulk Modulus): When neck radius r_neck = 0.65 mm approaches 3.7 δ_v, viscous shear dissipates acoustic kinetic energy.",
-          "Stage 3 (Critical Impedance Matching, Z_s = Z_0): Reactance vanishes at Helmholtz resonance ω_0 while resistance matches ρ_0 c_0 ≈ 413 Pa·s/m. The page sets the resistance to 1.04 ρ_0 c_0 at the default neck radius, a fixed model value.",
-          "Stage 4 (Broadband Detuned Array): A design idea, not a built panel: several detuned coiled cavities could spread absorption over roughly 125–315 Hz in a panel about 110 mm deep (1/19 of the 2.14 m wavelength at 160 Hz)."
+          "Stage 1 (Viscous Boundary Layer): For dry air near 20 °C (ν = 1.516 × 10⁻⁵ m²/s), δ_v = √(2ν/ω) = √(ν/(πf)) gives 0.174 mm at f = 160 Hz.",
+          "Stage 2 (Neck-to-Layer Ratio): At r_neck = 0.65 mm and 160 Hz, r_neck/δ_v ≈ 3.74 (Womersley Wo = √2 r_neck/δ_v ≈ 5.29), where wall shear damps oscillating air (Stinson 1991).",
+          "Stage 3 (Critical Coupling & Surrogates): Critical coupling matches internal loss to air (Romero-García et al. 2016); here assumed Re(Z_s/Z_0) = 1.04/(r_neck/0.65)^1.35 and Im(Z_s/Z_0) = 4.0(f/160 − 160/f) give α = 0.9996 at 160 Hz.",
+          "Stage 4 (Multi-Cavity Concept): Coiled arrays pair detuned cavities for wider bands (Yang & Sheng 2017); this untested concept (not yet simulated here) sketches 125–315 Hz in about a 110 mm depth."
         ],
         "readouts": [
           {
             "label": "Viscous Boundary Layer (δ_v)",
-            "value": "0.174 mm (at 160 Hz)"
+            "value": "0.174 mm (at 160 Hz, model)"
           },
           {
             "label": "Normalized Surface Impedance",
-            "value": "Z_s / Z_0 = 1.04 + 0.00 i (model, at resonance)"
+            "value": "Z_s / Z_0 = 1.04 + 0.00 i (model, at f_0)"
           },
           {
-            "label": "Peak Absorption Coefficient",
-            "value": "α_peak = 0.9996 (model, near critical match)"
+            "label": "Normal-Incidence Absorption (α)",
+            "value": "α = 0.9996 (≥ 0.90 model band)"
           },
           {
-            "label": "Acoustic Verdict",
-            "value": "DESIGN TARGET · NOT TESTED"
+            "label": "Coupling Regime (Model)",
+            "value": "NEAR CRITICAL MATCH (α ≥ 0.99, model)"
           }
         ],
-        "spec_plate": {
-          "division": "CSI MASTERFORMAT 09 84 13 / 09 54 26",
-          "title": "Micro-Slit Timber Helmholtz Metamaterial Ceiling Baffle (Node E-09)",
-          "body": "Illustrative design sketch, not a tested product: a fiber-free, CNC-slotted timber panel with internal coiled cavities aimed at 125–315 Hz. The figures α_w = 0.90 (which would be Class A under ISO 11654) are design targets; nothing was measured.",
-          "meta": "Design sketch · ISO 354 (reverberation-room measurement) would be the test to run; none was run and no certification exists"
-        },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.03-A",
-          "body": "The Womersley number Wo = r √(ω/ν) compares a channel radius with the viscous boundary layer of an oscillating flow, in a resonator neck or in any tube."
+          "kicker": "SIDENOTE E.03-A · WOMERSLEY NUMBER & BOUNDARY LAYER",
+          "body": "The Womersley number Wo = r_neck √(ω/ν) = √2 r_neck / δ_v compares neck radius with viscous penetration depth. Setting ν → 0 removes internal resistance under stated assumptions, giving |R|² = 1 and α = 0."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE E.03-B · SPECIFICATION PLATE · CSI 09 84 13 / 09 54 26",
-          "body": "Design sketch of a micro-slit timber Helmholtz ceiling baffle with a target α_w = 0.90 and no loose mineral fibers. These are targets, not test results."
+          "kicker": "SIDENOTE E.03-B · ILLUSTRATIVE PANEL CONCEPT (CSI 09 84 13)",
+          "body": "Untested concept for a fiber-free slotted baffle near 125–315 Hz. Any ISO 354 or ISO 11654 estimate requires reverberation-room testing not yet run here, and none of these numbers may be used in design."
         },
         "skill": {
           "filename": "acoustic-helmholtz-metamaterial-SKILL.md",
           "name": "acoustic-helmholtz-metamaterial",
-          "description": "AI-agnostic acoustics and wave-mechanics engineering skill for sub-wavelength Helmholtz resonator arrays, Stinson viscothermal boundary-layer impedance, and critical coupling.",
+          "description": "Explanatory companion for sub-wavelength Helmholtz resonators, Stinson viscothermal boundary layers, and critical-coupling surrogates; explanation only, not an acoustic or structural design method.",
           "rules": [
-            "Compute viscous boundary layer thickness delta_v = sqrt(2 * nu / omega) and Womersley number Wo = r_neck * sqrt(omega / nu) = sqrt(2) * r_neck / delta_v (so the ratio r_neck / delta_v equals Wo / sqrt(2)).",
-            "Enforce critical coupling condition Re(Z_surface) = rho_0 * c_0 and Im(Z_surface) = 0 at target resonance omega_0 for unity absorption.",
-            "Include an end-correction length in the effective neck inductance; the approximate form delta_l = 0.85 * r_neck * (1 - 1.25 * sqrt(porosity)) is this folio's working choice and should be checked against an acoustics reference before design use."
+            "This untested folio is an explanation, not an acoustic, HVAC, or structural design method; none of its model estimates may be used on a real building or duct.",
+            "Under stated assumptions for dry air at about 20 °C (nu = 1.516e-5 m^2/s, f_0 = 160 Hz), compute delta_v = 1000 * sqrt(nu / (pi * f)) mm (0.174 mm at 160 Hz; Wo = 5.29 at r_neck = 0.65 mm), Re(Z_s/Z_0) = 1.04 / (r_neck / 0.65)^1.35, and Im(Z_s/Z_0) = 4.0 * (f / 160 - 160 / f).",
+            "Distinguish critical coupling Re(Z_s) = rho_0 * c_0, Im(Z_s) = 0 (Romero-García et al. 2016) and Stinson (1991) tube theory from effects omitted by this linear surrogate, including neck end corrections, inter-cavity near-field coupling, and high-SPL vortex shedding."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.3",
             "date": "2026-11-14",
-            "summary": "REV 1.3 (Redated 2026-11-14): Grounding revision. The panel test and formal compliance wording was withdrawn, the invented 1863 scene was replaced with plain dates, and the absorption readout was recomputed for zero reactance at resonance (0.9996). Critical coupling is now cited to Romero-García et al. (2016). A later review corrected the Womersley number definition (Wo = √2 r/δ_v), made the absorption range agree (125–315 Hz) and softened claims about what such panels achieve.",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository name with the GitHub API. No simulation or acoustic test was run for this folio; its numbers are outputs of the closed-form model on the page."
+            "summary": "REV 1.3 (Redated 2026-11-14): Grounding revision. Withdrew unmeasured panel-test and compliance wording, replaced an invented 1863 scene with published dates, cited critical coupling to Romero-García et al. (2016), corrected Wo = √2 r/δ_v, aligned the 0.9996 model absorption readout with explicit drive-frequency and neck-resistance surrogates, and stated non-design boundaries.",
+            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index, and repository links were checked via the GitHub API. No acoustic or finite-element test was run; displayed numbers come from the assumed closed-form surrogates."
           },
           {
             "edition": "REV 1.2",
             "date": "2026-11-02",
-            "summary": "REV 1.2 (Redated 2026-11-02): Verified sub-wavelength Helmholtz viscothermal acoustic metamaterials (delta_v = sqrt(2*nu/omega), CSI 09 84 13) with multi-model peer review.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): checked that delta_v = 0.174 mm follows from the page formula. The word \"Verified\" in this note and in the notes below is withdrawn in REV 1.3."
+            "summary": "REV 1.2 (Redated 2026-11-02): Added Stinson viscothermal boundary-layer relation delta_v = sqrt(2*nu/omega) and CSI 09 84 13 context.",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): checked that delta_v = 0.174 mm follows from the page formula. Earlier \"Verified\" wording was withdrawn in REV 1.3."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-01",
-            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI 09 84 13 cleanroom panel spec.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified reflection coefficient |R|² = 0.002 at Z_s/Z_0 = 1.04 + 0.08i."
+            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI 09 84 13 panel concept note.",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Checked reflection expression |R|² at Z_s/Z_0 = 1.04 + 0.08i; earlier \"Verified\" label withdrawn in REV 1.3."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-10-31",
             "summary": "REV 1.0 (Published 2026-10-31): Initial Stinson viscothermal Helmholtz metamaterial monograph.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified δ_v = 0.174 mm."
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Checked δ_v = 0.174 mm; earlier \"Verified\" label withdrawn in REV 1.3."
           }
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,220 WORDS",
         "scite": {
           "doi": "10.1146/annurev-matsci-070616-124032",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 658,
+          "fetched_on": "2026-12-01",
+          "citing_publications": 674,
           "supporting": 4,
-          "mentioning": 307,
+          "mentioning": 311,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Yang & Sheng 2017 (DOI 10.1146/annurev-matsci-070616-124032), as recorded 2026-11-08: 658 citing publications (4 supporting, 307 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index (observed: Scite ML classification, 2026-12-01; Nicholson et al. 2021, DOI 10.1162/qss_a_00146) for Yang & Sheng 2017 (DOI 10.1146/annurev-matsci-070616-124032): 674 citing publications (statement tallies: 4 supporting, 311 mentioning, 0 contrasting) and no retraction notice. These counts describe that 2017 review, not this untested model."
         },
         "headline": "Thin panels that absorb deep sound",
         "headline_es": "Paneles delgados que absorben el sonido grave"

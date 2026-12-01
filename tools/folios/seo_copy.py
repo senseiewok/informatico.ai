@@ -30,9 +30,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e03": (
         "Acoustic Metamaterials: Helmholtz Sound Absorbers",
-        "How coiled resonators and viscothermal boundary layers could absorb low-frequency sound in a panel about 1/19 of a wavelength thick, as a design target.",
+        "An explanatory model of coiled Helmholtz resonators and viscothermal tube losses in thin acoustic panels; explanation only, not a design method.",
         "Metamateriales Acústicos: Absorbedores de Helmholtz",
-        "Cómo resonadores enrollados y capas límite viscotérmicas podrían absorber sonido grave en un panel de 1/19 de longitud de onda, como meta de diseño.",
+        "Modelo explicativo de resonadores enrollados de Helmholtz y pérdidas viscotérmicas en paneles delgados; explicación, no método de diseño.",
     ),
     "e04": (
         "Counter-Current Enthalpy Recovery Exchangers",
