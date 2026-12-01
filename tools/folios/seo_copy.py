@@ -175,9 +175,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a10": (
         "Miura-Ori Origami Deployable Facades",
-        "How Koryo Miura's fold and the folded metamaterials of Schenk and Guest drive adaptive, deployable solar facades inspired by the mashrabiya screen.",
+        "An explanatory model of Koryo Miura's fold, Schenk and Guest's negative Poisson ratio, and adaptive solar screens; not a facade design method.",
         "Fachadas Desplegables de Origami Miura-Ori",
-        "Cómo el pliegue de Koryo Miura y los metamateriales plegados de Schenk y Guest podrían mover celosías solares adaptativas inspiradas en la mashrabiya.",
+        "Modelo explicativo del pliegue de Koryo Miura, la razón de Poisson negativa de Schenk y Guest y celosías solares; no es método de diseño.",
     ),
     "a11": (
         "3D Polyhedral Graphic Statics and Stone Vaults",

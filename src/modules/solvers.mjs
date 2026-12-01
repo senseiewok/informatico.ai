@@ -1559,21 +1559,56 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a10") {
-        // Folio A.10 model: cos φ = sin α cos(θ/2), ν_xy = −tan² φ, tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ.
-        // SHGC is the folio's stated model value and is not recomputed here.
-        const thetaDeg = v0;
-        const alphaDeg = v1;
-        if (riseLabel) riseLabel.textContent = `${thetaDeg.toFixed(0)}°`;
-        if (loadLabel) loadLabel.textContent = `${alphaDeg.toFixed(0)}°`;
-        if (inlineRise) inlineRise.textContent = `θ = ${thetaDeg.toFixed(0)}°`;
+        // Folio A.10 model: cos φ = sin α cos(θ/2), ν_xy = −tan² φ, tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ,
+        // and illustrative SHGC = 0.60 * (1 − 0.845 cos θ) (assumed SHGC_glass = 0.60, η_shade = 0.845).
+        const rawTheta = parseFloat(archSpanInput.value);
+        const rawAlpha = parseFloat(archLoadInput.value);
+        const thetaDeg = Number.isFinite(rawTheta) && rawTheta > 0 ? rawTheta : 36.0;
+        const alphaDeg = Number.isFinite(rawAlpha) && rawAlpha > 0 ? rawAlpha : 64.0;
+        if (riseLabel) riseLabel.textContent = `${thetaDeg.toFixed(1)}°`;
+        if (loadLabel) loadLabel.textContent = `${alphaDeg.toFixed(1)}°`;
+        if (inlineRise) inlineRise.textContent = `Origami Deployment Fold Angle = ${thetaDeg.toFixed(1)}°`;
         const alphaRad = (alphaDeg * Math.PI) / 180.0;
         const thetaRad = (thetaDeg * Math.PI) / 180.0;
         const cosPhi = Math.min(0.9999, Math.sin(alphaRad) * Math.cos(thetaRad / 2.0));
         const tanPhi = Math.sqrt(Math.max(0.0, 1.0 - cosPhi * cosPhi)) / cosPhi;
         const nuXy = -(tanPhi * tanPhi);
         const gamma2 = (2.0 * Math.atan(Math.cos(alphaRad) * Math.tan(thetaRad / 2.0)) * 180.0) / Math.PI;
-        if (thrustOut) thrustOut.textContent = `${nuXy.toFixed(2).replace("-", "−")} (Model, −tan² φ)`;
+        const shgc = 0.60 * (1.0 - 0.845 * Math.cos(thetaRad));
+        const redPct = 84.5 * Math.cos(thetaRad);
+        const nuStr = nuXy.toFixed(2).replace("-", "−");
+        const shgcStr = shgc.toFixed(2);
+        const redStr = redPct.toFixed(1);
+        if (thrustOut) thrustOut.textContent = `${nuStr} (Model, −tan² φ)`;
+        if (kernOut) kernOut.textContent = `${shgcStr} (Model, −${redStr}% vs Bare Glazing)`;
         if (outR2) outR2.textContent = `${gamma2.toFixed(1)}° (Model, γ_1 = θ)`;
+        if (statusOut) statusOut.textContent = "1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)";
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+        const cellTxt = document.getElementById("tp-a10-svg-cell-text");
+        const shgcTxt = document.getElementById("tp-a10-shgc-text");
+        const curveEl = document.getElementById("tp-a10-poisson-curve");
+        const opDot = document.getElementById("tp-a10-op-dot");
+        if (cellTxt) cellTxt.textContent = `ν_xy = −tan² φ ≈ ${nuStr} (Model) · SHGC = ${shgcStr} (Model)`;
+        if (shgcTxt) shgcTxt.textContent = `Model Solar Heat Gain vs Bare Glazing: −${redStr}%`;
+        if (curveEl) {
+          const knots = [];
+          for (let thKnot = 10; thKnot <= 80; thKnot += 10) {
+            const cpK = Math.min(0.9999, Math.sin(alphaRad) * Math.cos((thKnot * Math.PI) / 360.0));
+            const tpK = Math.sqrt(Math.max(0.0, 1.0 - cpK * cpK)) / cpK;
+            const nuK = tpK * tpK;
+            const kx = 380.0 + ((thKnot - 10.0) / 70.0) * 245.0;
+            const ky = 62.0 + Math.min(1.0, nuK / 1.80) * 116.0;
+            knots.push(`${kx.toFixed(1)} ${ky.toFixed(1)}`);
+          }
+          curveEl.setAttribute("d", `M ${knots.join(" L ")}`);
+        }
+        if (opDot) {
+          const tNorm = Math.max(0.0, Math.min(1.0, (thetaDeg - 10.0) / 70.0));
+          const dotX = 380.0 + tNorm * 245.0;
+          const dotY = 62.0 + Math.min(1.0, Math.abs(nuXy) / 1.80) * 116.0;
+          opDot.setAttribute("cx", dotX.toFixed(1));
+          opDot.setAttribute("cy", dotY.toFixed(1));
+        }
         return;
       }
       if (slug === "a11") {
@@ -1853,7 +1888,15 @@ export function initPlateSolvers(scope = document) {
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
     const initArchSlug = getActiveSlug() || "a01";
-    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04" || initArchSlug === "a06") updateArch();
+    if (
+      initArchSlug === "a01" ||
+      initArchSlug === "a02" ||
+      initArchSlug === "a04" ||
+      initArchSlug === "a06" ||
+      initArchSlug === "a10"
+    ) {
+      updateArch();
+    }
   }
 
   // 4. Math Modularity, Spectral, Combinatorics, PFR, Neuro-Symbolic & Complexity Solvers (M.01-M.06)

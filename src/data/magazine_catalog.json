@@ -3183,22 +3183,24 @@
         ],
         "lineage_mode": "REFERENCE_COMPLETION · Completes A.04 High-Tech Exoskeletons, A.03 Daylighting & M.05 Distance Rigidity",
         "title": "Kinetic Origami & Miura-Ori Deployable Biomimetic Facades: Isometric Crease Kinematics, Auxetic Poisson Ratio Inversion & Solar Mashrabiya Envelopes",
-        "subtitle": "Completing Folios A.04, A.03, and M.05: a design study of how Koryo Miura's 1985 fold and Schenk & Guest's (2013) analysis of folded metamaterials could drive mashrabiya-inspired solar shading.",
+        "subtitle": "An architectural explanation, not a facade or structural design method, of how Koryo Miura's 1985 fold and Schenk & Guest's (2013) metamaterials could drive mashrabiya-inspired solar shading.",
         "date_published": "2026-11-03",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "KINETIC ORIGAMI · REV 1.1",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "tools/folios/architecture/a10.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "tan(γ_2/2) = cos α · tan(γ_1/2) · ν_xy = −tan² φ < 0 · Kawasaki ∑ α_{2i} = π · CSI 10 71 13",
         "colophon": {
-          "identifier": "A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · CSI 10 71 13",
-          "kernels": "Miura-Ori Spherical Vertex Law · Schenk–Guest Auxetic ν_xy = −tan² φ",
-          "benchmarks": "Model values: α = 64° · θ = 36° ⇒ ν_xy ≈ −0.37 (folio parametrization) · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
+          "identifier": "A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model",
+          "kernels": "Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ",
+          "benchmarks": "Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.37 · γ_2 = 16.2° · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
           "bridge": "Completes A.04/A.03/M.05"
         },
         "sliders": [
           {
-            "label": "Origami Deployment Fold Angle (θ)",
+            "label": "Origami Deployment Fold Angle (θ_fold)",
             "min": 10.0,
             "max": 80.0,
             "step": 2.0,
@@ -3206,7 +3208,7 @@
             "unit": "°"
           },
           {
-            "label": "Miura Parallelogram Sector Angle (α)",
+            "label": "Miura Parallelogram Sector Angle (α_sec)",
             "min": 52.0,
             "max": 78.0,
             "step": 1.0,
@@ -3215,10 +3217,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Kawasaki & Maekawa Flat-Foldable Vertex, Continuing M.05): Four rigid parallelogram facets meet at a degree-4 vertex satisfying Kawasaki alternating-angle sums (π) and Maekawa mountain-valley parity (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), leaving one degree of freedom in the ideal rigid sheet (Miura 1985).",
-          "Stage 2 (Spherical Trigonometry Dihedral Coupling): With primary fold angle γ_1 = θ = 36° and α = 64°, tan(γ_2/2) = cos α · tan(γ_1/2) yields secondary fold angle γ_2 ≈ 16.2° for zero-thickness facets (real thick panels require hinge-offset geometry; Tachi 2011, DOI 10.1201/b10971-24).",
-          "Stage 3 (Auxetic Poisson Ratio, after Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk and Guest showed that a Miura-ori sheet exhibits a negative in-plane Poisson ratio. In this folio's simplified parametrization, cos φ = sin α · cos(θ/2) gives φ ≈ 31.3° and ν_xy = −tan² φ ≈ −0.37 at default settings.",
-          "Stage 4 (Mashrabiya-Inspired Solar Shading, Continuing A.03/A.04): With assumed bare-glazing SHGC_glass = 0.60 and shading effectiveness η_shade = 0.845, the folio's illustrative rule SHGC = SHGC_glass · (1 − η_shade · cos θ) gives 0.19 at θ = 36° (−68.4% solar heat gain in the model); published origami facade simulations (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241) motivate this study, though cooling loads and daylight are not computed here."
+          "Stage 1 (Kawasaki & Maekawa Flat-Foldable Vertex, Continuing M.05): Four rigid zero-thickness facets meet at a degree-4 vertex obeying Kawasaki alternating-angle sums (π) and Maekawa parity (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), leaving 1 DOF in the ideal sheet (Miura 1985).",
+          "Stage 2 (Spherical Vertex Dihedral Coupling): Under stated assumptions (γ_1 = θ), tan(γ_2/2) = cos α · tan(θ/2) estimates γ_2 about 16.2° at θ = 36.0°, α = 64.0° (4.4° at 10.0°, 40.4° at 80.0°); thick panels require offset hinges (Tachi 2011, DOI 10.1201/b10971-24).",
+          "Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest use a distinct fold-angle parametrization; this folio estimates cos φ = sin α · cos(θ/2) (φ about 31.3°) and ν_xy = −tan² φ about −0.37 at default settings.",
+          "Stage 4 (Illustrative Solar Shading Rule, Continuing A.03/A.04): Assuming SHGC_glass = 0.60 and η_shade = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) estimates 0.19 (−68.4%) at 36.0° (0.10 at 10.0°, 0.51 at 80.0°); published simulations (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241) motivate this untested caveat, and cooling or daylight is not yet computed."
         ],
         "readouts": [
           {
@@ -3226,7 +3228,7 @@
             "value": "−0.37 (Model, −tan² φ)"
           },
           {
-            "label": "Effective Facade SHGC",
+            "label": "Effective Facade SHGC (Model)",
             "value": "0.19 (Model, −68.4% vs Bare Glazing)"
           },
           {
@@ -3234,61 +3236,55 @@
             "value": "16.2° (Model, γ_1 = θ)"
           },
           {
-            "label": "Kinematic Model Check",
-            "value": "ONE DEGREE OF FREEDOM (IDEAL RIGID MODEL)"
+            "label": "Kinematic Model Note (Fixed Text)",
+            "value": "1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)"
           }
         ],
-        "spec_plate": {
-          "division": "CSI MASTERFORMAT 10 71 13 / 08 44 13",
-          "title": "Kinetic Miura-Ori PTFE & Anodized Aluminum Mashrabiya Solar Shading Screen",
-          "body": "Design proposal: outboard exoskeleton-mounted (continuing A.04) kinetic origami shading modules with stainless-steel vertex pins, PTFE membrane facets, and linear actuators. Not a tested assembly.",
-          "meta": "Reference: Schenk & Guest (2013) DOI 10.1073/pnas.1217998110 · Al Bahar precedent: Karanouh & Kerber (2015) DOI 10.3233/fde-150040; Attia (2017) DOI 10.5339/connect.2017.qgbc.6 · No wind or load testing was done for this folio"
-        },
         "sidenote_1": {
-          "kicker": "SIDENOTE A.10-A · CONTINUING FOLIO A.04 MAXWELL–CALLADINE & M.05 RIGIDITY",
-          "body": "While Folio A.04 treats space frames with zero internal mechanisms (m = 0), ideal rigid Miura-ori uses a single collective mechanism (m = 1) where facets fold in lockstep (Miura 1985; Schenk & Guest 2013, DOI 10.1073/pnas.1217998110)."
+          "kicker": "SIDENOTE A.10-A · CONTINUING A.04 MAXWELL–CALLADINE & M.05 RIGIDITY",
+          "body": "Folio A.04 frames have zero mechanisms (m = 0), whereas ideal zero-thickness Miura-ori uses one collective fold mode (m = 1; Miura 1985; Schenk & Guest 2013, DOI 10.1073/pnas.1217998110)."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.10-B · SPECIFICATION PLATE · CSI 10 71 13 (SOLAR MASHRABIYA)",
-          "body": "Traditional mashrabiya latticework tempers sun, glare, and privacy (El Semary et al. 2017, DOI 10.21625/archive.v1i1.113), and contemporary dynamic screens extend that idea to responsive facades (Attia 2017, DOI 10.5339/connect.2017.qgbc.6). This folio does not estimate building cooling-energy savings; those depend on climate, glazing, and orientation, and any assembly remains untested."
+          "kicker": "SIDENOTE A.10-B · CSI 10 71 13 / 08 44 13 CONCEPT NOTE (NOT A SPEC)",
+          "body": "Mashrabiya screens temper glare and sun (El Semary et al. 2017, DOI 10.21625/archive.v1i1.113), motivating dynamic facades such as Al Bahar (Karanouh & Kerber 2015, DOI 10.3233/fde-150040; Attia 2017, DOI 10.5339/connect.2017.qgbc.6). This untested concept does not estimate cooling savings and is not verified by wind or load tests."
         },
         "skill": {
           "filename": "kinetic-origami-miura-facade-SKILL.md",
           "name": "kinetic-origami-miura-facade",
-          "description": "AI-agnostic architectural and mechanical-metamaterial skill for Miura-ori rigid origami kinematics, Kawasaki flat-foldability, Schenk-Guest negative Poisson ratio (nu_xy = -tan^2(phi)), and kinetic solar facades.",
+          "description": "Explanatory companion for Miura-ori rigid origami kinematics, Kawasaki flat-foldability, Schenk-Guest negative Poisson ratio (nu_xy = -tan^2(phi)), and illustrative solar shading; explanation only, not a facade or structural design method.",
           "rules": [
-            "Enforce Kawasaki's flat-foldability theorem sum(alpha_even) = sum(alpha_odd) = pi and Maekawa's mountain-valley rule |M - V| = 2 at every interior degree-4 vertex (Hull 2020, DOI 10.1017/9781108778633).",
-            "Compute the semi-width angle phi from this folio's simplified parametrization cos(phi) = sin(alpha) * cos(theta / 2) and evaluate nu_xy = -tan^2(phi) < 0 (about -0.37 at alpha = 64, theta = 36); note that Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) parametrize the fold differently.",
-            "Couple facade deployment angle theta to solar altitude; treat SHGC <= 0.22 at peak insolation and >= 250 EML daylight as this folio's own design targets and report SHGC as a model value, not a measurement."
+            "This folio is an explanation, not a facade or structural design method; none of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, nu_xy = -0.37, SHGC = 0.19) may be used on a real building or structure.",
+            "Check Kawasaki's flat-foldability condition sum(alpha_even) = sum(alpha_odd) = pi and Maekawa's mountain-valley parity |M - V| = 2 at each interior degree-4 vertex in an ideal zero-thickness sheet (Hull 2020, DOI 10.1017/9781108778633).",
+            "Under stated assumptions, evaluate cos(phi) = sin(alpha) * cos(theta / 2), tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi), and estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct parametrization and this untested caveat leaves daylight and cooling not verified."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The opening scene of Miura folding paper at his desk was not sourced and is replaced by a plain account; the JAXA attribution (JAXA was founded in 2003) and the 1980 date are corrected to Miura's 1985 ISAS report. The Poisson ratio, secondary fold angle and SHGC now follow from the folio's own formulas (−0.37, 16.2°, 0.19 with stated assumptions); unsourced cooling-energy savings, wind testing and \"zero jam\" are withdrawn, and an unrelated graphic-statics source is removed.",
-            "opus": "Review: references checked by DOI in Crossref; arithmetic recomputed from the stated formulas."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated assumptions, and withdrawing untested cooling, wind, and zero-jam claims.",
+            "opus": "Review: references checked by DOI in Crossref and Scite; arithmetic recomputed from the stated formulas."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-03",
-            "summary": "REV 1.0 (Published 2026-11-03): Volume V kinetic architecture monograph completing Folios A.04, A.03 & M.05 via Schenk & Guest's folded metamaterial kinematics (DOI 10.1073/pnas.1217998110) and Mashrabiya solar envelopes.",
-            "opus": "Initial model review (2026-11-03; Gemini 4 Argon + Qwen 3.8 27B). Its 'verified' wording is withdrawn in REV 1.1: the value nu_xy = -1.38 did not follow from the folio's own formula, which gives about -0.37."
+            "summary": "REV 1.0 (Published 2026-11-03): Volume V kinetic architecture monograph connecting Folios A.04, A.03 & M.05 with Miura-ori kinematics (DOI 10.1073/pnas.1217998110) and mashrabiya-inspired solar screens.",
+            "opus": "Initial model review (2026-11-03); earlier 'verified' wording and ν_xy = −1.38 about an untested fold parameterization are withdrawn in REV 1.1."
           }
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "21 MIN READ",
+        "word_count": "4,600 WORDS",
         "scite": {
           "doi": "10.1073/pnas.1217998110",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 1086,
-          "supporting": 10,
-          "mentioning": 770,
+          "fetched_on": "2026-12-01",
+          "citing_publications": 1110,
+          "supporting": 11,
+          "mentioning": 772,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Schenk & Guest, Geometry of Miura-folded metamaterials (DOI 10.1073/pnas.1217998110), checked 2026-11-08: 1,086 citing publications (10 supporting, 770 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-01; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Schenk & Guest, Geometry of Miura-folded metamaterials (DOI 10.1073/pnas.1217998110): 1,110 citing publications (distinct from statement tallies: 11 supporting, 772 mentioning, 0 contrasting) and no retraction notice. Those counts describe that paper, not this untested folio model."
         },
         "headline": "Could one push unfold a facade's solar shading?",
         "headline_es": "¿Puede un solo actuador mover toda una pantalla solar?"

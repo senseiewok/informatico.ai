@@ -5993,16 +5993,16 @@
     "year": 2020
   },
   "scite:10.1073/pnas.1217998110": {
-    "citing_publications": 1086,
+    "citing_publications": 1110,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Proceedings of the National Academy of Sciences",
-    "mentioning": 770,
+    "mentioning": 772,
     "retracted": false,
-    "supporting": 10,
+    "supporting": 11,
     "title": "Geometry of Miura-folded metamaterials",
-    "total_smart_citations": 780,
+    "total_smart_citations": 783,
     "unclassified": 0,
     "year": 2013
   },
