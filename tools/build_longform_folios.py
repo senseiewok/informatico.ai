@@ -1804,6 +1804,59 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (act2_analogy_c, why_es_c)
     if slug == "m12":
         reading_proof_html += m12_reading_proof.render_second_topic_intro(act2_analogy_c, why_es_c)
+        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of the ML-KEM topic" data-aria-en="Sections of the ML-KEM topic" data-aria-es="Secciones del tema ML-KEM">
+      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
+      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
+      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · ML-KEM Counterfactual" data-es="II.4 · Contrafactual ML-KEM">II.4 · ML-KEM Counterfactual</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
+      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
+      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
+    </nav>"""
+        audio_scope_html = (
+            '\n    <p class="tp-audio-scope m12p-note" '
+            'data-en="Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added." '
+            'data-es="Nota sobre el audio: la narración de arriba cubre solo el segundo tema (el estándar de retículos ML-KEM); se grabó antes de añadir la sección sobre cómo leer una demostración verificada por máquina.">'
+            'Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added.</p>'
+        )
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+      <summary class="tp-es-summary">
+        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
+      </summary>
+      <div class="tp-es-body">
+        <p><strong>Primera sección — Cómo leer una demostración verificada por máquina:</strong> la sección interactiva que abre este folio muestra seis pasos que quien lee puede revisar en una demostración en Lean 4 (quitar lemas, leer etiquetas de axiomas, detectar enunciados mal planteados, leer el archivo del enunciado, usar un segundo verificador y sellar el enunciado), una línea de tiempo de 2026, una tarjeta de confianza y las personas y bibliotecas detrás del ejemplo del Último Teorema de Fermat.</p>
+        <p><strong>Segundo tema (Actos I y II) — Historia ML-KEM, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa (ML-KEM):</strong> {esc(why_es_c)}</p>
+        {es_plain_html}
+        {es_deep_html}
+        <p><strong>Acto III (ML-KEM) — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) del segundo tema {es_act3_clause}</p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias del segundo tema siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+      </div>
+    </details>"""
+    else:
+        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
+      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
+      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
+      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · Knockout" data-es="II.4 · Contrafactual">II.4 · Knockout</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
+      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
+      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
+    </nav>"""
+        audio_scope_html = ""
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+      <summary class="tp-es-summary">
+        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
+      </summary>
+      <div class="tp-es-body">
+        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
+        {es_plain_html}
+        {es_deep_html}
+        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+      </div>
+    </details>"""
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
@@ -1817,30 +1870,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
 
     {lead_figure_html}
 
-    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
-      <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
-      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
-      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
-      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · Knockout" data-es="II.4 · Contrafactual">II.4 · Knockout</a>
-      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
-      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
-      <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
-      <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
-    </nav>
-    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>
+{jump_nav_html}
+    <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>{audio_scope_html}
 
-    <details class="tp-es-dossier" lang="es-MX">
-      <summary class="tp-es-summary">
-        <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
-      </summary>
-      <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
-        {es_plain_html}
-        {es_deep_html}
-        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
-      </div>
-    </details>
+{es_dossier_html}
 {reading_proof_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">

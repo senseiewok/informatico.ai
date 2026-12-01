@@ -862,7 +862,7 @@ class PolishAndAccuracy(unittest.TestCase):
         sec = section_html(self.pages["en"])
         groups = re.findall(r'<details class="m12p-credit-group" id="[^"]+" data-m12-credit-group="(\w+)"( open)?>', sec)
         self.assertEqual([g for g, _ in groups], [g["id"] for g in self.ctx["credit_groups"]])
-        self.assertEqual([bool(o) for _, o in groups], [True] + [False] * (len(groups) - 1))
+        self.assertEqual([bool(o) for _, o in groups], [False] * len(groups))
         self.assertLess(sec.index("data-m12-credit-strip"), sec.index('<details class="m12p-credit-group"'))
         self.assertLess(sec.index("data-m12-credits"), sec.index('<section class="m12p-figure"'))
         for fig in ("m12p-fig-scale", "m12p-fig-trust", "m12p-fig-people"):
@@ -1029,7 +1029,7 @@ out.draw.scaleBlocks = scEls.filter((e) => e.getAttribute("data-scale")).map((g)
   const value = texts[0];
   const desc = texts[1];
   const lines = desc.children.length;
-  return [Number(value.getAttribute("y")), Number(desc.getAttribute("y")) + (lines - 1) * 14];
+  return [Number(value.getAttribute("y")), Number(desc.getAttribute("y")) + (lines - 1) * 15];
 });
 const pe = stage("people");
 pe.setAttribute("data-describedby", "m12p-people-list");
@@ -1048,7 +1048,7 @@ out.draw.trust = trEls.filter((e) => e.getAttribute("data-trust")).map((e) => [e
 out.draw.trustWords = Object.fromEntries(trEls.filter((e) => e.getAttribute("data-trust")).map((g) => [g.getAttribute("data-trust"), textOf(walk(g).find((e) => e.tagName === "text"))]));
 const note = trEls.find((e) => e.getAttribute("data-part") === "trust-note");
 const vb = tr.children[0].getAttribute("viewBox").split(" ").map(Number);
-out.draw.trustFit = { height: vb[3], noteLastY: Number(note.getAttribute("y")) + (note.children.length - 1) * 14, lay };
+out.draw.trustFit = { height: vb[3], noteLastY: Number(note.getAttribute("y")) + (note.children.length - 1) * 17, lay };
 out.draw.trustHeads = trEls.filter((e) => /^trust-(head|num)$/.test(e.getAttribute("data-part") || "")).map(textOf);
 const cr = stage("criteria");
 m.drawCriteria(cr, data);
@@ -1241,7 +1241,7 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual(draw["peopleMarkSizes"], [16], "every node is drawn the same size")
         self.assertIn("m12p-people-list", draw["peopleDescribed"].split())
         self.assertEqual(sorted(draw["peopleEdges"]), sorted(f"{e['from']}->{e['to']}" for e in ctx["people"]["edges"]))
-        want = [[f"{r['id']}/{c['id']}", r["cells"][c["id"]]["value"]] for r in ctx["trust"]["rows"] for c in ctx["trust"]["columns"]]
+        want = [[f"{r['id']}/{c['id']}", r["cells"][c["id"]]["value"]] for r in ctx["trust"]["rows"] for c in ctx["trust"]["columns"] if c["id"] != "who"]
         self.assertEqual(draw["trust"], want)
         self.assertEqual(sorted(draw["criteriaLinks"]), sorted(f"{c['n']}->{mv}" for c in ctx["criteria"] for mv in c["moves"]))
         self.assertFalse(any(x.startswith("2->") for x in draw["criteriaLinks"]), "criterion 2 has no move: no connector")
@@ -1252,16 +1252,17 @@ class BrowserLogicUnderNode(unittest.TestCase):
 
     def test_trust_card_words_heads_and_fit(self):
         draw = self.out["draw"]
-        words = {"yes": "yes", "partial": "inpart", "no": "no", "not stated": "notstated", "quoted": "quoted"}
+        words = {"yes": "yes", "partial": "inpart", "no": "no", "not stated": "notstated"}
         data = json.loads(DATA.read_bytes())
+        svg_cols = [c for c in data["context"]["trust"]["columns"] if c["id"] != "who"]
         for r in data["context"]["trust"]["rows"]:
-            for c in data["context"]["trust"]["columns"]:
+            for c in svg_cols:
                 self.assertEqual(draw["trustWords"][f"{r['id']}/{c['id']}"], words[r["cells"][c["id"]]["value"]])
         fit = draw["trustFit"]
         self.assertLess(fit["noteLastY"] + 4, fit["height"], "the wrapped key fits inside the viewBox")
         heads = draw["trustHeads"]
-        self.assertEqual(len(heads), 6 + 6, "a word above each column number, then the number")
-        self.assertEqual(heads[1::2], ["1", "2", "3", "4", "5", "6"])
+        self.assertEqual(len(heads), 5 + 5, "a word above each column number, then the number")
+        self.assertEqual(heads[1::2], ["1", "2", "3", "4", "5"])
         self.assertFalse(any(h.isdigit() for h in heads[0::2]), "each column head is a word, not only a digit")
 
     def test_axiom_colors_words_and_parsing(self):
@@ -1285,9 +1286,9 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual(amber["unreadTitle"], ["I could not read this line"])
 
     def test_no_svg_text_below_12_units(self):
-        self.assertEqual(self.out["FS"], {"small": 12, "body": 13, "title": 14})
+        self.assertEqual(self.out["FS"], {"small": 13.5, "body": 14.5, "title": 15.5})
         for fig, size in self.out["minFont"].items():
-            self.assertGreaterEqual(size, 12, fig)
+            self.assertGreaterEqual(size, 13.5, fig)
 
     def test_legend_strips_name_every_mark(self):
         for fig, got in self.out["legend"].items():
@@ -1303,6 +1304,39 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual(mo["liveOnLoad"], ["", "", ""], "no live region speaks on load")
         self.assertIn("data file hash matches", mo["status"])
         self.assertGreater(mo["afterClick"], 0, "a knockout click starts the propagation")
+        # Round-2 self-description, Spanish completeness, and accuracy regressions
+        for lang, page in (("en", PAGES["en"].read_text(encoding="utf-8")), ("es", PAGES["es"].read_text(encoding="utf-8"))):
+            self.assertIn("67 min", page.lower(), lang)
+            self.assertIn('class="tp-audio-scope', page, lang)
+            self.assertIn("II.4 · ML-KEM Counterfactual", page, lang)
+            self.assertNotIn('data-m12-status role="status"', page, lang)
+            self.assertNotIn("”environment hacking”", page, lang)
+            self.assertNotIn("{'en':", page, lang)
+        es_page = PAGES["es"].read_text(encoding="utf-8")
+        self.assertIn('aria-label="Secciones del tema ML-KEM"', es_page)
+        shown_es = re.sub(r"<[^>]+>", " ", es_page)
+        for leaked in ("publicado not stated", "licencia: not stated", "Sobre quiénes se apoya", ": The Lean proof",
+                       "Lean and the Lean FRO", "the maintainers listed at"):
+            self.assertNotIn(leaked, shown_es, leaked)
+        self.assertIsNone(re.search(r"(?<!About )the Lean FRO", shown_es))
+        self.assertIn("En quiénes se apoya", shown_es)
+        self.assertIn("La demostración en Lean", shown_es)
+        self.assertIn("Nota de Fermat", shown_es)
+        self.assertIn("Agentes de IA", shown_es)
+        self.assertIn("lema de elevación", shown_es)
+        self.assertIn("Cómo leer una demostración verificada por máquina", es_page)
+        ctx = json.loads(DATA.read_bytes())["context"]
+        mathlib_node = next(n for n in ctx["people"]["nodes"] if n["id"] == "mathlib")
+        flt_reg = next(n for n in ctx["people"]["nodes"] if n["id"] == "flt_regular")
+        self.assertNotIn("2017–2026", json.dumps(mathlib_node, ensure_ascii=False))
+        self.assertIn("2021-10-25", flt_reg["year"]["en"])
+        eth_oai = next(t for t in ctx["timeline"] if t["id"] == "eth_openai")
+        vp_tl = next(t for t in ctx["timeline"] if t["id"] == "vpvnp")
+        kernels_tl = next(t for t in ctx["timeline"] if t["id"] == "kernels")
+        self.assertNotIn("has not yet reported", eth_oai["careful"]["en"])
+        self.assertIn("history.md", vp_tl["careful"]["en"])
+        self.assertIn("lean4lean", kernels_tl["line"]["en"])
+        self.assertIn("four small patches of our own", next(r for r in ctx["trust"]["rows"] if r["id"] == "flt")["cells"]["second"]["text"]["en"])
         # Reduced motion: no animation is ever started, and the end states are drawn at once.
         self.assertEqual((rd["afterLoad"], rd["afterClick"], rd["afterAll"]), (0, 0, 0))
         data = json.loads(DATA.read_bytes())
