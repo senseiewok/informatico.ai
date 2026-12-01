@@ -1621,7 +1621,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     sl0_v = sl0_inline.get("value", "")
     sl0_txt = f"{sl0_u}{sl0_v}" if sl0_u.rstrip().endswith("=") else f"{sl0_short} = {sl0_v}{sl0_u}"
     if slug == "e02":
-        inline_scrub = '<span id="tp-inline-tau0" class="tp-scrub">tau_0 = 28.0 Pa</span>'
+        inline_scrub = '<span id="tp-inline-tau0" class="tp-scrub">τ_0 = 28.0 Pa</span>'
     elif slug == "e05":
         inline_scrub = '<span id="tp-inline-surcharge" class="tp-scrub">Delta_q = 120 kPa</span>'
     elif slug == "e06":

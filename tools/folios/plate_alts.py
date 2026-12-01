@@ -16,7 +16,7 @@ PLATE_ALT_MAX = 125
 PLATE_ALTS: dict[str, str] = {
     # Engineering
     "e01": "Glass slab of packed white beads on a dark graphite surface with a single amber stream winding top to bottom.",
-    "e02": "Cutaway brushed steel pipe on a white concrete block holding a grey concrete core crossed by a fine teal line.",
+    "e02": "Cutaway brushed steel pipe on a white concrete block holding a gray concrete core crossed by a fine teal line.",
     "e03": "Grid of white square tiles with concentric coiled grooves and small central apertures glowing faintly teal.",
     "e04": "Stacked white membrane plates in a brushed titanium frame glowing teal above and amber below, with frost on one corner.",
     "e05": "Glass column of layered soil on a white plinth with a steel spiral auger and grey grout filling the lower borehole.",
@@ -106,7 +106,7 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "p06": "Conceptual Vision Plate P.06-V (Imagining What It Would Look Like) · AI-generated illustration of a glowing fiber threading between slim pylons: a loose picture of a polymer chain moving along a tube formed by obstacles, the reptation idea. It is not a measurement or a simulation.",
     "m06": "Conceptual Vision Plate M.06-V (Imagining What It Would Look Like) · AI-generated illustration of a robot arm cutting one branch from a tree of glass branches: a loose picture of pruning unverified branches to leave a verified tree. It is not a result about any proof system.",
     "e01": "Conceptual Vision Plate E.01-V (Imagining What It Would Look Like) · AI-generated illustration of a clear glass slab of packed white beads with one amber path threading from top to bottom: a loose, futuristic picture of connected percolation. It is not a real core sample or a permeability measurement.",
-    "e02": "Conceptual Vision Plate E.02-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway steel pipe holding a stiff grey concrete core with a sheared rim layer: a loose, futuristic picture of plug-flow pipe rheology. It is not a pump test or a rheological measurement.",
+    "e02": "Conceptual Vision Plate E.02-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway steel pipe holding a stiff gray concrete core with a sheared rim layer: a loose, futuristic picture of plug-flow pipe rheology. It is not a pump test or a rheological measurement.",
     "e03": "Conceptual Vision Plate E.03-V (Imagining What It Would Look Like) · AI-generated illustration of a grid of white tiles with coiled channels and small round necks: a loose, futuristic picture of a sub-wavelength acoustic metamaterial panel. It is not a tested acoustic absorber or a measured attenuation curve.",
     "e04": "Conceptual Vision Plate E.04-V (Imagining What It Would Look Like) · AI-generated illustration of stacked white membrane plates in a brushed titanium frame with cool and warm channels and corner frost: a loose, futuristic picture of an enthalpy exchanger core. It is not a hardware test or an effectiveness measurement.",
     "e05": "Conceptual Vision Plate E.05-V (Imagining What It Would Look Like) · AI-generated illustration of a spiral steel auger inside a glass column of layered soil above grey grout: a loose, futuristic picture of continuous flight auger piling. It is not a geotechnical log or a field boring.",

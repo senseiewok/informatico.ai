@@ -1152,12 +1152,20 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
     syncSvgToControls();
 
     // 2. Bind Stepper Buttons to animate SVG Beacon + Tween Sliders to Stage Presets
-    const stagePresets = [
-      [0.24, 0.28],
-      [0.52, 0.45],
-      [0.78, 0.62],
-      [0.92, 0.35],
-    ];
+    const stagePresets =
+      folioId === "E.02"
+        ? [
+            [23 / 95, 0.3 / 7.5],
+            [23 / 95, 1.9 / 7.5],
+            [23 / 95, 3.5 / 7.5],
+            [10 / 95, 1.9 / 7.5],
+          ]
+        : [
+            [0.24, 0.28],
+            [0.52, 0.45],
+            [0.78, 0.62],
+            [0.92, 0.35],
+          ];
 
     stepBtns.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
@@ -3247,31 +3255,31 @@ export function initPlateSolvers(scope = document) {
   if (tau0Input && dpInput && tau0Input.dataset.bound !== "true") {
     tau0Input.dataset.bound = "true";
     const updateE02 = () => {
-      const tau0 = parseFloat(tau0Input.value) || 28.0;
-      const dpKpa = parseFloat(dpInput.value) || 2.4;
+      const rawTau0 = parseFloat(tau0Input.value);
+      const rawDp = parseFloat(dpInput.value);
+      const tau0 = Number.isFinite(rawTau0) && rawTau0 > 0 && rawTau0 <= 1e6 ? rawTau0 : 28.0;
+      const dpKpa = Number.isFinite(rawDp) && rawDp > 0 && rawDp <= 1e6 ? rawDp : 2.4;
       const pipeRadiusM = 0.0625;
       const dpPaM = dpKpa * 1000.0;
       const tauWall = (dpPaM * pipeRadiusM) / 2.0;
-      const plugRatio = Math.max(0.0, Math.min(1.0, tau0 / tauWall));
       const needsSuperplasticizer = tauWall <= tau0;
+      const plugRatio = needsSuperplasticizer ? 1.0 : Math.max(0.0, Math.min(1.0, tau0 / tauWall));
 
       const n = 0.65;
       const K = 8.5;
-      // Folio E.02 page model: full Herschel–Bulkley pipe flow, τ(r) = τ_w r / R, shear rate ((τ − τ_0)/K)^(1/n)
-      // outside the plug, Q = 2π ∫ u(r) r dr, integrated numerically. No wall lubrication layer is modelled.
+      const mExp = 1.0 / n;
+      const yd3PerM3 = 1.0 / Math.pow(0.9144, 3);
+      // Closed-form laminar Herschel–Bulkley pipe integral (Chilton & Stainsby 1998; reduces to Buckingham–Reiner at n = 1).
+      // Homogeneous suspension with assumed R = 62.5 mm, K = 8.5 Pa·s^n, n = 0.65; no wall lubrication layer is modeled.
       let qM3Hr = 0.0;
       if (!needsSuperplasticizer) {
-        const steps = 400;
-        const dr = pipeRadiusM / steps;
-        let u = 0.0;
-        let q = 0.0;
-        for (let i = steps; i > 0; i -= 1) {
-          const r = (i - 0.5) * dr;
-          const tau = (tauWall * r) / pipeRadiusM;
-          if (tau > tau0) u += Math.pow((tau - tau0) / K, 1.0 / n) * dr;
-          q += 2.0 * Math.PI * u * r * dr;
-        }
-        qM3Hr = q * 3600.0;
+        const om = 1.0 - plugRatio;
+        const radialMoment =
+          Math.pow(om, mExp + 3.0) / (mExp + 3.0) +
+          (2.0 * plugRatio * Math.pow(om, mExp + 2.0)) / (mExp + 2.0) +
+          (plugRatio * plugRatio * Math.pow(om, mExp + 1.0)) / (mExp + 1.0);
+        const qM3S = Math.PI * Math.pow(pipeRadiusM, 3) * Math.pow(tauWall / K, mExp) * radialMoment;
+        qM3Hr = qM3S * 3600.0;
       }
 
       const tau0Val = document.getElementById("tp-e02-tau0-val");
@@ -3283,12 +3291,26 @@ export function initPlateSolvers(scope = document) {
       const statusOut = document.getElementById("tp-e02-readout-status");
 
       const inlineTau0 = document.getElementById("tp-inline-tau0");
-      if (inlineTau0) inlineTau0.textContent = "tau_0 = " + tau0.toFixed(1) + " Pa";
+      if (inlineTau0) {
+        const tauText = "τ_0 = " + tau0.toFixed(1) + " Pa";
+        inlineTau0.textContent = tauText;
+        inlineTau0.setAttribute("aria-valuenow", String(tau0));
+        inlineTau0.setAttribute("aria-valuetext", tauText);
+      }
       if (tau0Val) tau0Val.textContent = tau0.toFixed(1) + " Pa";
       if (dpVal) dpVal.textContent = dpKpa.toFixed(2) + " kPa/m";
       if (wallOut) wallOut.textContent = tauWall.toFixed(1) + " Pa";
-      if (plugOut) plugOut.textContent = (plugRatio * 100).toFixed(1) + "% (" + (plugRatio * pipeRadiusM * 1000).toFixed(1) + " mm)";
-      if (flowOut) flowOut.textContent = needsSuperplasticizer ? "0.0 m³/hr (τ_w ≤ τ_0, model)" : qM3Hr.toFixed(1) + " m³/hr (" + (qM3Hr * 1.308).toFixed(1) + " yd³/hr) · model, K = 8.5 Pa·sⁿ, n = 0.65";
+      if (plugOut) plugOut.textContent = (plugRatio * 100.0).toFixed(1) + "% (" + (plugRatio * pipeRadiusM * 1000.0).toFixed(1) + " mm)";
+      if (flowOut) {
+        if (needsSuperplasticizer) {
+          flowOut.textContent = "0.0 m³/hr (τ_w ≤ τ_0, model)";
+        } else {
+          const qYd3Hr = qM3Hr * yd3PerM3;
+          const m3Str = qM3Hr < 0.05 ? "< 0.1" : qM3Hr.toFixed(1);
+          const yd3Str = qYd3Hr < 0.05 ? "< 0.1" : qYd3Hr.toFixed(1);
+          flowOut.textContent = m3Str + " m³/hr (" + yd3Str + " yd³/hr) · model, K = 8.5 Pa·sⁿ, n = 0.65";
+        }
+      }
       if (statusOut) {
         statusOut.textContent = needsSuperplasticizer
           ? "NOT MOBILIZED IN THE MODEL (τ_w ≤ τ_0)"
@@ -3303,32 +3325,41 @@ export function initPlateSolvers(scope = document) {
 
       if (plugCircle) {
         const svgPipeR = 64;
-        const rPix = needsSuperplasticizer ? svgPipeR : Math.max(6, Math.round(svgPipeR * plugRatio));
+        const rPix = needsSuperplasticizer ? svgPipeR : Math.max(4, Math.round(svgPipeR * plugRatio));
         plugCircle.setAttribute("r", String(rPix));
         plugCircle.setAttribute("fill", needsSuperplasticizer ? "var(--tp-minium)" : "var(--tp-prussian)");
       }
       if (plugRadiusText) {
         plugRadiusText.textContent = needsSuperplasticizer
           ? "Plug fills the pipe (τ_w ≤ τ_0, model)"
-          : "Plug Core: r_p = " + (plugRatio * pipeRadiusM * 1000).toFixed(1) + " mm (" + (plugRatio * 100).toFixed(0) + "% R)";
+          : "Plug Core: r_p = " + (plugRatio * pipeRadiusM * 1000.0).toFixed(1) + " mm (" + (plugRatio * 100.0).toFixed(1) + "% R)";
       }
       if (velocityProfilePath && velocityPlugLine) {
         if (needsSuperplasticizer) {
           velocityProfilePath.setAttribute("d", "M 480 50 L 480 170");
           velocityPlugLine.setAttribute("x1", "480");
           velocityPlugLine.setAttribute("x2", "480");
+          velocityPlugLine.setAttribute("y1", "50");
+          velocityPlugLine.setAttribute("y2", "170");
         } else {
-          const maxU = Math.min(130, Math.round(qM3Hr * 2.5));
+          const maxU = Math.max(2, Math.min(150, Math.round(21.0 * Math.pow(qM3Hr, 0.42))));
           const apexX = 480 + maxU;
-          const plugYTop = 110 - Math.round(50 * plugRatio);
-          const plugYBot = 110 + Math.round(50 * plugRatio);
+          const plugYTop = 110 - Math.round(60.0 * plugRatio);
+          const plugYBot = 110 + Math.round(60.0 * plugRatio);
+          const ctrlX = apexX;
+          const ctrlYTop = Math.round(50 + (plugYTop - 50) * 0.5);
+          const ctrlYBot = Math.round(170 - (170 - plugYBot) * 0.5);
           velocityPlugLine.setAttribute("x1", String(apexX));
           velocityPlugLine.setAttribute("x2", String(apexX));
           velocityPlugLine.setAttribute("y1", String(plugYTop));
           velocityPlugLine.setAttribute("y2", String(plugYBot));
-          velocityProfilePath.setAttribute("d", "M 480 50 Q " + (480 + maxU * 0.7) + " 80 " + apexX + " " + plugYTop + " L " + apexX + " " + plugYBot + " Q " + (480 + maxU * 0.7) + " 140 480 170");
+          velocityProfilePath.setAttribute(
+            "d",
+            "M 480 50 Q " + ctrlX + " " + ctrlYTop + " " + apexX + " " + plugYTop + " L " + apexX + " " + plugYBot + " Q " + ctrlX + " " + ctrlYBot + " 480 170"
+          );
         }
       }
+      if (wallOut) syncSvgStageTelemetry("e02", "Wall Shear Stress: " + wallOut.textContent);
     };
     tau0Input.addEventListener("input", updateE02);
     dpInput.addEventListener("input", updateE02);

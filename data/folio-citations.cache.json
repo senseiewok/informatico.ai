@@ -240,7 +240,7 @@
     "year": 1971
   },
   "doi:10.1007/bf01432034": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Herschel",
     "found": true,
     "journal": "Kolloid-Zeitschrift",
@@ -720,7 +720,7 @@
     "year": 2011
   },
   "doi:10.1016/j.cemconcomp.2015.11.002": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Feys",
     "found": true,
     "journal": "Cement and Concrete Composites",
@@ -736,7 +736,7 @@
     "year": 2005
   },
   "doi:10.1016/j.cemconres.2006.05.025": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "Roussel",
     "found": true,
     "journal": "Cement and Concrete Research",
@@ -1567,6 +1567,14 @@
     "title": "Pier and Abutment Scour: Integrated Approach",
     "year": 1997
   },
+  "doi:10.1061/(asce)0733-9429(1998)124:5(522)": {
+    "fetched": "2026-11-30",
+    "first_author": "Chilton",
+    "found": true,
+    "journal": "Journal of Hydraulic Engineering",
+    "title": "Pressure Loss Equations for Laminar and Turbulent Non-Newtonian Pipe Flow",
+    "year": 1998
+  },
   "doi:10.1061/(asce)0733-9429(1999)125:1(59)": {
     "fetched": "2026-11-21",
     "first_author": "Melville",
@@ -1784,7 +1792,7 @@
     "year": 2015
   },
   "doi:10.1073/pnas.1517384113": {
-    "fetched": "2026-11-07",
+    "fetched": "2026-11-30",
     "first_author": "Brunton",
     "found": true,
     "journal": "Proceedings of the National Academy of Sciences",
@@ -3512,7 +3520,7 @@
     "year": 2021
   },
   "doi:10.1145/3524456": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Scroggs",
     "found": true,
     "journal": "ACM Transactions on Mathematical Software",
@@ -3584,7 +3592,7 @@
     "year": 2020
   },
   "doi:10.1162/qss_a_00146": {
-    "fetched": "2026-11-24",
+    "fetched": "2026-11-30",
     "first_author": "Nicholson",
     "found": true,
     "journal": "Quantitative Science Studies",
@@ -3952,7 +3960,7 @@
     "year": 2017
   },
   "doi:10.21809/rilemtechlett.2016.15": {
-    "fetched": "2026-11-14",
+    "fetched": "2026-11-30",
     "first_author": "De Schutter",
     "found": true,
     "journal": "RILEM Technical Letters",
@@ -5223,9 +5231,9 @@
     "year": 2017
   },
   "scite:10.1016/j.cemconcomp.2015.11.002": {
-    "citing_publications": 151,
+    "citing_publications": 154,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Cement and Concrete Composites",
     "mentioning": 46,
@@ -5887,6 +5895,20 @@
     "supporting": 314,
     "total_smart_citations": 4681,
     "unclassified": 9
+  },
+  "scite:10.1061/(asce)0733-9429(1998)124:5(522)": {
+    "citing_publications": 134,
+    "contrasting": 0,
+    "fetched": "2026-11-30",
+    "found": true,
+    "journal": "Journal of Hydraulic Engineering",
+    "mentioning": 76,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Pressure Loss Equations for Laminar and Turbulent Non-Newtonian Pipe Flow",
+    "total_smart_citations": 78,
+    "unclassified": 1,
+    "year": 1998
   },
   "scite:10.1061/(asce)gt.1943-5606.0000073": {
     "citing_publications": 39,

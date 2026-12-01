@@ -399,18 +399,18 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "en": [
             ("BINGHAM", "1922 American chemist whose book Fluidity and Plasticity set out the yield-stress law that carries his name", "Act I"),
             ("TREMIE", "Pipe method for placing concrete from the bottom up in deep foundations; the folio's title pairs it with pumping", "Act I"),
-            ("SLUMP", "Flow spread of fresh concrete; the folio's design mix targets a slump flow of 650 mm by the ASTM C1611 test", "Act III"),
+            ("SLUMP", "Flow spread of fresh concrete; the folio notes an illustrative 650 mm slump-flow figure for the ASTM C1611 test, not a mix design", "Act III"),
             ("PLUG", "Central core that moves without shearing once wall shear stress exceeds the yield stress; 23.3 mm in radius at the defaults", "Act III"),
-            ("PUMP", "Machine that drives concrete through the line; the folio's model gives about 6.6 cubic meters per hour at its fixed values and likely understates real pumps", "Act III"),
+            ("PUMP", "Machine that drives concrete through the line; the folio's closed-form model gives 6.6 cubic meters per hour at its assumed K and n and understates real lubricated pipes", "Act III"),
             ("GROUT", "Fluid cement-based mix; the paste-rich layer that forms at the pipe wall in real pumping is left out of the folio's simple model", "Act I"),
         ],
         "es": [
             ("CONCRETO", "Material que se bombea; en el modelo simple del folio no fluye mientras el esfuerzo en la pared no supere su esfuerzo de fluencia", "Acto I"),
             ("TREMIE", "Método de tubería para colocar concreto de abajo hacia arriba en cimentaciones profundas; el título del folio lo une al bombeo", "Acto I"),
             ("TAPON", "Núcleo central no cizallado que avanza como cilindro sólido dentro de la tubería", "Acto III"),
-            ("BOMBA", "Máquina que impulsa el concreto por la línea; el modelo del folio da unos 6.6 metros cúbicos por hora con sus valores fijos", "Acto III"),
+            ("BOMBA", "Máquina que impulsa el concreto por la línea; el modelo cerrado del folio da 6.6 metros cúbicos por hora con sus K y n supuestos y subestima tuberías reales lubricadas", "Acto III"),
             ("REOLOGIA", "Estudio del flujo y la deformación; la ley de Bingham y la generalización de Herschel y Bulkley son su punto de partida en el folio", "Acto I"),
-            ("CONO", "Prueba de revenimiento del concreto fresco; el folio menciona una meta de extensión de flujo de 650 mm (ASTM C1611)", "Acto III"),
+            ("CONO", "Prueba de extensión del concreto fresco; el folio menciona una cifra ilustrativa de 650 mm (ASTM C1611), no un diseño de mezcla", "Acto III"),
         ],
     },
     "e03": {

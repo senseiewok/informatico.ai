@@ -146,18 +146,20 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Herschel–Bulkley Yield-Stress Rheology: High-Performance Concrete Pumping & Tremie Placement",
-        "subtitle": "How Eugene Bingham's and Winslow Herschel and Ronald Bulkley's yield-stress rheology describes pipe pressure drops, central plug-flow cores, and the risk of line blockage when concrete is pumped.",
+        "subtitle": "How Eugene Bingham's and Winslow Herschel and Ronald Bulkley's yield-stress rheology describes pipe pressure drops, central plug-flow cores, and the risk of line blockage when concrete is pumped. An explanation, not a design method.",
         "date_published": "2026-10-26",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "CIVIL & CONSTRUCTION · REV 1.4",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "tools/folios/engineering/e02.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "τ = τ_0 + K γ̇^n · r_p / R = τ_0 / τ_w · ΔP/L = 2τ_w/R",
         "colophon": {
           "identifier": "E.02 · Concrete Yield Rheology · CSI 03 30 00",
-          "kernels": "τ = τ_0 + K γ̇^n · Buckingham–Reiner Plug Flow",
+          "kernels": "τ = τ_0 + K γ̇^n · Herschel–Bulkley Plug Flow",
           "benchmarks": "Model values: 125 mm pipe · τ_w = 75.0 Pa and r_p/R = 37.3% at defaults",
-          "bridge": "Concrete Slickline"
+          "bridge": "Concrete Slickline ↔ Homogeneous Yield-Stress Pipe Flow"
         },
         "sliders": [
           {
@@ -178,10 +180,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Unmobilized Solid Arrest, τ_w ≤ τ_0): When wall shear stress falls below yield stress τ_0, the concrete locks into zero-flow solid arrest.",
-          "Stage 2 (Central Unsheared Plug Core, r ≤ r_p): For τ_w > τ_0, an unsheared solid plug of radius r_p/R = τ_0/τ_w translates along the pipe center.",
-          "Stage 3 (Annular Shear-Thinning Layer): Shear is confined to the annulus r_p < r ≤ R. The page uses a power-law index n = 0.65 and consistency K = 8.5 Pa·sⁿ, fixed illustrative values rather than measured ones.",
-          "Stage 4 (Polycarboxylate Dispersion): PCE superplasticizers disperse cement grains and lower the yield stress; how much depends on the mix and dose, and the page does not model a specific reduction."
+          "Stage 1 (Solid Arrest, τ_w ≤ τ_0): When wall shear stress stays at or below yield stress τ_0, the homogeneous pipe model remains at zero discharge.",
+          "Stage 2 (Unsheared Plug Core, r ≤ r_p): For τ_w > τ_0, a central core of radius r_p / R = τ_0 / τ_w (23.3 mm at defaults) translates without internal shear.",
+          "Stage 3 (Sheared Annulus, r_p < r ≤ R): Shear concentrates in the outer ring under assumed illustrative constants R = 62.5 mm, K = 8.5 Pa·sⁿ, and n = 0.65.",
+          "Stage 4 (Superplasticizer & Wall-Layer Note): Polycarboxylate admixtures lower yield stress, and real pumped concrete forms a paste wall film not modeled here."
         ],
         "readouts": [
           {
@@ -204,33 +206,33 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 03 30 00 / ACI 304.2R",
           "title": "High-Performance Concrete Slickline Pumping & Tremie Placement",
-          "body": "Illustrative design sketch, not a tested specification: a pumpable self-consolidating mix (target slump flow 650 mm, measured by the ASTM C1611 slump-flow test), a 125 mm steel line and a PCE superplasticizer, with the design rule that wall shear stress must exceed yield stress along the run.",
-          "meta": "Design sketch · ACI 304.2R is the ACI guide to placing concrete by pumping; no field data or telemetry stand behind this plate"
+          "body": "Illustration only, not a tested mix or design method: a self-consolidating concrete example (650 mm ASTM C1611 slump-flow figure, 125 mm steel pipe, polycarboxylate dispersant). None of these numbers may be used on a real structure.",
+          "meta": "Illustration · ACI 304.2R-17 named for context; no field data or telemetry stand behind this plate"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.02-A · PLUG FLOW KINEMATICS & BUCKINGHAM–REINER",
-          "body": "In the ideal yield-stress model, concrete in the central core r ≤ r_p sees shear stress below τ_0, so it does not shear: the core moves as one piece at velocity u_plug. Real pumped concrete also forms a thin paste-rich layer at the wall, which this simple model leaves out."
+          "kicker": "SIDENOTE E.02-A · HERSCHEL–BULKLEY (n ≠ 1) VS. BUCKINGHAM–REINER (n = 1)",
+          "body": "Buckingham–Reiner pipe flow applies when n = 1 (Bingham plastic). At assumed n = 0.65, this page evaluates the closed-form Herschel–Bulkley integral (DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)) and omits the paste-rich wall layer."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.02-B · SPECIFICATION PLATE · CSI 03 30 00 / ACI 304.2R",
-          "body": "Design sketch of a pumped self-consolidating concrete (target slump flow 650 mm, 125 mm steel line, PCE dispersant)."
+          "body": "Illustrative pumping inputs (650 mm slump-flow figure, 125 mm pipe), not a mix specification or field pumping rule."
         },
         "skill": {
           "filename": "herschel-bulkley-yield-rheology-SKILL.md",
           "name": "herschel-bulkley-yield-rheology",
-          "description": "AI-agnostic civil and non-Newtonian fluid mechanics skill for Herschel-Bulkley and Bingham concrete pumping rheology, plug-flow radius r_p/R = tau_0/tau_w, and thixotropic dispersion.",
+          "description": "AI-agnostic civil and non-Newtonian fluid mechanics guide for Herschel-Bulkley and Bingham pipe rheology and plug-flow kinematics (r_p/R = tau_0/tau_w). Explanation, not a design method; none of its numbers may be used on a real structure.",
           "rules": [
-            "Check slickline yield mobilization: pumping requires wall shear stress tau_w = (DeltaP * R)/(2L) > tau_0 (plug ratio r_p / R = tau_0 / tau_w < 1).",
-            "Evaluate Buckingham-Reiner volumetric flow multiplier Q / Q_Newtonian = 1 - (4/3)*(tau_0/tau_w) + (1/3)*(tau_0/tau_w)^4 for Bingham plastics.",
-            "Account for shear-thinning power-law index n < 1 in the sheared annulus, and state that real pumped concrete also forms a paste-rich lubrication layer at the wall that a homogeneous model leaves out."
+            "Explanation, not a design method: none of this folio's assumed numbers (R = 62.5 mm, K = 8.5 Pa*s^n, n = 0.65, tau_0 = 28.0 Pa, DeltaP/L = 2.40 kPa/m, Q = 6.6 m^3/hr, or 650 mm slump flow) may be used on a real structure.",
+            "Yield mobilization & plug core: flow in the homogeneous pipe model requires tau_w = (DeltaP * R)/(2L) > tau_0 (lockup at DeltaP/L <= 0.896 kPa/m for tau_0 = 28.0 Pa), with unsheared plug ratio r_p / R = tau_0 / tau_w.",
+            "Herschel-Bulkley vs. Buckingham-Reiner integral: integrate ((tau(r) - tau_0)/K)^(1/n) across r_p < r <= R (Chilton & Stainsby 1998, DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)), which reduces at n = 1 to Q = (pi R^3 tau_w / (4 K)) [1 - (4/3)(r_p/R) + (1/3)(r_p/R)^4] and omits concrete's wall lubrication layer."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.4",
             "date": "2026-11-14",
-            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The 2016 pumping paper is now credited to its real authors (Feys, Khayat & Khatib), the discharge readout was recomputed from the page model (not 48.2 m³/hr), and the invented 1922 laboratory scene was replaced with plain dates. A later review corrected the discharge to 6.6 m³/hr, the page model's full Herschel–Bulkley integral (the earlier 7.2 m³/hr rested on a hidden factor), described the wall lubrication layer as something the model leaves out, labelled the feedback argument as the folio's own inference, and softened outcome promises.",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository name with the GitHub API. No simulation, telemetry or field test stands behind this folio; its numbers come from the closed-form model on the page."
+            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. Credited the 2016 pumping paper to Feys, Khayat & Khatib, replaced the invented 1922 lab scene with plain dates, and recomputed model discharge to 6.6 m³/hr from the closed-form Herschel–Bulkley integral. Noted the omitted wall lubrication layer, labeled the feedback argument as this folio's inference, and softened outcome claims.",
+            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14 (re-checked 2026-11-30), and the repository name with the GitHub API. No simulation, telemetry, or field test stands behind this folio; its numbers come from the closed-form model on the page."
           },
           {
             "edition": "REV 1.3",
@@ -253,17 +255,17 @@
         ],
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,350 WORDS",
         "scite": {
           "doi": "10.1016/j.cemconcomp.2015.11.002",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 151,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 154,
           "supporting": 0,
           "mentioning": 46,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Feys, Khayat & Khatib 2016 (DOI 10.1016/j.cemconcomp.2015.11.002), as recorded 2026-11-08: 151 citing publications (0 supporting, 46 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Feys, Khayat & Khatib 2016 (DOI 10.1016/j.cemconcomp.2015.11.002), fetched 2026-11-30: 154 citing publications (0 supporting, 46 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Why pumped concrete can lock into a solid plug",
         "headline_es": "Por qué puede bloquearse el concreto al bombearlo"
