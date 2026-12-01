@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -42,6 +42,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "seven-gate-crown-sieve",
                 "cycle-affinity-tur-gates",
                 "embedding-winding-steric-sieve",
+                "porosity-throat-conductance-sieve",
             ],
         )
 
@@ -147,6 +148,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "seven-gate-crown-sieve" / "SevenGateCrown.lean", 10),
             (SKILLS / "cycle-affinity-tur-gates" / "CycleAffinityGates.lean", 10),
             (SKILLS / "embedding-winding-steric-sieve" / "EmbeddingWindingSieve.lean", 10),
+            (SKILLS / "porosity-throat-conductance-sieve" / "PorosityThroatSieve.lean", 11),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")
             lean_src = lean_rel.read_text(encoding="utf-8")

@@ -966,6 +966,98 @@ def generate_essay_plates() -> dict[str, str]:
     p13_bytes = _encode_png(w, h, b13)
     (PLATES_DIR / "essay13.png").write_bytes(p13_bytes)
     hashes["essay13"] = hashlib.sha256(p13_bytes).hexdigest()[:8]
+
+    # Plate 14: essay14.png (Porosity, Bottleneck Throats & Kirchhoff Resistance Sieves: zero text, Okabe-Ito diptych)
+    b14 = _make_canvas(w, h, stone)
+    _fill_rect(b14, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b14, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b14, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+    # Left panel top: 90%-open parallel bypass channel with smooth continuous streamlines
+    _fill_rect(b14, w, h, 78, 92, 540, 260, (220, 236, 246), 0.78)
+    _fill_rect(b14, w, h, 78, 236, 540, 260, (212, 238, 228), 0.92)
+    _draw_line(b14, w, h, 78, 92, 540, 92, 3.4, oi_blue)
+    _draw_line(b14, w, h, 78, 260, 540, 260, 3.4, oi_blue)
+    _draw_line(b14, w, h, 78, 236, 540, 236, 2.2, oi_green, 0.9)
+    for sy in (122, 156, 190, 220):
+        _draw_line(b14, w, h, 96, float(sy), 522, float(sy), 2.8, oi_blue, 0.85)
+        _draw_disc(b14, w, h, 522.0, float(sy), 4.5, oi_blue)
+    _draw_line(b14, w, h, 96, 248.0, 522, 248.0, 4.2, oi_green, 0.95)
+    _draw_disc(b14, w, h, 522.0, 248.0, 6.0, oi_green)
+    # Left panel bottom: 90%-open channel choked by a 10% central bottleneck throat (r2 = r1/2)
+    _fill_rect(b14, w, h, 78, 344, 286, 512, (230, 238, 234), 0.85)
+    _fill_rect(b14, w, h, 332, 344, 540, 512, (230, 238, 234), 0.85)
+    # Narrow central throat passage (10% length: x=286..332, half height: y=386..470)
+    _fill_rect(b14, w, h, 286, 386, 332, 470, (248, 226, 214), 0.92)
+    # Hatched solid constriction blocks
+    _fill_rect(b14, w, h, 286, 344, 332, 386, (244, 206, 192), 0.95)
+    _fill_rect(b14, w, h, 286, 470, 332, 512, (244, 206, 192), 0.95)
+    for hx in range(290, 330, 10):
+        _draw_line(b14, w, h, float(hx), 346.0, float(hx + 6), 384.0, 1.6, oi_vermillion, 0.7)
+        _draw_line(b14, w, h, float(hx), 472.0, float(hx + 6), 510.0, 1.6, oi_vermillion, 0.7)
+    _draw_line(b14, w, h, 78, 344, 540, 344, 3.4, ink, 0.85)
+    _draw_line(b14, w, h, 78, 512, 540, 512, 3.4, ink, 0.85)
+    _draw_line(b14, w, h, 286, 344, 286, 386, 3.4, oi_vermillion)
+    _draw_line(b14, w, h, 332, 344, 332, 386, 3.4, oi_vermillion)
+    _draw_line(b14, w, h, 286, 386, 332, 386, 3.8, oi_vermillion)
+    _draw_line(b14, w, h, 286, 470, 332, 470, 3.8, oi_vermillion)
+    _draw_line(b14, w, h, 286, 470, 286, 512, 3.4, oi_vermillion)
+    _draw_line(b14, w, h, 332, 470, 332, 512, 3.4, oi_vermillion)
+    # Broken streamlines choking at the throat
+    for sy in (372, 428, 484):
+        for seg_x in range(96, 276, 24):
+            _draw_line(b14, w, h, float(seg_x), float(sy), float(min(278, seg_x + 13)), float(sy), 2.6, oi_amber, 0.85)
+    _draw_line(b14, w, h, 286, 428, 332, 428, 3.0, oi_vermillion, 0.95)
+    for seg_x in range(344, 518, 28):
+        _draw_line(b14, w, h, float(seg_x), 428.0, float(min(522, seg_x + 12)), 428.0, 2.4, oi_vermillion, 0.75)
+    _draw_ring(b14, w, h, 309.0, 428.0, 26.0, 3.2, oi_vermillion)
+
+    # Right panel top: Normalized Void Fraction & G_par (dashed high) vs plunging G_ser (r2/r1 in [0, 1])
+    rx14, ry14, rw14, rh14 = 664.0, 294.0, 452.0, 212.0
+    _draw_line(b14, w, h, rx14, ry14, rx14 + rw14, ry14, 2.6, ink, 0.9)
+    _draw_line(b14, w, h, rx14, ry14, rx14, ry14 - rh14 - 10.0, 2.6, ink, 0.9)
+    prev_v14, prev_p14, prev_s14 = None, None, None
+    for si in range(81):
+        rr = si / 80.0
+        px = rx14 + rr * rw14
+        void_v = 0.9 + 0.1 * rr * rr
+        gpar_v = 0.9 + 0.1 * (rr ** 4)
+        gser_v = 0.0 if rr <= 1e-6 else (1.0 / (0.9 + 0.1 / (rr ** 4)))
+        pv = (px, ry14 - void_v * rh14)
+        pp = (px, ry14 - gpar_v * rh14)
+        ps = (px, ry14 - gser_v * rh14)
+        if prev_v14 is not None:
+            if si % 2 == 1:
+                _draw_line(b14, w, h, prev_v14[0], prev_v14[1], pv[0], pv[1], 2.8, oi_amber, 0.92)
+                _draw_line(b14, w, h, prev_p14[0], prev_p14[1], pp[0], pp[1], 2.8, oi_blue, 0.92)
+            _draw_line(b14, w, h, prev_s14[0], prev_s14[1], ps[0], ps[1], 4.4, oi_green, 0.96)
+        prev_v14, prev_p14, prev_s14 = pv, pp, ps
+    # Markers at r2/r1 = 0 (pinch), 0.5 (half-radius 0.40), and 1.0 (uniform 1.00)
+    _draw_ring(b14, w, h, rx14, ry14, 8.5, 3.0, oi_vermillion)
+    _draw_disc(b14, w, h, rx14 + 0.5 * rw14, ry14 - 0.4 * rh14, 8.5, oi_amber)
+    _draw_ring(b14, w, h, rx14 + 0.5 * rw14, ry14 - 0.4 * rh14, 13.5, 2.4, ink, 0.85)
+    _draw_disc(b14, w, h, rx14 + rw14, ry14 - rh14, 9.0, oi_green)
+
+    # Right panel bottom: 4-node asymmetric Wheatstone pore diamond (16, 1, 1, 16) + dashed diagonal g12
+    ns = (728.0, 452.0)
+    na = (890.0, 358.0)
+    nb = (890.0, 546.0)
+    nt = (1052.0, 452.0)
+    # Thick edges (g=16: s-a and b-t) vs thin edges (g=1: s-b and a-t)
+    _draw_line(b14, w, h, ns[0], ns[1], na[0], na[1], 7.0, oi_blue, 0.92)
+    _draw_line(b14, w, h, nb[0], nb[1], nt[0], nt[1], 7.0, oi_blue, 0.92)
+    _draw_line(b14, w, h, ns[0], ns[1], nb[0], nb[1], 2.2, oi_amber, 0.9)
+    _draw_line(b14, w, h, na[0], na[1], nt[0], nt[1], 2.2, oi_amber, 0.9)
+    # Dashed cross-throat g12 connecting a <-> b
+    for dy in range(372, 534, 18):
+        _draw_line(b14, w, h, 890.0, float(dy), 890.0, float(min(536, dy + 10)), 4.0, oi_vermillion, 0.92)
+    for pt, col in ((ns, oi_green), (na, oi_blue), (nb, oi_blue), (nt, oi_vermillion)):
+        _draw_disc(b14, w, h, pt[0], pt[1], 14.0, vellum)
+        _draw_ring(b14, w, h, pt[0], pt[1], 14.0, 3.6, col)
+        _draw_disc(b14, w, h, pt[0], pt[1], 5.5, col)
+
+    p14_bytes = _encode_png(w, h, b14)
+    (PLATES_DIR / "essay14.png").write_bytes(p14_bytes)
+    hashes["essay14"] = hashlib.sha256(p14_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -1850,6 +1942,84 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "conductance_sieve":
+        svg_aria_en = "Interactive series-parallel bottleneck throat, 4-node Kirchhoff Wheatstone bridge, and thermal-bridge shunt observatory"
+        svg_aria_es = "Observatorio interactivo de garganta cuello de botella serie-paralelo, puente de Kirchhoff de 4 nodos y derivación térmica"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        void_init = "Vacío = 0.925 (37/40)" if is_es else "Void = 0.925 (37/40)"
+        gpar_init = "G_par = 14.5 (media)" if is_es else "G_par = 14.5 (mean)"
+        gser_init = "G_ser = 6.4 (32/5 · −60%)" if is_es else "G_ser = 6.4 (32/5 · −60%)"
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="conductance_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Series–Parallel Bottleneck &amp; Kirchhoff Bridge Observatory · ES.14" data-es="Observatorio Interactivo de Gargantas Serie–Paralelo y Puente de Kirchhoff · ES.14">Interactive Series–Parallel Bottleneck &amp; Kirchhoff Bridge Observatory · ES.14</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Bulk Void Fraction vs. r⁴ Series Conductance, Wheatstone Cross-Throat &amp; Thermal Shunt" data-es="Fracción Vacía Global frente a Conductancia Serie r⁴, Garganta Cruzada y Puente Térmico">Bulk Void Fraction vs. r⁴ Series Conductance, Wheatstone Cross-Throat &amp; Thermal Shunt</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="22" y="30" fill="var(--tp-ink)" font-size="12.5" font-weight="700" data-en="1 · 10% Series Constriction (r₂ / r₁)" data-es="1 · Constricción Serie 10% (r₂ / r₁)">1 · 10% Series Constriction (r₂ / r₁)</text>
+          <rect x="22" y="44" width="212" height="82" fill="none" stroke="var(--tp-prussian)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <rect x="22" y="48" width="90" height="74" fill="var(--tp-verdigris)" fill-opacity="0.24" stroke="var(--tp-prussian)" stroke-width="1.4"/>
+          <rect x="144" y="48" width="90" height="74" fill="var(--tp-verdigris)" fill-opacity="0.24" stroke="var(--tp-prussian)" stroke-width="1.4"/>
+          <rect data-cs-neck="passage" x="112" y="66.5" width="32" height="37" fill="var(--tp-sienna)" fill-opacity="0.34" stroke="var(--tp-minium)" stroke-width="1.8"/>
+          <rect data-cs-neck="top" x="112" y="48" width="32" height="18.5" fill="var(--tp-minium)" fill-opacity="0.55"/>
+          <rect data-cs-neck="bot" x="112" y="103.5" width="32" height="18.5" fill="var(--tp-minium)" fill-opacity="0.55"/>
+
+          <text x="256" y="30" fill="var(--tp-ink)" font-size="12.5" font-weight="700" data-en="2 · Void &amp; G_par vs. Series G_ser" data-es="2 · Vacío y G_par vs. G_ser">2 · Void &amp; G_par vs. Series G_ser</text>
+          <rect x="256" y="38" width="276" height="14" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="void" x="256" y="38" width="255.3" height="14" rx="4" fill="var(--tp-sienna)"/>
+          <text data-cs-read="voidbar" x="256" y="66" fill="var(--tp-ink)" font-family="monospace" font-size="12.5">{void_init}</text>
+
+          <rect x="256" y="76" width="276" height="14" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="gpar" x="256" y="76" width="250.1" height="14" rx="4" fill="var(--tp-prussian)"/>
+          <text data-cs-read="gparbar" x="256" y="104" fill="var(--tp-ink)" font-family="monospace" font-size="12.5">{gpar_init}</text>
+
+          <rect x="256" y="114" width="276" height="14" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="gser" x="256" y="114" width="110.4" height="14" rx="4" fill="var(--tp-minium)"/>
+          <text data-cs-read="gserbar" x="256" y="142" fill="var(--tp-ink)" font-family="monospace" font-size="12.5">{gser_init}</text>
+
+          <line x1="22" y1="154" x2="538" y2="154" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="22" y="174" fill="var(--tp-ink)" font-size="12.5" font-weight="700" data-en="3 · 4-Node Pore Bridge (16, 1, 1, 16) &amp; Rayleigh Gain G_eff(g₁₂)" data-es="3 · Puente de 4 Nodos (16, 1, 1, 16) y Ganancia de Rayleigh G_eff(g₁₂)">3 · 4-Node Pore Bridge (16, 1, 1, 16) &amp; Rayleigh Gain G_eff(g₁₂)</text>
+          <line x1="48" y1="242" x2="128" y2="196" stroke="var(--tp-prussian)" stroke-width="5.0"/>
+          <line x1="48" y1="242" x2="128" y2="288" stroke="var(--tp-sienna)" stroke-width="1.8"/>
+          <line x1="128" y1="196" x2="208" y2="242" stroke="var(--tp-sienna)" stroke-width="1.8"/>
+          <line x1="128" y1="288" x2="208" y2="242" stroke="var(--tp-prussian)" stroke-width="5.0"/>
+          <line data-cs-diag x1="128" y1="196" x2="128" y2="288" stroke="var(--tp-verdigris)" stroke-width="3.6" stroke-dasharray="5 3"/>
+          <circle cx="48" cy="242" r="9" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.8"/>
+          <circle cx="128" cy="196" r="8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.8"/>
+          <circle cx="128" cy="288" r="8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.8"/>
+          <circle cx="208" cy="242" r="9" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.8"/>
+          <text data-cs-read="lam2" x="22" y="302" fill="var(--tp-ink)" font-family="monospace" font-size="12.5">λ₂(L) &gt; 0 · s–t ok</text>
+
+          <line x1="256" y1="278" x2="532" y2="278" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="256" y1="190" x2="256" y2="278" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline data-cs-rayleigh-curve points="256,256.9 325,233.2 394,221.0 463,213.5 532,208.5" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.8"/>
+          <circle data-cs-rayleigh-dot cx="394.0" cy="221.0" r="5.8" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="bridge_svg" x="256" y="302" fill="var(--tp-ink)" font-family="monospace" font-size="12.5">G_eff = 5.09 (e = 8.0)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Throat radius ratio r₂ / r₁ (10% neck)" data-es="Razón de radios r₂ / r₁ (cuello 10%)">Throat radius ratio r₂ / r₁ (10% neck)</span>
+            <strong data-cs-read="rratio">0.50 (r₂ = 1.00)</strong>
+            <input type="range" min="0" max="1" step="0.05" value="0.50" data-cs-input="rratio">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Cross-throat conductance g₁₂ (bridge)" data-es="Conductancia cruzada g₁₂ (puente)">Cross-throat conductance g₁₂ (bridge)</span>
+            <strong data-cs-read="g12">8.0</strong>
+            <input type="range" min="0" max="16" step="1" value="8" data-cs-input="g12">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Overprediction G_par / G_ser:" data-es="Sobreestimación G_par / G_ser:">Overprediction G_par / G_ser:</span> <strong data-cs-read="overpred">2.266×</strong></div>
+            <div><span data-en="Series Throat Gate (≥ 8.0):" data-es="Compuerta Serie (≥ 8.0):">Series Throat Gate (≥ 8.0):</span> <strong data-cs-read="tgate" data-en="6.40 < 8.0 (FAIL)" data-es="6.40 < 8.0 (FALLA)">6.40 &lt; 8.0 (FAIL)</strong></div>
+            <div><span data-en="Wheatstone G_eff(g₁₂):" data-es="Puente Wheatstone G_eff(g₁₂):">Wheatstone G_eff(g₁₂):</span> <strong data-cs-read="geff" data-en="5.091 (2.70× vs. 0)" data-es="5.091 (2.70× frente a 0)">5.091 (2.70× vs. 0)</strong></div>
+            <div><span data-en="1D Thermal Bridge (9:1):" data-es="Puente Térmico 1D (9:1):">1D Thermal Bridge (9:1):</span> <strong data-cs-read="tshunt" data-en="2.50 vs. 1.103 (2.266×)" data-es="2.50 vs. 1.103 (2.266×)">2.50 vs. 1.103 (2.266×)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Porosity / Arithmetic Defect" data-es="Alternar Defecto de Porosidad / Media Aritmética">Toggle Naive Porosity / Arithmetic Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2187,7 +2357,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
     aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
-    aria_rack5 = "Movimiento V · Inmersión, Devanado y Cribas Estéricas" if is_es else "Movement V · Embedding, Winding & Steric Sieves"
+    aria_rack5 = "Movimiento V · Inmersión, Devanado, Gargantas y Conductancia" if is_es else "Movement V · Embedding, Winding, Throats & Conductance"
 
     m2_section = ""
     if essays[3:6]:
@@ -2233,8 +2403,8 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m5_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack5}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement V · Spatial Geometry &amp; Steric Sieves · ES.13" data-es="Movimiento V · Geometría Espacial y Cribas Estéricas · ES.13">Movement V · Spatial Geometry &amp; Steric Sieves · ES.13</p>
-        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Thin Necks, and Steric Clearance Sieves" data-es="Cámaras de Devanado Poliedral, Cuellos Delgados y Cribas de Holgura Estérica">Polyhedral Winding Chambers, Thin Necks, and Steric Clearance Sieves</h2>
+        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Conductance · ES.13–ES.14" data-es="Movimiento V · Geometría Espacial, Gargantas y Conductancia · ES.13–ES.14">Movement V · Spatial Geometry, Spanning Throats &amp; Conductance · ES.13–ES.14</p>
+        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Conductance Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Conductancia">Polyhedral Winding Chambers, Bottleneck Throats, and Conductance Sieves</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m5}
@@ -2253,14 +2423,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 13 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 13 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 13 Standalone Essays · Five Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 14 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 14 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 14 Standalone Essays · Five Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Thirteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, and polyhedral winding / steric clearance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, black-hole horizons, and nanoscale biological membranes." data-es="Trece ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o y las cribas de devanado poliedral y holgura estérica— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, horizontes de agujeros negros y membranas biológicas a nanoescala.">Thirteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, and polyhedral winding / steric clearance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, black-hole horizons, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Fourteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, and series–parallel conductance / Kirchhoff resistance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes." data-es="Catorce ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, y las cotas serie–paralelo con redes de Kirchhoff— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros y membranas biológicas a nanoescala.">Fourteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, and series–parallel conductance / Kirchhoff resistance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizontes y Relojes →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="embedding-winding-steric-sieve/" data-en="Enter Movement V · ES.13 Polyhedral Winding &amp; Steric Sieves →" data-es="Entrar al Movimiento V · ES.13 Devanado Poliedral y Cribas →">Enter Movement V · ES.13 Polyhedral Winding &amp; Steric Sieves →</a>
+        <a class="tp-cta" href="porosity-throat-conductance-sieve/" data-en="Read Movement V · ES.14 Porosity &amp; Conductance Sieves →" data-es="Leer Movimiento V · ES.14 Porosidad y Conductancia →">Read Movement V · ES.14 Porosity &amp; Conductance Sieves →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>

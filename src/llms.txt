@@ -2,7 +2,7 @@
 
 > 63 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (106 SKILL.md companions, 57 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (107 SKILL.md companions, 58 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -143,7 +143,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.13)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.14)
 
 - [Cross-Scale Essays](https://informatico.ai/essays/): Thirteen long-form essays where quantum decoherence, formal verification and cycle thermodynamics connect falling clocks, stone and living systems.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
@@ -159,6 +159,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.11 The Seven-Gate Crown Sieve](https://informatico.ai/essays/seven-gate-crown-sieve/): A seven-gate scorecard compares eight gravity and gauge architectures; one constructed model passes all gates as scored, a conjecture.
 - [ES.12 Cycle Affinity and Irreversible Gates](https://informatico.ai/essays/cycle-affinity-tur-gates/): Closed-form Markov cycle models show why scalar open probability hides ATP-driven gating while flux asymmetry and burst peaks separate equilibrium.
 - [ES.13 Polyhedral Winding and Steric Clearance Sieves](https://informatico.ai/essays/embedding-winding-steric-sieve/): Rational mesh predicates and generalized winding chambers show why positive signed volume hides self-intersection and thin-neck clearance failures.
+- [ES.14 Porosity, Bottleneck Throats and Flow Bounds](https://informatico.ai/essays/porosity-throat-conductance-sieve/): Rational series-parallel bounds and Kirchhoff pore networks show why average porosity hides narrow throats, isolated sinks, and parallel bypass leaks.
 
 ## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
 
