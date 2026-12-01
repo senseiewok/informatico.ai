@@ -1536,10 +1536,58 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a08") {
-        // The readouts are the folio's stated model values; the lab only updates the slider labels.
-        if (riseLabel) riseLabel.textContent = `R = ${v0.toFixed(3)}`;
-        if (loadLabel) loadLabel.textContent = `ε = ${v1.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `R = ${v0.toFixed(3)}`;
+        // Folio A.08 simplified noon balance: P_sun = (1 − R_sol) * 1000, P_sky = 116.4 * (ε_LWIR / 0.95),
+        // P_net = P_sky − P_sun, ΔT_sub = −P_net / 13.9 (assumed I_sol = 1000 W/m², h_comb = 13.9 W/(m²·K)).
+        const rawR = parseFloat(archSpanInput.value);
+        const rawEps = parseFloat(archLoadInput.value);
+        const rSol = Number.isFinite(rawR) && rawR > 0 ? Math.min(0.99, Math.max(0.85, rawR)) : 0.97;
+        const epsLwir = Number.isFinite(rawEps) && rawEps > 0 ? Math.min(0.99, Math.max(0.65, rawEps)) : 0.95;
+        const rMilli = Math.round(rSol * 1000);
+        const rDisp = rMilli % 10 === 0 ? rSol.toFixed(2) : rSol.toFixed(3);
+        if (riseLabel) riseLabel.textContent = `R = ${rDisp}`;
+        if (loadLabel) loadLabel.textContent = `ε = ${epsLwir.toFixed(2)}`;
+        if (inlineRise) inlineRise.textContent = `R = ${rDisp}`;
+        const pSun = (1.0 - rSol) * 1000.0;
+        const pSky = 116.4 * (epsLwir / 0.95);
+        const pNet = pSky - pSun;
+        const pNetRounded = Number(pNet.toFixed(1));
+        const deltaT = -pNet / 13.9;
+        const dTRounded = Number(deltaT.toFixed(1));
+        const pNetStr =
+          pNetRounded > 0
+            ? `+${pNetRounded.toFixed(1)}`
+            : pNetRounded < 0
+              ? `−${Math.abs(pNetRounded).toFixed(1)}`
+              : "0.0";
+        const dTStr =
+          dTRounded < 0
+            ? `−${Math.abs(dTRounded).toFixed(1)} °C Below Ambient (Model)`
+            : dTRounded > 0
+              ? `+${dTRounded.toFixed(1)} °C Above Ambient (Model)`
+              : "0.0 °C At Ambient (Model)";
+        const isCooling = pNetRounded > 0;
+        if (thrustOut) thrustOut.textContent = `${pSun.toFixed(1)} W/m² (R_sol = ${(rSol * 100.0).toFixed(1)}%)`;
+        if (kernOut) kernOut.textContent = `${pNetStr} W/m² (Noon Sun, Model)`;
+        if (outR2) outR2.textContent = dTStr;
+        if (statusOut) {
+          statusOut.textContent = isCooling
+            ? "NET COOLING IN MODEL (P_net > 0)"
+            : "NET SOLAR HEATING IN MODEL (P_net ≤ 0)";
+        }
+        if (statusBox) statusBox.setAttribute("data-alert", isCooling ? "false" : "true");
+        const rSolarTxt = document.getElementById("tp-a08-rsolar-text");
+        const pNetTxt = document.getElementById("tp-a08-pnet-text");
+        const emCurve = document.getElementById("tp-a08-emissivity-curve");
+        if (rSolarTxt) {
+          rSolarTxt.textContent = `Reflectance R_solar = ${(rSol * 100.0).toFixed(1)}% (Abs = ${((1.0 - rSol) * 100.0).toFixed(1)}%)`;
+        }
+        if (pNetTxt) {
+          pNetTxt.textContent = `ε_LWIR = ${(epsLwir * 100.0).toFixed(1)}% · Model P_net = ${pNetStr} W/m²`;
+        }
+        if (emCurve) {
+          const plateauY = (180.0 - epsLwir * (136.0 / 0.95)).toFixed(1);
+          emCurve.setAttribute("d", `M 75 174 L 295 174 L 355 ${plateauY} L 585 ${plateauY} L 625 168`);
+        }
         return;
       }
       if (slug === "a09") {
@@ -1893,6 +1941,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a02" ||
       initArchSlug === "a04" ||
       initArchSlug === "a06" ||
+      initArchSlug === "a08" ||
       initArchSlug === "a10"
     ) {
       updateArch();

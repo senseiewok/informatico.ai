@@ -163,9 +163,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a08": (
         "Radiative Sky-Cooling Roofs and Phase-Change Walls",
-        "How a roof could send building heat through the 8–13 μm atmospheric window into cold space even under midday sun, in a design model.",
+        "Explanatory building-physics model of daytime 8–13 μm radiative sky-cooling roofs and phase-change envelopes; not a roof or HVAC design method.",
         "Techos de Enfriamiento Radiativo y Cambio de Fase",
-        "Cómo una cubierta podría enviar el calor del edificio por la ventana atmosférica de 8–13 μm hacia el espacio frío a pleno sol, en un modelo de diseño.",
+        "Modelo explicativo de enfriamiento radiativo diurno en la ventana de 8–13 μm y cambio de fase; no es método de diseño de cubiertas ni climatización.",
     ),
     "a09": (
         "Hygroscopic Programmable Timber Skins",

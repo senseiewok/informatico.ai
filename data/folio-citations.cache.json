@@ -5594,16 +5594,16 @@
     "unclassified": 4
   },
   "scite:10.1038/nature13883": {
-    "citing_publications": 3807,
+    "citing_publications": 3848,
     "contrasting": 1,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Nature",
-    "mentioning": 2649,
+    "mentioning": 2657,
     "retracted": false,
-    "supporting": 15,
+    "supporting": 16,
     "title": "Passive radiative cooling below ambient air temperature under direct sunlight",
-    "total_smart_citations": 2668,
+    "total_smart_citations": 2677,
     "unclassified": 3,
     "year": 2014
   },

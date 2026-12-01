@@ -2939,18 +2939,20 @@
         "pillar": "architecture",
         "category_code": "A",
         "title": "AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes",
-        "subtitle": "A building-physics model pairing daytime radiative sky cooling across the 8–13 μm atmospheric window (Raman et al. 2014, DOI 10.1038/nature13883; Mandal et al. 2018, DOI 10.1126/science.aat9513) with a proposed Stefan phase-change ceiling buffer (Carslaw & Jaeger 1959; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019).",
+        "subtitle": "An architectural and building-physics explanation, not a roof or cooling design method, of how selective sky-radiating roofs and phase-change ceilings could exchange daytime heat.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "PHOTONIC ENVELOPES · REV 1.1",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "tools/folios/architecture/a08.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "P_net = P_rad(T) − P_atm(T_a) − (1 − R_sol)I_sol − h_c(T_a − T) · s(t) = 2λ_s√(α t) · CSI 07 54 00",
         "colophon": {
-          "identifier": "A.08 · Photonic Sky-Cooling & Stefan PCM · CSI 07 54 00",
-          "kernels": "Planck 8–13 μm Sky Window · Stefan Moving-Boundary PCM Storage",
-          "benchmarks": "Model values: R_solar = 97.0% · ε_LWIR = 95.0% · P_net = +86.4 W/m² (−6.2 °C)",
-          "bridge": "Passive Sub-Ambient Sky Cooling ↔ Cooler Storage Rooms (Open Question, Not Medical Cold Storage)"
+          "identifier": "A.08 · Photonic Sky-Cooling & Stefan PCM · Teaching Model",
+          "kernels": "Simplified 8–13 μm Sky Balance · Separate Stefan PCM Sketch",
+          "benchmarks": "Model estimate: R_solar = 97.0% · ε_LWIR = 95.0% ⇒ +86.4 W/m² (about −6.2 °C; assumed I_sol = 1,000 W/m², h_comb = 13.9 W/(m²·K))",
+          "bridge": "Passive Sub-Ambient Sky Cooling (Untested Caveat, Not Refrigeration)"
         },
         "sliders": [
           {
@@ -2971,10 +2973,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Solar Reflection, 0.3–2.5 μm): In the model the roof reflects 97.0% of an assumed 1,000 W/m² of midday sunlight, absorbing (1 − 0.97) × 1,000 = 30 W/m² (Raman et al. 2014, DOI 10.1038/nature13883, report about 97% solar reflection).",
-          "Stage 2 (Emission in the 8–13 μm Window): Through the 8–13 μm atmospheric transparency window (Catalanotti et al. 1975, DOI 10.1016/0038-092X(75)90062-6; Granqvist & Hjortsberg 1981, DOI 10.1063/1.329270), the model assigns an illustrative net radiative sky exchange of about 116.4 W/m² at air temperature.",
-          "Stage 3 (Sub-Ambient Equilibrium Below Air Temperature): Net cooling power is P_net = 116.4 − 30 = +86.4 W/m². Dividing by an assumed combined heat-exchange coefficient of about 13.9 W/(m²·K) gives a model roof surface about 6.2 °C below outdoor air under the stated assumptions (Raman et al. 2014, DOI 10.1038/nature13883, measured about 4.9 °C and 40.1 W/m²).",
-          "Stage 4 (Stefan Phase-Change Thermal Ceiling Buffer): A proposed 21 °C PCM ceiling panel could absorb indoor heat along a moving melting front s(t) = 2λ_s√(α t) (Carslaw & Jaeger 1959; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019). The panel is an untested design proposal and was not sized here."
+          "Stage 1 (Solar Reflection, 0.3–2.5 μm): Assuming I_solar = 1,000 W/m², P_sun = (1 − R_solar) · 1,000 estimates 30.0 W/m² at R_solar = 0.97 (150.0 W/m² at 0.85; Raman et al. 2014, DOI 10.1038/nature13883, about 97%).",
+          "Stage 2 (8–13 μm Sky Window): Across 8–13 μm (Catalanotti et al. 1975, DOI 10.1016/0038-092X(75)90062-6; Granqvist & Hjortsberg 1981, DOI 10.1063/1.329270), this untested model scales P_sky = 116.4 · (ε_LWIR / 0.95) W/m².",
+          "Stage 3 (Linearized Noon Balance): P_net = P_sky − P_sun estimates +86.4 W/m² at 0.97, 0.95 (−3.6 W/m² at 0.88), and ΔT_sub = −P_net / 13.9 estimates about −6.2 °C (Raman et al. 2014 measured 4.9 °C below ambient, 40.1 W/m²).",
+          "Stage 4 (Separate Stefan PCM Sketch): Separate from sliders, an untested 21 °C PCM sketch uses s(t) = 2λ_s√(α_th t) (Carslaw & Jaeger 1959; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019) at Ste = 0.085 (λ_s ≈ 0.203, 420 Wh/m²; not simulated)."
         ],
         "readouts": [
           {
@@ -2994,57 +2996,51 @@
             "value": "NET COOLING IN MODEL (P_net > 0)"
           }
         ],
-        "spec_plate": {
-          "division": "CSI MASTERFORMAT 07 54 00 / 07 21 00",
-          "title": "Microporous PVDF-HFP Radiative Sky-Cooling Membrane & Bio-PCM Thermal Ceiling",
-          "body": "Untested design proposal: a hierarchically porous poly(vinylidene fluoride-co-hexafluoropropylene) cool-roof coating of the kind reported by Mandal et al. (2018, DOI 10.1126/science.aat9513), with assumed R_solar = 0.97 and ε_8-13um = 0.95, paired with 21 °C PCM ceiling cassettes (Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019).",
-          "meta": "References: Raman et al. 2014 (DOI 10.1038/nature13883); Granqvist & Hjortsberg 1981 (DOI 10.1063/1.329270) · Model estimates, not measurements · ASTM E1980 defines solar reflectance index; none was calculated here"
-        },
         "sidenote_1": {
-          "kicker": "SIDENOTE A.08-A · VISIBLE STRUCTURAL COLOR WITHOUT SOLAR HEATING",
-          "body": "A white roof can glare. Chen et al. (2020, DOI 10.1126/sciadv.aaz5413) report paintable bilayer coatings in which a thin top layer absorbs narrowly for visible color while a scattering underlayer reflects near-infrared sunlight. Because visible absorption adds solar heat, colored roofs may cool less than white ones; this folio models white-limit assumptions only."
+          "kicker": "SIDENOTE A.08-A · STRUCTURAL COLOR TRADEOFF",
+          "body": "White roofs may glare; Chen et al. (2020, DOI 10.1126/sciadv.aaz5413) report bilayer coatings where visible absorption over a scattering underlayer could trade cooling for color."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.08-B · SPECIFICATION PLATE · CSI 07 54 00 / STEFAN NUMBER",
-          "body": "Illustrative storage estimate: about 7.2 kg/m² of PCM with latent heat L_f = 210 kJ/kg stores 1,512 kJ/m² (420 Wh/m²), assuming about half of an 18 mm panel is PCM and Stefan number Ste = c_p ΔT / L_f = 0.085 (Carslaw & Jaeger 1959; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019). No chiller-demand estimate is computed here."
+          "kicker": "SIDENOTE A.08-B · CSI 07 54 00 / STEFAN CONCEPT NOTE (NOT A SPEC)",
+          "body": "Separate fixed estimate (not slider-driven): 7.2 kg/m² of PCM at L_f = 210 kJ/kg stores 1,512 kJ/m² (420 Wh/m²) assuming half an 18 mm panel is PCM with Ste = c_p ΔT / L_f = 0.085 and λ_s ≈ 0.203 (Carslaw & Jaeger 1959; Kuznik et al. 2011, DOI 10.1016/j.rser.2010.08.019); untested, not simulated."
         },
         "skill": {
           "filename": "radiative-sky-cooling-stefan-pcm-SKILL.md",
           "name": "radiative-sky-cooling-stefan-pcm",
-          "description": "AI-agnostic building-physics and photonic-envelope skill for daytime radiative sky cooling across the 8-13 um atmospheric window and Stefan phase-change thermal storage.",
+          "description": "Explanatory companion for daytime radiative sky cooling across the 8-13 um atmospheric window and illustrative Stefan phase-change storage; explanation only, not a roof or cooling design method.",
           "rules": [
-            "Evaluate net radiative cooling flux P_net(T) = epsilon_LWIR * sigma * T^4 - P_atm(T_amb) - (1 - R_solar) * I_solar - h_c * (T_amb - T).",
-            "Treat R_solar >= 0.94 across 0.3-2.5 um and epsilon_LWIR >= 0.90 across 8-13 um as this folio's own design targets under I_solar = 1000 W/m^2; report P_net and Delta T as model estimates, not measured results.",
-            "Compute Stefan phase-change melting front depth s(t) = 2 * lambda_s * sqrt(alpha_th * t) where lambda_s * exp(lambda_s^2) * erf(lambda_s) = Ste / sqrt(pi)."
+            "This folio is an explanation, not a roof, envelope, or cooling design method; none of its assumed model numbers (R_solar = 0.97, epsilon_LWIR = 0.95, +86.4 W/m^2, about -6.2 C, 420 Wh/m^2) may be used on a real building or structure.",
+            "Under stated assumptions (I_solar = 1,000 W/m^2, P_sky_0 = 116.4 W/m^2 at epsilon_LWIR = 0.95, h_comb = 13.9 W/(m^2*K)), estimate P_sun = (1 - R_solar) * 1,000, P_sky = 116.4 * (epsilon_LWIR / 0.95), P_net = P_sky - P_sun, and Delta_T_sub = -P_net / 13.9, flagging net heating when P_net <= 0; untested, not verified.",
+            "Keep the untested Stefan PCM estimate separate from roof sliders: Ste = 0.085 could give root lambda_s ≈ 0.203 in lambda_s * exp(lambda_s^2) * erf(lambda_s) = Ste / sqrt(pi) and about 7.2 kg/m^2 * 210 kJ/kg = 1,512 kJ/m^2 (420 Wh/m^2), with indoor coupling not simulated."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The opening rooftop scene was not sourced and is replaced by what Raman et al. (2014) report: 4.9 °C below ambient and 40.1 W/m². Earlier editions showed a zero-energy PASS verdict and a cold-chain claim for medicines; nothing here was measured and a roof a few degrees below air temperature is not medical cold storage, so both are withdrawn. The −6.2 °C figure now states the combined heat-exchange coefficient it assumes, and walkthrough numbers that did not follow from the formula are corrected.",
-            "opus": "Review: references checked by DOI in Crossref and the Scite index; arithmetic recomputed from the stated formula."
+            "summary": "REV 1.1 (Redated 2026-11-14): Replaces unsourced rooftop scene with Raman et al. (2014, 4.9 °C below ambient, 40.1 W/m²), withdraws unmeasured pass and cold-chain claims, states assumed h_comb = 13.9 W/(m²·K) beside −6.2 °C, and aligns sliders.",
+            "opus": "Review: references checked in Crossref and Scite; arithmetic recomputed from stated formula."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-02",
-            "summary": "REV 1.0 (Published 2026-11-02): First edition, pairing the daytime radiative cooling result of Raman et al. (DOI 10.1038/nature13883) with a proposed structural-color membrane and Stefan PCM storage.",
-            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.1: nothing was measured, and −6.2 K does not follow from h_c = 6.9 W/(m^2 K) alone."
+            "summary": "REV 1.0 (Published 2026-11-02): First edition pairing daytime radiative cooling (Raman et al. 2014, DOI 10.1038/nature13883) with an illustrative PCM sketch.",
+            "opus": "Initial arithmetic check (2026-11-02); earlier 'verified' wording withdrawn in REV 1.1 because nothing was measured and −6.2 K requires h_comb = 13.9 W/(m²·K)."
           }
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,525 WORDS",
         "scite": {
           "doi": "10.1038/nature13883",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 3807,
-          "supporting": 15,
-          "mentioning": 2649,
+          "fetched_on": "2026-12-01",
+          "citing_publications": 3848,
+          "supporting": 16,
+          "mentioning": 2657,
           "contrasting": 1,
           "retracted": false,
-          "summary": "Scite index entry for Raman et al., Passive radiative cooling below ambient air temperature under direct sunlight (DOI 10.1038/nature13883), checked 2026-11-21: 3,807 citing publications (15 supporting, 2,649 mentioning, 1 contrasting) and no retraction notice. The counts describe that paper, not this folio's model."
+          "summary": "Scite index [observed: Scite ML classification, 2026-12-01; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Raman et al. (DOI 10.1038/nature13883): 3,848 citing publications (statement tallies: 16 supporting, 2,657 mentioning, 1 contrasting), no retraction; describes that 2014 paper, not this untested model."
         },
         "headline": "The sky window where heat escapes to space",
         "headline_es": "La ventana por donde el calor escapa al espacio"

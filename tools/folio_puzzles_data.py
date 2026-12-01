@@ -679,7 +679,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "title_es": "Folio A.08 · Crucigrama de Enfriamiento Radiativo Diurno al Cielo",
         "en": [
             ("PHOTONIC", "Kind of roof surface that, in the folio's model, reflects 97.0% of an assumed 1,000 W/m2 of midday sunlight", "Act III"),
-            ("STEFAN", "Name on the moving melting front of the folio's proposed phase-change ceiling panel, a design proposal not sized or tested", "Act III"),
+            ("STEFAN", "Name on the moving melting front of the folio's separate illustrative phase-change ceiling calculation, not driven by the sliders", "Act III"),
             ("WINDOW", "The 8-13 micrometer infrared band through which the folio's model sends roof heat toward 3 K deep space", "Act III"),
             ("ALBEDO", "Solar reflectance; the folio's model uses 97.0%, an assumed value", "Act III"),
             ("SPACE", "The 3 K deep space that receives the roof's infrared emission in the folio's model", "Act III"),
@@ -689,7 +689,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("FOTONICO", "Tipo de superficie que, en el modelo del folio, refleja 97.0% de la luz solar supuesta y emite en la ventana de 8 a 13 micrómetros", "Acto III"),
             ("VENTANA", "Banda de transparencia atmosférica de 8 a 13 micrómetros en el infrarrojo térmico", "Acto III"),
             ("ALBEDO", "Fracción de reflectancia solar; el modelo del folio usa 97.0%, un valor supuesto", "Acto III"),
-            ("STEFAN", "Apellido asociado al frente móvil de fusión del panel de cambio de fase propuesto, una propuesta de diseño no probada", "Acto III"),
+            ("STEFAN", "Apellido asociado al frente móvil de fusión del cálculo ilustrativo separado de cambio de fase, no movido por los controles", "Acto III"),
             ("CIELO", "Espacio profundo a 3 K hacia el que, en el modelo, la cubierta emite infrarrojo por la ventana atmosférica", "Acto III"),
             ("TECHO", "Cubierta que, en el modelo del folio, queda unos 6.2 grados bajo el aire exterior, un resultado ilustrativo", "Acto III"),
         ],
