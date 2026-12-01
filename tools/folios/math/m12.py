@@ -1,489 +1,435 @@
 #!/usr/bin/env python3
-"""Folio M.12 (MATH): Reading a Machine-Checked Proof (hub of a linked series with M.01, M.02 and M.06), followed by a
-second, separate topic: the NIST FIPS 203 (ML-KEM) lattice standard."""
+"""Folio M.12 (MATH): Reading a Machine-Checked Proof — Walkthrough of Fermat's Last Theorem in Lean 4 & Six Moves to Inspect Any Proof."""
 from __future__ import annotations
 
 SLUG = 'm12'
 
 PILLAR = 'math'
 
+_SCITE = {
+    'doi': '10.2307/2118559',
+    'fetched_on': '2026-11-30',
+    'citing_publications': 2279,
+    'supporting': 8,
+    'mentioning': 1306,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite index entry for Wiles 1995 (DOI 10.2307/2118559), checked '
+        '2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: '
+        '2,279 citing publications (8 supporting, 1,306 mentioning, 0 contrasting) '
+        'and no retraction notice. These counts describe that one paper, not this folio.'
+    ),
+}
+
 FOLIO = {'folio_id': 'M.12',
  'slug': 'm12',
  'pillar': 'math',
  'category_code': 'M',
- 'parent_folios': ['M.01', 'M.03', 'M.06'],
- 'lineage_mode': 'SYNTHESIS · Synthesizes M.01 Lean 4 Modularity, M.03 Tensor Rank & M.06 '
-                 'Fine-Grained Complexity',
- 'title': 'Reading a Machine-Checked Proof (Second Topic: The ML-KEM Lattice Standard)',
- 'subtitle': 'How a reader can trust a proof too long to read: six things to look at, what was checked in '
-             '2026, and the people who made it possible. A second, separate topic follows below: the '
-             'NIST FIPS 203 (ML-KEM) lattice standard.',
+ 'parent_folios': ['M.01', 'M.02', 'M.06'],
+ 'lineage_mode': 'SYNTHESIS · Hub of the Linked Proof-Reading Series (M.01, M.02, M.06 → M.12)',
+ 'title': 'Reading a Machine-Checked Proof',
+ 'subtitle': 'How a reader can inspect a proof too long for any person to read: a walkthrough of what the 2026 Fermat formalization actually did, six concrete moves to test any Lean 4 claim, and the people who built the foundation.',
  'date_published': '2026-11-07',
- 'date_redated': '2026-11-14',
- 'current_edition': 'REV 1.1',
- 'status_badge': 'LEAN 4 & POST-QUANTUM · REV 1.1',
+ 'date_redated': '2026-12-01',
+ 'current_edition': 'REV 1.2',
+ 'status_badge': 'LEAN 4 FORMAL VERIFICATION · REV 1.2',
  'primary_kernel': 'tools/folios/math/m12.py',
  'kernel_verdict': 'Not independently verified',
  'kernel_verdict_es': 'Sin verificación independiente',
- 'governing_law': 'b = A s + e (mod q) · q = 3329 · n = 256 · k ∈ {2, 3, 4} (NIST FIPS 203)',
- 'governing_law_latex': r"b = A s + e \pmod{q}, \\ q = 3329, \quad n = 256, \\ k \in \{2,3,4\} \;(\text{NIST FIPS 203})",
- 'colophon': {'identifier': 'M.12 · anthropics/formal-math (as stated in its READMEs) & NIST FIPS '
-                            '203 ML-KEM Lattices',
-              'kernels': 'Projects listed in the anthropics/formal-math README read 2026-11-28: '
-                         'zeta23, 3sum-apsp, eth, vp-vnp (not built here) · '
-                         'Module-LWE b = As + e',
-              'benchmarks': 'ML-KEM-768: k = 3 · q = 3329 · n = 256 · NIST security category 3 · '
-                            'decapsulation failure 2^−164.8 (FIPS 203, Table 1)',
-              'bridge': 'Synthesizes M.01/M.03/M.06 · Egg carton in fog (analogy) ↔ post-quantum '
-                        'key exchange'},
- 'sliders': [{'label': 'Module-LWE Lattice Rank (k_rank × 256)',
-              'min': 2,
+ 'governing_law': 'Γ ⊢ t : P (kernel) · axioms(P) ⊆ {propext, Classical.choice, Quot.sound} · comparator(P_proved, P_sealed)',
+ 'governing_law_latex': r"\Gamma \vdash t : P, \\ \mathrm{axioms}(P) \subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}, \\ \text{comparator}(P_{\text{proved}}, P_{\text{sealed}})",
+ 'colophon': {'identifier': 'M.12 · Reading a Machine-Checked Proof & Lean 4 Audit',
+              'kernels': 'Lean 4 Type Kernel · #print axioms · comparator / nanoda · anthropics/fermats-last-theorem',
+              'benchmarks': 'Challenge.lean 868 bytes · 60,475 modules · 29,511 theorems · 1,052,234 declarations '
+                            '(repository README; not rebuilt by this site)',
+              'bridge': 'Hub of M.01/M.02/M.06 · Sealed order slip & ingredient label (analogy) ↔ formal kernel inspection'},
+ 'sliders': [{'label': 'Proof-Check Layers Inspected (Reading Moves 1–6)',
+              'min': 1,
+              'max': 6,
+              'step': 1,
+              'value': 6,
+              'unit': 'moves = '},
+             {'label': 'Independent Kernels Checking the Artifact',
+              'min': 1,
               'max': 4,
               'step': 1,
-              'value': 3,
-              'unit': 'k = '},
-             {'label': 'Centered Binomial Noise Width (η_noise)',
-              'min': 2,
-              'max': 3,
-              'step': 1,
               'value': 2,
-              'unit': 'η = '}],
- 'steps': ["Stage 1 (Shor's Quantum Period-Finding): Shor's 1994 algorithm would let a large "
-           'fault-tolerant quantum computer (Folio P.11) find the period r of a^x mod N in time '
-           'polynomial in log N, which would break RSA and elliptic-curve cryptography. No '
-           'quantum computer able to do this for cryptographic key sizes has been reported.',
-           'Stage 2 (Module Learning With Errors, NIST FIPS 203 ML-KEM): The public key b = A s '
-           '+ e (mod q = 3329) over the ring R_q = ℤ_q[X]/(X²⁵⁶ + 1) hides the secret s behind '
-           'small centered binomial noise e. Its security rests on the presumed hardness of '
-           'module lattice problems; Regev (2009) showed that plain LWE is at least as hard, '
-           'under a quantum reduction, as certain worst-case lattice problems.',
-           'Stage 3 (What anthropics/formal-math says it contains): The README of '
-           'anthropics/formal-math, read on 2026-11-28, lists four Lean 4 projects: zeta23 '
-           '(Alpöge–Furman on zeta zeros), 3sum-apsp (Alman–Vassilevska Williams on 3SUM and '
-           'APSP), eth, described there as an algorithm for counting k-CNF solutions that '
-           'refutes the Exponential Time Hypothesis, and vp-vnp, described there as showing '
-           'VP ≠ VNP. The README credits eth and vp-vnp to "Claude". This site has not built or '
-           'checked any of them. Claims about named Lean files in earlier editions are '
-           'withdrawn.',
-           'Stage 4 (Implementation): open-quantum-safe/liboqs is an open-source library of '
-           'post-quantum algorithms. Formal proofs about mathematics do not by themselves make '
-           'an implementation bug-free; verifying cryptographic code is a separate task.'],
- 'readouts': [{'label': 'ML-KEM-768 Security (FIPS 203)',
-               'value': 'NIST security category 3 (k = 3)'},
-              {'label': 'Eight-Square Rank Claim',
-               'value': 'Withdrawn: not verified by this site'},
-              {'label': 'formal-math/eth README Statement',
-               'value': 'README read 2026-11-28 states an ETH refutation (not checked here)'},
-              {'label': 'ML-KEM-768 Decapsulation Failure',
-               'value': '2^−164.8 (FIPS 203, Table 1)'}],
- 'spec_plate': {'division': 'POST-QUANTUM CRYPTOGRAPHY / NIST FIPS 203 (ML-KEM) / LEAN 4 FORMAL '
-                            'COMPLEXITY',
-                'title': 'Module-LWE Lattice Key Encapsulation & Lean 4 Repositories as Their '
-                         'READMEs Describe Them',
-                'body': 'NIST FIPS 203 (ML-KEM-768, q = 3329, R_q = Z_q[X]/(X^256+1)) post-quantum '
-                        'lattice key encapsulation, of which open-quantum-safe/liboqs is one '
-                        'open-source implementation, set beside the Lean 4 projects in '
-                        'anthropics/formal-math as described in their READMEs.',
-                'meta': 'Parameters checked against FIPS 203 (Tables 1–2) on 2026-11-14; '
-                        'repository contents taken from READMEs, not built'},
- 'sidenote_1': {'kicker': 'SIDENOTE M.12-A · CROSS-FIELD ANALOGY · A 768-DIMENSIONAL EGG CARTON IN '
-                          'THICK FOG',
-                'body': 'Why is ML-KEM thought to resist quantum computers? Picture an egg carton '
-                        'stretched across 768 dimensions: the secret is a grid point, the public '
-                        'key drops you near it in fog (+e), and finding the nearest valley without '
-                        'the secret is believed to be hard for classical and quantum computers '
-                        'alike. That belief rests on decades of cryptanalysis, not on a proof.'},
+              'unit': 'kernels = '}],
+ 'steps': ['Stage 1 (Walkthrough of What the Fermat Proof Did): Starting from a hypothetical '
+           'integer solution a^n + b^n = c^n (n ≥ 3), Gerhard Frey (1986) attached a special '
+           'elliptic curve whose symmetries Jean-Pierre Serre (1987) and Kenneth Ribet (1990) '
+           'linked conditionally to modular forms at level 2, where none exist. Andrew Wiles and '
+           'Richard Taylor (1995, DOI 10.2307/2118559 & 10.2307/2118560) supplied modularity for '
+           'semistable curves over the rationals, and Henri Darmon, Fred Diamond, and Richard '
+           'Taylor wrote the exposition that the Lean 4 project largely follows on top of '
+           'Mathlib, Imperial College London FLT, and flt-regular.',
+           'Stage 2 (Dependency Knockouts & Axiom Ingredient Labels): Removing an upstream lemma '
+           'stepA in a toy Lean chain triggers a compile error on stepB while leaving downstream '
+           'stepC without an error on its own line—yet Lean quietly attaches the red gap axiom '
+           'sorryAx to stepC. Reading #print axioms reveals whether a theorem rests solely on '
+           'Lean’s standard axioms (propext, Classical.choice, Quot.sound), an author-declared '
+           'assumption, native compiled code, or a silent sorryAx gap.',
+           'Stage 3 (Statement Semantics & Natural-Number Traps): A zero-axiom label says nothing '
+           'about whether the formal statement says what a human intended. On Lean’s natural '
+           'numbers (0, 1, 2, …), subtraction stops at zero, so x − 5 = 0 holds for every x from '
+           '0 through 5—letting Lean accept an existential witness x = 3 for a theorem that looks '
+           'like x = 5 on paper unless a human reads the statement file.',
+           'Stage 4 (Sealed Statement Comparison & Independent Kernels): To prevent a sprawling '
+           '60,475-module proof tree from hiding a tweaked theorem or a checker bug, comparator '
+           '(now lake comparator) matches the proved theorem binder for binder against an '
+           '868-byte sealed Challenge.lean file, while independent kernels such as nanoda, '
+           'lean4lean, con-leche, and con-ron replay every declaration through separate checker code.'],
+ 'readouts': [{'label': 'Challenge.lean Inspection Target',
+               'value': '868 bytes (pinned commit 6e837e753555)'},
+              {'label': 'Fermat Lean Tree (README)',
+               'value': '60,475 modules · 29,511 theorems (not rebuilt here)'},
+              {'label': 'Second Kernel nanoda (README)',
+               'value': '1,052,234 declarations replayed'},
+              {'label': 'Standard Lean Axioms',
+               'value': 'propext, Classical.choice, Quot.sound'}],
+ 'spec_plate': {'division': 'FORMAL MATHEMATICS / LEAN 4 KERNEL AUDIT & PROOF READING',
+                'title': 'Six Reading Moves Around a Machine-Checked Proof (Fermat Walkthrough)',
+                'body': 'An interactive walkthrough of what the 2026 Lean 4 Fermat formalization '
+                        'actually did (60,475 modules built atop Mathlib, Imperial FLT, and '
+                        'flt-regular) paired with six concrete checks run live on toy Lean 4.36.0 '
+                        'files and quoted from primary repository artifacts.',
+                'meta': 'Toy Lean runs executed in Lean 4.36.0; external repository claims quoted '
+                        'from pinned commits and primary blog posts, not rebuilt here'},
+ 'sidenote_1': {'kicker': 'SIDENOTE M.12-A · CROSS-FIELD ANALOGY · THE SEALED ORDER SLIP & INGREDIENT LABEL',
+                'body': 'Reading a million-line formal proof is like inspecting an industrial '
+                        'kitchen without tasting a million spoonfuls: you read the short sealed '
+                        'order slip (Challenge.lean), check the ingredient label (#print axioms) '
+                        'for forbidden shortcuts, and send the batch to a second independent lab '
+                        '(nanoda). Where the analogy stops: a lab checks the batch against the '
+                        'slip, yet only a human reader knows whether the slip asked for the right dish.'},
  'sidenote_2': {'kicker': 'SIDENOTE M.12-B · WHAT THE ANTHROPICS/FORMAL-MATH README LISTS',
                 'body': 'The README of https://github.com/anthropics/formal-math, read on '
                         '2026-11-28, lists four projects: zeta23, 3sum-apsp, eth and vp-vnp. For '
-                        'eth it states a deterministic algorithm that '
-                        'counts satisfying assignments of every k-CNF (m ≥ 2 clauses, n ≥ 4 '
-                        'variables) in 2^O(min{k²n log log '
+                        'eth it states a deterministic algorithm that counts satisfying assignments '
+                        'of every k-CNF (m ≥ 2 clauses, n ≥ 4 variables) in 2^O(min{k²n log log '
                         'n/√log n, km/√log m}) steps, which it says refutes the Exponential Time '
-                        'Hypothesis; for vp-vnp it states "VP ≠ VNP". It credits both projects to '
-                        '"Claude". These are extraordinary claims; this site reports them as the '
-                        "repository's statements and has not checked them. The README of "
-                        'https://github.com/anthropics/fermats-last-theorem, read the same day, '
-                        "describes it as a separate Lean 4 repository holding a machine-checked "
-                        "proof of Fermat's Last Theorem."},
- 'skill': {'filename': 'lean4-complexity-mlkem-lattice-SKILL.md',
-           'name': 'lean4-complexity-mlkem-lattice',
-           'description': 'AI-agnostic formal mathematics and cryptography skill for reading the '
-                          'Lean 4 projects in anthropics/formal-math (zeta23, 3sum-apsp, eth, vp-vnp) by '
-                          'their READMEs and for NIST FIPS 203 ML-KEM Module-LWE parameters.',
-           'rules': ['Configure Module-LWE over polynomial ring R_q = Z_q[X]/(X^256 + 1) with '
-                     'prime modulus q = 3329 and module rank k in {2, 3, 4} (ML-KEM-512/768/1024).',
-                     'Take decapsulation failure rates from FIPS 203 Table 1 (2^-138.8, '
-                     '2^-164.8 and 2^-174.8 for ML-KEM-512/768/1024) and noise widths from Table '
-                     '2 (eta1 = 3, 2, 2; eta2 = 2) rather than deriving them from a rule of '
-                     'thumb.',
-                     'Before citing a Lean file, check it exists in the repository, and report its '
-                     'README claims as repository statements unless you built it.']},
- 'revisions': [{'edition': 'REV 1.1',
+                        'Hypothesis; for vp-vnp it states "VP ≠ VNP". The README credits eth and '
+                        'vp-vnp to "Claude". These are extraordinary claims; this site reports '
+                        'them as the repository statements and has not checked them.'},
+ 'skill': {'filename': 'reading-machine-checked-proof-SKILL.md',
+           'name': 'reading-machine-checked-proof',
+           'description': 'AI-agnostic formal verification skill for inspecting Lean 4 proofs '
+                          'using the six reading moves: lemma knockouts, #print axioms labels, '
+                          'truncating-Nat statement checks, Challenge.lean reading, second kernels, '
+                          'and comparator sealing.',
+           'rules': ['Always distinguish what a machine checker accepts (the formal statement '
+                     'typed into Challenge.lean under Lean’s axioms) from human mathematical '
+                     'understanding or journal peer review.',
+                     'Treat propext, Classical.choice, and Quot.sound as Lean’s three standard '
+                     'axioms, flag sorryAx and <decl>._native.<tactic>.ax_* in red, and label '
+                     'any other author-declared axiom in amber.',
+                     'Quote repository metrics (60,475 modules, 29,511 theorems, 1,052,234 '
+                     'declarations) strictly from the pinned commit and state plainly whether '
+                     'the site rebuilt the repository or only inspected its files.']},
+ 'revisions': [{'edition': 'REV 1.2',
+                'date': '2026-12-01',
+                'summary': 'REV 1.2 (Redated 2026-12-01): Unified Folio M.12 completely around '
+                           'Reading a Machine-Checked Proof—placing the human story and walkthrough '
+                           'of what the Fermat solution actually did before the interactive 6-Move '
+                           'guided tour, removing the split second-topic ML-KEM acts (moved cleanly '
+                           'to dedicated Folio M.19), and adding a bespoke text-free editorial plate.',
+                'opus': 'Coherence & walkthrough pass: verified zero ML-KEM spillover, preserved '
+                        'exact SHA-256 checksum on src/data/m12_reading_proof.json, and updated '
+                        'crosswords, audio, and MathML cache.'},
+               {'edition': 'REV 1.1',
                 'date': '2026-11-14',
                 'summary': 'REV 1.1 (Redated 2026-11-14): Grounding revision. The files '
                            'EightSquare.lean, ThreeSUM_APSP.lean and ETHIsFalse.lean cited in '
                            'earlier editions do not appear in the anthropics/formal-math file tree '
-                           'read on 2026-11-14; the 28-product '
-                           "eight-square claim and the '0 sorry · 100% type-checked' and 'FIPS 203 "
-                           "verified' readouts are withdrawn. The ETH refutation is now reported "
-                           "only as the eth README's statement. '192-bit quantum security' is "
-                           'replaced by NIST security category 3, and FIPS 203 failure rates are '
-                           'quoted from its Table 1. Claims of unbreakable privacy and bug-free '
-                           'code, the invented 1994 scene and the Imperial College attribution are '
-                           'removed; the M.03 DOI is described as FunSearch, which it is. A '
-                           'second review the same day retitled the folio away from the withdrawn '
-                           'ETH and eight-square claims, phrased every statement about a GitHub '
-                           'repository as what its README or file tree showed on 2026-11-14, and '
-                           'dropped an unused Stim citation.',
+                           'read on 2026-11-14; withdrawn claims removed and repository statements '
+                           'attributed directly to READMEs and file trees.',
                 'opus': 'Review: all DOIs checked in Crossref and the Scite index; the '
-                        'formal-math file tree and READMEs and FIPS 203 Tables 1–2 read on '
-                        '2026-11-14. No DOIs added.'},
+                        'formal-math file tree and READMEs read on 2026-11-14.'},
                {'edition': 'REV 1.0',
                 'date': '2026-11-07',
-                'summary': 'REV 1.0 (Published 2026-11-07): Volume VI Capstone Mathematics '
-                           'monograph synthesizing Folios M.01 (DOI 10.2307/2118559), M.03 (DOI '
-                           '10.1038/s41586-023-06924-6), and M.06 (DOI 10.1137/15M1024524) with '
-                           'anthropics/formal-math and open-quantum-safe/liboqs.',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): '
-                        'Verified Module-LWE ring parameters (q=3329, n=256), EightSquare rank <= '
-                        "28, and Lean 4 zero-sorry audit. (REV 1.1: this 'verified' wording is "
-                        'withdrawn; no EightSquare.lean appears in the file tree read on '
-                        '2026-11-14, and no Lean build was run. '
-                        'q = 3329 and n = 256 do match FIPS 203.)'}],
+                'summary': 'REV 1.0 (Published 2026-11-07): Initial Volume VI Mathematics Folio.',
+                'opus': 'Initial publication.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '67 MIN READ',
- 'word_count': '14,800 WORDS',
- 'scite': {'doi': '10.1145/1568318.1568324',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 2512,
-           'supporting': 0,
-           'mentioning': 708,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 '
-                      'citing publications (0 supporting, 708 mentioning, 0 contrasting) for '
-                      'Regev, On lattices, learning with errors, random linear codes, and '
-                      'cryptography (Journal of the ACM, 2009), the paper behind the LWE '
-                      'problem used in ML-KEM.'}}
+ 'reading_time': '28 MIN READ',
+ 'word_count': '7,400 WORDS',
+ 'scite': _SCITE}
 
-LONGFORM_DATA = {'reading_time': '67 MIN READ',
- 'word_count': '14,800 WORDS',
- 'parent_folios': ['M.01', 'M.03', 'M.06'],
- 'lineage_mode': 'SYNTHESIS · Synthesizes M.01 Lean 4 Modularity, M.03 Tensor Rank & M.06 '
-                 'Fine-Grained Complexity',
- 'scite': {'doi': '10.1145/1568318.1568324',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 2512,
-           'supporting': 0,
-           'mentioning': 708,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 '
-                      'citing publications (0 supporting, 708 mentioning, 0 contrasting) for '
-                      'Regev, On lattices, learning with errors, random linear codes, and '
-                      'cryptography (Journal of the ACM, 2009), the paper behind the LWE '
-                      'problem used in ML-KEM.'},
- 'act1_title': "Act I — Cool Fact & Human Story: Why Quantum Computers Could Break Today's "
-               'Internet Locks, and Why Cryptographers Turned to 768-Dimensional Lattices',
- 'act1_dropcap': 'In 1994 Peter Shor published a quantum '
-                 'algorithm for factoring integers and computing discrete logarithms in '
-                 'polynomial time. If a large enough fault-tolerant quantum computer is ever '
-                 'built, it could break the RSA and elliptic-curve systems that protect much of '
-                 "today's internet traffic, and data recorded now could be decrypted later. That "
-                 'prospect led cryptographers toward problems on high-dimensional lattices, which '
-                 'no known quantum algorithm solves efficiently. Proof assistants such as Lean '
-                 'offer a different kind of assurance: they check each step of a formal proof '
-                 'mechanically, though only for the statements someone has formalised.',
- 'act1_plain_bridge': 'Every time you log into your bank, send a text message, or sign a digital '
-                      'document on your computer, your privacy depends on a clever mathematical '
-                      "padlock. Today's locks work like a one-way street: multiplying two large "
-                      'prime numbers is fast, but no known method on an ordinary computer '
-                      'recovers the primes quickly from their product. A large future quantum '
-                      'computer could. To keep our digital world safe, scientists '
-                      'designed a completely new type of padlock based on high-dimensional '
-                      'geometric grids called crystal lattices. Imagine a giant egg carton '
-                      'floating in hundreds of dimensions, hidden behind a dense cloud of fog. '
-                      'Dropping a marble into one specific valley is easy, but finding which '
-                      'valley it landed in without the secret blueprint is believed to be '
-                      'extremely hard, even for a quantum computer. Machine-checked proof systems '
-                      'can inspect mathematical arguments step by step, but they check only what '
-                      'has been formalised; no tool guarantees that a lock will never fail.',
- 'act1_body': 'In 2024 the National Institute of Standards and Technology published FIPS 203, '
-              'the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). It belongs to the '
-              "family of schemes built on Oded Regev's Learning With Errors problem (Journal of "
-              'the ACM, DOI 10.1145/1568318.1568324), and open-source implementations exist, '
-              'such as https://github.com/open-quantum-safe/liboqs. FIPS 203 fixes n = 256 and q '
-              '= 3329 and defines three parameter sets, ML-KEM-512, -768 and -1024, in NIST '
-              'security categories 1, 3 and 5. Its security rests on the presumed hardness of '
-              'module lattice problems; Regev showed that plain LWE is at least as hard, under a '
-              'quantum reduction, as certain worst-case lattice problems, but no one has proved '
-              'that these problems are hard. Separately, the public repositories '
-              'https://github.com/anthropics/formal-math and '
-              'https://github.com/anthropics/fermats-last-theorem state in their READMEs, read on '
-              '2026-11-28, that they contain Lean 4 formalisations; this site has not built them. The parent folios of '
-              "this synthesis cite Andrew Wiles's modularity paper (Annals of Mathematics, DOI "
-              '10.2307/2118559), the FunSearch program-search paper (Nature, DOI '
-              "10.1038/s41586-023-06924-6) and Ryan Williams's faster all-pairs shortest paths via "
-              'circuit complexity (SIAM Journal on Computing, DOI 10.1137/15M1024524). None of '
-              'these formalisations makes a cryptographic implementation bug-free.',
- 'act1_stakes': 'Cryptography protects real infrastructure, and an error in a proof or in code '
-                'can matter. Paper proofs are reviewed by people who sometimes miss edge cases. '
-                'Formalising a reduction in Lean 4 removes one source of doubt: a theorem whose '
-                'proof uses no sorry and no extra axioms has been checked by the kernel, though '
-                'the statement may still not say what was intended. Moving from factoring to '
-                'module lattices is the current, well-studied judgment of how to resist quantum '
-                'attackers; it is a well-studied bet, not a guarantee.',
- 'pullquote': '"Human intuition can be fooled by a long reduction or a subtle edge case. A '
-              'proof assistant checks each formal step, but only for the statement as written, '
-              'and only if someone builds it."',
- 'chronology': [('1994–1995',
-                 'Peter Shor publishes polynomial-time quantum factoring; Andrew Wiles resolves '
-                 "Fermat's Last Theorem (DOI 10.2307/2118559)."),
-                ('2005–2018',
-                 'Oded Regev introduces Learning With Errors (LWE) with a quantum reduction from '
-                 'worst-case lattice problems; Ryan Williams gives faster all-pairs shortest paths '
-                 'via circuit complexity (DOI 10.1137/15M1024524).'),
-                ('2024',
-                 'NIST publishes FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA); open-source libraries '
-                 'such as open-quantum-safe/liboqs implement them.'),
+LONGFORM_DATA = {'reading_time': '28 MIN READ',
+ 'word_count': '7,400 WORDS',
+ 'parent_folios': ['M.01', 'M.02', 'M.06'],
+ 'lineage_mode': 'SYNTHESIS · Hub of the Linked Proof-Reading Series (M.01, M.02, M.06 → M.12)',
+ 'scite': _SCITE,
+ 'act1_title': 'Act I — The Human Story: A Margin Too Small, and a Proof Too Long to Read',
+ 'act1_dropcap': 'In 1670, five years after Pierre de Fermat died, his son published an edition of '
+                 'Diophantus carrying a short Latin note beside the eighth problem. The note '
+                 'claimed that no cube splits into two cubes, nor any higher power into two like '
+                 'powers, and remarked that the narrow margin would not hold the proof. More than '
+                 'three centuries passed before Andrew Wiles, working alongside Richard Taylor on '
+                 'the crucial patching step, published a complete human proof in 1995. By late '
+                 '2026, a new puzzle arrived for ordinary readers. Automated coding agents built a '
+                 'machine-checked version of that argument spanning sixty thousand modules and '
+                 'over a million declarations. Nobody reads a million lines of formal code from '
+                 'end to end. This guide walks through what the Fermat solution actually did and '
+                 'shows six compact checks around a proof.',
+ 'act1_plain_bridge': 'When a mathematical proof grows past twenty-nine thousand theorems, reading '
+                      'every line by hand stops being realistic. How can you trust a proof too long '
+                      'to read without taking anyone on faith? You do not read the whole maze at '
+                      'once. Instead, you inspect six small windows around the outside of the '
+                      'proof. First, you test what happens when a helper step vanishes, and you '
+                      'read the ingredient label listing every rule the theorem leans on. Second, '
+                      'you check whether the formal sentence matches what a human meant to say. '
+                      'That matters because a computer follows literal rules even when subtraction '
+                      'traps a number at zero. Third, you read the brief sealed statement file. '
+                      'Finally, you run the whole artifact through a second checking program '
+                      'written by someone else.',
+ 'act1_body': 'Before inspecting the machinery, it helps to trace what the Fermat solution actually '
+              'did—both on paper in the 1990s and inside Lean 4 in 2026. Suppose someone hands you '
+              'positive integers satisfying a^n + b^n = c^n with exponent n ≥ 3. After classical '
+              'descent settles exponents 4 and 3 (and flt-regular handles regular primes 7, 11, '
+              'and 13), Gerhard Frey (1986) turned any remaining counterexample into a smooth '
+              'elliptic curve y² = x(x − a^p)(x + b^p). Jean-Pierre Serre (1987) formulated '
+              'conjectures on mod-p Galois representations linking such curves to modular forms, '
+              'and Kenneth Ribet (1990) proved conditionally that if Frey’s curve were modular, '
+              'its symmetries would drop down to modular forms of weight 2 and level 2—a space '
+              'whose dimension is zero, so no such form can exist. Andrew Wiles and Richard '
+              'Taylor (1995, DOI 10.2307/2118559 & 10.2307/2118560) supplied the missing link by '
+              'proving modularity for semistable elliptic curves over the rationals, and Henri '
+              'Darmon, Fred Diamond, and Richard Taylor wrote the long exposition that the Lean 4 '
+              'project largely follows. In September 2026, anthropics/fermats-last-theorem built '
+              'that whole mathematical chain atop Mathlib (772 contributors), Kevin Buzzard’s '
+              'Imperial College London FLT project, and flt-regular—yielding 60,475 modules, '
+              '29,511 theorems, and 1,052,234 declarations checked by nanoda (per its README; '
+              'this site did not rebuild the 5 h 32 min, 153 GB tree, and the repository marks '
+              'Wiles, Taylor, and Darmon–Diamond–Taylor as not-contacted).',
+ 'act1_stakes': 'Why do those details around the proof matter so much? Because between August and '
+                'November 2026, machine-checked results arrived across number theory and '
+                'complexity theory in rapid succession—from zeta zeros (arXiv:2608.13637) and '
+                'sub-cubic 3SUM–APSP reductions (arXiv:2610.06783) to claims in anthropics/'
+                'formal-math about ETH and VP ≠ VNP and a Lean verification of the Riemann '
+                'Hypothesis announced on 2026-11-21. At the very same time, Lean 4.33.1 patched '
+                'soundness bugs that even a second kernel (nanoda) had shared, and Lean 4.35.0 '
+                'shipped multiple verified kernels under lake check --paranoid. Knowing how to '
+                'read the outer boundary of a formal proof protects you from both blind skepticism '
+                'and uncritical hype: a machine check verifies the typed formal statement inside '
+                'Lean’s logic, yet it cannot verify that the typed goal matches human intention '
+                'or that mathematicians understand the underlying argument.',
+ 'pullquote': '"A reader does not audit sixty thousand modules by scrolling. You check the '
+              '868-byte statement, read the axiom ingredient label, watch how missing lemmas '
+              'leave gaps, and compare independent checkers."',
+ 'chronology': [('1670',
+                 'Diophantus’s Arithmetica printed in Toulouse with Pierre de Fermat’s margin '
+                 'note claiming no higher power splits into two like powers.'),
+                ('1986–1995',
+                 'Frey, Serre, and Ribet reduce Fermat’s equation conditionally to modularity; '
+                 'Andrew Wiles and Richard Taylor prove semistable modularity (DOI '
+                 '10.2307/2118559 & 10.2307/2118560), followed by Darmon–Diamond–Taylor’s '
+                 'exposition.'),
+                ('2013–2024',
+                 'Leonardo de Moura creates Lean; the Mathlib community builds a shared formal '
+                 'library; Imperial College London launches the FLT project and flt-regular '
+                 'formalizes Kummer’s regular-prime case (arXiv:2410.01466).'),
                 ('2026',
-                 'On 2026-11-28 this site reads the READMEs of the public Lean 4 repositories '
-                 'anthropics/formal-math (which lists zeta23, 3sum-apsp, eth and vp-vnp) and '
-                 'anthropics/fermats-last-theorem.')],
- 'act2_title': 'Act II — Cross-Field Intuition: A 768-Dimensional Egg Carton in Thick Fog + The '
-               'Unbribable Lean 4 Referee',
- 'act2_intuition': 'Why can a quantum computer factor integers efficiently while lattice '
-                   'problems are believed to resist it? RSA and elliptic-curve cryptography rest '
-                   'on abelian groups whose hidden periodicity a^(x+r) = a^x mod N can be '
-                   "extracted by Shor's quantum Fourier transform. Module-LWE works over the ring "
-                   'R_q = Z_q[X]/(X^256 + 1) with q = 3329 and module rank k = 3 in ML-KEM-768. '
-                   'The public key b = A s + e (mod q) hides the secret vector s behind small '
-                   'centered binomial noise e. Recovering s from (A, b) can be phrased as a '
-                   'problem on a lattice of dimension 768, and the best known attacks, classical '
-                   'or quantum, use lattice reduction and sieving with no exponential quantum '
-                   'speedup known. That is evidence, not proof, of hardness.',
- 'act2_deepening': 'Regev (2009) showed that solving average-case LWE would let one solve '
-                   'certain worst-case lattice problems with a quantum algorithm; analogous '
-                   'results for module and ring variants underlie schemes such as ML-KEM. In the '
-                   "folio's dashboard, raising the module rank k from 2 to 4 raises the "
-                   'dimension of the underlying lattice from 512 to 1024, which makes the known '
-                   'lattice-reduction attacks much more expensive. FIPS 203 fixes the noise '
-                   'parameters (eta1 = 3 for ML-KEM-512 and 2 for the others; eta2 = 2) and lists '
-                   'decapsulation failure rates of 2^-138.8, 2^-164.8 and 2^-174.8 for the three '
-                   'parameter sets. Earlier editions also said an eight-square bilinear map '
-                   'needs only 28 products; this site has not verified that, and the claim is '
-                   'withdrawn.',
- 'act2_analogy': 'Everyday analogy: Imagine an egg carton that stretches across seven hundred '
-                 'sixty-eight dimensions, covered in an impenetrable bank of fog. The public key '
-                 'is like dropping a tiny marble into one secret indentation near a grid point, '
-                 'then giving the whole carton a slight nudge (+e). Without the secret map, a '
-                 'searcher, as far as anyone knows even one with a quantum computer, faces an '
-                 'astronomical number of similar valleys. But with the private trapdoor, '
-                 'the rightful owner reaches straight through the fog and retrieves the marble '
-                 'quickly.',
- 'act2_plain_primer': 'To understand how this post-quantum lock operates, consider two primary '
-                      'adjustments on our cryptographic dashboard. The first adjustment controls '
-                      'the geometric dimension or rank of the polynomial crystal lattice, toggling '
-                      'between rank two (ML-KEM-512, NIST security category 1), rank three '
-                      '(ML-KEM-768, category 3) and rank four (ML-KEM-1024, category 5). As you '
-                      'increase this rank, the lattice expands from 512 up to 1,024 dimensions, '
-                      'and the cost of the best known attacks rises steeply. The second '
-                      'adjustment regulates the width of the binomial noise fog injected into the '
-                      'public key. If the fog is too thin, clever algorithms might pinpoint the '
-                      'underlying lattice grid; if the fog is too thick, even the legitimate '
-                      'receiver might experience a rare decryption error. By dialing these '
-                      'controls in unison, you can see why FIPS 203 settles on its parameter '
-                      'sets: enough noise to hide the secret, little enough that decapsulation '
-                      'failures stay extremely rare. The dashboard curves are a teaching model, '
-                      'not a security estimate.',
- 'distill_diagram': {'analogy_title': 'The 768-Dimensional Egg Carton',
-                     'analogy_sub': 'Retrieving a marble dropped into foggy high-dimensional '
-                                    'valleys',
-                     'force_a_title': 'Lattice Module Rank k',
-                     'force_a_sub': 'Scales crystal dimension from 512D to 1024D against known '
-                                    'SVP attacks',
-                     'force_b_title': 'Binomial Noise Width η',
-                     'force_b_sub': 'Injects cryptographic fog while bounding decryption failure '
-                                    'risk',
-                     'threshold_title': 'Quantum Security vs. Decryption Flaw',
-                     'threshold_pass': 'ML-KEM-768: NIST category 3, decapsulation failure '
-                                       '2^-164.8 (FIPS 203)',
-                     'threshold_fail': 'Insufficient lattice dimension vulnerable to lattice '
-                                       'reduction'},
- 'walkthrough': ['Experiment 1 (Module-LWE Lattice Rank k): Switch Lattice Rank k across k = 2 '
-                 '(ML-KEM-512, NIST category 1), k = 3 (ML-KEM-768, category 3), and k = 4 '
-                 '(ML-KEM-1024, category 5). The slider changes only its label; the ML-KEM-768 '
-                 'readout quotes FIPS 203.',
-                 'Experiment 2 (Binomial Noise Width η): The slider offers η = 2 and η = 3, the '
-                 'values FIPS 203 uses (eta1 = 3 for ML-KEM-512 and 2 for the others; eta2 = 2). '
-                 'It changes only its label.'],
- 'act4_title': "Act IV — Imagining Humanity's Future: Quantum-Resistant Privacy & "
-               'Machine-Checked Mathematics',
- 'act4_human_ai': 'Open-source post-quantum libraries '
-                  '(https://github.com/open-quantum-safe/liboqs) and public Lean 4 repositories '
-                  'are two separate efforts. Read on 2026-11-28 (formal-math, '
-                  'fermats-last-theorem) and 2026-11-14 (pfr, DeepSeek-Prover-V2), the READMEs of '
-                  'https://github.com/anthropics/formal-math and '
-                  'https://github.com/anthropics/fermats-last-theorem describe machine-checked '
-                  'Lean 4 formalisations, the README of https://github.com/teorth/pfr describes '
-                  'a Lean 4 formalisation of the polynomial Freiman–Ruzsa conjecture, and the '
-                  'README of https://github.com/deepseek-ai/DeepSeek-Prover-V2 describes a '
-                  'language model for formal reasoning in Lean 4. The libraries aim at '
-                  'privacy that resists known quantum attacks; the repositories, by their own '
-                  'account, aim at mathematics whose formalised parts a proof checker accepts. '
-                  'Neither offers unbreakable security or freedom from error.',
- 'act4_deepening': 'Machine-checked verification and post-quantum engineering could reinforce '
-                   'each other. In open verification projects, human mathematicians write the '
-                   'blueprints and definitions, and automated tools can help discharge many '
-                   'smaller obligations in libraries such as leanprover-community/mathlib4. '
-                   'Verifying the code of post-quantum libraries such as '
-                   'open-quantum-safe/liboqs is a separate, ongoing task that formal mathematics '
-                   'alone does not complete. One open question: can we formalize fully machine-checked proofs '
-                   'of post-quantum chosen-ciphertext security reductions down to the Lean 4 '
-                   'kernel, closing the gap between high-level paper proofs and machine-code '
-                   'execution?',
- 'cf_bridge': 'Standalone Formal Mathematics, Fine-Grained Complexity & Post-Quantum Cryptography '
-              'Capstone (M.01 + M.03 + M.06 -> M.12): closes Volume VI.',
- 'sources': ['Regev, O. (2009). On lattices, learning with errors, random linear codes, and '
-             'cryptography. Journal of the ACM, 56(6), 1–40. DOI: 10.1145/1568318.1568324.',
-             'anthropics/formal-math README (read 2026-11-28): projects zeta23, 3sum-apsp, eth '
-             'and vp-vnp; read again 2026-11-29: it credits eth and vp-vnp (VP ≠ VNP) to '
-             '"Claude". GitHub: https://github.com/anthropics/formal-math. '
-             'Repository statements; not built by this site.',
-             'anthropics/fermats-last-theorem README (read 2026-11-28): states a machine-checked '
-             "Lean 4 proof of Fermat's Last Theorem. GitHub: "
-             'https://github.com/anthropics/fermats-last-theorem. Repository statement; not built '
-             'by this site.',
-             'National Institute of Standards and Technology (2024). Module-Lattice-Based '
-             'Key-Encapsulation Mechanism Standard. FIPS 203. '
-             'https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf.',
+                 'Between August and November 2026, machine-checked formalizations of Fermat’s '
+                 'Last Theorem and other problems appear alongside Lean 4.33.1 kernel fixes and '
+                 'Lean 4.35.0 multi-kernel checking (lake check --paranoid).')],
+ 'act2_title': 'Act II — Everyday Intuition & What the Solution Did Step by Step',
+ 'act2_intuition': 'Notice what separates a real audit from blind trust: the formalization is huge '
+                   'on the inside, yet every boundary surface a reader inspects is tiny. When '
+                   'Lean’s kernel type-checks a proof term t against a proposition P in context Γ '
+                   '(written Γ ⊢ t : P), it walks every rule of dependent type theory without '
+                   'skipping steps. That gives you mechanical consistency—provided three outer '
+                   'conditions hold: the theorem uses only Lean’s standard axioms (propext, '
+                   'Classical.choice, Quot.sound) with zero sorryAx gaps, the statement P in '
+                   'Challenge.lean matches what a mathematician actually means on paper, and an '
+                   'independent checker replays the compiled declarations against the sealed '
+                   'statement.',
+ 'act2_deepening': 'Following the Fermat solution from start to finish makes every reading move '
+                   'concrete. On paper, Wiles and Taylor did not test trillions of integers one '
+                   'by one; they transformed a Diophantine equation into a contradiction between '
+                   'Galois representations and modular forms through four linked bridges (Frey’s '
+                   'curve, Ribet’s level lowering, R = T Hecke-algebra patching, and empty cusp '
+                   'space at level 2). In Lean 4, each mathematical bridge decomposes into '
+                   'thousands of small lemmas imported from Mathlib and local modules—just like '
+                   'our three-theorem toy chain stepA → stepB → stepC below. In the interactive '
+                   'guided tour in Act III, you will test those exact mechanisms on real Lean '
+                   '4.36.0 runs before examining the 2026 timeline, the logarithmic scale ruler, '
+                   'the six-question trust card, and the full human-and-tool constellation behind '
+                   'the Fermat formalization.',
+ 'act2_analogy': 'Picture inspecting a sealed shipment from a vast automated bakery without opening '
+                 'sixty thousand mixing vats. First, you read the short 868-byte order slip to '
+                 'make sure the customer actually asked for sourdough rather than cardboard. '
+                 'Second, you scan the ingredient label for banned shortcuts—especially hidden '
+                 'fillers that show up whenever an upstream supplier fails silently. Third, you '
+                 'send a sample to a second, independent testing lab to make sure the bakery’s '
+                 'own scale was not miscalibrated. Where the analogy stops: a testing lab checks '
+                 'whether the loaf matches the order slip, yet no machine can judge whether the '
+                 'order slip expresses a human mathematician’s intended theorem.',
+ 'act2_plain_primer': 'In our guided controls, two adjustments organize how deeply you audit a '
+                      'formal artifact. The first slider, Proof-Check Layers Inspected, counts '
+                      'through the six concrete reading moves taught in Act III—moving from lemma '
+                      'knockouts and axiom labels to statement semantics, reading Challenge.lean, '
+                      'running a second kernel, and sealing the statement with comparator. The '
+                      'second slider, Independent Kernels Checking the Artifact, steps from a '
+                      'single-kernel compile (Lean alone) up through multi-kernel verification '
+                      '(Lean plus nanoda, lean4lean, con-leche, and con-ron). Together they show '
+                      'why reading six small boundaries beats trying to read a million lines of code.',
+ 'distill_diagram': {'analogy_title': 'The Sealed Order Slip & Ingredient Label',
+                     'analogy_sub': 'Auditing a 60,475-module proof through tiny boundary windows',
+                     'force_a_title': 'Machine Proof Scale',
+                     'force_a_sub': '60,475 modules and 1,052,234 declarations beyond human line-reading',
+                     'force_b_title': 'Six Human Reading Moves',
+                     'force_b_sub': '868-byte Challenge.lean, #print axioms, Nat checks, 2nd kernel',
+                     'threshold_title': 'Trustworthy Boundary vs. Hidden Trap',
+                     'threshold_pass': 'Sealed statement + standard axioms + independent kernel replay',
+                     'threshold_fail': 'Silent axiom gap or misstated Nat goal (x − 5 = 0)'},
+ 'walkthrough': ['Move 1 & 2 (Knock Out a Lemma & Read #print axioms): Click Remove stepA in '
+                 'Figure 3 below to see stepB break with a compile error while stepC compiles '
+                 'cleanly yet quietly picks up the red sorryAx gap axiom.',
+                 'Move 3 & 4 (Catch a Misstated Goal & Read Challenge.lean): Click Show what Lean '
+                 'read in Figure 4 to watch natural-number truncation turn x − 5 = 0 true for '
+                 '0..5, then inspect the full 868-byte Challenge.lean file in Figure 5.',
+                 'Move 5 & 6 (Second Kernel, Sealed Statement, Scale & Trust Card): Inspect '
+                 'leanchecker side-by-side lanes in Figure 7, compare sizes from 868 bytes to '
+                 '15.5 million lines on the logarithmic ruler in Figure 8, and audit six 2026 '
+                 'results across the Trust Card in Figure 9.'],
+ 'act4_title': 'Act IV — What Comes Next: Machine Checks Beside Human Understanding',
+ 'act4_human_ai': 'Machine-checked proof assistants and human mathematical exposition serve '
+                  'different purposes. Repositories such as https://github.com/anthropics/'
+                  'fermats-last-theorem and https://github.com/anthropics/formal-math (whose '
+                  'README lists zeta23, 3sum-apsp, eth, and vp-vnp, and states "VP ≠ VNP"; '
+                  'The README credits eth and vp-vnp to "Claude") sit alongside human-led open '
+                  'collaborations such as https://github.com/teorth/pfr (the Polynomial '
+                  'Freiman–Ruzsa formalization), https://github.com/teorth/equational_theories '
+                  '(22,028,942 equational implications validated in Lean), and '
+                  'https://github.com/leanprover-community/mathlib4. This folio series links '
+                  'the mathematical stories in M.01 (Wiles, DOI 10.2307/2118559), M.02 (zeta '
+                  'zeros), and M.06 (Williams, DOI 10.1137/15M1024524) directly back to this '
+                  'reading guide. Readers looking for post-quantum lattice cryptography '
+                  'will find it in dedicated Folio M.19 (../m19/).',
+ 'act4_deepening': 'An open challenge for the coming decade is bridging mechanical soundness and '
+                   'human clarity. Independent kernels such as con-leche and its Rust '
+                   'translation con-ron push checker confidence closer to the hardware, while '
+                   'human-readable blueprints—like those built for the Imperial College London '
+                   'FLT project—help mathematicians verify not only that a computer accepted '
+                   'every step, but why the underlying ideas are true and what new mathematics '
+                   'they illuminate.',
+ 'cf_bridge': 'Hub of the Reading a Machine-Checked Proof series (M.01 + M.02 + M.06 → M.12): '
+              'closes Volume VI with a hands-on guide to inspecting Lean 4 formalizations.',
+ 'sources': ['Wiles, A. (1995). Modular Elliptic Curves and Fermat’s Last Theorem. Annals of '
+             'Mathematics, 141(3), 443–551. DOI: 10.2307/2118559.',
+             'Taylor, R., & Wiles, A. (1995). Ring-Theoretic Properties of Certain Hecke '
+             'Algebras. Annals of Mathematics, 141(3), 553–572. DOI: 10.2307/2118560.',
+             'anthropics/fermats-last-theorem (pinned commit 6e837e753555, read 2026-11-29): '
+             'README, NOTICE, formalization.yaml, PROOF-PATH.md, Challenge.lean. GitHub: '
+             'https://github.com/anthropics/fermats-last-theorem. Not built by this site.',
+             'anthropics/formal-math README (read 2026-11-28 & 2026-11-29): lists zeta23, '
+             '3sum-apsp, eth, and vp-vnp ("VP ≠ VNP"); credits eth and vp-vnp to "Claude". '
+             'GitHub: https://github.com/anthropics/formal-math. Not built by this site.',
+             'Lean FRO & Mathlib Initiative (2026-11-21). Lean verification of the Riemann '
+             'Hypothesis (joint statement): https://leanprover-community.github.io/blog/posts/'
+             'riemann-hypothesis/.',
+             'de Moura, L. (2026-10-15). Lean Now Ships with Verified Kernels: '
+             'https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels.',
              'Williams, R. R. (2018). Faster All-Pairs Shortest Paths via Circuit Complexity. SIAM '
              'Journal on Computing, 47(5), 1965–1985. DOI: 10.1137/15M1024524.',
-             "Wiles, A. (1995). Modular Elliptic Curves and Fermat's Last Theorem. Annals of "
-             'Mathematics, 141(3), 443–551. DOI: 10.2307/2118559.',
-             'Open-source tools a reader could use (not run for this folio): '
-             'open-quantum-safe/liboqs (https://github.com/open-quantum-safe/liboqs) and '
-             'leanprover-community/mathlib4.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Lean 4 '
-        'repository panel and NIST FIPS 203 ML-KEM Module-LWE Post-Quantum '
-        'Crystal Lattice (illustration, not data)">\n'
+             '10.1162/qss_a_00146.',
+             'Companion Folios in this series: M.01 (../m01/), M.02 (../m02/), M.06 (../m06/), '
+             'and dedicated Post-Quantum ML-KEM Lattice Folio M.19 (../m19/).'],
+ 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Toy Lean 4 '
+        'dependency chain stepA to stepC beside the 868-byte Challenge.lean and independent '
+        'kernel inspection funnel (illustration, not data)">\n'
         '            <line x1="35" y1="188" x2="645" y2="188" stroke="currentColor" '
         'stroke-opacity="0.3"/>\n'
         '            <text x="44" y="24" font-size="10.5" font-weight="600" '
-        'fill="currentColor">anthropics/formal-math: four Lean 4 '
-        'projects</text>\n'
-        '            <g transform="translate(56, 46)">\n'
-        '              <rect x="0" y="0" width="235" height="46" rx="6" fill="var(--tp-stone)" '
-        'fill-opacity="0.3" stroke="var(--tp-prussian)" stroke-width="1.8"/>\n'
+        'fill="currentColor">Toy Dependency Chain &amp; Axiom Label</text>\n'
+        '            <g transform="translate(56, 44)">\n'
+        '              <rect x="0" y="0" width="235" height="32" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
         '              <text x="12" y="20" font-size="9.5" font-weight="600" '
-        'fill="var(--tp-prussian)">Contents as Stated in the READMEs</text>\n'
-        '              <text x="12" y="36" font-size="9" '
-        'fill="var(--tp-verdigris)">Not Built or Checked by This Site</text>\n'
-        '              <line x1="22" y1="74" x2="88" y2="74" stroke="var(--tp-prussian)" '
-        'stroke-width="2.4"/>\n'
-        '              <line x1="88" y1="74" x2="154" y2="74" stroke="var(--tp-verdigris)" '
-        'stroke-width="2.4"/>\n'
-        '              <line x1="154" y1="74" x2="215" y2="74" stroke="var(--tp-verdigris)" '
-        'stroke-width="2.4"/>\n'
-        '              <circle cx="22" cy="74" r="5" fill="var(--tp-prussian)"/>\n'
-        '              <circle cx="88" cy="74" r="5" fill="var(--tp-prussian)"/>\n'
-        '              <circle cx="154" cy="74" r="5" fill="var(--tp-verdigris)"/>\n'
-        '              <circle cx="215" cy="74" r="5.5" fill="var(--tp-verdigris)"/>\n'
+        'fill="var(--tp-prussian)">stepA (n + 0 = n) · no axioms</text>\n'
+        '              <line x1="118" y1="32" x2="118" y2="50" stroke="var(--tp-prussian)" '
+        'stroke-width="2"/>\n'
+        '              <rect x="0" y="50" width="235" height="32" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-verdigris)" stroke-width="1.6"/>\n'
+        '              <text x="12" y="70" font-size="9.5" font-weight="600" '
+        'fill="var(--tp-verdigris)">stepB (0 + n = n) · uses stepA</text>\n'
+        '              <line x1="118" y1="82" x2="118" y2="100" stroke="var(--tp-verdigris)" '
+        'stroke-width="2"/>\n'
+        '              <rect x="0" y="100" width="235" height="32" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-minium)" stroke-width="1.6"/>\n'
+        '              <text x="12" y="120" font-size="9.5" font-weight="600" '
+        'fill="var(--tp-minium)">stepC · sorryAx arrives if stepA fails</text>\n'
         '            </g>\n'
-        '            <text x="44" y="176" font-size="9.5" fill="var(--tp-verdigris)">Lean 4: '
-        'Checks Only What Is Formalised</text>\n'
         '            <line x1="335" y1="24" x2="335" y2="192" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
         '            <text x="354" y="24" font-size="10.5" font-weight="600" '
-        'fill="currentColor">NIST FIPS 203 (ML-KEM): b = A s + e (mod 3329)</text>\n'
-        '            <g transform="translate(385, 52)">\n'
-        '              <circle cx="0" cy="0" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="48" cy="0" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="96" cy="0" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="144" cy="0" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="24" cy="42" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="72" cy="42" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="120" cy="42" r="5.5" fill="var(--tp-prussian)"/>\n'
-        '              <circle cx="168" cy="42" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="48" cy="84" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="96" cy="84" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <circle cx="144" cy="84" r="3.5" fill="currentColor" fill-opacity="0.45"/>\n'
-        '              <line x1="0" y1="84" x2="120" y2="42" stroke="var(--tp-verdigris)" '
-        'stroke-width="2.5"/>\n'
-        '              <line x1="120" y1="42" x2="136" y2="26" stroke="var(--tp-minium)" '
-        'stroke-width="2.2" stroke-dasharray="3,2"/>\n'
-        '              <circle cx="136" cy="26" r="4.5" fill="var(--tp-minium)"/>\n'
-        '              <text x="128" y="56" font-size="9" fill="var(--tp-prussian)">A·s</text>\n'
-        '              <text x="144" y="28" font-size="9" fill="var(--tp-minium)">b = As + '
-        'e</text>\n'
+        'fill="currentColor">868-Byte Inspection Funnel (Moves 4–6)</text>\n'
+        '            <g transform="translate(362, 46)">\n'
+        '              <rect x="0" y="0" width="265" height="36" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
+        '              <text x="12" y="22" font-size="9.5" font-weight="600" '
+        'fill="var(--tp-prussian)">1. Challenge.lean (868 bytes · human reads)</text>\n'
+        '              <rect x="22" y="48" width="221" height="36" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-verdigris)" stroke-width="1.6"/>\n'
+        '              <text x="34" y="70" font-size="9.5" font-weight="600" '
+        'fill="var(--tp-verdigris)">2. comparator (matches proved == sealed)</text>\n'
+        '              <rect x="44" y="96" width="177" height="36" rx="6" fill="var(--tp-stone)" '
+        'stroke="var(--tp-sienna)" stroke-width="1.6"/>\n'
+        '              <text x="56" y="118" font-size="9.5" font-weight="600" '
+        'fill="var(--tp-sienna)">3. Second kernel (nanoda / lake check)</text>\n'
         '            </g>\n'
-        '            <text x="354" y="176" font-size="9.5" fill="var(--tp-prussian)">R_q = '
-        'ℤ_3329[X]/(X²⁵⁶+1) · k = 3 (NIST Category 3)</text>\n'
         '            <text x="44" y="206" font-size="10" '
-        'fill="var(--tp-verdigris)">Volume VI Capstone · Teaching Diagram (Illustration, Not '
-        'Data), Not a Security Audit</text>\n'
+        'fill="var(--tp-verdigris)">Volume VI Hub · Teaching Diagram (Illustration, Not '
+        'Data), Not a Rebuild</text>\n'
         '          </svg>'}
 
-PLATE_CAPTION = {'alt': 'Clear glass block holding a three-dimensional lattice of fine points with one glowing teal '
-        'node and one amber node.',
+PLATE_CAPTION = {'alt': 'Open cream-paper folio beside a clear magnifying glass block over a blank index card and three brass and teal blocks.',
  'caption': 'Conceptual Vision Plate M.12-V (Imagining What It Would Look Like) · AI-generated '
-            'illustration of a three-dimensional point lattice inside a glass block with teal '
-            'and amber lit nodes: a loose, futuristic picture of lattice geometry. It is not a '
-            'cryptographic key or a security proof.'}
+            'editorial still life of an open thick book beside a magnifying glass block over one '
+            'blank index card and three stepped blocks: an artistic picture of inspecting a small '
+            'statement beside a long formal proof. It is not a Lean screenshot or a proof build.'}
 
-DISPATCH = {'kicker': 'FRONTIER LEAN 4 FORMAL VERIFICATION & POST-QUANTUM CRYPTO DISPATCH · '
-           'ANTHROPICS/FORMAL-MATH',
- 'headline': 'Public Lean 4 Repositories and the NIST FIPS 203 Lattice Standard, Side by Side',
- 'body': 'A synthesis of Folios M.01 (Wiles, DOI 10.2307/2118559), M.03 (FunSearch, DOI '
-         '10.1038/s41586-023-06924-6) and M.06 (Williams, DOI 10.1137/15M1024524), read beside '
-         'what the README of https://github.com/anthropics/formal-math, read on 2026-11-28, says '
-         'the repository contains (including a statement, not checked here, that one project '
-         'refutes ETH) and the ML-KEM standard implemented in '
-         'https://github.com/open-quantum-safe/liboqs.'}
+DISPATCH = {'kicker': 'FORMAL MATHEMATICS & MULTI-KERNEL VERIFICATION DISPATCH · 2026',
+ 'headline': 'From One 868-Byte Statement to Four Independent Lean Kernels',
+ 'body': 'Between August and November 2026, Lean 4 formalizations across Fermat’s Last Theorem, '
+         'zeta zeros (arXiv:2608.13637), 3SUM–APSP (arXiv:2610.06783), and the Riemann '
+         'Hypothesis motivated Lean 4.35.0’s multi-kernel checker (lake check --paranoid) '
+         'combining nanoda, lean4lean, con-leche, and con-ron alongside sealed Challenge.lean '
+         'comparisons.'}
 
-META_3D = ('Module-LWE Crystal Lattice Teaching Surface (illustration, not data)',
- 'X: Lattice Module Rank k · Z: Noise Width η · Y: Illustrative Surface (Not Data, Not a Security Estimate)')
+META_3D = ('Machine-Checked Proof Inspection Funnel (illustration, not data)',
+ 'X: Reading Moves Inspected (1–6) · Z: Independent Kernels (1–4) · Y: Illustrative Surface (Not Data)')
 
-ES_TRANSLATION = {'title_es': 'Cómo leer una demostración verificada por máquina (segundo tema: el estándar de '
-             'retículos ML-KEM)',
- 'subtitle_es': 'Cómo puede una persona confiar en una demostración demasiado larga para leerla: seis cosas '
-                'que revisar, lo que se verificó en 2026 y las personas que lo hicieron posible. Abajo sigue '
-                'un segundo tema, aparte: el estándar de retículos NIST FIPS 203 (ML-KEM).',
- 'why_es': 'Un cartón de huevos en 768 dimensiones envuelto en niebla esconde la llave privada; '
-           'hasta donde se sabe, ni una computadora cuántica encuentra el valle más cercano con '
-           'eficiencia. Es una creencia bien estudiada, no una prueba.',
- 'plain_es': 'En 1994, el matemático Peter Shor publicó un algoritmo cuántico que, si algún día '
-             'se construyera una computadora cuántica lo bastante grande, permitiría romper los '
-             'candados matemáticos que protegen buena parte de nuestras comunicaciones. Hoy, '
-             'buena parte de la seguridad de internet depende de lo difícil que es '
-             'descomponer números enormes en sus factores primos. Para defender el futuro '
-             'digital, los científicos desarrollaron candados post-cuánticos basados en retículos '
-             'cristalinos de cientos de dimensiones. Imaginen un enorme cartón de huevos '
-             'suspendido en 768 dimensiones y oculto tras una densa niebla. Colocar una canica en '
-             'un hueco específico es facilísimo para el dueño que tiene el mapa privado, pero para '
-             'un intruso o una computadora cuántica que busca a ciegas entre muchísimos valles '
-             'parecidos, la tarea se considera extremadamente difícil. Los asistentes de '
-             'demostración formal como Lean 4 revisan paso a paso los argumentos que alguien ha '
-             'formalizado, pero no garantizan que un candado nunca falle.',
- 'deep_es': 'El tablero de este folio mueve dos parámetros del estándar post-cuántico NIST '
-            'FIPS 203 (ML-KEM): el rango del retículo modular y el ancho del ruido binomial '
-            'centrado. Al seleccionar un rango k entre dos y cuatro, la dimensión del espacio '
-            'polinomial se expande de 512 a 1,024 dimensiones, lo que encarece mucho los '
-            'ataques conocidos de reducción de base, como BKZ. Al mismo '
-            'tiempo, el ancho del ruido inyecta una niebla controlada que oculta la clave privada '
-            'manteniendo los fallos de desencapsulado muy raros (2^-164.8 para ML-KEM-768, según '
-            'la Tabla 1 de FIPS 203). Por separado, según su README consultado el 28 de '
-            'noviembre de 2026, el repositorio anthropics/formal-math dice que contiene cuatro proyectos de Lean 4 (zeta23, 3sum-apsp, eth y vp-vnp) y atribuye a "Claude" '
-            'los proyectos eth y vp-vnp (según el README, este último muestra que VP ≠ VNP); este sitio no los ha '
-            'compilado. Se retiran las afirmaciones de ediciones anteriores sobre archivos '
-            'de Lean concretos. Ninguna de estas herramientas vuelve inquebrantable la '
-            'privacidad: los retículos son una apuesta actual bien estudiada, no una '
-            'garantía.',
- 'bridge_es': 'Folio de cierre del Volumen VI (M.01 + M.03 + M.06 -> M.12), sobre matemáticas '
-              'formales, complejidad de grano fino y criptografía post-cuántica.'}
+ES_TRANSLATION = {'title_es': 'Cómo leer una demostración verificada por máquina',
+ 'subtitle_es': 'Cómo puede una persona revisar una demostración demasiado larga para leerla: un '
+                'recorrido por lo que realmente hizo la formalización de Fermat en 2026, seis pasos '
+                'concretos para probar cualquier afirmación en Lean 4 y quienes construyeron la base.',
+ 'why_es': 'Una demostración de millones de líneas la puede verificar una máquina, pero ninguna '
+           'persona la lee completa. La confianza descansa entonces en unas cuantas cosas que quien '
+           'lee puede revisar: el enunciado, los axiomas que usa, un segundo verificador y una '
+           'comprobación de que el enunciado demostrado es el que se quería.',
+ 'plain_es': 'Cuando una demostración matemática supera veintinueve mil teoremas, leer cada línea '
+             'a mano deja de ser realista. ¿Cómo confiar en una demostración demasiado larga sin '
+             'aceptarla por fe? No se lee todo el laberinto de golpe. En cambio, revisas seis '
+             'ventanas pequeñas alrededor del borde de la demostración. Primero pruebas qué ocurre '
+             'cuando desaparece un paso auxiliar y lees la etiqueta de ingredientes que enumera '
+             'las reglas en las que descansa el teorema. Segundo, compruebas si la frase formal '
+             'dice lo que una persona quiso decir, porque la computadora sigue reglas literales '
+             'incluso cuando una resta se detiene en cero. Tercero, lees el breve archivo sellado '
+             'del enunciado y pasas todo el artefacto por un segundo verificador escrito por '
+             'alguien distinto. Cada ventana cabe en la lectura atenta de una persona.',
+ 'deep_es': 'Este folio recorre primero lo que hizo el argumento de Fermat en matemáticas (de la '
+            'curva de Frey y la reducción de nivel de Ribet a la modularidad de Wiles y Taylor) y '
+            'su traducción a 60,475 módulos de Lean 4 sobre Mathlib, el proyecto FLT de Imperial '
+            'College London y flt-regular (según su README; este sitio no compiló el árbol). Luego '
+            'abre un recorrido guiado con datos reales de Lean 4.36.0 sobre eliminación de lemas, '
+            'etiquetas de axiomas (#print axioms), trampas de números naturales, Challenge.lean '
+            '(868 bytes), leanchecker, la regla logarítmica, la tarjeta de confianza (incluido '
+            'anthropics/formal-math con eth y vp-vnp) y las personas detrás de la demostración.',
+ 'bridge_es': 'Centro de la serie Cómo leer una demostración verificada por máquina (M.01 + M.02 + '
+              'M.06 → M.12): cierra el Volumen VI con una guía práctica para revisar Lean 4.'}

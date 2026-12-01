@@ -332,8 +332,41 @@ def _series_nav(ctx: dict) -> str:
     return f"""      <nav class="m12p-series" aria-label="A linked series" data-aria-en="A linked series" data-aria-es="Una serie enlazada" data-m12-series>
         {bi("p", "A linked series. This page is the hub; each page below uses its toolkit on one story.", "Una serie enlazada. Esta página es el centro; cada página de abajo usa sus herramientas en una historia.", "m12p-series-k")}
         <ul>{"".join(items)}</ul>
-        {bi("p", "Further down this page, after this section, the ML-KEM acts are a second, separate topic: a post-quantum lattice standard, unrelated to the proofs here.", "Más abajo, después de esta sección, los actos de ML-KEM son un segundo tema, aparte: un estándar de retículos poscuántico, sin relación con las demostraciones de aquí.", "m12p-note")}
       </nav>"""
+
+
+def _tour_nav() -> str:
+    parts = [
+        ("m12p-fig-timeline", "Part 1 · 2026 Context & Map", "Parte 1 · Contexto y mapa 2026"),
+        ("m12p-fig-knockout", "Part 2 · Moves 1–2: Knockouts & Axioms", "Parte 2 · Pasos 1–2: Lemas y axiomas"),
+        ("m12p-fig-misstated", "Part 3 · Moves 3–4: Meaning & Statement", "Parte 3 · Pasos 3–4: Sentido y enunciado"),
+        ("m12p-fig-checkers", "Part 4 · Moves 5–6: Checkers, Scale & People", "Parte 4 · Pasos 5–6: Verificadores y personas"),
+    ]
+    links = "".join(
+        f'<a class="m12p-tour-link" href="#{esc(fid)}" data-m12-tour-link="{esc(fid)}" '
+        f'data-en="{esc(en)}" data-es="{esc(es)}">{esc(en)}</a>'
+        for fid, en, es in parts
+    )
+    return (
+        f'      <nav class="m12p-tour-nav" aria-label="Guided walkthrough parts" '
+        f'data-aria-en="Guided walkthrough parts" data-aria-es="Partes del recorrido guiado" data-m12-tour-nav>\n'
+        f'        {bi("span", "Guided tour", "Recorrido guiado", "m12p-tour-k")}\n'
+        f'        <div class="m12p-tour-links">{links}</div>\n'
+        f'      </nav>'
+    )
+
+
+def _chapter_band(part_en: str, part_es: str, lead_en: str, lead_es: str) -> str:
+    return (
+        f'        <div class="m12p-chapter-band">\n'
+        f'          {bi("p", part_en, part_es, "m12p-chapter-k")}\n'
+        f'          {bi("p", lead_en, lead_es, "m12p-chapter-lead")}\n'
+        f'        </div>'
+    )
+
+
+def _bridge_note(en: str, es: str) -> str:
+    return f'        <p class="m12p-bridge-note">{bi("span", en, es)}</p>'
 
 
 def _src_links_titled(ctx: dict, ids) -> str:
@@ -402,6 +435,7 @@ def _timeline_figure(ctx: dict, n: int) -> str:
                   [("Date", "Fecha"), ("What", "Qué"), ("Kind", "Tipo"), ("Where it was published", "Dónde se publicó"),
                    ("In one line", "En una línea"), ("What to be careful about", "Con qué tener cuidado")], rows)
     return f"""      <section class="m12p-figure" id="m12p-fig-timeline" aria-labelledby="m12p-fig-timeline-h">
+{_chapter_band("Part 1 · 2026 Context & Reading Map", "Parte 1 · Contexto 2026 y mapa de lectura", "First, see what arrived in late 2026 and which reading move answers each verification question.", "Primero, mira lo que llegó a fines de 2026 y qué paso de lectura responde a cada pregunta de verificación.")}
         {bi("h3", f"{n} · What is happening now", f"{n} · Lo que está pasando ahora", attrs=' id="m12p-fig-timeline-h"')}
         {bi("p", "Between August and November 2026, machine-checked proofs of famous problems arrived one after another, some found with an AI model, and the checking tools were tested and fixed along the way. Each item below names the page where it was published, so you can read the source yourself. A claim is not a review: a ring marks a check by someone other than the claimant.", "Entre agosto y noviembre de 2026 llegaron, una tras otra, demostraciones verificadas por máquina de problemas famosos, algunas encontradas con un modelo de IA, y en el camino se pusieron a prueba y se corrigieron las herramientas de verificación. Cada punto de abajo nombra la página donde se publicó, para que leas la fuente por tu cuenta. Una afirmación no es una revisión: un anillo marca una revisión de alguien distinto de quien afirma.")}
         <aside class="m12p-callout" data-m12-rh aria-labelledby="m12p-rh-h">
@@ -764,6 +798,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
     none_run = chain["runs"]["none"]
 
     fig1 = f"""      <section class="m12p-figure" id="m12p-fig-knockout" aria-labelledby="m12p-fig-knockout-h">
+{_chapter_band("Part 2 · Moves 1 and 2: Lemma Knockouts & Axiom Ingredient Labels", "Parte 2 · Pasos 1 y 2: Quitar lemas y leer etiquetas de axiomas", "Try knocking out a helper theorem yourself and watch how sorryAx travels down the chain without raising an error on the final theorem.", "Prueba quitar un teorema auxiliar y observa cómo sorryAx baja por la cadena sin provocar un error en el teorema final.")}
         {bi("h3", "3 · Knock out a lemma, then read the ingredient label", "3 · Quita un lema y luego lee la etiqueta de ingredientes", attrs=' id="m12p-fig-knockout-h"')}
         {_move_p(ctx, [1, 2], 3)}
         {bi("p", "Three toy theorems form a chain: the proof of stepB names stepA, and the proof of stepC names stepB. Lean's #print axioms command lists what a finished theorem rests on, like an ingredient label. Remove one lemma from the file, run Lean again, and watch which labels change.", "Tres teoremas de juguete forman una cadena: la demostración de stepB nombra a stepA, y la demostración de stepC nombra a stepB. El comando #print axioms de Lean enumera aquello en lo que descansa un teorema terminado, como una etiqueta de ingredientes. Quita un lema del archivo, vuelve a correr Lean y observa qué etiquetas cambian.")}
@@ -793,6 +828,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
 {_credit(ctx, ["site_lean"])}
           </figcaption>
         </figure>
+{_bridge_note("What you just saw: a clean ingredient label catches missing proofs (sorryAx) and compiled-code shortcuts. Next move: see why even a theorem with zero axioms can still say something other than what you meant.", "Lo que acabas de ver: una etiqueta limpia detecta demostraciones faltantes (sorryAx) y atajos de código compilado. Siguiente paso: mira por qué incluso un teorema sin axiomas puede decir algo distinto de lo que querías.")}
       </section>"""
 
     # ---------- figure 2: the misstated-statement strip ----------
@@ -811,6 +847,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
         strip_rows,
     )
     fig2 = f"""      <section class="m12p-figure" id="m12p-fig-misstated" aria-labelledby="m12p-fig-misstated-h">
+{_chapter_band("Part 3 · Moves 3 and 4: Checking Meaning & Reading the Statement", "Parte 3 · Pasos 3 y 4: Comprobar el sentido y leer el enunciado", "An empty axiom list cannot tell whether the typed statement matches your intention. Test natural-number subtraction below, then read the 868-byte Challenge.lean file directly.", "Una lista de axiomas vacía no distingue si el enunciado escrito coincide con tu intención. Prueba abajo la resta en números naturales y luego lee el archivo Challenge.lean de 868 bytes.")}
         {bi("h3", "4 · Is it the statement you meant?", "4 · ¿Es el enunciado que querías?", attrs=' id="m12p-fig-misstated-h"')}
         {_move_p(ctx, [3], 4)}
         {bi("p", f"Lean accepted looks_like_x_is_five: there is an x with x − 5 = 0 and x ≠ 5. The proof gives the witness x = {witness}. On Lean's natural numbers (0, 1, 2, …) subtraction stops at zero, so x − 5 = 0 does not mean x = 5.", f"Lean aceptó looks_like_x_is_five: existe un x con x − 5 = 0 y x ≠ 5. La demostración da el testigo x = {witness}. En los números naturales de Lean (0, 1, 2, …) la resta se detiene en cero, así que x − 5 = 0 no significa x = 5.")}
@@ -827,6 +864,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
 {_credit(ctx, ["site_lean"])}
           </figcaption>
         </figure>
+{_bridge_note("Next move: now that you see how subtraction traps a statement, inspect the entire 868-byte Fermat challenge file that a human actually reads.", "Siguiente paso: ahora que ves cómo la resta atrapa un enunciado, revisa completo el archivo de 868 bytes del reto de Fermat que sí puede leer una persona.")}
       </section>"""
 
     # ---------- figure 3: the quoted statement card ----------
@@ -847,11 +885,13 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
 {_credit(ctx, ["flt"], notice=True, commit=commit)}
           </figcaption>
         </figure>
+{_bridge_note("Next move: once you have read Challenge.lean yourself, see how comparator matches it against the 60,475-module proof tree and how independent kernels guard against checker bugs.", "Siguiente paso: ya que leíste Challenge.lean por tu cuenta, mira cómo comparator lo coteja con el árbol de 60,475 módulos y cómo los núcleos independientes protegen contra errores del verificador.")}
       </section>"""
 
     # ---------- figure 4: second checker and sealed statement ----------
     cfg = files["config"]
     fig4 = f"""      <section class="m12p-figure" id="m12p-fig-checkers" aria-labelledby="m12p-fig-checkers-h">
+{_chapter_band("Part 4 · Moves 5 and 6: Second Checkers, Sealed Statements, Scale & People", "Parte 4 · Pasos 5 y 6: Segundos verificadores, enunciado sellado, escala y personas", "In the five closing figures, check nanoda and comparator notes on Fermat, compare Lean and leanchecker on the toy chain, put file and line counts on one logarithmic ruler, review the six-question Trust Card, and meet the people behind the proof.", "En las cinco figuras finales, revisa las notas de nanoda y comparator sobre Fermat, compara Lean y leanchecker en la cadena de juguete, pon los tamaños en una regla logarítmica, revisa la Tarjeta de confianza y conoce a las personas detrás de la demostración.")}
         {bi("h3", "6 · A second checker and a sealed statement", "6 · Un segundo verificador y un enunciado sellado", attrs=' id="m12p-fig-checkers-h"')}
         {_move_p(ctx, [5, 6], 6)}
         {bi("p", "The repository's README describes two more checks. This site ran neither of them: the cards below quote the README and the scripts, with line numbers at the pinned commit, and draw nothing from nanoda's or comparator's output.", "El README del repositorio describe dos verificaciones más. Este sitio no corrió ninguna: las tarjetas de abajo citan el README y los scripts, con números de línea en el commit fijado, y no dibujan nada a partir de la salida de nanoda ni de comparator.")}
@@ -887,6 +927,7 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
       <p class="m12p-status" data-m12-status>{bi("span", "A script draws the figures after it checks the data file against the SHA-256 below. The table under each figure holds the same values and works without the script.", "Un script dibuja las figuras después de comprobar el archivo de datos contra el SHA-256 de abajo. La tabla bajo cada figura tiene los mismos valores y funciona sin el script.", attrs=" data-m12-status-text")}</p>
       <p class="m12p-hashline">{bi("span", "Data file", "Archivo de datos")} <a href="{rel_res}/data/m12_reading_proof.json?v={sha[:12]}"><code>m12_reading_proof.json</code></a> · SHA-256 <code data-m12-expected>{sha}</code> · <span>{esc(ver)}</span> · {bi("span", f"Lean runs and repository reads on {run_date}", f"corridas de Lean y lecturas del repositorio el {run_date}")}</p>
 {_credits_block(ctx)}
+{_tour_nav()}
 {_timeline_figure(ctx, 1)}
 {_criteria_figure(ctx, 2)}
 {fig1}
@@ -898,5 +939,5 @@ def render_reading_proof_section(rel_res: str = "../..") -> str:
 {_trust_figure(ctx, 9)}
 {_people_figure(ctx, 10)}
 {_sources_block(ctx)}
-    </section>
+    </section><!-- /m12p -->
 """
