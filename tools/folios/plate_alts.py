@@ -49,6 +49,7 @@ PLATE_ALTS: dict[str, str] = {
     "a14": "Thin concrete saddle-shaped umbrella shell on a single central column over a wet plaza at blue hour.",
     "a15": "Brushed-titanium saddle cable net between two crossed white arches on a dark table, grazed by a fine amber beam at dusk.",
     "a16": "Pale gray mesh canopy stretched between dark steel masts over a glossy dark floor, traced with a thin teal edge line.",
+    "a17": "Sunlit courtyard pavilion of twin-ply diamond timber laths with wood shear blocks on a steel ring beside calm water.",
     # Physics
     "p01": "Blue-green ribbon-and-mesh rendering of a ring-shaped protein with a central channel, on a gray speckled field.",
     "p02": "Rows of slender white fibers bending in a traveling wave on dark slate, pale beads gliding along the crests.",
@@ -139,6 +140,7 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "a14": "Conceptual Vision Plate A.14-V (Imagining What It Would Look Like) · AI-generated illustration of a concrete saddle umbrella shell on one column in blue-hour light: a loose, futuristic picture of a ruled hyperbolic paraboloid shell. It is not a real structure or a field measurement.",
     "a15": "Conceptual Vision Plate A.15-V (Imagining What It Would Look Like) · AI-generated illustration of a titanium cable saddle net stretched between two crossed white arches: a loose, futuristic picture of force-density equilibrium form-finding. It is not a structural prototype or a load measurement.",
     "a16": "Conceptual Vision Plate A.16-V (Imagining What It Would Look Like) · AI-generated illustration of a settling pale filament canopy between dark masts at blue hour: a loose, futuristic picture of dynamic relaxation toward static equilibrium. It is not a physical load test or an engineering design.",
+    "a17": "Conceptual Vision Plate A.17-V (Imagining What It Would Look Like) · AI-generated illustration of a double-layer diamond-mesh timber gridshell pavilion with solid wood shear blocks bolted onto a dark steel perimeter ring beside a limestone terrace and reflecting pool: a loose architectural picture of active bending and post-locked ribs. It is not a built pavilion, load test, or engineering specification.",
     "p02": "Conceptual Vision Plate P.02-V (Imagining What It Would Look Like) · AI-generated illustration of white flexible fibers sweeping in a wave beneath drifting beads: a loose, futuristic picture of metachronal ciliary propulsion. It is not a biological micrograph or a flow measurement.",
     "p03": "Conceptual Vision Plate P.03-V (Imagining What It Would Look Like) · AI-generated illustration of an entangled fiber mesh inside a glass cube with a single glowing bead and path: a loose, futuristic picture of hindered subdiffusion in a gel. It is not a microscopy measurement.",
     "p04": "Conceptual Vision Plate P.04-V (Imagining What It Would Look Like) · AI-generated illustration of a speckled gel slab transitioning from swollen to collapsed on glass and brushed metal: a loose, futuristic picture of osmotic collapse. It is not a laboratory assay.",

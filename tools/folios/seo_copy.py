@@ -215,6 +215,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Relajación Dinámica de Redes de Cables",
         "Cómo se encuentra la forma de una red de cables dejándola asentarse, con amortiguamiento cinético y un límite de paso. Explicación, no método de diseño.",
     ),
+    "a17": (
+        "Elastic Timber Gridshells and Interlayer Slip",
+        "How thin timber laths bend onto a curved dome while sliding freely and stiffen after shear blocks clamp the layers; an explanation, not a design method.",
+        "Retículas Elásticas de Madera y Bloques",
+        "Cómo tiras delgadas de madera se curvan en domo deslizando libremente y se rigidizan al trabar bloques de cortante; explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",
@@ -409,9 +415,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "architecture": (
         "Architecture Essays: Vaults, Color & Facades | Informatico.ai",
-        "Fourteen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
+        "Seventeen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
         "Ensayos de Arquitectura: Bóvedas, Color y Fachadas | Informatico.ai",
-        "Catorce ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
+        "Diecisiete ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
     ),
     "physics": (
         "Physics Essays: F1 Aero, Color & Waves | Informatico.ai",

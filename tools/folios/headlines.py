@@ -249,6 +249,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "Let the net swing, and each time it is moving fastest, stop it dead and let it go again.",
         "support_es": "Se suelta la red, y cada vez que va más rápido, se detiene en seco y se vuelve a soltar.",
     },
+    "a17": {
+        "headline_en": "Thin wood strips bend easily, then clamp stiff",
+        "headline_es": "Tiras de madera que se curvan y luego se traban",
+        "support_en": "Thin wood strips bend into a smooth dome while sliding freely, then stiffen once wooden blocks clamp the stacked layers together.",
+        "support_es": "Las tiras delgadas de madera se curvan en un domo suave mientras deslizan libremente y luego se rigidizan cuando los bloques de madera traban las capas apiladas.",
+    },
     # ------------------------------------------------------------------ Physics
     "p01": {
         "headline_en": "A cell gate that runs like a tiny motor",
