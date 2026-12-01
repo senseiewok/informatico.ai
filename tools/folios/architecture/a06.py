@@ -1,217 +1,472 @@
 #!/usr/bin/env python3
-"""Folio A.06 (ARCHITECTURE): Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation (Design Study)."""
+"""Folio A.06 (ARCHITECTURE): Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation."""
 from __future__ import annotations
 
 SLUG = 'a06'
 
 PILLAR = 'architecture'
 
-FOLIO = {'folio_id': 'A.06',
- 'slug': 'a06',
- 'pillar': 'architecture',
- 'category_code': 'A',
- 'title': 'Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation (Design Study)',
- 'subtitle': 'How a modeled subsurface reed bed removes about 95% of greywater BOD_5 outside, while 60 °C recirculation and a 254 nm UV-C reactor are design targets meant to limit growth of opportunistic waterborne bacteria inside.',
- 'date_published': '2026-11-01',
- 'date_redated': '2026-11-14',
- 'current_edition': 'REV 1.2',
- 'status_badge': 'REDATED REV 1.2',
- 'primary_kernel': 'tools/tectonic_verify.py',
- 'colophon': {'identifier': 'A.06 · Hydro-Tectonics',
-              'kernels': 'Kadlec-Knight k-C* · Chick-Watson 5.4-Log UV-C',
-              'benchmarks': 'Model values: 95.1% BOD_5 removal · 5.4-log UV-C design dose',
-              'bridge': 'Biofilm-Control Plumbing'},
- 'sliders': [{'label': 'Wetland Hydraulic Retention Time (τ_HRT)',
-              'min': 0.8,
-              'max': 6.0,
-              'step': 0.2,
-              'value': 3.2,
-              'unit': ' d'},
-             {'label': '254 nm UV-C Reactor Fluence (H_UV)',
-              'min': 10.0,
-              'max': 80.0,
-              'step': 1.0,
-              'value': 45.0,
-              'unit': ' mJ/cm²'}],
- 'steps': ['Stage 1 (Subsurface Horizontal Darcy Filtration): Greywater flows through washed basalt gravel '
-           '(φ = 0.38, K_s = 120 m/d) with its water level 150 mm below the gravel surface and no open water surface '
-           '(a 0.80 m deep bed: 0.65 m saturated below a 150 mm dry layer).',
-           'Stage 2 (Rhizosphere Biofilm Oxidation): Phragmites root-zone oxygen transfer drives Kadlec-Knight '
-           'exponential BOD_5 decay from 140 mg/L to 6.8 mg/L (τ = 3.2 d) in the folio model, with the folio\'s assumed C* = 3.0 mg/L and k = 1.12 per day.',
-           'Stage 3 (Dead-Leg-Free 60 °C Potable Recirculation): Copper-silver / stainless manifold designed to target v ≥ 0.6 m/s and T ≥ 60 °C up to every point-of-use mixing valve (design target, not measured).',
-           'Stage 4 (254 nm UV-C Photolysis & Thermal Trap Purge): Delivers H = 45 mJ/cm² UV-C fluence (a 5.4-log reduction in the folio\'s Chick-Watson model) plus self-heating sink traps.'],
- 'readouts': [{'label': 'Wetland BOD_5 Reduction', 'value': '95.1% (140 → 6.8 mg/L)'},
-              {'label': 'UV-C Log Reduction (Model)', 'value': '5.4-Log (45 mJ/cm²)'},
-              {'label': 'Thermal Loop Design Target', 'value': '60.0 °C (v = 0.65 m/s)'},
-              {'label': 'Design Check (Model)', 'value': 'MODEL VALUES ABOVE FOLIO TARGETS (85% BOD, 4-LOG)'}],
- 'sidenote_1': {'kicker': 'SIDENOTE A.06-A · SUBSURFACE HYDRAULIC GRADE LINE',
-                'body': 'Keeping the Darcy water table 150 mm below the gravel surface (a 0.80 m bed with 0.65 m saturated depth) is meant to limit mosquito breeding, odor, and human contact with untreated greywater.'},
- 'sidenote_2': {'kicker': 'SIDENOTE A.06-B · SPECIFICATION PLATE · CSI 22 13 00 / 22 42 00',
-                'body': 'Offset drain clinical washbasin with an automated 65 °C thermal P-trap cycle, intended to reduce droplet dispersal from the drain. Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with a marker organism; this fixture is a design proposal and has not been tested.'},
- 'skill': {'filename': 'netzero-water-pathogen-plumbing-SKILL.md',
-           'name': 'netzero-water-pathogen-plumbing',
-           'description': 'AI-agnostic architectural hydro-engineering skill for Kadlec-Knight subsurface constructed wetlands and biofilm-control clinical plumbing design targets.',
-           'rules': ["Size subsurface horizontal-flow wetlands via Darcy's law Q = K_s A_c S and Kadlec-Knight "
-                     'kinetics C_out = C* + (C_in - C*) exp(-k_v * tau).',
-                     'This folio\'s own design target (not a standard or a clinical requirement): potable hot-water recirculation >= 60 C at velocity >= 0.6 m/s, '
-                     'with no stagnant dead-legs.',
-                     'Apply the folio\'s design targets of a 4-log model reduction (254 nm UV-C fluence H >= 34 mJ/cm^2 at 0.12 log per mJ/cm^2) and non-splashing offset drains; report log reductions as model values, never as measured outcomes.']},
- 'revisions': [{'edition': 'REV 1.2',
-                'date': '2026-11-14',
-                'summary': 'REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the design '
-                           'eradicates pathogens and showed a zero-biofilm verdict; nothing here was measured, '
-                           'so those statements are withdrawn and every number is labeled as a model value. '
-                           'The opening scene about Käthe '
-                           'Seidel was not sourced and is replaced by a plain account. '
-                           'A later review corrected the title (the CSI 22 13 00 label and "pathogen-control" are removed), '
-                           'stated the assumed wetland constants and a consistent bed depth, and softened the readout verdict '
-                           'and the Spanish text.',
-                'opus': 'Review: new references checked by DOI in Crossref and the Scite index.'},
-               {'edition': 'REV 1.1',
-                'date': '2026-11-02',
-                'summary': 'REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec-Knight BOD_5 greywater reduction and a 5.4-log Chick-Watson UV-C design dose with a 60 °C thermal loop.',
-                'opus': 'Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier \'verified\' wording is withdrawn in REV 1.2: nothing was measured, and ASHRAE 188 does not prescribe this design.'},
-               {'edition': 'REV 1.0',
-                'date': '2026-11-01',
-                'summary': 'REV 1.0 (Published 2026-11-01): Initial 5-Act monograph coupling net-zero subsurface '
-                           'greywater wetlands with clinical plumbing.',
-                'opus': 'Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier \'verified inactivation\' wording is withdrawn in REV 1.2: nothing was measured.'}],
- 'governing_law': 'C_out = C* + (C_in−C*)e^(−kτ) · 5.4-Log UV-C',
- 'volume': 3,
- 'volume_code': 'VOL. 03',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1201/9781420012514',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 1371,
-           'supporting': 66,
-           'mentioning': 1217,
-           'contrasting': 3,
-           'retracted': False,
-           'summary': 'Scite index entry for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514), checked 2026-11-08: 1,371 citing publications (66 supporting, 1,217 mentioning, 3 contrasting) and no retraction notice. The book is about treatment wetlands, not clinical disinfection.'}}
+_SCITE_RECORD = {
+    'doi': '10.1201/9781420012514',
+    'fetched_on': '2026-11-30',
+    'citing_publications': 1444,
+    'supporting': 69,
+    'mentioning': 1245,
+    'contrasting': 3,
+    'retracted': False,
+    'summary': (
+        'Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30; '
+        'Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Kadlec & Wallace, Treatment Wetlands '
+        '(DOI 10.1201/9781420012514): 1,444 citing publications (distinct from statement tallies: '
+        '69 supporting, 1,245 mentioning, 3 contrasting) and no retraction notice. That book covers '
+        'treatment wetlands, not indoor plumbing or clinical disinfection.'
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1201/9781420012514',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 1371,
-           'supporting': 66,
-           'mentioning': 1217,
-           'contrasting': 3,
-           'retracted': False,
-           'summary': 'Scite index entry for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514), checked 2026-11-08: 1,371 citing publications (66 supporting, 1,217 mentioning, 3 contrasting) and no retraction notice. The book is about treatment wetlands, not clinical disinfection.'},
- 'act1_title': 'Act I — From Roman Cisterns to Net-Zero Bio-Engineered Wetlands & Hot-Water Recirculation Design',
- 'act1_dropcap': 'In the 1950s, German botanist Käthe Seidel began testing common wetland plants to treat wastewater. The idea was that common wetland plants and the microbes around their roots could do part of a treatment plant\'s work. Later engineers routed wastewater horizontally through gravel beds planted with reeds such as Phragmites australis, keeping the water below a dry stone surface. Reusing water inside a building raises the opposite challenge. A designer has to encourage living biology in the outdoor gravel bed while limiting microbial growth inside indoor drinking-water pipes.',
- 'act1_body': 'Vymazal (2005, DOI 10.1016/j.ecoleng.2005.07.010) traces Seidel\'s 1950s experiments to modern horizontal subsurface-flow wetlands. In Treatment Wetlands (DOI 10.1201/9781420012514), Robert Kadlec and Scott Wallace describe the first-order k-C* model used to size those beds. In this folio\'s worked example, that model yields a 95.1 percent reduction in BOD_5, though real beds vary with loading, temperature, and age. Building plumbing can also harbor biofilms of opportunistic organisms. ASHRAE Standard 188, Legionellosis: Risk Management for Building Water Systems, addresses Legionella risk; it does not prescribe this folio\'s design. Here, exterior non-potable greywater recycling stays isolated from interior potable networks. Open tools such as DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) for transport equations and the SINDy method (Brunton et al. 2016, DOI 10.1073/pnas.1517384113; implemented in dynamicslab/pysindy) for fitting rate laws could study such a system, but this folio does not run them. Its hot recirculation loop and 254-nanometer UV-C reactor are design targets meant to limit biofilm growth near the point of use, not a tested installation.',
- 'pullquote': '"A net-zero water building must master two opposite biological regimes: cultivating a thriving '
-              'microbial rhizosphere outside in the gravel wetland while holding microbial growth down inside every sink trap and shower manifold."',
- 'chronology': [('1950s–1960s',
-                 'Käthe Seidel experiments with wetland plants for wastewater treatment in Germany (Vymazal 2005, DOI 10.1016/j.ecoleng.2005.07.010).'),
-                ('1996',
-                 'Robert Kadlec & Robert Knight publish Treatment Wetlands; the second edition (Kadlec & Wallace 2008) is DOI 10.1201/9781420012514.'),
-                ('2015',
-                 'ASHRAE publishes Standard 188, Legionellosis: Risk Management for Building Water Systems.'),
-                ('2017',
-                 'Kotay et al. use a fluorescent marker organism to model bacterial dispersion from hand-washing sink traps (DOI 10.1128/AEM.03327-16).')],
- 'act2_title': 'Act II — How It Actually Works: Kadlec–Knight Darcy Beds + Chick–Watson UV-C Fluence',
- 'act2_intuition': 'Dual-boundary building water design pairs outdoor bioremediation with indoor photochemical disinfection. Outside, subsurface gravel '
-                   'wetlands follow the first-order Kadlec-Knight plug-flow model, C_out = C* + (C_in - C*) * exp(-k_v '
-                   '* tau_HRT) (Kadlec & Wallace, Treatment Wetlands, 2nd ed., DOI 10.1201/9781420012514). '
-                   'A dry basalt gravel cap avoids an open water surface while Phragmites '
-                   'root zones oxygenate micro-aerobic biofilms, giving 95.1% BOD_5 removal across a 3.2-day retention time in the model (with C_in = 140 mg/L and the folio\'s assumed C* = 3.0 mg/L and k = 1.12 per day, C_out = 3.0 + 137 × e^(−1.12 × 3.2) = 6.8 mg/L). Inside the potable loop, ASHRAE Standard 188 addresses Legionella risk management in building water systems; it does not prescribe this design. The folio\'s own targets are continuous recirculation at or above 60 degrees Celsius and 0.6 meters per second, with no stagnant dead-legs. Downstream, an inline 254-nanometer UV-C '
-                   'reactor delivers H = 45 millijoules per square centimeter, which the folio\'s Chick-Watson model converts to a 5.4-log reduction (0.12 log per mJ/cm²). That rate constant is a design assumption. Hijnen et al. (2006, DOI 10.1016/j.watres.2005.10.030) review UV inactivation credit across viruses, bacteria, and protozoa; this folio\'s inference is that a single constant cannot represent every organism. '
-                   'Nothing here was simulated in DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) or the SINDy method (Brunton et al. 2016, DOI 10.1073/pnas.1517384113; implemented in dynamicslab/pysindy); they are named as tools a reader could use to test the design.',
- 'act2_analogy': 'Think of the difference between a stagnant garden hose in summer sun and a fast mountain brook. Warm water sitting in a hose turns murky and slimy within days, while a stream tumbling over clean gravel under bright alpine sunlight stays oxygenated and clear. This design borrows that contrast: buried gravel beds filter outdoor greywater, while hot circulation and ultraviolet light are meant to limit microbial growth in indoor pipes. Where the picture stops: an alpine stream has no buried root zone or heated return loop, turbid water scatters ultraviolet light, and, by this folio\'s inference, a single UV rate constant cannot represent every organism.',
- 'walkthrough': ['Experiment 1 (Subsurface Wetland Sizing): Check that a 48 m^2 basalt-gravel bed (porosity phi = 0.38, 0.80 m deep with a 150 mm dry layer on top, so 0.65 m saturated depth) at 3.7 m^3/d gives a retention time of 48 × 0.65 × 0.38 / 3.7 = 3.2 days and, with assumed C* = 3.0 mg/L and k = 1.12 per day, 95.1% BOD_5 removal (140 → 6.8 mg/L); the >= 85% target holds from tau = 2.0 d upward on the 0.2 d slider grid.',
-                 'Experiment 2 (Chick–Watson UV-C Dose & Fixed Thermal Target): Trace how 254 nm UV-C fluence at H = 45 mJ/cm^2 '
-                 'gives a 5.4-log reduction in the single-constant model (meeting the >= 4-log target from 34 mJ/cm^2 upward on the 1 mJ/cm^2 slider grid). The 60.0 °C (v = 0.65 m/s) thermal loop readout stays fixed as a design target and does not change with either slider.',
-                 'Experiment 3 (Sink-Trap Droplet Design Proposal): Inspect the CSI 22 13 00 self-heating thermal trap detail (proposed, untested) meant to reduce drain-splash droplets at clinical washbasins.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification Bridge',
- 'act4_human_ai': 'Digital-twin hydraulic solvers could track return-loop temperatures, velocities, and UV-C transmittance to flag dead-leg stagnation zones across hospital floors. Spectral transport solvers in DedalusProject/dedalus '
-                  '(https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) paired with '
-                  'sparse kinetic rate identification in the SINDy method (Brunton et al. 2016, DOI 10.1073/pnas.1517384113; implemented in dynamicslab/pysindy) could monitor hydraulic loading and UV-C fluence margins. This is a proposal, not a deployed system.',
- 'cf_bridge': 'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) used a fluorescent marker organism to model how bacteria can disperse from hand-washing sink-trap reservoirs. This folio is a plumbing design study. It reports no clinical outcome and is not infection-control advice.',
- 'sources': ['ASHRAE Standard 188 (2021 edition; first published 2015). Legionellosis: Risk Management for Building Water Systems.',
-             'Kadlec, R. H., & Wallace, S. (2008). Treatment Wetlands (2nd ed.). CRC Press. DOI: '
-             '10.1201/9781420012514.',
-             'Kotay, S., Chai, W., Guilford, W., Barry, K., & Mathers, A. J. (2017). Spread from the Sink to the Patient: In Situ '
-             'Study Using Green Fluorescent Protein (GFP)-Expressing Escherichia coli To Model Bacterial Dispersion from '
-             'Hand-Washing Sink-Trap Reservoirs. Applied and Environmental Microbiology, 83(8), e03327-16. DOI: '
-             '10.1128/AEM.03327-16.',
-             'Hijnen, W. A. M., Beerendonk, E. F., & Medema, G. J. (2006). Inactivation credit of UV radiation for viruses, '
-             'bacteria and protozoan (oo)cysts in water: A review. Water Research, 40(1), 3–22. DOI: '
-             '10.1016/j.watres.2005.10.030.',
-             'Vymazal, J. (2005). Horizontal sub-surface flow and hybrid constructed wetlands systems for wastewater '
-             'treatment. Ecological Engineering, 25(5), 478–490. DOI: 10.1016/j.ecoleng.2005.07.010.',
-             'Burns, K. J., Vasil, G. M., Oishi, J. S., Lecoanet, D., & Brown, B. P. (2020). Dedalus: A flexible '
-             'framework for numerical simulations with spectral methods (DedalusProject/dedalus, '
-             'https://github.com/DedalusProject/dedalus). Physical Review Research, 2(2), 023068. DOI: '
-             '10.1103/PhysRevResearch.2.023068.',
-             'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations from data by sparse '
-             'identification of nonlinear dynamical systems. Proceedings of the National Academy of Sciences, 113(15), '
-             '3932–3937. DOI: 10.1073/pnas.1517384113.',
-             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations '
-             'and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), '
-             '882–898. DOI: 10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Subsurface Kadlec-Knight wetland BOD '
-        'decay and a 5.4-log Chick-Watson UV-C design dose (model)">\n'
-        '            <rect x="45" y="45" width="265" height="135" fill="var(--tp-verdigris)" fill-opacity="0.10" '
-        'stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
-        '            <path d="M 60 65 Q 160 155 295 162" fill="none" stroke="var(--tp-verdigris)" '
-        'stroke-width="2.5"/>\n'
-        '            <text x="60" y="34" font-size="11" fill="var(--tp-verdigris)">Subsurface Darcy Wetland (τ = 3.2 d '
-        '· 95.1% BOD Removal)</text>\n'
-        '            <text x="70" y="95" font-size="11" fill="currentColor">Inlet: 140 mg/L → Outlet: 6.8 mg/L</text>\n'
-        '            <rect x="355" y="45" width="280" height="135" fill="var(--tp-prussian)" fill-opacity="0.10" '
-        'stroke="var(--tp-prussian)" stroke-width="2"/>\n'
+_DROPCAP = (
+    'In the nineteen-fifties, German botanist Käthe Seidel planted common marsh reeds in gravel '
+    'troughs to test whether wetland roots and their surrounding microbes could clean wastewater. '
+    'Later civil engineers routed washwater horizontally beneath a dry stone surface planted with '
+    'Phragmites australis so gray water flowed through living root zones out of sight. Reusing '
+    'water around a building, however, sets up two opposite biological tasks at once. Outdoors, a '
+    'buried gravel bed welcomes dense microbial life so roots and bacteria digest soaps and organic '
+    'matter for toilet flushing and garden irrigation. Indoors, drinking-water pipes stay separate '
+    'and discourage slimy bacterial films before water reaches a tap or shower. This folio is an '
+    'explanation, not a plumbing, wetland, or infection-control design method. None of its model '
+    'numbers may be used on a real building or water system.'
+)
+
+_ACT1_BODY = (
+    "Vymazal (2005, DOI 10.1016/j.ecoleng.2005.07.010) traces Seidel's 1950s reed-bed experiments "
+    'to horizontal subsurface-flow wetlands. First-edition Kadlec and Knight (1996) popularized '
+    'the first-order k-C* plug-flow equation, whereas second-edition Kadlec and Wallace (2008, '
+    'DOI 10.1201/9781420012514; indexed by Scite ML classification, Nicholson et al. 2021, '
+    'DOI 10.1162/qss_a_00146) adopts the tanks-in-series P-k-C* model; this teaching page uses the '
+    'simpler k-C* form with assumed constants, giving 95.1% BOD_5 removal at 3.2 days. Building '
+    'pipes can also harbor biofilms. ASHRAE Standard 188 addresses Legionella risk management in '
+    'building water systems and sets none of the numbers here. Exterior greywater and interior '
+    'potable pipes stay isolated, and no number on this page sizes a real installation.'
+)
+
+_INTUITION_LEAD = (
+    'This decoupled teaching model pairs an outdoor wetland decay curve with a separate indoor '
+    'ultraviolet calculation. Outdoors, the first-order k-C* plug-flow approximation writes '
+    'C_out = C* + (C_in − C*) · e^(−k · τ_HRT) (after Kadlec & Knight 1996; cf. P-k-C* in Kadlec & '
+    'Wallace 2008, DOI 10.1201/9781420012514). Under assumed inlet C_in = 140 mg/L, background '
+    'C* = 3.0 mg/L, and rate constant k = 1.12 d⁻¹, τ_HRT = 3.2 d gives C_out = 6.804 mg/L '
+    '(displayed as 6.8 mg/L, or 95.1% removal). Indoors, Readout 3 displays fixed illustrative text '
+    '(60.0 °C · v = 0.65 m/s, above an illustrative 0.6 m/s floor) unchanged by either slider. '
+    'Slider 2 evaluates logRed = 5.4 · (H_UV / 45) = 0.12 · H_UV, giving 5.40-Log at 45 mJ/cm² '
+    'under an assumed single-slope constant. Hijnen, Beerendonk, and Medema (2006, '
+    'DOI 10.1016/j.watres.2005.10.030) review UV inactivation across viruses, bacteria, and '
+    'protozoa; our inference is that one constant does not represent every organism.'
+)
+
+_HUMAN_AI = (
+    'Open numerical frameworks such as Dedalus (Burns et al. 2020, '
+    'DOI 10.1103/PhysRevResearch.2.023068; https://github.com/DedalusProject/dedalus) for '
+    'transport equations and sparse system identification with SINDy (Brunton, Proctor, & Kutz '
+    '2016, DOI 10.1073/pnas.1517384113) could simulate coupled hydraulic and kinetic estimates '
+    'under stated assumptions. This untested folio ran neither tool and is not verified on hardware.'
+)
+
+FOLIO = {
+    'folio_id': 'A.06',
+    'slug': 'a06',
+    'pillar': 'architecture',
+    'category_code': 'A',
+    'title': (
+        'Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, '
+        'UV-C Photolysis and Hot-Water Recirculation'
+    ),
+    'subtitle': (
+        'An architectural and hydro-biological explanation, not a plumbing, wetland, or '
+        'infection-control design method: how a modeled subsurface reed bed reduces greywater '
+        'BOD_5 outdoors while a separate indoor loop pairs fixed 60 °C recirculation text with a '
+        '254 nm UV-C model.'
+    ),
+    'date_published': '2026-11-01',
+    'date_redated': '2026-11-14',
+    'current_edition': 'REV 1.2',
+    'status_badge': 'REDATED REV 1.2',
+    'primary_kernel': 'tools/folios/architecture/a06.py',
+    'kernel_verdict': 'Not independently verified',
+    'kernel_verdict_es': 'Sin verificación independiente',
+    'governing_law': (
+        'C_out = C* + (C_in − C*)e^(−kτ) (C* = 3.0 mg/L, k = 1.12 d⁻¹ assumed) · 0.12 H_UV Log UV-C'
+    ),
+    'colophon': {
+        'identifier': 'A.06 · Hydro-Tectonics · Teaching Model',
+        'kernels': 'Kadlec–Knight k-C* Model · Single-Slope 0.12 H_UV Log UV-C',
+        'benchmarks': 'Model values: 95.1% BOD_5 removal (τ = 3.2 d) · 5.40-Log UV-C (45 mJ/cm²)',
+        'bridge': 'Separate Outdoor Wetland & Indoor Recirculation Models',
+    },
+    'sliders': [
+        {
+            'label': 'Wetland Hydraulic Retention Time (τ_HRT)',
+            'min': 0.8,
+            'max': 6.0,
+            'step': 0.2,
+            'value': 3.2,
+            'unit': ' d',
+        },
+        {
+            'label': '254 nm UV-C Reactor Fluence (H_UV)',
+            'min': 10,
+            'max': 80,
+            'step': 1,
+            'value': 45,
+            'unit': ' mJ/cm²',
+        },
+    ],
+    'steps': [
+        (
+            'Stage 1 (Subsurface Gravel Bed Context): Greywater flows horizontally beneath a '
+            '150 mm dry gravel cap over 0.65 m saturated depth (0.80 m total bed, assumed '
+            'porosity φ = 0.38 and K_s = 120 m/d; Darcy seepage is not solved by the sliders).'
+        ),
+        (
+            'Stage 2 (Kadlec–Knight k-C* Decay): Under assumed C_in = 140 mg/L, C* = 3.0 mg/L, '
+            'and k = 1.12 d⁻¹, τ = 3.2 d gives C_out = 6.804 mg/L (6.8 mg/L, 95.1% removal; '
+            '≥ 85.0% from τ = 2.0 d upward).'
+        ),
+        (
+            'Stage 3 (Separate Indoor Recirculation Note): Readout 3 shows fixed illustrative text '
+            'of 60.0 °C and v = 0.65 m/s (above an illustrative 0.6 m/s floor) on an isolated '
+            'potable loop; neither slider recomputes it.'
+        ),
+        (
+            'Stage 4 (Single-Slope 254 nm UV-C Model): Assuming 0.12 log per mJ/cm², H_UV = 45 mJ/cm² '
+            'gives 5.40-Log (3.96-Log at 33 mJ/cm² below target; ≥ 4.00-Log from 34 mJ/cm² upward).'
+        ),
+    ],
+    'readouts': [
+        {'label': 'Wetland BOD_5 Reduction (Model)', 'value': '95.1% (140 → 6.8 mg/L)'},
+        {'label': 'UV-C Log Reduction (Model)', 'value': '5.40-Log (45 mJ/cm²)'},
+        {'label': 'Potable Loop Target (Fixed Text)', 'value': '60.0 °C · v = 0.65 m/s (fixed text)'},
+        {
+            'label': 'Illustrative Model Check',
+            'value': 'AT OR ABOVE ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)',
+        },
+    ],
+    'sidenote_1': {
+        'kicker': 'SIDENOTE A.06-A · SUBSURFACE WATER LEVEL',
+        'body': (
+            'Keeping the water table 150 mm below dry gravel (0.65 m saturated in a 0.80 m bed) '
+            'avoids open standing greywater.'
+        ),
+    },
+    'sidenote_2': {
+        'kicker': 'SIDENOTE A.06-B · CSI 22 13 00 / 22 42 00 CONCEPT NOTE (NOT A SPEC)',
+        'body': (
+            'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with '
+            'GFP-expressing Escherichia coli. Any offset-drain fixture here is an untested '
+            'concept sketch, not a spec or real design.'
+        ),
+    },
+    'skill': {
+        'filename': 'netzero-water-pathogen-plumbing-SKILL.md',
+        'name': 'netzero-water-pathogen-plumbing',
+        'description': (
+            'AI-agnostic teaching companion for Kadlec-Knight subsurface wetland kinetics and '
+            'illustrative indoor UV-C and hot-water recirculation targets. Explanation only, not a '
+            'plumbing, wetland, or infection-control design method.'
+        ),
+        'rules': [
+            (
+                'Scope caveat (untested, not verified on hardware) — explanatory teaching model '
+                'only, not a plumbing, wetland, or infection-control design method, and none of '
+                'its numbers may be used on a real building or water system.'
+            ),
+            (
+                'Outdoor wetland estimate — under stated assumptions (C_in = 140 mg/L, C* = 3.0 mg/L, '
+                'k = 1.12 d^-1; Kadlec & Knight 1996 k-C* form vs P-k-C* in Kadlec & Wallace '
+                '2008, DOI 10.1201/9781420012514), C_out = 3.0 + 137 * exp(-1.12 * tau) estimates '
+                'about 6.8 mg/L (95.1% removal) at tau = 3.2 d and meets 85.0% from tau = 2.0 d '
+                'upward (87.4% vs 84.8% at 1.8 d); Darcy seepage Q = K_s * A_c * S is unmodeled.'
+            ),
+            (
+                'Separate indoor potable caveat — Readout 3 (60.0 C, v = 0.65 m/s above an '
+                'illustrative 0.6 m/s floor) is fixed text unchanged by either slider, and ASHRAE '
+                'Standard 188 sets none of these untested estimates.'
+            ),
+            (
+                'Single-slope UV-C arithmetic — under stated assumptions, logRed = 5.4 * (H_UV / 45) '
+                '= 0.12 * H_UV gives 5.40-Log at 45 mJ/cm^2, 3.96-Log at 33 mJ/cm^2 (below 4.00-Log), '
+                'and 4.08-Log at 34 mJ/cm^2; report log reductions as model estimates rather than '
+                'measured outcomes.'
+            ),
+        ],
+    },
+    'revisions': [
+        {
+            'edition': 'REV 1.2',
+            'date': '2026-11-14',
+            'summary': (
+                'REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the '
+                'concept eradicates pathogens and showed a zero-biofilm verdict; nothing here was '
+                'measured, so those statements are withdrawn and every figure is labeled as a model '
+                'or fixed illustrative value. An unsourced scene about Käthe Seidel is replaced by '
+                'a plain account, assumed wetland and UV-C constants are stated beside the '
+                'formulas, and explicit non-design boundaries are added.'
+            ),
+            'opus': 'Review: references checked by DOI in Crossref and the Scite index; model arithmetic recomputed.',
+        },
+        {
+            'edition': 'REV 1.1',
+            'date': '2026-11-02',
+            'summary': (
+                'REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec–Knight BOD_5 greywater '
+                'reduction and a 5.40-log single-slope UV-C calculation alongside fixed 60 °C text.'
+            ),
+            'opus': (
+                "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). "
+                "Earlier 'verified' wording is withdrawn in REV 1.2 because nothing was measured."
+            ),
+        },
+        {
+            'edition': 'REV 1.0',
+            'date': '2026-11-01',
+            'summary': (
+                'REV 1.0 (Published 2026-11-01): Initial 5-Act monograph contrasting outdoor '
+                'subsurface greywater wetlands with indoor hot-water and UV-C concepts.'
+            ),
+            'opus': (
+                "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). "
+                "Earlier 'verified inactivation' wording is withdrawn in REV 1.2."
+            ),
+        },
+    ],
+    'volume': 3,
+    'volume_code': 'VOL. 03',
+    'reading_time': '20 MIN READ',
+    'word_count': '4,400 WORDS',
+    'scite': dict(_SCITE_RECORD),
+}
+
+LONGFORM_DATA = {
+    'reading_time': '20 MIN READ',
+    'word_count': '4,400 WORDS',
+    'scite': dict(_SCITE_RECORD),
+    'act1_title': (
+        'Act I — From Käthe Seidel’s Reed Troughs to Separate Outdoor Wetland & Indoor Water Models'
+    ),
+    'act1_dropcap': _DROPCAP,
+    'act1_plain_bridge': (
+        'Most buildings use municipal water only once. Tap and shower water runs straight to the '
+        'sewer, while lukewarm water sitting still inside indoor pipes can grow slimy bacterial '
+        'coatings like a garden hose left in summer sun. Clean buildings therefore separate two '
+        'opposite water tasks across two disconnected pipe networks that stay isolated from one '
+        'another. Outside, buried gravel beds planted with sturdy reeds filter sink and shower '
+        'water through their root zones. That non-potable water supplies toilets and gardens '
+        'without touching drinking taps. Inside the separate drinking-water loop, hot water '
+        'circulates continuously through an ultraviolet light chamber that damages bacterial '
+        'genetic material before drinking water reaches a tap or shower. Every number below is an '
+        'untested teaching estimate rather than a plumbing code or design check. Nothing here '
+        'sizes real pipes or tanks.'
+    ),
+    'act1_body': _ACT1_BODY,
+    'act1_stakes': (
+        'Buildings have historically used municipal water once before sending it to sewers. '
+        'Low-flow fixtures cut water demand, yet lower flow in oversized pipes can leave stagnant '
+        'dead-legs where lukewarm water sits still. Opportunistic waterborne bacteria can colonize '
+        'those pipe walls as biofilms, and droplets from drains or fixtures can disperse microbes '
+        '(Kotay et al. 2017, DOI 10.1128/AEM.03327-16). Examining water reuse alongside indoor '
+        'plumbing hygiene therefore keeps the outdoor greywater reed bed strictly isolated from '
+        'the indoor potable recirculation model.'
+    ),
+    'pullquote': (
+        '"Two separate water networks, two opposite biological regimes: cultivating a root-zone '
+        'biofilm outdoors in buried gravel while limiting biofilm growth inside drinking-water pipes."'
+    ),
+    'chronology': [
+        (
+            '1950s–1960s',
+            'Käthe Seidel tests marsh and wetland plants for wastewater treatment in Germany '
+            '(reviewed in Vymazal 2005, DOI 10.1016/j.ecoleng.2005.07.010).',
+        ),
+        (
+            '1996 / 2008',
+            'Kadlec & Knight (1996) introduce k-C* wetland sizing; Kadlec & Wallace (2008, '
+            'DOI 10.1201/9781420012514) expand Treatment Wetlands with the P-k-C* model.',
+        ),
+        (
+            '2015',
+            'ASHRAE publishes Standard 188, Legionellosis: Risk Management for Building Water '
+            'Systems (risk-management framework; does not prescribe this folio model).',
+        ),
+        (
+            '2017',
+            'Kotay et al. model bacterial dispersion from hand-washing sink-trap reservoirs using '
+            'GFP-expressing Escherichia coli (DOI 10.1128/AEM.03327-16).',
+        ),
+    ],
+    'act2_title': (
+        'Act II — How the Teaching Model Works: Kadlec–Knight k-C* Decay & Single-Slope UV-C Dose'
+    ),
+    'act2_analogy': (
+        'Compare a stagnant garden hose in summer sun with a shallow mountain brook over gravel. '
+        'Warm water left still in a hose grows slimy film, whereas water moving through clean '
+        'gravel and bright sunlight stays clearer. Where the analogy stops: a mountain brook has '
+        'no buried reed rhizosphere or heated return pipe, turbid water scatters ultraviolet '
+        'light, and one UV rate constant cannot represent every microbe.'
+    ),
+    'act2_plain_primer': (
+        'Two sliders drive the teaching script below. Wetland Hydraulic Retention Time sweeps '
+        'outdoor gravel residence from 0.8 to 6.0 days against an illustrative 85.0 percent '
+        'removal threshold. Next, 254 nm UV-C Reactor Fluence sweeps indoor ultraviolet dose from '
+        '10 to 80 millijoules per square centimeter against an illustrative 4.00-log threshold. '
+        'Readout 3 stays fixed at 60.0 degrees Celsius and 0.65 meters per second as illustrative '
+        'text, and none of these model outputs is a safety check or infection-control advice.'
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Mountain Brook vs Stagnant Hose',
+        'analogy_sub': 'Moving water and ultraviolet light limit slimy microbial film',
+        'force_a_title': 'Wetland Retention Time (τ_HRT)',
+        'force_a_sub': 'Sweeps 0.8 to 6.0 d; ≥ 85.0% model BOD removal from 2.0 d upward',
+        'force_b_title': '254 nm UV-C Fluence (H_UV)',
+        'force_b_sub': 'Sweeps 10 to 80 mJ/cm²; ≥ 4.00-Log model dose from 34 mJ/cm² upward',
+        'threshold_title': 'Illustrative Model Thresholds (Not for Design)',
+        'threshold_pass': 'Model: ≥ 85.0% BOD_5 removal and ≥ 4.00-Log UV-C (60.0 °C fixed text)',
+        'threshold_fail': 'Model: below 85.0% (τ ≤ 1.8 d) or below 4.00-Log (H_UV ≤ 33 mJ/cm²)',
+    },
+    'act2_intuition': _INTUITION_LEAD,
+    'act2_deepening': (
+        'The outdoor reed bed and the indoor potable loop do not share water. In a physical gravel '
+        "bed, Darcy's law Q = K_s · A_c · S governs horizontal seepage, though the browser script "
+        'varies retention time τ_HRT directly without solving hydraulic head. If reclaimed '
+        'greywater were treated with UV for non-potable reuse, suspended solids would scatter '
+        'photons. Here the potable UV-C calculation receives no greywater, and any offset-drain '
+        'basin sketch remains untested.'
+    ),
+    'walkthrough': [
+        (
+            'Experiment 1 (Outdoor Wetland Retention τ_HRT): Check that an assumed 48 m² bed '
+            '(porosity φ = 0.38, 0.65 m saturated depth below a 150 mm dry cap) at 3.7 m³/d gives '
+            '48 × 0.65 × 0.38 / 3.7 = 3.204 d (3.2 d) and 95.1% BOD_5 removal (140 → 6.8 mg/L); '
+            'stepping τ_HRT from 1.8 d (84.8%) to 2.0 d (87.4%) crosses the 85.0% threshold.'
+        ),
+        (
+            'Experiment 2 (Single-Slope UV-C Fluence & 33 vs 34 mJ/cm² Step): At H_UV = 45 mJ/cm², '
+            'logRed = 0.12 × 45 = 5.40-Log. Step Slider 2 to 33 mJ/cm² to read 3.96-Log (below '
+            '4.00-Log, alert active), then to 34 mJ/cm² to read 4.08-Log (at or above target).'
+        ),
+        (
+            'Experiment 3 (Fixed Thermal Readout & Concept Boundary): Move both sliders across '
+            'their full ranges and observe that Readout 3 (60.0 °C · v = 0.65 m/s (fixed text)) '
+            'stays constant; the page models arithmetic only and sizes no real plumbing.'
+        ),
+    ],
+    'act4_title': 'Act IV — Open Transport Solvers & the Non-Clinical Water Boundary',
+    'act4_human_ai': _HUMAN_AI,
+    'act4_deepening': (
+        'Future research prototypes—not built or tested here—could pair pipe-temperature and '
+        'flow-velocity sensors with manual water sampling to flag low-flow stagnation on lightly '
+        'occupied floors. Whether inline optical sensors can track plumbing biofilm changes '
+        'reliably remains an open engineering question, and this folio draws no clinical or '
+        'operational conclusion.'
+    ),
+    'cf_bridge': (
+        'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) used a fluorescent marker organism to '
+        'model how bacteria disperse from hand-washing sink-trap reservoirs. This page is an '
+        'untested teaching explanation, not a plumbing or clinical design method. No health '
+        'outcome is reported.'
+    ),
+    'sources': [
+        'ASHRAE Standard 188 (2021 edition; first published 2015). Legionellosis: Risk Management for Building Water Systems.',
+        'Kadlec, R. H., & Knight, R. L. (1996). Treatment Wetlands (1st ed.). Lewis Publishers / CRC Press.',
+        'Kadlec, R. H., & Wallace, S. (2008). Treatment Wetlands (2nd ed.). CRC Press. DOI: 10.1201/9781420012514.',
+        'Kotay, S., Chai, W., Guilford, W., Barry, K., & Mathers, A. J. (2017). Spread from the Sink to the Patient: In Situ Study Using Green Fluorescent Protein (GFP)-Expressing Escherichia coli To Model Bacterial Dispersion from Hand-Washing Sink-Trap Reservoirs. Applied and Environmental Microbiology, 83(8), e03327-16. DOI: 10.1128/AEM.03327-16.',
+        'Hijnen, W. A. M., Beerendonk, E. F., & Medema, G. J. (2006). Inactivation credit of UV radiation for viruses, bacteria and protozoan (oo)cysts in water: A review. Water Research, 40(1), 3–22. DOI: 10.1016/j.watres.2005.10.030.',
+        'Vymazal, J. (2005). Horizontal sub-surface flow and hybrid constructed wetlands systems for wastewater treatment. Ecological Engineering, 25(5), 478–490. DOI: 10.1016/j.ecoleng.2005.07.010.',
+        'Burns, K. J., Vasil, G. M., Oishi, J. S., Lecoanet, D., & Brown, B. P. (2020). Dedalus: A flexible framework for numerical simulations with spectral methods (DedalusProject/dedalus, https://github.com/DedalusProject/dedalus). Physical Review Research, 2(2), 023068. DOI: 10.1103/PhysRevResearch.2.023068.',
+        'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations from data by sparse identification of nonlinear dynamical systems. Proceedings of the National Academy of Sciences, 113(15), 3932–3937. DOI: 10.1073/pnas.1517384113.',
+        'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-labelledby="tp-a06-svg-title">\n'
+        '            <title id="tp-a06-svg-title">Separate outdoor Kadlec-Knight wetland BOD_5 decay model and indoor 5.40-Log UV-C calculation</title>\n'
+        '            <rect x="45" y="45" width="265" height="135" fill="var(--tp-verdigris)" fill-opacity="0.10" stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
+        '            <path data-custom-curve="1" d="M 60 65 Q 160 155 295 162" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.5"/>\n'
+        '            <text x="55" y="34" font-size="11" fill="var(--tp-verdigris)">Outdoor Wetland (τ = 3.2 d · 95.1% BOD Model)</text>\n'
+        '            <text x="68" y="95" font-size="11" fill="currentColor">Assumed: 140 → 6.8 mg/L (non-potable)</text>\n'
+        '            <rect x="355" y="45" width="280" height="135" fill="var(--tp-prussian)" fill-opacity="0.10" stroke="var(--tp-prussian)" stroke-width="2"/>\n'
         '            <line x1="375" y1="62" x2="615" y2="165" stroke="var(--tp-minium)" stroke-width="2.8"/>\n'
-        '            <text x="360" y="34" font-size="11" fill="var(--tp-prussian)">Potable Loop: 60°C Purge + 254 nm '
-        'UV-C (design targets)</text>\n'
-        '            <text x="385" y="92" font-size="11" fill="var(--tp-minium)">Chick-Watson H = 45 mJ/cm² → 5.4-Log '
-        'Reduction</text>\n'
-        '            <text x="385" y="148" font-size="11" fill="currentColor">Design target: limit sink-trap biofilm (not measured)</text>\n'
-        '          </svg>',
- 'history_lead': 'In the 1950s, German botanist Käthe Seidel began testing common wetland plants to treat wastewater. The idea was that common wetland plants and the microbes around their roots could do part of a treatment plant\'s work. Later engineers routed wastewater horizontally through gravel beds planted with reeds such as Phragmites australis, keeping the water below a dry stone surface. Reusing water inside a building raises the opposite challenge. A designer has to encourage living biology in the outdoor gravel bed while limiting microbial growth inside indoor drinking-water pipes.',
- 'act1_plain_bridge': 'Most buildings treat water as a one-way street. Clean drinking water flows from taps and showers, gets used once, and leaves through the sewer. Meanwhile, lukewarm water sitting still in indoor pipes can grow slimy bacterial coatings, much like a garden hose left in summer sun. In hospitals and other clean buildings, water must perform two opposite tasks at once. Outside, buried gravel beds planted with sturdy reeds filter sink and shower water through their root zones. That cleaned water can then supply toilets and gardens instead of drinking taps. Inside the drinking-water pipes, the design does the reverse. Water keeps circulating at hot temperatures and passes through an intense ultraviolet light chamber. This ultraviolet light damages the genetic material of waterborne bacteria so fewer can multiply, adding one more barrier before the tap.',
- 'history_body': 'Vymazal (2005, DOI 10.1016/j.ecoleng.2005.07.010) traces Seidel\'s 1950s experiments to modern horizontal subsurface-flow wetlands. In Treatment Wetlands (DOI 10.1201/9781420012514), Robert Kadlec and Scott Wallace describe the first-order k-C* model used to size those beds. In this folio\'s worked example, that model yields a 95.1 percent reduction in BOD_5, though real beds vary with loading, temperature, and age. Building plumbing can also harbor biofilms of opportunistic organisms. ASHRAE Standard 188, Legionellosis: Risk Management for Building Water Systems, addresses Legionella risk; it does not prescribe this folio\'s design. Here, exterior non-potable greywater recycling stays isolated from interior potable networks. Open tools such as DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) for transport equations and the SINDy method (Brunton et al. 2016, DOI 10.1073/pnas.1517384113; implemented in dynamicslab/pysindy) for fitting rate laws could study such a system, but this folio does not run them. Its hot recirculation loop and 254-nanometer UV-C reactor are design targets meant to limit biofilm growth near the point of use, not a tested installation.',
- 'act1_stakes': 'From Roman aqueducts to modern municipal grids, buildings have mostly used water once and sent it to sewers. Low-flow fixtures and reclaimed greywater cisterns reduce municipal demand, but conservation by rule of thumb can introduce another risk. Lower flow in oversized pipes can leave stagnant dead-legs where water sits lukewarm, between thirty and forty degrees Celsius. In that range, opportunistic waterborne bacteria can colonize pipe walls and form biofilms that are harder to disinfect, and droplets from showerheads or sink drains can carry those organisms to people. Balancing water reuse with indoor microbial control requires separating outdoor wetland biology from indoor thermal and ultraviolet design targets.',
- 'act2_plain_primer': 'The interactive panel below varies two model parameters for this building concept. The first slider sets the outdoor gravel wetland retention time in days. Longer retention gives root-zone microbes more time to break down soaps and organic waste; the design check looks for at least 85 percent removal in the model. The second slider sets the indoor ultraviolet reactor fluence. Higher fluence raises the single-constant model log reduction; the design check looks for at least a 4-log model reduction. The third readout, a 60 degrees Celsius thermal loop at 0.65 meters per second (above the 0.6 meters per second minimum target), stays fixed as a design target and is not computed from either slider. The readouts are model outputs, not measurements. They are not a safety threshold and not infection-control advice.',
- 'distill_diagram': {'analogy_title': 'Mountain Stream vs Stagnant Hose',
-                     'analogy_sub': 'Steady flow and ultraviolet light discourage microbial slime',
-                     'force_a_title': 'Wetland Retention Time (τ_HRT)',
-                     'force_a_sub': 'Extended gravel contact maximizes rhizosphere organic removal',
-                     'force_b_title': 'UV-C Reactor Fluence (H_UV)',
-                     'force_b_sub': 'Germicidal photon dose damages bacterial DNA',
-                     'threshold_title': 'Folio Design Targets (Model)',
-                     'threshold_pass': 'At least 85% BOD removal and a 4-log UV-C design dose',
-                     'threshold_fail': 'Below a design target: short retention or low UV-C dose'},
- 'intuition_lead': 'Dual-boundary building water design pairs outdoor bioremediation with indoor photochemical disinfection. Outside, subsurface gravel '
-                   'wetlands follow the first-order Kadlec-Knight plug-flow model, C_out = C* + (C_in - C*) * exp(-k_v '
-                   '* tau_HRT) (Kadlec & Wallace, Treatment Wetlands, 2nd ed., DOI 10.1201/9781420012514). '
-                   'A dry basalt gravel cap avoids an open water surface while Phragmites '
-                   'root zones oxygenate micro-aerobic biofilms, giving 95.1% BOD_5 removal across a 3.2-day retention time in the model (with C_in = 140 mg/L and the folio\'s assumed C* = 3.0 mg/L and k = 1.12 per day, C_out = 3.0 + 137 × e^(−1.12 × 3.2) = 6.8 mg/L). Inside the potable loop, ASHRAE Standard 188 addresses Legionella risk management in building water systems; it does not prescribe this design. The folio\'s own targets are continuous recirculation at or above 60 degrees Celsius and 0.6 meters per second, with no stagnant dead-legs. Downstream, an inline 254-nanometer UV-C '
-                   'reactor delivers H = 45 millijoules per square centimeter, which the folio\'s Chick-Watson model converts to a 5.4-log reduction (0.12 log per mJ/cm²). That rate constant is a design assumption. Hijnen et al. (2006, DOI 10.1016/j.watres.2005.10.030) review UV inactivation credit across viruses, bacteria, and protozoa; this folio\'s inference is that a single constant cannot represent every organism. '
-                   'Nothing here was simulated in DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) or the SINDy method (Brunton et al. 2016, DOI 10.1073/pnas.1517384113; implemented in dynamicslab/pysindy); they are named as tools a reader could use to test the design.',
- 'act2_deepening': "The wetland and the potable loop never share water. In the reed bed, Darcy's law Q = K_s * A_c * S sets horizontal seepage through basalt gravel, so overloading the bed cuts retention time and sends unoxidized organic matter and cloudier outflow downstream. If greywater were later treated with UV for non-potable reuse, turbid effluent would scatter light and demand a higher dose. Here, the two networks stay isolated: the potable UV-C reactor never receives greywater. At clinical basins, offset drains and self-heating P-traps are proposed to reduce drain droplets (untested).",
- 'act4_deepening': 'Building engineers and AI digital-twin agents could monitor plumbing networks alongside periodic manual sampling; this is a proposal, and no such system exists here. Sensors across pipe risers could track flow velocity, return-loop temperature, and UV transmittance. If occupancy drops on an inpatient floor over a holiday weekend, an agent could flag likely stagnation for staff review, while weather-aware controls could adjust greywater dosing across wetland cells before heavy rain. An open question, not a result: could inline biosensors monitor microbial communities in building plumbing? That idea is untested, and this folio draws no conclusion.'}
+        '            <text x="358" y="34" font-size="11" fill="var(--tp-prussian)">Isolated Potable Loop: 60 °C Fixed + UV-C Model</text>\n'
+        '            <text x="380" y="92" font-size="11" fill="var(--tp-minium)">0.12 H_UV at 45 mJ/cm² → 5.40-Log (model)</text>\n'
+        '            <text x="380" y="148" font-size="11" fill="currentColor">Explanatory model only (not measured)</text>\n'
+        '          </svg>'
+    ),
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what a regenerative hospital courtyard with subsurface constructed '
-        'botanical wetlands and a UV-C water manifold would look like (artistic impression, not a measured '
-        'structure)',
- 'caption': 'Conceptual Vision Plate A.06-V (Imagining What It Would Look Like) · Artistic architectural section '
-            'imagining a hospital courtyard integrating terraced subsurface gravel-reed wetlands above a '
-            'stainless-steel UV-C water purification vault.'}
+PLATE_CAPTION = {
+    'alt': (
+        'Indoor glass trough of layered gravel and green reeds piped to a blue-lit steel '
+        'ultraviolet cylinder in a white room.'
+    ),
+    'caption': (
+        'Conceptual Vision Plate A.06-V (Imagining What It Would Look Like) · AI-generated '
+        'illustration of a gravel reed bed piped to a blue-lit steel ultraviolet chamber in a '
+        "white room: an artistic picture only; in this folio's explanatory model the outdoor "
+        'greywater reed bed and indoor potable UV-C loop do not connect, and nothing here is a '
+        'measurement or design.'
+    ),
+}
 
-DISPATCH = {'kicker': 'FRONTIER PLUMBING-DESIGN DISPATCH · LEGIONELLA RISK MANAGEMENT & HOT-WATER RECIRCULATION',
- 'headline': 'Sink Drains as Bacterial Reservoirs: What Thermal Recirculation and UV-C Are Designed to Limit',
- 'body': 'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) used a fluorescent marker organism to model bacterial dispersion from hand-washing sink traps. This folio pairs an external Kadlec–Knight greywater wetland with an internal 45 mJ/cm² UV-C and 60 °C recirculation loop as a design response; the 5.4-log figure is a model value, not a measured result.'}
+DISPATCH = {
+    'kicker': 'HYDRO-TECTONIC TEACHING DISPATCH · SEPARATE WETLAND & POTABLE LOOP MODELS',
+    'headline': 'Sink-Trap Dispersal Studies Motivate Separating Greywater Reuse from Potable Loops',
+    'body': (
+        'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled bacterial dispersion from '
+        'hand-washing sink traps with a GFP marker organism. This folio contrasts an exterior '
+        'k-C* greywater wetland calculation with an isolated indoor 45 mJ/cm² UV-C (5.40-Log '
+        'model) and fixed 60 °C note; none of its numbers sizes a real system.'
+    ),
+}
 
-META_3D = ('Terraced Subsurface Wetland & UV-C Fluence Basin',
- 'X: Hydraulic Residence Path · Z: Reed-Bed Width · Y: Kadlec–Knight BOD Decay & UV-C Dose')
+META_3D = (
+    'Schematic 3D Surface: Separate Wetland Terraces & UV-C Cone (Illustrative)',
+    'X / Z: Schematic Spatial Grid · Y: Uncalibrated Illustrative Heightfield (Not Solved from k-C*)',
+)
 
-ES_TRANSLATION = {'title_es': 'Agua Neta Cero y Humedales Construidos para Aguas Grises: Filtración Subsuperficial de Darcy, Fotólisis UV-C y Recirculación de Agua Caliente (Estudio de Diseño)',
- 'subtitle_es': 'Cómo un lecho subsuperficial de carrizos, modelado, elimina alrededor del 95% de la DBO_5 de las aguas grises en el exterior, mientras la recirculación a 60 °C y un reactor UV-C de 254 nm son metas de diseño para limitar el crecimiento de bacterias oportunistas transmitidas por el agua en el interior.',
- 'why_es': 'Una manguera estancada al sol desarrolla biopelículas en pocos días, mientras que un arroyo de montaña en '
-           'flujo continuo bajo luz ultravioleta tiende a permanecer limpio. Donde termina la imagen: un arroyo no tiene lecho enterrado ni circuito caliente, el agua turbia dispersa la luz ultravioleta y, según la inferencia de este folio, una sola constante no representa a todos los organismos.',
- 'plain_es': 'Casi todos los edificios usan el agua en un solo sentido. El agua potable entra por lavabos y regaderas, se usa una vez y se va al drenaje. Mientras tanto, el agua tibia estancada en tuberías interiores puede formar capas viscosas de bacterias, como una manguera olvidada al sol. En hospitales y edificios limpios, el agua debe cumplir dos tareas opuestas. Afuera, lechos enterrados de grava con carrizos filtran el agua gris mediante sus raíces para reutilizarla en inodoros y riego. Adentro, el diseño busca lo contrario en la red potable. El agua circula caliente sin detenerse y pasa por una cámara de luz ultravioleta intensa. Esa luz daña el material genético de las bacterias para que menos puedan multiplicarse, una barrera adicional antes del grifo.',
- 'deep_es': 'Este estudio separa la biorremediación exterior de las metas de diseño térmicas y UV-C interiores. En el humedal subsuperficial, las aguas grises fluyen bajo grava seca donde, en el modelo a τ = 3.2 días, la rizosfera reduce 95.1% de la DBO_5 (C_ent = 140 mg/L y los valores supuestos del folio C* = 3.0 mg/L y k = 1.12 por día, C_sal = 3.0 + 137 × e^(−1.12 × 3.2) = 6.8 mg/L; meta ≥ 85% desde τ = 2.0 d en pasos de 0.2 d). En la red potable, el circuito a 60.0 °C y 0.65 m/s (sobre la meta mínima de 0.6 m/s, sin ramales muertos) se muestra como meta de diseño fija y no cambia con los controles. El reactor UV-C de 254 nm modela 5.4 reducciones logarítmicas a 45 mJ/cm² (meta ≥ 4-log desde 34 mJ/cm² en pasos de 1 mJ/cm² del control); es un valor de diseño, no una medición. Herramientas abiertas como Dedalus o PySINDy podrían usarse para estudiar un sistema así; este folio no las ejecutó, y el lavabo con desagüe desfasado es una propuesta sin probar.'}
+ES_TRANSLATION = {
+    'title_es': (
+        'Agua Neta Cero y Humedales Construidos para Aguas Grises: Filtración Subsuperficial '
+        'de Darcy, Fotólisis UV-C y Recirculación de Agua Caliente'
+    ),
+    'subtitle_es': (
+        'Explicación arquitectónica e hidrobiológica, no un método de diseño hidráulico, '
+        'sanitario ni de control de infecciones: cómo un lecho subsuperficial de carrizos '
+        'modela una reducción de DBO_5 afuera mientras una red interior separada combina '
+        'texto fijo de 60 °C con un modelo UV-C de 254 nm.'
+    ),
+    'why_es': (
+        'Una manguera tibia estancada al sol forma una película viscosa en pocos días, mientras '
+        'un arroyo somero sobre grava limpia se mantiene más claro. Donde termina la '
+        'comparación: el arroyo no tiene rizosfera enterrada ni retorno caliente, la turbidez '
+        'dispersa la luz ultravioleta y una sola constante UV no representa a cada microbio.'
+    ),
+    'plain_es': (
+        'Casi todos los edificios usan el agua en un solo sentido: sale por lavabos y regaderas '
+        'y termina en el drenaje. Al mismo tiempo, el agua tibia estancada en tuberías '
+        'interiores puede formar capas viscosas de bacterias, como una manguera olvidada al sol. '
+        'Por eso un edificio enfrenta dos tareas opuestas en dos redes de agua totalmente '
+        'separadas. Afuera, lechos enterrados de grava con carrizos filtran el agua gris '
+        'mediante sus raíces para reutilizarla en inodoros y riego. Adentro, la red de agua '
+        'potable separada circula caliente sin detenerse y pasa por una cámara de luz '
+        'ultravioleta. Esa luz daña el material genético de las bacterias para limitar su '
+        'multiplicación antes de la llave. Este folio es una explicación didáctica, no un '
+        'método de diseño hidráulico, sanitario ni clínico. Ninguna de sus cifras puede usarse '
+        'en un edificio ni en una red de agua real.'
+    ),
+    'deep_es': (
+        'Este modelo explicativo aísla el carrizal exterior de la red potable interior. En el '
+        'humedal (48 × 0.65 × 0.38 / 3.7 = 3.204 d, mostrado 3.2 d), con C_in = 140 mg/L, '
+        'C* = 3.0 mg/L y k = 1.12 d⁻¹ supuestos, C_out = 3.0 + 137 · e^(−1.12 · τ) da 6.8 mg/L '
+        '(95.1%; umbral ≥ 85.0% desde τ = 2.0 d con 87.4%, frente a 84.8% en 1.8 d). La tarjeta '
+        '3 (60.0 °C · v = 0.65 m/s (fixed text)) es texto fijo y ASHRAE 188 no fija estas '
+        'cifras. El control UV-C calcula 0.12 · H_UV: 5.40-Log a 45 mJ/cm², 3.96-Log a 33 mJ/cm² '
+        '(bajo 4.00-Log) y ≥ 4.00-Log desde 34 mJ/cm² (4.08-Log). Ninguna cifra puede usarse en '
+        'una obra real.'
+    ),
+}

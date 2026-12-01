@@ -3664,7 +3664,7 @@
     "year": 2018
   },
   "doi:10.1201/9781420012514": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Kadlec",
     "found": true,
     "journal": "",
@@ -7553,16 +7553,16 @@
     "year": 2020
   },
   "scite:10.1201/9781420012514": {
-    "citing_publications": 1371,
+    "citing_publications": 1444,
     "contrasting": 3,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "",
-    "mentioning": 1217,
+    "mentioning": 1245,
     "retracted": false,
-    "supporting": 66,
+    "supporting": 69,
     "title": "Treatment Wetlands",
-    "total_smart_citations": 1429,
+    "total_smart_citations": 1460,
     "unclassified": 143,
     "year": 2008
   },

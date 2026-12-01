@@ -2703,18 +2703,21 @@
         "slug": "a06",
         "pillar": "architecture",
         "category_code": "A",
-        "title": "Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation (Design Study)",
-        "subtitle": "How a modeled subsurface reed bed removes about 95% of greywater BOD_5 outside, while 60 °C recirculation and a 254 nm UV-C reactor are design targets meant to limit growth of opportunistic waterborne bacteria inside.",
+        "title": "Net-Zero Water & Greywater Constructed Wetlands: Subsurface Darcy Filtration, UV-C Photolysis and Hot-Water Recirculation",
+        "subtitle": "An architectural and hydro-biological explanation, not a plumbing, wetland, or infection-control design method: how a modeled subsurface reed bed reduces greywater BOD_5 outdoors while a separate indoor loop pairs fixed 60 °C recirculation text with a 254 nm UV-C model.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "tools/folios/architecture/a06.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "C_out = C* + (C_in − C*)e^(−kτ) (C* = 3.0 mg/L, k = 1.12 d⁻¹ assumed) · 0.12 H_UV Log UV-C",
         "colophon": {
-          "identifier": "A.06 · Hydro-Tectonics",
-          "kernels": "Kadlec-Knight k-C* · Chick-Watson 5.4-Log UV-C",
-          "benchmarks": "Model values: 95.1% BOD_5 removal · 5.4-log UV-C design dose",
-          "bridge": "Biofilm-Control Plumbing"
+          "identifier": "A.06 · Hydro-Tectonics · Teaching Model",
+          "kernels": "Kadlec–Knight k-C* Model · Single-Slope 0.12 H_UV Log UV-C",
+          "benchmarks": "Model values: 95.1% BOD_5 removal (τ = 3.2 d) · 5.40-Log UV-C (45 mJ/cm²)",
+          "bridge": "Separate Outdoor Wetland & Indoor Recirculation Models"
         },
         "sliders": [
           {
@@ -2727,89 +2730,89 @@
           },
           {
             "label": "254 nm UV-C Reactor Fluence (H_UV)",
-            "min": 10.0,
-            "max": 80.0,
-            "step": 1.0,
-            "value": 45.0,
+            "min": 10,
+            "max": 80,
+            "step": 1,
+            "value": 45,
             "unit": " mJ/cm²"
           }
         ],
         "steps": [
-          "Stage 1 (Subsurface Horizontal Darcy Filtration): Greywater flows through washed basalt gravel (φ = 0.38, K_s = 120 m/d) with its water level 150 mm below the gravel surface and no open water surface (a 0.80 m deep bed: 0.65 m saturated below a 150 mm dry layer).",
-          "Stage 2 (Rhizosphere Biofilm Oxidation): Phragmites root-zone oxygen transfer drives Kadlec-Knight exponential BOD_5 decay from 140 mg/L to 6.8 mg/L (τ = 3.2 d) in the folio model, with the folio's assumed C* = 3.0 mg/L and k = 1.12 per day.",
-          "Stage 3 (Dead-Leg-Free 60 °C Potable Recirculation): Copper-silver / stainless manifold designed to target v ≥ 0.6 m/s and T ≥ 60 °C up to every point-of-use mixing valve (design target, not measured).",
-          "Stage 4 (254 nm UV-C Photolysis & Thermal Trap Purge): Delivers H = 45 mJ/cm² UV-C fluence (a 5.4-log reduction in the folio's Chick-Watson model) plus self-heating sink traps."
+          "Stage 1 (Subsurface Gravel Bed Context): Greywater flows horizontally beneath a 150 mm dry gravel cap over 0.65 m saturated depth (0.80 m total bed, assumed porosity φ = 0.38 and K_s = 120 m/d; Darcy seepage is not solved by the sliders).",
+          "Stage 2 (Kadlec–Knight k-C* Decay): Under assumed C_in = 140 mg/L, C* = 3.0 mg/L, and k = 1.12 d⁻¹, τ = 3.2 d gives C_out = 6.804 mg/L (6.8 mg/L, 95.1% removal; ≥ 85.0% from τ = 2.0 d upward).",
+          "Stage 3 (Separate Indoor Recirculation Note): Readout 3 shows fixed illustrative text of 60.0 °C and v = 0.65 m/s (above an illustrative 0.6 m/s floor) on an isolated potable loop; neither slider recomputes it.",
+          "Stage 4 (Single-Slope 254 nm UV-C Model): Assuming 0.12 log per mJ/cm², H_UV = 45 mJ/cm² gives 5.40-Log (3.96-Log at 33 mJ/cm² below target; ≥ 4.00-Log from 34 mJ/cm² upward)."
         ],
         "readouts": [
           {
-            "label": "Wetland BOD_5 Reduction",
+            "label": "Wetland BOD_5 Reduction (Model)",
             "value": "95.1% (140 → 6.8 mg/L)"
           },
           {
             "label": "UV-C Log Reduction (Model)",
-            "value": "5.4-Log (45 mJ/cm²)"
+            "value": "5.40-Log (45 mJ/cm²)"
           },
           {
-            "label": "Thermal Loop Design Target",
-            "value": "60.0 °C (v = 0.65 m/s)"
+            "label": "Potable Loop Target (Fixed Text)",
+            "value": "60.0 °C · v = 0.65 m/s (fixed text)"
           },
           {
-            "label": "Design Check (Model)",
-            "value": "MODEL VALUES ABOVE FOLIO TARGETS (85% BOD, 4-LOG)"
+            "label": "Illustrative Model Check",
+            "value": "AT OR ABOVE ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)"
           }
         ],
         "sidenote_1": {
-          "kicker": "SIDENOTE A.06-A · SUBSURFACE HYDRAULIC GRADE LINE",
-          "body": "Keeping the Darcy water table 150 mm below the gravel surface (a 0.80 m bed with 0.65 m saturated depth) is meant to limit mosquito breeding, odor, and human contact with untreated greywater."
+          "kicker": "SIDENOTE A.06-A · SUBSURFACE WATER LEVEL",
+          "body": "Keeping the water table 150 mm below dry gravel (0.65 m saturated in a 0.80 m bed) avoids open standing greywater."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.06-B · SPECIFICATION PLATE · CSI 22 13 00 / 22 42 00",
-          "body": "Offset drain clinical washbasin with an automated 65 °C thermal P-trap cycle, intended to reduce droplet dispersal from the drain. Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with a marker organism; this fixture is a design proposal and has not been tested."
+          "kicker": "SIDENOTE A.06-B · CSI 22 13 00 / 22 42 00 CONCEPT NOTE (NOT A SPEC)",
+          "body": "Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modeled sink-trap dispersal with GFP-expressing Escherichia coli. Any offset-drain fixture here is an untested concept sketch, not a spec or real design."
         },
         "skill": {
           "filename": "netzero-water-pathogen-plumbing-SKILL.md",
           "name": "netzero-water-pathogen-plumbing",
-          "description": "AI-agnostic architectural hydro-engineering skill for Kadlec-Knight subsurface constructed wetlands and biofilm-control clinical plumbing design targets.",
+          "description": "AI-agnostic teaching companion for Kadlec-Knight subsurface wetland kinetics and illustrative indoor UV-C and hot-water recirculation targets. Explanation only, not a plumbing, wetland, or infection-control design method.",
           "rules": [
-            "Size subsurface horizontal-flow wetlands via Darcy's law Q = K_s A_c S and Kadlec-Knight kinetics C_out = C* + (C_in - C*) exp(-k_v * tau).",
-            "This folio's own design target (not a standard or a clinical requirement): potable hot-water recirculation >= 60 C at velocity >= 0.6 m/s, with no stagnant dead-legs.",
-            "Apply the folio's design targets of a 4-log model reduction (254 nm UV-C fluence H >= 34 mJ/cm^2 at 0.12 log per mJ/cm^2) and non-splashing offset drains; report log reductions as model values, never as measured outcomes."
+            "Scope caveat (untested, not verified on hardware) — explanatory teaching model only, not a plumbing, wetland, or infection-control design method, and none of its numbers may be used on a real building or water system.",
+            "Outdoor wetland estimate — under stated assumptions (C_in = 140 mg/L, C* = 3.0 mg/L, k = 1.12 d^-1; Kadlec & Knight 1996 k-C* form vs P-k-C* in Kadlec & Wallace 2008, DOI 10.1201/9781420012514), C_out = 3.0 + 137 * exp(-1.12 * tau) estimates about 6.8 mg/L (95.1% removal) at tau = 3.2 d and meets 85.0% from tau = 2.0 d upward (87.4% vs 84.8% at 1.8 d); Darcy seepage Q = K_s * A_c * S is unmodeled.",
+            "Separate indoor potable caveat — Readout 3 (60.0 C, v = 0.65 m/s above an illustrative 0.6 m/s floor) is fixed text unchanged by either slider, and ASHRAE Standard 188 sets none of these untested estimates.",
+            "Single-slope UV-C arithmetic — under stated assumptions, logRed = 5.4 * (H_UV / 45) = 0.12 * H_UV gives 5.40-Log at 45 mJ/cm^2, 3.96-Log at 33 mJ/cm^2 (below 4.00-Log), and 4.08-Log at 34 mJ/cm^2; report log reductions as model estimates rather than measured outcomes."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.2",
             "date": "2026-11-14",
-            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the design eradicates pathogens and showed a zero-biofilm verdict; nothing here was measured, so those statements are withdrawn and every number is labeled as a model value. The opening scene about Käthe Seidel was not sourced and is replaced by a plain account. A later review corrected the title (the CSI 22 13 00 label and \"pathogen-control\" are removed), stated the assumed wetland constants and a consistent bed depth, and softened the readout verdict and the Spanish text.",
-            "opus": "Review: new references checked by DOI in Crossref and the Scite index."
+            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Earlier editions said the concept eradicates pathogens and showed a zero-biofilm verdict; nothing here was measured, so those statements are withdrawn and every figure is labeled as a model or fixed illustrative value. An unsourced scene about Käthe Seidel is replaced by a plain account, assumed wetland and UV-C constants are stated beside the formulas, and explicit non-design boundaries are added.",
+            "opus": "Review: references checked by DOI in Crossref and the Scite index; model arithmetic recomputed."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-02",
-            "summary": "REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec-Knight BOD_5 greywater reduction and a 5.4-log Chick-Watson UV-C design dose with a 60 °C thermal loop.",
-            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.2: nothing was measured, and ASHRAE 188 does not prescribe this design."
+            "summary": "REV 1.1 (Redated 2026-11-02): Modeled 95.1% Kadlec–Knight BOD_5 greywater reduction and a 5.40-log single-slope UV-C calculation alongside fixed 60 °C text.",
+            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Earlier 'verified' wording is withdrawn in REV 1.2 because nothing was measured."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-01",
-            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph coupling net-zero subsurface greywater wetlands with clinical plumbing.",
-            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified inactivation' wording is withdrawn in REV 1.2: nothing was measured."
+            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph contrasting outdoor subsurface greywater wetlands with indoor hot-water and UV-C concepts.",
+            "opus": "Cross-model check of the model arithmetic only (Gemini 4 Argon + Qwen 3.8 27B). Earlier 'verified inactivation' wording is withdrawn in REV 1.2."
           }
         ],
-        "governing_law": "C_out = C* + (C_in−C*)e^(−kτ) · 5.4-Log UV-C",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,400 WORDS",
         "scite": {
           "doi": "10.1201/9781420012514",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 1371,
-          "supporting": 66,
-          "mentioning": 1217,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 1444,
+          "supporting": 69,
+          "mentioning": 1245,
           "contrasting": 3,
           "retracted": false,
-          "summary": "Scite index entry for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514), checked 2026-11-08: 1,371 citing publications (66 supporting, 1,217 mentioning, 3 contrasting) and no retraction notice. The book is about treatment wetlands, not clinical disinfection."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-30; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Kadlec & Wallace, Treatment Wetlands (DOI 10.1201/9781420012514): 1,444 citing publications (distinct from statement tallies: 69 supporting, 1,245 mentioning, 3 contrasting) and no retraction notice. That book covers treatment wetlands, not indoor plumbing or clinical disinfection."
         },
         "headline": "A reed bed that filters sink and shower water",
         "headline_es": "Carrizos que filtran el agua gris con sus raíces"
@@ -7577,7 +7580,7 @@
       "roman": "Volume III",
       "kicker": "VOLUME III (VOL. 03) · GEOTECHNICAL/SEISMIC RESILIENCE, NET-ZERO WATER, QUANTUM TUNNELING & NEURO-SYMBOLIC AI · 8 FOLIOS",
       "title": "Terzaghi Deep Foundations, ASCE 7-22 Seismic Base Isolation, Net-Zero Water, Quantum Tunneling & Neuro-Symbolic AI",
-      "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C sterile plumbing, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
+      "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C recirculation models, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
       "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
       "folios": [
         "e05",

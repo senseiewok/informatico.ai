@@ -100,8 +100,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el tiempo de reverberación escala con el volumen dividido por la absorción logarítmica de las superficies para sostener una inteligibilidad clara de la voz",
     },
     "a06": {
-        "en": "wetland effluent concentration decays exponentially toward background levels with hydraulic residence time before ultraviolet disinfection reduces residual pathogens",
-        "es": "la concentración del humedal decae exponencialmente hacia el nivel base con el tiempo de residencia antes de que la desinfección ultravioleta reduzca patógenos residuales",
+        "en": "in two separate networks, outdoor wetland organic concentration decays exponentially with residence time while an indoor potable loop models ultraviolet log reduction",
+        "es": "en dos redes separadas, la materia orgánica del humedal exterior decae exponencialmente con la retención mientras el circuito potable interior modela reducción logarítmica ultravioleta",
     },
     "a07": {
         "en": "pigment absorption-to-scattering ratio sets surface reflectance, while inter-reflected radiosity integrates light bouncing between colored walls",

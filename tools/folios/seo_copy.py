@@ -151,9 +151,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a06": (
         "Net-Zero Water and Greywater Constructed Wetlands",
-        "How a modeled reed bed removes about 95% of greywater BOD, while 60 °C recirculation and UV-C are design targets meant to limit bacteria growth indoors.",
+        "An explanatory model of reed-bed greywater filtration paired with indoor 60 °C recirculation and UV-C; explanation only, not a design method.",
         "Agua Neta Cero y Humedales Construidos",
-        "Cómo un lecho de carrizo modelado elimina cerca del 95% de la DBO del agua gris, y cómo 60 °C y UV-C son metas de diseño para limitar bacterias.",
+        "Modelo explicativo de filtración de aguas grises en carrizales con recirculación a 60 °C y UV-C interior; explicación, no método de diseño.",
     ),
     "a07": (
         "Luis Barragán's Chromatic Tectonics",

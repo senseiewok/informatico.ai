@@ -313,7 +313,7 @@ VOLUMES_SPEC = [
         "roman": "Volume III",
         "kicker": "VOLUME III (VOL. 03) · GEOTECHNICAL/SEISMIC RESILIENCE, NET-ZERO WATER, QUANTUM TUNNELING & NEURO-SYMBOLIC AI · 8 FOLIOS",
         "title": "Terzaghi Deep Foundations, ASCE 7-22 Seismic Base Isolation, Net-Zero Water, Quantum Tunneling & Neuro-Symbolic AI",
-        "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C sterile plumbing, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
+        "subtitle": "Eight frontier monographs (E.05–E.06, A.05–A.06, P.05–P.06, M.05–M.06) uniting Terzaghi consolidation & CFA augercast piling (CSI 31 63 23), Lead-Rubber Bearing hospital seismic isolation (CSI 13 48 00), Schroeder prime-sequence acoustic vaults, Kadlec–Knight wetlands & UV-C recirculation models, WKB proton tunneling, Doi–Edwards entangled polymer tube reptation, AlphaGeometry 2, and Williams sub-cubic APSP.",
         "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
         "folios": ["e05", "e06", "a05", "a06", "p05", "p06", "m05", "m06"],
     },
@@ -1629,7 +1629,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     elif pillar == "math":
         inline_scrub = f'<span id="tp-inline-prime" class="tp-scrub">{"p = 5" if slug == "m01" else esc(sl0_txt)}</span>'
     elif pillar == "architecture":
-        inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else esc(sl0_txt)}</span>'
+        inline_scrub = f'<span id="tp-inline-rise" class="tp-scrub">{"f = 4.50 m" if slug == "a01" else ("τ = 3.2 d" if slug == "a06" else esc(sl0_txt))}</span>'
     elif pillar == "physics":
         inline_scrub = f'<span id="tp-inline-atp" class="tp-scrub">{"Delta_mu_ATP = 18.4 k_BT" if slug == "p01" else esc(sl0_txt)}</span>'
     elif pillar == "cf":

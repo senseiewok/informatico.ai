@@ -1498,19 +1498,28 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a06") {
-        const tau = v0;
-        const hUv = v1;
+        const rawTau = parseFloat(archSpanInput.value);
+        const rawH = parseFloat(archLoadInput.value);
+        const tau = Number.isFinite(rawTau) && rawTau > 0 ? rawTau : 3.2;
+        const hUv = Number.isFinite(rawH) && rawH >= 0 ? rawH : 45.0;
         if (riseLabel) riseLabel.textContent = `${tau.toFixed(1)} d`;
         if (loadLabel) loadLabel.textContent = `${hUv.toFixed(0)} mJ/cm²`;
         if (inlineRise) inlineRise.textContent = `τ = ${tau.toFixed(1)} d`;
         const cOut = 3.0 + (140.0 - 3.0) * Math.exp(-1.12 * tau);
         const rem = ((140.0 - cOut) / 140.0) * 100.0;
         const logRed = 5.4 * (hUv / 45.0);
-        if (thrustOut) thrustOut.textContent = `${rem.toFixed(1)}% (140 → ${cOut.toFixed(1)} mg/L)`;
-        if (kernOut) kernOut.textContent = `${logRed.toFixed(1)}-Log (${hUv.toFixed(0)} mJ/cm²)`;
-        if (outR2) outR2.textContent = `60.0 °C (v = 0.65 m/s)`; // fixed design target, not computed
-        if (statusOut) statusOut.textContent = rem >= 85.0 && logRed >= 4.0 ? "MODEL VALUES ABOVE FOLIO TARGETS (85% BOD, 4-LOG)" : "MODEL VALUES BELOW FOLIO TARGETS (85% BOD, 4-LOG)";
-        if (statusBox) statusBox.setAttribute("data-alert", rem >= 85.0 && logRed >= 4.0 ? "false" : "true");
+        const remStr = rem.toFixed(1);
+        const logRedStr = logRed.toFixed(2);
+        const meetsTargets = Number(remStr) >= 85.0 && Number(logRedStr) >= 4.0;
+        if (thrustOut) thrustOut.textContent = `${remStr}% (140 → ${cOut.toFixed(1)} mg/L)`;
+        if (kernOut) kernOut.textContent = `${logRedStr}-Log (${hUv.toFixed(0)} mJ/cm²)`;
+        if (outR2) outR2.textContent = `60.0 °C · v = 0.65 m/s (fixed text)`;
+        if (statusOut) {
+          statusOut.textContent = meetsTargets
+            ? "AT OR ABOVE ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)"
+            : "BELOW ILLUSTRATIVE TARGETS (85% BOD, 4.00-LOG)";
+        }
+        if (statusBox) statusBox.setAttribute("data-alert", meetsTargets ? "false" : "true");
         return;
       }
       if (slug === "a07") {
@@ -1844,7 +1853,7 @@ export function initPlateSolvers(scope = document) {
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
     const initArchSlug = getActiveSlug() || "a01";
-    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04") updateArch();
+    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04" || initArchSlug === "a06") updateArch();
   }
 
   // 4. Math Modularity, Spectral, Combinatorics, PFR, Neuro-Symbolic & Complexity Solvers (M.01-M.06)
