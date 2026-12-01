@@ -1852,7 +1852,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m01: ["p = ", "α = "], m03: ["n = ", "rank = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m01: ["p = ", "α = "], m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -1875,6 +1875,47 @@ export function initPlateSolvers(scope = document) {
           if (pkText) pkText.textContent = `PMP Co-State Taper (P_k = ${t0} \u2192 Convex-Loss Arc)`;
           if (modesText) modesText.textContent = `${modesInt} Modes`;
         }
+        return;
+      }
+
+      if (slug === "m03") {
+        // Folio M.03: Ternary grid & affine 3-point line counts in F_3^n, plus 4x4 block-recursion exponent log_4(R).
+        const nRaw = parseFloat(mathPrimeInput.value);
+        const rRaw = parseFloat(mathClauseInput.value);
+        const nVal = Number.isFinite(nRaw) ? Math.max(3, Math.min(8, Math.round(nRaw))) : 8;
+        const rVal = Number.isFinite(rRaw) ? Math.max(46, Math.min(49, Math.round(rRaw))) : 48;
+        const supDigits = { 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸" };
+        const nSup = supDigits[nVal] || `^${nVal}`;
+        if (pLabel) pLabel.textContent = `n = ${nVal}`;
+        if (cLabel) cLabel.textContent = `R = ${rVal}`;
+        if (inlineP) inlineP.textContent = `n = ${nVal}`;
+
+        const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const ptsCount = Math.pow(3, nVal);
+        const linesCount = (ptsCount * (ptsCount - 1)) / 6;
+        const expLog4 = Math.log(rVal) / Math.log(4.0);
+        const strassenExp = Math.log2(7.0);
+
+        if (barrierOut) {
+          barrierOut.textContent = `${fmtComma(ptsCount)} points in F₃${nSup} · ${fmtComma(linesCount)} three-point lines`;
+        }
+        if (fluxOut) {
+          if (rVal === 49) {
+            fluxOut.textContent = `log₄(49) = ${expLog4.toFixed(4)} = log₂(7) (Strassen 7² = 49 over any ring)`;
+          } else if (rVal === 48) {
+            fluxOut.textContent = `log₄(48) = ${expLog4.toFixed(4)} vs log₂(7) = ${strassenExp.toFixed(4)} (if bilinear; complex R = 48 reported)`;
+          } else {
+            fluxOut.textContent = `log₄(${rVal}) = ${expLog4.toFixed(4)} (below reported complex bilinear R = 48; not reported over ℂ)`;
+          }
+        }
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", rVal >= 48 ? "false" : "true");
+        if (barrierOut) syncSvgStageTelemetry("m03", barrierOut.textContent);
         return;
       }
 
@@ -2398,7 +2439,7 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

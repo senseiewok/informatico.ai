@@ -5730,21 +5730,23 @@
         "pillar": "math",
         "category_code": "M",
         "title": "Extremal Cap Sets in F_3^n, Polynomial Method Upper Bounds, and Rank-48 Matrix Tensors",
-        "subtitle": "What two published Google DeepMind systems report about large cap sets in F_3^8 (FunSearch: a set of 512 points) and about multiplying 4×4 complex matrices with 48 scalar multiplications (AlphaEvolve). Any link to biology is an analogy.",
+        "subtitle": "What two published Google DeepMind systems report about large cap sets in eight ternary dimensions (FunSearch: 512 points) and four-by-four complex matrix multiplication in 48 scalar products (AlphaEvolve). Any link to biology is an analogy.",
         "date_published": "2026-10-29",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.4",
         "status_badge": "REDATED REV 1.4",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "tools/folios/math/m03.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.03 · Extremal Combinatorics & Tensors",
-          "kernels": "FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products",
-          "benchmarks": "Ellenberg-Gijswijt o(2.756^n) · 512^(1/8) = 2.1810 (products)",
+          "kernels": "FunSearch Cap Set (512 in F₃⁸) · AlphaEvolve 48 complex products",
+          "benchmarks": "Ellenberg–Gijswijt o(2.756ⁿ) · 512^(1/8) = 2.1810 (products)",
           "bridge": "Line-free sets ↔ constrained sequence design (analogy only)"
         },
         "sliders": [
           {
-            "label": "Affine Dimension n in F_3^n (3 ≤ n ≤ 8)",
+            "label": "Affine Dimension n in F₃ⁿ (3 ≤ n ≤ 8)",
             "min": 3,
             "max": 8,
             "step": 1,
@@ -5752,61 +5754,61 @@
             "unit": "n = "
           },
           {
-            "label": "Tensor Border Rank Target (4×4 Matrix Multiplication)",
+            "label": "Scalar Multiplications R (4×4 Matrix Product)",
             "min": 46,
             "max": 49,
             "step": 1,
             "value": 48,
-            "unit": "rank = "
+            "unit": "R = "
           }
         ],
         "steps": [
-          "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F_3^n is a Cap Set if no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3).",
-          "Stage 2 (Croot-Lev-Pach & Ellenberg-Gijswijt Polynomial Method): The polynomial method bounds the size of a cap set in F_3^n by o(2.756^n) (Ellenberg-Gijswijt, Corollary 5).",
-          "Stage 3 (FunSearch Priority-Function Discovery): Romera-Paredes et al. report an evolutionary search over Python priority functions that found a 512-point cap set in F_3^8.",
-          "Stage 4 (AlphaEvolve 48-Product Procedure): The AlphaEvolve white paper reports a procedure for 4×4 complex matrices with 48 scalar multiplications, against the 49 that Strassen's 1969 method gives when applied twice (7² = 49)."
+          "Stage 1 (Affine Line-Free Constraint): A subset S ⊂ F₃ⁿ is a cap set when no three distinct vectors x, y, z ∈ S satisfy x + y + z = 0 (mod 3) across the 3ⁿ(3ⁿ − 1)/6 lines.",
+          "Stage 2 (Croot–Lev–Pach & Ellenberg–Gijswijt Polynomial Method): Slice-rank polynomial bounds give |S| = o(2.756ⁿ) in F₃ⁿ (Ellenberg–Gijswijt, Corollary 5).",
+          "Stage 3 (FunSearch Priority-Function Search): Romera-Paredes et al. (2023) report evolving Python priority functions to construct a 512-point cap set in F₃⁸.",
+          "Stage 4 (AlphaEvolve 48-Product Tensor): Novikov et al. (arXiv:2506.13131) report 48 scalar multiplications for 4×4 complex matrices, vs 7² = 49 from Strassen (1969)."
         ],
         "readouts": [
           {
-            "label": "F_3^8 Cap Set Size",
-            "value": "512 vectors (reported by FunSearch paper)"
+            "label": "Ternary Grid & Affine Lines (F₃ⁿ)",
+            "value": "6,561 points in F₃⁸ · 7,173,360 three-point lines"
           },
           {
-            "label": "Ellenberg-Gijswijt Base",
-            "value": "o(2.756^n) upper bound (Corollary 5)"
+            "label": "Block-Recursion Exponent (log₄ R)",
+            "value": "log₄(48) = 2.7925 vs log₂(7) = 2.8074 (if bilinear; complex R = 48 reported)"
           },
           {
-            "label": "4×4 Matrix Multiplication Products",
-            "value": "48 < 49 (reported by AlphaEvolve, complex field)"
+            "label": "Reported Cap-Set Bounds (Fixed Text)",
+            "value": "Fixed Text · 512 in F₃⁸ (FunSearch 2023); 20 in F₃⁴ (Pellegrino 1970); |S| = o(2.756ⁿ)"
           },
           {
-            "label": "Exponent if used recursively",
-            "value": "log_4(48) = 2.7925 (vs log_2(7) = 2.8074)"
+            "label": "4×4 Tensor & Scope (Fixed Text)",
+            "value": "Fixed Text · 48 < 49 complex products (AlphaEvolve arXiv:2506.13131; not reproduced here)"
           }
         ],
         "sidenote_1": {
           "kicker": "SIDENOTE M.03-A · NATURE DOI 10.1038/s41586-023-06924-6",
-          "body": "The Nature paper reports that FunSearch searches for programs that describe how to build a solution rather than for the solution itself, and that such programs tend to be more interpretable than raw solutions. Its Figure 4b shows the priority function that yields a cap set of 512 points in dimension 8."
+          "body": "Romera-Paredes et al. (2023) report that FunSearch searches for programs describing how to build a candidate rather than for raw coordinates, and Figure 4b gives the priority function producing 512 points in dimension 8."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.03-B · A LOOSE ANALOGY",
-          "body": "Choosing a sequence that avoids forbidden patterns can be compared in spirit with building a cap set, which avoids a forbidden pattern of three points. The folio draws that comparison only as an analogy. It names no real design method, and nothing here is medical advice."
+          "body": "Comparing sequence constraints with line-free cap sets is an analogy only: it names no real design method, remains untested on biology, and is not medical advice."
         },
         "skill": {
           "filename": "extremal-capset-tensor-rank-SKILL.md",
           "name": "extremal-capset-tensor-rank",
-          "description": "AI-agnostic extremal combinatorics and algebraic complexity skill for F_3^n Cap Sets, slice-rank polynomial upper bounds, and bilinear matrix multiplication tensor decompositions.",
+          "description": "AI-agnostic extremal combinatorics and algebraic complexity skill for F_3^n cap sets, slice-rank polynomial upper bounds, and bilinear matrix multiplication tensor decompositions.",
           "rules": [
-            "Check cap set three-term progression avoidance exactly: for all distinct x, y, z in S subset F_3^n, x + y + z != 0 (mod 3).",
-            "Quote the Ellenberg-Gijswijt bound as |S| = o(2.756^n) (their Corollary 5); the constant is the minimum over 0 < x < 1 of (1 + x + x^2)/x^(2/3), about 2.7551. Report the FunSearch F_3^8 size, 512, as the paper reports it.",
-            "Verify bilinear tensor decomposition sum_{r=1}^R (u_r . A)(v_r . B) w_r = A B exactly satisfies all n^6 Brent equations."
+            "Check cap-set line avoidance across all 3^n(3^n - 1)/6 three-point lines: for distinct x, y, z in S subset F_3^n, require x + y + z != 0 (mod 3) coordinatewise.",
+            "Quote the Ellenberg-Gijswijt bound as |S| = o(2.756^n) (Corollary 5), where min_{0 < x < 1} (1 + x + x^2)/x^(2/3) at x_0 = (sqrt(33) - 1)/8 is about 2.7551, and report the FunSearch F_3^8 size of 512 as stated in the paper.",
+            "Distinguish bilinear tensor rank R (non-commutative block-recursive over a ring) from border rank or commutative schemes when checking sum_{r=1}^R (u_r . A)(v_r . B) w_r = A B across all n^6 Brent equations."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.4",
             "date": "2026-11-14",
-            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The bound on cap sets is now quoted as the paper states it, o(2.756^n) (Ellenberg and Gijswijt, Corollary 5), instead of '3 · (2.755104)^n', and the formula for the constant is corrected. The opening scene about the invention of the card game SET is replaced by the fact that the 81 cards are the points of F_3^4, with Pellegrino 1970 for the maximum of 20. The 2.1810^n figure is labelled as what products of the 512-point set give, not as a proved floor, and the configuration count is corrected to about 10^779. The AlphaEvolve result is cited to its white paper (arXiv:2506.13131) and reported as a reported result. The claim that these methods inform CFTR mRNA design, and the reference to Lean files in anthropics/formal-math, are removed; the Cystic Fibrosis link is now a labelled analogy.",
+            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. The bound on cap sets is now quoted as the paper states it, o(2.756^n) (Ellenberg and Gijswijt, Corollary 5), instead of '3 · (2.755104)^n', and the formula for the constant is corrected. The opening scene about the invention of the card game Set is replaced by the fact that the 81 cards are the points of F_3^4, with Pellegrino 1970 for the maximum of 20. The 2.1810^n figure is labeled as what products of the 512-point set give, not as a proved floor, and the configuration count is corrected to about 10^779. The AlphaEvolve result is cited to its white paper (arXiv:2506.13131) and reported as a reported result. The claim that these methods inform CFTR mRNA design, and the reference to Lean files in anthropics/formal-math, are removed; the Cystic Fibrosis link is now a labeled analogy.",
             "opus": "Review: DOIs checked in Crossref and the Scite index on 2026-11-14; the Ellenberg-Gijswijt statement and the 512-point FunSearch result were read in the papers through Scite full-text excerpts, and the AlphaEvolve abstract was read on arXiv. Pellegrino (1970) and Croot, Lev & Pach (2017) were added to the source list."
           },
           {
@@ -5837,17 +5839,17 @@
         "governing_law": "FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "4,500 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06924-6",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 797,
+          "fetched_on": "2026-11-30",
+          "citing_publications": 1266,
           "supporting": 0,
-          "mentioning": 349,
+          "mentioning": 472,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Romera-Paredes et al. 2023 (DOI 10.1038/s41586-023-06924-6), checked 2026-11-08: 797 citing publications (0 supporting, 349 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite Smart Citation Index for Romera-Paredes et al. (2023, DOI 10.1038/s41586-023-06924-6), fetched 2026-11-30 [observed: Scite ML citation classification, accessed 2026-11-30]: 1,266 citing publications (0 supporting, 472 mentioning, 0 contrasting statements) and no retraction notice. Counts describe that paper, not this folio."
         },
         "headline": "How many items before a pattern is unavoidable?",
         "headline_es": "¿Con cuántos objetos un patrón se vuelve inevitable?"

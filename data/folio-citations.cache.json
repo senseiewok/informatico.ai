@@ -5772,16 +5772,16 @@
     "year": 2024
   },
   "scite:10.1038/s41586-023-06924-6": {
-    "citing_publications": 797,
+    "citing_publications": 1266,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "Nature",
-    "mentioning": 349,
+    "mentioning": 472,
     "retracted": false,
     "supporting": 0,
     "title": "Mathematical discoveries from program search with large language models",
-    "total_smart_citations": 349,
+    "total_smart_citations": 472,
     "unclassified": 0,
     "year": 2023
   },
