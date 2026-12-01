@@ -30,6 +30,8 @@
  * inline styles, no eval. The pure functions are exported for tests (node runs them without a DOM).
  */
 
+import { classifyAxiom as classifyToolAxiom, parseAxiomLines } from "./math-reading-tools.mjs";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 /** The data file, with the first 12 hex digits of its expected SHA-256 as a cache-busting query. */
 const dataUrl = (sha) => new URL(`../data/m12_reading_proof.json?v=${String(sha).slice(0, 12)}`, import.meta.url);
@@ -207,21 +209,22 @@ const LABELS = {
 
 /* ------------------------------------------------------------------ pure logic (no DOM) */
 
-/** A native axiom as Lean names it: <decl>._native.<tactic>.ax_<n>... */
-const NATIVE_RE = /\._native\.[^.\s]+\.ax_\S*$/;
+const ROLE_TO_KIND = Object.freeze({
+  toneNeutralLabel: "standard",
+  toneSorryLabel: "gap",
+  toneCompilerLabel: "native",
+  toneCustomLabel: "author",
+});
 
 /**
- * Axiom kinds (council decision with the axiom-label tool, 2026-11-29):
+ * Axiom kinds (delegated to math-reading-tools.mjs so one parser & classifier govern every page):
  *   standard (propext, Classical.choice, Quot.sound): neutral;
  *   gap (sorryAx): red, "unfinished: a gap";
  *   native (<decl>._native.<tactic>.ax_*): red, "trusts compiled code";
  *   author (any other axiom): amber, "an extra assumption declared by the author".
  */
 export function classifyAxiom(name) {
-  if (name === "sorryAx") return "gap";
-  if (NATIVE_RE.test(name)) return "native";
-  if (STANDARD_AXIOMS.includes(name)) return "standard";
-  return "author";
+  return ROLE_TO_KIND[classifyToolAxiom(name).roleKey] || "author";
 }
 
 /** Red is only for sorryAx and native axioms. */
@@ -235,33 +238,37 @@ export function isAmber(name) {
   return classifyAxiom(name) === "author";
 }
 
-const AXIOM_LINE_RE = /^'(.+)' (?:does not depend on any axioms|depends on axioms: \[(.*)\])$/;
 /** A Lean message with a position (file:line:col: severity: ...) is a known kind of line, not an axiom line. */
 const MESSAGE_RE = /^[\w./-]+\.lean:\d+:\d+: /;
 
 /**
  * Lean's `#print axioms` lines -> { found: { theorem: [axioms] }, unread: [lines] }.
- * Theorem names may hold apostrophes (Lean prints 'h'' for h'); an axiom list that Lean wraps over several lines is
- * joined until its closing bracket. A line that looks like an axiom line (it starts with a quote or mentions axioms)
- * but cannot be read is returned verbatim in `unread`, never dropped silently.
+ * Delegates parsing to parseAxiomLines in math-reading-tools.mjs so wrapped lists, escaped names («...»),
+ * and apostrophes behave identically everywhere; any unreadable line that looks like an axiom report (starts
+ * with a quote or mentions axioms, excluding known Lean file:line:col diagnostics) is returned verbatim in `unread`.
  */
 export function parseAxiomsDetailed(output) {
+  const { theorems, unrecognized } = parseAxiomLines(output);
   const found = {};
+  for (const entry of theorems) {
+    found[entry.theorem] = entry.axioms.map((a) => a.name);
+  }
   const unread = [];
-  const lines = String(output).split("\n");
-  for (let i = 0; i < lines.length; i += 1) {
-    let line = lines[i].replace(/\r$/, "");
-    const raw = [line];
-    if (/^'.+' depends on axioms: \[/.test(line) && !/\]\s*$/.test(line)) {
-      while (i + 1 < lines.length && !/\]\s*$/.test(line)) {
-        i += 1;
-        raw.push(lines[i].replace(/\r$/, ""));
-        line = `${line.replace(/\s+$/, "")} ${lines[i].trim()}`.replace(/\[\s+/, "[");
-      }
+  let inBrokenWrap = false;
+  for (const line of unrecognized) {
+    if (!line.trim() || MESSAGE_RE.test(line)) {
+      inBrokenWrap = false;
+      continue;
     }
-    const m = AXIOM_LINE_RE.exec(line.trim() === line ? line : line.trimEnd());
-    if (m) found[m[1]] = m[2] ? m[2].split(",").map((s) => s.trim()).filter(Boolean) : [];
-    else if (line.trim() && !MESSAGE_RE.test(line) && (/^'/.test(line) || /axiom/i.test(line))) unread.push(...raw);
+    if (inBrokenWrap && /^\s+\S/.test(line)) {
+      unread.push(line);
+      continue;
+    }
+    inBrokenWrap = false;
+    if (/^'/.test(line) || /axiom/i.test(line)) {
+      unread.push(line);
+      if (/^'.+' depends on axioms: \[/.test(line)) inBrokenWrap = true;
+    }
   }
   return { found, unread };
 }

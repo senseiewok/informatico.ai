@@ -1327,6 +1327,134 @@ class BrowserLogicUnderNode(unittest.TestCase):
             with self.subTest(planted=key):
                 self.assertTrue(any(needle in f for f in planted[key]), planted[key])
 
+    def test_unified_axiom_parser_parity_and_planted_defect(self):
+        mod_text = MODULE.read_text(encoding="utf-8")
+        self.assertIn('from "./math-reading-tools.mjs"', mod_text)
+        self.assertIn("parseAxiomLines", mod_text)
+        self.assertNotIn("const NATIVE_RE", mod_text)
+        self.assertNotIn("const AXIOM_LINE_RE", mod_text)
+
+        tools_mod = SRC / "modules" / "math-reading-tools.mjs"
+        tools_data = SRC / "data" / "math_reading_tools.json"
+        probe = r"""
+import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+
+const [m12Url, toolsUrl, m12DataPath, toolsDataPath] = process.argv.slice(1);
+const m12 = await import(pathToFileURL(m12Url).href);
+const tools = await import(pathToFileURL(toolsUrl).href);
+const m12Data = JSON.parse(readFileSync(m12DataPath, "utf8"));
+const toolsData = JSON.parse(readFileSync(toolsDataPath, "utf8")).payload;
+
+const ROLE_TO_KIND = {
+  toneNeutralLabel: "standard",
+  toneSorryLabel: "gap",
+  toneCompilerLabel: "native",
+  toneCustomLabel: "author",
+};
+
+const MESSAGE_RE = /^[\w./-]+\.lean:\d+:\d+: /;
+
+function expectedUnread(unrecognized) {
+  const out = [];
+  let inBrokenWrap = false;
+  for (const line of unrecognized) {
+    if (!line.trim() || MESSAGE_RE.test(line)) {
+      inBrokenWrap = false;
+      continue;
+    }
+    if (inBrokenWrap && /^\s+\S/.test(line)) {
+      out.push(line);
+      continue;
+    }
+    inBrokenWrap = false;
+    if (/^'/.test(line) || /axiom/i.test(line)) {
+      out.push(line);
+      if (/^'.+' depends on axioms: \[/.test(line)) inBrokenWrap = true;
+    }
+  }
+  return out;
+}
+
+function compareParity(cases, classifyFn = m12.classifyAxiom, parseFn = m12.parseAxiomsDetailed) {
+  const diffs = [];
+  for (const c of cases) {
+    const tOut = tools.parseAxiomLines(c.output);
+    const mOut = parseFn(c.output);
+    const pOnly = parseFn === m12.parseAxiomsDetailed ? m12.parseAxioms(c.output) : mOut.found;
+    const tFound = Object.fromEntries(tOut.theorems.map((t) => [t.theorem, t.axioms.map((a) => a.name)]));
+    if (JSON.stringify(tFound) !== JSON.stringify(mOut.found)) {
+      diffs.push(`found mismatch in ${c.id}: ${JSON.stringify(tFound)} vs ${JSON.stringify(mOut.found)}`);
+    }
+    if (JSON.stringify(mOut.found) !== JSON.stringify(pOnly)) {
+      diffs.push(`parseAxioms mismatch in ${c.id}`);
+    }
+    const wantUnread = expectedUnread(tOut.unrecognized);
+    if (JSON.stringify(wantUnread) !== JSON.stringify(mOut.unread)) {
+      diffs.push(`unread mismatch in ${c.id}: ${JSON.stringify(wantUnread)} vs ${JSON.stringify(mOut.unread)}`);
+    }
+    for (const th of tOut.theorems) {
+      for (const ax of th.axioms) {
+        const wantKind = ROLE_TO_KIND[tools.classifyAxiom(ax.name).roleKey];
+        const gotKind = classifyFn(ax.name);
+        if (wantKind !== gotKind) {
+          diffs.push(`kind mismatch for ${ax.name} in ${c.id}: ${wantKind} vs ${gotKind}`);
+        }
+        if (classifyFn === m12.classifyAxiom) {
+          if (m12.isRed(ax.name) !== (wantKind === "gap" || wantKind === "native")) {
+            diffs.push(`isRed mismatch for ${ax.name}`);
+          }
+          if (m12.isAmber(ax.name) !== (wantKind === "author")) {
+            diffs.push(`isAmber mismatch for ${ax.name}`);
+          }
+        }
+      }
+    }
+  }
+  return diffs;
+}
+
+const omegaOut = m12Data.chain.omega_variant ? [{ id: "m12/chain/omega_variant", output: m12Data.chain.omega_variant.output }] : [];
+const cases = [
+  ...toolsData.axiom_cases.map((c) => ({ id: `tools/${c.id}`, output: c.output })),
+  { id: "m12/labels", output: m12Data.labels.output },
+  { id: "m12/misstated", output: m12Data.misstated.statement.output },
+  ...Object.entries(m12Data.chain.runs).map(([k, r]) => ({ id: `m12/chain/${k}`, output: r.output })),
+  ...omegaOut,
+  { id: "edge/guillemets_and_natives", output: "'e1' depends on axioms: [propext, «a, b», alternative_choice, foo._native.bv_decide.ax_1_2, foo._native.Lean.Elab.ax_1]\n'e2' does not depend on any axioms" },
+  { id: "edge/native_negative_and_legacy", output: "'e3' depends on axioms: [native_looking, x._native..ax_1, x._native.tactic.ax_foo, Lean.ofReduceBool, Lean.trustCompiler, sorryAx, Quot.sound, Classical.choice]" },
+  { id: "edge/unclosed_wrap_and_garbled", output: "'big' depends on axioms: [propext,\n  Classical.choice,\n  Quot.sound\n'garbled' depends on axioms (no colon)\nX.lean:2:1: warning: declaration uses `sorry`\n'ok' does not depend on any axioms" },
+];
+
+const parityDiffs = compareParity(cases);
+const plantedClassDiffs = compareParity(
+  [{ id: "planted_class", output: "'p' depends on axioms: [myAxiom]" }],
+  () => "standard",
+  m12.parseAxiomsDetailed
+);
+const plantedParseDiffs = compareParity(
+  [{ id: "planted_parse", output: "'p' depends on axioms: [propext]" }],
+  m12.classifyAxiom,
+  () => ({ found: { p: ["sorryAx"] }, unread: [] })
+);
+const plantedUnreadDiffs = compareParity(
+  [{ id: "planted_unread", output: "'big' depends on axioms: [propext,\n  Classical.choice" }],
+  m12.classifyAxiom,
+  () => ({ found: {}, unread: ["'big' depends on axioms: [propext,"] })
+);
+console.log(JSON.stringify({ caseCount: cases.length, parityDiffs, plantedClassDiffs, plantedParseDiffs, plantedUnreadDiffs }));
+"""
+        proc = subprocess.run(
+            [NODE, "--input-type=module", "-e", probe, str(MODULE), str(tools_mod), str(DATA), str(tools_data)],
+            capture_output=True, text=True, encoding="utf-8", check=True, timeout=60,
+        )
+        res = json.loads(proc.stdout)
+        self.assertGreaterEqual(res["caseCount"], 16)
+        self.assertEqual(res["parityDiffs"], [])
+        self.assertTrue(res["plantedClassDiffs"], "planted classification divergence must fail parity check")
+        self.assertTrue(res["plantedParseDiffs"], "planted parse divergence must fail parity check")
+        self.assertTrue(res["plantedUnreadDiffs"], "planted unread wrap divergence must fail parity check")
+
 
 if __name__ == "__main__":
     unittest.main()
