@@ -2439,6 +2439,225 @@ function initEmbeddingSieve(root) {
   render();
 }
 
+function initConductanceSieve(root) {
+  const ratioInput = root.querySelector('[data-cs-input="rratio"]');
+  const g12Input = root.querySelector('[data-cs-input="g12"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const voidBar = root.querySelector('[data-cs-bar="void"]');
+  const gparBar = root.querySelector('[data-cs-bar="gpar"]');
+  const gserBar = root.querySelector('[data-cs-bar="gser"]');
+  const neckPassage = root.querySelector('[data-cs-neck="passage"]');
+  const neckTop = root.querySelector('[data-cs-neck="top"]');
+  const neckBot = root.querySelector('[data-cs-neck="bot"]');
+  const diagEdge = root.querySelector("[data-cs-diag]");
+  const rayCurve = root.querySelector("[data-cs-rayleigh-curve]");
+  const rayDot = root.querySelector("[data-cs-rayleigh-dot]");
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => { reads[el.getAttribute("data-cs-read")] = el; });
+  let knockout = false;
+
+  const R1 = 2.0;
+  const G1 = 16.0;
+  const W1 = 9.0;
+  const W2 = 1.0;
+  const G_REQ = 8.0;
+  const ASYM_0 = 32.0 / 17.0;
+
+  function wheatstoneAsym(eVal) {
+    const a = 16.0;
+    const b = 1.0;
+    const c = 1.0;
+    const d = 16.0;
+    const num = eVal * (a + b) * (c + d) + a * c * (b + d) + b * d * (a + c);
+    const den = eVal * (a + b + c + d) + (a + c) * (b + d);
+    return den > 0 ? (num / den) : 0.0;
+  }
+
+  if (rayCurve) {
+    const pts = [];
+    for (let i = 0; i <= 32; i += 1) {
+      const ev = (i / 32.0) * 16.0;
+      const gv = wheatstoneAsym(ev);
+      const sx = 256.0 + (ev / 16.0) * 276.0;
+      const sy = 278.0 - (gv / 7.5) * 84.0;
+      pts.push(`${sx.toFixed(1)},${sy.toFixed(1)}`);
+    }
+    rayCurve.setAttribute("points", pts.join(" "));
+  }
+
+  function clampFinite(raw, lo, hi, fallback) {
+    const v = Number(raw);
+    if (!Number.isFinite(v)) return fallback;
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function render() {
+    const rr = clampFinite(ratioInput ? ratioInput.value : 0.5, 0.0, 1.0, 0.5);
+    const g12 = clampFinite(g12Input ? g12Input.value : 8.0, 0.0, 16.0, 8.0);
+    const isEs = lang() === "es";
+
+    const r2 = R1 * rr;
+    const g2 = Math.pow(r2, 4.0);
+    const voidFrac = (W1 * R1 * R1 + W2 * r2 * r2) / ((W1 + W2) * R1 * R1);
+    const gPar = (W1 * G1 + W2 * g2) / (W1 + W2);
+    const gSer = g2 <= 0.0 ? 0.0 : ((W1 + W2) * G1 * g2) / (W1 * g2 + W2 * G1);
+    const overpred = gSer > 0.0 ? (gPar / gSer) : Infinity;
+    const pctDrop = ((G1 - gSer) / G1) * 100.0;
+    const tubePass = knockout ? (voidFrac > 0.5 && gPar >= G_REQ) : (g2 > 0.0 && gSer >= G_REQ);
+
+    const gEff = wheatstoneAsym(g12);
+    const gainVs0 = gEff / ASYM_0;
+
+    // Update 10% neck SVG channel walls (y=48..122, height=74)
+    const fullH = 74.0;
+    const passH = Math.max(0.0, fullH * rr);
+    const wallH = 0.5 * (fullH - passH);
+    if (neckPassage) {
+      neckPassage.setAttribute("y", (48.0 + wallH).toFixed(1));
+      neckPassage.setAttribute("height", Math.max(1.5, passH).toFixed(1));
+      neckPassage.setAttribute("fill", g2 <= 0.0 ? "var(--tp-minium)" : (gSer >= G_REQ ? "var(--tp-verdigris)" : "var(--tp-sienna)"));
+    }
+    if (neckTop) neckTop.setAttribute("height", wallH.toFixed(1));
+    if (neckBot) {
+      neckBot.setAttribute("y", (122.0 - wallH).toFixed(1));
+      neckBot.setAttribute("height", wallH.toFixed(1));
+    }
+
+    if (diagEdge) {
+      diagEdge.setAttribute("stroke-width", (1.2 + (g12 / 16.0) * 4.4).toFixed(1));
+      diagEdge.setAttribute("stroke", g12 <= 0.0 ? "var(--tp-rule)" : "var(--tp-verdigris)");
+    }
+
+    if (voidBar) voidBar.setAttribute("width", Math.max(6.0, voidFrac * 276.0).toFixed(1));
+    if (gparBar) gparBar.setAttribute("width", Math.max(6.0, (gPar / G1) * 276.0).toFixed(1));
+    if (gserBar) {
+      const shownG = knockout ? gPar : gSer;
+      gserBar.setAttribute("width", Math.max(4.0, (shownG / G1) * 276.0).toFixed(1));
+      gserBar.setAttribute("fill", tubePass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    if (rayDot) {
+      const dx = 256.0 + (g12 / 16.0) * 276.0;
+      const dy = 278.0 - (gEff / 7.5) * 84.0;
+      rayDot.setAttribute("cx", dx.toFixed(1));
+      rayDot.setAttribute("cy", dy.toFixed(1));
+    }
+
+    if (reads.rratio) reads.rratio.textContent = `${rr.toFixed(2)} (r₂ = ${r2.toFixed(2)})`;
+    if (reads.g12) reads.g12.textContent = g12.toFixed(1);
+    if (reads.voidbar) {
+      reads.voidbar.textContent = isEs
+        ? `Vacío = ${voidFrac.toFixed(3)} (${(voidFrac * 100.0).toFixed(1)}%)`
+        : `Void = ${voidFrac.toFixed(3)} (${(voidFrac * 100.0).toFixed(1)}%)`;
+    }
+    if (reads.gparbar) {
+      reads.gparbar.textContent = isEs
+        ? `G_par = ${gPar.toFixed(2)} (media)`
+        : `G_par = ${gPar.toFixed(2)} (mean)`;
+    }
+    if (reads.gserbar) {
+      if (knockout) {
+        if (gSer < G_REQ) {
+          reads.gserbar.textContent = isEs
+            ? `Usa G_par = ${gPar.toFixed(2)} (FALSO PASE)`
+            : `Uses G_par = ${gPar.toFixed(2)} (FALSE-PASS)`;
+        } else {
+          reads.gserbar.textContent = isEs
+            ? `Usa G_par = ${gPar.toFixed(2)} (indicador)`
+            : `Uses G_par = ${gPar.toFixed(2)} (proxy)`;
+        }
+      } else if (g2 <= 0.0) {
+        reads.gserbar.textContent = isEs ? "G_ser = 0.00 (CERRADO)" : "G_ser = 0.00 (CHOKED)";
+      } else {
+        reads.gserbar.textContent = `G_ser = ${gSer.toFixed(2)} (−${pctDrop.toFixed(1)}%)`;
+      }
+    }
+    if (reads.overpred) {
+      reads.overpred.textContent = Number.isFinite(overpred)
+        ? `${overpred.toFixed(3)}×`
+        : (isEs ? "∞ (cerrado)" : "∞ (blocked)");
+    }
+    if (reads.tgate) {
+      if (knockout) {
+        if (gSer < G_REQ) {
+          reads.tgate.textContent = isEs
+            ? `${gPar.toFixed(2)} ≥ 8.0 (FALSO PASE)`
+            : `${gPar.toFixed(2)} ≥ 8.0 (FALSE-PASS)`;
+        } else {
+          reads.tgate.textContent = isEs
+            ? `${gPar.toFixed(2)} ≥ 8.0 (media)`
+            : `${gPar.toFixed(2)} ≥ 8.0 (proxy)`;
+        }
+      } else if (g2 <= 0.0) {
+        reads.tgate.textContent = isEs ? "0.00 < 8.0 (CERRADO)" : "0.00 < 8.0 (CHOKED)";
+      } else if (gSer < G_REQ) {
+        reads.tgate.textContent = isEs
+          ? `${gSer.toFixed(2)} < 8.0 (FALLA)`
+          : `${gSer.toFixed(2)} < 8.0 (FAIL)`;
+      } else {
+        reads.tgate.textContent = isEs
+          ? `${gSer.toFixed(2)} ≥ 8.0 (PASA)`
+          : `${gSer.toFixed(2)} ≥ 8.0 (PASS)`;
+      }
+    }
+    if (reads.geff) {
+      reads.geff.textContent = isEs
+        ? `${gEff.toFixed(3)} (${gainVs0.toFixed(2)}× frente a 0)`
+        : `${gEff.toFixed(3)} (${gainVs0.toFixed(2)}× vs. 0)`;
+    }
+    if (reads.bridge_svg) {
+      reads.bridge_svg.textContent = `G_eff = ${gEff.toFixed(2)} (e = ${g12.toFixed(1)})`;
+    }
+    if (reads.lam2) {
+      reads.lam2.textContent = knockout
+        ? (isEs ? "Omite λ₂ = 0 (FALSO PASE)" : "Skips λ₂ = 0 (FALSE-PASS)")
+        : (isEs ? "λ₂(L) > 0 · s–t activo" : "λ₂(L) > 0 · s–t active");
+    }
+    if (reads.tshunt) {
+      reads.tshunt.textContent = knockout
+        ? (isEs ? "1.103 ≤ 1.50 (FALSO PASE)" : "1.103 ≤ 1.50 (FALSE-PASS)")
+        : "2.50 vs. 1.103 (2.266×)";
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto plantado activo: sustituye G_ser (${gSer.toFixed(2)}) por G_par (${gPar.toFixed(2)}), omite el sumidero aislado (λ₂ = 0) y aplica media armónica (1.103) al puente térmico paralelo (2.50).`
+          : `Planted defect active: substitutes G_par (${gPar.toFixed(2)}) for G_ser (${gSer.toFixed(2)}), skips the isolated-sink check (λ₂ = 0), and applies the harmonic average (1.103) to the parallel thermal bridge (2.50).`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (g2 <= 0.0) {
+        statusEl.textContent = isEs
+          ? `Garganta cerrada: el volumen vacío sigue en ${(voidFrac * 100.0).toFixed(1)}% y G_par = ${gPar.toFixed(2)}, pero G_ser cae a 0.00.`
+          : `Pinched throat: open void stays at ${(voidFrac * 100.0).toFixed(1)}% and G_par = ${gPar.toFixed(2)}, yet series conductance G_ser collapses to 0.00.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!tubePass) {
+        statusEl.textContent = isEs
+          ? `Cuello restrictivo: el volumen abierto sigue en ${(voidFrac * 100.0).toFixed(1)}%, pero G_ser = ${gSer.toFixed(2)} cae ${pctDrop.toFixed(1)}% bajo el tubo uniforme (umbral 8.0); en el puente, g₁₂ = ${g12.toFixed(1)} eleva G_eff a ${gEff.toFixed(3)}.`
+          : `Restrictive neck: open void stays at ${(voidFrac * 100.0).toFixed(1)}%, yet G_ser = ${gSer.toFixed(2)} drops ${pctDrop.toFixed(1)}% below uniform (8.0 floor); on the bridge, g₁₂ = ${g12.toFixed(1)} lifts G_eff to ${gEff.toFixed(3)}.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Admisible: G_ser = ${gSer.toFixed(2)} ≥ 8.0 (vacío ${(voidFrac * 100.0).toFixed(1)}%), puente Wheatstone G_eff = ${gEff.toFixed(3)} (${gainVs0.toFixed(2)}× sobre e = 0) y alerta activa en puente térmico paralelo (2.50 > 1.50).`
+          : `Admissible tube: G_ser = ${gSer.toFixed(2)} ≥ 8.0 (void ${(voidFrac * 100.0).toFixed(1)}%), Wheatstone bridge G_eff = ${gEff.toFixed(3)} (${gainVs0.toFixed(2)}× over e = 0), and parallel thermal-bridge alert active (2.50 > 1.50).`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [ratioInput, g12Input].forEach((el) => { if (el) el.addEventListener("input", render); });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -2457,6 +2676,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="seven_gate_crown"]', initSevenGateCrown);
   once('[data-cs-instrument="cycle_affinity"]', initCycleAffinity);
   once('[data-cs-instrument="embedding_sieve"]', initEmbeddingSieve);
+  once('[data-cs-instrument="conductance_sieve"]', initConductanceSieve);
 }
 
 initCrossScaleEssays(document);
