@@ -2937,15 +2937,15 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e12") {
-        // Reduced model of Folio E.12 (illustrative, not a grid simulation):
-        // a 1.2 GW loss on a 17.86 GW base gives RoCoF_0 = K / H_virt with K = f_0 ΔP / (2 S_base) = 2.016 Hz;
-        // fast reserves close the deficit linearly over T_d = 6/7 s; the protection boundary is 59.1 Hz;
-        // the CBF filter enforces df/dt >= -α h with h = f - 59.1 Hz.
-        const hVirt = Math.max(0.5, v0);
-        const alphaCbf = Math.max(0.05, v1);
-        if (phiLabel) phiLabel.textContent = `H_virt = ${hVirt.toFixed(1)} s`;
-        if (radLabel) radLabel.textContent = `α_CBF = ${alphaCbf.toFixed(1)} s⁻¹`;
-        if (inlinePhi) inlinePhi.textContent = `H_virt = ${hVirt.toFixed(1)} s`;
+        // Reduced model of Folio E.12 (illustrative explanation, not a grid design or simulation method):
+        // f_0 = 60 Hz, ΔP = 1.2 GW on S_base = 125/7 ≈ 17.86 GW gives K = f_0 ΔP / (2 S_base) = 2.016 Hz
+        // and RoCoF_0 = K / H_virt; fast reserves close the deficit linearly over T_d = 6/7 s (240 Euler steps);
+        // model protection boundary is 59.1 Hz; CBF filter enforces df/dt >= -α_CBF h with h = f - 59.1 Hz.
+        const hVirt = Number.isFinite(p0) ? Math.min(8.0, Math.max(1.0, p0)) : 4.8;
+        const alphaCbf = Number.isFinite(p1) ? Math.min(5.0, Math.max(0.5, p1)) : 2.4;
+        if (phiLabel) phiLabel.textContent = `${hVirt.toFixed(1)} s`;
+        if (radLabel) radLabel.textContent = `${alphaCbf.toFixed(1)} s⁻¹`;
+        if (inlinePhi) inlinePhi.textContent = `Virtual Synchronous Inertia Constant = ${hVirt.toFixed(1)} s`;
         const K = 2.016;
         const tD = 6.0 / 7.0;
         const fTrip = 59.1;
@@ -2963,11 +2963,34 @@ export function initPlateSolvers(scope = document) {
         const extraMw = Math.round((maxCorr * hVirt / K) * 1200.0);
         const filterActive = extraMw > 0;
         const rocofOk = rocof0 < 0.5;
+        const rocofStr = !rocofOk && rocof0.toFixed(2) === "0.50" ? rocof0.toFixed(3) : rocof0.toFixed(2);
+        const marginStr = `+${Math.max(0.0, f - fTrip).toFixed(2)}`;
         if (kappaOut) kappaOut.textContent = `${f.toFixed(2)} Hz (model value)`;
-        if (deffOut) deffOut.textContent = `${rocof0.toFixed(2)} Hz/s (${rocofOk ? "< 0.50 model limit" : "above 0.50 model limit"})`;
-        if (outR2) outR2.textContent = `+${(f - fTrip).toFixed(2)} Hz above 59.1 Hz trip (model)`;
+        if (deffOut) deffOut.textContent = `${rocofStr} Hz/s (${rocofOk ? "< 0.50 model limit" : "≥ 0.50 model limit"})`;
+        if (outR2) outR2.textContent = `${marginStr} Hz above 59.1 Hz trip (model)`;
         if (percOut) percOut.textContent = filterActive ? `ACTIVE · +${extraMw} MW requested (model)` : "IDLE · constraint slack (model)";
         if (percBox) percBox.setAttribute("data-alert", rocofOk && !filterActive ? "false" : "true");
+        const freqCurve = document.getElementById("tp-e12-freq-curve");
+        if (freqCurve) {
+          const dipY = Math.min(168.0, Math.max(126.0, 124.0 + (60.0 - f) * 48.0));
+          const midY = 124.0 + (dipY - 124.0) * 0.38;
+          const tailY = 124.0 + (dipY - 124.0) * 0.22;
+          freqCurve.setAttribute(
+            "d",
+            `M 386 124 Q 456 ${dipY.toFixed(1)} 526 ${midY.toFixed(1)} L 626 ${tailY.toFixed(1)}`
+          );
+        }
+        const nadirText = document.getElementById("tp-e12-nadir-text");
+        if (nadirText) {
+          nadirText.textContent = `Model VSM Frequency Nadir: ${f.toFixed(2)} Hz (RoCoF ${rocofStr} Hz/s)`;
+        }
+        const statusText = document.getElementById("tp-e12-status-text");
+        if (statusText) {
+          statusText.textContent = filterActive
+            ? `CBF-QP ACTIVE (+${extraMw} MW) · ${marginStr} Hz above 59.1 Hz trip (model)`
+            : `CBF-QP IDLE · ${marginStr} Hz above 59.1 Hz trip (model)`;
+        }
+        if (kappaOut) syncSvgStageTelemetry("e12", "Grid Frequency Nadir (f_min): " + kappaOut.textContent);
         return;
       }
       if (slug === "e13") {
@@ -3437,7 +3460,7 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e10", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
+    if (["e01", "e10", "e12", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

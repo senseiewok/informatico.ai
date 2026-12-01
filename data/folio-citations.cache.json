@@ -6048,6 +6048,20 @@
     "unclassified": 0,
     "year": 2020
   },
+  "scite:10.1073/pnas.1212134110": {
+    "citing_publications": 1043,
+    "contrasting": 5,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "mentioning": 894,
+    "retracted": false,
+    "supporting": 11,
+    "title": "Synchronization in complex oscillator networks and smart grids",
+    "total_smart_citations": 911,
+    "unclassified": 1,
+    "year": 2013
+  },
   "scite:10.1073/pnas.1217998110": {
     "citing_publications": 1110,
     "contrasting": 0,
@@ -7135,16 +7149,16 @@
     "unclassified": 0
   },
   "scite:10.1109/tac.2016.2638961": {
-    "citing_publications": 3385,
+    "citing_publications": 3626,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Ieee Transactions on Automatic Control",
-    "mentioning": 2361,
+    "mentioning": 2523,
     "retracted": false,
     "supporting": 8,
     "title": "Control Barrier Function Based Quadratic Programs for Safety Critical Systems",
-    "total_smart_citations": 2375,
+    "total_smart_citations": 2537,
     "unclassified": 6,
     "year": 2017
   },

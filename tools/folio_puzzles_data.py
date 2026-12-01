@@ -1200,11 +1200,11 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "title_en": "Folio E.12 · RISC-V Silicon, Control Barrier Functions & Firefly Grid Sync Crossword",
         "title_es": "Folio E.12 · Crucigrama de Silicio RISC-V y Barreras de Control en Redes",
         "en": [
-            ("BARRIER", "Safety function h(x) >= 0; for the modelled dynamics, and while the filter stays feasible, the state does not leave the set where it holds", "Act III"),
+            ("BARRIER", "Safety function h(x) >= 0; for the modeled dynamics, and while the filter stays feasible, the state does not leave the set where it holds", "Act III"),
             ("RISCV", "Open instruction-set architecture; machine-checked small processors exist in Coq, but the folio knows of no such proof for a grid relay processor", "Act III"),
             ("INVERTER", "Grid-forming converter that, in the folio's model, injects power proportional to the rate of frequency change to give virtual inertia", "Act III"),
             ("GRID", "Network whose frequency, in the folio's reduced model, dips to 59.82 Hz after a 1.2 GW loss, a model value", "Act III"),
-            ("SAFE", "Set where h(x) >= 0; for the modelled dynamics the state stays inside it while the filter remains feasible", "Act III"),
+            ("SAFE", "Set where h(x) >= 0; for the modeled dynamics the state stays inside it while the filter remains feasible", "Act III"),
             ("ROCQ", "Current name of the Coq proof assistant, in which Kami and the embedded system of Erbsen and colleagues were built", "Act III"),
         ],
         "es": [

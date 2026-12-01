@@ -84,9 +84,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "e12": (
         "RISC-V Silicon and Firefly Grid Control Barriers",
-        "How Control Barrier Functions and firefly-style phase-locking can steady renewable grids, and what a machine-checked RISC-V chip would add beneath.",
+        "How Control Barrier Functions and firefly-style phase-locking steady a model grid, with RISC-V proof precedents; explanation, not a design method.",
         "Silicio RISC-V y Barreras de Control en la Red",
-        "Cómo las funciones de barrera y la sincronización tipo luciérnaga pueden estabilizar la red renovable, y qué sumaría un chip RISC-V comprobado por máquina.",
+        "Cómo las funciones de barrera y la sincronización tipo luciérnaga estabilizan un modelo de red con precedentes RISC-V; explicación, no método de diseño.",
     ),
     "e13": (
         "Biot 3D Poroelasticity and Fault Slip Margin",
