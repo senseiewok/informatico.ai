@@ -1972,7 +1972,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -2802,10 +2802,83 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m18", barrierOut.textContent);
         return;
       }
+
+      if (slug === "m11") {
+        // Folio M.11: Euclidean delta-tube direction scaling (unit cylinder diameter delta in [0.005, 0.100])
+        // and Riemann zeta zero-density exponents c(sigma)*(1 - sigma) (o(1) omitted) for sigma in [0.52, 0.98].
+        const dRaw = parseFloat(mathPrimeInput.value);
+        const sRaw = parseFloat(mathClauseInput.value);
+        const dMilli = Number.isFinite(dRaw) ? Math.max(5, Math.min(100, Math.round(dRaw * 1000))) : 20;
+        const sCent = Number.isFinite(sRaw) ? Math.max(52, Math.min(98, Math.round(sRaw * 100))) : 75;
+        const delta = dMilli / 1000.0;
+        const sigma = sCent / 100.0;
+        const dStr = delta.toFixed(3);
+        const sStr = sigma.toFixed(2);
+
+        if (pLabel) pLabel.textContent = `δ = ${dStr}`;
+        if (cLabel) cLabel.textContent = `σ = ${sStr}`;
+        if (inlineP) inlineP.textContent = `δ = ${dStr}`;
+
+        const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const dirScale = Math.floor(1000000 / (dMilli * dMilli));
+        const slabVol = Math.PI * delta;
+
+        const oneMinusS = (100 - sCent) / 100.0;
+        const twoMinusS = (200 - sCent) / 100.0;
+        const eGm = (30.0 * oneMinusS) / 13.0;
+        const eIng = (3.0 * oneMinusS) / twoMinusS;
+        const eHux = (12.0 * oneMinusS) / 5.0;
+        const eBest = Math.min(eIng, eGm);
+        const regime = sCent < 70 ? "Ingham < GM" : sCent === 70 ? "Ingham = GM" : "GM < Ingham";
+
+        const r0Text = `δ = ${dStr}: ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · 2D slab πδ = ${slabVol.toFixed(4)} · dim_H = 3 (preprint)`;
+        const r1Text = `σ = ${sStr}: GM ${eGm.toFixed(4)} · Ingham ${eIng.toFixed(4)} · Huxley ${eHux.toFixed(4)} (${regime})`;
+        if (barrierOut) barrierOut.textContent = r0Text;
+        if (fluxOut) fluxOut.textContent = r1Text;
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const tubeW = (1.1 + 28.0 * delta).toFixed(2);
+        for (let tIdx = 1; tIdx <= 6; tIdx += 1) {
+          const tLine = document.getElementById(`tp-m11-tube-${tIdx}`);
+          if (tLine) tLine.setAttribute("stroke-width", tubeW);
+        }
+        const tubeRing = document.getElementById("tp-m11-tube-ring");
+        if (tubeRing) tubeRing.setAttribute("r", (8.0 + 120.0 * delta).toFixed(1));
+        const tubeText = document.getElementById("tp-m11-tube-text");
+        if (tubeText) {
+          tubeText.textContent = `δ = ${dStr} · ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · dim_H = 3 (preprint)`;
+        }
+
+        const xSvg = (366.0 + 560.0 * (sigma - 0.5)).toFixed(1);
+        const ySvg = (166.0 - 100.0 * eBest).toFixed(1);
+        const sigmaLine = document.getElementById("tp-m11-sigma-line");
+        if (sigmaLine) {
+          sigmaLine.setAttribute("x1", xSvg);
+          sigmaLine.setAttribute("x2", xSvg);
+        }
+        const sigmaPt = document.getElementById("tp-m11-sigma-pt");
+        if (sigmaPt) {
+          sigmaPt.setAttribute("cx", xSvg);
+          sigmaPt.setAttribute("cy", ySvg);
+          sigmaPt.setAttribute("fill", sCent < 70 ? "var(--tp-prussian)" : "var(--tp-verdigris)");
+        }
+        const expText = document.getElementById("tp-m11-exp-text");
+        if (expText) {
+          expText.textContent = `σ = ${sStr} · Envelope min(Ingham, GM) = ${eBest.toFixed(4)} (${regime}) · Illustration, not data`;
+        }
+        syncSvgStageTelemetry("m11", `${r0Text} · ${r1Text}`);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)
@@ -2937,15 +3010,15 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e12") {
-        // Reduced model of Folio E.12 (illustrative, not a grid simulation):
-        // a 1.2 GW loss on a 17.86 GW base gives RoCoF_0 = K / H_virt with K = f_0 ΔP / (2 S_base) = 2.016 Hz;
-        // fast reserves close the deficit linearly over T_d = 6/7 s; the protection boundary is 59.1 Hz;
-        // the CBF filter enforces df/dt >= -α h with h = f - 59.1 Hz.
-        const hVirt = Math.max(0.5, v0);
-        const alphaCbf = Math.max(0.05, v1);
-        if (phiLabel) phiLabel.textContent = `H_virt = ${hVirt.toFixed(1)} s`;
-        if (radLabel) radLabel.textContent = `α_CBF = ${alphaCbf.toFixed(1)} s⁻¹`;
-        if (inlinePhi) inlinePhi.textContent = `H_virt = ${hVirt.toFixed(1)} s`;
+        // Reduced model of Folio E.12 (illustrative explanation, not a grid design or simulation method):
+        // f_0 = 60 Hz, ΔP = 1.2 GW on S_base = 125/7 ≈ 17.86 GW gives K = f_0 ΔP / (2 S_base) = 2.016 Hz
+        // and RoCoF_0 = K / H_virt; fast reserves close the deficit linearly over T_d = 6/7 s (240 Euler steps);
+        // model protection boundary is 59.1 Hz; CBF filter enforces df/dt >= -α_CBF h with h = f - 59.1 Hz.
+        const hVirt = Number.isFinite(p0) ? Math.min(8.0, Math.max(1.0, p0)) : 4.8;
+        const alphaCbf = Number.isFinite(p1) ? Math.min(5.0, Math.max(0.5, p1)) : 2.4;
+        if (phiLabel) phiLabel.textContent = `${hVirt.toFixed(1)} s`;
+        if (radLabel) radLabel.textContent = `${alphaCbf.toFixed(1)} s⁻¹`;
+        if (inlinePhi) inlinePhi.textContent = `Virtual Synchronous Inertia Constant = ${hVirt.toFixed(1)} s`;
         const K = 2.016;
         const tD = 6.0 / 7.0;
         const fTrip = 59.1;
@@ -2963,11 +3036,34 @@ export function initPlateSolvers(scope = document) {
         const extraMw = Math.round((maxCorr * hVirt / K) * 1200.0);
         const filterActive = extraMw > 0;
         const rocofOk = rocof0 < 0.5;
+        const rocofStr = !rocofOk && rocof0.toFixed(2) === "0.50" ? rocof0.toFixed(3) : rocof0.toFixed(2);
+        const marginStr = `+${Math.max(0.0, f - fTrip).toFixed(2)}`;
         if (kappaOut) kappaOut.textContent = `${f.toFixed(2)} Hz (model value)`;
-        if (deffOut) deffOut.textContent = `${rocof0.toFixed(2)} Hz/s (${rocofOk ? "< 0.50 model limit" : "above 0.50 model limit"})`;
-        if (outR2) outR2.textContent = `+${(f - fTrip).toFixed(2)} Hz above 59.1 Hz trip (model)`;
+        if (deffOut) deffOut.textContent = `${rocofStr} Hz/s (${rocofOk ? "< 0.50 model limit" : "≥ 0.50 model limit"})`;
+        if (outR2) outR2.textContent = `${marginStr} Hz above 59.1 Hz trip (model)`;
         if (percOut) percOut.textContent = filterActive ? `ACTIVE · +${extraMw} MW requested (model)` : "IDLE · constraint slack (model)";
         if (percBox) percBox.setAttribute("data-alert", rocofOk && !filterActive ? "false" : "true");
+        const freqCurve = document.getElementById("tp-e12-freq-curve");
+        if (freqCurve) {
+          const dipY = Math.min(168.0, Math.max(126.0, 124.0 + (60.0 - f) * 48.0));
+          const midY = 124.0 + (dipY - 124.0) * 0.38;
+          const tailY = 124.0 + (dipY - 124.0) * 0.22;
+          freqCurve.setAttribute(
+            "d",
+            `M 386 124 Q 456 ${dipY.toFixed(1)} 526 ${midY.toFixed(1)} L 626 ${tailY.toFixed(1)}`
+          );
+        }
+        const nadirText = document.getElementById("tp-e12-nadir-text");
+        if (nadirText) {
+          nadirText.textContent = `Model VSM Frequency Nadir: ${f.toFixed(2)} Hz (RoCoF ${rocofStr} Hz/s)`;
+        }
+        const statusText = document.getElementById("tp-e12-status-text");
+        if (statusText) {
+          statusText.textContent = filterActive
+            ? `CBF-QP ACTIVE (+${extraMw} MW) · ${marginStr} Hz above 59.1 Hz trip (model)`
+            : `CBF-QP IDLE · ${marginStr} Hz above 59.1 Hz trip (model)`;
+        }
+        if (kappaOut) syncSvgStageTelemetry("e12", "Grid Frequency Nadir (f_min): " + kappaOut.textContent);
         return;
       }
       if (slug === "e13") {
@@ -3437,7 +3533,7 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e10", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
+    if (["e01", "e10", "e12", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
