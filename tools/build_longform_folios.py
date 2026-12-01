@@ -556,15 +556,15 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
     elif slug == "a01":
         svg_html = """<svg class="tp-svg-stage" viewBox="0 0 680 230" role="img" aria-labelledby="tp-arch-svg-title">
             <title id="tp-arch-svg-title">1:50 Funicular Arch Middle-Third Kern and Maxwell-Cremona Reciprocal Force Polygon</title>
-            <path d="M 45 198 Q 260 22 475 198" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="26" />
-            <path d="M 55 192 Q 260 44 465 192" fill="none" stroke="var(--tp-verdigris)" stroke-opacity="0.45" stroke-width="10" />
-            <path id="tp-svg-thrust-line" d="M 60 190 Q 270 55 460 190" fill="none" stroke="var(--tp-minium)" stroke-width="3" />
+            <path data-custom-curve="1" d="M 45 198 Q 260 22 475 198" fill="none" stroke="currentColor" stroke-opacity="0.28" stroke-width="26" />
+            <path data-custom-curve="1" d="M 55 192 Q 260 44 465 192" fill="none" stroke="var(--tp-verdigris)" stroke-opacity="0.45" stroke-width="10" />
+            <path id="tp-svg-thrust-line" data-custom-curve="1" d="M 60 190 Q 270 55 460 190" fill="none" stroke="var(--tp-minium)" stroke-width="3" />
             <g transform="translate(525, 35)">
               <line x1="95" y1="20" x2="95" y2="140" stroke="var(--tp-prussian)" stroke-width="2.5" />
-              <line id="tp-svg-cremona-h" x1="30" y1="80" x2="95" y2="80" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="4,3" />
-              <line id="tp-svg-cremona-r1" x1="30" y1="80" x2="95" y2="20" stroke="var(--tp-verdigris)" stroke-width="2" />
-              <line id="tp-svg-cremona-r2" x1="30" y1="80" x2="95" y2="140" stroke="var(--tp-verdigris)" stroke-width="2" />
-              <circle id="tp-svg-cremona-pole" cx="30" cy="80" r="5" fill="var(--tp-minium)" />
+              <line id="tp-svg-cremona-h" x1="45" y1="80" x2="95" y2="80" stroke="var(--tp-minium)" stroke-width="2" stroke-dasharray="4,3" />
+              <line id="tp-svg-cremona-r1" x1="45" y1="80" x2="95" y2="20" stroke="var(--tp-verdigris)" stroke-width="2" />
+              <line id="tp-svg-cremona-r2" x1="45" y1="80" x2="95" y2="140" stroke="var(--tp-verdigris)" stroke-width="2" />
+              <circle id="tp-svg-cremona-pole" cx="45" cy="80" r="5" fill="var(--tp-minium)" />
               <text id="tp-svg-cremona-label" x="15" y="162" font-size="11" fill="currentColor">O (H=216 kN)</text>
             </g>
             <text x="145" y="214" font-size="11" fill="currentColor">1:50 Vault Section (L = 18.0 m · Middle-Third Kern |e| ≤ t/6 = 100 mm)</text>
@@ -678,7 +678,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <div class="tp-control-group">
               <label for="tp-arch-rise">
                 <span>{esc(sl0["label"])}</span>
-                <span id="tp-arch-rise-val">{esc(_fmt_sl(sl0))}</span>
+                <span id="tp-arch-rise-val">{"4.50 m" if slug == "a01" else esc(_fmt_sl(sl0))}</span>
               </label>
               <input id="tp-arch-rise" data-folio-slider="{esc(slug)}-0" type="range" min="{esc(sl0["min"])}" max="{esc(sl0["max"])}" step="{esc(sl0["step"])}" value="{esc(sl0["value"])}">
             </div>
@@ -699,7 +699,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
               <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
               <span id="tp-readout-kern" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
-            <div class="tp-readout-box">
+            <div{' id="tp-readout-arch-r2-box" data-alert="false"' if slug == "a01" else ""} class="tp-readout-box">
               <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
               <span id="tp-readout-arch-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
@@ -1808,7 +1808,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
     # M.12 was retitled to proof reading: the hero's "Why it matters" box speaks to that topic, and the ML-KEM
     # "Why it matters" text moves to where the second topic begins (just before its acts).
-    hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (act2_analogy_c, why_es_c)
+    why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
+    hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
     if slug == "m12":
         reading_proof_html += m12_reading_proof.render_second_topic_intro(act2_analogy_c, why_es_c)
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>

@@ -1788,30 +1788,41 @@ export function initPlateSolvers(scope = document) {
         return;
       }
 
-      const rise = v0;
-      const asym = v1;
+      const rawRise = parseFloat(archSpanInput.value);
+      const rawAsym = parseFloat(archLoadInput.value);
+      const rise = Number.isFinite(rawRise) && rawRise > 0 ? rawRise : 4.5;
+      const asym = Number.isFinite(rawAsym) && rawAsym >= 0 ? rawAsym : 0.032;
       const span = 18.0;
       const thickness = 0.6;
       const qLoad = 24.0;
       const thrustH = (qLoad * span * span) / (8.0 * rise);
-      const kernLimit = thickness / 6.0;
-      const safe = Math.abs(asym) <= kernLimit;
-      const safetyFactor = thickness / (2.0 * Math.max(Math.abs(asym), 0.005));
+      const asymMm = Math.round(Math.abs(asym) * 1000);
+      const kernMm = Math.round((thickness / 6.0) * 1000);
+      const safe = asymMm <= kernMm;
 
       if (riseLabel) riseLabel.textContent = rise.toFixed(2) + " m";
-      if (loadLabel) loadLabel.textContent = (asym * 1000).toFixed(0) + " mm";
+      if (loadLabel) loadLabel.textContent = asymMm + " mm";
       if (inlineRise) inlineRise.textContent = "f = " + rise.toFixed(2) + " m";
       if (thrustOut) thrustOut.textContent = thrustH.toFixed(1) + " kN";
-      if (kernOut) kernOut.textContent = (asym * 1000).toFixed(0) + " / 100 mm";
-      // Slot 3 is the middle-third check; slot 4 (thermal node) is a stated value and is not touched.
+      if (kernOut) kernOut.textContent = asymMm + " / " + kernMm + " mm";
+      // Slot 3 is the middle-third check (receives data-alert); slot 4 text (thermal node) is fixed illustrative text.
       if (outR2) {
-        outR2.textContent = safe
-          ? "INSIDE MIDDLE THIRD (SF " + safetyFactor.toFixed(2) + ")"
-          : "OUTSIDE MIDDLE THIRD (|e| > t/6, MODEL)";
+        if (!safe) {
+          outR2.textContent = "OUTSIDE MIDDLE THIRD (|e| > t/6, MODEL)";
+        } else if (asymMm === 0) {
+          outR2.textContent = "INSIDE MIDDLE THIRD (e = 0 mm, CENTERED)";
+        } else {
+          const safetyFactor = (thickness * 1000.0) / (2.0 * asymMm);
+          outR2.textContent = "INSIDE MIDDLE THIRD (SF " + safetyFactor.toFixed(2) + ")";
+        }
       }
+      const r2Box = document.getElementById("tp-readout-arch-r2-box");
+      if (r2Box) r2Box.setAttribute("data-alert", safe ? "false" : "true");
+      if (statusOut) statusOut.textContent = "T_si = 16.4 °C > T_dew = 9.3 °C";
+      if (statusBox) statusBox.setAttribute("data-alert", "false");
 
       if (archPath) {
-        const apexY = Math.round(175 - (rise - 2.5) * 24);
+        const apexY = Math.round(103 - (rise - 2.5) * 24);
         const shiftX = Math.round(260 + asym * 320);
         archPath.setAttribute("d", "M 60 190 Q " + shiftX + " " + apexY + " 460 190");
       }
@@ -1821,12 +1832,12 @@ export function initPlateSolvers(scope = document) {
       const cremonaPole = document.getElementById("tp-svg-cremona-pole");
       const cremonaLabel = document.getElementById("tp-svg-cremona-label");
       if (cremonaH && cremonaR1 && cremonaR2 && cremonaPole && cremonaLabel) {
-        const poleX = Math.max(4, Math.min(68, Math.round(95 - (thrustH / 216.0) * 80)));
+        const poleX = Math.max(4, Math.min(75, Math.round(95 - (thrustH / 216.0) * 50)));
         cremonaH.setAttribute("x1", String(poleX));
         cremonaR1.setAttribute("x1", String(poleX));
         cremonaR2.setAttribute("x1", String(poleX));
         cremonaPole.setAttribute("cx", String(poleX));
-        cremonaLabel.setAttribute("x", String(poleX));
+        cremonaLabel.setAttribute("x", "15");
         cremonaLabel.textContent = "O (H=" + thrustH.toFixed(0) + " kN)";
       }
     };

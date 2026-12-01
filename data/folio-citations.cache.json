@@ -1048,7 +1048,7 @@
     "year": 2007
   },
   "doi:10.1017/cbo9781107050310": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-11-30",
     "first_author": "Heyman",
     "found": true,
     "journal": "",
@@ -5472,16 +5472,16 @@
     "unclassified": 14
   },
   "scite:10.1017/cbo9781107050310": {
-    "citing_publications": 484,
+    "citing_publications": 501,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-11-30",
     "found": true,
     "journal": "",
-    "mentioning": 282,
+    "mentioning": 284,
     "retracted": false,
     "supporting": 7,
     "title": "The Stone Skeleton",
-    "total_smart_citations": 296,
+    "total_smart_citations": 298,
     "unclassified": 7,
     "year": 1995
   },
