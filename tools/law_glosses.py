@@ -261,6 +261,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "finite unit-distance linkages force at least five plane colors while a periodic seven-color hexagonal tiling separates same-color points beyond unit length inside an open diameter window",
         "es": "enlaces finitos de distancia unidad exigen al menos cinco colores en el plano mientras un mosaico hexagonal periódico de siete colores separa puntos iguales más allá de uno en una ventana de diámetro",
     },
+    "m18": {
+        "en": "integer norms on square and clipped hexagonal lattices cap planar pairwise distances from above while three-dimensional rigid-motion line incidences raise the lower bound up to a square-root logarithmic gap",
+        "es": "las normas enteras en redes cuadradas y hexagonales recortadas acotan por arriba las distancias planas mientras las incidencias de rectas de movimiento rígido en tres dimensiones elevan el piso salvo una raíz logarítmica",
+    },
     # Bounties (B.01 - B.06)
     "b01": {
         "en": "a Sidon set has all pairwise sums distinct, limiting how many elements can fit inside an interval up to roughly the square root of its size",

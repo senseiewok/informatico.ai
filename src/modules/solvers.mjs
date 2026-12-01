@@ -1536,10 +1536,58 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a08") {
-        // The readouts are the folio's stated model values; the lab only updates the slider labels.
-        if (riseLabel) riseLabel.textContent = `R = ${v0.toFixed(3)}`;
-        if (loadLabel) loadLabel.textContent = `ε = ${v1.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `R = ${v0.toFixed(3)}`;
+        // Folio A.08 simplified noon balance: P_sun = (1 − R_sol) * 1000, P_sky = 116.4 * (ε_LWIR / 0.95),
+        // P_net = P_sky − P_sun, ΔT_sub = −P_net / 13.9 (assumed I_sol = 1000 W/m², h_comb = 13.9 W/(m²·K)).
+        const rawR = parseFloat(archSpanInput.value);
+        const rawEps = parseFloat(archLoadInput.value);
+        const rSol = Number.isFinite(rawR) && rawR > 0 ? Math.min(0.99, Math.max(0.85, rawR)) : 0.97;
+        const epsLwir = Number.isFinite(rawEps) && rawEps > 0 ? Math.min(0.99, Math.max(0.65, rawEps)) : 0.95;
+        const rMilli = Math.round(rSol * 1000);
+        const rDisp = rMilli % 10 === 0 ? rSol.toFixed(2) : rSol.toFixed(3);
+        if (riseLabel) riseLabel.textContent = `R = ${rDisp}`;
+        if (loadLabel) loadLabel.textContent = `ε = ${epsLwir.toFixed(2)}`;
+        if (inlineRise) inlineRise.textContent = `R = ${rDisp}`;
+        const pSun = (1.0 - rSol) * 1000.0;
+        const pSky = 116.4 * (epsLwir / 0.95);
+        const pNet = pSky - pSun;
+        const pNetRounded = Number(pNet.toFixed(1));
+        const deltaT = -pNet / 13.9;
+        const dTRounded = Number(deltaT.toFixed(1));
+        const pNetStr =
+          pNetRounded > 0
+            ? `+${pNetRounded.toFixed(1)}`
+            : pNetRounded < 0
+              ? `−${Math.abs(pNetRounded).toFixed(1)}`
+              : "0.0";
+        const dTStr =
+          dTRounded < 0
+            ? `−${Math.abs(dTRounded).toFixed(1)} °C Below Ambient (Model)`
+            : dTRounded > 0
+              ? `+${dTRounded.toFixed(1)} °C Above Ambient (Model)`
+              : "0.0 °C At Ambient (Model)";
+        const isCooling = pNetRounded > 0;
+        if (thrustOut) thrustOut.textContent = `${pSun.toFixed(1)} W/m² (R_sol = ${(rSol * 100.0).toFixed(1)}%)`;
+        if (kernOut) kernOut.textContent = `${pNetStr} W/m² (Noon Sun, Model)`;
+        if (outR2) outR2.textContent = dTStr;
+        if (statusOut) {
+          statusOut.textContent = isCooling
+            ? "NET COOLING IN MODEL (P_net > 0)"
+            : "NET SOLAR HEATING IN MODEL (P_net ≤ 0)";
+        }
+        if (statusBox) statusBox.setAttribute("data-alert", isCooling ? "false" : "true");
+        const rSolarTxt = document.getElementById("tp-a08-rsolar-text");
+        const pNetTxt = document.getElementById("tp-a08-pnet-text");
+        const emCurve = document.getElementById("tp-a08-emissivity-curve");
+        if (rSolarTxt) {
+          rSolarTxt.textContent = `Reflectance R_solar = ${(rSol * 100.0).toFixed(1)}% (Abs = ${((1.0 - rSol) * 100.0).toFixed(1)}%)`;
+        }
+        if (pNetTxt) {
+          pNetTxt.textContent = `ε_LWIR = ${(epsLwir * 100.0).toFixed(1)}% · Model P_net = ${pNetStr} W/m²`;
+        }
+        if (emCurve) {
+          const plateauY = (180.0 - epsLwir * (136.0 / 0.95)).toFixed(1);
+          emCurve.setAttribute("d", `M 75 174 L 295 174 L 355 ${plateauY} L 585 ${plateauY} L 625 168`);
+        }
         return;
       }
       if (slug === "a09") {
@@ -1559,21 +1607,56 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a10") {
-        // Folio A.10 model: cos φ = sin α cos(θ/2), ν_xy = −tan² φ, tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ.
-        // SHGC is the folio's stated model value and is not recomputed here.
-        const thetaDeg = v0;
-        const alphaDeg = v1;
-        if (riseLabel) riseLabel.textContent = `${thetaDeg.toFixed(0)}°`;
-        if (loadLabel) loadLabel.textContent = `${alphaDeg.toFixed(0)}°`;
-        if (inlineRise) inlineRise.textContent = `θ = ${thetaDeg.toFixed(0)}°`;
+        // Folio A.10 model: cos φ = sin α cos(θ/2), ν_xy = −tan² φ, tan(γ_2/2) = cos α tan(γ_1/2) with γ_1 = θ,
+        // and illustrative SHGC = 0.60 * (1 − 0.845 cos θ) (assumed SHGC_glass = 0.60, η_shade = 0.845).
+        const rawTheta = parseFloat(archSpanInput.value);
+        const rawAlpha = parseFloat(archLoadInput.value);
+        const thetaDeg = Number.isFinite(rawTheta) && rawTheta > 0 ? rawTheta : 36.0;
+        const alphaDeg = Number.isFinite(rawAlpha) && rawAlpha > 0 ? rawAlpha : 64.0;
+        if (riseLabel) riseLabel.textContent = `${thetaDeg.toFixed(1)}°`;
+        if (loadLabel) loadLabel.textContent = `${alphaDeg.toFixed(1)}°`;
+        if (inlineRise) inlineRise.textContent = `Origami Deployment Fold Angle = ${thetaDeg.toFixed(1)}°`;
         const alphaRad = (alphaDeg * Math.PI) / 180.0;
         const thetaRad = (thetaDeg * Math.PI) / 180.0;
         const cosPhi = Math.min(0.9999, Math.sin(alphaRad) * Math.cos(thetaRad / 2.0));
         const tanPhi = Math.sqrt(Math.max(0.0, 1.0 - cosPhi * cosPhi)) / cosPhi;
         const nuXy = -(tanPhi * tanPhi);
         const gamma2 = (2.0 * Math.atan(Math.cos(alphaRad) * Math.tan(thetaRad / 2.0)) * 180.0) / Math.PI;
-        if (thrustOut) thrustOut.textContent = `${nuXy.toFixed(2).replace("-", "−")} (Model, −tan² φ)`;
+        const shgc = 0.60 * (1.0 - 0.845 * Math.cos(thetaRad));
+        const redPct = 84.5 * Math.cos(thetaRad);
+        const nuStr = nuXy.toFixed(2).replace("-", "−");
+        const shgcStr = shgc.toFixed(2);
+        const redStr = redPct.toFixed(1);
+        if (thrustOut) thrustOut.textContent = `${nuStr} (Model, −tan² φ)`;
+        if (kernOut) kernOut.textContent = `${shgcStr} (Model, −${redStr}% vs Bare Glazing)`;
         if (outR2) outR2.textContent = `${gamma2.toFixed(1)}° (Model, γ_1 = θ)`;
+        if (statusOut) statusOut.textContent = "1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)";
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+        const cellTxt = document.getElementById("tp-a10-svg-cell-text");
+        const shgcTxt = document.getElementById("tp-a10-shgc-text");
+        const curveEl = document.getElementById("tp-a10-poisson-curve");
+        const opDot = document.getElementById("tp-a10-op-dot");
+        if (cellTxt) cellTxt.textContent = `ν_xy = −tan² φ ≈ ${nuStr} (Model) · SHGC = ${shgcStr} (Model)`;
+        if (shgcTxt) shgcTxt.textContent = `Model Solar Heat Gain vs Bare Glazing: −${redStr}%`;
+        if (curveEl) {
+          const knots = [];
+          for (let thKnot = 10; thKnot <= 80; thKnot += 10) {
+            const cpK = Math.min(0.9999, Math.sin(alphaRad) * Math.cos((thKnot * Math.PI) / 360.0));
+            const tpK = Math.sqrt(Math.max(0.0, 1.0 - cpK * cpK)) / cpK;
+            const nuK = tpK * tpK;
+            const kx = 380.0 + ((thKnot - 10.0) / 70.0) * 245.0;
+            const ky = 62.0 + Math.min(1.0, nuK / 1.80) * 116.0;
+            knots.push(`${kx.toFixed(1)} ${ky.toFixed(1)}`);
+          }
+          curveEl.setAttribute("d", `M ${knots.join(" L ")}`);
+        }
+        if (opDot) {
+          const tNorm = Math.max(0.0, Math.min(1.0, (thetaDeg - 10.0) / 70.0));
+          const dotX = 380.0 + tNorm * 245.0;
+          const dotY = 62.0 + Math.min(1.0, Math.abs(nuXy) / 1.80) * 116.0;
+          opDot.setAttribute("cx", dotX.toFixed(1));
+          opDot.setAttribute("cy", dotY.toFixed(1));
+        }
         return;
       }
       if (slug === "a11") {
@@ -1853,7 +1936,16 @@ export function initPlateSolvers(scope = document) {
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
     const initArchSlug = getActiveSlug() || "a01";
-    if (initArchSlug === "a01" || initArchSlug === "a02" || initArchSlug === "a04" || initArchSlug === "a06") updateArch();
+    if (
+      initArchSlug === "a01" ||
+      initArchSlug === "a02" ||
+      initArchSlug === "a04" ||
+      initArchSlug === "a06" ||
+      initArchSlug === "a08" ||
+      initArchSlug === "a10"
+    ) {
+      updateArch();
+    }
   }
 
   // 4. Math Modularity, Spectral, Combinatorics, PFR, Neuro-Symbolic & Complexity Solvers (M.01-M.06)
@@ -2595,10 +2687,125 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m17", barrierOut.textContent);
         return;
       }
+      if (slug === "m18") {
+        // Folio M.18: Erdos distinct distances on square grid S_m vs clipped Eisenstein hexagon H_R.
+        // Exact integer quadratic norms match skills/math/m18/verify_m18_distinct_distances.py.
+        const mRaw = parseFloat(mathPrimeInput.value);
+        const rRaw = parseFloat(mathClauseInput.value);
+        const mSide = Number.isFinite(mRaw) ? Math.max(2, Math.min(20, Math.round(mRaw))) : 6;
+        const rHex = Number.isFinite(rRaw) ? Math.max(1, Math.min(10, Math.round(rRaw))) : 3;
+
+        const sqSet = new Set();
+        const rhombSet = new Set();
+        for (let dx = -(mSide - 1); dx <= mSide - 1; dx++) {
+          for (let dy = -(mSide - 1); dy <= mSide - 1; dy++) {
+            if (dx === 0 && dy === 0) continue;
+            if (dx >= 0 && dy >= 0) {
+              sqSet.add(dx * dx + dy * dy);
+            }
+            rhombSet.add(dx * dx + dx * dy + dy * dy);
+          }
+        }
+        const hexSet = new Set();
+        const maxDiff = 2 * rHex;
+        for (let da = -maxDiff; da <= maxDiff; da++) {
+          for (let db = -maxDiff; db <= maxDiff; db++) {
+            if (da === 0 && db === 0) continue;
+            if (Math.abs(da + db) <= maxDiff) {
+              hexSet.add(da * da + da * db + db * db);
+            }
+          }
+        }
+
+        const nSq = mSide * mSide;
+        const dSq = sqSet.size;
+        const dRhomb = rhombSet.size;
+        const sqRatio = (dSq * Math.sqrt(Math.log(nSq))) / nSq;
+        const twoCircleFloor = nSq === 2 ? 1 : Math.ceil(Math.sqrt((nSq - 2) / 2.0));
+
+        const nHex = 3 * rHex * (rHex + 1) + 1;
+        const dHex = hexSet.size;
+        const hexRatio = (dHex * Math.sqrt(Math.log(nHex))) / nHex;
+
+        const lnHex = Math.log(nHex);
+        const sqrtLnHex = Math.sqrt(lnHex);
+        const szekelyCurve = Math.pow(nHex, 0.8);
+        const gkCurve = nHex / lnHex;
+
+        if (pLabel) pLabel.textContent = `m = ${mSide}`;
+        if (cLabel) cLabel.textContent = `R = ${rHex}`;
+        if (inlineP) inlineP.textContent = `m = ${mSide}`;
+        if (barrierOut) {
+          barrierOut.textContent = `S_${mSide} (${nSq} pts): D_sq = ${dSq} · D_sq √(ln n)/n = ${sqRatio.toFixed(4)} · floor ⌈√((n−2)/2)⌉ = ${twoCircleFloor}`;
+        }
+        if (fluxOut) {
+          fluxOut.textContent = `H_${rHex} (${nHex} pts): D_hex = ${dHex} · D_hex √(ln n)/n = ${hexRatio.toFixed(4)} (unclipped ${mSide}×${mSide} rhombus: ${dRhomb})`;
+        }
+        if (ethOut) {
+          ethOut.textContent = `c = 1 curves (n = ${nHex}): n^(4/5) = ${szekelyCurve.toFixed(4)} · n/ln n = ${gkCurve.toFixed(4)} · √(ln n) = ${sqrtLnHex.toFixed(4)}`;
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · S_3 lift: 968 rot. + 280 trans. = 1,248 quads · Ω(n/log n) vs. O(n/√log n)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", hexRatio < sqRatio ? "false" : "true");
+
+        const barScale = Math.max(45.0, dSq, dHex, dRhomb, gkCurve);
+        const mapBarH = (val) => Math.max(8, Math.min(132, Math.round((val / barScale) * 124)));
+        const hSq = mapBarH(dSq);
+        const hHex = mapBarH(dHex);
+        const hRhomb = mapBarH(dRhomb);
+        const hGk = mapBarH(gkCurve);
+        const sqBar = document.getElementById("tp-m18-sq-bar");
+        const hexBar = document.getElementById("tp-m18-hex-bar");
+        const rhombBar = document.getElementById("tp-m18-rhomb-bar");
+        const gkBar = document.getElementById("tp-m18-gk-bar");
+        const sqLbl = document.getElementById("tp-m18-sq-lbl");
+        const hexLbl = document.getElementById("tp-m18-hex-lbl");
+        const rhombLbl = document.getElementById("tp-m18-rhomb-lbl");
+        const gkLbl = document.getElementById("tp-m18-gk-lbl");
+        const m18Status = document.getElementById("tp-m18-status-lbl");
+        if (sqBar) {
+          sqBar.setAttribute("y", String(176 - hSq));
+          sqBar.setAttribute("height", String(hSq));
+        }
+        if (hexBar) {
+          hexBar.setAttribute("y", String(176 - hHex));
+          hexBar.setAttribute("height", String(hHex));
+        }
+        if (rhombBar) {
+          rhombBar.setAttribute("y", String(176 - hRhomb));
+          rhombBar.setAttribute("height", String(hRhomb));
+        }
+        if (gkBar) {
+          gkBar.setAttribute("y", String(176 - hGk));
+          gkBar.setAttribute("height", String(hGk));
+        }
+        if (sqLbl) {
+          sqLbl.setAttribute("y", String(170 - hSq));
+          sqLbl.textContent = String(dSq);
+        }
+        if (hexLbl) {
+          hexLbl.setAttribute("y", String(170 - hHex));
+          hexLbl.textContent = String(dHex);
+        }
+        if (rhombLbl) {
+          rhombLbl.setAttribute("y", String(170 - hRhomb));
+          rhombLbl.textContent = String(dRhomb);
+        }
+        if (gkLbl) {
+          gkLbl.setAttribute("y", String(170 - hGk));
+          gkLbl.textContent = gkCurve.toFixed(2);
+        }
+        if (m18Status) {
+          m18Status.textContent = `S_${mSide} (${nSq} pts): ${dSq} spans · H_${rHex} (${nHex} pts): ${dHex} spans · ${mSide}×${mSide} rhombus: ${dRhomb} spans`;
+        }
+        if (barrierOut) syncSvgStageTelemetry("m18", barrierOut.textContent);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

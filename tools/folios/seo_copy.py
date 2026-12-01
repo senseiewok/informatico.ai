@@ -163,9 +163,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a08": (
         "Radiative Sky-Cooling Roofs and Phase-Change Walls",
-        "How a roof could send building heat through the 8–13 μm atmospheric window into cold space even under midday sun, in a design model.",
+        "Explanatory building-physics model of daytime 8–13 μm radiative sky-cooling roofs and phase-change envelopes; not a roof or HVAC design method.",
         "Techos de Enfriamiento Radiativo y Cambio de Fase",
-        "Cómo una cubierta podría enviar el calor del edificio por la ventana atmosférica de 8–13 μm hacia el espacio frío a pleno sol, en un modelo de diseño.",
+        "Modelo explicativo de enfriamiento radiativo diurno en la ventana de 8–13 μm y cambio de fase; no es método de diseño de cubiertas ni climatización.",
     ),
     "a09": (
         "Hygroscopic Programmable Timber Skins",
@@ -175,9 +175,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a10": (
         "Miura-Ori Origami Deployable Facades",
-        "How Koryo Miura's fold and the folded metamaterials of Schenk and Guest drive adaptive, deployable solar facades inspired by the mashrabiya screen.",
+        "An explanatory model of Koryo Miura's fold, Schenk and Guest's negative Poisson ratio, and adaptive solar screens; not a facade design method.",
         "Fachadas Desplegables de Origami Miura-Ori",
-        "Cómo el pliegue de Koryo Miura y los metamateriales plegados de Schenk y Guest podrían mover celosías solares adaptativas inspiradas en la mashrabiya.",
+        "Modelo explicativo del pliegue de Koryo Miura, la razón de Poisson negativa de Schenk y Guest y celosías solares; no es método de diseño.",
     ),
     "a11": (
         "3D Polyhedral Graphic Statics and Stone Vaults",
@@ -391,6 +391,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Número Cromático del Plano y Husos de Moser",
         "Cómo el huso de Moser de siete vértices, un mosaico hexagonal de siete colores y grafos finitos de cinco colores acotan la ventana de Hadwiger–Nelson.",
     ),
+    "m18": (
+        "Distinct Distances in the Plane & Lattice Bounds",
+        "How square and hexagonal lattices, crossing-number incidences and rigid-motion line lifts in space frame the Erdős distinct distances problem.",
+        "Distancias Distintas en el Plano y Redes",
+        "Cómo las redes cuadradas y hexagonales, los cruces de grafos y los levantamientos de líneas en el espacio acotan las distancias de Erdős.",
+    ),
 }
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
@@ -415,9 +421,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "math": (
         "Mathematics Essays: Lean 4 Repositories & More | Informatico.ai",
-        "Sixteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.",
+        "Eighteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.",
         "Ensayos de Matemáticas: Repositorios Lean 4 y Más | Informatico.ai",
-        "Dieciséis ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y transporte.",
+        "Dieciocho ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y transporte.",
     ),
     "bounties": (
         "Grand Challenges & Open Problems Crucible | Informatico.ai",

@@ -327,6 +327,14 @@
     "title": "Prediction of long term chloride concentration in concrete",
     "year": 1994
   },
+  "doi:10.1007/bf02579194": {
+    "fetched": "2026-12-01",
+    "first_author": "Szemerédi",
+    "found": true,
+    "journal": "Combinatorica",
+    "title": "Extremal problems in discrete geometry",
+    "year": 1983
+  },
   "doi:10.1007/bf02579273": {
     "fetched": "2026-11-21",
     "first_author": "Grötschel",
@@ -471,6 +479,14 @@
     "title": "Stability of Persistence Diagrams",
     "year": 2007
   },
+  "doi:10.1007/s00454-012-9443-3": {
+    "fetched": "2026-12-01",
+    "first_author": "Kaplan",
+    "found": true,
+    "journal": "Discrete & Computational Geometry",
+    "title": "Simple Proofs of Classical Theorems in Discrete Geometry via the Guth–Katz Polynomial Partitioning Technique",
+    "year": 2012
+  },
   "doi:10.1007/s00454-019-00058-1": {
     "fetched": "2026-11-29",
     "first_author": "Exoo",
@@ -478,6 +494,14 @@
     "journal": "Discrete & Computational Geometry",
     "title": "The Chromatic Number of the Plane is At Least 5: A New Proof",
     "year": 2019
+  },
+  "doi:10.1007/s00493-008-2099-1": {
+    "fetched": "2026-12-01",
+    "first_author": "Solymosi",
+    "found": true,
+    "journal": "Combinatorica",
+    "title": "Near optimal bounds for the Erdős distinct distances problem in high dimensions",
+    "year": 2008
   },
   "doi:10.1007/s11856-011-0061-1": {
     "fetched": "2026-11-24",
@@ -1094,6 +1118,22 @@
     "journal": "Combinatorics, Probability and Computing",
     "title": "Sumset and Inverse Sumset Theory for Shannon Entropy",
     "year": 2010
+  },
+  "doi:10.1017/s0963548311000137": {
+    "fetched": "2026-12-01",
+    "first_author": "Elekes",
+    "found": true,
+    "journal": "Combinatorics, Probability and Computing",
+    "title": "Incidences in Three Dimensions and Distinct Distances in the Plane",
+    "year": 2011
+  },
+  "doi:10.1017/s0963548397002976": {
+    "fetched": "2026-12-01",
+    "first_author": "Székely",
+    "found": true,
+    "journal": "Combinatorics, Probability and Computing",
+    "title": "Crossing Numbers and Hard Erdős Problems in Discrete Geometry",
+    "year": 1997
   },
   "doi:10.1021/acscatal.0c04525": {
     "fetched": "2026-11-07",
@@ -4007,6 +4047,14 @@
     "title": "Ring-Theoretic Properties of Certain Hecke Algebras",
     "year": 1995
   },
+  "doi:10.2307/2305092": {
+    "fetched": "2026-12-01",
+    "first_author": "Erdos",
+    "found": true,
+    "journal": "The American Mathematical Monthly",
+    "title": "On Sets of Distances of n Points",
+    "year": 1946
+  },
   "doi:10.23919/pscc.2018.8450880": {
     "fetched": "2026-11-14",
     "first_author": "Milano",
@@ -4166,6 +4214,14 @@
     "journal": "Annals of Mathematics",
     "title": "On Roth's theorem on progressions",
     "year": 2011
+  },
+  "doi:10.4007/annals.2015.181.1.2": {
+    "fetched": "2026-12-01",
+    "first_author": "Guth",
+    "found": true,
+    "journal": "Annals of Mathematics",
+    "title": "On the Erdős distinct distances problem in the plane",
+    "year": 2015
   },
   "doi:10.4007/annals.2015.182.1.9": {
     "fetched": "2026-11-07",
@@ -5538,16 +5594,16 @@
     "unclassified": 4
   },
   "scite:10.1038/nature13883": {
-    "citing_publications": 3807,
+    "citing_publications": 3848,
     "contrasting": 1,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Nature",
-    "mentioning": 2649,
+    "mentioning": 2657,
     "retracted": false,
-    "supporting": 15,
+    "supporting": 16,
     "title": "Passive radiative cooling below ambient air temperature under direct sunlight",
-    "total_smart_citations": 2668,
+    "total_smart_citations": 2677,
     "unclassified": 3,
     "year": 2014
   },
@@ -5993,16 +6049,16 @@
     "year": 2020
   },
   "scite:10.1073/pnas.1217998110": {
-    "citing_publications": 1086,
+    "citing_publications": 1110,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Proceedings of the National Academy of Sciences",
-    "mentioning": 770,
+    "mentioning": 772,
     "retracted": false,
-    "supporting": 10,
+    "supporting": 11,
     "title": "Geometry of Miura-folded metamaterials",
-    "total_smart_citations": 780,
+    "total_smart_citations": 783,
     "unclassified": 0,
     "year": 2013
   },
@@ -7805,6 +7861,20 @@
     "total_smart_citations": 159,
     "unclassified": 6,
     "year": 2008
+  },
+  "scite:10.4007/annals.2015.181.1.2": {
+    "citing_publications": 546,
+    "contrasting": 0,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "Annals of Mathematics",
+    "mentioning": 738,
+    "retracted": false,
+    "supporting": 10,
+    "title": "On the Erdős distinct distances problem in the plane",
+    "total_smart_citations": 748,
+    "unclassified": 0,
+    "year": 2015
   },
   "scite:10.4007/annals.2015.182.1.9": {
     "citing_publications": 555,

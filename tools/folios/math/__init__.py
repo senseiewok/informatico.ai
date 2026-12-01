@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pillar package for math: exports all 17 essay modules (m01..m17)."""
+"""Pillar package for math: exports all 18 essay modules (m01..m18)."""
 from __future__ import annotations
 
 from . import m01
@@ -19,5 +19,6 @@ from . import m14
 from . import m15
 from . import m16
 from . import m17
+from . import m18
 
-ESSAY_MODULES = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17]
+ESSAY_MODULES = [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14, m15, m16, m17, m18]

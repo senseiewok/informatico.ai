@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 62 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 63 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (105 SKILL.md companions, 56 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (106 SKILL.md companions, 57 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -54,9 +54,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.05 Room Acoustics: Sabine–Eyring Reverberation](https://informatico.ai/architecture/a05/): How Sabine's reverberation law, Eyring's absorption formula and Manfred Schroeder's prime-sequence coffers can help design rooms where speech is clearer.
 - [A.06 Net-Zero Water and Greywater Constructed Wetlands](https://informatico.ai/architecture/a06/): An explanatory model of reed-bed greywater filtration paired with indoor 60 °C recirculation and UV-C; explanation only, not a design method.
 - [A.07 Luis Barragán's Chromatic Tectonics](https://informatico.ai/architecture/a07/): How Luis Barragán, with Chucho Reyes Ferreira, worked with saturated color and Mexican sunlight, and how Josef Albers taught color relativity.
-- [A.08 Radiative Sky-Cooling Roofs and Phase-Change Walls](https://informatico.ai/architecture/a08/): How a roof could send building heat through the 8–13 μm atmospheric window into cold space even under midday sun, in a design model.
+- [A.08 Radiative Sky-Cooling Roofs and Phase-Change Walls](https://informatico.ai/architecture/a08/): Explanatory building-physics model of daytime 8–13 μm radiative sky-cooling roofs and phase-change envelopes; not a roof or HVAC design method.
 - [A.09 Hygroscopic Programmable Timber Skins](https://informatico.ai/architecture/a09/): An explanatory model adapting Timoshenko's bilayer curvature formula to humidity-bent wood skins; explanation only, not a structural design method.
-- [A.10 Miura-Ori Origami Deployable Facades](https://informatico.ai/architecture/a10/): How Koryo Miura's fold and the folded metamaterials of Schenk and Guest drive adaptive, deployable solar facades inspired by the mashrabiya screen.
+- [A.10 Miura-Ori Origami Deployable Facades](https://informatico.ai/architecture/a10/): An explanatory model of Koryo Miura's fold, Schenk and Guest's negative Poisson ratio, and adaptive solar screens; not a facade design method.
 - [A.11 3D Polyhedral Graphic Statics and Stone Vaults](https://informatico.ai/architecture/a11/): An explanatory model of 2D Airy stress surfaces, 3D reciprocal force polyhedra, and exterior sky cooling; not a structural design method.
 - [A.12 Tensegrity Cable Domes and Sky-Cooling Canopies](https://informatico.ai/architecture/a12/): An explanatory model pairing floating-compression tensegrity frameworks with an untested radiative sky-cooling roof calculation; not a design method.
 - [A.13 Heinz Isler's Thin-Shell Domes and Buckling](https://informatico.ai/architecture/a13/): How inverted hanging cloth shapes compression-only concrete shells, and why inward dimples govern elastic buckling below Zoelly's classical limit.
@@ -82,7 +82,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Mathematics
 
-- [Mathematics](https://informatico.ai/math/): Sixteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.
+- [Mathematics](https://informatico.ai/math/): Eighteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.
 - [M.01 Fermat's Last Theorem and a Public Lean 4 Repository](https://informatico.ai/math/m01/): A reading of the Taylor–Wiles patching argument behind Fermat's Last Theorem and of a public Lean 4 repository whose README says it formalises the proof.
 - [M.02 Riemann Zeta Zero-Density Estimates](https://informatico.ai/math/m02/): Classical zero-density estimates for the Riemann zeta function, and what a public Lean 4 repository README states about a recent critical-line result.
 - [M.03 Cap Sets, FunSearch and AlphaEvolve](https://informatico.ai/math/m03/): What Google DeepMind's FunSearch and AlphaEvolve papers report: a 512-point cap set in eight dimensions and 48 products for 4×4 complex matrices.
@@ -100,6 +100,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [M.15 Diagonal Ramsey Numbers & the Book Algorithm](https://informatico.ai/math/m15/): How Paley quadratic residues, Erdős random coin-flip floors and the 2026 book algorithm frame diagonal Ramsey numbers, with R(5, 5) open in [43, 46].
 - [M.16 Three-Term Progressions & Behrend Spheres](https://informatico.ai/math/m16/): How Felix Behrend's curved high-dimensional shells, Klaus Roth's circle method and Kelley–Meka sifting bound sets free of three-term progressions.
 - [M.17 Chromatic Number of the Plane & Moser Spindles](https://informatico.ai/math/m17/): How the seven-vertex Moser spindle, a seven-color hexagonal tiling and finite five-chromatic graphs frame the open Hadwiger–Nelson window.
+- [M.18 Distinct Distances in the Plane & Lattice Bounds](https://informatico.ai/math/m18/): How square and hexagonal lattices, crossing-number incidences and rigid-motion line lifts in space frame the Erdős distinct distances problem.
 
 ## Grand Challenges & Open Problems Crucible (B.01–B.06)
 
