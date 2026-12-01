@@ -6326,6 +6326,21 @@
     "total_smart_citations": 1607,
     "year": 1983
   },
+  "scite:10.1093/qmath/os-11.1.201": {
+    "citing_publications": 68,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "The Quarterly Journal of Mathematics",
+    "mentioning": 46,
+    "retracted": false,
+    "supporting": 1,
+    "title": "ON THE ESTIMATION OF N(σ, T)",
+    "total_smart_citations": 47,
+    "unclassified": 0,
+    "year": 1940
+  },
   "scite:10.1098/rspa.1964.0151": {
     "citing_publications": 3324,
     "contrasting": 0,
@@ -7891,16 +7906,17 @@
     "year": 2015
   },
   "scite:10.4007/annals.2015.182.1.9": {
-    "citing_publications": 555,
+    "citing_publications": 595,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 2,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-01",
     "found": true,
     "journal": "Annals of Mathematics",
-    "mentioning": 914,
+    "mentioning": 935,
     "retracted": false,
     "supporting": 13,
     "title": "The proof of the l^2 Decoupling Conjecture",
-    "total_smart_citations": 931,
+    "total_smart_citations": 952,
     "unclassified": 2,
     "year": 2015
   },
@@ -7959,6 +7975,21 @@
     "total_smart_citations": 14,
     "unclassified": 0,
     "year": 2025
+  },
+  "scite:10.4007/annals.2026.203.2.6": {
+    "citing_publications": 19,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "Annals of Mathematics",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "New large value estimates for Dirichlet polynomials",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2026
   },
   "scite:10.4171/jems/236": {
     "citing_publications": 49,

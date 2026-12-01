@@ -1972,7 +1972,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m11: ["δ = ", "σ = "], m12: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -2802,10 +2802,83 @@ export function initPlateSolvers(scope = document) {
         if (barrierOut) syncSvgStageTelemetry("m18", barrierOut.textContent);
         return;
       }
+
+      if (slug === "m11") {
+        // Folio M.11: Euclidean delta-tube direction scaling (unit cylinder diameter delta in [0.005, 0.100])
+        // and Riemann zeta zero-density exponents c(sigma)*(1 - sigma) (o(1) omitted) for sigma in [0.52, 0.98].
+        const dRaw = parseFloat(mathPrimeInput.value);
+        const sRaw = parseFloat(mathClauseInput.value);
+        const dMilli = Number.isFinite(dRaw) ? Math.max(5, Math.min(100, Math.round(dRaw * 1000))) : 20;
+        const sCent = Number.isFinite(sRaw) ? Math.max(52, Math.min(98, Math.round(sRaw * 100))) : 75;
+        const delta = dMilli / 1000.0;
+        const sigma = sCent / 100.0;
+        const dStr = delta.toFixed(3);
+        const sStr = sigma.toFixed(2);
+
+        if (pLabel) pLabel.textContent = `δ = ${dStr}`;
+        if (cLabel) cLabel.textContent = `σ = ${sStr}`;
+        if (inlineP) inlineP.textContent = `δ = ${dStr}`;
+
+        const fmtComma = (num) => Math.floor(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        const dirScale = Math.floor(1000000 / (dMilli * dMilli));
+        const slabVol = Math.PI * delta;
+
+        const oneMinusS = (100 - sCent) / 100.0;
+        const twoMinusS = (200 - sCent) / 100.0;
+        const eGm = (30.0 * oneMinusS) / 13.0;
+        const eIng = (3.0 * oneMinusS) / twoMinusS;
+        const eHux = (12.0 * oneMinusS) / 5.0;
+        const eBest = Math.min(eIng, eGm);
+        const regime = sCent < 70 ? "Ingham < GM" : sCent === 70 ? "Ingham = GM" : "GM < Ingham";
+
+        const r0Text = `δ = ${dStr}: ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · 2D slab πδ = ${slabVol.toFixed(4)} · dim_H = 3 (preprint)`;
+        const r1Text = `σ = ${sStr}: GM ${eGm.toFixed(4)} · Ingham ${eIng.toFixed(4)} · Huxley ${eHux.toFixed(4)} (${regime})`;
+        if (barrierOut) barrierOut.textContent = r0Text;
+        if (fluxOut) fluxOut.textContent = r1Text;
+        if (ethOut) {
+          ethOut.textContent = "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)";
+        }
+        if (qedOut) {
+          qedOut.textContent = "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)";
+        }
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const tubeW = (1.1 + 28.0 * delta).toFixed(2);
+        for (let tIdx = 1; tIdx <= 6; tIdx += 1) {
+          const tLine = document.getElementById(`tp-m11-tube-${tIdx}`);
+          if (tLine) tLine.setAttribute("stroke-width", tubeW);
+        }
+        const tubeRing = document.getElementById("tp-m11-tube-ring");
+        if (tubeRing) tubeRing.setAttribute("r", (8.0 + 120.0 * delta).toFixed(1));
+        const tubeText = document.getElementById("tp-m11-tube-text");
+        if (tubeText) {
+          tubeText.textContent = `δ = ${dStr} · ⌊1/δ²⌋ = ${fmtComma(dirScale)} dirs · dim_H = 3 (preprint)`;
+        }
+
+        const xSvg = (366.0 + 560.0 * (sigma - 0.5)).toFixed(1);
+        const ySvg = (166.0 - 100.0 * eBest).toFixed(1);
+        const sigmaLine = document.getElementById("tp-m11-sigma-line");
+        if (sigmaLine) {
+          sigmaLine.setAttribute("x1", xSvg);
+          sigmaLine.setAttribute("x2", xSvg);
+        }
+        const sigmaPt = document.getElementById("tp-m11-sigma-pt");
+        if (sigmaPt) {
+          sigmaPt.setAttribute("cx", xSvg);
+          sigmaPt.setAttribute("cy", ySvg);
+          sigmaPt.setAttribute("fill", sCent < 70 ? "var(--tp-prussian)" : "var(--tp-verdigris)");
+        }
+        const expText = document.getElementById("tp-m11-exp-text");
+        if (expText) {
+          expText.textContent = `σ = ${sStr} · Envelope min(Ingham, GM) = ${eBest.toFixed(4)} (${regime}) · Illustration, not data`;
+        }
+        syncSvgStageTelemetry("m11", `${r0Text} · ${r1Text}`);
+        return;
+      }
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

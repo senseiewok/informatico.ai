@@ -6696,23 +6696,25 @@
         ],
         "lineage_mode": "CONTINUATION · Continues M.02 Riemann Zeta Zero-Density in Lean 4 & P.08 Wave Interference",
         "title": "The 3D Kakeya Preprint of Wang and Zahl and the Guth–Maynard Zero-Density Estimate",
-        "subtitle": "Continuing Folios M.02 and P.08: Hong Wang and Joshua Zahl's preprint (arXiv:2502.17655), which states a proof that every Kakeya set in ℝ³ has Hausdorff dimension 3, and Larry Guth and James Maynard (Annals of Mathematics, 2026; arXiv:2405.20552) improving the zero-density exponent to 30/13, past the long-standing bound at σ = 3/4 that goes back to Ingham in 1940. The two results are separate; the links drawn between them here are analogies.",
+        "subtitle": "Continuing Folios M.02 and P.08: Hong Wang and Joshua Zahl's 2025 preprint (arXiv:2502.17655) states an argument that every Kakeya set in three-dimensional space has Hausdorff dimension three. Separately, Larry Guth and James Maynard (Annals of Mathematics, 2026) lower the zeta zero-density estimate to 30/13 past Ingham's 1940 bound at three-quarters; links drawn here are analogies.",
         "date_published": "2026-11-07",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "3D KAKEYA & 30/13 · REV 1.1",
-        "primary_kernel": "tools/formal_verifier.py",
-        "governing_law": "dim_H(K) = dim_M(K) = 3 for Kakeya K ⊂ ℝ³ (as stated in the Wang–Zahl preprint) · N(σ, T) ≤ T^(30(1−σ)/13+o(1)) (Guth–Maynard)",
+        "primary_kernel": "tools/folios/math/m11.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "dim_H(K) = dim_M(K) = 3 for Kakeya K ⊂ ℝ³ (Wang–Zahl preprint) · N(σ, T) ≤ T^(30(1−σ)/13+o(1)) (Guth–Maynard)",
         "governing_law_latex": "\\dim_H(K) = \\dim_M(K) = 3 \\\\ \\text{for Kakeya } K \\subset \\mathbb{R}^3 \\\\ \\text{(as stated in the Wang–Zahl preprint)}, \\\\ N(\\sigma, T) \\le T^{\\frac{30(1-\\sigma)}{13} + o(1)} \\;(\\text{Guth–Maynard})",
         "colophon": {
-          "identifier": "M.11 · 3D Kakeya Conjecture (arXiv:2502.17655) & Guth–Maynard 30/13 (arXiv:2405.20552)",
-          "kernels": "Wang–Zahl volume estimates for unions of tubes · Guth–Maynard large values of Dirichlet polynomials",
-          "benchmarks": "dim_H(K_3D) = 3 (Wang–Zahl preprint) · zero-density exponent 30/13 ≈ 2.3077 < 12/5 = 2.400 · primes in short intervals of length x^(17/30+o(1))",
-          "bridge": "Continues M.02/P.08 · Turning a needle in 3D space ↔ wave packets (an analogy)"
+          "identifier": "M.11 · 3D Kakeya (arXiv:2502.17655) & Guth–Maynard 30/13 (arXiv:2405.20552)",
+          "kernels": "Wang–Zahl volume estimates for tube unions · Guth–Maynard Dirichlet-polynomial estimates",
+          "benchmarks": "dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
+          "bridge": "Continues M.02/P.08 · 3D needle tubes ↔ wave packets (analogy)"
         },
         "sliders": [
           {
-            "label": "Dirichlet Tube Separation Width (δ_tube)",
+            "label": "Kakeya Tube Diameter (δ_tube)",
             "min": 0.005,
             "max": 0.1,
             "step": 0.005,
@@ -6729,80 +6731,74 @@
           }
         ],
         "steps": [
-          "Stage 1 (Besicovitch's 1919 Needle Paradox & The 3D Kakeya Conjecture): A unit needle can be rotated 360° inside a set of arbitrarily tiny volume (measure zero), yet the Kakeya Conjecture asserts its fractal Hausdorff dimension in ℝ³ must still be the full 3.000.",
-          "Stage 2 (Wang–Zahl 2025, arXiv:2502.17655): In a preprint, Hong Wang and Joshua Zahl study sets of δ-tubes in ℝ³ in which not too many tubes lie inside a common convex set, and state a proof that the union of such tubes has almost maximal volume, from which they deduce that every Kakeya set in ℝ³ has Minkowski and Hausdorff dimension 3.",
-          "Stage 3 (Guth–Maynard, arXiv:2405.20552; Annals 2026): New bounds on how often Dirichlet polynomials take large values give the zero-density estimate N(σ, T) ≤ T^(30(1−σ)/13+o(1)), improving on the uniform exponent 12/5 = 2.40 of Huxley (DOI 10.1007/BF01418933) and on the bound at σ = 3/4 going back to Ingham (1940).",
-          "Stage 4 (Consequence and formal context): Guth and Maynard also deduce asymptotics for primes in short intervals of length x^(17/30+o(1)). Neither result is listed in the README of anthropics/formal-math read on 2026-11-14; that README lists Lean 4 projects on other theorems (see Act IV)."
+          "Stage 1 (Besicovitch's Needle Set & 3D Kakeya Question): A unit segment may turn inside a planar set of arbitrarily small area, and a set holding every direction can have measure zero, yet the 3D Kakeya conjecture asks whether Hausdorff dimension in ℝ³ must remain 3.",
+          "Stage 2 (Wang–Zahl 2025, arXiv:2502.17655): In a preprint (not yet verified here), Hong Wang and Joshua Zahl give volume estimates for δ-tubes in ℝ³ that avoid convex clustering, deducing Minkowski and Hausdorff dimension 3.",
+          "Stage 3 (Guth–Maynard 2026, arXiv:2405.20552): Large-value estimates for Dirichlet polynomials give the zero-density estimate N(σ, T) ≤ T^(30(1−σ)/13+o(1)), below Huxley's 12/5 = 2.40 and Ingham's 1940 estimate 3(1−σ)/(2−σ) for σ > 7/10.",
+          "Stage 4 (Short-Interval Primes & Repository Caveat): Guth and Maynard deduce prime estimates in short intervals of length x^(17/30+o(1)). Neither work appears in the anthropics/formal-math README read on 2026-11-14."
         ],
         "readouts": [
           {
-            "label": "3D Kakeya Hausdorff Dimension",
-            "value": "dim_H(K) = 3 (Wang–Zahl preprint)"
+            "label": "3D Kakeya Tube Scaling & Preprint Statement",
+            "value": "δ = 0.020: ⌊1/δ²⌋ = 2,500 dirs · 2D slab πδ = 0.0628 · dim_H = 3 (preprint)"
           },
           {
-            "label": "Zero-Density Exponent (Guth–Maynard)",
-            "value": "30/13 ≈ 2.3077 (< 12/5 = 2.400)"
+            "label": "Zero-Density Exponents c(σ)(1−σ) (o(1) omitted)",
+            "value": "σ = 0.75: GM 0.5769 · Ingham 0.6000 · Huxley 0.6000 (GM < Ingham)"
           },
           {
-            "label": "Short-Interval Prime Asymptotics",
-            "value": "intervals of length x^(17/30+o(1)); 17/30 ≈ 0.5667"
+            "label": "Short-Interval Prime Asymptotics (Fixed Text)",
+            "value": "Fixed Text · length x^(17/30+o(1)), 17/30 ≈ 0.5667 (Guth–Maynard abstract)"
           },
           {
-            "label": "Lean 4 Status",
-            "value": "Not listed in the formal-math README (read 2026-11-14)"
+            "label": "Lean 4 Repository Status (Fixed Text)",
+            "value": "Fixed Text · Not listed in anthropics/formal-math README (read 2026-11-14)"
           }
         ],
-        "spec_plate": {
-          "division": "HARMONIC ANALYSIS / ANALYTIC NUMBER THEORY / LEAN 4 FORMALIZATION",
-          "title": "Wang–Zahl 3D Kakeya Tube Multiplicity & Guth–Maynard 30/13 Riemann Zero-Density Bound",
-          "body": "Volume estimates for unions of δ-tubes, from which a preprint states a proof of the 3D Kakeya conjecture (arXiv:2502.17655), and large-value estimates for Dirichlet polynomials giving the 30/13 zero-density exponent (Guth & Maynard, DOI 10.4007/annals.2026.203.2.6), set against Huxley (DOI 10.1007/BF01418933) and Conrey (DOI 10.1515/crll.1989.399.1).",
-          "meta": "Sources checked against Crossref and arXiv abstracts on 2026-11-14; the proofs themselves were not checked here"
-        },
         "sidenote_1": {
-          "kicker": "SIDENOTE M.11-A · CROSS-FIELD ANALOGY · TURNING A NEEDLE IN 3D",
-          "body": "How much room do you need to point a needle in every 3D direction? Very little volume, but a preprint by Wang and Zahl states a proof that the set must still have dimension 3. Harmonic analysts care because wave packets behave like thin tubes, and Kakeya-type estimates are linked to restriction problems in Fourier analysis. Claims that this result governs MRI scanners have no source and are not made here."
+          "kicker": "SIDENOTE M.11-A · TURNING A NEEDLE IN 3D & CAVEATS",
+          "body": "A needle may point in every direction inside zero volume, yet the Wang–Zahl preprint estimates tube unions to argue dimension 3. Wave packets concentrate about thin tubes in Fourier analysis; MRI claims have no source and are not made here."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.11-B · WHAT THE FORMAL-MATH README LISTS",
-          "body": "The README of https://github.com/anthropics/formal-math, read on 2026-11-14, describes its zeta23 project as a machine-checked Lean 4 formalisation of the Alpöge–Furman result that more than two thirds of zeta zeros are simple and on the critical line (arXiv:2608.13637); the project's file tree read the same day also holds Challenge/XiPrime.lean, on the zeros of ξ′. That README does not list Guth–Maynard or Wang–Zahl. https://github.com/openai/math is a separate repository whose contents were not reviewed for this folio. This site has not built either."
+          "body": "Read on 2026-11-14, the https://github.com/anthropics/formal-math README describes zeta23 as a Lean 4 formalization of Alpöge–Furman on simple critical-line zeros (arXiv:2608.13637), with Challenge/XiPrime.lean on ξ′; it lists neither Guth–Maynard nor Wang–Zahl, and https://github.com/openai/math was not yet reviewed here."
         },
         "skill": {
           "filename": "kakeya-3d-guth-maynard-zero-density-SKILL.md",
           "name": "kakeya-3d-guth-maynard-zero-density",
-          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate, and reading Lean 4 repository READMEs such as anthropics/formal-math (zeta23).",
+          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 repository READMEs.",
           "rules": [
-            "Bound the union volume of direction-separated delta-tubes in R^3 via |union T_i| >= C_eps * delta^eps * sum |T_i| to enforce dim_H(K) = dim_M(K) = 3.",
-            "Evaluate the Guth-Maynard zero-density bound N(sigma, T) <= T^(30(1 - sigma)/13 + o(1)) as stated in its abstract, compared with Huxley's 12/5 = 2.40; 30/13 = 2.3077.",
-            "Before citing a Lean repository as a formalisation of a theorem, read its README to verify which theorem it covers, and report what the README said with the date you read it (the anthropics/formal-math README read on 2026-11-14 lists zeta23 as Alpöge–Furman and does not list Guth–Maynard)."
+            "Distinguish Kakeya delta-tube volume estimates in R^3 (arXiv:2502.17655, which states dim_H(K) = dim_M(K) = 3) from cylinder scaling |T| = (pi/4) delta^2 under the stated assumptions.",
+            "Evaluate zero-density estimates E(sigma) (omitting o(1)): Guth-Maynard (30/13)(1 - sigma) with 30/13 ≈ 2.3077, Huxley (12/5)(1 - sigma) with 12/5 = 2.400, and Ingham 3(1 - sigma)/(2 - sigma), crossing at sigma = 7/10.",
+            "Before citing a Lean repository, read its README with caveats and date read (anthropics/formal-math read 2026-11-14 lists zeta23 as Alpöge–Furman and not yet Guth–Maynard or Wang–Zahl)."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. Earlier editions said anthropics/formal-math formalised or verified these results; its README, read on 2026-11-14, instead describes its zeta23 project as a formalisation of the Alpöge–Furman critical-line theorem, so those statements are withdrawn. The claims that Guth–Maynard bound prime gaps by p^(17/30) and use sixth-order decoupling, that the Kakeya theorem governs MRI and cuts scan times, and the invented 1917 Petrograd scene are removed. The 30/13 result now cites its Annals of Mathematics DOI. A second review the same day retitled the folio, attributed the Kakeya result to the Wang–Zahl preprint rather than stating it as settled, and phrased every statement about a GitHub repository as what its README or file tree showed on 2026-11-14.",
-            "opus": "Review: all DOIs checked in Crossref and the Scite index, both arXiv abstracts and the zeta23 README read on 2026-11-14. Added Guth & Maynard 2026 (DOI 10.4007/annals.2026.203.2.6)."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. Earlier editions said anthropics/formal-math formalized these results; its README, read on 2026-11-14, instead describes zeta23 as Alpöge–Furman, so those claims are withdrawn along with prime-gap p^(17/30), sixth-order decoupling, MRI scan claims, and an invented 1917 Petrograd scene. Attributes Kakeya to the Wang–Zahl preprint and cites Guth & Maynard 2026 (DOI 10.4007/annals.2026.203.2.6).",
+            "opus": "Review: DOIs checked in Crossref and Scite, arXiv abstracts and zeta23 README read on 2026-11-14; cites Guth & Maynard 2026 and Ingham 1940."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-07",
-            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematics flagship continuing Folio M.02 (Huxley DOI 10.1007/BF01418933, Conrey DOI 10.1515/crll.1989.399.1) via Wang–Zahl's 3D Kakeya proof (arXiv:2502.17655), Guth–Maynard 30/13 (arXiv:2405.20552), and anthropics/formal-math.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Verified 3D Kakeya tube overlap exponent, Guth-Maynard 30/13 vs. Huxley 12/5, and prime gap exponent 17/30. (REV 1.1: this 'verified' wording is withdrawn; 17/30 is a short-interval exponent, not a prime-gap bound, and no proof was checked here.)"
+            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematics folio continuing M.02 via Wang–Zahl (arXiv:2502.17655) and Guth–Maynard 30/13 (arXiv:2405.20552).",
+            "opus": "Initial edition. (REV 1.1 caveat: 17/30 is a short-interval prime estimate, not a prime-gap bound, and neither paper was verified here.)"
           }
         ],
         "volume": 6,
         "volume_code": "VOL. 06",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "18 MIN READ",
+        "word_count": "4,200 WORDS",
         "scite": {
           "doi": "10.4007/annals.2015.182.1.9",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 555,
+          "fetched_on": "2026-12-01",
+          "citing_publications": 595,
           "supporting": 13,
-          "mentioning": 914,
+          "mentioning": 935,
           "contrasting": 2,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 555 citing publications (13 supporting, 914 mentioning, 2 contrasting) for Bourgain & Demeter, The proof of the l^2 Decoupling Conjecture (2015), a harmonic analysis background paper. It is not the source of the Guth–Maynard or Wang–Zahl results."
+          "summary": "Scite index entry for Bourgain & Demeter 2015 (DOI 10.4007/annals.2015.182.1.9), checked 2026-12-01 [observed: Scite ML citation classification, accessed 2026-12-01]: 595 citing publications (13 supporting, 935 mentioning, 2 contrasting) and no retraction notice. It is a harmonic-analysis background paper, not the source of Guth–Maynard or Wang–Zahl."
         },
         "headline": "How tightly can lines in every direction pack?",
         "headline_es": "¿Qué tanto se encogen agujas que apuntan a todos lados?"
