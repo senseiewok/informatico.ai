@@ -26,10 +26,15 @@ function tweenRangeSlider(slider, targetVal, durationMs = 340) {
   const min = parseFloat(slider.min) || 0;
   const max = parseFloat(slider.max) || 100;
   const step = parseFloat(slider.step) || 0.01;
+  const stepDecimals = (String(slider.step || "").split(".")[1] || "").length;
+  const snapStep = (val) =>
+    step >= 1
+      ? Math.round(val / step) * step
+      : Number((Math.round((val - min) / step) * step + min).toFixed(Math.min(6, Math.max(2, stepDecimals))));
   const clampedTarget = Math.max(min, Math.min(max, targetVal));
 
   if (reduced || durationMs <= 0) {
-    slider.value = step >= 1 ? String(Math.round(clampedTarget / step) * step) : String(clampedTarget);
+    slider.value = String(snapStep(clampedTarget));
     slider.dispatchEvent(new Event("input", { bubbles: true }));
     return;
   }
@@ -40,8 +45,7 @@ function tweenRangeSlider(slider, targetVal, durationMs = 340) {
   function tick(now) {
     const t = Math.min(1.0, (now - startTime) / durationMs);
     const ease = 1.0 - Math.pow(1.0 - t, 3); // cubic ease-out
-    let cur = startVal + (clampedTarget - startVal) * ease;
-    if (step >= 1) cur = Math.round(cur / step) * step;
+    const cur = snapStep(startVal + (clampedTarget - startVal) * ease);
     slider.value = String(cur);
     slider.dispatchEvent(new Event("input", { bubbles: true }));
     if (t < 1.0) requestAnimationFrame(tick);
@@ -1160,12 +1164,19 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
             [23 / 95, 3.5 / 7.5],
             [10 / 95, 1.9 / 7.5],
           ]
-        : [
-            [0.24, 0.28],
-            [0.52, 0.45],
-            [0.78, 0.62],
-            [0.92, 0.35],
-          ];
+        : folioId === "E.03"
+          ? [
+              [80 / 320, 2.3 / 2.3],
+              [80 / 320, 0.45 / 2.3],
+              [80 / 320, 0.45 / 2.3],
+              [170 / 320, 0.45 / 2.3],
+            ]
+          : [
+              [0.24, 0.28],
+              [0.52, 0.45],
+              [0.78, 0.62],
+              [0.92, 0.35],
+            ];
 
     stepBtns.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
@@ -2904,21 +2915,76 @@ export function initPlateSolvers(scope = document) {
       const engPoint = document.getElementById("tp-svg-eng-point");
 
       if (slug === "e03") {
-        const f0 = v0;
-        const rNeck = v1;
-        if (phiLabel) phiLabel.textContent = `${f0.toFixed(0)} Hz`;
+        // Reduced model of Folio E.03 (illustrative explanation, not an acoustic or structural design method):
+        // Dry air near 20 °C (ν = 1.516e-5 m²/s) gives δ_v(f) = 1000 * √(ν / (π f)) mm (0.174 mm at 160 Hz);
+        // fixed cavity resonance f_0 = 160 Hz with assumed surrogates Re(Z_s/Z_0) = 1.04 / (r_neck / 0.65)^1.35
+        // and Im(Z_s/Z_0) = 4.0 * (f / 160 − 160 / f), giving normal-incidence absorption α = 1 − |R|².
+        const fHz = !Number.isNaN(p0) ? Math.min(400.0, Math.max(80.0, p0)) : 160.0;
+        const rNeck = !Number.isNaN(p1) ? Math.min(2.50, Math.max(0.20, p1)) : 0.65;
+        const fInt = Math.round(fHz);
+        if (phiLabel) phiLabel.textContent = `${fInt} Hz`;
         if (radLabel) radLabel.textContent = `${rNeck.toFixed(2)} mm`;
-        if (inlinePhi) inlinePhi.textContent = `f_0 = ${f0.toFixed(0)} Hz`;
-        const dv = 0.174 * Math.sqrt(160.0 / Math.max(20.0, f0));
+        if (inlinePhi) {
+          const inlineText = `Drive Frequency = ${fInt} Hz`;
+          inlinePhi.textContent = inlineText;
+          inlinePhi.setAttribute("aria-valuenow", String(fInt));
+          inlinePhi.setAttribute("aria-valuetext", inlineText);
+        }
+        const NU_AIR = 1.516e-5;
+        const dv = Math.sqrt(NU_AIR / (Math.PI * fInt)) * 1000.0;
         const rRatio = rNeck / 0.65;
         const reZ = 1.04 / Math.pow(rRatio, 1.35);
-        const imZ = 0.08 * (f0 / 160.0 - 160.0 / f0);
+        const imZ = 4.0 * (fInt / 160.0 - 160.0 / fInt);
         const rSq = ((reZ - 1.0) * (reZ - 1.0) + imZ * imZ) / ((reZ + 1.0) * (reZ + 1.0) + imZ * imZ);
         const alphaP = 1.0 - rSq;
-        if (kappaOut) kappaOut.textContent = `${dv.toFixed(3)} mm (at ${f0.toFixed(0)} Hz)`;
-        const atRes = Math.abs(imZ) < 0.005;
-        if (deffOut) deffOut.textContent = `Z_s / Z_0 = ${reZ.toFixed(2)} ${imZ >= 0 ? "+" : "-"} ${Math.abs(imZ).toFixed(2)} i (model${atRes ? ", at resonance" : ""})`;
-        if (outR2) outR2.textContent = `α_peak = ${alphaP.toFixed(4)} (model, ${alphaP >= 0.90 ? "near critical match" : "detuned"})`;
+        const atRes = fInt === 160;
+        const imSign = imZ >= -1e-9 ? "+" : "−";
+        const imAbsStr = Math.abs(imZ).toFixed(2);
+        const alphaBand = alphaP >= 0.90;
+        const alphaStr = !alphaBand && alphaP.toFixed(4) === "0.9000" ? alphaP.toFixed(5) : alphaP.toFixed(4);
+        const regimeText = alphaP >= 0.99
+          ? "NEAR CRITICAL MATCH (α ≥ 0.99, model)"
+          : alphaBand
+            ? "HIGH-ABSORPTION BAND (0.90 ≤ α < 0.99, model)"
+            : reZ > 1.0
+              ? "OVERDAMPED OR DETUNED (α < 0.90, model)"
+              : "UNDERDAMPED OR DETUNED (α < 0.90, model)";
+        if (kappaOut) kappaOut.textContent = `${dv.toFixed(3)} mm (at ${fInt} Hz, model)`;
+        if (deffOut) deffOut.textContent = `Z_s / Z_0 = ${reZ.toFixed(2)} ${imSign} ${imAbsStr} i (model${atRes ? ", at f_0" : ""})`;
+        if (outR2) outR2.textContent = `α = ${alphaStr} (${alphaBand ? "≥ 0.90 model band" : "< 0.90 detuned, model"})`;
+        if (percOut) percOut.textContent = regimeText;
+        if (percBox) percBox.setAttribute("data-alert", alphaBand ? "false" : "true");
+
+        const absCurve = document.getElementById("tp-svg-stage-1");
+        if (absCurve) {
+          const pts = [];
+          for (let fSw = 80; fSw <= 400; fSw += 5) {
+            const imSw = 4.0 * (fSw / 160.0 - 160.0 / fSw);
+            const rSw = ((reZ - 1.0) * (reZ - 1.0) + imSw * imSw) / ((reZ + 1.0) * (reZ + 1.0) + imSw * imSw);
+            const aSw = 1.0 - rSw;
+            const xSw = 60.0 + ((fSw - 80.0) / 320.0) * 560.0;
+            const ySw = 180.0 - 148.0 * aSw;
+            pts.push(`${fSw === 80 ? "M" : "L"} ${xSw.toFixed(1)} ${ySw.toFixed(1)}`);
+          }
+          absCurve.setAttribute("d", pts.join(" "));
+        }
+        const opDot = document.getElementById("tp-e03-op-dot");
+        if (opDot) {
+          const xOp = 60.0 + ((fInt - 80.0) / 320.0) * 560.0;
+          const yOp = 180.0 - 148.0 * alphaP;
+          opDot.setAttribute("cx", xOp.toFixed(1));
+          opDot.setAttribute("cy", yOp.toFixed(1));
+          opDot.setAttribute("fill", alphaBand ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const peakTxt = document.getElementById("tp-e03-peak-text");
+        if (peakTxt) {
+          peakTxt.textContent = `Model α(f) = ${alphaStr} at f = ${fInt} Hz (δ_v = ${dv.toFixed(3)} mm)`;
+        }
+        const statusTxt = document.getElementById("tp-e03-status-text");
+        if (statusTxt) {
+          statusTxt.textContent = `Z_s/Z_0 = ${reZ.toFixed(2)} ${imSign} ${imAbsStr}i · ${regimeText}`;
+        }
+        if (outR2) syncSvgStageTelemetry("e03", "Normal-Incidence Absorption (α): " + outR2.textContent);
         return;
       }
       if (slug === "e04") {
@@ -3533,7 +3599,8 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
-    if (["e01", "e10", "e12", "e16", "e17"].includes(getActiveSlug() || "e01")) updateEng();
+    const initEngSlug = getActiveSlug() || "e01";
+    if (["e01", "e10", "e12", "e16", "e17"].includes(initEngSlug) || initEngSlug === "e03") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
