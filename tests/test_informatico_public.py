@@ -175,13 +175,13 @@ class PublicInformaticoRepoTests(unittest.TestCase):
     def test_all_61_editorial_plates_have_unique_sha256_hashes_and_cache_busters(self) -> None:
         plates_dir = RESEARCH / "plates"
         expected_slugs = (
-            [f"e{i:02d}" for i in range(1, 17)]
-            + [f"a{i:02d}" for i in range(1, 15)]  # +A.14 (2026-11-21)
+            [f"e{i:02d}" for i in range(1, 18)]  # +E.17
+            + [f"a{i:02d}" for i in range(1, 17)]  # +A.15, +A.16; +A.14 (2026-11-21)
             + [f"p{i:02d}" for i in range(1, 13)]
-            + [f"m{i:02d}" for i in range(1, 17)]  # +M.16 (2026-11-24); +M.13, +M.14, +M.15 (2026-11-21)
+            + [f"m{i:02d}" for i in range(1, 19)]  # +M.17, +M.18; +M.16 (2026-11-24)
             + [f"b{i:02d}" for i in range(1, 7)]
             + [f"x{i:02d}" for i in range(1, 9)]
-            + ["utopian-city-future"]
+            + ["proof-observatory", "ai-loop", "utopian-city-future"]
         )
         seen_hashes: dict[str, str] = {}
         for slug in expected_slugs:
@@ -195,12 +195,12 @@ class PublicInformaticoRepoTests(unittest.TestCase):
 
         for hub_rel, expected_count in (
             ("index.html", 0),  # magazine pass, phase 2 (2026-11-28): the essay cards are on the four hubs
-            ("engineering/index.html", 16),
-            ("architecture/index.html", 14),  # +A.14 (2026-11-21)
+            ("engineering/index.html", 17),
+            ("architecture/index.html", 16),
             ("physics/index.html", 12),
-            ("math/index.html", 16),  # +M.16 (2026-11-24); +M.13, +M.14, +M.15 (2026-11-21)
+            ("math/index.html", 18),
             ("bounties/index.html", 6),
-            ("toolchain/index.html", 8),
+            ("toolchain/index.html", 10),
         ):
             hub_txt = (RESEARCH / hub_rel).read_text(encoding="utf-8")
             thumbs = re.findall(r'<img class="tp-rack-thumb" src="([^"]+)"', hub_txt)

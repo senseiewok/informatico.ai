@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 72,
-  "magazine_plates_count": 72,
+  "total_plates_replaced": 79,
+  "magazine_plates_count": 79,
   "council_seats": [
     "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -1023,6 +1023,83 @@
       "bytes": 129303,
       "zero_baked_text_verified": true,
       "sha256": "29e53f884284bed6ec70743db4881c2b895e3bf73fbdf37f25def811c11fbcfc"
+    },
+    {
+      "plate_id": "e17",
+      "path": "src/plates/e17.jpg",
+      "governing_specification": "Cutaway gray concrete cylinder on wet dark basalt by dusk coastal water with thin teal rim band and two brushed-steel rods inside the core",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 128047,
+      "zero_baked_text_verified": true,
+      "sha256": "584c6333233096f429e8b7f79c82bd84c350da79c8d6bbd51abf978aec185e80"
+    },
+    {
+      "plate_id": "a15",
+      "path": "src/plates/a15.jpg",
+      "governing_specification": "Brushed-titanium saddle cable net between two crossed white composite arches on a matte-graphite table grazed by a fine amber beam at dusk",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 134216,
+      "zero_baked_text_verified": true,
+      "sha256": "a2bc6c3d318482cd04543a1f6452f24e9c2b64542f524deccdf9dfc65f8f2789"
+    },
+    {
+      "plate_id": "a16",
+      "path": "src/plates/a16.jpg",
+      "governing_specification": "Pale gray fine-filament mesh canopy stretched between dark steel masts over a glossy dark laboratory floor traced with a thin teal edge line",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 172301,
+      "zero_baked_text_verified": true,
+      "sha256": "a9d9da03b8741ead7ed2853d76d00f06db0c861b30c05484b90371417341ac35"
+    },
+    {
+      "plate_id": "m17",
+      "path": "src/plates/m17.jpg",
+      "governing_specification": "Muted matte ceramic hexagons on dark slate with seven brushed-steel spheres linked by glowing amber glass rods on clear glass pins",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 127513,
+      "zero_baked_text_verified": true,
+      "sha256": "465e12bf3eadd1e1a5cc050411511c843824fd3bc008462fc8e48be9983471cf"
+    },
+    {
+      "plate_id": "m18",
+      "path": "src/plates/m18.jpg",
+      "governing_specification": "Mirror-chrome spheres in a square grid left and hexagonal lattice right on clear glass with thin teal rays rising above",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 143849,
+      "zero_baked_text_verified": true,
+      "sha256": "4a15ed52c86b5e9567cbfaab6bca5caa8a0c87ed5e95cf8d3a64135cd5ff919e"
+    },
+    {
+      "plate_id": "proof-observatory",
+      "path": "src/plates/proof-observatory.jpg",
+      "governing_specification": "Clear optical crystal cube on a matte brushed-titanium post on a dark bench with thin teal laser beams meeting inside the core",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 125585,
+      "zero_baked_text_verified": true,
+      "sha256": "7d11d67f34ad5de4cc97db23afa1360553280cd8abe31944e2dd4d92e1218013"
+    },
+    {
+      "plate_id": "ai-loop",
+      "path": "src/plates/ai-loop.jpg",
+      "governing_specification": "Two titanium cylinders on a white lab table linked by a clear glass loop with a luminous teal pulse passing through a dark prism gate",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 101993,
+      "zero_baked_text_verified": true,
+      "sha256": "9fb1ebbc160e58ae8ef08c3906521465cad4b0b995960967660b64fc1314d28d"
     }
   ]
 }
