@@ -81,7 +81,7 @@ export const STRINGS = Object.freeze({
       colRole: "Label",
       colKind: "Category",
       announce: (count, unrecCount) =>
-        `Updated axiom labels: ${count} theorem(s) parsed, ${unrecCount} unrecognized line(s).`,
+        `Updated axiom labels: ${count} ${count === 1 ? "theorem" : "theorems"} parsed, ${unrecCount} unrecognized ${unrecCount === 1 ? "line" : "lines"}.`,
     }),
     toolB: Object.freeze({
       heading: "Tool B: Natural-number arithmetic playground",
@@ -89,7 +89,11 @@ export const STRINGS = Object.freeze({
         "Compare Lean's natural numbers (0, 1, 2, ...) against usual integer and fraction arithmetic.",
       labelA: "First natural number a (0 to 99)",
       labelB: "Second natural number b (0 to 99)",
+      rangeLabelA: "First natural number a slider (0 to 99)",
+      rangeLabelB: "Second natural number b slider (0 to 99)",
       rangeError: "Enter two integers from 0 to 99 for natural numbers (0, 1, 2, ...).",
+      compTableCaption: (a, b) =>
+        `Lean natural-number vs. usual arithmetic for a = ${a}, b = ${b}`,
       colOperation: "Expression",
       colLean: "Lean natural numbers (0, 1, 2, ...)",
       colUsual: "Usual integer or fraction",
@@ -122,8 +126,9 @@ export const STRINGS = Object.freeze({
       exampleMeta: (cmd, code) => `Command: ${cmd} (exit code ${code})`,
       stripSvgTitle: "Comparison strip for x - 5 from x = 0 to 10 in natural numbers (0, 1, 2, ...)",
       stripSvgDesc:
-        "Horizontal bar comparison showing Lean natural numbers (0, 1, 2, ...) stopping at 0 for x = 0 to 5 while usual integers go from -5 to 0, then both match from 1 to 5. Solid bars are Lean natural numbers; outlined bars are usual integers.",
-      stripCaption: "Recorded Lean 4.36.0 values for x - 5 (x = 0 to 10)",
+        "Horizontal bar comparison showing Lean natural numbers (0, 1, 2, ...) stopping at 0 for x = 0 to 5 while usual integers go from -5 to 0, then both match for x = 6 to 10 (giving 1 to 5). Solid bars are Lean natural numbers; outlined bars are usual integers.",
+      stripCaption: "Recorded Lean 4.36.0 Nat values vs. usual integers for x - 5 (x = 0 to 10)",
+      stripColHeader: "Nat / Int",
       colX: "x",
       colNatSub: "Lean Nat (x - 5)",
       colIntSub: "Usual integer (x - 5)",
@@ -162,17 +167,18 @@ export const STRINGS = Object.freeze({
           ? `Lean printed a warning that this declaration uses 'sorry' at ${loc}.`
           : "Lean printed a warning that this declaration uses 'sorry'.",
       limit:
-        "This reads only the message classes listed above from the text you paste. It does not run Lean, guess causes, or suggest fixes.",
+        "This reads only four message classes (Unknown identifier, Unknown constant, unsolved goals, declaration uses 'sorry') from the text you paste. It does not run Lean, guess causes, or suggest fixes.",
       announce: (total, recognized) =>
-        `Updated message reading: ${total} item(s), ${recognized} recognized.`,
+        `Updated message reading: ${total} ${total === 1 ? "item" : "items"}, ${recognized} recognized.`,
     }),
   }),
   es: Object.freeze({
     moduleLoading: "Cargando los datos registrados de Lean 4.36.0...",
     loadErrorTitle: "Falló la comprobación de los datos registrados de Lean",
-    loadErrorFetch: "No se pudo cargar el archivo de datos de Lean 4.36.0. No se dibuja nada.",
+    loadErrorFetch:
+      "No se pudo cargar el archivo de datos registrados de Lean 4.36.0. No se dibuja nada.",
     loadErrorHash:
-      "La suma SHA-256 del archivo de datos de Lean 4.36.0 no coincidió. No se dibuja nada.",
+      "La suma SHA-256 del archivo de datos registrados de Lean 4.36.0 no coincidió. No se dibuja nada.",
     inputShortened: (max) =>
       `Texto recortado: solo se leyeron los primeros ${max.toLocaleString("en-US")} caracteres.`,
     toolA: Object.freeze({
@@ -187,11 +193,11 @@ export const STRINGS = Object.freeze({
       toneNeutralLabel: "axioma estándar",
       toneSorryLabel: "sin terminar: un hueco",
       toneCompilerLabel: "confía en código compilado",
-      toneCustomLabel: "una suposición adicional declarada por el autor",
+      toneCustomLabel: "una suposición adicional declarada por la persona autora",
       categoryNeutral: "neutral: axioma estándar",
       categorySorry: "rojo: sin terminar",
       categoryCompiler: "rojo: confía en código compilado",
-      categoryCustom: "ámbar: declarado por el autor",
+      categoryCustom: "ámbar: declarado por la persona autora",
       categoryNone: "neutral: sin axiomas",
       unrecognizedHeading: "No pude leer esta línea",
       unrecognizedNote:
@@ -204,7 +210,7 @@ export const STRINGS = Object.freeze({
       colRole: "Etiqueta",
       colKind: "Categoría",
       announce: (count, unrecCount) =>
-        `Etiquetas actualizadas: ${count} teorema(s) leído(s), ${unrecCount} línea(s) no reconocida(s).`,
+        `Etiquetas actualizadas: ${count} ${count === 1 ? "teorema leído" : "teoremas leídos"}, ${unrecCount} ${unrecCount === 1 ? "línea no reconocida" : "líneas no reconocidas"}.`,
     }),
     toolB: Object.freeze({
       heading: "Herramienta B: Zona de aritmética con números naturales (0, 1, 2, ...)",
@@ -212,7 +218,11 @@ export const STRINGS = Object.freeze({
         "Compara los números naturales (0, 1, 2, ...) de Lean con la aritmética habitual de enteros y fracciones.",
       labelA: "Primer número natural a (0 a 99)",
       labelB: "Segundo número natural b (0 a 99)",
+      rangeLabelA: "Control deslizante del primer número natural a (0 a 99)",
+      rangeLabelB: "Control deslizante del segundo número natural b (0 a 99)",
       rangeError: "Escribe dos enteros de 0 a 99 para los números naturales (0, 1, 2, ...).",
+      compTableCaption: (a, b) =>
+        `Números naturales en Lean frente a aritmética habitual para a = ${a}, b = ${b}`,
       colOperation: "Expresión",
       colLean: "Números naturales (0, 1, 2, ...) de Lean",
       colUsual: "Entero o fracción habitual",
@@ -220,7 +230,7 @@ export const STRINGS = Object.freeze({
       comparisonTableLabel:
         "Tabla comparativa: números naturales (0, 1, 2, ...) de Lean frente a la aritmética habitual",
       undefinedDiv: "indefinida (no se puede dividir entre 0)",
-      undefinedMod: "indefinida (el residuo entre 0 no está definido)",
+      undefinedMod: "indefinida (el residuo al dividir entre 0 no está definido)",
       diffSubTrunc:
         "En los números naturales (0, 1, 2, ...) de Lean, la resta se detiene en 0 en vez de bajar de 0.",
       diffSubSame: (v) => `Ambos dan ${v}.`,
@@ -246,8 +256,10 @@ export const STRINGS = Object.freeze({
       stripSvgTitle:
         "Franja comparativa de x - 5 para x = 0 a 10 en números naturales (0, 1, 2, ...)",
       stripSvgDesc:
-        "Barras horizontales que muestran los números naturales (0, 1, 2, ...) de Lean detenidos en 0 de x = 0 a 5 mientras los enteros habituales van de -5 a 0; luego ambos coinciden de 1 a 5. Las barras rellenas son los naturales de Lean; las barras con contorno son los enteros habituales.",
-      stripCaption: "Valores registrados de Lean 4.36.0 para x - 5 (x = 0 a 10)",
+        "Barras horizontales que muestran los números naturales (0, 1, 2, ...) de Lean detenidos en 0 de x = 0 a 5 mientras los enteros habituales van de -5 a 0; luego ambos coinciden de x = 6 a 10 (dando de 1 a 5). Las barras rellenas son los naturales de Lean; las barras con contorno son los enteros habituales.",
+      stripCaption:
+        "Valores registrados de Nat en Lean 4.36.0 frente a enteros habituales para x - 5 (x = 0 a 10)",
+      stripColHeader: "Nat / Ent",
       colX: "x",
       colNatSub: "Nat en Lean (x - 5)",
       colIntSub: "Entero habitual (x - 5)",
@@ -260,7 +272,7 @@ export const STRINGS = Object.freeze({
       heading: "Herramienta C: Lectura clara de mensajes de Lean",
       subtitle:
         "Pega salida de Lean para leer en palabras simples las clases de mensajes admitidas, sin adivinar causas ni proponer cambios.",
-      inputLabel: "Pega aquí la salida del verificador de Lean",
+      inputLabel: "Pega aquí la salida de Lean",
       sampleButton: "Cargar mensajes registrados de Lean 4.36.0",
       clearButton: "Limpiar",
       emptyPrompt: "Pega mensajes de Lean o carga los mensajes registrados de Lean 4.36.0.",
@@ -275,8 +287,8 @@ export const STRINGS = Object.freeze({
           : `Lean no encontró un identificador llamado ${name}.`,
       explainUnknownConst: (name, loc) =>
         loc
-          ? `Lean no encontró un teorema o constante llamado ${name} en ${loc}.`
-          : `Lean no encontró un teorema o constante llamado ${name}.`,
+          ? `Lean no encontró un teorema o una constante con el nombre ${name} en ${loc}.`
+          : `Lean no encontró un teorema o una constante con el nombre ${name}.`,
       explainUnsolvedGoals: (loc) =>
         loc
           ? `Lean reportó metas de demostración sin resolver en ${loc}.`
@@ -286,9 +298,9 @@ export const STRINGS = Object.freeze({
           ? `Lean imprimió una advertencia de que esta declaración usa 'sorry' en ${loc}.`
           : "Lean imprimió una advertencia de que esta declaración usa 'sorry'.",
       limit:
-        "Esto lee solo las clases de mensajes listadas arriba a partir del texto que pegaste. No ejecuta Lean, no infiere causas ni sugiere correcciones.",
+        "Esto lee solo cuatro clases de mensajes (Unknown identifier, Unknown constant, unsolved goals, declaration uses 'sorry') a partir del texto que pegaste. No ejecuta Lean, no infiere causas ni sugiere correcciones.",
       announce: (total, recognized) =>
-        `Lectura actualizada: ${total} mensaje(s), ${recognized} reconocido(s).`,
+        `Lectura actualizada: ${total} ${total === 1 ? "mensaje" : "mensajes"}, ${recognized} ${recognized === 1 ? "reconocido" : "reconocidos"}.`,
     }),
   }),
 });
@@ -411,7 +423,7 @@ function isAxiomName(tok) {
     const ch = tok[i];
     if (ch === "«") {
       const close = tok.indexOf("»", i + 1);
-      if (close < 0) return false;
+      if (close < 0 || close === i + 1) return false;
       i = close;
     } else if (ch === "»" || ch === "," || ch === "[" || ch === "]" || /\s/.test(ch)) {
       return false;
@@ -627,11 +639,14 @@ export function verifyNatGrid(pairs) {
  * surrogate pair). Returns { text, shortened }.
  */
 export function limitInput(text, max = MAX_INPUT_CHARS) {
+  const safeMax = Math.max(0, Math.floor(Number(max) || 0));
   const s = String(text || "");
-  if (s.length <= max) return { text: s, shortened: false };
-  let end = max;
-  const code = s.charCodeAt(end - 1);
-  if (code >= 0xd800 && code <= 0xdbff) end -= 1;
+  if (s.length <= safeMax) return { text: s, shortened: false };
+  let end = safeMax;
+  if (end > 0) {
+    const code = s.charCodeAt(end - 1);
+    if (code >= 0xd800 && code <= 0xdbff) end -= 1;
+  }
   return { text: s.slice(0, end), shortened: true };
 }
 
@@ -861,7 +876,8 @@ function buildAxiomSvg(theoremEntry, dict, idPrefix) {
     class: "mrt-svg",
     viewBox: `0 0 ${SVG_VIEWBOX_WIDTH} ${totalHeight}`,
     role: "img",
-    "aria-labelledby": `${titleId} ${descId}`,
+    "aria-labelledby": titleId,
+    "aria-describedby": descId,
   });
 
   svg.appendChild(svgEl("title", { id: titleId }, dict.svgTitle(theoremEntry.theorem)));
@@ -974,7 +990,8 @@ function buildStripSvg(strip, dict, idPrefix) {
     class: "mrt-svg",
     viewBox: `0 0 ${SVG_VIEWBOX_WIDTH} ${totalH}`,
     role: "img",
-    "aria-labelledby": `${titleId} ${descId}`,
+    "aria-labelledby": titleId,
+    "aria-describedby": descId,
   });
 
   svg.appendChild(svgEl("title", { id: titleId }, dict.stripSvgTitle));
@@ -1061,7 +1078,7 @@ function buildStripSvg(strip, dict, idPrefix) {
         "font-size": String(SVG_TEXT_UNITS),
         "font-weight": "700",
       },
-      "Nat / Int"
+      dict.stripColHeader || "Nat / Int"
     )
   );
   svg.appendChild(
@@ -1146,7 +1163,16 @@ function buildStripSvg(strip, dict, idPrefix) {
       svg.appendChild(
         svgEl("rect", {
           x: String(zeroX - 2),
-          y: String(y + 8),
+          y: String(y + 4),
+          width: "4",
+          height: "8",
+          class: "mrt-svg-bar-int",
+        })
+      );
+      svg.appendChild(
+        svgEl("rect", {
+          x: String(zeroX - 2),
+          y: String(y + 15),
           width: "4",
           height: "8",
           class: "mrt-svg-bar-nat",
@@ -1215,6 +1241,21 @@ function makeDebounced(fn, signal) {
 }
 
 /**
+ * Parse a decimal natural-number input from 0 to 99 strictly (rejecting empty
+ * strings, decimals like "3.0", scientific notation like "1e1", negative zero,
+ * and partial/malformed browser <input type="number"> values). Returns null if
+ * invalid.
+ */
+function parseStrictNatInput(inputEl) {
+  if (inputEl.validity && inputEl.validity.badInput) return null;
+  const raw = String(inputEl.value ?? "").trim();
+  if (!/^\d+$/.test(raw)) return null;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 0 || n > 99) return null;
+  return n === 0 ? 0 : n;
+}
+
+/**
  * Mount Tools A, B, and C inside `root`.
  * Fetches `math_reading_tools.json`, verifies its SHA-256 with crypto.subtle,
  * and draws nothing (showing a visible alert) if fetch or checksum fails.
@@ -1225,6 +1266,14 @@ export async function mount(root, options = {}) {
   const instanceId = `mrt-${mountCounter}`;
   const controller = new AbortController();
   const { signal } = controller;
+  let buildController = null;
+  function abortAll() {
+    if (buildController) {
+      buildController.abort();
+      buildController = null;
+    }
+    controller.abort();
+  }
 
   let lang = resolveLang(
     options.lang || root.getAttribute("data-lang") || document.documentElement.getAttribute("lang")
@@ -1260,6 +1309,7 @@ export async function mount(root, options = {}) {
 
   function renderErrorState() {
     const t = STRINGS[lang];
+    root.setAttribute("lang", lang === "es" ? "es-MX" : "en");
     const msg = loadErrorKind === "hash" ? t.loadErrorHash : t.loadErrorFetch;
     root.replaceChildren(
       el(
@@ -1274,8 +1324,12 @@ export async function mount(root, options = {}) {
   if (loadErrorKind || !payload) {
     renderErrorState();
     return {
-      destroy: () => controller.abort(),
+      destroy: () => {
+        abortAll();
+        root.replaceChildren();
+      },
       setLang: (nextLang) => {
+        if (signal.aborted) return;
         lang = resolveLang(nextLang);
         renderErrorState();
       },
@@ -1291,12 +1345,17 @@ export async function mount(root, options = {}) {
 
   const state = {
     axiomText: preloadSamples ? sampleAxiomText : "",
-    a: 3,
-    b: 5,
+    rawA: "3",
+    rawB: "5",
+    rangeA: "3",
+    rangeB: "5",
     msgText: preloadSamples ? sampleMsgText : "",
   };
 
   function buildAllTools() {
+    if (buildController) buildController.abort();
+    buildController = new AbortController();
+    const buildSignal = buildController.signal;
     const t = STRINGS[lang];
     root.setAttribute("lang", lang === "es" ? "es-MX" : "en");
 
@@ -1424,15 +1483,15 @@ export async function mount(root, options = {}) {
       }
 
       resultsA.replaceChildren(...nodes);
-      resultsA.classList.remove("mrt-result-updated");
-      void resultsA.offsetWidth;
-      resultsA.classList.add("mrt-result-updated");
       if (announceChange) {
+        resultsA.classList.remove("mrt-result-updated");
+        void resultsA.offsetWidth;
+        resultsA.classList.add("mrt-result-updated");
         const msg = ta.announce(parsed.theorems.length, parsed.unrecognized.length);
         liveA.textContent = shortenedNote ? `${msg} ${shortenedNote}` : msg;
       }
     }
-    const debouncedA = makeDebounced(() => renderToolA(true), signal);
+    const debouncedA = makeDebounced(() => renderToolA(true), buildSignal);
 
     textareaA.addEventListener(
       "input",
@@ -1440,7 +1499,7 @@ export async function mount(root, options = {}) {
         state.axiomText = textareaA.value;
         debouncedA.schedule();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const sampleBtnA = el(
@@ -1455,7 +1514,7 @@ export async function mount(root, options = {}) {
         textareaA.value = state.axiomText;
         debouncedA.now();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const clearBtnA = el(
@@ -1470,7 +1529,7 @@ export async function mount(root, options = {}) {
         textareaA.value = "";
         debouncedA.now();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const sectionA = el(
@@ -1507,8 +1566,9 @@ export async function mount(root, options = {}) {
       max: "99",
       step: "1",
       className: "mrt-number-input",
-      value: String(state.a),
+      value: state.rawA,
     });
+    inputNumA.value = state.rawA;
     const inputRangeA = el("input", {
       id: idRangeA,
       type: "range",
@@ -1516,9 +1576,10 @@ export async function mount(root, options = {}) {
       max: "99",
       step: "1",
       className: "mrt-range-input",
-      value: String(state.a),
-      "aria-label": tb.labelA,
+      value: state.rangeA,
+      "aria-label": tb.rangeLabelA,
     });
+    inputRangeA.value = state.rangeA;
 
     const inputNumB = el("input", {
       id: idNumB,
@@ -1527,8 +1588,9 @@ export async function mount(root, options = {}) {
       max: "99",
       step: "1",
       className: "mrt-number-input",
-      value: String(state.b),
+      value: state.rawB,
     });
+    inputNumB.value = state.rawB;
     const inputRangeB = el("input", {
       id: idRangeB,
       type: "range",
@@ -1536,9 +1598,10 @@ export async function mount(root, options = {}) {
       max: "99",
       step: "1",
       className: "mrt-range-input",
-      value: String(state.b),
-      "aria-label": tb.labelB,
+      value: state.rangeB,
+      "aria-label": tb.rangeLabelB,
     });
+    inputRangeB.value = state.rangeB;
 
     const liveB = el("p", {
       className: "mrt-live-status",
@@ -1546,20 +1609,15 @@ export async function mount(root, options = {}) {
       "aria-atomic": "true",
     });
     const resultsB = el("div", { className: "mrt-results" });
-    const announcerB = makeAnnouncer(liveB, signal);
+    const announcerB = makeAnnouncer(liveB, buildSignal);
 
     function renderToolB(announceChange) {
       const bStr = STRINGS[lang].toolB;
-      const numA = Number(inputNumA.value);
-      const numB = Number(inputNumB.value);
-      if (
-        !Number.isInteger(numA) ||
-        !Number.isInteger(numB) ||
-        numA < 0 ||
-        numA > 99 ||
-        numB < 0 ||
-        numB > 99
-      ) {
+      state.rawA = String(inputNumA.value ?? "");
+      state.rawB = String(inputNumB.value ?? "");
+      const numA = parseStrictNatInput(inputNumA);
+      const numB = parseStrictNatInput(inputNumB);
+      if (numA === null || numB === null) {
         // Shown in the box and spoken once, through liveB only (no role=alert here).
         resultsB.replaceChildren(
           el("div", { className: "mrt-alert" }, el("p", { className: "mrt-plain" }, bStr.rangeError))
@@ -1568,8 +1626,6 @@ export async function mount(root, options = {}) {
         return;
       }
 
-      state.a = numA;
-      state.b = numB;
       const cmp = computeNatComparison(numA, numB);
 
       const subNote = cmp.sub.differs
@@ -1623,6 +1679,7 @@ export async function mount(root, options = {}) {
         el(
           "table",
           { className: "mrt-table" },
+          el("caption", {}, bStr.compTableCaption(numA, numB)),
           el(
             "thead",
             {},
@@ -1653,37 +1710,39 @@ export async function mount(root, options = {}) {
       );
 
       resultsB.replaceChildren(compTable);
-      resultsB.classList.remove("mrt-result-updated");
-      void resultsB.offsetWidth;
-      resultsB.classList.add("mrt-result-updated");
       if (announceChange) {
+        resultsB.classList.remove("mrt-result-updated");
+        void resultsB.offsetWidth;
+        resultsB.classList.add("mrt-result-updated");
         announcerB.say(bStr.announce(numA, numB, cmp.sub.lean, cmp.div.lean, cmp.mod.lean));
       }
     }
 
-    function bindPair(numEl, rangeEl) {
+    function bindPair(numEl, rangeEl, stateKey) {
       numEl.addEventListener(
         "input",
         () => {
-          const val = Number(numEl.value);
-          if (Number.isInteger(val) && val >= 0 && val <= 99) {
+          const val = parseStrictNatInput(numEl);
+          if (val !== null) {
             rangeEl.value = String(val);
+            state[stateKey] = rangeEl.value;
           }
           renderToolB(true);
         },
-        { signal }
+        { signal: buildSignal }
       );
       rangeEl.addEventListener(
         "input",
         () => {
           numEl.value = rangeEl.value;
+          state[stateKey] = rangeEl.value;
           renderToolB(true);
         },
-        { signal }
+        { signal: buildSignal }
       );
     }
-    bindPair(inputNumA, inputRangeA);
-    bindPair(inputNumB, inputRangeB);
+    bindPair(inputNumA, inputRangeA, "rangeA");
+    bindPair(inputNumB, inputRangeB, "rangeB");
 
     const selfCheckNode =
       gridCheck.mismatches.length === 0
@@ -1863,15 +1922,18 @@ export async function mount(root, options = {}) {
       }
 
       if (items.length === 0 && announceChange) {
-        liveC.textContent = tc.announce(0, 0);
+        const msg = tc.announce(0, 0);
+        liveC.textContent = shortenedNote ? `${msg} ${shortenedNote}` : msg;
       }
 
       resultsC.replaceChildren(...nodes);
-      resultsC.classList.remove("mrt-result-updated");
-      void resultsC.offsetWidth;
-      resultsC.classList.add("mrt-result-updated");
+      if (announceChange) {
+        resultsC.classList.remove("mrt-result-updated");
+        void resultsC.offsetWidth;
+        resultsC.classList.add("mrt-result-updated");
+      }
     }
-    const debouncedC = makeDebounced(() => renderToolC(true), signal);
+    const debouncedC = makeDebounced(() => renderToolC(true), buildSignal);
 
     textareaC.addEventListener(
       "input",
@@ -1879,7 +1941,7 @@ export async function mount(root, options = {}) {
         state.msgText = textareaC.value;
         debouncedC.schedule();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const sampleBtnC = el(
@@ -1894,7 +1956,7 @@ export async function mount(root, options = {}) {
         textareaC.value = state.msgText;
         debouncedC.now();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const clearBtnC = el(
@@ -1909,7 +1971,7 @@ export async function mount(root, options = {}) {
         textareaC.value = "";
         debouncedC.now();
       },
-      { signal }
+      { signal: buildSignal }
     );
 
     const sectionC = el(
@@ -1943,10 +2005,11 @@ export async function mount(root, options = {}) {
 
   return {
     destroy: () => {
-      controller.abort();
+      abortAll();
       root.replaceChildren();
     },
     setLang: (nextLang) => {
+      if (signal.aborted) return;
       lang = resolveLang(nextLang);
       buildAllTools();
     },

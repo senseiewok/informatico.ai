@@ -33,7 +33,8 @@ FORBIDDEN_UI_PATTERN = re.compile(
     re.IGNORECASE,
 )
 DISALLOWED_DOM_STYLE_PATTERN = re.compile(
-    r"\.(?:innerHTML|outerHTML|style)\b|insertAdjacentHTML\s*\(|setAttribute\s*\(\s*['\"]style['\"]"
+    r"\.(?:innerHTML|outerHTML|style)\b|insertAdjacentHTML\s*\(|setAttribute\s*\(\s*['\"]style['\"]|"
+    r"\beval\s*\(|new\s+Function\s*\("
 )
 REQUIRED_TOOL_A_CAPTION = (
     "This draws what you pasted. It does not run Lean and it does not check anything."
@@ -91,14 +92,18 @@ def audit_tool_a_caption(source_text: str) -> list[str]:
 
 
 def audit_svg_accessibility(source_text: str) -> list[str]:
-    """Ensure every rendered SVG sets role='img', <title>, and aria-labelledby."""
+    """Ensure every rendered SVG sets role='img', <title>, <desc>, and aria-labelledby/describedby."""
     errors = []
     if 'role: "img"' not in source_text and "role: 'img'" not in source_text:
         errors.append("Missing role='img' on SVG element")
     if 'svgEl("title"' not in source_text and "svgEl('title'" not in source_text:
         errors.append("Missing <title> inside SVG")
+    if 'svgEl("desc"' not in source_text and "svgEl('desc'" not in source_text:
+        errors.append("Missing <desc> inside SVG")
     if '"aria-labelledby"' not in source_text and "'aria-labelledby'" not in source_text:
         errors.append("Missing aria-labelledby on SVG")
+    if '"aria-describedby"' not in source_text and "'aria-describedby'" not in source_text:
+        errors.append("Missing aria-describedby on SVG")
     return errors
 
 
@@ -446,6 +451,8 @@ console.log(JSON.stringify(materialize(m.STRINGS)));
             "node.innerHTML = '<p>x</p>';",
             "node.style.color = 'red';",
             "node.setAttribute('style', 'color:red');",
+            "eval('1 + 1');",
+            "new Function('return 1')();",
         ):
             self.assertTrue(audit_no_dom_or_style_mutations(bad_snippet), bad_snippet)
 
@@ -646,10 +653,10 @@ console.log(JSON.stringify({
         self.assertEqual(out["header"]["severity"], "error")
         strings = STRINGS_CACHE()
         mjs = MJS_PATH.read_text(encoding="utf-8")
-        for banned in ("stopped", "se detuvo", "porque", "núcleo o verificador", "pastillas",
+        for banned in ("stopped", "se detuvo", "porque", "núcleo o verificador", "del verificador", "pastillas",
                        "quien escribió la demostración", "compiler output"):
             self.assertNotIn(banned, mjs, banned)
-        self.assertEqual(strings["es"]["toolC"]["inputLabel"], "Pega aquí la salida del verificador de Lean")
+        self.assertEqual(strings["es"]["toolC"]["inputLabel"], "Pega aquí la salida de Lean")
 
     def test_5_svg_text_is_at_least_11px_at_320px(self) -> None:
         mjs = MJS_PATH.read_text(encoding="utf-8")
@@ -800,17 +807,22 @@ function describe(root) {
   const [secA, secB, secC] = sections;
   const svgs = byTag(root, 'svg').map((svg) => {
     const title = svg.children.find((c) => c.tagName === 'title');
+    const desc = svg.children.find((c) => c.tagName === 'desc');
     return {
       role: svg.getAttribute('role'),
       labelledby: svg.getAttribute('aria-labelledby'),
+      describedby: svg.getAttribute('aria-describedby'),
       titleId: title ? title.getAttribute('id') : null,
+      descId: desc ? desc.getAttribute('id') : null,
       titleText: title ? title.textContent : null,
+      descText: desc ? desc.textContent : null,
       textSizes: byTag(svg, 'text').map((t) => Number(t.getAttribute('font-size'))),
       texts: byTag(svg, 'text').map((t) => t.textContent),
       isStrip: !!(title && /x - 5/.test(title.textContent)),
     };
   });
   return {
+    rootLang: root.getAttribute('lang'),
     sectionCount: sections.length,
     theoremBoxCaptions: secA ? byClass(secA, 'mrt-theorem-box').map((b) => byClass(b, 'mrt-caption').map((c) => c.textContent)) : [],
     unrecognizedBoxCaptions: secA ? byClass(secA, 'mrt-unrecognized-box').map((b) => byClass(b, 'mrt-caption').map((c) => c.textContent)) : [],
@@ -835,6 +847,8 @@ function describe(root) {
     alertTexts: byClass(root, 'mrt-alert').map((e) => e.textContent),
     svgs,
     tables: byTag(root, 'table').length,
+    tablesWithoutCaption: byTag(root, 'table').filter((tbl) => byTag(tbl, 'caption').length !== 1).length,
+    rangeLabelsB: secB ? byTag(secB, 'input').filter((e) => e.getAttribute('type') === 'range').map((e) => e.getAttribute('aria-label')) : [],
     styleAttributes: all(root).filter((e) => e.getAttribute('style') !== null).length,
   };
 }
@@ -902,6 +916,56 @@ for (const lang of ['en', 'es']) {
     plain: byClass(secC, 'mrt-message-box').flatMap((b) => byClass(b, 'mrt-plain').map((e) => e.textContent)),
     verbatimLength: byClass(secC, 'mrt-message-box').map((b) => byTag(b, 'pre')[0].textContent.length),
   };
+
+  // Tool C: >20,000 spaces yields 0 message blocks and still keeps shortened note in liveC.
+  tc.value = ' '.repeat(25000);
+  tc.fire('input');
+  flushTimers();
+  out.shortenedEmptyC = {
+    live: (all(secC).find((e) => e.getAttribute('aria-live')) || new FakeEl('p')).textContent,
+    notes: byClass(secC, 'mrt-note').map((e) => e.textContent),
+    messageBoxes: byClass(secC, 'mrt-message-box').length,
+  };
+
+  // Tool B strict integer parsing + badInput + setLang preservation of invalid input.
+  const { root: bRoot, api: bApi } = await mounted('en', JSON.parse(BUNDLE_TEXT));
+  const bSec = byTag(bRoot, 'section')[1];
+  const bNum = byTag(bSec, 'input').filter((e) => e.getAttribute('type') === 'number')[0];
+  const bRange = byTag(bSec, 'input').filter((e) => e.getAttribute('type') === 'range')[0];
+  const strictCases = [];
+  for (const rawVal of ['', '   ', '3.0', '1e1', '-0']) {
+    bNum.value = rawVal;
+    bNum.fire('input');
+    flushTimers();
+    strictCases.push({
+      rawVal,
+      alerts: byClass(bSec, 'mrt-alert').length,
+      rangeVal: bRange.value,
+    });
+  }
+  bNum.value = '4';
+  bNum.validity = { badInput: true };
+  bNum.fire('input');
+  flushTimers();
+  strictCases.push({ rawVal: 'badInput', alerts: byClass(bSec, 'mrt-alert').length, rangeVal: bRange.value });
+  bNum.validity = { badInput: false };
+  bNum.value = '-0';
+  bNum.fire('input');
+  flushTimers();
+  bApi.setLang('es');
+  const afterLangSec = byTag(bRoot, 'section')[1];
+  const afterLangNum = byTag(afterLangSec, 'input').filter((e) => e.getAttribute('type') === 'number')[0];
+  const afterLangRange = byTag(afterLangSec, 'input').filter((e) => e.getAttribute('type') === 'range')[0];
+  out.strictB = {
+    strictCases,
+    langAfter: bRoot.getAttribute('lang'),
+    preservedRawA: afterLangNum.value,
+    preservedRangeA: afterLangRange.value,
+    preservedAlerts: byClass(afterLangSec, 'mrt-alert').map((e) => e.textContent),
+  };
+  bApi.destroy();
+  bApi.setLang('en');
+  out.afterDestroyChildren = bRoot.children.length;
 }
 // preloadSamples: false starts Tool A and Tool C empty until Sample button is clicked.
 {
@@ -924,7 +988,7 @@ def _run_fake_dom(module_path: Path = MJS_PATH) -> dict:
     return _run_node_harness(js)
 
 
-FORBIDDEN_LIMIT_EN = re.compile(r"\b(?:verif(?:y|ies|ied)|proves?|checks the proof)\b", re.IGNORECASE)
+FORBIDDEN_LIMIT_EN = re.compile(r"\b(?:verif(?:y|ies|ied)|proves?|checks (?:the )?proofs?)\b", re.IGNORECASE)
 FORBIDDEN_LIMIT_ES = re.compile(
     r"\b(?:verifica|verificó|demuestra|comprueba la demostración)\b", re.IGNORECASE
 )
@@ -978,8 +1042,15 @@ class MountRenderingTests(unittest.TestCase):
             self.assertTrue(any(s["isStrip"] for s in svgs), "strip SVG not drawn")
             for s in svgs:
                 self.assertEqual(s["role"], "img")
+                self.assertTrue(s["titleId"])
+                self.assertTrue(s["descId"])
                 self.assertTrue(s["titleText"])
-                self.assertTrue(s["labelledby"].split()[0] == s["titleId"])
+                self.assertTrue(s["descText"])
+                self.assertEqual(s["labelledby"], s["titleId"])
+                self.assertEqual(s["describedby"], s["descId"])
+            self.assertEqual(self.out[lang]["tablesWithoutCaption"], 0)
+            self.assertNotIn(STRINGS_CACHE()[lang]["toolB"]["labelA"], self.out[lang]["rangeLabelsB"])
+            self.assertNotIn(STRINGS_CACHE()[lang]["toolB"]["labelB"], self.out[lang]["rangeLabelsB"])
 
     def test_strip_has_visible_legend(self) -> None:
         for lang in ("en", "es"):
@@ -1044,7 +1115,7 @@ class MountRenderingTests(unittest.TestCase):
         self.assertEqual(t["liveDuringTyping"], t["liveBefore"])
         self.assertEqual(t["delays"], [250])
         self.assertEqual(t["theoremBoxes"], 1)
-        self.assertEqual(t["liveAfter"], "Updated axiom labels: 1 theorem(s) parsed, 0 unrecognized line(s).")
+        self.assertEqual(t["liveAfter"], "Updated axiom labels: 1 theorem parsed, 0 unrecognized lines.")
 
     def test_range_error_announced_once_without_role_alert(self) -> None:
         r = self.out["rangeB"]
@@ -1061,6 +1132,31 @@ class MountRenderingTests(unittest.TestCase):
         self.assertTrue(c["live"].endswith(note))
         self.assertEqual(c["verbatimLength"], [20000])
         self.assertEqual(c["plain"], [STRINGS_CACHE()["en"]["toolC"]["unrecognizedLine"]])
+
+    def test_round2_strict_nat_input_and_lang_preservation(self) -> None:
+        sb = self.out["strictB"]
+        for case in sb["strictCases"]:
+            self.assertEqual(case["alerts"], 1, case)
+            self.assertEqual(case["rangeVal"], "3", case)
+        self.assertEqual(sb["langAfter"], "es-MX")
+        self.assertEqual(sb["preservedRawA"], "-0")
+        self.assertEqual(sb["preservedRangeA"], "3")
+        self.assertEqual(sb["preservedAlerts"], [STRINGS_CACHE()["es"]["toolB"]["rangeError"]])
+        self.assertEqual(self.out["afterDestroyChildren"], 0)
+
+    def test_round2_shortened_whitespace_keeps_note_in_live_region(self) -> None:
+        sc = self.out["shortenedEmptyC"]
+        note = "Input shortened: only the first 20,000 characters were read."
+        self.assertEqual(sc["notes"], [note])
+        self.assertEqual(sc["messageBoxes"], 0)
+        self.assertTrue(sc["live"].startswith("Updated message reading: 0 items, 0 recognized."), sc["live"])
+        self.assertTrue(sc["live"].endswith(note), sc["live"])
+
+    def test_round2_strip_caption_distinguishes_lean_and_usual(self) -> None:
+        strings = STRINGS_CACHE()
+        self.assertIn("vs. usual integers", strings["en"]["toolB"]["stripCaption"])
+        self.assertIn("frente a enteros habituales", strings["es"]["toolB"]["stripCaption"])
+        self.assertEqual(strings["es"]["toolB"]["stripColHeader"], "Nat / Ent")
 
     def test_unrecognized_box_has_static_scope_note(self) -> None:
         for lang in ("en", "es"):
