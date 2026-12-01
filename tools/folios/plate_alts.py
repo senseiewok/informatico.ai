@@ -31,6 +31,7 @@ PLATE_ALTS: dict[str, str] = {
     "e14": "Brass-and-glass tank of layered sand with tubes and a manifold above it, on a stone counter.",
     "e15": "Two concrete beams on rollers beneath a steel test press, with hairline cracks, in a bright hall.",
     "e16": "Smooth white cylindrical pier in a clear shallow river at blue hour with a gravel scour hollow around its base.",
+    "e17": "Cutaway gray concrete cylinder on wet dark basalt by dusk water, thin teal rim band and two steel rods inside the core.",
     # Architecture
     "a01": "Stone voussoir arch on a white plinth with a single fine teal light line curving through the center of the stones.",
     "a02": "Woven toroidal ring of interlocking pale timber beams on a round white plinth, warm amber light along the joints.",
@@ -46,6 +47,8 @@ PLATE_ALTS: dict[str, str] = {
     "a12": "Dome model of slender steel struts and taut fine cables on a white plinth against a matte graphite background.",
     "a13": "Dark cloth hanging in a steel frame beside a smooth white inverted shell model on a polished black stone bench.",
     "a14": "Thin concrete saddle-shaped umbrella shell on a single central column over a wet plaza at blue hour.",
+    "a15": "Brushed-titanium saddle cable net between two crossed white arches on a dark table, grazed by a fine amber beam at dusk.",
+    "a16": "Pale gray mesh canopy stretched between dark steel masts over a glossy dark floor, traced with a thin teal edge line.",
     # Physics
     "p01": "Blue-green ribbon-and-mesh rendering of a ring-shaped protein with a central channel, on a gray speckled field.",
     "p02": "Rows of slender white fibers bending in a traveling wave on dark slate, pale beads gliding along the crests.",
@@ -76,6 +79,8 @@ PLATE_ALTS: dict[str, str] = {
     "m14": "Black tray of gold and frosted spheres in hexagonal cells, beside a steel ring, on cream paper.",
     "m15": "Wooden disk with pegs around its edge and red and dark threads strung across, beside spools and compasses.",
     "m16": "Glass bowl of blue and green marbles beside a brass-stand tray of rippling water, by a window.",
+    "m17": "Muted matte ceramic hexagons on dark slate with seven brushed-steel spheres linked by glowing amber rods on glass pins.",
+    "m18": "Mirror-chrome spheres in a square grid left and hexagonal lattice right on clear glass, thin teal rays rising above.",
     # Bounties
     "b01": "Dark wooden rule with brass sliders on cream paper beside a glass cube, in raking light.",
     "b02": "Round gold disc etched with a circuit pattern beside a dish holding a dark metallic crystal lump, on a lab bench.",
@@ -92,6 +97,9 @@ PLATE_ALTS: dict[str, str] = {
     "x06": "Brass block with a ring-shaped cavity beside a clear glass dish with ripples, on a perforated bench.",
     "x07": "Wooden geodesic sphere on handmade paper with brass dividers and a semicircle, on a dark table.",
     "x08": "Wooden gantry frame with a plumb bob hanging beside an L-shaped wood-and-stone block, on a workbench.",
+    # Toolchain methodology guides
+    "proof-observatory": "Clear optical crystal cube on a matte titanium post on a dark bench with thin teal laser beams meeting inside the core.",
+    "ai-loop": "Two titanium cylinders on a white lab table linked by a clear glass loop with a teal pulse passing through a dark prism.",
     # Shared plates
     "utopian-city-future": "Canal lined with terraced timber buildings, green terraces and footbridges, with people and boats at sunset.",
 }
@@ -115,6 +123,7 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "e11": "Conceptual Vision Plate E.11-V (Imagining What It Would Look Like) · AI-generated illustration of a branching white support carrying a glass roof plate in blue-hour light: a loose, futuristic picture of topology-optimized load paths. It is not a structural frame or a load test.",
     "e13": "Conceptual Vision Plate E.13-V (Imagining What It Would Look Like) · AI-generated illustration of a steel well piercing dark caprock into sandstone with a teal plume: a loose, futuristic picture of subsurface fluid injection under a seal. It is not a reservoir simulation or a site survey.",
     "e16": "Conceptual Vision Plate E.16-V (Imagining What It Would Look Like) · AI-generated illustration of a white bridge pier standing in clear shallow water over a circular gravel scour hollow: a loose, futuristic picture of local pier scour. It is not a hydraulic flume test or a flood forecast.",
+    "e17": "Conceptual Vision Plate E.17-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway concrete cylinder beside dusk water with a teal ingress band reaching two steel rods: a loose, futuristic picture of marine chloride diffusion. It is not a concrete core assay or a service-life measurement.",
     "a01": "Conceptual Vision Plate A.01-V (Imagining What It Would Look Like) · AI-generated illustration of a stone voussoir arch on a white plinth with a teal thrust line passing inside the stones: a loose, futuristic picture of Heyman's safe equilibrium condition. It is not a real masonry vault or a structural test.",
     "a02": "Conceptual Vision Plate A.02-V (Imagining What It Would Look Like) · AI-generated illustration of interlocking pale timber beams forming a self-supporting ring on a white plinth: a loose, futuristic picture of a reciprocal gridshell. It is not a structural prototype or a load measurement.",
     "a03": "Conceptual Vision Plate A.03-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway double-skin glass cavity with angled louvers and a warm air plume: a loose, futuristic picture of buoyancy stack ventilation. It is not a thermal test or a building simulation.",
@@ -128,6 +137,8 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "a12": "Conceptual Vision Plate A.12-V (Imagining What It Would Look Like) · AI-generated illustration of a steel strut-and-cable dome model on a white plinth: a loose, futuristic picture of prestressed equilibrium networks. It is not a tensegrity prototype or a load test.",
     "a13": "Conceptual Vision Plate A.13-V (Imagining What It Would Look Like) · AI-generated illustration of a hanging dark membrane in a steel frame beside a white shell cast: a loose, futuristic picture of inverted-hanging form-finding. It is not a structural shell test.",
     "a14": "Conceptual Vision Plate A.14-V (Imagining What It Would Look Like) · AI-generated illustration of a concrete saddle umbrella shell on one column in blue-hour light: a loose, futuristic picture of a ruled hyperbolic paraboloid shell. It is not a real structure or a field measurement.",
+    "a15": "Conceptual Vision Plate A.15-V (Imagining What It Would Look Like) · AI-generated illustration of a titanium cable saddle net stretched between two crossed white arches: a loose, futuristic picture of force-density equilibrium form-finding. It is not a structural prototype or a load measurement.",
+    "a16": "Conceptual Vision Plate A.16-V (Imagining What It Would Look Like) · AI-generated illustration of a settling pale filament canopy between dark masts at blue hour: a loose, futuristic picture of dynamic relaxation toward static equilibrium. It is not a physical load test or an engineering design.",
     "p02": "Conceptual Vision Plate P.02-V (Imagining What It Would Look Like) · AI-generated illustration of white flexible fibers sweeping in a wave beneath drifting beads: a loose, futuristic picture of metachronal ciliary propulsion. It is not a biological micrograph or a flow measurement.",
     "p03": "Conceptual Vision Plate P.03-V (Imagining What It Would Look Like) · AI-generated illustration of an entangled fiber mesh inside a glass cube with a single glowing bead and path: a loose, futuristic picture of hindered subdiffusion in a gel. It is not a microscopy measurement.",
     "p04": "Conceptual Vision Plate P.04-V (Imagining What It Would Look Like) · AI-generated illustration of a speckled gel slab transitioning from swollen to collapsed on glass and brushed metal: a loose, futuristic picture of osmotic collapse. It is not a laboratory assay.",
@@ -140,4 +151,6 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "m11": "Conceptual Vision Plate M.11-V (Imagining What It Would Look Like) · AI-generated illustration of clear glass rods pointing in many directions in one compact cluster: a loose, futuristic picture of directional packing in space. It is not a geometric proof or a plot.",
     "m12": "Conceptual Vision Plate M.12-V (Imagining What It Would Look Like) · AI-generated illustration of a three-dimensional point lattice inside a glass block with teal and amber lit nodes: a loose, futuristic picture of lattice geometry. It is not a cryptographic key or a security proof.",
     "b05": "Conceptual Vision Plate B.05-V (Imagining What It Would Look Like) · AI-generated illustration of a brass cylinder in a clear water channel shedding an alternating blue vortex street: a loose, futuristic picture of wake sensing behind a bluff body. It is not a flume measurement.",
+    "m17": "Conceptual Vision Plate M.17-V (Imagining What It Would Look Like) · AI-generated illustration of muted ceramic hex tiles beneath seven steel spheres linked by amber rods: a loose, futuristic picture of unit-distance graphs over a colored tiling. It is not a combinatorial proof or a construction.",
+    "m18": "Conceptual Vision Plate M.18-V (Imagining What It Would Look Like) · AI-generated illustration of mirror spheres in square and hexagonal grids with rising teal rays: a loose, futuristic picture of planar distance multiplicity and 3D line lifts. It is not an incidence computation or a plot.",
 }

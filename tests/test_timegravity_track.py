@@ -288,7 +288,8 @@ class TimeGravityTrackTests(unittest.TestCase):
         es_phys = (RESEARCH / "es-mx" / "physics" / "index.html").read_text(encoding="utf-8")
         ledger_rows = len(json.loads((ROOT / "timegravity" / "ledger.json").read_text(encoding="utf-8"))["rows"])
         for rel, txt, row_words in (("en", phys, f"to a {ledger_rows}-row offline ledger."), ("es", es_phys, f"un registro fuera de línea de {ledger_rows} filas.")):
-            self.assertLess(txt.index('id="timegravity-series"'), txt.index('id="all-essays"'), rel)
+            self.assertLess(txt.index('id="all-essays"'), txt.index('id="timegravity-series"'), rel)
+            self.assertLess(txt.index('id="timegravity-series"'), txt.index('id="cross-scale-essays"'), rel)
             # The reading order the cover's rail used to show is the order of the series cards on /physics/:
             # step 2 is T.02, which comes before T.01.
             self.assertLess(txt.index('href="../timegravity/t02/" data-folio-slug'), txt.index('href="../timegravity/t01/" data-folio-slug'), rel)
