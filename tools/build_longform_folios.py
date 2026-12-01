@@ -2831,9 +2831,7 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=HUB_EAGER_CARDS)
     n = len(folios)
     steps = _tg_steps()
-    if pillar == "physics":
-        lead_series = render_timegravity_series_rack(rel_res) + render_cross_scale_essays_showcase(rel_res, lang)
-    elif pillar == "architecture":
+    if pillar == "architecture":
         lead_series = render_architecture_classics_rack(rel_res)
     else:
         lead_series = ""
@@ -2844,7 +2842,14 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     extra_sections = ""
     if pillar == "engineering":
         extra_sections = f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
-    elif pillar in ("physics", "math"):
+    elif pillar == "physics":
+        extra_sections = (
+            f"\n{render_timegravity_series_rack(rel_res)}"
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang)}"
+            f"\n{render_symbolic_physics_lab_section(rel_res)}"
+            f"\n{render_oss_physics_radar_section(rel_res)}"
+        )
+    elif pillar == "math":
         extra_sections = f"\n{render_symbolic_physics_lab_section(rel_res)}\n{render_oss_physics_radar_section(rel_res)}"
     kick_en = f"{n} essays" + (f" and a {steps}-step series" if pillar == "physics" else "")
     kick_es = f"{n} ensayos" + (f" y una serie de {steps} pasos" if pillar == "physics" else "")
@@ -7023,7 +7028,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
           <span class="tz-bridge-desc" data-en="What happens when a genetic sequence hits a premature termination codon before the valve is built." data-es="Qué ocurre cuando una secuencia genética encuentra un codón de paro prematuro antes de construir la válvula.">What happens when a genetic sequence hits a premature termination codon before the valve is built.</span>
         </a>
         <a class="tz-bridge-card" href="../toolchain/proof-observatory/">
-          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'm01')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['m01'])}">
+          <img class="tz-bridge-thumb" src="{plate_src(rel_res + '/plates/', 'proof-observatory')}" width="640" height="360" loading="lazy" decoding="async" alt="{esc(PLATE_ALTS['proof-observatory'])}">
           <span class="tz-bridge-kicker" data-en="PROOF OBSERVATORY · LEAN 4" data-es="OBSERVATORIO DE PRUEBAS · LEAN 4">PROOF OBSERVATORY · LEAN 4</span>
           <strong class="tz-bridge-title" data-en="Lean 4 Formal Proofs &amp; Trusted Kernel Replay &rarr;" data-es="Pruebas Formales en Lean 4 y Reproducción del Núcleo &rarr;">Lean 4 Formal Proofs &amp; Trusted Kernel Replay &rarr;</strong>
           <span class="tz-bridge-desc" data-en="How machine-checked deduction in Lean 4 inspires zero-hand-waving verification across our research notes." data-es="Cómo la deducción verificada por máquina en Lean 4 inspira la verificación sin cabos sueltos en nuestras notas.">How machine-checked deduction in Lean 4 inspires zero-hand-waving verification across our research notes.</span>

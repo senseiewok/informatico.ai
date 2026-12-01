@@ -19,6 +19,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import build_longform_folios as B  # noqa: E402
+from folios.plate_alts import PLATE_ALTS  # noqa: E402
 
 GUIDE_DATE_PUBLISHED = "2026-11-22"
 GUIDE_DATE_MODIFIED = "2026-11-22"
@@ -43,23 +44,27 @@ GUIDE_SEO: dict[str, tuple[str, str, str, str]] = {
 GUIDE_CARDS: dict[str, dict[str, str]] = {
     "proof-observatory": {
         "code": "METHODOLOGY · LEAN 4",
-        "plate": "m12",
+        "plate": "proof-observatory",
         "reading_en": "12 min read",
         "reading_es": "12 min de lectura",
         "title_en": "Lean 4 Proof Observatory · Kernel Architecture & Auditing Public Formalizations",
         "title_es": "Observatorio de Pruebas en Lean 4 · Arquitectura del Núcleo y Auditoría de Repositorios",
         "dek_en": "How Lean 4's small trusted kernel checks proofs, what four public Lean 4 projects state in their READMEs, and three commands to audit them yourself.",
         "dek_es": "Cómo el núcleo pequeño de Lean 4 revisa demostraciones, qué declaran cuatro proyectos públicos en Lean 4 en sus README y tres comandos para auditarlos tú mismo.",
+        "caption_en": "AI-generated laboratory illustration of converging laser paths meeting in an optical crystal core: a loose picture of formal kernel verification, not an instrument reading.",
+        "caption_es": "Ilustración de laboratorio generada por IA sobre haces láser que convergen en un cristal óptico: una imagen libre de la verificación formal en el núcleo, no una medición.",
     },
     "ai-loop": {
         "code": "ARCHITECTURE · AI LOOP",
-        "plate": "x01",
+        "plate": "ai-loop",
         "reading_en": "11 min read",
         "reading_es": "11 min de lectura",
         "title_en": "The AI Loop · Open-Weight Local Workers, Blind Diff Review & Deterministic Verifiers",
         "title_es": "El Ciclo de IA · Modelos Locales Abiertos, Revisión Ciega de Cambios y Verificadores Deterministas",
         "dek_en": "Why reliable engineering separates scoping, local Ollama generation, deterministic Python verifiers, and tool-free cross-lineage diff review instead of trusting single-model prose.",
         "dek_es": "Por qué la ingeniería confiable separa planeación, generación local en Ollama, verificadores deterministas en Python y revisión ciega entre linajes en vez de confiar en un solo modelo.",
+        "caption_en": "AI-generated laboratory illustration of two compute modules linked through an optical prism gate: a loose picture of local generation checked by a deterministic verifier gate, not hardware telemetry.",
+        "caption_es": "Ilustración de laboratorio generada por IA sobre dos módulos de cómputo unidos mediante un prisma óptico: una imagen libre de generación local revisada por una compuerta determinista, no telemetría de hardware.",
     },
 }
 
@@ -432,12 +437,15 @@ def render_ai_loop_body(lang: str = "en") -> str:
 
 
 def render_toolchain_companion_band() -> str:
-    """Render the 2-card Methodology & Verification Guides band on /toolchain/ (typographic cards so X.01-X.07 keep unique rack thumbs)."""
+    """Render the 2-card Methodology & Verification Guides band on /toolchain/ with responsive editorial plates."""
     cards = []
     for slug in GUIDE_SLUGS:
         c = GUIDE_CARDS[slug]
+        plate_slug = c["plate"]
+        alt = PLATE_ALTS[plate_slug]
         cards.append(
             f"""        <a class="tp-rack-card" href="./{slug}/" data-guide-slug="{B.esc(slug)}">
+          <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb" src="{B.plate_src('../plates/', plate_slug)}" width="640" height="360" loading="lazy" decoding="async" alt="{B.esc(alt)}"></span>
           <span class="tp-rack-top"><span class="tp-rack-id">{B.esc(c['code'])}</span><span class="tp-rack-badge" data-en="{B.esc(c['reading_en'])}" data-es="{B.esc(c['reading_es'])}">{B.esc(c['reading_en'])}</span></span>
           <strong class="tp-rack-title" data-en="{B.esc(c['title_en'])}" data-es="{B.esc(c['title_es'])}">{B.esc(c['title_en'])}</strong>
           <span class="tp-rack-dek" data-en="{B.esc(c['dek_en'])}" data-es="{B.esc(c['dek_es'])}">{B.esc(c['dek_en'])}</span>
@@ -456,6 +464,7 @@ def render_toolchain_companion_band() -> str:
     </section>"""
 
 
+@B.picturized
 def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     """Render /toolchain/<slug>/index.html (and input to B.to_spanish_static for /es-mx/)."""
     assert slug in GUIDE_SLUGS, f"Unknown toolchain guide slug: {slug}"
@@ -506,6 +515,10 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
       {bi("h1", card["title_en"], card["title_es"], "tp-h1")}
       {bi("p", card["dek_en"], card["dek_es"], "tp-standfirst")}
     </section>
+    <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="{B.esc(card['plate'])}" role="group" aria-labelledby="guide-plate-cap">
+      <img class="tp-editorial-img" src="{B.plate_src(rel_res + '/plates/', card['plate'])}" data-plate-slug="{B.esc(card['plate'])}" width="1280" height="720" alt="{B.esc(PLATE_ALTS[card['plate']])}" loading="eager" fetchpriority="high" decoding="async">
+      {bi("figcaption", card["caption_en"], card["caption_es"], "tp-editorial-caption", 'id="guide-plate-cap"')}
+    </figure>
 {body_inner}
   </article>
 {B.render_site_footer(rel_res)}
