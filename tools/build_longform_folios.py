@@ -341,9 +341,9 @@ VOLUMES_SPEC = [
         "volume": 6,
         "code": "VOL. 06",
         "roman": "Volume VI",
-        "kicker": "VOLUME VI (VOL. 06) · QUANTUM ERROR CORRECTION, HILBERT'S 6TH PROBLEM, 3D KAKEYA, LEAN 4 FORMAL COMPLEXITY, 3D GRAPHIC STATICS, TENSEGRITY SKY-COOLING, SIMP TOPOLOGY & CONTROL-BARRIER GRIDS · 8 FOLIOS",
-        "title": "Fault-Tolerant Quantum Computing, Hilbert's Sixth Problem, 3D Kakeya & Guth–Maynard 30/13, Anthropic Lean 4 Complexity & Post-Quantum Lattices, 3D Graphic Statics, Tensegrity Sky-Cooling, SIMP Topology & Control-Barrier Renewable Grids",
-        "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's resolution of Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Anthropic's Lean 4 complexity proofs paired with NIST FIPS 203 post-quantum crystal lattices (M.12).",
+        "kicker": "VOLUME VI (VOL. 06) · QUANTUM ERROR CORRECTION, HILBERT'S 6TH PROBLEM, 3D KAKEYA, READING A MACHINE-CHECKED PROOF, 3D GRAPHIC STATICS, TENSEGRITY SKY-COOLING, SIMP TOPOLOGY & CONTROL-BARRIER GRIDS · 8 FOLIOS",
+        "title": "Fault-Tolerant Quantum Computing, Hilbert's Sixth Problem, 3D Kakeya & Guth–Maynard 30/13, Reading a Machine-Checked Proof, 3D Graphic Statics, Tensegrity Sky-Cooling, SIMP Topology & Control-Barrier Renewable Grids",
+        "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's resolution of Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
         "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
         "folios": ["e11", "e12", "a11", "a12", "p11", "p12", "m11", "m12"],
     },
@@ -351,11 +351,11 @@ VOLUMES_SPEC = [
         "volume": 7,
         "code": "VOL. 07",
         "roman": "Volume VII",
-        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC & DISTINCT DISTANCES · 15 FOLIOS",
-        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic & Distinct Distances",
-        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), and Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap).",
+        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 16 FOLIOS",
+        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
         "cadence": "Verifier-gated Living Edition release",
-        "folios": ["e13", "e14", "e15", "e16", "e17", "a13", "a14", "a15", "a16", "m13", "m14", "m15", "m16", "m17", "m18"],
+        "folios": ["e13", "e14", "e15", "e16", "e17", "a13", "a14", "a15", "a16", "m13", "m14", "m15", "m16", "m17", "m18", "m19"],
     },
 ]
 
@@ -1802,43 +1802,34 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         else ""
     )
     plate_prefix_attr = f' data-plate-prefix="{rel_res}/plates/"' if plate_exists(slug) else ""
-    # M.12 carries the "Reading a machine-checked proof" section (four figures drawn by
-    # src/modules/m12-reading-proof.mjs from src/data/m12_reading_proof.json) ahead of its ML-KEM acts.
-    # The section sits just below the act jump bar, which keeps its eight pills (tests/test_magazine_cover.py).
+    # M.12 unifies "Reading a machine-checked proof" (four figures drawn by
+    # src/modules/m12-reading-proof.mjs from src/data/m12_reading_proof.json) inside Act III,
+    # after the human story and walkthrough of what the Fermat solution did in Acts I & II.
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
-    # M.12 was retitled to proof reading: the hero's "Why it matters" box speaks to that topic, and the ML-KEM
-    # "Why it matters" text moves to where the second topic begins (just before its acts).
     why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
     hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
     if slug == "m12":
-        reading_proof_html += m12_reading_proof.render_second_topic_intro(act2_analogy_c, why_es_c)
-        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of the ML-KEM topic" data-aria-en="Sections of the ML-KEM topic" data-aria-es="Secciones del tema ML-KEM">
+        jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
-      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
-      <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
-      <a class="tp-act-pill" href="#ch-ii-4-{esc(slug)}" data-en="II.4 · ML-KEM Counterfactual" data-es="II.4 · Contrafactual ML-KEM">II.4 · ML-KEM Counterfactual</a>
-      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Lab &amp; Benchmark" data-es="III · Laboratorio">III · Lab &amp; Benchmark</a>
-      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · Discovery &amp; Transfer" data-es="IV · Descubrimiento">IV · Discovery &amp; Transfer</a>
+      <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · How It Works" data-es="II · C&oacute;mo funciona">II · How It Works</a>
+      <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Guided Lab" data-es="III · Laboratorio">III · Guided Lab</a>
+      <a class="tp-act-pill" href="#m12p-fig-knockout" data-en="Moves 1–2" data-es="Pasos 1–2">Moves 1–2</a>
+      <a class="tp-act-pill" href="#m12p-fig-checkers" data-en="Moves 5–6" data-es="Pasos 5–6">Moves 5–6</a>
+      <a class="tp-act-pill" href="#act4-heading-{esc(slug)}" data-en="IV · What Next" data-es="IV · Qué sigue">IV · What Next</a>
       <a class="tp-act-pill" href="#act5-heading-{esc(slug)}" data-en="V · Sources" data-es="V · Fuentes">V · Sources</a>
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>"""
-        audio_scope_html = (
-            '\n    <p class="tp-audio-scope m12p-note" '
-            'data-en="Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added." '
-            'data-es="Nota sobre el audio: la narración de arriba cubre solo el segundo tema (el estándar de retículos ML-KEM); se grabó antes de añadir la sección sobre cómo leer una demostración verificada por máquina.">'
-            'Audio narration note: the player above narrates only the second topic below (the ML-KEM lattice standard); it was recorded before the Reading a Machine-Checked Proof section was added.</p>'
-        )
+        audio_scope_html = ""
         es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Primera sección — Cómo leer una demostración verificada por máquina:</strong> la sección interactiva que abre este folio muestra seis pasos que quien lee puede revisar en una demostración en Lean 4 (quitar lemas, leer etiquetas de axiomas, detectar enunciados mal planteados, leer el archivo del enunciado, usar un segundo verificador y sellar el enunciado), una línea de tiempo de 2026, una tarjeta de confianza y las personas y bibliotecas detrás del ejemplo del Último Teorema de Fermat.</p>
-        <p><strong>Segundo tema (Actos I y II) — Historia ML-KEM, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa (ML-KEM):</strong> {esc(why_es_c)}</p>
+        <p><strong>Actos I y II — Historia de Fermat, recorrido de la solución e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa:</strong> {esc(hero_why_es)}</p>
         {es_plain_html}
         {es_deep_html}
-        <p><strong>Acto III (ML-KEM) — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) del segundo tema {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias del segundo tema siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+        <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
+        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
       </div>
     </details>"""
     else:
@@ -1882,7 +1873,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>{audio_scope_html}
 
 {es_dossier_html}
-{reading_proof_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
         {decf_title(utopia_companion_html)}
@@ -1918,7 +1908,21 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         </p>
         {act2_deepening_html}
         {act2_proof_spine_html}
+{(f'''      </div>
 
+      <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
+        {sn1_html}
+        {sn2_html}
+        <div class="tp-spec-plate">
+          <span class="tp-spec-tag" data-en="Governing law" data-es="Ley gobernante">Governing law</span>
+          <h3 class="tp-spec-title">{esc(folio["governing_law"])}</h3>{spec_gloss_html}
+          <p class="tp-spec-meta">{esc(decf_title(col["benchmarks"]))}</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="tp-folio-layout tp-folio-layout--post-m12p" aria-labelledby="act3-heading-{esc(slug)}">
+      <div class="tp-prose">''' if slug == "m12" else "")}
         <h2 id="act3-heading-{esc(slug)}" data-en="Act III — Interactive Laboratory &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo y Verificaci&oacute;n Num&eacute;rica">Act III — Interactive Laboratory &amp; Worked Numerical Verification</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
           <h3 data-en="&sect; III.1 &middot; Three Guided Experiments to Try" data-es="&sect; III.1 &middot; Tres Experimentos Guiados para Probar">&sect; III.1 &middot; Three Guided Experiments to Try</h3>
@@ -1929,7 +1933,12 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
 
         {plate_html}
         {act3_worked_verification_html}
+{(f'''      </div>
+    </section>
 
+{reading_proof_html}
+    <section class="tp-folio-layout tp-folio-layout--post-m12p" aria-labelledby="act4-heading-{esc(slug)}">
+      <div class="tp-prose">''' if slug == "m12" else "")}
         <h2 id="act4-heading-{esc(slug)}">{esc(decf_act_title(act4_title))}</h2>
         <p>{linkify_citations(esc(act4_human_ai_c))}</p>
         {act4_deepening_html}
@@ -1941,7 +1950,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
           {source_items}
         </ol>
       </div>
-
+{("" if slug == "m12" else f'''
       <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
         {sn1_html}
         {sn2_html}
@@ -1950,7 +1959,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
           <h3 class="tp-spec-title">{esc(folio["governing_law"])}</h3>{spec_gloss_html}
           <p class="tp-spec-meta">{esc(decf_title(col["benchmarks"]))}</p>
         </div>
-      </aside>
+      </aside>''')}
     </section>
 
 {render_folio_crossword_section(slug, fid)}

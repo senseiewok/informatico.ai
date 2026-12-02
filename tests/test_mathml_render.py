@@ -30,6 +30,7 @@ PILOT_PAGES = [
     ("math", "m14"),
     ("math", "m15"),
     ("math", "m16"),
+    ("math", "m19"),
     ("physics", "p01"),
     ("physics", "p02"),
     ("physics", "p03"),

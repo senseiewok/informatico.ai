@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.folios.math import m01, m02, m06, m12  # noqa: E402
+from tools.folios.math import m01, m02, m06, m12, m19  # noqa: E402
 
-MODULES = {"m01": m01, "m02": m02, "m06": m06, "m12": m12}
+MODULES = {"m01": m01, "m02": m02, "m06": m06, "m12": m12, "m19": m19}
 
 MISSING_KERNELS = ("tools/discovery/formal_proof_thermodynamic_landscape.py", "tools/formal_verifier.py")
 
@@ -45,6 +45,10 @@ FORBIDDEN = {
         "as announced by those authors",
     ),
     "m12": (
+        "FIPS 203",
+        "egg carton",
+    ),
+    "m19": (
         "model hardness curve",
         "lattice vector geometry",
         "Noise Width η from 1 to 4",
@@ -76,6 +80,10 @@ REQUIRED = {
         "VP ≠ VNP",
         'The README credits eth and vp-vnp to "Claude"',
     ),
+    "m19": (
+        "q = 3329",
+        "2^−164.8",
+    ),
 }
 
 # One corrected sentence per folio that must reach the regenerated English page.
@@ -84,6 +92,7 @@ PAGE_MARKERS = {
     "m02": "Proof discovered autonomously by Claude (Anthropic)",
     "m06": "Chan, Itakura, Ma and Yu",
     "m12": "VP ≠ VNP",
+    "m19": "q = 3329",
 }
 
 
@@ -132,8 +141,8 @@ class MathCorrectionsTest(unittest.TestCase):
                 self.assertIn("(illustration, not data)", mod.META_3D[0])
                 self.assertRegex(mod.LONGFORM_DATA["svg"], r"aria-label=\"[^\"]*\(illustration, not (data|to scale)\)\"")
 
-    def test_m12_eta_slider_is_fips_values(self):
-        eta = m12.FOLIO["sliders"][1]
+    def test_m19_eta_slider_is_fips_values(self):
+        eta = m19.FOLIO["sliders"][1]
         self.assertEqual((eta["min"], eta["max"], eta["step"]), (2, 3, 1))
 
     def test_math_plates_drop_generic_quantum_and_counterfactual_lens(self):
@@ -170,7 +179,7 @@ class CoverAndSpanishTest(unittest.TestCase):
     def test_no_math_folio_describes_the_removed_lens_buttons(self):
         import importlib
 
-        for n in range(1, 18):
+        for n in range(1, 20):
             slug = f"m{n:02d}"
             try:
                 mod = importlib.import_module(f"tools.folios.math.{slug}")
@@ -183,7 +192,7 @@ class CoverAndSpanishTest(unittest.TestCase):
                 self.assertNotIn("[⚛", text)
 
     def test_spanish_pages_carry_the_credit_corrections(self):
-        for mod, needle in ((m01, "Claude"), (m02, "Claude"), (m06, "Itakura"), (m12, "vp-vnp")):
+        for mod, needle in ((m01, "Claude"), (m02, "Claude"), (m06, "Itakura"), (m12, "vp-vnp"), (m19, "Regev")):
             with self.subTest(needle=needle):
                 self.assertIn(needle, " ".join(_strings(mod.ES_TRANSLATION)))
 
@@ -211,7 +220,8 @@ class PlantedDefectTest(unittest.TestCase):
             "ρ_{E,p} is modular of level N = 2, creating a high-energy deductive bottleneck.",
             "m02": "zero-free in Re s > 7/8 for every Dirichlet L-function",
             "m06": "a later preprint by Chan (arXiv:2610.42012) refers to this result",
-            "m12": "Watch the model hardness curve rise; it is illustrative, not a security estimate.",
+            "m12": "FIPS 203",
+            "m19": "Watch the model hardness curve rise; it is illustrative, not a security estimate.",
         }
         for slug, bad in planted.items():
             with self.subTest(slug=slug):
