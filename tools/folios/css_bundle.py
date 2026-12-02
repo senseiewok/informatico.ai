@@ -316,6 +316,103 @@ REVAMP_CSS = r"""
     color: var(--tp-ink);
   }
 
+  .tp-contents-controls {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0 0 1rem;
+    padding: 0 0 0.9rem;
+    border-bottom: 1px solid var(--tp-rule);
+  }
+
+  .tp-contents-lenses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tp-contents-lens-btn {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.8rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--tp-ink);
+    background-color: var(--tp-stone);
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .tp-contents-lens-btn:hover,
+  .tp-contents-lens-btn:focus-visible {
+    border-color: var(--tp-ink);
+  }
+
+  .tp-contents-lens-btn[aria-pressed="true"] {
+    background-color: var(--tp-ink);
+    border-color: var(--tp-ink);
+    color: var(--tp-vellum);
+    font-weight: 600;
+  }
+
+  .tp-contents-continue:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.55rem 0.8rem;
+    background-color: var(--tp-stone);
+    border: 1px solid var(--tp-rule);
+    border-radius: 10px;
+    font-size: 0.88rem;
+  }
+
+  .tp-contents-continue-label {
+    color: var(--tp-slate);
+    font-weight: 600;
+  }
+
+  .tp-contents-continue-link {
+    color: var(--tp-prussian);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .tp-contents-clear-btn {
+    margin-left: auto;
+    padding: 0.25rem 0.6rem;
+    font: inherit;
+    font-size: 0.78rem;
+    color: var(--tp-slate);
+    background: transparent;
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .tp-contents-clear-btn:hover,
+  .tp-contents-clear-btn:focus-visible {
+    color: var(--tp-ink);
+    border-color: var(--tp-ink);
+  }
+
+  .tp-contents-status {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--tp-slate);
+  }
+
+  #tp-contents li[data-read="true"] > a {
+    color: var(--tp-slate);
+  }
+
+  #tp-contents li[data-read="true"] .tp-contents-id::after {
+    content: " ✓";
+    color: var(--tp-verdigris);
+    font-weight: 700;
+  }
+
   .tp-contents-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
