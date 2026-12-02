@@ -448,7 +448,28 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertIsNone(page.get_attribute("#fa-inspector", "aria-live"))
                         self.assertIsNotNone(page.query_selector("#fa-live-announcer[role='status']"))
                         self.assertEqual(page.get_attribute('[data-view-mode="territories"]', "aria-pressed"), "true")
-                        if vp_name == "mobile":
+                        # Verify responsive full-screen-width sizing and Full-Width toggle
+                        svg_box = page.locator("#fa-atlas-svg").bounding_box()
+                        self.assertIsNotNone(svg_box)
+                        if vp_name == "desktop":
+                            self.assertGreaterEqual(svg_box["width"], 980.0)
+                            self.assertTrue(page.is_visible("#fa-expand-toggle"))
+                            self.assertEqual(page.get_attribute("#fa-expand-toggle", "aria-pressed"), "false")
+                            page.click("#fa-expand-toggle")
+                            self.assertEqual(page.get_attribute("#fa-expand-toggle", "aria-pressed"), "true")
+                            self.assertTrue(page.evaluate("() => document.querySelector('.fa-workbench').classList.contains('is-map-fullwidth')"))
+                            expanded_box = page.locator("#fa-atlas-svg").bounding_box()
+                            self.assertIsNotNone(expanded_box)
+                            self.assertGreaterEqual(expanded_box["width"], 1340.0)
+                            exp_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                            self.assertLessEqual(exp_overflow, 1, f"{route} {vp_name} expanded overflow={exp_overflow}")
+                            if shots_dir and tag == "en":
+                                page.screenshot(path=str(shots_dir / "atlas-desktop-fullwidth-light.png"), full_page=False)
+                            page.click("#fa-expand-toggle")
+                            self.assertEqual(page.get_attribute("#fa-expand-toggle", "aria-pressed"), "false")
+                        elif vp_name == "mobile":
+                            self.assertGreaterEqual(svg_box["width"], 330.0)
+                            self.assertFalse(page.is_visible("#fa-expand-toggle"))
                             box = page.locator('[data-node-id="m03"] .fa-node-hit').bounding_box()
                             self.assertIsNotNone(box)
                             self.assertGreaterEqual(box["width"], 24.0)
@@ -533,6 +554,37 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
 
                         self.assertEqual(errors, [], f"Console/Page errors on {route} {vp_name}: {errors}")
                         context.close()
+
+                # Extra responsive viewport checks: 1920x1080 wide desktop & 1024x768 tablet
+                for vp_name, vp in (("wide1920", {"width": 1920, "height": 1080}), ("tablet1024", {"width": 1024, "height": 768})):
+                    context = browser.new_context(viewport=vp, device_scale_factor=2)
+                    page = context.new_page()
+                    errors: list[str] = []
+                    page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+                    page.on("console", lambda msg: errors.append(f"console.{msg.type}: {msg.text}") if msg.type == "error" else None)
+
+                    page.goto(self.base_url + "atlas/", wait_until="networkidle")
+                    page.wait_for_selector("#fa-atlas-svg .fa-node")
+                    overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                    self.assertLessEqual(overflow, 1, f"atlas/ {vp_name} overflow={overflow}")
+                    svg_box = page.locator("#fa-atlas-svg").bounding_box()
+                    self.assertIsNotNone(svg_box)
+                    if vp_name == "wide1920":
+                        self.assertGreaterEqual(svg_box["width"], 1400.0)
+                        if shots_dir:
+                            page.screenshot(path=str(shots_dir / "atlas-ultrawide-1920-light.png"), full_page=False)
+                        page.click("#fa-expand-toggle")
+                        expanded_box = page.locator("#fa-atlas-svg").bounding_box()
+                        self.assertIsNotNone(expanded_box)
+                        self.assertGreaterEqual(expanded_box["width"], 1800.0)
+                        exp_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+                        self.assertLessEqual(exp_overflow, 1, f"atlas/ {vp_name} expanded overflow={exp_overflow}")
+                    else:
+                        self.assertGreaterEqual(svg_box["width"], 940.0)
+                        self.assertFalse(page.is_visible("#fa-expand-toggle"))
+                    self.assertEqual(page.evaluate(overlap_js), 0, f"atlas/ {vp_name} label overlap")
+                    self.assertEqual(errors, [], f"Console/Page errors on atlas/ {vp_name}: {errors}")
+                    context.close()
             finally:
                 browser.close()
 

@@ -33,6 +33,9 @@ const I18N = {
     viewElevation: "Epistemic Elevation",
     pauseMotion: "Pause motion",
     resumeMotion: "Resume motion",
+    expandMap: "Full-width map",
+    splitView: "Split view",
+    layoutChangedAnnouncement: (expanded) => (expanded ? "Map expanded to full screen width." : "Returned to split map and inspector view."),
     svgAriaTerritories: "MSC2020 and PhySH Field Territory Map of Mathematical and Physical Frontiers",
     svgAriaQuadrant: "Discovery versus Applications Two-Dimensional Map of Mathematical and Physical Frontiers",
     svgAriaElevation: "Epistemic Elevation Topographic Map of Mathematical and Physical Frontiers",
@@ -112,6 +115,9 @@ const I18N = {
     viewElevation: "Elevación epistémica",
     pauseMotion: "Pausar animación",
     resumeMotion: "Reanudar animación",
+    expandMap: "Mapa ancho completo",
+    splitView: "Vista dividida",
+    layoutChangedAnnouncement: (expanded) => (expanded ? "Mapa expandido al ancho completo de pantalla." : "Vista dividida de mapa e inspector."),
     svgAriaTerritories: "Mapa de territorios temáticos MSC2020 y PhySH de fronteras matemáticas y físicas",
     svgAriaQuadrant: "Mapa bidimensional Descubrimiento contra Aplicaciones de fronteras matemáticas y físicas",
     svgAriaElevation: "Mapa topográfico por elevación epistémica de fronteras matemáticas y físicas",
@@ -579,6 +585,7 @@ export async function initFrontierAtlas(scope = document) {
   let selectedId = defaultId;
   let isPoked = false;
   let isPaused = false;
+  let isFullWidth = false;
 
   const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
   const frozenTimeParam = urlParams ? urlParams.get("t") : null;
@@ -705,6 +712,13 @@ export async function initFrontierAtlas(scope = document) {
   }
   mapBar.appendChild(countEl);
   mapBar.appendChild(legendEl);
+  const actionsWrap = el("div", { class: "fa-map-actions" });
+  const expandBtn = el("button", {
+    type: "button",
+    id: "fa-expand-toggle",
+    class: "fa-btn fa-btn-compact fa-expand-btn",
+    "aria-pressed": "false",
+  }, t.expandMap);
   const motionBtn = el("button", {
     type: "button",
     id: "fa-motion-toggle",
@@ -712,7 +726,16 @@ export async function initFrontierAtlas(scope = document) {
     "data-svg-target": "fa-atlas-svg",
     "aria-pressed": "false",
   }, t.pauseMotion);
-  mapBar.appendChild(motionBtn);
+  expandBtn.addEventListener("click", () => {
+    isFullWidth = !isFullWidth;
+    workbench.classList.toggle("is-map-fullwidth", isFullWidth);
+    expandBtn.setAttribute("aria-pressed", isFullWidth ? "true" : "false");
+    expandBtn.textContent = isFullWidth ? t.splitView : t.expandMap;
+    liveAnnouncerEl.textContent = t.layoutChangedAnnouncement(isFullWidth);
+  });
+  actionsWrap.appendChild(expandBtn);
+  actionsWrap.appendChild(motionBtn);
+  mapBar.appendChild(actionsWrap);
   mapCard.appendChild(mapBar);
 
   // SVG Canvas
