@@ -448,11 +448,13 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertIsNone(page.get_attribute("#fa-inspector", "aria-live"))
                         self.assertIsNotNone(page.query_selector("#fa-live-announcer[role='status']"))
                         self.assertEqual(page.get_attribute('[data-view-mode="territories"]', "aria-pressed"), "true")
-                        # Verify responsive full-screen-width sizing and Full-Width toggle
+                        # Verify responsive full-screen-width sizing, height fit, and Full-Width toggle
                         svg_box = page.locator("#fa-atlas-svg").bounding_box()
                         self.assertIsNotNone(svg_box)
                         if vp_name == "desktop":
-                            self.assertGreaterEqual(svg_box["width"], 980.0)
+                            self.assertGreaterEqual(svg_box["width"], 960.0)
+                            self.assertLessEqual(svg_box["height"], 700.0)
+                            self.assertGreaterEqual(svg_box["height"], 500.0)
                             self.assertTrue(page.is_visible("#fa-expand-toggle"))
                             self.assertEqual(page.get_attribute("#fa-expand-toggle", "aria-pressed"), "false")
                             page.click("#fa-expand-toggle")
@@ -461,6 +463,7 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                             expanded_box = page.locator("#fa-atlas-svg").bounding_box()
                             self.assertIsNotNone(expanded_box)
                             self.assertGreaterEqual(expanded_box["width"], 1340.0)
+                            self.assertLessEqual(expanded_box["height"], 760.0)
                             exp_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
                             self.assertLessEqual(exp_overflow, 1, f"{route} {vp_name} expanded overflow={exp_overflow}")
                             if shots_dir and tag == "en":
@@ -503,6 +506,11 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         page.wait_for_timeout(460)
                         self.assertEqual(page.get_attribute('[data-view-mode="quadrant"]', "aria-pressed"), "true")
                         self.assertEqual(page.evaluate(overlap_js), 0, f"{route} {vp_name} quadrant label overlap")
+                        quad_svg_box = page.locator("#fa-atlas-svg").bounding_box()
+                        x_axis_box = page.locator("#fa-layer-quadrant .fa-quad-axis-label").first.bounding_box()
+                        self.assertIsNotNone(quad_svg_box)
+                        self.assertIsNotNone(x_axis_box)
+                        self.assertLessEqual(x_axis_box["y"] + x_axis_box["height"], quad_svg_box["y"] + quad_svg_box["height"] + 1.0)
                         if shots_dir and tag == "en" and vp_name == "desktop":
                             page.screenshot(path=str(shots_dir / "atlas-quadrant-light.png"), full_page=False)
 
@@ -555,8 +563,8 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertEqual(errors, [], f"Console/Page errors on {route} {vp_name}: {errors}")
                         context.close()
 
-                # Extra responsive viewport checks: 1920x1080 wide desktop & 1024x768 tablet
-                for vp_name, vp in (("wide1920", {"width": 1920, "height": 1080}), ("tablet1024", {"width": 1024, "height": 768})):
+                # Extra responsive viewport checks: 1920x1080 wide desktop, 1366x768 laptop & 1024x768 tablet
+                for vp_name, vp in (("wide1920", {"width": 1920, "height": 1080}), ("laptop1366", {"width": 1366, "height": 768}), ("tablet1024", {"width": 1024, "height": 768})):
                     context = browser.new_context(viewport=vp, device_scale_factor=2)
                     page = context.new_page()
                     errors: list[str] = []
@@ -570,17 +578,47 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                     svg_box = page.locator("#fa-atlas-svg").bounding_box()
                     self.assertIsNotNone(svg_box)
                     if vp_name == "wide1920":
-                        self.assertGreaterEqual(svg_box["width"], 1400.0)
-                        if shots_dir:
-                            page.screenshot(path=str(shots_dir / "atlas-ultrawide-1920-light.png"), full_page=False)
+                        self.assertGreaterEqual(svg_box["width"], 1360.0)
+                        self.assertLessEqual(svg_box["height"], 880.0)
                         page.click("#fa-expand-toggle")
                         expanded_box = page.locator("#fa-atlas-svg").bounding_box()
                         self.assertIsNotNone(expanded_box)
                         self.assertGreaterEqual(expanded_box["width"], 1800.0)
+                        self.assertLessEqual(expanded_box["height"], 940.0)
                         exp_overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
                         self.assertLessEqual(exp_overflow, 1, f"atlas/ {vp_name} expanded overflow={exp_overflow}")
+                        page.click("#fa-expand-toggle")
+                        page.click('[data-view-mode="quadrant"]')
+                        page.wait_for_timeout(460)
+                        page.evaluate("""() => {
+                          const mh = document.querySelector('.tp-masthead');
+                          const ctrl = document.querySelector('.fa-controls');
+                          if (mh && ctrl) window.scrollTo({top: ctrl.getBoundingClientRect().top + window.scrollY - mh.getBoundingClientRect().height - 8, behavior: 'instant'});
+                        }""")
+                        page.wait_for_timeout(120)
+                        fit_axis = page.locator("#fa-layer-quadrant .fa-quad-axis-label").first.bounding_box()
+                        self.assertIsNotNone(fit_axis)
+                        self.assertLessEqual(fit_axis["y"] + fit_axis["height"], 1080.0)
+                        if shots_dir:
+                            page.screenshot(path=str(shots_dir / "atlas-quadrant-1920-fitted.png"), full_page=False)
+                    elif vp_name == "laptop1366":
+                        self.assertLessEqual(svg_box["height"], 570.0)
+                        page.click('[data-view-mode="quadrant"]')
+                        page.wait_for_timeout(460)
+                        page.evaluate("""() => {
+                          const mh = document.querySelector('.tp-masthead');
+                          const ctrl = document.querySelector('.fa-controls');
+                          if (mh && ctrl) window.scrollTo({top: ctrl.getBoundingClientRect().top + window.scrollY - mh.getBoundingClientRect().height - 8, behavior: 'instant'});
+                        }""")
+                        page.wait_for_timeout(120)
+                        fit_axis = page.locator("#fa-layer-quadrant .fa-quad-axis-label").first.bounding_box()
+                        self.assertIsNotNone(fit_axis)
+                        self.assertLessEqual(fit_axis["y"] + fit_axis["height"], 768.0)
+                        if shots_dir:
+                            page.screenshot(path=str(shots_dir / "atlas-quadrant-1366-fitted.png"), full_page=False)
                     else:
                         self.assertGreaterEqual(svg_box["width"], 940.0)
+                        self.assertLessEqual(svg_box["height"], 570.0)
                         self.assertFalse(page.is_visible("#fa-expand-toggle"))
                     self.assertEqual(page.evaluate(overlap_js), 0, f"atlas/ {vp_name} label overlap")
                     self.assertEqual(errors, [], f"Console/Page errors on atlas/ {vp_name}: {errors}")
