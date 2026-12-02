@@ -20,7 +20,7 @@ A plain-text companion to the essay at https://informatico.ai/physics/p09/ (`P.0
 - Stage 1 (Taylor Equipotential Cone Equilibrium, DOI 10.1098/rspa.1964.0151): Balancing Maxwell electrostatic stress ½ ε_0 E_n² against Laplace pressure γ cot α / r fixes P_{1/2}(cos 130.7°) = 0 and θ_T = 49.3°.
 - Stage 2 (Gañán-Calvo Apex Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge relaxation τ_e = ε / K sets how fast charge reaches the surface as a thin jet leaves the cone tip.
 - Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.
-- Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modelled here.
+- Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modeled here.
 
 ## Reference values stated in the essay
 - **Taylor Half-Angle (θ_T)**: `49.29° (P_{1/2} Zero)`

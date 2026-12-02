@@ -9,7 +9,7 @@ PILLAR = 'physics'
 FOLIO = {'category_code': 'P',
  'colophon': {'benchmarks': 'Q = 1.20 μL/min · K = 0.45 S/m ⇒ d_drop = 2.42 μm (fixed reference) · '
                             'q/q_R = 0.68 (assumed)',
-              'bridge': 'Follows P.03/P.04/P.06 · Spraying step only; cargo survival not modelled',
+              'bridge': 'Follows P.03/P.04/P.06 · Spraying step only; cargo survival not modeled',
               'identifier': 'P.09 · Taylor Cone EHD & Rayleigh Aerosol Physics',
               'kernels': 'Taylor P_{1/2}(cos θ_0) = 0 (49.3°) · Rayleigh Limit q_R · Gañán-Calvo '
                          'Jet'},
@@ -36,10 +36,10 @@ FOLIO = {'category_code': 'P',
                 'edition': 'REV 1.1',
                 'opus': 'Grounding pass: Taylor zero recomputed (130.7099°, 49.29°); the '
                         'Gañán-Calvo scale with water properties gives 0.36 μm at the benchmark, so '
-                        'the 2.42 μm reference is labelled as fixed; charge ratio labelled as assumed.',
+                        'the 2.42 μm reference is labeled as fixed; charge ratio labeled as assumed.',
                 'summary': 'REV 1.1 (2026-11-28): removed an invented 1964 laboratory scene, two '
                            'citations unrelated to electrospray, unsourced nebulizer figures and a '
-                           '"verified" device claim; fixed the capillary time formula; labelled fixed '
+                           '"verified" device claim; fixed the capillary time formula; labeled fixed '
                            'and assumed readouts; added DOIs for Rayleigh, Gañán-Calvo and Fenn; '
                            'added the not-a-device-design boundary.'},
                {'date': '2026-11-03',
@@ -67,7 +67,7 @@ FOLIO = {'category_code': 'P',
                         'eigenfunction to be P_{1/2}(cos θ).',
                 'kicker': 'SIDENOTE P.09-A · WHY LEGENDRE ORDER ν = 1/2 FIXES 49.3 DEGREES'},
  'sidenote_2': {'body': 'This folio models droplet size and charge only. How much encapsulated '
-                        'mRNA survives spraying is not modelled; it has to be measured for each '
+                        'mRNA survives spraying is not modeled; it has to be measured for each '
                         'formulation and device.',
                 'kicker': 'SIDENOTE P.09-B · WHAT THIS FOLIO DOES NOT MODEL'},
  'skill': {'description': 'AI-agnostic fluid and electrohydrodynamic physics skill for Sir '
@@ -114,10 +114,10 @@ FOLIO = {'category_code': 'P',
            'Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the '
            'page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). '
            'The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.',
-           'Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modelled here.'],
- 'subtitle': 'Completing the biophysical delivery sequence of Folios P.03, P.04, and P.06: how Sir '
-             "Geoffrey Taylor's P_{1/2}(cos θ_0) = 0 equilibrium cone and Rayleigh charge limits "
-             'govern precision aerosol generation.',
+           'Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modeled here.'],
+ 'subtitle': 'Following Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor\'s 49.3-degree '
+             'equilibrium cone and Lord Rayleigh\'s charge limit govern electrospray droplet '
+             'physics.',
  'title': 'Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision '
           'Monodisperse Aerosol Jet Physics',
  'volume': 5,
@@ -143,40 +143,43 @@ LONGFORM_DATA = {'reading_time': '21 MIN READ',
  'act1_title': "Act I — Following P.03, P.04 & P.06: From Lord Rayleigh's Charged "
                "Drops to Sir Geoffrey Taylor's 49.3° Cone",
  'act1_dropcap': 'In 1964 Sir Geoffrey Ingram Taylor published "Disintegration of water drops in '
-                 'an electric field" in the Proceedings of the Royal Society A. In it he showed '
-                 'that a conducting liquid in an electric field can hold a conical shape in '
-                 'equilibrium only at one half-angle, about 49.3 degrees, where the outward '
-                 'electric pull on the surface balances the inward pull of surface tension at '
-                 'every point.',
- 'act1_body': 'In 1882 John William Strutt, Lord Rayleigh, published the largest charge '
-              'q_R = 8 * pi * sqrt(epsilon_0 * gamma * R^3) that a conducting drop of radius R and '
-              'surface tension gamma can carry before electric repulsion overcomes surface tension '
-              'and the drop breaks up (Philosophical Magazine, DOI 10.1080/14786448208628425). '
-              'Taylor (DOI 10.1098/rspa.1964.0151) solved the outer electric field around a '
-              'conducting cone and found that electric stress balances capillary pressure along '
-              'the whole surface only when P_{1/2}(cos(theta_0)) = 0, which gives '
-              'theta_T = 180° - 130.7099° = 49.29°. Electrospray, the spraying method built on '
-              'such cones, was later used by Fenn and colleagues to ionize large biomolecules for '
-              'mass spectrometry (Science, 1989, DOI 10.1126/science.2675315). This folio is an '
+                 'an electric field" in the Proceedings of the Royal Society A. Earlier in 1882 '
+                 'Lord Rayleigh had calculated how much electric charge a conducting drop of water '
+                 'can carry before electrical repulsion tears it apart. Taylor asked what steady '
+                 'shape a liquid holds just before breakup. His analysis showed that a conducting '
+                 'liquid pulled by an electric field can rest as an equilibrium cone at one '
+                 'half-angle, about 49.3 degrees. At that angle, outward electrical stress balances '
+                 'inward surface tension at every point along the cone. Decades later, Fenn and '
+                 'colleagues used these electrified cones to spray large biomolecules into mass '
+                 'spectrometers. Gañán-Calvo then derived how the thin jet leaving the cone tip '
+                 'sets droplet size.',
+ 'act1_body': 'In 1882 John William Strutt, Lord Rayleigh, derived the largest electric charge '
+              'a conducting drop of a given radius and surface tension can hold (Philosophical '
+              'Magazine, DOI 10.1080/14786448208628425). Above that limit, electric repulsion '
+              'overcomes surface tension and breaks the drop apart. Taylor (DOI '
+              '10.1098/rspa.1964.0151) solved the outer electric field around a conducting cone. '
+              'He showed that electric stress balances capillary pressure along the surface at '
+              'an external polar angle of 130.7099°, leaving a cone half-angle of 49.29°. Fenn '
+              'and colleagues later applied electrospray to ionize large biomolecules for mass '
+              'spectrometry (Science, 1989, DOI 10.1126/science.2675315). This folio is an '
               'explanation of the physics, not a device design or medical advice; none of its '
               'numbers may be used to build, test or dose an inhaler.',
  'pullquote': '"On an ideal conducting cone, electric stress and surface tension balance at one '
               'angle: about 49.3 degrees."',
  'chronology': [('1882',
-                 'Lord Rayleigh publishes the charge limit q_R = 8 pi sqrt(epsilon_0 gamma R^3) '
-                 'for conducting liquid drops (DOI 10.1080/14786448208628425).'),
+                 'Lord Rayleigh publishes the electric charge limit for conducting liquid drops '
+                 '(DOI 10.1080/14786448208628425).'),
                 ('1964',
                  'Sir Geoffrey Ingram Taylor shows in Proc. R. Soc. A (DOI '
-                 '10.1098/rspa.1964.0151) that P_{1/2}(cos theta_0) = 0 fixes the equilibrium cone '
-                 'half-angle at 49.3°.'),
+                 '10.1098/rspa.1964.0151) that the equilibrium cone half-angle is fixed at 49.3°.'),
                 ('1989',
                  'Fenn and colleagues report electrospray ionization for mass spectrometry of '
                  'large biomolecules (DOI 10.1126/science.2675315).'),
                 ('1997',
                  'Gañán-Calvo publishes universal scaling laws for the cone-jet in electrospraying '
                  '(DOI 10.1103/PhysRevLett.79.217).')],
- 'act2_title': "Act II — How It Actually Works: Taylor's P_{1/2}(cos θ_0) = 0 Equilibrium + "
-               'Gañán-Calvo Jet Scaling',
+ 'act2_title': "Act II — How It Actually Works: Taylor's 49.3° Equilibrium Cone & Gañán-Calvo "
+               'Jet Scaling',
  'act2_intuition': 'Building on the Maxwell electrostatic stress tensor of Folio P.04, a conical '
                    'liquid meniscus of semi-vertical angle alpha has principal curvature kappa(r) '
                    '= cot(alpha) / r at distance r from the apex, creating inward capillary '
@@ -195,9 +198,11 @@ LONGFORM_DATA = {'reading_time': '21 MIN READ',
                    'that size from the law alone would take a conductivity far below the slider range.',
  'act2_analogy': 'Everyday analogy: Pulling thick honey with a metal spoon creates a clumsy, '
                  'uneven string that spatters unpredictably when it snaps. Hold a charged plastic '
-                 'comb near a slow trickle of tap water and the stream bends toward it: an '
-                 'electric pull acting on the liquid without touching it. In electrospray, a much '
-                 'stronger field pulls the liquid tip into a cone that emits a fine mist.',
+                 'comb near a slow trickle of tap water and the stream bends toward it, pulled by '
+                 'an electric field without contact. In electrospray, a much stronger field pulls '
+                 'the liquid tip into a cone that emits a fine mist. The analogy stops before '
+                 'breakup: a household comb bends the stream without forming the conducting cone, '
+                 'thin jet, or charged droplet mist of a high-voltage nozzle.',
  'walkthrough': ['Experiment 1 (Flow Rate Q vs. Droplet Diameter d_drop): Drag Q from 0.20 to '
                  '5.00 μL/min at K = 0.45 S/m. The droplet size rescales as Q^(1/2), from 0.99 μm '
                  'to 4.94 μm, and stays inside the 1.5–3.5 μm window from 0.5 to 2.5 μL/min.',
@@ -271,22 +276,24 @@ LONGFORM_DATA = {'reading_time': '21 MIN READ',
         'fill="var(--tp-prussian)">Charge Ratio q / q_R = 0.68 (assumed, '
         '&lt; 1.00)</text>\n'
         '          </svg>',
- 'act1_plain_bridge': 'In plain words, think of spraying water from a garden hose or a household '
-                      'perfume bottle. Conventional spray nozzles work by forcing liquid through '
-                      'tiny holes at speed, which tears it into droplets of many different sizes. '
-                      'Electrohydrodynamic spraying works differently. Instead of mechanical '
-                      'force, an electric field pulls on electrical charges in the liquid. As the '
-                      'pull increases, the liquid tip stretches into a cone. Once the pull '
-                      'balances liquid surface tension, an ultra-fine thread whispers from the '
-                      'cone tip, breaking into a mist of droplets of nearly one size. Size matters '
-                      'for medicines breathed into the lungs. Drops that are too big get caught in '
-                      'the throat, while drops that are too small get exhaled.',
+ 'act1_plain_bridge': 'Think of spraying water from a garden hose or a perfume bottle. Everyday '
+                      'nozzles force liquid through tiny holes at high speed. That push shatters '
+                      'the stream into droplets of many uneven sizes. Electrohydrodynamic spraying '
+                      'takes another route. Instead of mechanical pressure, an electric field '
+                      'pulls gently on free charges inside the liquid. As the field strengthens, '
+                      'the liquid tip stretches into a sharp cone. Once the pull balances liquid '
+                      'surface tension, an ultra-fine thread whispers from the cone tip, breaking '
+                      'into a mist of droplets of nearly one size. Size matters for medicines '
+                      'breathed into the lungs. Large drops land in the throat, while tiny drops '
+                      'are breathed back out. Yet each droplet can hold only a limited electric '
+                      'charge before electrical repulsion breaks it apart. The sliders below '
+                      'explore how flow rate and conductivity shift droplet size inside this model.',
  'act1_stakes': "Rayleigh's limit and Taylor's cone mark the edges of a working range. A droplet "
                 'that carries too much charge for its size passes the Rayleigh limit and breaks '
                 'into smaller, irregular droplets. A cone that is not held in balance does not '
                 'form a steady jet. Electrospray works between those edges. Whether a given spray '
                 'method damages fragile cargo, such as mRNA inside lipid particles, is not '
-                'modelled here; it has to be measured for each formulation.',
+                'modeled here; it has to be measured for each formulation.',
  'act2_plain_primer': 'Let us see how our two adjustment knobs control droplet size. The first '
                       'knob is the Liquid Volumetric Flow Rate: how much liquid feeds the cone '
                       'each minute. More flow widens the jet and makes larger droplets. The second '
@@ -340,27 +347,30 @@ META_3D = ('Taylor 49.3° Electrohydrodynamic Cone-Jet Potential',
 
 ES_TRANSLATION = {'title_es': 'Conos Electrohidrodinámicos de Taylor (49.3°), Límites de Fisión de Rayleigh y '
              'Física de Chorros de Aerosol Monodispersos de Precisión',
- 'subtitle_es': 'Siguiendo los Folios P.03, P.04 y P.06: cómo el cono de equilibrio P_{1/2}(cos '
-                'θ_0) = 0 de Sir Geoffrey Taylor y el límite de carga de Rayleigh rigen el '
-                'electrospray.',
+ 'subtitle_es': 'Siguiendo los Folios P.03, P.04 y P.06: cómo el cono de equilibrio de 49.3 '
+                'grados de Sir Geoffrey Taylor y el límite de carga de Lord Rayleigh rigen la '
+                'física de gotas por electrospray.',
  'why_es': 'Al acercar un campo eléctrico intenso a un líquido conductor, su punta puede '
            'estirarse hasta formar un cono de unos 49.3 grados que emite un hilo microscópico que '
            'se rompe en gotas finas.',
  'bridge_es': 'Este folio modela solo el tamaño y la carga de las gotas. No modela cuánto ARNm '
               'encapsulado (nanopartículas lipídicas con ARNm de CFTR) sobrevive al rociado; la '
               'cifra de al menos 95% de encapsulación es una meta de diseño, no una medición.',
- 'plain_es': 'En palabras sencillas, piensen en cómo funciona un atomizador de perfume o una '
-             'manguera de jardín. Los aspersores convencionales fuerzan el líquido a gran '
-             'velocidad a través de agujeros diminutos y lo rompen en gotas de tamaños muy '
-             'distintos. La aspersión electrohidrodinámica funciona de otro modo: en lugar de '
-             'empujar con fuerza mecánica, un campo eléctrico atrae las cargas eléctricas del '
-             'líquido. Conforme el campo aumenta, la punta se estira hasta formar un cono de unos '
-             'cuarenta y nueve grados. Cuando las fuerzas eléctricas se equilibran con la tensión '
-             'superficial, la punta emite un hilo finísimo que se divide en gotas de tamaño casi '
-             'uniforme. El tamaño importa para medicamentos inhalados: las gotas grandes se quedan '
-             'en la garganta y las diminutas se exhalan. Este folio explica la física; no es un '
-             'diseño de dispositivo ni consejo médico, y ninguno de sus números sirve para '
-             'construir, probar o dosificar un inhalador.',
+ 'plain_es': 'Piensen en rociar agua con una manguera de jardín o un atomizador de perfume. Las '
+             'boquillas cotidianas empujan el líquido por orificios diminutos a gran velocidad. '
+             'Ese empuje rompe el chorro en gotas de muchos tamaños distintos. La aspersión '
+             'electrohidrodinámica toma otro camino. En lugar de presión mecánica, un campo '
+             'eléctrico atrae con suavidad las cargas libres del líquido. Conforme el campo crece, '
+             'la punta del líquido se estira hasta formar un cono afilado de unos cuarenta y nueve '
+             'grados. Cuando las fuerzas eléctricas se equilibran con la tensión superficial, la '
+             'punta emite un hilo finísimo que se divide en gotas de tamaño casi uniforme. El '
+             'tamaño importa para medicamentos inhalados: las gotas grandes se quedan en la '
+             'garganta y las diminutas se exhalan. Aun así, cada gota soporta solo una carga '
+             'eléctrica limitada antes de romperse por repulsión. Los controles de abajo exploran '
+             'cómo el caudal y la conductividad cambian el tamaño de las gotas dentro de este '
+             'modelo. Este folio explica esa física; no es un diseño de dispositivo ni consejo '
+             'médico, y ninguno de sus números sirve para construir, probar o dosificar un '
+             'inhalador.',
  'deep_es': 'La física de los conos de Taylor está en el balance entre el esfuerzo electrostático '
             'de Maxwell y la presión capilar de Laplace. El primer control regula el caudal de '
             'líquido; al aumentarlo, el chorro se ensancha y las gotas crecen como Q^(1/2). El '
