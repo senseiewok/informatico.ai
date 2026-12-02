@@ -27,6 +27,7 @@ function readPalette() {
   const v = (name, fb) => cs.getPropertyValue(name).trim() || fb;
   const dark =
     document.documentElement.getAttribute("data-theme") === "blueprint" ||
+    document.documentElement.getAttribute("data-theme") === "dark" ||
     document.documentElement.getAttribute("data-plate-theme") === "dark";
   return {
     dark,
@@ -165,7 +166,6 @@ function createPlaygroundContext(section) {
   }
 
   function renderOnce(dt = 0) {
-    pal = readPalette();
     syncBackingSize();
     c2d.save();
     try {
@@ -407,6 +407,11 @@ function createPlaygroundContext(section) {
   }
 
   function onKey(handler) {
+    if (!canvas.hasAttribute("tabindex")) {
+      canvas.setAttribute("tabindex", "0");
+    }
+    canvas.addEventListener("focus", () => requestDraw());
+    canvas.addEventListener("blur", () => requestDraw());
     canvas.addEventListener("keydown", (ev) => {
       const handled = handler(ev);
       if (handled) {
@@ -536,9 +541,17 @@ function createPlaygroundContext(section) {
 
   if (typeof window !== "undefined") {
     window.addEventListener("tp-lang-change", refreshLanguage);
+    window.addEventListener("resize", () => {
+      pal = readPalette();
+      requestDraw();
+    });
+    if (reduceQuery && typeof reduceQuery.addEventListener === "function") {
+      reduceQuery.addEventListener("change", () => requestDraw());
+    }
     const mo = new MutationObserver((muts) => {
       for (const m of muts) {
         if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") {
+          pal = readPalette();
           themeListeners.forEach((fn) => fn());
           requestDraw();
         } else if (m.attributeName === "lang" || m.attributeName === "data-lang") {

@@ -183,6 +183,7 @@ function e01(pg) {
   const CELL_W = 31;
   const CELL_H = 27;
   const GAP = 2;
+  let cursorIdx = 0;
 
   pg.onPointer({
     click: (pt) => {
@@ -190,10 +191,26 @@ function e01(pg) {
       const r = Math.floor((pt.y - GY) / (CELL_H + GAP));
       if (c >= 0 && c < COLS && r >= 0 && r < ROWS) {
         const idx = r * COLS + c;
+        cursorIdx = idx;
         open[idx] = open[idx] ? 0 : 1;
         recomputeBfs();
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    const c = cursorIdx % COLS;
+    const r = Math.floor(cursorIdx / COLS);
+    if (ev.key === "ArrowRight") { cursorIdx = r * COLS + ((c + 1) % COLS); return true; }
+    if (ev.key === "ArrowLeft") { cursorIdx = r * COLS + ((c + COLS - 1) % COLS); return true; }
+    if (ev.key === "ArrowDown") { cursorIdx = ((r + 1) % ROWS) * COLS + c; return true; }
+    if (ev.key === "ArrowUp") { cursorIdx = ((r + ROWS - 1) % ROWS) * COLS + c; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      open[cursorIdx] = open[cursorIdx] ? 0 : 1;
+      recomputeBfs();
+      return true;
+    }
+    return false;
   });
 
   populateGrid(0.593);
@@ -207,6 +224,7 @@ function e01(pg) {
   pg.setDraw(() => {
     const pal = pg.pal;
     const c2d = pg.c2d;
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.clear();
 
     pg.text(
@@ -247,6 +265,9 @@ function e01(pg) {
         } else {
           pg.roundRect(x, y, CELL_W, CELL_H, 4, pal.card, pal.ruleStrong, 1.2);
           pg.circle(x + CELL_W / 2, y + CELL_H / 2, 3.5, pal.mortar);
+        }
+        if (focused && idx === cursorIdx) {
+          pg.roundRect(x - 1, y - 1, CELL_W + 2, CELL_H + 2, 5, null, pal.ink, 2);
         }
       }
     }
@@ -687,8 +708,11 @@ function e03(pg) {
     accent: true,
     onClick: () => {
       const st = acousticStats();
-      pg.audio.playTone({ freq, duration: 1.5, attenuation: st.trans });
-      playingUntil = simClock + 1.5;
+      pg.audio.playTone({ freq, duration: 1.5, attenuation: Math.sqrt(Math.max(0, st.trans)) });
+      playingUntil = Date.now() + 1500;
+      if (typeof window !== "undefined") {
+        window.setTimeout(() => pg.requestDraw(), 1550);
+      }
     },
   });
 
@@ -705,7 +729,7 @@ function e03(pg) {
     }
 
     const st = acousticStats();
-    const isPlaying = simClock < playingUntil;
+    const isPlaying = Date.now() < playingUntil;
 
     pg.clear();
     pg.text(
@@ -790,10 +814,10 @@ function e03(pg) {
       });
     }
 
-    // Transmitted sine wave behind wall (x: 404..568)
+    // Transmitted sine wave behind wall (amplitude ~ sqrt(energy transmission))
     const tx0 = 404;
     const tx1 = 566;
-    const ampPx = 56 * st.trans;
+    const ampPx = 56 * Math.sqrt(Math.max(0, st.trans));
     c2d.save();
     c2d.strokeStyle = st.trans < 0.2 ? pal.verdigris : pal.minium;
     c2d.lineWidth = 3;
@@ -847,7 +871,7 @@ function e03(pg) {
       color: pal.slate,
     });
 
-    const dbDrop = -20 * Math.log10(Math.max(0.05, st.trans));
+    const dbDrop = -10 * Math.log10(Math.max(0.01, st.trans));
     pg.text(`-${dbDrop.toFixed(1)} dB`, px + pw / 2, py + 216, {
       align: "center",
       size: 15,
@@ -1032,14 +1056,14 @@ function e04(pg) {
     drawCurve(hotTempAt, pal.minium);
     drawCurve(coldTempAt, pal.prussian);
 
-    pg.text(`Hot ${TH_IN}°C`, gx + 20, mapTy(TH_IN) - 5, { size: 10, font: "mono", color: pal.minium });
+    pg.text(`${pg.L("Hot", "Cal.")} ${TH_IN}°C`, gx + 20, mapTy(TH_IN) - 5, { size: 10, font: "mono", color: pal.minium });
     pg.text(`${st.thOut.toFixed(0)}°C`, gx + gw - 20, mapTy(st.thOut) - 6, { align: "right", size: 10, font: "mono", color: pal.minium });
     if (mode === "parallel") {
-      pg.text(`Cold ${TC_IN}°C`, gx + 20, mapTy(TC_IN) - 4, { size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Cold", "Frío")} ${TC_IN}°C`, gx + 20, mapTy(TC_IN) - 4, { size: 10, font: "mono", color: pal.prussian });
       pg.text(`${st.tcOut.toFixed(0)}°C`, gx + gw - 20, mapTy(st.tcOut) + 12, { align: "right", size: 10, font: "mono", color: pal.prussian });
     } else {
-      pg.text(`Cold Out ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 12, { size: 10, font: "mono", color: pal.prussian });
-      pg.text(`In ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) - 4, { align: "right", size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Cold Out", "Sal. Fría")} ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 12, { size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("In", "Ent.")} ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) - 4, { align: "right", size: 10, font: "mono", color: pal.prussian });
     }
 
     // Right thermometer panel (x: 530..726)
@@ -1344,8 +1368,8 @@ function e06(pg) {
     const fixDriftMm = Math.round(g * 165);
     const isoDriftMm = Math.round(g * 22);
     pg.setInsight(
-      `At ${g.toFixed(2)}g: Fixed-base hospital whips (${fixDriftMm} mm roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (${isoDriftMm} mm drift).`,
-      `A ${g.toFixed(2)}g: El hospital de base fija se azota (${fixDriftMm} mm de deriva), mientras el hospital con aislamiento sísmico se desliza con calma (${isoDriftMm} mm).`
+      `At ${g.toFixed(2)}g: Fixed-base hospital whips (~${fixDriftMm} mm peak roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (~${isoDriftMm} mm peak drift).`,
+      `A ${g.toFixed(2)}g: El hospital de base fija se azota (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
     );
   }
 
@@ -1511,10 +1535,14 @@ function e06(pg) {
         54,
         { align: "center", size: 13, weight: "700", color: pal.ink }
       );
+      const fixedStress = Math.abs(topDrift * 4.8) > 28;
       pg.pill(
         isolated
           ? pg.L(`DRIFT: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALM`, `DERIVA: ${Math.abs(topDrift * 4).toFixed(0)} mm · CALMA`)
-          : pg.L(`DRIFT: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · HIGH STRESS`, `DERIVA: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · CRÍTICO`),
+          : pg.L(
+              `DRIFT: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "HIGH STRESS" : "STEADY"}`,
+              `DERIVA: ${Math.abs(topDrift * 4.8).toFixed(0)} mm · ${fixedStress ? "CRÍTICO" : "ESTABLE"}`
+            ),
         cx,
         78,
         {
@@ -1700,7 +1728,7 @@ function e07(pg) {
       pg.roundRect(-94, -12, 188, 24, 3, pal.card, st.flutter ? pal.minium : pal.ink, 2.2);
       pg.roundRect(-94, -22, 12, 44, 2, pal.deep, pal.ink, 1.6);
       pg.roundRect(82, -22, 12, 44, 2, pal.deep, pal.ink, 1.6);
-      pg.text("BLUFF H-DECK", 0, 2, { align: "center", baseline: "middle", size: 10, color: pal.ink });
+      pg.text(pg.L("BLUFF H-DECK", "TABLERO H PLANO"), 0, 2, { align: "center", baseline: "middle", size: 10, color: pal.ink });
     } else {
       // Slotted aerodynamic twin-box wing pair
       [-52, 52].forEach((ox) => {
@@ -1866,10 +1894,9 @@ function e08(pg) {
     const iWidth = 68;
 
     function dipAt(x) {
-      // Settlement trough trails behind face and ahead of cutterhead
-      if (x > faceX + iWidth * 2.2) return 0;
-      const distAhead = Math.max(0, x - (faceX - 18));
-      const trail = x < faceX - 18 ? 0.55 : Math.exp(-(distAhead * distAhead) / (2 * iWidth * iWidth * 0.45));
+      // Smooth cumulative-Gaussian (sigmoid) longitudinal surface settlement profile (0 ahead -> 0.5 at face -> 1.0 behind shield)
+      const u = (x - faceX) / (iWidth * 0.65);
+      const trail = 0.5 * (1 - Math.tanh(u));
       return st.sMaxPx * trail;
     }
 
@@ -2080,11 +2107,26 @@ function e09(pg) {
   const bw = 468;
   const bh = 96;
 
+  let cursorX = 320;
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { cursorX = Math.max(bx + 28, cursorX - 24); return true; }
+    if (ev.key === "ArrowRight") { cursorX = Math.min(bx + bw - 28, cursorX + 24); return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      if (cracks.length >= 5) cracks.shift();
+      cracks.push({ x: cursorX, heal: moisture === "rain" && pg.reducedMotion() ? 0.5 : 0 });
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.onPointer({
     click: (pt) => {
       if (pt.x >= bx + 20 && pt.x <= bx + bw - 20 && pt.y >= by - 10 && pt.y <= by + bh + 10) {
+        cursorX = clamp(pt.x, bx + 28, bx + bw - 28);
         if (cracks.length >= 5) cracks.shift();
-        cracks.push({ x: clamp(pt.x, bx + 28, bx + bw - 28), heal: moisture === "rain" && pg.reducedMotion() ? 0.5 : 0 });
+        cracks.push({ x: cursorX, heal: moisture === "rain" && pg.reducedMotion() ? 0.5 : 0 });
         syncInsight();
       }
     },

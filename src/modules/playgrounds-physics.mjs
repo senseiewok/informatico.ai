@@ -203,6 +203,19 @@ function p01(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { xPos = clamp(xPos - 0.18, -1.4, 1.4); updateInsight(); return true; }
+    if (ev.key === "ArrowRight") { xPos = clamp(xPos + 0.18, -1.4, 1.4); updateInsight(); return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      xPos = xPos >= 0 ? -0.92 : 0.92;
+      lastSide = xPos >= 0 ? 1 : -1;
+      hops += 1;
+      updateInsight();
+      return true;
+    }
+    return false;
+  });
+
   updateInsight();
 
   pg.startLoop((dt) => {
@@ -426,14 +439,28 @@ function p02(pg) {
     },
   });
 
+  let cursorOar = 0;
+
   pg.onPointer({
     click: (pt) => {
       const idx = Math.round((pt.x - 72) / 41);
       if (idx >= 0 && idx < N) {
+        cursorOar = idx;
         phases[idx] = (phases[idx] + Math.PI) % (Math.PI * 2);
         updateInsight();
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { cursorOar = (cursorOar + 1) % N; return true; }
+    if (ev.key === "ArrowLeft") { cursorOar = (cursorOar + N - 1) % N; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      phases[cursorOar] = (phases[cursorOar] + Math.PI) % (Math.PI * 2);
+      updateInsight();
+      return true;
+    }
+    return false;
   });
 
   updateInsight();
@@ -828,6 +855,26 @@ function p04(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowUp" || ev.key === "ArrowRight") {
+      loadKpa = clamp(loadKpa + 4, 0, 100);
+      loadSlider.setValue(loadKpa);
+      targetH = eqBrushHeight(loadKpa);
+      if (pg.reducedMotion()) curH = targetH;
+      updateInsight();
+      return true;
+    }
+    if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") {
+      loadKpa = clamp(loadKpa - 4, 0, 100);
+      loadSlider.setValue(loadKpa);
+      targetH = eqBrushHeight(loadKpa);
+      if (pg.reducedMotion()) curH = targetH;
+      updateInsight();
+      return true;
+    }
+    return false;
+  });
+
   targetH = eqBrushHeight(loadKpa);
   curH = targetH;
   updateInsight();
@@ -923,8 +970,10 @@ function p04(pg) {
 
     const nm = Math.round(curH * 180);
     drawMeter(pg, rx + 16, ly + 86, rw - 32, 14, curH, collapsed ? pal.minium : pal.verdigris, pg.L("Brush Height", "Altura del Cepillo"), `${nm} nm`);
-    const osmPush = clamp(24 / Math.max(0.16, curH), 0, 100);
-    drawMeter(pg, rx + 16, ly + 138, rw - 32, 12, osmPush / 100, pal.sienna, pg.L("Internal Salt Push", "Presión Salina"), `${Math.round(osmPush)} kPa`);
+    const osmPush = collapsed
+      ? clamp(Math.round(52 - (loadKpa - 58) * 0.65), 18, 52)
+      : clamp(Math.round(Math.max(loadKpa + 6, 58)), 58, 62);
+    drawMeter(pg, rx + 16, ly + 138, rw - 32, 12, osmPush / 100, pal.sienna, pg.L("Internal Salt Push", "Presión Salina"), `${osmPush} kPa`);
     drawMeter(pg, rx + 16, ly + 190, rw - 32, 12, loadKpa / 100, pal.minium, pg.L("External Load", "Carga Externa"), `${loadKpa} kPa`);
 
     pg.text(pg.L("Collapse threshold:", "Umbral de colapso:"), rx + 16, ly + 250, { size: 11, color: pal.slate });
@@ -1443,6 +1492,12 @@ function p07(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowUp") { rideMm = clamp(rideMm + 3, 12, 85); heightSlider.setValue(rideMm); updateInsight(); return true; }
+    if (ev.key === "ArrowDown") { rideMm = clamp(rideMm - 3, 12, 85); heightSlider.setValue(rideMm); updateInsight(); return true; }
+    return false;
+  });
+
   updateInsight();
 
   pg.startLoop((dt, elapsed) => {
@@ -1614,15 +1669,13 @@ function p08(pg) {
 
   function updateInsight() {
     const opt = computeOptics();
-    const dom =
-      opt.redI >= opt.greenI && opt.redI >= opt.blueI
-        ? pg.L("Red reinforces", "Se refuerza el rojo")
-        : opt.greenI >= opt.blueI
-        ? pg.L("Green reinforces", "Se refuerza el verde")
-        : pg.L("Blue-violet reinforces", "Se refuerza el azul-violeta");
+    const isRed = opt.redI >= opt.greenI && opt.redI >= opt.blueI;
+    const isGreen = !isRed && opt.greenI >= opt.blueI;
+    const domEn = isRed ? "Red reinforces" : isGreen ? "Green reinforces" : "Blue-violet reinforces";
+    const domEs = isRed ? "Se refuerza el rojo" : isGreen ? "Se refuerza el verde" : "Se refuerza el azul-violeta";
     syncInsight(
-      `Thickness ${thicknessNm} nm at ${eyeDeg}° → path difference 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${dom}).`,
-      `Espesor ${thicknessNm} nm a ${eyeDeg}° → diferencia óptica 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${dom}).`
+      `Thickness ${thicknessNm} nm at ${eyeDeg}° → path difference 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${domEn}).`,
+      `Espesor ${thicknessNm} nm a ${eyeDeg}° → diferencia óptica 2nd cos(θ) = ${opt.opd.toFixed(0)} nm (${domEs}).`
     );
   }
 
@@ -1679,6 +1732,12 @@ function p08(pg) {
     up: () => {
       draggingEye = false;
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { eyeDeg = clamp(eyeDeg - 3, 0, 65); angSlider.setValue(eyeDeg); updateInsight(); return true; }
+    if (ev.key === "ArrowRight") { eyeDeg = clamp(eyeDeg + 3, 0, 65); angSlider.setValue(eyeDeg); updateInsight(); return true; }
+    return false;
   });
 
   updateInsight();
@@ -2063,6 +2122,14 @@ function p10(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { defectX = clamp(defectX - 18, 180, 585); updateInsight(); return true; }
+    if (ev.key === "ArrowRight") { defectX = clamp(defectX + 18, 180, 585); updateInsight(); return true; }
+    if (ev.key === "ArrowUp") { defectY = clamp(defectY - 12, 150, 250); updateInsight(); return true; }
+    if (ev.key === "ArrowDown") { defectY = clamp(defectY + 12, 150, 250); updateInsight(); return true; }
+    return false;
+  });
+
   updateInsight();
 
   pg.startLoop((_dt, elapsed) => {
@@ -2341,11 +2408,14 @@ function p11(pg) {
     },
   });
 
+  let cursorQ = 4;
+
   pg.onPointer({
     click: (pt) => {
       for (let i = 0; i < 9; i++) {
         const qp = qubitPos(i);
         if (Math.hypot(pt.x - qp.x, pt.y - qp.y) < 26) {
+          cursorQ = i;
           if (errMode === "x") qX[i] = !qX[i];
           else if (errMode === "z") qZ[i] = !qZ[i];
           else {
@@ -2359,6 +2429,28 @@ function p11(pg) {
         }
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    const r = Math.floor(cursorQ / 3);
+    const c = cursorQ % 3;
+    if (ev.key === "ArrowRight") { cursorQ = r * 3 + ((c + 1) % 3); return true; }
+    if (ev.key === "ArrowLeft") { cursorQ = r * 3 + ((c + 2) % 3); return true; }
+    if (ev.key === "ArrowDown") { cursorQ = ((r + 1) % 3) * 3 + c; return true; }
+    if (ev.key === "ArrowUp") { cursorQ = ((r + 2) % 3) * 3 + c; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      if (errMode === "x") qX[cursorQ] = !qX[cursorQ];
+      else if (errMode === "z") qZ[cursorQ] = !qZ[cursorQ];
+      else {
+        const next = !(qX[cursorQ] || qZ[cursorQ]);
+        qX[cursorQ] = next;
+        qZ[cursorQ] = next;
+      }
+      healedFlag = false;
+      updateInsight(false);
+      return true;
+    }
+    return false;
   });
 
   qX[4] = true;
@@ -2409,6 +2501,9 @@ function p11(pg) {
         drawWithAlpha(c2d, 0.25, () => pg.circle(qp.x, qp.y, 24, pal.minium, null));
       }
       pg.circle(qp.x, qp.y, 17, col, stroke, 2.2);
+      if (typeof document !== "undefined" && document.activeElement === pg.canvas && i === cursorQ) {
+        pg.circle(qp.x, qp.y, 22, null, pal.ink, 2);
+      }
       const lbl = ex && ez ? "Y" : ex ? "X" : ez ? "Z" : `q${i + 1}`;
       pg.text(lbl, qp.x, qp.y + 4, { align: "center", size: 11, font: "mono", color: hasErr ? pal.card : pal.ink });
     }
@@ -2431,7 +2526,7 @@ function p11(pg) {
 
     pg.line(rx + 18, 218, rx + rw - 18, 218, pal.rule, 1);
     pg.text(pg.L("Code Budget:", "Presupuesto:"), rx + 18, 244, { size: 11, color: pal.slate });
-    pg.text("9 data − 8 checks = 1 logical", rx + 18, 264, { size: 11, font: "mono", color: pal.ink });
+    pg.text(pg.L("9 data − 8 checks = 1 logical", "9 datos − 8 chequeos = 1 lógico"), rx + 18, 264, { size: 11, font: "mono", color: pal.ink });
 
     pg.text(
       healedFlag

@@ -23,6 +23,7 @@ function m01(pg) {
     { id: 4, en: "Level-2 Empty", es: "Nivel 2 Vacío", descEn: "There are zero cusp forms at level 2, closing the trap.", descEs: "No existen formas cuspidadas de nivel 2, cerrando el argumento." },
   ];
   let knocked = -1;
+  let cursorStone = 0;
 
   pg.addButton({
     labelEn: "Restore All 5 Stones",
@@ -63,7 +64,11 @@ function m01(pg) {
     click: (pt) => {
       const pts = stoneCenters();
       for (const p of pts) {
-        if (Math.abs(pt.x - p.x) < 58 && Math.abs(pt.y - p.y) < 34) {
+        const isOut = knocked === p.s.id;
+        const isBlocked = knocked >= 0 && p.s.id > knocked;
+        const dy = isOut ? 115 : isBlocked ? 20 : 0;
+        if (Math.abs(pt.x - p.x) < 58 && (Math.abs(pt.y - (p.y + dy)) < 34 || Math.abs(pt.y - p.y) < 34)) {
+          cursorStone = p.s.id;
           knocked = knocked === p.s.id ? -1 : p.s.id;
           syncInsight();
           return;
@@ -72,9 +77,21 @@ function m01(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { cursorStone = (cursorStone + 1) % 5; return true; }
+    if (ev.key === "ArrowLeft") { cursorStone = (cursorStone + 4) % 5; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      knocked = knocked === cursorStone ? -1 : cursorStone;
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const pts = stoneCenters();
     pg.line(70, 325, pg.W - 70, 325, pal.ruleStrong, 2);
     pg.text(pg.L("MODULARITY PROOF ARCH · CLICK A STONE TO TEST NECESSITY", "ARCO MODULAR · HAZ CLIC EN UNA PIEDRA PARA PROBAR SU NECESIDAD"), pg.W / 2, 42, { align: "center", size: 12, color: pal.slate });
@@ -96,6 +113,9 @@ function m01(pg) {
       const fill = isOut ? pal.bg : isBlocked ? pal.deep : pal.card;
       const stroke = isOut ? pal.minium : isBlocked ? pal.sienna : pal.prussian;
       pg.roundRect(p.x - 56, p.y - 30 + dy, 112, 60, 10, fill, stroke, 2);
+      if (focused && cursorStone === p.s.id) {
+        pg.roundRect(p.x - 60, p.y - 34 + dy, 120, 68, 12, null, pal.ink, 2);
+      }
       pg.text(`${p.s.id + 1}. ${pg.L(p.s.en, p.s.es)}`, p.x, p.y - 2 + dy, {
         align: "center",
         baseline: "middle",
@@ -130,7 +150,7 @@ function m02(pg) {
     labelEs: "Altura t",
     min: 4,
     max: 35,
-    step: 0.05,
+    step: 0.01,
     value: tVal,
     formatValue: (v) => v.toFixed(2),
     onInput: (v) => {
@@ -220,6 +240,14 @@ function m02(pg) {
     }
   }
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { sigma = Math.max(0.1, +(sigma - 0.02).toFixed(2)); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { sigma = Math.min(0.9, +(sigma + 0.02).toFixed(2)); syncInsight(); return true; }
+    if (ev.key === "ArrowUp") { tVal = Math.min(35, +(tVal + 0.25).toFixed(2)); tSlider.setValue(tVal.toFixed(2)); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { tVal = Math.max(4, +(tVal - 0.25).toFixed(2)); tSlider.setValue(tVal.toFixed(2)); syncInsight(); return true; }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
@@ -238,7 +266,7 @@ function m02(pg) {
     pg.text(pg.L("DRAG IN STRIP", "ARRASTRA AQUÍ"), 145, 36, { align: "center", size: 11, color: pal.slate });
     pg.text(`σ = ${sigma.toFixed(2)}`, 145, 372, { align: "center", size: 12, color: pal.ink });
 
-    // Right: complex spiral
+    // Right: complex spiral (clipped strictly inside card)
     const cx = 505;
     const cy = 205;
     const scale = 125;
@@ -251,6 +279,9 @@ function m02(pg) {
     const { pts, end } = dirichletPartialSums(sigma, tVal);
     pg.c2d.save();
     pg.c2d.beginPath();
+    pg.c2d.rect(287, 52, 426, 296);
+    pg.c2d.clip();
+    pg.c2d.beginPath();
     pts.forEach((p, idx) => {
       const sx = cx + p.x * scale;
       const sy = cy - p.y * scale;
@@ -260,9 +291,8 @@ function m02(pg) {
     pg.c2d.strokeStyle = pal.prussian;
     pg.c2d.lineWidth = 2;
     pg.c2d.stroke();
-    pg.c2d.restore();
-
     pg.circle(cx + end.x * scale, cy - end.y * scale, 6, pal.minium, pal.card, 2);
+    pg.c2d.restore();
     pg.text(pg.L("PARTIAL-SUM SPIRAL (65 TERMS)", "ESPIRAL DE SUMAS PARCIALES"), 500, 36, { align: "center", size: 11, color: pal.slate });
   });
 }
@@ -335,6 +365,7 @@ function m03(pg) {
   const gx = 160;
   const gy = 62;
   const cell = 92;
+  let cursorCell = 0;
 
   pg.onPointer({
     click: (pt) => {
@@ -342,6 +373,7 @@ function m03(pg) {
       const r = Math.floor((pt.y - gy) / cell);
       if (c >= 0 && c < 3 && r >= 0 && r < 3) {
         const idx = r * 3 + c;
+        cursorCell = idx;
         if (sel.has(idx)) sel.delete(idx);
         else sel.add(idx);
         syncInsight();
@@ -349,9 +381,26 @@ function m03(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    const col = cursorCell % 3;
+    const row = Math.floor(cursorCell / 3);
+    if (ev.key === "ArrowRight") { cursorCell = row * 3 + ((col + 1) % 3); return true; }
+    if (ev.key === "ArrowLeft") { cursorCell = row * 3 + ((col + 2) % 3); return true; }
+    if (ev.key === "ArrowDown") { cursorCell = ((row + 1) % 3) * 3 + col; return true; }
+    if (ev.key === "ArrowUp") { cursorCell = ((row + 2) % 3) * 3 + col; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      if (sel.has(cursorCell)) sel.delete(cursorCell);
+      else sel.add(cursorCell);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const bad = findLines();
     const badCells = new Set(bad.flat());
 
@@ -366,6 +415,9 @@ function m03(pg) {
         const isBad = badCells.has(idx);
         const fill = !on ? pal.card : isBad ? pal.minium : pal.verdigris;
         pg.roundRect(x + 6, y + 6, cell - 12, cell - 12, 12, fill, on ? fill : pal.ruleStrong, 2);
+        if (focused && cursorCell === idx) {
+          pg.roundRect(x + 2, y + 2, cell - 4, cell - 4, 14, null, pal.ink, 2.5);
+        }
         pg.text(`(${c},${r})`, x + cell / 2, y + cell / 2, {
           align: "center",
           baseline: "middle",
@@ -384,7 +436,7 @@ function m03(pg) {
           gy + Math.floor(a / 3) * cell + cell / 2,
           gx + (b % 3) * cell + cell / 2,
           gy + Math.floor(b / 3) * cell + cell / 2,
-          pal.card,
+          pal.ink,
           3,
           [6, 4]
         );
@@ -450,11 +502,14 @@ function m04(pg) {
     },
   });
 
+  let cursorNum = 0;
+
   pg.onPointer({
     click: (pt) => {
       if (pt.y >= 70 && pt.y <= 135) {
         const idx = Math.floor((pt.x - 44) / 56);
         if (idx >= 0 && idx < 12) {
+          cursorNum = idx;
           if (setA.has(idx)) setA.delete(idx);
           else setA.add(idx);
           syncInsight();
@@ -463,15 +518,31 @@ function m04(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { cursorNum = (cursorNum + 1) % 12; return true; }
+    if (ev.key === "ArrowLeft") { cursorNum = (cursorNum + 11) % 12; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      if (setA.has(cursorNum)) setA.delete(cursorNum);
+      else setA.add(cursorNum);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const { arr, sums } = computeSums();
     pg.text(pg.L("1. PICK NUMBERS IN SET A (CLICK TILES 0–11)", "1. ELIGE NÚMEROS EN A (HAZ CLIC 0–11)"), 44, 52, { size: 12, color: pal.slate });
     for (let i = 0; i < 12; i++) {
       const x = 44 + i * 56;
       const on = setA.has(i);
       pg.roundRect(x, 70, 48, 54, 8, on ? pal.prussian : pal.card, on ? pal.prussian : pal.ruleStrong, 1.5);
+      if (focused && cursorNum === i) {
+        pg.roundRect(x - 3, 67, 54, 60, 10, null, pal.ink, 2);
+      }
       pg.text(String(i), x + 24, 98, { align: "center", baseline: "middle", size: 18, color: on ? pal.card : pal.ink });
     }
 
@@ -502,7 +573,8 @@ function m05(pg) {
     options: [
       { id: "none", labelEn: "No Helper", labelEs: "Sin Auxiliar" },
       { id: "wrong", labelEn: "Random Chord", labelEs: "Cuerda al Azar" },
-      { id: "midpoint", labelEn: "Midpoint + Circumcircle", labelEs: "Punto Medio + Círculo" },
+      { id: "midpoint", labelEn: "Midpoint Segment", labelEs: "Punto Medio M" },
+      { id: "circle", labelEn: "Circumcircle + Pt D", labelEs: "Circuncírculo + D" },
     ],
     value: mode,
     onChange: (v) => {
@@ -514,18 +586,23 @@ function m05(pg) {
   function syncInsight() {
     if (mode === "none") {
       pg.setInsight(
-        "Goal: show why angle P matches angle Q. Without an auxiliary bridge, the two corners have no shared triangle.",
-        "Meta: mostrar por qué el ángulo P iguala a Q. Sin línea auxiliar, ambos vértices no comparten triángulo."
+        "Goal: prove ∠P = ∠Q on AP = AQ. Without a helper line, the two corners sit apart in one undivided triangle.",
+        "Meta: probar ∠P = ∠Q con AP = AQ. Sin trazo auxiliar, las dos esquinas quedan aisladas."
       );
     } else if (mode === "wrong") {
       pg.setInsight(
-        "A random chord adds clutter without linking any equal angles — pure search explodes without good constructions.",
+        "A random chord adds clutter without linking any equal angles — blind search explodes without sharp constructions.",
         "Una cuerda cualquiera añade ruido sin conectar ángulos iguales; la búsqueda ciega se pierde."
+      );
+    } else if (mode === "midpoint") {
+      pg.setInsight(
+        "Aha! Dropping median AM to midpoint M creates mirror triangles △AMP ≅ △AMQ (SSS/SAS), directly locking ∠P = ∠Q!",
+        "¡Listo! La mediana AM al punto medio M forma triángulos espejo △AMP ≅ △AMQ, forzando ∠P = ∠Q."
       );
     } else {
       pg.setInsight(
-        "Aha! Adding the circumcircle + midpoint M reveals two congruent inscribed angles subtending the exact same arc!",
-        "¡Listo! El circuncírculo y punto medio M revelan dos ángulos inscritos iguales sobre el mismo arco."
+        "Adding point D on the circumcircle shares arc PQ with vertex A — both inscribed angles ∠PAQ and ∠PDQ measure half of arc PQ!",
+        "El punto D sobre el circuncírculo comparte el arco PQ con A: ambos ángulos inscritos ∠PAQ y ∠PDQ miden la mitad del arco PQ."
       );
     }
   }
@@ -538,14 +615,25 @@ function m05(pg) {
     const B = { x: 205, y: 315 };
     const C = { x: 555, y: 315 };
     const M = { x: 380, y: 315 };
+    const ccx = 380;
+    const ccy = 258.04;
+    const ccr = 184.04;
 
     if (mode === "midpoint") {
-      pg.circle(380, 258.04, 184.04, null, pal.verdigris, 2);
       pg.line(A.x, A.y, M.x, M.y, pal.verdigris, 2.5, [6, 4]);
       pg.circle(M.x, M.y, 6, pal.verdigris, pal.card, 2);
       pg.text("M", M.x + 12, M.y + 18, { size: 13, color: pal.verdigris });
       pg.circle(236, 294, 14, null, pal.minium, 2.5);
       pg.circle(524, 294, 14, null, pal.minium, 2.5);
+    } else if (mode === "circle") {
+      pg.circle(ccx, ccy, ccr, null, pal.verdigris, 2);
+      const D = { x: ccx + ccr * Math.cos(-0.68), y: ccy + ccr * Math.sin(-0.68) };
+      pg.line(D.x, D.y, B.x, B.y, pal.verdigris, 2, [6, 4]);
+      pg.line(D.x, D.y, C.x, C.y, pal.verdigris, 2, [6, 4]);
+      pg.circle(D.x, D.y, 7, pal.verdigris, pal.card, 2);
+      pg.text("D", D.x + 14, D.y - 6, { size: 14, color: pal.verdigris });
+      pg.circle(380, 108, 14, null, pal.minium, 2.2);
+      pg.circle(D.x - 16, D.y + 18, 14, null, pal.minium, 2.2);
     } else if (mode === "wrong") {
       pg.line(258, 242, 480, 212, pal.minium, 2, [4, 4]);
       pg.text("?", 372, 214, { size: 18, color: pal.minium });
@@ -619,13 +707,14 @@ function m06(pg) {
   function syncInsight() {
     const res = shortestPath(srcCity, dstCity);
     const directEdge = edges.find((e) => (e.a === srcCity && e.b === dstCity) || (e.a === dstCity && e.b === srcCity));
-    const directStr = directEdge ? `${directEdge.w} min` : pg.L("no direct road", "sin ruta directa");
+    const directEn = directEdge ? `${directEdge.w} min` : "no direct road";
+    const directEs = directEdge ? `${directEdge.w} min` : "sin ruta directa";
     const sName = cities[srcCity].name;
     const dName = cities[dstCity].name;
     const names = res.path.map((i) => cities[i].name).join(" → ");
     pg.setInsight(
-      `Pair ${sName} → ${dName} (direct: ${directStr}): best path ${names} takes ${res.cost} min! Click any two towns or any road weight.`,
-      `Par ${sName} → ${dName} (directo: ${directStr}): mejor ruta ${names} en ${res.cost} min. Haz clic en dos ciudades o en un peso.`
+      `Pair ${sName} → ${dName} (direct: ${directEn}): best path ${names} takes ${res.cost} min! Click any two towns or any road weight.`,
+      `Par ${sName} → ${dName} (directo: ${directEs}): mejor ruta ${names} en ${res.cost} min. Haz clic en dos ciudades o en un peso.`
     );
   }
   syncInsight();
@@ -663,8 +752,9 @@ function m06(pg) {
       for (const e of edges) {
         const ca = cities[e.a];
         const cb = cities[e.b];
+        const yOff = e.a === 0 && e.b === 4 ? 22 : e.a === 2 && e.b === 3 ? -14 : 0;
         const mx = (ca.x + cb.x) / 2;
-        const my = (ca.y + cb.y) / 2;
+        const my = (ca.y + cb.y) / 2 + yOff;
         if (dist2(pt.x, pt.y, mx, my) < 28 * 28) {
           e.w = e.w >= 15 ? 2 : e.w + 3;
           syncInsight();
@@ -699,9 +789,10 @@ function m06(pg) {
       const key = `${Math.min(e.a, e.b)}-${Math.max(e.a, e.b)}`;
       const onPath = pathPairs.has(key);
       pg.line(ca.x, ca.y, cb.x, cb.y, onPath ? pal.verdigris : pal.ruleStrong, onPath ? 4.5 : 2.2);
+      const yOff = e.a === 0 && e.b === 4 ? 22 : e.a === 2 && e.b === 3 ? -14 : 0;
       const mx = (ca.x + cb.x) / 2;
-      const my = (ca.y + cb.y) / 2;
-      pg.pill(`${e.w}m`, mx, my, {
+      const my = (ca.y + cb.y) / 2 + yOff;
+      pg.pill(`${e.w} min`, mx, my, {
         align: "center",
         fill: onPath ? pal.verdigris : pal.card,
         stroke: onPath ? pal.verdigris : pal.ruleStrong,
@@ -774,10 +865,14 @@ function m07(pg) {
     },
   });
 
+  let cursorSec = 0;
+
   pg.onPointer({
     click: (pt) => {
-      for (const s of sectors) {
+      for (let idx = 0; idx < sectors.length; idx++) {
+        const s = sectors[idx];
         if (Math.abs(pt.x - s.x) < 75 && Math.abs(pt.y - s.y) < 30) {
+          cursorSec = idx;
           s.mode = s.mode === "deploy" ? "harvest" : s.mode === "harvest" ? "coast" : "deploy";
           syncInsight();
           return;
@@ -786,9 +881,22 @@ function m07(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { cursorSec = (cursorSec + 1) % sectors.length; return true; }
+    if (ev.key === "ArrowLeft") { cursorSec = (cursorSec + sectors.length - 1) % sectors.length; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      const s = sectors[cursorSec];
+      s.mode = s.mode === "deploy" ? "harvest" : s.mode === "harvest" ? "coast" : "deploy";
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.text(pg.L("CLICK TRACK SECTORS TO CYCLE: DEPLOY → HARVEST → COAST", "HAZ CLIC EN SECTORES: IMPULSO → CARGA → INERCIA"), pg.W / 2, 34, { align: "center", size: 11, color: pal.slate });
 
     pg.c2d.save();
@@ -799,10 +907,13 @@ function m07(pg) {
     pg.c2d.stroke();
     pg.c2d.restore();
 
-    sectors.forEach((s) => {
+    sectors.forEach((s, idx) => {
       const col = s.mode === "deploy" ? pal.minium : s.mode === "harvest" ? pal.verdigris : pal.prussian;
       const modeLbl = s.mode === "deploy" ? pg.L("DEPLOY", "IMPULSO") : s.mode === "harvest" ? pg.L("HARVEST", "CARGA") : pg.L("COAST", "INERCIA");
       pg.roundRect(s.x - 66, s.y - 24, 132, 48, 12, pal.card, col, 2.2);
+      if (focused && idx === cursorSec) {
+        pg.roundRect(s.x - 70, s.y - 28, 140, 56, 14, null, pal.ink, 2);
+      }
       pg.text(pg.L(s.nameEn, s.nameEs), s.x, s.y - 5, { align: "center", size: 11, color: pal.ink });
       pg.text(modeLbl, s.x, s.y + 13, { align: "center", size: 11, color: col });
     });
@@ -910,7 +1021,9 @@ function m08(pg) {
     pg.c2d.save();
     pg.c2d.beginPath();
     pg.c2d.ellipse(195, 200, t.rx * 1.4, t.ry * 1.4, -0.35, 0, Math.PI * 2);
-    pg.c2d.fillStyle = jnd <= 1 ? "rgba(24,92,75,0.16)" : "rgba(176,48,30,0.14)";
+    pg.c2d.fillStyle = pal.dark
+      ? (jnd <= 1 ? "rgba(99,230,190,0.22)" : "rgba(255,155,138,0.22)")
+      : (jnd <= 1 ? "rgba(24,92,75,0.16)" : "rgba(176,48,30,0.14)");
     pg.c2d.fill();
     pg.c2d.strokeStyle = jnd <= 1 ? pal.verdigris : pal.minium;
     pg.c2d.lineWidth = 2.5;
@@ -1006,10 +1119,16 @@ function m09(pg) {
   }
   syncInsight();
 
+  let cursorSlot = 0;
+
   pg.onPointer({
     down: (pt) => {
-      for (const s of sources) if (dist2(pt.x, pt.y, s.x, s.y) < 625) { dragObj = s; return; }
-      for (const t of targets) if (dist2(pt.x, pt.y, t.x, t.y) < 625) { dragObj = t; return; }
+      for (let i = 0; i < sources.length; i++) {
+        if (dist2(pt.x, pt.y, sources[i].x, sources[i].y) < 625) { dragObj = sources[i]; cursorSlot = i; return; }
+      }
+      for (let i = 0; i < targets.length; i++) {
+        if (dist2(pt.x, pt.y, targets[i].x, targets[i].y) < 625) { dragObj = targets[i]; cursorSlot = 3 + i; return; }
+      }
     },
     move: (pt, isDown) => {
       if (isDown && dragObj) {
@@ -1021,9 +1140,22 @@ function m09(pg) {
     up: () => { dragObj = null; },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key >= "1" && ev.key <= "6") { cursorSlot = parseInt(ev.key, 10) - 1; return true; }
+    if (ev.key === "n" || ev.key === "N") { cursorSlot = (cursorSlot + 1) % 6; return true; }
+    if (ev.key === "p" || ev.key === "P") { cursorSlot = (cursorSlot + 5) % 6; return true; }
+    const obj = cursorSlot < 3 ? sources[cursorSlot] : targets[cursorSlot - 3];
+    if (ev.key === "ArrowLeft") { obj.x = Math.max(55, obj.x - 14); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { obj.x = Math.min(pg.W - 55, obj.x + 14); syncInsight(); return true; }
+    if (ev.key === "ArrowUp") { obj.y = Math.max(60, obj.y - 14); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { obj.y = Math.min(pg.H - 50, obj.y + 14); syncInsight(); return true; }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.text(pg.L("DRAG SAND PILES (TERRACOTTA) OR PITS (BLUE)", "ARRASTRA MONTÍCULOS (TERRACOTA) O POZOS (AZUL)"), pg.W / 2, 34, { align: "center", size: 11, color: pal.slate });
     const { best } = bestPerm();
 
@@ -1031,7 +1163,8 @@ function m09(pg) {
       sources.forEach((s) => {
         targets.forEach((t) => {
           const alpha = (0.12 + 0.45 * blur).toFixed(2);
-          pg.line(s.x, s.y, t.x, t.y, `rgba(24,92,75,${alpha})`, 1.5 + blur * 4);
+          const col = pal.dark ? `rgba(99,230,190,${alpha})` : `rgba(24,92,75,${alpha})`;
+          pg.line(s.x, s.y, t.x, t.y, col, 1.5 + blur * 4);
         });
       });
     }
@@ -1043,10 +1176,12 @@ function m09(pg) {
 
     sources.forEach((s, i) => {
       pg.circle(s.x, s.y, 20, pal.minium, pal.card, 2.5);
+      if (focused && cursorSlot === i) pg.circle(s.x, s.y, 24, null, pal.ink, 2);
       pg.text(`S${i + 1}`, s.x, s.y, { align: "center", baseline: "middle", size: 12, color: pal.card });
     });
     targets.forEach((t, i) => {
       pg.circle(t.x, t.y, 20, pal.prussian, pal.card, 2.5);
+      if (focused && cursorSlot === 3 + i) pg.circle(t.x, t.y, 24, null, pal.ink, 2);
       pg.text(`T${i + 1}`, t.x, t.y, { align: "center", baseline: "middle", size: 12, color: pal.card });
     });
   });
@@ -1084,11 +1219,12 @@ function m10(pg) {
     const parent = Array.from({ length: n }, (_, i) => i);
     const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
     let edges = 0;
+    const edgeIdx = new Map();
     const adj = Array.from({ length: n }, () => new Set());
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
         if (Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) <= 2 * r) {
-          edges++;
+          edgeIdx.set(i * n + j, edges++);
           adj[i].add(j);
           adj[j].add(i);
           const ri = find(i);
@@ -1098,24 +1234,51 @@ function m10(pg) {
       }
     }
     const comps = new Set(Array.from({ length: n }, (_, i) => find(i))).size;
+    // Exact F_2 rank of triangle boundary operator d_2 => beta_1 = (E - V + beta_0) - rank(d_2)
+    const basis = new Map();
+    const topBit = (x) => (x > 0n ? x.toString(2).length - 1 : -1);
     let tris = 0;
-    let tets = 0;
     for (let i = 0; i < n; i++) {
       for (let j = i + 1; j < n; j++) {
         if (!adj[i].has(j)) continue;
+        const eij = BigInt(edgeIdx.get(i * n + j));
         for (let k = j + 1; k < n; k++) {
           if (adj[i].has(k) && adj[j].has(k)) {
             tris++;
-            for (let l = k + 1; l < n; l++) {
-              if (adj[i].has(l) && adj[j].has(l) && adj[k].has(l)) tets++;
+            const eik = BigInt(edgeIdx.get(i * n + k));
+            const ejk = BigInt(edgeIdx.get(j * n + k));
+            let row = (1n << eij) | (1n << eik) | (1n << ejk);
+            while (row !== 0n) {
+              const piv = topBit(row);
+              const existing = basis.get(piv);
+              if (existing !== undefined) {
+                row ^= existing;
+              } else {
+                basis.set(piv, row);
+                break;
+              }
             }
           }
         }
       }
     }
-    // Alternating Euler sum for 2D planar nerve (beta_2 = 0): beta_1 = E - V + beta_0 - F + T
-    const loops = Math.max(0, edges - n + comps - tris + tets);
-    return { comps, loops, edges, tris, tets };
+    const loops = Math.max(0, edges - n + comps - basis.size);
+    return { comps, loops, edges, tris };
+  }
+
+  let sweepCacheKey = "";
+  let sweepBars = [];
+  function getSweepBars() {
+    const key = pts.map((p) => `${Math.round(p.x)},${Math.round(p.y)}`).join(";");
+    if (key === sweepCacheKey) return sweepBars;
+    sweepCacheKey = key;
+    const rows = [];
+    for (let rv = 10; rv <= 140; rv += 5) {
+      const s = topologyStats(rv);
+      rows.push({ r: rv, comps: s.comps, loops: s.loops });
+    }
+    sweepBars = rows;
+    return rows;
   }
 
   function syncInsight() {
@@ -1151,6 +1314,12 @@ function m10(pg) {
     onClick: () => { loadFig8(); syncInsight(); },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { radius = Math.max(10, radius - 4); rSlider.setValue(radius); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { radius = Math.min(140, radius + 4); rSlider.setValue(radius); syncInsight(); return true; }
+    return false;
+  });
+
   pg.onPointer({
     click: (pt) => {
       if (pt.x >= 35 && pt.x <= 385 && pt.y >= 55 && pt.y <= 355 && pts.length < 28) {
@@ -1180,18 +1349,38 @@ function m10(pg) {
     }
     pts.forEach((p) => pg.circle(p.x, p.y, 5, pal.minium, pal.card, 1.5));
 
-    // Right: Betti barcode readout
+    // Right: radius-indexed Betti persistence barcode
     const st = topologyStats(radius);
+    const sweep = getSweepBars();
     pg.roundRect(415, 55, 305, 300, 10, pal.card, pal.ruleStrong, 1.5);
     pg.text(pg.L("LIVE PERSISTENCE BARCODE", "CÓDIGO DE BARRAS EN VIVO"), 568, 86, { align: "center", size: 12, color: pal.slate });
 
-    // Sweep barcode preview across r = 10..140
-    const curX = 440 + ((radius - 10) / 130) * 255;
-    pg.line(curX, 104, curX, 270, pal.minium, 2, [4, 3]);
-    pg.text(pg.L("Islands (β₀)", "Islas (β₀)"), 440, 125, { size: 12, color: pal.prussian });
-    pg.roundRect(440, 134, Math.min(255, Math.max(16, (14 - st.comps) * 22)), 14, 4, pal.prussian);
-    pg.text(pg.L("Open Loops (β₁)", "Bucles (β₁)"), 440, 186, { size: 12, color: pal.verdigris });
-    pg.roundRect(440, 196, st.loops > 0 ? 190 : 14, 14, 4, st.loops > 0 ? pal.verdigris : pal.deep);
+    const bx0 = 440;
+    const bw = 255;
+    const stepW = bw / sweep.length + 1;
+    pg.text(pg.L("Islands (β₀)", "Islas (β₀)"), bx0, 122, { size: 12, color: pal.prussian });
+    pg.roundRect(bx0, 130, bw, 16, 4, pal.deep);
+    sweep.forEach((row, idx) => {
+      if (row.comps > 1) {
+        const sx = bx0 + ((row.r - 10) / 130) * (bw - stepW);
+        pg.roundRect(sx, 132, stepW, 12, 3, pal.prussian);
+      }
+    });
+    pg.roundRect(bx0, 152, bw, 5, 2, pal.prussian);
+
+    pg.text(pg.L("Open Loops (β₁)", "Bucles (β₁)"), bx0, 190, { size: 12, color: pal.verdigris });
+    pg.roundRect(bx0, 198, bw, 16, 4, pal.deep);
+    sweep.forEach((row) => {
+      if (row.loops > 0) {
+        const sx = bx0 + ((row.r - 10) / 130) * (bw - stepW);
+        pg.roundRect(sx, 200, stepW, 12, 3, pal.verdigris);
+      }
+    });
+
+    const curX = bx0 + ((radius - 10) / 130) * bw;
+    pg.line(curX, 104, curX, 240, pal.minium, 2.5, [4, 3]);
+    pg.text("r = 10", bx0, 256, { size: 10, color: pal.slate });
+    pg.text("r = 140 px", bx0 + bw, 256, { align: "right", size: 10, color: pal.slate });
 
     pg.text(`β₀ = ${st.comps} · β₁ = ${st.loops}`, 568, 305, { align: "center", size: 22, color: pal.ink });
   });
@@ -1258,7 +1447,7 @@ function m11(pg) {
     const areaMap = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (half the disk!)" };
     const areaEs = { disk: "0.785", triangle: "0.577", deltoid: "0.393 (¡la mitad del disco!)" };
     pg.setInsight(
-      `Angle ${Math.round((angle * 180) / Math.PI)}° · Swept area ≈ ${pg.isEs() ? areaEs[shape] : areaMap[shape]}. Drag around the needle!`,
+      `Angle ${Math.round((angle * 180) / Math.PI)}° · Swept area ≈ ${areaMap[shape]}. Drag around the needle!`,
       `Ángulo ${Math.round((angle * 180) / Math.PI)}° · Área barrida ≈ ${areaEs[shape]}. ¡Gira la aguja con el cursor!`
     );
   }
@@ -1437,7 +1626,7 @@ function m13(pg) {
   }
   syncInsight();
 
-  pg.addToggleGroup({
+  const modeToggle = pg.addToggleGroup({
     options: [
       { id: "1d", labelEn: "1-Symbol Dial (Max 2)", labelEs: "1 Símbolo (Máx 2)" },
       { id: "2d", labelEn: "2-Symbol 5×5 Grid (Max 5)", labelEs: "Pares 5×5 (Máx 5)" },
@@ -1451,9 +1640,40 @@ function m13(pg) {
     accent: true,
     onClick: () => {
       mode = "2d";
+      modeToggle.setValue("2d");
       picked2D = new Set([0, 7, 14, 16, 23]);
       syncInsight();
     },
+  });
+
+  let cursor1D = 0;
+  let cursor2D = 0;
+
+  pg.onKey((ev) => {
+    if (mode === "1d") {
+      if (ev.key === "ArrowRight") { cursor1D = (cursor1D + 1) % 5; return true; }
+      if (ev.key === "ArrowLeft") { cursor1D = (cursor1D + 4) % 5; return true; }
+      if (ev.key === "Enter" || ev.key === " ") {
+        if (picked1D.has(cursor1D)) picked1D.delete(cursor1D);
+        else picked1D.add(cursor1D);
+        syncInsight();
+        return true;
+      }
+    } else {
+      const col = cursor2D % 5;
+      const row = Math.floor(cursor2D / 5);
+      if (ev.key === "ArrowRight") { cursor2D = row * 5 + ((col + 1) % 5); return true; }
+      if (ev.key === "ArrowLeft") { cursor2D = row * 5 + ((col + 4) % 5); return true; }
+      if (ev.key === "ArrowDown") { cursor2D = ((row + 1) % 5) * 5 + col; return true; }
+      if (ev.key === "ArrowUp") { cursor2D = ((row + 4) % 5) * 5 + col; return true; }
+      if (ev.key === "Enter" || ev.key === " ") {
+        if (picked2D.has(cursor2D)) picked2D.delete(cursor2D);
+        else picked2D.add(cursor2D);
+        syncInsight();
+        return true;
+      }
+    }
+    return false;
   });
 
   pg.onPointer({
@@ -1464,6 +1684,7 @@ function m13(pg) {
           const x = 310 + 120 * Math.cos(a);
           const y = 210 + 120 * Math.sin(a);
           if (dist2(pt.x, pt.y, x, y) < 30 * 30) {
+            cursor1D = i;
             if (picked1D.has(i)) picked1D.delete(i);
             else picked1D.add(i);
             syncInsight();
@@ -1478,6 +1699,7 @@ function m13(pg) {
         const r = Math.floor((pt.y - gy) / s);
         if (c >= 0 && c < 5 && r >= 0 && r < 5) {
           const idx = r * 5 + c;
+          cursor2D = idx;
           if (picked2D.has(idx)) picked2D.delete(idx);
           else picked2D.add(idx);
           syncInsight();
@@ -1489,6 +1711,7 @@ function m13(pg) {
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const bad = conflicts();
 
     if (mode === "1d") {
@@ -1505,6 +1728,7 @@ function m13(pg) {
         const isBad = bad.has(i);
         const fill = !on ? pal.card : isBad ? pal.minium : pal.verdigris;
         pg.circle(p.x, p.y, 24, fill, on ? fill : pal.ruleStrong, 2);
+        if (focused && cursor1D === i) pg.circle(p.x, p.y, 28, null, pal.ink, 2);
         pg.text(String(i), p.x, p.y, { align: "center", baseline: "middle", size: 16, color: on ? pal.card : pal.ink });
       });
     } else {
@@ -1518,6 +1742,9 @@ function m13(pg) {
           const isBad = bad.has(idx);
           const fill = !on ? pal.card : isBad ? pal.minium : pal.verdigris;
           pg.roundRect(gx + c * s + 3, gy + r * s + 3, s - 6, s - 6, 8, fill, on ? fill : pal.ruleStrong, 1.5);
+          if (focused && cursor2D === idx) {
+            pg.roundRect(gx + c * s, gy + r * s, s, s, 10, null, pal.ink, 2);
+          }
           pg.text(`${c}${r}`, gx + c * s + s / 2, gy + r * s + s / 2, { align: "center", baseline: "middle", size: 13, color: on ? pal.card : pal.ink });
         }
       }
@@ -1678,6 +1905,27 @@ function m15(pg) {
     return Math.hypot(px - (ax + t * (bx - ax)), py - (ay + t * (by - ay)));
   }
 
+  let cursorEdgeIdx = 0;
+  function allEdgeKeys() {
+    const ks = [];
+    for (let i = 0; i < nVerts; i++) for (let j = i + 1; j < nVerts; j++) ks.push(`${i}-${j}`);
+    return ks;
+  }
+
+  pg.onKey((ev) => {
+    const ks = allEdgeKeys();
+    if (cursorEdgeIdx >= ks.length) cursorEdgeIdx = 0;
+    if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { cursorEdgeIdx = (cursorEdgeIdx + 1) % ks.length; return true; }
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { cursorEdgeIdx = (cursorEdgeIdx + ks.length - 1) % ks.length; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      const k = ks[cursorEdgeIdx];
+      edgeColors.set(k, edgeColors.get(k) ? 0 : 1);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.onPointer({
     click: (pt) => {
       const vs = vertices();
@@ -1690,6 +1938,8 @@ function m15(pg) {
         }
       }
       if (bestKey) {
+        const idx = allEdgeKeys().indexOf(bestKey);
+        if (idx >= 0) cursorEdgeIdx = idx;
         edgeColors.set(bestKey, edgeColors.get(bestKey) ? 0 : 1);
         syncInsight();
       }
@@ -1699,6 +1949,7 @@ function m15(pg) {
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const vs = vertices();
     const tris = findMonochromeTriangles();
     const triEdges = new Set();
@@ -1710,9 +1961,13 @@ function m15(pg) {
 
     pg.text(pg.L("CLICK ANY LINE TO FLIP TERRACOTTA ↔ BLUE", "HAZ CLIC EN UNA LÍNEA PARA CAMBIAR TERRACOTA ↔ AZUL"), 265, 36, { align: "center", size: 11, color: pal.slate });
 
+    const focusKey = allEdgeKeys()[cursorEdgeIdx];
     for (let i = 0; i < nVerts; i++) {
       for (let j = i + 1; j < nVerts; j++) {
         const key = `${i}-${j}`;
+        if (focused && key === focusKey) {
+          pg.line(vs[i].x, vs[i].y, vs[j].x, vs[j].y, pal.ink, 8);
+        }
         const col = edgeColors.get(key) === 0 ? pal.minium : pal.prussian;
         const inTri = triEdges.has(key);
         pg.line(vs[i].x, vs[i].y, vs[j].x, vs[j].y, col, inTri ? 4.5 : 2.2);
@@ -1739,7 +1994,9 @@ function m15(pg) {
 // M.16: 3-Term Arithmetic Progression Strip (1..20)
 // =========================================================================
 function m16(pg) {
-  let sel = new Set([1, 2, 4, 5, 10, 11, 13, 14]); // Salem-Spencer 8-element AP-free set in 1..20!
+  // Exact max r_3(20) = 9 via OEIS A003002: {1, 2, 6, 7, 9, 14, 15, 18, 20}
+  let sel = new Set([1, 2, 6, 7, 9, 14, 15, 18, 20]);
+  let cursorTile = 1;
 
   function findAPs() {
     const arr = [...sel].sort((a, b) => a - b);
@@ -1763,8 +2020,8 @@ function m16(pg) {
       );
     } else {
       pg.setInsight(
-        `${sel.size} tiles chosen with zero 3-term progressions! (8 is the exact maximum inside 1–20.)`,
-        `¡${sel.size} casillas elegidas sin progresiones de 3! (8 es el máximo exacto del 1 al 20.)`
+        `${sel.size} tiles chosen with zero 3-term progressions! (9 is the exact maximum inside 1–20.)`,
+        `¡${sel.size} casillas elegidas sin progresiones de 3! (9 es el máximo exacto del 1 al 20.)`
       );
     }
   }
@@ -1776,10 +2033,10 @@ function m16(pg) {
     onClick: () => { sel.clear(); syncInsight(); },
   });
   pg.addButton({
-    labelEn: "Load Max 8-Tile Set",
-    labelEs: "Cargar Máximo (8)",
+    labelEn: "Load Max 9-Tile Set",
+    labelEs: "Cargar Máximo (9)",
     accent: true,
-    onClick: () => { sel = new Set([1, 2, 4, 5, 10, 11, 13, 14]); syncInsight(); },
+    onClick: () => { sel = new Set([1, 2, 6, 7, 9, 14, 15, 18, 20]); syncInsight(); },
   });
 
   pg.onPointer({
@@ -1787,6 +2044,7 @@ function m16(pg) {
       if (pt.y >= 175 && pt.y <= 255) {
         const idx = Math.floor((pt.x - 40) / 34) + 1;
         if (idx >= 1 && idx <= 20) {
+          cursorTile = idx;
           if (sel.has(idx)) sel.delete(idx);
           else sel.add(idx);
           syncInsight();
@@ -1795,9 +2053,22 @@ function m16(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { cursorTile = cursorTile >= 20 ? 1 : cursorTile + 1; return true; }
+    if (ev.key === "ArrowLeft") { cursorTile = cursorTile <= 1 ? 20 : cursorTile - 1; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      if (sel.has(cursorTile)) sel.delete(cursorTile);
+      else sel.add(cursorTile);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     const aps = findAPs();
     const badNums = new Set(aps.flat());
     const tileX = (n) => 40 + (n - 1) * 34 + 15;
@@ -1824,13 +2095,16 @@ function m16(pg) {
       const bad = badNums.has(n);
       const fill = !on ? pal.card : bad ? pal.minium : pal.verdigris;
       pg.roundRect(x, 180, 30, 68, 7, fill, on ? fill : pal.ruleStrong, 1.5);
+      if (focused && cursorTile === n) {
+        pg.roundRect(x - 2, 177, 34, 74, 9, null, pal.ink, 2);
+      }
       pg.text(String(n), x + 15, 214, { align: "center", baseline: "middle", size: 13, color: on ? pal.card : pal.ink });
     }
 
     pg.pill(
       aps.length
         ? `${sel.size} ${pg.L("tiles", "casillas")} · ${aps.length} ${pg.L("forbidden trio(s)", "trío(s) prohibido(s)")}`
-        : `${sel.size} / 8 ${pg.L("safe tiles packed!", "casillas seguras!")}`,
+        : `${sel.size} / 9 ${pg.L("safe tiles packed!", "casillas seguras!")}`,
       pg.W / 2,
       322,
       { align: "center", fill: aps.length ? pal.minium : pal.verdigris, stroke: aps.length ? pal.minium : pal.verdigris, color: pal.card }
@@ -1855,13 +2129,13 @@ function m17(pg) {
   let stickAngle = 0.35;
   let draggingStick = false;
 
-  const brushNamesEn = ["Terracotta", "Prussian Blue", "Verdigris", "Ochre"];
-  const brushNamesEs = ["Terracota", "Azul Prusia", "Verdigrís", "Ocre"];
+  const brushNamesEn = ["Red", "Blue", "Green", "Ochre"];
+  const brushNamesEs = ["Rojo", "Azul", "Verde", "Ocre"];
 
   function moserGeometry() {
     const cx = 275;
-    const cy = 225;
-    const L = 128; // unit edge in pixels
+    const cy = 285;
+    const L = 122; // unit edge in pixels
     const th = 2 * Math.asin(1 / (2 * Math.sqrt(3)));
     const makeRhombus = (rot) => {
       const a = rot - Math.PI / 6;
@@ -1871,9 +2145,8 @@ function m17(pg) {
       const tip = { x: p1.x + L * Math.cos(b), y: p1.y + L * Math.sin(b) };
       return [p1, p2, tip];
     };
-    const left = makeRhombus(Math.PI + th / 2);
-    const right = makeRhombus(-th / 2);
-    // Align nicely inside canvas
+    const left = makeRhombus(-Math.PI / 2 - th / 2);
+    const right = makeRhombus(-Math.PI / 2 + th / 2);
     const pts = [
       { x: cx, y: cy }, // 0 shared pivot
       left[0], // 1
@@ -1881,12 +2154,12 @@ function m17(pg) {
       left[2], // 3 left tip
       right[0], // 4
       right[1], // 5
-      right[2], // 6 right tip
+      right[2], // 6 right tip (exact distance L from left[2]!)
     ];
     // Re-center pts around (265, 205)
     const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
     const my = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-    pts.forEach((p) => { p.x += 275 - mx; p.y += 205 - my; });
+    pts.forEach((p) => { p.x += 265 - mx; p.y += 205 - my; });
     const edges = [
       [0, 1], [0, 2], [1, 2], [1, 3], [2, 3],
       [0, 4], [0, 5], [4, 5], [4, 6], [5, 6],
@@ -1925,8 +2198,8 @@ function m17(pg) {
     pg.clearBar();
     const modeToggle = pg.addToggleGroup({
       options: [
-        { id: "spindle", labelEn: "Moser 3-Color Trap", labelEs: "Trampa 3 Colores" },
-        { id: "floor", labelEn: "7-Color Floor & Stick", labelEs: "Piso de 7 Colores" },
+        { id: "spindle", labelEn: "3-Color Trap", labelEs: "Trampa 3 Colores" },
+        { id: "floor", labelEn: "7-Color Floor", labelEs: "Piso 7 Colores" },
       ],
       value: mode,
       onChange: (m) => {
@@ -1968,8 +2241,8 @@ function m17(pg) {
         },
       });
       const colorsBtn = pg.addButton({
-        labelEn: maxColors === 3 ? "Allow 4 Colors" : "Back to 3 Colors",
-        labelEs: maxColors === 3 ? "Permitir 4 Colores" : "Volver a 3 Colores",
+        labelEn: maxColors === 3 ? "Allow 4 Colors" : "Back to 3",
+        labelEs: maxColors === 3 ? "4 Colores" : "Solo 3",
         pressed: maxColors === 4,
         onClick: (btn) => {
           maxColors = maxColors === 3 ? 4 : 3;
@@ -1981,8 +2254,8 @@ function m17(pg) {
           btn.setAttribute("aria-pressed", String(maxColors === 4));
           if (fourthBrushBtn) fourthBrushBtn.hidden = maxColors < 4;
           colorsBtn.setLabels(
-            maxColors === 3 ? "Allow 4 Colors" : "Back to 3 Colors",
-            maxColors === 3 ? "Permitir 4 Colores" : "Volver a 3 Colores"
+            maxColors === 3 ? "Allow 4 Colors" : "Back to 3",
+            maxColors === 3 ? "4 Colores" : "Solo 3"
           );
           syncInsight();
         },
@@ -2128,6 +2401,9 @@ function m17(pg) {
       pts.forEach((p, i) => {
         const c = nodeColors[i];
         pg.circle(p.x, p.y, 19, c >= 0 ? brushCols[c] : pal.card, c >= 0 ? pal.card : pal.ink, 2.5);
+        if (typeof document !== "undefined" && document.activeElement === pg.canvas && i === cursorNode) {
+          pg.circle(p.x, p.y, 24, null, pal.ink, 2.2);
+        }
         pg.text(String(i + 1), p.x, p.y, { align: "center", baseline: "middle", size: 13, color: c >= 0 ? pal.card : pal.ink });
       });
 
@@ -2174,9 +2450,9 @@ function m17(pg) {
       const cB = pointColorAtFloor(bx, by);
       const match = cA === cB;
       pg.line(ax, ay, bx, by, pal.card, 7);
-      pg.line(ax, ay, bx, by, match ? "#dc2626" : "#111827", 3.5);
-      pg.circle(ax, ay, 7, pal.card, match ? "#dc2626" : "#111827", 2.5);
-      pg.circle(bx, by, 7, pal.card, match ? "#dc2626" : "#111827", 2.5);
+      pg.line(ax, ay, bx, by, match ? pal.minium : pal.ink, 3.5);
+      pg.circle(ax, ay, 7, pal.card, match ? pal.minium : pal.ink, 2.5);
+      pg.circle(bx, by, 7, pal.card, match ? pal.minium : pal.ink, 2.5);
       pg.pill(pg.L("DRAG THE 1-UNIT STICK", "ARRASTRA LA BARRA UNITARIA"), pg.W / 2, 26, { align: "center" });
     }
   });
@@ -2188,6 +2464,7 @@ function m17(pg) {
 function m18(pg) {
   let pegs = [];
   let dragIdx = -1;
+  let cursorPeg = 0;
 
   function loadSquare() {
     pegs = [];
@@ -2240,10 +2517,21 @@ function m18(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key >= "1" && ev.key <= "9") { cursorPeg = parseInt(ev.key, 10) - 1; return true; }
+    if (ev.key === "n" || ev.key === "N") { cursorPeg = (cursorPeg + 1) % 9; return true; }
+    if (ev.key === "p" || ev.key === "P") { cursorPeg = (cursorPeg + 8) % 9; return true; }
+    if (ev.key === "ArrowLeft") { pegs[cursorPeg].x = Math.max(55, pegs[cursorPeg].x - 14); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { pegs[cursorPeg].x = Math.min(460, pegs[cursorPeg].x + 14); syncInsight(); return true; }
+    if (ev.key === "ArrowUp") { pegs[cursorPeg].y = Math.max(55, pegs[cursorPeg].y - 14); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { pegs[cursorPeg].y = Math.min(355, pegs[cursorPeg].y + 14); syncInsight(); return true; }
+    return false;
+  });
+
   pg.onPointer({
     down: (pt) => {
       for (let i = 0; i < pegs.length; i++) {
-        if (dist2(pt.x, pt.y, pegs[i].x, pegs[i].y) < 24 * 24) { dragIdx = i; return; }
+        if (dist2(pt.x, pt.y, pegs[i].x, pegs[i].y) < 24 * 24) { dragIdx = i; cursorPeg = i; return; }
       }
     },
     move: (pt, d) => {
@@ -2259,6 +2547,7 @@ function m18(pg) {
   pg.setDraw(() => {
     const pal = pg.pal;
     pg.clear();
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.text(pg.L("DRAG ANY PEG TO WATCH DISTANCE COUNT JUMP", "ARRASTRA CUALQUIER CLAVIJA PARA VER CAMBIAR EL CONTEO"), 260, 36, { align: "center", size: 11, color: pal.slate });
 
     for (let i = 0; i < pegs.length; i++) {
@@ -2268,6 +2557,7 @@ function m18(pg) {
     }
     pegs.forEach((p, i) => {
       pg.circle(p.x, p.y, 12, i === dragIdx ? pal.minium : pal.prussian, pal.card, 2);
+      if (focused && i === cursorPeg) pg.circle(p.x, p.y, 16, null, pal.ink, 2);
     });
 
     const k = countDistinct();

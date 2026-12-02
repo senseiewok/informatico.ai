@@ -523,6 +523,8 @@ function a02(pg) {
   }
   syncInsight();
 
+  let cursorBeam = 0;
+
   pg.onPointer({
     click: (pt) => {
       const beams = buildBeams();
@@ -536,15 +538,28 @@ function a02(pg) {
         }
       }
       if (bestId >= 0) {
+        cursorBeam = bestId;
         removed[bestId] = !removed[bestId];
         syncInsight();
       }
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { cursorBeam = (cursorBeam + 1) % N; return true; }
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { cursorBeam = (cursorBeam + N - 1) % N; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      removed[cursorBeam] = !removed[cursorBeam];
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     const c2d = pg.c2d;
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.clear();
 
     const beams = buildBeams();
@@ -591,6 +606,9 @@ function a02(pg) {
           : pal.verdigris;
 
       // Halo gap creates woven over/under visual separation
+      if (focused && b.id === cursorBeam) {
+        pg.line(b.x0, b.y0, b.x1, b.y1, pal.ink, 13.5);
+      }
       pg.line(b.x0, b.y0, b.x1, b.y1, pal.bg, 11.5);
       pg.line(b.x0, b.y0, b.x1, b.y1, color, 7.5);
       pg.circle(b.x0, b.y0, 3.2, pal.card, color, 1.4);
@@ -747,18 +765,20 @@ function a03(pg) {
   }
   syncInsight();
 
-  const topVentBox = { x: 432, y: 36, w: 68, h: 26 };
-  const botVentBox = { x: 486, y: 306, w: 46, h: 32 };
+  const topVentBox = { x: 416, y: 36, w: 96, h: 26 };
+  const botVentBox = { x: 482, y: 306, w: 54, h: 32 };
 
   pg.onPointer({
     down: (pt) => {
       if (pt.x >= topVentBox.x - 16 && pt.x <= topVentBox.x + topVentBox.w + 16 && pt.y >= topVentBox.y - 12 && pt.y <= topVentBox.y + topVentBox.h + 16) {
         topOpen = !topOpen;
+        syncVentButtons();
         syncInsight();
         return;
       }
       if (pt.x >= botVentBox.x - 20 && pt.x <= botVentBox.x + botVentBox.w + 20 && pt.y >= botVentBox.y - 14 && pt.y <= botVentBox.y + botVentBox.h + 14) {
         bottomOpen = !bottomOpen;
+        syncVentButtons();
         syncInsight();
         return;
       }
@@ -816,7 +836,7 @@ function a03(pg) {
 
     // Top Exhaust Vent (clickable)
     pg.roundRect(topVentBox.x, topVentBox.y, topVentBox.w, topVentBox.h, 6, topOpen ? pal.verdigris : pal.minium, pal.ink, 1.5);
-    pg.text(topOpen ? pg.L("TOP: OPEN", "ARRIBA: ABIERTA") : pg.L("TOP: SHUT", "ARRIBA: CERRADA"), topVentBox.x + topVentBox.w / 2, topVentBox.y + 14, {
+    pg.text(topOpen ? pg.L("TOP: OPEN", "SUP: ABIERTA") : pg.L("TOP: SHUT", "SUP: CERRADA"), topVentBox.x + topVentBox.w / 2, topVentBox.y + 14, {
       align: "center",
       baseline: "middle",
       size: 10,
@@ -889,7 +909,7 @@ function a03(pg) {
     pg.text(`ΔT: +${dT.toFixed(1)} K`, 550, 222, { size: 12, font: "mono", color: pal.sienna });
     pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { size: 12, font: "mono", color: pal.ink });
     pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { size: 12, font: "mono", color: pal.prussian });
-    pg.text(`${ach.toFixed(1)} ACH`, 550, 294, { size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
+    pg.text(`${ach.toFixed(1)} ${pg.L("ACH", "ren/h")}`, 550, 294, { size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
 
     pg.pill(
       bothOpen ? pg.L("SOLAR CHIMNEY ACTIVE", "CHIMENEA SOLAR ACTIVA") : pg.L("FLOW BLOCKED", "FLUJO BLOQUEADO"),
@@ -985,6 +1005,12 @@ function a04(pg) {
     up: () => {
       dragging = false;
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { loadDist = clamp(loadDist - 0.08, 0.08, 0.92); distSlider.setValue(loadDist); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { loadDist = clamp(loadDist + 0.08, 0.08, 0.92); distSlider.setValue(loadDist); syncInsight(); return true; }
+    return false;
   });
 
   pg.setDraw(() => {
@@ -1184,6 +1210,15 @@ function a05(pg) {
         triggerClap(true);
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { clapX = clamp(clapX - 24, room.x + 24, room.x + room.w - 24); return true; }
+    if (ev.key === "ArrowRight") { clapX = clamp(clapX + 24, room.x + 24, room.x + room.w - 24); return true; }
+    if (ev.key === "ArrowUp") { clapY = clamp(clapY - 24, room.y + 24, room.y + room.h - 24); return true; }
+    if (ev.key === "ArrowDown") { clapY = clamp(clapY + 24, room.y + 24, room.y + room.h - 24); return true; }
+    if (ev.key === "Enter" || ev.key === " ") { triggerClap(true); return true; }
+    return false;
   });
 
   pg.startLoop((dt, elapsed) => {
@@ -1670,7 +1705,11 @@ function a07(pg) {
 
   pg.onPointer({
     down: (pt) => {
-      if (pt.y < 140) {
+      const sunX = pg.W / 2 + sunAz * 270;
+      const sunY = 46 + ((76 - sunElev) / 58) * 52;
+      const onSun = Math.hypot(pt.x - sunX, pt.y - sunY) < 34;
+      const onAnyWall = wallPolys.some((p) => pointInPoly(pt.x, pt.y, p));
+      if (onSun || (!onAnyWall && pt.y < 140)) {
         draggingSun = true;
         setSunFromPt(pt);
       }
@@ -1682,6 +1721,7 @@ function a07(pg) {
       draggingSun = false;
     },
     click: (pt) => {
+      if (draggingSun) return;
       for (let w = 0; w < 3; w++) {
         if (pointInPoly(pt.x, pt.y, wallPolys[w])) {
           wallIdx[w] = (wallIdx[w] + 1) % pigments.length;
@@ -1690,6 +1730,20 @@ function a07(pg) {
         }
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "1" || ev.key === "2" || ev.key === "3") {
+      const w = parseInt(ev.key, 10) - 1;
+      wallIdx[w] = (wallIdx[w] + 1) % pigments.length;
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowLeft") { sunAz = clamp(sunAz - 0.12, -0.98, 0.98); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { sunAz = clamp(sunAz + 0.12, -0.98, 0.98); syncInsight(); return true; }
+    if (ev.key === "ArrowUp") { sunElev = clamp(sunElev + 4, 18, 76); elevSlider.setValue(sunElev); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { sunElev = clamp(sunElev - 4, 18, 76); elevSlider.setValue(sunElev); syncInsight(); return true; }
+    return false;
   });
 
   pg.setDraw(() => {
@@ -1717,7 +1771,7 @@ function a07(pg) {
 
     // Draggable sun
     const sunX = pg.W / 2 + sunAz * 270;
-    const sunY = 38 + ((76 - sunElev) / 58) * 76;
+    const sunY = 46 + ((76 - sunElev) / 58) * 52;
     pg.circle(sunX, sunY, 17, "#fde047", "#d97706", 2);
     pg.text("☀", sunX, sunY + 1, { align: "center", baseline: "middle", size: 14, color: "#92400e" });
 
@@ -1785,12 +1839,13 @@ function a07(pg) {
       pg.text(pg.L(pig.en, pig.es), cxW, cyW, { align: "center", size: 11, color: txtCol });
     });
 
-    // Reflected bounce rays from sunlit wall onto floor/pool
+    // Reflected bounce rays from sunlit wall onto floor/pool (halo for high contrast)
     wallPolys.forEach((poly, w) => {
       if (wallIrr[w].direct > 0.34) {
         const cxW = poly.reduce((s, p) => s + p[0], 0) / 4;
         const cyW = poly.reduce((s, p) => s + p[1], 0) / 4;
-        pg.arrow(cxW, cyW + 26, 392, 304, pigments[wallIdx[w]].hex, 2.2, 7);
+        pg.arrow(cxW, cyW + 26, 392, 304, pal.card, 4.4, 9);
+        pg.arrow(cxW, cyW + 26, 392, 304, pigments[wallIdx[w]].hex, 2.4, 7);
       }
     });
 
@@ -2291,6 +2346,25 @@ function a10(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    const frac = clamp((lStep - lMin) / (lMax - lMin), 0, 1);
+    if (ev.key === "ArrowLeft") {
+      const n = Math.max(0, frac - 0.08);
+      lStep = lerp(lMin, lMax, n);
+      pullSlider.setValue(n);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowRight") {
+      const n = Math.min(1, frac + 0.08);
+      lStep = lerp(lMin, lMax, n);
+      pullSlider.setValue(n);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     const c2d = pg.c2d;
@@ -2465,6 +2539,12 @@ function a11(pg) {
         syncInsight();
       }
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") { loadIdx = Math.max(0, loadIdx - 1); syncInsight(); return true; }
+    if (ev.key === "ArrowRight") { loadIdx = Math.min(nSeg - 2, loadIdx + 1); syncInsight(); return true; }
+    return false;
   });
 
   pg.setDraw(() => {
@@ -2671,6 +2751,8 @@ function a12(pg) {
   }
   syncInsight();
 
+  let cursorCable = 0;
+
   pg.onPointer({
     click: (pt) => {
       const g = buildGeometry();
@@ -2684,14 +2766,27 @@ function a12(pg) {
         }
       }
       if (bestId >= 0) {
+        cursorCable = bestId;
         snipped[bestId] = !snipped[bestId];
         syncInsight();
       }
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowDown") { cursorCable = (cursorCable + 1) % 18; return true; }
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") { cursorCable = (cursorCable + 17) % 18; return true; }
+    if (ev.key === "Enter" || ev.key === " ") {
+      snipped[cursorCable] = !snipped[cursorCable];
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.clear();
 
     const g = buildGeometry();
@@ -2724,6 +2819,7 @@ function a12(pg) {
         pg.text("✂", mx, my + 2, { align: "center", baseline: "middle", size: 11, color: pal.minium });
       } else {
         const lw = 1.1 + (prestress / 120) * 1.4;
+        if (focused && c.id === cursorCable) pg.line(c.p1.x, c.p1.y, c.p2.x, c.p2.y, pal.ink, lw + 4);
         pg.line(c.p1.x, c.p1.y, c.p2.x, c.p2.y, pal.prussian, lw);
       }
     });
@@ -2842,6 +2938,12 @@ function a13(pg) {
     up: () => {
       dragging = false;
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowUp" || ev.key === "ArrowRight") { sagM = clamp(Number((sagM + 0.3).toFixed(1)), 1.5, 7.5); sagSlider.setValue(sagM); syncInsight(); return true; }
+    if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") { sagM = clamp(Number((sagM - 0.3).toFixed(1)), 1.5, 7.5); sagSlider.setValue(sagM); syncInsight(); return true; }
+    return false;
   });
 
   pg.startLoop((dt, elapsed) => {
@@ -3035,6 +3137,12 @@ function a14(pg) {
     up: () => {
       dragging = false;
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowUp" || ev.key === "ArrowRight") { twist = clamp(twist + 0.1, -1.0, 1.0); twistSlider.setValue(twist); syncInsight(); return true; }
+    if (ev.key === "ArrowDown" || ev.key === "ArrowLeft") { twist = clamp(twist - 0.1, -1.0, 1.0); twistSlider.setValue(twist); syncInsight(); return true; }
+    return false;
   });
 
   pg.setDraw(() => {
@@ -3265,6 +3373,8 @@ function a15(pg) {
   }
   syncInsight();
 
+  let cursorMast = 0;
+
   pg.onPointer({
     down: (pt) => {
       const z = solveNet();
@@ -3279,6 +3389,7 @@ function a15(pg) {
         }
       });
       activeMast = best;
+      if (best >= 0) cursorMast = best;
     },
     move: (pt, active) => {
       if (active && activeMast >= 0) {
@@ -3296,9 +3407,19 @@ function a15(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key >= "1" && ev.key <= "4") { cursorMast = parseInt(ev.key, 10) - 1; return true; }
+    if (ev.key === "ArrowLeft") { cursorMast = (cursorMast + 3) % 4; return true; }
+    if (ev.key === "ArrowRight") { cursorMast = (cursorMast + 1) % 4; return true; }
+    if (ev.key === "ArrowUp") { cornerH[cursorMast] = clamp(cornerH[cursorMast] + 10, 10, 132); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { cornerH[cursorMast] = clamp(cornerH[cursorMast] - 10, 10, 132); syncInsight(); return true; }
+    return false;
+  });
+
   pg.setDraw(() => {
     const pal = pg.pal;
     const c2d = pg.c2d;
+    const focused = typeof document !== "undefined" && document.activeElement === pg.canvas;
     pg.clear();
 
     const z = solveNet();
@@ -3359,7 +3480,8 @@ function a15(pg) {
     // Draggable mast caps
     masts.forEach((mt) => {
       pg.circle(mt.top[0], mt.top[1], 7.5, pal.minium, pal.card, 2);
-      pg.text(`${(mt.h / 9).toFixed(1)}m`, mt.top[0], mt.top[1] - 12, { align: "center", size: 10, font: "mono", color: pal.ink });
+      if (focused && mt.m === cursorMast) pg.circle(mt.top[0], mt.top[1], 12, null, pal.ink, 2);
+      pg.text(`${(mt.h / 9).toFixed(1)}m`, mt.top[0], Math.max(38, mt.top[1] - 12), { align: "center", size: 10, font: "mono", color: pal.ink });
     });
 
     // Right readout panel
@@ -3543,6 +3665,13 @@ function a16(pg) {
     },
   });
 
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { dtStep = clamp(Number((dtStep + 0.01).toFixed(3)), 0.02, 0.22); dtSlider.setValue(dtStep); syncInsight(); return true; }
+    if (ev.key === "ArrowLeft") { dtStep = clamp(Number((dtStep - 0.01).toFixed(3)), 0.02, 0.22); dtSlider.setValue(dtStep); syncInsight(); return true; }
+    if (ev.key === "Enter" || ev.key === " ") { dropWeight(loadI, loadJ, -54); return true; }
+    return false;
+  });
+
   pg.startLoop((dt, elapsed) => {
     const pal = pg.pal;
     const c2d = pg.c2d;
@@ -3697,16 +3826,16 @@ function a17(pg) {
     down: (pt) => {
       if (pt.x < 530) {
         dragging = true;
-        const distFromMid = Math.abs(pt.x - 275);
-        squeeze = clamp(1 - distFromMid / 215, 0, 0.42);
+        const distFromMid = Math.abs(pt.x - 276);
+        squeeze = clamp(1 - distFromMid / 186, 0, 0.42);
         squeezeSlider.setValue(squeeze);
         syncInsight();
       }
     },
     move: (pt, active) => {
       if (active && dragging) {
-        const distFromMid = Math.abs(pt.x - 275);
-        squeeze = clamp(1 - distFromMid / 215, 0, 0.42);
+        const distFromMid = Math.abs(pt.x - 276);
+        squeeze = clamp(1 - distFromMid / 186, 0, 0.42);
         squeezeSlider.setValue(squeeze);
         syncInsight();
       }
@@ -3714,6 +3843,12 @@ function a17(pg) {
     up: () => {
       dragging = false;
     },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") { squeeze = clamp(squeeze - 0.04, 0, 0.42); squeezeSlider.setValue(squeeze); syncInsight(); return true; }
+    if (ev.key === "ArrowRight" || ev.key === "ArrowUp") { squeeze = clamp(squeeze + 0.04, 0, 0.42); squeezeSlider.setValue(squeeze); syncInsight(); return true; }
+    return false;
   });
 
   pg.setDraw(() => {

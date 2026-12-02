@@ -46,6 +46,9 @@ class PlaygroundStaticContractTests(unittest.TestCase):
         all_slugs = [f["slug"] for p in PILLARS for f in FOLIOS_BY_PILLAR[p]]
         self.assertEqual(len(all_slugs), 65)
         self.assertEqual(set(PLAYGROUNDS_META.keys()), set(all_slugs))
+        valid_archetypes = {"challenge", "toy", "sensory", "comparator", "sandbox", "stepper"}
+        for slug, meta in PLAYGROUNDS_META.items():
+            self.assertIn(meta["archetype"], valid_archetypes, f"Invalid archetype for {slug}")
 
         for p in PILLARS:
             js_path = MODULES / f"playgrounds-{p}.mjs"
@@ -63,22 +66,22 @@ class PlaygroundStaticContractTests(unittest.TestCase):
             "nuestro " + "laboratorio",
         ])
         forbidden_claims = re.compile(
-            rf"\b(?:VERIFIED|CERTIFIED|GUARANTEED|PROVEN|QED|STERILE|ERADICAT|{leak_words})\b",
+            rf"\b(?:VERIFIED|CERTIFIED|GUARANTEED|PROVEN|QED|STERILE|ERADICAT|CURE|CURED|CURING|{leak_words})\b",
             re.IGNORECASE,
         )
-        for name in (
+        targets = [MODULES / name for name in (
             "playground-host.mjs",
             "playgrounds-math.mjs",
             "playgrounds-architecture.mjs",
             "playgrounds-engineering.mjs",
             "playgrounds-physics.mjs",
-        ):
-            p = MODULES / name
+        )] + [ROOT / "tools" / "folios" / "playgrounds_meta.py"]
+        for p in targets:
             txt = p.read_text(encoding="utf-8")
             m_dom = forbidden_dom.search(txt)
-            self.assertIsNone(m_dom, f"CSP violation {m_dom.group(0) if m_dom else ''} in {name}")
+            self.assertIsNone(m_dom, f"CSP violation {m_dom.group(0) if m_dom else ''} in {p.name}")
             m_clm = forbidden_claims.search(txt)
-            self.assertIsNone(m_clm, f"Forbidden claim/leak token {m_clm.group(0) if m_clm else ''} in {name}")
+            self.assertIsNone(m_clm, f"Forbidden claim/leak token {m_clm.group(0) if m_clm else ''} in {p.name}")
 
     def test_all_130_en_and_es_pages_mount_playground_and_deep_lab(self) -> None:
         for p in PILLARS:
@@ -124,7 +127,9 @@ class PlaygroundBrowserSmokeTests(unittest.TestCase):
                     for vp in ({"width": 1440, "height": 900}, {"width": 375, "height": 812}):
                         page = browser.new_page(viewport=vp)
                         errors: list[str] = []
+                        console_errs: list[str] = []
                         page.on("pageerror", lambda e: errors.append(str(e)))
+                        page.on("console", lambda m: console_errs.append(m.text) if m.type == "error" else None)
                         for route in routes:
                             if vp["width"] < 500 and route not in ("/math/m17/", "/architecture/a07/", "/physics/p07/"):
                                 continue
@@ -169,6 +174,45 @@ class PlaygroundBrowserSmokeTests(unittest.TestCase):
                                 is_open = page.evaluate("() => document.querySelector('details.tp-deep-lab-drawer')?.open === true")
                                 self.assertTrue(is_open, route)
                             self.assertEqual(errors, [], f"Page errors on {route}: {errors}")
+                            self.assertEqual(console_errs, [], f"Console errors on {route}: {console_errs}")
+
+                        # Council regressions check (desktop): Deep Lab Dark Mode WebGL2, M.10 Betti-1, M.16 9-cap, M.17 keyboard
+                        if vp["width"] > 1000:
+                            page.goto(f"http://127.0.0.1:{port}/math/m17/", wait_until="load")
+                            page.wait_for_timeout(250)
+                            page.evaluate("() => { document.documentElement.setAttribute('data-theme', 'blueprint'); document.documentElement.setAttribute('data-plate-theme', 'dark'); }")
+                            page.locator("summary.tp-deep-lab-summary").click()
+                            page.wait_for_timeout(300)
+                            wgl_info = page.evaluate(
+                                """() => {
+                                  const w = document.querySelector('canvas.tp-webgl-canvas');
+                                  if (!w) return { ok: false };
+                                  const rect = w.getBoundingClientRect();
+                                  return { ok: true, cw: w.clientWidth, ch: w.clientHeight, w: w.width, h: w.height, rw: rect.width };
+                                }"""
+                            )
+                            self.assertTrue(wgl_info["ok"], "Missing WebGL2 canvas on /math/m17/")
+                            self.assertGreater(wgl_info["cw"], 200)
+                            self.assertGreater(wgl_info["ch"], 150)
+
+                            page.locator("canvas.tp-pg-canvas").focus()
+                            page.keyboard.press("Enter")
+                            page.wait_for_timeout(120)
+                            m17_txt = page.locator(".tp-pg-insight").inner_text()
+                            self.assertIn("clash", m17_txt.lower())
+
+                            page.goto(f"http://127.0.0.1:{port}/math/m10/", wait_until="load")
+                            page.wait_for_timeout(250)
+                            page.locator(".tp-pg-range").fill("120")
+                            page.locator(".tp-pg-range").dispatch_event("input")
+                            page.wait_for_timeout(120)
+                            m10_txt = page.locator(".tp-pg-insight").inner_text()
+                            self.assertIn("0 open loop(s)", m10_txt)
+
+                            page.goto(f"http://127.0.0.1:{port}/math/m16/", wait_until="load")
+                            page.wait_for_timeout(250)
+                            m16_txt = page.locator(".tp-pg-insight").inner_text()
+                            self.assertIn("9 tiles chosen", m16_txt)
                         page.close()
                     browser.close()
             finally:

@@ -1080,7 +1080,34 @@ export function initPlateWebGL(scope = document) {
 
     function getTheme() {
       const root = document.documentElement;
-      return (root.getAttribute("data-theme") === "blueprint" || root.getAttribute("data-theme") === "dark") ? 1.0 : 0.0;
+      return (
+        root.getAttribute("data-theme") === "blueprint" ||
+        root.getAttribute("data-theme") === "dark" ||
+        root.getAttribute("data-plate-theme") === "dark"
+      ) ? 1.0 : 0.0;
+    }
+
+    function drawCurrentFrame() {
+      if (currentMode > 1) return;
+      resize();
+      gl.useProgram(program);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+      gl.enableVertexAttribArray(aPosLoc);
+      gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
+
+      gl.uniform2f(uResLoc, canvas.width, canvas.height);
+      gl.uniform1f(uTimeLoc, simTimeSec);
+      gl.uniform2f(uRotLoc, rotX, rotY);
+      gl.uniform1f(uAffLoc, getAffinity());
+      gl.uniform1f(uBiasLoc, getBias());
+      gl.uniform1f(uThemeLoc, getTheme());
+      if (uPillarLoc !== null) gl.uniform1f(uPillarLoc, pillarIndex);
+      if (uFolioLoc !== null) gl.uniform1f(uFolioLoc, folioNum);
+      if (uModeLoc !== null) gl.uniform1f(uModeLoc, currentMode === 1 ? 1.0 : 0.0);
+      if (uZoomLoc !== null) gl.uniform1f(uZoomLoc, camZoom);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
 
     function render(now) {
@@ -1097,30 +1124,42 @@ export function initPlateWebGL(scope = document) {
         simTimeSec += dt * 0.35;
       }
 
-      if (currentMode <= 1) {
-        resize();
-        gl.useProgram(program);
-
-        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
-        gl.enableVertexAttribArray(aPosLoc);
-        gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
-
-        gl.uniform2f(uResLoc, canvas.width, canvas.height);
-        gl.uniform1f(uTimeLoc, simTimeSec);
-        gl.uniform2f(uRotLoc, rotX, rotY);
-        gl.uniform1f(uAffLoc, getAffinity());
-        gl.uniform1f(uBiasLoc, getBias());
-        gl.uniform1f(uThemeLoc, getTheme());
-        if (uPillarLoc !== null) gl.uniform1f(uPillarLoc, pillarIndex);
-        if (uFolioLoc !== null) gl.uniform1f(uFolioLoc, folioNum);
-        if (uModeLoc !== null) gl.uniform1f(uModeLoc, currentMode === 1 ? 1.0 : 0.0);
-        if (uZoomLoc !== null) gl.uniform1f(uZoomLoc, camZoom);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
+      drawCurrentFrame();
 
       animId = requestAnimationFrame(render);
     }
+
+    const syncViewportAndTheme = () => {
+      if (currentMode <= 1 && canvas.clientWidth > 0 && canvas.clientHeight > 0) {
+        drawCurrentFrame();
+        if (isIntersecting && !animId) {
+          lastNow = performance.now();
+          animId = requestAnimationFrame(render);
+        }
+      }
+    };
+
+    window.addEventListener("resize", syncViewportAndTheme);
+    const parentDrawer = canvas.closest("details.tp-deep-lab-drawer");
+    if (parentDrawer) {
+      parentDrawer.addEventListener("toggle", () => {
+        if (parentDrawer.open) {
+          requestAnimationFrame(syncViewportAndTheme);
+        }
+      });
+    }
+    const themeObserver = new MutationObserver((muts) => {
+      for (const m of muts) {
+        if (m.attributeName === "data-theme" || m.attributeName === "data-plate-theme") {
+          syncViewportAndTheme();
+          break;
+        }
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-plate-theme"],
+    });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {

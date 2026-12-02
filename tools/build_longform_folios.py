@@ -951,7 +951,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <div class="tp-pg-prompt" data-en="{esc(pg["prompt_en"])}" data-es="{esc(pg["prompt_es"])}">{esc(pg["prompt_en"])}</div>
           </header>
           <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" tabindex="0" aria-label="{esc(pg["aria_en"])}" data-aria-en="{esc(pg["aria_en"])}" data-aria-es="{esc(pg["aria_es"])}"></canvas>
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(pg["aria_en"])}" data-aria-en="{esc(pg["aria_en"])}" data-aria-es="{esc(pg["aria_es"])}"></canvas>
           </div>
           <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
           <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
