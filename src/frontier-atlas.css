@@ -105,9 +105,9 @@
 .fa-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-  padding: 0.9rem 1rem;
+  gap: 0.42rem;
+  margin-bottom: 0.65rem;
+  padding: 0.52rem 0.8rem;
   background: var(--tp-vellum);
   border: 1px solid var(--tp-rule);
   border-radius: 10px;
@@ -117,17 +117,17 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.35rem;
 }
 
 .fa-control-label {
   font-family: var(--tp-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--tp-slate);
-  margin-right: 0.35rem;
+  margin-right: 0.3rem;
 }
 
 .fa-btn {
@@ -136,10 +136,10 @@
   background: var(--tp-stone);
   color: var(--tp-ink);
   font-family: var(--tp-font-ui);
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  line-height: 1.25;
-  padding: 0.42rem 0.72rem;
+  line-height: 1.2;
+  padding: 0.34rem 0.62rem;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -182,7 +182,7 @@
 
 .fa-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(320px, 23vw, 400px);
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 24vw, 440px);
   gap: 1rem;
   align-items: start;
 }
@@ -204,12 +204,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.9rem;
+  gap: 0.35rem 0.65rem;
+  padding: 0.42rem 0.75rem;
   border-bottom: 1px solid var(--tp-rule);
   background: var(--tp-mortar);
   font-family: var(--tp-font-mono);
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   color: var(--tp-graphite);
 }
 
@@ -224,7 +224,7 @@
 .fa-legend-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 .fa-legend-item {
@@ -251,6 +251,15 @@
   width: 100%;
   height: auto;
   background: var(--tp-vellum);
+}
+
+@media (min-width: 769px) {
+  .fa-svg {
+    max-height: clamp(380px, calc(100dvh - 18.5rem), 900px);
+  }
+  .fa-workbench.is-map-fullwidth .fa-svg {
+    max-height: clamp(420px, calc(100dvh - 15.5rem), 980px);
+  }
 }
 
 /* Elevation contour zones & MSC2020 Field Territories */
