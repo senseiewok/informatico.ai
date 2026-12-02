@@ -139,6 +139,19 @@ export function initFullscreenControls(scope = document) {
 }
 
 /**
+ * Open the Layer 2 Deep Lab drawer when the reader explicitly engages an Act II
+ * inline scrubber or equation chip that controls Plate A/B inside the drawer.
+ */
+function ensureDeepLabOpen(targetEl) {
+  const drawer = targetEl && typeof targetEl.closest === "function"
+    ? targetEl.closest("details.tp-deep-lab-drawer")
+    : null;
+  if (drawer && !drawer.open) {
+    drawer.open = true;
+  }
+}
+
+/**
  * Bret Victor Explorable In-Sentence Scrubbable Tokens (.tp-scrub)
  */
 export function initScrubbableTokens(scope = document) {
@@ -200,6 +213,7 @@ export function initScrubbableTokens(scope = document) {
 
     const onPointerDown = (e) => {
       if (!activeSlider) return;
+      ensureDeepLabOpen(activeSlider);
       isDragging = true;
       startX = e.clientX;
       startVal = parseFloat(activeSlider.value) || 0;
@@ -242,10 +256,12 @@ export function initScrubbableTokens(scope = document) {
       let cur = parseFloat(activeSlider.value) || 0;
       if (e.key === "ArrowRight" || e.key === "ArrowUp") {
         e.preventDefault();
+        ensureDeepLabOpen(activeSlider);
         activeSlider.value = Math.min(max, cur + step);
         activeSlider.dispatchEvent(new Event("input", { bubbles: true }));
       } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
         e.preventDefault();
+        ensureDeepLabOpen(activeSlider);
         activeSlider.value = Math.max(min, cur - step);
         activeSlider.dispatchEvent(new Event("input", { bubbles: true }));
       }
@@ -1363,6 +1379,10 @@ export function initPlateSolvers(scope = document) {
     chip.addEventListener("mouseleave", () => setHighlight(false));
     chip.addEventListener("focus", () => setHighlight(true));
     chip.addEventListener("blur", () => setHighlight(false));
+    chip.addEventListener("click", () => {
+      if (targetId) ensureDeepLabOpen(document.getElementById(targetId));
+      setHighlight(true);
+    });
   });
 
   // 2. Ciechanowski 4-Stage Stepper Buttons
