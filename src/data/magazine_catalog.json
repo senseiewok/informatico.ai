@@ -5084,7 +5084,7 @@
         "category_code": "P",
         "colophon": {
           "benchmarks": "Q = 1.20 μL/min · K = 0.45 S/m ⇒ d_drop = 2.42 μm (fixed reference) · q/q_R = 0.68 (assumed)",
-          "bridge": "Follows P.03/P.04/P.06 · Spraying step only; cargo survival not modelled",
+          "bridge": "Follows P.03/P.04/P.06 · Spraying step only; cargo survival not modeled",
           "identifier": "P.09 · Taylor Cone EHD & Rayleigh Aerosol Physics",
           "kernels": "Taylor P_{1/2}(cos θ_0) = 0 (49.3°) · Rayleigh Limit q_R · Gañán-Calvo Jet"
         },
@@ -5127,8 +5127,8 @@
           {
             "date": "2026-11-28",
             "edition": "REV 1.1",
-            "opus": "Grounding pass: Taylor zero recomputed (130.7099°, 49.29°); the Gañán-Calvo scale with water properties gives 0.36 μm at the benchmark, so the 2.42 μm reference is labelled as fixed; charge ratio labelled as assumed.",
-            "summary": "REV 1.1 (2026-11-28): removed an invented 1964 laboratory scene, two citations unrelated to electrospray, unsourced nebulizer figures and a \"verified\" device claim; fixed the capillary time formula; labelled fixed and assumed readouts; added DOIs for Rayleigh, Gañán-Calvo and Fenn; added the not-a-device-design boundary."
+            "opus": "Grounding pass: Taylor zero recomputed (130.7099°, 49.29°); the Gañán-Calvo scale with water properties gives 0.36 μm at the benchmark, so the 2.42 μm reference is labeled as fixed; charge ratio labeled as assumed.",
+            "summary": "REV 1.1 (2026-11-28): removed an invented 1964 laboratory scene, two citations unrelated to electrospray, unsourced nebulizer figures and a \"verified\" device claim; fixed the capillary time formula; labeled fixed and assumed readouts; added DOIs for Rayleigh, Gañán-Calvo and Fenn; added the not-a-device-design boundary."
           },
           {
             "date": "2026-11-03",
@@ -5152,7 +5152,7 @@
           "kicker": "SIDENOTE P.09-A · WHY LEGENDRE ORDER ν = 1/2 FIXES 49.3 DEGREES"
         },
         "sidenote_2": {
-          "body": "This folio models droplet size and charge only. How much encapsulated mRNA survives spraying is not modelled; it has to be measured for each formulation and device.",
+          "body": "This folio models droplet size and charge only. How much encapsulated mRNA survives spraying is not modeled; it has to be measured for each formulation and device.",
           "kicker": "SIDENOTE P.09-B · WHAT THIS FOLIO DOES NOT MODEL"
         },
         "skill": {
@@ -5195,9 +5195,9 @@
           "Stage 1 (Taylor Equipotential Cone Equilibrium, DOI 10.1098/rspa.1964.0151): Balancing Maxwell electrostatic stress ½ ε_0 E_n² against Laplace pressure γ cot α / r fixes P_{1/2}(cos 130.7°) = 0 and θ_T = 49.3°.",
           "Stage 2 (Gañán-Calvo Apex Cone-Jet Necking, DOI 10.1103/PhysRevLett.79.217): Charge relaxation τ_e = ε / K sets how fast charge reaches the surface as a thin jet leaves the cone tip.",
           "Stage 3 (Droplet Size in the 1.5–3.5 μm Window): At Q = 1.20 μL/min and K = 0.45 S/m the page sets a fixed reference droplet of 2.42 μm and rescales it as Q^(1/2) K^(-1/6). The scaling law itself, with water properties and a prefactor of one, gives about 0.36 μm here.",
-          "Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modelled here."
+          "Stage 4 (Rayleigh Fission Guard, Continuing P.06): Holds an assumed droplet charge ratio q / q_R = 0.68 < 1.00, below the Rayleigh limit. How much encapsulated cargo survives spraying is not modeled here."
         ],
-        "subtitle": "Completing the biophysical delivery sequence of Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor's P_{1/2}(cos θ_0) = 0 equilibrium cone and Rayleigh charge limits govern precision aerosol generation.",
+        "subtitle": "Following Folios P.03, P.04, and P.06: how Sir Geoffrey Taylor's 49.3-degree equilibrium cone and Lord Rayleigh's charge limit govern electrospray droplet physics.",
         "title": "Electrohydrodynamic Taylor Cones (49.3°), Rayleigh Fission Limits & Precision Monodisperse Aerosol Jet Physics",
         "volume": 5,
         "volume_code": "VOL. 05",
