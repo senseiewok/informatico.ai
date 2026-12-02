@@ -23,7 +23,7 @@ SRC = ROOT / "src"
 HTACCESS_PATH = ROOT / "deploy" / "htaccess.txt"
 
 AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
-AUDIT_ROUTES = ["", "math/", "math/m01/", "es-mx/math/m01/", "physics/p01/", "about/"]
+AUDIT_ROUTES = ["", "math/", "math/m01/", "es-mx/math/m01/", "physics/p01/", "atlas/", "es-mx/atlas/", "about/"]
 # The dark run also covers the hubs that carry the sections moved off the cover (magazine pass, phase 2).
 DARK_AUDIT_ROUTES = AUDIT_ROUTES + ["physics/", "toolchain/", "bounties/", "essays/", "engineering/"]
 # What the masthead's Dark button sets on <html> (src/modules/theme-plate.mjs): both attributes, not one.

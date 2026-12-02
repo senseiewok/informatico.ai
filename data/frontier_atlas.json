@@ -1,0 +1,2497 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-01",
+  "drawing_choices": {
+    "en": "Vertical elevation encodes epistemic standing, not importance or timeline. The upper ridge holds machine-checked theorems, arithmetic checks, or replicated measurements; the mid-slope holds constructive bounds and single-group leads; the lower basin holds proposed conjectures and open frontiers. Horizontal positions keep domains readable and carry no metric distance. Contours and ridgelines are visual framing.",
+    "es": "La elevación vertical codifica el estado epistémico, no la importancia ni una línea de tiempo. La cresta superior reúne teoremas revisados en máquina, cotas aritméticas o mediciones replicadas; la ladera media reúne cotas constructivas e indicios de un solo grupo; la cuenca inferior reúne conjeturas propuestas y fronteras abiertas. La posición horizontal ordena dominios sin distancia métrica. Las curvas de nivel son marco visual."
+  },
+  "nodes": [
+    {
+      "id": "m01",
+      "code": "M.01",
+      "domain": "math",
+      "x": 115,
+      "y": 78,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R3"
+      ],
+      "title_en": "Modularity Lifting & Lean 4 Fermat Project",
+      "title_es": "Levantamiento de Modularidad y Proyecto Fermat en Lean 4",
+      "short_en": "FLT & Lean 4",
+      "short_es": "UTF y Lean 4",
+      "summary_en": "Builds on Wiles's 1995 modularity proof while testing how large Lean 4 theorem trees organize long arithmetic arguments for machine kernel replay.",
+      "summary_es": "Parte de la demostración de modularidad de Wiles (1995) y examina cómo los árboles formales en Lean 4 organizan argumentos aritméticos extensos para su revisión en el núcleo.",
+      "href": "math/m01/",
+      "primary_doi": "10.2307/2118559",
+      "source_ref": "Wiles (1995) · Fermat Lean 4 tree",
+      "checks": [
+        {
+          "type": "formal_proof",
+          "ref": "Fermat Lean 4 Challenge.lean (pinned in M.12)"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.2307/2118559"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 78,
+        "checker_coverage": 95,
+        "note_en": "Once definitions match mathematics, the Lean 4 kernel checks every tactic step without trusting the search model.",
+        "note_es": "Cuando las definiciones coinciden con la matemática, el núcleo de Lean 4 revisa cada táctica sin confiar en el modelo de búsqueda."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Swap a real axiom for sorryAx",
+        "title_es": "Cambiar un axioma estándar por sorryAx",
+        "shallow_claim_en": "A file compiles with exit code 0 if you only check that Lean finishes without hard errors.",
+        "shallow_claim_es": "Un archivo compila con salida 0 si solo revisas que Lean termine sin errores fatales.",
+        "defect_kind": "sorryAx axiom leak",
+        "verifier_catches_en": "#print axioms flags sorryAx or a custom assumption immediately; the kernel never hides an unfinished branch.",
+        "verifier_catches_es": "#print axioms exhibe sorryAx o cualquier axioma propio al instante; el núcleo nunca oculta una rama incompleta.",
+        "cli_command": "python tools/check_frontier_atlas.py"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Whole-tree local rebuild not run on site",
+          "label_es": "Árbol completo no recompilado en el sitio",
+          "detail_en": "Informatico.ai cites the repository's own README counts rather than rebuilding all 60,475 modules locally.",
+          "detail_es": "Informatico.ai cita los conteos del README del repositorio en lugar de recompilar localmente los 60,475 módulos."
+        }
+      ],
+      "territory": "foundations_logic",
+      "tx": 98,
+      "ty": 94,
+      "qx": 122,
+      "qy": 82
+    },
+    {
+      "id": "m12",
+      "code": "M.12",
+      "domain": "math",
+      "x": 230,
+      "y": 156,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R3"
+      ],
+      "title_en": "Reading a Machine-Checked Proof",
+      "title_es": "Cómo leer una demostración verificada por máquina",
+      "short_en": "Lean Kernel",
+      "short_es": "Núcleo Lean",
+      "summary_en": "Shows how a tiny independent type kernel replays proof terms and why reading the theorem statement and #print axioms output always comes first.",
+      "summary_es": "Muestra cómo un núcleo pequeño e independiente reproduce términos de prueba y por qué leer el enunciado y #print axioms siempre va primero.",
+      "href": "math/m12/",
+      "primary_doi": "10.2307/2118559",
+      "source_ref": "Lean 4.36.0 · nanoda comparator",
+      "checks": [
+        {
+          "type": "formal_proof",
+          "ref": "Challenge.lean + math_reading_tools.json"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/math/m12/verify_m12_reading_proof.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 72,
+        "checker_coverage": 98,
+        "note_en": "Separate checkers such as nanoda replay exported kernel terms without running tactics or trusting AI search.",
+        "note_es": "Verificadores independientes como nanoda reproducen términos exportados sin ejecutar tácticas ni confiar en la búsqueda de IA."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Misstate the top-level theorem",
+        "title_es": "Alterar el enunciado principal",
+        "shallow_claim_en": "A theorem passes the kernel with zero sorryAx even if a premise like Nat.sub underflow makes it vacuous.",
+        "shallow_claim_es": "Un teorema pasa el núcleo sin sorryAx aunque una premisa como resta natural truncada lo vuelva vacío.",
+        "defect_kind": "misstated formal spec",
+        "verifier_catches_en": "M.12's statement strip flags mismatches between the English claim and the Lean signature before any proof is trusted.",
+        "verifier_catches_es": "La tira de enunciados de M.12 detecta discrepancias entre la afirmación en prosa y la firma en Lean antes de aceptar la prueba.",
+        "cli_command": "python skills/math/m12/verify_m12_reading_proof.py --planted-defect"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Statement drift risk",
+          "label_es": "Riesgo de desvío en el enunciado",
+          "detail_en": "Kernel checking alone cannot detect when a formal definition fails to match the informal mathematical question.",
+          "detail_es": "La revisión del núcleo por sí sola no detecta si una definición formal no corresponde a la pregunta matemática informal."
+        }
+      ],
+      "territory": "foundations_logic",
+      "tx": 238,
+      "ty": 128,
+      "qx": 128,
+      "qy": 408
+    },
+    {
+      "id": "b06",
+      "code": "B.06",
+      "domain": "math",
+      "x": 345,
+      "y": 78,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R3",
+        "P-DERIV"
+      ],
+      "title_en": "PhysLean Gauge Anomalies & Quantum Criticality",
+      "title_es": "Anomalías Gauge en PhysLean y Criticidad Cuántica",
+      "short_en": "PhysLean",
+      "short_es": "PhysLean",
+      "summary_en": "Formalizes Standard Model anomaly cancellation equations in Lean 4 alongside tensor-network entanglement scaling checks.",
+      "summary_es": "Formaliza en Lean 4 las ecuaciones de cancelación de anomalías del Modelo Estándar junto con verificaciones de entrelazamiento en redes tensoriales.",
+      "href": "bounties/b06/",
+      "primary_doi": "10.1016/j.cpc.2024.109457",
+      "source_ref": "Tooby-Smith (2024) · PhysLean",
+      "checks": [
+        {
+          "type": "formal_proof",
+          "ref": "HEPLean/PhysLean anomaly cancellation"
+        },
+        {
+          "type": "own_script",
+          "ref": "bounties/bounty_m2_physlean_itensor_quantum_gauge.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 74,
+        "checker_coverage": 92,
+        "note_en": "Hypercharge cubic trace cancellation is machine-checked algebraically, while tensor-network numerics stay model-scoped.",
+        "note_es": "La cancelación cúbica de hipercarga se revisa algebraicamente por máquina, mientras la red tensorial queda acotada al modelo."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Perturb a fermion hypercharge",
+        "title_es": "Perturbar una hipercarga fermiónica",
+        "shallow_claim_en": "Linear charge sum alone still vanishes for several unphysical assignments.",
+        "shallow_claim_es": "La suma lineal de cargas por sí sola sigue anulándose para varias asignaciones no físicas.",
+        "defect_kind": "cubic anomaly violation",
+        "verifier_catches_en": "The cubic trace invariant Tr[Y^3] jumps away from 0.000000000000 and fails the gauge anomaly check.",
+        "verifier_catches_es": "El invariante cúbico Tr[Y^3] deja de ser 0.000000000000 y falla la verificación de anomalía gauge.",
+        "cli_command": "python bounties/bounty_m2_physlean_itensor_quantum_gauge.py"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Beyond-SM extensions remain open",
+          "label_es": "Extensiones fuera del Modelo Estándar abiertas",
+          "detail_en": "Formal anomaly cancellation covers the chosen charge representation; it does not select nature's full particle spectrum.",
+          "detail_es": "La cancelación formal cubre la representación elegida; no selecciona por sí sola el espectro completo de la naturaleza."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 724,
+      "ty": 174,
+      "qx": 858,
+      "qy": 82
+    },
+    {
+      "id": "m04",
+      "code": "M.04",
+      "domain": "math",
+      "x": 465,
+      "y": 156,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R3",
+        "R4"
+      ],
+      "title_en": "Polynomial Freiman–Ruzsa (PFR) & Equational Graph",
+      "title_es": "Freiman–Ruzsa Polinomial (PFR) y Grafo Ecuacional",
+      "short_en": "PFR & Magmas",
+      "short_es": "PFR y Magmas",
+      "summary_en": "Pairs Gowers–Green–Manners–Tao's machine-checked PFR entropy proof in Lean 4 with a 22-million-edge implication graph across equational magma laws.",
+      "summary_es": "Reúne la demostración entrópica de PFR verificada en Lean 4 con un grafo de implicaciones de 22 millones de aristas entre leyes ecuacionales de magmas.",
+      "href": "math/m04/",
+      "primary_doi": "10.4007/annals.2025.201.2.5",
+      "source_ref": "GGMT (2025) · teorth/pfr",
+      "checks": [
+        {
+          "type": "formal_proof",
+          "ref": "teorth/pfr Lean 4 formalization"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.4007/annals.2025.201.2.5"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 80,
+        "checker_coverage": 94,
+        "note_en": "Lean 4 checked the PFR theorem and counterexample witnesses across millions of equational edges.",
+        "note_es": "Lean 4 revisó el teorema PFR y testigos de contraejemplo a través de millones de aristas ecuacionales."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop submodularity in entropy calculus",
+        "title_es": "Omitir submodularidad en el cálculo entrópico",
+        "shallow_claim_en": "A heuristic bound can look plausible on small F_2^n samples without holding in general.",
+        "shallow_claim_es": "Una cota heurística puede parecer válida en muestras pequeñas de F_2^n sin cumplirse en general.",
+        "defect_kind": "entropy inequality slip",
+        "verifier_catches_en": "The parity checker flags violations of Ruzsa distance triangle properties immediately.",
+        "verifier_catches_es": "El verificador de paridad detecta de inmediato violaciones de la desigualdad triangular de Ruzsa.",
+        "cli_command": "python -m unittest tests.test_m04_solver_parity"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Exponent optimality remains active",
+          "label_es": "Optimalidad del exponente sigue abierta",
+          "detail_en": "Marton's conjecture over F_2^n is settled with polynomial constant, while sharp exponents over general abelian groups remain active research.",
+          "detail_es": "La conjetura de Marton en F_2^n quedó resuelta con constante polinomial, pero los exponentes óptimos en grupos abelianos generales siguen en estudio."
+        }
+      ],
+      "territory": "foundations_logic",
+      "tx": 104,
+      "ty": 182,
+      "qx": 276,
+      "qy": 444
+    },
+    {
+      "id": "m05",
+      "code": "M.05",
+      "domain": "math",
+      "x": 575,
+      "y": 78,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R1",
+        "R3"
+      ],
+      "title_en": "Neuro-Symbolic Deductive Search (AlphaGeometry)",
+      "title_es": "Búsqueda Deductiva Neuro-Simbólica (AlphaGeometry)",
+      "short_en": "AlphaGeom.",
+      "short_es": "AlphaGeom.",
+      "summary_en": "Pairs a neural auxiliary-construction proposer with an exact symbolic deductive database so every geometry step is machine-checked.",
+      "summary_es": "Combina un generador neuronal de trazos auxiliares con una base deductiva simbólica exacta para que cada paso geométrico quede verificado.",
+      "href": "math/m05/",
+      "primary_doi": "10.1038/s41586-023-06747-5",
+      "source_ref": "Trinh et al. (Nature 2024)",
+      "checks": [
+        {
+          "type": "formal_proof",
+          "ref": "Symbolic DD+AR deductive engine"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/s41586-023-06747-5"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 88,
+        "checker_coverage": 92,
+        "note_en": "The language model only suggests auxiliary points; the symbolic engine decides deduction.",
+        "note_es": "El modelo de lenguaje solo sugiere puntos auxiliares; el motor simbólico decide la deducción."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Inject a degenerate collinear point",
+        "title_es": "Inyectar un punto colineal degenerado",
+        "shallow_claim_en": "A diagram looks valid numerically while dividing by zero on parallel lines.",
+        "shallow_claim_es": "Un diagrama parece válido numéricamente mientras divide entre cero en rectas paralelas.",
+        "defect_kind": "degeneracy guard omission",
+        "verifier_catches_en": "Symbolic non-degeneracy predicates reject auxiliary intersections that collapse triangles.",
+        "verifier_catches_es": "Los predicados simbólicos de no degeneración rechazan intersecciones auxiliares que colapsan triángulos.",
+        "cli_command": "python tools/check_frontier_atlas.py"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Allosteric pocket transfer is analogy only",
+          "label_es": "El puente a bolsillos alostéricos es solo analogía",
+          "detail_en": "Euclidean olympiad deduction does not transfer directly to 3D protein flexibility without physical potentials.",
+          "detail_es": "La deducción euclidiana de olimpiada no se traslada directamente a proteínas 3D sin potenciales físicos."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 724,
+      "ty": 90,
+      "qx": 716,
+      "qy": 112
+    },
+    {
+      "id": "m19",
+      "code": "M.19",
+      "domain": "math",
+      "x": 705,
+      "y": 156,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "R2",
+        "R3"
+      ],
+      "title_en": "Post-Quantum Lattice Cryptography (FIPS 203 ML-KEM)",
+      "title_es": "Criptografía Post-Cuántica en Retículos (FIPS 203 ML-KEM)",
+      "short_en": "ML-KEM",
+      "short_es": "ML-KEM",
+      "summary_en": "Regev's worst-case-to-average-case lattice reduction anchors NIST FIPS 203 (ML-KEM-768, q = 3329) against algebraic attacks.",
+      "summary_es": "La reducción de caso peor a caso promedio en retículos de Regev sustenta NIST FIPS 203 (ML-KEM-768, q = 3329).",
+      "href": "math/m19/",
+      "primary_doi": "10.1145/1568318.1568324",
+      "source_ref": "Regev (2009) · NIST FIPS 203",
+      "checks": [
+        {
+          "type": "exact_certificate",
+          "ref": "FIPS 203 ring arithmetic & NTT parity"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1145/1568318.1568324"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 35,
+        "checker_coverage": 90,
+        "note_en": "Parameter correctness and decapsulation failure bounds (2^-164.8) are computed explicitly; hardness remains an assumption.",
+        "note_es": "La corrección paramétrica y la tasa de fallo (2^-164.8) se calculan explícitamente; la dureza sigue siendo una hipótesis."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Use a non-NTT prime modulus",
+        "title_es": "Usar un módulo primo sin NTT",
+        "shallow_claim_en": "Small test vectors may still encrypt without catching invalid roots of unity.",
+        "shallow_claim_es": "Vectores pequeños pueden cifrar sin detectar raíces de la unidad inválidas.",
+        "defect_kind": "ring modulus mismatch",
+        "verifier_catches_en": "Asserting q mod 256 == 1 immediately rejects any non-NTT prime modulus that lacks 256th roots of unity.",
+        "verifier_catches_es": "Afirmar q mod 256 == 1 rechaza de inmediato cualquier módulo primo sin raíces 256-ésimas de la unidad para la NTT.",
+        "cli_command": "python tools/check_folio_citations.py --offline"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Hardness is conditional on Module-LWE",
+          "label_es": "La seguridad depende de Module-LWE",
+          "detail_en": "Worst-case lattice reductions do not unconditionally settle P vs NP.",
+          "detail_es": "Las reducciones en retículos no resuelven incondicionalmente P vs NP."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 862,
+      "ty": 118,
+      "qx": 568,
+      "qy": 402
+    },
+    {
+      "id": "p01",
+      "code": "P.01",
+      "domain": "physics",
+      "x": 825,
+      "y": 78,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Non-Equilibrium Fluctuation-Dissipation & Jarzynski",
+      "title_es": "Fluctuación-Disipación Fuera del Equilibrio y Jarzynski",
+      "short_en": "Non-Eq FDT",
+      "short_es": "FDT No Equil.",
+      "summary_en": "Exact work relations tested in single-molecule optical-tweezers folding experiments bridge statistical mechanics to dissipative gating.",
+      "summary_es": "Relaciones exactas de trabajo comprobadas con pinzas ópticas en moléculas individuales conectan la mecánica estadística con compuertas disipativas.",
+      "href": "physics/p01/",
+      "primary_doi": "10.1103/PhysRevLett.95.130602",
+      "source_ref": "Collin et al. (PRL 2005)",
+      "checks": [
+        {
+          "type": "replicated_measurement",
+          "ref": "Single-molecule optical tweezers (PRL 2005)"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRevLett.95.130602"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 25,
+        "checker_coverage": 92,
+        "note_en": "Crooks fluctuation theorem is both derived mathematically and measured across repeated pulling trajectories.",
+        "note_es": "El teorema de fluctuación de Crooks está derivado matemáticamente y medido en trayectorias repetidas."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Apply equilibrium Boltzmann weights to ATP-driven steps",
+        "title_es": "Aplicar pesos de equilibrio a pasos impulsados por ATP",
+        "shallow_claim_en": "Detailed balance looks nearly satisfied when chemical drive is omitted.",
+        "shallow_claim_es": "El balance detallado parece cumplirse si se omite el impulso químico.",
+        "defect_kind": "equilibrium assumption error",
+        "verifier_catches_en": "Non-zero cycle affinity breaks Kolmogorov's loop product and produces measurable entropy production.",
+        "verifier_catches_es": "La afinidad cíclica distinta de cero rompe el producto de Kolmogorov y produce entropía medible.",
+        "cli_command": "python tools/check_grounding_guards.py"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Rare work tails inflate finite-sample bias",
+          "label_es": "Colas raras sesgan muestras finitas",
+          "detail_en": "Exponential averages in Jarzynski's identity converge slowly when dissipation exceeds a few k_B T.",
+          "detail_es": "Los promedios exponenciales de Jarzynski convergen lento cuando la disipación supera algunos k_B T."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 546,
+      "ty": 442,
+      "qx": 572,
+      "qy": 174
+    },
+    {
+      "id": "m06",
+      "code": "M.06",
+      "domain": "math",
+      "x": 195,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R3"
+      ],
+      "title_en": "Fine-Grained Reductions (3SUM → APSP) & Step Checks",
+      "title_es": "Reducciones de Grano Fino (3SUM → APSP) y Pasos",
+      "short_en": "3SUM → APSP",
+      "short_es": "3SUM → APSP",
+      "summary_en": "Williams & Williams established that sub-cubic All-Pairs Shortest Paths would imply sub-quadratic 3SUM; step-level verifiers check intermediate derivations.",
+      "summary_es": "Williams y Williams demostraron que caminos más cortos subcúbicos implicarían 3SUM subcuadrático; supervisores paso a paso auditan derivaciones intermedias.",
+      "href": "math/m06/",
+      "primary_doi": "10.1137/15M1024524",
+      "source_ref": "Williams & Williams (SICOMP 2018)",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1137/15M1024524"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/folios/math/m06.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 55,
+        "checker_coverage": 82,
+        "note_en": "The conditional reduction is exact; unconditional lower bounds on 3SUM remain open.",
+        "note_es": "La reducción condicional es exacta; las cotas inferiores incondicionales para 3SUM siguen abiertas."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Confuse conditional equivalence with unconditional hardness",
+        "title_es": "Confundir equivalencia condicional con dureza absoluta",
+        "shallow_claim_en": "A reduction might be misread as proving APSP cannot run in O(n^2.99).",
+        "shallow_claim_es": "Una reducción puede malinterpretarse como prueba de que APSP no puede correr en O(n^2.99).",
+        "defect_kind": "conditional hypothesis drop",
+        "verifier_catches_en": "Separating REDUCES_TO edges from unconditional bounds keeps the hypothesis explicit.",
+        "verifier_catches_es": "Separar aristas REDUCES_TO de cotas incondicionales mantiene explícita la hipótesis.",
+        "cli_command": "python tools/check_frontier_atlas.py"
+      },
+      "barrier_en": "No unconditional super-linear circuit lower bound separates 3SUM from O(n^2 / log^c n) or settles APSP.",
+      "barrier_es": "Ninguna cota inferior incondicional de circuitos separa 3SUM ni iguala APSP sin hipótesis.",
+      "failures": [
+        {
+          "label_en": "Step-reward scoring is not a proof",
+          "label_es": "La puntuación paso a paso no es prueba",
+          "detail_en": "Process reward models (PRM800K) improve search guidance but offer zero formal soundness guarantee.",
+          "detail_es": "Los modelos de recompensa por pasos (PRM800K) guían la búsqueda pero no ofrecen garantía formal de corrección."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 412,
+      "ty": 174,
+      "qx": 418,
+      "qy": 408
+    },
+    {
+      "id": "m14",
+      "code": "M.14",
+      "domain": "math",
+      "x": 295,
+      "y": 266,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R2",
+        "R3"
+      ],
+      "title_en": "Sphere Packing in Dimensions 3, 4, 8 & 24",
+      "title_es": "Empaquetamiento de Esferas en Dimensiones 3, 4, 8 y 24",
+      "short_en": "Packing d=4,8",
+      "short_es": "Esferas d=4,8",
+      "summary_en": "Cohn–Elkies LP duality plus Viazovska's modular forms closed dimensions 8 and 24 exactly, while dimension 4 keeps an open density gap.",
+      "summary_es": "La dualidad LP de Cohn–Elkies y las formas modulares de Viazovska cerraron exactamente d=8 y d=24, mientras d=4 conserva una brecha abierta.",
+      "href": "math/m14/",
+      "primary_doi": "10.4007/annals.2003.157.689",
+      "source_ref": "Cohn & Elkies (2003) · Viazovska (2017)",
+      "checks": [
+        {
+          "type": "exact_certificate",
+          "ref": "skills/math/m14/verify_m14_sphere_packing.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.4007/annals.2003.157.689"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 40,
+        "checker_coverage": 88,
+        "note_en": "Dimensions 8 and 24 are closed; in d = 4, numerical LP functions bound density above without matching D_4.",
+        "note_es": "Las dimensiones 8 y 24 están cerradas; en d = 4, funciones LP acotan por arriba sin igualar a D_4."
+      },
+      "squeeze": {
+        "floor_value": 0.61685,
+        "floor_label_en": "D₄ lattice density",
+        "floor_label_es": "Densidad de red D₄",
+        "ceiling_value": 0.672477,
+        "ceiling_label_en": "deg-5 LP bound (model)",
+        "ceiling_label_es": "cota LP grado 5 (modelo)",
+        "unit": "d=4 density Δ₄",
+        "scale_min": 0.55,
+        "scale_max": 0.72,
+        "closed": false,
+        "note_en": "In d = 4, D_4 reaches 0.616850 against the degree-5 Laguerre–Gaussian bound 0.672477; in d = 8, E_8 closes at 0.253670.",
+        "note_es": "En d = 4, D_4 alcanza 0.616850 frente a la cota grado 5 de 0.672477; en d = 8, E_8 cierra en 0.253670."
+      },
+      "boundary_poke": {
+        "title_en": "Trust floating-point LP duals without sign checks",
+        "title_es": "Confiar en duales LP flotantes sin revisar signo",
+        "shallow_claim_en": "A float polynomial looks non-positive on sample radii while turning slightly positive between grid points.",
+        "shallow_claim_es": "Un polinomio flotante parece no positivo en una malla mientras cruza cero entre nodos.",
+        "defect_kind": "floating-point certificate slack",
+        "verifier_catches_en": "verify_m14_sphere_packing.py checks sign-change and rational bounds; --planted-defect trips the LP feasibility check.",
+        "verifier_catches_es": "verify_m14_sphere_packing.py audita cambios de signo y cotas exactas; --planted-defect hace fallar la factibilidad LP.",
+        "cli_command": "python skills/math/m14/verify_m14_sphere_packing.py --planted-defect"
+      },
+      "barrier_en": "Cohn–Elkies magic functions exist cleanly in dimensions 8 and 24; in d = 4 the optimal LP upper bound still exceeds D_4.",
+      "barrier_es": "Las funciones mágicas de Cohn–Elkies cierran d = 8 y d = 24; en d = 4 la cota LP óptima aún supera a D_4.",
+      "failures": [
+        {
+          "label_en": "Floating-point LP duals are candidates only",
+          "label_es": "Los duales LP flotantes son solo candidatos",
+          "detail_en": "Without exact interval or rational re-checking, numerical semidefinite solutions cannot certify an upper bound.",
+          "detail_es": "Sin verificación por intervalos o aritmética exacta, un solucionador numérico no certifica una cota superior."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 104,
+      "ty": 424,
+      "qx": 132,
+      "qy": 524
+    },
+    {
+      "id": "m16",
+      "code": "M.16",
+      "domain": "math",
+      "x": 390,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Three-Term Arithmetic Progressions (Behrend to Kelley–Meka)",
+      "title_es": "Progresiones Aritméticas de Tres Términos (Behrend a Kelley–Meka)",
+      "short_en": "3-AP Bounds",
+      "short_es": "Cotas 3-AP",
+      "summary_en": "Behrend's sphere construction gives the lower floor (exponent 1/2) while Kelley–Meka pushed upper bounds to exp(-c log^(1/9) N).",
+      "summary_es": "La esfera de Behrend da el piso inferior (exponente 1/2) y Kelley–Meka llevó la cota superior a exp(-c log^(1/9) N).",
+      "href": "math/m16/",
+      "primary_doi": "10.1112/jlms/s1-28.1.104",
+      "source_ref": "Roth (1953) · Behrend · Kelley–Meka",
+      "checks": [
+        {
+          "type": "evaluator_verified",
+          "ref": "skills/math/m16/verify_m16_three_term_ap.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1112/jlms/s1-28.1.104"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 30,
+        "checker_coverage": 86,
+        "note_en": "Finite r_3(N) values and Behrend shells are verified deterministically; the asymptotic exponent window [1/9, 1/2] remains open.",
+        "note_es": "Valores finitos r_3(N) y capas de Behrend están verificados; la ventana asintótica [1/9, 1/2] sigue abierta."
+      },
+      "squeeze": {
+        "floor_value": 0.1111,
+        "floor_label_en": "Kelley–Meka density ceiling (β = 1/9)",
+        "floor_label_es": "Cota superior Kelley–Meka (β = 1/9)",
+        "ceiling_value": 0.5,
+        "ceiling_label_en": "Behrend construction (β = 1/2)",
+        "ceiling_label_es": "Construcción de Behrend (β = 1/2)",
+        "unit": "exponent β in exp(-c·log^β N)",
+        "scale_min": 0.0,
+        "scale_max": 0.6,
+        "closed": false,
+        "note_en": "Here β is the decay exponent in exp(-c·log^β N): smaller β means denser sets, so Kelley–Meka's density upper bound sets the lower bracket on β (1/9) while Behrend's constructive set sets the upper bracket (1/2).",
+        "note_es": "Aquí β es el exponente de decaimiento en exp(-c·log^β N): menor β significa mayor densidad, así que la cota superior de Kelley–Meka fija el extremo inferior de β (1/9) y la construcción de Behrend el extremo superior (1/2)."
+      },
+      "boundary_poke": {
+        "title_en": "Extrapolate finite r_3(N) trends as asymptotic proof",
+        "title_es": "Extrapolar r_3(N) finito como ley asintótica",
+        "shallow_claim_en": "For N <= 24, r_3(N) looks linear compared with tiny Cantor ternary sets.",
+        "shallow_claim_es": "Para N <= 24, r_3(N) parece casi lineal frente a conjuntos ternarios pequeños.",
+        "defect_kind": "finite crossover trap",
+        "verifier_catches_en": "verify_m16_three_term_ap.py checks carry-free shell arithmetic and flags planted 3-term progressions immediately.",
+        "verifier_catches_es": "verify_m16_three_term_ap.py revisa sumas libres de acarreo y detecta al instante progresiones de 3 términos plantadas.",
+        "cli_command": "python skills/math/m16/verify_m16_three_term_ap.py --planted-defect"
+      },
+      "barrier_en": "Closing β between 1/9 and 1/2 requires sharper density-increment bounds without losing quasipolynomial structure.",
+      "barrier_es": "Cerrar β entre 1/9 y 1/2 exige cotas de incremento de densidad más finas.",
+      "failures": [
+        {
+          "label_en": "Cantor sets lose to Behrend at N = 6,561",
+          "label_es": "Conjuntos de Cantor quedan bajo Behrend",
+          "detail_en": "Carry-free ternary sets fail to stay dense compared with Euclidean sphere shells as dimension grows.",
+          "detail_es": "Los conjuntos ternarios pierden densidad frente a capas esféricas euclidianas al crecer la dimensión."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 550,
+      "ty": 118,
+      "qx": 126,
+      "qy": 174
+    },
+    {
+      "id": "m09",
+      "code": "M.09",
+      "domain": "math",
+      "x": 485,
+      "y": 266,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R2",
+        "P-DERIV"
+      ],
+      "title_en": "Optimal Transport, Wasserstein Geodesics & Flow Matching",
+      "title_es": "Transporte Óptimo, Geodésicas Wasserstein y Flow Matching",
+      "short_en": "Opt. Transport",
+      "short_es": "Transp. Ópt.",
+      "summary_en": "Benamou–Brenier fluid dynamics and Sinkhorn entropic regularization turn Monge transport into fast, differentiable matching maps.",
+      "summary_es": "La dinámica de Benamou–Brenier y la regularización de Sinkhorn convierten el transporte de Monge en mapas diferenciables rápidos.",
+      "href": "math/m09/",
+      "primary_doi": "10.1561/2200000073",
+      "source_ref": "Peyré & Cuturi (2019)",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1561/2200000073"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/folios/math/m09.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 75,
+        "checker_coverage": 78,
+        "note_en": "Discrete Sinkhorn marginals converge under strictly positive kernel entries; learned flow networks lack exact optimality certificates.",
+        "note_es": "Los marginales discretos de Sinkhorn convergen con núcleos positivos; las redes neuronales de flujo carecen de certificado exacto."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop marginal conservation in Sinkhorn scaling",
+        "title_es": "Romper la conservación marginal en Sinkhorn",
+        "shallow_claim_en": "A transport plan lowers quadratic cost if row sums drift below 1.",
+        "shallow_claim_es": "Un plan reduce el costo cuadrático si las sumas por fila caen bajo 1.",
+        "defect_kind": "marginal conservation failure",
+        "verifier_catches_en": "Checking ||P1 - a||_1 and ||P^T 1 - b||_1 exposes leaked probability mass immediately.",
+        "verifier_catches_es": "Revisar ||P1 - a||_1 y ||P^T 1 - b||_1 expone de inmediato masa de probabilidad perdida.",
+        "cli_command": "python tools/check_folio_citations.py --offline"
+      },
+      "barrier_en": "High-dimensional flow matching trades exact Kantorovich optimality for scalable neural vector fields.",
+      "barrier_es": "El flow matching en alta dimensión intercambia optimalidad exacta de Kantorovich por campos vectoriales escalables.",
+      "failures": [
+        {
+          "label_en": "Entropic blur at large epsilon",
+          "label_es": "Difuminado entrópico con épsilon alto",
+          "detail_en": "Excessive Sinkhorn regularization smears sharp Monge maps into diffuse couplings.",
+          "detail_es": "Regularización entrópica excesiva difumina mapas de Monge nítidos."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 414,
+      "ty": 412,
+      "qx": 718,
+      "qy": 432
+    },
+    {
+      "id": "m10",
+      "code": "M.10",
+      "domain": "math",
+      "x": 585,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R2",
+        "P-DERIV"
+      ],
+      "title_en": "Persistent Homology & Topological Percolation",
+      "title_es": "Homología Persistente y Percolación Topológica",
+      "short_en": "Betti / Rips",
+      "short_es": "Betti / Rips",
+      "summary_en": "Vietoris–Rips filtrations and Betti barcodes quantify connected channels and trapped loops across porous media and point clouds.",
+      "summary_es": "Filtraciones de Vietoris–Rips y códigos de Betti cuantifican canales conectados y lazos atrapados en medios porosos y nubes de puntos.",
+      "href": "math/m10/",
+      "primary_doi": "10.1007/s00454-002-2885-2",
+      "source_ref": "Edelsbrunner et al. (2002)",
+      "checks": [
+        {
+          "type": "exact_certificate",
+          "ref": "Boundary matrix reduction over F_2"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/s00454-002-2885-2"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 50,
+        "checker_coverage": 88,
+        "note_en": "Betti numbers of a fixed filtration are exact algebra; linking Betti_1 to physical permeability still requires throat geometry.",
+        "note_es": "Los números de Betti de una filtración fija son álgebra exacta; ligarlos a permeabilidad física exige geometría de gargantas."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Treat high average porosity as open flow",
+        "title_es": "Tratar porosidad promedio alta como flujo abierto",
+        "shallow_claim_en": "A porous network with high void fraction looks conductive even when one throat pinches shut.",
+        "shallow_claim_es": "Una red porosa con alta fracción vacía parece conductiva aunque una garganta se cierre.",
+        "defect_kind": "topological bottleneck blindness",
+        "verifier_catches_en": "Persistent homology and ES.14 Kirchhoff resistance sieves detect disconnected Betti_0 components.",
+        "verifier_catches_es": "La homología persistente y las cribas de ES.14 detectan componentes Betti_0 desconectados.",
+        "cli_command": "python skills/essays/es14/verify_es14_porosity_throat_conductance_sieve.py --planted-defect"
+      },
+      "barrier_en": "Topological persistence ignores viscous drag along narrow throats unless paired with Stokes–Brinkman conductance bounds.",
+      "barrier_es": "La persistencia topológica ignora el arrastre viscoso si no se acopla con cotas de conductancia.",
+      "failures": [
+        {
+          "label_en": "Noisy short bars in Vietoris–Rips",
+          "label_es": "Barras cortas por ruido",
+          "detail_en": "Small sampling perturbations spawn transient homology classes near the diagonal.",
+          "detail_es": "Perturbaciones pequeñas de muestreo crean clases efímeras junto a la diagonal."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 234,
+      "ty": 592,
+      "qx": 572,
+      "qy": 494
+    },
+    {
+      "id": "e01",
+      "code": "E.01",
+      "domain": "bridge",
+      "x": 675,
+      "y": 266,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Bridge: Stokes–Brinkman Porous Continuum & Percolation",
+      "title_es": "Puente: Continuo Poroso de Stokes–Brinkman y Percolación",
+      "short_en": "E.01 Flow",
+      "short_es": "Flujo E.01",
+      "summary_en": "Cross-scale bridge applying percolation thresholds (phi_c = 0.5927) and Brinkman screening length to concrete, soil, and airway mucus gels.",
+      "summary_es": "Puente entre escalas que aplica umbrales de percolación (phi_c = 0.5927) y longitud de Brinkman a concreto, suelos y moco bronquial.",
+      "href": "engineering/e01/",
+      "primary_doi": "10.1103/PhysRevLett.85.4104",
+      "source_ref": "Folio E.01 · Martys et al.",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "tests/test_e01_solver_parity.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRevLett.85.4104"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 45,
+        "checker_coverage": 84,
+        "note_en": "JS and Python solvers match on the Brinkman equation; biological gel parameters come from measured literature.",
+        "note_es": "Los solucionadores JS y Python coinciden en la ecuación de Brinkman; los parámetros biológicos vienen de literatura medida."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Cross below site percolation threshold phi_c",
+        "title_es": "Cruzar bajo el umbral de percolación phi_c",
+        "shallow_claim_en": "Effective permeability remains smooth under naive volume-fraction averages.",
+        "shallow_claim_es": "La permeabilidad efectiva parece suave bajo promedios ingenuos de porosidad.",
+        "defect_kind": "percolation cutoff violation",
+        "verifier_catches_en": "Solver parity tests enforce the subcritical permeability cutoff below phi_c = 0.5927.",
+        "verifier_catches_es": "Las pruebas de paridad imponen el corte subcrítico de permeabilidad por debajo de phi_c = 0.5927.",
+        "cli_command": "python -m unittest tests.test_e01_solver_parity"
+      },
+      "barrier_en": "Continuum Darcy–Brinkman equations break down when pore size matches particle diameter.",
+      "barrier_es": "Las ecuaciones continuas de Darcy–Brinkman fallan cuando el poro iguala el tamaño de la partícula.",
+      "failures": [
+        {
+          "label_en": "Stokes-to-electrostatic limit",
+          "label_es": "Límite electrostático fuera de Stokes",
+          "detail_en": "Pure geometric tortuosity omits electrostatic binding in charged mucin polymers.",
+          "detail_es": "La tortuosidad geométrica pura omite el atrapamiento electrostático en mucinas cargadas."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 550,
+      "ty": 526,
+      "qx": 718,
+      "qy": 524
+    },
+    {
+      "id": "a11",
+      "code": "A.11",
+      "domain": "bridge",
+      "x": 850,
+      "y": 266,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R2",
+        "P-DERIV"
+      ],
+      "title_en": "Bridge: 3D Polyhedral Graphic Statics & Airy Surfaces",
+      "title_es": "Puente: Estática Gráfica Poliédrica 3D y Superficies de Airy",
+      "short_en": "A.11 Vaults",
+      "short_es": "Bóvedas A.11",
+      "summary_en": "Cross-scale bridge linking Maxwell–Rankine reciprocal polyhedra and concave Airy stress functions to compression-only vaults.",
+      "summary_es": "Puente entre escalas que enlaza poliedros recíprocos de Maxwell–Rankine y funciones cóncavas de Airy con bóvedas en compresión pura.",
+      "href": "architecture/a11/",
+      "primary_doi": "10.1016/j.cad.2015.01.006",
+      "source_ref": "Akbarzadeh et al. (CAD 2015)",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1016/j.cad.2015.01.006"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/architecture/a11/SKILL.md"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 40,
+        "checker_coverage": 80,
+        "note_en": "Equilibrium of closed reciprocal force polyhedra is exact statics; built masonry safety still requires physical testing.",
+        "note_es": "El equilibrio de poliedros recíprocos cerrados es estática exacta; la obra real exige ensayos físicos."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Flip Airy Hessian sign (det H < 0)",
+        "title_es": "Invertir el signo del hessiano de Airy",
+        "shallow_claim_en": "A vault profile still looks arched visually while harboring tensile saddle zones.",
+        "shallow_claim_es": "Un perfil de bóveda luce arqueado visualmente mientras oculta zonas de tensión.",
+        "defect_kind": "concavity sign flip",
+        "verifier_catches_en": "Checking det(H_Phi) > 0 and Phi_xx < 0 separates compression-only shells from tensile saddles.",
+        "verifier_catches_es": "Revisar det(H_Phi) > 0 y Phi_xx < 0 separa cáscaras en compresión pura de sillas en tensión.",
+        "cli_command": "python tools/check_grounding_guards.py"
+      },
+      "barrier_en": "Graphic statics checks equilibrium, not buckling knockdown or seismic lateral drift.",
+      "barrier_es": "La estática gráfica revisa equilibrio, no pandeo por imperfecciones ni deriva sísmica.",
+      "failures": [
+        {
+          "label_en": "Explanatory model, not stamped engineering",
+          "label_es": "Modelo explicativo, no diseño estructural",
+          "detail_en": "A closed dual polyhedron demonstrates force balance only for the assumed vertical load case.",
+          "detail_es": "Un poliedro dual cerrado muestra equilibrio solo para el caso de carga asumido."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 410,
+      "ty": 578,
+      "qx": 858,
+      "qy": 494
+    },
+    {
+      "id": "m03",
+      "code": "M.03",
+      "domain": "math",
+      "x": 130,
+      "y": 394,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Extremal Cap Sets in F₃ⁿ & FunSearch Programs",
+      "title_es": "Conjuntos Cap Extremales en F₃ⁿ y Programas FunSearch",
+      "short_en": "Cap Sets",
+      "short_es": "Cap Sets",
+      "summary_en": "FunSearch evolved a short Python priority function that builds a verified 512-point cap set in F₃⁸, raising the constructive floor below the polynomial ceiling.",
+      "summary_es": "FunSearch evolucionó una función de prioridad en Python que construye un conjunto cap de 512 puntos en F₃⁸, elevando el piso bajo la cota polinomial.",
+      "href": "math/m03/",
+      "primary_doi": "10.1038/s41586-023-06924-6",
+      "source_ref": "Romera-Paredes et al. (Nature 2023)",
+      "checks": [
+        {
+          "type": "evaluator_verified",
+          "ref": "Exact line-free checker in M.03 / test_m03_solver_parity.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/s41586-023-06924-6"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 90,
+        "checker_coverage": 58,
+        "note_en": "An exact checker verifies the 512-point example (a lower bound), but search alone can never show no larger set exists.",
+        "note_es": "Un verificador exacto comprueba el ejemplo de 512 puntos (cota inferior), pero la búsqueda nunca demuestra que no haya uno mayor."
+      },
+      "squeeze": {
+        "floor_value": 2.181,
+        "floor_label_en": "512^(1/8) (FunSearch F₃⁸)",
+        "floor_label_es": "512^(1/8) (FunSearch F₃⁸)",
+        "ceiling_value": 2.756,
+        "ceiling_label_en": "Ellenberg–Gijswijt ceiling",
+        "ceiling_label_es": "cota Ellenberg–Gijswijt",
+        "unit": "growth base c in c^n",
+        "scale_min": 2.0,
+        "scale_max": 3.0,
+        "closed": false,
+        "note_en": "512 points in F_3^8 gives 512^(1/8) = 2.1810 per coordinate; Tyrrell's construction reaches ~2.2202, still well below 2.756.",
+        "note_es": "512 puntos en F_3^8 dan 512^(1/8) = 2.1810 por dimensión; aún muy por debajo de la cota polinomial 2.756."
+      },
+      "boundary_poke": {
+        "title_en": "Label FunSearch's 512 cap set 'proved optimal'",
+        "title_es": "Etiquetar el conjunto de 512 como óptimo demostrado",
+        "shallow_claim_en": "Matching a 6,561-point search record looks like solving dimension 8.",
+        "shallow_claim_es": "Alcanzar un récord en 6,561 puntos parece resolver la dimensión 8.",
+        "defect_kind": "lower-bound-as-proof inflation",
+        "verifier_catches_en": "check_frontier_atlas.py rejects PROVED_MEASURED on constructive search lacking an upper certificate or formal proof.",
+        "verifier_catches_es": "check_frontier_atlas.py rechaza PROVED_MEASURED en búsquedas constructivas sin certificado superior ni prueba formal.",
+        "cli_command": "python skills/atlas/frontier/verify_atlas_frontier.py --planted-defect"
+      },
+      "barrier_en": "Greedy priority programs find lower-bound examples; closing the asymptotic base gap between ~2.22 and 2.756 requires new upper-bound invariants.",
+      "barrier_es": "Los programas voraces hallan cotas inferiores; cerrar la brecha asintótica entre ~2.22 y 2.756 exige nuevos invariantes superiores.",
+      "failures": [
+        {
+          "label_en": "Greedy search is blind to optimality",
+          "label_es": "La búsqueda voraz no ve optimalidad",
+          "detail_en": "Single-seed priority functions can look strong on one dimension while failing across held-out dimensions.",
+          "detail_es": "Las funciones de prioridad pueden rendir bien en una dimensión y fallar en otras semillas."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 408,
+      "ty": 90,
+      "qx": 568,
+      "qy": 82
+    },
+    {
+      "id": "m11",
+      "code": "M.11",
+      "domain": "math",
+      "x": 325,
+      "y": 394,
+      "origin": "human_landmark",
+      "epistemic_state": "SINGLE_RESULT_LEAD",
+      "representations": [
+        "R2",
+        "R3"
+      ],
+      "title_en": "3D Kakeya Preprint & Guth–Maynard Zero-Density",
+      "title_es": "Prepublicación Kakeya 3D y Densidad de Ceros Guth–Maynard",
+      "short_en": "Kakeya 30/13",
+      "short_es": "Kakeya 30/13",
+      "summary_en": "Tracks Guth–Maynard's 30/13 zero-density advance (beating Ingham's 12/5) and Wang–Zahl's 3D Kakeya preprint while marking preprint status explicitly.",
+      "summary_es": "Registra el avance 30/13 de Guth–Maynard (mejor que 12/5 de Ingham) y la prepublicación Kakeya 3D de Wang–Zahl marcando explícitamente su estado.",
+      "href": "math/m11/",
+      "primary_doi": "10.4007/annals.2015.182.1.9",
+      "source_ref": "Guth–Maynard (arXiv:2405.20552) · Wang–Zahl (arXiv:2502.17655)",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "Guth 2015 DOI 10.4007/annals.2015.182.1.9 + arXiv:2405.20552"
+        },
+        {
+          "type": "own_script",
+          "ref": "tests/test_m11_solver_parity.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 20,
+        "checker_coverage": 42,
+        "note_en": "Preprints sit in SINGLE RESULT / PROPOSED until peer review or full Lean 4 formalization lands.",
+        "note_es": "Las prepublicaciones permanecen en RESULTADO ÚNICO / PROPUESTO hasta su revisión por pares o formalización completa en Lean 4."
+      },
+      "squeeze": {
+        "floor_value": 2.0,
+        "floor_label_en": "Density Hypothesis target",
+        "floor_label_es": "Meta Hipótesis de Densidad",
+        "ceiling_value": 2.3077,
+        "ceiling_label_en": "Guth–Maynard 30/13",
+        "ceiling_label_es": "Guth–Maynard 30/13",
+        "unit": "zero-density coeff A(σ) at σ=3/4",
+        "scale_min": 1.9,
+        "scale_max": 2.5,
+        "closed": false,
+        "note_en": "Guth–Maynard lowered the leading exponent at σ = 3/4 from Ingham's 12/5 = 2.4000 to 30/13 ≈ 2.3077; the Density Hypothesis aims for 2.0.",
+        "note_es": "Guth–Maynard bajó el coeficiente en σ = 3/4 de 12/5 = 2.4000 (Ingham) a 30/13 ≈ 2.3077; la Hipótesis de Densidad apunta a 2.0."
+      },
+      "boundary_poke": {
+        "title_en": "Promote a preprint to PROVED_MEASURED",
+        "title_es": "Promover una prepublicación a PROVED_MEASURED",
+        "shallow_claim_en": "News coverage often reports preprints as settled theorems before formal verification.",
+        "shallow_claim_es": "Las notas suelen reportar prepublicaciones como teoremas cerrados antes de su verificación.",
+        "defect_kind": "preprint tier inflation",
+        "verifier_catches_en": "Atlas rules reject PROVED_MEASURED without an independent formal_proof or peer-reviewed source.",
+        "verifier_catches_es": "Las reglas del Atlas rechazan PROVED_MEASURED sin prueba formal independiente ni fuente arbitrada.",
+        "cli_command": "python -m unittest tests.test_m11_solver_parity"
+      },
+      "barrier_en": "Wang–Zahl (2025) and Guth–Maynard (2024) are still absent from the audited Lean 4 formalization trees cited on site.",
+      "barrier_es": "Wang–Zahl (2025) y Guth–Maynard (2024) aún no están en los árboles Lean 4 auditados.",
+      "failures": [
+        {
+          "label_en": "Wrong arXiv ID caught by grounding review",
+          "label_es": "ID de arXiv erróneo atrapado en auditoría",
+          "detail_en": "Earlier drafts had to be audited to ensure exact arXiv identifiers match Guth–Maynard rather than unrelated PDE papers.",
+          "detail_es": "Las auditorías de citas verifican que los identificadores correspondan exactamente a Guth–Maynard."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 234,
+      "ty": 466,
+      "qx": 128,
+      "qy": 260
+    },
+    {
+      "id": "b05",
+      "code": "B.05",
+      "domain": "physics",
+      "x": 715,
+      "y": 394,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R5",
+        "P-SIM"
+      ],
+      "title_en": "Pareto Symbolic Regression & Sparse PDE Discovery",
+      "title_es": "Regresión Simbólica de Pareto y Descubrimiento de EDPs",
+      "short_en": "PySR + SINDy",
+      "short_es": "PySR + SINDy",
+      "summary_en": "Recovering sparse PDEs (u_t = -u·u_x + 0.10 u_xx) from noisy fields via Minimum Description Length, then testing stability across regimes.",
+      "summary_es": "Recupera EDPs dispersas (u_t = -u·u_x + 0.10 u_xx) desde campos con ruido mediante longitud de descripción mínima y verifica su estabilidad.",
+      "href": "bounties/b05/",
+      "primary_doi": "10.1073/pnas.1517384113",
+      "source_ref": "Brunton et al. (PNAS 2016) · PySR / PySINDy",
+      "checks": [
+        {
+          "type": "evaluator_verified",
+          "ref": "bounties/bounty_p2_pysr_pysindy_pde_discovery.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1073/pnas.1517384113"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 82,
+        "checker_coverage": 64,
+        "note_en": "Sparsity recovers the candidate equation on clean trajectories; physical invariance and out-of-sample tests must still verify it.",
+        "note_es": "La parsimonia recupera la ecuación candidata; invariancias físicas y pruebas fuera de muestra aún deben validarla."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop sparsity cutoff lambda under sensor noise",
+        "title_es": "Bajar el umbral lambda bajo ruido de sensor",
+        "shallow_claim_en": "Adding spurious u^2 and u^3 terms reduces training MSE on noisy data.",
+        "shallow_claim_es": "Agregar términos espurios u^2 y u^3 reduce el error de ajuste en datos ruidosos.",
+        "defect_kind": "symbolic overfit",
+        "verifier_catches_en": "Pareto MDL penalty jumps as tree complexity grows and flags spurious operator support.",
+        "verifier_catches_es": "La penalización Pareto MDL aumenta con la complejidad y delata operadores espurios.",
+        "cli_command": "python bounties/bounty_p2_pysr_pysindy_pde_discovery.py"
+      },
+      "barrier_en": "High derivative noise corrupts finite-difference stencils before sparse regression can separate real physics from clutter.",
+      "barrier_es": "El ruido alto corrompe derivadas numéricas antes de que la regresión separe la física real.",
+      "failures": [
+        {
+          "label_en": "Numerical fit is not a physical law",
+          "label_es": "Un ajuste numérico no es una ley física",
+          "detail_en": "Recovered symbolic forms match the sampled grid only and can violate conservation laws outside the training window.",
+          "detail_es": "Las formas simbólicas recuperadas solo ajustan la malla muestreada y pueden violar leyes de conservación."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 860,
+      "ty": 282,
+      "qx": 858,
+      "qy": 402
+    },
+    {
+      "id": "p11",
+      "code": "P.11",
+      "domain": "physics",
+      "x": 245,
+      "y": 582,
+      "origin": "open_quest",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Fault-Tolerant Surface Codes & FeMoCo Catalysis",
+      "title_es": "Códigos de Superficie y Catálisis FeMoCo",
+      "short_en": "FeMoCo QEC",
+      "short_es": "QEC FeMoCo",
+      "summary_en": "Estimates logical qubit footprints (2d^2 physical qubits) needed to tackle strongly correlated nitrogenase chemistry below 1.0 kcal/mol.",
+      "summary_es": "Estima la huella de qubits lógicos (2d^2 físicos) necesaria para abordar la química de nitrogenasa bajo 1.0 kcal/mol.",
+      "href": "physics/p11/",
+      "primary_doi": "10.1103/PhysRevLett.100.013904",
+      "source_ref": "Haldane–Raghu / Fowler surface-code estimates",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "bounties/bounty_p1_surface_code_femoco.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRevLett.100.013904"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 52,
+        "checker_coverage": 48,
+        "note_en": "Threshold scaling formulas are exact for assumed depolarizing noise; hardware error correlation remains an open experimental barrier.",
+        "note_es": "Las fórmulas de umbral son exactas para ruido despolarizante asumido; el ruido correlacionado real sigue abierto."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Set physical gate error above p_th = 1%",
+        "title_es": "Subir el error físico sobre el umbral p_th = 1%",
+        "shallow_claim_en": "Increasing code distance d still looks helpful in naive asymptotic plots.",
+        "shallow_claim_es": "Aumentar la distancia d aún parece ayudar en gráficas asintóticas ingenuas.",
+        "defect_kind": "above-threshold inversion",
+        "verifier_catches_en": "Surface-code threshold checks flip immediately when p > p_th: larger codes amplify logical error.",
+        "verifier_catches_es": "La verificación de umbral falla al instante cuando p > p_th: códigos mayores amplifican el error.",
+        "cli_command": "python bounties/bounty_p1_surface_code_femoco.py"
+      },
+      "barrier_en": "Resource estimates assume uncorrelated physical noise below threshold across hundreds of thousands of qubits.",
+      "barrier_es": "Las estimaciones de recursos asumen ruido no correlacionado bajo umbral en cientos de miles de qubits.",
+      "failures": [
+        {
+          "label_en": "Resource model, not hardware demonstration",
+          "label_es": "Modelo de recursos, no demostración en hardware",
+          "detail_en": "FeMoCo active-space estimates compute gate counts only; no full-scale fault-tolerant chemical simulation exists yet.",
+          "detail_es": "Las estimaciones de FeMoCo solo cuentan compuertas; aún no existe simulación química tolerante a fallos a escala."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 726,
+      "ty": 258,
+      "qx": 718,
+      "qy": 204
+    },
+    {
+      "id": "about",
+      "code": "BRIDGE",
+      "domain": "bridge",
+      "x": 780,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R3",
+        "P-MEAS"
+      ],
+      "title_en": "Bridge: Shared Verification Engine & Essay Zero",
+      "title_es": "Puente: Motor Compartido de Verificación y Ensayo Cero",
+      "short_en": "Essay Zero",
+      "short_es": "Ensayo Cero",
+      "summary_en": "Connects Informatico.ai's Trace-a-Sentence ledger (T0–T3) to its dual-use role supporting open cystic fibrosis biophysical research.",
+      "summary_es": "Conecta el registro Traza-una-Oración (T0–T3) de Informatico.ai con su papel de uso dual en investigación biofísica abierta sobre fibrosis quística.",
+      "href": "about/",
+      "primary_doi": null,
+      "source_ref": "Essay Zero (/about/) · T0–T3 evidence ledger",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "src/data/about-evidence.json"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/check_grounding_guards.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 60,
+        "checker_coverage": 90,
+        "note_en": "Every public factual claim links to its source tier (T0–T3); clinical care always remains outside site scope.",
+        "note_es": "Cada afirmación pública enlaza a su nivel de fuente (T0–T3); la atención clínica queda siempre fuera del alcance del sitio."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Cite an unverified summary at Tier T3",
+        "title_es": "Citar un resumen sin verificar como Nivel T3",
+        "shallow_claim_en": "A confident summary reads cleanly on the page without an underlying primary record.",
+        "shallow_claim_es": "Un resumen seguro se lee fluido sin registro primario detrás.",
+        "defect_kind": "tier-T0-as-T3 laundering",
+        "verifier_catches_en": "Trace-a-Sentence and check_folio_citations.py require primary sources and non-retracted DOIs.",
+        "verifier_catches_es": "Traza-una-Oración y check_folio_citations.py exigen fuentes primarias y DOIs no retractados.",
+        "cli_command": "python tools/check_folio_citations.py --offline"
+      },
+      "barrier_en": "Mathematical kernels explore physical possibility only; never clinical efficacy or structural certification.",
+      "barrier_es": "Los núcleos matemáticos exploran posibilidad física solamente; nunca eficacia clínica ni certificación estructural.",
+      "failures": [
+        {
+          "label_en": "Analogy vs. mechanism separation",
+          "label_es": "Separación entre analogía y mecanismo",
+          "detail_en": "Combinatorial or porous-media analogies never substitute for domain-specific biological or physical measurement.",
+          "detail_es": "Las analogías combinatorias o porosas nunca sustituyen mediciones biológicas o físicas específicas."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 546,
+      "ty": 602,
+      "qx": 844,
+      "qy": 586
+    },
+    {
+      "id": "m13",
+      "code": "M.13",
+      "domain": "math",
+      "x": 105,
+      "y": 502,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Shannon Zero-Error Capacity & Open C₇ Gap",
+      "title_es": "Capacidad de Error Cero de Shannon y Brecha C₇",
+      "short_en": "Shannon C7",
+      "short_es": "Capacidad C7",
+      "summary_en": "Lovász settled C₅ at √5, Haemers separated theta from capacity on 27 lines, and the seven-cycle C₇ stays open between 3.2579 and 3.3177.",
+      "summary_es": "Lovász cerró C₅ en √5, Haemers separó theta de la capacidad en 27 rectas, y el ciclo C₇ sigue abierto entre 3.2579 y 3.3177.",
+      "href": "math/m13/",
+      "primary_doi": "10.1109/TIT.1979.1055985",
+      "source_ref": "Lovász (1979) · Polak–Schrijver (2019)",
+      "checks": [
+        {
+          "type": "exact_certificate",
+          "ref": "skills/math/m13/verify_m13_shannon_capacity.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1109/TIT.1979.1055985"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 65,
+        "checker_coverage": 72,
+        "note_en": "Block codes establish lower floors by explicit independent sets; closing the ceiling requires sharper algebraic or SDP invariants.",
+        "note_es": "Los códigos en bloque fijan pisos mediante conjuntos independientes; bajar el techo exige invariantes algebraicos o SDP más finos."
+      },
+      "squeeze": {
+        "floor_value": 3.2579,
+        "floor_label_en": "367^(1/5) (C₇⁵ code)",
+        "floor_label_es": "367^(1/5) (código C₇⁵)",
+        "ceiling_value": 3.3177,
+        "ceiling_label_en": "Lovász ϑ(C₇)",
+        "ceiling_label_es": "theta de Lovász ϑ(C₇)",
+        "unit": "zero-error capacity Θ(C₇)",
+        "scale_min": 3.1,
+        "scale_max": 3.4,
+        "closed": false,
+        "note_en": "C_5 closed at √5 ≈ 2.2361; C_7 remains open between Polak–Schrijver (367^(1/5) ≈ 3.2579) and ϑ(C_7) ≈ 3.3177.",
+        "note_es": "C_5 cerró en √5 ≈ 2.2361; C_7 sigue abierto entre Polak–Schrijver (367^(1/5) ≈ 3.2579) y ϑ(C_7) ≈ 3.3177."
+      },
+      "boundary_poke": {
+        "title_en": "Claim Θ(C₇) = ϑ(C₇) from C₅ symmetry",
+        "title_es": "Afirmar Θ(C₇) = ϑ(C₇) por simetría con C₅",
+        "shallow_claim_en": "Because C_5 hits its Lovász umbrella, C_7 is sometimes assumed to match too.",
+        "shallow_claim_es": "Como C_5 alcanza su cota de Lovász, a veces se asume lo mismo para C_7.",
+        "defect_kind": "unwarranted generalization",
+        "verifier_catches_en": "verify_m13_shannon_capacity.py separates closed C_5 from open C_7 and Haemers's rank-7 gap on SRG(27,10,1,5).",
+        "verifier_catches_es": "verify_m13_shannon_capacity.py separa C_5 cerrado de C_7 abierto y la brecha de rango 7 de Haemers.",
+        "cli_command": "python skills/math/m13/verify_m13_shannon_capacity.py --planted-defect"
+      },
+      "barrier_en": "Exponential growth of C_7^k (7^k vertices) defeats naive brute force while Haemers-style rank bounds have not beaten ϑ(C_7).",
+      "barrier_es": "El crecimiento exponencial de C_7^k (7^k vértices) vence la fuerza bruta y las cotas de rango aún no bajan de ϑ(C_7).",
+      "failures": [
+        {
+          "label_en": "Small powers C_7^2 and C_7^3 stay below threshold",
+          "label_es": "Potencias bajas C_7^2 y C_7^3 quedan cortas",
+          "detail_en": "Reaching 3.2579 required a 5-letter block code of 367 non-confusable words.",
+          "detail_es": "Alcanzar 3.2579 requirió bloques de 5 letras con 367 palabras sin colisión."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 548,
+      "ty": 202,
+      "qx": 276,
+      "qy": 560
+    },
+    {
+      "id": "m15",
+      "code": "M.15",
+      "domain": "math",
+      "x": 96,
+      "y": 582,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "R1",
+        "R4"
+      ],
+      "title_en": "Diagonal Ramsey Numbers & Open R(5,5) Window",
+      "title_es": "Números de Ramsey Diagonales y Ventana R(5,5)",
+      "short_en": "Ramsey",
+      "short_es": "Ramsey",
+      "summary_en": "Paley colorings and probabilistic floors meet the book algorithm's exponential improvements, yet even R(5,5) remains open in [43, 46].",
+      "summary_es": "Coloraciones de Paley y pisos probabilísticos se unen al algoritmo del libro, pero incluso R(5,5) sigue abierto en [43, 46].",
+      "href": "math/m15/",
+      "primary_doi": "10.1112/plms/s2-30.1.264",
+      "source_ref": "Ramsey (1930) · Exoo · Angeltveit–McKay (2026)",
+      "checks": [
+        {
+          "type": "sat_checker",
+          "ref": "skills/math/m15/verify_m15_diagonal_ramsey.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1112/plms/s2-30.1.264"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 50,
+        "checker_coverage": 70,
+        "note_en": "A 42-vertex K₅-free 2-coloring is checkable directly; excluding 46-vertex colorings required massive SAT/isomorphism search.",
+        "note_es": "Una 2-coloración de 42 vértices sin K₅ es verificable directo; excluir 46 exigió búsqueda SAT e isomorfismos masiva."
+      },
+      "squeeze": {
+        "floor_value": 43,
+        "floor_label_en": "Exoo (1989) lower bound",
+        "floor_label_es": "cota inferior Exoo (1989)",
+        "ceiling_value": 46,
+        "ceiling_label_en": "Angeltveit–McKay (2026)",
+        "ceiling_label_es": "Angeltveit–McKay (2026)",
+        "unit": "vertices for R(5, 5)",
+        "scale_min": 40,
+        "scale_max": 49,
+        "closed": false,
+        "note_en": "43 <= R(5, 5) <= 46; narrowing to 43, 44, 45, or 46 awaits either a 43-vertex witness or an exact UNSAT proof.",
+        "note_es": "43 <= R(5, 5) <= 46; definir entre 43, 44, 45 o 46 espera un testigo de 43 vértices o una prueba UNSAT exacta."
+      },
+      "boundary_poke": {
+        "title_en": "Use asymptotic LLL 14.72 as a finite bound",
+        "title_es": "Usar LLL asintótico 14.72 como cota finita",
+        "shallow_claim_en": "Leading asymptotic expressions look neat at k = 5 while violating finite combinatorics.",
+        "shallow_claim_es": "Expresiones asintóticas lucen limpias en k = 5 mientras violan combinatoria finita.",
+        "defect_kind": "asymptotic-at-small-k confusion",
+        "verifier_catches_en": "verify_m15_diagonal_ramsey.py separates finite rational first-moment bounds (far below the actual R(5,5) >= 43 floor) from leading asymptotic scaling.",
+        "verifier_catches_es": "verify_m15_diagonal_ramsey.py separa las cotas finitas racionales (muy por debajo de R(5,5) >= 43) del escalamiento asintótico.",
+        "cli_command": "python skills/math/m15/verify_m15_diagonal_ramsey.py --planted-defect"
+      },
+      "barrier_en": "Symmetry breaking across 43–45-vertex graphs still outstrips naive SAT solvers without stronger structural pruning.",
+      "barrier_es": "Romper simetrías en grafos de 43–45 vértices aún supera a SAT sin podas estructurales más fuertes.",
+      "failures": [
+        {
+          "label_en": "Paley graphs stall above R(4,4)",
+          "label_es": "Grafos de Paley se estancan tras R(4,4)",
+          "detail_en": "Quadratic-residue Paley P(17) closes R(4,4)=18 cleanly, but algebraic symmetry falls short for R(5,5).",
+          "detail_es": "El grafo de Paley P(17) cierra R(4,4)=18, pero la simetría algebraica no basta para R(5,5)."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 406,
+      "ty": 258,
+      "qx": 420,
+      "qy": 82
+    },
+    {
+      "id": "m17",
+      "code": "M.17",
+      "domain": "math",
+      "x": 290,
+      "y": 502,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "R1",
+        "R4"
+      ],
+      "title_en": "Chromatic Number of the Plane {5, 6, 7}",
+      "title_es": "Número Cromático del Plano {5, 6, 7}",
+      "short_en": "Plane χ(R²)",
+      "short_es": "Plano χ(R²)",
+      "summary_en": "Moser's 7-vertex spindle ruled out 3 colors, SAT-aided de Grey raised the floor to 5, and hexagonal tilings cap the ceiling at 7.",
+      "summary_es": "El huso de Moser descartó 3 colores, de Grey asistido por SAT subió el piso a 5 y los mosaicos hexagonales fijan el techo en 7.",
+      "href": "math/m17/",
+      "primary_doi": "10.1007/s00454-019-00058-1",
+      "source_ref": "Moser · de Grey (2018) · Hexagonal Tiling",
+      "checks": [
+        {
+          "type": "sat_checker",
+          "ref": "skills/math/m17/verify_m17_chromatic_plane.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/s00454-019-00058-1"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 70,
+        "checker_coverage": 85,
+        "note_en": "Any finite 5-chromatic unit-distance subgraph is checkable by exact backtracking/SAT; lowering 7 to 6 requires a new geometric tiling.",
+        "note_es": "Cualquier subgrafo 5-cromático finito es verificable por SAT; bajar el techo de 7 a 6 exige un nuevo mosaico geométrico."
+      },
+      "squeeze": {
+        "floor_value": 5,
+        "floor_label_en": "de Grey 5-chromatic graph",
+        "floor_label_es": "grafo 5-cromático de de Grey",
+        "ceiling_value": 7,
+        "ceiling_label_en": "7-color hexagonal tiling",
+        "ceiling_label_es": "mosaico hexagonal de 7 colores",
+        "unit": "colors χ(ℝ²)",
+        "scale_min": 4,
+        "scale_max": 8,
+        "closed": false,
+        "note_en": "Open integer window χ(ℝ²) ∈ {5, 6, 7}; exact unit-distance coordinates in Q(√3, √11) anchor finite obstructions.",
+        "note_es": "Ventana entera abierta χ(ℝ²) ∈ {5, 6, 7}; coordenadas exactas en Q(√3, √11) anclan obstrucciones finitas."
+      },
+      "boundary_poke": {
+        "title_en": "Stretch hexagon diameter above d = 1.0",
+        "title_es": "Estirar diámetro del hexágono sobre d = 1.0",
+        "shallow_claim_en": "A slightly oversized hexagon looks 7-colorable locally while placing two unit-spaced vertices in one tile.",
+        "shallow_claim_es": "Un hexágono apenas mayor parece 7-coloreable pero aloja puntos a distancia unidad dentro de una celda.",
+        "defect_kind": "tiling diameter overflow",
+        "verifier_catches_en": "verify_m17_chromatic_plane.py enforces 0.7559 < d < 1.0000 and fails when a tile contains a unit chord.",
+        "verifier_catches_es": "verify_m17_chromatic_plane.py exige 0.7559 < d < 1.0000 y falla si una celda contiene cuerda unidad.",
+        "cli_command": "python skills/math/m17/verify_m17_chromatic_plane.py --planted-defect"
+      },
+      "barrier_en": "No measurable or general 6-coloring tiling is known, and finding a 6-chromatic finite unit-distance graph remains open.",
+      "barrier_es": "No se conoce un mosaico general de 6 colores y hallar un grafo finito 6-cromático sigue abierto.",
+      "failures": [
+        {
+          "label_en": "Float coordinates create fake unit edges",
+          "label_es": "Coordenadas flotantes crean aristas falsas",
+          "detail_en": "Rotating spindles in floating-point drifts tip distances by 1e-4 unless computed algebraically.",
+          "detail_es": "Rotar husos en punto flotante desvía la distancia unidad si no se calcula algebraicamente."
+        }
+      ],
+      "territory": "combinatorics_structures",
+      "tx": 550,
+      "ty": 282,
+      "qx": 276,
+      "qy": 204
+    },
+    {
+      "id": "b01",
+      "code": "B.01",
+      "domain": "math",
+      "x": 480,
+      "y": 502,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "title_en": "Erdős Sidon B₂ Sets & Problem #30 ($1,000)",
+      "title_es": "Conjuntos de Sidon B₂ y Problema #30 de Erdős ($1,000)",
+      "short_en": "Sidon #30",
+      "short_es": "Sidon #30",
+      "summary_en": "Pairs an active $1,000 open question on the error term of h(N) ≈ √N with exact collision-free B₂ set checks and Lean 4 formalization targets.",
+      "summary_es": "Une una pregunta abierta de $1,000 sobre el término de error de h(N) ≈ √N con verificación exacta sin colisiones y metas en Lean 4.",
+      "href": "bounties/b01/",
+      "primary_doi": "10.4007/annals.2015.182.1.9",
+      "source_ref": "Erdős–Turán · Carter–Hunter–O'Bryant",
+      "checks": [
+        {
+          "type": "evaluator_verified",
+          "ref": "bounties/bounty_m1_erdos_sidon_lean4.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.4007/annals.2015.182.1.9"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 62,
+        "checker_coverage": 84,
+        "note_en": "Finite B_2 sets check in O(|A|^2) arithmetic; sharpening the O(N^(1/4)) asymptotic error term remains open.",
+        "note_es": "Conjuntos B_2 finitos se revisan en O(|A|^2); afinar el error asintótico O(N^(1/4)) sigue abierto."
+      },
+      "squeeze": {
+        "floor_value": 20,
+        "floor_label_en": "Mian–Chowla greedy (N=500)",
+        "floor_label_es": "Voraz Mian–Chowla (N=500)",
+        "ceiling_value": 28.0933,
+        "ceiling_label_en": "Erdős–Turán √N + N^(1/4) + 1",
+        "ceiling_label_es": "Cota Erdős–Turán",
+        "unit": "elements |A(500)|",
+        "scale_min": 15,
+        "scale_max": 32,
+        "closed": false,
+        "note_en": "At N = 500, greedy Mian–Chowla builds 20 elements (210 unique pairwise sums) under the Erdős–Turán ceiling 28.0933.",
+        "note_es": "En N = 500, Mian–Chowla logra 20 elementos (210 sumas únicas) bajo el techo Erdős–Turán 28.0933."
+      },
+      "boundary_poke": {
+        "title_en": "Insert a duplicate pairwise sum a+b = c+d",
+        "title_es": "Insertar una suma repetida a+b = c+d",
+        "shallow_claim_en": "A set of distinct integers looks valid unless all unordered pairs are hashed.",
+        "shallow_claim_es": "Un conjunto de enteros distintos parece válido si no se revisan todas las sumas por pares.",
+        "defect_kind": "pairwise sum collision",
+        "verifier_catches_en": "bounty_m1_erdos_sidon_lean4.py detects the collision immediately and aborts the B_2 invariant.",
+        "verifier_catches_es": "bounty_m1_erdos_sidon_lean4.py detecta la colisión de inmediato e invalida el invariante B_2.",
+        "cli_command": "python bounties/bounty_m1_erdos_sidon_lean4.py"
+      },
+      "barrier_en": "Proving whether the asymptotic error term below √N is o(N^(1/4)) has remained open for over eighty years.",
+      "barrier_es": "Demostrar si el término de error bajo √N es o(N^(1/4)) sigue abierto desde hace más de ochenta años.",
+      "failures": [
+        {
+          "label_en": "Greedy search plateaus far below Singer/Bose sets",
+          "label_es": "La búsqueda voraz queda bajo construcciones algebraicas",
+          "detail_en": "Mian–Chowla falls behind finite-field Bose–Chowla constructions as N grows.",
+          "detail_es": "Mian–Chowla queda por detrás de construcciones en campos finitos al crecer N."
+        }
+      ],
+      "territory": "foundations_logic",
+      "tx": 238,
+      "ty": 224,
+      "qx": 418,
+      "qy": 174
+    },
+    {
+      "id": "p12",
+      "code": "P.12",
+      "domain": "physics",
+      "x": 395,
+      "y": 582,
+      "origin": "open_quest",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Hilbert's Sixth Problem & Neural Climate Operators",
+      "title_es": "El Sexto Problema de Hilbert y Operadores Climáticos",
+      "short_en": "Hilbert 6th",
+      "short_es": "6º Hilbert",
+      "summary_en": "Examines proposed hard-sphere Boltzmann-to-Navier–Stokes limits alongside thermodynamic uncertainty bounds and neural surrogates.",
+      "summary_es": "Examina derivaciones propuestas de esferas duras de Boltzmann a Navier–Stokes junto con cotas termodinámicas y sustitutos neuronales.",
+      "href": "physics/p12/",
+      "primary_doi": "10.1103/PhysRevLett.114.158101",
+      "source_ref": "Barato–Seifert (PRL 2015) · Deng et al. (preprint)",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "tools/folios/physics/p12.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRevLett.114.158101"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 68,
+        "checker_coverage": 46,
+        "note_en": "Local kernel checks verify TUR inequalities on sample runs, not a machine-checked proof of Hilbert's 6th problem.",
+        "note_es": "El núcleo revisa desigualdades TUR en muestras, no una demostración formal del sexto problema de Hilbert."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Push Knudsen number Kn > 0.05",
+        "title_es": "Subir el número de Knudsen Kn > 0.05",
+        "shallow_claim_en": "Continuum Navier–Stokes equations still integrate smoothly at rarefied scales.",
+        "shallow_claim_es": "Las ecuaciones continuas de Navier–Stokes aún se integran suavemente en escalas enrarecidas.",
+        "defect_kind": "continuum regime breakdown",
+        "verifier_catches_en": "Chapman–Enskog error scales as O(Kn), flagging when rarefied kinetic physics invalidates continuum closure.",
+        "verifier_catches_es": "El error de Chapman–Enskog escala como O(Kn) e indica cuándo falla el cierre continuo.",
+        "cli_command": "python tools/check_grounding_guards.py"
+      },
+      "barrier_en": "Full long-time global regularity from microscopic dynamics to Navier–Stokes remains unformalized and actively scrutinized.",
+      "barrier_es": "La regularidad global a tiempos largos desde dinámica microscópica a Navier–Stokes sigue sin formalizarse.",
+      "failures": [
+        {
+          "label_en": "Kernel pass is not a global proof",
+          "label_es": "Que el núcleo pase no es prueba global",
+          "detail_en": "P.12 explicitly flags its own script verdict as KERNEL CHECKS PASS (NOT A PROOF).",
+          "detail_es": "P.12 advierte explícitamente que las comprobaciones numéricas de su guion no constituyen una demostración."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 410,
+      "ty": 496,
+      "qx": 858,
+      "qy": 174
+    },
+    {
+      "id": "b02",
+      "code": "B.02",
+      "domain": "physics",
+      "x": 670,
+      "y": 502,
+      "origin": "open_quest",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "R4",
+        "P-SIM"
+      ],
+      "title_en": "Surface-Code QEC Thresholds & Unitary Microgrants",
+      "title_es": "Umbrales de Código de Superficie y Microbecas Unitary",
+      "short_en": "Quantum QEC",
+      "short_es": "QEC Cuántico",
+      "summary_en": "Connects stabilizer error suppression P_L ~ (p/p_th)^((d+1)/2) to active-volume compilation footprints and open-source quantum tooling.",
+      "summary_es": "Conecta la supresión de errores P_L ~ (p/p_th)^((d+1)/2) con huellas de compilación de volumen activo y herramientas cuánticas abiertas.",
+      "href": "bounties/b02/",
+      "primary_doi": "10.1103/PhysRevA.86.032324",
+      "source_ref": "Fowler et al. (PRA 2012) · Metriq / Stim",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "bounties/bounty_p1_surface_code_femoco.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRevA.86.032324"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 58,
+        "checker_coverage": 60,
+        "note_en": "Stabilizer simulation (Stim) is exact for Clifford noise models; physical non-Clifford errors remain harder.",
+        "note_es": "La simulación de estabilizadores (Stim) es exacta para ruido Clifford; errores reales no Clifford son más difíciles."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Omit magic-state factory qubit overhead",
+        "title_es": "Omitir el costo de fábricas de estados mágicos",
+        "shallow_claim_en": "Counting only 2d^2 data qubits understates full fault-tolerant hardware cost.",
+        "shallow_claim_es": "Contar solo 2d^2 qubits de datos subestima el costo real tolerante a fallos.",
+        "defect_kind": "omitted factory overhead",
+        "verifier_catches_en": "B.02 tracks (114 data + 180 factory) = 294 logical tiles × 2d² (at d = 27) = 428,652 physical qubits explicitly.",
+        "verifier_catches_es": "B.02 contabiliza explícitamente (114 de datos + 180 de fábrica) = 294 teselas lógicas × 2d² (con d = 27) = 428,652 qubits físicos.",
+        "cli_command": "python bounties/bounty_p1_surface_code_femoco.py"
+      },
+      "barrier_en": "Scaling logical lifetimes to 10^-16 per round requires sustained sub-threshold gate fidelity and low correlated cosmic-ray bursts.",
+      "barrier_es": "Alcanzar vidas lógicas de 10^-16 exige fidelidad sostenida bajo umbral y baja correlación de fallos.",
+      "failures": [
+        {
+          "label_en": "XPRIZE finalist window closed May 2026",
+          "label_es": "Ventana XPRIZE cerrada en mayo 2026",
+          "detail_en": "B.02 separates concluded competition entry windows from ongoing rolling Unitary Foundation microgrants.",
+          "detail_es": "B.02 distingue la ventana cerrada del certamen de las microbecas vigentes de Unitary Foundation."
+        }
+      ],
+      "territory": "quantum_crypto_ai",
+      "tx": 860,
+      "ty": 202,
+      "qx": 572,
+      "qy": 260
+    },
+    {
+      "id": "t00",
+      "code": "T.00",
+      "domain": "physics",
+      "x": 850,
+      "y": 502,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Time & Gravity Hub: Measured Slope vs. Open Passage",
+      "title_es": "Tiempo y Gravedad: Pendiente Medida vs. Paso Abierto",
+      "short_en": "Time & Grav.",
+      "short_es": "Tiempo y Gr.",
+      "summary_en": "Separates general relativity's measured clock-rate gradient from the absent 'now' variable across 14 strictly labeled pages (T.00–T.13).",
+      "summary_es": "Separa el gradiente medido del ritmo de relojes en relatividad general de la variable ausente del 'ahora' en 14 páginas etiquetadas.",
+      "href": "timegravity/",
+      "primary_doi": null,
+      "source_ref": "timegravity/ledger.json · T.00–T.13",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "tools/check_timegravity_labels.py"
+        },
+        {
+          "type": "replicated_measurement",
+          "ref": "Optical clock gravitational redshift (T.01)"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 15,
+        "checker_coverage": 88,
+        "note_en": "Every sentence carries a ledger label (MEASURED, DERIVED, BOUND, SINGLE RESULT, PROPOSED, OPEN); preprints never rise above PROPOSED.",
+        "note_es": "Cada oración lleva etiqueta del registro (MEDIDO, DERIVADO, COTA, RESULTADO ÚNICO, PROPUESTO, ABIERTO)."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Claim 'gravity unifies quantum mechanics'",
+        "title_es": "Afirmar que 'unifica la mecánica cuántica'",
+        "shallow_claim_en": "Popular summaries blur measured gravitational redshift with speculative unification claims.",
+        "shallow_claim_es": "Resúmenes populares mezclan el corrimiento gravitacional medido con unificación especulativa.",
+        "defect_kind": "banned unification phrase",
+        "verifier_catches_en": "check_timegravity_labels.py bans unification overclaims on every T page.",
+        "verifier_catches_es": "check_timegravity_labels.py prohíbe afirmaciones de teoría del todo en cada página T.",
+        "cli_command": "python tools/check_timegravity_labels.py"
+      },
+      "barrier_en": "Relativity models proper-time worldline intervals precisely without defining a sliding 'now' parameter.",
+      "barrier_es": "La relatividad modela intervalos de tiempo propio con precisión sin definir una variable móvil para el 'ahora'.",
+      "failures": [
+        {
+          "label_en": "Slider moves a picture, not physics",
+          "label_es": "El deslizador mueve un dibujo, no física",
+          "detail_en": "T.00 explicitly notes that its movable 'now?' marker corresponds to zero terms in Einstein's equations.",
+          "detail_es": "T.00 aclara que su marcador móvil '¿ahora?' no corresponde a ningún término en las ecuaciones de Einstein."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 726,
+      "ty": 424,
+      "qx": 418,
+      "qy": 260
+    },
+    {
+      "id": "t07",
+      "code": "T.07",
+      "domain": "physics",
+      "x": 700,
+      "y": 582,
+      "origin": "human_landmark",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV"
+      ],
+      "title_en": "Wheeler–DeWitt Equation & Page–Wootters Clocks",
+      "title_es": "Ecuación de Wheeler–DeWitt y Relojes Page–Wootters",
+      "short_en": "Timeless HΨ",
+      "short_es": "HΨ=0 Sin T.",
+      "summary_en": "Canonical gravity yields a timeless constraint H|Ψ⟩ = 0; relational clock subspaces attempt to recover apparent evolution from entanglement.",
+      "summary_es": "La gravedad canónica produce una restricción sin tiempo H|Ψ⟩ = 0; subespacios reloj buscan recuperar evolución desde el entrelazamiento.",
+      "href": "timegravity/t07/",
+      "primary_doi": "10.1103/PhysRev.160.1113",
+      "source_ref": "DeWitt (1967) · Page & Wootters (1983)",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1103/PhysRev.160.1113"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/check_timegravity_labels.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 22,
+        "checker_coverage": 65,
+        "note_en": "Finite toy coupled-constraint models are checked cleanly, while full quantum-gravity factor ordering stays open.",
+        "note_es": "Modelos finitos acoplados se verifican con claridad, mientras el ordenamiento completo en gravedad cuántica sigue abierto."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Treat toy Page–Wootters spin pairs as full spacetime",
+        "title_es": "Tratar pares de espín de juguete como espaciotiempo",
+        "shallow_claim_en": "A two-qubit conditional state matches Schrödinger evolution locally without solving diffeomorphism constraints.",
+        "shallow_claim_es": "Un estado condicional de dos qubits imita evolución local sin resolver restricciones difeomórficas.",
+        "defect_kind": "toy-model extrapolation",
+        "verifier_catches_en": "T.07 and ES.06 keep coupled finite constraints strictly labeled PROPOSED / MODEL.",
+        "verifier_catches_es": "T.07 y ES.06 mantienen las restricciones acopladas finitas estrictamente como PROPUESTO / MODELO.",
+        "cli_command": "python tools/check_timegravity_labels.py"
+      },
+      "barrier_en": "Factor-ordering ambiguities and absence of a unique physical inner product keep canonical quantum gravity open.",
+      "barrier_es": "Ambigüedades de ordenamiento y falta de un producto interno único mantienen abierta la gravedad cuántica canónica.",
+      "failures": [
+        {
+          "label_en": "Clock choice ambiguity (multiple-choice problem)",
+          "label_es": "Ambigüedad al elegir reloj",
+          "detail_en": "Different internal clock decompositions yield inequivalent quantum evolutions in timeless constraints.",
+          "detail_es": "Distintas descomposiciones de reloj interno producen evoluciones no equivalentes."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 726,
+      "ty": 548,
+      "qx": 418,
+      "qy": 524
+    },
+    {
+      "id": "t05",
+      "code": "T.05",
+      "domain": "physics",
+      "x": 860,
+      "y": 582,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Does Gravity Entangle Masses?",
+      "title_es": "¿La Gravedad Entrelaza Masas?",
+      "short_en": "Entangle?",
+      "short_es": "¿Entrelaza?",
+      "summary_en": "Tabletop witness protocols test whether Newtonian coupling between two mesoscopic masses can generate entanglement or admits classical-hybrid models.",
+      "summary_es": "Protocolos de mesa prueban si el acoplamiento gravitacional entre dos masas mesoscópicas genera entrelazamiento o admite híbridos clásicos.",
+      "href": "timegravity/t05/",
+      "primary_doi": "10.1038/s41567-020-1008-4",
+      "source_ref": "Marletto–Vedral · Bose et al. · T.05",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/s41567-020-1008-4"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/check_timegravity_labels.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 18,
+        "checker_coverage": 70,
+        "note_en": "No experiment has yet measured gravity-induced entanglement; witness derivations depend on locality assumptions.",
+        "note_es": "Ningún experimento ha medido aún entrelazamiento gravitacional; los testigos dependen de hipótesis de localidad."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Ignore Casimir–Polder electromagnetic shielding",
+        "title_es": "Ignorar blindaje electromagnético Casimir–Polder",
+        "shallow_claim_en": "Any observed entanglement between close masses looks gravitational if EM backgrounds are omitted.",
+        "shallow_claim_es": "Cualquier entrelazamiento entre masas cercanas parece gravitacional si se omite el fondo EM.",
+        "defect_kind": "unshielded EM confounder",
+        "verifier_catches_en": "ES.10 four-gate operator sieves require Casimir suppression below gravitational coupling before claiming a signal.",
+        "verifier_catches_es": "Las cribas de ES.10 exigen suprimir Casimir por debajo de la gravedad antes de aceptar una señal.",
+        "cli_command": "python tools/check_timegravity_labels.py"
+      },
+      "barrier_en": "Decoherence from blackbody radiation, gas collisions, and Casimir forces overwhelms 10^-14 kg superpositions today.",
+      "barrier_es": "La decoherencia térmica, por gas y fuerzas de Casimir supera hoy las superposiciones de 10^-14 kg.",
+      "failures": [
+        {
+          "label_en": "LOCC theorems rely on subsystem factorization",
+          "label_es": "Teoremas LOCC asumen factorización",
+          "detail_en": "Classical-hybrid gravity theories can mimic entanglement-like witnesses unless strict local operations hold.",
+          "detail_es": "Teorías híbridas clásico-cuánticas pueden imitar testigos si no se garantiza operación local estricta."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 858,
+      "ty": 592,
+      "qx": 858,
+      "qy": 260
+    },
+    {
+      "id": "t13",
+      "code": "T.13",
+      "domain": "physics",
+      "x": 545,
+      "y": 582,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "R3",
+        "P-DERIV"
+      ],
+      "title_en": "Where Infrared Gravity Meets Gauge Theory",
+      "title_es": "Donde la Gravedad Infrarroja Toca las Teorías Gauge",
+      "short_en": "IR Gravity",
+      "short_es": "Gravedad IR",
+      "summary_en": "Maps the open frontier between Weinberg soft-graviton / memory theorems, asymptotic symmetries, and formal gauge-theory constraints.",
+      "summary_es": "Traza la frontera abierta entre teoremas blandos y memoria gravitacional, simetrías asintóticas y restricciones formales gauge.",
+      "href": "timegravity/t13/",
+      "primary_doi": "10.1016/j.cpc.2024.109457",
+      "source_ref": "Strominger (2016) · PhysLean · T.13",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1016/j.cpc.2024.109457"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/check_timegravity_labels.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 28,
+        "checker_coverage": 52,
+        "note_en": "Infrared soft theorems and classical memory are derived; non-perturbative UV gravity completions remain open.",
+        "note_es": "Los teoremas blandos infrarrojos están derivados; la gravedad cuántica no perturbativa sigue abierta."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Conflate IR soft memory with UV quantum gravity",
+        "title_es": "Confundir memoria infrarroja con gravedad UV",
+        "shallow_claim_en": "Asymptotic BMS symmetries look like a full UV resolution if short-distance poles are skipped.",
+        "shallow_claim_es": "Las simetrías asintóticas BMS parecen resolver el ultravioleta si se omiten polos de corta distancia.",
+        "defect_kind": "UV-IR scale conflation",
+        "verifier_catches_en": "ES.11 seven-gate crown sieve tracks 88.11 µm short-distance vacuum length bounds and flags ghost poles separately from IR theorems.",
+        "verifier_catches_es": "La criba corona ES.11 separa cotas de vacío a escala corta de 88.11 µm y polos fantasma de los teoremas infrarrojos.",
+        "cli_command": "python tools/check_timegravity_labels.py"
+      },
+      "barrier_en": "Celestial holography and BMS infrared triangles leave non-perturbative bulk dynamics and UV ghosts unresolved.",
+      "barrier_es": "La holografía celestial y el triángulo infrarrojo BMS dejan sin resolver la dinámica UV no perturbativa.",
+      "failures": [
+        {
+          "label_en": "Gravitational memory awaits direct LIGO/PTA confirmation",
+          "label_es": "La memoria gravitacional espera detección directa",
+          "detail_en": "Nonlinear Christodoulou memory is derived in GR, while direct individual-event observation stays challenging.",
+          "detail_es": "La memoria no lineal de Christodoulou está derivada, pero su detección por evento sigue siendo difícil."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 858,
+      "ty": 466,
+      "qx": 718,
+      "qy": 288
+    },
+    {
+      "id": "m02",
+      "code": "M.02",
+      "domain": "math",
+      "x": 105,
+      "y": 266,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R2",
+        "R3"
+      ],
+      "title_en": "Riemann Zeta Zero-Density & Large Sieve",
+      "title_es": "Densidad de Ceros de Riemann y Gran Criba",
+      "short_en": "Zeta Sieve",
+      "short_es": "Criba Zeta",
+      "summary_en": "Large sieve inequalities bound how densely non-trivial zeros of zeta can cluster off the critical line, feeding short-interval prime bounds.",
+      "summary_es": "Las desigualdades de gran criba acotan cuán densos pueden agruparse ceros fuera de la línea crítica, alimentando cotas de primos.",
+      "href": "math/m02/",
+      "primary_doi": "10.4007/annals.2026.203.2.6",
+      "source_ref": "M.02 · Large Sieve & Zero-Density",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.4007/annals.2026.203.2.6"
+        },
+        {
+          "type": "own_script",
+          "ref": "tools/folios/math/m02.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 45,
+        "checker_coverage": 78,
+        "note_en": "Explicit zero-density inequalities check cleanly on finite boxes; the Riemann Hypothesis itself stays open.",
+        "note_es": "Las desigualdades explícitas de densidad se revisan en cajas finitas; la Hipótesis de Riemann sigue abierta."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Treat finite critical-line verification as RH",
+        "title_es": "Tratar verificación finita como Hipótesis de Riemann",
+        "shallow_claim_en": "Checking billions of zeros on Re(s)=1/2 cannot rule out a counterexample at larger height.",
+        "shallow_claim_es": "Revisar miles de millones de ceros en Re(s)=1/2 no descarta un contraejemplo más arriba.",
+        "defect_kind": "finite-check extrapolation",
+        "verifier_catches_en": "M.02 distinguishes finite zero checks from global asymptotic zero-density bounds.",
+        "verifier_catches_es": "M.02 distingue comprobaciones finitas de ceros de las cotas asintóticas globales.",
+        "cli_command": "python tools/check_folio_citations.py --offline"
+      },
+      "barrier_en": "Dirichlet-polynomial mean-value bounds hit decoupling and square-root cancellation barriers off the critical line.",
+      "barrier_es": "Las cotas de polinomios de Dirichlet chocan con barreras de desacoplamiento fuera de la línea crítica.",
+      "failures": [
+        {
+          "label_en": "Halász–Montgomery plateau",
+          "label_es": "Meseta de Halász–Montgomery",
+          "detail_en": "Ingham's 12/5 exponent stood for decades before Guth–Maynard's 30/13 advance.",
+          "detail_es": "El exponente 12/5 de Ingham resistió décadas antes del avance 30/13 de Guth–Maynard."
+        }
+      ],
+      "territory": "foundations_logic",
+      "tx": 102,
+      "ty": 276,
+      "qx": 274,
+      "qy": 112
+    },
+    {
+      "id": "m18",
+      "code": "M.18",
+      "domain": "math",
+      "x": 520,
+      "y": 394,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Distinct Distances in the Plane (Guth–Katz)",
+      "title_es": "Distancias Distintas en el Plano (Guth–Katz)",
+      "short_en": "Dist. Planar",
+      "short_es": "Dist. Planas",
+      "summary_en": "Guth–Katz lifted point pairs into 3D rigid-motion lines to reach Ω(n / log n), leaving a subtle √log n gap against Erdős's integer lattice.",
+      "summary_es": "Guth–Katz elevó pares de puntos a rectas de movimiento rígido 3D para lograr Ω(n / log n), dejando una brecha de √log n frente a la red entera.",
+      "href": "math/m18/",
+      "primary_doi": "10.4007/annals.2015.181.1.2",
+      "source_ref": "Guth & Katz (Annals 2015)",
+      "checks": [
+        {
+          "type": "exact_certificate",
+          "ref": "skills/math/m18/verify_m18_distinct_distances.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.4007/annals.2015.181.1.2"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 25,
+        "checker_coverage": 86,
+        "note_en": "Finite lattice counts and Elekes–Sharir 3D line incidences verify deterministically; closing the √log n factor stays open.",
+        "note_es": "Los conteos finitos en red e incidencias 3D de Elekes–Sharir se verifican; cerrar el factor √log n sigue abierto."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Claim square lattice beats hexagonal on finite patches",
+        "title_es": "Afirmar que red cuadrada vence a hexagonal",
+        "shallow_claim_en": "Asymptotic bounds don't tell you which finite 37-point patch minimizes distinct spans.",
+        "shallow_claim_es": "Las cotas asintóticas no dicen qué parche finito de 37 puntos minimiza distancias.",
+        "defect_kind": "lattice comparison error",
+        "verifier_catches_en": "verify_m18_distinct_distances.py computes D_hex(H_3) = 15 < D_sq(S_6) = 19 directly and catches swaps.",
+        "verifier_catches_es": "verify_m18_distinct_distances.py calcula D_hex(H_3) = 15 < D_sq(S_6) = 19 y detecta intercambios.",
+        "cli_command": "python skills/math/m18/verify_m18_distinct_distances.py --planted-defect"
+      },
+      "barrier_en": "Closing Ω(n / log n) up to Erdős's conjectured Ω(n / √log n) needs finer control over 3D regulus structures.",
+      "barrier_es": "Cerrar Ω(n / log n) hasta Ω(n / √log n) exige mayor control sobre estructuras regladas 3D.",
+      "failures": [
+        {
+          "label_en": "Polynomial partitioning leaves ruled surfaces",
+          "label_es": "La partición polinomial deja superficies regladas",
+          "detail_en": "Planes and reguli concentrate incidences in ways higher-degree curves avoid.",
+          "detail_es": "Planos y reglos concentran incidencias de formas que las curvas de grado alto evitan."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 102,
+      "ty": 548,
+      "qx": 276,
+      "qy": 288
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "m01",
+      "to": "m12",
+      "edge_type": "FORMALIZES",
+      "note_en": "FLT's multi-thousand-declaration Lean 4 tree motivated M.12's independent kernel audit workflow.",
+      "note_es": "El árbol Lean 4 de Fermat motivó el flujo de auditoría independiente en núcleo de M.12.",
+      "citation_ref": "M.12 · Challenge.lean"
+    },
+    {
+      "id": "e2",
+      "from": "m12",
+      "to": "b06",
+      "edge_type": "FORMALIZES",
+      "note_en": "Lean 4 kernel checking and #print axioms auditing apply directly to PhysLean's gauge anomaly theorems.",
+      "note_es": "La revisión en núcleo de Lean 4 y #print axioms se aplica directo a teoremas de anomalías en PhysLean.",
+      "citation_ref": "DOI 10.1016/j.cpc.2024.109457"
+    },
+    {
+      "id": "e3",
+      "from": "m12",
+      "to": "m04",
+      "edge_type": "FORMALIZES",
+      "note_en": "Lean 4 type-kernel replay verified the PFR entropy proof and the 22M equational magma implications.",
+      "note_es": "La reproducción en Lean 4 verificó la prueba entrópica de PFR y el grafo de 22M de leyes de magmas.",
+      "citation_ref": "DOI 10.4007/annals.2025.201.2.5"
+    },
+    {
+      "id": "e4",
+      "from": "m05",
+      "to": "m03",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Transfers the neuro-symbolic split: neural proposal paired with a deterministic checker.",
+      "note_es": "Transfiere el esquema neuro-simbólico: propuesta neuronal unida a un verificador determinista.",
+      "citation_ref": "DOI 10.1038/s41586-023-06924-6"
+    },
+    {
+      "id": "e5",
+      "from": "m03",
+      "to": "m13",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Program/witness search for line-free packings transfers to searching non-confusable block codes on C_7^k.",
+      "note_es": "La búsqueda de conjuntos libres de rectas se traslada a códigos en bloque sin colisión en C_7^k.",
+      "citation_ref": "DOI 10.1109/TIT.1979.1055985"
+    },
+    {
+      "id": "e6",
+      "from": "m03",
+      "to": "m16",
+      "edge_type": "REDUCES_TO",
+      "note_en": "A cap set in F_3^n is precisely a 3-term arithmetic-progression-free set over Z_3^n.",
+      "note_es": "Un conjunto cap en F_3^n es exactamente un conjunto libre de progresiones aritméticas de 3 términos en Z_3^n.",
+      "citation_ref": "M.03 / M.16"
+    },
+    {
+      "id": "e7",
+      "from": "m13",
+      "to": "m15",
+      "edge_type": "BOUNDS",
+      "note_en": "Graph independence numbers and SDP/theta sandwiches frame Ramsey-type finite brackets.",
+      "note_es": "Los números de independencia y acotaciones theta enmarcan ventanas finitas tipo Ramsey.",
+      "citation_ref": "M.13 / M.15"
+    },
+    {
+      "id": "e8",
+      "from": "m15",
+      "to": "m17",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "SAT symmetry breaking and finite witness checks transfer from R(5,5) to chromatic unit-distance graphs.",
+      "note_es": "La ruptura de simetrías SAT se traslada de R(5,5) a grafos cromáticos de distancia unidad.",
+      "citation_ref": "DOI 10.1007/s00454-019-00058-1"
+    },
+    {
+      "id": "e9",
+      "from": "m17",
+      "to": "b01",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Exact collision/coloring evaluators paired with Lean 4 targets bridge finite coloring to Sidon B_2 bounds.",
+      "note_es": "Evaluadores exactos de coloración junto con metas en Lean 4 conectan con cotas Sidon B_2.",
+      "citation_ref": "B.01"
+    },
+    {
+      "id": "e10",
+      "from": "m14",
+      "to": "m19",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "High-dimensional lattice geometry (E_8, Leech) anchors geometric intuition for Module-LWE trapdoors.",
+      "note_es": "La geometría de retículos de alta dimensión sustenta las bases geométricas de Module-LWE.",
+      "citation_ref": "DOI 10.1145/1568318.1568324"
+    },
+    {
+      "id": "e11",
+      "from": "m02",
+      "to": "m11",
+      "edge_type": "BOUNDS",
+      "note_en": "Guth–Maynard's 30/13 Dirichlet-polynomial estimate tightens classical zero-density bounds from M.02.",
+      "note_es": "La estimación 30/13 de Guth–Maynard estrecha las cotas clásicas de densidad de ceros de M.02.",
+      "citation_ref": "M.02 / M.11"
+    },
+    {
+      "id": "e12",
+      "from": "m11",
+      "to": "m18",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Polynomial partitioning and tube incidence geometry connect Kakeya bounds to Guth–Katz distinct distances.",
+      "note_es": "La partición polinomial e incidencia de tubos conectan Kakeya con distancias distintas de Guth–Katz.",
+      "citation_ref": "DOI 10.4007/annals.2015.181.1.2"
+    },
+    {
+      "id": "e13",
+      "from": "m06",
+      "to": "m01",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Step-level process supervision and conditional reductions motivate fine-grained lemma decomposition in Lean 4.",
+      "note_es": "La supervisión por pasos y reducciones motivan la descomposición fina de lemas en Lean 4.",
+      "citation_ref": "DOI 10.1137/15M1024524"
+    },
+    {
+      "id": "e14",
+      "from": "b06",
+      "to": "b02",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Tensor-network MPS compression and algebraic stabilizer checks inform quantum error-correction resource modeling.",
+      "note_es": "La compresión tensorial MPS y revisión de estabilizadores informan el modelado de recursos QEC.",
+      "citation_ref": "DOI 10.1103/PhysRevA.86.032324"
+    },
+    {
+      "id": "e15",
+      "from": "b02",
+      "to": "p11",
+      "edge_type": "BOUNDS",
+      "note_en": "Surface-code distance and magic-state factory counts bound physical qubit requirements for FeMoCo.",
+      "note_es": "La distancia del código de superficie y fábricas acotan los qubits físicos requeridos para FeMoCo.",
+      "citation_ref": "B.02 / P.11"
+    },
+    {
+      "id": "e16",
+      "from": "b06",
+      "to": "t13",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Shared Lean/PhysLean representation patterns help organize gauge constraints alongside (without deriving) infrared gravity-gauge identities.",
+      "note_es": "Los patrones formales en Lean/PhysLean ayudan a organizar restricciones gauge junto a (sin deducir) identidades infrarrojas entre gravedad y gauge.",
+      "citation_ref": "DOI 10.1016/j.cpc.2024.109457"
+    },
+    {
+      "id": "e17",
+      "from": "p01",
+      "to": "p12",
+      "edge_type": "BOUNDS",
+      "note_en": "Thermodynamic uncertainty inequalities bound entropy production in coarse-grained kinetic fluid models.",
+      "note_es": "Las desigualdades de incertidumbre termodinámica acotan la producción de entropía en modelos cinéticos.",
+      "citation_ref": "DOI 10.1103/PhysRevLett.114.158101"
+    },
+    {
+      "id": "e18",
+      "from": "p12",
+      "to": "b05",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Spectral fluid trajectories test whether sparse symbolic regression recovers target PDE operators.",
+      "note_es": "Trayectorias espectrales de fluidos ponen a prueba si la regresión simbólica recupera operadores EDP.",
+      "citation_ref": "DOI 10.1073/pnas.1517384113"
+    },
+    {
+      "id": "e19",
+      "from": "b05",
+      "to": "m09",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Optimal transport trajectories and learned velocity fields share differentiable PDE variational structure.",
+      "note_es": "Trayectorias de transporte óptimo y campos de velocidad comparten estructura variacional de EDPs.",
+      "citation_ref": "DOI 10.1561/2200000073"
+    },
+    {
+      "id": "e20",
+      "from": "m09",
+      "to": "m10",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Wasserstein persistence distances compare topological Betti barcodes across disordered media.",
+      "note_es": "Las distancias de Wasserstein en persistencia comparan códigos de Betti en medios desordenados.",
+      "citation_ref": "M.09 / M.10"
+    },
+    {
+      "id": "e21",
+      "from": "m10",
+      "to": "e01",
+      "edge_type": "BOUNDS",
+      "note_en": "Percolation Betti thresholds govern when Stokes–Brinkman porous networks conduct fluid.",
+      "note_es": "Los umbrales topológicos de percolación gobiernan cuándo conducen fluido las redes de Stokes–Brinkman.",
+      "citation_ref": "DOI 10.1103/PhysRevLett.85.4104"
+    },
+    {
+      "id": "e22",
+      "from": "e01",
+      "to": "a11",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Helmholtz–Hodge orthogonal splits and Maxwell–Rankine duals share discrete divergence-free geometry.",
+      "note_es": "Descomposiciones de Helmholtz–Hodge y duales de Maxwell–Rankine comparten geometría sin divergencia.",
+      "citation_ref": "E.01 / A.11"
+    },
+    {
+      "id": "e23",
+      "from": "a11",
+      "to": "about",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Built-world and porous-media kernels feed back into Essay Zero's open verification engine.",
+      "note_es": "Los núcleos de obra física y medios porosos retroalimentan el motor de verificación en Ensayo Cero.",
+      "citation_ref": "Essay Zero (/about/)"
+    },
+    {
+      "id": "e24",
+      "from": "t00",
+      "to": "t05",
+      "edge_type": "REDUCES_TO",
+      "note_en": "Testing whether gravitational slopes can transmit quantum entanglement asks whether gravity stays strictly classical.",
+      "note_es": "Probar si una pendiente gravitacional transmite entrelazamiento indaga si la gravedad es estrictamente clásica.",
+      "citation_ref": "T.00 → T.05"
+    },
+    {
+      "id": "e25",
+      "from": "t05",
+      "to": "t07",
+      "edge_type": "REDUCES_TO",
+      "note_en": "Superpositions of gravitational slopes lead directly to Wheeler–DeWitt's timeless constraint.",
+      "note_es": "Superposiciones de pendientes llevan directo a la restricción sin tiempo de Wheeler–DeWitt.",
+      "citation_ref": "T.05 → T.07"
+    },
+    {
+      "id": "e26",
+      "from": "t07",
+      "to": "t13",
+      "edge_type": "TRANSFERS_METHOD",
+      "note_en": "Relational clock observables connect canonical constraints to asymptotic infrared symmetries.",
+      "note_es": "Observables relacionales conectan restricciones canónicas con simetrías infrarrojas asintóticas.",
+      "citation_ref": "T.07 → T.13"
+    }
+  ],
+  "quests": [
+    {
+      "id": "search-vs-proof",
+      "title_en": "Quest I · Can Search Outrun Proof?",
+      "title_es": "Ruta I · ¿Puede la búsqueda adelantar a la prueba?",
+      "summary_en": "Follows five combinatorial frontiers where AI and SAT search build stronger lower-bound examples while independent certificates try to pull the ceiling down.",
+      "summary_es": "Recorre cinco fronteras combinatorias donde la IA y SAT construyen ejemplos más altos mientras verificadores independientes intentan bajar el techo.",
+      "node_ids": [
+        "m03",
+        "m13",
+        "m15",
+        "m17",
+        "b01"
+      ],
+      "edge_ids": [
+        "e5",
+        "e7",
+        "e8",
+        "e9"
+      ]
+    },
+    {
+      "id": "formal-physics",
+      "title_en": "Quest II · Machine-Checking Physical Law",
+      "title_es": "Ruta II · Verificar la ley física en máquina",
+      "summary_en": "Traces how Lean 4 kernel checking moves from Fermat's Last Theorem through PhysLean anomaly cancellation toward fault-tolerant quantum estimates and infrared gravity.",
+      "summary_es": "Traza cómo la revisión de Lean 4 avanza desde Fermat y anomalías gauge en PhysLean hacia estimaciones cuánticas y gravedad infrarroja.",
+      "node_ids": [
+        "m01",
+        "m12",
+        "b06",
+        "b02",
+        "p11",
+        "t13"
+      ],
+      "edge_ids": [
+        "e1",
+        "e2",
+        "e14",
+        "e15",
+        "e16"
+      ]
+    },
+    {
+      "id": "equations-to-matter",
+      "title_en": "Quest III · From Equations to Matter & Living Systems",
+      "title_es": "Ruta III · De las ecuaciones a la materia y sistemas vivos",
+      "summary_en": "Connects statistical mechanics, sparse PDE discovery, optimal transport, and persistent homology to porous flow, stone vaults, and Essay Zero's open verification bridge.",
+      "summary_es": "Conecta mecánica estadística, descubrimiento de EDPs, transporte óptimo y homología persistente con flujo poroso, bóvedas y el puente de Ensayo Cero.",
+      "node_ids": [
+        "p12",
+        "b05",
+        "m09",
+        "m10",
+        "e01",
+        "a11",
+        "about"
+      ],
+      "edge_ids": [
+        "e18",
+        "e19",
+        "e20",
+        "e21",
+        "e22",
+        "e23"
+      ]
+    },
+    {
+      "id": "gravity-and-clocks",
+      "title_en": "Quest IV · Where Gravity Meets the Clock",
+      "title_es": "Ruta IV · Donde la gravedad encuentra al reloj",
+      "summary_en": "Walks from general relativity's measured clock-rate slope through tabletop entanglement witnesses, timeless Wheeler–DeWitt constraints, and infrared gravity.",
+      "summary_es": "Camina desde la pendiente medida de relojes hacia testigos de entrelazamiento, restricciones sin tiempo de Wheeler–DeWitt y gravedad infrarroja.",
+      "node_ids": [
+        "t00",
+        "t05",
+        "t07",
+        "t13"
+      ],
+      "edge_ids": [
+        "e24",
+        "e25",
+        "e26"
+      ]
+    }
+  ],
+  "credits": {
+    "en": "Territory groupings align with the Mathematics Subject Classification (MSC2020, AMS/zbMATH Open), ACM CCS 2012, and Physics Subject Headings (PhySH, APS), with all vector layouts and glyphs authored independently for this site. The Discovery × Applications plane applies the two-axis conceptual framing of Donald E. Stokes, Pasteur's Quadrant (Brookings Institution Press, 1997), with every landmark anchored to primary DOI literature.",
+    "es": "Las agrupaciones temáticas siguen la Clasificación de Materias en Matemáticas (MSC2020, AMS/zbMATH Open), ACM CCS 2012 y Physics Subject Headings (PhySH, APS), con todos los trazos y glifos vectoriales creados de forma independiente para este sitio. El plano Descubrimiento × Aplicaciones emplea el marco conceptual de dos ejes de Donald E. Stokes, Pasteur's Quadrant (Brookings Institution Press, 1997), con cada hito anclado a literatura primaria con DOI."
+  },
+  "territories": [
+    {
+      "id": "foundations_logic",
+      "msc_tag": "MSC 03 · 11",
+      "title_en": "Foundations, Logic & Number Theory",
+      "title_es": "Fundamentos, lógica y teoría de números",
+      "x": 16,
+      "y": 18,
+      "w": 302,
+      "h": 308,
+      "tone": "foundations",
+      "glyph": "fa-glyph-foundations"
+    },
+    {
+      "id": "combinatorics_structures",
+      "msc_tag": "MSC 05 · 68Q",
+      "title_en": "Combinatorics & Discrete Bounds",
+      "title_es": "Combinatoria y cotas discretas",
+      "x": 326,
+      "y": 18,
+      "w": 308,
+      "h": 308,
+      "tone": "combinatorics",
+      "glyph": "fa-glyph-combinatorics"
+    },
+    {
+      "id": "quantum_crypto_ai",
+      "msc_tag": "MSC 94 · 81P · 68T",
+      "title_en": "Crypto, Quantum QEC & AI Search",
+      "title_es": "Cripto, QEC cuántico y búsqueda IA",
+      "x": 642,
+      "y": 18,
+      "w": 302,
+      "h": 308,
+      "tone": "quantum",
+      "glyph": "fa-glyph-quantum"
+    },
+    {
+      "id": "geometry_topology",
+      "msc_tag": "MSC 51 · 52 · 55",
+      "title_en": "Geometry, Packing & Topology",
+      "title_es": "Geometría, empaquetado y topología",
+      "x": 16,
+      "y": 336,
+      "w": 302,
+      "h": 310,
+      "tone": "geometry",
+      "glyph": "fa-glyph-geometry"
+    },
+    {
+      "id": "analysis_dynamics",
+      "msc_tag": "MSC 35 · 49 · 76 · 82",
+      "title_en": "Analysis, Transport & Bridges",
+      "title_es": "Análisis, transporte y puentes",
+      "x": 326,
+      "y": 336,
+      "w": 308,
+      "h": 310,
+      "tone": "analysis",
+      "glyph": "fa-glyph-analysis"
+    },
+    {
+      "id": "spacetime_gravity",
+      "msc_tag": "PhySH · MSC 83",
+      "title_en": "Spacetime, Clocks & Gravity",
+      "title_es": "Espacio-tiempo, relojes y gravedad",
+      "x": 642,
+      "y": 336,
+      "w": 302,
+      "h": 310,
+      "tone": "gravity",
+      "glyph": "fa-glyph-gravity"
+    }
+  ]
+}

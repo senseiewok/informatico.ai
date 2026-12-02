@@ -2048,6 +2048,7 @@ PILLAR_NAV_LABELS = {
     "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
     "essays": ("Cross-Scale Essays", "Ensayos entre Escalas"),
+    "atlas": ("Frontier Atlas", "Atlas de Fronteras"),
     "about": ("About", "Acerca de"),
 }
 
@@ -2480,7 +2481,7 @@ def render_breadcrumb(rel_res: str, pillar: str, folio: dict | None = None) -> s
 def render_site_footer(rel_res: str) -> str:
     links = " · ".join(
         f'<a href="{_href(rel_res, p + "/")}" data-en="{esc(PILLAR_NAV_LABELS[p][0])}" data-es="{esc(PILLAR_NAV_LABELS[p][1])}">{esc(PILLAR_NAV_LABELS[p][0])}</a>'
-        for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "about")
+        for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
     )
     return f"""    <footer class="tp-footer tp-site-footer">
       <nav aria-label="Footer"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
@@ -2825,6 +2826,18 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     </section>"""
 
 
+def render_frontier_atlas_callout(rel_res: str) -> str:
+    atlas_href = _href(rel_res, "atlas/")
+    return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
+      <div class="fa-hub-callout-copy">
+        <p class="fa-hub-callout-kicker" data-en="Interactive Expedition Map · Math &amp; Physics" data-es="Mapa de Expedición · Matemáticas y Física">Interactive Expedition Map &middot; Math &amp; Physics</p>
+        <h2 id="fa-hub-callout-title" class="fa-hub-callout-title" data-en="The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay" data-es="Atlas de Fronteras: Dónde Avanza la Búsqueda y Qué Barreras Siguen">The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay</h2>
+        <p class="fa-hub-callout-dek" data-en="Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks." data-es="Alterna entre Territorios temáticos, Descubrimiento &times; Aplicaciones y Elevación epistémica para explorar dependencias tipadas, barras de acotación y pruebas de frontera en 31 hitos de matemáticas y física.">Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks.</p>
+      </div>
+      <a class="fa-primary-link" href="{atlas_href}" data-en="Open Frontier Atlas &rarr;" data-es="Abrir Atlas de Fronteras &rarr;">Open Frontier Atlas &rarr;</a>
+    </aside>"""
+
+
 @picturized
 def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str = "en") -> str:
     rel_root, rel_res = "..", ".."
@@ -2834,9 +2847,13 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     hook_en, hook_es = PILLAR_HOOKS[pillar]
     crumbs = [(BRAND, page_url("", lang)), (title_es if es else title_en, canon)]
     image = f"https://informatico.ai/plates/{esc(folios[0]['slug'])}.jpg"
+    extra_css = ""
+    if pillar in ("math", "physics"):
+        import build_frontier_atlas  # noqa: E402
+        extra_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
     head = render_head(seo_title, seo_desc, f"{pillar}/", "website", image,
                        rel_root, rel_res, _ld("CollectionPage", title_es if es else title_en, seo_desc, canon, lang,
-                                              image=image, crumbs=crumbs), lang)
+                                              image=image, crumbs=crumbs), lang, extra_css=extra_css)
     cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=HUB_EAGER_CARDS)
     n = len(folios)
     steps = _tg_steps()
@@ -2853,13 +2870,18 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
         extra_sections = f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
     elif pillar == "physics":
         extra_sections = (
+            f"\n{render_frontier_atlas_callout(rel_res)}"
             f"\n{render_timegravity_series_rack(rel_res)}"
             f"\n{render_cross_scale_essays_showcase(rel_res, lang)}"
             f"\n{render_symbolic_physics_lab_section(rel_res)}"
             f"\n{render_oss_physics_radar_section(rel_res)}"
         )
     elif pillar == "math":
-        extra_sections = f"\n{render_symbolic_physics_lab_section(rel_res)}\n{render_oss_physics_radar_section(rel_res)}"
+        extra_sections = (
+            f"\n{render_frontier_atlas_callout(rel_res)}"
+            f"\n{render_symbolic_physics_lab_section(rel_res)}"
+            f"\n{render_oss_physics_radar_section(rel_res)}"
+        )
     kick_en = f"{n} essays" + (f" and a {steps}-step series" if pillar == "physics" else "")
     kick_es = f"{n} ensayos" + (f" y una serie de {steps} pasos" if pillar == "physics" else "")
     return f"""{head}
@@ -7165,6 +7187,8 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append((f"engineering/{CC01.SLUG}/", CC01.DATE))
     entries.append((f"architecture/{CC02.SLUG}/", CC02.DATE))
     entries.append((f"engineering/{CC03.SLUG}/", CC03.DATE))
+    import build_frontier_atlas  # noqa: E402
+    entries.append(("atlas/", build_frontier_atlas.ATLAS_DATE))
     entries.append(("about/", newest_all))
 
     blocks = [
@@ -7291,6 +7315,11 @@ def render_llms_txt(catalog: dict) -> str:
     lines.append(f"- [{CC01.CODE} {CC01.SEO[0]}]({page_url(SPECIAL_FEATURES[CC01.SLUG] + '/' + CC01.SLUG + '/')}): {CC01.SEO[1]}")
     lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url(SPECIAL_FEATURES[CC02.SLUG] + '/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
     lines.append(f"- [{CC03.CODE} {CC03.SEO[0]}]({page_url(SPECIAL_FEATURES[CC03.SLUG] + '/' + CC03.SLUG + '/')}): {CC03.SEO[1]}")
+    lines.append("")
+    import build_frontier_atlas  # noqa: E402
+    lines.append("## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)")
+    lines.append("")
+    lines.append(f"- [{build_frontier_atlas.ATLAS_SEO[0]}]({page_url('atlas/')}): {build_frontier_atlas.ATLAS_SEO[1]}")
     lines.append("")
     lines.append("## About Informatico.ai & the Shared Verification Engine (Essay Zero)")
     lines.append("")
@@ -7551,6 +7580,10 @@ def main() -> None:
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
     import build_toolchain_guides  # noqa: E402
     build_toolchain_guides.write_pages(catalog)
+
+    # Render Frontier Atlas (/atlas/ and /es-mx/atlas/)
+    import build_frontier_atlas  # noqa: E402
+    build_frontier_atlas.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
