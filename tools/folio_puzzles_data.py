@@ -1636,6 +1636,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("REGLA", "Instrumento recto con el que el texto sencillo propone medir el tramo entre cada par de puntos", "Acto I"),
         ],
     },
+    "a17": {
+        "title_en": "Folio A.17 · Elastic Timber Gridshells & Slip-Coupled Stiffening Crossword",
+        "title_es": "Folio A.17 · Crucigrama de Retículas Elásticas de Madera y Bloques de Cortante",
+        "en": [
+            ("COMPASS", "Equal-chord 3D net construction stepping across a sphere without axial lath stretch", "Act II"),
+            ("SCISSOR", "In-plane crossing rotation turning flat squares into diamonds down to 75.72 degrees", "Act I"),
+            ("SLOTTED", "Elongated outer bolt-hole geometry letting stacked lath plies slide freely during lifting", "Act I"),
+            ("TIMBER", "Clear wood lath material bent thin during erection and clamped into composite ribs afterward", "Act I"),
+            ("STEINER", "Parallel-axis stiffness term discounted by partial interlayer slip factor gamma_eff", "Act II"),
+            ("BUCKLE", "Snap-through shell instability resisted in the model once shear blocks lock the twin layers", "Act III"),
+        ],
+        "es": [
+            ("LISTONES", "Tiras continuas y delgadas de madera tendidas en dos capas apiladas sobre el suelo", "Acto I"),
+            ("RANURAS", "Orificios exteriores alargados que dejan deslizar una capa sobre la otra durante el izaje", "Acto I"),
+            ("TIJERA", "Giro angular en los cruces articulados que convierte cuadros planos en rombos", "Acto I"),
+            ("BLOQUES", "Piezas de madera fijadas entre cruces para frenar el deslizamiento longitudinal", "Acto II"),
+            ("ESFERA", "Superficie idealizada de veinte metros de radio donde la red coincide con Chebyshev", "Acto II"),
+            ("PANDEO", "Inestabilidad del cascarón cuyo margen modelado sube de 1.59 a 5.30 al trabar las capas", "Acto III"),
+        ],
+    },
     "m19": {
         "title_en": "Folio M.19 · Post-Quantum Lattice Cryptography & ML-KEM Crossword",
         "title_es": "Folio M.19 · Crucigrama de Criptografía Post-Cuántica y Retículos ML-KEM",

@@ -8180,5 +8180,81 @@
     "total_smart_citations": 209,
     "unclassified": 1,
     "year": 2016
+  },
+  "doi:10.1260/0266-3511.28.3-4.187": {
+    "fetched": "2026-12-01",
+    "first_author": "Lienhard",
+    "found": true,
+    "journal": "International Journal of Space Structures",
+    "title": "Active Bending, a Review on Structures where Bending is Used as a Self-Formation Process",
+    "year": 2013
+  },
+  "doi:10.1016/j.csse.2015.08.001": {
+    "fetched": "2026-12-01",
+    "first_author": "Liddell",
+    "found": true,
+    "journal": "Case Studies in Structural Engineering",
+    "title": "Frei Otto and the development of gridshells",
+    "year": 2015
+  },
+  "doi:10.1007/s00158-014-1088-9": {
+    "fetched": "2026-12-01",
+    "first_author": "Bouhaya",
+    "found": true,
+    "journal": "Structural and Multidisciplinary Optimization",
+    "title": "Optimization of gridshell bar orientation using a simplified genetic approach",
+    "year": 2014
+  },
+  "doi:10.1016/j.ijmecsci.2009.05.003": {
+    "fetched": "2026-12-01",
+    "first_author": "Girhammar",
+    "found": true,
+    "journal": "International Journal of Mechanical Sciences",
+    "title": "A simplified analysis method for composite beams with interlayer slip",
+    "year": 2009
+  },
+  "doi:10.1098/rsos.192210": {
+    "fetched": "2026-12-01",
+    "first_author": "Grönquist",
+    "found": true,
+    "journal": "Royal Society Open Science",
+    "title": "Computational analysis of hygromorphic self-shaping wood gridshell structures",
+    "year": 2020
+  },
+  "doi:10.3390/ma19020341": {
+    "fetched": "2026-12-01",
+    "first_author": "Golański",
+    "found": true,
+    "journal": "Materials",
+    "title": "Parametric Material Optimization and Structural Performance of Engineered Timber Thin-Shell Structures: Comparative Analysis of Gridshell, Segmented, and Hybrid Systems",
+    "year": 2026
+  },
+  "scite:10.1260/0266-3511.28.3-4.187": {
+    "citing_publications": 182,
+    "contrasting": 0,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "International Journal of Space Structures",
+    "mentioning": 91,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Active Bending, a Review on Structures where Bending is Used as a Self-Formation Process",
+    "total_smart_citations": 94,
+    "unclassified": 3,
+    "year": 2013
+  },
+  "scite:10.1016/j.ijmecsci.2009.05.003": {
+    "citing_publications": 118,
+    "contrasting": 0,
+    "fetched": "2026-12-01",
+    "found": true,
+    "journal": "International Journal of Mechanical Sciences",
+    "mentioning": 73,
+    "retracted": false,
+    "supporting": 3,
+    "title": "A simplified analysis method for composite beams with interlayer slip",
+    "total_smart_citations": 76,
+    "unclassified": 0,
+    "year": 2009
   }
 }

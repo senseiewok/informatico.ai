@@ -1171,12 +1171,19 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
               [80 / 320, 0.45 / 2.3],
               [170 / 320, 0.45 / 2.3],
             ]
-          : [
-              [0.24, 0.28],
-              [0.52, 0.45],
-              [0.78, 0.62],
-              [0.92, 0.35],
-            ];
+          : folioId === "A.17"
+            ? [
+                [0.0, 10.0 / 45.0],
+                [0.0, 22.5 / 45.0],
+                [6.0 / 20.0, 10.0 / 45.0],
+                [16.0 / 20.0, 20.0 / 45.0],
+              ]
+            : [
+                [0.24, 0.28],
+                [0.52, 0.45],
+                [0.78, 0.62],
+                [0.92, 0.35],
+              ];
 
     stepBtns.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
@@ -1723,6 +1730,136 @@ export function initPlateSolvers(scope = document) {
         if (qLbl) qLbl.textContent = `${qTot.toFixed(2)} kPa`;
         return;
       }
+      if (slug === "a17") {
+        // Folio A.17 bending-active elastic timber gridshell (R = 20.0 m, a = 0.50 m, 20 x 20 quadrant, b = 50 mm).
+        // Pinned constant A17_MAX_KAPPA_G is checked offline by skills/architecture/a17/verify_a17_elastic_gridshell.py.
+        const A17_MAX_KAPPA_G = 0.02500162791446796;
+        const fmtA17 = (val, dec) => {
+          if (val < 0.0) return "-" + fmtA17(-val, dec);
+          const scale = Math.pow(10, dec);
+          const scaled = Math.floor(val * scale + 0.5 + 1e-12);
+          if (dec === 0) return String(scaled);
+          const intPart = Math.floor(scaled / scale);
+          const fracPart = String(scaled % scale).padStart(dec, "0");
+          return `${intPart}.${fracPart}`;
+        };
+        const rawK = parseFloat(archSpanInput.value);
+        const rawD = parseFloat(archLoadInput.value);
+        const kSer = !Number.isNaN(rawK) ? Math.min(20.0, Math.max(0.0, rawK)) : 6.0;
+        const dMm = !Number.isNaN(rawD) ? Math.min(75.0, Math.max(30.0, rawD)) : 40.0;
+        const rM = 20.0;
+        const aSpaceM = 0.50;
+        const lEffM = 10.0;
+        const bM = 0.050;
+        const dM = dMm / 1000.0;
+        const sBM = 1.0;
+        const eMpa = 11000.0;
+        const ePa = 11.0e9;
+        const sigmaLimitMpa = 0.65 * 32.0;
+        const gKd = 0.25;
+        const qServ = 1.60;
+
+        const sigmaCrownMpa = (0.5 * eMpa * dM) / rM;
+        const sigmaMaxGeodMpa = 0.5 * eMpa * bM * A17_MAX_KAPPA_G;
+        const sigmaMaxBiaxMpa = sigmaCrownMpa + sigmaMaxGeodMpa;
+        const formingUtil = sigmaMaxBiaxMpa / sigmaLimitMpa;
+        const withinForming = sigmaMaxBiaxMpa <= sigmaLimitMpa;
+
+        const a1M2 = bM * dM;
+        const i1M4 = (bM * dM * dM * dM) / 12.0;
+        const kSerNM = kSer * 1e6;
+        const numSlip = kSerNM * lEffM * lEffM;
+        const denSlip = numSlip + Math.PI * Math.PI * ePa * a1M2 * sBM;
+        const gamma1 = denSlip > 0.0 ? numSlip / denSlip : 0.0;
+        const gammaEff = (2.0 * gamma1) / (1.0 + gamma1);
+
+        const ei0NM2 = 2.0 * ePa * i1M4;
+        const eiEffNM2 = 2.0 * ePa * (i1M4 + gammaEff * a1M2 * dM * dM);
+        const gainRatio = eiEffNM2 / ei0NM2;
+
+        const bMemNM = (2.0 * ePa * a1M2) / aSpaceM;
+        const dEffNM = eiEffNM2 / aSpaceM;
+        const pCrClKnM2 = ((4.0 / (rM * rM)) * Math.sqrt(bMemNM * dEffNM)) / 1000.0;
+        const pCrActKnM2 = gKd * pCrClKnM2;
+        const sfBuckling = pCrActKnM2 / qServ;
+        const withinBuckling = sfBuckling >= 3.0;
+
+        const sig2 = fmtA17(sigmaMaxBiaxMpa, 2);
+        const limStr = fmtA17(sigmaLimitMpa, 2);
+        const sigStr = !withinForming && sig2 === limStr ? fmtA17(sigmaMaxBiaxMpa, 3) : sig2;
+        const utilStr = fmtA17(formingUtil, 3);
+        const eiEffStr = fmtA17(eiEffNM2 / 1e3, 3);
+        const ei0Str = fmtA17(ei0NM2 / 1e3, 3);
+        const gainStr = fmtA17(gainRatio, 2);
+        const geffStr = fmtA17(gammaEff, 4);
+        const sf2 = fmtA17(sfBuckling, 2);
+        const sfStr = !withinBuckling && sf2 === "3.00" ? fmtA17(sfBuckling, 3) : sf2;
+
+        const r0Txt = "75.72° (14.28° Shear · Floor 45.0° · Fixed Grid)";
+        const r1Txt = `${sigStr} MPa ${withinForming ? "≤" : ">"} ${limStr} MPa (Util ${utilStr}, model)`;
+        const r2Txt = `${eiEffStr} kN·m² (${gainStr}× vs. ${ei0Str} Sliding · γ_eff = ${geffStr})`;
+        let r3Txt = "";
+        if (withinForming && withinBuckling) {
+          r3Txt = `SF = ${sfStr} ≥ 3.00 · Within Forming & Buckling Bounds`;
+        } else if (!withinForming && withinBuckling) {
+          r3Txt = `SF = ${sfStr} ≥ 3.00 · FORMING OVERSTRESS (> ${limStr} MPa)`;
+        } else if (withinForming && !withinBuckling) {
+          r3Txt = `SF = ${sfStr} < 3.00 · UNLOCKED SLIP BUCKLING DEFICIT`;
+        } else {
+          r3Txt = `SF = ${sfStr} < 3.00 · FORMING & BUCKLING DEFICIT`;
+        }
+        const okState = withinForming && withinBuckling;
+        if (riseLabel) riseLabel.textContent = `${fmtA17(kSer, 1)} kN/mm`;
+        if (loadLabel) loadLabel.textContent = `${fmtA17(dMm, 1)} mm`;
+        if (inlineRise) inlineRise.textContent = `Shear-Block Slip Stiffness = ${fmtA17(kSer, 1)} kN/mm`;
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", okState ? "false" : "true");
+        syncSvgStageTelemetry("a17", `Peak Mid-Edge Forming Stress: ${r1Txt}`);
+
+        const archOuter = document.getElementById("tp-a17-arch-outer");
+        const archInner = document.getElementById("tp-a17-arch-inner");
+        const blocksGrp = document.getElementById("tp-a17-blocks");
+        const archLbl = document.getElementById("tp-a17-arch-lbl");
+        const formBar = document.getElementById("tp-a17-form-bar");
+        const stiffBar = document.getElementById("tp-a17-stiff-bar");
+        const sfBar = document.getElementById("tp-a17-sf-bar");
+        const formLbl = document.getElementById("tp-a17-form-lbl");
+        const stiffLbl = document.getElementById("tp-a17-stiff-lbl");
+        const sfLbl = document.getElementById("tp-a17-sf-lbl");
+        const statusLbl = document.getElementById("tp-a17-status-lbl");
+
+        const gapPx = 8.0 + ((dMm - 30.0) / 45.0) * 14.0;
+        const apexOuterY = Math.round(46.0 - gapPx * 0.35);
+        const apexInnerY = Math.round(apexOuterY + gapPx);
+        if (archOuter) archOuter.setAttribute("d", `M 48 160 Q 196 ${apexOuterY} 344 160`);
+        if (archInner) archInner.setAttribute("d", `M 54 166 Q 196 ${apexInnerY} 338 166`);
+        if (blocksGrp) {
+          blocksGrp.setAttribute("fill-opacity", fmtA17(0.14 + 0.72 * gammaEff, 2));
+          blocksGrp.setAttribute("stroke-dasharray", kSer <= 0.01 ? "2,2" : "none");
+        }
+        if (archLbl) {
+          archLbl.textContent = `γ_corner = 75.72° · K_ser = ${fmtA17(kSer, 1)} kN/mm · d = ${fmtA17(dMm, 1)} mm · γ_eff = ${geffStr}`;
+        }
+        const formH = Math.max(8, Math.min(118, Math.round((sigmaMaxBiaxMpa / 20.80) * 72.0)));
+        const stiffH = Math.max(8, Math.min(118, Math.round(Math.min(1.45, (eiEffNM2 / 1e3) / 65.48) * 69.0)));
+        const sfH = Math.max(8, Math.min(118, Math.round(Math.min(2.2, sfBuckling / 5.30) * 48.0)));
+        if (formBar) { formBar.setAttribute("y", String(176 - formH)); formBar.setAttribute("height", String(formH)); }
+        if (stiffBar) { stiffBar.setAttribute("y", String(176 - stiffH)); stiffBar.setAttribute("height", String(stiffH)); }
+        if (sfBar) { sfBar.setAttribute("y", String(176 - sfH)); sfBar.setAttribute("height", String(sfH)); }
+        if (formLbl) { formLbl.setAttribute("y", String(Math.min(98, 169 - formH))); formLbl.textContent = `${sigStr} MPa`; }
+        if (stiffLbl) { stiffLbl.setAttribute("y", String(169 - stiffH)); stiffLbl.textContent = `${fmtA17(eiEffNM2 / 1e3, 1)} kN·m²`; }
+        if (sfLbl) { sfLbl.setAttribute("y", String(Math.min(143, 169 - sfH))); sfLbl.textContent = `SF ${sfStr}`; }
+        if (statusLbl) {
+          statusLbl.textContent = okState
+            ? `${gainStr}× Stiffness Gain · Within Forming & Buckling Bounds · Model Only (Not a Design Method)`
+            : `${gainStr}× Stiffness Gain · Outside Forming or Buckling Bounds · Model Only (Not a Design Method)`;
+          statusLbl.setAttribute("fill", okState ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        return;
+      }
       if (slug === "a16") {
         // Folio A.16 dynamic relaxation of the A.15 model net (30 m square, 10 x 10 bays, w = 0.30 kN/m2 fixed).
         // The undamped explicit update is stable below dt_max = 2 sqrt(m / lambda_max), with lambda_max = A16_LAMBDA_COEFF * q
@@ -1953,7 +2090,8 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a04" ||
       initArchSlug === "a06" ||
       initArchSlug === "a08" ||
-      initArchSlug === "a10"
+      initArchSlug === "a10" ||
+      initArchSlug === "a17"
     ) {
       updateArch();
     }

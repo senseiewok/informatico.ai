@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "law": "Law 8 & Law 17 \u2014 Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 80,
-  "magazine_plates_count": 80,
+  "total_plates_replaced": 81,
+  "magazine_plates_count": 81,
   "council_seats": [
     "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -1084,6 +1084,22 @@
       "bytes": 101993,
       "zero_baked_text_verified": true,
       "sha256": "9fb1ebbc160e58ae8ef08c3906521465cad4b0b995960967660b64fc1314d28d"
+    },
+    {
+      "plate_id": "a17",
+      "path": "src/plates/a17.jpg",
+      "governing_specification": "Sunlit outdoor courtyard timber gridshell pavilion of twin-ply diamond wood laths with solid wood shear blocks bolted onto a dark steel perimeter ring beside limestone terrace and reflecting water",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 320901,
+      "zero_baked_text_verified": true,
+      "sha256": "bc91683401be0f0cb7e033afa5c112eff263b73ce768cc292459626928a4f51a",
+      "generation": {
+        "selection": "Genre 4 outdoor pavilion look-dev selection; passed glm-ocr:q8_0 and full-size inspection",
+        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
+        "note": "Volume VII Folio A.17 studio plate (2026-12-01)"
+      }
     },
     {
       "plate_id": "m12",
