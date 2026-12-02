@@ -280,14 +280,14 @@ class SiteFiles(unittest.TestCase):
     def test_sitemap_lists_both_languages_with_alternates_and_real_dates(self):
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertEqual(len(locs), 242 + 2 * len(CITY_TOOLS))  # +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
-        self.assertEqual(len(set(locs)), 242 + 2 * len(CITY_TOOLS))  # +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
-        self.assertEqual(sum("/es-mx/" in u for u in locs), 121 + len(CITY_TOOLS))
+        self.assertEqual(len(locs), 244 + 2 * len(CITY_TOOLS))  # +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(set(locs)), 244 + 2 * len(CITY_TOOLS))  # +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
+        self.assertEqual(sum("/es-mx/" in u for u in locs), 122 + len(CITY_TOOLS))
         self.assertNotIn("lang=es", xml)
         for loc in locs:
             self.assertIsNotNone(url_to_file(loc))
             self.assertTrue(url_to_file(loc).is_file(), loc)
-        self.assertEqual(xml.count('hreflang="es-MX"'), 242 + 2 * len(CITY_TOOLS))
+        self.assertEqual(xml.count('hreflang="es-MX"'), 244 + 2 * len(CITY_TOOLS))
         dates = set(re.findall(r"<lastmod>([^<]+)</lastmod>", xml))
         for d in dates:
             self.assertRegex(d, r"^\d{4}-\d{2}-\d{2}$")
@@ -296,7 +296,7 @@ class SiteFiles(unittest.TestCase):
         text = (RESEARCH / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# Informatico.ai\n"))
         urls = re.findall(r"\]\((https://informatico\.ai/[^)]*)\)", text)
-        self.assertEqual(len(urls), 120 + len(CITY_TOOLS))  # +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(urls), 121 + len(CITY_TOOLS))  # +1: /atlas/, +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
         for u in urls:
             self.assertTrue(url_to_file(u).is_file(), u)
 
