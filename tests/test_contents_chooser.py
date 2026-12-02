@@ -304,44 +304,50 @@ class ContentsChooserBrowserTests(unittest.TestCase):
         if chrome is None:
             self.skipTest("No Chromium binary found")
         headers = {"Content-Security-Policy": _load_csp_header()}
-        with serve_with_headers(SRC, headers) as base_url, sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=str(chrome), headless=True)
-            context = browser.new_context(viewport={"width": 1280, "height": 860})
-            tab = context.new_page()
-            errors: list[str] = []
-            tab.on("pageerror", lambda err: errors.append(str(err)))
-            tab.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        httpd, base_url = serve_with_headers(SRC, headers)
+        base_url = base_url.rstrip("/")
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(executable_path=str(chrome), headless=True)
+                context = browser.new_context(viewport={"width": 1280, "height": 860})
+                tab = context.new_page()
+                errors: list[str] = []
+                tab.on("pageerror", lambda err: errors.append(str(err)))
+                tab.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
 
-            tab.goto(f"{base_url}/engineering/e07/", wait_until="load")
-            tab.wait_for_function("document.getElementById('tp-contents').dataset.bound === 'true'")
-            read_list = json.loads(tab.evaluate("localStorage.getItem('informatico.read.v1')"))
-            self.assertIn("engineering/e07/", read_list)
-            self.assertEqual(tab.evaluate("localStorage.getItem('informatico.last.v1')"), "engineering/e07/")
+                tab.goto(f"{base_url}/engineering/e07/", wait_until="load")
+                tab.wait_for_function("document.getElementById('tp-contents').dataset.bound === 'true'")
+                read_list = json.loads(tab.evaluate("localStorage.getItem('informatico.read.v1')"))
+                self.assertIn("engineering/e07/", read_list)
+                self.assertEqual(tab.evaluate("localStorage.getItem('informatico.last.v1')"), "engineering/e07/")
 
-            tab.goto(f"{base_url}/", wait_until="load")
-            tab.wait_for_function("document.getElementById('tp-contents').dataset.bound === 'true'")
-            tab.click(".tp-masthead-tools [data-open-contents]")
-            tab.wait_for_function("document.getElementById('tp-contents').open === true")
+                tab.goto(f"{base_url}/", wait_until="load")
+                tab.wait_for_function("document.getElementById('tp-contents').dataset.bound === 'true'")
+                tab.click(".tp-masthead-tools [data-open-contents]")
+                tab.wait_for_function("document.getElementById('tp-contents').open === true")
 
-            continue_href = tab.evaluate("document.getElementById('tp-contents-continue-link').getAttribute('href')")
-            continue_hidden = tab.evaluate("document.getElementById('tp-contents-continue').hidden")
-            self.assertFalse(continue_hidden)
-            self.assertEqual(continue_href, "./engineering/e07/")
-            self.assertEqual(
-                tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"engineering/e07/\"]').getAttribute('data-read')"),
-                "true",
-            )
+                continue_href = tab.evaluate("document.getElementById('tp-contents-continue-link').getAttribute('href')")
+                continue_hidden = tab.evaluate("document.getElementById('tp-contents-continue').hidden")
+                self.assertFalse(continue_hidden)
+                self.assertEqual(continue_href, "./engineering/e07/")
+                self.assertEqual(
+                    tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"engineering/e07/\"]').getAttribute('data-read')"),
+                    "true",
+                )
 
-            tab.click('#tp-contents [data-contents-lens="ai"]')
-            self.assertEqual(tab.evaluate("localStorage.getItem('informatico.contents.lens.v1')"), "ai")
-            self.assertTrue(tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"engineering/e01/\"]').hidden"))
-            self.assertFalse(tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"math/m11/\"]').hidden"))
+                tab.click('#tp-contents [data-contents-lens="ai"]')
+                self.assertEqual(tab.evaluate("localStorage.getItem('informatico.contents.lens.v1')"), "ai")
+                self.assertTrue(tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"engineering/e01/\"]').hidden"))
+                self.assertFalse(tab.evaluate("document.querySelector('#tp-contents li[data-item-key=\"math/m11/\"]').hidden"))
 
-            tab.set_viewport_size({"width": 375, "height": 812})
-            overflow = tab.evaluate("(() => { const d = document.getElementById('tp-contents'); return d.scrollWidth - d.clientWidth; })()")
-            self.assertLessEqual(overflow, 0)
-            self.assertEqual(errors, [])
-            browser.close()
+                tab.set_viewport_size({"width": 375, "height": 812})
+                overflow = tab.evaluate("(() => { const d = document.getElementById('tp-contents'); return d.scrollWidth - d.clientWidth; })()")
+                self.assertLessEqual(overflow, 0)
+                self.assertEqual(errors, [])
+                browser.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
 
 
 if __name__ == "__main__":
