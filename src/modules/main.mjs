@@ -18,6 +18,7 @@ import { initFeaturedSpotlight } from "./featured-spotlight.mjs";
 import { initLabLink } from "./lab-link.mjs";
 import { initFilmFacade } from "./film-facade.mjs";
 import { initCardImages } from "./card-images.mjs";
+import { initPlaygrounds } from "./playground-host.mjs";
 
 function bootMagazine(scope = document) {
   initThemePlate();
@@ -25,6 +26,7 @@ function bootMagazine(scope = document) {
   initFilmFacade(scope);
   initCardImages(scope);
   initArticleAudio(scope);
+  initPlaygrounds(scope);
   initPlateSolvers(scope);
   initCompanionAndLedger(scope);
   initPlateWebGL(scope);

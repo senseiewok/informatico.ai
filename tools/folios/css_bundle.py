@@ -4003,6 +4003,224 @@ REVAMP_CSS = r"""
     font-size: 1.12rem;
     font-weight: 600;
   }
+
+  /* Law 24: Phenomenon-first Interactive Playgrounds & Layer 2 Deep Lab Drawer */
+  .tp-playground {
+    margin: 1.5rem 0 1.25rem;
+    padding: clamp(1rem, 2.2vw, 1.55rem);
+    border: 1.5px solid var(--tp-rule-strong);
+    border-radius: 14px;
+    background-color: var(--tp-vellum);
+    box-shadow: var(--tp-shadow-card);
+  }
+
+  .tp-pg-head {
+    margin: 0 0 0.9rem;
+  }
+
+  .tp-pg-kicker {
+    display: inline-block;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--tp-minium);
+    margin-bottom: 0.25rem;
+  }
+
+  .tp-pg-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--tp-font-editorial, Georgia, serif);
+    font-size: clamp(1.22rem, 1.9vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.24;
+    color: var(--tp-ink);
+  }
+
+  .tp-pg-prompt {
+    margin: 0;
+    font-family: var(--tp-font-editorial, Georgia, serif);
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--tp-graphite);
+    max-width: 68ch;
+  }
+
+  .tp-pg-stage-wrap {
+    position: relative;
+    margin: 0.75rem 0;
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--tp-stone);
+  }
+
+  .tp-pg-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 760 / 400;
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .tp-pg-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.8rem 0 0.75rem;
+  }
+
+  .tp-pg-btn {
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 2.5rem;
+    padding: 0.42rem 0.9rem;
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 999px;
+    background-color: var(--tp-stone);
+    color: var(--tp-ink);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .tp-pg-btn:hover {
+    border-color: var(--tp-ink);
+    background-color: var(--tp-stone-deep);
+  }
+
+  .tp-pg-btn[aria-pressed="true"] {
+    background-color: var(--tp-prussian);
+    border-color: var(--tp-prussian);
+    color: var(--tp-vellum);
+  }
+
+  .tp-pg-btn-accent {
+    background-color: var(--tp-minium);
+    border-color: var(--tp-minium);
+    color: var(--tp-vellum);
+  }
+
+  .tp-pg-btn-accent:hover {
+    opacity: 0.92;
+    background-color: var(--tp-minium);
+    border-color: var(--tp-minium);
+  }
+
+  .tp-pg-range-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--tp-rule);
+    border-radius: 999px;
+    background-color: var(--tp-stone);
+  }
+
+  .tp-pg-range-label {
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--tp-ink);
+    white-space: nowrap;
+  }
+
+  .tp-pg-range {
+    width: clamp(6.5rem, 15vw, 10rem);
+    accent-color: var(--tp-minium);
+    cursor: pointer;
+  }
+
+  .tp-pg-insight {
+    padding: 0.72rem 0.95rem;
+    border-left: 3px solid var(--tp-prussian);
+    border-radius: 0 8px 8px 0;
+    background-color: var(--tp-stone);
+    font-family: var(--tp-font-editorial, Georgia, serif);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--tp-ink);
+    min-height: 2.6rem;
+  }
+
+  .tp-deep-lab-drawer {
+    margin: 0.85rem 0 1.75rem;
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 12px;
+    background-color: var(--tp-stone);
+  }
+
+  .tp-deep-lab-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    padding: 0.85rem 1.1rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    color: var(--tp-ink);
+  }
+
+  .tp-deep-lab-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tp-deep-lab-title {
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--tp-ink);
+  }
+
+  .tp-deep-lab-title::before {
+    content: "▸ ";
+    display: inline-block;
+    color: var(--tp-prussian);
+    margin-right: 0.25rem;
+  }
+
+  .tp-deep-lab-drawer[open] .tp-deep-lab-title::before {
+    content: "▾ ";
+  }
+
+  .tp-deep-lab-hint {
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.82rem;
+    color: var(--tp-slate);
+  }
+
+  .tp-deep-lab-body {
+    padding: 0.25rem 0.9rem 1rem;
+  }
+
+  .tp-deep-lab-body .tp-plate {
+    margin-top: 0.35rem;
+  }
+
+  @media (max-width: 720px) {
+    .tp-playground {
+      padding: 0.85rem;
+      border-radius: 10px;
+    }
+
+    .tp-pg-bar {
+      gap: 0.45rem;
+    }
+
+    .tp-pg-btn,
+    .tp-pg-range-wrap {
+      font-size: 0.84rem;
+    }
+
+    .tp-deep-lab-body {
+      padding: 0.15rem 0.5rem 0.75rem;
+    }
+  }
 }
 
   /* Phone width: a long file name, link or label must wrap inside its column instead of widening it.

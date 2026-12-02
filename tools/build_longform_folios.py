@@ -36,6 +36,7 @@ from folios import (  # noqa: E402
 from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
+from folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
 from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
 from folios.toolchain_data import PILLAR_FOLIO_TO_TOOLCHAIN, TOOLCHAIN_BY_SLUG, TOOLCHAIN_FOLIOS  # noqa: E402
@@ -931,7 +932,32 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
     _has_verified_kernel = bool(_plate_ver_name) and folio.get("kernel_verdict") != "Not independently verified"
     _plate_kernel_label = "Deterministic Kernel" if _has_verified_kernel else "Source Module"
 
-    return f"""<div class="tp-plate" role="region" aria-label="Interactive Plate {fid}">
+    pg = PLAYGROUNDS_META.get(slug, {
+        "archetype": "toy",
+        "kicker_en": f"Interactive Playground · Folio {fid}",
+        "kicker_es": f"Laboratorio Interactivo · Folio {fid}",
+        "title_en": folio["title"],
+        "title_es": folio["title"],
+        "prompt_en": "Click or drag directly on the canvas to explore the governing mechanism.",
+        "prompt_es": "Haz clic o arrastra sobre el lienzo para explorar el mecanismo.",
+        "aria_en": f"Interactive playground canvas for Folio {fid}",
+        "aria_es": f"Lienzo interactivo para el Folio {fid}",
+    })
+
+    playground_html = f"""<section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="{esc(pillar)}" data-playground-archetype="{esc(pg["archetype"])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(pg["kicker_en"])}" data-es="{esc(pg["kicker_es"])}">{esc(pg["kicker_en"])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(pg["title_en"])}" data-es="{esc(pg["title_es"])}">{esc(pg["title_en"])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(pg["prompt_en"])}" data-es="{esc(pg["prompt_es"])}">{esc(pg["prompt_en"])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" tabindex="0" aria-label="{esc(pg["aria_en"])}" data-aria-en="{esc(pg["aria_en"])}" data-aria-es="{esc(pg["aria_es"])}"></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>"""
+
+    plate_div_html = f"""<div class="tp-plate" role="region" aria-label="Interactive Plate {fid}">
           <div class="tp-plate-head">
             <span>Plate {fid}-A &amp; {fid}-B · {esc(folio["colophon"]["kernels"])}</span>
             <div class="tp-plate-head-actions">
@@ -953,6 +979,17 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
           </div>
           {controls_html}
         </div>"""
+
+    return f"""{playground_html}
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry" data-es="Para ingeniería e investigación: esquema 2D, superficie 3D, retrato de fase, deslizadores y telemetría">For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            {plate_div_html}
+          </div>
+        </details>"""
 
 
 
