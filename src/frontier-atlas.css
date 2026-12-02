@@ -2,20 +2,35 @@
    Honors informatico.css warm-vellum light and [data-theme="blueprint"] dark tokens, strict CSP, and WCAG 2.2 AA. */
 
 .fa-shell {
-  max-width: 1240px;
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 clamp(0.75rem, 1.8vw, 2rem) 3.5rem;
+}
+
+.fa-page .tp-masthead-inner {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+  padding-inline: clamp(0.75rem, 1.8vw, 2rem);
 }
 
 .fa-hero {
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.fa-hero .tp-standfirst,
+.fa-boundary p {
+  max-width: 92ch;
 }
 
 .fa-boundary {
   border: 1px solid var(--tp-rule-strong);
   border-left: 4px solid var(--tp-prussian);
   background: var(--tp-vellum);
-  padding: 1rem 1.25rem;
+  padding: 0.85rem 1.1rem;
   border-radius: 8px;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.15rem;
 }
 
 .fa-boundary h2 {
@@ -167,9 +182,13 @@
 
 .fa-workbench {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.95fr);
-  gap: 1.15rem;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 23vw, 400px);
+  gap: 1rem;
   align-items: start;
+}
+
+.fa-workbench.is-map-fullwidth {
+  grid-template-columns: 1fr;
 }
 
 .fa-map-card {
@@ -192,6 +211,14 @@
   font-family: var(--tp-font-mono);
   font-size: 0.76rem;
   color: var(--tp-graphite);
+}
+
+.fa-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
 }
 
 .fa-legend-pills {
@@ -488,7 +515,28 @@
   box-shadow: var(--tp-shadow-card);
   padding: 1.05rem 1.15rem;
   position: sticky;
-  top: 1rem;
+  top: 4.75rem;
+  max-height: calc(100dvh - 5.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.fa-workbench.is-map-fullwidth .fa-inspector {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.4rem;
+  align-items: start;
+}
+
+.fa-workbench.is-map-fullwidth .fa-insp-badges,
+.fa-workbench.is-map-fullwidth .fa-insp-title,
+.fa-workbench.is-map-fullwidth .fa-insp-summary,
+.fa-workbench.is-map-fullwidth .fa-insp-links,
+.fa-workbench.is-map-fullwidth .fa-failures-details {
+  grid-column: 1 / -1;
 }
 
 .fa-insp-badges {
@@ -798,12 +846,28 @@
   color: var(--tp-graphite);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .fa-workbench {
     grid-template-columns: 1fr;
   }
-  .fa-inspector {
+  .fa-inspector,
+  .fa-workbench.is-map-fullwidth .fa-inspector {
     position: static;
+    max-height: none;
+    overflow: visible;
+    display: block;
+  }
+  .fa-expand-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .fa-controls {
+    padding: 0.65rem 0.7rem;
+  }
+  .fa-map-bar {
+    padding: 0.5rem 0.65rem;
   }
 }
 
