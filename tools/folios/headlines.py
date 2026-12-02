@@ -410,8 +410,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "m12": {
         "headline_en": "How can you trust a proof too long to read?",
         "headline_es": "¿Cómo confiar en una demostración demasiado larga?",
-        "support_en": "six things to look at, what was checked in 2026, and the people who made it possible",
-        "support_es": "seis cosas que revisar, lo que se verificó en 2026 y las personas que lo hicieron posible",
+        "support_en": "How can you trust a proof too long to read without taking anyone on faith?",
+        "support_es": "¿Cómo confiar en una demostración demasiado larga sin aceptarla por fe?",
     },
     "m13": {
         "headline_en": "For zero mistakes, skip the neighboring letters",
@@ -451,6 +451,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Las clavijas en panal repiten más distancias",
         "support_en": "Thirty-seven pegs in a compact honeycomb patch share even more lengths than thirty-six pegs on a square grid, leaving fifteen spans instead of nineteen.",
         "support_es": "Treinta y siete clavijas en un parche de panal repiten más distancias que treinta y seis clavijas en una cuadrícula cuadrada, dejando quince tramos en vez de diecinueve.",
+    },
+    "m19": {
+        "headline_en": "Hiding a marble in 768 dimensions of fog",
+        "headline_es": "Ocultar una canica en 768 dimensiones de niebla",
+        "support_en": "Picture a giant egg carton floating in 768 dimensions and hidden behind thick fog. Dropping a marble near a private grid point is fast, while recovering that specific valley from the foggy coordinates alone has resisted known quantum algorithms.",
+        "support_es": "Imaginen un enorme cartón de huevos en 768 dimensiones cubierto por una densa niebla. Soltar una canica cerca de un punto privado de la malla es fácil, pero recuperar ese valle específico desde las coordenadas con niebla ha resistido los algoritmos cuánticos conocidos.",
     },
     # ------------------------------------------------------------------ Open problems
     "b01": {

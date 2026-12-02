@@ -242,8 +242,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el preimpreso de Wang y Zahl aborda la dimensión completa tres para conjuntos de Kakeya, junto a la cota de densidad de ceros de Guth y Maynard para la función zeta",
     },
     "m12": {
-        "en": "module learning-with-errors hides a secret vector behind modular matrix multiplication plus small noise at prime modulus 3329 and dimension 256 in NIST FIPS 203",
-        "es": "el aprendizaje con errores sobre módulos oculta un vector secreto mediante multiplicación matricial modular más ruido pequeño con módulo primo 3329 y dimensión 256 en NIST FIPS 203",
+        "en": "a proof assistant checks each step against its logic rules, lists every axiom a theorem rests on, and compares the proved statement word for word against a sealed challenge",
+        "es": "un asistente de demostración revisa cada paso según sus reglas lógicas, enumera los axiomas en que descansa un teorema y compara el enunciado demostrado con un reto sellado",
     },
     "m13": {
         "en": "the Lovász theta number sandwiches Shannon's zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles",
@@ -268,6 +268,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
     "m18": {
         "en": "integer norms on square and clipped hexagonal lattices cap planar pairwise distances from above while three-dimensional rigid-motion line incidences raise the lower bound up to a square-root logarithmic gap",
         "es": "las normas enteras en redes cuadradas y hexagonales recortadas acotan por arriba las distancias planas mientras las incidencias de rectas de movimiento rígido en tres dimensiones elevan el piso salvo una raíz logarítmica",
+    },
+    "m19": {
+        "en": "module learning-with-errors hides a secret vector behind modular matrix multiplication plus small noise at prime modulus 3329 and dimension 256 in NIST FIPS 203",
+        "es": "el aprendizaje con errores sobre módulos oculta un vector secreto mediante multiplicación matricial modular más ruido pequeño con módulo primo 3329 y dimensión 256 en NIST FIPS 203",
     },
     # Bounties (B.01 - B.06)
     "b01": {

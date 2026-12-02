@@ -306,8 +306,8 @@ def render_proof_observatory_body(lang: str = "en") -> str:
           <li><strong>Impagliazzo, R., Paturi, R., &amp; Zane, F. (2001):</strong> <em>Which Problems Have Strongly Exponential Complexity?</em> Journal of Computer and System Sciences, 63(4), 512–530 — <a href="https://doi.org/10.1006/jcss.2001.1774" target="_blank" rel="noopener noreferrer">doi:10.1006/jcss.2001.1774</a>.</li>
         </ul>
         <div class="tp-studio-pill-row">
-          <a class="tp-bounty-pill" href="../../math/m12/" data-en="Companion Folio M.12: Post-Quantum Lattices &amp; Formal Repositories &rarr;" data-es="Folio Compañero M.12: Retículas Poscuánticas y Repositorios Formales &rarr;">Companion Folio M.12: Post-Quantum Lattices &amp; Formal Repositories &rarr;</a>
-          <a class="tp-bounty-pill" href="../../math/" data-en="Browse All 15 Mathematics Folios (M.01–M.15) &rarr;" data-es="Explorar los 15 Folios de Matemáticas (M.01–M.15) &rarr;">Browse All 15 Mathematics Folios (M.01–M.15) &rarr;</a>
+          <a class="tp-bounty-pill" href="../../math/m12/" data-en="Companion Folio M.12: Reading a Machine-Checked Proof &rarr;" data-es="Folio Compañero M.12: Cómo leer una demostración verificada por máquina &rarr;">Companion Folio M.12: Reading a Machine-Checked Proof &rarr;</a>
+          <a class="tp-bounty-pill" href="../../math/" data-en="Browse All 19 Mathematics Folios (M.01–M.19) &rarr;" data-es="Explorar los 19 Folios de Matemáticas (M.01–M.19) &rarr;">Browse All 19 Mathematics Folios (M.01–M.19) &rarr;</a>
           <a class="tp-bounty-pill" href="../ai-loop/" data-en="Next Guide: The AI Loop (Local Models &amp; Verifiers) &rarr;" data-es="Siguiente Guía: El Ciclo de IA (Modelos Locales y Verificadores) &rarr;">Next Guide: The AI Loop (Local Models &amp; Verifiers) &rarr;</a>
         </div>
       </div>

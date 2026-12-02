@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
-  "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 80,
-  "magazine_plates_count": 80,
+  "law": "Law 8 & Law 17 \u2014 Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
+  "total_plates_replaced": 81,
+  "magazine_plates_count": 81,
   "council_seats": [
     "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -736,22 +736,6 @@
       }
     },
     {
-      "plate_id": "m12",
-      "path": "src/plates/m12.jpg",
-      "governing_specification": "Glass block holding a 3D lattice of fine points with one teal node and one amber node",
-      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
-      "resolution": "1280x720",
-      "bytes": 190721,
-      "zero_baked_text_verified": true,
-      "sha256": "6fa1a97302971c62fcfce2fc8b8bbea3f1ef3d938a4979928b01a4f09605caa4",
-      "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
-      }
-    },
-    {
       "plate_id": "b01",
       "path": "src/plates/b01.jpg",
       "governing_specification": "Handcrafted brushed-brass and ebony-wood Golomb ruler & Sidon set mathematical instrument with glass prism on vellum",
@@ -1116,6 +1100,33 @@
         "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
         "note": "Volume VII Folio A.17 studio plate (2026-12-01)"
       }
+    },
+    {
+      "plate_id": "m12",
+      "path": "src/plates/m12.jpg",
+      "governing_specification": "Open blank linen-bound cream-paper folio beside a clear glass magnifying block over a blank cream index card in a brass clip and three stepped brass and Prussian-teal blocks on pale limestone",
+      "human_perceptual_grounding": "archival_still_life_warm_limestone_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 151378,
+      "zero_baked_text_verified": true,
+      "sha256": "90dd65edf01d720c0ed4fc45c62e73ee41a0506362505dc02f6f48d97b1c8d66",
+      "generation": {
+        "selection": "bespoke 16:9 archival still life (2026-12-01) replacing prior ML-KEM glass-lattice plate moved to m19",
+        "text_gate": "tools/check_plate_text.py m12 m19: 2 plate(s) scanned; 0 with text read; full-size inspection found none",
+        "note": "Created for dedicated M.12 Reading a Machine-Checked Proof walkthrough"
+      }
+    },
+    {
+      "plate_id": "m19",
+      "path": "src/plates/m19.jpg",
+      "governing_specification": "Clear glass block holding a three-dimensional lattice of fine points with one glowing teal node and one amber node (moved from prior M.12 ML-KEM plate)",
+      "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 190721,
+      "zero_baked_text_verified": true,
+      "sha256": "6fa1a97302971c62fcfce2fc8b8bbea3f1ef3d938a4979928b01a4f09605caa4"
     }
   ]
 }

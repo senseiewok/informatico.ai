@@ -1414,6 +1414,7 @@ export function mountFigures(root, data, checked) {
   }
   root.querySelectorAll("[data-m12-controls]").forEach((c) => c.removeAttribute("hidden"));
   root.querySelectorAll("table[data-m12-twin]").forEach(enhanceTable);
+  bindTourNav(root);
 
   window.addEventListener("tp-lang-change", () => {
     drawAll();
@@ -1424,6 +1425,54 @@ export function mountFigures(root, data, checked) {
   root.setAttribute("data-m12-checked", String(checked));
   root.setAttribute("data-m12-view", `${view.ko}${view.read ? ",read" : ""}`);
   return view;
+}
+
+const TOUR_PART_OF = Object.freeze({
+  "m12p-fig-timeline": "m12p-fig-timeline",
+  "m12p-fig-criteria": "m12p-fig-timeline",
+  "m12p-fig-knockout": "m12p-fig-knockout",
+  "m12p-fig-misstated": "m12p-fig-misstated",
+  "m12p-fig-statement": "m12p-fig-misstated",
+  "m12p-fig-checkers": "m12p-fig-checkers",
+  "m12p-fig-lanes": "m12p-fig-checkers",
+  "m12p-fig-scale": "m12p-fig-checkers",
+  "m12p-fig-trust": "m12p-fig-checkers",
+  "m12p-fig-people": "m12p-fig-checkers",
+});
+
+export function bindTourNav(root) {
+  const links = Array.from(root.querySelectorAll("[data-m12-tour-link]"));
+  if (!links.length) return null;
+  const known = new Set(links.map((a) => a.getAttribute("data-m12-tour-link")));
+  const setActive = (id) => {
+    const resolved = known.has(id) ? id : (TOUR_PART_OF[id] && known.has(TOUR_PART_OF[id]) ? TOUR_PART_OF[id] : links[0].getAttribute("data-m12-tour-link"));
+    for (const a of links) {
+      const match = a.getAttribute("data-m12-tour-link") === resolved;
+      a.classList.toggle("is-active", match);
+      if (match) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+    return resolved;
+  };
+  const hashId = typeof globalThis.location === "object" && globalThis.location && typeof globalThis.location.hash === "string"
+    ? globalThis.location.hash.replace(/^#/, "")
+    : "";
+  setActive(hashId || links[0].getAttribute("data-m12-tour-link"));
+  links.forEach((a) => a.addEventListener("click", () => setActive(a.getAttribute("data-m12-tour-link"))));
+  if (typeof globalThis.IntersectionObserver === "function" && typeof document.getElementById === "function") {
+    const targets = Object.keys(TOUR_PART_OF).map((id) => document.getElementById(id)).filter(Boolean);
+    if (targets.length) {
+      const obs = new globalThis.IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) setActive(visible[0].target.id);
+        },
+        { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
+      );
+      targets.forEach((t) => obs.observe(t));
+    }
+  }
+  return { setActive };
 }
 
 export async function initReadingProof(scope = document) {

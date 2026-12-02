@@ -95,14 +95,14 @@
     "generator": "latex2mathml"
   },
   "m12": {
-    "latex": "b = A s + e \\pmod{q}, \\\\ q = 3329, \\quad n = 256, \\\\ k \\in \\{2,3,4\\} \\;(\\text{NIST FIPS 203})",
-    "latex_sha256": "4190ffd5653c8816737e03f07aa92c825ee77b607ac5d71ae1b5f135f9df4911",
+    "latex": "\\Gamma \\vdash t : P, \\\\ \\mathrm{axioms}(P) \\subseteq \\{\\text{propext}, \\text{Classical.choice}, \\text{Quot.sound}\\}, \\\\ \\text{comparator}(P_{\\text{proved}}, P_{\\text{sealed}})",
+    "latex_sha256": "c121b995243d31a0a73b44ff70700661d47bf8f1c5e97ef94b5e60181364b27e",
     "clauses": [
-      "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mi>A</mi><mi>s</mi><mo>+</mo><mi>e</mi><mspace width=\"1em\"></mspace><mo>(</mo><mi>mod</mi><mspace width=\"0.333em\"></mspace><mrow><mi>q</mi></mrow><mo>)</mo><mo>,</mo></mrow></math>",
-      "<math display=\"block\"><mrow><mi>q</mi><mo>=</mo><mn>3329</mn><mo>,</mo><mspace width=\"1em\"></mspace><mi>n</mi><mo>=</mo><mn>256</mn><mo>,</mo></mrow></math>",
-      "<math display=\"block\"><mrow><mi>k</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy=\"false\">}</mo><mspace width=\"0.278em\"></mspace><mo stretchy=\"false\">(</mo><mtext>NIST FIPS 203</mtext><mo stretchy=\"false\">)</mo></mrow></math>"
+      "<math display=\"block\"><mrow><mi>Γ</mi><mo>⊢</mo><mi>t</mi><mi>:</mi><mi>P</mi><mo>,</mo></mrow></math>",
+      "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mtext>propext</mtext><mo>,</mo><mtext>Classical.choice</mtext><mo>,</mo><mtext>Quot.sound</mtext><mo stretchy=\"false\">}</mo><mo>,</mo></mrow></math>",
+      "<math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>proved</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>"
     ],
-    "mathml": "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mi>A</mi><mi>s</mi><mo>+</mo><mi>e</mi><mspace width=\"1em\"></mspace><mo>(</mo><mi>mod</mi><mspace width=\"0.333em\"></mspace><mrow><mi>q</mi></mrow><mo>)</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mi>q</mi><mo>=</mo><mn>3329</mn><mo>,</mo><mspace width=\"1em\"></mspace><mi>n</mi><mo>=</mo><mn>256</mn><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mi>k</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy=\"false\">}</mo><mspace width=\"0.278em\"></mspace><mo stretchy=\"false\">(</mo><mtext>NIST FIPS 203</mtext><mo stretchy=\"false\">)</mo></mrow></math>",
+    "mathml": "<math display=\"block\"><mrow><mi>Γ</mi><mo>⊢</mo><mi>t</mi><mi>:</mi><mi>P</mi><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mtext>propext</mtext><mo>,</mo><mtext>Classical.choice</mtext><mo>,</mo><mtext>Quot.sound</mtext><mo stretchy=\"false\">}</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>proved</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>",
     "generator": "latex2mathml"
   },
   "m13": {
@@ -145,6 +145,17 @@
       "<math display=\"block\"><mrow><mi>N</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>c</mi><msqrt><mrow><mi>log</mi><mi>N</mi></mrow></msqrt></mrow></msup><mo>≤</mo><msub><mi>r</mi><mn>3</mn></msub><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>N</mi><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>c</mi><mi>′</mi></msup><mo stretchy=\"false\">(</mo><mi>log</mi><mi>N</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mo>/</mo><mn>9</mn></mrow></msup></mrow></msup></mrow></math>"
     ],
     "mathml": "<math display=\"block\"><mrow><mi>N</mi><mo>≥</mo><mn>3</mn><mi>:</mi><mspace width=\"0.278em\"></mspace><mi>T</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>M</mi></mrow></mfrac><munder><mo>∑</mo><mi>r</mi></munder><mover><mrow><mi>A</mi></mrow><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mi>r</mi><msup><mo stretchy=\"false\">)</mo><mn>2</mn></msup><mover><mrow><mover><mrow><mi>A</mi></mrow><mo>^</mo></mover><mo stretchy=\"false\">(</mo><mn>2</mn><mi>r</mi><mo>mod</mo><mi>M</mi><mo stretchy=\"false\">)</mo></mrow><mo accent=\"true\">―</mo></mover><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mi>N</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>c</mi><msqrt><mrow><mi>log</mi><mi>N</mi></mrow></msqrt></mrow></msup><mo>≤</mo><msub><mi>r</mi><mn>3</mn></msub><mo stretchy=\"false\">(</mo><mi>N</mi><mo stretchy=\"false\">)</mo><mo>≤</mo><mi>N</mi><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>c</mi><mi>′</mi></msup><mo stretchy=\"false\">(</mo><mi>log</mi><mi>N</mi><msup><mo stretchy=\"false\">)</mo><mrow><mn>1</mn><mo>/</mo><mn>9</mn></mrow></msup></mrow></msup></mrow></math>",
+    "generator": "latex2mathml"
+  },
+  "m19": {
+    "latex": "b = A s + e \\pmod{q}, \\\\ q = 3329, \\quad n = 256, \\\\ k \\in \\{2,3,4\\} \\;(\\text{NIST FIPS 203})",
+    "latex_sha256": "4190ffd5653c8816737e03f07aa92c825ee77b607ac5d71ae1b5f135f9df4911",
+    "clauses": [
+      "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mi>A</mi><mi>s</mi><mo>+</mo><mi>e</mi><mspace width=\"1em\"></mspace><mo>(</mo><mi>mod</mi><mspace width=\"0.333em\"></mspace><mrow><mi>q</mi></mrow><mo>)</mo><mo>,</mo></mrow></math>",
+      "<math display=\"block\"><mrow><mi>q</mi><mo>=</mo><mn>3329</mn><mo>,</mo><mspace width=\"1em\"></mspace><mi>n</mi><mo>=</mo><mn>256</mn><mo>,</mo></mrow></math>",
+      "<math display=\"block\"><mrow><mi>k</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy=\"false\">}</mo><mspace width=\"0.278em\"></mspace><mo stretchy=\"false\">(</mo><mtext>NIST FIPS 203</mtext><mo stretchy=\"false\">)</mo></mrow></math>"
+    ],
+    "mathml": "<math display=\"block\"><mrow><mi>b</mi><mo>=</mo><mi>A</mi><mi>s</mi><mo>+</mo><mi>e</mi><mspace width=\"1em\"></mspace><mo>(</mo><mi>mod</mi><mspace width=\"0.333em\"></mspace><mrow><mi>q</mi></mrow><mo>)</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mi>q</mi><mo>=</mo><mn>3329</mn><mo>,</mo><mspace width=\"1em\"></mspace><mi>n</mi><mo>=</mo><mn>256</mn><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mi>k</mi><mo>∈</mo><mo stretchy=\"false\">{</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy=\"false\">}</mo><mspace width=\"0.278em\"></mspace><mo stretchy=\"false\">(</mo><mtext>NIST FIPS 203</mtext><mo stretchy=\"false\">)</mo></mrow></math>",
     "generator": "latex2mathml"
   },
   "p01": {

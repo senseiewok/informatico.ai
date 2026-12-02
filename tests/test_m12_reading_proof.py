@@ -52,7 +52,7 @@ CSP_FORBIDDEN = (
 
 def section_html(page: str) -> str:
     start = page.index('<section class="m12p"')
-    end = page.index('<section class="tp-folio-layout"', start)
+    end = page.index('<!-- /m12p -->', start)
     return page[start:end]
 
 
@@ -363,12 +363,47 @@ class DataAndLean(unittest.TestCase):
         for s in ("60,475", "5 h 32 min", "153 GB", "Linux or macOS", "868 bytes"):
             self.assertIn(s, sec)
 
-    def test_ml_kem_content_stays_after_the_new_section(self):
-        page = self.pages["en"]
-        new_at = page.index('<section class="m12p"')
-        self.assertGreater(page.index('id="act1-heading-m12"'), new_at)
-        self.assertGreater(page.index("FIPS 203", new_at), new_at)
-        self.assertIn("VP ≠ VNP", page)
+    def test_m12_unified_structure_and_m19_ml_kem_split(self):
+        for lang, page in self.pages.items():
+            with self.subTest(lang=lang):
+                act1_at = page.index('id="act1-heading-m12"')
+                act2_at = page.index('id="act2-heading-m12"')
+                act3_at = page.index('id="act3-heading-m12"')
+                sec_at = page.index('<section class="m12p"')
+                tour_at = page.index('data-m12-tour-nav')
+                act4_at = page.index('id="act4-heading-m12"')
+                self.assertLess(act1_at, act2_at)
+                self.assertLess(act2_at, act3_at)
+                self.assertLess(act3_at, sec_at)
+                self.assertLess(sec_at, tour_at)
+                self.assertLess(tour_at, act4_at)
+                self.assertIn('href="#act3-heading-m12"', page)
+                self.assertIn('href="#act4-heading-m12"', page)
+                self.assertNotIn("FIPS 203", page)
+                self.assertNotIn("Module-LWE", page)
+                self.assertNotIn("second, separate topic", page)
+                self.assertNotIn("segundo tema, aparte", page)
+                self.assertNotIn('class="tp-audio-scope', page)
+                self.assertIn("VP ≠ VNP", page)
+        catalog = json.loads((SRC / "data" / "magazine_catalog.json").read_text(encoding="utf-8"))
+        parents_by_id = {f["folio_id"]: f.get("parent_folios", []) for folios in catalog["pillars"].values() for f in folios}
+        visiting, visited = set(), set()
+        def dfs(fid):
+            self.assertNotIn(fid, visiting, f"Cycle detected in parent_folios involving {fid}")
+            if fid in visited:
+                return
+            visiting.add(fid)
+            for p in parents_by_id.get(fid, []):
+                dfs(p)
+            visiting.remove(fid)
+            visited.add(fid)
+        for fid in parents_by_id:
+            dfs(fid)
+        m19_en = (SRC / "math" / "m19" / "index.html").read_text(encoding="utf-8")
+        m19_es = (SRC / "es-mx" / "math" / "m19" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("FIPS 203", m19_en)
+        self.assertIn("Module-LWE", m19_en)
+        self.assertIn("FIPS 203", m19_es)
 
 
 class PlantedDefects(unittest.TestCase):
@@ -631,10 +666,11 @@ class ContextAndCredits(unittest.TestCase):
         for slug in ("m01", "m02", "m06"):
             page = (SRC / "math" / slug / "index.html").read_text(encoding="utf-8")
             self.assertIn('<a class="tp-cite-link" href="../m12/#reading-proof-m12">M.12</a>', page)
-        self.assertTrue(m12.FOLIO["title"].startswith("Reading a Machine-Checked Proof"))
-        self.assertIn("second, separate topic", m12.FOLIO["subtitle"])
-        self.assertIn("segundo tema, aparte", m12.ES_TRANSLATION["subtitle_es"])
-        self.assertIn("second, separate topic", en)
+        self.assertEqual(m12.FOLIO["title"], "Reading a Machine-Checked Proof")
+        self.assertIn("walkthrough of what the 2026 Fermat formalization actually did", m12.FOLIO["subtitle"])
+        self.assertIn("lo que realmente hizo la formalización de Fermat", m12.ES_TRANSLATION["subtitle_es"])
+        self.assertNotIn("second, separate topic", en)
+        self.assertNotIn("segundo tema, aparte", section_html(self.pages["es"]))
 
 
 MOVE_LABEL_RE = re.compile(
@@ -844,13 +880,12 @@ class PolishAndAccuracy(unittest.TestCase):
                 self.assertNotIn("egg carton", hero.lower())
                 self.assertNotIn("cartón de huevos", hero.lower())
                 self.assertIn(section.esc(section.WHY_EN), hero)
-                second = page.index("data-m12-second-topic")
-                self.assertGreater(second, page.index('<section class="m12p"'))
-                self.assertLess(second, page.index('id="act1-heading-m12"'))
+                self.assertNotIn("data-m12-second-topic", page)
                 bar = re.search(r'<nav class="tp-act-jump-bar".*?</nav>', page, re.S).group(0)
                 self.assertEqual(len(re.findall(r'class="tp-act-pill', bar)), 8, "the jump bar keeps its eight pills")
         from folio_puzzles_data import FOLIO_PUZZLES  # noqa: PLC0415
         self.assertIn("Reading a Machine-Checked Proof", FOLIO_PUZZLES["m12"]["title_en"])
+        self.assertIn("ML-KEM", FOLIO_PUZZLES["m19"]["title_en"])
 
     def test_no_superlatives_on_the_whole_m12_page(self):
         for lang, page in self.pages.items():
@@ -1099,18 +1134,24 @@ function fakePage() {
   status.sub = { "[data-m12-status-text]": statusText };
   sub["[data-m12-status]"] = status;
   const legends = ["timeline", "people", "trust", "scale"].map((f) => { const e = new El("div"); e.setAttribute("data-m12-legend", f); return e; });
-  const all = { "[data-m12-ko]": ko, "[data-m12-legend]": legends };
+  const tourLinks = ["m12p-fig-timeline", "m12p-fig-knockout", "m12p-fig-misstated", "m12p-fig-checkers"].map((id) => { const a = new El("a"); a.setAttribute("data-m12-tour-link", id); return a; });
+  const all = { "[data-m12-ko]": ko, "[data-m12-legend]": legends, "[data-m12-tour-link]": tourLinks };
   const root = new El("section");
   root.sub = sub;
   root.querySelectorAll = (sel) => all[sel] || [];
-  return { root, sub, ko, read, rings, statusText, legends };
+  return { root, sub, ko, read, rings, statusText, legends, tourLinks };
 }
 function run(reduced) {
   reduce = reduced;
   animateCalls = 0;
   const p = fakePage();
   m.mountFigures(p.root, data, out.clean.checked);
-  const res = { afterLoad: animateCalls };
+  const tourState = () => p.tourLinks.map((a) => [a.getAttribute("data-m12-tour-link"), a.cls.has("is-active"), a.getAttribute("aria-current")]);
+  const res = { afterLoad: animateCalls, tourInit: tourState() };
+  p.tourLinks[2].click();
+  res.tourAfterClick = tourState();
+  m.bindTourNav(p.root).setActive("m12p-fig-people");
+  res.tourDeepLink = tourState();
   res.liveOnLoad = ["chain", "strip", "timeline"].map((k) => p.sub[`[data-m12-live="${k}"]`].textContent);
   res.status = p.statusText.textContent;
   const strip = walk(p.sub['[data-m12-fig="strip"]'].children[0]);
@@ -1304,16 +1345,20 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual(mo["liveOnLoad"], ["", "", ""], "no live region speaks on load")
         self.assertIn("data file hash matches", mo["status"])
         self.assertGreater(mo["afterClick"], 0, "a knockout click starts the propagation")
+        self.assertEqual([x[1:] for x in mo["tourInit"]], [[True, "location"], [False, None], [False, None], [False, None]])
+        self.assertEqual([x[1:] for x in mo["tourAfterClick"]], [[False, None], [False, None], [True, "location"], [False, None]])
+        self.assertEqual([x[1:] for x in mo["tourDeepLink"]], [[False, None], [False, None], [False, None], [True, "location"]])
         # Round-2 self-description, Spanish completeness, and accuracy regressions
         for lang, page in (("en", PAGES["en"].read_text(encoding="utf-8")), ("es", PAGES["es"].read_text(encoding="utf-8"))):
-            self.assertIn("67 min", page.lower(), lang)
-            self.assertIn('class="tp-audio-scope', page, lang)
-            self.assertIn("II.4 · ML-KEM Counterfactual", page, lang)
+            self.assertIn("28 min", page.lower(), lang)
+            self.assertIn('data-m12-tour-nav', page, lang)
+            self.assertNotIn('class="tp-audio-scope', page, lang)
+            self.assertNotIn("II.4 · ML-KEM Counterfactual", page, lang)
             self.assertNotIn('data-m12-status role="status"', page, lang)
             self.assertNotIn("”environment hacking”", page, lang)
             self.assertNotIn("{'en':", page, lang)
         es_page = PAGES["es"].read_text(encoding="utf-8")
-        self.assertIn('aria-label="Secciones del tema ML-KEM"', es_page)
+        self.assertIn('aria-label="Secciones de este ensayo"', es_page)
         shown_es = re.sub(r"<[^>]+>", " ", es_page)
         for leaked in ("publicado not stated", "licencia: not stated", "Sobre quiénes se apoya", ": The Lean proof",
                        "Lean and the Lean FRO", "the maintainers listed at"):

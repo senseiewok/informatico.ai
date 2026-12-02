@@ -362,10 +362,10 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "El preprint de Hong Wang y Joshua Zahl sobre Kakeya en 3D y la estimación de densidad de ceros de Guth y Maynard, dos resultados independientes.",
     ),
     "m12": (
-        "Reading a Machine-Checked Proof, and ML-KEM",
-        "Six things to check before trusting a proof too long to read, what was checked in 2026, who made it possible; then, apart, the ML-KEM standard.",
-        "Cómo leer una demostración verificada, y ML-KEM",
-        "Seis cosas que revisar antes de confiar en una demostración enorme, lo que se verificó en 2026 y quiénes lo hicieron posible; aparte, el estándar ML-KEM.",
+        "Reading a Machine-Checked Proof",
+        "How to inspect a Lean 4 proof too long to read: six concrete moves, what the 2026 Fermat formalization did, and who built the foundation.",
+        "Cómo leer una demostración verificada por máquina",
+        "Cómo revisar una demostración en Lean 4 demasiado larga para leerla: seis pasos concretos, lo que hizo la formalización de Fermat y sus autores.",
     ),
     "m13": (
         "Shannon Zero-Error Graph Capacity and Lovász Theta",
@@ -403,6 +403,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Distancias Distintas en el Plano y Redes",
         "Cómo las redes cuadradas y hexagonales, los cruces de grafos y los levantamientos de líneas en el espacio acotan las distancias de Erdős.",
     ),
+    "m19": (
+        "Post-Quantum Lattice Cryptography & ML-KEM",
+        "How NIST FIPS 203 hides secret vectors inside 768-dimensional polynomial lattices with small binomial noise to resist quantum period-finding.",
+        "Criptografía post-cuántica en retículos y ML-KEM",
+        "Cómo NIST FIPS 203 oculta vectores secretos en retículos polinomiales de 768 dimensiones con ruido binomial pequeño frente a ataques cuánticos.",
+    ),
 }
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
@@ -427,9 +433,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "math": (
         "Mathematics Essays: Lean 4 Repositories & More | Informatico.ai",
-        "Eighteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and optimal transport.",
+        "Nineteen interactive essays on mathematics: Fermat's Last Theorem, diagonal Ramsey bounds, Behrend progression spheres, sphere packing and ML-KEM.",
         "Ensayos de Matemáticas: Repositorios Lean 4 y Más | Informatico.ai",
-        "Dieciocho ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y transporte.",
+        "Diecinueve ensayos interactivos de matemáticas: Último Teorema de Fermat, números de Ramsey, esferas de Behrend, empaquetamiento de esferas y ML-KEM.",
     ),
     "bounties": (
         "Grand Challenges & Open Problems Crucible | Informatico.ai",

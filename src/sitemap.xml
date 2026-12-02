@@ -498,7 +498,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/math/m12/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/math/m12/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m12/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m12/"/>
@@ -551,6 +551,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m18/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m18/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/math/m18/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/math/m19/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/math/m19/"/>
   </url>
   <url>
     <loc>https://informatico.ai/bounties/</loc>
@@ -1458,7 +1466,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/math/m12/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/math/m12/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m12/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m12/"/>
@@ -1511,6 +1519,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m18/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m18/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/math/m18/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/math/m19/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/math/m19/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/math/m19/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/bounties/</loc>

@@ -1,14 +1,202 @@
 /**
  * @module folio-router
- * Site navigation for Informatico.ai: the Contents dialog (the seven sections, then every essay and bounty folio,
- * one click from any page) with live search. Every essay lives at its own URL; links are plain links, nothing is
- * swapped in place.
+ * Site navigation for Informatico.ai: the Contents dialog (the seven sections, curiosity lenses,
+ * local-only reading memory, and every essay and tool one click from any page) with live search.
+ * Zero HTML bloat, zero network calls, zero inline styles, strict relative-path allowlist.
  *
  * While the dialog is open the page behind it does not scroll (html.tp-contents-open in informatico.css) and
  * closing puts the page back where it was. The dialog's heading takes the opening focus (autofocus in the HTML),
  * so a phone does not raise its keyboard and resize the view; the search field is focused only where there is a
  * keyboard and a fine pointer.
  */
+
+const KEY_LENS = "informatico.contents.lens.v1";
+const KEY_UNREAD = "informatico.contents.unread.v1";
+const KEY_READ = "informatico.read.v1";
+const KEY_LAST = "informatico.last.v1";
+const VALID_LENSES = new Set(["all", "build", "ai", "classics"]);
+const SAFE_ITEM_KEY_RE = /^[a-z0-9-]+(?:\/[a-z0-9-]+)*\/$/;
+const MAX_READ_ITEMS = 120;
+
+const LENS_DEFS = [
+  { id: "all", en: "All", es: "Todo" },
+  { id: "build", en: "Build & Shelter", es: "Construir y habitar" },
+  { id: "ai", en: "AI & Frontier", es: "IA y frontera" },
+  { id: "classics", en: "Classics & Tools", es: "Clásicos y herramientas" },
+];
+
+export function normalizeItemKey(href) {
+  if (typeof href !== "string" || !href) return "";
+  let s = href.split("#")[0].split("?")[0].trim();
+  if (!s || s.includes(":") || s.startsWith("/")) return "";
+  while (s.startsWith("./") || s.startsWith("../")) {
+    s = s.startsWith("./") ? s.slice(2) : s.slice(3);
+  }
+  if (s.startsWith("es-mx/")) {
+    s = s.slice(6);
+  }
+  return SAFE_ITEM_KEY_RE.test(s) ? s : "";
+}
+
+export function lensesForKey(key) {
+  const parts = String(key || "").split("/").filter(Boolean);
+  const section = parts[0] || "";
+  const slug = parts[1] || "";
+  if (section === "engineering") {
+    if (slug === "golf-gti" || slug === "mini-jcw") return ["build", "classics"];
+    if (slug === "e07" || slug === "e08" || slug === "e12") return ["build", "ai"];
+    return ["build"];
+  }
+  if (section === "architecture") {
+    if (slug === "sagrada-familia") return ["build", "classics"];
+    if (slug === "a08") return ["build", "ai"];
+    return ["build"];
+  }
+  if (section === "physics") {
+    return slug === "p07" || slug === "p08" ? ["build", "ai"] : ["ai"];
+  }
+  if (section === "math") {
+    return slug === "m07" || slug === "m08" ? ["build", "ai"] : ["ai"];
+  }
+  if (section === "timegravity") return ["ai"];
+  if (section === "bounties") {
+    return slug === "b03" || slug === "b04" ? ["build", "classics"] : ["ai", "classics"];
+  }
+  if (section === "toolchain") {
+    if (slug === "x03" || slug === "x05" || slug === "x06" || !/^x\d+$/.test(slug)) {
+      return ["build", "classics"];
+    }
+    return ["classics"];
+  }
+  if (section === "essays") return ["build", "ai"];
+  return ["build"];
+}
+
+function readStorage(key) {
+  try {
+    return typeof window !== "undefined" && window.localStorage ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage quota or private-browsing blocks cleanly.
+  }
+}
+
+function removeStorage(key) {
+  try {
+    if (typeof window !== "undefined" && window.localStorage) window.localStorage.removeItem(key);
+  } catch {
+    // Ignore storage blocks cleanly.
+  }
+}
+
+function loadReadKeys() {
+  const raw = readStorage(KEY_READ);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of parsed) {
+      if (typeof item === "string" && SAFE_ITEM_KEY_RE.test(item) && !seen.has(item)) {
+        seen.add(item);
+        out.push(item);
+      }
+      if (out.length >= MAX_READ_ITEMS) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+function saveReadKeys(keys) {
+  writeStorage(KEY_READ, JSON.stringify(keys.slice(-MAX_READ_ITEMS)));
+}
+
+function buildChooserControls(doc, isEs) {
+  const controls = doc.createElement("div");
+  controls.className = "tp-contents-controls";
+
+  const lensesGroup = doc.createElement("div");
+  lensesGroup.className = "tp-contents-lenses";
+  lensesGroup.setAttribute("role", "group");
+  lensesGroup.setAttribute("data-aria-en", "Filter by curiosity");
+  lensesGroup.setAttribute("data-aria-es", "Filtrar por interés");
+  lensesGroup.setAttribute("aria-label", isEs ? "Filtrar por interés" : "Filter by curiosity");
+
+  const lensBtns = [];
+  for (const def of LENS_DEFS) {
+    const btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "tp-contents-lens-btn";
+    btn.setAttribute("data-contents-lens", def.id);
+    btn.setAttribute("aria-pressed", def.id === "all" ? "true" : "false");
+    btn.setAttribute("data-en", def.en);
+    btn.setAttribute("data-es", def.es);
+    btn.textContent = isEs ? def.es : def.en;
+    lensesGroup.appendChild(btn);
+    lensBtns.push(btn);
+  }
+
+  const unreadBtn = doc.createElement("button");
+  unreadBtn.type = "button";
+  unreadBtn.className = "tp-contents-lens-btn tp-contents-unread-btn";
+  unreadBtn.setAttribute("data-contents-unread", "");
+  unreadBtn.setAttribute("aria-pressed", "false");
+  unreadBtn.setAttribute("data-en", "Unread only");
+  unreadBtn.setAttribute("data-es", "Sin leer");
+  unreadBtn.textContent = isEs ? "Sin leer" : "Unread only";
+  lensesGroup.appendChild(unreadBtn);
+
+  const continueBox = doc.createElement("div");
+  continueBox.id = "tp-contents-continue";
+  continueBox.className = "tp-contents-continue";
+  continueBox.hidden = true;
+
+  const continueLabel = doc.createElement("span");
+  continueLabel.className = "tp-contents-continue-label";
+  continueLabel.setAttribute("data-en", "Continue reading:");
+  continueLabel.setAttribute("data-es", "Seguir leyendo:");
+  continueLabel.textContent = isEs ? "Seguir leyendo:" : "Continue reading:";
+
+  const continueLink = doc.createElement("a");
+  continueLink.id = "tp-contents-continue-link";
+  continueLink.className = "tp-contents-continue-link";
+  continueLink.setAttribute("href", "./");
+
+  const clearMemoryBtn = doc.createElement("button");
+  clearMemoryBtn.type = "button";
+  clearMemoryBtn.className = "tp-contents-clear-btn";
+  clearMemoryBtn.setAttribute("data-clear-reading-memory", "");
+  clearMemoryBtn.setAttribute("data-en", "Clear memory");
+  clearMemoryBtn.setAttribute("data-es", "Borrar historial");
+  clearMemoryBtn.textContent = isEs ? "Borrar historial" : "Clear memory";
+
+  continueBox.appendChild(continueLabel);
+  continueBox.appendChild(continueLink);
+  continueBox.appendChild(clearMemoryBtn);
+
+  const statusEl = doc.createElement("p");
+  statusEl.id = "tp-contents-status";
+  statusEl.className = "tp-contents-status";
+  statusEl.setAttribute("aria-live", "polite");
+  statusEl.hidden = true;
+
+  controls.appendChild(lensesGroup);
+  controls.appendChild(continueBox);
+  controls.appendChild(statusEl);
+
+  return { controls, lensBtns, unreadBtn, continueBox, continueLink, clearMemoryBtn, statusEl };
+}
+
 export function initFolioRouter() {
   const dialog = document.getElementById("tp-contents");
   if (!dialog || dialog.dataset.bound === "true") return;
@@ -20,11 +208,104 @@ export function initFolioRouter() {
   const items = dialog.querySelectorAll("li[data-contents-item], li[data-contents-bounty-item]");
   const pillarItems = dialog.querySelectorAll("li[data-contents-item]");
   const cols = dialog.querySelectorAll(".tp-contents-col");
+  const seriesSections = dialog.querySelectorAll(".tp-contents-series");
   const bountySections = dialog.querySelectorAll(".tp-contents-bounties");
   const sectionList = dialog.querySelector(".tp-contents-sections");
   const root = document.documentElement;
+  const initialEs = root.lang === "es-MX";
   let lastOpener = null;
   let pageAt = null;
+
+  const {
+    controls,
+    lensBtns,
+    unreadBtn,
+    continueBox,
+    continueLink,
+    clearMemoryBtn,
+    statusEl,
+  } = buildChooserControls(document, initialEs);
+
+  if (empty && empty.parentNode) {
+    empty.parentNode.insertBefore(controls, empty);
+  } else {
+    const inner = dialog.querySelector(".tp-contents-inner") || dialog;
+    inner.appendChild(controls);
+  }
+
+  // Build an allowlisted lookup table from the page's own DOM links before reading localStorage.
+  const catalogByKey = new Map();
+  const itemMeta = new Map();
+  let currentItemKey = "";
+  items.forEach((li) => {
+    const link = li.querySelector("a[href]");
+    if (!link) return;
+    const key = normalizeItemKey(link.getAttribute("href") || "");
+    if (!key) return;
+    const lenses = lensesForKey(key);
+    li.setAttribute("data-item-key", key);
+    li.setAttribute("data-lens", lenses.join(" "));
+    itemMeta.set(li, { key, lenses });
+    const titleEl = link.querySelector(".tp-contents-title");
+    catalogByKey.set(key, {
+      href: link.getAttribute("href") || "",
+      titleEn: (titleEl && titleEl.getAttribute("data-en")) || link.textContent || key,
+      titleEs: (titleEl && titleEl.getAttribute("data-es")) || link.textContent || key,
+    });
+    if (link.getAttribute("aria-current") === "page") {
+      currentItemKey = key;
+    }
+  });
+
+  let readList = loadReadKeys();
+  if (currentItemKey && catalogByKey.has(currentItemKey)) {
+    readList = readList.filter((k) => k !== currentItemKey);
+    readList.push(currentItemKey);
+    saveReadKeys(readList);
+    writeStorage(KEY_LAST, currentItemKey);
+  }
+  let readSet = new Set(readList);
+
+  const savedLens = readStorage(KEY_LENS);
+  let activeLens = savedLens && VALID_LENSES.has(savedLens) ? savedLens : "all";
+  let unreadOnly = readStorage(KEY_UNREAD) === "1";
+
+  function syncReadMarkers() {
+    items.forEach((li) => {
+      const meta = itemMeta.get(li);
+      if (meta && readSet.has(meta.key)) {
+        li.setAttribute("data-read", "true");
+      } else {
+        li.removeAttribute("data-read");
+      }
+    });
+  }
+
+  function syncContinueBar(isEs) {
+    const lastKey = readStorage(KEY_LAST) || "";
+    const entry = SAFE_ITEM_KEY_RE.test(lastKey) ? catalogByKey.get(lastKey) : null;
+    if (!entry || lastKey === currentItemKey) {
+      continueBox.hidden = true;
+      return;
+    }
+    continueLink.setAttribute("href", entry.href);
+    continueLink.textContent = isEs ? entry.titleEs : entry.titleEn;
+    continueBox.hidden = false;
+  }
+
+  function syncControlText(isEs) {
+    controls.querySelectorAll("[data-en][data-es]").forEach((el) => {
+      el.textContent = el.getAttribute(isEs ? "data-es" : "data-en") || "";
+    });
+  }
+
+  function syncLensControls() {
+    lensBtns.forEach((btn) => {
+      const lens = btn.getAttribute("data-contents-lens") || "";
+      btn.setAttribute("aria-pressed", lens === activeLens ? "true" : "false");
+    });
+    unreadBtn.setAttribute("aria-pressed", unreadOnly ? "true" : "false");
+  }
 
   function lockPage() {
     pageAt = { left: window.scrollX, top: window.scrollY };
@@ -43,25 +324,72 @@ export function initFolioRouter() {
     openers.forEach((btn) => btn.setAttribute("aria-expanded", value ? "true" : "false"));
   }
 
-  function applySearch() {
+  function applyFilters() {
     const q = (search && search.value ? search.value : "").trim().toLowerCase();
+    const isEs = root.lang === "es-MX";
     let shown = 0;
     items.forEach((li) => {
       const haystack = (li.getAttribute("data-search") || "") + " " + (li.textContent || "").toLowerCase();
-      const match = !q || haystack.includes(q);
+      const matchSearch = !q || haystack.includes(q);
+      const meta = itemMeta.get(li);
+      const matchLens = activeLens === "all" || (meta ? meta.lenses.includes(activeLens) : false);
+      const matchUnread = !unreadOnly || li.getAttribute("data-read") !== "true";
+      const match = matchSearch && matchLens && matchUnread;
       li.hidden = !match;
       if (match) shown += 1;
     });
+    seriesSections.forEach((sec) => {
+      sec.hidden = !sec.querySelector("li[data-contents-bounty-item]:not([hidden])");
+    });
     cols.forEach((col) => {
-      col.hidden = !col.querySelector("li[data-contents-item]:not([hidden])");
+      col.hidden = !col.querySelector("li[data-contents-item]:not([hidden]), li[data-contents-bounty-item]:not([hidden])");
     });
     bountySections.forEach((sec) => {
       sec.hidden = !sec.querySelector("li[data-contents-bounty-item]:not([hidden])");
     });
     if (empty) empty.hidden = shown > 0;
+    const filtered = q !== "" || activeLens !== "all" || unreadOnly;
+    statusEl.hidden = !filtered;
+    if (filtered) {
+      statusEl.textContent = isEs
+        ? `Mostrando ${shown} de ${items.length}`
+        : `Showing ${shown} of ${items.length}`;
+    }
     // The section list is navigation, not a search result: it steps aside while a search is typed.
     if (sectionList) sectionList.hidden = q !== "";
   }
+
+  lensBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("data-contents-lens") || "all";
+      if (!VALID_LENSES.has(next)) return;
+      activeLens = next;
+      writeStorage(KEY_LENS, activeLens);
+      syncLensControls();
+      applyFilters();
+    });
+  });
+
+  unreadBtn.addEventListener("click", () => {
+    unreadOnly = !unreadOnly;
+    writeStorage(KEY_UNREAD, unreadOnly ? "1" : "0");
+    syncLensControls();
+    applyFilters();
+  });
+
+  clearMemoryBtn.addEventListener("click", () => {
+    removeStorage(KEY_READ);
+    removeStorage(KEY_LAST);
+    removeStorage(KEY_LENS);
+    removeStorage(KEY_UNREAD);
+    readSet = new Set();
+    activeLens = "all";
+    unreadOnly = false;
+    syncReadMarkers();
+    syncContinueBar(root.lang === "es-MX");
+    syncLensControls();
+    applyFilters();
+  });
 
   openers.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -83,8 +411,8 @@ export function initFolioRouter() {
     setExpanded(false);
     if (search && search.value) {
       search.value = "";
-      applySearch();
     }
+    applyFilters();
     if (lastOpener) lastOpener.focus({ preventScroll: true });
     unlockPage();
   });
@@ -110,7 +438,7 @@ export function initFolioRouter() {
     if (!inside) dialog.close();
   });
 
-  if (search) search.addEventListener("input", applySearch);
+  if (search) search.addEventListener("input", applyFilters);
 
   function syncSearchLabels(isEs) {
     if (!search) return;
@@ -136,9 +464,17 @@ export function initFolioRouter() {
 
   window.addEventListener("tp-lang-change", (ev) => {
     const isEs = Boolean(ev && ev.detail && ev.detail.isEs);
+    syncControlText(isEs);
     syncSearchLabels(isEs);
     syncAriaLabels(isEs);
+    syncContinueBar(isEs);
+    applyFilters();
   });
-  syncSearchLabels(document.documentElement.lang === "es-MX");
-  syncAriaLabels(document.documentElement.lang === "es-MX");
+
+  syncReadMarkers();
+  syncContinueBar(initialEs);
+  syncLensControls();
+  applyFilters();
+  syncSearchLabels(initialEs);
+  syncAriaLabels(initialEs);
 }

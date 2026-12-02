@@ -27,11 +27,11 @@ FOLIO = {
     'slug': 'm14',
     'pillar': 'math',
     'category_code': 'M',
-    'parent_folios': ['M.09', 'M.12'],
-    'lineage_mode': 'SYNTHESIS · Synthesizes M.09 Energy Transport & M.12 Lattice Geometry',
+    'parent_folios': ['M.03', 'M.09'],
+    'lineage_mode': 'SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport',
     'title': 'Sphere Packing in Dimensions 3, 4, 8 & 24: Cohn–Elkies Bounds, Modular Functions & Open Gaps',
     'subtitle': (
-        'Synthesizing Folio M.09 energy transport and Folio M.12 lattice geometry: how Henry Cohn and Noam Elkies '
+        'Synthesizing Folio M.03 discrete geometry and Folio M.09 energy transport: how Henry Cohn and Noam Elkies '
         'turned sphere packing into Fourier linear programming, how Maryna Viazovska and collaborators closed '
         'dimensions 8 and 24 via modular forms, and why dimension 4 and asymptotic space remain open.'
     ),
@@ -49,7 +49,7 @@ FOLIO = {
             'Offline model values: Δ_8(E_8) = 0.253670 (τ_8 = 240; deg-5 LP 0.303541) · '
             'Δ_24(Λ_24) = 0.001930 (τ_24 = 196,560; deg-5 LP 0.008955) · d=4 open gap (0.616850 vs 0.672477)'
         ),
-        'bridge': 'Synthesizes M.09/M.12',
+        'bridge': 'Synthesizes M.03/M.09',
     },
     'sliders': [
         {
@@ -201,8 +201,8 @@ FOLIO = {
 LONGFORM_DATA = {
     'reading_time': '22 MIN READ',
     'word_count': '4,600 WORDS',
-    'parent_folios': ['M.09', 'M.12'],
-    'lineage_mode': 'SYNTHESIS · Synthesizes M.09 Energy Transport & M.12 Lattice Geometry',
+    'parent_folios': ['M.03', 'M.09'],
+    'lineage_mode': 'SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport',
     'scite': dict(_SCITE),
     'act1_title': 'Act I — Cool Fact & Human Story: Why Cannonballs Stack Cleanly in Three Dimensions Yet Hide Secret Crystals in Eight and Twenty-Four',
     'act1_dropcap': (
@@ -359,7 +359,7 @@ LONGFORM_DATA = {
         'Campos, Jenssen, Michelen and Sahasrabudhe (arXiv:2312.10026) and of Bo’az Klartag (arXiv:2504.05042) are '
         'preprints, reported here and not checked.'
     ),
-    'cf_bridge': 'Synthesizes M.09/M.12',
+    'cf_bridge': 'Synthesizes M.03/M.09',
     'sources': [
         (
             'Rogers, C. A. (1958). The Packing of Equal Spheres. Proceedings of the London Mathematical Society, s3-8(4), '
@@ -465,7 +465,7 @@ META_3D = (
 ES_TRANSLATION = {
     'title_es': 'Empaquetamiento de Esferas en Dimensiones 3, 4, 8 y 24: Cotas de Cohn–Elkies, Formas Modulares y Brechas Abiertas',
     'subtitle_es': (
-        'Síntesis de los Folios M.09 y M.12: cómo Henry Cohn y Noam Elkies convirtieron el empaquetamiento de esferas '
+        'Síntesis de los Folios M.03 y M.09: cómo Henry Cohn y Noam Elkies convirtieron el empaquetamiento de esferas '
         'en programación lineal de Fourier, cómo Maryna Viazovska y colaboradores cerraron las dimensiones 8 y 24, y '
         'por qué la dimensión 4 y el régimen asintótico siguen abiertos.'
     ),
