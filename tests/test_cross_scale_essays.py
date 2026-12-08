@@ -164,6 +164,22 @@ class CrossScaleEssaysTests(unittest.TestCase):
             self.assertEqual((RESEARCH / "essays" / slug / "index.html").read_text(encoding="utf-8"), en_expected)
             self.assertEqual((RESEARCH / "es-mx" / "essays" / slug / "index.html").read_text(encoding="utf-8"), es_expected)
 
+    def test_e11_elan_shim_filter_preserves_lean_compiler_warnings(self) -> None:
+        from folios.essays.e11_seven_gate_crown import _filter_elan_shim_output
+
+        elan_only = "warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'\n"
+        self.assertEqual(_filter_elan_shim_output(elan_only), "")
+
+        elan_plus_sorry = elan_only + "SevenGateCrown.lean:10:0: warning: declaration uses 'sorry'\n"
+        kept = _filter_elan_shim_output(elan_plus_sorry)
+        self.assertIn("warning: declaration uses 'sorry'", kept)
+
+        spoofed = (
+            "warning: failed to query latest release, using existing version 'leanprover/lean4:v4.36.0'; "
+            "warning: declaration uses 'sorry'"
+        )
+        self.assertIn("warning: declaration uses 'sorry'", _filter_elan_shim_output(spoofed))
+
 
 if __name__ == "__main__":
     unittest.main()
