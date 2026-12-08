@@ -495,6 +495,21 @@ def compute_entire_uv_gravity_and_bounds(planted_defect: bool = False) -> dict:
 # 4. Lean 4 Prelude AST + 4 Multivariate Rational Polynomial Verifier
 # ---------------------------------------------------------------------------
 
+_ELAN_OFFLINE_WARNING_RE = re.compile(
+    r"^warning: failed to query latest release, using existing version '[^'\r\n]+'$",
+)
+
+
+def _filter_elan_shim_output(output: str) -> str:
+    """Drop only exact elan offline release-query lines; preserve all Lean compiler diagnostics."""
+    kept = [
+        line
+        for line in output.splitlines()
+        if not _ELAN_OFFLINE_WARNING_RE.fullmatch(line.strip())
+    ]
+    return "\n".join(kept).strip()
+
+
 def verify_lean_seven_gate_crown(lean_path: Path | None = None, planted_defect: bool = False) -> dict:
     """Audit SevenGateCrown.lean: comment-stripped forbidden-token scan, zero import check,
     vacuous x - x scan, strict Prelude qualified-ID allowlist, live `lean` compiler check
@@ -558,9 +573,10 @@ def verify_lean_seven_gate_crown(lean_path: Path | None = None, planted_defect: 
             _t_lean = time.perf_counter()
             proc = subprocess.run([lean_bin, str(target)], capture_output=True, text=True, timeout=60, check=False)
             _LEAN_SECONDS[0] += time.perf_counter() - _t_lean
-        combined_out = (proc.stdout + proc.stderr).strip()
-        lean_compiler_ok = proc.returncode == 0 and "warning:" not in combined_out
-        lean_compiler_stderr = combined_out[:400]
+        combined_out = "\n".join(part for part in (proc.stdout, proc.stderr) if part).strip()
+        lean_diag = _filter_elan_shim_output(combined_out)
+        lean_compiler_ok = proc.returncode == 0 and "warning:" not in lean_diag
+        lean_compiler_stderr = (lean_diag or combined_out)[:400]
 
     # Exact multivariate polynomial ring Q[x_1, ..., x_n] over Fraction
     def p_var(name: str) -> dict:
