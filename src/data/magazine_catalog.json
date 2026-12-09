@@ -7925,19 +7925,19 @@
         "readouts": [
           {
             "label": "ML-KEM-768 Security (FIPS 203)",
-            "value": "NIST security category 3 (k = 3)"
+            "value": "NIST security category 3 (k = 3, fixed reference)"
           },
           {
             "label": "Polynomial Ring Modulus (FIPS 203)",
-            "value": "q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1)"
+            "value": "q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1) (fixed)"
           },
           {
             "label": "Noise Widths (FIPS 203, Table 2)",
-            "value": "η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2"
+            "value": "η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2 (fixed)"
           },
           {
             "label": "ML-KEM-768 Decapsulation Failure",
-            "value": "2^−164.8 (FIPS 203, Table 1)"
+            "value": "2^−164.8 (FIPS 203, Table 1, fixed)"
           }
         ],
         "spec_plate": {
@@ -7952,7 +7952,7 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.19-B · FROM REGEV LWE TO MODULE-LWE IN FIPS 203",
-          "body": "Oded Regev (2009, DOI 10.1145/1568318.1568324) proved a worst-case to average-case quantum reduction for plain Learning With Errors (LWE). Standardizing practical internet key exchange required compact keys and fast number-theoretic transforms, so FIPS 203 uses Module-LWE over degree-256 cyclotomic polynomials modulo 3329. The algebraic ring structure cuts key size while preserving a structured lattice problem."
+          "body": "Oded Regev (2009, DOI 10.1145/1568318.1568324) gave a worst-case to average-case quantum reduction for plain Learning With Errors (LWE). Practical internet key exchange needed smaller keys and fast number-theoretic transforms, so FIPS 203 uses Module-LWE over degree-256 cyclotomic polynomials modulo 3329. That ring structure shrinks keys while keeping a structured lattice problem."
         },
         "skill": {
           "filename": "mlkem-module-lwe-lattices-SKILL.md",
@@ -7984,7 +7984,7 @@
           "mentioning": 708,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) for Regev, On lattices, learning with errors, random linear codes, and cryptography (Journal of the ACM, 2009), the paper behind the LWE problem used in ML-KEM."
+          "summary": "Scite index entry for Regev 2009 (DOI 10.1145/1568318.1568324), checked 2026-11-08 [observed: Scite ML citation classification, accessed 2026-11-08]: 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) and 0 retractions. These counts describe that one paper, not this folio."
         },
         "headline": "Hiding a marble in 768 dimensions of fog",
         "headline_es": "Ocultar una canica en 768 dimensiones de niebla"

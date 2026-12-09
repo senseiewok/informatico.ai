@@ -23,10 +23,10 @@ A plain-text companion to the essay at https://informatico.ai/math/m19/ (`M.19 �
 - Stage 4 (Implementation & Formal Verification Boundary): open-quantum-safe/liboqs is an open-source library of post-quantum algorithms. Hardness assumptions about lattices do not by themselves make an implementation bug-free; verifying cryptographic code is a separate engineering task (see Folio M.12 for reading machine-checked proofs).
 
 ## Reference values stated in the essay
-- **ML-KEM-768 Security (FIPS 203)**: `NIST security category 3 (k = 3)`
-- **Polynomial Ring Modulus (FIPS 203)**: `q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1)`
-- **Noise Widths (FIPS 203, Table 2)**: `η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2`
-- **ML-KEM-768 Decapsulation Failure**: `2^−164.8 (FIPS 203, Table 1)`
+- **ML-KEM-768 Security (FIPS 203)**: `NIST security category 3 (k = 3, fixed reference)`
+- **Polynomial Ring Modulus (FIPS 203)**: `q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1) (fixed)`
+- **Noise Widths (FIPS 203, Table 2)**: `η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2 (fixed)`
+- **ML-KEM-768 Decapsulation Failure**: `2^−164.8 (FIPS 203, Table 1, fixed)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.

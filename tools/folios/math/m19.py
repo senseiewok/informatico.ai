@@ -59,13 +59,13 @@ FOLIO = {'folio_id': 'M.19',
            'do not by themselves make an implementation bug-free; verifying cryptographic code is '
            'a separate engineering task (see Folio M.12 for reading machine-checked proofs).'],
  'readouts': [{'label': 'ML-KEM-768 Security (FIPS 203)',
-               'value': 'NIST security category 3 (k = 3)'},
+               'value': 'NIST security category 3 (k = 3, fixed reference)'},
               {'label': 'Polynomial Ring Modulus (FIPS 203)',
-               'value': 'q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1)'},
+               'value': 'q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1) (fixed)'},
               {'label': 'Noise Widths (FIPS 203, Table 2)',
-               'value': 'η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2'},
+               'value': 'η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2 (fixed)'},
               {'label': 'ML-KEM-768 Decapsulation Failure',
-               'value': '2^−164.8 (FIPS 203, Table 1)'}],
+               'value': '2^−164.8 (FIPS 203, Table 1, fixed)'}],
  'spec_plate': {'division': 'POST-QUANTUM CRYPTOGRAPHY / NIST FIPS 203 (ML-KEM)',
                 'title': 'Module-LWE Lattice Key Encapsulation & FIPS 203 Parameter Sets',
                 'body': 'NIST FIPS 203 (ML-KEM-512, -768, -1024; q = 3329, R_q = ℤ_q[X]/(X²⁵⁶ + 1)) '
@@ -80,12 +80,12 @@ FOLIO = {'folio_id': 'M.19',
                         'the secret is believed to be hard for classical and quantum computers '
                         'alike. That belief rests on decades of cryptanalysis, not on a proof.'},
  'sidenote_2': {'kicker': 'SIDENOTE M.19-B · FROM REGEV LWE TO MODULE-LWE IN FIPS 203',
-                'body': 'Oded Regev (2009, DOI 10.1145/1568318.1568324) proved a worst-case to '
+                'body': 'Oded Regev (2009, DOI 10.1145/1568318.1568324) gave a worst-case to '
                         'average-case quantum reduction for plain Learning With Errors (LWE). '
-                        'Standardizing practical internet key exchange required compact keys and '
-                        'fast number-theoretic transforms, so FIPS 203 uses Module-LWE over '
-                        'degree-256 cyclotomic polynomials modulo 3329. The algebraic ring structure '
-                        'cuts key size while preserving a structured lattice problem.'},
+                        'Practical internet key exchange needed smaller keys and fast '
+                        'number-theoretic transforms, so FIPS 203 uses Module-LWE over '
+                        'degree-256 cyclotomic polynomials modulo 3329. That ring structure '
+                        'shrinks keys while keeping a structured lattice problem.'},
  'skill': {'filename': 'mlkem-module-lwe-lattices-SKILL.md',
            'name': 'mlkem-module-lwe-lattices',
            'description': 'AI-agnostic post-quantum cryptography skill for NIST FIPS 203 ML-KEM '
@@ -119,16 +119,20 @@ FOLIO = {'folio_id': 'M.19',
            'mentioning': 708,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 '
-                      'citing publications (0 supporting, 708 mentioning, 0 contrasting) for '
-                      'Regev, On lattices, learning with errors, random linear codes, and '
-                      'cryptography (Journal of the ACM, 2009), the paper behind the LWE '
-                      'problem used in ML-KEM.'}}
+           'summary': 'Scite index entry for Regev 2009 (DOI 10.1145/1568318.1568324), checked '
+                      '2026-11-08 [observed: Scite ML citation classification, accessed '
+                      '2026-11-08]: 2,512 citing publications (0 supporting, 708 mentioning, '
+                      '0 contrasting) and 0 retractions. These counts describe that one paper, '
+                      'not this folio.'}}
 
 LONGFORM_DATA = {'reading_time': '22 MIN READ',
  'word_count': '4,800 WORDS',
  'parent_folios': ['M.03', 'M.14'],
  'lineage_mode': 'CONTINUATION · Extends M.03 Bilinear Algebra & M.14 High-Dimensional Lattice Geometry',
+ 'why_it_matters': 'A 768-dimensional grid wrapped in small noise hides a private key; as far as '
+                   'is publicly known, neither classical nor quantum computers find the nearest '
+                   'grid point efficiently. That belief rests on decades of cryptanalysis, not on '
+                   'a proof.',
  'scite': {'doi': '10.1145/1568318.1568324',
            'fetched_on': '2026-11-08',
            'citing_publications': 2512,
@@ -136,26 +140,25 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
            'mentioning': 708,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 '
-                      'citing publications (0 supporting, 708 mentioning, 0 contrasting) for '
-                      'Regev, On lattices, learning with errors, random linear codes, and '
-                      'cryptography (Journal of the ACM, 2009), the paper behind the LWE '
-                      'problem used in ML-KEM.'},
+           'summary': 'Scite index entry for Regev 2009 (DOI 10.1145/1568318.1568324), checked '
+                      '2026-11-08 [observed: Scite ML citation classification, accessed '
+                      '2026-11-08]: 2,512 citing publications (0 supporting, 708 mentioning, '
+                      '0 contrasting) and 0 retractions. These counts describe that one paper, '
+                      'not this folio.'},
  'act1_title': "Act I — Cool Fact & Human Story: Why Quantum Computers Threaten Today's Internet "
                'Locks, and Why Cryptographers Turned to 768-Dimensional Lattices',
- 'act1_dropcap': 'In the autumn of 1994, mathematician Peter Shor circulated a paper showing that '
-                 'a sufficiently large quantum computer could factor huge integers in polynomial '
-                 'time. That single result shook the mathematical foundation of internet privacy, '
-                 'because everyday bank logins, software updates, and private messages rely on '
-                 'the difficulty of factoring or solving discrete logarithms. Even though no '
-                 'quantum machine large enough to factor cryptographic keys has been built, '
-                 'encrypted traffic captured today can be stored and decrypted years later if '
-                 'such hardware arrives. Faced with that long shadow, researchers searched for a '
-                 'mathematical lock with no hidden periodic pattern for a quantum Fourier '
-                 'transform to exploit. After thirty years of international scrutiny, the National '
-                 'Institute of Standards and Technology issued a lattice-based key encapsulation '
-                 'standard in 2024 built around high-dimensional geometric grids and deliberate '
-                 'small noise.',
+ 'act1_dropcap': 'Mathematician Peter Shor circulated a paper in 1994 showing that a large enough '
+                 'quantum computer could factor huge integers in polynomial time. That result '
+                 'shook the foundation of internet privacy. Everyday bank logins, software '
+                 'updates, and private messages all lean on the difficulty of factoring or '
+                 'discrete logarithms. No quantum machine able to break cryptographic keys exists '
+                 'today, yet encrypted traffic recorded now could be stored and opened years '
+                 'later if one arrives. Faced with that long shadow, cryptographers looked for a '
+                 'lock without any hidden periodic cycle for a quantum Fourier transform to '
+                 'exploit. After thirty years of public cryptanalysis, the National Institute of '
+                 'Standards and Technology issued a 2024 standard built from high-dimensional '
+                 'grids and deliberate small noise. Geometry and controlled randomness took over '
+                 'the job that prime multiplication once held.',
  'act1_plain_bridge': 'Every time you log into your bank or send a private message, your privacy '
                       'depends on a mathematical padlock. Classical locks work like a one-way '
                       'street where multiplying prime numbers is effortless, yet reversing the '
@@ -170,26 +173,23 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                       'Processing Standard 203 for module-lattice key encapsulation. No cryptographic '
                       'standard promises eternal safety, yet lattices offer a well-studied path today.',
  'act1_body': 'In August 2024 the National Institute of Standards and Technology published FIPS 203, '
-              'the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). It belongs to the '
-              "family of schemes built on Oded Regev's Learning With Errors problem (Journal of "
-              'the ACM, DOI 10.1145/1568318.1568324), and open-source implementations exist, '
-              'such as https://github.com/open-quantum-safe/liboqs. FIPS 203 fixes polynomial '
-              'degree n = 256 and prime modulus q = 3329 and defines three parameter sets: '
-              'ML-KEM-512, ML-KEM-768, and ML-KEM-1024, corresponding to NIST security categories '
-              '1, 3, and 5. In ML-KEM-768, the public key vector b = A s + e (mod 3329) hides a '
-              'short secret polynomial vector s inside a 768-dimensional lattice perturbed by small '
-              'centered binomial noise e. Its security rests on the presumed hardness of module '
-              'lattice problems; Regev showed that plain LWE is at least as hard, under a quantum '
-              'reduction, as certain worst-case lattice problems, though no one has proved that '
-              'these problems are unconditionally hard.',
- 'act1_stakes': 'Encrypted archives recorded over public networks today remain readable if their '
-                'key exchange is broken decades from now, a threat known as harvest-now, '
-                'decrypt-later. Transitioning global protocols to ML-KEM requires balancing three '
-                'real-world constraints simultaneously: keys must stay small enough to fit inside '
-                'standard network packets, arithmetic must run in microseconds on everyday phones '
-                'and servers, and decryption errors must remain vanishingly rare. Raising the '
-                'noise width hides the secret better against lattice reduction, yet excessive noise '
-                'would cause legitimate receivers to decode the wrong shared key.',
+              'the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). It draws on '
+              "Oded Regev's Learning With Errors problem (Journal of the ACM, DOI "
+              '10.1145/1568318.1568324), with open-source code in '
+              'https://github.com/open-quantum-safe/liboqs. FIPS 203 fixes polynomial '
+              'degree 256 and prime modulus 3329 across three parameter sets: '
+              'ML-KEM-512, ML-KEM-768, and ML-KEM-1024, for security categories '
+              '1, 3, and 5. In ML-KEM-768, the public key hides a short secret polynomial '
+              'vector inside a 768-dimensional grid perturbed by small centered binomial noise. '
+              'Its security rests on the presumed hardness of module lattice problems. Regev '
+              'showed that plain LWE is at least as hard, under a quantum reduction, as certain '
+              'worst-case lattice problems, though no one has proved unconditional hardness.',
+ 'act1_stakes': 'Encrypted traffic recorded on public networks today could be read decades later '
+                'if its key exchange falls, a risk called harvest-now, decrypt-later. Moving '
+                'protocols to ML-KEM balances three constraints: keys must fit standard network '
+                'packets, arithmetic must take microseconds on phones and servers, and decryption '
+                'failures must stay rare. Wider noise hides the secret better against lattice '
+                'reduction, yet too much noise makes legitimate receivers decode the wrong key.',
  'pullquote': '"Unlike factoring or elliptic curves, lattice problems strip away the cyclic '
               'periodicity that Shor’s quantum Fourier transform exploits—leaving attackers to '
               'search for tiny vectors across hundreds of noisy dimensions."',
@@ -198,15 +198,15 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                  'discrete logarithms, exposing RSA and elliptic-curve key exchange to future '
                  'fault-tolerant quantum computers.'),
                 ('2005–2009',
-                 'Oded Regev introduces the Learning With Errors (LWE) problem and proves a '
+                 'Oded Regev introduces the Learning With Errors (LWE) problem and gives a '
                  'worst-case to average-case quantum lattice reduction (Journal of the ACM, DOI '
                  '10.1145/1568318.1568324).'),
                 ('2016–2022',
                  'NIST runs an open multi-round post-quantum cryptography standardization process, '
                  'selecting CRYSTALS-Kyber (a Module-LWE construction) for key encapsulation.'),
                 ('2024',
-                 'NIST publishes FIPS 203 (ML-KEM) with q = 3329 and n = 256; open-source libraries '
-                 'such as open-quantum-safe/liboqs implement the three parameter sets.')],
+                 'NIST publishes FIPS 203 (ML-KEM) at modulus 3329 and degree 256; open-source '
+                 'libraries such as open-quantum-safe/liboqs implement the three parameter sets.')],
  'act2_title': 'Act II — Cross-Field Intuition: A 768-Dimensional Egg Carton in Thick Fog',
  'act2_intuition': 'Why can a quantum computer factor integers efficiently while lattice '
                    'problems resist it? RSA and elliptic-curve cryptography rest on abelian groups '
@@ -229,25 +229,24 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                    'η₂ = 2) and records decapsulation failure probabilities of 2^−138.8, '
                    '2^−164.8, and 2^−174.8 across the three parameter sets.',
  'act2_analogy': 'Picture an egg carton stretching across 768 dimensions, blanketed in thick '
-                 'fog. Holding the secret key is like knowing the exact integer coordinates of '
-                 'one chosen valley, whereas the public key adds a small deliberate nudge (+e) '
-                 'into the fog and hands an outsider only the blurred position. With the secret '
-                 'trapdoor, the legitimate receiver steps straight back to the nearest valley; '
-                 'without it, an attacker faces exponentially many neighboring dimples. Where the '
-                 'analogy stops: a physical egg carton lives in two dimensions where rolling '
-                 'downhill finds a valley immediately, whereas high-dimensional modular lattices '
-                 'wrap around modulo 3329 and defeat simple local descent.',
- 'act2_plain_primer': 'To explore how this post-quantum lock trades off margin against failure '
-                      'risk, consider the two controls on our cryptographic bench. The first '
-                      'slider sets the Module-LWE lattice rank k between two (ML-KEM-512, NIST '
-                      'category 1), three (ML-KEM-768, category 3), and four (ML-KEM-1024, '
-                      'category 5), expanding the crystal dimension from 512 to 1,024. The second '
-                      'slider selects the centered binomial noise width η between 2 and 3, '
-                      'matching the narrow noise budget specified in FIPS 203 Table 2. Dialing '
-                      'both parameters shows the core engineering tension: enough noise to mask '
-                      'the secret coordinates, and small enough noise that accidental decryption '
-                      'failures stay near 2^−164.8. The workbench labels quote FIPS 203 and serve '
-                      'as a teaching reference, not a cryptanalytic estimator.',
+                 'fog. Holding the secret key means knowing the integer coordinates of one '
+                 'chosen valley. The public key adds a small nudge into that fog and hands an '
+                 'outsider only the blurred position. With the private key, the receiver snaps '
+                 'back to the right valley; without it, an attacker faces exponentially many '
+                 'neighboring dimples. Where the analogy stops: rolling downhill finds a valley '
+                 'in a flat two-dimensional carton, whereas high-dimensional lattices wrap modulo '
+                 '3329 and defeat local descent.',
+ 'act2_plain_primer': 'To explore how this post-quantum lock balances margin against decoding '
+                      'risk, use the two controls in the Deep Lab below. The first slider sets '
+                      'the module lattice rank between two (ML-KEM-512, security category 1), '
+                      'three (ML-KEM-768, category 3), and four (ML-KEM-1024, category 5), '
+                      'expanding the grid dimension from 512 to 1,024. The second slider steps '
+                      'the centered binomial noise width between 2 and 3, matching the narrow '
+                      'noise budget in FIPS 203 Table 2. Moving both controls highlights the '
+                      'design tension: enough noise to mask secret coordinates, yet small enough '
+                      'noise to keep decryption failures rare. The readout cards quote fixed '
+                      'FIPS 203 reference figures and serve as a teaching aid, not a '
+                      'cryptanalytic estimator.',
  'distill_diagram': {'analogy_title': 'The 768-Dimensional Egg Carton',
                      'analogy_sub': 'Retrieving a marble dropped into foggy high-dimensional '
                                     'valleys',
@@ -262,16 +261,15 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                                        '2^−164.8 (FIPS 203)',
                      'threshold_fail': 'Insufficient lattice dimension or unbounded noise causes '
                                        'failure'},
- 'walkthrough': ['Experiment 1 (Module-LWE Lattice Rank k): Switch Lattice Rank k across k = 2 '
-                 '(ML-KEM-512, NIST category 1), k = 3 (ML-KEM-768, category 3), and k = 4 '
-                 '(ML-KEM-1024, category 5). The slider updates the rank label while the ML-KEM-768 '
-                 'readout quotes FIPS 203 Table 1.',
-                 'Experiment 2 (Binomial Noise Width η): Toggle η between 2 and 3, the exact '
-                 'parameter values used by FIPS 203 (η₁ = 3 for ML-KEM-512 and 2 for ML-KEM-768 '
-                 'and -1024; η₂ = 2).',
-                 'Experiment 3 (Cross-Checking Failure vs. Rank): Compare the 512-dimensional, '
-                 '768-dimensional, and 1,024-dimensional operating regimes to see why FIPS 203 '
-                 'recommends ML-KEM-768 as the balanced default.'],
+ 'walkthrough': ['Experiment 1 (2D Lattice Basis Puzzle): In the playground below, click a grid '
+                 'point, raise the noise slider, and toggle Private Good Basis against Attacker '
+                 'Skewed Basis to watch skewed rounding jump to a neighboring point.',
+                 'Experiment 2 (Module-LWE Rank Label k): Open the Deep Lab and step Lattice Rank '
+                 'k across 2 (ML-KEM-512, category 1), 3 (ML-KEM-768, category 3), and 4 '
+                 '(ML-KEM-1024, category 5); the slider updates the k = label and illustrative surface.',
+                 'Experiment 3 (Noise Width Label η & Fixed Reference Cards): Step η between 2 and '
+                 '3 (the FIPS 203 Table 2 values: η₁ = 3, 2, 2; η₂ = 2); the four readout cards '
+                 'remain fixed reference text from FIPS 203 Tables 1–2.'],
  'act4_title': "Act IV — Imagining Humanity's Future: Post-Quantum Privacy & Open Implementations",
  'act4_human_ai': 'Open-source post-quantum libraries such as '
                   'https://github.com/open-quantum-safe/liboqs bring NIST FIPS 203 (ML-KEM) into '
@@ -281,12 +279,11 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                   'bugs require disciplined engineering audits and machine-checked verification. '
                   'For a hands-on guide to inspecting machine-checked proofs in Lean 4, see '
                   'companion Folio M.12 (../m12/#reading-proof-m12).',
- 'act4_deepening': 'Looking ahead, one central open engineering challenge is connecting '
-                   'high-level Module-LWE security reductions directly to verified machine code '
-                   'in deployed libraries. Doing so pairs high-dimensional lattice geometry '
-                   '(related to sphere packing in Folio M.14) with formal proof checkers so both '
-                   'the mathematical specification and the constant-time C or Rust assembly carry '
-                   'auditable guarantees against implementation flaws.',
+ 'act4_deepening': 'An open engineering problem is linking Module-LWE reductions to '
+                   'machine-checked code in deployed libraries. Pairing lattice geometry (see '
+                   'Folio M.14) with formal verification tools lets engineers check mathematical '
+                   'specifications and constant-time C or Rust code against explicit models, '
+                   'while unmodeled physical side channels still need hardware testing.',
  'cf_bridge': 'Volume VII Post-Quantum Lattice Monograph (extends M.03 & M.14): Module-LWE key '
               'encapsulation and FIPS 203 parameter bounds.',
  'sources': ['Regev, O. (2009). On lattices, learning with errors, random linear codes, and '
@@ -297,8 +294,8 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              'Open Quantum Safe Project. liboqs: C library for prototyping and experimenting '
              'with quantum-resistant cryptography. GitHub: https://github.com/open-quantum-safe/liboqs.',
              'Companion Folio M.12 (../m12/#reading-proof-m12): Reading a Machine-Checked Proof '
-             'for how formal proof assistants check mathematical arguments and where their '
-             'guarantees stop.',
+             'for how formal proof assistants check mathematical arguments and where those '
+             'checks stop.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
@@ -394,14 +391,12 @@ ES_TRANSLATION = {'title_es': 'Criptografía post-cuántica en retículos: NIST 
              'estándar, el Instituto Nacional de Estándares y Tecnología (NIST) fija los parámetros '
              'de FIPS 203 para ML-KEM. Ningún estándar garantiza invulnerabilidad eterna, aunque los '
              'retículos ofrecen la ruta más estudiada hoy.',
- 'deep_es': 'El tablero de este folio mueve dos parámetros del estándar post-cuántico NIST '
-            'FIPS 203 (ML-KEM, basado en Learning With Errors de Oded Regev): el rango del retículo modular y el ancho del ruido binomial '
-            'centrado. Al seleccionar un rango k entre dos y cuatro, la dimensión del espacio '
-            'polinomial se expande de 512 a 1,024 dimensiones, lo que encarece mucho los '
-            'ataques conocidos de reducción de base, como BKZ. Al mismo '
-            'tiempo, el ancho del ruido inyecta una niebla controlada que oculta la clave privada '
-            'manteniendo los fallos de desencapsulado muy raros (2^−164.8 para ML-KEM-768, según '
-            'la Tabla 1 de FIPS 203). Ninguna de estas herramientas vuelve inquebrantable la '
-            'privacidad: los retículos son una apuesta actual bien estudiada, no una garantía.',
+ 'deep_es': 'El laboratorio de este folio muestra dos parámetros del estándar NIST FIPS 203 '
+            '(ML-KEM, basado en Learning With Errors de Oded Regev): el rango modular k (de 2 a '
+            '4, que lleva el retículo de 512 a 1,024 dimensiones frente a reducción de base BKZ) '
+            'y el ancho del ruido binomial η (entre 2 y 3), mientras las cuatro tarjetas citan '
+            'cifras fijas de las Tablas 1 y 2 de FIPS 203 (fallo de desencapsulado 2^−164.8 en '
+            'ML-KEM-768). Los retículos son una ruta bien estudiada frente a cómputo cuántico, '
+            'no una garantía.',
  'bridge_es': 'Monografía de retículos post-cuánticos del Volumen VII (continúa M.03 y M.14): '
               'encapsulamiento Module-LWE y cotas de parámetros de FIPS 203.'}
