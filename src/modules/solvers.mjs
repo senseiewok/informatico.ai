@@ -3917,6 +3917,97 @@ export function initPlateSolvers(scope = document) {
         if (statusOut) statusOut.textContent = safe ? "KERNEL CHECKS PASS (NOT A PROOF)" : "RAREFIED REGIME (Kn > 0.01): CONTINUUM LIMIT NOT REACHED";
         return;
       }
+      if (slug === "p13") {
+        // Folio P.13: 1.5-layer QG periodic Rossby storm-packet rollout (parity with verify_p13_neural_weather_surrogate.py).
+        const rawLead = parseFloat(physAtpInput.value);
+        const rawBeta = parseFloat(physVmInput.value);
+        const leadDays = Number.isFinite(rawLead) ? Math.min(15.0, Math.max(1.0, rawLead)) : 10.0;
+        const betaS = Number.isFinite(rawBeta) ? Math.min(1.0, Math.max(0.0, rawBeta)) : 0.35;
+        const dtDay = 0.25;
+        const nSteps = Math.max(1, Math.round(leadDays / dtDay));
+        const uStar = 0.288;
+        const bStar = 6.2208;
+        const kD = 3.0;
+        const g2 = 0.010 * betaS;
+        const g4 = 0.00025 * betaS;
+        const eps = 0.025 * betaS;
+        const pb = 0.032 * betaS;
+
+        let e0 = 0.0;
+        let z0 = 0.0;
+        let eSu = 0.0;
+        let zSu = 0.0;
+        let rmseNum = 0.0;
+        for (let k = 1; k <= 8; k += 1) {
+          const amp0 = 1.0 / (1.0 + 0.08 * (k - 1) * (k - 1));
+          const mag2_0 = amp0 * amp0;
+          e0 += mag2_0 / (k * k + kD * kD);
+          z0 += mag2_0;
+
+          const w = k * uStar - (bStar * k) / (k * k + kD * kD);
+          const half = 0.5 * w * dtDay;
+          const denom = 1.0 + half * half;
+          const gRe = (1.0 - half * half) / denom;
+          const gIm = (-2.0 * half) / denom;
+
+          let cRe = amp0 * (k % 2 === 0 ? 1.0 : -1.0);
+          let cIm = 0.0;
+          let sRe = cRe;
+          let sIm = 0.0;
+          const rate = eps - g2 * k * k - g4 * k * k * k * k;
+          const ampStep = Math.exp(rate * dtDay);
+          const ph = -pb * k * dtDay;
+          const pRe = Math.cos(ph);
+          const pIm = Math.sin(ph);
+          const mRe = (gRe * pRe - gIm * pIm) * ampStep;
+          const mIm = (gRe * pIm + gIm * pRe) * ampStep;
+
+          for (let s = 0; s < nSteps; s += 1) {
+            const ncRe = cRe * gRe - cIm * gIm;
+            const ncIm = cRe * gIm + cIm * gRe;
+            cRe = ncRe;
+            cIm = ncIm;
+            const nsRe = sRe * mRe - sIm * mIm;
+            const nsIm = sRe * mIm + sIm * mRe;
+            sRe = nsRe;
+            sIm = nsIm;
+          }
+          const mag2S = sRe * sRe + sIm * sIm;
+          eSu += mag2S / (k * k + kD * kD);
+          zSu += mag2S;
+          const dr = sRe - cRe;
+          const di = sIm - cIm;
+          rmseNum += dr * dr + di * di;
+        }
+        const eRatio = eSu / e0;
+        const zRatio = zSu / z0;
+        const zEonly = zRatio / Math.max(1e-12, eRatio);
+        const nrmse = Math.sqrt(rmseNum / z0);
+        const dualPass = Math.abs(eRatio - 1.0) <= 0.05 && Math.abs(zRatio - 1.0) <= 0.10 && nrmse <= 0.35;
+
+        if (atpOut) atpOut.textContent = `${leadDays.toFixed(1)} days (${nSteps} steps)`;
+        if (vmOut) vmOut.textContent = `β_s = ${betaS.toFixed(2)}`;
+        if (inlineAtp) inlineAtp.textContent = `T = ${leadDays.toFixed(1)} days`;
+        if (effOut) effOut.textContent = `E/E₀ = ${eRatio.toFixed(3)} · Z/Z₀ = ${zRatio.toFixed(3)} (MODEL VALUE)`;
+        if (ratioOut) ratioOut.textContent = `E-only Z/Z₀ = ${zEonly.toFixed(3)} · NRMSE = ${nrmse.toFixed(3)}`;
+        if (outR2) outR2.textContent = `Classical & Hybrid: E/E₀ = 1.000 · Z/Z₀ = 1.000`;
+        if (statusOut) {
+          statusOut.textContent = dualPass
+            ? "WITHIN DUAL E+Z GUARD (1D QG MODEL)"
+            : "SURROGATE CONSERVATION DRIFT (HYBRID GUARD NEEDED)";
+        }
+        const barE = document.getElementById("p13-svg-bar-e");
+        const barZ = document.getElementById("p13-svg-bar-z");
+        const barEo = document.getElementById("p13-svg-bar-eonly");
+        const txtStat = document.getElementById("p13-svg-status");
+        if (barE) barE.setAttribute("width", String(Math.round(Math.min(1.2, eRatio) * 180)));
+        if (barZ) barZ.setAttribute("width", String(Math.round(Math.min(1.2, zRatio) * 180)));
+        if (barEo) barEo.setAttribute("width", String(Math.round(Math.min(1.2, zEonly) * 180)));
+        if (txtStat) {
+          txtStat.textContent = `Day ${leadDays.toFixed(1)} · β_s=${betaS.toFixed(2)} · Surrogate E/E₀=${eRatio.toFixed(3)}, Z/Z₀=${zRatio.toFixed(3)} · E-only Z/Z₀=${zEonly.toFixed(3)}`;
+        }
+        return;
+      }
 
       // P.01: the readouts are the essay's stated reference values; the lab updates the slider labels only.
       if (atpOut) atpOut.textContent = v0.toFixed(1) + " kJ/mol";
@@ -3925,7 +4016,8 @@ export function initPlateSolvers(scope = document) {
     };
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
-    if ((getActiveSlug() || "p01") === "p01") updatePhys();
+    const initPhysSlug = getActiveSlug() || "p01";
+    if (initPhysSlug === "p01" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

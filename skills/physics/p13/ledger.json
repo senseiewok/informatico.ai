@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "work": "Informatico.ai Folio P.13: Neural Weather Surrogates & Conservation Drift (1.5-layer QG Rossby storm-packet benchmark alongside verified primary literature on GraphCast, NeuralGCM, Pangu-Weather, and ERA5).",
+  "done_file": "done.md",
+  "done_sha256": "3979dc9c7ed9338295b82ab34fc8b7fbb575ebb0a38433a90e83bf631c782c3a",
+  "failure_log": "failures.jsonl",
+  "sources_read": {
+    "doi:10.1126/science.adi2336": "Crossref metadata, Scite citation tally (20 supporting, 2 contrasting, 1668 mentioning, 0 retractions), and published summary read 2026-12-08; full PDF not read line by line",
+    "doi:10.1038/s41586-024-07744-y": "Crossref metadata, Scite citation tally (8 supporting, 0 contrasting, 426 mentioning, 0 retractions), and published summary read 2026-12-08; full PDF not read line by line",
+    "doi:10.1038/s41586-023-06185-3": "Crossref metadata and Scite citation tally (29 supporting, 1 contrasting, 1562 mentioning, 0 retractions) read 2026-12-08; bibliographic scope only",
+    "doi:10.1002/qj.3803": "Crossref metadata and Scite citation tally (168 supporting, 6 contrasting, 18954 mentioning, 0 retractions) read 2026-12-08; bibliographic scope only"
+  },
+  "claims": [
+    {
+      "id": "graphcast-medium-range",
+      "statement": "Lam et al. (2023) report that GraphCast produces 10-day global forecasts at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 ERA5 verification targets.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Remi Lam et al., Science 382(6677), 1416-1421 (2023)",
+      "source": "doi:10.1126/science.adi2336",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "doi:10.1126/science.adi2336"
+        }
+      ],
+      "headline": true,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "neuralgcm-hybrid-core",
+      "statement": "Kochkov et al. (2024) report that NeuralGCM couples a differentiable physics dynamical core with learned subgrid parameterizations to match weather skill while avoiding severe multi-decade climate drift under prescribed sea surface temperatures.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Dmitrii Kochkov et al., Nature 632, 1060-1066 (2024)",
+      "source": "doi:10.1038/s41586-024-07744-y",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "doi:10.1038/s41586-024-07744-y"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "pangu-weather-hierarchy",
+      "statement": "Bi et al. (2023) introduce Pangu-Weather, a 3D neural weather model trained on ERA5 reanalysis that uses hierarchical temporal aggregation to reduce cumulative autoregressive forecast errors.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Kaifeng Bi et al., Nature 619, 533-538 (2023)",
+      "source": "doi:10.1038/s41586-023-06185-3",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "doi:10.1038/s41586-023-06185-3"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "era5-reanalysis-archive",
+      "statement": "Hersbach et al. (2020) document the ERA5 global atmospheric reanalysis dataset produced by ECMWF, which serves as the historical training and verification baseline for modern data-driven weather surrogates.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Hans Hersbach et al., Quarterly Journal of the Royal Meteorological Society 146(730), 1999-2049 (2020)",
+      "source": "doi:10.1002/qj.3803",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "peer_review",
+          "ref": "doi:10.1002/qj.3803"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "qg-classical-energy-conservation",
+      "statement": "In the idealized 1.5-layer quasigeostrophic periodic Rossby storm-packet benchmark (k=1..8, T=10 days, 40 six-hour steps), both the unitary Cayley spectral core and the independent physical-space DFT+RK4 solver conserve total QG energy E(10d)/E(0) = 1.000000 within 1e-9.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/physics/p13/verify_p13_neural_weather_surrogate.py"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Unitary Cayley / Crank-Nicolson spectral core",
+          "script": "verify_p13_neural_weather_surrogate.py",
+          "difference": "Evolves complex Fourier amplitudes directly via norm-preserving rational Cayley step g_CN(k, 0.25 d).",
+          "value": 0.9999999999999991
+        },
+        {
+          "name": "Physical-space 32-point DFT + explicit RK4",
+          "script": "check_p13_independent_rk4.py",
+          "difference": "Time-marches the real spatial potential vorticity field q(x_j, t) with 4th-order Runge-Kutta at dt = 0.01 day and zero shared imports.",
+          "value": 0.9999999999989468
+        }
+      ],
+      "tolerance": 1e-06,
+      "headline": true,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "surrogate-enstrophy-loss",
+      "statement": "In the pedagogical 10-day unconstrained surrogate model (beta_s = 0.35, k^2 MSE blur plus k^4 hyperdiffusion and low-mode secular drift), potential enstrophy falls to Z(10d)/Z(0) = 0.714907 while total QG energy falls to E(10d)/E(0) = 0.858725.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/physics/p13/verify_p13_neural_weather_surrogate.py"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Unitary Cayley spectral surrogate rollout",
+          "script": "verify_p13_neural_weather_surrogate.py",
+          "difference": "Applies closed-form exponential damping/drift factors per 6-hour spectral step.",
+          "value": 0.7149070712359981
+        },
+        {
+          "name": "Physical-space DFT + RK4 dissipative rollout",
+          "script": "check_p13_independent_rk4.py",
+          "difference": "Integrates the continuous damped/drifting PDE in physical space with explicit RK4 at dt = 0.01 day.",
+          "value": 0.7149070712371697
+        }
+      ],
+      "tolerance": 1e-06,
+      "headline": true,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "energy-only-rescaling-trap",
+      "statement": "Global energy rescaling restores E(10d)/E(0) = 1.000000 in the pedagogical blurred surrogate yet still leaves potential enstrophy depleted at Z(10d)/Z(0) = 0.832521, demonstrating that global energy conservation alone does not protect fine-scale storm sharpness.",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/physics/p13/verify_p13_neural_weather_surrogate.py"
+        }
+      ],
+      "methods": [
+        {
+          "name": "Spectral Cayley rollout with global energy rescaling",
+          "script": "verify_p13_neural_weather_surrogate.py",
+          "difference": "Rescales the 40-step spectral output by sqrt(E0 / E_surr) and evaluates remaining potential enstrophy ratio.",
+          "value": 0.8325214510585732
+        },
+        {
+          "name": "Physical-space DFT + RK4 with post-hoc energy rescaling",
+          "script": "check_p13_independent_rk4.py",
+          "difference": "Transforms the 1,000-substep physical-space RK4 field to Fourier space, rescales to E0, and evaluates Z/Z0.",
+          "value": 0.8325214510595431
+        }
+      ],
+      "tolerance": 1e-06,
+      "headline": true,
+      "checked_on": "2026-12-08"
+    },
+    {
+      "id": "linear-to-3d-gcm-boundary",
+      "statement": "This 1D linear quasigeostrophic channel excludes 3D nonlinear triad cascades, baroclinic instability, moist convection, and learned neural weights; how dual energy-enstrophy guards scale inside operational multi-decade climate models remains an open research problem.",
+      "kind": "conjecture",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "model_report",
+          "ref": "ADC-3 pre-build council (Neon inherit + local ornith-1.5:35b)"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-08"
+    }
+  ]
+}

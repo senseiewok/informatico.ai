@@ -514,6 +514,17 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive three-scale zoom from hard-sphere atomic collisions to kinetic density and smooth fluid streamlines.",
         "aria_es": "Zoom interactivo en tres escalas desde colisiones de esferas duras hasta líneas de flujo continuo.",
     },
+    "p13": {
+        "archetype": "comparator",
+        "kicker_en": "Split-Screen Forecast · Grid vs. Surrogate",
+        "kicker_es": "Pantalla Dividida · Malla vs. Sustituto",
+        "title_en": "Watch a Fast AI Storm Forecast Drift — Then Trap the Conservation Leak",
+        "title_es": "Observa Cómo Deriva un Pronóstico Neuronal — y Atrapa la Fuga",
+        "prompt_en": "Drag Lead Time out to Day 15 to compare a classical fluid solver beside an unconstrained surrogate, then test Energy-Only rescaling versus a Physics-Checked hybrid.",
+        "prompt_es": "Arrastra el Horizonte hasta el Día 15 para comparar un núcleo fluido clásico junto a un sustituto neuronal, y prueba Solo Energía frente al híbrido con física.",
+        "aria_en": "Split-screen storm wave rollout comparing a classical fluid core against unconstrained, energy-rescaled, and physics-checked surrogate rollouts.",
+        "aria_es": "Despliegue en pantalla dividida comparando un núcleo fluido clásico frente a sustitutos libre, solo energía e híbrido con física.",
+    },
 
     # ---------------- MATH (M.01 - M.19) ----------------
     "m01": {

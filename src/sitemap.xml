@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://informatico.ai/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/physics/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/physics/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/"/>
@@ -399,6 +399,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/p12/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/p12/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/physics/p12/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/physics/p13/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/physics/p13/"/>
   </url>
   <url>
     <loc>https://informatico.ai/math/</loc>
@@ -970,7 +978,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/about/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>
@@ -978,7 +986,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -1274,7 +1282,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/physics/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/physics/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/"/>
@@ -1375,6 +1383,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/p12/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/p12/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/physics/p12/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/physics/p13/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/physics/p13/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/physics/p13/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/math/</loc>
@@ -1946,7 +1962,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/about/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>

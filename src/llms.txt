@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 65 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 66 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (110 SKILL.md companions, 60 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (111 SKILL.md companions, 61 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -67,7 +67,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Physics
 
-- [Physics](https://informatico.ai/physics/): Twelve interactive essays on physics: Formula 1 aerodynamics, the wave physics of color, cilia and mucus, Taylor-cone aerosols and topological photonics.
+- [Physics](https://informatico.ai/physics/): Thirteen interactive essays on physics: Formula 1 aerodynamics, color waves, cilia and mucus, Taylor cones, photonics and neural weather surrogates.
 - [P.01 Fluctuation–Dissipation and Allosteric Gating Energy](https://informatico.ai/physics/p01/): How Keizer's fluctuation theory, Harada–Sasa dissipation and Hill cycle diagrams quantify the energy efficiency of ABC-transporter gating cycles.
 - [P.02 Active Matter: Ciliary Metachronal Waves](https://informatico.ai/physics/p02/): How low-Reynolds-number hydrodynamics and Kuramoto phase-lag synchronization make carpets of airway cilia beat in waves that move fluid together.
 - [P.03 Mucin Hydrogel Rheology and Anomalous Subdiffusion](https://informatico.ai/physics/p03/): How Carreau–Yasuda shear-thinning, reptation and anomalous subdiffusion describe the way gene-delivery nanoparticles move through the airway mucus mesh.
@@ -80,6 +80,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [P.10 Topological Photonics and Chern Numbers](https://informatico.ai/physics/p10/): How Haldane and Raghu's Berry curvature and integer Chern numbers can route light around sharp defects with no backscatter, in an illustrative model.
 - [P.11 Surface-Code Quantum Computing and FeMoCo](https://informatico.ai/physics/p11/): How surface-code parity checks in Stim and PySCF quantum simulation could one day inform the search for ambient-temperature nitrogen fertilizer.
 - [P.12 Hilbert's Sixth Problem: Atoms to Navier–Stokes](https://informatico.ai/physics/p12/): How Yu Deng, Zaher Hani and Xiao Ma report, in preprints, a derivation of the incompressible Navier–Stokes equations from colliding Newtonian spheres.
+- [P.13 Neural Weather Surrogates and Conservation Drift](https://informatico.ai/physics/p13/): How neural weather models race ahead of grid solvers, where chained rollouts blur storms, and why checking energy and enstrophy catches hidden drift.
 
 ## Mathematics
 

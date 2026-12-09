@@ -44,7 +44,7 @@ class _StrictCspHandler(_QuietHandler):
 class PlaygroundStaticContractTests(unittest.TestCase):
     def test_all_65_folios_have_metadata_and_js_entries(self) -> None:
         all_slugs = [f["slug"] for p in PILLARS for f in FOLIOS_BY_PILLAR[p]]
-        self.assertEqual(len(all_slugs), 65)
+        self.assertEqual(len(all_slugs), 66)
         self.assertEqual(set(PLAYGROUNDS_META.keys()), set(all_slugs))
         valid_archetypes = {"challenge", "toy", "sensory", "comparator", "sandbox", "stepper"}
         for slug, meta in PLAYGROUNDS_META.items():

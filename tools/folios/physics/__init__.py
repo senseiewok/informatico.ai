@@ -14,5 +14,6 @@ from . import p09
 from . import p10
 from . import p11
 from . import p12
+from . import p13
 
-ESSAY_MODULES = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12]
+ESSAY_MODULES = [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12, p13]

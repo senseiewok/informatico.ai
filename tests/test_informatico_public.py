@@ -23,7 +23,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
     def test_all_48_skills_and_python_verifiers_exist_and_pass(self) -> None:
         skill_files = list(SKILLS.glob("*/*/SKILL.md"))
         py_files = list(SKILLS.glob("*/*/verify_*.py"))
-        self.assertEqual(len(skill_files), 110)  # +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21), +ES.12; +e15, +e14 (2026-11-21); +e13, +a13, +x07 (2026-11-20); cc01..cc03 (2026-11-15); the earlier m13..m15 withdrawn 2026-11-17 (-3)
+        self.assertEqual(len(skill_files), 111)  # +P.13 (2026-12-08); +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21), +ES.12; +e15, +e14 (2026-11-21); +e13, +a13, +x07 (2026-11-20); cc01..cc03 (2026-11-15); the earlier m13..m15 withdrawn 2026-11-17 (-3)
         self.assertGreaterEqual(len(py_files), 1)
         for py in py_files:  # a verifier that cannot fail is not a verifier
             self.assertIn("--planted-defect", py.read_text(encoding="utf-8"), py.name)
@@ -39,12 +39,12 @@ class PublicInformaticoRepoTests(unittest.TestCase):
     def test_48_folios_citation_gate_passes_offline(self) -> None:
         res = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "check_folio_citations.py"), "--offline"], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-        self.assertIn("SUMMARY essays=79 fail=0 warn=0 unchecked=0", res.stdout)  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
+        self.assertIn("SUMMARY essays=80 fail=0 warn=0 unchecked=0", res.stdout)  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
 
     def test_106_bilingual_pages_and_bounty_crucible_mounted(self) -> None:
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertEqual(len(locs), 244 + 2 * len(CITY_TOOLS))  # +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(locs), 246 + 2 * len(CITY_TOOLS))  # +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
         self.assertTrue((RESEARCH / "about" / "index.html").is_file())
         self.assertTrue((RESEARCH / "es-mx" / "about" / "index.html").is_file())
         hub_html = (RESEARCH / "index.html").read_text(encoding="utf-8")
@@ -168,7 +168,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
                     self.assertIn('tp-distill-figure', txt, html_file)
                     self.assertIn('tp-distill-grid', txt, html_file)
                     self.assertGreaterEqual(txt.count("<h3"), 15, html_file)
-        self.assertEqual(folio_count, 65)  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(folio_count, 66)  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
 
 
 
@@ -177,7 +177,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
         expected_slugs = (
             [f"e{i:02d}" for i in range(1, 18)]  # +E.17
             + [f"a{i:02d}" for i in range(1, 18)]  # +A.15, +A.16, +A.17; +A.14 (2026-11-21)
-            + [f"p{i:02d}" for i in range(1, 13)]
+            + [f"p{i:02d}" for i in range(1, 14)]  # +P.13 (2026-12-08)
             + [f"m{i:02d}" for i in range(1, 20)]  # +M.19; +M.17, +M.18; +M.16 (2026-11-24)
             + [f"b{i:02d}" for i in range(1, 7)]
             + [f"x{i:02d}" for i in range(1, 9)]
@@ -197,7 +197,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
             ("index.html", 0),  # magazine pass, phase 2 (2026-11-28): the essay cards are on the four hubs
             ("engineering/index.html", 17),
             ("architecture/index.html", 17),
-            ("physics/index.html", 12),
+            ("physics/index.html", 13),
             ("math/index.html", 19),
             ("bounties/index.html", 6),
             ("toolchain/index.html", 10),

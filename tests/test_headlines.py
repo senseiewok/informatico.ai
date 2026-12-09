@@ -146,12 +146,12 @@ def quoted_in(quote: str, zone: str) -> bool:
 
 class HeadlineDataTests(unittest.TestCase):
     def test_every_in_scope_essay_has_an_entry_and_nothing_else_does(self) -> None:
-        self.assertEqual(len(SECTION_OF), 79)
+        self.assertEqual(len(SECTION_OF), 80)
         self.assertEqual(sorted(HEADLINES), sorted(SECTION_OF))
         counts = {s: sum(1 for v in SECTION_OF.values() if v == s) for s in set(SECTION_OF.values())}
         self.assertEqual(counts["bounties"], 6)
         self.assertEqual(counts["toolchain"], 8)
-        self.assertEqual(sum(n for s, n in counts.items() if s not in ("bounties", "toolchain")), 65)
+        self.assertEqual(sum(n for s, n in counts.items() if s not in ("bounties", "toolchain")), 66)
         for slug, entry in HEADLINES.items():
             self.assertEqual(sorted(entry), ["headline_en", "headline_es", "support_en", "support_es"], slug)
             for key, value in entry.items():
@@ -651,7 +651,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 entry = HEADLINES[f["slug"]]
                 self.assertEqual((f["headline"], f["headline_es"]), (entry["headline_en"], entry["headline_es"]), f["slug"])
                 self.assertNotEqual(f["headline"], f["title"], f["slug"])
-        self.assertEqual(seen, 65)
+        self.assertEqual(seen, 66)
 
     def test_small_type_for_the_technical_title_and_a_serif_eyebrow(self) -> None:
         css = " ".join((SRC / "informatico.css").read_text(encoding="utf-8").split())

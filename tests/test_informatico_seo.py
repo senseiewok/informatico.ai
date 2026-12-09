@@ -121,7 +121,7 @@ def url_to_file(url: str) -> Path | None:
 class SeoCopyBudgets(unittest.TestCase):
     def test_every_essay_has_hand_written_copy_in_both_languages(self):
         slugs = {d.name for p in PILLARS for d in (RESEARCH / p).iterdir() if d.is_dir() and d.name not in SPECIAL_FEATURES}
-        self.assertEqual(len(slugs), 65)  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(len(slugs), 66)  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertEqual(set(FOLIO_SEO), slugs)
 
     def test_titles_and_descriptions_are_whole_and_within_budget(self):
@@ -142,8 +142,8 @@ class SeoCopyBudgets(unittest.TestCase):
             i = 0 if key == "en" else 2
             titles = [v[i] for v in FOLIO_SEO.values()] + [v[i] for v in BOUNTY_SEO.values()]
             descs = [v[i + 1] for v in FOLIO_SEO.values()] + [v[i + 1] for v in BOUNTY_SEO.values()]
-            self.assertEqual(len(set(titles)), 71, f"duplicate {key} title")  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
-            self.assertEqual(len(set(descs)), 71, f"duplicate {key} description")  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
+            self.assertEqual(len(set(titles)), 72, f"duplicate {key} title")  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
+            self.assertEqual(len(set(descs)), 72, f"duplicate {key} description")  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29)
         for p, (t_en, d_en, t_es, d_es) in PILLAR_SEO.items():
             for t in (t_en, t_es):
                 self.assertTrue(20 <= len(t) <= 70, f"{p}: {t!r}")
@@ -157,7 +157,7 @@ class SeoCopyBudgets(unittest.TestCase):
 class BuiltPages(unittest.TestCase):
     def test_45_pages_each_have_a_spanish_twin_with_reciprocal_hreflang(self):
         listed = pages()
-        self.assertEqual(len(listed), 81)  # +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +3 special features moved under their pillar (2026-11-29); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(len(listed), 82)  # +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +3 special features moved under their pillar (2026-11-29); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         for path, en_file, es_file in listed:
             self.assertTrue(es_file.is_file(), f"missing Spanish twin of /{path}")
             en, es = parse(en_file), parse(es_file)
@@ -280,14 +280,14 @@ class SiteFiles(unittest.TestCase):
     def test_sitemap_lists_both_languages_with_alternates_and_real_dates(self):
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertEqual(len(locs), 244 + 2 * len(CITY_TOOLS))  # +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
-        self.assertEqual(len(set(locs)), 244 + 2 * len(CITY_TOOLS))  # +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
-        self.assertEqual(sum("/es-mx/" in u for u in locs), 122 + len(CITY_TOOLS))
+        self.assertEqual(len(locs), 246 + 2 * len(CITY_TOOLS))  # +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(set(locs)), 246 + 2 * len(CITY_TOOLS))  # +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/ (2026-12-01)
+        self.assertEqual(sum("/es-mx/" in u for u in locs), 123 + len(CITY_TOOLS))
         self.assertNotIn("lang=es", xml)
         for loc in locs:
             self.assertIsNotNone(url_to_file(loc))
             self.assertTrue(url_to_file(loc).is_file(), loc)
-        self.assertEqual(xml.count('hreflang="es-MX"'), 244 + 2 * len(CITY_TOOLS))
+        self.assertEqual(xml.count('hreflang="es-MX"'), 246 + 2 * len(CITY_TOOLS))
         dates = set(re.findall(r"<lastmod>([^<]+)</lastmod>", xml))
         for d in dates:
             self.assertRegex(d, r"^\d{4}-\d{2}-\d{2}$")
@@ -296,7 +296,7 @@ class SiteFiles(unittest.TestCase):
         text = (RESEARCH / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# Informatico.ai\n"))
         urls = re.findall(r"\]\((https://informatico\.ai/[^)]*)\)", text)
-        self.assertEqual(len(urls), 121 + len(CITY_TOOLS))  # +1: /atlas/, +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(urls), 122 + len(CITY_TOOLS))  # +1: /physics/p13/ (2026-12-08); +1: /atlas/, +1: /architecture/a17/, +1: /math/m19/, +1: /essays/porosity-throat-conductance-sieve/, +1: /math/m18/ (2026-12-01); +1: /essays/embedding-winding-steric-sieve/, +1: /engineering/e17/ (2026-11-30)
         for u in urls:
             self.assertTrue(url_to_file(u).is_file(), u)
 
