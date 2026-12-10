@@ -340,6 +340,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "For one hundred and twenty-five years, there was no rigorous derivation of how reversible atomic bounces produce smooth, irreversible fluid currents.",
         "support_es": "Durante ciento veinticinco años, la ciencia no tenía una derivación matemáticamente rigurosa de cómo los choques reversibles de átomos individuales se transforman en las ecuaciones continuas e irreversibles de los fluidos.",
     },
+    "p13": {
+        "headline_en": "Neural storm forecasts, and where they drift",
+        "headline_es": "Pronósticos neuronales de tormentas y su deriva",
+        "support_en": "Unsure of a storm's precise path, a model trained on average error tends to smear sharp wind peaks flat.",
+        "support_es": "Ante la duda sobre la trayectoria de una tormenta, un modelo entrenado con error cuadrático medio tiende a difuminar los picos de viento.",
+    },
     # ------------------------------------------------------------------ Mathematics
     "m01": {
         "headline_en": "Two cubes never sum to a cube, but three can",

@@ -196,6 +196,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "the thermodynamic uncertainty relation bounds current precision by entropy production, while small Knudsen numbers bridge Boltzmann particle kinetics to viscous fluid dissipation",
         "es": "la relación de incertidumbre termodinámica acota la precisión del flujo mediante la producción de entropía, mientras números de Knudsen pequeños conectan la cinética de Boltzmann con la viscosidad",
     },
+    "p13": {
+        "en": "quasigeostrophic Rossby waves split into westward planetary modes and eastward storms, while a unitary core holds both total energy and potential enstrophy that blurred surrogates gradually lose",
+        "es": "las ondas cuasigeostróficas de Rossby separan modos planetarios hacia el oeste y tormentas hacia el este, mientras un núcleo unitario conserva energía y enstrofía potencial que los sustitutos difuminan",
+    },
     # Math (M.01 - M.15)
     "m01": {
         "en": "modularity lifting equates deformation rings with Hecke algebras to connect elliptic curves and modular forms, alongside sparsification bounds for counting satisfiability",

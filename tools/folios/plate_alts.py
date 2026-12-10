@@ -63,6 +63,7 @@ PLATE_ALTS: dict[str, str] = {
     "p10": "Dense hexagonal array of clear glass rods on a black bench, a thin teal beam lighting the front-left corner rods.",
     "p11": "Multi-tier copper cryostat with dense wiring above a chip, beside a glass flask holding amber crystals.",
     "p12": "Clear glass cube of bouncing, motion-blurred chrome spheres beside a smooth water sheet on a steel wall in a white lab.",
+    "p13": "Sunlit rotating glass and aluminum fluid annulus tank on limestone, with blue and teal dye curling into sharp vortices.",
     # Mathematics
     "m01": "Circular hyperbolic tiling in red, blue and gold on handmade paper, beside an ink bottle and dip pen.",
     "m02": "Aerial view of a dark mountain valley at blue hour, with a glowing river and mist along its floor.",
@@ -149,6 +150,7 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "p07": "Conceptual Vision Plate P.07-V (Imagining What It Would Look Like) · AI-generated illustration of an unmarked white aerodynamic buck in a dark wind tunnel with teal underfloor smoke: a loose, futuristic picture of Venturi ground-effect flow. It is not a wind-tunnel test or a telemetry trace.",
     "p10": "Conceptual Vision Plate P.10-V (Imagining What It Would Look Like) · AI-generated illustration of transparent glass rods in a hexagonal array with a teal beam turning along the outer corner: a loose, futuristic picture of chiral boundary transport. It is not a photonic measurement.",
     "p12": "Conceptual Vision Plate P.12-V (Imagining What It Would Look Like) · AI-generated illustration of chrome spheres bouncing in a glass cube beside a smooth water curtain on steel: a loose, futuristic picture of hard-sphere kinetics meeting continuum flow. It is not an experiment or a derivation.",
+    "p13": "Conceptual Vision Plate P.13-V (Imagining What It Would Look Like) · AI-generated illustration of a sunlit rotating glass and aluminum laboratory annulus tank with Prussian-blue and teal dye swirling into sharp Rossby vortices and softly diffusing outer filaments: a loose picture of vortex sharpening versus spectral blur. It is not a laboratory flow measurement or an operational forecast.",
     "m05": "Conceptual Vision Plate M.05-V (Imagining What It Would Look Like) · AI-generated illustration of an etched circle and triangle in a glass disc crossed by one amber auxiliary chord: a loose, futuristic picture of auxiliary geometric construction. It is not a proof trace.",
     "m08": "Conceptual Vision Plate M.08-V (Imagining What It Would Look Like) · AI-generated illustration of a white beam dispersed by a glass prism onto a curved pale sheet: a loose, futuristic picture of curved color-space trajectories. It is not a spectrophotometric measurement.",
     "m11": "Conceptual Vision Plate M.11-V (Imagining What It Would Look Like) · AI-generated illustration of clear glass rods pointing in many directions in one compact cluster: a loose, futuristic picture of directional packing in space. It is not a geometric proof or a plot.",

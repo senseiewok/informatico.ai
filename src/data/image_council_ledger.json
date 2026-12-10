@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "law": "Law 8 & Law 17 \u2014 Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 81,
-  "magazine_plates_count": 81,
+  "total_plates_replaced": 82,
+  "magazine_plates_count": 82,
   "council_seats": [
     "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -1127,6 +1127,22 @@
       "bytes": 190721,
       "zero_baked_text_verified": true,
       "sha256": "6fa1a97302971c62fcfce2fc8b8bbea3f1ef3d938a4979928b01a4f09605caa4"
+    },
+    {
+      "plate_id": "p13",
+      "path": "src/plates/p13.jpg",
+      "governing_specification": "Sunlit overhead three-quarter view of a circular clear borosilicate-glass and brushed-aluminum rotating geophysical fluid annulus tank on pale limestone with Prussian-blue and teal tracer dye forming sharp baroclinic Rossby-wave vortices and softly diffusing outer filaments",
+      "human_perceptual_grounding": "active_experimental_fluid_rig_daylight_limestone_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 624930,
+      "zero_baked_text_verified": true,
+      "sha256": "8ff4486a5f78f28c13908b2ccd3d1d99748ea601e3311a757704d3ee20da9604",
+      "generation": {
+        "selection": "Genre 5 active rotating geophysical fluid tank studio plate (2026-12-08); full-size visual inspection and check_plate_text.py verified zero text",
+        "text_gate": "tools/check_plate_text.py p13: zero text read; full-size inspection found none",
+        "note": "Volume VII Folio P.13 studio plate (2026-12-08)"
+      }
     }
   ]
 }

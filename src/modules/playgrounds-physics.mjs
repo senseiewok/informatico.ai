@@ -2785,7 +2785,399 @@ function p12(pg) {
   });
 }
 
+// =========================================================================
+// P.13: Neural Weather Surrogate vs. Classical Fluid Solver (Split-Screen)
+// =========================================================================
+function p13(pg) {
+  let leadDays = 10.0;
+  let betaS = 0.35;
+  let mode = "unconstrained"; // "unconstrained" | "eonly" | "hybrid"
+  let playing = false;
+  const syncInsight = createInsightSync(pg);
+
+  const U_STAR = 0.288;
+  const B_STAR = 6.2208;
+  const K_D = 3.0;
+  const L0_KM = 4500.0;
+  const DT_DAY = 0.25;
+  const MODES = [1, 2, 3, 4, 5, 6, 7, 8];
+
+  function omegaQg(k) {
+    return k * U_STAR - (B_STAR * k) / (k * k + K_D * K_D);
+  }
+
+  function initialSpec() {
+    return MODES.map((k) => {
+      const amp = 1.0 / (1.0 + 0.08 * (k - 1) * (k - 1));
+      const sign = k % 2 === 0 ? 1.0 : -1.0; // exp(-i*k*pi)
+      return { k, re: amp * sign, im: 0.0 };
+    });
+  }
+
+  function computeRollout(days, bs, surrMode) {
+    const nSteps = Math.max(1, Math.round(days / DT_DAY));
+    const q0 = initialSpec();
+    let e0 = 0.0;
+    let z0 = 0.0;
+    for (let i = 0; i < q0.length; i++) {
+      const m = q0[i];
+      const mag2 = m.re * m.re + m.im * m.im;
+      e0 += mag2 / (m.k * m.k + K_D * K_D);
+      z0 += mag2;
+    }
+
+    const qCl = q0.map((m) => ({ k: m.k, re: m.re, im: m.im }));
+    const qSu = q0.map((m) => ({ k: m.k, re: m.re, im: m.im }));
+
+    const g2 = 0.010 * bs;
+    const g4 = 0.00025 * bs;
+    const eps = 0.025 * bs;
+    const pb = 0.032 * bs;
+
+    for (let s = 0; s < nSteps; s++) {
+      for (let i = 0; i < MODES.length; i++) {
+        const k = MODES[i];
+        const half = 0.5 * omegaQg(k) * DT_DAY;
+        const denom = 1.0 + half * half;
+        const gRe = (1.0 - half * half) / denom;
+        const gIm = (-2.0 * half) / denom;
+
+        const cRe = qCl[i].re * gRe - qCl[i].im * gIm;
+        const cIm = qCl[i].re * gIm + qCl[i].im * gRe;
+        qCl[i].re = cRe;
+        qCl[i].im = cIm;
+
+        if (surrMode === "hybrid") {
+          qSu[i].re = cRe;
+          qSu[i].im = cIm;
+        } else {
+          const rate = eps - g2 * k * k - g4 * k * k * k * k;
+          const ampStep = Math.exp(rate * DT_DAY);
+          const ph = -pb * k * DT_DAY;
+          const pRe = Math.cos(ph);
+          const pIm = Math.sin(ph);
+          const mRe = (gRe * pRe - gIm * pIm) * ampStep;
+          const mIm = (gRe * pIm + gIm * pRe) * ampStep;
+          const sRe = qSu[i].re * mRe - qSu[i].im * mIm;
+          const sIm = qSu[i].re * mIm + qSu[i].im * mRe;
+          qSu[i].re = sRe;
+          qSu[i].im = sIm;
+        }
+      }
+    }
+
+    let eSu = 0.0;
+    let zSu = 0.0;
+    for (let i = 0; i < qSu.length; i++) {
+      const m = qSu[i];
+      const mag2 = m.re * m.re + m.im * m.im;
+      eSu += mag2 / (m.k * m.k + K_D * K_D);
+      zSu += mag2;
+    }
+
+    if (surrMode === "eonly" && eSu > 1e-12) {
+      const sc = Math.sqrt(e0 / eSu);
+      for (let i = 0; i < qSu.length; i++) {
+        qSu[i].re *= sc;
+        qSu[i].im *= sc;
+      }
+      eSu = e0;
+      zSu *= sc * sc;
+    }
+
+    const nPts = 128;
+    const waveCl = [];
+    const waveSu = [];
+    let peakCl = -1e9;
+    let crestCl = 0;
+    let peakSu = -1e9;
+    let crestSu = 0;
+    for (let j = 0; j < nPts; j++) {
+      const x = (2.0 * Math.PI * j) / nPts;
+      let vCl = 0.0;
+      let vSu = 0.0;
+      for (let i = 0; i < MODES.length; i++) {
+        const k = MODES[i];
+        const c = Math.cos(k * x);
+        const sn = Math.sin(k * x);
+        vCl += 2.0 * (qCl[i].re * c - qCl[i].im * sn);
+        vSu += 2.0 * (qSu[i].re * c - qSu[i].im * sn);
+      }
+      waveCl.push(vCl);
+      waveSu.push(vSu);
+      if (vCl > peakCl) {
+        peakCl = vCl;
+        crestCl = x;
+      }
+      if (vSu > peakSu) {
+        peakSu = vSu;
+        crestSu = x;
+      }
+    }
+
+    const dAng = Math.abs(crestCl - crestSu) % (2.0 * Math.PI);
+    const crestErrKm = Math.min(dAng, 2.0 * Math.PI - dAng) * L0_KM;
+
+    return {
+      waveCl,
+      waveSu,
+      eRatio: eSu / e0,
+      zRatio: zSu / z0,
+      peakRatio: peakCl > 1e-6 ? peakSu / peakCl : 1.0,
+      crestErrKm,
+      nSteps,
+    };
+  }
+
+  function updateInsight(sim) {
+    const ePct = (sim.eRatio * 100).toFixed(1);
+    const zPct = (sim.zRatio * 100).toFixed(1);
+    const lagKm = Math.round(sim.crestErrKm);
+    if (mode === "hybrid") {
+      syncInsight(
+        `Day ${leadDays.toFixed(1)} (${sim.nSteps} steps) · Physics-checked hybrid locks both energy (${ePct}%) and enstrophy (${zPct}%), keeping the storm crest aligned (0 km lag).`,
+        `Día ${leadDays.toFixed(1)} (${sim.nSteps} pasos) · El híbrido con física fija energía (${ePct}%) y enstrofía (${zPct}%), manteniendo la cresta alineada (0 km de desfase).`
+      );
+    } else if (mode === "eonly") {
+      syncInsight(
+        `Day ${leadDays.toFixed(1)} · Energy-only rescaling snaps E/E₀ back to ${ePct}%, yet enstrophy still falls to ${zPct}% and the storm peak blurs (${lagKm} km lag) — energy alone is not enough.`,
+        `Día ${leadDays.toFixed(1)} · Reescalar solo energía devuelve E/E₀ a ${ePct}%, pero la enstrofía cae a ${zPct}% y la cresta se difumina (${lagKm} km) — la energía sola no basta.`
+      );
+    } else {
+      syncInsight(
+        `Day ${leadDays.toFixed(1)} (${sim.nSteps} steps) · Unconstrained rollout bleeds energy to ${ePct}% and fine-scale enstrophy to ${zPct}%, shifting the storm crest by ${lagKm} km (pedagogical 1D QG model).`,
+        `Día ${leadDays.toFixed(1)} (${sim.nSteps} pasos) · El despliegue libre pierde energía (${ePct}%) y enstrofía (${zPct}%), desplazando la cresta ${lagKm} km (modelo QG 1D didáctico).`
+      );
+    }
+  }
+
+  // Declared before the lead-time slider, whose handler uses it, so a slider event can never reach an
+  // uninitialised binding if mounting stops early.
+  let playBtn = null;
+
+  const leadCtrl = pg.addRange({
+    labelEn: "Lead Time",
+    labelEs: "Horizonte",
+    min: 1,
+    max: 15,
+    step: 0.5,
+    value: leadDays,
+    formatValue: (v) => `${Number(v).toFixed(1)} d`,
+    onInput: (v) => {
+      leadDays = v;
+      playing = false;
+      if (playBtn) playBtn.setPressed(false);
+    },
+  });
+
+  pg.addRange({
+    labelEn: "Blur / Drift β_s",
+    labelEs: "Deriva β_s",
+    min: 0,
+    max: 1,
+    step: 0.05,
+    value: betaS,
+    formatValue: (v) => Number(v).toFixed(2),
+    onInput: (v) => {
+      betaS = v;
+    },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "unconstrained", labelEn: "Unconstrained", labelEs: "Libre" },
+      { id: "eonly", labelEn: "Energy-Only", labelEs: "Solo Energía" },
+      { id: "hybrid", labelEn: "Physics-Checked", labelEs: "Con Física" },
+    ],
+    value: mode,
+    onChange: (v) => {
+      mode = v;
+    },
+  });
+
+  playBtn = pg.addButton({
+    labelEn: "Roll Out",
+    labelEs: "Avanzar",
+    pressed: false,
+    onClick: () => {
+      playing = !playing;
+      if (playing && leadDays >= 14.5) {
+        leadDays = 1.0;
+        leadCtrl.setValue(leadDays);
+      }
+      playBtn.setPressed(playing);
+    },
+  });
+
+  pg.onKey((key) => {
+    if (key === "ArrowRight") {
+      leadDays = clamp(leadDays + 0.5, 1, 15);
+      leadCtrl.setValue(leadDays);
+      return true;
+    }
+    if (key === "ArrowLeft") {
+      leadDays = clamp(leadDays - 0.5, 1, 15);
+      leadCtrl.setValue(leadDays);
+      return true;
+    }
+    if (key === " ") {
+      playing = !playing;
+      playBtn.setPressed(playing);
+      return true;
+    }
+    return false;
+  });
+
+  function drawPanel(x, y, w, h, title, wave, ghostWave, accent, eRat, zRat) {
+    const pal = pg.pal;
+    const c2d = pg.c2d;
+    pg.roundRect(x, y, w, h, 10, pal.card, pal.ruleStrong, 1.4);
+    pg.text(title, x + 12, y + 20, { size: 11.5, color: pal.ink });
+
+    const px = x + 12;
+    const py = y + 32;
+    const pw = w - 24;
+    const ph = h - 104;
+    const midY = py + ph * 0.54;
+    const yScale = ph * 0.052;
+
+    pg.roundRect(px, py, pw, ph, 6, pal.deep, pal.rule, 1);
+    pg.line(px + 4, midY, px + pw - 4, midY, pal.ruleStrong, 1);
+
+    if (ghostWave) {
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i < ghostWave.length; i++) {
+        const gx = px + (i / (ghostWave.length - 1)) * pw;
+        const gy = midY - ghostWave[i] * yScale;
+        if (i === 0) c2d.moveTo(gx, gy);
+        else c2d.lineTo(gx, gy);
+      }
+      c2d.strokeStyle = pal.slate;
+      c2d.lineWidth = 1.4;
+      c2d.setLineDash([4, 4]);
+      c2d.stroke();
+      c2d.restore();
+    }
+
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i < wave.length; i++) {
+      const gx = px + (i / (wave.length - 1)) * pw;
+      const gy = midY - wave[i] * yScale;
+      if (i === 0) c2d.moveTo(gx, gy);
+      else c2d.lineTo(gx, gy);
+    }
+    c2d.strokeStyle = accent;
+    c2d.lineWidth = 2.6;
+    c2d.stroke();
+    c2d.restore();
+
+    const mY1 = py + ph + 24;
+    const mY2 = py + ph + 50;
+    const eCol = Math.abs(eRat - 1.0) <= 0.05 ? pal.verdigris : pal.minium;
+    const zCol = Math.abs(zRat - 1.0) <= 0.10 ? pal.verdigris : pal.sienna;
+    drawMeter(pg, px, mY1, pw, 9, clamp(eRat, 0, 1.2) / 1.2, eCol, pg.L("Total Energy E/E₀", "Energía E/E₀"), `${(eRat * 100).toFixed(1)}%`);
+    drawMeter(pg, px, mY2, pw, 9, clamp(zRat, 0, 1.2) / 1.2, zCol, pg.L("Potential Enstrophy Z/Z₀", "Enstrofía Z/Z₀"), `${(zRat * 100).toFixed(1)}%`);
+  }
+
+  pg.startLoop((dt) => {
+    if (playing && !pg.reducedMotion() && dt > 0) {
+      leadDays += dt * 1.8;
+      if (leadDays >= 15.0) {
+        leadDays = 15.0;
+        playing = false;
+        playBtn.setPressed(false);
+      }
+      leadCtrl.setValue(Math.round(leadDays * 2) / 2);
+    }
+
+    const sim = computeRollout(leadDays, betaS, mode);
+    updateInsight(sim);
+
+    const pal = pg.pal;
+    pg.clear();
+
+    pg.text(
+      pg.L(
+        `SPLIT-SCREEN STORM ROLLOUT · DAY ${leadDays.toFixed(1)} (${sim.nSteps} × 6h STEPS · 1.5-LAYER QG MODEL)`,
+        `DESPLIEGUE COMPARADO · DÍA ${leadDays.toFixed(1)} (${sim.nSteps} PASOS × 6h · MODELO QG 1.5 CAPAS)`
+      ),
+      380,
+      20,
+      { align: "center", size: 11, font: "mono", color: pal.slate }
+    );
+
+    drawPanel(
+      20,
+      32,
+      350,
+      292,
+      pg.L("Classical Fluid Core (Unitary Cayley)", "Núcleo Fluido Clásico (Cayley)"),
+      sim.waveCl,
+      null,
+      pal.prussian,
+      1.0,
+      1.0
+    );
+
+    const rightTitle =
+      mode === "hybrid"
+        ? pg.L("Physics-Checked Hybrid Core", "Híbrido con Núcleo Físico")
+        : mode === "eonly"
+          ? pg.L("Surrogate + Energy-Only Rescale", "Sustituto + Solo Reescalar Energía")
+          : pg.L("Unconstrained Neural Surrogate", "Sustituto Neuronal Libre");
+
+    const rightAccent =
+      mode === "hybrid" ? pal.verdigris : mode === "eonly" ? pal.sienna : pal.minium;
+
+    drawPanel(
+      390,
+      32,
+      350,
+      292,
+      rightTitle,
+      sim.waveSu,
+      sim.waveCl,
+      rightAccent,
+      sim.eRatio,
+      sim.zRatio
+    );
+
+    pg.roundRect(20, 334, 720, 42, 8, pal.deep, pal.ruleStrong, 1.2);
+    const peakPct = (sim.peakRatio * 100).toFixed(0);
+    const lagKm = Math.round(sim.crestErrKm);
+    const statusText =
+      mode === "hybrid"
+        ? pg.L("DUAL GUARD: E & Z HELD", "CONTROL DUAL: E Y Z FIJOS")
+        : mode === "eonly"
+          ? pg.L("TRAP: E HELD, Z BLURRED", "TRAMPA: E FIJA, Z DIFUSA")
+          : Math.abs(sim.zRatio - 1.0) <= 0.10
+            ? pg.L("WITHIN GUARD WINDOW", "DENTRO DE MARGEN")
+            : pg.L("CONSERVATION DRIFT", "DERIVA DE CONSERVACIÓN");
+    pg.text(
+      pg.L(`Storm Peak: ${peakPct}%`, `Pico Tormenta: ${peakPct}%`),
+      36,
+      359,
+      { size: 11.5, font: "mono", color: pal.ink }
+    );
+    pg.text(
+      pg.L(`Crest Lag: ${lagKm} km`, `Desfase Cresta: ${lagKm} km`),
+      260,
+      359,
+      { size: 11.5, font: "mono", color: lagKm > 150 ? pal.minium : pal.verdigris }
+    );
+    pg.text(statusText, 724, 359, {
+      align: "right",
+      size: 11.5,
+      font: "mono",
+      color: mode === "hybrid" ? pal.verdigris : mode === "eonly" ? pal.sienna : pal.minium,
+    });
+  });
+}
+
 export const PLAYGROUNDS = {
   p01, p02, p03, p04, p05, p06,
   p07, p08, p09, p10, p11, p12,
+  p13,
 };

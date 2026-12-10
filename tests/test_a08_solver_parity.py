@@ -365,15 +365,16 @@ class A08SolverAndSafetyBoundaryTests(unittest.TestCase):
             declared_wc = int(a08_folio.FOLIO["word_count"].split()[0].replace(",", ""))
             self.assertLessEqual(abs(p_words - declared_wc), 80, f"word_count {declared_wc} drifted from {p_words}")
             self.assertGreaterEqual(p_words, 4200, f"{page.name} fell below 4,200 visible <p> words ({p_words})")
+            main_bytes = len(main_txt.encode("utf-8"))
             if lang == "en":
                 self.assertLess(p_words, 4786, f"improve mode must shorten EN <p> words (< 4786, got {p_words})")
-                self.assertLess(len(raw_bytes), 198181, f"improve mode must shorten EN bytes (< 198181, got {len(raw_bytes)})")
+                self.assertLess(main_bytes, 116600, f"A.08 EN <main> must stay compact (< 116600 B, got {main_bytes})")
                 self.assertIn("not a roof, envelope, or cooling design method", txt.lower())
                 self.assertIn("none of its assumed model numbers may be used on a real building or structure", txt.lower())
                 self.assertIn("3,848 citing publications", txt.lower())
             else:
                 self.assertLess(p_words, 4815, f"improve mode must shorten ES-MX <p> words (< 4815, got {p_words})")
-                self.assertLess(len(raw_bytes), 199386, f"improve mode must shorten ES-MX bytes (< 199386, got {len(raw_bytes)})")
+                self.assertLess(main_bytes, 116400, f"A.08 ES-MX <main> must stay compact (< 116400 B, got {main_bytes})")
                 self.assertIn("no un método de diseño estructural, de cubiertas ni de climatización", txt.lower())
                 self.assertIn("ninguna de sus cifras puede usarse en una estructura real", txt.lower())
 

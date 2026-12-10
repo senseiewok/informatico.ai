@@ -1656,6 +1656,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PANDEO", "Inestabilidad del cascarón cuyo margen modelado sube de 1.59 a 5.30 al trabar las capas", "Acto III"),
         ],
     },
+    "p13": {
+        "title_en": "Folio P.13 · Neural Weather Surrogates & Conservation Drift Crossword",
+        "title_es": "Folio P.13 · Crucigrama de Sustitutos Neuronales del Clima y Deriva Física",
+        "en": [
+            ("ROSSBY", "Planetary and synoptic rotating-fluid wave obeying the quasigeostrophic dispersion law", "Act II"),
+            ("CAYLEY", "Unitary Crank-Nicolson step multiplier preserving both energy and enstrophy in the linear core", "Act II"),
+            ("DRIFT", "Slow secular departure from physical balance over chained autoregressive rollout steps", "Act I"),
+            ("HYBRID", "Architecture such as NeuralGCM combining a differentiable fluid core with neural subgrid physics", "Act IV"),
+            ("ENERGY", "Global quadratic invariant whose rescaling still fails to restore blurred fine-scale vorticity", "Act III"),
+            ("STORM", "Compact high-wavenumber vortex crest softened by mean-squared-error double-penalty smoothing", "Act I"),
+        ],
+        "es": [
+            ("ROSSBY", "Onda atmosférica rotatoria cuya dispersión separa modos planetarios de tormentas", "Acto II"),
+            ("CAYLEY", "Multiplicador unitario que conserva energía y enstrofía en el núcleo lineal idealizado", "Acto II"),
+            ("DERIVA", "Desviación acumulativa respecto al equilibrio físico al encadenar saltos de seis horas", "Acto I"),
+            ("HIBRIDO", "Arquitectura como NeuralGCM que acopla un núcleo fluido diferenciable con física neuronal", "Acto IV"),
+            ("ENERGIA", "Invariante global cuyo reescalado aislado aún deja caer la enstrofía potencial del modelo", "Acto III"),
+            ("CRESTA", "Pico compacto de vorticidad de tormenta que se desfasa y aplana por el desenfoque espectral", "Acto III"),
+        ],
+    },
     "m19": {
         "title_en": "Folio M.19 · Post-Quantum Lattice Cryptography & ML-KEM Crossword",
         "title_es": "Folio M.19 · Crucigrama de Criptografía Post-Cuántica y Retículos ML-KEM",

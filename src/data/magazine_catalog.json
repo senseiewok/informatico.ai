@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 65-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 65,
+  "title": "Informatico.ai — 7-Volume, 66-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 66,
   "pillars": {
     "engineering": [
       {
@@ -5563,6 +5563,122 @@
         },
         "headline": "How do atomic bounces become smooth currents?",
         "headline_es": "¿Cómo se convierten los choques de átomos en un fluido?"
+      },
+      {
+        "folio_id": "P.13",
+        "slug": "p13",
+        "pillar": "physics",
+        "category_code": "P",
+        "parent_folios": [
+          "P.07",
+          "P.12",
+          "M.09"
+        ],
+        "lineage_mode": "CONTINUATION · Continues P.12 Boltzmann–Navier–Stokes Limits, P.07 Aerodynamic Vortices & M.09 Continuum Transport into Neural Weather Surrogates & Conservation Guards",
+        "title": "Neural Weather Surrogates and Conservation Drift: Fast Autoregressive Storm Rollouts, Spectral Blurring, and Dual Energy–Enstrophy Guards",
+        "subtitle": "Examining how learned weather models such as GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) and hybrid dynamical cores such as NeuralGCM (Kochkov et al. 2024, DOI 10.1038/s41586-024-07744-y) trade grid speed against long-horizon drift, illustrated on a dual-checked 1.5-layer quasigeostrophic storm-packet model.",
+        "date_published": "2026-12-08",
+        "date_redated": "2026-12-08",
+        "current_edition": "REV 1.0",
+        "status_badge": "NEURAL SURROGATE DRIFT · REV 1.0",
+        "primary_kernel": "skills/physics/p13/verify_p13_neural_weather_surrogate.py",
+        "governing_law": "ω_k = k U_* − β_* k / (k² + k_d²) · E = Σ |q_k|² / (k² + k_d²) · Z = Σ |q_k|² · g_CN(k, Δt) = (1 − i ω_k Δt / 2) / (1 + i ω_k Δt / 2)",
+        "colophon": {
+          "identifier": "P.13 · Neural Weather Surrogates & Conservation Drift · DOI 10.1126/science.adi2336 · REV 1.0",
+          "kernels": "1.5-Layer QG Potential Vorticity Dispersion · Unitary Cayley Core vs. Physical-Space DFT+RK4 · Dual Energy–Enstrophy Guard & Energy-Only Rescaling Trap",
+          "benchmarks": "Model values (1D linear QG channel, T = 10.0 d, 40 × 6 h steps, β_s = 0.35): Classical & Hybrid E/E_0 = 1.000, Z/Z_0 = 1.000 (< 1e-12 Cayley, < 1e-9 RK4) · Unconstrained surrogate E/E_0 = 0.859, Z/Z_0 = 0.715, fine Z (k=4..8) = 0.131, NRMSE = 0.428, crest lag = 773 km · Energy-only rescale E/E_0 = 1.000 yet Z/Z_0 = 0.833",
+          "bridge": "Continues P.12/P.07/M.09 · Idealized 1D QG pedagogy alongside published 3D global weather papers, not an operational forecast tool"
+        },
+        "sliders": [
+          {
+            "label": "Rollout Horizon (Lead Time)",
+            "min": 1.0,
+            "max": 15.0,
+            "step": 0.5,
+            "value": 10.0,
+            "unit": " days"
+          },
+          {
+            "label": "Surrogate Spectral Blur / Drift Coupling",
+            "min": 0.0,
+            "max": 1.0,
+            "step": 0.05,
+            "value": 0.35,
+            "unit": " β_s"
+          }
+        ],
+        "steps": [
+          "Stage 1 (SINGLE RESULT · Published Fast Global Surrogates): Traditional numerical weather prediction marches fluid equations across global grids for hours on supercomputers. Trained on historical ERA5 reanalysis (Hersbach et al. 2020, DOI 10.1002/qj.3803), GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) generates a 10-day global forecast at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 ERA5 verification targets. Pangu-Weather (Bi et al. 2023, DOI 10.1038/s41586-023-06185-3) uses hierarchical temporal steps to limit compounding rollout error.",
+          "Stage 2 (DERIVED · 1.5-Layer Quasigeostrophic Potential Vorticity Core): To inspect conservation drift cleanly without a black box, we build a pedagogical 1.5-layer quasigeostrophic channel of length scale L_0 = 4.5 × 10⁶ m, westerly jet U_0 = 15.0 m/s, planetary gradient β_phys = 1.6 × 10⁻¹¹ m⁻¹ s⁻¹, and Rossby deformation scale L_d = 1.5 × 10⁶ m (k_d = 3.0). Each potential vorticity mode q_k = −(k² + k_d²) ψ_k obeys ω_k = k U_* − β_* k / (k² + k_d²): planetary modes k = 1..3 retrograde westward (ω_2 = −0.381 rad/day) while storm modes k = 4..8 march eastward (ω_5 = +0.525 rad/day). The unitary Cayley step |g_CN| = 1 holds both total energy E = Σ |q_k|²/(k² + k_d²) and potential enstrophy Z = Σ |q_k|² within 10⁻¹² over 10 days, cross-checked within 10⁻⁹ by an independent 32-point physical-space DFT + RK4 solver.",
+          "Stage 3 (MODEL VALUE & BOUND · Autoregressive Blur, Drift, and the Energy-Only Rescaling Trap): In our hand-parameterized pedagogical surrogate (not fitted to GraphCast weights), each 6-hour step combines mean-squared-error smoothing (−γ_2 k²), biharmonic scale-selective hyperdiffusion (−γ_4 k⁴), low-mode secular drift (+ε_drift), and a small phase bias. At T = 10.0 days (40 steps, β_s = 0.35), total energy drops to E/E_0 = 0.859, potential enstrophy drops to Z/Z_0 = 0.715, fine-scale storm enstrophy (k = 4..8) falls to 0.131, peak amplitude falls to 55.6%, and the storm crest lags by 773 km. Crucially, applying naive global energy rescaling restores E/E_0 = 1.000 yet still leaves enstrophy depleted at Z/Z_0 = 0.833: global energy conservation is necessary, not sufficient, to keep storm peaks sharp.",
+          "Stage 4 (SINGLE RESULT & CONJECTURE · Differentiable Dynamical-Core Hybrids & Open Limits): NeuralGCM (Kochkov et al. 2024, DOI 10.1038/s41586-024-07744-y) pairs a differentiable spectral dynamical core for resolved flow with neural subgrid physics for clouds and radiation, reporting stable multi-decade climate trajectories under prescribed sea surface temperatures. In our 1D QG benchmark, keeping resolved waves inside the unitary dynamical core holds both E/E_0 = 1.000 and Z/Z_0 = 1.000. CONJECTURE / OPEN BOUNDARY: This linear 1D channel excludes 3D nonlinear triad cascades, baroclinic instability, and moist convection; transferring dual invariants into operational multi-decade climate forecasting remains an active research frontier."
+        ],
+        "readouts": [
+          {
+            "label": "Surrogate E/E₀ & Z/Z₀ (10 d)",
+            "value": "E/E₀ = 0.859 · Z/Z₀ = 0.715 (MODEL VALUE)"
+          },
+          {
+            "label": "Energy-Only Trap & NRMSE",
+            "value": "E-only Z/Z₀ = 0.833 · NRMSE = 0.428"
+          },
+          {
+            "label": "Classical & Hybrid Core",
+            "value": "Classical & Hybrid: E/E₀ = 1.000 · Z/Z₀ = 1.000"
+          },
+          {
+            "label": "Dual Conservation Guard",
+            "value": "SURROGATE CONSERVATION DRIFT (HYBRID GUARD NEEDED)"
+          }
+        ],
+        "spec_plate": {
+          "division": "GEOPHYSICAL FLUID DYNAMICS / NEURAL WEATHER SURROGATES / CONSERVATION GUARDS",
+          "title": "1.5-Layer QG Potential Vorticity Dispersion, Autoregressive Blurring & Dual E–Z Invariants",
+          "body": "Pairs published medium-range neural weather benchmarks (GraphCast DOI 10.1126/science.adi2336, Pangu-Weather DOI 10.1038/s41586-023-06185-3, NeuralGCM DOI 10.1038/s41586-024-07744-y, ERA5 DOI 10.1002/qj.3803) with a dual-method offline 1.5-layer QG Rossby storm-packet benchmark (unitary Cayley spectral core cross-checked against physical-space 32-point DFT + RK4).",
+          "meta": "Lam 2023 DOI 10.1126/science.adi2336 · Kochkov 2024 DOI 10.1038/s41586-024-07744-y · Bi 2023 DOI 10.1038/s41586-023-06185-3 · Hersbach 2020 DOI 10.1002/qj.3803"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE P.13-A · THE DOUBLE-PENALTY BLUR & ENERGY-ONLY RESCALING TRAP",
+          "body": "When a deterministic forecast trained with mean-squared error faces an uncertain storm track, predicting a sharp cyclone in slightly the wrong town incurs two penalties: a false alarm where predicted and a miss where the storm actually lands. Averaging over possibilities lowers squared error by smearing the peak. Simply rescaling global energy back to 100% hides that blur: in our 10-day model, E/E_0 returns to 1.000 while potential enstrophy Z/Z_0 stays stuck at 0.833."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE P.13-B · LINEAR 1D PEDAGOGY VS. 3D NONLINEAR ATMOSPHERES",
+          "body": "In this linear 1.5-layer QG channel, Fourier modes k = 1..8 evolve independently, so any unitary step preserves each |q_k|² individually. Real three-dimensional weather involves nonlinear triad energy and enstrophy cascades, baroclinic instability, topography, and moist convection. The toy model isolates the bookkeeping difference between E and Z; it is not a replacement for 3D atmospheric verification."
+        },
+        "skill": {
+          "filename": "neural-weather-surrogate-drift-SKILL.md",
+          "name": "neural-weather-surrogate-drift",
+          "description": "Offline 1.5-layer quasigeostrophic Rossby storm-packet verifier comparing a unitary Cayley spectral core against an independent physical-space DFT+RK4 integrator and a pedagogical autoregressive surrogate with k^2 blur, k^4 hyperdiffusion, secular drift, and energy-only rescaling traps.",
+          "rules": [
+            "Check both total QG energy E = sum |q_k|^2/(k^2 + k_d^2) and potential enstrophy Z = sum |q_k|^2; reject any surrogate gate that checks global energy without tracking enstrophy.",
+            "Cross-check unitary spectral rollouts against an independent physical-space RK4 integrator with zero shared solver code within tolerance 1e-6.",
+            "Keep published 3D global ML weather benchmarks (DOI 10.1126/science.adi2336, DOI 10.1038/s41586-024-07744-y) explicitly separated from idealized 1D QG model values."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-08",
+            "summary": "REV 1.0 (Published 2026-12-08): Volume VII Physics Folio P.13 built from the approved ai_discovery queue topic neural-weather-surrogate-drift, pre-registered with skills/physics/p13/done.md and ledger.json before prose, pairing verified primary citations (GraphCast, NeuralGCM, Pangu-Weather, ERA5) with a dual-method 1.5-layer QG conservation verifier and split-screen interactive playground.",
+            "opus": "Cross-model check (cloud + local ornith-1.5:35b): upgraded vorticity formulation to 1.5-layer QG potential vorticity q_k = -(k^2+k_d^2) psi_k, added k^4 hyperdiffusion and 1,000-step high-k stress test, and added the energy-only rescaling planted defect."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "20 MIN READ",
+        "word_count": "3,850 WORDS",
+        "scite": {
+          "doi": "10.1126/science.adi2336",
+          "fetched_on": "2026-12-08",
+          "citing_publications": 1690,
+          "supporting": 20,
+          "mentioning": 1668,
+          "contrasting": 2,
+          "retracted": false,
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-08] for Lam, Sanchez-Gonzalez, Willson, et al., \"Learning skillful medium-range global weather forecasting\" (Science 382(6677), 1416–1421, 2023, DOI 10.1126/science.adi2336): 20 supporting, 1,668 mentioning, and 2 contrasting classified citation statements, with zero retraction notices. These counts describe that Science article, not this folio's idealized 1.5-layer quasigeostrophic wave model."
+        },
+        "headline": "Neural storm forecasts, and where they drift",
+        "headline_es": "Pronósticos neuronales de tormentas y su deriva"
       }
     ],
     "math": [
@@ -7809,19 +7925,19 @@
         "readouts": [
           {
             "label": "ML-KEM-768 Security (FIPS 203)",
-            "value": "NIST security category 3 (k = 3)"
+            "value": "NIST security category 3 (k = 3, fixed reference)"
           },
           {
             "label": "Polynomial Ring Modulus (FIPS 203)",
-            "value": "q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1)"
+            "value": "q = 3329 over R_q = ℤ_q[X]/(X²⁵⁶ + 1) (fixed)"
           },
           {
             "label": "Noise Widths (FIPS 203, Table 2)",
-            "value": "η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2"
+            "value": "η₁ = 3, 2, 2 (k = 2, 3, 4); η₂ = 2 (fixed)"
           },
           {
             "label": "ML-KEM-768 Decapsulation Failure",
-            "value": "2^−164.8 (FIPS 203, Table 1)"
+            "value": "2^−164.8 (FIPS 203, Table 1, fixed)"
           }
         ],
         "spec_plate": {
@@ -7836,7 +7952,7 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.19-B · FROM REGEV LWE TO MODULE-LWE IN FIPS 203",
-          "body": "Oded Regev (2009, DOI 10.1145/1568318.1568324) proved a worst-case to average-case quantum reduction for plain Learning With Errors (LWE). Standardizing practical internet key exchange required compact keys and fast number-theoretic transforms, so FIPS 203 uses Module-LWE over degree-256 cyclotomic polynomials modulo 3329. The algebraic ring structure cuts key size while preserving a structured lattice problem."
+          "body": "Oded Regev (2009, DOI 10.1145/1568318.1568324) gave a worst-case to average-case quantum reduction for plain Learning With Errors (LWE). Practical internet key exchange needed smaller keys and fast number-theoretic transforms, so FIPS 203 uses Module-LWE over degree-256 cyclotomic polynomials modulo 3329. That ring structure shrinks keys while keeping a structured lattice problem."
         },
         "skill": {
           "filename": "mlkem-module-lwe-lattices-SKILL.md",
@@ -7868,7 +7984,7 @@
           "mentioning": 708,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (fetched 2026-11-08): 0 retractions; 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) for Regev, On lattices, learning with errors, random linear codes, and cryptography (Journal of the ACM, 2009), the paper behind the LWE problem used in ML-KEM."
+          "summary": "Scite index entry for Regev 2009 (DOI 10.1145/1568318.1568324), checked 2026-11-08 [observed: Scite ML citation classification, accessed 2026-11-08]: 2,512 citing publications (0 supporting, 708 mentioning, 0 contrasting) and 0 retractions. These counts describe that one paper, not this folio."
         },
         "headline": "Hiding a marble in 768 dimensions of fog",
         "headline_es": "Ocultar una canica en 768 dimensiones de niebla"
@@ -7995,9 +8111,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 17 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 18 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -8010,6 +8126,7 @@
         "a15",
         "a16",
         "a17",
+        "p13",
         "m13",
         "m14",
         "m15",

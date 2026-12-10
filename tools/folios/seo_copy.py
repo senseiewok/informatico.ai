@@ -294,6 +294,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "El Sexto Problema de Hilbert: Átomos a Navier–Stokes",
         "Cómo Yu Deng, Zaher Hani y Xiao Ma reportan, en preprints, una derivación de las ecuaciones de Navier–Stokes incompresibles a partir de esferas newtonianas.",
     ),
+    "p13": (
+        "Neural Weather Surrogates and Conservation Drift",
+        "How neural weather models race ahead of grid solvers, where chained rollouts blur storms, and why checking energy and enstrophy catches hidden drift.",
+        "Sustitutos Neuronales del Tiempo y Deriva Física",
+        "Cómo los modelos neuronales aceleran el pronóstico frente a mallas, dónde difuminan tormentas y por qué vigilar energía y enstrofía atrapa la deriva.",
+    ),
     # ---- Pillar IV: Mathematics
     "m01": (
         "Fermat's Last Theorem and a Public Lean 4 Repository",
@@ -427,9 +433,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "physics": (
         "Physics Essays: F1 Aero, Color & Waves | Informatico.ai",
-        "Twelve interactive essays on physics: Formula 1 aerodynamics, the wave physics of color, cilia and mucus, Taylor-cone aerosols and topological photonics.",
+        "Thirteen interactive essays on physics: Formula 1 aerodynamics, color waves, cilia and mucus, Taylor cones, photonics and neural weather surrogates.",
         "Ensayos de Física: Aerodinámica F1, Color y Ondas | Informatico.ai",
-        "Doce ensayos interactivos de física: aerodinámica de Fórmula 1, la física ondulatoria del color, cilios y moco, conos de Taylor y fotónica topológica.",
+        "Trece ensayos interactivos de física: aerodinámica F1, ondas de color, cilios y moco, conos de Taylor, fotónica y sustitutos neuronales del tiempo.",
     ),
     "math": (
         "Mathematics Essays: Lean 4 Repositories & More | Informatico.ai",
