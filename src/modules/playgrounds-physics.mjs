@@ -2951,6 +2951,10 @@ function p13(pg) {
     }
   }
 
+  // Declared before the lead-time slider, whose handler uses it, so a slider event can never reach an
+  // uninitialised binding if mounting stops early.
+  let playBtn = null;
+
   const leadCtrl = pg.addRange({
     labelEn: "Lead Time",
     labelEs: "Horizonte",
@@ -2958,11 +2962,11 @@ function p13(pg) {
     max: 15,
     step: 0.5,
     value: leadDays,
-    format: (v) => `${Number(v).toFixed(1)} d`,
+    formatValue: (v) => `${Number(v).toFixed(1)} d`,
     onInput: (v) => {
       leadDays = v;
       playing = false;
-      playBtn.setPressed(false);
+      if (playBtn) playBtn.setPressed(false);
     },
   });
 
@@ -2973,19 +2977,17 @@ function p13(pg) {
     max: 1,
     step: 0.05,
     value: betaS,
-    format: (v) => Number(v).toFixed(2),
+    formatValue: (v) => Number(v).toFixed(2),
     onInput: (v) => {
       betaS = v;
     },
   });
 
-  pg.addToggle({
-    labelEn: "Surrogate Guard",
-    labelEs: "Control",
+  pg.addToggleGroup({
     options: [
-      { value: "unconstrained", en: "Unconstrained", es: "Libre" },
-      { value: "eonly", en: "Energy-Only", es: "Solo Energía" },
-      { value: "hybrid", en: "Physics-Checked", es: "Con Física" },
+      { id: "unconstrained", labelEn: "Unconstrained", labelEs: "Libre" },
+      { id: "eonly", labelEn: "Energy-Only", labelEs: "Solo Energía" },
+      { id: "hybrid", labelEn: "Physics-Checked", labelEs: "Con Física" },
     ],
     value: mode,
     onChange: (v) => {
@@ -2993,10 +2995,10 @@ function p13(pg) {
     },
   });
 
-  const playBtn = pg.addButton({
-    en: "Roll Out",
-    es: "Avanzar",
-    toggle: true,
+  playBtn = pg.addButton({
+    labelEn: "Roll Out",
+    labelEs: "Avanzar",
+    pressed: false,
     onClick: () => {
       playing = !playing;
       if (playing && leadDays >= 14.5) {

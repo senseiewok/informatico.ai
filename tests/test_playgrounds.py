@@ -83,6 +83,23 @@ class PlaygroundStaticContractTests(unittest.TestCase):
             m_clm = forbidden_claims.search(txt)
             self.assertIsNone(m_clm, f"Forbidden claim/leak token {m_clm.group(0) if m_clm else ''} in {p.name}")
 
+    def test_physics_playgrounds_only_call_methods_the_host_exports(self) -> None:
+        # P.13 called pg.addToggle (the host exports addToggleGroup), so mounting threw before the Roll Out
+        # button existed; a later slider event then raised "Cannot access 'playBtn' before initialization"
+        # and the lab-readout check failed. Keep every pg.<method> inside the host's returned API, and the
+        # option names addRange and addButton read.
+        text = (MODULES / "playgrounds-physics.mjs").read_text(encoding="utf-8")
+        host = (MODULES / "playground-host.mjs").read_text(encoding="utf-8")
+        api_block = host[host.index("    isEs: isEsActive,") :]
+        api = set(re.findall(r"^\s+(\w+)[,:]", api_block[: api_block.index("\n  };")], re.M))
+        used = set(re.findall(r"\bpg\.(\w+)\b", text))
+        used -= {"W", "H", "c2d", "canvas", "c", "pal"}
+        self.assertFalse(used - api, f"pg methods the host does not export: {sorted(used - api)}")
+        self.assertNotIn("pg.addToggle({", text)
+        self.assertNotRegex(text, r"\n\s+format: \(v\)")
+        self.assertNotRegex(text, r"addButton\(\{\s*en: ")
+        self.assertIn("let playBtn = null;", text)
+
     def test_all_130_en_and_es_pages_mount_playground_and_deep_lab(self) -> None:
         for p in PILLARS:
             for f in FOLIOS_BY_PILLAR[p]:
