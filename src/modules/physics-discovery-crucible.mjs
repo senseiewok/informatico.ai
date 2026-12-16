@@ -117,6 +117,26 @@ python tools/check_folio_citations.py --offline --include-informatico
   },
 };
 
+function mianChowlaSidon(limitN) {
+  const n = Math.max(1, Math.round(limitN));
+  const sidon = [];
+  const sums = new Set();
+  for (let c = 1; c <= n; c += 1) {
+    let clash = sums.has(2 * c);
+    for (let i = 0; !clash && i < sidon.length; i += 1) {
+      if (sums.has(c + sidon[i])) clash = true;
+    }
+    if (!clash) {
+      sums.add(2 * c);
+      for (let i = 0; i < sidon.length; i += 1) {
+        sums.add(c + sidon[i]);
+      }
+      sidon.push(c);
+    }
+  }
+  return sidon;
+}
+
 function bindBountyWorkbench(wb) {
   if (!wb || wb.dataset.bound === "true") return;
   wb.dataset.bound = "true";
@@ -159,45 +179,79 @@ function bindBountyWorkbench(wb) {
     formatSliderVal(s1, v1);
 
     let pass = true;
+    let alertBox = false;
+    let pillColorOverride = "";
+    let captionOverride = "";
     let out = ["", "", "", ""];
     let stageRatios = [0.88, 0.92, 0.90, 0.95];
     let stageLabels = ["PASS", "PASS", "PASS", "PASS"];
 
     if (slug === "b01") {
-      // Erdős Sidon sets: N = p0 (100..900), |A| = p1 (10..36)
-      const bound = Math.sqrt(p0) + Math.pow(p0, 0.25) + 1.0;
-      const greedy = Math.max(8, Math.round(0.8944 * Math.sqrt(p0)));
-      const collisions = p1 > Math.floor(bound) ? Math.round((p1 - Math.floor(bound)) * 4) : 0;
-      pass = collisions === 0;
-      const totalPairs = Math.round((p1 * (p1 + 1)) / 2);
-      const uniqueSums = Math.max(1, totalPairs - collisions);
-      out = [
-        `${Math.round(p1)} elements (${uniqueSums} unique sums)`,
-        `${bound.toFixed(4)} (√N + N^(1/4) + 1)`,
-        collisions === 0 ? `0 collisions (B₂ verified)` : `${collisions} collisions (Pigeonhole breach)`,
-        pass ? "PASS · ZERO SUM COLLISIONS" : "ALERT · B₂ SUM COLLISION",
-      ];
-      const marginRatio = Math.max(0.18, Math.min(1.0, bound / Math.max(10, p1)));
-      stageRatios = pass
-        ? [0.92, 0.88, Math.min(0.98, 0.65 + marginRatio * 0.28), 0.95]
-        : [0.85, 0.78, 0.28, 0.22];
-      stageLabels = [
-        `|A|=${Math.round(p1)}`,
-        `${uniqueSums}/${totalPairs}`,
-        `≤${bound.toFixed(1)}`,
-        pass ? "0 sorry" : "FAIL",
-      ];
+      // Erdős Sidon sets: N = p0 (100..900), |A| = p1 (10..40)
+      const nInt = Math.max(1, Math.round(p0));
+      const kInt = Math.max(1, Math.round(p1));
+      const bound = Math.sqrt(nInt) + Math.pow(nInt, 0.25) + 1.0;
+      const mcSet = mianChowlaSidon(nInt);
+      const mcLen = mcSet.length;
+      const totalPairs = Math.round((kInt * (kInt + 1)) / 2);
+      const maxAllowed = Math.ceil(bound) - 1;
+      const inGreedy = kInt <= mcLen;
+      const boundBreached = kInt >= bound;
+
+      if (inGreedy) {
+        pass = true;
+        alertBox = false;
+        out = [
+          `${mcLen} elements (at N = ${nInt})`,
+          `${bound.toFixed(4)} (√N + N^(1/4) + 1)`,
+          `0 collisions (${totalPairs} unique sums)`,
+          "PASS · ZERO COLLISIONS",
+        ];
+        const marginRatio = Math.max(0.18, Math.min(1.0, bound / Math.max(10, kInt)));
+        stageRatios = [0.92, 0.90, Math.min(0.98, 0.65 + marginRatio * 0.28), 0.94];
+        stageLabels = [`MC=${mcLen}`, `${totalPairs}/${totalPairs}`, `≤${maxAllowed}`, "B₂ OK"];
+      } else if (!boundBreached) {
+        pass = false;
+        alertBox = false;
+        pillColorOverride = "var(--tp-prussian)";
+        out = [
+          `${mcLen} elements (at N = ${nInt})`,
+          `${bound.toFixed(4)} (√N + N^(1/4) + 1)`,
+          `Not built by greedy (|A| > ${mcLen}; < bound)`,
+          "UNCONSTRUCTED · ABOVE GREEDY FLOOR",
+        ];
+        stageRatios = [0.34, 0.34, 0.78, 0.34];
+        stageLabels = [`>${mcLen} MC`, "Unbuilt", `≤${maxAllowed}`, "Gap"];
+        captionOverride = `Open Search Gap (B01) — Greedy Mian–Chowla builds ${mcLen} marks at N = ${nInt}; |A| = ${kInt} is not constructed here (< ${bound.toFixed(4)} upper bound).`;
+      } else {
+        pass = false;
+        alertBox = true;
+        out = [
+          `${mcLen} elements (at N = ${nInt})`,
+          `${bound.toFixed(4)} (√N + N^(1/4) + 1)`,
+          `≥ 1 collision forced (|A| = ${kInt} ≥ ${bound.toFixed(4)})`,
+          "ALERT · UPPER BOUND EXCEEDED",
+        ];
+        stageRatios = [0.30, 0.26, 0.22, 0.20];
+        stageLabels = [`|A|=${kInt}`, "Collision", `≥${maxAllowed + 1}`, "FAIL"];
+      }
 
       // Update B.01 bespoke Domain Panel 1 elements
       const colBadge = wb.querySelector("[data-bw-b01-badge]");
       if (colBadge) {
-        colBadge.textContent = pass
-          ? `B₂ VALID · ${uniqueSums} DISTINCT SUMS`
-          : `COLLISION! ${collisions} DUPLICATE SUMS`;
-        colBadge.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        if (inGreedy) {
+          colBadge.textContent = `B₂ VALID · ${totalPairs} DISTINCT SUMS`;
+          colBadge.setAttribute("fill", "var(--tp-verdigris)");
+        } else if (!boundBreached) {
+          colBadge.textContent = `SEARCH GAP · |A| = ${kInt} > MC ${mcLen} (< ${bound.toFixed(4)})`;
+          colBadge.setAttribute("fill", "var(--tp-prussian)");
+        } else {
+          colBadge.textContent = `BOUND BREACH · |A| = ${kInt} ≥ ${bound.toFixed(4)}`;
+          colBadge.setAttribute("fill", "var(--tp-minium)");
+        }
       }
       wb.querySelectorAll("[data-bw-b01-arc]").forEach((arc, idx) => {
-        if (!pass && idx >= 3) {
+        if (boundBreached && idx >= 3) {
           arc.setAttribute("stroke", "var(--tp-minium)");
           arc.setAttribute("stroke-width", "2.6");
         } else {
@@ -206,9 +260,14 @@ function bindBountyWorkbench(wb) {
         }
       });
       wb.querySelectorAll("[data-bw-b01-cell]").forEach((cell, idx) => {
-        const isCol = !pass && (idx === 4 || idx === 9 || idx === 13);
-        cell.setAttribute("fill", isCol ? "var(--tp-minium)" : "var(--tp-verdigris)");
-        cell.setAttribute("fill-opacity", isCol ? "0.88" : "0.28");
+        const isCol = boundBreached && (idx === 4 || idx === 9 || idx === 13);
+        const fill = isCol
+          ? "var(--tp-minium)"
+          : inGreedy
+          ? "var(--tp-verdigris)"
+          : "var(--tp-prussian)";
+        cell.setAttribute("fill", fill);
+        cell.setAttribute("fill-opacity", isCol ? "0.88" : inGreedy ? "0.28" : "0.20");
       });
     } else if (slug === "b02") {
       // Surface code QEC: d = p0 (7..35), p_phys = p1 (0.0005..0.012)
@@ -504,26 +563,32 @@ function bindBountyWorkbench(wb) {
       }
     }
 
+    if (slug !== "b01") {
+      alertBox = !pass;
+    }
+    const statusColor = pillColorOverride || (pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    const curveColor = pillColorOverride || (pass ? "var(--tp-prussian)" : "var(--tp-minium)");
+
     if (r0) r0.textContent = out[0];
     if (r1) r1.textContent = out[1];
     if (r2) r2.textContent = out[2];
     if (r3) r3.textContent = out[3];
-    if (box3) box3.setAttribute("data-alert", pass ? "false" : "true");
+    if (box3) box3.setAttribute("data-alert", alertBox ? "true" : "false");
 
     // Update Panel 2 State-Space Trajectory Curve, Operating Locus Dot & Harmonic Wave
     const norm0 = s0 ? (p0 - parseFloat(s0.min)) / Math.max(1e-6, parseFloat(s0.max) - parseFloat(s0.min)) : 0.5;
     const norm1 = s1 ? (p1 - parseFloat(s1.min)) / Math.max(1e-6, parseFloat(s1.max) - parseFloat(s1.min)) : 0.5;
     const dotX = Math.round(352 + norm0 * 224);
-    const dotY = Math.round(pass ? 156 - norm1 * 76 : 214);
+    const dotY = Math.round(!alertBox ? 156 - norm1 * 76 : 214);
     if (dot) {
       dot.setAttribute("cx", String(dotX));
       dot.setAttribute("cy", String(dotY));
-      dot.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      dot.setAttribute("fill", statusColor);
     }
     if (curve) {
-      const yMid = Math.round(pass ? 114 - (norm0 - 0.5) * 34 : 208);
+      const yMid = Math.round(!alertBox ? 114 - (norm0 - 0.5) * 34 : 208);
       curve.setAttribute("points", `344,218 402,172 ${dotX},${dotY} 524,${yMid} 584,74`);
-      curve.setAttribute("stroke", pass ? "var(--tp-prussian)" : "var(--tp-minium)");
+      curve.setAttribute("stroke", curveColor);
     }
     if (harmonic) {
       const amp = Math.round(10 + norm1 * 18);
@@ -531,11 +596,11 @@ function bindBountyWorkbench(wb) {
         "d",
         `M 344 236 Q 404 ${236 - amp} 464 236 T 584 236`
       );
-      harmonic.setAttribute("stroke", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      harmonic.setAttribute("stroke", statusColor);
     }
     if (statusPill) {
       statusPill.textContent = out[3];
-      statusPill.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      statusPill.setAttribute("fill", statusColor);
     }
 
     // Update Panel 3 4-Stage Invariant Waterfall Bars & Value Labels
@@ -559,9 +624,13 @@ function bindBountyWorkbench(wb) {
     }
 
     if (caption) {
-      caption.textContent = pass
-        ? `Certified Benchmark Regime (${slug.toUpperCase()}) — All 4 stage invariants satisfied (${out[3]}).`
-        : `Counterfactual Boundary Violation (${slug.toUpperCase()}) — Invariant threshold breached (${out[3]}).`;
+      if (captionOverride) {
+        caption.textContent = captionOverride;
+      } else {
+        caption.textContent = pass
+          ? `Certified Benchmark Regime (${slug.toUpperCase()}) — All 4 stage invariants satisfied (${out[3]}).`
+          : `Counterfactual Boundary Violation (${slug.toUpperCase()}) — Invariant threshold breached (${out[3]}).`;
+      }
     }
   };
 
