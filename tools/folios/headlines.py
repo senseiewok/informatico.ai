@@ -489,8 +489,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "b04": {
         "headline_en": "Can a roof cool itself with zero electricity?",
         "headline_es": "¿Puede un techo enfriarse sin gastar electricidad?",
-        "support_en": "By building curved compression vaults and coating their roofs with photonic materials that reflect ninety-seven percent of sunlight while radiating infrared heat to deep space, buildings can cool themselves below outdoor temperatures at solar noon using zero electricity.",
-        "support_es": "el techo se enfría más de cinco grados por debajo del aire ambiente al mediodía sin gastar electricidad.",
+        "support_en": "In this linearized noon model, a roof surface reflecting ninety-seven percent of sunlight while radiating infrared heat to deep space stays five degrees cooler than outdoor air using zero electricity.",
+        "support_es": "En este modelo linealizado al mediodía, una superficie que refleja el noventa y siete por ciento del sol e irradia calor infrarrojo al espacio queda cinco grados bajo el aire exterior sin gastar electricidad.",
     },
     "b05": {
         "headline_en": "Separating real nature from sensor clutter",

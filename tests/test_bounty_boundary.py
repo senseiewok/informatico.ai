@@ -218,6 +218,112 @@ class BountyBoundaryTests(unittest.TestCase):
             if path.suffix != ".mjs":
                 self.assertIn("1073.45", text, path)
 
+    def test_b04_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
+        import importlib.util
+
+        script = ROOT / "bounties" / "bounty_a1_graphic_statics_sky_cooling.py"
+        spec = importlib.util.spec_from_file_location("bounty_a1", script)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        with self.assertRaisesRegex(ValueError, "span_m must be finite and positive"):
+            mod.verify_graphic_statics_and_sky_cooling(span_m=0.0)
+        with self.assertRaisesRegex(ValueError, "span_m must be finite and positive"):
+            mod.verify_graphic_statics_and_sky_cooling(span_m=float("nan"))
+        with self.assertRaisesRegex(ValueError, "rise_m must be finite and positive"):
+            mod.verify_graphic_statics_and_sky_cooling(rise_m=-1.0)
+        with self.assertRaisesRegex(ValueError, "rise_m must be finite and positive"):
+            mod.verify_graphic_statics_and_sky_cooling(rise_m=float("inf"))
+        with self.assertRaisesRegex(ValueError, "q_load_kn_m must be finite and positive"):
+            mod.verify_graphic_statics_and_sky_cooling(q_load_kn_m=0.0)
+        with self.assertRaisesRegex(ValueError, r"ir_emissivity must be finite and lie in \[0, 1\]"):
+            mod.verify_graphic_statics_and_sky_cooling(ir_emissivity=-0.1)
+        with self.assertRaisesRegex(ValueError, r"solar_albedo must be finite and lie in \[0, 1\]"):
+            mod.verify_graphic_statics_and_sky_cooling(solar_albedo=1.05)
+
+        flat_only = mod.verify_graphic_statics_and_sky_cooling(rise_m=1.20, solar_albedo=0.97)
+        self.assertAlmostEqual(flat_only["horizontal_thrust_kn"], 213.33, places=2)
+        self.assertFalse(flat_only["passes_holcim_and_cooling_benchmark"])
+
+        marginal_dt = mod.verify_graphic_statics_and_sky_cooling(rise_m=2.56, solar_albedo=0.954)
+        self.assertAlmostEqual(marginal_dt["net_sky_cooling_w_m2"], 82.4, places=1)
+        self.assertAlmostEqual(marginal_dt["sub_ambient_delta_t_c"], -4.4, places=1)
+        self.assertFalse(marginal_dt["passes_holcim_and_cooling_benchmark"])
+
+        bad_flag = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--unknown-flag"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(bad_flag.returncode, 0)
+
+        normal = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal.returncode, 0, normal.stdout + normal.stderr)
+        payload = json.loads(normal.stdout)
+        self.assertTrue(payload["passes_holcim_and_cooling_benchmark"])
+        self.assertAlmostEqual(payload["rise_to_span_ratio"], 0.160, places=3)
+        self.assertAlmostEqual(payload["horizontal_thrust_kn"], 100.00, places=2)
+        self.assertAlmostEqual(payload["net_sky_cooling_w_m2"], 98.4, places=1)
+        self.assertAlmostEqual(payload["sub_ambient_delta_t_c"], -5.2, places=1)
+
+        defect = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--planted-defect"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(defect.returncode, 0, defect.stdout + defect.stderr)
+        defect_payload = json.loads(defect.stdout)
+        self.assertEqual(defect_payload["verdict"], "FAIL")
+        self.assertAlmostEqual(defect_payload["flat_arch_case"]["horizontal_thrust_kn"], 213.33, places=2)
+        self.assertFalse(defect_payload["flat_arch_case"]["passes_holcim_and_cooling_benchmark"])
+        self.assertAlmostEqual(defect_payload["low_albedo_case"]["net_sky_cooling_w_m2"], 8.4, places=1)
+        self.assertFalse(defect_payload["low_albedo_case"]["passes_holcim_and_cooling_benchmark"])
+        self.assertAlmostEqual(defect_payload["marginal_delta_t_case"]["net_sky_cooling_w_m2"], 82.4, places=1)
+        self.assertAlmostEqual(defect_payload["marginal_delta_t_case"]["sub_ambient_delta_t_c"], -4.4, places=1)
+        self.assertFalse(defect_payload["marginal_delta_t_case"]["passes_holcim_and_cooling_benchmark"])
+
+        from folios.bounties.b04 import FOLIO as B04_FOLIO
+
+        b04_dump = json.dumps(B04_FOLIO, ensure_ascii=False).lower()
+        self.assertNotIn("design study", b04_dump)
+        self.assertNotIn("estudio de diseño", b04_dump)
+        self.assertNotIn("edinburgh", b04_dump)
+        self.assertNotIn("edimburgo", b04_dump)
+
+        for path in (
+            SRC / "bounties" / "b04" / "index.html",
+            SRC / "es-mx" / "bounties" / "b04" / "index.html",
+        ):
+            raw = path.read_text(encoding="utf-8")
+            head_lower = raw[: raw.index("</head>")].lower()
+            self.assertNotIn("design study", head_lower, path)
+            self.assertNotIn("estudio de diseño", head_lower, path)
+            mount_strings = strings_in(raw, "div", "tp-folio-mount")
+            joined = "\n".join(mount_strings).lower()
+            self.assertIn("not a structural or thermal design method", joined, path)
+            self.assertIn("none of its numbers may be used on a real structure", joined, path)
+            self.assertIn("no un método de diseño estructural ni térmico", joined, path)
+            self.assertIn("ninguno de sus números puede usarse en una estructura real", joined, path)
+
+        skill_lower = (ROOT / "skills" / "bounties" / "b04" / "SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("design study", skill_lower)
+        self.assertNotIn("estudio de diseño", skill_lower)
+        self.assertNotIn("no planted-defect mode yet", skill_lower)
+        self.assertIn("supports --planted-defect", skill_lower)
+        self.assertIn("not a design method", skill_lower)
+        self.assertIn("none of the numbers in this folio or harness may be used on a real structure", skill_lower)
+
 
 
 class CollectorTests(unittest.TestCase):
