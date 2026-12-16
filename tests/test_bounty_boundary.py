@@ -324,6 +324,154 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertIn("not a design method", skill_lower)
         self.assertIn("none of the numbers in this folio or harness may be used on a real structure", skill_lower)
 
+    def test_b01_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
+        import importlib.util
+
+        script = ROOT / "bounties" / "bounty_m1_erdos_sidon_lean4.py"
+        spec = importlib.util.spec_from_file_location("bounty_m1", script)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        with self.assertRaisesRegex(ValueError, "limit_n must be a positive integer"):
+            mod.mian_chowla_sidon(0)
+        with self.assertRaisesRegex(ValueError, "limit_n must be a positive integer"):
+            mod.verify_sidon_benchmark(limit_n=-5)
+        with self.assertRaisesRegex(ValueError, "limit_n must be a positive integer"):
+            mod.verify_sidon_benchmark(limit_n=True)
+        with self.assertRaisesRegex(ValueError, "elements must be a sequence of integers"):
+            mod.verify_sidon_b2("1248")  # type: ignore[arg-type]
+        with self.assertRaisesRegex(ValueError, "every element must be an integer"):
+            mod.verify_sidon_benchmark(500, [1, True, 4])
+        with self.assertRaisesRegex(ValueError, "candidate_elements must not be empty"):
+            mod.verify_sidon_benchmark(500, [])
+
+        r100 = mod.verify_sidon_benchmark(100)
+        self.assertEqual(r100["mian_chowla_cardinality"], 11)
+        self.assertAlmostEqual(r100["erdos_turan_upper_bound"], 14.1623, places=4)
+        self.assertTrue(r100["passes_sidon_benchmark"])
+
+        r900 = mod.verify_sidon_benchmark(900)
+        self.assertEqual(r900["mian_chowla_cardinality"], 25)
+        self.assertAlmostEqual(r900["erdos_turan_upper_bound"], 36.4772, places=4)
+        self.assertTrue(r900["passes_sidon_benchmark"])
+
+        # Strict inequality check at fourth power N = 16 where sqrt(16) + 16^(1/4) + 1 == 7.0 exactly.
+        r16_eq = mod.verify_sidon_benchmark(16, [1, 2, 3, 4, 5, 6, 7])
+        self.assertFalse(r16_eq["within_upper_bound"])
+        self.assertFalse(r16_eq["passes_sidon_benchmark"])
+
+        bad_flag = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--unknown-flag"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(bad_flag.returncode, 0)
+
+        normal_text = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_text.returncode, 0, normal_text.stdout + normal_text.stderr)
+        self.assertIn("28.0894", normal_text.stdout)
+        self.assertIn("PASS", normal_text.stdout)
+
+        normal_json = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_json.returncode, 0, normal_json.stdout + normal_json.stderr)
+        payload = json.loads(normal_json.stdout)
+        self.assertEqual(payload["verdict"], "PASS")
+        self.assertEqual(payload["mian_chowla_cardinality"], 20)
+        self.assertEqual(payload["unique_pairwise_sums"], 210)
+        self.assertEqual(payload["collision_count"], 0)
+        self.assertAlmostEqual(payload["erdos_turan_upper_bound"], 28.0894, places=4)
+
+        defect = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--planted-defect", "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(defect.returncode, 0, defect.stdout + defect.stderr)
+        defect_payload = json.loads(defect.stdout)
+        self.assertEqual(defect_payload["verdict"], "FAIL")
+        self.assertTrue(defect_payload["sub_bound_collision_case"]["in_interval"])
+        self.assertTrue(defect_payload["sub_bound_collision_case"]["within_upper_bound"])
+        self.assertFalse(defect_payload["sub_bound_collision_case"]["pairwise_sums_unique"])
+        self.assertTrue(defect_payload["envelope_breach_case"]["in_interval"])
+        self.assertFalse(defect_payload["envelope_breach_case"]["within_upper_bound"])
+        self.assertFalse(defect_payload["envelope_breach_case"]["pairwise_sums_unique"])
+        self.assertTrue(defect_payload["horizon_escape_case"]["pairwise_sums_unique"])
+        self.assertTrue(defect_payload["horizon_escape_case"]["within_upper_bound"])
+        self.assertFalse(defect_payload["horizon_escape_case"]["in_interval"])
+
+        from folios.bounties.b01 import FOLIO as B01_FOLIO
+
+        self.assertEqual(B01_FOLIO["current_edition"], "REV 1.3")
+        self.assertEqual(B01_FOLIO["date_redated"], "2026-11-15")
+        self.assertEqual(
+            [ro["value"] for ro in B01_FOLIO["readouts"]],
+            [
+                "20 elements (at N = 500)",
+                "28.0894 (√N + N^(1/4) + 1)",
+                "0 collisions (210 unique sums)",
+                "PASS · ZERO COLLISIONS",
+            ],
+        )
+        b01_dump = json.dumps(B01_FOLIO, ensure_ascii=False).lower()
+        for stale in (
+            "28.0933",
+            "13.16",
+            "26 collision-free",
+            "26 elementos",
+            "verificadas formalmente en lean 4",
+            "al crisol de durante",
+            "multi-family review council",
+            "consejo de revisión multifamilia",
+            "infallible compiler check",
+            "verificación de compilador infalible",
+        ):
+            self.assertNotIn(stale, b01_dump)
+
+        mjs_lower = (SRC / "modules" / "physics-discovery-crucible.mjs").read_text(encoding="utf-8").lower()
+        self.assertNotIn("0 sorry", mjs_lower)
+        self.assertNotIn("b₂ verified", mjs_lower)
+        self.assertIn("math.ceil(bound) - 1", mjs_lower)
+
+        self.assertIn("for every sidon b₂ subset", b01_dump)
+        self.assertNotIn("25 or 26 marks", b01_dump)
+        self.assertNotIn("everyday analogy:", B01_FOLIO["act2_analogy"].lower())
+        self.assertNotIn("analogía cotidiana:", B01_FOLIO["act2_analogy_es"].lower())
+
+        for path in (
+            SRC / "bounties" / "b01" / "index.html",
+            SRC / "es-mx" / "bounties" / "b01" / "index.html",
+            ROOT / "skills" / "bounties" / "b01" / "SKILL.md",
+        ):
+            txt = path.read_text(encoding="utf-8")
+            low = txt.lower()
+            self.assertIn("28.0894", txt, path)
+            self.assertNotIn("28.0933", low, path)
+            self.assertNotIn("verificadas formalmente en lean 4", low, path)
+            self.assertNotIn("al crisol de durante", low, path)
+            self.assertNotIn("everyday analogy: everyday analogy", low, path)
+            self.assertNotIn("analogía cotidiana: analogía cotidiana", low, path)
+
+        b01_skill_lower = (ROOT / "skills" / "bounties" / "b01" / "SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("no planted-defect mode yet", b01_skill_lower)
+        self.assertIn("supports --planted-defect", b01_skill_lower)
+
 
 
 class CollectorTests(unittest.TestCase):

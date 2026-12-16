@@ -12,94 +12,91 @@ FOLIO = {'slug': 'b01',
  'badge_es': 'GRAN RETO B.01 (M-1) · ERDŐS #30 (ABIERTO) · AIMO ARCHIVADO',
  'title': 'Erdős Sidon B₂ Sets, Golomb Rulers & Lean 4 Formalization',
  'title_es': 'Conjuntos de Sidon B₂ de Erdős, Reglas de Golomb y Formalización en Lean 4',
- 'subtitle': 'How greedy Mian–Chowla constructions, the Erdős–Turán √N + N^(1/4) + 1 upper bound, '
-             'and machine-checked Lean 4 blueprints bound pairwise-distinct sum sets and prune '
-             'combinatorial search trees.',
- 'subtitle_es': 'Cómo la construcción voraz de Mian–Chowla, la cota superior √N + N^(1/4) + 1 de '
-                'Erdős–Turán y las pruebas verificadas en Lean 4 acotan los conjuntos con sumas '
-                'por pares distintas.',
- 'why_en': 'Imagine tuning a phased-array radio telescope or a Wi-Fi router so no two pairs of '
-           'antennas ever interfere at the same difference frequency. That exact interference-free '
-           'spacing is a Sidon B₂ set (or Golomb ruler)—a deceptively simple puzzle for which Paul '
-           'Erdős offered cash prizes that still challenge mathematicians and AI theorem provers '
-           'today.',
- 'why_es': 'Imagina diseñar un radiotelescopio o un enrutador inalámbrico donde ningún par de '
-           'antenas produzca la misma frecuencia de interferencia. Ese espaciamiento libre de '
-           'colisiones es un conjunto de Sidon B₂ (o regla de Golomb), un reto clásico por el cual '
-           'Paul Erdős ofreció premios en efectivo que hoy impulsan la verificación formal con IA '
-           'en Lean 4.',
- 'governing_law': '∀ i ≤ j, k ≤ l: a_i + a_j = a_k + a_l ⇒ (i,j) = (k,l) · |A ∩ [1,N]| ≤ √N + '
+ 'subtitle': 'How greedy Mian–Chowla constructions, the Erdős–Turán–Lindström √N + N^(1/4) + 1 '
+             'upper bound, and Lean 4 blueprints frame pairwise-distinct sum sets, with an '
+             'offline Python worked example.',
+ 'subtitle_es': 'Cómo la construcción voraz de Mian–Chowla, la cota √N + N^(1/4) + 1 de '
+                'Erdős–Turán–Lindström y los planos en Lean 4 enmarcan los conjuntos con sumas '
+                'por pares distintas, con un ejemplo resuelto en Python.',
+ 'why_en': 'Spacing elements along a linear radio interferometer so no two pairs share the same '
+           'baseline difference forms a Sidon B₂ set (or Golomb ruler). Bounding how many marks '
+           'fit inside [1, N] remains an open Erdős problem.',
+ 'why_es': 'Espaciar elementos en un interferómetro lineal sin repetir diferencias de línea base '
+           'define un conjunto de Sidon B₂ (o regla de Golomb). Acotar cuántas marcas caben en '
+           '[1, N] sigue siendo un problema abierto de Erdős.',
+ 'governing_law': '∀ i ≤ j, k ≤ l: a_i + a_j = a_k + a_l ⇒ (i,j) = (k,l) · |A ∩ [1,N]| < √N + '
                   'N^(1/4) + 1',
- 'pass_pill_en': 'PASS · |A(500)| = 20 ≤ 28.09',
- 'pass_pill_es': 'APROBADO · |A(500)| = 20 ≤ 28.09',
+ 'pass_pill_en': 'PASS · |A_MC(500)| = 20 < 28.0894',
+ 'pass_pill_es': 'APROBADO · |A_MC(500)| = 20 < 28.0894',
  'verifier_script': 'bounties/bounty_m1_erdos_sidon_lean4.py',
  'skill_dir': 'skills/bounties/b01',
  'skill_name': 'bounty-b01-erdos-sidon-lean4',
- 'primary_doi': '10.4007/annals.2015.182.1.9',
- 'scite_summary': 'Bourgain & Demeter (2015) l² decoupling and Erdős–Turán (1941) multiplicative '
-                  'Sidon upper-bound framework verified against Crossref and Scite.',
+ 'primary_doi': '10.1112/jlms/s1-16.4.212',
+ 'scite_summary': 'Crossref & Scite index [observed: Scite ML citation classification]: Erdős & '
+                  'Turán (1941, DOI 10.1112/jlms/s1-16.4.212, Crossref cache fetched 2026-11-10; '
+                  'Sidon upper-bound anchor, not indexed in Scite cache); de Moura & Ullrich '
+                  '(2021) 685 citing publications (statement tallies: 0 supporting, 370 '
+                  'mentioning, 0 contrasting; cache fetched 2026-11-15); Bourgain & Demeter '
+                  '(2015, harmonic-analysis background) 595 citing publications (statement '
+                  'tallies: 13 supporting, 935 mentioning, 2 contrasting; cache fetched '
+                  '2026-12-01); zero retraction notices.',
  'date_published': '2026-11-04',
  'date_redated': '2026-11-15',
  'current_edition': 'REV 1.3',
- 'reading_time': '15 MIN READ',
+ 'reading_time': '13 MIN READ',
  'companion_folios': [('math', 'm11', 'Folio M.11', '3D Kakeya & Guth–Maynard 30/13 Riemann Bound'),
-                      ('math',
-                       'm12',
-                       'Folio M.12',
-                       'Anthropic Lean 4 Complexity & Post-Quantum Lattices'),
+                      ('math', 'm12', 'Folio M.12', 'Reading a Machine-Checked Proof'),
                       ('math',
                        'm01',
                        'Folio M.01',
-                       "Fermat's Last Theorem 13M-Line Lean 4 Blueprint")],
+                       'Modularity Lifting, Spectral Zero-Density & #3-SAT')],
  'external_links': [('Erdős Problems Registry (#30 / #155 — Open)', 'https://www.erdosproblems.com/30'),
                     ('XTX Markets Philanthropy Update (2026-09-16, AIMO Closed)',
                      'https://aimoprize.com/updates/2026-09-16-update-on-xtx-markets-ai-philanthropy'),
                     ('anthropics/formal-math (Lean 4)',
                      'https://github.com/anthropics/formal-math')],
- 'act1_dropcap': 'In 1932, the Hungarian mathematician Simon Sidon asked Paul Erdős a question '
-                 'born from Fourier series: how many integers can you pack into the interval [1, '
-                 'N] if every pairwise sum a_i + a_j (with i ≤ j) must be strictly distinct? Erdős '
-                 'and Paul Turán showed in 1941 that any such B₂ sequence satisfies |A ∩ [1, N]| ≤ '
-                 '√N + N^(1/4) + 1, and a $1,000 prize is listed for Erdős Problem #30 to anyone who could settle whether the error term is O(N^ε)—or '
-                 'even determine whether |A ∩ [1, N]| = √N + O(1).',
- 'act1_body': 'Over ninety years later, the exact secondary asymptotic term of Sidon sets remains '
-              'one of the most famous open problems in additive combinatorics (tracked live on '
-              "Thomas Bloom's erdosproblems.com registry as Problems #30 and #155). Yet what "
-              'changed between 2024 and 2026 is how human mathematicians and AI systems attack '
-              'these extremal structures. By pairing greedy Mian–Chowla constructions and '
-              'finite-field Singer difference sets with zero-sorry formal proof verification in '
-              "Lean 4—exemplified by Terence Tao's Polynomial Freiman–Ruzsa blueprint (teorth/pfr) "
-              "and Anthropic's Lean 4 repositories (anthropics/fermats-last-theorem, anthropics/formal-math)—a candidate construction or upper-bound lemma can in principle be machine-checked. This folio does not do that: its check is a Python script, and it does not address Problem #30."
-              '',
- 'pullquote': 'A Sidon set is a mathematical crystal in which every pair of atoms casts a unique '
-              'shadow; Lean 4 turns the search for those crystals from fragile human casework into '
-              'an infallible compiler check.',
+ 'act1_dropcap': 'In 1932, Simon Sidon asked Paul Erdős a question from Fourier series: how many '
+                 'integers can sit in [1, N] if every pairwise sum a_i + a_j (with i ≤ j) is '
+                 'distinct? Erdős and Paul Turán showed in 1941 that any B₂ set satisfies |A ∩ '
+                 '[1, N]| ≤ √N + O(N^(1/4)), refined by Bernt Lindström in 1969 to |A ∩ [1, N]| '
+                 '< √N + N^(1/4) + 1. A $1,000 prize is listed for Erdős Problem #30 to settle '
+                 'whether the error term is O(N^ε) for every ε > 0, or even O(1).',
+ 'act1_body': 'Ninety years on, the secondary asymptotic term for Sidon sets remains open '
+              "(tracked on Thomas Bloom's erdosproblems.com registry as Problems #30 and #155). "
+              'Between 2024 and 2026, open Lean 4 projects—such as Terence Tao and collaborators\' '
+              'Polynomial Freiman–Ruzsa blueprint (teorth/pfr) and Anthropic\'s Lean 4 '
+              'repositories (anthropics/fermats-last-theorem, anthropics/formal-math)—showed how '
+              'combinatorial lemmas can be checked by a type kernel. This folio does not run '
+              'Lean 4, build those repositories, or address Problem #30: its check is an offline '
+              'Python script.',
+ 'pullquote': 'In a Sidon set, every unordered pair of integers leaves a distinct sum; a short '
+              'script checks a finite candidate in milliseconds, while closing the asymptotic '
+              'gap remains open.',
  'chronology': [('1932',
                  'Simon Sidon poses the B₂ pairwise-distinct sum problem to Paul Erdős while '
                  'studying lacunary trigonometric series.'),
                 ('1938',
-                 'James Singer constructs optimal projective-plane difference sets over F_q, '
-                 'establishing asymptotic lower bounds |A| ≥ √N - o(√N).'),
+                 'James Singer constructs projective-plane difference sets over F_q for prime '
+                 'powers q, packing q + 1 marks into [1, q² + q + 1] with |A| ≥ √N − o(√N).'),
                 ('1941',
-                 'Paul Erdős and Paul Turán give a proof of the canonical upper bound |A ∩ [1, N]| ≤ √N + '
-                 'N^(1/4) + 1 (DOI 10.1112/jlms/s1-16.4.212).'),
+                 'Paul Erdős and Paul Turán give the sliding-window Cauchy–Schwarz bound |A ∩ '
+                 '[1, N]| ≤ √N + O(N^(1/4)) (DOI 10.1112/jlms/s1-16.4.212); Bernt Lindström '
+                 '(1969) derives |A ∩ [1, N]| < √N + N^(1/4) + 1 for all N.'),
                 ('1944',
-                 'Abdul Majid Mian and Sarvadaman Chowla introduce the lexicographically first '
+                 'Abdul Majid Mian and Sarvadaman Chowla define the lexicographically first '
                  'greedy B₂ sequence (1, 2, 4, 8, 13, 21, 31, 45, ...).'),
                 ('2015',
-                 'Jean Bourgain and Ciprian Demeter establish l² decoupling (DOI '
-                 '10.4007/annals.2015.182.1.9), transforming exponential-sum bounds across '
-                 'additive number theory.'),
+                 'Jean Bourgain and Ciprian Demeter give l² decoupling (DOI '
+                 '10.4007/annals.2015.182.1.9), reshaping exponential-sum estimates in additive '
+                 'number theory.'),
                 ('2024–2026',
                  'Thomas Bloom launches erdosproblems.com (Problem #30 remains open); XTX Markets '
-                 'closes the AIMO Prize on 2026-09-16 (~$1.62M awarded across AIMO 1–3 and Proof '
-                 'Pilot) and shifts funding to Lean FRO ($10M to 2030), the Mathlib Initiative '
-                 '($10M to 2030), and SAIR research challenges.')],
- 'act2_intuition': 'Why can a Sidon subset of {1, ..., N} never exceed roughly √N elements? '
-                   'Because k elements generate k(k-1)/2 positive pairwise differences a_j - a_i, '
-                   'and all of those differences must fit inside {1, ..., N-1} without a single '
-                   'collision. By refining that pigeonhole count over sliding intervals of length '
-                   'm ≈ N^(3/4), Erdős and Turán squeezed the overshoot down to N^(1/4) + 1.',
+                 'closes the AIMO Prize on 2026-09-16 (~$1.62M awarded) and shifts funding to '
+                 'Lean FRO ($10M to 2030), Mathlib ($10M to 2030), and SAIR.')],
+ 'act2_intuition': 'Why can a Sidon subset of {1, ..., N} contain at most approximately √N elements? '
+                   'Because k elements form k(k−1)/2 positive differences a_j − a_i inside {1, '
+                   '..., N−1} without repetition. Averaging occupancy across sliding windows of '
+                   'width m ≈ N^(3/4) trims the bound to √N + N^(1/4) + 1.',
  'sliders': [{'id': 'tp-bounty-s0',
               'label': 'Interval Horizon N',
               'min': 100,
@@ -115,596 +112,400 @@ FOLIO = {'slug': 'b01',
               'value': 20,
               'unit': '|A| = '}],
  'readouts': [{'label': 'Mian–Chowla Greedy |A(N)|', 'value': '20 elements (at N = 500)'},
-              {'label': 'Erdős–Turán Upper Bound', 'value': '28.0933 (√N + N^(1/4) + 1)'},
+              {'label': 'Erdős–Turán–Lindström Bound', 'value': '28.0894 (√N + N^(1/4) + 1)'},
               {'label': 'Pairwise Sum Collisions', 'value': '0 collisions (210 unique sums)'},
               {'label': 'B₂ Invariant Check (Python, Worked Example)', 'value': 'PASS · ZERO COLLISIONS'}],
- 'steps': ['Stage 1: Lexicographic Mian–Chowla Greedy Generation — Iteratively append the smallest '
-           'integer c ∈ [1, N] whose pairwise sums {c + a : a ∈ A} ∪ {2c} are completely disjoint '
-           'from all previously recorded sums.',
-           'Stage 2: Quadratic Difference Packing & Pigeonhole Barrier — Check that k = |A| '
-           'elements generate k(k+1)/2 distinct sums in [2, 2N] and k(k-1)/2 distinct positive '
-           'differences in [1, N-1].',
-           'Stage 3: Erdős–Turán Sliding-Window Variance Bound — Apply Cauchy–Schwarz to the '
-           'interval occupancy counts over window width m = ⌊N^(3/4)⌋ to bound |A ∩ [1, N]| ≤ √N + '
-           'N^(1/4) + 1.',
-           'Stage 4: Lean 4 Decidable Finset Check — Encode the finite B₂ collision check '
-           'as a decidable proposition (by decide / norm_num) so any candidate counterexample or '
-           'lower-bound ruler is verified without sorry.'],
- 'rules': ['Pairwise Sum Uniqueness Invariant: For every finite subset A ⊂ [1, N], the sumset A + '
-           'A must have cardinality exactly |A|(|A| + 1) / 2; a single duplicate sum immediately '
-           'falsifies the B₂ property.',
-           'Erdős–Turán Asymptotic Envelope: Every valid Sidon set in [1, N] must satisfy |A| ≤ √N '
-           '+ N^(1/4) + 1 (at N = 500, |A_MC| = 20 ≤ 28.0933; at N = 900, bound = 36.4772).',
-           'Counterfactual Collision Threshold: Pushing candidate cardinality |A| above the '
-           'Erdős–Turán envelope forces at least one pigeonhole difference collision (a_i + a_j = '
-           'a_k + a_l) by Cauchy–Schwarz.'],
- 'sidenote_1': {'kicker': 'SIDENOTE B.01-A · COUNTERFACTUAL KNOCKOUT',
-                'body': 'If you relax the B₂ distinct-sum axiom or force |A| > √N + N^(1/4) + 1 '
-                        'inside [1, N], the sliding-window variance inequality collapses and '
-                        'duplicate pairwise differences appear immediately.'},
+ 'steps': ['Stage 1: Lexicographic Mian–Chowla Greedy Generation — Append the smallest integer '
+           'c ∈ [1, N] whose sums {c + a : a ∈ A} ∪ {2c} avoid all prior pairwise sums.',
+           'Stage 2: Quadratic Sum & Difference Packing — Check that k = |A| distinct marks in '
+           '[1, N] yield k(k+1)/2 distinct pairwise sums in [2, 2N].',
+           'Stage 3: Erdős–Turán–Lindström Upper Envelope — Apply sliding-window Cauchy–Schwarz '
+           'variance over width m ≈ ⌊N^(3/4)⌋ so every Sidon subset satisfies |A ∩ [1, N]| < √N '
+           '+ N^(1/4) + 1.',
+           'Stage 4: Finite-Set B₂ Check — Test all unordered pairs in Python O(|A|²) (a check '
+           'that Lean 4 projects can express on Finset, though Lean 4 is not run here).'],
+ 'rules': ['Pairwise Sum Uniqueness Invariant: For every Sidon B₂ subset A ⊂ [1, N], the sumset A + '
+           'A over unordered pairs has size |A|(|A| + 1) / 2; one duplicate sum breaks B₂.',
+           'Erdős–Turán–Lindström Upper Bound: Every Sidon subset of [1, N] satisfies |A| < √N + '
+           'N^(1/4) + 1 (at N = 500, |A_MC| = 20 < 28.0894; at N = 900, |A_MC| = 25 < 36.4772).',
+           'Forced Collision Threshold: Choosing |A| ≥ √N + N^(1/4) + 1 inside [1, N] forces at '
+           'least one duplicate sum a_i + a_j = a_k + a_l among distinct unordered pairs.'],
+ 'sidenote_1': {'kicker': 'SIDENOTE B.01-A · THREE WORKBENCH REGIMES',
+                'body': 'At N = 500, |A| ≤ 20 is built as a Mian–Chowla prefix; 21 ≤ |A| ≤ 28 '
+                        'sits in the unconstructed gap above greedy yet below 28.0894; and |A| ≥ '
+                        '29 breaches the upper bound, forcing a sum collision.'},
  'sidenote_2': {'kicker': 'SIDENOTE B.01-B · SINGER DIFFERENCE SETS VS. MIAN–CHOWLA',
-                'body': 'While the greedy Mian–Chowla sequence achieves |A(500)| = 20 without '
-                        'lookahead, projective-plane Singer constructions over prime powers p² + p '
-                        '+ 1 pack up to p + 1 elements near the √N frontier.'},
+                'body': 'Greedy Mian–Chowla reaches |A_MC(500)| = 20 without lookahead, whereas '
+                        'Singer projective-plane sets for prime powers q pack q + 1 marks into '
+                        '[1, q² + q + 1] (for q = 19, 20 marks fit in [1, 381]).'},
  'walkthrough': ['Set Interval Horizon N = 500 and Candidate Cardinality |A| = 20: check that the '
-                 'Mian–Chowla greedy set achieves 210 unique pairwise sums below the Erdős–Turán '
-                 'bound of 28.09.',
-                 'Drag Candidate Cardinality |A| above 29 at N = 500 (or click [⚡ Counterfactual '
-                 'Axiom-Knockout]): watch the Erdős–Turán pigeonhole ceiling trigger a mandatory '
-                 'sum collision.',
-                 'Scrub N up to 900: observe how the theoretical envelope √N + N^(1/4) + 1 scales '
-                 'to 36.48 while the greedy Mian–Chowla lower bound tracks 26 collision-free '
-                 'elements.'],
- 't0_t1_certified': ['Deterministic Mian–Chowla greedy B₂ sequence generator and exact O(|A|²) '
-                     'pairwise-sum collision verifier in bounties/bounty_m1_erdos_sidon_lean4.py '
-                     '(< 0.05s runtime).',
-                     'Exact numerical verification of the Erdős–Turán (1941) upper bound √N + '
-                     'N^(1/4) + 1 across N ∈ [100, 900] with zero dependencies.',
-                     "Direct architectural and pedagogical bridge to Anthropic's open-source Lean "
-                     '4 repositories (anthropics/formal-math and anthropics/fermats-last-theorem) '
-                     "and Terence Tao's teorth/pfr blueprint."],
- 't2_t3_open_horizon': ['Erdős Problem #30 ($1,000 open prize on erdosproblems.com/30): Determine whether '
-                        '|A ∩ [1, N]| = √N + O(N^ε) for every ε > 0 (or tighten the 1941 N^(1/4) '
-                        'exponent via a public mathematical paper checked in Lean 4).',
-                        'Historical context & successor route (AIMO closed 2026-09-16): XTX Markets '
-                        'concluded the AIMO Prize in September 2026 and reallocated funding toward '
-                        'Lean FRO, Mathlib, and SAIR research competitions.'],
+                 'Mian–Chowla greedy prefix yields 210 unique pairwise sums below 28.0894.',
+                 'Move |A| into 21..28 at N = 500 to view the search gap above greedy, then push '
+                 '|A| to 29 or higher (or click [⚡ Counterfactual Axiom-Knockout] at |A| = 31) '
+                 'to cross 28.0894 and force a collision.',
+                 'Scrub N up to 900: watch √N + N^(1/4) + 1 rise from 14.1623 (at N = 100) to '
+                 '36.4772 while greedy Mian–Chowla reaches 25 collision-free elements.'],
+ 't0_t1_certified': ['Deterministic Mian–Chowla greedy B₂ generator, interval check, and O(|A|²) '
+                     'pairwise-sum verifier in bounties/bounty_m1_erdos_sidon_lean4.py (with '
+                     '--planted-defect negative controls).',
+                     'Floating-point evaluation of the Erdős–Turán–Lindström bound √N + N^(1/4) '
+                     '+ 1 across N ∈ [100, 900] using only the Python standard library.',
+                     'Context links to public Lean 4 repositories (anthropics/formal-math, '
+                     'anthropics/fermats-last-theorem, and teorth/pfr; not compiled here).'],
+ 't2_t3_open_horizon': ['Erdős Problem #30 ($1,000 open prize on erdosproblems.com/30): Determine '
+                        'whether |A ∩ [1, N]| = √N + O(N^ε) for every ε > 0, lowering the 1/4 '
+                        'exponent from Erdős and Turán (1941).',
+                        'Historical context (AIMO closed 2026-09-16): XTX Markets concluded the '
+                        'AIMO Prize in September 2026 and shifted support to Lean FRO, Mathlib, '
+                        'and SAIR.'],
  'sources': ['Erdős, P., & Turán, P. (1941). On a problem of Sidon in additive number theory, and '
              'on some related problems. Journal of the London Mathematical Society, s1-16(4), '
              '212–215. DOI 10.1112/jlms/s1-16.4.212',
              'Mian, A. M., & Chowla, S. (1944). On the B₂ sequences of Sidon. Proceedings of the '
              'National Academy of Sciences, India, Section A, 14, 3–4.',
+             'Lindström, B. (1969). An inequality for B₂-sequences. Journal of Combinatorial '
+             'Theory, 6(2), 211–212.',
              'Bourgain, J., & Demeter, C. (2015). The proof of the l² decoupling conjecture. '
              'Annals of Mathematics, 182(1), 351–389. DOI 10.4007/annals.2015.182.1.9',
              'de Moura, L., & Ullrich, S. (2021). The Lean 4 theorem prover and programming '
              'language. CADE-28, Lecture Notes in Computer Science, 12699, 625–635. DOI '
              '10.1007/978-3-030-79876-5_37',
-             'Anthropic Formal Math & Lean 4 Blueprints (2024–2026): '
+             'Anthropic Formal Math & Lean 4 Repositories (2024–2026): '
              'https://github.com/anthropics/formal-math and '
              'https://github.com/anthropics/fermats-last-theorem'],
- 'act1_plain_bridge': 'Imagine an antenna array or a musical instrument where you choose a handful '
-                      'of numbers. If you take every possible pair of numbers and add them '
-                      'together, every single sum must come out completely different. No two '
-                      'distinct pairs can ever add up to the exact same total. If you pick numbers '
-                      'like {1, 2, 4, 8}, their pairwise sums are 1+2=3, 1+4=5, 1+8=9, 2+4=6, '
-                      '2+8=10, 4+8=12, plus the doubles 1+1=2, 2+2=4, 4+4=8, and 8+8=16. Every '
-                      'single sum is unique! But what happens as you try to squeeze more and more '
-                      'numbers into a limited span, say from 1 to 500? Very quickly, you run out '
-                      'of room. The sums start colliding like bumper cars at an amusement park. '
-                      'The legendary Hungarian mathematician Paul Erdős spent decades asking: what '
-                      'is the absolute maximum number of integers you can cram into a given '
-                      'interval without triggering a single sum collision? It sounds like a '
-                      'playful parlor game, but this collision-free pattern is the secret behind '
-                      'crystal-clear radar signals, interference-free Wi-Fi channels, and '
-                      'rock-solid digital communication systems that guide airplanes safely '
-                      'through crowded skies.',
- 'act1_stakes': 'When radio astronomers build giant telescope arrays spanning entire deserts, or '
-                'defense engineers design phased-array radars on naval vessels, they face a severe '
-                'physical bottleneck: mutual interference and redundant baseline sampling. If two '
-                'pairs of receiver dishes share the exact same spacing vector, their signals '
-                'measure redundant spatial Fourier frequencies, wasting millions of dollars in '
-                'hardware. An optimal, non-redundant antenna layout is mathematically identical to '
-                'a Golomb ruler or a Sidon B₂ set. By placing sensors at integer positions whose '
-                'pairwise differences are strictly distinct, astronomers maximize the synthesized '
-                'aperture while minimizing sensor count.\n'
+ 'act1_plain_bridge': 'Imagine choosing a small list of whole numbers so that for every pair you '
+                      'pick (including the same number twice), their sum comes out different. For '
+                      '{1, 2, 4, 8}, the ten pairwise sums are 2, 3, 4, 5, 6, 8, 9, 10, 12, and '
+                      '16—all distinct. As you pack more integers into a span like 1 to 500, '
+                      'available totals run short and two pairs land on the same sum. Paul Erdős '
+                      'spent decades asking: what is the absolute maximum number of integers you '
+                      'can cram into a given interval without triggering a single sum collision? '
+                      'The same spacing rule defines Golomb rulers used to lay out linear '
+                      'radio-interferometer baselines without duplicate spatial frequencies.',
+ 'act1_stakes': 'In linear radio interferometry, placing receivers at integer marks along a '
+                'baseline samples spatial frequencies given by pairwise position differences. '
+                'Distinct pairwise differences define a Golomb ruler—or Sidon B₂ set—so k '
+                'receivers sample all k(k−1)/2 distinct baselines without redundant pairs.\n'
                 '\n'
-                'Yet establishing the theoretical capacity of these collision-free arrays has '
-                'frustrated mathematicians for nearly a century. In 1941, Paul Erdős and Paul '
-                'Turán showed that any Sidon set in the interval [1, N] cannot contain more than '
-                '√N + N^(1/4) + 1 integers, but whether the true ceiling is √N + O(1) or allows an '
-                "N^(1/4) wobble remains an unsolved $1,000 bounty on Thomas Bloom's "
-                'erdosproblems.com registry (Problem #30). Today, the stakes have transformed from '
-                'pen-and-paper scratchwork into the crucible of machine-checked proof. '
-                'During 2024–2026, formalization repositories like anthropics/formal-math and '
-                'Terence Tao\'s Polynomial Freiman–Ruzsa project (teorth/pfr) demonstrated how '
-                'combinatorial arguments can be checked in Lean 4; neither targets Sidon sets specifically. '
-                'The AI Mathematical Olympiad (AIMO) Prize itself closed on 16 September 2026 (with ~$1.62M '
-                'awarded across AIMO 1–3 and the Proof Pilot) as XTX Markets reallocated funding to Lean FRO, '
-                'Mathlib, and SAIR\'s three research challenges. Translating delicate '
-                'combinatorial arguments into machine-checked Lean 4 blueprints ensures every step '
-                'passes the formal kernel before relying on downstream bounds for radar and antenna networks.',
- 'act2_analogy': 'Everyday analogy: Imagine an antique hardware shop with a wall of numbered '
-                 'pigeonholes from 1 to 2N, and you are given a set of numbered brass weights. '
-                 'Whenever you select any two weights from your pocket and place them together in '
-                 'a pan balance, their combined weight corresponds to a specific labeled '
-                 'pigeonhole where you must store a receipt. The strict Sidon B₂ law—stating that '
-                 'a_i + a_j = a_k + a_l implies (i, j) = (k, l)—is an ironclad shop rule: no '
-                 'pigeonhole may ever hold more than a single receipt. If you carry k distinct '
-                 'weights, testing every pair and self-combination generates exactly k(k+1)/2 '
-                 'distinct receipts. The interval horizon N represents the width of your pocket, '
-                 'restricting the maximum value of any individual weight. The Erdős–Turán ceiling '
-                 '√N + N^(1/4) + 1 represents the physical volume of the shop wall. If you try to '
-                 'carry more than 28 weights in a pocket of size 500, the arithmetic receipts '
-                 'proliferate so rapidly that two different combinations are mathematically forced '
-                 'to drop into the exact same pigeonhole, instantly causing an inventory collision '
-                 "and shattering the shop's pristine equilibrium.",
- 'act2_plain_primer': 'To see this collision-free arithmetic in action, our interactive console '
-                      'provides two simple levers. The first lever adjusts the Interval Horizon N '
-                      'from 100 to 900, widening the numerical field where you can place integers. '
-                      'As you expand N, the theoretical Erdős–Turán upper bound climbs smoothly '
-                      'from 13.16 up to 36.48, calculating the maximum number of elements the '
-                      'interval could ever conceivably hold. The second lever controls the '
-                      'Candidate Set Cardinality |A|, determining how many numbers you attempt to '
-                      'pack into that space. At the default setting of N = 500 and |A| = 20, the '
-                      'Mian–Chowla greedy algorithm successfully generates 210 completely distinct '
-                      'pairwise sums with zero collisions, resting safely beneath the theoretical '
-                      'ceiling of 28.09. But if you drag the cardinality lever above 29, or click '
-                      'the [⚡ Counterfactual Knockout] button, you force too many weights into the '
-                      'finite span. The pigeonhole barrier instantly triggers a mandatory sum '
-                      'collision: two distinct pairs produce the exact same total, the Lean 4 '
-                      'invariant fails, and the verification badge flips from a green PASS to a '
-                      'crimson COLLISION alert.',
- 'distill_diagram': {'analogy_title': 'The Antique Brass Weight Balance',
-                     'analogy_sub': 'Every pair of brass weights must drop into a unique numbered '
-                                    'slot',
+                'Determining the asymptotic capacity of such sets has remained open since the '
+                '1930s. Erdős and Turán (1941) showed |A ∩ [1, N]| ≤ √N + O(N^(1/4)), and '
+                'Lindström (1969) derived |A ∩ [1, N]| < √N + N^(1/4) + 1 for every N. Later work '
+                'trimmed the constant on N^(1/4) slightly below 1 for large N, yet lowering the '
+                "1/4 exponent remains an unsolved $1,000 problem on Thomas Bloom's "
+                'erdosproblems.com registry (Problem #30). During 2024–2026, teorth/pfr and '
+                'anthropics/formal-math showed how additive-combinatorial arguments can be '
+                'checked in Lean 4, though neither targets Sidon sets. Meanwhile, the AIMO Prize '
+                'closed on 16 September 2026 (~$1.62M awarded) as XTX Markets redirected support '
+                'to Lean FRO, Mathlib, and SAIR.',
+ 'act2_analogy': 'Picture a counter with pigeonholes numbered 2 to 2N and a '
+                 'pouch of brass weights stamped with distinct integers in [1, N]. Each pair of '
+                 'weights (or a weight paired with itself) drops a receipt into the pigeonhole '
+                 'for its total. The Sidon B₂ rule—for i ≤ j and k ≤ l, a_i + a_j = a_k + a_l '
+                 'implies (i, j) = (k, l)—allows at most one receipt per slot. Carrying k weights '
+                 'creates k(k+1)/2 receipts. At N = 500, √500 + 500^(1/4) + 1 ≈ 28.0894 shows '
+                 'that 29 or more weights in [1, 500] force two receipts into one slot.',
+ 'act2_plain_primer': 'The console exposes two sliders. Interval Horizon N runs from 100 to 900, '
+                      'raising √N + N^(1/4) + 1 from 14.1623 (at N = 100) to 36.4772 (at N = '
+                      '900). Candidate Set Cardinality |A| runs from 10 to 40 across three '
+                      'regimes. At or below the greedy Mian–Chowla count |A_MC(N)| (20 at N = '
+                      '500, giving 210 distinct sums), the greedy prefix builds an explicit '
+                      'collision-free set. Between |A_MC(N)| and the upper bound (21 to 28 at N = '
+                      '500), the greedy rule builds no set of that size, while the upper bound '
+                      'does not yet rule one out. Setting |A| to 29 or higher at N = 500 (or clicking '
+                      '[⚡ Counterfactual Axiom-Knockout] at |A| = 31) crosses 28.0894 and forces '
+                      'a pairwise sum collision.',
+ 'distill_diagram': {'analogy_title': 'The Brass Weight Pigeonhole Wall',
+                     'analogy_sub': 'Each unordered pair of weights occupies its own sum slot',
                      'force_a_title': 'Interval Horizon N',
-                     'force_a_sub': 'Expands the numerical span and raises the Erdős–Turán ceiling',
+                     'force_a_sub': 'Widens [1, N] and raises the √N + N^(1/4) + 1 ceiling',
                      'force_b_title': 'Candidate Set Cardinality |A|',
-                     'force_b_sub': 'Generates |A|(|A|+1)/2 pairwise sums that compete for space',
-                     'threshold_title': 'Erdős–Turán B₂ Collision Barrier',
-                     'threshold_eq': '|A| ≤ √N + N^(1/4) + 1',
-                     'threshold_sub': 'Pigeonhole threshold: exceeding bound ensures sum '
-                                      'collision',
-                     'threshold_pass': 'Zero sum collisions: |A| ≤ 28.09; all 210 pairwise sums '
-                                       'distinct',
-                     'threshold_fail': 'Pigeonhole collapse: |A| > 28 forces duplicate pairwise '
-                                       'sums',
-                     'caption': 'Visual Intuition Bridge Plate B.01-D: Balancing the numerical '
-                                'interval span against candidate set size reveals how the '
-                                'Erdős–Turán envelope prevents pigeonhole sum collisions in Lean '
-                                '4.'},
- 'act2_deepening': 'The rigorous mathematical mechanics underpinning the Erdős–Turán bound reveal '
-                   'an exquisite interplay between combinatorics, harmonic analysis, and variance '
-                   'bounding. If a subset A = {a_1 < a_2 < ... < a_k} ⊂ [1, N] is a Sidon B₂ set, '
-                   'all k(k-1)/2 positive differences a_j - a_i must be strictly distinct integers '
-                   'within the interval [1, N-1]. A naive pigeonhole comparison immediately yields '
-                   'k(k-1)/2 ≤ N - 1, which implies k ≤ √(2N) ≈ 1.414 √N. However, Paul Erdős and '
-                   'Paul Turán shattered this loose constant in 1941 through an ingenious '
-                   'sliding-window variance technique. By dividing the interval [1, N] into '
-                   'overlapping sub-intervals of width m ≈ ⌊N^(3/4)⌋ and analyzing the indicator '
-                   'function of A through the Cauchy–Schwarz inequality, they showed that the '
-                   'local density fluctuations cannot conspire to beat the global difference '
-                   'count. This forced the asymptotic upper envelope down to |A ∩ [1, N]| ≤ √N + '
-                   'N^(1/4) + 1. At our benchmark horizon of N = 500, this formula yields 22.3607 '
-                   '+ 4.7287 + 1 = 28.0894, meaning no Sidon set can exceed 28 elements. '
-                   'Meanwhile, greedy Mian–Chowla generation iteratively appends the smallest '
-                   'integer c whose pairwise sums avoid prior collisions, producing the sequence '
-                   '{1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, 123, 148, 182, 204, 252, 290, 361, '
-                   '401, 475}, yielding exactly 20 elements. Projective-plane constructions by '
-                   'James Singer over finite fields achieve p + 1 elements inside [1, p² + p + 1], '
-                   "matching the √N leading term and showing that Erdős's bound is asymptotically "
-                   'tight.',
- 'act4_human_ai': 'The modern hunt for extremal Sidon sets and Golomb rulers showcases a powerful '
-                  'paradigm shift in collaborative mathematics. For decades, researchers relied on '
-                  'isolated Fortran or C++ exhaustive backtrack searches to discover optimal '
-                  'rulers, leaving results vulnerable to subtle off-by-one bugs and compiler '
-                  'discrepancies. Today, human mathematicians establish high-level structural '
-                  'conjectures—such as whether the secondary error term in Erdős Problem #30 can '
-                  'be tightened from N^(1/4) down to O(N^ε)—while open-source AI systems and '
-                  'automated proof assistants explore the combinatorial search space. Platforms '
-                  'such as the Lean 4 interactive theorem prover (leanprover-community/mathlib4) '
-                  'allow mathematicians to formalize the B₂ distinct-sum axiom as a decidable '
-                  'finite set proposition (Decidable (∀ i j k l, a i + a j = a k + a l → (i = k ∧ '
-                  'j = l) ∨ (i = l ∧ j = k))). Once formalized, AI reasoning agents like those '
-                  "developed in Anthropic's formal-math initiative and Terence Tao's Polynomial "
-                  'Freiman–Ruzsa project can autonomously discharge hundreds of tedious inductive '
-                  'subgoals and verify bounding lemmas with zero sorry escape-hatches. This '
-                  'symbiosis transforms additive number theory: human mathematicians direct the '
-                  'conceptual architecture and boundary heuristics, while AI and Lean 4 ensure '
-                  'that every candidate ruler and asymptotic proof step is mechanically checked '
-                  'against logical error.',
- 'act4_deepening': 'To maintain unshakeable scientific integrity across open bounty submissions, '
-                   'the Informatico platform pairs every interactive monograph with a '
-                   'deterministic Python verifier script (bounties/bounty_m1_erdos_sidon_lean4.py) '
-                   'and an AI-agnostic companion skill (SKILL.md). In mathematical research, '
-                   'artificial intelligence models frequently suffer from subtle '
-                   'hallucinations—fabricating plausible-looking Golomb rulers that contain '
-                   'duplicate differences, or misapplying asymptotic notation such as conflating '
-                   'o(√N) with O(N^(1/4)). The standalone Python verification engine operates as '
-                   'an uncompromising gatekeeper. In less than fifty milliseconds, it runs pure '
-                   'Python standard-library routines that compute the exact triangular sumset A + '
-                   'A, evaluates all |A|(|A|+1)/2 pairwise sums, and asserts that the set of sums '
-                   'has cardinality identical to the theoretical count, instantly catching any '
-                   'collision. Concurrently, it checks the candidate set against the exact '
-                   'Erdős–Turán formula √N + N^(1/4) + 1. If an agent attempts to submit a planted '
-                   'defect—such as an artificially inflated ruler with duplicate sums, an '
-                   'off-by-one boundary glitch, or a relaxed bound violating Cauchy–Schwarz—the '
-                   'verifier halts with an explicit error trace and non-zero exit code. By '
-                   'embedding these rigorous tests into the multi-family review council, the '
-                   'system ensures that every educational demonstration and research contribution '
-                   'meets the formal verification standards of Lean 4, completely preventing '
-                   'spurious claims or unverified shortcuts from polluting the open mathematical '
-                   'literature.',
- 'plain_es': 'En palabras sencillas, un conjunto de Sidon es como una regla mágica donde cada par '
-             'de marcas mide una distancia completamente única. Imaginen que eligen una pequeña '
-             'lista de números enteros dentro de un límite, por ejemplo del 1 al 500. La regla de '
-             'oro es que si toman dos números cualesquiera y los suman, el resultado nunca puede '
-             'repetirse con ningún otro par. Si suman 1 más 4 obtienen 5, por lo que ninguna otra '
-             'combinación puede volver a dar 5. Al principio parece muy fácil, pero conforme '
-             'intentan meter más y más números en la lista, el espacio se agota rápidamente y las '
-             'sumas comienzan a chocar. El gran matemático Paul Erdős ofreció premios en dinero a '
-             'quien lograra calcular exactamente cuántos números caben como máximo sin provocar un '
-             'solo choque. Resolver este acertijo matemático permite diseñar radares y antenas de '
-             'telecomunicaciones que transmiten señales nítidas sin interferencias.',
- 'deep_es': 'El comportamiento de los conjuntos de Sidon B₂ se rige por la tensión matemática '
-            'entre el horizonte del intervalo N y la cardinalidad del conjunto |A|. Cada conjunto '
-            'de k elementos genera k(k+1)/2 sumas por pares en el intervalo [2, 2N] y k(k-1)/2 '
-            'diferencias positivas en [1, N-1], las cuales deben ser estrictamente distintas. En '
-            '1941, Paul Erdős y Paul Turán aplicaron la desigualdad de Cauchy–Schwarz sobre '
-            'ventanas deslizantes de ancho m ≈ N^(3/4), demostrando que la cardinalidad máxima '
-            'está acotada por √N + N^(1/4) + 1. Para un horizonte N = 500, esta cota teórica '
-            'impone un techo de 28.09 elementos. Cuando el algoritmo voraz de Mian–Chowla '
-            'selecciona 20 elementos, se obtienen 210 sumas únicas con cero colisiones, '
-            'verificadas formalmente en Lean 4. Sin embargo, si se fuerza la cardinalidad por '
-            'encima de 29 elementos, el principio del palomar colapsa el sistema, generando '
-            'colisiones algebraicas obligatorias e invalidando la propiedad B₂.',
- 'easy_history_title_en': 'How Human Pioneers Reached This Frontier: From 1932 Fourier Series & '
-                          'Radio Rulers to Lean 4 Proofs',
- 'easy_history_title_es': 'Cómo los Pioneros Humanos Llegaron a Esta Frontera: De las Series de '
-                          'Fourier de 1932 a las Pruebas en Lean 4',
- 'easy_history_en': 'In 1932, a quiet Hungarian mathematician named Simon Sidon was studying '
-                    'how musical harmonics and trigonometric waves behave when their frequencies '
-                    'are spaced far apart. He walked up to a young Paul Erdős in Budapest with a '
-                    'deceptively simple puzzle: if you pick whole numbers between 1 and N so that '
-                    'no two pairs ever add up to the same total, how many numbers can you possibly '
-                    'collect? At first glance, anyone can scribble down a few numbers that work—like '
-                    '1, 2, 4, and 8—by doubling each step. Yet doubling runs out of room almost '
-                    'immediately, while packing numbers closer together creates a sudden tangle of '
-                    'duplicate sums. Six years later, in 1938, American mathematician James Singer '
-                    'discovered through the geometry of finite projective planes that you can pack '
-                    'nearly √N numbers without a single collision, while Erdős and Paul Turán '
-                    'showed in 1941 that you can never exceed √N + N^(1/4) + 1.\n\n'
-                    'What began as a pure curiosity on coffeehouse napkins soon turned into a '
-                    'cornerstone of modern engineering. In the 1950s and 1960s, radio astronomers '
-                    'and radar pioneers realized that Sidon sets—renamed Golomb rulers by Solomon '
-                    'Golomb—describe the exact placement of telescope dishes needed to sample every '
-                    'spatial distance without wasting a single dish on duplicate measurements. '
-                    'Despite decades of supercomputer searches and cash prizes offered personally '
-                    'by Erdős, narrowing the tiny gap between √N and √N + N^(1/4) + 1 resisted '
-                    'every human attack. Today, between 2024 and 2026, a new generation passes the '
-                    'baton to collaborative human-AI proof work: using the Lean 4 proof '
-                    'assistant, researchers and AI agents translate delicate combinatorial bounds '
-                    'into machine-checked proofs where not a single hidden assumption can '
-                    'slip through.',
- 'easy_history_es': 'En 1932, el matemático húngaro Simon Sidon estudiaba cómo se comportan los '
-                    'armónicos musicales y las ondas trigonométricas cuando sus frecuencias se '
-                    'separan cuidadosamente. En Budapest se acercó a un joven Paul Erdős con un '
-                    'acertijo engañosamente sencillo: si eliges números enteros entre 1 y N de '
-                    'modo que ningún par sume exactamente lo mismo que otro par, ¿cuántos números '
-                    'puedes reunir como máximo? A primera vista, cualquiera puede anotar unos '
-                    'cuantos números válidos—como 1, 2, 4 y 8—duplicando cada paso. Sin embargo, '
-                    'duplicar agota el espacio casi de inmediato, mientras que apretar los números '
-                    'provoca una avalancha repentina de sumas repetidas. Seis años después, en '
-                    '1938, el matemático estadounidense James Singer descubrió mediante planos '
-                    'proyectivos finitos que es posible empacar cerca de √N números sin una sola '
-                    'colisión, y en 1941 Erdős y Paul Turán demostraron que jamás se puede superar '
-                    'el techo de √N + N^(1/4) + 1.\n\n'
-                    'Lo que nació como una curiosidad pura en servilletas de café pronto se '
-                    'convirtió en un pilar de la ingeniería moderna. En las décadas de 1950 y '
-                    '1960, los radioastrónomos y los pioneros del radar descubrieron que los '
-                    'conjuntos de Sidon—rebautizados como reglas de Golomb por Solomon Golomb—dan '
-                    'la posición exacta de las antenas para medir cada distancia espacial sin '
-                    'desperdiciar hardware en mediciones duplicadas. A pesar de décadas de '
-                    'búsquedas por supercomputadora y premios ofrecidos personalmente por Erdős, '
-                    'cerrar la brecha entre √N y √N + N^(1/4) + 1 resistió cada intento humano. '
-                    'Hoy, entre 2024 y 2026, una nueva generación entrega el relevo a la '
-                    'demostración formal humano-IA: mediante el asistente Lean 4, matemáticos y '
-                    'agentes de inteligencia artificial convierten estas cotas combinatorias en '
-                    'demostraciones verificadas por máquina sin margen para el error.',
+                     'force_b_sub': 'Produces |A|(|A|+1)/2 pairwise sums competing for slots',
+                     'threshold_title': 'Erdős–Turán–Lindström Barrier',
+                     'threshold_eq': '|A| < √N + N^(1/4) + 1',
+                     'threshold_sub': 'Upper bound: reaching or exceeding it forces a collision',
+                     'threshold_pass': 'Greedy Mian–Chowla prefix (|A| ≤ 20 at N = 500): 0 '
+                                       'collisions',
+                     'threshold_fail': 'Bound breach (|A| ≥ 29 at N = 500): duplicate sum forced',
+                     'caption': 'Visual Intuition Bridge Plate B.01-D: Interval horizon N versus '
+                                'candidate size |A| separates constructed Mian–Chowla sets, the '
+                                'search gap above greedy, and forced collisions above √N + '
+                                'N^(1/4) + 1.'},
+ 'act2_deepening': 'For a Sidon B₂ set A = {a_1 < ... < a_k} ⊂ [1, N], the k(k−1)/2 positive '
+                   'differences a_j − a_i are distinct integers in [1, N−1], giving k(k−1)/2 ≤ '
+                   'N − 1 and k ≤ √(2N). Erdős and Turán (1941) reduced the leading constant to 1 '
+                   'by averaging occupancy across sliding windows of width m ≈ ⌊N^(3/4)⌋ via '
+                   'Cauchy–Schwarz, yielding |A ∩ [1, N]| ≤ √N + O(N^(1/4)). Lindström (1969) '
+                   'refined the telescoping sum to |A ∩ [1, N]| < √N + N^(1/4) + 1 for all N ≥ 1. '
+                   'At N = 500, 22.3607 + 4.7287 + 1 = 28.0894, capping any Sidon subset at 28 '
+                   'elements. Greedy Mian–Chowla '
+                   'generation yields the 20-element set {1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, '
+                   '123, 148, 182, 204, 252, 290, 361, 401, 475} at N = 500 and 25 elements '
+                   '(ending at 822) at N = 900, while Singer (1938) packed q + 1 marks into [1, '
+                   'q² + q + 1] for prime powers q.',
+ 'act4_human_ai': 'Work on Sidon sets pairs finite backtrack search with analytic bounds. In '
+                  'Lean 4 (leanprover-community/mathlib4), the B₂ property on a finite set may be '
+                  'encoded as a decidable predicate on ordered pairs, separating search from '
+                  'kernel checking. Collaborative blueprints such as Terence Tao and coauthors\' '
+                  'Polynomial Freiman–Ruzsa project (teorth/pfr) break additive theorems into '
+                  'lemma graphs, while repositories such as anthropics/formal-math explore '
+                  'automated tactic search against Lean 4. Neither formalizes Erdős Problem #30, '
+                  'and this folio runs only an offline Python script; closing the gap between '
+                  'N^(1/4) and O(N^ε) still awaits a new mathematical argument.',
+ 'act4_deepening': 'To keep this worked example checkable offline, Folio B.01 ships with a '
+                   'standard-library Python script (bounties/bounty_m1_erdos_sidon_lean4.py) and '
+                   'a companion skill (skills/bounties/b01/SKILL.md). Language models often '
+                   'propose integer lists that hide a duplicate difference or step outside [1, '
+                   'N]. The script builds the Mian–Chowla sequence up to N, checks that candidate '
+                   'elements are distinct integers in [1, N], hashes all |A|(|A|+1)/2 unordered '
+                   'sums, and compares |A| against √N + N^(1/4) + 1. With --planted-defect, it '
+                   'runs three negative controls at N = 500: a 20-element set with collision 1 + '
+                   '7 = 4 + 4 = 8, a 31-element subset exceeding 28.0894, and a 22-element '
+                   'collision-free set reaching 593 > 500, exiting non-zero when all three fail.',
+ 'plain_es': 'En palabras sencillas, un conjunto de Sidon es una lista de enteros dentro de un '
+             'tramo—como del 1 al 500—donde ningún par repite la misma suma. Con {1, 2, 4, 8}, '
+             'las diez sumas posibles (incluyendo dobles como 4 + 4 = 8) son distintas; con {1, '
+             '2, 4, 7} chocan 1 + 7 = 8 y 4 + 4 = 8. Al meter más números en el intervalo, las '
+             'sumas disponibles se agotan. Paul Erdős ofreció premios a quien calculara cuántos '
+             'números caben como máximo sin provocar un solo choque. Esa misma condición define '
+             'las reglas de Golomb en interferometría de radio.',
+ 'deep_es': 'Un conjunto de Sidon B₂ con k elementos en [1, N] genera k(k+1)/2 sumas por pares '
+            'en [2, 2N] y k(k−1)/2 diferencias positivas en [1, N−1], todas distintas. Erdős y '
+            'Turán (1941) aplicaron Cauchy–Schwarz sobre ventanas de ancho m ≈ N^(3/4) para '
+            'obtener |A ∩ [1, N]| ≤ √N + O(N^(1/4)), y Bernt Lindström derivó en 1969 |A ∩ [1, '
+            'N]| < √N + N^(1/4) + 1 para todo N ≥ 1. En N = 500 esa cota vale 28.0894: '
+            'Mian–Chowla construye 20 elementos con 210 sumas únicas revisadas en Python (este '
+            'repositorio no ejecuta Lean 4), entre 21 y 28 queda una brecha sobre la regla voraz, '
+            'y desde 29 elementos el techo fuerza colisión.',
+ 'easy_history_title_en': 'How Pioneers Framed This Question: From 1932 Fourier Series & Golomb '
+                          'Rulers to Lean 4 Blueprints',
+ 'easy_history_title_es': 'Cómo se Forjó Esta Pregunta: De las Series de Fourier de 1932 a los '
+                          'Planos en Lean 4',
+ 'easy_history_en': 'In 1932, Simon Sidon was studying lacunary trigonometric series in Budapest '
+                    'when he asked Paul Erdős how many integers in [1, N] can avoid repeated '
+                    'pairwise sums. Powers of two (1, 2, 4, 8) avoid collisions but leave only '
+                    'O(log N) marks. In 1938, James Singer used finite projective planes over '
+                    'prime-power fields F_q to place q + 1 marks in [1, q² + q + 1], while Erdős '
+                    'and Turán (1941) and Lindström (1969) bounded every Sidon subset below √N + '
+                    'N^(1/4) + 1.\n\n'
+                    'Mid-century radio astronomers and Solomon Golomb linked these sets to '
+                    'non-redundant interferometer baselines. Despite decades of search and '
+                    "Erdős's $1,000 Problem #30 prize, lowering the 1/4 error exponent remains "
+                    'open. Between 2024 and 2026, Lean 4 blueprints (such as teorth/pfr) and '
+                    'formalization repositories (such as anthropics/formal-math) built workflows '
+                    'for checking additive-combinatorial lemmas.',
+ 'easy_history_es': 'En 1932, Simon Sidon estudiaba series trigonométricas lacunarias en Budapest '
+                    'cuando preguntó a Paul Erdős cuántos enteros entre 1 y N evitan sumas por '
+                    'pares repetidas. Las potencias de dos (1, 2, 4, 8) evitan choques pero '
+                    'crecen muy rápido. En 1938, James Singer usó planos proyectivos sobre F_q '
+                    '(con q potencia prima) para colocar q + 1 marcas en [1, q² + q + 1], '
+                    'mientras Erdős y Turán (1941) y Lindström (1969) acotaron todo conjunto de '
+                    'Sidon bajo √N + N^(1/4) + 1.\n\n'
+                    'A mediados del siglo XX, la radioastronomía y Solomon Golomb vincularon '
+                    'estos conjuntos—reglas de Golomb—con arreglos lineales de antenas sin líneas '
+                    'base duplicadas. Pese a décadas de cómputo y al premio de $1,000 del '
+                    'Problema #30, bajar el exponente 1/4 sigue abierto. Entre 2024 y 2026, '
+                    'planos en Lean 4 (como teorth/pfr) y repositorios como '
+                    'anthropics/formal-math mostraron cómo revisar lemas combinatorios por '
+                    'máquina.',
  'history_milestones': [{'year': '1932',
                          'who_en': 'Simon Sidon & Paul Erdős',
                          'who_es': 'Simon Sidon y Paul Erdős',
                          'title_en': 'The Collision-Free Sumset Question',
-                         'title_es': 'El Acertijo de las Sumas sin Choques',
-                         'summary_en': 'Sidon asks Erdős how many integers can fit in [1, N] if '
-                                       'every pair must sum to a unique total.',
+                         'title_es': 'La Pregunta de las Sumas sin Choques',
+                         'summary_en': 'Sidon asks Erdős how many integers fit in [1, N] when all '
+                                       'unordered pairwise sums are distinct.',
                          'summary_es': 'Sidon pregunta a Erdős cuántos enteros caben en [1, N] si '
-                                       'cada par debe sumar un total único.',
-                         'roadblock_en': 'Naive counting only gives √(2N); local clustering hides '
-                                         'tighter bounds.',
-                         'roadblock_es': 'El conteo simple solo da √(2N); el agrupamiento local '
-                                         'oculta cotas más finas.'},
+                                       'todas las sumas por pares son distintas.',
+                         'roadblock_en': 'Direct difference counting only yields k ≤ √(2N).',
+                         'roadblock_es': 'El conteo directo de diferencias solo da k ≤ √(2N).'},
                         {'year': '1938',
                          'who_en': 'James Singer',
                          'who_es': 'James Singer',
                          'title_en': 'Projective-Plane Difference Sets',
                          'title_es': 'Conjuntos de Diferencias en Planos Proyectivos',
-                         'summary_en': 'Constructs optimal Sidon sets over finite fields F_q, '
-                                       'packing p + 1 marks into span p² + p + 1.',
-                         'summary_es': 'Construye conjuntos de Sidon óptimos sobre cuerpos finitos '
-                                       'F_q, logrando p + 1 marcas en p² + p + 1.',
-                         'roadblock_en': 'Works only at prime-power lengths; leaves arbitrary '
-                                         'intervals [1, N] unresolved.',
-                         'roadblock_es': 'Solo funciona en potencias primas; deja abiertos los '
-                                         'intervalos arbitrarios [1, N].'},
-                        {'year': '1941',
-                         'who_en': 'Paul Erdős & Paul Turán',
-                         'who_es': 'Paul Erdős y Paul Turán',
-                         'title_en': 'The √N + N^(1/4) + 1 Sliding-Window Ceiling',
-                         'title_es': 'El Techo √N + N^(1/4) + 1 por Ventana Deslizante',
-                         'summary_en': 'Uses Cauchy–Schwarz variance over windows of width N^(3/4) '
-                                       'to show |A| ≤ √N + N^(1/4) + 1.',
-                         'summary_es': 'Aplica la varianza de Cauchy–Schwarz en ventanas de ancho '
-                                       'N^(3/4) para probar |A| ≤ √N + N^(1/4) + 1.',
-                         'roadblock_en': 'Cannot determine if the N^(1/4) error term is necessary '
-                                         'or an artifact of the proof.',
-                         'roadblock_es': 'No logra determinar si el término N^(1/4) es real o un '
-                                         'artefacto de la prueba.'},
+                         'summary_en': 'Constructs Sidon sets over F_q for prime powers q, '
+                                       'placing q + 1 marks inside [1, q² + q + 1].',
+                         'summary_es': 'Construye conjuntos de Sidon sobre F_q para potencias '
+                                       'primas q, logrando q + 1 marcas en [1, q² + q + 1].',
+                         'roadblock_en': 'Applies directly at prime-power spans rather than '
+                                         'arbitrary N.',
+                         'roadblock_es': 'Se aplica a longitudes de potencia prima y no a todo N.'},
+                        {'year': '1941 / 1969',
+                         'who_en': 'Paul Erdős, Paul Turán & Bernt Lindström',
+                         'who_es': 'Paul Erdős, Paul Turán y Bernt Lindström',
+                         'title_en': 'The √N + N^(1/4) + 1 Upper Envelope',
+                         'title_es': 'La Cota Superior √N + N^(1/4) + 1',
+                         'summary_en': 'Erdős–Turán (1941) show √N + O(N^(1/4)); Lindström '
+                                       '(1969) derives |A ∩ [1, N]| < √N + N^(1/4) + 1.',
+                         'summary_es': 'Erdős–Turán (1941) muestran √N + O(N^(1/4)); Lindström '
+                                       '(1969) deriva |A ∩ [1, N]| < √N + N^(1/4) + 1.',
+                         'roadblock_en': 'Leaves open whether the 1/4 exponent can drop to ε > 0.',
+                         'roadblock_es': 'Deja abierto si el exponente 1/4 puede bajar a ε > 0.'},
                         {'year': '1944',
                          'who_en': 'Abdul Majid Mian & Sarvadaman Chowla',
                          'who_es': 'Abdul Majid Mian y Sarvadaman Chowla',
                          'title_en': 'The Lexicographic Greedy B₂ Sequence',
                          'title_es': 'La Sucesión Voraz Lexicográfica B₂',
-                         'summary_en': 'Introduces the greedy rule (1, 2, 4, 8, 13, 21, 31, 45...) '
-                                       'that adds the first collision-free integer at each step.',
-                         'summary_es': 'Introduce la regla voraz (1, 2, 4, 8, 13, 21, 31, 45...) '
-                                       'que añade el primer entero sin colisión en cada paso.',
-                         'roadblock_en': 'Greedy choices lock in early gaps, falling below the √N '
-                                         'projective-plane optimum.',
-                         'roadblock_es': 'Las decisiones voraces bloquean huecos tempranos y '
-                                         'quedan por debajo del óptimo √N.'},
+                         'summary_en': 'Defines the greedy sequence (1, 2, 4, 8, 13, 21, 31, '
+                                       '45...) adding the smallest valid integer each step.',
+                         'summary_es': 'Define la sucesión voraz (1, 2, 4, 8, 13, 21, 31, 45...) '
+                                       'añadiendo el menor entero sin choques.',
+                         'roadblock_en': 'Greedy choices stall at 20 marks for N = 500, below '
+                                         'algebraic constructions.',
+                         'roadblock_es': 'La elección voraz queda en 20 marcas para N = 500, bajo '
+                                         'las construcciones algebraicas.'},
                         {'year': '2024–2026',
-                         'who_en': 'Terence Tao, Thomas Bloom & Anthropic Lean 4',
-                         'who_es': 'Terence Tao, Thomas Bloom y Anthropic Lean 4',
-                         'title_en': 'Zero-Sorry Machine-Checked Blueprints',
-                         'title_es': 'Planos Formales en Lean 4 con Cero Sorry',
-                         'summary_en': 'Combinatorial bounds and decidable B₂ checks move '
-                                       'into formal Lean 4 repositories with AI proof search.',
-                         'summary_es': 'Las cotas combinatorias y comprobaciones B₂ decidibles pasan '
-                                       'a repositorios formales en Lean 4 con búsqueda por IA.',
-                         'roadblock_en': 'Closing Erdős Problem #30 (N^(1/4) vs. N^ε) still awaits '
-                                         'a new analytic-combinatorial lemma.',
-                         'roadblock_es': 'Cerrar el Problema #30 de Erdős (N^(1/4) vs. N^ε) aún '
-                                         'aguarda un nuevo lema analítico-combinatorio.'}],
+                         'who_en': 'Terence Tao, Thomas Bloom & Lean 4 Projects',
+                         'who_es': 'Terence Tao, Thomas Bloom y Proyectos en Lean 4',
+                         'title_en': 'Open Registries & Machine-Checked Blueprints',
+                         'title_es': 'Catálogos Abiertos y Planos en Lean 4',
+                         'summary_en': 'erdosproblems.com tracks Problem #30 while teorth/pfr and '
+                                       'anthropics/formal-math formalize combinatorics in Lean 4.',
+                         'summary_es': 'erdosproblems.com registra el Problema #30 mientras '
+                                       'teorth/pfr y anthropics/formal-math usan Lean 4.',
+                         'roadblock_en': 'Problem #30 remains open awaiting a new analytic bound.',
+                         'roadblock_es': 'El Problema #30 sigue abierto a la espera de un nuevo '
+                                         'argumento analítico.'}],
  'toy_model_title_en': 'Try It in Your Head in 20 Seconds: A 4-Mark Ruler vs. a Sum Collision',
  'toy_model_title_es': 'Pruébalo en tu Cabeza en 20 Segundos: Una Regla de 4 Marcas frente a un '
                        'Choque de Sumas',
- 'toy_model_en': 'Pick four consecutive numbers: {1, 2, 3, 4}. Add the outer pair (1 + 4 = 5) and '
-                 'the inner pair (2 + 3 = 5). Boom—a collision! Those four numbers fail the Sidon '
-                 'B₂ test immediately. Now space them out by doubling: {1, 2, 4, 8}. Let us check '
-                 'all 10 possible pairs (including doubles): 1+1=2, 1+2=3, 2+2=4, 1+4=5, 2+4=6, '
-                 '4+4=8, 1+8=9, 2+8=10, 4+8=12, and 8+8=16. All 10 sums are 100% distinct! If you '
-                 'try to tighten the last mark from 8 down to 7—testing {1, 2, 4, 7}—you quickly '
-                 'spot that 4 + 4 = 8 and 1 + 7 = 8 collide at 8, so the greedy Mian–Chowla '
-                 'rule rejects 7 and picks 8. That tiny mental check is the exact engine running '
-                 'inside our verifier up to N = 500.',
- 'toy_model_es': 'Elige cuatro números consecutivos: {1, 2, 3, 4}. Suma el par exterior (1 + 4 = '
-                 '5) y el par interior (2 + 3 = 5). ¡Choque inmediato! Esos cuatro números fallan '
-                 'la prueba de Sidon B₂ al instante. Ahora sepáralos duplicando: {1, 2, 4, 8}. '
-                 'Revisemos los 10 pares posibles (incluyendo dobles): 1+1=2, 1+2=3, 2+2=4, 1+4=5, '
-                 '2+4=6, 4+4=8, 1+8=9, 2+8=10, 4+8=12 y 8+8=16. ¡Las 10 sumas son 100% distintas! '
-                 'Si intentas apretar el último número de 8 a 7 para probar {1, 2, 4, 7}, verás '
-                 'que 4 + 4 = 8 y 1 + 7 = 8 chocan en el 8; por eso la regla voraz de Mian–Chowla '
-                 'descarta el 7 y elige el 8. Ese mismo cálculo mental es el motor exacto que '
-                 'nuestro verificador ejecuta hasta N = 500.',
- 'act1_dropcap_es': 'En 1932, el matemático húngaro Simon Sidon planteó a Paul Erdős una pregunta '
-                    'nacida de las series de Fourier: ¿cuántos números enteros se pueden empacar '
-                    'dentro del intervalo [1, N] si cada suma por pares a_i + a_j (con i ≤ j) debe '
-                    'ser estrictamente distinta? Erdős y Paul Turán demostraron en 1941 que toda '
-                    'sucesión B₂ de este tipo satisface |A ∩ [1, N]| ≤ √N + N^(1/4) + 1, y Erdős '
-                    'ofreció una recompensa de 500 a 1,000 dólares (Problema de Erdős #30) a quien '
-                    'lograra demostrar o refutar si el término de error es O(N^ε)—o incluso '
-                    'determinar si |A ∩ [1, N]| = √N + O(1).',
- 'act1_body_es': 'Más de noventa años después, el término asintótico secundario exacto de los '
-                 'conjuntos de Sidon sigue siendo uno de los problemas abiertos más célebres de la '
-                 'combinatoria aditiva (registrado en vivo en el catálogo erdosproblems.com de '
-                 'Thomas Bloom como los Problemas #30 y #155). Sin embargo, lo que cambió entre '
-                 '2024 y 2026 es la forma en que los matemáticos humanos y los sistemas de IA '
-                 'abordan estas estructuras extremales. Al combinar construcciones voraces de '
-                 'Mian–Chowla y conjuntos de diferencias de Singer sobre cuerpos finitos con la '
-                 'verificación formal sin atajos (zero-sorry) en Lean 4—ejemplificada por el '
-                 'proyecto Polynomial Freiman–Ruzsa de Terence Tao (teorth/pfr) y los repositorios en Lean 4 de Anthropic (anthropics/fermats-last-theorem, anthropics/formal-math)—cada construcción candidata y cada lema de cota superior '
-                 'se verifica mecánicamente sin dejar cabos sueltos.',
- 'act1_stakes_es': 'Cuando los radioastrónomos construyen arreglos gigantescos de telescopios a lo '
-                   'largo de desiertos enteros, o los ingenieros diseñan radares de arreglo en '
-                   'fase para embarcaciones navales, enfrentan un cuello de botella físico severo: '
-                   'la interferencia mutua y el muestreo redundante de líneas base. Si dos pares '
-                   'de antenas receptoras comparten exactamente el mismo vector de separación, sus '
-                   'señales miden frecuencias espaciales de Fourier redundantes, desperdiciando '
-                   'millones de dólares en equipamiento. Una disposición óptima y no redundante de '
-                   'antenas es matemáticamente idéntica a una regla de Golomb o a un conjunto de '
-                   'Sidon B₂. Al colocar sensores en posiciones enteras cuyas diferencias por '
-                   'pares son estrictamente distintas, los astrónomos maximizan la apertura '
-                   'sintetizada mientras minimizan el número de sensores.\n'
+ 'toy_model_en': 'Test four consecutive integers: {1, 2, 3, 4}. The outer pair (1 + 4 = 5) and '
+                 'the inner pair (2 + 3 = 5) collide at 5, failing B₂. Now double each step: {1, '
+                 '2, 4, 8}. The 10 unordered pairwise sums—2, 3, 4, 5, 6, 8, 9, 10, 12, and '
+                 '16—are all distinct. Tightening 8 to 7 ({1, 2, 4, 7}) makes 4 + 4 = 8 and 1 + '
+                 '7 = 8 collide, so greedy Mian–Chowla skips 7 and picks 8. Our Python script '
+                 'applies this check up to N = 500.',
+ 'toy_model_es': 'Prueba cuatro enteros consecutivos: {1, 2, 3, 4}. El par exterior (1 + 4 = 5) '
+                 'y el interior (2 + 3 = 5) chocan en 5 y fallan B₂. Duplicando cada paso ({1, '
+                 '2, 4, 8}), las 10 sumas por pares—2, 3, 4, 5, 6, 8, 9, 10, 12 y 16—son '
+                 'distintas. Si bajas 8 a 7 ({1, 2, 4, 7}), chocan 4 + 4 = 8 y 1 + 7 = 8; por '
+                 'eso Mian–Chowla descarta 7 y elige 8. Nuestro script en Python aplica ese '
+                 'chequeo hasta N = 500.',
+ 'act1_dropcap_es': 'En 1932, Simon Sidon planteó a Paul Erdős una pregunta de series de '
+                    'Fourier: ¿cuántos enteros caben en [1, N] si cada suma por pares a_i + a_j '
+                    '(con i ≤ j) es distinta? Erdős y Paul Turán mostraron en 1941 que todo '
+                    'conjunto B₂ cumple |A ∩ [1, N]| ≤ √N + O(N^(1/4)), refinado en 1969 por '
+                    'Bernt Lindström a |A ∩ [1, N]| < √N + N^(1/4) + 1. El Problema #30 de Erdős '
+                    'ofrece $1,000 por decidir si el término de error es O(N^ε) para todo ε > 0, o incluso O(1).',
+ 'act1_body_es': 'Noventa años después, el término secundario de los conjuntos de Sidon sigue '
+                 'abierto (en erdosproblems.com de Thomas Bloom como Problemas #30 y #155). Entre '
+                 '2024 y 2026, proyectos en Lean 4—como Polynomial Freiman–Ruzsa de Terence Tao '
+                 'y coautores (teorth/pfr) y los repositorios de Anthropic '
+                 '(anthropics/fermats-last-theorem, anthropics/formal-math)—mostraron cómo '
+                 'revisar lemas combinatorios con un núcleo de tipos. Este folio no ejecuta Lean '
+                 '4, no compila esos repositorios ni aborda el Problema #30: su chequeo es un '
+                 'script local en Python.',
+ 'act1_stakes_es': 'En interferometría lineal de radio, ubicar receptores en marcas enteras '
+                   'muestrea frecuencias espaciales dadas por diferencias entre pares. Si las '
+                   'diferencias por pares son distintas, forman una regla de Golomb—o conjunto de '
+                   'Sidon B₂—y k receptores miden k(k−1)/2 líneas base sin pares redundantes.\n'
                    '\n'
-                   'No obstante, determinar la capacidad teórica exacta de estos arreglos libres de '
-                   'colisiones ha frustrado a los matemáticos durante casi un siglo. En 1941, Paul '
-                   'Erdős y Paul Turán demostraron que ningún conjunto de Sidon en el intervalo '
-                   '[1, N] puede contener más de √N + N^(1/4) + 1 enteros, pero saber si el techo '
-                   'verdadero es √N + O(1) o permite una oscilación de orden N^(1/4) sigue siendo '
-                   'un reto abierto de 1,000 dólares en el registro erdosproblems.com de Thomas '
-                   'Bloom (Problema #30). Hoy, el desafío ha pasado del papel y lápiz al crisol de '
-                   'Durante 2024–2026, repositorios abiertos como formal-math de Anthropic y '
-                   'teorth/pfr de Terence Tao mostraron cómo verificar argumentos combinatorios '
-                   'en Lean 4, aunque ninguno trata específicamente de conjuntos de Sidon. El '
-                   'propio AI Mathematical Olympiad (AIMO) Prize cerró el 16 de septiembre de 2026 '
-                   '(con ~$1.62M otorgados en AIMO 1–3 y el Proof Pilot) al reorientar XTX Markets '
-                   'su filantropía hacia Lean FRO, Mathlib y los tres retos de investigación de SAIR. '
-                   'Traducir estos delicados argumentos combinatorios a planos '
-                   'verificados en Lean 4 asegura que ningún caso extremo comprometa los algoritmos '
-                   'de radar y arreglos de espacio profundo.',
- 'pullquote_es': 'Un conjunto de Sidon es un cristal matemático donde cada par de átomos proyecta '
-                 'una sombra única; Lean 4 transforma la búsqueda de esos cristales de un frágil '
-                 'conteo manual a una verificación de compilador infalible.',
- 'act2_intuition_es': '¿Por qué un subconjunto de Sidon dentro de {1, ..., N} jamás puede superar '
-                      'aproximadamente √N elementos? Porque k elementos generan k(k-1)/2 '
-                      'diferencias positivas por pares a_j - a_i, y todas esas diferencias deben '
-                      'caber dentro de {1, ..., N-1} sin una sola colisión. Al refinar ese conteo '
-                      'del palomar sobre intervalos deslizantes de longitud m ≈ N^(3/4), Erdős y '
-                      'Turán comprimieron el excedente hasta N^(1/4) + 1.',
- 'act2_analogy_es': 'Analogía cotidiana: Imagina una antigua ferretería con una pared de casilleros '
-                    'numerados del 1 al 2N, donde recibes un juego de pesas de bronce numeradas. '
-                    'Cada vez que sacas dos pesas de tu bolsillo y las colocas juntas en una '
-                    'balanza de platillos, su peso combinado corresponde a un casillero específico '
-                    'donde debes guardar un recibo. La estricta ley B₂ de Sidon—que establece que '
-                    'a_i + a_j = a_k + a_l implica (i, j) = (k, l)—es una regla inquebrantable de '
-                    'la tienda: ningún casillero puede contener jamás más de un recibo. Si llevas '
-                    'k pesas distintas, probar cada par y cada combinación consigo misma genera '
-                    'exactamente k(k+1)/2 recibos distintos. El horizonte del intervalo N '
-                    'representa el tamaño de tu bolsillo, limitando el valor máximo de cualquier '
-                    'pesa individual. El techo de Erdős–Turán √N + N^(1/4) + 1 representa la '
-                    'capacidad física de la pared de casilleros. Si intentas llevar más de 28 '
-                    'pesas en un bolsillo de tamaño 500, los recibos aritméticos proliferan tan '
-                    'rápido que dos combinaciones distintas se ven matemáticamente forzadas a caer '
-                    'en el mismo casillero, provocando al instante un choque de inventario y '
-                    'rompiendo el equilibrio de la tienda.',
- 'act2_plain_primer_es': 'Para observar esta aritmética libre de colisiones en acción, nuestra '
-                         'consola interactiva ofrece dos controles sencillos. El primer control '
-                         'ajusta el Horizonte del Intervalo N desde 100 hasta 900, ampliando el '
-                         'campo numérico donde puedes colocar números enteros. A medida que '
-                         'expandes N, la cota superior teórica de Erdős–Turán sube suavemente de '
-                         '13.16 a 36.48, calculando el número máximo de elementos que el intervalo '
-                         'podría albergar jamás. El segundo control ajusta la Cardinalidad del '
-                         'Conjunto Candidato |A|, determinando cuántos números intentas empacar en '
-                         'ese espacio. En la configuración de referencia con N = 500 y |A| = 20, '
-                         'el algoritmo voraz de Mian–Chowla genera con éxito 210 sumas por pares '
-                         'completamente distintas con cero colisiones, manteniéndose a salvo bajo '
-                         'el techo teórico de 28.09. Pero si arrastras el control de cardinalidad '
-                         'por encima de 29, o pulsas el botón [⚡ Counterfactual Knockout], fuerzas '
-                         'demasiadas pesas dentro de un espacio finito. La barrera del palomar '
-                         'dispara al instante un choque obligatorio de sumas: dos pares distintos '
-                         'producen el mismo total, el invariante de Lean 4 falla y la insignia '
-                         'pasa de APROBADO a alerta roja de COLISIÓN.',
- 'act2_deepening_es': 'La mecánica matemática rigurosa detrás de la cota de Erdős–Turán revela una '
-                      'interacción exquisita entre combinatoria, análisis armónico y acotación de '
-                      'varianza. Si un subconjunto A = {a_1 < a_2 < ... < a_k} ⊂ [1, N] es un '
-                      'conjunto de Sidon B₂, las k(k-1)/2 diferencias positivas a_j - a_i deben ser '
-                      'enteros estrictamente distintos dentro del intervalo [1, N-1]. Una '
-                      'comparación directa por el principio del palomar arroja k(k-1)/2 ≤ N - 1, lo '
-                      'que implica k ≤ √(2N) ≈ 1.414 √N. Sin embargo, Paul Erdős y Paul Turán '
-                      'abatieron esta constante holgada en 1941 mediante una ingeniosa técnica de '
-                      'varianza en ventana deslizante. Al dividir el intervalo [1, N] en '
-                      'subintervalos traslapados de ancho m ≈ ⌊N^(3/4)⌋ y analizar la función '
-                      'indicadora de A mediante la desigualdad de Cauchy–Schwarz, demostraron que '
-                      'las fluctuaciones locales de densidad no pueden conspirar para superar el '
-                      'conteo global de diferencias. Esto redujo la envolvente superior asintótica '
-                      'a |A ∩ [1, N]| ≤ √N + N^(1/4) + 1. En nuestro horizonte de referencia N = '
-                      '500, esta fórmula produce 22.3607 + 4.7287 + 1 = 28.0894, lo que significa '
-                      'que ningún conjunto de Sidon puede superar los 28 elementos. Mientras tanto, '
-                      'la generación voraz de Mian–Chowla añade iterativamente el menor entero c '
-                      'cuyas sumas por pares evitan colisiones previas, produciendo la sucesión '
-                      '{1, 2, 4, 8, 13, 21, 31, 45, 66, 81, 97, 123, 148, 182, 204, 252, 290, 361, '
-                      '401, 475}, con exactamente 20 elementos. Las construcciones en planos '
-                      'proyectivos de James Singer sobre cuerpos finitos logran p + 1 elementos '
-                      'dentro de [1, p² + p + 1], igualando el término principal √N y probando que '
-                      'la cota de Erdős es asintóticamente ajustada.',
- 'act4_human_ai_es': 'La búsqueda moderna de conjuntos de Sidon extremales y reglas de Golomb '
-                     'muestra un poderoso cambio de paradigma en las matemáticas colaborativas. '
-                     'Durante décadas, los investigadores dependieron de búsquedas exhaustivas '
-                     'aisladas en Fortran o C++ para descubrir reglas óptimas, dejando los '
-                     'resultados expuestos a sutiles errores de índice y discrepancias de '
-                     'compilación. Hoy en día, los matemáticos humanos establecen conjeturas '
-                     'estructurales de alto nivel—como determinar si el término de error '
-                     'secundario en el Problema #30 de Erdős puede afinarse de N^(1/4) a '
-                     'O(N^ε)—mientras los sistemas abiertos de IA y los asistentes de demostración '
-                     'exploran el espacio combinatorio. Plataformas como el demostrador de '
-                     'teoremas Lean 4 (leanprover-community/mathlib4) permiten formalizar el '
-                     'axioma B₂ de sumas distintas como una proposición decidible sobre conjuntos '
-                     'finitos (Decidable (∀ i j k l, a i + a j = a k + a l → (i = k ∧ j = l) ∨ (i '
-                     '= l ∧ j = k))). Una vez formalizado, los agentes de razonamiento de IA '
-                     'desarrollados en la iniciativa formal-math de Anthropic y en el proyecto '
-                     'Polynomial Freiman–Ruzsa de Terence Tao pueden resolver autónomamente '
-                     'cientos de submetas inductivas y verificar lemas de acotación sin un solo '
-                     'atajo sorry. Esta simbiosis transforma la teoría aditiva de números: las '
-                     'mentes humanas dirigen la arquitectura conceptual y las heurísticas de '
-                     'frontera, mientras la IA y Lean 4 aseguran que cada regla candidata y cada '
-                     'paso asintótico queden mecánicamente comprobados contra cualquier error '
-                     'lógico.',
- 'act4_deepening_es': 'Para mantener una integridad científica inquebrantable en las entregas de '
-                      'retos abiertos, la plataforma Informatico acompaña cada monografía '
-                      'interactiva con un verificador determinista en Python '
-                      '(bounties/bounty_m1_erdos_sidon_lean4.py) y una guía ejecutable '
-                      'independiente de proveedor (SKILL.md). En la investigación matemática, los '
-                      'modelos de inteligencia artificial suelen sufrir alucinaciones '
-                      'sutiles—fabricando reglas de Golomb de apariencia plausible que contienen '
-                      'diferencias duplicadas, o aplicando mal la notación asintótica al confundir '
-                      'o(√N) con O(N^(1/4)). El motor de verificación autónomo en Python actúa '
-                      'como un guardián incorruptible. En menos de cincuenta milisegundos, ejecuta '
-                      'rutinas puras de la biblioteca estándar que calculan el conjunto suma '
-                      'triangular exacto A + A, evalúan las |A|(|A|+1)/2 sumas por pares y '
-                      'comprueban que la cardinalidad del conjunto de sumas coincida exactamente '
-                      'con el conteo teórico, detectando al instante cualquier colisión. Al mismo '
-                      'tiempo, contrasta el conjunto candidato contra la fórmula exacta de '
-                      'Erdős–Turán √N + N^(1/4) + 1. Si un agente intenta enviar un defecto '
-                      'sembrado—como una regla inflada artificialmente con sumas repetidas, un '
-                      'desfase de frontera o una cota relajada que viole Cauchy–Schwarz—el '
-                      'verificador se detiene con una traza explícita de error y un código de '
-                      'salida distinto de cero. Al integrar estas pruebas rigurosas en el consejo '
-                      'de revisión multifamilia, el sistema asegura que cada demostración '
-                      'educativa y contribución de investigación cumpla con los estándares de '
-                      'verificación formal de Lean 4, impidiendo que afirmaciones espurias o '
-                      'atajos no verificados contaminen la literatura matemática abierta.',
- 'sidenote_1_es': {'kicker': 'NOTA AL MARGEN B.01-A · NOCAUT CONTRAFACTUAL',
-                   'body': 'Si relajas el axioma B₂ de sumas distintas o fuerzas |A| > √N + N^(1/4) '
-                           '+ 1 dentro de [1, N], la desigualdad de varianza de ventana deslizante '
-                           'colapsa y aparecen de inmediato diferencias por pares duplicadas.'},
+                   'Hallar la capacidad asintótica de estos conjuntos sigue abierto desde los '
+                   'años treinta. Erdős y Turán (1941) obtuvieron |A ∩ [1, N]| ≤ √N + O(N^(1/4)) '
+                   'y Lindström (1969) derivó |A ∩ [1, N]| < √N + N^(1/4) + 1 para todo N. '
+                   'Trabajos posteriores redujeron ligeramente la constante frente a N^(1/4) para '
+                   'N grande, pero rebajar el exponente 1/4 sigue siendo un reto abierto de '
+                   '$1,000 en erdosproblems.com (Problema #30). Durante 2024–2026, '
+                   'anthropics/formal-math y teorth/pfr mostraron cómo revisar argumentos '
+                   'combinatorios en Lean 4, aunque ninguno trata conjuntos de Sidon. El premio '
+                   'AIMO cerró el 16 de septiembre de 2026 (~$1.62M otorgados) al reorientar XTX '
+                   'Markets fondos hacia Lean FRO, Mathlib y SAIR.',
+ 'pullquote_es': 'En un conjunto de Sidon, cada par no ordenado de enteros deja una suma única; '
+                 'un script breve revisa un candidato finito en milisegundos, mientras la brecha '
+                 'asintótica sigue abierta.',
+ 'act2_intuition_es': '¿Por qué un subconjunto de Sidon en {1, ..., N} no supera cerca de √N '
+                      'elementos? Porque k elementos producen k(k−1)/2 diferencias positivas '
+                      'a_j − a_i dentro de {1, ..., N−1} sin repetición. Promediar en ventanas '
+                      'de ancho m ≈ N^(3/4) ajusta el techo a √N + N^(1/4) + 1.',
+ 'act2_analogy_es': 'Imagina casilleros numerados del 2 al 2N y una bolsa de '
+                    'pesas con enteros distintos entre 1 y N. Cada par de pesas (o una pesa '
+                    'consigo misma) deja un recibo en el casillero de su suma. La regla B₂—para '
+                    'i ≤ j y k ≤ l, a_i + a_j = a_k + a_l implica (i, j) = (k, l)—permite a lo '
+                    'sumo un recibo por casillero. Con k pesas hay k(k+1)/2 recibos. En N = 500, '
+                    '√500 + 500^(1/4) + 1 ≈ 28.0894 muestra que 29 o más pesas en [1, 500] '
+                    'fuerzan recibos repetidos.',
+ 'act2_plain_primer_es': 'La consola ofrece dos controles. El Horizonte N va de 100 a 900 y '
+                         'eleva √N + N^(1/4) + 1 de 14.1623 (en N = 100) a 36.4772 (en N = 900). '
+                         'La Cardinalidad |A| va de 10 a 40 en tres regímenes. Hasta el conteo '
+                         'voraz |A_MC(N)| (20 en N = 500, con 210 sumas distintas), el prefijo '
+                         'de Mian–Chowla entrega un conjunto explícito sin choques. Entre 21 y '
+                         '28 (en N = 500), la regla voraz no construye ese tamaño, aunque la '
+                         'cota superior tampoco lo descarta. Con |A| en 29 o más en N = 500 (o '
+                         'pulsando [⚡ Counterfactual Axiom-Knockout] con |A| = 31), se rebasa '
+                         '28.0894 y una colisión resulta forzosa.',
+ 'act2_deepening_es': 'Si A = {a_1 < ... < a_k} ⊂ [1, N] es un conjunto de Sidon B₂, sus k(k−1)/2 '
+                      'diferencias positivas a_j − a_i son enteros distintos en [1, N−1], dando '
+                      'k(k−1)/2 ≤ N − 1 y k ≤ √(2N). Erdős y Turán (1941) bajaron la constante '
+                      'principal a 1 promediando en ventanas de ancho m ≈ ⌊N^(3/4)⌋ con '
+                      'Cauchy–Schwarz: |A ∩ [1, N]| ≤ √N + O(N^(1/4)). Lindström (1969) afinó la '
+                      'suma telescópica a |A ∩ [1, N]| < √N + N^(1/4) + 1 para todo N ≥ 1. En N = '
+                      '500, 22.3607 + 4.7287 + 1 = 28.0894 limita todo conjunto de Sidon a 28 '
+                      'elementos. La sucesión voraz de Mian–Chowla da los 20 elementos {1, 2, 4, '
+                      '8, 13, 21, 31, 45, 66, 81, 97, 123, 148, 182, 204, 252, 290, 361, 401, '
+                      '475} en N = 500 y 25 elementos (hasta 822) en N = 900, mientras Singer '
+                      '(1938) colocó q + 1 marcas en [1, q² + q + 1] para potencias primas q.',
+ 'act4_human_ai_es': 'El estudio de conjuntos de Sidon combina búsqueda finita con cotas '
+                     'analíticas. En Lean 4 (leanprover-community/mathlib4), la propiedad B₂ '
+                     'finita puede escribirse como predicado decidible sobre pares ordenados, '
+                     'separando búsqueda y núcleo. Planos colaborativos como teorth/pfr de '
+                     'Terence Tao y coautores dividen teoremas aditivos en grafos de lemas, '
+                     'mientras anthropics/formal-math explora tácticas automatizadas frente a '
+                     'Lean 4. Ninguno formaliza el Problema #30 de Erdős, y este folio solo '
+                     'ejecuta Python fuera de línea; bajar N^(1/4) a O(N^ε) requiere una idea '
+                     'matemática nueva.',
+ 'act4_deepening_es': 'Para mantener este ejemplo revisable fuera de línea, el Folio B.01 '
+                      'incluye un script en Python estándar '
+                      '(bounties/bounty_m1_erdos_sidon_lean4.py) y una guía '
+                      '(skills/bounties/b01/SKILL.md). Los modelos de lenguaje suelen sugerir '
+                      'listas con diferencias repetidas o marcas fuera de [1, N]. El script '
+                      'construye Mian–Chowla hasta N, valida enteros distintos en [1, N], '
+                      'calcula las |A|(|A|+1)/2 sumas por pares y compara |A| con √N + N^(1/4) + '
+                      '1. Con --planted-defect ejecuta tres controles negativos en N = 500: 20 '
+                      'elementos con colisión 1 + 7 = 4 + 4 = 8, 31 elementos que rebasan '
+                      '28.0894 y 22 elementos sin choques que llegan a 593 > 500, saliendo con '
+                      'código distinto de cero al detectar los tres fallos.',
+ 'sidenote_1_es': {'kicker': 'NOTA AL MARGEN B.01-A · TRES REGÍMENES EN CONSOLA',
+                   'body': 'En N = 500, |A| ≤ 20 se construye como prefijo de Mian–Chowla; 21 ≤ '
+                           '|A| ≤ 28 cae en la brecha sobre la regla voraz pero bajo 28.0894; y '
+                           '|A| ≥ 29 rebasa la cota superior y fuerza colisión.'},
  'sidenote_2_es': {'kicker': 'NOTA AL MARGEN B.01-B · CONJUNTOS DE SINGER VS. MIAN–CHOWLA',
-                   'body': 'Mientras la sucesión voraz de Mian–Chowla alcanza |A(500)| = 20 sin '
-                           'búsqueda anticipada, las construcciones de planos proyectivos de '
-                           'Singer sobre potencias primas p² + p + 1 empacan hasta p + 1 elementos '
-                           'cerca de la frontera √N.'},
- 'walkthrough_es': ['Configura el Horizonte del Intervalo N = 500 y la Cardinalidad Candidata |A| '
-                    '= 20: verifica que el conjunto voraz de Mian–Chowla logra 210 sumas por pares '
-                    'únicas por debajo de la cota de Erdős–Turán de 28.09.',
-                    'Arrastra la Cardinalidad Candidata |A| por encima de 29 con N = 500 (o pulsa '
-                    '[⚡ Counterfactual Axiom-Knockout]): observa cómo el techo del palomar de '
-                    'Erdős–Turán dispara una colisión obligatoria de sumas.',
-                    'Desliza N hasta 900: observa cómo la envolvente teórica √N + N^(1/4) + 1 '
-                    'escala hasta 36.48 mientras la cota inferior voraz de Mian–Chowla alcanza 26 '
-                    'elementos libres de colisiones.'],
- 'steps_es': ['Etapa 1: Generación Voraz Lexicográfica de Mian–Chowla — Añade iterativamente el '
-              'menor entero c ∈ [1, N] cuyas sumas por pares {c + a : a ∈ A} ∪ {2c} sean '
-              'completamente disjuntas de todas las sumas registradas previamente.',
-              'Etapa 2: Empaquetamiento Cuadrático de Diferencias y Barrera del Palomar — Comprueba '
-              'que k = |A| elementos generan k(k+1)/2 sumas distintas en [2, 2N] y k(k-1)/2 '
-              'diferencias positivas distintas en [1, N-1].',
-              'Etapa 3: Cota de Varianza en Ventana Deslizante de Erdős–Turán — Aplica '
-              'Cauchy–Schwarz a los conteos de ocupación en intervalos de ancho m = ⌊N^(3/4)⌋ para '
-              'acotar |A ∩ [1, N]| ≤ √N + N^(1/4) + 1.',
-              'Etapa 4: Comprobación Decidible de Finset en Lean 4 — Codifica la verificación '
-              'finita de colisiones B₂ como una proposición decidible (by decide / norm_num) para '
-              'que cualquier contraejemplo candidato o regla de cota inferior se verifique sin '
-              'sorry.'],
- 'rules_es': ['Invariante de Unicidad de Sumas por Pares: Para todo subconjunto finito A ⊂ [1, N], '
-              'el conjunto suma A + A debe tener cardinalidad exactamente |A|(|A| + 1) / 2; una '
-              'sola suma duplicada falsifica de inmediato la propiedad B₂.',
-              'Envolvente Asintótica de Erdős–Turán: Todo conjunto de Sidon válido en [1, N] debe '
-              'satisfacer |A| ≤ √N + N^(1/4) + 1 (en N = 500, |A_MC| = 20 ≤ 28.0933; en N = 900, '
-              'la cota es 36.4772).',
-              'Umbral Contrafactual de Colisión: Forzar la cardinalidad candidata |A| por encima de '
-              'la envolvente de Erdős–Turán obliga al menos a una colisión de diferencias por el '
-              'principio del palomar (a_i + a_j = a_k + a_l) vía Cauchy–Schwarz.'],
- 't0_t1_certified_es': ['Generador determinista de la sucesión voraz B₂ de Mian–Chowla y '
-                        'verificador exacto O(|A|²) de colisiones de sumas por pares en '
-                        'bounties/bounty_m1_erdos_sidon_lean4.py (tiempo de ejecución < 0.05 s).',
-                        'Verificación numérica exacta de la cota superior de Erdős–Turán (1941) '
-                        '√N + N^(1/4) + 1 a lo largo de N ∈ [100, 900] con cero dependencias.',
-                        'Puente arquitectónico y pedagógico directo hacia los repositorios abiertos '
-                        'de Lean 4 de Anthropic (anthropics/formal-math y '
-                        'anthropics/fermats-last-theorem) y el plano teorth/pfr de Terence Tao.'],
- 't2_t3_open_horizon_es': ['Problema de Erdős #30 (premio vigente de $1,000 en erdosproblems.com/30): '
-                           'Determinar si |A ∩ [1, N]| = √N + O(N^ε) para todo ε > 0 (o afinar '
-                           'el exponente N^(1/4) de 1941 en un artículo público verificado en Lean 4).',
-                           'Contexto histórico y ruta sucesora (AIMO cerró 2026-09-16): XTX Markets '
-                           'concluyó el premio AIMO en septiembre de 2026 y reorientó los fondos '
-                           'hacia Lean FRO, Mathlib y las competencias SAIR.']}
+                   'body': 'Mian–Chowla alcanza |A_MC(500)| = 20 sin búsqueda anticipada, '
+                           'mientras Singer para potencias primas q coloca q + 1 marcas en [1, '
+                           'q² + q + 1] (con q = 19 caben 20 marcas en [1, 381]).'},
+ 'walkthrough_es': ['Configura Horizonte N = 500 y Cardinalidad |A| = 20: revisa que el prefijo '
+                    'de Mian–Chowla logra 210 sumas por pares únicas bajo 28.0894.',
+                    'Mueve |A| entre 21 y 28 en N = 500 para ver la brecha sobre el piso voraz, '
+                    'y sube |A| a 29 o más (o pulsa [⚡ Counterfactual Axiom-Knockout] en |A| = '
+                    '31) para rebasar 28.0894 y forzar colisión.',
+                    'Desliza N hasta 900: observa cómo √N + N^(1/4) + 1 sube de 14.1623 (en N = '
+                    '100) a 36.4772 mientras Mian–Chowla alcanza 25 elementos sin colisiones.'],
+ 'steps_es': ['Etapa 1: Generación Voraz Lexicográfica de Mian–Chowla — Añade el menor entero '
+              'c ∈ [1, N] cuyas sumas {c + a : a ∈ A} ∪ {2c} eviten las sumas previas.',
+              'Etapa 2: Empaquetamiento Cuadrático de Sumas — Revisa que k = |A| enteros '
+              'distintos en [1, N] generen k(k+1)/2 sumas distintas en [2, 2N].',
+              'Etapa 3: Cota Superior de Erdős–Turán–Lindström — Aplica Cauchy–Schwarz en '
+              'ventanas de ancho m ≈ ⌊N^(3/4)⌋ para acotar |A ∩ [1, N]| < √N + N^(1/4) + 1.',
+              'Etapa 4: Revisión Finita B₂ — Evalúa los pares no ordenados en Python O(|A|²) '
+              '(chequeo expresable sobre Finset en Lean 4, aunque aquí no se ejecuta Lean 4).'],
+ 'rules_es': ['Invariante de Unicidad de Sumas por Pares: Para todo subconjunto de Sidon B₂ A ⊂ [1, N], el conjunto suma '
+              'A + A sobre pares no ordenados tiene tamaño |A|(|A| + 1) / 2; una suma repetida '
+              'rompe B₂.',
+              'Cota Superior de Erdős–Turán–Lindström: Todo conjunto de Sidon en [1, N] cumple '
+              '|A| < √N + N^(1/4) + 1 (en N = 500, |A_MC| = 20 < 28.0894; en N = 900, |A_MC| = 25 '
+              '< 36.4772).',
+              'Umbral de Colisión Forzada: Elegir |A| ≥ √N + N^(1/4) + 1 en [1, N] fuerza al '
+              'menos una suma repetida a_i + a_j = a_k + a_l entre pares distintos.'],
+ 't0_t1_certified_es': ['Generador determinista B₂ de Mian–Chowla, validación de intervalo y '
+                        'verificador O(|A|²) en bounties/bounty_m1_erdos_sidon_lean4.py (con '
+                        'controles negativos --planted-defect).',
+                        'Evaluación numérica de la cota de Erdős–Turán–Lindström √N + N^(1/4) + 1 '
+                        'en N ∈ [100, 900] con la biblioteca estándar de Python.',
+                        'Enlaces de contexto a repositorios públicos en Lean 4 '
+                        '(anthropics/formal-math, anthropics/fermats-last-theorem y teorth/pfr; '
+                        'no compilados aquí).'],
+ 't2_t3_open_horizon_es': ['Problema de Erdős #30 (premio abierto de $1,000 en '
+                           'erdosproblems.com/30): Determinar si |A ∩ [1, N]| = √N + O(N^ε) para '
+                           'todo ε > 0, rebajando el exponente 1/4 de Erdős y Turán (1941).',
+                           'Contexto histórico (AIMO cerró 2026-09-16): XTX Markets concluyó el '
+                           'premio AIMO en septiembre de 2026 y reorientó apoyo hacia Lean FRO, '
+                           'Mathlib y SAIR.']}
