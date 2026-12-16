@@ -12,7 +12,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Prize / Challenge**: GRAND CHALLENGE B.05 (P-2) · PYSR + PYSINDY + DEDALUS
 - **Official Registry**: [MilesCranmer/PySR (Symbolic Regression)](https://github.com/MilesCranmer/PySR)
 - **Governing Equation**: `u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| < λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)`
-- **Proof harness (computes the reference results; no planted-defect mode yet)**: `python bounties/bounty_p2_pysr_pysindy_pde_discovery.py`
+- **Proof harness (computes the reference results; supports --planted-defect)**: `python bounties/bounty_p2_pysr_pysindy_pde_discovery.py`
 - **Primary Scite Anchor DOI**: https://doi.org/10.1073/pnas.1517384113 (Scite Report: https://scite.ai/reports/10.1073/pnas.1517384113)
 
 ## 2. Falsification Rules

@@ -3548,6 +3548,9 @@ def _build_bounty_skill_and_verifier(bounty: dict) -> tuple[str, str, str]:
     primary_doi = bounty["primary_doi"]
     reg_name, reg_url = bounty["external_links"][0]
     py_filename = f"verify_{slug}_{skill_name.replace('-', '_')}.py"
+    v_path = ROOT / bounty["verifier_script"]
+    has_pd = v_path.is_file() and "--planted-defect" in v_path.read_text(encoding="utf-8")
+    pd_note = "supports --planted-defect" if has_pd else "no planted-defect mode yet"
     skill_md = (
         f"---\nname: {skill_name}\n"
         f"description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for {fid} ({bid}): {bounty['title']}. The proof harness is {bounty['verifier_script']}.\n"
@@ -3560,7 +3563,7 @@ def _build_bounty_skill_and_verifier(bounty: dict) -> tuple[str, str, str]:
         f"- **Prize / Challenge**: {bounty['badge_en']}\n"
         f"- **Official Registry**: [{reg_name}]({reg_url})\n"
         f"- **Governing Equation**: `{bounty['governing_law']}`\n"
-        f"- **Proof harness (computes the reference results; no planted-defect mode yet)**: `python {bounty['verifier_script']}`\n"
+        f"- **Proof harness (computes the reference results; {pd_note})**: `python {bounty['verifier_script']}`\n"
         f"- **Primary Scite Anchor DOI**: https://doi.org/{primary_doi} (Scite Report: https://scite.ai/reports/{primary_doi})\n\n"
         f"## 2. Falsification Rules\n"
         f"{rules_md}\n\n"
