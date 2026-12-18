@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_longform_folios as B  # noqa: E402
+from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.timegravity import (  # noqa: E402
     BOUNDARY_EN,
     BOUNDARY_ES,
@@ -2500,8 +2501,8 @@ def spine(page: dict) -> str:
             {bi("h3", "§ II.1 · The derivation the verifier runs, in four stages", "§ II.1 · La derivación que corre el verificador, en cuatro etapas")}
             <div class="tp-theorem-box" role="region" aria-label="Governing equations and verifier">
               <span class="tp-kicker" data-en="GEODESIC WITH NO FORCE TERM · TIME &amp; GRAVITY T.01" data-es="GEODÉSICA SIN TÉRMINO DE FUERZA · TIEMPO Y GRAVEDAD T.01">GEODESIC WITH NO FORCE TERM · TIME &amp; GRAVITY T.01</span>
-              <p class="tp-theorem-eq"><code>d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g</code></p>
-              <p class="tp-theorem-meta"><strong>Kernel:</strong> <code>tools/timegravity_kernel.py</code> · <strong>Verifier:</strong> <code>{page['verifier']}</code> · <strong>Generator:</strong> <code>{page['generator']}</code></p>
+              <p class="tp-theorem-eq tp-theorem-eq--mathml">{get_cached_formula_mathml("d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g")}</p>
+              <p class="tp-theorem-meta"><strong data-en="Kernel:" data-es="Núcleo:">Kernel:</strong> <code>tools/timegravity_kernel.py</code> · <strong data-en="Verifier:" data-es="Verificador:">Verifier:</strong> <code>{page['verifier']}</code> · <strong data-en="Generator:" data-es="Generador:">Generator:</strong> <code>{page['generator']}</code></p>
             </div>
 {chr(10).join(blocks)}
           </article>
@@ -3692,7 +3693,7 @@ def render_sections(page: dict, rel_res: str, lang: str = "en") -> str:
         elif kind == "hardware_table":
             out.append(hardware_table(page))
         elif kind == "equation":
-            out.append(f'        <p class="tg-equation"><code>{t(block["text"])}</code></p>')
+            out.append(f'        <p class="tg-equation tg-equation--mathml">{get_cached_formula_mathml(block["text"])}</p>')
         elif kind == "spine":
             out.append(spine(page))
         elif kind == "change_box":

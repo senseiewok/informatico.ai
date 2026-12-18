@@ -3066,6 +3066,32 @@ REVAMP_CSS = r"""
     border-radius: 6px;
     overflow-wrap: anywhere;
   }
+  .tp-essay-eq-mathml,
+  .tg-equation--mathml {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem 1.05rem;
+    padding: 0.55rem 0.75rem;
+    background-color: var(--tp-vellum);
+    border-radius: 6px;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .tg-equation--mathml {
+    margin: 1rem 0 1.25rem;
+    border: 1px solid var(--tp-rule);
+    border-left: 3px solid var(--tp-prussian);
+    border-radius: 0 8px 8px 0;
+  }
+  .tp-essay-eq-mathml math,
+  .tg-equation--mathml math {
+    font-size: clamp(0.84rem, 2.2vw, 1.1rem);
+    line-height: 1.5;
+    color: var(--tp-prussian);
+    max-width: 100%;
+  }
   .tp-essay-eq-note {
     margin: 0.5rem 0 0;
     font-size: 0.9rem;
