@@ -252,6 +252,19 @@ FOLIO = {'slug': 'b02',
                       'Violation)]—flips the regime. Above threshold, larger grids accumulate noise '
                       'faster than stabilizers suppress it, and the readout switches to ALERT · '
                       'THRESHOLD COLLAPSE.',
+ 'distill_diagram_es': {
+     'analogy_title': 'El tapiz de seda en la tormenta de arena',
+     'analogy_sub': 'Puntadas entrelazadas reparan hilos rotos antes de cruzar la tesela',
+     'force_a_title': 'Distancia del código de superficie d',
+     'force_a_sub': 'Alarga exponencialmente la ruta mínima de fallo (d+1)/2',
+     'force_b_title': 'Tasa de error físico de compuerta p_phys',
+     'force_b_sub': 'Ruido de hardware compitiendo contra el umbral del 1% (p_th)',
+     'threshold_title': 'Umbral tolerante a fallos del código de superficie',
+     'threshold_eq': 'P_L = 0.03 · (p_phys / 0.01)^((d+1)/2)',
+     'threshold_sub': 'Debajo de p_phys < 1% la supresión de errores es exponencial',
+     'threshold_pass': 'Supresión exponencial: P_L = 3.00e-16; circuitos Toffoli sobreviven',
+     'threshold_fail': 'Colapso de umbral: p_phys > 1% amplifica errores; la red se rompe',
+ },
  'distill_diagram': {'analogy_title': 'The Sandstorm Silk Tapestry',
                      'analogy_sub': 'Interlocking stitches repair snapped threads before tears '
                                     'cross tile',

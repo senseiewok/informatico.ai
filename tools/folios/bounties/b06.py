@@ -229,6 +229,19 @@ FOLIO = {'slug': 'b06',
                       'machine precision. Pushing δY above zero makes Tr[Y^3] nonzero and triggers '
                       'an anomaly alert; dropping χ to 1 or 2 lowers ln(χ) below 0.8828 nats and '
                       'triggers a truncation alert.',
+ 'distill_diagram_es': {
+     'analogy_title': 'Equilibrio de cables en un puente colgante',
+     'analogy_sub': 'Pesos equilibrados sostienen el puente mientras los canales llevan tráfico.',
+     'force_a_title': 'Desviación de traza de hipercarga (δY)',
+     'force_a_sub': 'Desplaza la hipercarga fermiónica y rompe la cancelación cúbica de anomalía.',
+     'force_b_title': 'Capacidad de enlace MPS (ln χ)',
+     'force_b_sub': 'Acota la entropía de entrelazamiento cuántico en cadenas críticas 1D.',
+     'threshold_title': 'Capacidad de ley de área (ln χ ≥ S_vN)',
+     'threshold_eq': 'Tr[Y³] = 0 · S_vN(128) = 0.8828 ≤ ln(χ) = 4.1589',
+     'threshold_sub': 'Verifica trazas libres de anomalía y capacidad tensorial acotada.',
+     'threshold_pass': 'Tr[Y³] = 0 (libre de anomalía) y S_vN(128) = 0.883 ≤ ln(64) = 4.159 nats.',
+     'threshold_fail': 'Anomalía: δY > 0 rompe Tr[Y³] = 0; truncamiento: χ < 3 viola la cota S_vN.',
+ },
  'distill_diagram': {'analogy_title': 'Suspension Bridge Cable Balance',
                      'analogy_sub': 'Balanced weights preserve bridge equilibrium while data '
                                     'channels carry traffic.',

@@ -174,7 +174,7 @@ def kernel_verdict_html(folio: dict) -> str:
     """
     en = folio.get("kernel_verdict")
     if not en:
-        return '<span class="tp-council-verdict">Pass</span>'
+        return '<span class="tp-council-verdict" data-en="Pass" data-es="Aprobado">Pass</span>'
     es = folio.get("kernel_verdict_es") or en
     return f'<span class="tp-council-verdict" data-en="{esc(en)}" data-es="{esc(es)}">{esc(en)}</span>'
 
@@ -962,7 +962,7 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
             <span>Plate {fid}-A &amp; {fid}-B · {esc(folio["colophon"]["kernels"])}</span>
             <div class="tp-plate-head-actions">
               <span>{_plate_kernel_label}: {esc(folio["primary_kernel"])}</span>
-              <button type="button" class="tp-fullscreen-btn tp-layout-toggle-btn" data-plate-layout-toggle="true" aria-pressed="true" title="Toggle Side-by-Side Split Workbench vs. Stacked Cinema">Split Workbench ◫</button>
+              <button type="button" class="tp-fullscreen-btn tp-layout-toggle-btn" data-plate-layout-toggle="true" aria-pressed="true" title="Toggle Side-by-Side Split Workbench vs. Stacked Cinema" data-en="Split Workbench ◫" data-es="Vista dividida ◫">Split Workbench ◫</button>
             </div>
           </div>
           <div class="tp-stepper" role="group" aria-label="4-Stage Interactive Derivation Stepper">
@@ -1034,9 +1034,10 @@ def _wrap_svg_lines(text: str, width: int = 38, max_lines: int = 2) -> list[str]
     return lines[:max_lines]
 
 
-def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict) -> str:
+def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, lang: str = "en") -> str:
     """Render Plate {fid}-D: Inline Contextual Visual Distillation SVG bridging everyday analogy to competing forces and critical threshold."""
-    dd = lf.get("distill_diagram") or {}
+    es = lang == "es"
+    dd = (lf.get("distill_diagram_es") if es else None) or lf.get("distill_diagram") or {}
     if not dd:
         return ""
     a_title = esc(decf_title(dd.get("analogy_title", f"Everyday Analogy ({fid})")))
@@ -1050,18 +1051,30 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict) -
     tf_s1, tf_s2 = esc(decf_title(str(dd.get("threshold_fail", "")))), ""
 
     sliders = folio.get("sliders", [])
-    sl0_lbl = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else "Primary Control"
-    sl1_lbl = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else "Secondary Control"
+    sl0_lbl = esc(decf_title(sliders[0]["label"].split("(")[0].strip())) if len(sliders) > 0 else ("Control primario" if es else "Primary Control")
+    sl1_lbl = esc(decf_title(sliders[1]["label"].split("(")[0].strip())) if len(sliders) > 1 else ("Control secundario" if es else "Secondary Control")
     gov_short = esc(decf_title(folio.get("governing_law", "")))
+    sl1_pfx = "Deslizador 1" if es else "Slider 1"
+    sl2_pfx = "Deslizador 2" if es else "Slider 2"
+    foot_txt = (
+        f"LÁMINA {esc(fid)}-D · PUENTE DE INTUICIÓN VISUAL → OPERADOR GOBERNANTE: {gov_short}"
+        if es
+        else f"PLATE {esc(fid)}-D · VISUAL INTUITION BRIDGE → GOVERNING OPERATOR: {gov_short}"
+    )
+    cap_html = (
+        f"<strong>Lámina {esc(fid)}-D · Puente de intuición visual:</strong> Antes de pasar a las ecuaciones formales, sigue cómo la analogía cotidiana (izquierda) pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente con los dos deslizadores en el Acto III."
+        if es
+        else f"<strong>Plate {esc(fid)}-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III."
+    )
 
-    return f"""        <figure class="tp-distill-figure" role="group" aria-label="Plate {esc(fid)}-D Visual Intuition Bridge">
+    return f"""        <figure class="tp-distill-figure" role="group" aria-label="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-en="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-es="Lámina {esc(fid)}-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY ({esc(fid)})" data-es="1 · ANALOGÍA COTIDIANA ({esc(fid)})">1 · EVERYDAY ANALOGY ({esc(fid)})</p>
               <h4 class="tp-distill-title">{a_title}</h4>
               <p class="tp-distill-text">{a_s1} {a_s2}</p>
-              <p class="tp-distill-chip tp-distill-chip--a">Slider 1: {sl0_lbl}</p>
-              <p class="tp-distill-chip tp-distill-chip--b">Slider 2: {sl1_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--a">{sl1_pfx}: {sl0_lbl}</p>
+              <p class="tp-distill-chip tp-distill-chip--b">{sl2_pfx}: {sl1_lbl}</p>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--forces">
@@ -1080,18 +1093,18 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict) -
               <p class="tp-distill-kicker" data-en="3 · CRITICAL TIPPING POINT" data-es="3 · UMBRAL CRÍTICO DE FASE">3 · CRITICAL TIPPING POINT</p>
               <h4 class="tp-distill-title">{th_title}</h4>
               <div class="tp-distill-sub tp-distill-sub--ok">
-                <p class="tp-distill-kicker">&#10003; STABLE / NOMINAL REGIME</p>
+                <p class="tp-distill-kicker" data-en="&#10003; STABLE / NOMINAL REGIME" data-es="&#10003; RÉGIMEN ESTABLE / NOMINAL">&#10003; STABLE / NOMINAL REGIME</p>
                 <p class="tp-distill-text">{tp_s1} {tp_s2}</p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
-                <p class="tp-distill-kicker">&#9888; CRITICAL BREAKDOWN REGIME</p>
+                <p class="tp-distill-kicker" data-en="&#9888; CRITICAL BREAKDOWN REGIME" data-es="&#9888; RÉGIMEN DE RUPTURA CRÍTICA">&#9888; CRITICAL BREAKDOWN REGIME</p>
                 <p class="tp-distill-text">{tf_s1} {tf_s2}</p>
               </div>
             </section>
           </div>
-          <p class="tp-distill-foot">PLATE {esc(fid)}-D · VISUAL INTUITION BRIDGE → GOVERNING OPERATOR: {gov_short}</p>
+          <p class="tp-distill-foot">{foot_txt}</p>
           <figcaption class="tp-distill-caption">
-            <strong>Plate {esc(fid)}-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
+            {cap_html}
           </figcaption>
         </figure>"""
 
@@ -1235,45 +1248,87 @@ def render_multi_chapter_monograph_sections(
     act2_analogy_c: str,
     sn1_body_c: str,
     sn2_body_c: str,
+    lang: str = "en",
+    es_meta: dict | None = None,
 ) -> tuple[str, str, str, str]:
     """Build the Multi-Chapter Proof & Derivation Spine (Chapters I.1, II.1-II.4, III.2, IV.3) for Folio `fid`."""
+    es = lang == "es"
     gov_law = esc(folio["governing_law"])
     kernels_c = esc(decf_title(col.get("kernels", "")))
     bench_c = esc(decf_title(col.get("benchmarks", "")))
     bridge_c = esc(decf(col.get("bridge", "")))
     cf_bridge_c = linkify_citations(esc(decf(lf.get("cf_bridge", ""))))
+    bridge_es_c = linkify_citations(esc(decf((es_meta or {}).get("bridge_es", ""))))
     cf_bridge_tail = f": {cf_bridge_c}" if cf_bridge_c else "."  # a folio may carry no bridge note
+    cf_bridge_tail_es = f": {bridge_es_c}" if bridge_es_c else (f": {cf_bridge_c}" if cf_bridge_c else ".")
     doi_str = esc(scite.get("doi", ""))
     scite_sum_c = esc(decf(scite.get("summary", "")))
     _ver_name, _ver_src = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
     py_ver_rel = f"skills/{pillar}/{slug}/{_ver_name}" if _ver_name else ""
+    folio_title_disp = esc(decf_title((es_meta or {}).get("title_es") or folio["title"])) if es else esc(decf_title(folio["title"]))
 
     chron = lf.get("chronology", [])
-    first_era = f"{chron[0][0]} ({decf(' — '.join(chron[0][1:]))})" if chron else "classical foundational analysis"
-    last_era = f"{chron[-1][0]} ({decf(' — '.join(chron[-1][1:]))})" if len(chron) > 1 else "contemporary formal verification"
+    first_era = f"{chron[0][0]} ({decf(' — '.join(chron[0][1:]))})" if chron else ("análisis clásico fundacional" if es else "classical foundational analysis")
+    last_era = f"{chron[-1][0]} ({decf(' — '.join(chron[-1][1:]))})" if len(chron) > 1 else ("verificación formal contemporánea" if es else "contemporary formal verification")
 
     sliders = folio.get("sliders", [])
     slider_specs = []
     for idx, s in enumerate(sliders, 1):
-        lbl = esc(decf_title(s.get("label", f"Parameter {idx}")))
+        lbl = esc(decf_title(s.get("label", f"Parámetro {idx}" if es else f"Parameter {idx}")))
         raw_unit = str(s.get("unit", ""))
         s_min, s_max, s_val, s_step = s.get("min", 0), s.get("max", 1), s.get("value", 0), s.get("step", 0.1)
         op_pt = esc(f"{raw_unit}{s_val}" if raw_unit.rstrip().endswith("=") else f"{s_val}{raw_unit}")
-        slider_specs.append(
-            f"control parameter <code>P_{idx}</code> (<em>{lbl}</em>) spanning the admissible interval "
-            f"<code>[{s_min}, {s_max}]</code> with step resolution <code>&Delta; = {s_step}</code> and reference operating point "
-            f"<code>{op_pt}</code>"
-        )
-    sliders_prose = "; ".join(slider_specs) if slider_specs else "dimensionless state-space coordinates"
+        if es:
+            slider_specs.append(
+                f"el parámetro de control <code>P_{idx}</code> (<em>{lbl}</em>) en el intervalo admisible "
+                f"<code>[{s_min}, {s_max}]</code> con paso <code>&Delta; = {s_step}</code> y punto de referencia "
+                f"<code>{op_pt}</code>"
+            )
+        else:
+            slider_specs.append(
+                f"control parameter <code>P_{idx}</code> (<em>{lbl}</em>) spanning the admissible interval "
+                f"<code>[{s_min}, {s_max}]</code> with step resolution <code>&Delta; = {s_step}</code> and reference operating point "
+                f"<code>{op_pt}</code>"
+            )
+    sliders_prose = "; ".join(slider_specs) if slider_specs else ("coordenadas adimensionales del espacio de estados" if es else "dimensionless state-space coordinates")
 
     # 1. Act I Sub-Chapter: § I.1 Classical Obstruction & Structural Boundary
+    if es:
+        act1_p1 = (
+            f"Toda ecuación duradera comienza con una pregunta humana: un ejercicio de curiosidad paciente ante una frontera que parecía opaca. "
+            f"Recorrer el arco intelectual del Folio <strong>{esc(fid)}</strong> desde su hito inicial en {linkify_citations(esc(first_era))} "
+            f"hasta su formulación moderna en {linkify_citations(esc(last_era))} muestra por qué las aproximaciones clásicas desacopladas se estancaban ante un límite analítico duro. "
+            f"Cada vez que se intentaba tratar la relación gobernante <code>{gov_law}</code> como una perturbación puramente local o linealizada, "
+            f"los términos acoplados entre los núcleos (<code>{kernels_c}</code>) amplificaban el error de truncamiento en lugar de amortiguarlo. "
+            f"Lo que durante décadas pareció una anomalía computacional o experimental era, en realidad, una frontera de fase incrustada en el propio dominio del operador."
+        )
+        act1_p2 = (
+            f"Superar ese estancamiento exigió pasar de ajustes empíricos aislados a una formulación de operador en varias etapas anclada en <code>{bench_c}</code>. "
+            f"En concreto, la trayectoria del sistema queda regida por {sliders_prose}. "
+            f"Dentro de este espacio de estados, toda demostración o diseño físico válido debe satisfacer simultáneamente leyes de conservación locales, "
+            f"condiciones de frontera globales y escalamiento asintótico estricto, preparando el terreno para la derivación formal en cuatro capítulos del Acto II."
+        )
+    else:
+        act1_p1 = (
+            f"Every enduring equation begins as a human question—an act of patient curiosity by investigators who refused to accept an opaque boundary as the final word. "
+            f"Tracing the intellectual arc of Folio <strong>{esc(fid)}</strong> from its earliest formulation in {linkify_citations(esc(first_era))} to its modern resolution in {linkify_citations(esc(last_era))} "
+            f"reveals why un-coupled classical approximations repeatedly stalled at a hard analytical barrier. Whenever investigators attempted to treat the governing relation <code>{gov_law}</code> "
+            f"as a purely local or linearized perturbation, higher-order coupling terms across the kernel triad (<code>{kernels_c}</code>) amplified truncation error rather than damping it. "
+            f"What appeared for decades to be an intractable computational or experimental pathology was, in reality, a structural phase boundary embedded in the operator domain itself."
+        )
+        act1_p2 = (
+            f"Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>{bench_c}</code>. "
+            f"Specifically, the system&rsquo;s trajectory is governed by {sliders_prose}. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, "
+            f"global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II."
+        )
+
     act1_subchapter_html = f"""
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
-          Every enduring equation begins as a human question—an act of patient curiosity by investigators who refused to accept an opaque boundary as the final word. Tracing the intellectual arc of Folio <strong>{esc(fid)}</strong> from its earliest formulation in {linkify_citations(esc(first_era))} to its modern resolution in {linkify_citations(esc(last_era))} reveals why un-coupled classical approximations repeatedly stalled at a hard analytical barrier. Whenever investigators attempted to treat the governing relation <code>{gov_law}</code> as a purely local or linearized perturbation, higher-order coupling terms across the kernel triad (<code>{kernels_c}</code>) amplified truncation error rather than damping it. What appeared for decades to be an intractable computational or experimental pathology was, in reality, a structural phase boundary embedded in the operator domain itself.
+          {act1_p1}
         </p>
         <p>
-          Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>{bench_c}</code>. Specifically, the system&rsquo;s trajectory is governed by {sliders_prose}. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II.
+          {act1_p2}
         </p>"""
 
     # 2. Act II Multi-Chapter Proof & Derivation Spine (Chapters II.1 - II.4)
@@ -1283,79 +1338,157 @@ def render_multi_chapter_monograph_sections(
         step_c = linkify_citations(esc(decf(raw_step)))
         rule_idx = (idx - 1) % max(1, len(skill.get("rules", ["Verify conservation and stability bounds."])))
         matched_rule = linkify_citations(esc(decf(skill.get("rules", ["Verify conservation and stability bounds."])[rule_idx])))
-        stage_cards.append(
-            f"""          <div class="tp-proof-stage-block">
+        if es:
+            stage_cards.append(
+                f"""          <div class="tp-proof-stage-block">
+            <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
+            <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
+            <p>
+              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+            </p>
+          </div>"""
+            )
+        else:
+            stage_cards.append(
+                f"""          <div class="tp-proof-stage-block">
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
             <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid)}
+              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
             </p>
           </div>"""
-        )
+            )
     stages_html = "\n".join(stage_cards)
 
     rules_items = []
     for r_idx, raw_rule in enumerate(skill.get("rules", []), 1):
         rule_c = linkify_citations(esc(decf(raw_rule)))
+        inv_lbl = f"Invariante {esc(fid)}-R{r_idx}:" if es else f"Invariant {esc(fid)}-R{r_idx}:"
         rules_items.append(
             f"""          <li>
-            <strong>Invariant {esc(fid)}-R{r_idx}:</strong> {rule_c}
-            {_stage_note(py_ver_rel, doi_str)}
+            <strong>{inv_lbl}</strong> {rule_c}
+            {_stage_note(py_ver_rel, doi_str, lang)}
           </li>"""
         )
     rules_list_html = "\n".join(rules_items)
 
     sn1_kicker = esc(decf_title(folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")))
     sn2_kicker = esc(decf_title(sn2.get("kicker", f"SIDENOTE {fid}-B")))
+    sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
+    sn2_hdr = f"Acoplamiento secundario y frontera de r&eacute;gimen ({sn2_kicker}):" if es else f"Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):"
     sn1_knockout_html = (  # omitted when a folio has no first side note
         f"""              <p>
-                <strong>Primary Counterfactual Knockout ({sn1_kicker}):</strong> {linkify_citations(esc(sn1_body_c))}
+                <strong>{sn1_hdr}</strong> {linkify_citations(esc(sn1_body_c))}
               </p>
 """
         if sn1_body_c
         else ""
     )
 
-    if py_ver_rel:
-        ii1_lead_html = (
-            f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{esc(decf_title(folio['title']))}</em>) "
-            f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
-            f"state-space manifold on which the operator <code>{gov_law}</code> acts. Let the system state be parameterized by "
-            f"{sliders_prose}. Over this bounded domain, the coupled kernels (<code>{kernels_c}</code>) map every admissible "
-            f"input configuration to a unique, deterministic equilibrium or deductive fixed point{_ii1_tail(py_ver_rel)}."
+    if es:
+        if py_ver_rel:
+            ii1_lead_html = (
+                f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
+                f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
+                f"la variedad exacta del espacio de estados sobre la que act&uacute;a el operador <code>{gov_law}</code>. "
+                f"Parametrizamos el estado del sistema mediante {sliders_prose}. Sobre este dominio acotado, los n&uacute;cleos acoplados "
+                f"(<code>{kernels_c}</code>) asignan a cada configuraci&oacute;n admisible un equilibrio determinista o punto fijo deductivo{_ii1_tail(py_ver_rel, lang)}."
+            )
+        else:
+            ii1_lead_html = (
+                f"Para enmarcar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
+                f"como una exposici&oacute;n matem&aacute;tica y f&iacute;sica estructurada, escribimos primero el dominio de estados "
+                f"donde se plantea la relaci&oacute;n <code>{gov_law}</code>. Los controles interactivos recorren {sliders_prose}. "
+                f"En esta caja de par&aacute;metros, las formulaciones citadas (<code>{kernels_c}</code>) fijan el balance gobernante y sus supuestos expl&iacute;citos"
+                f"{_ii1_tail(py_ver_rel, lang)}."
+            )
+        theorem_meta_html = (
+            f'<p class="tp-theorem-meta"><strong>N&uacute;cleos:</strong> {kernels_c} &middot; '
+            f'<strong>Referencias:</strong> {bench_c} &middot; '
+            f'<strong>Ancla primaria:</strong> <code>DOI {doi_str}</code></p>'
+        )
+        ii1_wellposed_html = (
+            f"De manera decisiva, la buena posici&oacute;n en el r&eacute;gimen <code>{bench_c}</code> exige que el operador gobernante "
+            f"preserve homogeneidad dimensional, no negatividad de funcionales de energ&iacute;a o entrop&iacute;a y monoton&iacute;a estricta a lo largo de la coordenada principal de reacci&oacute;n o demostraci&oacute;n. "
+            f"Cuando un modelo simplificado omite alguno de los t&eacute;rminos acoplados en <code>{gov_law}</code>, la aproximaci&oacute;n resultante viola la compatibilidad de frontera y diverge de la evidencia primaria revisada por pares (<code>{scite_sum_c}</code>)."
+        )
+        ii2_intro_html = (
+            f"En lugar de tratar <code>{gov_law}</code> como una caja negra opaca, descomponemos la demostraci&oacute;n y el mecanismo f&iacute;sico del Folio <strong>{esc(fid)}</strong> "
+            f"en cuatro etapas claras y verificables. Las herramientas cient&iacute;ficas serias no piden fe ciega; invitan a inspeccionar cada paso. "
+            f"Cada etapa representa una transformaci&oacute;n rigurosa del vector de estado, en correspondencia uno a uno con el selector de 4 etapas del Acto III{_ii2_tail(py_ver_rel, lang)}:"
+        )
+        ii3_close_html = (
+            f"En conjunto, los Invariantes <strong>{esc(fid)}-R1</strong> a <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
+            f"cierran el ciclo epist&eacute;mico entre la derivaci&oacute;n simb&oacute;lica y la ejecuci&oacute;n num&eacute;rica. {_ii3_gate(py_ver_rel, lang)}"
+        )
+        ii4_nec_html = (
+            f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
+            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(py_ver_rel, lang)}"
         )
     else:
-        ii1_lead_html = (
-            f"To frame Folio <strong>{esc(fid)}</strong> (<em>{esc(decf_title(folio['title']))}</em>) "
-            f"as a structured mathematical and physical exposition, we first write the state-space domain on which the "
-            f"relation <code>{gov_law}</code> is posed. Let the display controls span {sliders_prose}. Across this parameter "
-            f"box, the cited formulations (<code>{kernels_c}</code>) frame the governing balance and its stated assumptions"
-            f"{_ii1_tail(py_ver_rel)}."
+        if py_ver_rel:
+            ii1_lead_html = (
+                f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
+                f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
+                f"state-space manifold on which the operator <code>{gov_law}</code> acts. Let the system state be parameterized by "
+                f"{sliders_prose}. Over this bounded domain, the coupled kernels (<code>{kernels_c}</code>) map every admissible "
+                f"input configuration to a unique, deterministic equilibrium or deductive fixed point{_ii1_tail(py_ver_rel, lang)}."
+            )
+        else:
+            ii1_lead_html = (
+                f"To frame Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
+                f"as a structured mathematical and physical exposition, we first write the state-space domain on which the "
+                f"relation <code>{gov_law}</code> is posed. Let the display controls span {sliders_prose}. Across this parameter "
+                f"box, the cited formulations (<code>{kernels_c}</code>) frame the governing balance and its stated assumptions"
+                f"{_ii1_tail(py_ver_rel, lang)}."
+            )
+        theorem_meta_html = (
+            f'<p class="tp-theorem-meta"><strong>Kernels:</strong> {kernels_c} &middot; '
+            f'<strong>Benchmarks:</strong> {bench_c} &middot; '
+            f'<strong>Primary Anchor:</strong> <code>DOI {doi_str}</code></p>'
+        )
+        ii1_wellposed_html = (
+            f"Crucially, well-posedness across the <code>{bench_c}</code> regime requires that the governing operator preserve dimensional homogeneity, "
+            f"non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. "
+            f"Whenever a simplified model omits one of the coupled terms in <code>{gov_law}</code>, the resulting approximation violates boundary compatibility "
+            f"and diverges from the primary peer-reviewed evidence (<code>{scite_sum_c}</code>)."
+        )
+        ii2_intro_html = (
+            f"Rather than treating <code>{gov_law}</code> as an opaque black-box formula, we decompose the proof and physical mechanism of Folio <strong>{esc(fid)}</strong> "
+            f"into four clear, verifiable stages. True scientific tools do not ask for blind trust; they invite inspection. Each stage represents a rigorous transformation of the state vector—corresponding one-to-one with the 4-stage interactive stepper in Act III{_ii2_tail(py_ver_rel, lang)}:"
+        )
+        ii3_close_html = (
+            f"Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
+            f"close the epistemic loop between symbolic derivation and numerical execution. {_ii3_gate(py_ver_rel, lang)}"
+        )
+        ii4_nec_html = (
+            f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
+            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(py_ver_rel, lang)}"
         )
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
 
     act2_proof_spine_html = f"""
-        <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation">
+        <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-{esc(slug)}">
             <h3 data-en="&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator" data-es="&sect; II.1 &middot; Enunciado Formal, Variedad de Espacio de Estados y Operador Gobernante">&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator</h3>
-            <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
+            <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor" data-aria-en="Formal Governing Law and Verification Anchor" data-aria-es="Ley gobernante formal y ancla de verificación">
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; FOLIO {esc(fid)}" data-es="OPERADOR GOBERNANTE CAN&Oacute;NICO &middot; FOLIO {esc(fid)}">CANONICAL GOVERNING OPERATOR &middot; FOLIO {esc(fid)}</span>
               {gov_law_block_html}
-              <p class="tp-theorem-meta"><strong>Kernels:</strong> {kernels_c} &middot; <strong>Benchmarks:</strong> {bench_c} &middot; <strong>Primary Anchor:</strong> <code>DOI {doi_str}</code></p>
+              {theorem_meta_html}
             </div>
             <p>
               {ii1_lead_html}
             </p>
             <p>
-              Crucially, well-posedness across the <code>{bench_c}</code> regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. Whenever a simplified model omits one of the coupled terms in <code>{gov_law}</code>, the resulting approximation violates boundary compatibility and diverges from the primary peer-reviewed evidence (<code>{scite_sum_c}</code>).
+              {ii1_wellposed_html}
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-{esc(slug)}">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Descomposici&oacute;n Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)">&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)</h3>
             <p>
-              Rather than treating <code>{gov_law}</code> as an opaque black-box formula, we decompose the proof and physical mechanism of Folio <strong>{esc(fid)}</strong> into four clear, verifiable stages. True scientific tools do not ask for blind trust; they invite inspection. Each stage represents a rigorous transformation of the state vector—corresponding one-to-one with the 4-stage interactive stepper in Act III{_ii2_tail(py_ver_rel)}:
+              {ii2_intro_html}
             </p>
 {stages_html}
           </article>
@@ -1363,24 +1496,24 @@ def render_multi_chapter_monograph_sections(
           <article class="tp-proof-chapter" id="ch-ii-3-{esc(slug)}">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificaci&oacute;n Determinista, Escalamiento Dimensional y Cotas de Estabilidad">&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds</h3>
             <p>
-              {_ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])))}
+              {_ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])), lang)}
             </p>
             <ol class="tp-invariant-list">
 {rules_list_html}
             </ol>
             <p>
-              Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R{len(skill.get("rules", []))}</strong> close the epistemic loop between symbolic derivation and numerical execution. {_ii3_gate(py_ver_rel)}
+              {ii3_close_html}
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-4-{esc(slug)}">
             <h3 data-en="&sect; II.4 &middot; Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy" data-es="&sect; II.4 &middot; An&aacute;lisis Contrafactual de Supresi&oacute;n de Axiomas y Anatom&iacute;a de Frontera Singular">&sect; II.4 &middot; Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy</h3>
-            <div class="tp-counterfactual-proof" role="region" aria-label="Counterfactual Axiom-Knockout Analysis">
+            <div class="tp-counterfactual-proof" role="region" aria-label="Counterfactual Axiom-Knockout Analysis" data-aria-en="Counterfactual Axiom-Knockout Analysis" data-aria-es="Análisis contrafactual de supresión de axiomas">
 {sn1_knockout_html}              <p>
-                <strong>Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):</strong> {linkify_citations(esc(sn2_body_c))}
+                <strong>{sn2_hdr}</strong> {linkify_citations(esc(sn2_body_c))}
               </p>
               <p>
-                <strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(py_ver_rel)}
+                {ii4_nec_html}
               </p>
             </div>
           </article>
@@ -1395,20 +1528,33 @@ def render_multi_chapter_monograph_sections(
         r_val = esc(decf(ro.get("value", "")))
         readout_rows.append(f'<tr><th scope="row">{r_lbl}</th><td><code>{r_val}</code></td>{_readout_source_cell(py_ver_rel)}</tr>')
         if py_ver_rel:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> converges to <code>{r_val}</code>")
+            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'converge a' if es else 'converges to'} <code>{r_val}</code>")
         else:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> lists <code>{r_val}</code>")
+            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'registra' if es else 'lists'} <code>{r_val}</code>")
     readouts_table_rows = "\n".join(readout_rows)
     readouts_summary_prose = "; ".join(readout_prose_bits)
+
+    if es:
+        iii2_intro_html = (
+            f"Para verificar a mano o en un cuaderno independiente el observatorio interactivo superior, evaluamos la ley gobernante "
+            f"<code>{gov_law}</code> en la configuraci&oacute;n de referencia can&oacute;nica (<code>{bench_c}</code>). "
+            f"Sustituir {sliders_prose} en las ecuaciones acopladas de las Etapas 1&ndash;4 produce {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
+        )
+    else:
+        iii2_intro_html = (
+            f"To verify the interactive observatory above by hand or inside an independent computational notebook, we evaluate the governing law "
+            f"<code>{gov_law}</code> at the canonical benchmark configuration (<code>{bench_c}</code>). "
+            f"Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
+        )
 
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
           <p>
-            To verify the interactive observatory above by hand or inside an independent computational notebook, we evaluate the governing law <code>{gov_law}</code> at the canonical benchmark configuration (<code>{bench_c}</code>). Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields {_iii2_values(py_ver_rel)}: {readouts_summary_prose}.
+            {iii2_intro_html}
           </p>
           <div class="tp-table-wrap">
-            <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio {esc(fid)}">
+            <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-en="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-es="Tabla de verificación numérica de referencia para el Folio {esc(fid)}">
               <thead>
                 <tr>
                   <th scope="col" data-en="Observable / Proof Metric" data-es="Observable / M&eacute;trica de Prueba">Observable / Proof Metric</th>
@@ -1422,7 +1568,7 @@ def render_multi_chapter_monograph_sections(
             </table>
           </div>
           <p>
-            {_iii2_run(py_ver_rel)}
+            {_iii2_run(py_ver_rel, lang)}
           </p>
         </section>"""
 
@@ -1431,14 +1577,37 @@ def render_multi_chapter_monograph_sections(
     latest_rev_summary = linkify_citations(esc(decf(revs[0].get("summary", "")))) if revs else ""
     latest_rev_opus = linkify_citations(esc(decf(revs[0].get("opus", "")))) if revs else ""
 
+    if es:
+        iv3_p1 = (
+            f"<strong>Isomorfismo estructural y matem&aacute;tico (<code>{bridge_c}</code>):</strong> Uno de los principios centrales de <em>Informatico.ai</em> "
+            f"es que los operadores gobernantes profundos trascienden las fronteras entre disciplinas. La estructura matem&aacute;tica exacta del Folio <strong>{esc(fid)}</strong> "
+            f"(<code>{gov_law}</code>) reaparece en sistemas acoplados multiescala{cf_bridge_tail_es}"
+        )
+        iv3_p2 = (
+            f"<strong>Edici&oacute;n viva y procedencia de revisiones (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
+            f"Al combinar derivaciones matem&aacute;ticas y f&iacute;sicas en varios cap&iacute;tulos con observatorios interactivos WebGL2/SVG y compa&ntilde;eros descargables <code>SKILL.md</code>, "
+            f"el Folio <strong>{esc(fid)}</strong> ofrece a ingenieros, matem&aacute;ticos, f&iacute;sicos y agentes de IA una pieza permanente y falsable para el descubrimiento abierto."
+        )
+    else:
+        iv3_p1 = (
+            f"<strong>Structural &amp; Mathematical Isomorphism (<code>{bridge_c}</code>):</strong> One of the defining principles of <em>Informatico.ai</em> "
+            f"is that deep governing operators transcend disciplinary silos. The exact mathematical structure of Folio <strong>{esc(fid)}</strong> "
+            f"(<code>{gov_law}</code>) reappears across coupled multiscale systems{cf_bridge_tail}"
+        )
+        iv3_p2 = (
+            f"<strong>Living Edition &amp; Revision Provenance (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
+            f"By pairing multi-chapter mathematical and physical derivations with interactive WebGL2/SVG observatories and downloadable <code>SKILL.md</code> companions, "
+            f"Folio <strong>{esc(fid)}</strong> equips engineers, mathematicians, physicists, and AI agents with a permanent, falsifiable building block for frontier discovery."
+        )
+
     act4_transfer_html = f"""
         <section class="tp-transfer-chapter" id="ch-iv-3-{esc(slug)}" aria-labelledby="ch-iv-3-heading-{esc(slug)}">
           <h3 id="ch-iv-3-heading-{esc(slug)}" data-en="&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer" data-es="&sect; IV.3 &middot; Transferencia Interdisciplinaria de Sistemas y Continuo">&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer</h3>
           <p>
-            <strong>Structural &amp; Mathematical Isomorphism (<code>{bridge_c}</code>):</strong> One of the defining principles of <em>Informatico.ai</em> is that deep governing operators transcend disciplinary silos. The exact mathematical structure of Folio <strong>{esc(fid)}</strong> (<code>{gov_law}</code>) reappears across coupled multiscale systems{cf_bridge_tail}
+            {iv3_p1}
           </p>
           <p>
-            <strong>Living Edition &amp; Revision Provenance (<code>{esc(folio.get("current_edition", "REV 1.0"))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} By pairing multi-chapter mathematical and physical derivations with interactive WebGL2/SVG observatories and downloadable <code>SKILL.md</code> companions, Folio <strong>{esc(fid)}</strong> equips engineers, mathematicians, physicists, and AI agents with a permanent, falsifiable building block for frontier discovery.
+            {iv3_p2}
           </p>
         </section>"""
 
@@ -1468,28 +1637,51 @@ def _verifier_count() -> int:
     return len(list((ROOT / "skills").glob("*/*/verify_*.py")))
 
 
-def _ii1_tail(py_ver_rel: str) -> str:
-    return f" recomputed by <code>{esc(py_ver_rel)}</code>" if py_ver_rel else ""
+def _ii1_tail(py_ver_rel: str, lang: str = "en") -> str:
+    if not py_ver_rel:
+        return ""
+    if lang == "es":
+        return f" recalculado por <code>{esc(py_ver_rel)}</code>"
+    return f" recomputed by <code>{esc(py_ver_rel)}</code>"
 
 
-def _ii3_gate(py_ver_rel: str) -> str:
+def _ii3_gate(py_ver_rel: str, lang: str = "en") -> str:
+    if lang == "es":
+        if py_ver_rel:
+            return "Si un cambio en el código viola estas cotas, el verificador falla."
+        return "Estas cotas se declaran para la persona lectora. Todavía no existe una compuerta automática que las verifique."
     if py_ver_rel:
         return "If a code edit violates these bounds, the verifier fails."
     return "These bounds are stated for the reader. No automated gate enforces them yet."
 
 
-def _stage_note(py_ver_rel: str, doi_str: str) -> str:
+def _stage_note(py_ver_rel: str, doi_str: str, lang: str = "en") -> str:
+    if lang == "es":
+        if py_ver_rel:
+            return f"<span>Recalculado fuera de línea por <code>{esc(py_ver_rel)}</code>; ancla primaria <code>DOI {doi_str}</code>.</span>"
+        return (f"<span>Declarado en el ensayo; ancla primaria <code>DOI {doi_str}</code>. "
+                f"Aún no recalculado por un script en este repositorio.</span>")
     if py_ver_rel:
         return f"<span>Recomputed offline by <code>{esc(py_ver_rel)}</code>; primary anchor <code>DOI {doi_str}</code>.</span>"
     return (f"<span>Stated in the essay; primary anchor <code>DOI {doi_str}</code>. "
             f"Not yet recomputed by a script in this repository.</span>")
 
 
-def _ii2_tail(py_ver_rel: str) -> str:
-    return f" and the standalone verifier in <code>{esc(py_ver_rel)}</code>" if py_ver_rel else ""
+def _ii2_tail(py_ver_rel: str, lang: str = "en") -> str:
+    if not py_ver_rel:
+        return ""
+    if lang == "es":
+        return f" y con el verificador independiente en <code>{esc(py_ver_rel)}</code>"
+    return f" and the standalone verifier in <code>{esc(py_ver_rel)}</code>"
 
 
-def _ii2_stage_tail(py_ver_rel: str, fid: str) -> str:
+def _ii2_stage_tail(py_ver_rel: str, fid: str, lang: str = "en") -> str:
+    if lang == "es":
+        if py_ver_rel:
+            return (f"Cada trayectoria numérica y proyección geométrica en la Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B "
+                    f"evalúa en tiempo real esta función de transferencia de etapa.")
+        return (f"La Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B emparejan esta relación de etapa con los controles "
+                f"interactivos y cifras de referencia fijas.")
     if py_ver_rel:
         return (f"Every numerical trajectory and geometric projection in Plate {esc(fid)}-A and Plate {esc(fid)}-B "
                 f"below evaluates this exact stage transfer function in real time.")
@@ -1498,9 +1690,20 @@ def _ii2_stage_tail(py_ver_rel: str, fid: str) -> str:
 
 
 _RULE_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+_RULE_COUNT_WORDS_ES = {1: "una", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis"}
 
 
-def _ii3_intro(py_ver_rel: str, fid: str, skill_filename: str, n_rules: int = 3) -> str:
+def _ii3_intro(py_ver_rel: str, fid: str, skill_filename: str, n_rules: int = 3, lang: str = "en") -> str:
+    if lang == "es":
+        word = _RULE_COUNT_WORDS_ES.get(n_rules, str(n_rules))
+        f_noun = "regla de falsación" if n_rules == 1 else "reglas de falsación"
+        r_noun = "regla" if n_rules == 1 else "reglas"
+        if py_ver_rel:
+            return (f"Cada afirmación cuantitativa del Folio <strong>{esc(fid)}</strong> está ligada a {word} {f_noun} "
+                    f"descritas en <code>{esc(skill_filename)}</code> y ejecutadas por <code>{esc(py_ver_rel)}</code>:")
+        return (f"El Folio <strong>{esc(fid)}</strong> formula {word} {r_noun} con las que cualquier lector puede comprobar sus cifras. "
+                f"Están listadas en texto plano en <code>{esc(skill_filename)}</code>. "
+                f"Ningún script de este repositorio las ejecuta todavía:")
     word = _RULE_COUNT_WORDS.get(n_rules, str(n_rules))
     f_noun = "falsification rule" if n_rules == 1 else "falsification rules"
     r_noun = "rule" if n_rules == 1 else "rules"
@@ -1512,7 +1715,14 @@ def _ii3_intro(py_ver_rel: str, fid: str, skill_filename: str, n_rules: int = 3)
             f"No script in this repository executes them yet:")
 
 
-def _ii4_tail(py_ver_rel: str) -> str:
+def _ii4_tail(py_ver_rel: str, lang: str = "en") -> str:
+    if lang == "es":
+        if py_ver_rel:
+            return ("Cuando se arrastra el parámetro de control primario hasta su frontera degenerada en el observatorio del Acto III, "
+                    "el término estabilizador desaparece, reproduciendo el colapso clásico predicho por la teoría y mostrando que el "
+                    "solucionador es un modelo computacional interactivo y no una animación estática.")
+        return ("En la frontera degenerada del intervalo de parámetros del Acto III, omitir ese término acoplado "
+                "recupera la ruptura clásica descrita en la literatura citada en lugar de un equilibrio interior.")
     if py_ver_rel:
         return ("When the primary control parameter is dragged to its degenerate boundary in the Act III observatory "
                 "below, the stabilizing restorative term vanishes, reproducing the classical collapse predicted by "
@@ -1527,11 +1737,19 @@ def _readout_source_cell(py_ver_rel: str) -> str:
     return '<td data-en="Stated in the essay" data-es="Declarado en el ensayo">Stated in the essay</td>'
 
 
-def _iii2_values(py_ver_rel: str) -> str:
+def _iii2_values(py_ver_rel: str, lang: str = "en") -> str:
+    if lang == "es":
+        return "los valores de referencia recalculados por el verificador" if py_ver_rel else "los valores de referencia declarados en el ensayo"
     return "the reference values recomputed by the verifier" if py_ver_rel else "the reference values stated in the essay"
 
 
-def _iii2_run(py_ver_rel: str) -> str:
+def _iii2_run(py_ver_rel: str, lang: str = "en") -> str:
+    if lang == "es":
+        if py_ver_rel:
+            return (f"Ejecutar <code>python {esc(py_ver_rel)}</code> desde la raíz del repositorio recalcula estos valores, "
+                    f"y su modo de defecto plantado debe fallar.")
+        return ("Los valores anteriores corresponden a las cifras de referencia del ensayo. Todavía no existe un script "
+                "en este repositorio que los recalcule desde la ley gobernante.")
     if py_ver_rel:
         return (f"Running <code>python {esc(py_ver_rel)}</code> from the repository root recomputes these values, "
                 f"and its planted-defect mode must fail.")
@@ -1539,24 +1757,36 @@ def _iii2_run(py_ver_rel: str) -> str:
             "is not yet part of this repository.")
 
 
-def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str) -> dict:
+def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: str = "en") -> dict:
     """The parts of the skill box that differ between a text skill and a verified one."""
+    es = lang == "es"
     if py_filename:
         return {
-            "aria": "Downloadable SKILL.md companion and Python verifier",
-            "kicker": "SKILL.md companion &amp; Python verifier",
-            "desc": (f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)}: a portable "
-                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON."),
+            "aria": "Compañero SKILL.md descargable y verificador en Python" if es else "Downloadable SKILL.md companion and Python verifier",
+            "kicker": "Compa&ntilde;ero SKILL.md y verificador en Python" if es else "SKILL.md companion &amp; Python verifier",
+            "desc": (
+                f"Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio {esc(fid)}: un archivo portátil "
+                f"<code>SKILL.md</code>, un verificador en Python sin dependencias (<code>{esc(py_filename)}</code>) o la telemetría en vivo en JSON."
+                if es
+                else f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)}: a portable "
+                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON."
+            ),
             "button": (f'\n            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" '
-                       f'data-py-download="{esc(py_filename)}">Download Python Verifier ({esc(py_filename)})</button>'),
+                       f'data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" '
+                       f'data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>'),
             "source": f'\n          <pre class="tp-skill-pre" hidden><code data-py-source>{esc(py_verifier_src)}</code></pre>',
         }
     return {
-        "aria": "Downloadable SKILL.md companion",
-        "kicker": "SKILL.md companion &middot; plain text",
-        "desc": (f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)} as plain text: a portable "
+        "aria": "Compañero SKILL.md descargable" if es else "Downloadable SKILL.md companion",
+        "kicker": "Compa&ntilde;ero SKILL.md &middot; texto plano" if es else "SKILL.md companion &middot; plain text",
+        "desc": (
+            f"Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio {esc(fid)} en texto plano: un archivo portátil "
+            f"<code>SKILL.md</code> o el estado actual del panel en JSON. Sus valores de referencia provienen del ensayo y aún no los recalcula un script en este repositorio."
+            if es
+            else f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)} as plain text: a portable "
                  f"<code>SKILL.md</code>, or the current panel state as JSON. Its reference values are stated in the essay and are not yet "
-                 f"recomputed by a script in this repository."),
+                 f"recomputed by a script in this repository."
+        ),
         "button": "",
         "source": "",
     }
@@ -1631,7 +1861,8 @@ def write_pillar_skills(catalog: dict) -> None:
             (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # a verifier on disk is hand-written: left alone
 
 
-def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
+def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en") -> str:
+    es = lang == "es"
     slug = folio["slug"]
     fid = folio["folio_id"]
     lf = LONGFORM[slug]
@@ -1659,7 +1890,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
 
     skill = folio["skill"]
     skill_md, py_verifier_src, py_filename = _build_pillar_skill_and_verifier(pillar, folio)
-    skill_box = _pillar_skill_box(fid, py_filename, py_verifier_src)
+    skill_box = _pillar_skill_box(fid, py_filename, py_verifier_src, lang=lang)
 
     rev_buttons = []
     for idx, rev in enumerate(folio["revisions"]):
@@ -1771,15 +2002,15 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     )
     act1_stakes_html = f"<p>{linkify_citations(esc(act1_stakes_c))}</p>" if act1_stakes_c else ""
     analogy_box_html = (
-        f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer">
+        f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
-          <p><strong>Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f"<p><strong>How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>" if act2_plain_primer_c else ""}
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
+          {f'<p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
         </div>"""
         if act2_analogy_c
         else ""
     )
-    distill_svg_html = render_inline_distillation_svg(fid, slug, folio, lf)
+    distill_svg_html = render_inline_distillation_svg(fid, slug, folio, lf, lang=lang)
     act2_deepening_html = f"<p>{linkify_citations(esc(act2_deepening_c))}</p>" if act2_deepening_c else ""
     act4_deepening_html = f"<p>{linkify_citations(esc(act4_deepening_c))}</p>" if act4_deepening_c else ""
     es_plain_html = f"<p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> {esc(plain_es_c)}</p>" if plain_es_c else ""
@@ -1803,7 +2034,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     )
     act1_subchapter_html, act2_proof_spine_html, act3_worked_verification_html, act4_transfer_html = (
         render_multi_chapter_monograph_sections(
-            pillar, slug, fid, folio, lf, col, skill, scite, sn2, act2_analogy_c, sn1_body_c, sn2_body_c
+            pillar, slug, fid, folio, lf, col, skill, scite, sn2, act2_analogy_c, sn1_body_c, sn2_body_c, lang=lang, es_meta=es_meta
         )
     )
 
@@ -1855,7 +2086,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         {esc(plate_caption_c)}
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en las Láminas deterministas {esc(fid)}-A y {esc(fid)}-B.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
         </details>
       </figcaption>
     </figure>"""
@@ -1890,7 +2121,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
-        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias conservan abajo su texto de referencia verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
       </div>
     </details>"""
     else:
@@ -1914,7 +2145,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
       </div>
     </details>"""
     return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
@@ -1937,7 +2168,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
         {decf_title(utopia_companion_html)}
-        <h2 id="act1-heading-{esc(slug)}">{esc(decf_act_title(act1_title))}</h2>
+        <h2 id="act1-heading-{esc(slug)}" data-en="{esc(decf_act_title(act1_title))}" data-es="Acto I — Historia humana y punto de inflexi&oacute;n ({esc(fid)})">{esc(decf_act_title(act1_title))}</h2>
         <p class="tp-dropcap">{esc(act1_dropcap_c)}</p>
         {plain_bridge_html}
         <p>{linkify_citations(esc(act1_body_c))}</p>
@@ -1960,11 +2191,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
           </table>
         </div>
 
-        <h2 id="act2-heading-{esc(slug)}">{esc(decf_act_title(act2_title))}</h2>
+        <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
         {analogy_box_html}
         {distill_svg_html}
         <p>
-          {linkify_citations(esc(act2_intuition_c))} Live parameter coupling: {inline_scrub} under governing law
+          {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
         {act2_deepening_html}
@@ -2000,7 +2231,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
 {reading_proof_html}
     <section class="tp-folio-layout tp-folio-layout--post-m12p" aria-labelledby="act4-heading-{esc(slug)}">
       <div class="tp-prose">''' if slug == "m12" else "")}
-        <h2 id="act4-heading-{esc(slug)}">{esc(decf_act_title(act4_title))}</h2>
+        <h2 id="act4-heading-{esc(slug)}" data-en="{esc(decf_act_title(act4_title))}" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas ({esc(fid)})">{esc(decf_act_title(act4_title))}</h2>
         <p>{linkify_citations(esc(act4_human_ai_c))}</p>
         {act4_deepening_html}
         {disc_html}
@@ -2028,19 +2259,19 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
     <details class="tp-method-disclosure">
       <summary class="tp-method-summary"><span data-en="For builders: method, tools and edition history" data-es="Para quien construye: método, herramientas e historial">For builders: method, tools and edition history</span></summary>
       <div class="tp-method-body">
-        <div class="tp-colophon-grid" role="region" aria-label="Folio {esc(fid)} metadata">
+        <div class="tp-colophon-grid" role="region" aria-label="Folio {esc(fid)} metadata" data-aria-en="Folio {esc(fid)} metadata" data-aria-es="Metadatos del Folio {esc(fid)}">
           <div class="tp-colophon-cell"><span class="tp-colophon-label">Folio</span><span class="tp-colophon-val">{esc(col["identifier"])} · {esc(vol_code)}</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Kernels</span><span class="tp-colophon-val">{esc(decf_title(col["kernels"]))}</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Benchmarks</span><span class="tp-colophon-val">{esc(decf_title(col["benchmarks"]))}</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Lab kernel</span><span class="tp-colophon-val"><code>{esc(folio["primary_kernel"])}</code></span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Edition</span><span class="tp-colophon-val">{esc(folio["current_edition"])} · {esc(folio["date_redated"])}</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Kernels" data-es="Núcleos">Kernels</span><span class="tp-colophon-val">{esc(decf_title(col["kernels"]))}</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Benchmarks" data-es="Referencias">Benchmarks</span><span class="tp-colophon-val">{esc(decf_title(col["benchmarks"]))}</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Lab kernel" data-es="Núcleo de laboratorio">Lab kernel</span><span class="tp-colophon-val"><code>{esc(folio["primary_kernel"])}</code></span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Edition" data-es="Edición">Edition</span><span class="tp-colophon-val">{esc(folio["current_edition"])} · {esc(folio["date_redated"])}</span></div>
         </div>
 
-        <div class="tp-scite-strip" role="region" aria-label="Citation check">
-          <h3>Citation check</h3>
+        <div class="tp-scite-strip" role="region" aria-label="Citation check" data-aria-en="Citation check" data-aria-es="Verificación de citas">
+          <h3 data-en="Citation check" data-es="Verificación de citas">Citation check</h3>
           <p>
-            <strong>Anchor paper:</strong> {doi_link_html} ·
-            <strong>Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched {esc(str(scite.get("fetched_on", "2026-11-08")))} · {int(scite.get("citing_publications", 0)):,} citing · {int(scite.get("supporting", 0)):,} supporting · {int(scite.get("mentioning", 0)):,} mentioning · 0 retractions)</code>
+            <strong data-en="Anchor paper:" data-es="Artículo ancla:">Anchor paper:</strong> {doi_link_html} ·
+            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched {esc(str(scite.get("fetched_on", "2026-11-08")))} · {int(scite.get("citing_publications", 0)):,} citing · {int(scite.get("supporting", 0)):,} supporting · {int(scite.get("mentioning", 0)):,} mentioning · 0 retractions)</code>
           </p>
           <p>{esc(decf(scite.get("summary", "")))}</p>
         </div>
@@ -2048,26 +2279,26 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
         <section class="tp-skill-box" aria-label="{skill_box["aria"]}">
           <div class="tp-skill-header">
             <span class="tp-skill-kicker">{skill_box["kicker"]}</span>
-            <span class="tp-skill-compat">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
+            <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
           <p class="tp-skill-desc">{skill_box["desc"]}</p>
           <div class="tp-skill-actions">
-            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill["filename"])}">Download SKILL.md ({esc(skill["filename"])})</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true">Copy SKILL.md</button>{skill_box["button"]}
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="{esc(fid)}">Copy Live Telemetry JSON</button>
+            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill["filename"])}" data-en="Download SKILL.md ({esc(skill["filename"])})" data-es="Descargar SKILL.md ({esc(skill["filename"])})">Download SKILL.md ({esc(skill["filename"])})</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>{skill_box["button"]}
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="{esc(fid)}" data-en="Copy Live Telemetry JSON" data-es="Copiar telemetría JSON en vivo">Copy Live Telemetry JSON</button>
           </div>
           <details class="tp-skill-source-details">
-            <summary class="tp-skill-source-summary">Show the <code>SKILL.md</code> source</summary>
+            <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
           </details>{skill_box["source"]}
         </section>
 
-        <section class="tp-rev-ledger" aria-label="Folio {esc(fid)} edition history and review">
+        <section class="tp-rev-ledger" aria-label="Folio {esc(fid)} edition history and review" data-aria-en="Folio {esc(fid)} edition history and review" data-aria-es="Historial de ediciones y revisión del Folio {esc(fid)}">
           <div class="tp-rev-header">
-            <span class="tp-rev-kicker">Edition history &amp; review</span>
-            <span class="tp-rev-dates">Published {esc(folio["date_published"])} · Updated {esc(folio["date_redated"])} ({esc(folio["current_edition"])})</span>
+            <span class="tp-rev-kicker" data-en="Edition history &amp; review" data-es="Historial de ediciones y revisión">Edition history &amp; review</span>
+            <span class="tp-rev-dates" data-en="Published {esc(folio["date_published"])} · Updated {esc(folio["date_redated"])} ({esc(folio["current_edition"])})" data-es="Publicado {esc(folio["date_published"])} · Actualizado {esc(folio["date_redated"])} ({esc(folio["current_edition"])})">Published {esc(folio["date_published"])} · Updated {esc(folio["date_redated"])} ({esc(folio["current_edition"])})</span>
           </div>
-          <div class="tp-rev-pills" role="group" aria-label="Select Folio {esc(fid)} revision">
+          <div class="tp-rev-pills" role="group" aria-label="Select Folio {esc(fid)} revision" data-aria-en="Select Folio {esc(fid)} revision" data-aria-es="Seleccionar revisión del Folio {esc(fid)}">
             {rev_btns_html}
           </div>
           <div class="tp-rev-detail">
@@ -2075,10 +2306,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..") -> str:
             <p class="tp-rev-opus" data-rev-opus-out>{esc(decf(first_rev["opus"]))}</p>
           </div>
           <div class="tp-council-grid">
-            <div class="tp-council-seat"><span class="tp-council-role">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict">Verified</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Deterministic kernel</span><span class="tp-council-model">{esc(folio["primary_kernel"])}</span>{kernel_verdict_html(folio)}</div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Formal &amp; physical review" data-es="Revisión formal y física">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Synthesis review" data-es="Revisión de síntesis">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Citation audit" data-es="Auditoría de citas">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict" data-en="Verified" data-es="Verificado">Verified</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Deterministic kernel" data-es="Núcleo determinista">Deterministic kernel</span><span class="tp-council-model">{esc(folio["primary_kernel"])}</span>{kernel_verdict_html(folio)}</div>
           </div>
         </section>
       </div>
@@ -2695,7 +2926,7 @@ def render_folio_page(pillar: str, folios: list[dict], folio: dict, catalog: dic
 {render_contents_dialog(rel_res, catalog, folio["slug"], active_pillar=pillar)}
   <main id="main" class="tp-shell" tabindex="-1">
 {render_breadcrumb(rel_res, pillar, folio)}
-{render_folio_mount(pillar, folio, rel_res)}
+{render_folio_mount(pillar, folio, rel_res, lang=lang)}
 {render_folio_toolchain_companion(slug, rel_res)}
 {render_pager(rel_res, pillar, folios, folio)}
 {render_site_footer(rel_res)}
@@ -4122,12 +4353,20 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     # Sliders prose & controls
     sliders = bounty["sliders"]
     sl0, sl1 = sliders[0], sliders[1]
-    sliders_prose = (
-        f"control parameter <code>P_1</code> (<em>{esc(sl0['label'])}</em>) spanning <code>[{sl0['min']}, {sl0['max']}]</code> "
-        f"(reference <code>{esc(sl0['unit'])}{sl0['value']}</code>); and control parameter <code>P_2</code> "
-        f"(<em>{esc(sl1['label'])}</em>) spanning <code>[{sl1['min']}, {sl1['max']}]</code> "
-        f"(reference <code>{esc(sl1['unit'])}{sl1['value']}</code>)"
-    )
+    if es:
+        sliders_prose = (
+            f"el parámetro de control <code>P_1</code> (<em>{esc(sl0['label'])}</em>) en <code>[{sl0['min']}, {sl0['max']}]</code> "
+            f"(referencia <code>{esc(sl0['unit'])}{sl0['value']}</code>); y el parámetro de control <code>P_2</code> "
+            f"(<em>{esc(sl1['label'])}</em>) en <code>[{sl1['min']}, {sl1['max']}]</code> "
+            f"(referencia <code>{esc(sl1['unit'])}{sl1['value']}</code>)"
+        )
+    else:
+        sliders_prose = (
+            f"control parameter <code>P_1</code> (<em>{esc(sl0['label'])}</em>) spanning <code>[{sl0['min']}, {sl0['max']}]</code> "
+            f"(reference <code>{esc(sl0['unit'])}{sl0['value']}</code>); and control parameter <code>P_2</code> "
+            f"(<em>{esc(sl1['label'])}</em>) spanning <code>[{sl1['min']}, {sl1['max']}]</code> "
+            f"(reference <code>{esc(sl1['unit'])}{sl1['value']}</code>)"
+        )
 
     # Readout boxes and worked verification table
     readout_boxes = []
@@ -4146,7 +4385,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             f'<tr><th scope="row">{esc(lbl_en)}</th>'
             f'<td><code>{esc(val)}</code></td><td><code>{esc(verifier_rel)}</code> &middot; PASS</td></tr>'
         )
-        readout_prose_bits.append(f"<strong>{esc(lbl_en)}</strong> converges to <code>{esc(val)}</code>")
+        readout_prose_bits.append(f"<strong>{esc(lbl_en)}</strong> {'converge a' if es else 'converges to'} <code>{esc(val)}</code>")
     readouts_boxes_html = "\n".join(readout_boxes)
     readouts_table_html = "\n                ".join(readout_rows)
     readouts_summary_prose = "; ".join(readout_prose_bits)
@@ -4295,7 +4534,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         else ""
     )
 
-    distill_svg_html = render_inline_distillation_svg(fid, slug, bounty, bounty)
+    distill_svg_html = render_inline_distillation_svg(fid, slug, bounty, bounty, lang=lang)
 
     # Scrubbable tokens in Act II intuition
     scrub0_html = f'<span class="tp-scrub" data-target-slider="0" id="tp-inline-s0-{esc(slug)}" tabindex="0" role="slider" aria-label="{esc(sl0["label"])}" aria-valuemin="{sl0["min"]}" aria-valuemax="{sl0["max"]}" aria-valuenow="{sl0["value"]}">{esc(sl0_disp)}</span>'
@@ -4380,7 +4619,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         {esc(plate_cap)}
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness <code>{esc(verifier_rel)}</code> below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness {esc(verifier_rel)} below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en el Banco del Reto {esc(fid)} y el verificador en Python {esc(verifier_rel)}.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench {esc(fid)} and Python harness <code>{esc(verifier_rel)}</code> below.</span>
         </details>
       </figcaption>
     </figure>
@@ -4420,10 +4659,10 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
 
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucción Clásica, Mecánica del Premio y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary</h3>
         <p>
-          Tracing the intellectual arc of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) from its foundational milestone in {linkify_citations(esc(first_era))} to the modern benchmark frontier in {linkify_citations(esc(last_era))} reveals why un-coupled heuristic approximations repeatedly stalled at a hard analytical or physical barrier. Whenever investigators attempted to treat the governing relation <code>{esc(bounty['governing_law'])}</code> as a linearized or unverified empirical rule, higher-order coupling terms across the state space amplified truncation error or violated physical conservation. What appeared for decades to be an intractable bottleneck was, in reality, a sharp phase boundary in the operator domain itself.
+          {(f"Recorrer el arco intelectual del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) desde su hito fundacional en {linkify_citations(esc(first_era))} hasta la frontera actual de referencia en {linkify_citations(esc(last_era))} muestra por qué las aproximaciones heurísticas desacopladas se estancaban repetidamente ante un límite analítico o físico duro. Cada vez que se intentaba tratar la relación gobernante <code>{esc(bounty['governing_law'])}</code> como una regla empírica linealizada o sin verificar, los términos acoplados de orden superior amplificaban el error de truncamiento o violaban la conservación física. Lo que durante décadas pareció un cuello de botella intratable era, en realidad, una frontera de fase nítida en el dominio del propio operador." if es else f"Tracing the intellectual arc of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) from its foundational milestone in {linkify_citations(esc(first_era))} to the modern benchmark frontier in {linkify_citations(esc(last_era))} reveals why un-coupled heuristic approximations repeatedly stalled at a hard analytical or physical barrier. Whenever investigators attempted to treat the governing relation <code>{esc(bounty['governing_law'])}</code> as a linearized or unverified empirical rule, higher-order coupling terms across the state space amplified truncation error or violated physical conservation. What appeared for decades to be an intractable bottleneck was, in reality, a sharp phase boundary in the operator domain itself.")}
         </p>
         <p>
-          Resolving the benchmark regime of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>{esc(verifier_rel)}</code>. Specifically, the system trajectory is governed by {sliders_prose}. Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.
+          {(f"Resolver el régimen de referencia del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) exige pasar de afirmaciones cualitativas sin comprobar a una formulación determinista de operador anclada en <code>{esc(verifier_rel)}</code>. En concreto, la trayectoria del sistema queda regida por {sliders_prose}. Dentro de este espacio de estados, toda verificación o síntesis de ingeniería válida debe cumplir simultáneamente leyes de conservación locales, compatibilidad de frontera global y compuertas estrictas de falsación, preparando la derivación formal en cuatro capítulos del Acto II." if es else f"Resolving the benchmark regime of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>{esc(verifier_rel)}</code>. Specifically, the system trajectory is governed by {sliders_prose}. Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.")}
         </p>
 
         <blockquote class="tp-pullquote"><p data-en="{esc(bounty['pullquote'])}" data-es="{esc(bounty.get('pullquote_es', bounty['pullquote']))}">{esc(bounty['pullquote'])}</p></blockquote>
@@ -4457,20 +4696,20 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; BOUNTY {esc(fid)} ({esc(bid)})" data-es="OPERADOR GOBERNANTE CANÓNICO &middot; RETO {esc(fid)} ({esc(bid)})">CANONICAL GOVERNING OPERATOR &middot; BOUNTY {esc(fid)} ({esc(bid)})</span>
               {_render_theorem_eq_and_gloss(slug, bounty)}
-              <p class="tp-theorem-meta"><strong>Related prize (context only):</strong> <span data-en="{esc(bounty['badge_en'])}" data-es="{esc(bounty['badge_es'])}">{esc(bounty['badge_en'])}</span> &middot; <strong>Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong>Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
+              <p class="tp-theorem-meta"><strong data-en="Related prize (context only):" data-es="Premio relacionado (solo contexto):">Related prize (context only):</strong> <span data-en="{esc(bounty['badge_en'])}" data-es="{esc(bounty['badge_es'])}">{esc(bounty['badge_en'])}</span> &middot; <strong data-en="Verifier:" data-es="Verificador:">Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong data-en="Primary Anchor:" data-es="Ancla primaria:">Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
             </div>
             <p>
-              To make Bounty <strong>{esc(fid)}</strong> (<em>{esc(bounty['title'])}</em>) directly inspectable by prize committees, open-source maintainers, and researchers, we define the exact state-space manifold on which the governing operator <code>{esc(bounty['governing_law'])}</code> acts. Let the system state be parameterized by {sliders_prose}. Over this bounded domain, the deterministic harness <code>{esc(verifier_rel)}</code> maps every admissible input configuration to a unique, reproducible equilibrium or deductive verification.
+              {(f"Para que comités de premios, mantenedores de código abierto e investigadores puedan inspeccionar directamente el Reto <strong>{esc(fid)}</strong> (<em>{esc(bounty['title_es'])}</em>), definimos la variedad exacta del espacio de estados sobre la que actúa el operador gobernante <code>{esc(bounty['governing_law'])}</code>. Parametrizamos el estado mediante {sliders_prose}. Sobre este dominio acotado, el arnés determinista <code>{esc(verifier_rel)}</code> asigna a cada configuración admisible un equilibrio o verificación deductiva reproducible." if es else f"To make Bounty <strong>{esc(fid)}</strong> (<em>{esc(bounty['title'])}</em>) directly inspectable by prize committees, open-source maintainers, and researchers, we define the exact state-space manifold on which the governing operator <code>{esc(bounty['governing_law'])}</code> acts. Let the system state be parameterized by {sliders_prose}. Over this bounded domain, the deterministic harness <code>{esc(verifier_rel)}</code> maps every admissible input configuration to a unique, reproducible equilibrium or deductive verification.")}
             </p>
             <p>
-              Crucially, well-posedness across the benchmark regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy or combinatorial density functionals, and strict monotony along the primary reaction or proof coordinate (<code>{esc(bounty['scite_summary'])}</code>). Whenever a simplified heuristic omits one of the coupled terms in <code>{esc(bounty['governing_law'])}</code>, the resulting approximation violates boundary compatibility and triggers our automated falsification gate.
+              {(f"De manera decisiva, la buena posición en el régimen de referencia exige que el operador gobernante preserve homogeneidad dimensional, no negatividad de los funcionales de energía física o densidad combinatoria y monotonía estricta a lo largo de la coordenada principal de reacción o demostración (<code>{esc(bounty['scite_summary'])}</code>). Cuando una heurística simplificada omite alguno de los términos acoplados en <code>{esc(bounty['governing_law'])}</code>, la aproximación resultante viola la compatibilidad de frontera y activa nuestra compuerta automática de falsación." if es else f"Crucially, well-posedness across the benchmark regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy or combinatorial density functionals, and strict monotony along the primary reaction or proof coordinate (<code>{esc(bounty['scite_summary'])}</code>). Whenever a simplified heuristic omits one of the coupled terms in <code>{esc(bounty['governing_law'])}</code>, the resulting approximation violates boundary compatibility and triggers our automated falsification gate.")}
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-{esc(slug)}">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Descomposición Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)">&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)</h3>
             <p>
-              Rather than presenting <code>{esc(bounty['governing_law'])}</code> as an opaque black-box formula, we decompose our benchmark solution for Bounty <strong>{esc(fid)}</strong> into four explicit, verifiable stages. Each stage represents a rigorous state transformation verified by <code>{esc(verifier_rel)}</code>:
+              {(f"En lugar de presentar <code>{esc(bounty['governing_law'])}</code> como una caja negra opaca, descomponemos la verificación de referencia del Reto <strong>{esc(fid)}</strong> en cuatro etapas explícitas y verificables. Cada etapa representa una transformación rigurosa de estado comprobada por <code>{esc(verifier_rel)}</code>:" if es else f"Rather than presenting <code>{esc(bounty['governing_law'])}</code> as an opaque black-box formula, we decompose our benchmark solution for Bounty <strong>{esc(fid)}</strong> into four explicit, verifiable stages. Each stage represents a rigorous state transformation verified by <code>{esc(verifier_rel)}</code>:")}
             </p>
 {stages_html}
           </article>
@@ -4478,13 +4717,13 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           <article class="tp-proof-chapter" id="ch-ii-3-{esc(slug)}">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificación Determinista, Escalamiento Dimensional y Cotas de Estabilidad">&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds</h3>
             <p>
-              Every quantitative claim on this Bounty Folio is governed by three machine-checked falsification rules embedded in <code>{esc(skill_filename)}</code> and executed offline by <code>{esc(verifier_rel)}</code>:
+              {(f"Cada afirmación cuantitativa de este Folio de Reto queda regida por tres reglas de falsación comprobadas por máquina, incluidas en <code>{esc(skill_filename)}</code> y ejecutadas fuera de línea por <code>{esc(verifier_rel)}</code>:" if es else f"Every quantitative claim on this Bounty Folio is governed by three machine-checked falsification rules embedded in <code>{esc(skill_filename)}</code> and executed offline by <code>{esc(verifier_rel)}</code>:")}
             </p>
             <ol class="tp-invariant-list">
 {rules_html}
             </ol>
             <p>
-              Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R3</strong> close the epistemic loop between symbolic derivation and numerical execution. The proof harness reports its result against these bounds.
+              {(f"En conjunto, los Invariantes <strong>{esc(fid)}-R1</strong> a <strong>{esc(fid)}-R3</strong> cierran el ciclo epistémico entre la derivación simbólica y la ejecución numérica. El arnés de prueba informa su resultado frente a estas cotas." if es else f"Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R3</strong> close the epistemic loop between symbolic derivation and numerical execution. The proof harness reports its result against these bounds.")}
             </p>
           </article>
 
@@ -4498,7 +4737,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
                 <strong><span data-en="Secondary Coupling &amp; Regime Boundary ({esc(sn2['kicker'])}):" data-es="Acoplamiento Secundario y Límite de Régimen ({esc(sn2_es.get('kicker', sn2['kicker']))}):">Secondary Coupling &amp; Regime Boundary ({esc(sn2['kicker'])}):</span></strong> <span data-en="{esc(sn2['body'])}" data-es="{esc(sn2_es.get('body', sn2['body']))}">{linkify_citations(esc(sn2['body']))}</span>
               </p>
               <p>
-                <strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> This counterfactual knockout analysis shows why every hypothesis and coupling term in <code>{esc(bounty['governing_law'])}</code> is necessary. Clicking <strong>[⚡ Counterfactual Axiom-Knockout]</strong> or dragging the sliders past the critical threshold in the Act III workbench below reproduces the exact failure mode predicted by theory.
+                {(f"<strong>Necesidad matemática y física del operador completo:</strong> Este análisis contrafactual muestra por qué cada hipótesis y término acoplado en <code>{esc(bounty['governing_law'])}</code> es necesario. Pulsar <strong>[⚡ Supresión Contrafactual de Axiomas]</strong> o arrastrar los deslizadores más allá del umbral crítico en el laboratorio del Acto III reproduce exactamente el modo de fallo predicho por la teoría." if es else f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> This counterfactual knockout analysis shows why every hypothesis and coupling term in <code>{esc(bounty['governing_law'])}</code> is necessary. Clicking <strong>[⚡ Counterfactual Axiom-Knockout]</strong> or dragging the sliders past the critical threshold in the Act III workbench below reproduces the exact failure mode predicted by theory.")}
               </p>
             </div>
           </article>
@@ -4546,7 +4785,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
           <p>
-            To verify the interactive Bounty Workbench above by hand or inside an independent notebook, we evaluate <code>{esc(bounty['governing_law'])}</code> at the canonical benchmark operating point. Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields the reference results computed by the proof harness: {readouts_summary_prose}.
+            {(f"Para verificar a mano o en un cuaderno independiente el laboratorio interactivo del Reto superior, evaluamos <code>{esc(bounty['governing_law'])}</code> en el punto canónico de referencia. Sustituir {sliders_prose} en las ecuaciones acopladas de las Etapas 1&ndash;4 produce los resultados calculados por el arnés de verificación: {readouts_summary_prose}." if es else f"To verify the interactive Bounty Workbench above by hand or inside an independent notebook, we evaluate <code>{esc(bounty['governing_law'])}</code> at the canonical benchmark operating point. Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields the reference results computed by the proof harness: {readouts_summary_prose}.")}
           </p>
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Bounty {esc(fid)}">
@@ -4563,7 +4802,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             </table>
           </div>
           <p>
-            Running <code>python {esc(verifier_rel)}</code> or <code>python {esc(bounty['skill_dir'])}/{esc(py_filename)}</code> from the repository root executes the exact same numerical assertions in under 1 second with zero external dependencies.
+            {(f"Ejecutar <code>python {esc(verifier_rel)}</code> o <code>python {esc(bounty['skill_dir'])}/{esc(py_filename)}</code> desde la raíz del repositorio repite exactamente las mismas aserciones numéricas en menos de 1 segundo y sin dependencias externas." if es else f"Running <code>python {esc(verifier_rel)}</code> or <code>python {esc(bounty['skill_dir'])}/{esc(py_filename)}</code> from the repository root executes the exact same numerical assertions in under 1 second with zero external dependencies.")}
           </p>
         </section>
 
@@ -4593,13 +4832,13 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         <section class="tp-transfer-chapter" id="ch-iv-3-{esc(slug)}" aria-labelledby="ch-iv-3-heading-{esc(slug)}">
           <h3 id="ch-iv-3-heading-{esc(slug)}" data-en="&sect; IV.2 &middot; Companion Folios, Official Prize Registries &amp; Cross-Disciplinary Transfer" data-es="&sect; IV.2 &middot; Folios Compañeros, Registros Oficiales del Premio y Transferencia Interdisciplinaria">&sect; IV.2 &middot; Companion Folios, Official Prize Registries &amp; Cross-Disciplinary Transfer</h3>
           <p>
-            Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) is deeply coupled to our 49-Folio pillar archive and to open-source scientific registries. Explore the companion long-form Folios and external references below:
+            {(f"El Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) se conecta directamente con nuestro archivo de folios de pilar y con registros científicos abiertos. Explora abajo los folios compañeros y las referencias externas:" if es else f"Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) is deeply coupled to our 49-Folio pillar archive and to open-source scientific registries. Explore the companion long-form Folios and external references below:")}
           </p>
           <div class="tp-bounty-pills">
             {comp_pills_html}
           </div>
           <p>
-            Every companion Folio and verification script in this track is released under permissive open-source licensing (<code>MIT</code> / <code>CC-BY-4.0</code>) so university seminars, independent researchers, and small engineering studios can audit and extend our benchmark derivations without proprietary software lock-in.
+            {(f"Cada folio compañero y script de verificación de esta ruta se publica bajo licencias abiertas permisivas (<code>MIT</code> / <code>CC-BY-4.0</code>) para que seminarios universitarios, investigadores independientes y pequeños estudios de ingeniería puedan auditar y extender las derivaciones sin depender de software propietario." if es else f"Every companion Folio and verification script in this track is released under permissive open-source licensing (<code>MIT</code> / <code>CC-BY-4.0</code>) so university seminars, independent researchers, and small engineering studios can audit and extend our benchmark derivations without proprietary software lock-in.")}
           </p>
         </section>
 
@@ -4618,19 +4857,19 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           </details>
         </section>
 
-        <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and proof harness">
+        <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and proof harness" data-aria-en="Downloadable SKILL.md companion and proof harness" data-aria-es="Compañero SKILL.md descargable y arnés de verificación">
           <div class="tp-skill-header">
-            <span class="tp-skill-kicker">SKILL.md companion &amp; proof harness · {esc(fid)} ({esc(bid)})</span>
-            <span class="tp-skill-compat">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
+            <span class="tp-skill-kicker" data-en="SKILL.md companion &amp; proof harness · {esc(fid)} ({esc(bid)})" data-es="Compañero SKILL.md y arnés de verificación · {esc(fid)} ({esc(bid)})">SKILL.md companion &amp; proof harness · {esc(fid)} ({esc(bid)})</span>
+            <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          <p class="tp-skill-desc">Equip any AI coding agent with the governing equations, 4-stage proof spine, and T0–T3 falsification rules of Bounty {esc(fid)} ({esc(bid)}): download <code>{esc(skill_filename)}</code> or the proof harness <code>{esc(Path(verifier_rel).name)}</code>.</p>
+          <p class="tp-skill-desc">{(f"Equipa cualquier agente de IA con las ecuaciones gobernantes, la demostración en 4 etapas y las reglas de falsación T0–T3 del Reto {esc(fid)} ({esc(bid)}): descarga <code>{esc(skill_filename)}</code> o el verificador <code>{esc(Path(verifier_rel).name)}</code>." if es else f"Equip any AI coding agent with the governing equations, 4-stage proof spine, and T0–T3 falsification rules of Bounty {esc(fid)} ({esc(bid)}): download <code>{esc(skill_filename)}</code> or the proof harness <code>{esc(Path(verifier_rel).name)}</code>.")}</p>
           <div class="tp-skill-actions">
-            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}">Download SKILL.md ({esc(skill_filename)})</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(Path(verifier_rel).name)}">Download Proof Harness ({esc(Path(verifier_rel).name)})</button>
+            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}" data-en="Download SKILL.md ({esc(skill_filename)})" data-es="Descargar SKILL.md ({esc(skill_filename)})">Download SKILL.md ({esc(skill_filename)})</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(Path(verifier_rel).name)}" data-en="Download Proof Harness ({esc(Path(verifier_rel).name)})" data-es="Descargar verificador ({esc(Path(verifier_rel).name)})">Download Proof Harness ({esc(Path(verifier_rel).name)})</button>
           </div>
           <details class="tp-skill-source-details">
-            <summary class="tp-skill-source-summary">Show the <code>SKILL.md</code> source</summary>
+            <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
           </details>
           <pre class="tp-skill-pre" hidden><code data-py-source>{esc(verifier_code)}</code></pre>
@@ -5414,19 +5653,41 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     sl0, sl1 = sliders[0], sliders[1]
     sl0_disp = f"{sl0['unit']}{sl0['value']}" if "=" in str(sl0["unit"]) else f"{sl0['value']}{sl0['unit']}"
     sl1_disp = f"{sl1['unit']}{sl1['value']}" if "=" in str(sl1["unit"]) else f"{sl1['value']}{sl1['unit']}"
-    sliders_prose = (
-        f"parameter <code>P_1</code> (<em>{esc(sl0['label'])}</em>) spanning <code>[{sl0['min']}, {sl0['max']}]</code> "
-        f"(reference <code>{esc(sl0_disp)}</code>); and parameter <code>P_2</code> "
-        f"(<em>{esc(sl1['label'])}</em>) spanning <code>[{sl1['min']}, {sl1['max']}]</code> "
-        f"(reference <code>{esc(sl1_disp)}</code>)"
-    )
+    if es:
+        sliders_prose = (
+            f"el parámetro <code>P_1</code> (<em>{esc(sl0['label'])}</em>) en <code>[{sl0['min']}, {sl0['max']}]</code> "
+            f"(referencia <code>{esc(sl0_disp)}</code>); y el parámetro <code>P_2</code> "
+            f"(<em>{esc(sl1['label'])}</em>) en <code>[{sl1['min']}, {sl1['max']}]</code> "
+            f"(referencia <code>{esc(sl1_disp)}</code>)"
+        )
+    else:
+        sliders_prose = (
+            f"parameter <code>P_1</code> (<em>{esc(sl0['label'])}</em>) spanning <code>[{sl0['min']}, {sl0['max']}]</code> "
+            f"(reference <code>{esc(sl0_disp)}</code>); and parameter <code>P_2</code> "
+            f"(<em>{esc(sl1['label'])}</em>) spanning <code>[{sl1['min']}, {sl1['max']}]</code> "
+            f"(reference <code>{esc(sl1_disp)}</code>)"
+        )
 
     stage_blocks = []
     for idx_s, raw_step in enumerate(tool["steps"], 1):
         rule_idx = (idx_s - 1) % len(tool["rules"])
         matched_rule = tool["rules"][rule_idx]
-        stage_blocks.append(
-            f"""          <div class="tp-proof-stage-block">
+        if es:
+            stage_blocks.append(
+                f"""          <div class="tp-proof-stage-block">
+            <h4><span data-en="Stage {idx_s} Geometry &amp; Verification Pipeline" data-es="Tubería de Geometría y Verificación · Etapa {idx_s}">Stage {idx_s} Geometry &amp; Verification Pipeline</span></h4>
+            <p><strong>Mecanismo formal de la etapa:</strong> {linkify_citations(esc(raw_step))}</p>
+            <p>
+              <strong>Clausura de invariantes a nivel de bytes:</strong> En la Etapa {idx_s} de la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>), el generador <code>{esc(gen_rel)}</code> y el verificador stdlib <code>{esc(verifier_rel)}</code> imponen la ley geométrica gobernante <code>{esc(tool['governing_law'])}</code> junto con el invariante complementario: <em>{linkify_citations(esc(matched_rule))}</em>
+            </p>
+            <p>
+              <strong>Verificación para pequeños estudios con software libre:</strong> Cuando una diseñadora, arquitecto o ingeniero independiente inspecciona la Etapa {idx_s} en Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer o QCAD / LibreCAD —o ejecuta <code>python {esc(verifier_rel)}</code> desde la terminal— esta etapa garantiza que ningún desvío de coordenadas, normal invertida, arista no múltiple o bloque binario truncado se propague silenciosamente hacia flujos de visualización o fabricación digital. Cada archivo de salida en <code>src/toolchain/{esc(slug)}/files/</code> queda sellado con un hash SHA-256 determinista en <code>manifest.json</code> sin requerir licencias CAD propietarias.
+            </p>
+          </div>"""
+            )
+        else:
+            stage_blocks.append(
+                f"""          <div class="tp-proof-stage-block">
             <h4><span data-en="Stage {idx_s} Geometry &amp; Verification Pipeline" data-es="Tubería de Geometría y Verificación · Etapa {idx_s}">Stage {idx_s} Geometry &amp; Verification Pipeline</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> {linkify_citations(esc(raw_step))}</p>
             <p>
@@ -5436,17 +5697,25 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
               <strong>Small-Studio &amp; Free-Tool Verification:</strong> When a designer, architect, or independent engineer inspects Stage {idx_s} inside Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer, or QCAD / LibreCAD—or executes <code>python {esc(verifier_rel)}</code> on the command line—this stage ensures that no unverified coordinate drift, inverted surface normal, non-manifold edge seam, or truncated binary chunk can propagate silently into downstream visualization, structural coordination, or digital fabrication workflows. Every output file in <code>src/toolchain/{esc(slug)}/files/</code> is locked by a deterministic SHA-256 hash in <code>manifest.json</code> so small studios can audit exact geometric provenance without any paid proprietary CAD seat.
             </p>
           </div>"""
-        )
+            )
     stages_html = "\n".join(stage_blocks)
 
     rules_items = []
     for r_idx, r_txt in enumerate(tool["rules"], 1):
-        rules_items.append(
-            f"""          <li>
+        if es:
+            rules_items.append(
+                f"""          <li>
+            <strong>Invariante {esc(fid)}-R{r_idx}:</strong> {linkify_citations(esc(r_txt))}
+            <span>Verificado de forma determinista fuera de línea por <code>{esc(verifier_rel)}</code> contra los artefactos binarios en <code>src/toolchain/{esc(slug)}/files/</code>.</span>
+          </li>"""
+            )
+        else:
+            rules_items.append(
+                f"""          <li>
             <strong>Invariant {esc(fid)}-R{r_idx}:</strong> {linkify_citations(esc(r_txt))}
             <span>Checked deterministically offline by <code>{esc(verifier_rel)}</code> against committed binary artifacts in <code>src/toolchain/{esc(slug)}/files/</code>.</span>
           </li>"""
-        )
+            )
     rules_html = "\n".join(rules_items)
 
     readout_boxes = []
@@ -5465,7 +5734,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             f'<tr><th scope="row">{esc(lbl_en)}</th>'
             f'<td><code>{esc(val)}</code></td><td><code>{esc(verifier_rel)}</code> &middot; PASS</td></tr>'
         )
-        readout_prose_bits.append(f"<strong>{esc(lbl_en)}</strong> reads <code>{esc(val)}</code>")
+        readout_prose_bits.append(f"<strong>{esc(lbl_en)}</strong> {'registra' if es else 'reads'} <code>{esc(val)}</code>")
     readouts_boxes_html = "\n".join(readout_boxes)
     readouts_table_html = "\n                ".join(readout_rows)
     readouts_summary_prose = "; ".join(readout_prose_bits)
@@ -5536,15 +5805,15 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     )
     act1_stakes_html = f"<p>{linkify_citations(esc(act1_stakes_c))}</p>" if act1_stakes_c else ""
     analogy_box_html = (
-        f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer">
+        f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
-          <p><strong>Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f"<p><strong>How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>" if act2_plain_primer_c else ""}
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
+          {f'<p><strong data-en="How the Two Sliders &amp; Knockout Work in Plain Words:" data-es="C&oacute;mo funcionan los deslizadores y el defecto plantado en palabras simples:">How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
         </div>"""
         if act2_analogy_c
         else ""
     )
-    distill_svg_html = render_inline_distillation_svg(fid, slug, tool, tool)
+    distill_svg_html = render_inline_distillation_svg(fid, slug, tool, tool, lang=lang)
     act2_deepening_html = f"<p>{linkify_citations(esc(act2_deepening_c))}</p>" if act2_deepening_c else ""
     act4_human_ai_html = f"<p>{linkify_citations(esc(act4_human_ai_c))}</p>" if act4_human_ai_c else ""
     act4_deepening_html = f"<p>{linkify_citations(esc(act4_deepening_c))}</p>" if act4_deepening_c else ""
@@ -5625,7 +5894,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         {esc(plate_cap)}
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact 3D geometry, binary buffers and governing equations are kept strictly in deterministic Toolbox {esc(fid)} and Python generator <code>{esc(gen_rel)}</code> below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact 3D geometry, binary buffers and governing equations are kept strictly in deterministic Toolbox {esc(fid)} and Python generator {esc(gen_rel)} below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría 3D exacta, los búferes binarios y las ecuaciones gobernantes permanecen intactos en la Herramienta {esc(fid)} y el generador en Python {esc(gen_rel)}.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact 3D geometry, binary buffers and governing equations are kept strictly in deterministic Toolbox {esc(fid)} and Python generator <code>{esc(gen_rel)}</code> below.</span>
         </details>
       </figcaption>
     </figure>
@@ -5670,10 +5939,10 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction, Open Standards &amp; Historical Turning Points" data-es="&sect; I.1 &middot; Obstrucción Clásica, Estándares Abiertos e Hitos Históricos">&sect; I.1 &middot; Classical Obstruction, Open Standards &amp; Historical Turning Points</h3>
         <p>
-          Every enduring engineering and architectural tool begins as a human effort to turn tacit workshop craft into an inspectable, shareable language. Tracing the evolution of Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>) from its earliest formulation in {linkify_citations(esc(first_era))} to its modern open-toolchain implementation in {linkify_citations(esc(last_era))} reveals why closed binary formats and unverified polygon exports repeatedly stalled small practices. Whenever a studio or fabricator is forced to exchange geometry without an explicit mathematical invariant—here governed by <code>{esc(tool['governing_law'])}</code>—silent topological defects such as boundary cracks, flipped face normals, or missing clearance tolerances corrupt the handoff between design and physical making.
+          {(f"Toda herramienta duradera de ingeniería y arquitectura comienza como el esfuerzo humano de convertir el oficio tácito del taller en un lenguaje inspeccionable y compartible. Recorrer la evolución de la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>) desde su formulación temprana en {linkify_citations(esc(first_era))} hasta su implementación abierta actual en {linkify_citations(esc(last_era))} muestra por qué los formatos binarios cerrados y las mallas sin verificar frenaron a los pequeños estudios. Cada vez que se intercambia geometría sin un invariante matemático explícito —aquí regido por <code>{esc(tool['governing_law'])}</code>— defectos silenciosos como grietas de borde, normales invertidas o tolerancias omitidas corrompen el paso del diseño a la fabricación." if es else f"Every enduring engineering and architectural tool begins as a human effort to turn tacit workshop craft into an inspectable, shareable language. Tracing the evolution of Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>) from its earliest formulation in {linkify_citations(esc(first_era))} to its modern open-toolchain implementation in {linkify_citations(esc(last_era))} reveals why closed binary formats and unverified polygon exports repeatedly stalled small practices. Whenever a studio or fabricator is forced to exchange geometry without an explicit mathematical invariant—here governed by <code>{esc(tool['governing_law'])}</code>—silent topological defects such as boundary cracks, flipped face normals, or missing clearance tolerances corrupt the handoff between design and physical making.")}
         </p>
         <p>
-          Resolving that bottleneck requires pairing neutral, royalty-free file specifications (<code>.glb</code>, <code>.step</code> AP242, <code>.3mf</code>, <code>.dxf</code>) with a zero-dependency code generator (<code>{esc(gen_rel)}</code>) and a deterministic byte-level verifier (<code>{esc(verifier_rel)}</code>). Within the parametric state space governed by {sliders_prose}, every exported file is treated not as an opaque drawing, but as a falsifiable mathematical record whose chronology of milestones is summarized below:
+          {(f"Superar ese cuello de botella exige combinar especificaciones de archivo neutrales y libres de regalías (<code>.glb</code>, <code>.step</code> AP242, <code>.3mf</code>, <code>.dxf</code>) con un generador en código sin dependencias (<code>{esc(gen_rel)}</code>) y un verificador determinista a nivel de bytes (<code>{esc(verifier_rel)}</code>). Dentro del espacio paramétrico gobernado por {sliders_prose}, cada archivo exportado se trata no como un dibujo opaco, sino como un registro matemático falsable cuya cronología se resume abajo:" if es else f"Resolving that bottleneck requires pairing neutral, royalty-free file specifications (<code>.glb</code>, <code>.step</code> AP242, <code>.3mf</code>, <code>.dxf</code>) with a zero-dependency code generator (<code>{esc(gen_rel)}</code>) and a deterministic byte-level verifier (<code>{esc(verifier_rel)}</code>). Within the parametric state space governed by {sliders_prose}, every exported file is treated not as an opaque drawing, but as a falsifiable mathematical record whose chronology of milestones is summarized below:")}
         </p>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Toolbox {esc(fid)}">
@@ -5702,20 +5971,20 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
               <span class="tp-kicker" data-en="CANONICAL GEOMETRY OPERATOR &middot; TOOLBOX {esc(fid)} ({esc(tid)})" data-es="OPERADOR GEOMÉTRICO CANÓNICO &middot; HERRAMIENTA {esc(fid)} ({esc(tid)})">CANONICAL GEOMETRY OPERATOR &middot; TOOLBOX {esc(fid)} ({esc(tid)})</span>
               {_render_theorem_eq_and_gloss(slug, tool)}
-              <p class="tp-theorem-meta"><strong>Generator:</strong> <code>{esc(gen_rel)}</code> &middot; <strong>Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong>Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
+              <p class="tp-theorem-meta"><strong data-en="Generator:" data-es="Generador:">Generator:</strong> <code>{esc(gen_rel)}</code> &middot; <strong data-en="Verifier:" data-es="Verificador:">Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong data-en="Primary Anchor:" data-es="Ancla primaria:">Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
             </div>
             <p>
-              In Toolbox <strong>{esc(fid)}</strong> (<em>{esc(tool['title'])}</em>), source of truth is code (<code>{esc(gen_rel)}</code>), never an unverified binary blob. Let the parametric family be governed by {sliders_prose}. The generator emits deterministic, spec-compliant neutral files while the stdlib verifier <code>{esc(verifier_rel)}</code> checks binary chunk bounds, edge-manifold watertightness, divergence-theorem signed volume, bounding box, and SHA-256 manifest hashes.
+              {(f"En la Herramienta <strong>{esc(fid)}</strong> (<em>{esc(tool['title_es'])}</em>), la fuente de verdad es el código (<code>{esc(gen_rel)}</code>), nunca un archivo binario sin verificar. La familia paramétrica queda regida por {sliders_prose}. El generador produce archivos neutrales deterministas mientras el verificador stdlib <code>{esc(verifier_rel)}</code> comprueba los límites binarios, la estanqueidad de aristas, el volumen signado por el teorema de divergencia, la caja envolvente y los hashes SHA-256 del manifiesto." if es else f"In Toolbox <strong>{esc(fid)}</strong> (<em>{esc(tool['title'])}</em>), source of truth is code (<code>{esc(gen_rel)}</code>), never an unverified binary blob. Let the parametric family be governed by {sliders_prose}. The generator emits deterministic, spec-compliant neutral files while the stdlib verifier <code>{esc(verifier_rel)}</code> checks binary chunk bounds, edge-manifold watertightness, divergence-theorem signed volume, bounding box, and SHA-256 manifest hashes.")}
             </p>
             <p>
-              By expressing the geometry over a well-posed state manifold rather than a brittle history tree of manual GUI clicks, any small studio or independent engineer can audit the exact mapping from input parameters to vertex coordinates, B-Rep face loops, and 2D cutting polylines. Every coordinate is bounded, finite, and reproducible to the byte across Windows, macOS, and Linux.
+              {(f"Al expresar la geometría sobre una variedad de estados bien planteada en lugar de un historial frágil de clics manuales, cualquier pequeño estudio o ingeniero independiente puede auditar el mapeo exacto de parámetros hacia vértices, caras B-Rep y polilíneas de corte 2D. Cada coordenada es acotada, finita y reproducible al byte en Windows, macOS y Linux." if es else f"By expressing the geometry over a well-posed state manifold rather than a brittle history tree of manual GUI clicks, any small studio or independent engineer can audit the exact mapping from input parameters to vertex coordinates, B-Rep face loops, and 2D cutting polylines. Every coordinate is bounded, finite, and reproducible to the byte across Windows, macOS, and Linux.")}
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-{esc(slug)}">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Authoring &amp; Verification Pipeline (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Tubería de Autoría y Verificación en Cuatro Etapas (Etapas 1&ndash;4)">&sect; II.2 &middot; Four-Stage Authoring &amp; Verification Pipeline (Stages 1&ndash;4)</h3>
             <p>
-              Rather than treating <code>{esc(tool['governing_law'])}</code> as an opaque black box, we decompose the geometry generation and byte-level verification of Toolbox <strong>{esc(fid)}</strong> into four explicit, inspectable stages. True engineering and architectural tools do not ask for blind trust; they invite inspection at every step:
+              {(f"En lugar de tratar <code>{esc(tool['governing_law'])}</code> como una caja negra opaca, descomponemos la generación geométrica y la verificación a nivel de bytes de la Herramienta <strong>{esc(fid)}</strong> en cuatro etapas explícitas e inspeccionables. Las herramientas serias de ingeniería y arquitectura no piden fe ciega; invitan a auditar cada paso:" if es else f"Rather than treating <code>{esc(tool['governing_law'])}</code> as an opaque black box, we decompose the geometry generation and byte-level verification of Toolbox <strong>{esc(fid)}</strong> into four explicit, inspectable stages. True engineering and architectural tools do not ask for blind trust; they invite inspection at every step:")}
             </p>
 {stages_html}
           </article>
@@ -5723,23 +5992,23 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           <article class="tp-proof-chapter" id="ch-ii-3-{esc(slug)}">
             <h3 data-en="&sect; II.3 &middot; Deterministic Byte-Level Invariants &amp; Planted-Defect Gate" data-es="&sect; II.3 &middot; Invariantes a Nivel de Bytes y Compuerta de Defecto Plantado">&sect; II.3 &middot; Deterministic Byte-Level Invariants &amp; Planted-Defect Gate</h3>
             <p>
-              Every neutral file and numerical readout in Toolbox <strong>{esc(fid)}</strong> is governed by three machine-checked falsification invariants embedded in <code>{esc(skill_filename)}</code> and executed offline by <code>{esc(verifier_rel)}</code>:
+              {(f"Cada archivo neutral y lectura numérica de la Herramienta <strong>{esc(fid)}</strong> está regida por tres invariantes de falsación comprobados por máquina, incluidos en <code>{esc(skill_filename)}</code> y ejecutados fuera de línea por <code>{esc(verifier_rel)}</code>:" if es else f"Every neutral file and numerical readout in Toolbox <strong>{esc(fid)}</strong> is governed by three machine-checked falsification invariants embedded in <code>{esc(skill_filename)}</code> and executed offline by <code>{esc(verifier_rel)}</code>:")}
             </p>
             <ol class="tp-invariant-list">
 {rules_html}
             </ol>
             <p>
-              Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R3</strong> close the verification loop between parametric authoring and neutral CAD exchange. If any parameter edit, mesh export, or AI code modification violates these bounds, the stdlib verifier exits non-zero and names the violated invariant before a single piece of timber, sheet metal, or filament is wasted.
+              {(f"En conjunto, los Invariantes <strong>{esc(fid)}-R1</strong> a <strong>{esc(fid)}-R3</strong> cierran el ciclo de verificación entre el diseño paramétrico y el intercambio CAD neutral. Si una edición de parámetro, una exportación de malla o un cambio de código viola estas cotas, el verificador stdlib termina con error e indica el invariante violado antes de desperdiciar madera, lámina o filamento." if es else f"Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R3</strong> close the verification loop between parametric authoring and neutral CAD exchange. If any parameter edit, mesh export, or AI code modification violates these bounds, the stdlib verifier exits non-zero and names the violated invariant before a single piece of timber, sheet metal, or filament is wasted.")}
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-4-{esc(slug)}">
             <h3 data-en="&sect; II.4 &middot; Planted-Defect Knockout &amp; Failure-Mode Anatomy" data-es="&sect; II.4 &middot; Supresión por Defecto Plantado y Anatomía del Modo de Fallo">&sect; II.4 &middot; Planted-Defect Knockout &amp; Failure-Mode Anatomy</h3>
             <div class="tp-counterfactual-proof" role="region" aria-label="Planted-Defect Knockout Analysis">
-              <p><strong>Primary Structural Note ({esc(sn1['kicker'])}):</strong> {linkify_citations(esc(sn1['body']))}</p>
-              <p><strong>Secondary Verification Note ({esc(sn2['kicker'])}):</strong> {linkify_citations(esc(sn2['body']))}</p>
+              <p><strong>{('Nota estructural primaria' if es else 'Primary Structural Note')} ({esc(sn1['kicker'])}):</strong> {linkify_citations(esc(sn1['body']))}</p>
+              <p><strong>{('Nota secundaria de verificación' if es else 'Secondary Verification Note')} ({esc(sn2['kicker'])}):</strong> {linkify_citations(esc(sn2['body']))}</p>
               <p>
-                <strong>Why Every Verifier Must Show It Can Fail:</strong> A verification script that always prints <code>PASS</code> is indistinguishable from a rubber stamp. That is why <code>{esc(verifier_rel)}</code> includes an automated planted-defect canary test: it clones the valid geometry in memory, injects the exact topological or kinematic defect described above, and asserts that the verifier rejects the corrupted artifact before accepting the baseline build.
+                {(f"<strong>Por qué todo verificador debe demostrar que puede fallar:</strong> Un script de verificación que siempre imprime <code>PASS</code> no se distingue de un sello de goma. Por eso <code>{esc(verifier_rel)}</code> incluye una prueba canaria automática de defecto plantado: clona en memoria la geometría válida, inyecta el defecto topológico o cinemático descrito arriba y comprueba que el verificador rechace el artefacto corrupto antes de aceptar la versión base." if es else f"<strong>Why Every Verifier Must Show It Can Fail:</strong> A verification script that always prints <code>PASS</code> is indistinguishable from a rubber stamp. That is why <code>{esc(verifier_rel)}</code> includes an automated planted-defect canary test: it clones the valid geometry in memory, injects the exact topological or kinematic defect described above, and asserts that the verifier rejects the corrupted artifact before accepting the baseline build.")}
               </p>
             </div>
           </article>
@@ -5767,7 +6036,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
         <h3 data-en="&sect; III.2 &middot; Downloadable Neutral 3D CAD &amp; Fabrication Files + Provenance Manifest" data-es="&sect; III.2 &middot; Archivos 3D CAD y de Fabricación Descargables + Manifiesto SHA-256">&sect; III.2 &middot; Downloadable Neutral 3D CAD &amp; Fabrication Files + Provenance Manifest</h3>
         <p>
-          Every file below is generated deterministically by <code>{esc(gen_rel)}</code> and verified byte-for-byte against <code>manifest.json</code>. Click any card to download the neutral artifact and open it directly in 100% Free & Open-Source Software (Blender 4.2+, FreeCAD 1.0, Bonsai BIM, OrcaSlicer, PrusaSlicer, QCAD Community Edition, LibreCAD, Inkscape):
+          {(f"Cada archivo abajo se genera de forma determinista con <code>{esc(gen_rel)}</code> y se verifica byte por byte frente a <code>manifest.json</code>. Haz clic en cualquier tarjeta para descargar el artefacto neutral y abrirlo directamente en software 100% libre y de código abierto (Blender 4.2+, FreeCAD 1.0, Bonsai BIM, OrcaSlicer, PrusaSlicer, QCAD Community Edition, LibreCAD, Inkscape):" if es else f"Every file below is generated deterministically by <code>{esc(gen_rel)}</code> and verified byte-for-byte against <code>manifest.json</code>. Click any card to download the neutral artifact and open it directly in 100% Free & Open-Source Software (Blender 4.2+, FreeCAD 1.0, Bonsai BIM, OrcaSlicer, PrusaSlicer, QCAD Community Edition, LibreCAD, Inkscape):")}
         </p>
         <div class="tp-toolchain-files-grid" role="region" aria-label="Downloadable 3D CAD and fabrication files for {esc(fid)}">
 {files_grid_html}
@@ -5809,7 +6078,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
           <p>
-            To verify the interactive 3D Inspector and Workbench above by hand or inside an automated studio QA pipeline, we evaluate <code>{esc(tool['governing_law'])}</code> at the canonical baseline operating point ({sliders_prose}) on the committed artifacts in <code>src/toolchain/{esc(slug)}/files/</code>. The resulting geometric and topological telemetry is verified as follows: {readouts_summary_prose}.
+            {(f"Para verificar a mano o en un flujo automático de control de calidad el Visor 3D y el banco interactivo superior, evaluamos <code>{esc(tool['governing_law'])}</code> en el punto base canónico ({sliders_prose}) sobre los artefactos en <code>src/toolchain/{esc(slug)}/files/</code>. La telemetría geométrica y topológica se verifica así: {readouts_summary_prose}." if es else f"To verify the interactive 3D Inspector and Workbench above by hand or inside an automated studio QA pipeline, we evaluate <code>{esc(tool['governing_law'])}</code> at the canonical baseline operating point ({sliders_prose}) on the committed artifacts in <code>src/toolchain/{esc(slug)}/files/</code>. The resulting geometric and topological telemetry is verified as follows: {readouts_summary_prose}.")}
           </p>
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Toolbox {esc(fid)}">
@@ -5826,7 +6095,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </table>
           </div>
           <p>
-            Running <code>python {esc(gen_rel)}</code> followed by <code>python {esc(verifier_rel)}</code> from the repository root regenerates every neutral CAD artifact from scratch and executes the complete byte-level and topological assertion suite in under 1 second using only the Python 3.11+ standard library.
+            {(f"Ejecutar <code>python {esc(gen_rel)}</code> seguido de <code>python {esc(verifier_rel)}</code> desde la raíz del repositorio regenera desde cero cada artefacto CAD neutral y ejecuta todas las aserciones topológicas y de bytes en menos de 1 segundo usando únicamente la biblioteca estándar de Python 3.11+." if es else f"Running <code>python {esc(gen_rel)}</code> followed by <code>python {esc(verifier_rel)}</code> from the repository root regenerates every neutral CAD artifact from scratch and executes the complete byte-level and topological assertion suite in under 1 second using only the Python 3.11+ standard library.")}
           </p>
         </section>
 
@@ -5855,13 +6124,13 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <section class="tp-transfer-chapter" id="ch-iv-2-{esc(slug)}" aria-labelledby="ch-iv-2-heading-{esc(slug)}">
           <h3 id="ch-iv-2-heading-{esc(slug)}" data-en="&sect; IV.2 &middot; Bridged Pillar Folios &amp; Permissive Open-Source Ecosystem" data-es="&sect; IV.2 &middot; Folios de Pilar Conectados y Ecosistema de Código Abierto">&sect; IV.2 &middot; Bridged Pillar Folios &amp; Permissive Open-Source Ecosystem</h3>
           <p>
-            Every tool in <strong>Tech &amp; Tools &middot; The Toolbox</strong> is designed as an operational bridge across the four core pillars of <em>Informatico.ai</em>—connecting formal mathematical invariants and physical conservation laws directly to studio architecture and engineering fabrication. Explore the companion Pillar Folios and open specifications linked to Toolbox <strong>{esc(fid)}</strong> below:
+            {(f"Cada herramienta de <strong>Herramientas y Código</strong> funciona como un puente operativo entre los cuatro pilares de <em>Informatico.ai</em>, enlazando invariantes matemáticos y leyes físicas de conservación con la arquitectura de estudio y la fabricación de ingeniería. Explora abajo los Folios de pilar conectados con la Herramienta <strong>{esc(fid)}</strong>:" if es else f"Every tool in <strong>Tech &amp; Tools &middot; The Toolbox</strong> is designed as an operational bridge across the four core pillars of <em>Informatico.ai</em>—connecting formal mathematical invariants and physical conservation laws directly to studio architecture and engineering fabrication. Explore the companion Pillar Folios and open specifications linked to Toolbox <strong>{esc(fid)}</strong> below:")}
           </p>
           <div class="tp-bounty-pills">
             {comp_pills_html}
           </div>
           <p>
-            All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.
+            {(f"Todos los componentes activos de la Herramienta <strong>{esc(fid)}</strong> están auditados en <code>skills/toolchain/licenses.json</code> para garantizar licencias permisivas (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) sin contaminación copyleft en los scripts ni en los artefactos 3D neutrales." if es else f"All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.")}
           </p>
         </section>
 
@@ -5869,7 +6138,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})" data-es="&sect; V.1 &middot; Generador Fuente de Verdad ({esc(gen_rel)}) y Verificador ({esc(verifier_rel)})">&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})</h3>
           <p>
-            Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:
+            {(f"Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente:" if es else f"Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:")}
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/{esc(gen_rel)}" target="_blank" rel="noopener noreferrer">GitHub: {esc(gen_rel)} &#8599;</a>
@@ -5886,19 +6155,19 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </details>
         </section>
 
-        <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and Python verifier">
+        <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and Python verifier" data-aria-en="Downloadable SKILL.md companion and Python verifier" data-aria-es="Compañero SKILL.md descargable y verificador en Python">
           <div class="tp-skill-header">
-            <span class="tp-skill-kicker">SKILL.md companion &amp; Python verifier · {esc(fid)} ({esc(tid)})</span>
-            <span class="tp-skill-compat">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
+            <span class="tp-skill-kicker" data-en="SKILL.md companion &amp; Python verifier · {esc(fid)} ({esc(tid)})" data-es="Compañero SKILL.md y verificador Python · {esc(fid)} ({esc(tid)})">SKILL.md companion &amp; Python verifier · {esc(fid)} ({esc(tid)})</span>
+            <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          <p class="tp-skill-desc">Equip your studio or AI coding agent with the tool-neutral workflow, open-format export rules, and byte-level verifier gate for Toolbox {esc(fid)} ({esc(tid)}): download <code>{esc(skill_filename)}</code> or <code>{esc(py_filename)}</code>.</p>
+          <p class="tp-skill-desc">{(f"Equipa tu estudio o agente de IA con el flujo neutral, las reglas de exportación abierta y la compuerta de verificación de la Herramienta {esc(fid)} ({esc(tid)}): descarga <code>{esc(skill_filename)}</code> o <code>{esc(py_filename)}</code>." if es else f"Equip your studio or AI coding agent with the tool-neutral workflow, open-format export rules, and byte-level verifier gate for Toolbox {esc(fid)} ({esc(tid)}): download <code>{esc(skill_filename)}</code> or <code>{esc(py_filename)}</code>.")}</p>
           <div class="tp-skill-actions">
-            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}">Download SKILL.md ({esc(skill_filename)})</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(py_filename)}">Download Python Verifier ({esc(py_filename)})</button>
+            <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}" data-en="Download SKILL.md ({esc(skill_filename)})" data-es="Descargar SKILL.md ({esc(skill_filename)})">Download SKILL.md ({esc(skill_filename)})</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>
           </div>
           <details class="tp-skill-source-details">
-            <summary class="tp-skill-source-summary">Show the <code>SKILL.md</code> source</summary>
+            <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
           </details>
           <pre class="tp-skill-pre" hidden><code data-py-source>{esc(verify_py_src)}</code></pre>

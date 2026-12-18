@@ -270,6 +270,19 @@ FOLIO = {'slug': 'b05',
                       'if you flood the sensors with high noise while keeping λ too small, '
                       'spurious cubic operators bleed through, triggering an immediate overfitting '
                       'warning.',
+ 'distill_diagram_es': {
+     'analogy_title': 'Tijeras de poda en un huerto de manzanos',
+     'analogy_sub': 'Cortar brotes parásitos para dejar al descubierto las ramas principales.',
+     'force_a_title': 'Intrusión de ruido de sensor (σ)',
+     'force_a_sub': 'Contamina las mediciones con términos polinómicos espurios como u³ y u.',
+     'force_b_title': 'Tamiz de dispersión STLSQ (λ)',
+     'force_b_sub': 'Lleva a cero exacto los coeficientes pequeños (|ξ_k| < λ).',
+     'threshold_title': 'Frontera de supervivencia viscosa (λ ≤ 0.10 − 0.02σ)',
+     'threshold_eq': '0.25σ < λ ≤ 0.10 − 0.02σ (STLSQ) · σ ≥ 0.015 (rodilla MDL)',
+     'threshold_sub': 'Equilibra el rechazo de ruido frente a la conservación de disipación viscosa.',
+     'threshold_pass': 'Soporte {u·u_x, u_xx} recuperado con L_MDL = −1073.45 nats en σ = 0.02.',
+     'threshold_fail': 'Subajuste: λ > 0.10 − 0.02σ; sobreajuste: 0.25σ ≥ λ; artefacto MDL: σ < 0.0144.',
+ },
  'distill_diagram': {'analogy_title': 'The Pruned Apple Orchard Shears',
                      'analogy_sub': 'Cutting parasitic weed shoots to uncover strong, '
                                     'fruit-bearing limbs.',
