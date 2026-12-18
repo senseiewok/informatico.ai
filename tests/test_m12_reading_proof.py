@@ -866,11 +866,11 @@ class PolishAndAccuracy(unittest.TestCase):
             self.assertNotIn(gone, es)
         self.assertIn("dominio público (texto de 1670)", es)
         self.assertIn("dos potencias del mismo grado", es)
-        british = re.compile(r"\b(licence|licences|formalis\w+|colour\w*|centre)\b", re.I)
+        british = re.compile(r"\b(licence|licences|formalis\w+|colour\w*|centre|labelled)\b", re.I)
         # Only shown text counts: attribute names and data keys (data-m12-..., "licence" keys) are not prose.
         shown = re.sub(r'data-m12-[\w-]+="[^"]*"', "", en)
         self.assertEqual(british.findall(re.sub(r"<[^>]+>", " ", shown)), [])
-        for attr in re.findall(r'data-(?:en|es)="([^"]*)"', en):
+        for attr in re.findall(r'data-(?:(?:title|desc)-)?(?:en|es)="([^"]*)"', en):
             self.assertEqual(british.findall(attr), [], attr)
 
     def test_retitled_page_has_no_ml_kem_framing_on_top(self):
@@ -924,6 +924,176 @@ class PolishAndAccuracy(unittest.TestCase):
         self.assertRegex(es, r'<pre class="m12p-quote" lang="en"')
         self.assertRegex(es, r'<blockquote class="m12p-quote is-prose" lang="en"')
         self.assertIn('<q lang="en">', es)
+
+    def test_improve_mode_fixed_readouts_skill_yaml_and_offline_excerpts(self):
+        from html.parser import HTMLParser  # noqa: PLC0415
+        from folios.math import m12  # noqa: PLC0415
+
+        self.assertEqual(m12.FOLIO["current_edition"], "REV 1.2")
+        self.assertEqual(m12.FOLIO["date_redated"], "2026-12-01")
+        for ro in m12.FOLIO["readouts"]:
+            self.assertRegex(ro["value"], r"(?i)\bfixed\b", ro)
+
+        def parse_strict_frontmatter(md_text: str) -> dict[str, str]:
+            fm = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", md_text, re.S)
+            if not fm:
+                raise ValueError("missing YAML frontmatter")
+            parsed: dict[str, str] = {}
+            for raw_line in fm.group(1).splitlines():
+                key, sep, val = raw_line.partition(":")
+                if sep != ":" or not key.strip():
+                    raise ValueError(f"invalid YAML mapping line: {raw_line!r}")
+                val = val.strip()
+                if val and not (len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'")):
+                    if ": " in val:
+                        raise ValueError(f"unquoted ': ' in frontmatter {key.strip()}: {val}")
+                    if re.search(r"(?:^|\s)#", val):
+                        raise ValueError(f"unquoted YAML comment '#' in frontmatter {key.strip()}: {val}")
+                    if val[0] in "[{*&!|>%@`":
+                        raise ValueError(f"unquoted YAML indicator {val[0]!r} in frontmatter {key.strip()}")
+                elif len(val) >= 2:
+                    val = val[1:-1]
+                parsed[key.strip()] = val
+            return parsed
+
+        skill_md = (ROOT / "skills" / "math" / "m12" / "SKILL.md").read_text(encoding="utf-8")
+        fm_parsed = parse_strict_frontmatter(skill_md)
+        self.assertEqual(fm_parsed.get("description"), m12.FOLIO["skill"]["description"])
+        with self.assertRaisesRegex(ValueError, "unquoted YAML comment '#'"):
+            parse_strict_frontmatter("---\nname: x\ndescription: moves (knockouts, #print axioms)\n---\nbody\n")
+        with self.assertRaisesRegex(ValueError, "unquoted ': '"):
+            parse_strict_frontmatter("---\nname: x\ndescription: moves: knockouts\n---\nbody\n")
+
+        gen.verify_offline_excerpts(self.data)
+        mutated = json.loads(self.bytes)
+        mutated["repository"]["files"]["readme"]["excerpts"]["comparator"]["text"] = "tampered"
+        with self.assertRaisesRegex(ValueError, "offline excerpt readme/comparator differs"):
+            gen.verify_offline_excerpts(mutated)
+        bad_range = json.loads(self.bytes)
+        bad_range["repository"]["files"]["readme"]["excerpts"]["no_tool"]["line_end"] = 999
+        with self.assertRaisesRegex(ValueError, "offline excerpt readme/no_tool has invalid line range"):
+            gen.verify_offline_excerpts(bad_range)
+        extra_key = json.loads(self.bytes)
+        extra_key["repository"]["files"]["readme"]["excerpts"]["stale"] = {"text": "x", "line_start": 1, "line_end": 1}
+        with self.assertRaisesRegex(ValueError, "offline excerpt key set mismatch for 'readme'"):
+            gen.verify_offline_excerpts(extra_key)
+        bad_full = json.loads(self.bytes)
+        bad_full["repository"]["files"]["challenge"]["text"] += " "
+        with self.assertRaisesRegex(ValueError, "offline full text for 'challenge' does not match"):
+            gen.verify_offline_excerpts(bad_full)
+        missing = json.loads(self.bytes)
+        missing["repository"]["files"].pop("runsh")
+        with self.assertRaisesRegex(ValueError, "offline repository entry missing or mismatched for 'runsh'"):
+            gen.verify_offline_excerpts(missing)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp_json = Path(tmpdir) / "m12_reading_proof.json"
+            tmp_json.write_bytes(self.bytes)
+            self.assertEqual(gen.add_context(["--offline", "--reuse-checker"], out_path=tmp_json), 0)
+            self.assertEqual(tmp_json.read_bytes(), self.bytes)
+            no_ctx = json.loads(self.bytes)
+            no_ctx.pop("context", None)
+            tmp_json.write_text(json.dumps(no_ctx), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "--reuse-checker requires recorded context.leanchecker"):
+                gen.add_context(["--offline", "--reuse-checker"], out_path=tmp_json)
+
+        class _ProseExtractor(HTMLParser):
+            VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+            PROSE_ATTRS = ("data-en", "data-es", "data-title-en", "data-title-es", "data-desc-en", "data-desc-es", "alt", "aria-label", "title")
+
+            def __init__(self) -> None:
+                super().__init__(convert_charrefs=True)
+                self.skip_depth = 0
+                self.chunks: list[str] = []
+
+            def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                t = tag.lower()
+                if t in ("script", "style"):
+                    self.skip_depth += 1
+                    return
+                if self.skip_depth == 0:
+                    self.chunks.append(" ")
+                    for k, v in attrs:
+                        if k in self.PROSE_ATTRS and v:
+                            self.chunks.append(f"\n{v}\n")
+
+            def handle_endtag(self, tag: str) -> None:
+                t = tag.lower()
+                if t in ("script", "style") and self.skip_depth > 0:
+                    self.skip_depth -= 1
+                elif self.skip_depth == 0 and t not in self.VOID_TAGS:
+                    self.chunks.append(" ")
+
+            def handle_data(self, data: str) -> None:
+                if self.skip_depth == 0 and data:
+                    self.chunks.append(data)
+
+        allow_path = ROOT / "data" / "m12-quoted-sources.allow"
+        allow = [
+            ln.strip()
+            for ln in allow_path.read_text(encoding="utf-8").splitlines()
+            if ln.strip() and not ln.startswith("#")
+        ]
+        self.assertEqual(len(allow), 4)
+        neg = r"(?:\b(?:not|never|no|nothing|cannot|can't|doesn't|does not|did not|without|nor|neither|rather than|instead of|ni|sin|nada|ningún|ninguna|ninguno)\b[^.;:]{0,40})"
+        sin_before = re.compile(r"\bsin(?:\s|\u00a0|&nbsp;|[*_])+$", re.I)
+        err_pats = [
+            r"\b(?:dis)?prov(?:e|es|ed|en|ing)\b",
+            r"certif\w+",
+            r"confirm\w*",
+            r"guarantee\w*",
+            r"annihilat\w+",
+            r"irrefutabl\w+",
+            r"definitive\w*",
+            r"breakthrough\w*",
+            r"first[- ]ever\b",
+            r"revolutioniz\w*",
+            r"revolucion\w*",
+            r"sign alone",
+            r"demuestra\w*",
+            r"certific\w+",
+            r"confirma\w*",
+            r"garantiza\w*",
+        ]
+        pub_pats = [
+            r"this session",
+            r"in this conversation",
+            r"council (?:seat|review|pass|round)",
+            r"review round",
+            r"HR[ _-]submission",
+            r"CF (?:dad|mom|mum|father|mother|parent)",
+            r"\bmy (?:son|daughter|child|kid)\b",
+            r"\bemployer\b",
+            r"\bembargo\b",
+            r"speaker note",
+        ]
+
+        def scan_html_claims(html_doc: str, label: str) -> list[str]:
+            ex = _ProseExtractor()
+            ex.feed(html_doc)
+            ex.close()
+            leaked: list[str] = []
+            for ln in "".join(ex.chunks).splitlines():
+                for sent in re.split(r"(?<=[.!?;])\s+|\s\|\s", ln):
+                    sent = sent.strip()
+                    if not sent or any(a in sent for a in allow):
+                        continue
+                    for is_pub, pats in ((False, err_pats), (True, pub_pats)):
+                        for pat in pats:
+                            for m in re.finditer(pat, sent, flags=re.I):
+                                before = sent[max(0, m.start() - 60):m.start()]
+                                if not is_pub and re.search(neg + r"$", before, flags=re.I):
+                                    continue
+                                if m.group(0).lower() == "embargo" and sin_before.search(before):
+                                    continue
+                                leaked.append(f"{label} [{m.group(0)}]: {sent[:140]}")
+            return leaked
+
+        for lang, page in self.pages.items():
+            self.assertEqual(scan_html_claims(page, lang), [])
+        self.assertTrue(scan_html_claims('<div data-desc-en="Each mark proves the theorem."></div>', "planted_attr"))
+        self.assertTrue(scan_html_claims("<p>Checked in this session.</p>", "planted_pub"))
+        self.assertEqual(scan_html_claims("<script >var proves = 1;</script ><p>Sin embargo, sigue abierto.</p>", "clean_script"), [])
 
 
 NODE_SCRIPT = r"""

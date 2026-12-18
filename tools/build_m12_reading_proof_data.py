@@ -262,34 +262,85 @@ def run_leanchecker(chain_src: str) -> dict:
     }
 
 
-def add_context() -> int:
+def verify_offline_excerpts(data: dict) -> None:
+    """Confirm that every GH_FILES entry and excerpt specification sits intact in data['repository']['files'] offline."""
+    files = data.get("repository", {}).get("files") if isinstance(data, dict) else None
+    if not isinstance(files, dict):
+        raise ValueError("offline repository.files dictionary missing")
+    for key, path, mode, excerpts in GH_FILES:
+        entry = files.get(key)
+        if not isinstance(entry, dict) or entry.get("path") != path:
+            raise ValueError(f"offline repository entry missing or mismatched for {key!r} ({path})")
+        size = entry.get("size_bytes")
+        sha = entry.get("sha256")
+        if isinstance(size, bool) or not isinstance(size, int) or size <= 0 or not isinstance(sha, str) or len(sha) != 64:
+            raise ValueError(f"offline repository metadata invalid for {key!r}")
+        if mode == "full":
+            text = entry.get("text")
+            if not isinstance(text, str):
+                raise ValueError(f"offline full text missing for {key!r}")
+            raw = text.encode("utf-8")
+            if len(raw) != size or hashlib.sha256(raw).hexdigest() != sha:
+                raise ValueError(f"offline full text for {key!r} does not match recorded size or SHA-256")
+        elif mode == "excerpt":
+            recorded = entry.get("excerpts")
+            if not isinstance(recorded, dict):
+                raise ValueError(f"offline excerpts dictionary missing for {key!r}")
+            want_keys = {name for name, _ in excerpts}
+            if set(recorded.keys()) != want_keys:
+                raise ValueError(f"offline excerpt key set mismatch for {key!r}: {sorted(recorded.keys())} != {sorted(want_keys)}")
+            for name, quote in excerpts:
+                rec = recorded.get(name)
+                if not isinstance(rec, dict) or rec.get("text") != quote:
+                    raise ValueError(f"offline excerpt {key}/{name} differs from GH_FILES specification")
+                ls, le = rec.get("line_start"), rec.get("line_end")
+                if (
+                    isinstance(ls, bool)
+                    or isinstance(le, bool)
+                    or not isinstance(ls, int)
+                    or not isinstance(le, int)
+                    or ls < 1
+                    or le != ls + quote.count("\n")
+                ):
+                    raise ValueError(f"offline excerpt {key}/{name} has invalid line range ({ls!r}..{le!r})")
+
+
+def add_context(argv: list[str] | None = None, out_path: Path = OUT) -> int:
     """Rewrite only the README excerpts and the "context" key of the existing data file (no chain re-run)."""
+    args = sys.argv[1:] if argv is None else list(argv)
     sys.path.insert(0, str(ROOT / "tools"))
     import m12_reading_proof_context as ctx  # noqa: PLC0415
 
-    data = json.loads(OUT.read_text(encoding="utf-8"))
-    readme = data["repository"]["files"]["readme"]
-    f = gh_file("README.md")
-    if hashlib.sha256(f["raw"]).hexdigest() != readme["sha256"]:
-        raise SystemExit("README.md at the pinned commit no longer matches the recorded SHA-256")
-    readme["excerpts"] = readme_excerpts(f["raw"].decode("utf-8"))
-    runsh = data["repository"]["files"]["runsh"]
-    f = gh_file(runsh["path"])
-    if hashlib.sha256(f["raw"]).hexdigest() != runsh["sha256"]:
-        raise SystemExit(f"{runsh['path']} at the pinned commit no longer matches the recorded SHA-256")
-    runsh["excerpts"] = readme_excerpts(f["raw"].decode("utf-8"), "runsh")
-    version = subprocess.run(["lean", "--version"], capture_output=True, text=True).stdout.strip()
-    if version != data["lean_version"]:
-        raise SystemExit(f"lean on PATH is {version!r}, the data file was made with {data['lean_version']!r}")
-    if "--reuse-checker" in sys.argv[1:] and "context" in data:
-        checker = data["context"]["leanchecker"]  # the recorded runs, unchanged
+    data = json.loads(out_path.read_text(encoding="utf-8"))
+    if "--offline" in args:
+        verify_offline_excerpts(data)
     else:
+        readme = data["repository"]["files"]["readme"]
+        f = gh_file("README.md")
+        if hashlib.sha256(f["raw"]).hexdigest() != readme["sha256"]:
+            raise SystemExit("README.md at the pinned commit no longer matches the recorded SHA-256")
+        readme["excerpts"] = readme_excerpts(f["raw"].decode("utf-8"))
+        runsh = data["repository"]["files"]["runsh"]
+        f = gh_file(runsh["path"])
+        if hashlib.sha256(f["raw"]).hexdigest() != runsh["sha256"]:
+            raise SystemExit(f"{runsh['path']} at the pinned commit no longer matches the recorded SHA-256")
+        runsh["excerpts"] = readme_excerpts(f["raw"].decode("utf-8"), "runsh")
+    if "--reuse-checker" in args:
+        ctx_obj = data.get("context")
+        checker = ctx_obj.get("leanchecker") if isinstance(ctx_obj, dict) else None
+        if not isinstance(checker, dict) or not isinstance(checker.get("runs"), list):
+            raise ValueError("--reuse-checker requires recorded context.leanchecker runs in the data file")
+    else:
+        version = subprocess.run(["lean", "--version"], capture_output=True, text=True).stdout.strip()
+        if version != data["lean_version"]:
+            raise SystemExit(f"lean on PATH is {version!r}, the data file was made with {data['lean_version']!r}")
         checker = run_leanchecker(data["chain"]["runs"]["none"]["source"])
     data["context"] = ctx.context(checker)
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
-    with open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
-    print("wrote", OUT.relative_to(ROOT), len(text.encode("utf-8")), "bytes, sha256", hashlib.sha256(text.encode("utf-8")).hexdigest())
+    rel = out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path.name
+    print("wrote", rel, len(text.encode("utf-8")), "bytes, sha256", hashlib.sha256(text.encode("utf-8")).hexdigest())
     return 0
 
 

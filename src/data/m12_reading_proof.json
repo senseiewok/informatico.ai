@@ -1092,7 +1092,7 @@
     "group": "math",
     "name": "Kenneth A. Ribet",
     "line": {
-     "en": "Proved that, if the Frey curve were modular, its symmetries would come from forms at a level where none exist (1990). The result is conditional on modularity.",
+     "en": "Showed that, if the Frey curve were modular, its symmetries would come from forms at a level where none exist (1990). The result is conditional on modularity.",
      "es": "Demostró que, si la curva de Frey fuera modular, sus simetrías vendrían de formas en un nivel donde no existe ninguna (1990). El resultado depende de la modularidad."
     },
     "licence": "",
@@ -1109,7 +1109,7 @@
      "es": "Andrew Wiles; Richard Taylor y Andrew Wiles"
     },
     "line": {
-     "en": "Wiles proved that semistable elliptic curves over the rationals are modular, which completed the proof; Taylor and Wiles proved the Hecke-algebra step his paper needed (both 1995).",
+     "en": "Wiles showed that semistable elliptic curves over the rationals are modular, completing the argument; Taylor and Wiles supplied the Hecke-algebra step his paper needed (both 1995).",
      "es": "Wiles demostró que las curvas elípticas semiestables sobre los racionales son modulares, lo que completó la demostración; Taylor y Wiles demostraron el paso del álgebra de Hecke que su artículo necesitaba (ambos de 1995)."
     },
     "licence": "",
@@ -1231,7 +1231,7 @@
     "group": "formal",
     "name": "comparator (Lean FRO; Henrik Böving)",
     "line": {
-     "en": "Compares the proved statement with a sealed copy; it is now lake comparator in Lean itself. Its GitHub contributor list puts Henrik Böving first, with 70 commits (read 2026-11-29).",
+     "en": "Compares the checked statement with a sealed copy; it is now lake comparator in Lean itself. Its GitHub contributor list puts Henrik Böving first, with 70 commits (read 2026-11-29).",
      "es": "Compara el enunciado demostrado con una copia sellada; ahora es lake comparator dentro de Lean. Su lista de colaboradores en GitHub pone primero a Henrik Böving, con 70 commits (leída el 2026-11-29)."
     },
     "licence": "Apache-2.0",
@@ -1344,8 +1344,8 @@
     "group": "now",
     "name": "Joachim Breitner (Lean FRO)",
     "line": {
-     "en": "Supervised the work, done by Claude, that built the con-leche kernel and proved it consistent, per Leonardo de Moura's post.",
-     "es": "Supervisó el trabajo, hecho por Claude, que construyó el núcleo con-leche y demostró que es consistente, según la publicación de Leonardo de Moura."
+     "en": "Supervised the work, done by Claude, that built the con-leche kernel and formalized its consistency argument in Lean, per Leonardo de Moura's post.",
+     "es": "Supervisó el trabajo, hecho por Claude, que construyó el núcleo con-leche y formalizó su argumento de consistencia en Lean, según la publicación de Leonardo de Moura."
     },
     "licence": "",
     "sources": [
@@ -1409,8 +1409,8 @@
     "kind": "claim",
     "drawn": true,
     "title": {
-     "en": "Zeta zeros: proven share raised to 67.2%",
-     "es": "Ceros de zeta: la parte demostrada sube a 67.2%"
+     "en": "Zeta zeros: critical-line lower bound raised to 67.2%",
+     "es": "Ceros de zeta: la cota en la línea crítica sube a 67.2%"
     },
     "where": "https://www.anthropic.com/research/riemann-zeta",
     "where_label": "anthropic.com/research/riemann-zeta",
@@ -1537,7 +1537,7 @@
     "where": "https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels",
     "where_label": "leodemoura.github.io",
     "line": {
-     "en": "Leonardo de Moura writes that Lean v4.35.0 ships with lake check, and Lean now ships four additional kernels (nanoda, lean4lean, con-leche, con-ron); lake check --paranoid runs all four plus a hardened official kernel. Claude implemented and proved con-leche consistent (relative to set theory); con-ron is its Rust translation checked against it with Aeneas.",
+     "en": "Leonardo de Moura writes that Lean v4.35.0 ships with lake check, and Lean now ships four additional kernels (nanoda, lean4lean, con-leche, con-ron); lake check --paranoid runs all four plus a hardened official kernel. De Moura reports that Claude implemented con-leche with a consistency argument relative to set theory, and con-ron is its Rust translation checked against it with Aeneas.",
      "es": "Leonardo de Moura escribe que Lean v4.35.0 incluye lake check, y que Lean ya trae cuatro núcleos adicionales (nanoda, lean4lean, con-leche y con-ron); lake check --paranoid corre los cuatro más una compilación endurecida del núcleo oficial. Claude implementó y demostró consistente con-leche (respecto a teoría de conjuntos); con-ron es su traducción a Rust comprobada contra él con Aeneas."
     },
     "careful": {
@@ -1790,8 +1790,8 @@
    {
     "n": 3,
     "short": {
-     "en": "Same statement proved",
-     "es": "Se demuestra el mismo enunciado"
+     "en": "Same statement checked",
+     "es": "Mismo enunciado revisado"
     },
     "statement": "The code proves the correct statement.",
     "xena": "does the code prove the theorem as stated?",
@@ -1799,8 +1799,8 @@
      6
     ],
     "plain": {
-     "en": "Is the proved theorem exactly the sealed statement?",
-     "es": "¿El teorema demostrado es exactamente el enunciado sellado?"
+     "en": "Does the compiled theorem match the sealed statement?",
+     "es": "¿Coincide el teorema compilado con el enunciado sellado?"
     }
    },
    {
@@ -2445,7 +2445,7 @@
      "label": "Ribet",
      "name": "Kenneth A. Ribet",
      "role": {
-      "en": "proved level lowering (conditional on modularity)",
+      "en": "derived level lowering (conditional on modularity)",
       "es": "demostró la reducción de nivel (depende de la modularidad)"
      },
      "year": "1990",
@@ -2458,7 +2458,7 @@
      "label": "Wiles",
      "name": "Andrew Wiles",
      "role": {
-      "en": "proved modularity of semistable curves",
+      "en": "derived modularity of semistable curves",
       "es": "demostró la modularidad de las curvas semiestables"
      },
      "year": "1995",
@@ -2478,7 +2478,7 @@
       "es": "Richard Taylor y Andrew Wiles"
      },
      "role": {
-      "en": "proved the Hecke-algebra step",
+      "en": "supplied the Hecke-algebra step",
       "es": "demostraron el paso del álgebra de Hecke"
      },
      "year": "1995",

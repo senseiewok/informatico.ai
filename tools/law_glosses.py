@@ -246,8 +246,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el preimpreso de Wang y Zahl aborda la dimensión completa tres para conjuntos de Kakeya, junto a la cota de densidad de ceros de Guth y Maynard para la función zeta",
     },
     "m12": {
-        "en": "a proof assistant checks each step against its logic rules, lists every axiom a theorem rests on, and compares the proved statement word for word against a sealed challenge",
-        "es": "un asistente de demostración revisa cada paso según sus reglas lógicas, enumera los axiomas en que descansa un teorema y compara el enunciado demostrado con un reto sellado",
+        "en": "a proof assistant checks each step against its logic rules, lists every axiom a theorem rests on, and compares the solution statement word for word against a sealed challenge",
+        "es": "un asistente de demostración revisa cada paso según sus reglas lógicas, enumera los axiomas en que descansa un teorema y compara el enunciado compilado con un reto sellado",
     },
     "m13": {
         "en": "the Lovász theta number sandwiches Shannon's zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles",

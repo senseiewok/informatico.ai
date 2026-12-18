@@ -1,0 +1,13 @@
+# Verbatim primary-source quotations rendered on Folio M.12 (Reading a Machine-Checked Proof).
+# Used with `python tasks/check_claim_strength.py --publication --allow data/m12-quoted-sources.allow`.
+# Every entry below is a direct quotation from a primary source whose wording cannot be rewritten.
+
+# Lean FRO & Mathlib Initiative joint statement (2026-11-21, https://leanprover-community.github.io/blog/posts/riemann-hypothesis/):
+We hereby certify that both the statement and the proof
+The code proves the correct statement.
+
+# Xena Project blog post (2026-11-12, https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/):
+does the code prove the theorem as stated?
+
+# anthropics/fermats-last-theorem README.md at pinned commit 6e837e753555 (SHA-256 checked in src/data/m12_reading_proof.json):
+It confirmed that the proved statement and every constant it mentions are identical to the challenge

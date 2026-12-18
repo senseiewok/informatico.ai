@@ -37,8 +37,8 @@ FOLIO = {'folio_id': 'M.12',
  'primary_kernel': 'tools/folios/math/m12.py',
  'kernel_verdict': 'Not independently verified',
  'kernel_verdict_es': 'Sin verificación independiente',
- 'governing_law': 'Γ ⊢ t : P (kernel) · axioms(P) ⊆ {propext, Classical.choice, Quot.sound} · comparator(P_proved, P_sealed)',
- 'governing_law_latex': r"\Gamma \vdash t : P, \\ \mathrm{axioms}(P) \subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}, \\ \text{comparator}(P_{\text{proved}}, P_{\text{sealed}})",
+ 'governing_law': 'Γ ⊢ t : P (kernel) · axioms(P) ⊆ {propext, Classical.choice, Quot.sound} · comparator(P_sol, P_sealed)',
+ 'governing_law_latex': r"\Gamma \vdash t : P, \\ \mathrm{axioms}(P) \subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}, \\ \text{comparator}(P_{\text{sol}}, P_{\text{sealed}})",
  'colophon': {'identifier': 'M.12 · Reading a Machine-Checked Proof & Lean 4 Audit',
               'kernels': 'Lean 4 Type Kernel · #print axioms · comparator / nanoda · anthropics/fermats-last-theorem',
               'benchmarks': 'Challenge.lean 868 bytes · 60,475 modules · 29,511 theorems · 1,052,234 declarations '
@@ -75,19 +75,19 @@ FOLIO = {'folio_id': 'M.12',
            'numbers (0, 1, 2, …), subtraction stops at zero, so x − 5 = 0 holds for every x from '
            '0 through 5—letting Lean accept an existential witness x = 3 for a theorem that looks '
            'like x = 5 on paper unless a human reads the statement file.',
-           'Stage 4 (Sealed Statement Comparison & Independent Kernels): To prevent a sprawling '
-           '60,475-module proof tree from hiding a tweaked theorem or a checker bug, comparator '
-           '(now lake comparator) matches the proved theorem binder for binder against an '
-           '868-byte sealed Challenge.lean file, while independent kernels such as nanoda, '
-           'lean4lean, con-leche, and con-ron replay every declaration through separate checker code.'],
+           'Stage 4 (Sealed Statement Comparison & Independent Kernels): To keep a sprawling '
+           '60,475-module tree from hiding a tweaked goal or a checker bug, comparator '
+           '(now lake comparator) matches the solution theorem binder for binder against an '
+           '868-byte sealed Challenge.lean file, while nanoda, lean4lean, con-leche, and '
+           'con-ron replay declarations through separate checker code.'],
  'readouts': [{'label': 'Challenge.lean Inspection Target',
-               'value': '868 bytes (pinned commit 6e837e753555)'},
+               'value': '868 bytes (pinned commit 6e837e753555, fixed)'},
               {'label': 'Fermat Lean Tree (README)',
-               'value': '60,475 modules · 29,511 theorems (not rebuilt here)'},
+               'value': '60,475 modules · 29,511 theorems (not rebuilt here, fixed)'},
               {'label': 'Second Kernel nanoda (README)',
-               'value': '1,052,234 declarations replayed'},
+               'value': '1,052,234 declarations replayed (fixed)'},
               {'label': 'Standard Lean Axioms',
-               'value': 'propext, Classical.choice, Quot.sound'}],
+               'value': 'propext, Classical.choice, Quot.sound (fixed)'}],
  'spec_plate': {'division': 'FORMAL MATHEMATICS / LEAN 4 KERNEL AUDIT & PROOF READING',
                 'title': 'Six Reading Moves Around a Machine-Checked Proof (Fermat Walkthrough)',
                 'body': 'An interactive walkthrough of what the 2026 Lean 4 Fermat formalization '
@@ -115,9 +115,9 @@ FOLIO = {'folio_id': 'M.12',
  'skill': {'filename': 'reading-machine-checked-proof-SKILL.md',
            'name': 'reading-machine-checked-proof',
            'description': 'AI-agnostic formal verification skill for inspecting Lean 4 proofs '
-                          'using the six reading moves: lemma knockouts, #print axioms labels, '
+                          'across the six reading moves (lemma knockouts, print-axioms labels, '
                           'truncating-Nat statement checks, Challenge.lean reading, second kernels, '
-                          'and comparator sealing.',
+                          'and comparator sealing).',
            'rules': ['Always distinguish what a machine checker accepts (the formal statement '
                      'typed into Challenge.lean under Lean’s axioms) from human mathematical '
                      'understanding or journal peer review.',
@@ -184,37 +184,35 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                       'traps a number at zero. Third, you read the brief sealed statement file. '
                       'Finally, you run the whole artifact through a second checking program '
                       'written by someone else.',
- 'act1_body': 'Before inspecting the machinery, it helps to trace what the Fermat solution actually '
-              'did—both on paper in the 1990s and inside Lean 4 in 2026. Suppose someone hands you '
-              'positive integers satisfying a^n + b^n = c^n with exponent n ≥ 3. After classical '
-              'descent settles exponents 4 and 3 (and flt-regular handles regular primes 7, 11, '
-              'and 13), Gerhard Frey (1986) turned any remaining counterexample into a smooth '
-              'elliptic curve y² = x(x − a^p)(x + b^p). Jean-Pierre Serre (1987) formulated '
-              'conjectures on mod-p Galois representations linking such curves to modular forms, '
-              'and Kenneth Ribet (1990) proved conditionally that if Frey’s curve were modular, '
-              'its symmetries would drop down to modular forms of weight 2 and level 2—a space '
-              'whose dimension is zero, so no such form can exist. Andrew Wiles and Richard '
-              'Taylor (1995, DOI 10.2307/2118559 & 10.2307/2118560) supplied the missing link by '
-              'proving modularity for semistable elliptic curves over the rationals, and Henri '
-              'Darmon, Fred Diamond, and Richard Taylor wrote the long exposition that the Lean 4 '
-              'project largely follows. In September 2026, anthropics/fermats-last-theorem built '
-              'that whole mathematical chain atop Mathlib (772 contributors), Kevin Buzzard’s '
-              'Imperial College London FLT project, and flt-regular—yielding 60,475 modules, '
-              '29,511 theorems, and 1,052,234 declarations checked by nanoda (per its README; '
-              'this site did not rebuild the 5 h 32 min, 153 GB tree, and the repository marks '
-              'Wiles, Taylor, and Darmon–Diamond–Taylor as not-contacted).',
- 'act1_stakes': 'Why do those details around the proof matter so much? Because between August and '
-                'November 2026, machine-checked results arrived across number theory and '
-                'complexity theory in rapid succession—from zeta zeros (arXiv:2608.13637) and '
-                'sub-cubic 3SUM–APSP reductions (arXiv:2610.06783) to claims in anthropics/'
-                'formal-math about ETH and VP ≠ VNP and a Lean verification of the Riemann '
-                'Hypothesis announced on 2026-11-21. At the very same time, Lean 4.33.1 patched '
-                'soundness bugs that even a second kernel (nanoda) had shared, and Lean 4.35.0 '
-                'shipped multiple verified kernels under lake check --paranoid. Knowing how to '
-                'read the outer boundary of a formal proof protects you from both blind skepticism '
-                'and uncritical hype: a machine check verifies the typed formal statement inside '
-                'Lean’s logic, yet it cannot verify that the typed goal matches human intention '
-                'or that mathematicians understand the underlying argument.',
+ 'act1_body': 'Before inspecting the machinery, trace what the Fermat argument did on paper in '
+              'the 1990s and in Lean 4 in 2026. Suppose positive integers satisfy a^n + b^n = c^n '
+              'for n ≥ 3. After classical descent handles exponents 4 and 3 (and flt-regular '
+              'covers regular primes 7, 11, and 13), Gerhard Frey (1986) attached a smooth '
+              'elliptic curve y² = x(x − a^p)(x + b^p) to any remaining counterexample. '
+              'Jean-Pierre Serre (1987) conjectured a link from mod-p Galois representations '
+              'of such curves to modular forms, and Kenneth Ribet (1990) showed conditionally '
+              'that modularity would force Frey’s curve down to weight 2 and level 2, where '
+              'the space has dimension zero. Andrew Wiles and Richard Taylor (1995, DOI '
+              '10.2307/2118559 & 10.2307/2118560) closed that gap by giving modularity for '
+              'semistable elliptic curves over the rationals, and Henri Darmon, Fred Diamond, '
+              'and Richard Taylor wrote the exposition the Lean 4 route largely follows. In '
+              'September 2026, '
+              'anthropics/fermats-last-theorem built that chain atop Mathlib (772 contributors), '
+              'Kevin Buzzard’s Imperial College London FLT project, and flt-regular: 60,475 '
+              'modules, 29,511 theorems, and 1,052,234 declarations replayed by nanoda (per its '
+              'README; this site did not rebuild the 5 h 32 min, 153 GB tree, and the repository '
+              'marks Wiles, Taylor, and Darmon–Diamond–Taylor as not-contacted).',
+ 'act1_stakes': 'Why do those boundary checks matter? Between August and November 2026, '
+                'machine-checked claims arrived rapidly across number theory and complexity: '
+                'zeta zeros (arXiv:2608.13637), sub-cubic 3SUM–APSP reductions '
+                '(arXiv:2610.06783), claims in anthropics/formal-math about ETH and VP ≠ VNP, '
+                'and a Lean verification of the Riemann Hypothesis announced on 2026-11-21. Over '
+                'the same months, Lean 4.33.1 patched soundness bugs that a second kernel '
+                '(nanoda) had shared, and Lean 4.35.0 added multi-kernel checking under lake '
+                'check --paranoid. Reading the outer boundary guards against both blind '
+                'skepticism and hype: a kernel check verifies the typed formal statement under '
+                'Lean’s rules, yet it cannot verify that the typed goal matches human intention '
+                'or that mathematicians understand the argument.',
  'pullquote': '"A reader does not audit sixty thousand modules by scrolling. You check the '
               '868-byte statement, read the axiom ingredient label, watch how missing lemmas '
               'leave gaps, and compare independent checkers."',
@@ -223,7 +221,7 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                  'note claiming no higher power splits into two like powers.'),
                 ('1986–1995',
                  'Frey, Serre, and Ribet reduce Fermat’s equation conditionally to modularity; '
-                 'Andrew Wiles and Richard Taylor prove semistable modularity (DOI '
+                 'Andrew Wiles and Richard Taylor derive semistable modularity (DOI '
                  '10.2307/2118559 & 10.2307/2118560), followed by Darmon–Diamond–Taylor’s '
                  'exposition.'),
                 ('2013–2024',
@@ -235,28 +233,23 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                  'Last Theorem and other problems appear alongside Lean 4.33.1 kernel fixes and '
                  'Lean 4.35.0 multi-kernel checking (lake check --paranoid).')],
  'act2_title': 'Act II — Everyday Intuition & What the Solution Did Step by Step',
- 'act2_intuition': 'Notice what separates a real audit from blind trust: the formalization is huge '
-                   'on the inside, yet every boundary surface a reader inspects is tiny. When '
-                   'Lean’s kernel type-checks a proof term t against a proposition P in context Γ '
-                   '(written Γ ⊢ t : P), it walks every rule of dependent type theory without '
-                   'skipping steps. That gives you mechanical consistency—provided three outer '
-                   'conditions hold: the theorem uses only Lean’s standard axioms (propext, '
-                   'Classical.choice, Quot.sound) with zero sorryAx gaps, the statement P in '
-                   'Challenge.lean matches what a mathematician actually means on paper, and an '
-                   'independent checker replays the compiled declarations against the sealed '
-                   'statement.',
- 'act2_deepening': 'Following the Fermat solution from start to finish makes every reading move '
-                   'concrete. On paper, Wiles and Taylor did not test trillions of integers one '
-                   'by one; they transformed a Diophantine equation into a contradiction between '
-                   'Galois representations and modular forms through four linked bridges (Frey’s '
-                   'curve, Ribet’s level lowering, R = T Hecke-algebra patching, and empty cusp '
-                   'space at level 2). In Lean 4, each mathematical bridge decomposes into '
-                   'thousands of small lemmas imported from Mathlib and local modules—just like '
-                   'our three-theorem toy chain stepA → stepB → stepC below. In the interactive '
-                   'guided tour in Act III, you will test those exact mechanisms on real Lean '
-                   '4.36.0 runs before examining the 2026 timeline, the logarithmic scale ruler, '
-                   'the six-question trust card, and the full human-and-tool constellation behind '
-                   'the Fermat formalization.',
+ 'act2_intuition': 'The formalization is huge inside, yet every boundary a reader inspects is '
+                   'small. When Lean’s kernel type-checks term t against proposition P in '
+                   'context Γ (written Γ ⊢ t : P), it checks each dependent-type rule without '
+                   'skipping steps. Mechanical consistency rests on three outer checks: the '
+                   'theorem uses Lean’s three standard axioms (propext, Classical.choice, '
+                   'Quot.sound) with zero sorryAx gaps, the statement P in Challenge.lean says '
+                   'what a mathematician means on paper, and a separate checker replays the '
+                   'compiled declarations against that sealed file.',
+ 'act2_deepening': 'On paper, Wiles and Taylor turned a Diophantine equation into a '
+                   'contradiction between Galois representations and modular forms across four '
+                   'steps (Frey’s curve, Ribet’s level lowering, R = T Hecke-algebra patching, '
+                   'and zero cusp forms at level 2). In Lean 4, each bridge splits into '
+                   'thousands of small lemmas from Mathlib and local modules, mirroring our '
+                   'three-theorem toy chain stepA → stepB → stepC below. In Act III’s guided '
+                   'tour, you can test those mechanisms on recorded Lean 4.36.0 runs, then '
+                   'inspect the 2026 timeline, logarithmic scale ruler, six-question trust card, '
+                   'and contributors behind the formalization.',
  'act2_analogy': 'Picture inspecting a sealed shipment from a vast automated bakery without opening '
                  'sixty thousand mixing vats. First, you read the short 868-byte order slip to '
                  'make sure the customer actually asked for sourdough rather than cardboard. '
@@ -266,15 +259,13 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                  'own scale was not miscalibrated. Where the analogy stops: a testing lab checks '
                  'whether the loaf matches the order slip, yet no machine can judge whether the '
                  'order slip expresses a human mathematician’s intended theorem.',
- 'act2_plain_primer': 'In our guided controls, two adjustments organize how deeply you audit a '
-                      'formal artifact. The first slider, Proof-Check Layers Inspected, counts '
-                      'through the six concrete reading moves taught in Act III—moving from lemma '
-                      'knockouts and axiom labels to statement semantics, reading Challenge.lean, '
-                      'running a second kernel, and sealing the statement with comparator. The '
-                      'second slider, Independent Kernels Checking the Artifact, steps from a '
-                      'single-kernel compile (Lean alone) up through multi-kernel verification '
-                      '(Lean plus nanoda, lean4lean, con-leche, and con-ron). Together they show '
-                      'why reading six small boundaries beats trying to read a million lines of code.',
+ 'act2_plain_primer': 'In the Deep Lab drawer, two sliders step through the audit dimensions. '
+                      'Proof-Check Layers Inspected counts across the six reading moves (1 to 6), '
+                      'and Independent Kernels Checking the Artifact steps from 1 to 4 checkers. '
+                      'Dragging either slider updates its unit label and the illustrative 3D '
+                      'surface, while the four readout cards remain fixed reference text from '
+                      'Challenge.lean and the pinned README. Below that drawer, Act III’s '
+                      'interactive figures draw directly from SHA-256-checked Lean 4.36.0 runs.',
  'distill_diagram': {'analogy_title': 'The Sealed Order Slip & Ingredient Label',
                      'analogy_sub': 'Auditing a 60,475-module proof through tiny boundary windows',
                      'force_a_title': 'Machine Proof Scale',
@@ -291,9 +282,9 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                  'read in Figure 4 to watch natural-number truncation turn x − 5 = 0 true for '
                  '0..5, then inspect the full 868-byte Challenge.lean file in Figure 5.',
                  'Move 5 & 6 (Second Kernel, Sealed Statement, Scale & Trust Card): Inspect '
-                 'leanchecker side-by-side lanes in Figure 7, compare sizes from 868 bytes to '
-                 '15.5 million lines on the logarithmic ruler in Figure 8, and audit six 2026 '
-                 'results across the Trust Card in Figure 9.'],
+                 'leanchecker lanes in Figure 7, compare sizes from 868 bytes to 17,374,215 '
+                 'lines on Figure 8’s ruler, and audit six 2026 entries in Figure 9 '
+                 '(Deep-Lab readout cards remain fixed reference text).'],
  'act4_title': 'Act IV — What Comes Next: Machine Checks Beside Human Understanding',
  'act4_human_ai': 'Machine-checked proof assistants and human mathematical exposition serve '
                   'different purposes. Repositories such as https://github.com/anthropics/'
@@ -308,13 +299,12 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
                   'zeros), and M.06 (Williams, DOI 10.1137/15M1024524) directly back to this '
                   'reading guide. Readers looking for post-quantum lattice cryptography '
                   'will find it in dedicated Folio M.19 (../m19/).',
- 'act4_deepening': 'An open challenge for the coming decade is bridging mechanical soundness and '
-                   'human clarity. Independent kernels such as con-leche and its Rust '
-                   'translation con-ron push checker confidence closer to the hardware, while '
-                   'human-readable blueprints—like those built for the Imperial College London '
-                   'FLT project—help mathematicians verify not only that a computer accepted '
-                   'every step, but why the underlying ideas are true and what new mathematics '
-                   'they illuminate.',
+ 'act4_deepening': 'An open problem for the coming decade is pairing mechanical soundness with '
+                   'human comprehension. Separate kernels such as con-leche and its Rust '
+                   'translation con-ron narrow the trusted computing base, while human-written '
+                   'blueprints—such as the Imperial College London FLT blueprint—help '
+                   'mathematicians see not just that a checker accepted every step, but why the '
+                   'argument holds and what further mathematics it suggests.',
  'cf_bridge': 'Hub of the Reading a Machine-Checked Proof series (M.01 + M.02 + M.06 → M.12): '
               'closes Volume VI with a hands-on guide to inspecting Lean 4 formalizations.',
  'sources': ['Wiles, A. (1995). Modular Elliptic Curves and Fermat’s Last Theorem. Annals of '
@@ -377,7 +367,7 @@ LONGFORM_DATA = {'reading_time': '28 MIN READ',
         '              <rect x="22" y="48" width="221" height="36" rx="6" fill="var(--tp-stone)" '
         'stroke="var(--tp-verdigris)" stroke-width="1.6"/>\n'
         '              <text x="34" y="70" font-size="9.5" font-weight="600" '
-        'fill="var(--tp-verdigris)">2. comparator (matches proved == sealed)</text>\n'
+        'fill="var(--tp-verdigris)">2. comparator (matches solution == sealed)</text>\n'
         '              <rect x="44" y="96" width="177" height="36" rx="6" fill="var(--tp-stone)" '
         'stroke="var(--tp-sienna)" stroke-width="1.6"/>\n'
         '              <text x="56" y="118" font-size="9.5" font-weight="600" '
@@ -409,10 +399,10 @@ ES_TRANSLATION = {'title_es': 'Cómo leer una demostración verificada por máqu
  'subtitle_es': 'Cómo puede una persona revisar una demostración demasiado larga para leerla: un '
                 'recorrido por lo que realmente hizo la formalización de Fermat en 2026, seis pasos '
                 'concretos para probar cualquier afirmación en Lean 4 y quienes construyeron la base.',
- 'why_es': 'Una demostración de millones de líneas la puede verificar una máquina, pero ninguna '
-           'persona la lee completa. La confianza descansa entonces en unas cuantas cosas que quien '
-           'lee puede revisar: el enunciado, los axiomas que usa, un segundo verificador y una '
-           'comprobación de que el enunciado demostrado es el que se quería.',
+ 'why_es': 'Una demostración de millones de líneas la puede revisar una máquina, pero ninguna '
+           'persona la lee completa. La confianza descansa en unas cuantas cosas que quien lee '
+           'puede inspeccionar: el enunciado, los axiomas que usa, un segundo verificador y '
+           'comprobar que el enunciado revisado coincide con lo que se quería decir.',
  'plain_es': 'Cuando una demostración matemática supera veintinueve mil teoremas, leer cada línea '
              'a mano deja de ser realista. ¿Cómo confiar en una demostración demasiado larga sin '
              'aceptarla por fe? No se lee todo el laberinto de golpe. En cambio, revisas seis '
@@ -423,13 +413,14 @@ ES_TRANSLATION = {'title_es': 'Cómo leer una demostración verificada por máqu
              'incluso cuando una resta se detiene en cero. Tercero, lees el breve archivo sellado '
              'del enunciado y pasas todo el artefacto por un segundo verificador escrito por '
              'alguien distinto. Cada ventana cabe en la lectura atenta de una persona.',
- 'deep_es': 'Este folio recorre primero lo que hizo el argumento de Fermat en matemáticas (de la '
-            'curva de Frey y la reducción de nivel de Ribet a la modularidad de Wiles y Taylor) y '
-            'su traducción a 60,475 módulos de Lean 4 sobre Mathlib, el proyecto FLT de Imperial '
-            'College London y flt-regular (según su README; este sitio no compiló el árbol). Luego '
-            'abre un recorrido guiado con datos reales de Lean 4.36.0 sobre eliminación de lemas, '
-            'etiquetas de axiomas (#print axioms), trampas de números naturales, Challenge.lean '
-            '(868 bytes), leanchecker, la regla logarítmica, la tarjeta de confianza (incluido '
-            'anthropics/formal-math con eth y vp-vnp) y las personas detrás de la demostración.',
+ 'deep_es': 'Este folio recorre lo que hizo el argumento de Fermat (de la curva de Frey y la '
+            'reducción de Ribet a la modularidad de Wiles y Taylor) y su versión en 60,475 '
+            'módulos de Lean 4 sobre Mathlib, el proyecto FLT de Imperial College London y '
+            'flt-regular (según su README; este sitio no compiló el árbol, y las cuatro tarjetas '
+            'del laboratorio muestran valores fijos de referencia). Luego abre un recorrido '
+            'guiado con corridas reales de Lean 4.36.0 sobre lemas, axiomas (#print axioms), '
+            'resta en naturales, Challenge.lean (868 bytes), leanchecker, la regla logarítmica, '
+            'la tarjeta de confianza (incluido anthropics/formal-math con eth y vp-vnp) y '
+            'quienes construyeron la base.',
  'bridge_es': 'Centro de la serie Cómo leer una demostración verificada por máquina (M.01 + M.02 + '
               'M.06 → M.12): cierra el Volumen VI con una guía práctica para revisar Lean 4.'}

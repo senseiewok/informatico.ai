@@ -95,14 +95,14 @@
     "generator": "latex2mathml"
   },
   "m12": {
-    "latex": "\\Gamma \\vdash t : P, \\\\ \\mathrm{axioms}(P) \\subseteq \\{\\text{propext}, \\text{Classical.choice}, \\text{Quot.sound}\\}, \\\\ \\text{comparator}(P_{\\text{proved}}, P_{\\text{sealed}})",
-    "latex_sha256": "c121b995243d31a0a73b44ff70700661d47bf8f1c5e97ef94b5e60181364b27e",
+    "latex": "\\Gamma \\vdash t : P, \\\\ \\mathrm{axioms}(P) \\subseteq \\{\\text{propext}, \\text{Classical.choice}, \\text{Quot.sound}\\}, \\\\ \\text{comparator}(P_{\\text{sol}}, P_{\\text{sealed}})",
+    "latex_sha256": "bd64a67cb380a0a04495088761fd8b5fc6f2827a9605234efc623dc915aaf2f2",
     "clauses": [
       "<math display=\"block\"><mrow><mi>Γ</mi><mo>⊢</mo><mi>t</mi><mi>:</mi><mi>P</mi><mo>,</mo></mrow></math>",
       "<math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mtext>propext</mtext><mo>,</mo><mtext>Classical.choice</mtext><mo>,</mo><mtext>Quot.sound</mtext><mo stretchy=\"false\">}</mo><mo>,</mo></mrow></math>",
-      "<math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>proved</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>"
+      "<math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>sol</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>"
     ],
-    "mathml": "<math display=\"block\"><mrow><mi>Γ</mi><mo>⊢</mo><mi>t</mi><mi>:</mi><mi>P</mi><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mtext>propext</mtext><mo>,</mo><mtext>Classical.choice</mtext><mo>,</mo><mtext>Quot.sound</mtext><mo stretchy=\"false\">}</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>proved</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>",
+    "mathml": "<math display=\"block\"><mrow><mi>Γ</mi><mo>⊢</mo><mi>t</mi><mi>:</mi><mi>P</mi><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mrow><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">x</mi><mi mathvariant=\"normal\">i</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">s</mi></mrow><mo stretchy=\"false\">(</mo><mi>P</mi><mo stretchy=\"false\">)</mo><mo>⊆</mo><mo stretchy=\"false\">{</mo><mtext>propext</mtext><mo>,</mo><mtext>Classical.choice</mtext><mo>,</mo><mtext>Quot.sound</mtext><mo stretchy=\"false\">}</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mtext>comparator</mtext><mo stretchy=\"false\">(</mo><msub><mi>P</mi><mrow><mtext>sol</mtext></mrow></msub><mo>,</mo><msub><mi>P</mi><mrow><mtext>sealed</mtext></mrow></msub><mo stretchy=\"false\">)</mo></mrow></math>",
     "generator": "latex2mathml"
   },
   "m13": {
