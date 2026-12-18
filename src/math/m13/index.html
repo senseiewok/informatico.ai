@@ -270,7 +270,7 @@
         Conceptual Vision Plate M.13-V (Imagining What It Would Look Like) · Artistic tabletop view imagining Shannon&#x27;s five-vertex confusability pentagon beside Lovász&#x27;s geometric umbrella cone. Exact sandwich bounds and the 27-vertex Schläfli rank check are kept in Plate M.13-A and verify_m13_shannon_capacity.py below.
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate M.13-A and Plate M.13-B below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate M.13-A and Plate M.13-B below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en las Láminas deterministas M.13-A y M.13-B.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate M.13-A and Plate M.13-B below.</span>
         </details>
       </figcaption>
     </figure>
@@ -296,13 +296,13 @@
         <p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> En palabras sencillas, imaginen un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas. Si desean transmitir sin un solo error, deben evitar vecinos contiguos. En un círculo de cinco letras, elegir letras sueltas permite apenas dos señales seguras. Al enviar pares de letras como palabras cortas, aparecen esquinas diagonales en una cuadrícula de veinticinco casillas. Cinco pares codificados quedan bien separados en lugar de cuatro. Ese quinto par eleva la tasa segura promedio por letra arriba de dos. En 1979, el matemático László Lovász construyó un cono geométrico de vectores que fijó un techo superior para empaquetar palabras sin error. Su cono igualó el código de cinco pares y cerró el anillo de cinco letras. No obstante, en un anillo de siete letras persiste una pequeña brecha entre los mejores códigos hallados por computadora y ese techo superior.</p>
         <p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> En el modelo de Shannon (1956, DOI 10.1109/TIT.1956.1056798), las palabras de longitud k sin error forman un conjunto independiente en el producto fuerte G^k, definiendo Θ(G) = sup_k α(G^k)^(1/k). Lovász (1979, DOI 10.1109/TIT.1979.1055985) estableció el sándwich α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G) y obtuvo para ciclos impares ϑ(C_n) = n cos(π/n) / [1 + cos(π/n)], cerrando Θ(C_5) = √5 ≈ 2.236068 mediante el conjunto de cinco pares {(i, 2i mod 5)} en C_5^2. En C_7, nuestro verificador comprueba diez palabras en C_7^2 (√10 ≈ 3.162278), mientras que Polak y Schrijver (2019, DOI 10.1016/j.ipl.2018.11.006) hallaron 367 palabras en C_7^5, fijando las cotas de nivel T0–T1 3.257866 ≤ Θ(C_7) ≤ 3.317667 (estado ABIERTO). Además, Haemers (1979, DOI 10.1109/TIT.1979.1056027) construyó el complemento del grafo de Schläfli SRG(27, 10, 1, 5) con ϑ(S_bar) = 9 pero rango racional exacto rank(A(S_bar) − I) = 7, refutando que Θ iguale siempre a ϑ y mostrando Θ(S ⊠ S_bar) ≥ 27 &gt; 21 ≥ Θ(S) Θ(S_bar). Cualquier cota algebraica estrictamente menor que 3.317667 refutaría la igualdad Θ(C_7) = ϑ(C_7).</p>
         <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) permiten explorar los umbrales críticos directamente en el navegador.</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> la narrativa completa y las fuentes primarias siguen abajo (en inglés). <em>Investigación científica y educativa abierta, no consejo médico.</em></p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
       </div>
     </details>
     <section class="tp-folio-layout" aria-labelledby="act1-heading-m13">
       <div class="tp-prose">
         
-        <h2 id="act1-heading-m13">Act I — Cool Fact &amp; Human Story: Five Confusable Letters on a Pentagon Dial</h2>
+        <h2 id="act1-heading-m13" data-en="Act I — Cool Fact &amp; Human Story: Five Confusable Letters on a Pentagon Dial" data-es="Acto I — Historia humana y punto de inflexi&oacute;n (M.13)">Act I — Cool Fact &amp; Human Story: Five Confusable Letters on a Pentagon Dial</h2>
         <p class="tp-dropcap">In autumn 1956, at Bell Laboratories in Murray Hill, Claude Shannon sketched a puzzle around a simple five-letter telegraph dial. Suppose five symbols sit in a ring, and transmission blurs each letter into its two nearest neighbors. If you send one letter at a time, at most two symbols remain completely safe from confusion. Pairing two letters might seem able to double those safe choices from two to four. Yet Shannon noticed five two-letter pairs that stay mutually distinct even under neighbor blur. That single extra message raised the zero-error rate above two per use. For twenty-three years, nobody knew whether longer blocks could beat the square root of five, or how to place an upper ceiling on the ring. Today that same gap still blocks mathematicians on a seven-letter dial, where the true limit remains unsolved.</p>
         <div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
           <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
@@ -340,13 +340,13 @@
           </table>
         </div>
 
-        <h2 id="act2-heading-m13">Act II — Cross-Field Intuition: The Round Dinner Table, the Umbrella Cone &amp; Matrix Rank</h2>
-        <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer">
+        <h2 id="act2-heading-m13" data-en="Act II — Cross-Field Intuition: The Round Dinner Table, the Umbrella Cone &amp; Matrix Rank" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.13)">Act II — Cross-Field Intuition: The Round Dinner Table, the Umbrella Cone &amp; Matrix Rank</h2>
+        <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
-          <p><strong>Everyday Analogy:</strong> Picture five dinner guests seated around a circular table where anyone speaking drowns out their left and right neighbors. On a single round, at most two guests sitting across the table can speak at once. Now imagine holding two simultaneous rounds where every pair of guests sends a joint signal: by diagonalizing who speaks in round one and round two, five distinct pairs can transmit without ever placing neighbors together in both rounds. Where the picture stops: discrete table seating lives on finite integer grids that explode exponentially with block length, whereas Lovász&#x27;s umbrella spreads vectors in continuous Euclidean space and Haemers&#x27;s bound counts linear dependencies over a field.</p>
-          <p><strong>How the Two Sliders Work in Plain Words:</strong> Our interactive combinatorics workbench exposes two discrete parameters of Shannon&#x27;s odd-cycle problem. The first slider selects Odd Cycle Length from five to thirteen vertices, letting you step from the solved five-cycle onto the open seven-cycle and longer rings. Moving it updates the single-letter independence floor, the fractional packing ceiling, the clique cover, and Lovász&#x27;s spectral bound simultaneously. The second slider chooses Codeword Block Length from one to five symbols, tracking how pairing and blocking codewords push the achievable zero-error rate per symbol upward toward the geometric cone ceiling.</p>
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> Picture five dinner guests seated around a circular table where anyone speaking drowns out their left and right neighbors. On a single round, at most two guests sitting across the table can speak at once. Now imagine holding two simultaneous rounds where every pair of guests sends a joint signal: by diagonalizing who speaks in round one and round two, five distinct pairs can transmit without ever placing neighbors together in both rounds. Where the picture stops: discrete table seating lives on finite integer grids that explode exponentially with block length, whereas Lovász&#x27;s umbrella spreads vectors in continuous Euclidean space and Haemers&#x27;s bound counts linear dependencies over a field.</p>
+          <p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> Our interactive combinatorics workbench exposes two discrete parameters of Shannon&#x27;s odd-cycle problem. The first slider selects Odd Cycle Length from five to thirteen vertices, letting you step from the solved five-cycle onto the open seven-cycle and longer rings. Moving it updates the single-letter independence floor, the fractional packing ceiling, the clique cover, and Lovász&#x27;s spectral bound simultaneously. The second slider chooses Codeword Block Length from one to five symbols, tracking how pairing and blocking codewords push the achievable zero-error rate per symbol upward toward the geometric cone ceiling.</p>
         </div>
-                <figure class="tp-distill-figure" role="group" aria-label="Plate M.13-D Visual Intuition Bridge">
+                <figure class="tp-distill-figure" role="group" aria-label="Plate M.13-D Visual Intuition Bridge" data-aria-en="Plate M.13-D Visual Intuition Bridge" data-aria-es="Lámina M.13-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY (M.13)" data-es="1 · ANALOGÍA COTIDIANA (M.13)">1 · EVERYDAY ANALOGY (M.13)</p>
@@ -372,11 +372,11 @@
               <p class="tp-distill-kicker" data-en="3 · CRITICAL TIPPING POINT" data-es="3 · UMBRAL CRÍTICO DE FASE">3 · CRITICAL TIPPING POINT</p>
               <h4 class="tp-distill-title">Capacity Sandwich Closure vs Open Gap</h4>
               <div class="tp-distill-sub tp-distill-sub--ok">
-                <p class="tp-distill-kicker">&#10003; STABLE / NOMINAL REGIME</p>
+                <p class="tp-distill-kicker" data-en="&#10003; STABLE / NOMINAL REGIME" data-es="&#10003; RÉGIMEN ESTABLE / NOMINAL">&#10003; STABLE / NOMINAL REGIME</p>
                 <p class="tp-distill-text">C_5 closed: √5 lower code matches ϑ(C_5) cone at 2.236068 </p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
-                <p class="tp-distill-kicker">&#9888; CRITICAL BREAKDOWN REGIME</p>
+                <p class="tp-distill-kicker" data-en="&#9888; CRITICAL BREAKDOWN REGIME" data-es="&#9888; RÉGIMEN DE RUPTURA CRÍTICA">&#9888; CRITICAL BREAKDOWN REGIME</p>
                 <p class="tp-distill-text">C_7 open: 3.257866 lower code stays strictly below 3.317667 cone ceiling </p>
               </div>
             </section>
@@ -387,15 +387,15 @@
           </figcaption>
         </figure>
         <p>
-          To build Lovász&#x27;s sandwich α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G), assign each vertex i a unit vector u_i ∈ ℝ^d such that u_i · u_j = 0 whenever i and j are non-adjacent in G. Choose a unit handle vector c and define ϑ(G) = min_{c, {u_i}} max_i 1 / (c · u_i)². Because orthogonal vectors in any independent set S satisfy ∑_{i ∈ S} (c · u_i)² ≤ ‖c‖² = 1, the maximum term is at least 1/|S|, forcing ϑ(G) ≥ α(G). Moreover, taking tensor products u_i ⊗ v_j preserves orthogonality on non-edges of G ⊠ H, making ϑ multiplicative: ϑ(G ⊠ H) = ϑ(G) ϑ(H), so α(G^k)^(1/k) ≤ ϑ(G) for every block length k. On C_5, tilting five vectors into ℝ³ at cos²φ = 1/√5 makes non-neighbors orthogonal and locks ϑ(C_5) = √5 ≈ 2.236068. Live parameter coupling: <span id="tp-inline-prime" class="tp-scrub">n = 5</span> under governing law
+          To build Lovász&#x27;s sandwich α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G), assign each vertex i a unit vector u_i ∈ ℝ^d such that u_i · u_j = 0 whenever i and j are non-adjacent in G. Choose a unit handle vector c and define ϑ(G) = min_{c, {u_i}} max_i 1 / (c · u_i)². Because orthogonal vectors in any independent set S satisfy ∑_{i ∈ S} (c · u_i)² ≤ ‖c‖² = 1, the maximum term is at least 1/|S|, forcing ϑ(G) ≥ α(G). Moreover, taking tensor products u_i ⊗ v_j preserves orthogonality on non-edges of G ⊠ H, making ϑ multiplicative: ϑ(G ⊠ H) = ϑ(G) ϑ(H), so α(G^k)^(1/k) ≤ ϑ(G) for every block length k. On C_5, tilting five vectors into ℝ³ at cos²φ = 1/√5 makes non-neighbors orthogonal and locks ϑ(C_5) = √5 ≈ 2.236068. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-prime" class="tp-scrub">n = 5</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m13">α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G) · ϑ(C_n) = n cos(π/n) / [1 + cos(π/n)]</button><span id="tp-eq-gloss-m13" class="tp-eq-gloss" data-en=" — in plain words: the Lovász theta number sandwiches Shannon&#x27;s zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles" data-es=" — en palabras simples: el número theta de Lovász acota la capacidad de error cero de Shannon entre el número de independencia y el recubrimiento fraccional, con expresión cerrada en ciclos impares"> — in plain words: the Lovász theta number sandwiches Shannon&#x27;s zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles</span>.
         </p>
         <p>For general odd cycles C_n (n ≥ 5), Lovász (1979, Theorem 9) evaluated the spectral bound directly from the eigenvalues λ_m = 2 cos(2πm/n) of the adjacency matrix A(C_n). Since λ_min = −2 cos(π/n) on a k = 2 regular edge-transitive cycle, ϑ(C_n) = −n λ_min / (2 − λ_min) = n cos(π/n) / [1 + cos(π/n)]. Equivalently, the circulant matrix M = I + A(C_n) / [2 cos(π/n)] has unit diagonal, vanishes on all non-edges, and has non-negative eigenvalues 1 + cos(2πm/n) / cos(π/n) ≥ 0, giving an explicit positive-semidefinite Gram factorization. Yet Haemers (1979) showed ϑ(G) is not tight everywhere: on the 27-vertex intersection graph S_bar = SRG(27, 10, 1, 5) of the 27 lines on a smooth cubic surface, eigenvalues {10¹, 1²⁰, (−5)⁶} give ϑ(S_bar) = 9, while B = A(S_bar) − I fits S_bar with diagonal −1 and exact rational rank 27 − 20 = 7, forcing Θ(S_bar) ≤ 7 &lt; 9 and Θ(S ⊠ S_bar) ≥ 27 &gt; 3 × 7 ≥ Θ(S) Θ(S_bar).</p>
         
-        <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation">
+        <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-m13">
             <h3 data-en="&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator" data-es="&sect; II.1 &middot; Enunciado Formal, Variedad de Espacio de Estados y Operador Gobernante">&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator</h3>
-            <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
+            <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor" data-aria-en="Formal Governing Law and Verification Anchor" data-aria-es="Ley gobernante formal y ancla de verificación">
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; FOLIO M.13" data-es="OPERADOR GOBERNANTE CAN&Oacute;NICO &middot; FOLIO M.13">CANONICAL GOVERNING OPERATOR &middot; FOLIO M.13</span>
               <p class="tp-theorem-eq tp-theorem-eq--mathml"><math display="block"><mrow><mi>α</mi><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>Θ</mi><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>ϑ</mi><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo><mo>≤</mo><msup><mi>α</mi><mo>*</mo></msup><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo><mo>≤</mo><mover><mrow><mi>χ</mi></mrow><mo stretchy="true">¯</mo></mover><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">)</mo><mo>,</mo></mrow></math> <math display="block"><mrow><mi>ϑ</mi><mo stretchy="false">(</mo><msub><mi>C</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mi>cos</mi><mo stretchy="false">(</mo><mi>π</mi><mo>/</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo stretchy="false">(</mo><mi>π</mi><mo>/</mo><mi>n</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></p>
               <p class="tp-theorem-gloss" data-en="In plain words: the Lovász theta number sandwiches Shannon&#x27;s zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles." data-es="En palabras simples: el número theta de Lovász acota la capacidad de error cero de Shannon entre el número de independencia y el recubrimiento fraccional, con expresión cerrada en ciclos impares.">In plain words: the Lovász theta number sandwiches Shannon&#x27;s zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles.</p>
@@ -474,7 +474,7 @@
 
           <article class="tp-proof-chapter" id="ch-ii-4-m13">
             <h3 data-en="&sect; II.4 &middot; Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy" data-es="&sect; II.4 &middot; An&aacute;lisis Contrafactual de Supresi&oacute;n de Axiomas y Anatom&iacute;a de Frontera Singular">&sect; II.4 &middot; Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy</h3>
-            <div class="tp-counterfactual-proof" role="region" aria-label="Counterfactual Axiom-Knockout Analysis">
+            <div class="tp-counterfactual-proof" role="region" aria-label="Counterfactual Axiom-Knockout Analysis" data-aria-en="Counterfactual Axiom-Knockout Analysis" data-aria-es="Análisis contrafactual de supresión de axiomas">
               <p>
                 <strong>Primary Counterfactual Knockout (SIDENOTE M.13-A · POLYNOMIAL-TIME SDP VS. NP-HARD ALPHA):</strong> Grötschel, Lovász &amp; Schrijver (1981, <a class="tp-cite-link" href="https://doi.org/10.1007/BF02579273" target="_blank" rel="noopener noreferrer">DOI 10.1007/BF02579273</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1007/BF02579273" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1007/BF02579273">[Scite &#8599;]</a>) showed via the ellipsoid method that ϑ(G) can be approximated to arbitrary rational precision in polynomial time, even though both α(G) and χ̄(G) are NP-hard. Whenever α(G) = χ̄(G) (perfect graphs), the sandwich collapses to equality and yields both quantities in polynomial time.
               </p>
@@ -521,7 +521,7 @@
             <span>Plate M.13-A &amp; M.13-B · Shannon Strong Product G^k · Lovász Umbrella ϑ(G) · Haemers Minrank(S_bar) = 7</span>
             <div class="tp-plate-head-actions">
               <span>Deterministic Kernel: skills/math/m13/verify_m13_shannon_capacity.py</span>
-              <button type="button" class="tp-fullscreen-btn tp-layout-toggle-btn" data-plate-layout-toggle="true" aria-pressed="true" title="Toggle Side-by-Side Split Workbench vs. Stacked Cinema">Split Workbench ◫</button>
+              <button type="button" class="tp-fullscreen-btn tp-layout-toggle-btn" data-plate-layout-toggle="true" aria-pressed="true" title="Toggle Side-by-Side Split Workbench vs. Stacked Cinema" data-en="Split Workbench ◫" data-es="Vista dividida ◫">Split Workbench ◫</button>
             </div>
           </div>
           <div class="tp-stepper" role="group" aria-label="4-Stage Interactive Derivation Stepper">
@@ -628,7 +628,7 @@
             To verify the interactive observatory above by hand or inside an independent computational notebook, we evaluate the governing law <code>α(G) ≤ Θ(G) ≤ ϑ(G) ≤ α*(G) ≤ χ̄(G) · ϑ(C_n) = n cos(π/n) / [1 + cos(π/n)]</code> at the canonical benchmark configuration (<code>C_5 (k = 2): α = 2 · Θ(C_5) = ϑ(C_5) = √5 ≈ 2.236068 · C_7 (k = 5): 367^(1/5) ≈ 3.257866 ≤ Θ(C_7) ≤ ϑ(C_7) ≈ 3.317667 (OPEN)</code>). Substituting control parameter <code>P_1</code> (<em>Odd Cycle Length (n)</em>) spanning the admissible interval <code>[5, 13]</code> with step resolution <code>&Delta; = 2</code> and reference operating point <code>n = 5</code>; control parameter <code>P_2</code> (<em>Codeword Block Length (k)</em>) spanning the admissible interval <code>[1, 5]</code> with step resolution <code>&Delta; = 1</code> and reference operating point <code>k = 2</code> into the coupled Stage 1&ndash;4 equations yields the reference values recomputed by the verifier: <strong>Lovász Theta Upper Bound ϑ(C_n)</strong> converges to <code>2.236068 (closed Θ(C_5) = √5)</code>; <strong>Best Block-k Rate α(C_n^k)^(1/k)</strong> converges to <code>2.236068 at n = 5, k = 2</code>; <strong>Sandwich: α · ϑ · α* · χ̄</strong> converges to <code>2 ≤ 2.2361 ≤ 2.500 ≤ 3</code>; <strong>Open Capacity Gap ϑ − Rate</strong> converges to <code>0.000000 (CLOSED ON C_5)</code>.
           </p>
           <div class="tp-table-wrap">
-            <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio M.13">
+            <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio M.13" data-aria-en="Reference numerical verification benchmark for Folio M.13" data-aria-es="Tabla de verificación numérica de referencia para el Folio M.13">
               <thead>
                 <tr>
                   <th scope="col" data-en="Observable / Proof Metric" data-es="Observable / M&eacute;trica de Prueba">Observable / Proof Metric</th>
@@ -649,7 +649,7 @@
           </p>
         </section>
 
-        <h2 id="act4-heading-m13">Act IV — Imagining Humanity&#x27;s Future: Error-Free Coding, Semidefinite Relaxations &amp; Open Frontiers</h2>
+        <h2 id="act4-heading-m13" data-en="Act IV — Imagining Humanity&#x27;s Future: Error-Free Coding, Semidefinite Relaxations &amp; Open Frontiers" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.13)">Act IV — Imagining Humanity&#x27;s Future: Error-Free Coding, Semidefinite Relaxations &amp; Open Frontiers</h2>
         <p>Zero-error capacity sits at the quiet crossroads of information theory, semidefinite optimization, and extremal combinatorics. Lovász&#x27;s umbrella relaxation turned a hopelessly exponential block-packing limit into a convex geometry problem solvable in polynomial time, inspiring modern semidefinite hierarchies in combinatorial optimization and quantum nonlocality. Yet Haemers&#x27;s 27-vertex rank barrier and Alon&#x27;s non-additivity theorem remind researchers that no single relaxation captures every algebraic obstruction inside finite-block discrete codes.</p>
         <p>Under the Tier T0–T1 evidence framing of this folio, the inequalities α(C_5) &lt; ϑ(C_5) = Θ(C_5) = √5, 367^(1/5) ≈ 3.257866 ≤ Θ(C_7) ≤ ϑ(C_7) ≈ 3.317667, and Θ(S_bar) ≤ 7 &lt; 9 = ϑ(S_bar) rest on published theorems and deterministic rational/floating-point verification. The exact asymptotic value of Θ(C_7) remains an explicit OPEN mathematical problem. Any future proof exhibiting an algebraic or sum-of-squares upper bound strictly below 3.317667 would refute Θ(C_7) = ϑ(C_7), while any larger independent set in a strong power C_7^k exceeding rate 3.257866 would narrow the interval from below. The offline verifier enforces a planted-defect shift (i, i) in C_5^2 and an edge flip in S_bar so broken packings or spectra always fail.</p>
         <div class="tp-discovery-news-box" role="region" aria-label="Frontier discovery">
@@ -763,19 +763,19 @@
     <details class="tp-method-disclosure">
       <summary class="tp-method-summary"><span data-en="For builders: method, tools and edition history" data-es="Para quien construye: método, herramientas e historial">For builders: method, tools and edition history</span></summary>
       <div class="tp-method-body">
-        <div class="tp-colophon-grid" role="region" aria-label="Folio M.13 metadata">
+        <div class="tp-colophon-grid" role="region" aria-label="Folio M.13 metadata" data-aria-en="Folio M.13 metadata" data-aria-es="Metadatos del Folio M.13">
           <div class="tp-colophon-cell"><span class="tp-colophon-label">Folio</span><span class="tp-colophon-val">M.13 · Zero-Error Capacity &amp; Lovász Theta Sandwich · REV 1.0 · VOL. 07</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Kernels</span><span class="tp-colophon-val">Shannon Strong Product G^k · Lovász Umbrella ϑ(G) · Haemers Minrank(S_bar) = 7</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Benchmarks</span><span class="tp-colophon-val">C_5 (k = 2): α = 2 · Θ(C_5) = ϑ(C_5) = √5 ≈ 2.236068 · C_7 (k = 5): 367^(1/5) ≈ 3.257866 ≤ Θ(C_7) ≤ ϑ(C_7) ≈ 3.317667 (OPEN)</span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Lab kernel</span><span class="tp-colophon-val"><code>skills/math/m13/verify_m13_shannon_capacity.py</code></span></div>
-          <div class="tp-colophon-cell"><span class="tp-colophon-label">Edition</span><span class="tp-colophon-val">REV 1.0 · 2026-11-21</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Kernels" data-es="Núcleos">Kernels</span><span class="tp-colophon-val">Shannon Strong Product G^k · Lovász Umbrella ϑ(G) · Haemers Minrank(S_bar) = 7</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Benchmarks" data-es="Referencias">Benchmarks</span><span class="tp-colophon-val">C_5 (k = 2): α = 2 · Θ(C_5) = ϑ(C_5) = √5 ≈ 2.236068 · C_7 (k = 5): 367^(1/5) ≈ 3.257866 ≤ Θ(C_7) ≤ ϑ(C_7) ≈ 3.317667 (OPEN)</span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Lab kernel" data-es="Núcleo de laboratorio">Lab kernel</span><span class="tp-colophon-val"><code>skills/math/m13/verify_m13_shannon_capacity.py</code></span></div>
+          <div class="tp-colophon-cell"><span class="tp-colophon-label" data-en="Edition" data-es="Edición">Edition</span><span class="tp-colophon-val">REV 1.0 · 2026-11-21</span></div>
         </div>
 
-        <div class="tp-scite-strip" role="region" aria-label="Citation check">
-          <h3>Citation check</h3>
+        <div class="tp-scite-strip" role="region" aria-label="Citation check" data-aria-en="Citation check" data-aria-es="Verificación de citas">
+          <h3 data-en="Citation check" data-es="Verificación de citas">Citation check</h3>
           <p>
-            <strong>Anchor paper:</strong> <a class="tp-cite-link" href="https://doi.org/10.1109/TIT.1979.1055985" target="_blank" rel="noopener noreferrer"><code>10.1109/TIT.1979.1055985</code></a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1109/TIT.1979.1055985" target="_blank" rel="noopener noreferrer">[Inspect Scite Report &#8599;]</a> ·
-            <strong>Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-11-21 · 1,779 citing · 15 supporting · 1,482 mentioning · 0 retractions)</code>
+            <strong data-en="Anchor paper:" data-es="Artículo ancla:">Anchor paper:</strong> <a class="tp-cite-link" href="https://doi.org/10.1109/TIT.1979.1055985" target="_blank" rel="noopener noreferrer"><code>10.1109/TIT.1979.1055985</code></a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1109/TIT.1979.1055985" target="_blank" rel="noopener noreferrer">[Inspect Scite Report &#8599;]</a> ·
+            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-11-21 · 1,779 citing · 15 supporting · 1,482 mentioning · 0 retractions)</code>
           </p>
           <p>Scite Smart Citation Index entry for Lovasz 1979, &quot;On the Shannon capacity of a graph&quot; (IEEE Transactions on Information Theory, DOI 10.1109/TIT.1979.1055985), fetched 2026-11-21: 1,779 citing publications (15 supporting, 1,482 mentioning, 0 contrasting) and zero retraction notices. These counts describe that foundational paper, not this folio.</p>
         </div>
@@ -783,17 +783,17 @@
         <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and Python verifier">
           <div class="tp-skill-header">
             <span class="tp-skill-kicker">SKILL.md companion &amp; Python verifier</span>
-            <span class="tp-skill-compat">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
+            <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
           <p class="tp-skill-desc">Give any AI agent or engineering pipeline the governing equations of Folio M.13: a portable <code>SKILL.md</code>, a zero-dependency Python verifier (<code>verify_m13_shannon_capacity.py</code>), or the live telemetry as JSON.</p>
           <div class="tp-skill-actions">
-            <button class="tp-skill-btn" type="button" data-skill-download="shannon-capacity-lovasz-theta-SKILL.md">Download SKILL.md (shannon-capacity-lovasz-theta-SKILL.md)</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_m13_shannon_capacity.py">Download Python Verifier (verify_m13_shannon_capacity.py)</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="M.13">Copy Live Telemetry JSON</button>
+            <button class="tp-skill-btn" type="button" data-skill-download="shannon-capacity-lovasz-theta-SKILL.md" data-en="Download SKILL.md (shannon-capacity-lovasz-theta-SKILL.md)" data-es="Descargar SKILL.md (shannon-capacity-lovasz-theta-SKILL.md)">Download SKILL.md (shannon-capacity-lovasz-theta-SKILL.md)</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_m13_shannon_capacity.py" data-en="Download Python Verifier (verify_m13_shannon_capacity.py)" data-es="Descargar verificador Python (verify_m13_shannon_capacity.py)">Download Python Verifier (verify_m13_shannon_capacity.py)</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-telemetry-copy="M.13" data-en="Copy Live Telemetry JSON" data-es="Copiar telemetría JSON en vivo">Copy Live Telemetry JSON</button>
           </div>
           <details class="tp-skill-source-details">
-            <summary class="tp-skill-source-summary">Show the <code>SKILL.md</code> source</summary>
+            <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>---
 name: shannon-capacity-lovasz-theta
 description: AI-agnostic combinatorial information theory skill for Shannon zero-error graph capacity, the Lovasz theta sandwich alpha(G) &lt;= Theta(G) &lt;= vartheta(G) &lt;= chi_bar(G), and Haemers minrank separation.
@@ -1274,12 +1274,12 @@ if __name__ == &quot;__main__&quot;:
 </code></pre>
         </section>
 
-        <section class="tp-rev-ledger" aria-label="Folio M.13 edition history and review">
+        <section class="tp-rev-ledger" aria-label="Folio M.13 edition history and review" data-aria-en="Folio M.13 edition history and review" data-aria-es="Historial de ediciones y revisión del Folio M.13">
           <div class="tp-rev-header">
-            <span class="tp-rev-kicker">Edition history &amp; review</span>
-            <span class="tp-rev-dates">Published 2026-11-21 · Updated 2026-11-21 (REV 1.0)</span>
+            <span class="tp-rev-kicker" data-en="Edition history &amp; review" data-es="Historial de ediciones y revisión">Edition history &amp; review</span>
+            <span class="tp-rev-dates" data-en="Published 2026-11-21 · Updated 2026-11-21 (REV 1.0)" data-es="Publicado 2026-11-21 · Actualizado 2026-11-21 (REV 1.0)">Published 2026-11-21 · Updated 2026-11-21 (REV 1.0)</span>
           </div>
-          <div class="tp-rev-pills" role="group" aria-label="Select Folio M.13 revision">
+          <div class="tp-rev-pills" role="group" aria-label="Select Folio M.13 revision" data-aria-en="Select Folio M.13 revision" data-aria-es="Seleccionar revisión del Folio M.13">
             <button class="tp-rev-btn" type="button" aria-pressed="true" data-rev-summary="REV 1.0 (Published 2026-11-21): Volume VII Mathematics monograph continuing Folios M.03 &amp; M.06 across Shannon (1956), Lovász (1979), Haemers (1979), Grötschel–Lovász–Schrijver (1981), Alon (1998), Bohman–Holzman (2003), and Polak–Schrijver (2019)." data-rev-opus="Verification note: all seven primary DOIs were checked against Crossref on 2026-11-21 with zero retraction notices; skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, the 3D C_5 umbrella, the 10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the 27-vertex Schläfli complement.">REV 1.0 · 2026-11-21</button>
           </div>
           <div class="tp-rev-detail">
@@ -1287,10 +1287,10 @@ if __name__ == &quot;__main__&quot;:
             <p class="tp-rev-opus" data-rev-opus-out>Verification note: all seven primary DOIs were checked against Crossref on 2026-11-21 with zero retraction notices; skills/math/m13/verify_m13_shannon_capacity.py recomputes odd-cycle bounds, the 3D C_5 umbrella, the 10-word C_7^2 packing, Gram PSD spectra, and exact rational rank 7 on the 27-vertex Schläfli complement.</p>
           </div>
           <div class="tp-council-grid">
-            <div class="tp-council-seat"><span class="tp-council-role">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict">Verified</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role">Deterministic kernel</span><span class="tp-council-model">skills/math/m13/verify_m13_shannon_capacity.py</span><span class="tp-council-verdict">Pass</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Formal &amp; physical review" data-es="Revisión formal y física">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Synthesis review" data-es="Revisión de síntesis">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Citation audit" data-es="Auditoría de citas">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict" data-en="Verified" data-es="Verificado">Verified</span></div>
+            <div class="tp-council-seat"><span class="tp-council-role" data-en="Deterministic kernel" data-es="Núcleo determinista">Deterministic kernel</span><span class="tp-council-model">skills/math/m13/verify_m13_shannon_capacity.py</span><span class="tp-council-verdict" data-en="Pass" data-es="Aprobado">Pass</span></div>
           </div>
         </section>
       </div>
