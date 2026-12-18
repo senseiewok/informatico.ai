@@ -287,8 +287,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "la tasa de error lógico cae rápidamente con la distancia del código de superficie bajo el umbral físico mientras el conteo de cúbits físicos crece cuadráticamente con la distancia",
     },
     "b03": {
-        "en": "net embodied carbon equals scaled baseline emissions minus mineralized carbon uptake, balanced against a nonlinear cost-premium curve as material volume drops",
-        "es": "el carbono incorporado neto resta el carbono mineralizado a las emisiones escaladas del volumen, equilibrado frente a una curva no lineal de costo al reducir material",
+        "en": "modeled net embodied carbon equals volume-scaled baseline emissions minus mineralized carbon uptake, balanced against a nonlinear normalized compliance curve as slab volume drops",
+        "es": "el carbono incorporado neto modelado resta el carbono mineralizado a las emisiones escaladas por volumen, equilibrado frente a una curva no lineal de flexibilidad estructural al reducir volumen",
     },
     "b04": {
         "en": "closed force polyhedra keep a masonry vault in equilibrium without steel rebar, paired with net sky-cooling heat flux balancing infrared emission against solar and atmospheric gain",

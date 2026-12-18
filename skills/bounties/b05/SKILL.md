@@ -1,6 +1,6 @@
 ---
 name: bounty-b05-pysr-pysindy-pde-discovery
-description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.05 (BOUNTY-P2): Pareto Symbolic Regression (PySR) & Sparse PDE Discovery (PySINDy + Dedalus) from Noisy Sensor Fields. The proof harness is bounties/bounty_p2_pysr_pysindy_pde_discovery.py.
+description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.05 (BOUNTY-P2), Pareto Symbolic Regression (PySR) & Sparse PDE Discovery (PySINDy + Dedalus) from Noisy Sensor Fields. The proof harness is bounties/bounty_p2_pysr_pysindy_pde_discovery.py.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

@@ -483,8 +483,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "b03": {
         "headline_en": "The middle of a slab carries little stress",
         "headline_es": "El centro de la losa casi no trabaja",
-        "support_en": "Inside a solid bending slab, concrete near the middle carries little stress compared with the top and bottom faces.",
-        "support_es": "No obstante, en una losa plana convencional, la mayor parte del material en el centro casi no realiza trabajo estructural",
+        "support_en": "Inside a bending floor plate, concrete near the middle layer carries far less stress than concrete near the top and bottom surfaces.",
+        "support_es": "En una losa a flexión, la capa central soporta mucho menos esfuerzo que las caras superior e inferior.",
     },
     "b04": {
         "headline_en": "Can a roof cool itself with zero electricity?",

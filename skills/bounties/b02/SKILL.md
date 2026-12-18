@@ -1,6 +1,6 @@
 ---
 name: bounty-b02-surface-code-femoco
-description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.02 (BOUNTY-P1): $5M XPRIZE Quantum Applications & Unitary Foundation: Surface-Code Thresholds & FeMoCo Catalysis. The proof harness is bounties/bounty_p1_surface_code_femoco.py.
+description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.02 (BOUNTY-P1), $5M XPRIZE Quantum Applications & Unitary Foundation — Surface-Code Thresholds & FeMoCo Catalysis. The proof harness is bounties/bounty_p1_surface_code_femoco.py.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

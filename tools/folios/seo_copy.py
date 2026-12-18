@@ -543,10 +543,10 @@ BOUNTY_SEO: dict[str, tuple[str, str, str, str]] = {
         "Un ejemplo resuelto de cómo estabilizadores de código de superficie en Stim y modelos de PySCF dan una estimación de qubits; no es participación en un premio.",
     ),
     "b03": (
-        "SIMP Floor Slab Study: XPRIZE Carbon Context",
-        "A design study of how SIMP topology optimization in FEniCS and carbonated mineral curing could cut slab embodied carbon below 45 kg per square meter.",
-        "Losas SIMP: Contexto XPRIZE Carbon",
-        "Un estudio de diseño de cómo la optimización SIMP en FEniCS y el curado carbonatado podrían dejar una losa bajo 45 kg de carbono por metro cuadrado.",
+        "SIMP Floor Slab Model: XPRIZE Carbon Context",
+        "How SIMP topology optimization and carbonated curing model floor slabs below 45 kg CO2e/m2; model values only, not a design method or prize entry.",
+        "Modelo de Losas SIMP: Contexto XPRIZE Carbon",
+        "Explicación de cómo la optimización SIMP y el curado carbonatado modelan losas bajo 45 kg CO2e/m2; solo valores de modelo, no un método de diseño.",
     ),
     "b04": (
         "Zero-Rebar Vaults and Sky-Cooling: Prize Context",

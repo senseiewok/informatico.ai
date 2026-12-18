@@ -3551,9 +3551,17 @@ def _build_bounty_skill_and_verifier(bounty: dict) -> tuple[str, str, str]:
     v_path = ROOT / bounty["verifier_script"]
     has_pd = v_path.is_file() and "--planted-defect" in v_path.read_text(encoding="utf-8")
     pd_note = "supports --planted-defect" if has_pd else "no planted-defect mode yet"
+    desc_raw = (
+        f"Governing law, 4-stage proof spine, and T0-T3 truth boundary for {fid} ({bid}), "
+        f"{bounty['title'].replace(': ', ' — ')}. The proof harness is {bounty['verifier_script']}."
+    )
+    if ": " in desc_raw or re.search(r"(?:^|\s)#", desc_raw) or (desc_raw and desc_raw[0] in "[{*&!|>%@`"):
+        desc_yaml = json.dumps(desc_raw, ensure_ascii=False)
+    else:
+        desc_yaml = desc_raw
     skill_md = (
         f"---\nname: {skill_name}\n"
-        f"description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for {fid} ({bid}): {bounty['title']}. The proof harness is {bounty['verifier_script']}.\n"
+        f"description: {desc_yaml}\n"
         f"license: MIT\n"
         f"compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)\n"
         f"---\n# {bounty['title']} ({fid} · {bid})\n\n"
@@ -3888,7 +3896,7 @@ def render_bounty_crucible_svg(bounty: dict) -> str:
       <rect data-bw-b03-simp-bar x="88" y="211" width="85" height="11" rx="2" fill="var(--tp-prussian)" opacity="0.85"/>
       <text x="32" y="238" font-size="8" font-weight="700" fill="var(--tp-graphite)">NET CO₂e:</text>
       <rect data-bw-b03-net-bar x="88" y="229" width="45" height="11" rx="2" fill="var(--tp-verdigris)"/>
-      <text data-bw-b03-badge x="157" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tp-verdigris)">SCORS A+ PASS · 39.4 kg CO₂e/m²</text>"""
+      <text data-bw-b03-badge x="157" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tp-verdigris)">MODEL TARGET · 39.4 kg CO₂e/m² · c/c₀ = 1.224</text>"""
 
     elif slug == "b04":
         p1_content = """<!-- Panel 1: 16 m Funicular Vault & Sky Cooling -->
@@ -4024,6 +4032,9 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     verifier_rel = bounty["verifier_script"]
     verifier_path = ROOT / verifier_rel
     verifier_code = verifier_path.read_text(encoding="utf-8") if verifier_path.is_file() else f"# {verifier_rel}"
+    has_pd_page = "--planted-defect" in verifier_code
+    pd_sent_en = "It supports --planted-defect negative controls." if has_pd_page else "It does not yet have a planted-defect mode."
+    pd_sent_es = "Incluye controles negativos con --planted-defect." if has_pd_page else "Todavía no tiene un modo de defecto plantado."
     skill_md, py_verifier_src, py_filename = _build_bounty_skill_and_verifier(bounty)
     skill_filename = f"{bounty['skill_name']}-SKILL.md"
     reg_name, reg_url = bounty["external_links"][0]
@@ -4571,7 +4582,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         <h2 id="act5-heading-{esc(slug)}" data-en="Act V — Reproducible Python Proof Script, SKILL.md Companion &amp; Primary Sources" data-es="Acto V — Script Reproducible en Python, SKILL.md Compañero y Fuentes Primarias">Act V — Reproducible Python Proof Script, SKILL.md Companion &amp; Primary Sources</h2>
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Proof Harness and Cryptographic Ledger">
           <h3 data-en="&sect; V.1 &middot; Embedded Zero-Dependency Python Proof Harness ({esc(verifier_rel)})" data-es="&sect; V.1 &middot; Verificador Reproducible en Python sin Dependencias ({esc(verifier_rel)})">&sect; V.1 &middot; Embedded Zero-Dependency Python Proof Harness ({esc(verifier_rel)})</h3>
-          <p data-en="The reference results on this page are computed by the standalone Python 3 script below ({esc(verifier_rel)}). It does not yet have a planted-defect mode. You can inspect the complete source code right here, download the portable SKILL.md and the script for your AI agent, or check the timestamped GitHub commit SHA ledger." data-es="Los resultados de referencia de esta página son calculados por el script independiente en Python 3 que aparece abajo ({esc(verifier_rel)}). Todavía no tiene un modo de defecto plantado. Puedes inspeccionar el código completo aquí mismo, descargar el SKILL.md portátil y el script para tu agente de IA, o auditar el commit SHA en GitHub.">The reference results on this page are computed by the standalone Python 3 script below ({esc(verifier_rel)}). It does not yet have a planted-defect mode. You can inspect the complete source code right here, download the portable SKILL.md and the script for your AI agent, or check the timestamped GitHub commit SHA ledger.</p>
+          <p data-en="The reference results on this page are computed by the standalone Python 3 script below ({esc(verifier_rel)}). {esc(pd_sent_en)} You can inspect the complete source code right here, download the portable SKILL.md and the script for your AI agent, or check the timestamped GitHub commit SHA ledger." data-es="Los resultados de referencia de esta página son calculados por el script independiente en Python 3 que aparece abajo ({esc(verifier_rel)}). {esc(pd_sent_es)} Puedes inspeccionar el código completo aquí mismo, descargar el SKILL.md portátil y el script para tu agente de IA, o auditar el commit SHA en GitHub.">The reference results on this page are computed by the standalone Python 3 script below ({esc(verifier_rel)}). {esc(pd_sent_en)} You can inspect the complete source code right here, download the portable SKILL.md and the script for your AI agent, or check the timestamped GitHub commit SHA ledger.</p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/{esc(verifier_rel)}" target="_blank" rel="noopener noreferrer">GitHub: {esc(verifier_rel)} &#8599;</a>
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/tree/main/{esc(bounty['skill_dir'])}" target="_blank" rel="noopener noreferrer">GitHub: {esc(bounty['skill_dir'])}/ &#8599;</a>

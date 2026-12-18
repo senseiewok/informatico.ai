@@ -1,6 +1,6 @@
 ---
 name: bounty-b06-physlean-itensor-quantum-gauge
-description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.06 (BOUNTY-M2): Machine-Checked Gauge Physics in PhysLean & Tensor-Network Quantum Criticality (ITensors.jl + NetKet). The proof harness is bounties/bounty_m2_physlean_itensor_quantum_gauge.py.
+description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.06 (BOUNTY-M2), Machine-Checked Gauge Physics in PhysLean & Tensor-Network Quantum Criticality (ITensors.jl + NetKet). The proof harness is bounties/bounty_m2_physlean_itensor_quantum_gauge.py.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
