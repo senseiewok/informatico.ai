@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_longform_folios as B  # noqa: E402
+from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 
 RESEARCH = ROOT / "src"
@@ -2283,9 +2284,10 @@ def render_block(blk: dict) -> str:
 {ps}
         </aside>"""
     if btype == "equation":
-        return f"""        <div class="tp-essay-eq" role="math" aria-label="{a(blk['label_en'])}">
+        mathml_html = get_cached_formula_mathml(blk["formula"])
+        return f"""        <div class="tp-essay-eq" role="region" aria-label="{a(blk['label_en'])}" data-aria-en="{a(blk['label_en'])}" data-aria-es="{a(blk['label_es'])}">
           {bi("span", blk["label_en"], blk["label_es"], "tp-essay-eq-label")}
-          <code class="tp-essay-eq-code">{t(blk["formula"])}</code>
+          <div class="tp-essay-eq-mathml">{mathml_html}</div>
           {bi("p", blk["note_en"], blk["note_es"], "tp-essay-eq-note")}
         </div>"""
     if btype == "table":

@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 FOLIOS_DIR = Path(__file__).resolve().parent
 CACHE_PATH = FOLIOS_DIR / "mathml_cache.json"
+EXTRA_CACHE_PATH = FOLIOS_DIR / "extra_mathml_cache.json"
 PILLAR_DIRS = ("engineering", "architecture", "physics", "math")
 DISCOVERY_DIRS = PILLAR_DIRS + ("bounties", "toolchain")
 
@@ -312,6 +313,110 @@ def get_cached_mathml(slug: str, latex: str, cache_path: Path = CACHE_PATH) -> s
     return sanitize_mathml_core(entry.get("mathml", ""))
 
 
+def _split_latex_clauses(latex: str) -> list[str]:
+    """Split display LaTeX on top-level ``\\\\`` while keeping ``\\begin{...}...\\end{...}`` environments intact."""
+    parts: list[str] = []
+    cur: list[str] = []
+    depth = 0
+    i = 0
+    n = len(latex)
+    while i < n:
+        if latex.startswith(r"\begin{", i):
+            depth += 1
+            cur.append(r"\begin{")
+            i += 7
+            continue
+        if latex.startswith(r"\end{", i) and depth > 0:
+            depth -= 1
+            cur.append(r"\end{")
+            i += 5
+            continue
+        if depth == 0 and latex.startswith(r"\\", i):
+            seg = "".join(cur).strip()
+            if seg:
+                parts.append(seg)
+            cur = []
+            i += 2
+            continue
+        cur.append(latex[i])
+        i += 1
+    seg = "".join(cur).strip()
+    if seg:
+        parts.append(seg)
+    return parts
+
+
+def discover_extra_equations() -> dict[str, str]:
+    """Return {formula_sha256: latex} for all Cross-Scale Essay and Time & Gravity display equations."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    from folios.extra_mathml_equations import EXTRA_EQUATIONS  # noqa: E402
+    return {latex_sha256(formula): latex for formula, latex in EXTRA_EQUATIONS.items()}
+
+
+def get_cached_formula_mathml(formula: str, cache_path: Path = EXTRA_CACHE_PATH) -> str:
+    """Return verified, sanitized MathML Core markup for an Essay or Time & Gravity display formula."""
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    from folios.extra_mathml_equations import EXTRA_EQUATIONS  # noqa: E402
+    latex = EXTRA_EQUATIONS.get(formula)
+    if not latex:
+        raise ValueError(f"Unmapped display formula for MathML Core: {formula[:80]!r}")
+    key = latex_sha256(formula)
+    return get_cached_mathml(key, latex, cache_path=cache_path)
+
+
+def regenerate_extra_cache(cache_path: Path = EXTRA_CACHE_PATH) -> dict[str, dict[str, object]]:
+    """Convert all Cross-Scale Essay and Time & Gravity display equations into sanitized MathML Core."""
+    try:
+        from latex2mathml import converter as l2m_converter  # type: ignore[import-not-found]
+    except ImportError as exc:
+        raise RuntimeError(
+            "latex2mathml is required for --regenerate (run with the math-audit venv Python)"
+        ) from exc
+
+    extra = discover_extra_equations()
+    out: dict[str, dict[str, object]] = {}
+    for key, latex in sorted(extra.items()):
+        parts = _split_latex_clauses(latex)
+        clauses = [
+            sanitize_mathml_core(l2m_converter.convert(part, display="block"))
+            for part in parts
+        ]
+        joined = " ".join(clauses)
+        out[key] = {
+            "latex": latex,
+            "latex_sha256": latex_sha256(latex),
+            "clauses": clauses,
+            "mathml": joined,
+            "generator": "latex2mathml",
+        }
+    cache_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
+def check_extra_cache(cache_path: Path = EXTRA_CACHE_PATH) -> list[str]:
+    """Stdlib-only check verifying extra MathML cache completeness, SHA-256 parity, and sanitizer cleanliness."""
+    errors: list[str] = []
+    extra = discover_extra_equations()
+    try:
+        cache = load_cache(cache_path)
+    except Exception as exc:
+        return [f"Cannot load extra cache {cache_path}: {exc}"]
+    for key, latex in sorted(extra.items()):
+        if key not in cache:
+            errors.append(f"Missing extra MathML cache entry for '{key[:12]}'")
+            continue
+        try:
+            get_cached_mathml(key, latex, cache_path=cache_path)
+        except Exception as exc:
+            errors.append(f"Extra MathML cache verification failed for '{key[:12]}': {exc}")
+    extra_orphans = sorted(set(cache.keys()) - set(extra.keys()))
+    if extra_orphans:
+        errors.append(f"Orphan extra MathML cache entries: {len(extra_orphans)}")
+    return errors
+
+
 def regenerate_cache(cache_path: Path = CACHE_PATH) -> dict[str, dict[str, object]]:
     """Convert all opted-in folio governing_law_latex formulas to sanitized MathML Core."""
     try:
@@ -324,7 +429,7 @@ def regenerate_cache(cache_path: Path = CACHE_PATH) -> dict[str, dict[str, objec
     folios = discover_mathml_folios()
     out: dict[str, dict[str, object]] = {}
     for slug, latex in sorted(folios.items()):
-        parts = [p.strip() for p in latex.split(r"\\") if p.strip()]
+        parts = _split_latex_clauses(latex)
         clauses = [
             sanitize_mathml_core(l2m_converter.convert(part, display="block"))
             for part in parts
@@ -378,16 +483,20 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.regenerate:
         cache = regenerate_cache()
-        print(f"REGENERATED {len(cache)} MathML Core cache entry(ies) -> {CACHE_PATH.relative_to(ROOT)}")
+        extra_cache = regenerate_extra_cache()
+        print(
+            f"REGENERATED {len(cache)} folio + {len(extra_cache)} essay/timegravity MathML Core entries"
+        )
 
-    errors = check_cache()
+    errors = check_cache() + check_extra_cache()
     if errors:
         for err in errors:
             print(f"FAIL: {err}", file=sys.stderr)
         return 1
 
     folios = discover_mathml_folios()
-    print(f"PASS: MathML Core cache verified ({len(folios)} folios, stdlib sanitizer clean)")
+    extra = discover_extra_equations()
+    print(f"PASS: MathML Core cache verified ({len(folios)} folios + {len(extra)} essay/timegravity equations, stdlib sanitizer clean)")
     return 0
 
 
