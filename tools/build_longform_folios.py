@@ -997,7 +997,8 @@ def get_folio_es_meta(slug: str, folio: dict, col: dict) -> dict:
     base = FOLIO_ES_TRANSLATIONS.get(slug, {})
     seo_es_title = FOLIO_SEO.get(slug, ("", "", folio["title"], ""))[2]
     seo_es_desc = FOLIO_SEO.get(slug, ("", "", "", folio["subtitle"]))[3]
-    return {
+    out = dict(base)
+    out.update({
         "title_es": base.get("title_es") or seo_es_title or folio["title"],
         "subtitle_es": base.get("subtitle_es") or seo_es_desc or folio["subtitle"],
         "why_es": base.get("why_es") or seo_es_desc or folio["subtitle"],
@@ -1007,7 +1008,8 @@ def get_folio_es_meta(slug: str, folio: dict, col: dict) -> dict:
             "bridge_es",
             f"Este monográfico conecta el invariante {folio['governing_law']} ({col['bridge']}) con nuestros modelos de transporte, estructura y verificación formal para física multiescala.",
         ),
-    }
+    })
+    return out
 
 
 def _wrap_svg_lines(text: str, width: int = 38, max_lines: int = 2) -> list[str]:
@@ -1332,12 +1334,13 @@ def render_multi_chapter_monograph_sections(
         </p>"""
 
     # 2. Act II Multi-Chapter Proof & Derivation Spine (Chapters II.1 - II.4)
-    steps = folio.get("steps", [])
+    steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
+    rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
     for idx, raw_step in enumerate(steps, 1):
         step_c = linkify_citations(esc(decf(raw_step)))
-        rule_idx = (idx - 1) % max(1, len(skill.get("rules", ["Verify conservation and stability bounds."])))
-        matched_rule = linkify_citations(esc(decf(skill.get("rules", ["Verify conservation and stability bounds."])[rule_idx])))
+        rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
+        matched_rule = linkify_citations(esc(decf((rules_list or ["Verify conservation and stability bounds."])[rule_idx])))
         if es:
             stage_cards.append(
                 f"""          <div class="tp-proof-stage-block">
@@ -1361,7 +1364,7 @@ def render_multi_chapter_monograph_sections(
     stages_html = "\n".join(stage_cards)
 
     rules_items = []
-    for r_idx, raw_rule in enumerate(skill.get("rules", []), 1):
+    for r_idx, raw_rule in enumerate(rules_list, 1):
         rule_c = linkify_citations(esc(decf(raw_rule)))
         inv_lbl = f"Invariante {esc(fid)}-R{r_idx}:" if es else f"Invariant {esc(fid)}-R{r_idx}:"
         rules_items.append(
@@ -1959,23 +1962,23 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           </figcaption>
         </figure>"""
 
-    act1_dropcap_c = decf(act1_dropcap)
+    act1_dropcap_c = decf((es_meta.get("act1_dropcap_es") if es else None) or act1_dropcap)
     act1_plain_bridge_c = decf(lf.get("act1_plain_bridge", ""))
-    act1_body_c = decf(act1_body)
-    act1_stakes_c = decf(lf.get("act1_stakes", ""))
-    act2_intuition_c = decf(act2_intuition)
-    act2_analogy_c = decf(act2_analogy)
-    act2_plain_primer_c = decf(lf.get("act2_plain_primer", ""))
-    act2_deepening_c = decf(lf.get("act2_deepening", ""))
-    act4_human_ai_c = decf(act4_human_ai)
-    act4_deepening_c = decf(lf.get("act4_deepening", ""))
-    disc_body_c = decf(disc.get("body", ""))
-    pullquote_c = decf(lf.get("pullquote", ""))
+    act1_body_c = decf((es_meta.get("act1_body_es") if es else None) or act1_body)
+    act1_stakes_c = decf((es_meta.get("act1_stakes_es") if es else None) or lf.get("act1_stakes", ""))
+    act2_intuition_c = decf((es_meta.get("act2_intuition_es") if es else None) or act2_intuition)
+    act2_analogy_c = decf((es_meta.get("act2_analogy_es") if es else None) or act2_analogy)
+    act2_plain_primer_c = decf((es_meta.get("act2_plain_primer_es") if es else None) or lf.get("act2_plain_primer", ""))
+    act2_deepening_c = decf((es_meta.get("act2_deepening_es") if es else None) or lf.get("act2_deepening", ""))
+    act4_human_ai_c = decf((es_meta.get("act4_human_ai_es") if es else None) or act4_human_ai)
+    act4_deepening_c = decf((es_meta.get("act4_deepening_es") if es else None) or lf.get("act4_deepening", ""))
+    disc_body_c = decf((es_meta.get("disc_body_es") if es else None) or disc.get("body", ""))
+    pullquote_c = decf((es_meta.get("pullquote_es") if es else None) or lf.get("pullquote", ""))
     why_es_c = decf(es_meta["why_es"])
     plain_es_c = decf(es_meta.get("plain_es", ""))
     deep_es_c = decf(es_meta.get("deep_es", ""))
-    sn1_body_c = decf(folio["sidenote_1"]["body"])
-    sn2_body_c = decf(sn2["body"])
+    sn1_body_c = decf((es_meta.get("sidenote_1_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_1_es"), dict) else None) or folio["sidenote_1"]["body"])
+    sn2_body_c = decf((es_meta.get("sidenote_2_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_2_es"), dict) else None) or sn2["body"])
     plate_caption_c = decf(plate_info["caption"]) or f"Plate {fid}"
     plate_alt_c = decf_title(plate_info["alt"])
     title_c = decf_title(folio["title"])
@@ -1990,7 +1993,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         for row in lf["chronology"]
         if decf(" — ".join(row[1:]))
     )
-    walk_items_c = "\n".join(f"<li>{esc(decf(w))}</li>" for w in lf["walkthrough"] if decf(w))
+    walk_src = (es_meta.get("walkthrough_es") if es else None) or lf["walkthrough"]
+    walk_items_c = "\n".join(f"<li>{esc(decf(w))}</li>" for w in walk_src if decf(w))
     pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>' if pullquote_c else ""
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
@@ -2010,7 +2014,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         if act2_analogy_c
         else ""
     )
-    distill_svg_html = render_inline_distillation_svg(fid, slug, folio, lf, lang=lang)
+    distill_lf = {**lf, "distill_diagram_es": es_meta.get("distill_diagram_es") or lf.get("distill_diagram_es")} if es else lf
+    distill_svg_html = render_inline_distillation_svg(fid, slug, folio, distill_lf, lang=lang)
     act2_deepening_html = f"<p>{linkify_citations(esc(act2_deepening_c))}</p>" if act2_deepening_c else ""
     act4_deepening_html = f"<p>{linkify_citations(esc(act4_deepening_c))}</p>" if act4_deepening_c else ""
     es_plain_html = f"<p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> {esc(plain_es_c)}</p>" if plain_es_c else ""
@@ -5647,7 +5652,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     first_era = f"{tool['chronology'][0][0]} ({tool['chronology'][0][1]})"
     last_era = f"{tool['chronology'][-1][0]} ({tool['chronology'][-1][1]})"
 
-    walk_html = "\n            ".join(f"<li>{esc(w)}</li>" for w in tool["walkthrough"])
+    walk_src = (tool.get("walkthrough_es") if es else None) or tool["walkthrough"]
+    walk_html = "\n            ".join(f"<li>{esc(w)}</li>" for w in walk_src)
 
     sliders = tool["sliders"]
     sl0, sl1 = sliders[0], sliders[1]
@@ -5668,10 +5674,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             f"(reference <code>{esc(sl1_disp)}</code>)"
         )
 
+    steps_src = (tool.get("steps_es") if es else None) or tool["steps"]
+    rules_src = (tool.get("rules_es") if es else None) or tool["rules"]
     stage_blocks = []
-    for idx_s, raw_step in enumerate(tool["steps"], 1):
-        rule_idx = (idx_s - 1) % len(tool["rules"])
-        matched_rule = tool["rules"][rule_idx]
+    for idx_s, raw_step in enumerate(steps_src, 1):
+        rule_idx = (idx_s - 1) % len(rules_src)
+        matched_rule = rules_src[rule_idx]
         if es:
             stage_blocks.append(
                 f"""          <div class="tp-proof-stage-block">
@@ -5701,7 +5709,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     stages_html = "\n".join(stage_blocks)
 
     rules_items = []
-    for r_idx, r_txt in enumerate(tool["rules"], 1):
+    for r_idx, r_txt in enumerate(rules_src, 1):
         if es:
             rules_items.append(
                 f"""          <li>
@@ -5739,8 +5747,10 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     readouts_table_html = "\n                ".join(readout_rows)
     readouts_summary_prose = "; ".join(readout_prose_bits)
 
-    t0_html = "\n                ".join(f"<li>{linkify_citations(esc(c))}</li>" for c in tool["t0_t1_certified"])
-    t2_html = "\n                ".join(f"<li>{linkify_citations(esc(h))}</li>" for h in tool["t2_t3_open_horizon"])
+    t0_src = (tool.get("t0_t1_certified_es") if es else None) or tool["t0_t1_certified"]
+    t2_src = (tool.get("t2_t3_open_horizon_es") if es else None) or tool["t2_t3_open_horizon"]
+    t0_html = "\n                ".join(f"<li>{linkify_citations(esc(c))}</li>" for c in t0_src)
+    t2_html = "\n                ".join(f"<li>{linkify_citations(esc(h))}</li>" for h in t2_src)
 
     comp_pills = []
     for cf_pillar, cf_slug, cf_label, cf_title in tool["companion_folios"]:
@@ -5788,12 +5798,18 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     act1_plain_bridge_c = tool.get("act1_plain_bridge", tool.get("why_en", ""))
     plain_es_c = tool.get("plain_es", tool.get("why_es", ""))
     deep_es_c = tool.get("deep_es", tool.get("small_studio_kit_es", ""))
-    act1_stakes_c = tool.get("act1_stakes", "")
-    act2_analogy_c = tool.get("act2_analogy", "")
-    act2_plain_primer_c = tool.get("act2_plain_primer", "")
-    act2_deepening_c = tool.get("act2_deepening", "")
-    act4_human_ai_c = tool.get("act4_human_ai", "")
-    act4_deepening_c = tool.get("act4_deepening", "")
+    act1_dropcap_c = (tool.get("act1_dropcap_es") if es else None) or tool["act1_dropcap"]
+    act1_body_c = (tool.get("act1_body_es") if es else None) or tool["act1_body"]
+    act1_stakes_c = (tool.get("act1_stakes_es") if es else None) or tool.get("act1_stakes", "")
+    pullquote_c = (tool.get("pullquote_es") if es else None) or tool["pullquote"]
+    act2_analogy_c = (tool.get("act2_analogy_es") if es else None) or tool.get("act2_analogy", "")
+    act2_plain_primer_c = (tool.get("act2_plain_primer_es") if es else None) or tool.get("act2_plain_primer", "")
+    act2_intuition_c = (tool.get("act2_intuition_es") if es else None) or tool["act2_intuition"]
+    act2_deepening_c = (tool.get("act2_deepening_es") if es else None) or tool.get("act2_deepening", "")
+    act4_human_ai_c = (tool.get("act4_human_ai_es") if es else None) or tool.get("act4_human_ai", "")
+    act4_deepening_c = (tool.get("act4_deepening_es") if es else None) or tool.get("act4_deepening", "")
+    sn1_disp = (tool.get("sidenote_1_es") if es else None) or sn1
+    sn2_disp = (tool.get("sidenote_2_es") if es else None) or sn2
 
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
@@ -5927,9 +5943,9 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
       <div class="tp-prose">
         <h2 id="act1-heading-{esc(slug)}" data-en="Act I — The Tooling Problem, Open Formats &amp; Historical Turning Points ({esc(fid)})" data-es="Acto I — El Problema de Herramientas, Formatos Abiertos e Hitos ({esc(fid)})">Act I — The Tooling Problem, Open Formats &amp; Historical Turning Points ({esc(fid)})</h2>
-        <p class="tp-dropcap">{linkify_citations(esc(tool['act1_dropcap']))}</p>
+        <p class="tp-dropcap">{linkify_citations(esc(act1_dropcap_c))}</p>
         {plain_bridge_html}
-        <p>{linkify_citations(esc(tool['act1_body']))}</p>
+        <p>{linkify_citations(esc(act1_body_c))}</p>
         {act1_stakes_html}
 
         <div class="tp-small-studio-box" role="region" aria-label="Small Architecture Studio and Independent Engineer Kit">
@@ -5957,12 +5973,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </tbody>
           </table>
         </div>
-        <blockquote class="tp-pullquote"><p>{esc(tool['pullquote'])}</p></blockquote>
+        <blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>
 
         <h2 id="act2-heading-{esc(slug)}" data-en="Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})" data-es="Acto II — Síntesis Geométrica en 4 Etapas y Verificación a Nivel de Bytes ({esc(fid)})">Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})</h2>
         {analogy_box_html}
         {distill_svg_html}
-        <p>{linkify_citations(esc(tool['act2_intuition']))}</p>
+        <p>{linkify_citations(esc(act2_intuition_c))}</p>
         {act2_deepening_html}
 
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Geometry and Verification Derivation">
@@ -6005,8 +6021,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           <article class="tp-proof-chapter" id="ch-ii-4-{esc(slug)}">
             <h3 data-en="&sect; II.4 &middot; Planted-Defect Knockout &amp; Failure-Mode Anatomy" data-es="&sect; II.4 &middot; Supresión por Defecto Plantado y Anatomía del Modo de Fallo">&sect; II.4 &middot; Planted-Defect Knockout &amp; Failure-Mode Anatomy</h3>
             <div class="tp-counterfactual-proof" role="region" aria-label="Planted-Defect Knockout Analysis">
-              <p><strong>{('Nota estructural primaria' if es else 'Primary Structural Note')} ({esc(sn1['kicker'])}):</strong> {linkify_citations(esc(sn1['body']))}</p>
-              <p><strong>{('Nota secundaria de verificación' if es else 'Secondary Verification Note')} ({esc(sn2['kicker'])}):</strong> {linkify_citations(esc(sn2['body']))}</p>
+              <p><strong>{('Nota estructural primaria' if es else 'Primary Structural Note')} ({esc(sn1_disp['kicker'])}):</strong> {linkify_citations(esc(sn1_disp['body']))}</p>
+              <p><strong>{('Nota secundaria de verificación' if es else 'Secondary Verification Note')} ({esc(sn2_disp['kicker'])}):</strong> {linkify_citations(esc(sn2_disp['body']))}</p>
               <p>
                 {(f"<strong>Por qué todo verificador debe demostrar que puede fallar:</strong> Un script de verificación que siempre imprime <code>PASS</code> no se distingue de un sello de goma. Por eso <code>{esc(verifier_rel)}</code> incluye una prueba canaria automática de defecto plantado: clona en memoria la geometría válida, inyecta el defecto topológico o cinemático descrito arriba y comprueba que el verificador rechace el artefacto corrupto antes de aceptar la versión base." if es else f"<strong>Why Every Verifier Must Show It Can Fail:</strong> A verification script that always prints <code>PASS</code> is indistinguishable from a rubber stamp. That is why <code>{esc(verifier_rel)}</code> includes an automated planted-defect canary test: it clones the valid geometry in memory, injects the exact topological or kinematic defect described above, and asserts that the verifier rejects the corrupted artifact before accepting the baseline build.")}
               </p>
@@ -6024,7 +6040,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
         <section class="tp-glb-viewer" data-glb-viewer="{esc(slug)}" data-glb-b64="{glb_b64}" aria-label="Interactive WebGL2 3D GLB Inspector for {esc(fid)}">
           <div class="tp-glb-toolbar">
-            <span class="tp-glb-status" data-glb-status>Loading {esc(slug)}_artifact.glb&hellip;</span>
+            <span class="tp-glb-status" data-glb-status data-en="Loading {esc(slug)}_artifact.glb…" data-es="Cargando {esc(slug)}_artifact.glb…">Loading {esc(slug)}_artifact.glb&hellip;</span>
             <div class="tp-bounty-pills">
               <button type="button" class="tp-sym-regime-btn" data-glb-action="wireframe" aria-pressed="false" data-en="Wireframe" data-es="Malla de Alambre">Wireframe</button>
               <button type="button" class="tp-sym-regime-btn" data-glb-action="clip" aria-pressed="false" data-en="Cross-Section Z-Slice" data-es="Corte Transversal Z">Cross-Section Z-Slice</button>
@@ -6047,7 +6063,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
             <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
           </div>
-          <p class="tp-sym-caption" data-tc-caption>Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
+          <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen Geométrico Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
           <div class="tp-controls-row">
             <div class="tp-control-group">
               <label for="tp-tc-s0-{esc(slug)}">
@@ -6180,12 +6196,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
       </div>
 
       <aside class="tp-rail" aria-label="Toolbox {esc(fid)} margin notes">
-        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn1['kicker'])}</span>{linkify_citations(esc(sn1['body']))}</div>
-        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn2['kicker'])}</span>{linkify_citations(esc(sn2['body']))}</div>
+        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn1_disp['kicker'])}</span>{linkify_citations(esc(sn1_disp['body']))}</div>
+        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn2_disp['kicker'])}</span>{linkify_citations(esc(sn2_disp['body']))}</div>
         <div class="tp-spec-plate">
           <span class="tp-spec-tag" data-en="Governing law &amp; verifier" data-es="Ley gobernante y verificador">Governing law &amp; verifier</span>
           <h3 class="tp-spec-title">{esc(tool['governing_law'])}</h3>
-          <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · {esc(tool['pass_pill_en'])}</p>
+          <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · <span data-en="{esc(tool['pass_pill_en'])}" data-es="{esc(tool['pass_pill_es'])}">{esc(tool['pass_pill_en'])}</span></p>
         </div>
       </aside>
     </section>
