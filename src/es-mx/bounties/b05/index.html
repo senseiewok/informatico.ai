@@ -305,7 +305,7 @@
         Conceptual Vision Plate B.05-V (Imagining What It Would Look Like) · AI-generated illustration of a brass cylinder in a clear water channel shedding an alternating blue vortex street: a loose, futuristic picture of wake sensing behind a bluff body. It is not a flume measurement.
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">Sobre esta ilustración</summary>
-          <span class="tp-drawn-note">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench B.05 and Python harness <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Bounty Workbench B.05 and Python harness bounties/bounty_p2_pysr_pysindy_pde_discovery.py below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en el Banco del Reto B.05 y el verificador en Python bounties/bounty_p2_pysr_pysindy_pde_discovery.py.">Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en el Banco del Reto B.05 y el verificador en Python bounties/bounty_p2_pysr_pysindy_pde_discovery.py.</span>
         </details>
       </figcaption>
     </figure>
@@ -439,10 +439,10 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
 
         <h3 id="ch-i-1-b05" data-en="&sect; I.1 &middot; Classical Obstruction, Prize Mechanics &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucción Clásica, Mecánica del Premio y Frontera Estructural">§ I.1 · Obstrucción Clásica, Mecánica del Premio y Frontera Estructural</h3>
         <p>
-          Tracing the intellectual arc of Bounty <strong>B.05</strong> (<code>BOUNTY-P2</code>) from its foundational milestone in 2009 (Michael Schmidt and Hod Lipson demonstrate automated discovery of Hamiltonian and Lagrangian invariants from motion-capture data.) to the modern benchmark frontier in 2023–2026 (Miles Cranmer releases PySR multi-population symbolic regression (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.01582" target="_blank" rel="noopener noreferrer">arXiv:2305.01582</a>), uniting evolutionary tree search with deep neural priors.) reveals why un-coupled heuristic approximations repeatedly stalled at a hard analytical or physical barrier. Whenever investigators attempted to treat the governing relation <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> as a linearized or unverified empirical rule, higher-order coupling terms across the state space amplified truncation error or violated physical conservation. What appeared for decades to be an intractable bottleneck was, in reality, a sharp phase boundary in the operator domain itself.
+          Recorrer el arco intelectual del Reto <strong>B.05</strong> (<code>BOUNTY-P2</code>) desde su hito fundacional en 2009 (Michael Schmidt and Hod Lipson demonstrate automated discovery of Hamiltonian and Lagrangian invariants from motion-capture data.) hasta la frontera actual de referencia en 2023–2026 (Miles Cranmer releases PySR multi-population symbolic regression (<a class="tp-cite-link" href="https://arxiv.org/abs/2305.01582" target="_blank" rel="noopener noreferrer">arXiv:2305.01582</a>), uniting evolutionary tree search with deep neural priors.) muestra por qué las aproximaciones heurísticas desacopladas se estancaban repetidamente ante un límite analítico o físico duro. Cada vez que se intentaba tratar la relación gobernante <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> como una regla empírica linealizada o sin verificar, los términos acoplados de orden superior amplificaban el error de truncamiento o violaban la conservación física. Lo que durante décadas pareció un cuello de botella intratable era, en realidad, una frontera de fase nítida en el dominio del propio operador.
         </p>
         <p>
-          Resolving the benchmark regime of Bounty <strong>B.05</strong> (<code>BOUNTY-P2</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>. Specifically, the system trajectory is governed by control parameter <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) spanning <code>[0.0, 0.25]</code> (reference <code>σ = 0.02</code>); and control parameter <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) spanning <code>[0.01, 0.2]</code> (reference <code>λ = 0.05</code>). Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.
+          Resolver el régimen de referencia del Reto <strong>B.05</strong> (<code>BOUNTY-P2</code>) exige pasar de afirmaciones cualitativas sin comprobar a una formulación determinista de operador anclada en <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>. En concreto, la trayectoria del sistema queda regida por el parámetro de control <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) en <code>[0.0, 0.25]</code> (referencia <code>σ = 0.02</code>); y el parámetro de control <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) en <code>[0.01, 0.2]</code> (referencia <code>λ = 0.05</code>). Dentro de este espacio de estados, toda verificación o síntesis de ingeniería válida debe cumplir simultáneamente leyes de conservación locales, compatibilidad de frontera global y compuertas estrictas de falsación, preparando la derivación formal en cuatro capítulos del Acto II.
         </p>
 
         <blockquote class="tp-pullquote"><p data-en="Occam&#x27;s razor is not a vague philosophical preference; on the Pareto frontier of Minimum Description Length, the target physical law sits at a sharp geometric knee where modeled error drops by more than two orders of magnitude." data-es="La navaja de Occam no es una vaga preferencia filosófica; sobre la frontera de Pareto de la Longitud Mínima de Descripción, la ley física objetivo se sitúa en una rodilla geométrica donde el error modelado cae más de dos órdenes de magnitud.">La navaja de Occam no es una vaga preferencia filosófica; sobre la frontera de Pareto de la Longitud Mínima de Descripción, la ley física objetivo se sitúa en una rodilla geométrica donde el error modelado cae más de dos órdenes de magnitud.</p></blockquote>
@@ -476,44 +476,44 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
           <h4 data-en="Try It in Your Head in 20 Seconds: Snipping 4 Fake Noise Terms to Reveal a 2-Term Fluid Law" data-es="Pruébalo en tu Cabeza en 20 Segundos: Podar 4 Términos Falsos de Ruido para Revelar una Ley de 2 Términos">Pruébalo en tu Cabeza en 20 Segundos: Podar 4 Términos Falsos de Ruido para Revelar una Ley de 2 Términos</h4>
           <p data-en="Suppose a fluid wave obeys the clean 2-term Burgers law: u_t = −1.00 u·u_x + 0.10 u_xx (wave steepening plus viscosity). When a noisy sensor (σ = 0.02) measures the wave, ordinary regression guesses a messy 6-term formula: u_t = +0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + 0.100(u_xx) + 0.005(u³). Now apply the STLSQ pruning rule with cutoff λ = 0.05: erase every number smaller than 0.05! Instantly, 0.004, −0.004, 0.003, and 0.005 all drop to exact zero, leaving only −1.00 u·u_x and +0.10 u_xx. Just be careful: if you raise the scissors above λ = 0.10, you accidentally snip off the real 0.10 u_xx viscosity term (UNDERFIT)!" data-es="Supón que una onda en un fluido obedece la ley limpia de Burgers de 2 términos: u_t = −1.00 u·u_x + 0.10 u_xx (empinamiento de la ola más viscosidad). Cuando un sensor con ruido (σ = 0.02) mide la ola, una regresión común propone una fórmula sucia de 6 términos: u_t = +0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + 0.100(u_xx) + 0.005(u³). Ahora aplica la tijera STLSQ con umbral λ = 0.05: ¡borra todo número menor a 0.05! Al instante, 0.004, −0.004, 0.003 y 0.005 caen a cero exacto, dejando solo −1.00 u·u_x y +0.10 u_xx. Pero cuidado: si subes la tijera por encima de λ = 0.10, ¡cortarás por accidente la viscosidad real 0.10 u_xx (SUBAJUSTE)!">Supón que una onda en un fluido obedece la ley limpia de Burgers de 2 términos: u_t = −1.00 u·u_x + 0.10 u_xx (empinamiento de la ola más viscosidad). Cuando un sensor con ruido (σ = 0.02) mide la ola, una regresión común propone una fórmula sucia de 6 términos: u_t = +0.004(1) − 0.004(u) + 0.003(u_x) − 0.999(u·u_x) + 0.100(u_xx) + 0.005(u³). Ahora aplica la tijera STLSQ con umbral λ = 0.05: ¡borra todo número menor a 0.05! Al instante, 0.004, −0.004, 0.003 y 0.005 caen a cero exacto, dejando solo −1.00 u·u_x y +0.10 u_xx. Pero cuidado: si subes la tijera por encima de λ = 0.10, ¡cortarás por accidente la viscosidad real 0.10 u_xx (SUBAJUSTE)!</p>
         </div>
-                <figure class="tp-distill-figure" role="group" aria-label="Plate B.05-D Visual Intuition Bridge">
+                <figure class="tp-distill-figure" role="group" aria-label="Lámina B.05-D · Puente de intuición visual" data-aria-en="Plate B.05-D Visual Intuition Bridge" data-aria-es="Lámina B.05-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
               <p class="tp-distill-kicker" data-en="1 · EVERYDAY ANALOGY (B.05)" data-es="1 · ANALOGÍA COTIDIANA (B.05)">1 · ANALOGÍA COTIDIANA (B.05)</p>
-              <h4 class="tp-distill-title">The Pruned Apple Orchard Shears</h4>
-              <p class="tp-distill-text">Cutting parasitic weed shoots to uncover strong, fruit-bearing limbs. </p>
-              <p class="tp-distill-chip tp-distill-chip--a">Slider 1: Trajectory Sensor Noise Amplitude σ</p>
-              <p class="tp-distill-chip tp-distill-chip--b">Slider 2: STLSQ Sparsity Cutoff Threshold λ</p>
+              <h4 class="tp-distill-title">Tijeras de poda en un huerto de manzanos</h4>
+              <p class="tp-distill-text">Cortar brotes parásitos para dejar al descubierto las ramas principales. </p>
+              <p class="tp-distill-chip tp-distill-chip--a">Deslizador 1: Trajectory Sensor Noise Amplitude σ</p>
+              <p class="tp-distill-chip tp-distill-chip--b">Deslizador 2: STLSQ Sparsity Cutoff Threshold λ</p>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--forces">
               <p class="tp-distill-kicker" data-en="2 · TWO COMPETING FORCES" data-es="2 · DOS FUERZAS EN COMPETENCIA">2 · DOS FUERZAS EN COMPETENCIA</p>
               <div class="tp-distill-sub tp-distill-sub--a">
-                <h4 class="tp-distill-title">&#9650; Sensor Noise Intrusion (σ)</h4>
-                <p class="tp-distill-text">Corrupts sensor tracks with spurious polynomial terms like u³ and u. </p>
+                <h4 class="tp-distill-title">&#9650; Intrusión de ruido de sensor (σ)</h4>
+                <p class="tp-distill-text">Contamina las mediciones con términos polinómicos espurios como u³ y u. </p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
-                <h4 class="tp-distill-title">&#9660; STLSQ Sparsity Sieve (λ)</h4>
-                <p class="tp-distill-text">Hard-thresholds small weights (|ξ_k| &lt; λ) to exact numerical zero. </p>
+                <h4 class="tp-distill-title">&#9660; Tamiz de dispersión STLSQ (λ)</h4>
+                <p class="tp-distill-text">Lleva a cero exacto los coeficientes pequeños (|ξ_k| &lt; λ). </p>
               </div>
             </section>
             <span class="tp-distill-arrow" aria-hidden="true">&#10140;</span>
             <section class="tp-distill-card tp-distill-card--threshold">
               <p class="tp-distill-kicker" data-en="3 · CRITICAL TIPPING POINT" data-es="3 · UMBRAL CRÍTICO DE FASE">3 · UMBRAL CRÍTICO DE FASE</p>
-              <h4 class="tp-distill-title">Viscous Survival Frontier (λ ≤ 0.10 − 0.02σ)</h4>
+              <h4 class="tp-distill-title">Frontera de supervivencia viscosa (λ ≤ 0.10 − 0.02σ)</h4>
               <div class="tp-distill-sub tp-distill-sub--ok">
-                <p class="tp-distill-kicker">&#10003; STABLE / NOMINAL REGIME</p>
-                <p class="tp-distill-text">Target support {u·u_x, u_xx} recovered with L_MDL = −1073.45 nats at σ = 0.02. </p>
+                <p class="tp-distill-kicker" data-en="&#10003; STABLE / NOMINAL REGIME" data-es="&#10003; RÉGIMEN ESTABLE / NOMINAL">✓ RÉGIMEN ESTABLE / NOMINAL</p>
+                <p class="tp-distill-text">Soporte {u·u_x, u_xx} recuperado con L_MDL = −1073.45 nats en σ = 0.02. </p>
               </div>
               <div class="tp-distill-sub tp-distill-sub--bad">
-                <p class="tp-distill-kicker">&#9888; CRITICAL BREAKDOWN REGIME</p>
-                <p class="tp-distill-text">Underfit: λ &gt; 0.10 − 0.02σ; Overfit: 0.25σ ≥ λ; Low-noise Pareto artifact: σ &lt; 0.0144. </p>
+                <p class="tp-distill-kicker" data-en="&#9888; CRITICAL BREAKDOWN REGIME" data-es="&#9888; RÉGIMEN DE RUPTURA CRÍTICA">⚠ RÉGIMEN DE RUPTURA CRÍTICA</p>
+                <p class="tp-distill-text">Subajuste: λ &gt; 0.10 − 0.02σ; sobreajuste: 0.25σ ≥ λ; artefacto MDL: σ &lt; 0.0144. </p>
               </div>
             </section>
           </div>
-          <p class="tp-distill-foot">PLATE B.05-D · VISUAL INTUITION BRIDGE → GOVERNING OPERATOR: u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</p>
+          <p class="tp-distill-foot">LÁMINA B.05-D · PUENTE DE INTUICIÓN VISUAL → OPERADOR GOBERNANTE: u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</p>
           <figcaption class="tp-distill-caption">
-            <strong>Plate B.05-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
+            <strong>Lámina B.05-D · Puente de intuición visual:</strong> Antes de pasar a las ecuaciones formales, sigue cómo la analogía cotidiana (izquierda) pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente con los dos deslizadores en el Acto III.
           </figcaption>
         </figure>
         <p>
@@ -532,20 +532,20 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; BOUNTY B.05 (BOUNTY-P2)" data-es="OPERADOR GOBERNANTE CANÓNICO &middot; RETO B.05 (BOUNTY-P2)">OPERADOR GOBERNANTE CANÓNICO · RETO B.05 (BOUNTY-P2)</span>
               <p class="tp-theorem-eq tp-theorem-eq--mathml"><math display="block"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>=</mo><mo>−</mo><mn>1.00</mn><mspace width="0.167em"></mspace><mi>u</mi><mspace width="0.167em"></mspace><msub><mi>u</mi><mi>x</mi></msub><mo>+</mo><mn>0.10</mn><mspace width="0.167em"></mspace><msub><mi>u</mi><mrow><mi>x</mi><mi>x</mi></mrow></msub><mo>,</mo></mrow></math> <math display="block"><mrow><mo stretchy="false">(</mo><mo>∀</mo><mspace width="0.167em"></mspace><mo stretchy="false">|</mo><msub><mi>ξ</mi><mi>k</mi></msub><mo stretchy="false">|</mo><mo>&lt;</mo><mi>λ</mi><mo>=</mo><mn>0.05</mn><mi>⟹</mi><msub><mi>ξ</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>,</mo></mrow></math> <math display="block"><mrow><msub><mi>L</mi><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">L</mi></mrow></mrow></msub><mo>=</mo><mfrac><mrow><mi>N</mi></mrow><mrow><mn>2</mn></mrow></mfrac><mi>ln</mi><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">E</mi></mrow><mo stretchy="false">)</mo><mo>+</mo><msub><mi>λ</mi><mrow><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">D</mi><mi mathvariant="normal">L</mi></mrow></mrow></msub><msub><mi>C</mi><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub><mo>,</mo></mrow></math> <math display="block"><mrow><mo>=</mo><mo>−</mo><mn>1073.45</mn><mspace width="0.278em"></mspace><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi></mrow><mspace width="0.278em"></mspace><mo stretchy="false">(</mo><mtext>model at </mtext><mi>σ</mi><mo>=</mo><mn>0.02</mn><mo stretchy="false">)</mo></mrow></math></p>
               <p class="tp-theorem-gloss" data-en="In plain words: sparse thresholding recovers a Burgers-type transport equation from noisy fields while minimum description length balances data fit against expression complexity." data-es="En palabras simples: el umbralizado disperso recupera una ecuación de transporte tipo Burgers desde datos ruidosos mientras la longitud mínima de descripción equilibra ajuste y complejidad.">En palabras simples: el umbralizado disperso recupera una ecuación de transporte tipo Burgers desde datos ruidosos mientras la longitud mínima de descripción equilibra ajuste y complejidad.</p>
-              <p class="tp-theorem-meta"><strong>Related prize (context only):</strong> <span data-en="GRAND CHALLENGE B.05 (P-2) · PYSR + PYSINDY + DEDALUS" data-es="GRAN RETO B.05 (P-2) · PYSR + PYSINDY + DEDALUS">GRAN RETO B.05 (P-2) · PYSR + PYSINDY + DEDALUS</span> &middot; <strong>Verifier:</strong> <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> &middot; <strong>Primary Anchor:</strong> <code>DOI 10.1073/pnas.1517384113</code></p>
+              <p class="tp-theorem-meta"><strong data-en="Related prize (context only):" data-es="Premio relacionado (solo contexto):">Premio relacionado (solo contexto):</strong> <span data-en="GRAND CHALLENGE B.05 (P-2) · PYSR + PYSINDY + DEDALUS" data-es="GRAN RETO B.05 (P-2) · PYSR + PYSINDY + DEDALUS">GRAN RETO B.05 (P-2) · PYSR + PYSINDY + DEDALUS</span> &middot; <strong data-en="Verifier:" data-es="Verificador:">Verificador:</strong> <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> &middot; <strong data-en="Primary Anchor:" data-es="Ancla primaria:">Ancla primaria:</strong> <code>DOI 10.1073/pnas.1517384113</code></p>
             </div>
             <p>
-              To make Bounty <strong>B.05</strong> (<em>Pareto Symbolic Regression (PySR) &amp; Sparse PDE Discovery (PySINDy + Dedalus) from Noisy Sensor Fields</em>) directly inspectable by prize committees, open-source maintainers, and researchers, we define the exact state-space manifold on which the governing operator <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> acts. Let the system state be parameterized by control parameter <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) spanning <code>[0.0, 0.25]</code> (reference <code>σ = 0.02</code>); and control parameter <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) spanning <code>[0.01, 0.2]</code> (reference <code>λ = 0.05</code>). Over this bounded domain, the deterministic harness <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> maps every admissible input configuration to a unique, reproducible equilibrium or deductive verification.
+              Para que comités de premios, mantenedores de código abierto e investigadores puedan inspeccionar directamente el Reto <strong>B.05</strong> (<em>Regresión Simbólica de Pareto (PySR) y Descubrimiento Disperso de EDPs (PySINDy + Dedalus)</em>), definimos la variedad exacta del espacio de estados sobre la que actúa el operador gobernante <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code>. Parametrizamos el estado mediante el parámetro de control <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) en <code>[0.0, 0.25]</code> (referencia <code>σ = 0.02</code>); y el parámetro de control <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) en <code>[0.01, 0.2]</code> (referencia <code>λ = 0.05</code>). Sobre este dominio acotado, el arnés determinista <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> asigna a cada configuración admisible un equilibrio o verificación deductiva reproducible.
             </p>
             <p>
-              Crucially, well-posedness across the benchmark regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy or combinatorial density functionals, and strict monotony along the primary reaction or proof coordinate (<code>Brunton, Proctor &amp; Kutz (2016) SINDy sparse discovery and Cranmer (2023) PySR Pareto symbolic regression checked against Crossref and Scite.</code>). Whenever a simplified heuristic omits one of the coupled terms in <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code>, the resulting approximation violates boundary compatibility and triggers our automated falsification gate.
+              De manera decisiva, la buena posición en el régimen de referencia exige que el operador gobernante preserve homogeneidad dimensional, no negatividad de los funcionales de energía física o densidad combinatoria y monotonía estricta a lo largo de la coordenada principal de reacción o demostración (<code>Brunton, Proctor &amp; Kutz (2016) SINDy sparse discovery and Cranmer (2023) PySR Pareto symbolic regression checked against Crossref and Scite.</code>). Cuando una heurística simplificada omite alguno de los términos acoplados en <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code>, la aproximación resultante viola la compatibilidad de frontera y activa nuestra compuerta automática de falsación.
             </p>
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-b05">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Descomposición Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)">§ II.2 · Descomposición Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1–4)</h3>
             <p>
-              Rather than presenting <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> as an opaque black-box formula, we decompose our benchmark solution for Bounty <strong>B.05</strong> into four explicit, verifiable stages. Each stage represents a rigorous state transformation verified by <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>:
+              En lugar de presentar <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> como una caja negra opaca, descomponemos la verificación de referencia del Reto <strong>B.05</strong> en cuatro etapas explícitas y verificables. Cada etapa representa una transformación rigurosa de estado comprobada por <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>:
             </p>
           <div class="tp-proof-stage-block">
             <h4><span data-en="Stage 1 Derivation &amp; State Transition" data-es="Derivación y Transición de Estado · Etapa 1">Derivación y Transición de Estado · Etapa 1</span></h4>
@@ -592,7 +592,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
           <article class="tp-proof-chapter" id="ch-ii-3-b05">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificación Determinista, Escalamiento Dimensional y Cotas de Estabilidad">§ II.3 · Invariantes de Verificación Determinista, Escalamiento Dimensional y Cotas de Estabilidad</h3>
             <p>
-              Every quantitative claim on this Bounty Folio is governed by three machine-checked falsification rules embedded in <code>bounty-b05-pysr-pysindy-pde-discovery-SKILL.md</code> and executed offline by <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>:
+              Cada afirmación cuantitativa de este Folio de Reto queda regida por tres reglas de falsación comprobadas por máquina, incluidas en <code>bounty-b05-pysr-pysindy-pde-discovery-SKILL.md</code> y ejecutadas fuera de línea por <code>bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code>:
             </p>
             <ol class="tp-invariant-list">
           <li>
@@ -609,7 +609,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
           </li>
             </ol>
             <p>
-              Together, Invariants <strong>B.05-R1</strong> through <strong>B.05-R3</strong> close the epistemic loop between symbolic derivation and numerical execution. The proof harness reports its result against these bounds.
+              En conjunto, los Invariantes <strong>B.05-R1</strong> a <strong>B.05-R3</strong> cierran el ciclo epistémico entre la derivación simbólica y la ejecución numérica. El arnés de prueba informa su resultado frente a estas cotas.
             </p>
           </article>
 
@@ -623,7 +623,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
                 <strong><span data-en="Secondary Coupling &amp; Regime Boundary (SIDENOTE B.05-B · WEAK FORMULATION FOR HIGH NOISE):" data-es="Acoplamiento Secundario y Límite de Régimen (NOTA AL MARGEN B.05-B · FORMULACIÓN DÉBIL PARA RUIDO ALTO):">Acoplamiento Secundario y Límite de Régimen (NOTA AL MARGEN B.05-B · FORMULACIÓN DÉBIL PARA RUIDO ALTO):</span></strong> <span data-en="Integrating Θ(u) against smooth compact test functions φ(x,t) (Weak SINDy) avoids differentiating raw noisy signals directly, improving robustness under high measurement noise." data-es="Integrar Θ(u) contra funciones de prueba suaves de soporte compacto φ(x,t) (Weak SINDy) evita derivar señales ruidosas directamente y mejora la robustez bajo ruido elevado.">Integrar Θ(u) contra funciones de prueba suaves de soporte compacto φ(x,t) (Weak SINDy) evita derivar señales ruidosas directamente y mejora la robustez bajo ruido elevado.</span>
               </p>
               <p>
-                <strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> This counterfactual knockout analysis shows why every hypothesis and coupling term in <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> is necessary. Clicking <strong>[⚡ Counterfactual Axiom-Knockout]</strong> or dragging the sliders past the critical threshold in the Act III workbench below reproduces the exact failure mode predicted by theory.
+                <strong>Necesidad matemática y física del operador completo:</strong> Este análisis contrafactual muestra por qué cada hipótesis y término acoplado en <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> es necesario. Pulsar <strong>[⚡ Supresión Contrafactual de Axiomas]</strong> o arrastrar los deslizadores más allá del umbral crítico en el laboratorio del Acto III reproduce exactamente el modo de fallo predicho por la teoría.
               </p>
             </div>
           </article>
@@ -736,7 +736,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b05" aria-labelledby="ch-iii-2-heading-b05">
           <h3 id="ch-iii-2-heading-b05" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>
           <p>
-            To verify the interactive Bounty Workbench above by hand or inside an independent notebook, we evaluate <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> at the canonical benchmark operating point. Substituting control parameter <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) spanning <code>[0.0, 0.25]</code> (reference <code>σ = 0.02</code>); and control parameter <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) spanning <code>[0.01, 0.2]</code> (reference <code>λ = 0.05</code>) into the coupled Stage 1&ndash;4 equations yields the reference results computed by the proof harness: <strong>Recovered PDE Support</strong> converges to <code>[&#x27;u*u_x&#x27;, &#x27;u_xx&#x27;] (2 / 6 active)</code>; <strong>PySR Selected Governing Law</strong> converges to <code>u_t = −u·u_x + 0.10 u_xx</code>; <strong>Pareto MDL Score L_MDL</strong> converges to <code>−1073.45 nats (C_tree = 6)</code>; <strong>Symbolic Discovery Gate</strong> converges to <code>PASS · TARGET PDE SUPPORT</code>.
+            Para verificar a mano o en un cuaderno independiente el laboratorio interactivo del Reto superior, evaluamos <code>u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| &lt; λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)</code> en el punto canónico de referencia. Sustituir el parámetro de control <code>P_1</code> (<em>Trajectory Sensor Noise Amplitude σ</em>) en <code>[0.0, 0.25]</code> (referencia <code>σ = 0.02</code>); y el parámetro de control <code>P_2</code> (<em>STLSQ Sparsity Cutoff Threshold λ</em>) en <code>[0.01, 0.2]</code> (referencia <code>λ = 0.05</code>) en las ecuaciones acopladas de las Etapas 1&ndash;4 produce los resultados calculados por el arnés de verificación: <strong>Recovered PDE Support</strong> converge a <code>[&#x27;u*u_x&#x27;, &#x27;u_xx&#x27;] (2 / 6 active)</code>; <strong>PySR Selected Governing Law</strong> converge a <code>u_t = −u·u_x + 0.10 u_xx</code>; <strong>Pareto MDL Score L_MDL</strong> converge a <code>−1073.45 nats (C_tree = 6)</code>; <strong>Symbolic Discovery Gate</strong> converge a <code>PASS · TARGET PDE SUPPORT</code>.
           </p>
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Bounty B.05">
@@ -756,7 +756,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
             </table>
           </div>
           <p>
-            Running <code>python bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> or <code>python skills/bounties/b05/</code> from the repository root executes the exact same numerical assertions in under 1 second with zero external dependencies.
+            Ejecutar <code>python bounties/bounty_p2_pysr_pysindy_pde_discovery.py</code> o <code>python skills/bounties/b05/</code> desde la raíz del repositorio repite exactamente las mismas aserciones numéricas en menos de 1 segundo y sin dependencias externas.
           </p>
         </section>
 
@@ -788,7 +788,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
         <section class="tp-transfer-chapter" id="ch-iv-3-b05" aria-labelledby="ch-iv-3-heading-b05">
           <h3 id="ch-iv-3-heading-b05" data-en="&sect; IV.2 &middot; Companion Folios, Official Prize Registries &amp; Cross-Disciplinary Transfer" data-es="&sect; IV.2 &middot; Folios Compañeros, Registros Oficiales del Premio y Transferencia Interdisciplinaria">§ IV.2 · Folios Compañeros, Registros Oficiales del Premio y Transferencia Interdisciplinaria</h3>
           <p>
-            Bounty <strong>B.05</strong> (<code>BOUNTY-P2</code>) is deeply coupled to our 49-Folio pillar archive and to open-source scientific registries. Explore the companion long-form Folios and external references below:
+            El Reto <strong>B.05</strong> (<code>BOUNTY-P2</code>) se conecta directamente con nuestro archivo de folios de pilar y con registros científicos abiertos. Explora abajo los folios compañeros y las referencias externas:
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill" href="../../physics/p12/" data-en="Companion Folio P.12: Hilbert&#x27;s Sixth Problem: Atoms to Navier–Stokes PDEs &rarr;" data-es="Compañero Folio P.12: Hilbert&#x27;s Sixth Problem: Atoms to Navier–Stokes PDEs &rarr;">Compañero Folio P.12: Hilbert's Sixth Problem: Atoms to Navier–Stokes PDEs →</a>
@@ -801,7 +801,7 @@ La identificación dispersa mediante PySINDy y la regresión simbólica evolutiv
               <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/google/jax-md" target="_blank" rel="noopener noreferrer">google/jax-md (Differentiable MD) &#8599;</a>
           </div>
           <p>
-            Every companion Folio and verification script in this track is released under permissive open-source licensing (<code>MIT</code> / <code>CC-BY-4.0</code>) so university seminars, independent researchers, and small engineering studios can audit and extend our benchmark derivations without proprietary software lock-in.
+            Cada folio compañero y script de verificación de esta ruta se publica bajo licencias abiertas permisivas (<code>MIT</code> / <code>CC-BY-4.0</code>) para que seminarios universitarios, investigadores independientes y pequeños estudios de ingeniería puedan auditar y extender las derivaciones sin depender de software propietario.
           </p>
         </section>
 
@@ -923,19 +923,19 @@ if __name__ == &quot;__main__&quot;:
           </details>
         </section>
 
-        <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and proof harness">
+        <section class="tp-skill-box" aria-label="Compañero SKILL.md descargable y arnés de verificación" data-aria-en="Downloadable SKILL.md companion and proof harness" data-aria-es="Compañero SKILL.md descargable y arnés de verificación">
           <div class="tp-skill-header">
-            <span class="tp-skill-kicker">SKILL.md companion &amp; proof harness · B.05 (BOUNTY-P2)</span>
-            <span class="tp-skill-compat">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
+            <span class="tp-skill-kicker" data-en="SKILL.md companion &amp; proof harness · B.05 (BOUNTY-P2)" data-es="Compañero SKILL.md y arnés de verificación · B.05 (BOUNTY-P2)">Compañero SKILL.md y arnés de verificación · B.05 (BOUNTY-P2)</span>
+            <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          <p class="tp-skill-desc">Equip any AI coding agent with the governing equations, 4-stage proof spine, and T0–T3 falsification rules of Bounty B.05 (BOUNTY-P2): download <code>bounty-b05-pysr-pysindy-pde-discovery-SKILL.md</code> or the proof harness <code>bounty_p2_pysr_pysindy_pde_discovery.py</code>.</p>
+          <p class="tp-skill-desc">Equipa cualquier agente de IA con las ecuaciones gobernantes, la demostración en 4 etapas y las reglas de falsación T0–T3 del Reto B.05 (BOUNTY-P2): descarga <code>bounty-b05-pysr-pysindy-pde-discovery-SKILL.md</code> o el verificador <code>bounty_p2_pysr_pysindy_pde_discovery.py</code>.</p>
           <div class="tp-skill-actions">
-            <button class="tp-skill-btn" type="button" data-skill-download="bounty-b05-pysr-pysindy-pde-discovery-SKILL.md">Download SKILL.md (bounty-b05-pysr-pysindy-pde-discovery-SKILL.md)</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="bounty_p2_pysr_pysindy_pde_discovery.py">Download Proof Harness (bounty_p2_pysr_pysindy_pde_discovery.py)</button>
+            <button class="tp-skill-btn" type="button" data-skill-download="bounty-b05-pysr-pysindy-pde-discovery-SKILL.md" data-en="Download SKILL.md (bounty-b05-pysr-pysindy-pde-discovery-SKILL.md)" data-es="Descargar SKILL.md (bounty-b05-pysr-pysindy-pde-discovery-SKILL.md)">Descargar SKILL.md (bounty-b05-pysr-pysindy-pde-discovery-SKILL.md)</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copiar SKILL.md</button>
+            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="bounty_p2_pysr_pysindy_pde_discovery.py" data-en="Download Proof Harness (bounty_p2_pysr_pysindy_pde_discovery.py)" data-es="Descargar verificador (bounty_p2_pysr_pysindy_pde_discovery.py)">Descargar verificador (bounty_p2_pysr_pysindy_pde_discovery.py)</button>
           </div>
           <details class="tp-skill-source-details">
-            <summary class="tp-skill-source-summary">Show the <code>SKILL.md</code> source</summary>
+            <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Mostrar el código fuente de SKILL.md</summary>
             <pre class="tp-skill-pre"><code data-skill-source>---
 name: bounty-b05-pysr-pysindy-pde-discovery
 description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.05 (BOUNTY-P2), Pareto Symbolic Regression (PySR) &amp; Sparse PDE Discovery (PySINDy + Dedalus) from Noisy Sensor Fields. The proof harness is bounties/bounty_p2_pysr_pysindy_pde_discovery.py.
