@@ -9,8 +9,8 @@ coordinates. It then checks:
   * equilibrium at every free node to machine precision,
   * that the plan grid stays square under uniform q (the x and y equations are load-free),
   * that sag scales exactly with w / q (the z equations are linear),
-  * the centre sag, the largest bar force, and the ratio to the continuous membrane value
-    z_c = k w L^2 / q, where k is the centre value of the Poisson problem lap(u) = -1 on the
+  * the center sag, the largest bar force, and the ratio to the continuous membrane value
+    z_c = k w L^2 / q, where k is the center value of the Poisson problem lap(u) = -1 on the
     unit square (summed here as a double Fourier series, not typed in),
   * that the discrete sag approaches z_c as the net is refined (N = 10, 20, 40),
   * and that the published page prints the same numbers.
@@ -50,7 +50,7 @@ W_KN_M2 = 0.30
 
 
 def poisson_centre_coefficient(terms: int = 401) -> float:
-    """Centre value of u on the unit square with lap(u) = -1 and u = 0 on the edge.
+    """Center value of u on the unit square with lap(u) = -1 and u = 0 on the edge.
 
     u(x, y) = sum over odd m, n of 16 / (pi^4 m n (m^2 + n^2)) sin(m pi x) sin(n pi y).
     """
@@ -86,7 +86,7 @@ def _solve_dense(a: list[list[float]], b: list[float]) -> list[float]:
 
 
 def build_net(n_bays: int, side_m: float):
-    """Nodes on an (n+1) x (n+1) plan grid; bars join orthogonal neighbours."""
+    """Nodes on an (n+1) x (n+1) plan grid; bars join orthogonal neighbors."""
     a = side_m / n_bays
     nodes = [(i, j) for j in range(n_bays + 1) for i in range(n_bays + 1)]
     index = {ij: k for k, ij in enumerate(nodes)}
@@ -159,8 +159,8 @@ def force_density_solve(
     plan_drift = max(
         max(abs(xyz[k][0] - nodes[k][0] * a), abs(xyz[k][1] - nodes[k][1] * a)) for k in free
     )
-    centre = nodes.index((n_bays // 2, n_bays // 2))
-    sag = -xyz[centre][2]
+    center_idx = nodes.index((n_bays // 2, n_bays // 2))
+    sag = -xyz[center_idx][2]
     k_poisson = poisson_centre_coefficient()
     z_cont = k_poisson * w_kn_m2 * side_m ** 2 / q_kn_m
     return {
@@ -187,7 +187,7 @@ def force_density_solve(
 
 
 def centre_sag_cg(n_bays: int, side_m: float, q: float, w: float, tol: float = 1e-12) -> float:
-    """Matrix-free conjugate gradient on q * (4 z_ij - sum of neighbours) = w a^2 (z = sag, + down)."""
+    """Matrix-free conjugate gradient on q * (4 z_ij - sum of neighbors) = w a^2 (z = sag, + down)."""
     a = side_m / n_bays
     m = n_bays - 1
     b = [w * a * a] * (m * m)
@@ -305,7 +305,7 @@ def main() -> int:
         if span_e is not None and not close(1.0 / float(rc["sag_over_span"]), span_e, 0.05):
             failures.append(f"q={qc}, w={wc}: expected sag/span 1/{span_e}, got 1/{1.0 / float(rc['sag_over_span']):.2f}")
 
-    # The drawn centre-line section (30 px per metre below y = 60) must match the solve.
+    # The drawn center-line section (30 px per meter below y = 60) must match the solve.
     a15_src = ROOT / "tools" / "folios" / "architecture" / "a15.py"
     if a15_src.is_file():
         mp = re.search(r'id="tp-a15-profile" points="([^"]+)"', a15_src.read_text(encoding="utf-8"))
@@ -315,7 +315,7 @@ def main() -> int:
             drawn = [(float(p.split(",")[1]) - 60.0) / 30.0 for p in mp.group(1).split()]
             solved = [float(z) for z in ref["centre_line_sag_m"]]
             if len(drawn) != len(solved) or any(abs(d - s) > 0.002 for d, s in zip(drawn, solved)):
-                failures.append(f"Drawn section {drawn} does not match solved centre line {[round(s, 3) for s in solved]}")
+                failures.append(f"Drawn section {drawn} does not match solved center line {[round(s, 3) for s in solved]}")
 
     if float(ref["max_residual_kn"]) > 1e-9:
         failures.append(f"Equilibrium residual too large: {ref['max_residual_kn']:.3e} kN")
@@ -324,7 +324,7 @@ def main() -> int:
     if float(ref["min_bar_force_kn"]) <= 0.0:
         failures.append(f"A bar went slack or into compression: {ref['min_bar_force_kn']}")
     if float(ref["centre_sag_m"]) <= 0.0:
-        failures.append(f"Net sags upward under gravity: centre sag {ref['centre_sag_m']}")
+        failures.append(f"Net sags upward under gravity: center sag {ref['centre_sag_m']}")
 
     r_q = float(ref["centre_sag_m"]) / float(stiff["centre_sag_m"])
     r_w = float(heavy["centre_sag_m"]) / float(ref["centre_sag_m"])
@@ -333,7 +333,7 @@ def main() -> int:
     if not close(r_w, 2.0, 1e-9):
         failures.append(f"Doubling w did not double the sag exactly: ratio {r_w:.12f}")
 
-    # Refinement: discrete centre sag approaches the continuous membrane value.
+    # Refinement: discrete center sag approaches the continuous membrane value.
     k = float(ref["k_poisson"])
     conv = {}
     for nb in (10, 20, 40):
@@ -382,7 +382,11 @@ def main() -> int:
                 failures.append(f"solvers.mjs A15_EDGE_DROP_COEFF={me.group(1)} but the solve gives {ce:.3f}")
 
     # Negative tests name the error they expect.
-    for bad, pattern in (({"q_kn_m": -1.0}, r"Force density must be positive"), ({"n_bays": 1}, r"at least 2 bays")):
+    for bad, pattern in (
+        ({"q_kn_m": -1.0}, r"Force density must be positive"),
+        ({"n_bays": 1}, r"at least 2 bays"),
+        ({"side_m": 0.0}, r"Net side must be positive"),
+    ):
         try:
             force_density_solve(**bad)
             failures.append(f"Negative test {bad} did not raise")

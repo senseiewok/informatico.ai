@@ -1,6 +1,6 @@
 ---
 name: bounty-b04-graphic-statics-sky-cooling
-description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.04 (BOUNTY-A1): $1M Holcim Awards & $3M Global Cooling Prize: A Zero-Rebar 3D Graphic Statics Vault & Sky-Cooling Worked Example. The proof harness is bounties/bounty_a1_graphic_statics_sky_cooling.py.
+description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.04 (BOUNTY-A1), $1M Holcim Awards & $3M Global Cooling Prize — A Zero-Rebar 3D Graphic Statics Vault & Sky-Cooling Worked Example. The proof harness is bounties/bounty_a1_graphic_statics_sky_cooling.py.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

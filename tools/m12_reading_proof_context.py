@@ -235,14 +235,14 @@ CREDITS = [
                "Planteó conjeturas sobre representaciones de Galois mod p que vincularon esas curvas con las formas modulares (1987)."),
      "licence": "", "sources": ["doi_serre", "flt_repo"]},
     {"id": "ribet", "group": "math", "name": "Kenneth A. Ribet",
-     "line": b("Proved that, if the Frey curve were modular, its symmetries would come from forms at a level where none "
+     "line": b("Showed that, if the Frey curve were modular, its symmetries would come from forms at a level where none "
                "exist (1990). The result is conditional on modularity.",
                "Demostró que, si la curva de Frey fuera modular, sus simetrías vendrían de formas en un nivel donde no "
                "existe ninguna (1990). El resultado depende de la modularidad."),
      "licence": "", "sources": ["doi_ribet", "flt_repo"]},
     {"id": "wiles", "group": "math", "name": b("Andrew Wiles; Richard Taylor and Andrew Wiles", "Andrew Wiles; Richard Taylor y Andrew Wiles"),
-     "line": b("Wiles proved that semistable elliptic curves over the rationals are modular, which completed the proof; "
-               "Taylor and Wiles proved the Hecke-algebra step his paper needed (both 1995).",
+     "line": b("Wiles showed that semistable elliptic curves over the rationals are modular, completing the argument; "
+               "Taylor and Wiles supplied the Hecke-algebra step his paper needed (both 1995).",
                "Wiles demostró que las curvas elípticas semiestables sobre los racionales son modulares, lo que completó "
                "la demostración; Taylor y Wiles demostraron el paso del álgebra de Hecke que su artículo necesitaba "
                "(ambos de 1995)."),
@@ -294,7 +294,7 @@ CREDITS = [
                "Un núcleo de Lean independiente escrito en Rust; el README de Fermat dice que verificó 1,052,234 declaraciones."),
      "licence": "Apache-2.0", "sources": ["nanoda", "lean_licenses", "flt_repo"]},
     {"id": "comparator", "group": "formal", "name": "comparator (Lean FRO; Henrik Böving)",
-     "line": b("Compares the proved statement with a sealed copy; it is now lake comparator in Lean itself. Its GitHub "
+     "line": b("Compares the checked statement with a sealed copy; it is now lake comparator in Lean itself. Its GitHub "
                "contributor list puts Henrik Böving first, with 70 commits (read 2026-11-29).",
                "Compara el enunciado demostrado con una copia sellada; ahora es lake comparator dentro de Lean. Su lista "
                "de colaboradores en GitHub pone primero a Henrik Böving, con 70 commits (leída el 2026-11-29)."),
@@ -344,10 +344,10 @@ CREDITS = [
                "unieron para verificarla; la página del MIT de Sutherland registra cada verificación."),
      "licence": "", "sources": ["alpoge_note", "zeta_post", "rh_statement", "grh_checks"]},
     {"id": "breitner", "group": "now", "name": "Joachim Breitner (Lean FRO)",
-     "line": b("Supervised the work, done by Claude, that built the con-leche kernel and proved it consistent, per "
-               "Leonardo de Moura's post.",
-               "Supervisó el trabajo, hecho por Claude, que construyó el núcleo con-leche y demostró que es consistente, "
-               "según la publicación de Leonardo de Moura."),
+     "line": b("Supervised the work, done by Claude, that built the con-leche kernel and formalized its consistency "
+               "argument in Lean, per Leonardo de Moura's post.",
+               "Supervisó el trabajo, hecho por Claude, que construyó el núcleo con-leche y formalizó su argumento de "
+               "consistencia en Lean, según la publicación de Leonardo de Moura."),
      "licence": "", "sources": ["demoura_kernels"]},
     # Human authors of AI-credited papers (exact credit wording)
     {"id": "alpoge_furman", "group": "papers", "name": b("Levent Alpöge and Ralph Furman (arXiv:2608.13637)", "Levent Alpöge y Ralph Furman (arXiv:2608.13637)"),
@@ -380,7 +380,7 @@ CREDIT_GROUPS = [
 # ------------------------------------------------------------------ timeline (oldest first, as the ledger recommends)
 TIMELINE = [
     {"id": "zeta23", "date": "2026-08-10", "kind": "claim", "drawn": True,
-     "title": b("Zeta zeros: proven share raised to 67.2%", "Ceros de zeta: la parte demostrada sube a 67.2%"),
+     "title": b("Zeta zeros: critical-line lower bound raised to 67.2%", "Ceros de zeta: la cota en la línea crítica sube a 67.2%"),
      "where": "https://www.anthropic.com/research/riemann-zeta", "where_label": "anthropic.com/research/riemann-zeta",
      "line": b("Anthropic's post says Claude raised a lower bound on the share of zeta zeros on the critical line from "
                "41.6% to 67.2%; the paper (arXiv:2608.13637) says its two human authors verified the proof.",
@@ -453,8 +453,8 @@ TIMELINE = [
      "where_label": "leodemoura.github.io",
      "line": b("Leonardo de Moura writes that Lean v4.35.0 ships with lake check, and Lean now ships four additional "
                "kernels (nanoda, lean4lean, con-leche, con-ron); lake check --paranoid runs all four plus a hardened "
-               "official kernel. Claude implemented and proved con-leche consistent (relative to set theory); con-ron is "
-               "its Rust translation checked against it with Aeneas.",
+               "official kernel. De Moura reports that Claude implemented con-leche with a consistency argument relative "
+               "to set theory, and con-ron is its Rust translation checked against it with Aeneas.",
                "Leonardo de Moura escribe que Lean v4.35.0 incluye lake check, y que Lean ya trae cuatro núcleos "
                "adicionales (nanoda, lean4lean, con-leche y con-ron); lake check --paranoid corre los cuatro más una "
                "compilación endurecida del núcleo oficial. Claude implementó y demostró consistente con-leche (respecto "
@@ -576,9 +576,9 @@ CRITERIA = [
     {"n": 2, "short": b("Library compiles", "La biblioteca compila"), "statement": "Alpöge’s library compiles correctly.",
      "xena": "does the code compile?", "moves": [],
      "plain": b("Does the whole library build without errors?", "¿Toda la biblioteca compila sin errores?")},
-    {"n": 3, "short": b("Same statement proved", "Se demuestra el mismo enunciado"), "statement": "The code proves the correct statement.",
+    {"n": 3, "short": b("Same statement checked", "Mismo enunciado revisado"), "statement": "The code proves the correct statement.",
      "xena": "does the code prove the theorem as stated?", "moves": [6],
-     "plain": b("Is the proved theorem exactly the sealed statement?", "¿El teorema demostrado es exactamente el enunciado sellado?")},
+     "plain": b("Does the compiled theorem match the sealed statement?", "¿Coincide el teorema compilado con el enunciado sellado?")},
     {"n": 4, "short": b("Proof object valid", "Objeto de demostración válido"), "statement": "The Lean proof is valid.",
      "xena": "does the code exploit a bug in Lean’s official kernel?", "moves": [2, 5],
      "plain": b("Do independent checkers accept the proof object?", "¿Verificadores independientes aceptan el objeto de demostración?")},
@@ -785,12 +785,12 @@ PEOPLE_NODES = [
          "propuso la curva elíptica que vincula el UTF con la modularidad", "1986", "flt_repo"),
     node("serre", "proof", "person", "Serre", "Jean-Pierre Serre", "stated mod-p Galois conjectures behind the link",
          "planteó conjeturas sobre representaciones mod p detrás del vínculo", "1987", "doi_serre"),
-    node("ribet", "proof", "person", "Ribet", "Kenneth A. Ribet", "proved level lowering (conditional on modularity)",
+    node("ribet", "proof", "person", "Ribet", "Kenneth A. Ribet", "derived level lowering (conditional on modularity)",
          "demostró la reducción de nivel (depende de la modularidad)", "1990", "doi_ribet"),
-    node("wiles", "proof", "person", "Wiles", "Andrew Wiles", "proved modularity of semistable curves",
+    node("wiles", "proof", "person", "Wiles", "Andrew Wiles", "derived modularity of semistable curves",
          "demostró la modularidad de las curvas semiestables", "1995", "doi_wiles", note=NOT_CONTACTED_ONE),
     node("taylor_wiles", "proof", "person", "Taylor–Wiles",
-         b("Richard Taylor and Andrew Wiles", "Richard Taylor y Andrew Wiles"), "proved the Hecke-algebra step",
+         b("Richard Taylor and Andrew Wiles", "Richard Taylor y Andrew Wiles"), "supplied the Hecke-algebra step",
          "demostraron el paso del álgebra de Hecke", "1995", "doi_tw", note=NOT_CONTACTED),
     node("ddt", "proof", "person", "Darmon–Diamond–Taylor", "Henri Darmon, Fred Diamond, Richard Taylor",
          "wrote the exposition the Lean route largely follows", "escribieron la exposición que la ruta en Lean sigue en gran parte",

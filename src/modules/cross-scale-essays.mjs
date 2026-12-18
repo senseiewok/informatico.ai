@@ -2658,6 +2658,220 @@ function initConductanceSieve(root) {
   render();
 }
 
+function initDiffusiveLagSieve(root) {
+  const ratioInput = root.querySelector('[data-cs-input="lratio"]');
+  const phiInput = root.querySelector('[data-cs-input="phi"]');
+  const orderBtn = root.querySelector("[data-cs-order]");
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const svgEl = root.querySelector(".tp-essay-svg");
+  const gapLine = root.querySelector("[data-dl-gap]");
+  const linDot = root.querySelector("[data-dl-lin-dot]");
+  const slabDot = root.querySelector("[data-dl-slab-dot]");
+  const fillPoly = root.querySelector("[data-dl-fill]");
+  const profPoly = root.querySelector("[data-dl-profile]");
+  const intDot = root.querySelector("[data-dl-int-dot]");
+  const thieleDot = root.querySelector("[data-dl-thiele-dot]");
+  const statusEl = root.querySelector("[data-cs-status]");
+
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  let order = orderBtn ? (orderBtn.getAttribute("data-cs-order") || "sponge_first") : "sponge_first";
+  let knockout = false;
+
+  const clamp = (val, lo, hi, fallback) => {
+    const n = Number(val);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const ratio = clamp(ratioInput ? ratioInput.value : 0.5, 0.25, 2.0, 0.5);
+    const phi = clamp(phiInput ? phiInput.value : 2.0, 0.0, 5.0, 2.0);
+    const L0 = 2.0;
+    const L = L0 * ratio;
+    const tRef = (L0 * L0) / 6.0;
+    const tLag = (L * L) / 6.0;
+    const tLin = ratio * tRef;
+    const linOverLag = tLin / tLag;
+    const T_REQ = 0.25;
+
+    const r1 = order === "sponge_first" ? 1.0 : 9.0;
+    const c1 = order === "sponge_first" ? 9.0 : 1.0;
+    const r2 = order === "sponge_first" ? 9.0 : 1.0;
+    const c2 = order === "sponge_first" ? 1.0 : 9.0;
+    const rTot = r1 + r2;
+    const tNaive = (r1 * c1 + r2 * c2) / 6.0;
+    const tComp = (r1 * r1 * c1 + 3.0 * r1 * r2 * (c1 + c2) + r2 * r2 * c2) / (6.0 * rTot);
+    const pInt = r2 / rTot;
+    const mEq = (c1 * (r1 + 2.0 * r2) + c2 * r2) / (2.0 * rTot);
+
+    const fWall = 1.0 / Math.cosh(phi);
+    const eta = phi === 0.0 ? 1.0 : (phi < 1e-6 ? (1.0 - (phi * phi) / 3.0) : Math.tanh(phi) / phi);
+    const p2 = phi * phi;
+    const taylorUpper = 24.0 / (24.0 + 12.0 * p2 + p2 * p2);
+    const F_FLOOR = 0.10;
+
+    if (svgEl) {
+      const aria = svgEl.getAttribute(isEs ? "data-aria-es" : "data-aria-en");
+      if (aria) svgEl.setAttribute("aria-label", aria);
+    }
+
+    // Zone 1 SVG coordinates
+    const sx = 32.0 + (ratio / 2.0) * 228.0;
+    const syLag = 250.0 - (Math.min(2.8, tLag) / 2.8) * 202.0;
+    const syLin = 250.0 - (Math.min(2.8, tLin) / 2.8) * 202.0;
+    if (gapLine) {
+      gapLine.setAttribute("x1", sx.toFixed(1));
+      gapLine.setAttribute("x2", sx.toFixed(1));
+      gapLine.setAttribute("y1", Math.min(syLag, syLin).toFixed(1));
+      gapLine.setAttribute("y2", Math.max(syLag, syLin).toFixed(1));
+    }
+    if (linDot) {
+      linDot.setAttribute("cx", sx.toFixed(1));
+      linDot.setAttribute("cy", syLin.toFixed(1));
+    }
+    if (slabDot) {
+      slabDot.setAttribute("cx", sx.toFixed(1));
+      slabDot.setAttribute("cy", syLag.toFixed(1));
+      slabDot.setAttribute("fill", (tLag < T_REQ || knockout) ? "var(--tp-minium)" : "var(--tp-prussian)");
+    }
+
+    // Zone 2 SVG coordinates (activity profile trapezoid in [304, 536], y in [50, 128])
+    const yInt = 128.0 - pInt * 78.0;
+    const profPts = `304,50 420,${yInt.toFixed(1)} 536,128`;
+    const fillPts = `304,128 304,50 420,${yInt.toFixed(1)} 536,128`;
+    if (profPoly) profPoly.setAttribute("points", profPts);
+    if (fillPoly) {
+      fillPoly.setAttribute("points", fillPts);
+      fillPoly.setAttribute("fill", order === "sponge_first" ? "var(--tp-prussian)" : "var(--tp-sienna)");
+    }
+    if (intDot) {
+      intDot.setAttribute("cy", yInt.toFixed(1));
+      intDot.setAttribute("fill", order === "sponge_first" ? "var(--tp-verdigris)" : "var(--tp-sienna)");
+    }
+
+    // Zone 3 SVG coordinates (Thiele curve in [304, 536], y in [188, 276])
+    const tx = 304.0 + (phi / 5.0) * 232.0;
+    const ty = 276.0 - (knockout ? 1.0 : fWall) * 88.0;
+    if (thieleDot) {
+      thieleDot.setAttribute("cx", tx.toFixed(1));
+      thieleDot.setAttribute("cy", ty.toFixed(1));
+      thieleDot.setAttribute("fill", (fWall < F_FLOOR || knockout) ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (orderBtn) {
+      orderBtn.setAttribute("aria-pressed", String(order === "barrier_first"));
+      orderBtn.textContent = order === "sponge_first"
+        ? (isEs ? "Orden: Esponja (1, 9) → Barrera (9, 1) ⇄ Invertir" : "Layer Order: Sponge (1, 9) → Barrier (9, 1) ⇄ Flip")
+        : (isEs ? "Orden: Barrera (9, 1) → Esponja (1, 9) ⇄ Invertir" : "Layer Order: Barrier (9, 1) → Sponge (1, 9) ⇄ Flip");
+    }
+
+    if (reads.lratio) reads.lratio.textContent = `${ratio.toFixed(2)} (L = ${L.toFixed(2)})`;
+    if (reads.phi) reads.phi.textContent = `${phi.toFixed(2)} (Da = ${p2.toFixed(2)})`;
+    if (reads.slab_svg) {
+      reads.slab_svg.textContent = knockout
+        ? (isEs
+          ? `DEFECTO: t_lin = ${tLin.toFixed(3)} (oculta ${tLag.toFixed(3)})`
+          : `DEFECT: t_lin = ${tLin.toFixed(3)} (hides ${tLag.toFixed(3)})`)
+        : `t_L = ${tLag.toFixed(3)} vs. lin ${tLin.toFixed(3)} (${linOverLag.toFixed(2)}×)`;
+    }
+    if (reads.lam_svg) {
+      reads.lam_svg.textContent = knockout
+        ? (isEs
+          ? `DEFECTO: suma = ${tNaive.toFixed(2)} (omite +3.00)`
+          : `DEFECT: sum = ${tNaive.toFixed(2)} (drops +3.00)`)
+        : `M_eq = ${mEq.toFixed(2)} · t_L = ${tComp.toFixed(2)} (R = ${rTot.toFixed(0)})`;
+    }
+    if (reads.thiele_svg) {
+      reads.thiele_svg.textContent = knockout
+        ? (isEs
+          ? "DEFECTO: f_wall = 1.0000 (omite φ)"
+          : "DEFECT: f_wall = 1.0000 (skips φ)")
+        : `f_wall = ${fWall.toFixed(4)} (≤ ${taylorUpper.toFixed(4)})`;
+    }
+
+    const slabPass = tLag >= T_REQ;
+    if (reads.slab_lag) {
+      if (knockout) {
+        const tag = (!slabPass && tLin >= T_REQ)
+          ? (isEs ? "FALSO PASE" : "FALSE-PASS")
+          : (isEs ? "lineal" : "linear");
+        reads.slab_lag.textContent = `${tLin.toFixed(3)} ${tLin >= T_REQ ? "≥" : "<"} 0.25 (${tag})`;
+      } else {
+        const pf = slabPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+        reads.slab_lag.textContent = `${tLag.toFixed(3)} ${slabPass ? "≥" : "<"} 0.25 (${pf} · ${linOverLag.toFixed(2)}× lin)`;
+      }
+    }
+    if (reads.laminate) {
+      if (knockout) {
+        reads.laminate.textContent = isEs
+          ? `t_sum = ${tNaive.toFixed(2)} (omite +3.00 · asume 1:1)`
+          : `t_sum = ${tNaive.toFixed(2)} (drops +3.00 · assumes 1:1)`;
+      } else {
+        reads.laminate.textContent = isEs
+          ? `t_L = ${tComp.toFixed(2)} (2× suma) · M_eq = ${mEq.toFixed(2)}`
+          : `t_L = ${tComp.toFixed(2)} (2× sum) · M_eq = ${mEq.toFixed(2)}`;
+      }
+    }
+    const thPass = fWall >= F_FLOOR;
+    if (reads.thiele) {
+      if (knockout) {
+        const tag = !thPass ? (isEs ? "FALSO PASE" : "FALSE-PASS") : (isEs ? "sin reacción" : "no-rxn");
+        reads.thiele.textContent = `1.0000 (η = 1.000 · ${tag})`;
+      } else {
+        const pf = thPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FRENADO" : "SCREENED");
+        reads.thiele.textContent = `${fWall.toFixed(4)} (η = ${eta.toFixed(3)} · ${pf})`;
+      }
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto plantado activo: sustituye t_L (${tLag.toFixed(3)}) por el proxy lineal (${tLin.toFixed(3)}), omite el exceso acoplado (+3.00) y la inversión 9:1 en el laminado, e ignora el cribado de Thiele en φ = ${phi.toFixed(2)}.`
+          : `Planted defect active: substitutes the linear proxy (${tLin.toFixed(3)}) for parabolic t_L (${tLag.toFixed(3)}), drops the +3.00 coupling lag excess and 9:1 storage flip, and ignores Thiele screening at φ = ${phi.toFixed(2)}.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!thPass) {
+        statusEl.textContent = isEs
+          ? `Cribado por reacción en φ = ${phi.toFixed(2)}: la supervivencia en la pared trasera cae a ${fWall.toFixed(4)} (< 0.10, cota Taylor ≤ ${taylorUpper.toFixed(4)}); laminado M_eq = ${mEq.toFixed(2)} con t_L = ${tComp.toFixed(2)}.`
+          : `Reaction-screened at φ = ${phi.toFixed(2)}: back-wall survival drops to ${fWall.toFixed(4)} (< 0.10, Taylor upper bound ≤ ${taylorUpper.toFixed(4)}); laminate M_eq = ${mEq.toFixed(2)} at t_L = ${tComp.toFixed(2)}.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!slabPass) {
+        statusEl.textContent = isEs
+          ? `Brecha por espesor delgado (L/L₀ = ${ratio.toFixed(2)}): t_L = ${tLag.toFixed(3)} cae bajo el piso 0.25 mientras el proxy lineal reporta ${tLin.toFixed(3)} (${linOverLag.toFixed(2)}×); laminado M_eq = ${mEq.toFixed(2)} (inversión 9:1).`
+          : `Thin-cover lag breach (L/L₀ = ${ratio.toFixed(2)}): parabolic t_L = ${tLag.toFixed(3)} falls below the 0.25 floor while the linear proxy reports ${tLin.toFixed(3)} (${linOverLag.toFixed(2)}×); laminate M_eq = ${mEq.toFixed(2)} (9:1 flip).`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Placa admisible (t_L = ${tLag.toFixed(3)} ≥ 0.25), laminado con rezago acoplado t_L = ${tComp.toFixed(2)} y M_eq = ${mEq.toFixed(2)} (R = 10), y pared trasera Thiele ${fWall.toFixed(4)} ≥ 0.10.`
+          : `Admissible slab (t_L = ${tLag.toFixed(3)} ≥ 0.25), laminate coupled lag t_L = ${tComp.toFixed(2)} with M_eq = ${mEq.toFixed(2)} (R = 10), and Thiele back-wall survival ${fWall.toFixed(4)} ≥ 0.10.`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [ratioInput, phiInput].forEach((el) => { if (el) el.addEventListener("input", render); });
+  if (orderBtn) {
+    orderBtn.addEventListener("click", () => {
+      order = order === "sponge_first" ? "barrier_first" : "sponge_first";
+      orderBtn.setAttribute("data-cs-order", order);
+      render();
+    });
+  }
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -2677,6 +2891,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="cycle_affinity"]', initCycleAffinity);
   once('[data-cs-instrument="embedding_sieve"]', initEmbeddingSieve);
   once('[data-cs-instrument="conductance_sieve"]', initConductanceSieve);
+  once('[data-cs-instrument="diffusive_lag_sieve"]', initDiffusiveLagSieve);
 }
 
 initCrossScaleEssays(document);

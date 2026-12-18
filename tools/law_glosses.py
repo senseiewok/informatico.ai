@@ -246,8 +246,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el preimpreso de Wang y Zahl aborda la dimensión completa tres para conjuntos de Kakeya, junto a la cota de densidad de ceros de Guth y Maynard para la función zeta",
     },
     "m12": {
-        "en": "a proof assistant checks each step against its logic rules, lists every axiom a theorem rests on, and compares the proved statement word for word against a sealed challenge",
-        "es": "un asistente de demostración revisa cada paso según sus reglas lógicas, enumera los axiomas en que descansa un teorema y compara el enunciado demostrado con un reto sellado",
+        "en": "a proof assistant checks each step against its logic rules, lists every axiom a theorem rests on, and compares the solution statement word for word against a sealed challenge",
+        "es": "un asistente de demostración revisa cada paso según sus reglas lógicas, enumera los axiomas en que descansa un teorema y compara el enunciado compilado con un reto sellado",
     },
     "m13": {
         "en": "the Lovász theta number sandwiches Shannon's zero-error graph capacity between independence number and fractional covering, evaluating in closed form on odd cycles",
@@ -287,8 +287,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "la tasa de error lógico cae rápidamente con la distancia del código de superficie bajo el umbral físico mientras el conteo de cúbits físicos crece cuadráticamente con la distancia",
     },
     "b03": {
-        "en": "net embodied carbon equals scaled baseline emissions minus mineralized carbon uptake, balanced against a nonlinear cost-premium curve as material volume drops",
-        "es": "el carbono incorporado neto resta el carbono mineralizado a las emisiones escaladas del volumen, equilibrado frente a una curva no lineal de costo al reducir material",
+        "en": "modeled net embodied carbon equals volume-scaled baseline emissions minus mineralized carbon uptake, balanced against a nonlinear normalized compliance curve as slab volume drops",
+        "es": "el carbono incorporado neto modelado resta el carbono mineralizado a las emisiones escaladas por volumen, equilibrado frente a una curva no lineal de flexibilidad estructural al reducir volumen",
     },
     "b04": {
         "en": "closed force polyhedra keep a masonry vault in equilibrium without steel rebar, paired with net sky-cooling heat flux balancing infrared emission against solar and atmospheric gain",

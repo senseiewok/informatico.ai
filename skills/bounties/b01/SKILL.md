@@ -1,6 +1,6 @@
 ---
 name: bounty-b01-erdos-sidon-lean4
-description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.01 (BOUNTY-M1): Erdős Sidon B₂ Sets, Golomb Rulers & Lean 4 Formalization. The proof harness is bounties/bounty_m1_erdos_sidon_lean4.py.
+description: Governing law, 4-stage proof spine, and T0-T3 truth boundary for B.01 (BOUNTY-M1), Erdős Sidon B₂ Sets, Golomb Rulers & Lean 4 Formalization. The proof harness is bounties/bounty_m1_erdos_sidon_lean4.py.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

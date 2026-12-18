@@ -319,10 +319,10 @@ function bindBountyWorkbench(wb) {
       const savedPct = (1.0 - p0) * 100.0;
       pass = eNet < 45.0 && cRatio < 1.35;
       out = [
-        `${eNet.toFixed(2)} kg CO₂e/m² (< 45.0 target)`,
-        `${cRatio.toFixed(3)} (< 1.35 L/250 deflection limit)`,
-        `${savedPct.toFixed(1)}% concrete mass saved`,
-        pass ? "PASS · SUB-45 KG CO₂E/M²" : eNet >= 45.0 ? "ALERT · CARBON CEILING EXCEEDED" : "ALERT · EXCESSIVE DEFLECTION",
+        `${eNet.toFixed(2)} kg CO₂e/m² (< 45.0 folio target)`,
+        `${cRatio.toFixed(3)} (< 1.35 model bound)`,
+        `${savedPct.toFixed(1)}% modeled volume removed`,
+        pass ? "PASS · SUB-45 KG CO₂E/M²" : eNet >= 45.0 ? "ALERT · CARBON CEILING EXCEEDED" : "ALERT · COMPLIANCE BOUND EXCEEDED",
       ];
       stageRatios = [
         0.90,
@@ -331,7 +331,7 @@ function bindBountyWorkbench(wb) {
         eNet < 45.0 ? 0.95 : 0.24,
       ];
       stageLabels = [
-        "1.2D+1.6L",
+        "K(ρ)u=f",
         `V/V₀=${p0.toFixed(2)}`,
         `c/c₀=${cRatio.toFixed(2)}`,
         `${eNet.toFixed(1)}kg`,
@@ -358,7 +358,7 @@ function bindBountyWorkbench(wb) {
       const badge = wb.querySelector("[data-bw-b03-badge]");
       if (badge) {
         badge.textContent = pass
-          ? `SCORS A+ PASS · ${eNet.toFixed(1)} kg CO₂e/m²`
+          ? `MODEL TARGET · ${eNet.toFixed(1)} kg CO₂e/m² · c/c₀ = ${cRatio.toFixed(3)}`
           : `BREACH · ${eNet.toFixed(1)} kg · c/c₀=${cRatio.toFixed(2)}`;
         badge.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
       }

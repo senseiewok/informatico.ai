@@ -1925,7 +1925,7 @@ export function initPlateSolvers(scope = document) {
       }
       if (slug === "a15") {
         // Folio A.15 force density cable net (30 m square, 10 x 10 bays, edge nodes fixed, one q in every bar).
-        // The sag equations are linear in w / q, so the centre sag is A15_SAG_COEFF * w L^2 / q, and the steepest
+        // The sag equations are linear in w / q, so the center sag is A15_SAG_COEFF * w L^2 / q, and the steepest
         // edge bar drops A15_EDGE_DROP_COEFF * w / q over its 3 m plan length. Both constants come from
         // skills/architecture/a15/verify_a15_force_density_net.py, which fails if they drift from its solve.
         const A15_SAG_COEFF = 0.073098;

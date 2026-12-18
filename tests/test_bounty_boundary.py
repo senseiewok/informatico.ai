@@ -472,6 +472,166 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertNotIn("no planted-defect mode yet", b01_skill_lower)
         self.assertIn("supports --planted-defect", b01_skill_lower)
 
+    def test_b03_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
+        import importlib.util
+
+        script = ROOT / "bounties" / "bounty_e1_simp_carbon_slab.py"
+        spec = importlib.util.spec_from_file_location("bounty_e1", script)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        for bad_vf in (0.0, -0.1, 1.05, float("nan"), float("inf"), True):
+            with self.assertRaisesRegex(ValueError, r"vol_frac must be finite and lie in \(0, 1\]"):
+                mod.evaluate_simp_mineralized_slab(vol_frac=bad_vf)  # type: ignore[arg-type]
+        for bad_co2 in (-0.5, float("nan"), float("inf"), False):
+            with self.assertRaisesRegex(ValueError, "co2_mineralized_kg_m2 must be finite and non-negative"):
+                mod.evaluate_simp_mineralized_slab(co2_mineralized_kg_m2=bad_co2)  # type: ignore[arg-type]
+
+        # Strict '< 45.0' and '< 1.35' boundary checks: exact 45.0 kg CO2e/m2 and exact 1.35 compliance must fail,
+        # while rounded 0.3878 and 0.0942 stay strictly inside the open pass interval.
+        exact_45 = mod.evaluate_simp_mineralized_slab(vol_frac=(45.0 + 12.4) / 148.0, co2_mineralized_kg_m2=12.4)
+        self.assertAlmostEqual(exact_45["net_embodied_co2_kg_m2"], 45.00, places=2)
+        self.assertFalse(exact_45["passes_carbon_ceiling"])
+        self.assertFalse(exact_45["passes_simp_slab_benchmark"])
+        self.assertEqual(exact_45["verdict"], "FAIL")
+
+        exact_comp = mod.evaluate_simp_mineralized_slab(
+            vol_frac=1.0 - (0.35 / 0.40) ** (1.0 / 1.35), co2_mineralized_kg_m2=12.4
+        )
+        self.assertAlmostEqual(exact_comp["compliance_ratio_c_over_c0"], 1.350, places=3)
+        self.assertFalse(exact_comp["passes_compliance_bound"])
+        self.assertFalse(exact_comp["passes_simp_slab_benchmark"])
+        self.assertEqual(exact_comp["verdict"], "FAIL")
+
+        self.assertEqual(mod.evaluate_simp_mineralized_slab(0.3878, 12.4)["verdict"], "PASS")
+        self.assertEqual(mod.evaluate_simp_mineralized_slab(0.3879, 12.4)["verdict"], "FAIL")
+        self.assertEqual(mod.evaluate_simp_mineralized_slab(0.0942, 12.4)["verdict"], "PASS")
+        self.assertEqual(mod.evaluate_simp_mineralized_slab(0.0941, 12.4)["verdict"], "FAIL")
+
+        bad_flag = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--unknown-flag"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(bad_flag.returncode, 0)
+
+        normal_text = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_text.returncode, 0, normal_text.stdout + normal_text.stderr)
+        self.assertIn("39.4", normal_text.stdout)
+        self.assertIn("1.224", normal_text.stdout)
+        self.assertIn("PASS", normal_text.stdout)
+
+        normal_json = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_json.returncode, 0, normal_json.stdout + normal_json.stderr)
+        payload = json.loads(normal_json.stdout)
+        self.assertEqual(payload["verdict"], "PASS")
+        self.assertTrue(payload["passes_simp_slab_benchmark"])
+        self.assertAlmostEqual(payload["volume_fraction"], 0.35, places=4)
+        self.assertAlmostEqual(payload["mass_reduction_pct"], 65.0, places=1)
+        self.assertAlmostEqual(payload["raw_embodied_co2_kg_m2"], 51.80, places=2)
+        self.assertAlmostEqual(payload["net_embodied_co2_kg_m2"], 39.40, places=2)
+        self.assertAlmostEqual(payload["compliance_ratio_c_over_c0"], 1.224, places=3)
+
+        defect = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--planted-defect", "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(defect.returncode, 0, defect.stdout + defect.stderr)
+        defect_payload = json.loads(defect.stdout)
+        self.assertEqual(defect_payload["verdict"], "FAIL")
+        for case_key in ("unmineralized_case", "overdense_case", "understiff_case"):
+            self.assertEqual(defect_payload[case_key]["verdict"], "FAIL", case_key)
+            self.assertFalse(defect_payload[case_key]["passes_simp_slab_benchmark"], case_key)
+        self.assertTrue(defect_payload["unmineralized_case"]["passes_compliance_bound"])
+        self.assertFalse(defect_payload["unmineralized_case"]["passes_carbon_ceiling"])
+        self.assertAlmostEqual(defect_payload["unmineralized_case"]["net_embodied_co2_kg_m2"], 51.80, places=2)
+        self.assertTrue(defect_payload["overdense_case"]["passes_compliance_bound"])
+        self.assertFalse(defect_payload["overdense_case"]["passes_carbon_ceiling"])
+        self.assertAlmostEqual(defect_payload["overdense_case"]["net_embodied_co2_kg_m2"], 61.60, places=2)
+        self.assertTrue(defect_payload["understiff_case"]["passes_carbon_ceiling"])
+        self.assertFalse(defect_payload["understiff_case"]["passes_compliance_bound"])
+        self.assertAlmostEqual(defect_payload["understiff_case"]["compliance_ratio_c_over_c0"], 1.357, places=3)
+
+        from folios.bounties.b03 import FOLIO as B03_FOLIO
+        from law_glosses import LAW_GLOSSES
+
+        self.assertEqual(B03_FOLIO["current_edition"], "REV 1.3")
+        self.assertEqual(B03_FOLIO["date_redated"], "2026-11-15")
+        self.assertNotIn("cost-premium", LAW_GLOSSES["b03"]["en"].lower())
+        self.assertNotIn("curva no lineal de costo", LAW_GLOSSES["b03"]["es"].lower())
+
+        b03_dump = json.dumps(B03_FOLIO, ensure_ascii=False).lower()
+        for banned in (
+            "design study",
+            "estudio de diseño",
+            "8% of global",
+            "8% de las emisiones",
+            "l/250 deflection limit",
+            "scors a+",
+        ):
+            self.assertNotIn(banned, b03_dump)
+
+        mjs_lower = (SRC / "modules" / "physics-discovery-crucible.mjs").read_text(encoding="utf-8").lower()
+        self.assertNotIn("scors a+", mjs_lower)
+        self.assertNotIn("l/250 deflection limit", mjs_lower)
+
+        for path in (
+            SRC / "bounties" / "b03" / "index.html",
+            SRC / "es-mx" / "bounties" / "b03" / "index.html",
+        ):
+            raw = path.read_text(encoding="utf-8")
+            head_lower = raw[: raw.index("</head>")].lower()
+            self.assertNotIn("design study", head_lower, path)
+            self.assertNotIn("estudio de diseño", head_lower, path)
+            mount_strings = strings_in(raw, "div", "tp-folio-mount")
+            joined = "\n".join(mount_strings).lower()
+            self.assertIn("not a structural design method", joined, path)
+            self.assertIn("none of its numbers may be used on a real structure", joined, path)
+            self.assertIn("no un método de diseño estructural", joined, path)
+            self.assertIn("ninguno de sus números puede usarse en una estructura real", joined, path)
+            self.assertNotIn("scors a+", joined, path)
+            self.assertNotIn("does not yet have a planted-defect mode", joined, path)
+            self.assertNotIn("todavía no tiene un modo de defecto plantado", joined, path)
+            self.assertIn("--planted-defect", joined, path)
+
+        for b_idx in range(1, 7):
+            skill_text = (ROOT / "skills" / "bounties" / f"b{b_idx:02d}" / "SKILL.md").read_text(encoding="utf-8")
+            fm = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", skill_text, re.S)
+            self.assertIsNotNone(fm, f"b{b_idx:02d} SKILL.md missing YAML frontmatter")
+            for raw_line in (fm.group(1) if fm else "").splitlines():
+                key, sep, val = raw_line.partition(":")
+                self.assertEqual(sep, ":", raw_line)
+                val_s = val.strip()
+                if val_s and not (len(val_s) >= 2 and val_s[0] == val_s[-1] and val_s[0] in ('"', "'")):
+                    self.assertNotIn(": ", val_s, f"Unquoted ': ' in b{b_idx:02d} SKILL.md: {raw_line}")
+                    self.assertIsNone(re.search(r"(?:^|\s)#", val_s), f"Unquoted '#' in b{b_idx:02d} SKILL.md: {raw_line}")
+
+        b03_skill_lower = (ROOT / "skills" / "bounties" / "b03" / "SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("design study", b03_skill_lower)
+        self.assertNotIn("estudio de diseño", b03_skill_lower)
+        self.assertNotIn("no planted-defect mode yet", b03_skill_lower)
+        self.assertIn("supports --planted-defect", b03_skill_lower)
+        self.assertIn("explanation only, not a design method", b03_skill_lower)
+        self.assertIn("none of the numbers in this folio or harness may be used on a real structure", b03_skill_lower)
+
 
 
 class CollectorTests(unittest.TestCase):

@@ -1058,6 +1058,113 @@ def generate_essay_plates() -> dict[str, str]:
     p14_bytes = _encode_png(w, h, b14)
     (PLATES_DIR / "essay14.png").write_bytes(p14_bytes)
     hashes["essay14"] = hashlib.sha256(p14_bytes).hexdigest()[:8]
+
+    # Plate 15: essay15.png (Diffusive Lag, Laminates & Reaction–Diffusion Sieves: zero text, Okabe-Ito diptych)
+    b15 = _make_canvas(w, h, stone)
+    _fill_rect(b15, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b15, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b15, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+
+    # Left panel: Parabolic L^2/(6D) time-lag curve vs linear thickness proxy (L/L0 in [0, 2.0])
+    lx0, lx1, ly0, ly1 = 92.0, 544.0, 96.0, 534.0
+    for gx in range(148, 540, 75):
+        _draw_line(b15, w, h, float(gx), ly0, float(gx), ly1, 1.0, rule, 0.55)
+    for gy in range(140, 530, 75):
+        _draw_line(b15, w, h, lx0, float(gy), lx1, float(gy), 1.0, rule, 0.55)
+    _draw_line(b15, w, h, lx0, ly1, lx1, ly1, 2.6, ink, 0.9)
+    _draw_line(b15, w, h, lx0, ly0, lx0, ly1, 2.6, ink, 0.9)
+
+    def _lpx(ratio: float) -> float:
+        return lx0 + (ratio / 2.0) * (lx1 - lx0)
+
+    def _lpy(tlag: float) -> float:
+        return ly1 - (min(2.8, tlag) / 2.8) * (ly1 - ly0)
+
+    # Horizontal threshold line at t_req = 0.25 (dashed vermillion)
+    y_req = _lpy(0.25)
+    for dx_i in range(int(lx0), int(lx1), 18):
+        _draw_line(b15, w, h, float(dx_i), y_req, float(min(lx1, dx_i + 10)), y_req, 2.4, oi_vermillion, 0.85)
+
+    # Linear proxy line t_lin = (2/3) * ratio (dashed amber)
+    for step_i in range(0, 60, 2):
+        r_a = (step_i / 60.0) * 2.0
+        r_b = ((step_i + 1.2) / 60.0) * 2.0
+        _draw_line(b15, w, h, _lpx(r_a), _lpy((2.0 / 3.0) * r_a), _lpx(r_b), _lpy((2.0 / 3.0) * r_b), 3.2, oi_amber, 0.9)
+
+    # Closed-form parabolic curve t_L = (2/3) * ratio^2 (solid Okabe-Ito blue)
+    prev_p = None
+    for step_i in range(96):
+        r_v = (step_i / 95.0) * 2.0
+        pt = (_lpx(r_v), _lpy((2.0 / 3.0) * r_v * r_v))
+        if prev_p is not None:
+            _draw_line(b15, w, h, prev_p[0], prev_p[1], pt[0], pt[1], 4.8, oi_blue, 0.95)
+        prev_p = pt
+
+    # Highlight vertical overprediction gap at L/L0 = 0.5 (t_L = 1/6 vs t_lin = 1/3) and key witnesses
+    x_half = _lpx(0.5)
+    _draw_line(b15, w, h, x_half, _lpy(1.0 / 6.0), x_half, _lpy(1.0 / 3.0), 4.2, oi_vermillion, 0.92)
+    for r_mark, col_mark in ((0.5, oi_vermillion), (1.0, oi_green), (2.0, oi_blue)):
+        mx, my = _lpx(r_mark), _lpy((2.0 / 3.0) * r_mark * r_mark)
+        _draw_disc(b15, w, h, mx, my, 12.0, vellum)
+        _draw_ring(b15, w, h, mx, my, 12.0, 3.6, col_mark)
+        _draw_disc(b15, w, h, mx, my, 5.0, col_mark)
+    _draw_disc(b15, w, h, x_half, _lpy(1.0 / 3.0), 8.0, oi_amber, 0.95)
+
+    # Right-top panel: Two-layer sponge-barrier steady activity trapezoids (9:1 stored mass flip)
+    rx0, rx1, ry_top, ry_mid = 668.0, 1126.0, 82.0, 294.0
+    _fill_rect(b15, w, h, int(rx0), int(ry_top), int(rx1), int(ry_mid), stone, 0.5)
+    rmid_x = 0.5 * (rx0 + rx1)
+    for px_i in range(int(rx0), int(rx1)):
+        u = (px_i - rx0) / (rx1 - rx0)
+        p_sb = (1.0 - 0.1 * (u / 0.5)) if u <= 0.5 else (0.9 * (1.0 - (u - 0.5) / 0.5))
+        p_bs = (1.0 - 0.9 * (u / 0.5)) if u <= 0.5 else (0.1 * (1.0 - (u - 0.5) / 0.5))
+        y_sb = ry_mid - p_sb * (ry_mid - ry_top - 16.0)
+        y_bs = ry_mid - p_bs * (ry_mid - ry_top - 16.0)
+        _fill_rect(b15, w, h, px_i, int(y_sb), px_i + 1, int(ry_mid), oi_blue, 0.24)
+        _fill_rect(b15, w, h, px_i, int(y_bs), px_i + 1, int(ry_mid), oi_amber, 0.34)
+    _draw_line(b15, w, h, rmid_x, ry_top, rmid_x, ry_mid, 2.2, ink, 0.55)
+    y_p1 = ry_mid - 1.0 * (ry_mid - ry_top - 16.0)
+    y_p09 = ry_mid - 0.9 * (ry_mid - ry_top - 16.0)
+    y_p01 = ry_mid - 0.1 * (ry_mid - ry_top - 16.0)
+    _draw_line(b15, w, h, rx0, y_p1, rmid_x, y_p09, 4.4, oi_blue, 0.95)
+    _draw_line(b15, w, h, rmid_x, y_p09, rx1, ry_mid, 4.4, oi_blue, 0.95)
+    _draw_line(b15, w, h, rx0, y_p1, rmid_x, y_p01, 4.0, oi_vermillion, 0.92)
+    _draw_line(b15, w, h, rmid_x, y_p01, rx1, ry_mid, 4.0, oi_vermillion, 0.92)
+    _draw_disc(b15, w, h, rmid_x, y_p09, 9.5, oi_blue, 0.95)
+    _draw_disc(b15, w, h, rmid_x, y_p01, 9.5, oi_vermillion, 0.95)
+    _draw_line(b15, w, h, rx0, ry_mid, rx1, ry_mid, 2.2, ink, 0.85)
+    _draw_line(b15, w, h, rx0, ry_top, rx0, ry_mid, 2.2, ink, 0.85)
+
+    # Right-bottom panel: Thiele survival 1/cosh(phi) vs 4th-order Taylor upper bound (phi in [0, 5])
+    ty0, ty1 = 352.0, 548.0
+    _draw_line(b15, w, h, rx0, ty1, rx1, ty1, 2.4, ink, 0.9)
+    _draw_line(b15, w, h, rx0, ty0, rx0, ty1, 2.4, ink, 0.9)
+    y_floor10 = ty1 - 0.10 * (ty1 - ty0)
+    for dx_i in range(int(rx0), int(rx1), 16):
+        _draw_line(b15, w, h, float(dx_i), y_floor10, float(min(rx1, dx_i + 9)), y_floor10, 2.2, oi_vermillion, 0.85)
+    prev_th, prev_tb = None, None
+    for step_i in range(90):
+        ph = (step_i / 89.0) * 5.0
+        px = rx0 + (ph / 5.0) * (rx1 - rx0)
+        fw = 1.0 / math.cosh(ph)
+        tb = 24.0 / (24.0 + 12.0 * ph * ph + ph ** 4)
+        py_fw = ty1 - fw * (ty1 - ty0)
+        py_tb = ty1 - tb * (ty1 - ty0)
+        if prev_th is not None:
+            _draw_line(b15, w, h, prev_th[0], prev_th[1], px, py_fw, 4.4, oi_green, 0.95)
+            if step_i % 2 == 0:
+                _draw_line(b15, w, h, prev_tb[0], prev_tb[1], px, py_tb, 2.8, oi_amber, 0.9)
+        prev_th, prev_tb = (px, py_fw), (px, py_tb)
+    for ph_m, col_m in ((2.0, oi_blue), (4.0, oi_vermillion)):
+        px_m = rx0 + (ph_m / 5.0) * (rx1 - rx0)
+        py_m = ty1 - (1.0 / math.cosh(ph_m)) * (ty1 - ty0)
+        _draw_disc(b15, w, h, px_m, py_m, 10.5, vellum)
+        _draw_ring(b15, w, h, px_m, py_m, 10.5, 3.2, col_m)
+        _draw_disc(b15, w, h, px_m, py_m, 4.5, col_m)
+
+    p15_bytes = _encode_png(w, h, b15)
+    (PLATES_DIR / "essay15.png").write_bytes(p15_bytes)
+    hashes["essay15"] = hashlib.sha256(p15_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2020,6 +2127,96 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "diffusive_lag_sieve":
+        svg_aria_en = "Interactive parabolic L^2 time-lag scaling, two-layer sponge-barrier 9:1 stored-mass reversal, and reaction-diffusion Thiele screening observatory"
+        svg_aria_es = "Observatorio interactivo de escala parabólica L^2, inversión 9:1 de masa almacenada en laminado de dos capas y cribado de reacción-difusión de Thiele"
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        slab_svg_init = "t_L = 0.167 vs. lin 0.333 (2.00×)"
+        lam_svg_init = "M_eq = 9.00 · t_L = 6.00 (R = 10)"
+        thiele_svg_init = "f_wall = 0.2658 (≤ 0.2727)"
+        p_pts = []
+        l_pts = []
+        for idx_s in range(41):
+            rr = (idx_s / 40.0) * 2.0
+            sx = 32.0 + (rr / 2.0) * 228.0
+            sy_p = 250.0 - (min(2.8, (2.0 / 3.0) * rr * rr) / 2.8) * 202.0
+            sy_l = 250.0 - (min(2.8, (2.0 / 3.0) * rr) / 2.8) * 202.0
+            p_pts.append(f"{sx:.1f},{sy_p:.1f}")
+            l_pts.append(f"{sx:.1f},{sy_l:.1f}")
+        para_poly = " ".join(p_pts)
+        lin_poly = " ".join(l_pts)
+        th_pts = []
+        tb_pts = []
+        for idx_t in range(41):
+            ph = (idx_t / 40.0) * 5.0
+            tx = 304.0 + (ph / 5.0) * 232.0
+            ty_f = 276.0 - (1.0 / math.cosh(ph)) * 88.0
+            ty_b = 276.0 - (24.0 / (24.0 + 12.0 * ph * ph + ph ** 4)) * 88.0
+            th_pts.append(f"{tx:.1f},{ty_f:.1f}")
+            tb_pts.append(f"{tx:.1f},{ty_b:.1f}")
+        thiele_poly = " ".join(th_pts)
+        taylor_poly = " ".join(tb_pts)
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="diffusive_lag_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Diffusive Lag, Laminate Reversal &amp; Thiele Sieve Observatory · ES.15" data-es="Observatorio Interactivo de Rezago Difusivo, Laminados y Criba de Thiele · ES.15">Interactive Diffusive Lag, Laminate Reversal &amp; Thiele Sieve Observatory · ES.15</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Parabolic L²/(6D) Scaling, 9:1 Two-Layer Storage Flip &amp; 1/cosh(φ) Screening" data-es="Escala Parabólica L²/(6D), Inversión 9:1 en Dos Capas y Cribado 1/cosh(φ)">Parabolic L²/(6D) Scaling, 9:1 Two-Layer Storage Flip &amp; 1/cosh(φ) Screening</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Parabolic t_L vs. Linear Proxy" data-es="1 · t_L Parabólico vs. Proxy Lineal">1 · Parabolic t_L vs. Linear Proxy</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="232.0" x2="260" y2="232.0" stroke="var(--tp-minium)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <polyline points="{lin_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline points="{para_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <line data-dl-gap x1="89.0" y1="226.0" x2="89.0" y2="238.0" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <circle data-dl-lin-dot cx="89.0" cy="226.0" r="4.8" fill="var(--tp-sienna)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <circle data-dl-slab-dot cx="89.0" cy="238.0" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="slab_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5">{slab_svg_init}</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Two-Layer Activity p(x) &amp; M_eq" data-es="2 · Actividad p(x) en Dos Capas y M_eq">2 · Two-Layer Activity p(x) &amp; M_eq</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="420" y1="42" x2="420" y2="128" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <polygon data-dl-fill points="304,128 304,50 420,57.8 536,128" fill="var(--tp-prussian)" fill-opacity="0.22"/>
+          <polyline data-dl-profile points="304,50 420,57.8 536,128" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-dl-int-dot cx="420" cy="57.8" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="lam_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5">{lam_svg_init}</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Thiele Survival 1/cosh(φ) vs. Taylor" data-es="3 · Supervivencia 1/cosh(φ) vs. Taylor">3 · Thiele Survival 1/cosh(φ) vs. Taylor</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="267.2" x2="536" y2="267.2" stroke="var(--tp-minium)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <polyline points="{taylor_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.9" stroke-dasharray="4 3"/>
+          <polyline points="{thiele_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.8"/>
+          <circle data-dl-thiele-dot cx="396.8" cy="252.6" r="5.4" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="thiele_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5">{thiele_svg_init}</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Slab thickness ratio L / L₀ (L₀ = 2, D = 1)" data-es="Razón de espesor L / L₀ (L₀ = 2, D = 1)">Slab thickness ratio L / L₀ (L₀ = 2, D = 1)</span>
+            <strong data-cs-read="lratio">0.50 (L = 1.00)</strong>
+            <input type="range" min="0.25" max="2.0" step="0.05" value="0.50" data-cs-input="lratio">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Thiele modulus φ = L √(k / D)" data-es="Módulo de Thiele φ = L √(k / D)">Thiele modulus φ = L √(k / D)</span>
+            <strong data-cs-read="phi">2.00 (Da = 4.00)</strong>
+            <input type="range" min="0" max="5" step="0.25" value="2.0" data-cs-input="phi">
+          </label>
+          <button type="button" class="tp-cta" data-cs-order="sponge_first" aria-pressed="false" data-en="Layer Order: Sponge (1, 9) → Barrier (9, 1) ⇄ Flip" data-es="Orden: Esponja (1, 9) → Barrera (9, 1) ⇄ Invertir">Layer Order: Sponge (1, 9) → Barrier (9, 1) ⇄ Flip</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Parabolic Lag Gate (≥ 0.25):" data-es="Compuerta de Rezago (≥ 0.25):">Parabolic Lag Gate (≥ 0.25):</span> <strong data-cs-read="slab_lag" data-en="0.167 &lt; 0.25 (FAIL · 2.00× lin)" data-es="0.167 &lt; 0.25 (FALLA · 2.00× lin)">0.167 &lt; 0.25 (FAIL · 2.00× lin)</strong></div>
+            <div><span data-en="Composite Laminate (R = 10):" data-es="Laminado Compuesto (R = 10):">Composite Laminate (R = 10):</span> <strong data-cs-read="laminate" data-en="t_L = 6.00 (2× sum) · M_eq = 9.00" data-es="t_L = 6.00 (2× suma) · M_eq = 9.00">t_L = 6.00 (2× sum) · M_eq = 9.00</strong></div>
+            <div><span data-en="Thiele Back-Wall (≥ 0.10):" data-es="Pared Trasera Thiele (≥ 0.10):">Thiele Back-Wall (≥ 0.10):</span> <strong data-cs-read="thiele" data-en="0.2658 (η = 0.482 · PASS)" data-es="0.2658 (η = 0.482 · PASA)">0.2658 (η = 0.482 · PASS)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Linear / Zero-Reaction Defect" data-es="Alternar Defecto Lineal / Sin Reacción">Toggle Naive Linear / Zero-Reaction Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2357,7 +2554,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
     aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
-    aria_rack5 = "Movimiento V · Inmersión, Devanado, Gargantas y Conductancia" if is_es else "Movement V · Embedding, Winding, Throats & Conductance"
+    aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
 
     m2_section = ""
     if essays[3:6]:
@@ -2403,8 +2600,8 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m5_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack5}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Conductance · ES.13–ES.14" data-es="Movimiento V · Geometría Espacial, Gargantas y Conductancia · ES.13–ES.14">Movement V · Spatial Geometry, Spanning Throats &amp; Conductance · ES.13–ES.14</p>
-        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Conductance Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Conductancia">Polyhedral Winding Chambers, Bottleneck Throats, and Conductance Sieves</h2>
+        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15" data-es="Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15">Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15</p>
+        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo">Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m5}
@@ -2423,14 +2620,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 14 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 14 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 14 Standalone Essays · Five Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 15 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 15 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 15 Standalone Essays · Five Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Fourteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, and series–parallel conductance / Kirchhoff resistance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes." data-es="Catorce ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, y las cotas serie–paralelo con redes de Kirchhoff— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros y membranas biológicas a nanoescala.">Fourteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, and series–parallel conductance / Kirchhoff resistance sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Fifteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, and parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes." data-es="Quince ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, y el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros y membranas biológicas a nanoescala.">Fifteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, and parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
-        <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizontes y Relojes →</a>
+        <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="porosity-throat-conductance-sieve/" data-en="Read Movement V · ES.14 Porosity &amp; Conductance Sieves →" data-es="Leer Movimiento V · ES.14 Porosidad y Conductancia →">Read Movement V · ES.14 Porosity &amp; Conductance Sieves →</a>
+        <a class="tp-cta" href="diffusive-lag-penetration-sieve/" data-en="Read Movement V · ES.15 Diffusive Lag &amp; Reaction Sieves →" data-es="Leer Movimiento V · ES.15 Rezago Difusivo y Cribas →">Read Movement V · ES.15 Diffusive Lag &amp; Reaction Sieves →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
