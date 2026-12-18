@@ -12,19 +12,19 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Prize / Challenge**: GRAND CHALLENGE B.02 (P-1) · XPRIZE FINALISTS-ONLY + UNITARY MICROGRANTS
 - **Official Registry**: [Metriq.info Quantum Benchmark Registry (Self-Service)](https://metriq.info/)
 - **Governing Equation**: `P_L = 0.03 (p_phys / p_th)^((d+1)/2) · Q_phys = 2 · N_tiles · d² (d = 27 ⇒ P_L = 3.00 × 10⁻¹⁶)`
-- **Proof harness (computes the reference results; no planted-defect mode yet)**: `python bounties/bounty_p1_surface_code_femoco.py`
+- **Proof harness (computes the reference results; supports --planted-defect)**: `python bounties/bounty_p1_surface_code_femoco.py`
 - **Primary Scite Anchor DOI**: https://doi.org/10.1103/PhysRevA.86.032324 (Scite Report: https://scite.ai/reports/10.1103/PhysRevA.86.032324)
 
 ## 2. Falsification Rules
-1. Sub-Threshold Suppression Invariant: Fault-tolerant exponential suppression holds if and only if p_phys < p_th = 0.01; at p_phys ≥ p_th, increasing code distance d degrades rather than improves logical fidelity.
-2. Deep-Circuit Survival Ceiling: Simulating FeMoCo's 10¹⁰ Toffoli/T gates requires per-round logical error P_L < 10⁻¹²; at p_phys = 0.001 and d = 27, P_L = 3.00 × 10⁻¹⁶ passes with >3 orders of magnitude margin.
-3. Physical Qubit Footprint Conservation: Total physical qubits scale strictly as Q_phys = 2 × (N_data + N_factory) × d² = 2 × 294 × 27² = 428,652.
+1. Sub-Threshold Suppression Invariant: In this scaling model, exponential suppression with increasing odd distance d requires p_phys < p_th = 0.01; at p_phys ≥ p_th, widening the lattice fails the sub-threshold condition.
+2. Per-Round Error Ceiling: This folio's worked example requires per-round logical error P_L < 10⁻¹²; at p_phys = 0.001 and d = 27, P_L = 3.00 × 10⁻¹⁶ clears the ceiling by more than three orders of magnitude.
+3. Physical Qubit Footprint Conservation: With n_data_tiles ≥ 1 and n_factory_tiles ≥ 1, total physical qubits scale as Q_phys = 2 × (n_data_tiles + n_factory_tiles) × d² = 2 × 294 × 27² = 428,652 at the reference layout.
 
 ## 3. 4-Stage Formal Proof & Benchmark Mechanism
-- Stage 1: PySCF Active-Space Hamiltonian & Qubitization — Extract the 54-electron, 54-orbital FeMoCo active-space integrals in PySCF and compress the Coulomb tensor via tensor hypercontraction (THC) for qubitized walk operators.
-- Stage 2: Syndrome Extraction & Threshold Scaling in Stim — Sample stabilizer circuits at physical gate error p_phys = 10⁻³ against threshold p_th = 10⁻², achieving per-round suppression factor (p_phys / p_th) = 0.10.
-- Stage 3: Code Distance Selection for Deep Toffoli Circuits — Choose odd code distance d = 27 so the exponent (d+1)/2 = 14 drives P_L = 0.03 × 10⁻¹⁴ = 3.00 × 10⁻¹⁶ below the 10⁻¹² deep-circuit survival ceiling.
-- Stage 4: Active-Volume Tile & Magic-State Footprint — Sum 114 logical data/routing tiles and 180 magic-state distillation tiles (294 tiles × 2d² = 428,652 physical qubits).
+- Stage 1: Active-Space Problem Framing (External PySCF Context) — In electronic-structure workflows, packages such as PySCF extract the 54-electron, 54-orbital FeMoCo active-space integrals for qubitized walk operators (not executed by this folio's Python script).
+- Stage 2: Threshold Scaling Context (External Stim / Fowler Model) — Stabilizer simulators such as Stim sample syndrome circuits; this harness evaluates Fowler et al. (2012)'s phenomenological ratio (p_phys / p_th) = 0.10 at p_phys = 10⁻³ and p_th = 10⁻².
+- Stage 3: Code Distance Selection for Deep Toffoli Circuits — Choose odd code distance d = 27 so the exponent (d+1)/2 = 14 drives P_L = 0.03 × 10⁻¹⁴ = 3.00 × 10⁻¹⁶ below this folio's 10⁻¹² per-round logical error ceiling.
+- Stage 4: Illustrative Tile & Magic-State Footprint — Sum this folio's illustrative 114 logical data/routing tiles and 180 magic-state distillation tiles (294 tiles × 2d² = 428,652 physical qubits).
 
 ## 4. Reference Results Computed by the Harness (T0/T1)
 - **Logical Error / Round P_L**: `3.00 × 10⁻¹⁶ (at d = 27, p = 0.001)`
@@ -34,8 +34,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ## 5. Exact T0–T3 Truth Boundary
 ### Verified in Repository Today (T0/T1)
-- Zero-dependency surface-code threshold and FeMoCo active-volume resource estimator in bounties/bounty_p1_surface_code_femoco.py (< 0.05s runtime).
-- Re-evaluates the Fowler et al. (2012) logical error scaling formula; the 114 + 180 tile layout is this folio's illustrative choice, not a figure taken from Reiher et al. (2017).
+- Zero-dependency surface-code scaling and illustrative tile-footprint model in bounties/bounty_p1_surface_code_femoco.py (< 0.05s runtime), with strict input validation and --planted-defect negative controls.
+- Evaluates Fowler et al. (2012)'s phenomenological formula P_L = 0.03 (p_phys / p_th)^((d+1)/2) and Q_phys = 2 (N_data + N_factory) d²; the 114 + 180 tile layout is this folio's illustrative choice, not a figure taken from Reiher et al. (2017). The script does not run Stim, PySCF, PyMatching, or Lean 4.
 - Suitable as an open educational resource-estimation example, for instance for Unitary Foundation's Metriq.info registry.
 
 ### Open Global Prize Horizon (T2/T3)
