@@ -826,7 +826,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/essays/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -943,6 +943,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/porosity-throat-conductance-sieve/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/porosity-throat-conductance-sieve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/porosity-throat-conductance-sieve/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/essays/diffusive-lag-penetration-sieve/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/diffusive-lag-penetration-sieve/"/>
   </url>
   <url>
     <loc>https://informatico.ai/engineering/golf-gti/</loc>
@@ -1810,7 +1818,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/essays/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -1927,6 +1935,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/porosity-throat-conductance-sieve/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/porosity-throat-conductance-sieve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/porosity-throat-conductance-sieve/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/essays/diffusive-lag-penetration-sieve/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/diffusive-lag-penetration-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/diffusive-lag-penetration-sieve/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/engineering/golf-gti/</loc>
