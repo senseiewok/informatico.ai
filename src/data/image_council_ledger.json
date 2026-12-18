@@ -4,7 +4,7 @@
   "total_plates_replaced": 82,
   "magazine_plates_count": 82,
   "council_seats": [
-    "gemini-4-argon (Physical Specification & Structural Plausibility Seat)",
+    "gemini-4-carbon (Physical Specification & Structural Plausibility Seat; formerly gemini-4-argon, rerouted mid-Dec 2026)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
     "gemma4:31b-it-q4_K_M / qwen3.8:27b (Local VLM Anti-Hallucination & Zero-Text Gatekeeper)",
     "deterministic-pixel-verifier (1280x720 16:9, >45KB, Zero Synthetic Sine-Wave Overlay Verifier)"
