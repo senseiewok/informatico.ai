@@ -30,6 +30,7 @@ FOLIO = {'slug': 'b04',
            'ventana atmosférica de 8–13 μm permite explorar ambos mecanismos en un modelo educativo.',
  'governing_law': '∑ A_f n_f = 0 (3D context; model H = qL²/8f = 100 kN, 0 kg rebar fixed) · q_net = 158.0 ε_IR − q_atm − '
                   '(1 − R_sol) I_sol = 98.4 W/m² (ΔT = −5.2 °C)',
+ 'governing_law_latex': r"\sum A_f n_f = 0, \\ \left(H = \frac{q L^2}{8 f} = 100\;\mathrm{kN},\; 0\;\mathrm{kg\;rebar}\right), \\ q_{\mathrm{net}} = 158.0\,\varepsilon_{\mathrm{IR}} - q_{\mathrm{atm}} \\ - (1 - R_{\mathrm{sol}})I_{\mathrm{sol}} = 98.4\;\mathrm{W/m^2}, \\ (\Delta T = -5.2\,^\circ\mathrm{C})",
  'pass_pill_en': 'PASS · H = 100 kN · 98.4 W/m² (−5.2 °C)',
  'pass_pill_es': 'APROBADO · H = 100 kN · 98.4 W/m² (−5.2 °C)',
  'verifier_script': 'bounties/bounty_a1_graphic_statics_sky_cooling.py',

@@ -19,6 +19,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "μ ∇²u − (μ/κ)u = ∇p · φ_c = 0.5927 · u = −∇Φ + ∇×Ψ",
+        "governing_law_latex": "\\mu \\nabla^2 u - \\frac{\\mu}{\\kappa} u = \\nabla p, \\\\ \\varphi_c = 0.5927, \\quad u = -\\nabla \\Phi + \\nabla \\times \\Psi",
         "colophon": {
           "identifier": "E.01 · Brinkman & Percolation · CSI 03 30 00 / 07 16 00",
           "kernels": "μ ∇²u − (μ/κ)u = ∇p · Discrete Helmholtz-Hodge",
@@ -155,6 +156,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "τ = τ_0 + K γ̇^n · r_p / R = τ_0 / τ_w · ΔP/L = 2τ_w/R",
+        "governing_law_latex": "\\tau = \\tau_0 + K \\dot{\\gamma}^n, \\\\ \\frac{r_p}{R} = \\frac{\\tau_0}{\\tau_w}, \\quad \\frac{\\Delta P}{L} = \\frac{2\\tau_w}{R}",
         "colophon": {
           "identifier": "E.02 · Concrete Yield Rheology · CSI 03 30 00",
           "kernels": "τ = τ_0 + K γ̇^n · Herschel–Bulkley Plug Flow",
@@ -285,6 +287,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "δ_v = √(2ν/ω) · Z_s = ρ_0 c_0 ⇒ α = 1.0 · CSI 09 84 13",
+        "governing_law_latex": "\\delta_v = \\sqrt{\\frac{2\\nu}{\\omega}}, \\\\ Z_s = \\rho_0 c_0 \\Longrightarrow \\alpha = 1.0, \\quad \\mathrm{CSI\\;09\\;84\\;13}",
         "colophon": {
           "identifier": "E.03 · Acoustic Metamaterials & Viscothermal Damping · CSI 09 84 13",
           "kernels": "δ_v = √(2ν/ω) · Z_s = R_v + i ω M_a − i ρ c² / (ω V_cav)",
@@ -407,6 +410,7 @@
         "status_badge": "CIVIL & HVAC · REV 1.2",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "ε = NTU / (1 + NTU) · Bi_m = h_m δ_m / D_w · CSI 23 72 23",
+        "governing_law_latex": "\\varepsilon = \\frac{\\mathrm{NTU}}{1 + \\mathrm{NTU}}, \\\\ \\mathrm{Bi}_m = \\frac{h_m \\delta_m}{D_w}, \\quad \\mathrm{CSI\\;23\\;72\\;23}",
         "colophon": {
           "identifier": "E.04 · Coupled Heat & Mass Transfer · CSI 23 72 23",
           "kernels": "ε = NTU / (1 + NTU) (Balanced Counter-Current)",
@@ -531,6 +535,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "∂u/∂t = c_v ∂²u/∂z² · Q_ult = Q_skin + Q_toe · r_u = Δu / σ'_{v0}",
+        "governing_law_latex": "\\frac{\\partial u}{\\partial t} = c_v \\frac{\\partial^2 u}{\\partial z^2}, \\\\ Q_{\\mathrm{ult}} = Q_{\\mathrm{skin}} + Q_{\\mathrm{toe}}, \\quad r_u = \\frac{\\Delta u}{\\sigma'_{v0}}",
         "colophon": {
           "identifier": "E.05 · Geotechnical & Deep Foundations · Teaching Model",
           "kernels": "σ'_v = σ_v − u · ∂u/∂t = c_v ∂²u/∂z² · Assumed CFA Model",
@@ -653,6 +658,7 @@
         "status_badge": "CIVIL & SEISMIC · REV 1.2",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "M ü + C u̇ + F_s(u) = −M ü_g(t) · V_b = C_s W · μ_Δ = Δ_max / Δ_y",
+        "governing_law_latex": "M\\ddot{u} + C\\dot{u} + F_s(u) = -M\\ddot{u}_g(t), \\\\ V_b = C_s W, \\quad \\mu_\\Delta = \\frac{\\Delta_{\\max}}{\\Delta_y}",
         "colophon": {
           "identifier": "E.06 · Seismic Structural Dynamics · CSI 13 48 00",
           "kernels": "ASCE 7-22 Ch. 17 · Bilinear LRB Hysteresis · T_M = 2.85 s",
@@ -776,6 +782,7 @@
         "status_badge": "CIVIL & BRIDGE WIND · REV 1.1",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00",
+        "governing_law_latex": "\\zeta_{\\mathrm{net}} = \\zeta_s - \\frac{\\rho B^4}{2 I_\\alpha} A_2^*(K), \\\\ L_{\\mathrm{total}} = L_{\\mathrm{data}} + \\lambda_{\\mathrm{pde}}\\|R_{\\mathrm{pde}}\\|^2, \\quad \\mathrm{CSI\\;05\\;12\\;00}",
         "colophon": {
           "identifier": "E.07 · Bridge Aeroelastic Flutter & PINN SHM · CSI 05 12 00",
           "kernels": "Scanlan Flutter Derivatives A_2*(K), H_1*(K) · Euler–Bernoulli PINN Loss",
@@ -893,6 +900,7 @@
         "status_badge": "CIVIL & GEOTECH TUNNELING · REV 1.1",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "S(y) = S_max exp(−y² / 2i²) · V_s = V_L (π D² / 4) · i = K (z_0 − z) · CSI 31 71 19",
+        "governing_law_latex": "S(y) = S_{\\max}\\exp\\left(-\\frac{y^2}{2i^2}\\right), \\\\ V_s = V_L \\frac{\\pi D^2}{4}, \\\\ i = K(z_0 - z), \\\\ \\mathrm{CSI\\;31\\;71\\;19}",
         "colophon": {
           "identifier": "E.08 · EPB-TBM Tunneling & Peck–Mair Settlement · CSI 31 71 19",
           "kernels": "Peck–Mair Gaussian Trough · Anagnostou–Kovári Face Equilibrium · GNN Twin",
@@ -1014,6 +1022,7 @@
         "status_badge": "SELF-HEALING CONCRETE · REV 1.1",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "z(t) = √(γ r cos θ · t / 2μ) · ∂C/∂t = D_eff ∇²C − V_max C/(K_m + C) · CSI 03 30 00",
+        "governing_law_latex": "z(t) = \\sqrt{\\frac{\\gamma r \\cos\\theta \\cdot t}{2\\mu}}, \\\\ \\frac{\\partial C}{\\partial t} = D_{\\mathrm{eff}}\\nabla^2 C - \\frac{V_{\\max} C}{K_m + C}, \\quad \\mathrm{CSI\\;03\\;30\\;00}",
         "colophon": {
           "identifier": "E.09 · Self-Healing Bio-Concrete · CSI 03 30 00",
           "kernels": "Lucas–Washburn Imbibition · Michaelis–Menten CaCO₃ · Coda-Wave CWI",
@@ -1137,6 +1146,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "τ_0(t) = τ_{0,0} + A_thix t · H_plast = √3 τ_0(t)/(ρg) (von Mises)",
+        "governing_law_latex": "\\tau_0(t) = \\tau_{0,0} + A_{\\mathrm{thix}}\\,t, \\\\ H_{\\mathrm{plast}} = \\frac{\\sqrt{3}\\,\\tau_0(t)}{\\rho g}\\;(\\text{von Mises})",
         "colophon": {
           "identifier": "E.10 · 3D Concrete Printing Rheology & Buildability",
           "kernels": "Roussel Thixotropy A_thix · Suiker Elastic Buckling vs. Plastic Collapse",
@@ -1259,6 +1269,7 @@
         "status_badge": "TOPOLOGY & INERTER · REV 1.1",
         "primary_kernel": "tools/continuum_verify.py",
         "governing_law": "min_ρ c(ρ) = Uᵀ K(ρ) U · E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) · F_inerter = b (ü_2 − ü_1)",
+        "governing_law_latex": "\\min_\\rho c(\\rho) = U^{\\mathsf{T}} K(\\rho) U, \\\\ E_e(\\rho_e) = E_{\\min} + \\rho_e^p(E_0 - E_{\\min}), \\\\ F_{\\mathrm{inerter}} = b(\\ddot{u}_2 - \\ddot{u}_1)",
         "colophon": {
           "identifier": "E.11 · SIMP Topology Optimization & Inerter Damping · CSI 03 41 00",
           "kernels": "Bendsøe–Sigmund SIMP · Lazarov–Sigmund PDE Filter · Smith Inerter b",
@@ -1383,6 +1394,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "sup_u [L_f h(x) + L_g h(x) u] ≥ −α(h(x)) · M dΔω/dt + D Δω = P_m − P_e",
+        "governing_law_latex": "\\sup_u \\left[L_f h(x) + L_g h(x) u\\right] \\ge -\\alpha(h(x)), \\\\ M\\frac{d\\Delta\\omega}{dt} + D\\Delta\\omega = P_m - P_e",
         "colophon": {
           "identifier": "E.12 · RISC-V & Grid Control Barrier Functions",
           "kernels": "CBF h(x) ≥ 0 (Ames et al. 2017) · Swing Equation · Coq (Rocq) RV32I",
@@ -1498,6 +1510,7 @@
         "status_badge": "POROELASTIC GEOMECHANICS · REV 1.0",
         "primary_kernel": "skills/engineering/e13/verify_e13_biot_poroelasticity.py",
         "governing_law": "α = 1 − K_d / K_s · Δp_u = +B Δσ_mean · |τ| / (σ_n − α_fault(p_0 + Δp_inj)) < μ_f",
+        "governing_law_latex": "\\alpha = 1 - \\frac{K_d}{K_s}, \\quad \\Delta p_u = +B\\,\\Delta\\sigma_{\\mathrm{mean}}, \\\\ \\frac{|\\tau|}{\\sigma_n - \\alpha_{\\mathrm{fault}}(p_0 + \\Delta p_{\\mathrm{inj}})} < \\mu_f",
         "colophon": {
           "identifier": "E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.0",
           "kernels": "Biot 3D Consolidation (1941) · Rice–Cleary Skempton B (1976) · Mohr–Coulomb Fault Slip Margin",
@@ -1614,6 +1627,7 @@
         "status_badge": "VADOSE GEOMECHANICS · REV 1.0",
         "primary_kernel": "skills/engineering/e14/verify_e14_unsaturated_suction.py",
         "governing_law": "S_e = [1 + (α_vG ψ)^n]^(−m) · σ^s = −S_e ψ · FS = tan φ' / tan β + (c' − σ^s tan φ') / (γ z sin β cos β)",
+        "governing_law_latex": "S_e = \\left[1 + (\\alpha_{\\mathrm{vG}}\\psi)^n\\right]^{-m}, \\quad \\sigma^s = -S_e \\psi, \\\\ \\mathrm{FS} = \\frac{\\tan\\varphi'}{\\tan\\beta} + \\frac{c' - \\sigma^s \\tan\\varphi'}{\\gamma z \\sin\\beta \\cos\\beta}",
         "colophon": {
           "identifier": "E.14 · Unsaturated Suction Stress & Slope Margin · REV 1.0",
           "kernels": "van Genuchten SWCC (1980) · Mualem K_r (1976) · Lu–Godt–Wu Suction Stress (2010)",
@@ -1731,6 +1745,7 @@
         "status_badge": "FRACTURE MECHANICS · REV 1.0",
         "primary_kernel": "skills/engineering/e15/verify_e15_bazant_size_effect.py",
         "governing_law": "σ_N(D) = B f'_t / √(1 + D / D_0) · β_B = D / D_0 · G_f = (B f'_t)² D_0 g(α_0) / E' · c_f = D_0 g(α_0) / g'(α_0)",
+        "governing_law_latex": "\\sigma_N(D) = \\frac{B f'_t}{\\sqrt{1 + D/D_0}}, \\quad \\beta_B = \\frac{D}{D_0}, \\\\ G_f = \\frac{(B f'_t)^2 D_0\\,g(\\alpha_0)}{E'}, \\quad c_f = \\frac{D_0\\,g(\\alpha_0)}{g'(\\alpha_0)}",
         "colophon": {
           "identifier": "E.15 · Bažant Size Effect & Concrete Fracture · REV 1.0",
           "kernels": "Griffith LEFM (1921) · Hillerborg Fictitious Crack (1976) · Bažant Size Effect Law (1984, 1990)",
@@ -1848,6 +1863,7 @@
         "status_badge": "HYDRAULIC SCOUR · REV 1.0",
         "primary_kernel": "skills/engineering/e16/verify_e16_pier_scour_timescale.py",
         "governing_law": "y_s,SM = 2.5 a* f_1 f_2 f_3 · y_s,CSU = 2.0 K_1 K_2 K_3 y_1 (a* / y_1)^0.65 Fr_1^0.43 · K_t(t_d) = exp(−0.03 |(V_c / V_1) ln((t_d / 24) / t_e)|^1.6) · y_s(t_d) = K_t(t_d) y_s,SM",
+        "governing_law_latex": "y_{s,\\mathrm{SM}} = 2.5\\,a^* f_1 f_2 f_3, \\\\ y_{s,\\mathrm{CSU}} = 2.0\\,K_1 K_2 K_3 y_1 \\left(\\frac{a^*}{y_1}\\right)^{0.65} \\mathrm{Fr}_1^{0.43}, \\\\ K_t(t_d) = \\exp\\left(-0.03\\left|\\frac{V_c}{V_1}\\ln\\frac{t_d/24}{t_e}\\right|^{1.6}\\right), \\\\ y_s(t_d) = K_t(t_d)\\,y_{s,\\mathrm{SM}}",
         "colophon": {
           "identifier": "E.16 · Bridge Pier Scour & Flood Time-Scale Lag · REV 1.0",
           "kernels": "Shields Threshold (1936) · Melville Pier Scour (1997) · Melville–Chiew Time Scale (1999) · Sheppard–Melville (2014)",
@@ -1967,6 +1983,7 @@
         "status_badge": "CHLORIDE DIFFUSION · REV 1.0",
         "primary_kernel": "skills/engineering/e17/verify_e17_chloride_diffusion.py",
         "governing_law": "∂C/∂t = D(t) ∂²C/∂x² · D(s) = D_0 (t_0 / s)^m · τ_int(t) = [D_0 t_0^m / (1 − m)] (t^(1−m) − t_0^(1−m)) · C(x, Δt) = C_0 + (C_s − C_0) erfc(x / [2 √τ_int(t)])",
+        "governing_law_latex": "\\frac{\\partial C}{\\partial t} = D(t)\\frac{\\partial^2 C}{\\partial x^2}, \\quad D(s) = D_0\\left(\\frac{t_0}{s}\\right)^m, \\\\ \\tau_{\\mathrm{int}}(t) = \\frac{D_0 t_0^m}{1 - m}\\left(t^{1-m} - t_0^{1-m}\\right), \\\\ C(x, \\Delta t) = C_0 + (C_s - C_0)\\,\\mathrm{erfc}\\left(\\frac{x}{2\\sqrt{\\tau_{\\mathrm{int}}(t)}}\\right)",
         "colophon": {
           "identifier": "E.17 · Marine Concrete Chloride Diffusion & Aging Integral · REV 1.0",
           "kernels": "Fickian Semi-Infinite Error Function · Kirchhoff Time-Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
@@ -2083,6 +2100,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "H = qL² / (8f) (q = 24 kN/m, L = 18 m assumed) · |e| ≤ t/6",
+        "governing_law_latex": "H = \\frac{q L^2}{8 f}, \\\\ (q = 24\\;\\mathrm{kN/m},\\; L = 18\\;\\mathrm{m}\\;\\text{assumed}), \\\\ |e| \\le \\frac{t}{6}",
         "colophon": {
           "identifier": "A.01 · Vaults & Thermal Nodes · Teaching Model",
           "kernels": "1:50 Vault Section + Illustrative 1:5 Springer Node",
@@ -2216,6 +2234,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "M_lap = V_lap a (1 − λ) (a = λL, L = 1.493 m assumed) · τ_d ≤ k_v f_{v,d}",
+        "governing_law_latex": "M_{\\mathrm{lap}} = V_{\\mathrm{lap}}\\,a(1 - \\lambda), \\\\ (a = \\lambda L,\\; L = 1.493\\;\\mathrm{m}\\;\\text{assumed}), \\\\ \\tau_d \\le k_v f_{v,d}",
         "colophon": {
           "identifier": "A.02 · Reciprocal Timber Gridshells · Teaching Model",
           "kernels": "1:50 Nexorade Bay + 1:5 Notched Lap Joint (Illustrative)",
@@ -2340,6 +2359,7 @@
         "status_badge": "REDATED REV 1.3",
         "primary_kernel": "tools/tectonic_verify.py",
         "governing_law": "Δp_stack = ρ_0 g H (ΔT / T_ext) · g_tot = 0.11 (assumed)",
+        "governing_law_latex": "\\Delta p_{\\mathrm{stack}} = \\rho_0 g H \\frac{\\Delta T}{T_{\\mathrm{ext}}}, \\\\ g_{\\mathrm{tot}} = 0.11\\;(\\text{assumed})",
         "colophon": {
           "identifier": "A.03 · Facade Thermodynamics",
           "kernels": "1:50 Multi-Story Shaft + 1:5 Damper Sill",
@@ -2471,6 +2491,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "T_tie = V_p · (a / c) · b − 3j + 6 = s − m · τ_pod ≪ τ_frame",
+        "governing_law_latex": "T_{\\mathrm{tie}} = V_p \\frac{a}{c}, \\\\ b - 3j + 6 = s - m, \\quad \\tau_{\\mathrm{pod}} \\ll \\tau_{\\mathrm{frame}}",
         "colophon": {
           "identifier": "A.04 · Archigram to High-Tech Exoskeletons · Teaching Model",
           "kernels": "Gerberette Lever T_tie = V_p(a/c) · Maxwell-Calladine Count · Shearing Layers",
@@ -2673,6 +2694,7 @@
           }
         ],
         "governing_law": "T_60 = 0.161V / [−S ln(1−α)] · STI = 0.74",
+        "governing_law_latex": "T_{60} = \\frac{0.161\\,V}{-S\\ln(1 - \\alpha)}, \\\\ \\mathrm{STI} = 0.74",
         "volume": 3,
         "volume_code": "VOL. 03",
         "reading_time": "22 MIN READ",
@@ -2705,6 +2727,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "C_out = C* + (C_in − C*)e^(−kτ) (C* = 3.0 mg/L, k = 1.12 d⁻¹ assumed) · 0.12 H_UV Log UV-C",
+        "governing_law_latex": "C_{\\mathrm{out}} = C^* + (C_{\\mathrm{in}} - C^*)e^{-k\\tau}, \\\\ (C^* = 3.0\\;\\mathrm{mg/L},\\; k = 1.12\\;\\mathrm{d}^{-1}\\;\\text{assumed}), \\\\ 0.12\\,H_{\\mathrm{UV}}\\;\\text{Log UV-C}",
         "colophon": {
           "identifier": "A.06 · Hydro-Tectonics · Teaching Model",
           "kernels": "Kadlec–Knight k-C* Model · Single-Slope 0.12 H_UV Log UV-C",
@@ -2822,6 +2845,7 @@
         "status_badge": "CHROMATIC ARCHITECTURE · REV 1.1",
         "primary_kernel": "tools/tectonic_verify.py",
         "governing_law": "K/S = (1 − R_∞)² / (2 R_∞) · B(x,λ) = E(x,λ) + ρ(x,λ) ∫ B(y,λ) F(x,y) dA_y · CSI 09 24 00",
+        "governing_law_latex": "\\frac{K}{S} = \\frac{(1 - R_\\infty)^2}{2 R_\\infty}, \\\\ B(x,\\lambda) = E(x,\\lambda) \\\\ + \\rho(x,\\lambda)\\int B(y,\\lambda) F(x,y)\\,dA_y, \\\\ \\mathrm{CSI\\;09\\;24\\;00}",
         "colophon": {
           "identifier": "A.07 · Barragán Chromatic Tectonics & Radiosity · CSI 09 24 00",
           "kernels": "Kubelka–Munk Two-Flux Law · Fredholm Diffuse Radiosity",
@@ -2940,6 +2964,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "P_net = P_rad(T) − P_atm(T_a) − (1 − R_sol)I_sol − h_c(T_a − T) · s(t) = 2λ_s√(α t) · CSI 07 54 00",
+        "governing_law_latex": "P_{\\mathrm{net}} = P_{\\mathrm{rad}}(T) - P_{\\mathrm{atm}}(T_a) \\\\ - (1 - R_{\\mathrm{sol}})I_{\\mathrm{sol}} - h_c(T_a - T), \\\\ s(t) = 2\\lambda_s\\sqrt{\\alpha t}, \\\\ \\mathrm{CSI\\;07\\;54\\;00}",
         "colophon": {
           "identifier": "A.08 · Photonic Sky-Cooling & Stefan PCM · Teaching Model",
           "kernels": "Simplified 8–13 μm Sky Balance · Separate Stefan PCM Sketch",
@@ -3056,6 +3081,7 @@
         "status_badge": "HYGROSCOPIC TIMBER · REV 1.1",
         "primary_kernel": "tools/tectonic_verify.py",
         "governing_law": "κ = 6(1+m)² Δα ΔMC / [h (3(1+m)² + (1+mn)(m² + 1/mn))] · EN 1995-1-1 · CSI 06 18 00",
+        "governing_law_latex": "\\kappa = \\frac{6(1 + m)^2\\,\\Delta\\alpha\\,\\Delta\\mathrm{MC}}{h\\left[3(1 + m)^2 + (1 + m n)\\left(m^2 + \\frac{1}{m n}\\right)\\right]}, \\\\ \\text{EN 1995-1-1}, \\quad \\mathrm{CSI\\;06\\;18\\;00}",
         "colophon": {
           "identifier": "A.09 · Hygroscopic Timber Skins & Timoshenko Curvature · CSI 06 18 00",
           "kernels": "Timoshenko Bilayer Curvature · Orthotropic Wood Sorption (α_T vs. α_L)",
@@ -3180,6 +3206,7 @@
         "kernel_verdict": "Not independently verified",
         "kernel_verdict_es": "Sin verificación independiente",
         "governing_law": "tan(γ_2/2) = cos α · tan(γ_1/2) · ν_xy = −tan² φ < 0 · Kawasaki ∑ α_{2i} = π · CSI 10 71 13",
+        "governing_law_latex": "\\tan\\frac{\\gamma_2}{2} = \\cos\\alpha \\cdot \\tan\\frac{\\gamma_1}{2}, \\\\ \\nu_{xy} = -\\tan^2\\varphi < 0, \\\\ \\sum \\alpha_{2i} = \\pi, \\\\ \\mathrm{CSI\\;10\\;71\\;13}",
         "colophon": {
           "identifier": "A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model",
           "kernels": "Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ",
@@ -3295,6 +3322,7 @@
         "status_badge": "3D STATICS + SKY-COOLING · REV 1.6",
         "primary_kernel": "tools/tectonic_verify.py",
         "governing_law": "σ_xx = Φ_yy · σ_yy = Φ_xx · Φ_xx, Φ_yy < 0, det(H_Φ) > 0 (2D Airy) · N_i ∝ A_i^* (3D) · q_net(T_a)",
+        "governing_law_latex": "\\sigma_{xx} = \\Phi_{yy}, \\quad \\sigma_{yy} = \\Phi_{xx}, \\\\ \\Phi_{xx}, \\Phi_{yy} < 0, \\quad \\det(H_\\Phi) > 0\\;(\\text{2D Airy}), \\\\ N_i \\propto A_i^*\\;(\\text{3D}), \\quad q_{\\mathrm{net}}(T_a)",
         "colophon": {
           "identifier": "A.11 · 3D Polyhedral Graphic Statics & Sky-Cooling Vaults · REV 1.6",
           "kernels": "2D Airy Concavity (Φ_xx, Φ_yy < 0, det(H_Φ) > 0) · 3D Dual Polyhedra (Γ ↔ Γ^*) · 8–13 μm Cooling",
@@ -3430,6 +3458,7 @@
         "status_badge": "TENSEGRITY & SKY-COOL · REV 1.1",
         "primary_kernel": "tools/tectonic_verify.py",
         "governing_law": "A t = f · K_T = K_E + K_G(t_0) ≻ 0 · q_net(T_a) = q_sky_net(T_a) − (1 − R_solar) I_sun",
+        "governing_law_latex": "A t = f, \\quad K_T = K_E + K_G(t_0) \\succ 0, \\\\ q_{\\mathrm{net}}(T_a) = q_{\\mathrm{sky,net}}(T_a) - (1 - R_{\\mathrm{solar}}) I_{\\mathrm{sun}}",
         "colophon": {
           "identifier": "A.12 · Tensegrity Frameworks & Exterior 8–13 μm Sky-Cooling Pairing",
           "kernels": "Pellegrino–Calladine Equilibrium Subspaces (s ≥ 1, m ≥ 0) · Prestress Stiffness K_G(t_0) · Exterior 8–13 μm Arithmetic",
@@ -3551,6 +3580,7 @@
         "status_badge": "ISLER SHELL BUCKLING · REV 1.0",
         "primary_kernel": "skills/architecture/a13/verify_a13_isler_buckling.py",
         "governing_law": "R = (L² + 4f²)/(8f) · σ_mem = q R / (2t) · p_cr^cl = 2E / √(3(1−ν²)) · (t/R)² · p_cr^act = γ_kd · p_cr^cl",
+        "governing_law_latex": "R = \\frac{L^2 + 4 f^2}{8 f}, \\quad \\sigma_{\\mathrm{mem}} = \\frac{q R}{2 t}, \\\\ p_{\\mathrm{cr}}^{\\mathrm{cl}} = \\frac{2 E}{\\sqrt{3(1 - \\nu^2)}}\\left(\\frac{t}{R}\\right)^2, \\quad p_{\\mathrm{cr}}^{\\mathrm{act}} = \\gamma_{\\mathrm{kd}}\\,p_{\\mathrm{cr}}^{\\mathrm{cl}}",
         "colophon": {
           "identifier": "A.13 · Heinz Isler Funicular Thin-Shell Domes & Imperfection Knockdowns · REV 1.0",
           "kernels": "Inverted-Hanging Membrane Analogy · Zoelly Classical Shell Buckling · Imperfection Knockdown Curve",
@@ -3666,6 +3696,7 @@
         "status_badge": "CANDELA HYPAR SHELL · REV 1.0",
         "primary_kernel": "skills/architecture/a14/verify_a14_candela_hypar.py",
         "governing_law": "z = (h / (a b)) x y · N_xy = (q_0 a b) / (2 h) · σ_1 = +N_xy / t · σ_2 = -N_xy / t · M_x = M_y = 0",
+        "governing_law_latex": "z = \\frac{h}{a b}\\,x y, \\quad N_{xy} = \\frac{q_0 a b}{2 h}, \\\\ \\sigma_1 = +\\frac{N_{xy}}{t}, \\quad \\sigma_2 = -\\frac{N_{xy}}{t}, \\quad M_x = M_y = 0",
         "colophon": {
           "identifier": "A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.0",
           "kernels": "Doubly-Ruled Hypar Saddle · Pucher Flat-Projection Shear · 45-Degree Principal Arch-Tie Field",
@@ -3783,6 +3814,7 @@
         "status_badge": "FORCE DENSITY NET · REV 1.0",
         "primary_kernel": "skills/architecture/a15/verify_a15_force_density_net.py",
         "governing_law": "q_j = s_j / l_j · D x = p − D_f x_f · D = Cᵀ Q C · s_j = q_j l_j · ∇²z = −w / q (z = sag measured downward, continuous limit)",
+        "governing_law_latex": "q_j = \\frac{s_j}{l_j}, \\quad D x = p - D_f x_f, \\quad D = C^{\\mathsf{T}} Q C, \\\\ s_j = q_j l_j, \\quad \\nabla^2 z = -\\frac{w}{q}",
         "colophon": {
           "identifier": "A.15 · Cable Nets & the Force Density Method · REV 1.0",
           "kernels": "Branch–Node Matrix C · Force Density Matrix D = CᵀQC · Discrete Poisson Sag · Fourier Membrane Limit",
@@ -3899,6 +3931,7 @@
         "status_badge": "DYNAMIC RELAXATION · REV 1.0",
         "primary_kernel": "skills/architecture/a16/verify_a16_dynamic_relaxation.py",
         "governing_law": "m dv/dt = R(z) = w a² − D z · Δt < Δt_max = 2 √(m / λ_max) · λ_max = 4 q (1 + cos(π / N)) (z = sag measured downward)",
+        "governing_law_latex": "m\\frac{dv}{dt} = R(z) = w a^2 - D z, \\\\ \\Delta t < \\Delta t_{\\max} = 2\\sqrt{\\frac{m}{\\lambda_{\\max}}}, \\\\ \\lambda_{\\max} = 4 q\\left(1 + \\cos\\frac{\\pi}{N}\\right)",
         "colophon": {
           "identifier": "A.16 · Dynamic Relaxation & Kinetic Damping · REV 1.0",
           "kernels": "Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit",
@@ -4017,6 +4050,7 @@
         "status_badge": "ELASTIC GRIDSHELL · REV 1.0",
         "primary_kernel": "skills/architecture/a17/verify_a17_elastic_gridshell.py",
         "governing_law": "∂²γ/(∂u ∂v) = −(1/R²) sin γ · σ_biax,max = (E_0/2)(d/R + b |κ_g|_max) · (EI)_eff = 2 E_0 (I_1 + γ_eff A_1 a_sym²) · p_cr^act = γ_kd (4/R²) √(B_m D_eff)",
+        "governing_law_latex": "\\frac{\\partial^2 \\gamma}{\\partial u\\,\\partial v} = -\\frac{1}{R^2}\\sin\\gamma, \\\\ \\sigma_{\\mathrm{biax,\\max}} = \\frac{E_0}{2}\\left(\\frac{d}{R} + b|\\kappa_g|_{\\max}\\right), \\\\ (EI)_{\\mathrm{eff}} = 2 E_0(I_1 + \\gamma_{\\mathrm{eff}} A_1 a_{\\mathrm{sym}}^2), \\\\ p_{\\mathrm{cr}}^{\\mathrm{act}} = \\gamma_{\\mathrm{kd}}\\frac{4}{R^2}\\sqrt{B_m D_{\\mathrm{eff}}}",
         "colophon": {
           "identifier": "A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.0",
           "kernels": "3D Sphere Compass Net & Chebyshev Sine-Gordon PDE · Grid-Wide Biaxial Forming Stress · Double-Layer Interlayer-Slip Stiffening",
@@ -5583,6 +5617,7 @@
         "status_badge": "NEURAL SURROGATE DRIFT · REV 1.0",
         "primary_kernel": "skills/physics/p13/verify_p13_neural_weather_surrogate.py",
         "governing_law": "ω_k = k U_* − β_* k / (k² + k_d²) · E = Σ |q_k|² / (k² + k_d²) · Z = Σ |q_k|² · g_CN(k, Δt) = (1 − i ω_k Δt / 2) / (1 + i ω_k Δt / 2)",
+        "governing_law_latex": "\\omega_k = k U_* - \\frac{\\beta_* k}{k^2 + k_d^2}, \\\\ E = \\sum \\frac{|q_k|^2}{k^2 + k_d^2}, \\quad Z = \\sum |q_k|^2, \\\\ g_{\\mathrm{CN}}(k, \\Delta t) = \\frac{1 - i\\,\\omega_k \\Delta t / 2}{1 + i\\,\\omega_k \\Delta t / 2}",
         "colophon": {
           "identifier": "P.13 · Neural Weather Surrogates & Conservation Drift · DOI 10.1126/science.adi2336 · REV 1.0",
           "kernels": "1.5-Layer QG Potential Vorticity Dispersion · Unitary Cayley Core vs. Physical-Space DFT+RK4 · Dual Energy–Enstrophy Guard & Energy-Only Rescaling Trap",
@@ -7655,6 +7690,7 @@
         "status_badge": "DISCRETE GEOMETRY BOUNDS · REV 1.0",
         "primary_kernel": "skills/math/m17/verify_m17_plane_chromatic.py",
         "governing_law": "5 ≤ χ(ℝ²) ≤ 7 · d_in = d < 1 < d_same = (√7 / 2) d  ⇔  d ∈ (2 / √7, 1) · L_tip(θ) = 2 √3 sin(θ / 2) = 1 at θ* = 2 arcsin(1 / (2 √3))",
+        "governing_law_latex": "5 \\le \\chi(\\mathbb{R}^2) \\le 7, \\\\ d_{\\mathrm{in}} = d < 1 < d_{\\mathrm{same}} = \\frac{\\sqrt{7}}{2}\\,d \\iff d \\in \\left(\\frac{2}{\\sqrt{7}}, 1\\right), \\\\ L_{\\mathrm{tip}}(\\theta) = 2\\sqrt{3}\\sin\\frac{\\theta}{2} = 1 \\;\\text{at}\\; \\theta^* = 2\\arcsin\\frac{1}{2\\sqrt{3}}",
         "colophon": {
           "identifier": "M.17 · Chromatic Number of the Plane & Hadwiger–Nelson Bounds · REV 1.0",
           "kernels": "Moser Spindle (7v, 11e) · Golomb Graph (10v, 18e) · 7-Color Hexagonal Tiling Gap · Exhaustive Backtracking",
@@ -7773,6 +7809,7 @@
         "status_badge": "INCIDENCE GEOMETRY BOUNDS · REV 1.0",
         "primary_kernel": "skills/math/m18/verify_m18_distinct_distances.py",
         "governing_law": "Ω(n / log n) ≤ g(n) ≤ O(n / √log n) · d_sq² = Δx² + Δy² · d_hex² = Δa² + Δa Δb + Δb² · D(P) ≥ n²(n − 1)² / Q(P)",
+        "governing_law_latex": "\\Omega\\left(\\frac{n}{\\log n}\\right) \\le g(n) \\le O\\left(\\frac{n}{\\sqrt{\\log n}}\\right), \\\\ d_{\\mathrm{sq}}^2 = \\Delta x^2 + \\Delta y^2, \\\\ d_{\\mathrm{hex}}^2 = \\Delta a^2 + \\Delta a\\,\\Delta b + \\Delta b^2, \\\\ D(P) \\ge \\frac{n^2(n - 1)^2}{Q(P)}",
         "colophon": {
           "identifier": "M.18 · Planar Distinct Distances & 3D Rigid-Motion Line Lifts · REV 1.0",
           "kernels": "Square Grid S_m · Eisenstein Hexagon H_R · Cauchy–Schwarz Quadruples · Rational 3D SE+(2) Line Lift",

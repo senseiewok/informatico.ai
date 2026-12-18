@@ -26,6 +26,7 @@ FOLIO = {
     'status_badge': 'CANDELA HYPAR SHELL · REV 1.0',
     'primary_kernel': 'skills/architecture/a14/verify_a14_candela_hypar.py',
     'governing_law': 'z = (h / (a b)) x y · N_xy = (q_0 a b) / (2 h) · σ_1 = +N_xy / t · σ_2 = -N_xy / t · M_x = M_y = 0',
+    'governing_law_latex': r"z = \frac{h}{a b}\,x y, \quad N_{xy} = \frac{q_0 a b}{2 h}, \\ \sigma_1 = +\frac{N_{xy}}{t}, \quad \sigma_2 = -\frac{N_{xy}}{t}, \quad M_x = M_y = 0",
     'colophon': {
         'identifier': 'A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.0',
         'kernels': 'Doubly-Ruled Hypar Saddle · Pucher Flat-Projection Shear · 45-Degree Principal Arch-Tie Field',

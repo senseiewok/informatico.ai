@@ -95,6 +95,7 @@ FOLIO = {
     'governing_law': (
         'C_out = C* + (C_in − C*)e^(−kτ) (C* = 3.0 mg/L, k = 1.12 d⁻¹ assumed) · 0.12 H_UV Log UV-C'
     ),
+    'governing_law_latex': r"C_{\mathrm{out}} = C^* + (C_{\mathrm{in}} - C^*)e^{-k\tau}, \\ (C^* = 3.0\;\mathrm{mg/L},\; k = 1.12\;\mathrm{d}^{-1}\;\text{assumed}), \\ 0.12\,H_{\mathrm{UV}}\;\text{Log UV-C}",
     'colophon': {
         'identifier': 'A.06 · Hydro-Tectonics · Teaching Model',
         'kernels': 'Kadlec–Knight k-C* Model · Single-Slope 0.12 H_UV Log UV-C',

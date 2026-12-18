@@ -52,6 +52,7 @@ FOLIO = {
         'ω_k = k U_* − β_* k / (k² + k_d²) · E = Σ |q_k|² / (k² + k_d²) · Z = Σ |q_k|² · '
         'g_CN(k, Δt) = (1 − i ω_k Δt / 2) / (1 + i ω_k Δt / 2)'
     ),
+    'governing_law_latex': r"\omega_k = k U_* - \frac{\beta_* k}{k^2 + k_d^2}, \\ E = \sum \frac{|q_k|^2}{k^2 + k_d^2}, \quad Z = \sum |q_k|^2, \\ g_{\mathrm{CN}}(k, \Delta t) = \frac{1 - i\,\omega_k \Delta t / 2}{1 + i\,\omega_k \Delta t / 2}",
     'colophon': {
         'identifier': 'P.13 · Neural Weather Surrogates & Conservation Drift · DOI 10.1126/science.adi2336 · REV 1.0',
         'kernels': (

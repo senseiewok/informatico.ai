@@ -32,6 +32,7 @@ FOLIO = {'slug': 'b05',
            'destila trayectorias ruidosas en ecuaciones diferenciales compactas y legibles.',
  'governing_law': 'u_t = −1.00 u·u_x + 0.10 u_xx (∀ |ξ_k| < λ = 0.05 ⇒ ξ_k = 0) · L_MDL = (N/2) '
                   'ln(MSE) + λ_MDL C_tree = −1073.45 nats (model value at σ = 0.02)',
+ 'governing_law_latex': r"u_t = -1.00\,u\,u_x + 0.10\,u_{xx}, \\ (\forall\,|\xi_k| < \lambda = 0.05 \Longrightarrow \xi_k = 0), \\ L_{\mathrm{MDL}} = \frac{N}{2}\ln(\mathrm{MSE}) + \lambda_{\mathrm{MDL}} C_{\mathrm{tree}}, \\ = -1073.45\;\mathrm{nats}\;(\text{model at }\sigma = 0.02)",
  'pass_pill_en': 'PASS · Support {u·u_x, u_xx} · MDL = −1073.5',
  'pass_pill_es': 'APROBADO · Soporte {u·u_x, u_xx} · MDL = −1073.5',
  'verifier_script': 'bounties/bounty_p2_pysr_pysindy_pde_discovery.py',

@@ -37,6 +37,7 @@ FOLIO = {
     'governing_law': (
         'h_sagitta = R (1 − cos(π / N)) · V_step = V_flange + V_boss = 43,200 mm³ · ΔV / V < 10⁻⁶'
     ),
+    'governing_law_latex': r"h_{\mathrm{sagitta}} = R\left(1 - \cos\frac{\pi}{N}\right), \\ V_{\mathrm{step}} = V_{\mathrm{flange}} + V_{\mathrm{boss}} = 43{,}200\;\mathrm{mm}^3, \\ \frac{\Delta V}{V} < 10^{-6}",
     'pass_pill_en': 'PASS · V = 43,200 mm³ · h_32 = 0.0722 mm · STEP (Part 21) + 3MF + GLB',
     'pass_pill_es': 'APROBADO · V = 43,200 mm³ · h_32 = 0.0722 mm · STEP (Part 21) + 3MF + GLB',
     'generator_script': 'skills/toolchain/x02/make_x02.py',

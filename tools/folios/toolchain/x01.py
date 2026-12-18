@@ -36,6 +36,7 @@ FOLIO = {
         'signo sin dependencias convierte exportaciones CAD opacas en registros geométricos auditables.'
     ),
     'governing_law': 'V = (1/6) ∑_{f ∈ F} v_0 · (v_1 × v_2) · χ = V − E + F = 2 − 2g · 3F = 2E',
+    'governing_law_latex': r"V = \frac{1}{6}\sum_{f \in F} v_0 \cdot (v_1 \times v_2), \\ \chi = V - E + F = 2 - 2g, \quad 3F = 2E",
     'pass_pill_en': 'PASS · χ = 2 · V = 24,000 mm³ · 4/4 FUZZ REJECTED',
     'pass_pill_es': 'APROBADO · χ = 2 · V = 24,000 mm³ · 4/4 FUZZ RECHAZADOS',
     'generator_script': 'skills/toolchain/x01/make_x01.py',

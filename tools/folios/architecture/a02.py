@@ -42,6 +42,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'M_lap = V_lap a (1 − λ) (a = λL, L = 1.493 m assumed) · τ_d ≤ k_v f_{v,d}',
+    'governing_law_latex': r"M_{\mathrm{lap}} = V_{\mathrm{lap}}\,a(1 - \lambda), \\ (a = \lambda L,\; L = 1.493\;\mathrm{m}\;\text{assumed}), \\ \tau_d \le k_v f_{v,d}",
     'colophon': {
         'identifier': 'A.02 · Reciprocal Timber Gridshells · Teaching Model',
         'kernels': '1:50 Nexorade Bay + 1:5 Notched Lap Joint (Illustrative)',

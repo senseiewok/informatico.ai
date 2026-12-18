@@ -34,6 +34,7 @@ FOLIO = {'slug': 'b06',
            '2025, DOI 10.1016/j.cpc.2024.109457).',
  'governing_law': 'Tr[Y] = Tr[Y³] = Tr[τ²Y] = Tr[λ²Y] = 0 · S_vN(L) = (c/6) ln(L) + s_1 = 0.8828 ≤ '
                   'ln(χ = 64) = 4.1589',
+ 'governing_law_latex': r"\mathrm{Tr}[Y] = \mathrm{Tr}[Y^3] = 0, \\ \mathrm{Tr}[\tau^2 Y] = \mathrm{Tr}[\lambda^2 Y] = 0, \\ S_{\mathrm{vN}}(L) = \frac{c}{6}\ln(L) + s_1 = 0.8828, \\ \le \ln(\chi = 64) = 4.1589",
  'pass_pill_en': 'PASS · Tr[Y³] = 0 · S_vN = 0.883 ≤ ln(64)',
  'pass_pill_es': 'APROBADO · Tr[Y³] = 0 · S_vN = 0.883 ≤ ln(64)',
  'verifier_script': 'bounties/bounty_m2_physlean_itensor_quantum_gauge.py',

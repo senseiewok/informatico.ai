@@ -41,6 +41,7 @@ FOLIO = {
         'H = q L² / (8 f) = 27.0 kN (q = 12 kN/m) · |e(x)| ≤ t / 6 = 66.67 mm · '
         'χ = 2 N_v = 14 · q_net(8–13 μm) ≥ 80 W/m²'
     ),
+    'governing_law_latex': r"H = \frac{q L^2}{8 f} = 27.0\;\mathrm{kN}\;(q = 12\;\mathrm{kN/m}), \\ |e(x)| \le \frac{t}{6} = 66.67\;\mathrm{mm}, \\ \chi = 2 N_v = 14, \\ q_{\mathrm{net}}(8\text{--}13\;\mu\mathrm{m}) \ge 80\;\mathrm{W/m^2}",
     'pass_pill_en': 'PASS · 7 VOUSSOIRS · χ = 14 · H = 27.0 kN · q_net = 98.4 W/m² · STEP+3MF+DXF+GLB',
     'pass_pill_es': 'APROBADO · 7 DOVELAS · χ = 14 · H = 27.0 kN · q_net = 98.4 W/m² · STEP+3MF+DXF+GLB',
     'generator_script': 'skills/toolchain/x03/make_x03.py',

@@ -25,6 +25,7 @@ FOLIO = {'folio_id': 'A.09',
  'primary_kernel': 'tools/tectonic_verify.py',
  'governing_law': 'κ = 6(1+m)² Δα ΔMC / [h (3(1+m)² + (1+mn)(m² + 1/mn))] · EN 1995-1-1 · CSI 06 '
                   '18 00',
+ 'governing_law_latex': r"\kappa = \frac{6(1 + m)^2\,\Delta\alpha\,\Delta\mathrm{MC}}{h\left[3(1 + m)^2 + (1 + m n)\left(m^2 + \frac{1}{m n}\right)\right]}, \\ \text{EN 1995-1-1}, \quad \mathrm{CSI\;06\;18\;00}",
  'colophon': {'identifier': 'A.09 · Hygroscopic Timber Skins & Timoshenko Curvature · CSI 06 18 00',
               'kernels': 'Timoshenko Bilayer Curvature · Orthotropic Wood Sorption (α_T vs. α_L)',
               'benchmarks': 'Model values: ΔMC = +6.0% · h = 6.0 mm · m = 2 · n = 10.6 ⇒ κ = 1.42 '

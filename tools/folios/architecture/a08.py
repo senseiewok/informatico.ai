@@ -74,6 +74,7 @@ FOLIO = {
         'P_net = P_rad(T) − P_atm(T_a) − (1 − R_sol)I_sol − h_c(T_a − T) · '
         's(t) = 2λ_s√(α t) · CSI 07 54 00'
     ),
+    'governing_law_latex': r"P_{\mathrm{net}} = P_{\mathrm{rad}}(T) - P_{\mathrm{atm}}(T_a) \\ - (1 - R_{\mathrm{sol}})I_{\mathrm{sol}} - h_c(T_a - T), \\ s(t) = 2\lambda_s\sqrt{\alpha t}, \\ \mathrm{CSI\;07\;54\;00}",
     'colophon': {
         'identifier': 'A.08 · Photonic Sky-Cooling & Stefan PCM · Teaching Model',
         'kernels': 'Simplified 8–13 μm Sky Balance · Separate Stefan PCM Sketch',

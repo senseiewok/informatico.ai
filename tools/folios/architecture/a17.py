@@ -53,6 +53,7 @@ FOLIO = {
         '∂²γ/(∂u ∂v) = −(1/R²) sin γ · σ_biax,max = (E_0/2)(d/R + b |κ_g|_max) · '
         '(EI)_eff = 2 E_0 (I_1 + γ_eff A_1 a_sym²) · p_cr^act = γ_kd (4/R²) √(B_m D_eff)'
     ),
+    'governing_law_latex': r"\frac{\partial^2 \gamma}{\partial u\,\partial v} = -\frac{1}{R^2}\sin\gamma, \\ \sigma_{\mathrm{biax,\max}} = \frac{E_0}{2}\left(\frac{d}{R} + b|\kappa_g|_{\max}\right), \\ (EI)_{\mathrm{eff}} = 2 E_0(I_1 + \gamma_{\mathrm{eff}} A_1 a_{\mathrm{sym}}^2), \\ p_{\mathrm{cr}}^{\mathrm{act}} = \gamma_{\mathrm{kd}}\frac{4}{R^2}\sqrt{B_m D_{\mathrm{eff}}}",
     'colophon': {
         'identifier': 'A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.0',
         'kernels': (

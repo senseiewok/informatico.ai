@@ -25,6 +25,7 @@ FOLIO = {
     'status_badge': 'FORCE DENSITY NET · REV 1.0',
     'primary_kernel': 'skills/architecture/a15/verify_a15_force_density_net.py',
     'governing_law': 'q_j = s_j / l_j · D x = p − D_f x_f · D = Cᵀ Q C · s_j = q_j l_j · ∇²z = −w / q (z = sag measured downward, continuous limit)',
+    'governing_law_latex': r"q_j = \frac{s_j}{l_j}, \quad D x = p - D_f x_f, \quad D = C^{\mathsf{T}} Q C, \\ s_j = q_j l_j, \quad \nabla^2 z = -\frac{w}{q}",
     'colophon': {
         'identifier': 'A.15 · Cable Nets & the Force Density Method · REV 1.0',
         'kernels': 'Branch–Node Matrix C · Force Density Matrix D = CᵀQC · Discrete Poisson Sag · Fourier Membrane Limit',

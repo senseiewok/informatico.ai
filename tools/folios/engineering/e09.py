@@ -25,6 +25,7 @@ FOLIO = {'folio_id': 'E.09',
  'primary_kernel': 'tools/continuum_verify.py',
  'governing_law': 'z(t) = √(γ r cos θ · t / 2μ) · ∂C/∂t = D_eff ∇²C − V_max C/(K_m + C) · CSI 03 '
                   '30 00',
+ 'governing_law_latex': r"z(t) = \sqrt{\frac{\gamma r \cos\theta \cdot t}{2\mu}}, \\ \frac{\partial C}{\partial t} = D_{\mathrm{eff}}\nabla^2 C - \frac{V_{\max} C}{K_m + C}, \quad \mathrm{CSI\;03\;30\;00}",
  'colophon': {'identifier': 'E.09 · Self-Healing Bio-Concrete · CSI 03 30 00',
               'kernels': 'Lucas–Washburn Imbibition · Michaelis–Menten CaCO₃ · Coda-Wave CWI',
               'benchmarks': 'Model: w_0 = 0.30 mm → w_rem = 0.018 mm (94.0% closure, illustrative) ⇒ '

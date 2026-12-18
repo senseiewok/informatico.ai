@@ -1191,6 +1191,37 @@ def render_folio_crossword_section(slug: str, folio_id: str) -> str:
 
 
 
+def _render_theorem_eq_and_gloss(slug: str, folio: dict, gov_law_fallback: str | None = None) -> str:
+    """Render style-free MathML Core governing equation + bilingual plain-language gloss inside .tp-theorem-box."""
+    try:
+        from tools.law_glosses import resolve_law_gloss
+    except ImportError:
+        from law_glosses import resolve_law_gloss
+
+    gov_law_latex = folio.get("governing_law_latex")
+    if gov_law_latex:
+        eq_html = (
+            f'<p class="tp-theorem-eq tp-theorem-eq--mathml">'
+            f'{get_cached_mathml(slug, gov_law_latex)}</p>'
+        )
+    else:
+        fallback = gov_law_fallback if gov_law_fallback is not None else esc(folio["governing_law"])
+        eq_html = f'<p class="tp-theorem-eq"><code>{fallback}</code></p>'
+
+    gloss_en = resolve_law_gloss(folio, "en")
+    gloss_es = resolve_law_gloss(folio, "es") or gloss_en
+    if gloss_en:
+        gloss_html = (
+            f'\n              <p class="tp-theorem-gloss" '
+            f'data-en="In plain words: {esc(gloss_en)}." '
+            f'data-es="En palabras simples: {esc(gloss_es)}.">'
+            f'In plain words: {esc(gloss_en)}.</p>'
+        )
+    else:
+        gloss_html = ""
+    return eq_html + gloss_html
+
+
 def render_multi_chapter_monograph_sections(
     pillar: str,
     slug: str,
@@ -1302,14 +1333,7 @@ def render_multi_chapter_monograph_sections(
             f"{_ii1_tail(py_ver_rel)}."
         )
 
-    gov_law_latex = folio.get("governing_law_latex")
-    if gov_law_latex:
-        gov_law_block_html = (
-            f'<p class="tp-theorem-eq tp-theorem-eq--mathml">'
-            f'{get_cached_mathml(slug, gov_law_latex)}</p>'
-        )
-    else:
-        gov_law_block_html = f'<p class="tp-theorem-eq"><code>{gov_law}</code></p>'
+    gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
 
     act2_proof_spine_html = f"""
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation">
@@ -4432,7 +4456,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             <h3 data-en="&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator" data-es="&sect; II.1 &middot; Enunciado Formal, Variedad de Espacio de Estados y Operador Gobernante">&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator</h3>
             <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
               <span class="tp-kicker" data-en="CANONICAL GOVERNING OPERATOR &middot; BOUNTY {esc(fid)} ({esc(bid)})" data-es="OPERADOR GOBERNANTE CANÓNICO &middot; RETO {esc(fid)} ({esc(bid)})">CANONICAL GOVERNING OPERATOR &middot; BOUNTY {esc(fid)} ({esc(bid)})</span>
-              <p class="tp-theorem-eq"><code>{esc(bounty['governing_law'])}</code></p>
+              {_render_theorem_eq_and_gloss(slug, bounty)}
               <p class="tp-theorem-meta"><strong>Related prize (context only):</strong> <span data-en="{esc(bounty['badge_en'])}" data-es="{esc(bounty['badge_es'])}">{esc(bounty['badge_en'])}</span> &middot; <strong>Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong>Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
             </div>
             <p>
@@ -5677,7 +5701,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             <h3 data-en="&sect; II.1 &middot; Governing Geometric Law, Manifold Topology &amp; Provenance Contract" data-es="&sect; II.1 &middot; Ley Geométrica Gobernante, Topología de Variedad y Contrato de Procedencia">&sect; II.1 &middot; Governing Geometric Law, Manifold Topology &amp; Provenance Contract</h3>
             <div class="tp-theorem-box" role="region" aria-label="Formal Governing Law and Verification Anchor">
               <span class="tp-kicker" data-en="CANONICAL GEOMETRY OPERATOR &middot; TOOLBOX {esc(fid)} ({esc(tid)})" data-es="OPERADOR GEOMÉTRICO CANÓNICO &middot; HERRAMIENTA {esc(fid)} ({esc(tid)})">CANONICAL GEOMETRY OPERATOR &middot; TOOLBOX {esc(fid)} ({esc(tid)})</span>
-              <p class="tp-theorem-eq"><code>{esc(tool['governing_law'])}</code></p>
+              {_render_theorem_eq_and_gloss(slug, tool)}
               <p class="tp-theorem-meta"><strong>Generator:</strong> <code>{esc(gen_rel)}</code> &middot; <strong>Verifier:</strong> <code>{esc(verifier_rel)}</code> &middot; <strong>Primary Anchor:</strong> <code>DOI {doi_raw}</code></p>
             </div>
             <p>

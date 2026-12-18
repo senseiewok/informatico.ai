@@ -45,6 +45,7 @@ FOLIO = {
         'y_s,SM = 2.5 a* f_1 f_2 f_3 · y_s,CSU = 2.0 K_1 K_2 K_3 y_1 (a* / y_1)^0.65 Fr_1^0.43 · '
         'K_t(t_d) = exp(−0.03 |(V_c / V_1) ln((t_d / 24) / t_e)|^1.6) · y_s(t_d) = K_t(t_d) y_s,SM'
     ),
+    'governing_law_latex': r"y_{s,\mathrm{SM}} = 2.5\,a^* f_1 f_2 f_3, \\ y_{s,\mathrm{CSU}} = 2.0\,K_1 K_2 K_3 y_1 \left(\frac{a^*}{y_1}\right)^{0.65} \mathrm{Fr}_1^{0.43}, \\ K_t(t_d) = \exp\left(-0.03\left|\frac{V_c}{V_1}\ln\frac{t_d/24}{t_e}\right|^{1.6}\right), \\ y_s(t_d) = K_t(t_d)\,y_{s,\mathrm{SM}}",
     'colophon': {
         'identifier': 'E.16 · Bridge Pier Scour & Flood Time-Scale Lag · REV 1.0',
         'kernels': 'Shields Threshold (1936) · Melville Pier Scour (1997) · Melville–Chiew Time Scale (1999) · Sheppard–Melville (2014)',

@@ -20,6 +20,7 @@ FOLIO = {'folio_id': 'E.07',
  'primary_kernel': 'tools/continuum_verify.py',
  'governing_law': 'ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI '
                   '05 12 00',
+ 'governing_law_latex': r"\zeta_{\mathrm{net}} = \zeta_s - \frac{\rho B^4}{2 I_\alpha} A_2^*(K), \\ L_{\mathrm{total}} = L_{\mathrm{data}} + \lambda_{\mathrm{pde}}\|R_{\mathrm{pde}}\|^2, \quad \mathrm{CSI\;05\;12\;00}",
  'colophon': {'identifier': 'E.07 · Bridge Aeroelastic Flutter & PINN SHM · CSI 05 12 00',
               'kernels': 'Scanlan Flutter Derivatives A_2*(K), H_1*(K) · Euler–Bernoulli PINN Loss',
               'benchmarks': 'Illustrative model values: U_crit = 76.4 m/s · PINN stress error 1.42% (8 sensors; no network trained)',
