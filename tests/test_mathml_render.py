@@ -30,6 +30,8 @@ PILOT_PAGES = [
     ("math", "m14"),
     ("math", "m15"),
     ("math", "m16"),
+    ("math", "m17"),
+    ("math", "m18"),
     ("math", "m19"),
     ("physics", "p01"),
     ("physics", "p02"),
@@ -43,6 +45,11 @@ PILOT_PAGES = [
     ("physics", "p10"),
     ("physics", "p11"),
     ("physics", "p12"),
+    ("physics", "p13"),
+    *[( "engineering", f"e{i:02d}") for i in range(1, 18)],
+    *[( "architecture", f"a{i:02d}") for i in range(1, 18)],
+    *[( "bounties", f"b{i:02d}") for i in range(1, 7)],
+    *[( "toolchain", f"x{i:02d}") for i in range(1, 9)],
 ]
 
 
@@ -51,6 +58,7 @@ class MathMLRenderTests(unittest.TestCase):
         errors = mathml_render.check_cache()
         self.assertEqual(errors, [], f"MathML cache check failed: {errors}")
         folios = mathml_render.discover_mathml_folios()
+        self.assertEqual(len(folios), len(PILOT_PAGES))
         for _, slug in PILOT_PAGES:
             self.assertIn(slug, folios)
         self.assertNotIn("m03", folios)
@@ -58,12 +66,17 @@ class MathMLRenderTests(unittest.TestCase):
 
     def test_rendered_pages_contain_clean_mathml_and_zero_inline_styles(self) -> None:
         for pillar, slug in PILOT_PAGES:
-            for lang_prefix in (SRC, SRC / "es-mx"):
+            for is_es, lang_prefix in ((False, SRC), (True, SRC / "es-mx")):
                 page_path = lang_prefix / pillar / slug / "index.html"
                 self.assertTrue(page_path.is_file(), f"Missing built folio page {page_path}")
                 raw = page_path.read_text(encoding="utf-8")
                 self.assertIn('<p class="tp-theorem-eq tp-theorem-eq--mathml"><math display="block">', raw, str(page_path))
                 self.assertIn("</math></p>", raw, str(page_path))
+                self.assertIn('<p class="tp-theorem-gloss"', raw, str(page_path))
+                if is_es:
+                    self.assertIn(">En palabras simples:", raw, str(page_path))
+                else:
+                    self.assertIn(">In plain words:", raw, str(page_path))
                 self.assertNotIn('style="', raw, f"Unexpected inline style in {page_path}")
                 self.assertEqual(
                     builder.to_spanish_static(raw, swap=False, shift=False),

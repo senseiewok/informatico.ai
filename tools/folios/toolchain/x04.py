@@ -36,6 +36,7 @@ FOLIO = {'slug': 'x04',
            'grado 4 cumple la plegabilidad plana.',
  'governing_law': '∑_{i=1}^4 (−1)^i α_i = 78° − 102° + 102° − 78° = 0° · |M − V| = 2 · V = A_xy · '
                   'h = 144,000 mm³',
+ 'governing_law_latex': r"\sum_{i=1}^{4} (-1)^i \alpha_i = 78^\circ - 102^\circ + 102^\circ - 78^\circ, \\ = 0^\circ, \quad |M - V| = 2, \\ V = A_{xy}\,h = 144{,}000\;\mathrm{mm}^3",
  'pass_pill_en': 'PASS · KAWASAKI Δα = 0° · |M−V| = 2 · GLB + 3MF + DXF',
  'pass_pill_es': 'APROBADO · KAWASAKI Δα = 0° · |M−V| = 2 · GLB + 3MF + DXF',
  'generator_script': 'skills/toolchain/x04/make_x04.py',

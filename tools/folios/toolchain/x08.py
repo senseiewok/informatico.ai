@@ -34,6 +34,7 @@ FOLIO = {
         'modelos auditables de equilibrio estático.'
     ),
     'governing_law': 'r_cm = (1/V) ∑ V_f c_f · I_geom = tr(S_cm) I_3 − S_cm · I_1 + I_2 ≥ I_3 · m_tip > 0',
+    'governing_law_latex': r"r_{\mathrm{cm}} = \frac{1}{V}\sum V_f c_f, \quad I_{\mathrm{geom}} = \mathrm{tr}(S_{\mathrm{cm}})\,I_3 - S_{\mathrm{cm}}, \\ I_1 + I_2 \ge I_3, \quad m_{\mathrm{tip}} > 0",
     'pass_pill_en': 'PASS · m_tip = +7.80 mm (θ = 14.30°) · I_1 + I_2 − I_3 > 0 · GLB+3MF+STEP',
     'pass_pill_es': 'APROBADO · m_tip = +7.80 mm (θ = 14.30°) · I_1 + I_2 − I_3 > 0 · GLB+3MF+STEP',
     'generator_script': 'skills/toolchain/x08/make_x08.py',

@@ -26,6 +26,7 @@ FOLIO = {'slug': 'b01',
            '[1, N] sigue siendo un problema abierto de Erdős.',
  'governing_law': '∀ i ≤ j, k ≤ l: a_i + a_j = a_k + a_l ⇒ (i,j) = (k,l) · |A ∩ [1,N]| < √N + '
                   'N^(1/4) + 1',
+ 'governing_law_latex': r"\forall\, i \le j,\, k \le l:\; a_i + a_j = a_k + a_l \\ \Longrightarrow (i,j) = (k,l), \\ |A \cap [1, N]| < \sqrt{N} + N^{1/4} + 1",
  'pass_pill_en': 'PASS · |A_MC(500)| = 20 < 28.0894',
  'pass_pill_es': 'APROBADO · |A_MC(500)| = 20 < 28.0894',
  'verifier_script': 'bounties/bounty_m1_erdos_sidon_lean4.py',

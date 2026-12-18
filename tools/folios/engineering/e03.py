@@ -89,6 +89,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'δ_v = √(2ν/ω) · Z_s = ρ_0 c_0 ⇒ α = 1.0 · CSI 09 84 13',
+    'governing_law_latex': r"\delta_v = \sqrt{\frac{2\nu}{\omega}}, \\ Z_s = \rho_0 c_0 \Longrightarrow \alpha = 1.0, \quad \mathrm{CSI\;09\;84\;13}",
     'colophon': {
         'identifier': 'E.03 · Acoustic Metamaterials & Viscothermal Damping · CSI 09 84 13',
         'kernels': 'δ_v = √(2ν/ω) · Z_s = R_v + i ω M_a − i ρ c² / (ω V_cav)',

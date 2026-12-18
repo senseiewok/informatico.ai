@@ -42,6 +42,7 @@ FOLIO = {
     'status_badge': 'FRACTURE MECHANICS · REV 1.0',
     'primary_kernel': 'skills/engineering/e15/verify_e15_bazant_size_effect.py',
     'governing_law': "σ_N(D) = B f'_t / √(1 + D / D_0) · β_B = D / D_0 · G_f = (B f'_t)² D_0 g(α_0) / E' · c_f = D_0 g(α_0) / g'(α_0)",
+    'governing_law_latex': r"\sigma_N(D) = \frac{B f'_t}{\sqrt{1 + D/D_0}}, \quad \beta_B = \frac{D}{D_0}, \\ G_f = \frac{(B f'_t)^2 D_0\,g(\alpha_0)}{E'}, \quad c_f = \frac{D_0\,g(\alpha_0)}{g'(\alpha_0)}",
     'colophon': {
         'identifier': 'E.15 · Bažant Size Effect & Concrete Fracture · REV 1.0',
         'kernels': 'Griffith LEFM (1921) · Hillerborg Fictitious Crack (1976) · Bažant Size Effect Law (1984, 1990)',

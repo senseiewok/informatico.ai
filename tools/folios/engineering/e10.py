@@ -38,6 +38,7 @@ FOLIO = {'folio_id': 'E.10',
  'kernel_verdict': 'Not independently verified',
  'kernel_verdict_es': 'Sin verificación independiente',
  'governing_law': 'τ_0(t) = τ_{0,0} + A_thix t · H_plast = √3 τ_0(t)/(ρg) (von Mises)',
+ 'governing_law_latex': r"\tau_0(t) = \tau_{0,0} + A_{\mathrm{thix}}\,t, \\ H_{\mathrm{plast}} = \frac{\sqrt{3}\,\tau_0(t)}{\rho g}\;(\text{von Mises})",
  'colophon': {'identifier': 'E.10 · 3D Concrete Printing Rheology & Buildability',
               'kernels': 'Roussel Thixotropy A_thix · Suiker Elastic Buckling vs. Plastic Collapse',
               'benchmarks': 'Model (ρ = 2,200 kg/m³, g = 9.81 m/s², τ_{0,0} = 420 Pa assumed): '

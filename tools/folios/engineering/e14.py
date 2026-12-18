@@ -41,6 +41,7 @@ FOLIO = {
     'status_badge': 'VADOSE GEOMECHANICS · REV 1.0',
     'primary_kernel': 'skills/engineering/e14/verify_e14_unsaturated_suction.py',
     'governing_law': "S_e = [1 + (α_vG ψ)^n]^(−m) · σ^s = −S_e ψ · FS = tan φ' / tan β + (c' − σ^s tan φ') / (γ z sin β cos β)",
+    'governing_law_latex': r"S_e = \left[1 + (\alpha_{\mathrm{vG}}\psi)^n\right]^{-m}, \quad \sigma^s = -S_e \psi, \\ \mathrm{FS} = \frac{\tan\varphi'}{\tan\beta} + \frac{c' - \sigma^s \tan\varphi'}{\gamma z \sin\beta \cos\beta}",
     'colophon': {
         'identifier': 'E.14 · Unsaturated Suction Stress & Slope Margin · REV 1.0',
         'kernels': 'van Genuchten SWCC (1980) · Mualem K_r (1976) · Lu–Godt–Wu Suction Stress (2010)',

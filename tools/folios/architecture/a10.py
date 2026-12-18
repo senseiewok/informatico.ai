@@ -80,6 +80,7 @@ FOLIO = {
         'tan(γ_2/2) = cos α · tan(γ_1/2) · ν_xy = −tan² φ < 0 · Kawasaki ∑ α_{2i} = π · '
         'CSI 10 71 13'
     ),
+    'governing_law_latex': r"\tan\frac{\gamma_2}{2} = \cos\alpha \cdot \tan\frac{\gamma_1}{2}, \\ \nu_{xy} = -\tan^2\varphi < 0, \\ \sum \alpha_{2i} = \pi, \\ \mathrm{CSI\;10\;71\;13}",
     'colophon': {
         'identifier': 'A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model',
         'kernels': 'Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ',

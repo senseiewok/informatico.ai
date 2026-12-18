@@ -22,6 +22,7 @@ FOLIO = {'folio_id': 'E.08',
  'primary_kernel': 'tools/continuum_verify.py',
  'governing_law': 'S(y) = S_max exp(−y² / 2i²) · V_s = V_L (π D² / 4) · i = K (z_0 − z) · CSI 31 '
                   '71 19',
+ 'governing_law_latex': r"S(y) = S_{\max}\exp\left(-\frac{y^2}{2i^2}\right), \\ V_s = V_L \frac{\pi D^2}{4}, \\ i = K(z_0 - z), \\ \mathrm{CSI\;31\;71\;19}",
  'colophon': {'identifier': 'E.08 · EPB-TBM Tunneling & Peck–Mair Settlement · CSI 31 71 19',
               'kernels': 'Peck–Mair Gaussian Trough · Anagnostou–Kovári Face Equilibrium · GNN '
                          'Twin',

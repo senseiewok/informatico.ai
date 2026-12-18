@@ -42,6 +42,7 @@ FOLIO = {
     'status_badge': 'POROELASTIC GEOMECHANICS · REV 1.0',
     'primary_kernel': 'skills/engineering/e13/verify_e13_biot_poroelasticity.py',
     'governing_law': "α = 1 − K_d / K_s · Δp_u = +B Δσ_mean · |τ| / (σ_n − α_fault(p_0 + Δp_inj)) < μ_f",
+    'governing_law_latex': r"\alpha = 1 - \frac{K_d}{K_s}, \quad \Delta p_u = +B\,\Delta\sigma_{\mathrm{mean}}, \\ \frac{|\tau|}{\sigma_n - \alpha_{\mathrm{fault}}(p_0 + \Delta p_{\mathrm{inj}})} < \mu_f",
     'colophon': {
         'identifier': 'E.13 · Biot Poroelasticity & Fault Slip Margin · REV 1.0',
         'kernels': 'Biot 3D Consolidation (1941) · Rice–Cleary Skempton B (1976) · Mohr–Coulomb Fault Slip Margin',

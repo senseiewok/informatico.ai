@@ -1647,6 +1647,15 @@ REVAMP_CSS = r"""
     color: var(--tp-prussian);
     max-width: 100%;
   }
+  .tp-theorem-gloss {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--tp-ink);
+    max-width: 100%;
+    margin: 0.45rem 0 0.55rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--tp-rule);
+  }
   .tp-theorem-meta {
     font-size: 0.84rem;
     color: var(--tp-ink-soft);

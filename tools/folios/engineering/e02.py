@@ -23,6 +23,7 @@ FOLIO = {'folio_id': 'E.02',
  'kernel_verdict': 'Not independently verified',
  'kernel_verdict_es': 'Sin verificación independiente',
  'governing_law': 'τ = τ_0 + K γ̇^n · r_p / R = τ_0 / τ_w · ΔP/L = 2τ_w/R',
+ 'governing_law_latex': r"\tau = \tau_0 + K \dot{\gamma}^n, \\ \frac{r_p}{R} = \frac{\tau_0}{\tau_w}, \quad \frac{\Delta P}{L} = \frac{2\tau_w}{R}",
  'colophon': {'identifier': 'E.02 · Concrete Yield Rheology · CSI 03 30 00',
               'kernels': 'τ = τ_0 + K γ̇^n · Herschel–Bulkley Plug Flow',
               'benchmarks': 'Model values: 125 mm pipe · τ_w = 75.0 Pa and r_p/R = 37.3% at '

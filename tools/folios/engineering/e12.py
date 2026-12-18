@@ -78,6 +78,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'sup_u [L_f h(x) + L_g h(x) u] ≥ −α(h(x)) · M dΔω/dt + D Δω = P_m − P_e',
+    'governing_law_latex': r"\sup_u \left[L_f h(x) + L_g h(x) u\right] \ge -\alpha(h(x)), \\ M\frac{d\Delta\omega}{dt} + D\Delta\omega = P_m - P_e",
     'colophon': {
         'identifier': 'E.12 · RISC-V & Grid Control Barrier Functions',
         'kernels': 'CBF h(x) ≥ 0 (Ames et al. 2017) · Swing Equation · Coq (Rocq) RV32I',

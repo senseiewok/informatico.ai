@@ -26,6 +26,7 @@ FOLIO = {'slug': 'b03',
            'a flexión, este modelo educativo une 65% menos volumen y mineralización supuesta bajo 45 kg CO₂e/m².',
  'governing_law': 'e_net = e_0 (V/V_0) − m_CO2 = 39.40 kg CO₂e/m² < 45.0 · c/c_0 = 1 + 0.40(1 − '
                   'V/V_0)^1.35 = 1.224 < 1.35',
+ 'governing_law_latex': r"e_{\mathrm{net}} = e_0\frac{V}{V_0} - m_{\mathrm{CO}_2}, \\ = 39.40\;\mathrm{kg\;CO_2e/m^2} < 45.0, \\ \frac{c}{c_0} = 1 + 0.40\left(1 - \frac{V}{V_0}\right)^{1.35}, \\ = 1.224 < 1.35",
  'pass_pill_en': 'PASS · 39.4 kg CO₂e/m² · c/c₀ = 1.224',
  'pass_pill_es': 'APROBADO · 39.4 kg CO₂e/m² · c/c₀ = 1.224',
  'verifier_script': 'bounties/bounty_e1_simp_carbon_slab.py',

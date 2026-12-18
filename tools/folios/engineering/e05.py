@@ -42,6 +42,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': "∂u/∂t = c_v ∂²u/∂z² · Q_ult = Q_skin + Q_toe · r_u = Δu / σ'_{v0}",
+    'governing_law_latex': r"\frac{\partial u}{\partial t} = c_v \frac{\partial^2 u}{\partial z^2}, \\ Q_{\mathrm{ult}} = Q_{\mathrm{skin}} + Q_{\mathrm{toe}}, \quad r_u = \frac{\Delta u}{\sigma'_{v0}}",
     'colophon': {
         'identifier': 'E.05 · Geotechnical & Deep Foundations · Teaching Model',
         'kernels': "σ'_v = σ_v − u · ∂u/∂t = c_v ∂²u/∂z² · Assumed CFA Model",

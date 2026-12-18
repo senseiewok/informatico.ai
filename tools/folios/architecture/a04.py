@@ -45,6 +45,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'T_tie = V_p · (a / c) · b − 3j + 6 = s − m · τ_pod ≪ τ_frame',
+    'governing_law_latex': r"T_{\mathrm{tie}} = V_p \frac{a}{c}, \\ b - 3j + 6 = s - m, \quad \tau_{\mathrm{pod}} \ll \tau_{\mathrm{frame}}",
     'colophon': {
         'identifier': 'A.04 · Archigram to High-Tech Exoskeletons · Teaching Model',
         'kernels': 'Gerberette Lever T_tie = V_p(a/c) · Maxwell-Calladine Count · Shearing Layers',

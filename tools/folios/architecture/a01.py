@@ -42,6 +42,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'H = qL² / (8f) (q = 24 kN/m, L = 18 m assumed) · |e| ≤ t/6',
+    'governing_law_latex': r"H = \frac{q L^2}{8 f}, \\ (q = 24\;\mathrm{kN/m},\; L = 18\;\mathrm{m}\;\text{assumed}), \\ |e| \le \frac{t}{6}",
     'colophon': {
         'identifier': 'A.01 · Vaults & Thermal Nodes · Teaching Model',
         'kernels': '1:50 Vault Section + Illustrative 1:5 Springer Node',

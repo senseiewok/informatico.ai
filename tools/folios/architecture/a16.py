@@ -25,6 +25,7 @@ FOLIO = {
     'status_badge': 'DYNAMIC RELAXATION · REV 1.0',
     'primary_kernel': 'skills/architecture/a16/verify_a16_dynamic_relaxation.py',
     'governing_law': 'm dv/dt = R(z) = w a² − D z · Δt < Δt_max = 2 √(m / λ_max) · λ_max = 4 q (1 + cos(π / N)) (z = sag measured downward)',
+    'governing_law_latex': r"m\frac{dv}{dt} = R(z) = w a^2 - D z, \\ \Delta t < \Delta t_{\max} = 2\sqrt{\frac{m}{\lambda_{\max}}}, \\ \lambda_{\max} = 4 q\left(1 + \cos\frac{\pi}{N}\right)",
     'colophon': {
         'identifier': 'A.16 · Dynamic Relaxation & Kinetic Damping · REV 1.0',
         'kernels': 'Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit',

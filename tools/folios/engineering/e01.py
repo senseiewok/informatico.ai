@@ -24,6 +24,7 @@ FOLIO = {
     'kernel_verdict': 'Not independently verified',
     'kernel_verdict_es': 'Sin verificación independiente',
     'governing_law': 'μ ∇²u − (μ/κ)u = ∇p · φ_c = 0.5927 · u = −∇Φ + ∇×Ψ',
+    'governing_law_latex': r"\mu \nabla^2 u - \frac{\mu}{\kappa} u = \nabla p, \\ \varphi_c = 0.5927, \quad u = -\nabla \Phi + \nabla \times \Psi",
     'colophon': {
         'identifier': 'E.01 · Brinkman & Percolation · CSI 03 30 00 / 07 16 00',
         'kernels': 'μ ∇²u − (μ/κ)u = ∇p · Discrete Helmholtz-Hodge',

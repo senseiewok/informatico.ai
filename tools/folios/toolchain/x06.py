@@ -39,6 +39,7 @@ FOLIO = {'slug': 'x06',
            'persistente (Folio M.10).',
  'governing_law': 'χ = V − E + F = 16 − 48 + 32 = 0 = 2 − 2g (g = 1, β₁ = 2) · V = (L_o² − L_i²) H '
                   '= 349,440 mm³ · φ = 0.090',
+ 'governing_law_latex': r"\chi = V - E + F = 16 - 48 + 32 = 0 = 2 - 2g, \\ (g = 1,\; \beta_1 = 2), \\ V = (L_o^2 - L_i^2)H = 349{,}440\;\mathrm{mm}^3, \\ \varphi = 0.090",
  'pass_pill_en': 'PASS · GENUS g = 1 (χ = 0) · V = 349,440 mm³ · GLB+3MF+STEP',
  'pass_pill_es': 'APROBADO · GÉNERO g = 1 (χ = 0) · V = 349,440 mm³ · GLB+3MF+STEP',
  'generator_script': 'skills/toolchain/x06/make_x06.py',

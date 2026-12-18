@@ -143,6 +143,7 @@ FOLIO = {
         },
     ],
     'governing_law': 'T_60 = 0.161V / [−S ln(1−α)] · STI = 0.74',
+    'governing_law_latex': r"T_{60} = \frac{0.161\,V}{-S\ln(1 - \alpha)}, \\ \mathrm{STI} = 0.74",
     'volume': 3,
     'volume_code': 'VOL. 03',
     'reading_time': '22 MIN READ',

@@ -34,6 +34,7 @@ FOLIO = {'slug': 'b02',
            'mayo de 2026) y el registro abierto Metriq.info.',
  'governing_law': 'P_L = 0.03 (p_phys / p_th)^((d+1)/2) · Q_phys = 2 · N_tiles · d² (d = 27 ⇒ P_L '
                   '= 3.00 × 10⁻¹⁶)',
+ 'governing_law_latex': r"P_L = 0.03\left(\frac{p_{\mathrm{phys}}}{p_{\mathrm{th}}}\right)^{(d+1)/2}, \\ Q_{\mathrm{phys}} = 2\,N_{\mathrm{tiles}}\,d^2, \\ (d = 27 \Longrightarrow P_L = 3.00 \times 10^{-16})",
  'pass_pill_en': 'PASS · P_L = 3.00e-16 · 428,652 Qubits',
  'pass_pill_es': 'APROBADO · P_L = 3.00e-16 · 428,652 Qubits',
  'verifier_script': 'bounties/bounty_p1_surface_code_femoco.py',

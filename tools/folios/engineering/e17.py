@@ -47,6 +47,7 @@ FOLIO = {
         'τ_int(t) = [D_0 t_0^m / (1 − m)] (t^(1−m) − t_0^(1−m)) · '
         'C(x, Δt) = C_0 + (C_s − C_0) erfc(x / [2 √τ_int(t)])'
     ),
+    'governing_law_latex': r"\frac{\partial C}{\partial t} = D(t)\frac{\partial^2 C}{\partial x^2}, \quad D(s) = D_0\left(\frac{t_0}{s}\right)^m, \\ \tau_{\mathrm{int}}(t) = \frac{D_0 t_0^m}{1 - m}\left(t^{1-m} - t_0^{1-m}\right), \\ C(x, \Delta t) = C_0 + (C_s - C_0)\,\mathrm{erfc}\left(\frac{x}{2\sqrt{\tau_{\mathrm{int}}(t)}}\right)",
     'colophon': {
         'identifier': 'E.17 · Marine Concrete Chloride Diffusion & Aging Integral · REV 1.0',
         'kernels': 'Fickian Semi-Infinite Error Function · Kirchhoff Time-Integral τ_int · Rannacher–Crank–Nicolson PDE Check',

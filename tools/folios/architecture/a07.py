@@ -24,6 +24,7 @@ FOLIO = {'folio_id': 'A.07',
  'primary_kernel': 'tools/tectonic_verify.py',
  'governing_law': 'K/S = (1 − R_∞)² / (2 R_∞) · B(x,λ) = E(x,λ) + ρ(x,λ) ∫ B(y,λ) F(x,y) dA_y · '
                   'CSI 09 24 00',
+ 'governing_law_latex': r"\frac{K}{S} = \frac{(1 - R_\infty)^2}{2 R_\infty}, \\ B(x,\lambda) = E(x,\lambda) \\ + \rho(x,\lambda)\int B(y,\lambda) F(x,y)\,dA_y, \\ \mathrm{CSI\;09\;24\;00}",
  'colophon': {'identifier': 'A.07 · Barragán Chromatic Tectonics & Radiosity · CSI 09 24 00',
               'kernels': 'Kubelka–Munk Two-Flux Law · Fredholm Diffuse Radiosity',
               'benchmarks': 'Model values: R_∞ = 0.389 at K/S = 0.48 · +31.1% bounce gain at F_12 = 0.61 (illustrative)',

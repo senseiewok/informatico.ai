@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FOLIOS_DIR = Path(__file__).resolve().parent
 CACHE_PATH = FOLIOS_DIR / "mathml_cache.json"
 PILLAR_DIRS = ("engineering", "architecture", "physics", "math")
+DISCOVERY_DIRS = PILLAR_DIRS + ("bounties", "toolchain")
 
 ALLOWED_TAGS = frozenset({
     "math",
@@ -262,11 +263,11 @@ def latex_sha256(latex: str) -> str:
 
 
 def discover_mathml_folios() -> dict[str, str]:
-    """Return {slug: governing_law_latex} across all pillar folio modules that opt in."""
+    """Return {slug: governing_law_latex} across all pillar, bounty, and toolchain folio modules that opt in."""
     if str(ROOT / "tools") not in sys.path:
         sys.path.insert(0, str(ROOT / "tools"))
     found: dict[str, str] = {}
-    for pillar in PILLAR_DIRS:
+    for pillar in DISCOVERY_DIRS:
         pdir = FOLIOS_DIR / pillar
         if not pdir.is_dir():
             continue
@@ -276,7 +277,7 @@ def discover_mathml_folios() -> dict[str, str]:
             mod_name = f"folios.{pillar}.{py_path.stem}"
             mod = importlib.import_module(mod_name)
             folio = getattr(mod, "FOLIO", None)
-            slug = getattr(mod, "SLUG", None)
+            slug = getattr(mod, "SLUG", None) or (folio.get("slug") if isinstance(folio, dict) else None)
             if isinstance(folio, dict) and isinstance(slug, str) and folio.get("governing_law_latex"):
                 found[slug] = str(folio["governing_law_latex"])
     return found

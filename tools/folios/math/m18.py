@@ -100,6 +100,7 @@ FOLIO = {
         'Ω(n / log n) ≤ g(n) ≤ O(n / √log n) · d_sq² = Δx² + Δy² · '
         'd_hex² = Δa² + Δa Δb + Δb² · D(P) ≥ n²(n − 1)² / Q(P)'
     ),
+    'governing_law_latex': r"\Omega\left(\frac{n}{\log n}\right) \le g(n) \le O\left(\frac{n}{\sqrt{\log n}}\right), \\ d_{\mathrm{sq}}^2 = \Delta x^2 + \Delta y^2, \\ d_{\mathrm{hex}}^2 = \Delta a^2 + \Delta a\,\Delta b + \Delta b^2, \\ D(P) \ge \frac{n^2(n - 1)^2}{Q(P)}",
     'colophon': {
         'identifier': 'M.18 · Planar Distinct Distances & 3D Rigid-Motion Line Lifts · REV 1.0',
         'kernels': 'Square Grid S_m · Eisenstein Hexagon H_R · Cauchy–Schwarz Quadruples · Rational 3D SE+(2) Line Lift',

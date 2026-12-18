@@ -22,6 +22,7 @@ FOLIO = {
     'status_badge': 'REDATED REV 1.3',
     'primary_kernel': 'tools/tectonic_verify.py',
     'governing_law': 'Δp_stack = ρ_0 g H (ΔT / T_ext) · g_tot = 0.11 (assumed)',
+    'governing_law_latex': r"\Delta p_{\mathrm{stack}} = \rho_0 g H \frac{\Delta T}{T_{\mathrm{ext}}}, \\ g_{\mathrm{tot}} = 0.11\;(\text{assumed})",
     'colophon': {
         'identifier': 'A.03 · Facade Thermodynamics',
         'kernels': '1:50 Multi-Story Shaft + 1:5 Damper Sill',

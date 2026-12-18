@@ -26,6 +26,7 @@ FOLIO = {
     'status_badge': 'ISLER SHELL BUCKLING · REV 1.0',
     'primary_kernel': 'skills/architecture/a13/verify_a13_isler_buckling.py',
     'governing_law': 'R = (L² + 4f²)/(8f) · σ_mem = q R / (2t) · p_cr^cl = 2E / √(3(1−ν²)) · (t/R)² · p_cr^act = γ_kd · p_cr^cl',
+    'governing_law_latex': r"R = \frac{L^2 + 4 f^2}{8 f}, \quad \sigma_{\mathrm{mem}} = \frac{q R}{2 t}, \\ p_{\mathrm{cr}}^{\mathrm{cl}} = \frac{2 E}{\sqrt{3(1 - \nu^2)}}\left(\frac{t}{R}\right)^2, \quad p_{\mathrm{cr}}^{\mathrm{act}} = \gamma_{\mathrm{kd}}\,p_{\mathrm{cr}}^{\mathrm{cl}}",
     'colophon': {
         'identifier': 'A.13 · Heinz Isler Funicular Thin-Shell Domes & Imperfection Knockdowns · REV 1.0',
         'kernels': 'Inverted-Hanging Membrane Analogy · Zoelly Classical Shell Buckling · Imperfection Knockdown Curve',

@@ -25,6 +25,7 @@ FOLIO = {'folio_id': 'E.11',
  'primary_kernel': 'tools/continuum_verify.py',
  'governing_law': 'min_ρ c(ρ) = Uᵀ K(ρ) U · E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) · F_inerter = b '
                   '(ü_2 − ü_1)',
+ 'governing_law_latex': r"\min_\rho c(\rho) = U^{\mathsf{T}} K(\rho) U, \\ E_e(\rho_e) = E_{\min} + \rho_e^p(E_0 - E_{\min}), \\ F_{\mathrm{inerter}} = b(\ddot{u}_2 - \ddot{u}_1)",
  'colophon': {'identifier': 'E.11 · SIMP Topology Optimization & Inerter Damping · CSI 03 41 00',
               'kernels': 'Bendsøe–Sigmund SIMP · Lazarov–Sigmund PDE Filter · Smith Inerter b',
               'benchmarks': 'V/V_0 = 0.35 · p = 3.0 ⇒ 65% less slab-zone volume · μ_b = 0.18 '

@@ -25,6 +25,7 @@ FOLIO = {'folio_id': 'A.12',
  'status_badge': 'TENSEGRITY & SKY-COOL · REV 1.1',
  'primary_kernel': 'tools/tectonic_verify.py',
  'governing_law': 'A t = f · K_T = K_E + K_G(t_0) ≻ 0 · q_net(T_a) = q_sky_net(T_a) − (1 − R_solar) I_sun',
+ 'governing_law_latex': r"A t = f, \quad K_T = K_E + K_G(t_0) \succ 0, \\ q_{\mathrm{net}}(T_a) = q_{\mathrm{sky,net}}(T_a) - (1 - R_{\mathrm{solar}}) I_{\mathrm{sun}}",
  'colophon': {'identifier': 'A.12 · Tensegrity Frameworks & Exterior 8–13 μm Sky-Cooling Pairing',
               'kernels': 'Pellegrino–Calladine Equilibrium Subspaces (s ≥ 1, m ≥ 0) · Prestress Stiffness '
                          'K_G(t_0) · Exterior 8–13 μm Arithmetic',

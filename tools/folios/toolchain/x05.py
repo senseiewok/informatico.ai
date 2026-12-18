@@ -37,6 +37,7 @@ FOLIO = {
         'V = ∑_{k=1}^3 (h_k / 3)(A_{k-1} + A_k + √(A_{k-1} A_k)) = 46,080 mm³ · '
         'θ_wall = arcsin(max(0, −n_f · ẑ)) = arctan(max(0, Δhw) / Δz) = 14.04° ≤ 45°'
     ),
+    'governing_law_latex': r"V = \sum_{k=1}^{3}\frac{h_k}{3}\left(A_{k-1} + A_k + \sqrt{A_{k-1} A_k}\right), \\ = 46{,}080\;\mathrm{mm}^3, \\ \theta_{\mathrm{wall}} = \arcsin\left(\max(0, -n_f \cdot \hat{z})\right), \\ = \arctan\left(\frac{\max(0, \Delta hw)}{\Delta z}\right) = 14.04^\circ \le 45^\circ",
     'pass_pill_en': 'PASS · V = 46,080 mm³ · θ_max = 14.04° ≤ 45° · 3MF+GLB+STEP',
     'pass_pill_es': 'APROBADO · V = 46,080 mm³ · θ_max = 14.04° ≤ 45° · 3MF+GLB+STEP',
     'generator_script': 'skills/toolchain/x05/make_x05.py',

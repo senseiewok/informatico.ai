@@ -21,6 +21,7 @@ FOLIO = {'folio_id': 'E.06',
  'status_badge': 'CIVIL & SEISMIC · REV 1.2',
  'primary_kernel': 'tools/continuum_verify.py',
  'governing_law': 'M ü + C u̇ + F_s(u) = −M ü_g(t) · V_b = C_s W · μ_Δ = Δ_max / Δ_y',
+ 'governing_law_latex': r"M\ddot{u} + C\dot{u} + F_s(u) = -M\ddot{u}_g(t), \\ V_b = C_s W, \quad \mu_\Delta = \frac{\Delta_{\max}}{\Delta_y}",
  'colophon': {'identifier': 'E.06 · Seismic Structural Dynamics · CSI 13 48 00',
               'kernels': 'ASCE 7-22 Ch. 17 · Bilinear LRB Hysteresis · T_M = 2.85 s',
               'benchmarks': 'Model values: D_M = 276 mm and C_s = 0.137 at S_DS = 1.00 g, S_D1 = '

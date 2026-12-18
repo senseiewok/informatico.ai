@@ -45,6 +45,7 @@ FOLIO = {
         '5 ≤ χ(ℝ²) ≤ 7 · d_in = d < 1 < d_same = (√7 / 2) d  ⇔  d ∈ (2 / √7, 1) · '
         'L_tip(θ) = 2 √3 sin(θ / 2) = 1 at θ* = 2 arcsin(1 / (2 √3))'
     ),
+    'governing_law_latex': r"5 \le \chi(\mathbb{R}^2) \le 7, \\ d_{\mathrm{in}} = d < 1 < d_{\mathrm{same}} = \frac{\sqrt{7}}{2}\,d \iff d \in \left(\frac{2}{\sqrt{7}}, 1\right), \\ L_{\mathrm{tip}}(\theta) = 2\sqrt{3}\sin\frac{\theta}{2} = 1 \;\text{at}\; \theta^* = 2\arcsin\frac{1}{2\sqrt{3}}",
     'colophon': {
         'identifier': 'M.17 · Chromatic Number of the Plane & Hadwiger–Nelson Bounds · REV 1.0',
         'kernels': 'Moser Spindle (7v, 11e) · Golomb Graph (10v, 18e) · 7-Color Hexagonal Tiling Gap · Exhaustive Backtracking',

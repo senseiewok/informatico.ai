@@ -30,6 +30,7 @@ FOLIO = {
               'Voronoi y detectar pesos cotangentes negativos revela dónde falla la geometría antes '
               'de confiar en un modelo numérico.',
     'governing_law': '∑_{v ∈ V} (2π − ∑_{j} θ_{v,j}) = 2πχ = 4π · w_{ij} = ½(cot α_{ij} + cot β_{ij}) ≥ 0',
+    'governing_law_latex': r"\sum_{v \in V}\left(2\pi - \sum_j \theta_{v,j}\right) = 2\pi\chi = 4\pi, \\ w_{ij} = \frac{1}{2}(\cot\alpha_{ij} + \cot\beta_{ij}) \ge 0",
     'pass_pill_en': 'PASS · ∑ δ_v = 4π (err < 1e-12) · 0/120 NON-DELAUNAY · GLB+3MF+STEP',
     'pass_pill_es': 'APROBADO · ∑ δ_v = 4π (err < 1e-12) · 0/120 NO-DELAUNAY · GLB+3MF+STEP',
     'generator_script': 'skills/toolchain/x07/make_x07.py',
