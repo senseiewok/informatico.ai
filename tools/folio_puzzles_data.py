@@ -1383,7 +1383,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("DENSITY", "Force density: a bar's force divided by its length, fixed in advance", "Act II"),
             ("LINEAR", "What fixing every force density makes the node equilibrium equations", "Act II"),
             ("TENSION", "The only force a cable can carry, and the state of every bar when all q are positive", "Act I"),
-            ("SAG", "How far the model net's centre hangs below its edges: 1.974 m", "Act II"),
+            ("SAG", "How far the model net's center hangs below its edges: 1.974 m", "Act II"),
             ("POISSON", "The equation the sag obeys in the continuous limit, with right side -w / q", "Act II"),
             ("NODE", "A knot of the net; 81 of them are free in the model", "Act II"),
         ],

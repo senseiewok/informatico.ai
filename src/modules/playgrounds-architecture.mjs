@@ -3364,11 +3364,12 @@ function a15(pg) {
 
   function syncInsight() {
     const peak = Math.max(...cornerH);
-    const modeStrEn = cableMode === "ridge" ? "tight diagonal ridge cables pull crisp creases" : "loose perimeter cables form soft catenary scallops";
-    const modeStrEs = cableMode === "ridge" ? "los cables tensos de cumbrera marcan un pliegue firme" : "los bordes flexibles forman arcos catenarios suaves";
+    const peakM = (peak / 9).toFixed(1);
+    const modeStrEn = cableMode === "ridge" ? "tight diagonal ridge cables pull crisp creases" : "loose perimeter cables form soft parabolic scallops";
+    const modeStrEs = cableMode === "ridge" ? "los cables tensos de cumbrera marcan un pliegue firme" : "los bordes flexibles forman arcos parabólicos suaves";
     pg.setInsight(
-      `Laplacian equilibrium solved for all 7×7 nodes: ${modeStrEn} (peak mast ${Math.round(peak / 9)} m).`,
-      `Equilibrio laplaciano resuelto en la red 7×7: ${modeStrEs} (mástil máximo ${(peak / 9).toFixed(1)} m).`
+      `Force-density equilibrium solved across 25 interior nodes (7×7 grid): ${modeStrEn} (peak mast ${peakM} m).`,
+      `Equilibrio por densidad de fuerza resuelto en 25 nodos interiores (red 7×7): ${modeStrEs} (mástil máximo ${peakM} m).`
     );
   }
   syncInsight();
@@ -3426,7 +3427,7 @@ function a15(pg) {
     const masts = mastTargets(z);
 
     pg.text(
-      pg.L("DRAG THE 4 CORNER MAST CAPS UP OR DOWN · LAPLACIAN EQUILIBRIUM NET", "ARRASTRA LAS 4 PUNTAS DE MÁSTIL ARRIBA O ABAJO · RED DE EQUILIBRIO LAPLACIANO"),
+      pg.L("DRAG THE 4 CORNER MAST CAPS UP OR DOWN · FORCE-DENSITY EQUILIBRIUM NET", "ARRASTRA LAS 4 PUNTAS DE MÁSTIL ARRIBA O ABAJO · RED POR DENSIDAD DE FUERZA"),
       pg.W / 2,
       22,
       { align: "center", size: 11, color: pal.slate }
@@ -3490,15 +3491,15 @@ function a15(pg) {
     const minZ = Math.min(...z.flat());
     pg.roundRect(536, 56, 194, 286, 10, pal.card, pal.ruleStrong, 1.5);
     pg.text(pg.L("FORCE DENSITY SOLVE", "SOLUCIÓN DENSIDAD FUERZA"), 633, 84, { align: "center", size: 11, color: pal.ink });
-    pg.text("L · z = w / q", 633, 114, { align: "center", size: 13, font: "mono", color: pal.prussian });
+    pg.text("D · z = p − D_f z_f", 633, 114, { align: "center", size: 13, font: "mono", color: pal.prussian });
     pg.line(554, 134, 712, 134, pal.rule, 1);
-    pg.text(pg.L(`Grid: 7 × 7 (49 nodes)`, `Red: 7 × 7 (49 nodos)`), 552, 160, { size: 11, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Grid: 7 × 7 (25 free)`, `Red: 7 × 7 (25 libres)`), 552, 160, { size: 11, font: "mono", color: pal.ink });
     pg.text(pg.L(`Center Height: ${(centerZ / 9).toFixed(1)} m`, `Altura Centro: ${(centerZ / 9).toFixed(1)} m`), 552, 186, { size: 11, font: "mono", color: pal.verdigris });
     pg.text(pg.L(`Relief Span: ${((maxZ - minZ) / 9).toFixed(1)} m`, `Desnivel: ${((maxZ - minZ) / 9).toFixed(1)} m`), 552, 212, { size: 11, font: "mono", color: pal.slate });
     pg.text(`q = ${qBase} kN/m`, 552, 238, { size: 11, font: "mono", color: pal.sienna });
 
     pg.pill(
-      cableMode === "ridge" ? pg.L("RIDGE CREASE ACTIVE", "CUMBRERA TENSA ACTIVA") : pg.L("MINIMAL SADDLE SURFACE", "SUPERFICIE MÍNIMA"),
+      cableMode === "ridge" ? pg.L("RIDGE CREASE ACTIVE", "CUMBRERA TENSA ACTIVA") : pg.L("UNIFORM-Q SADDLE NET", "RED EN SILLA Q UNIFORME"),
       633,
       308,
       {
