@@ -13,17 +13,17 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 1. Governing Law, Open Standard & Canonical URL
 - **Toolbox Folio**: `X.03` (`TOOL-ARCH-1` · `REV 1.4`, Redated `2026-11-10`)
 - **Canonical URL**: https://informatico.ai/toolchain/x03/ (Spanish: https://informatico.ai/es-mx/toolchain/x03/)
-- **Track Badge**: TOOLBOX X.03 · BOUTIQUE ARCHITECT'S ZERO-COST VAULT & TIMBER KIT (STEP · 3MF · DXF · GLB)
+- **Track Badge**: TOOLBOX X.03 · SMALL-STUDIO PARABOLIC VOUSSOIR & CAD AUDIT KIT (STEP · 3MF · DXF · GLB)
 - **Reference Standard / Repository**: [compas-dev/compas (MIT Computational Architecture Framework)](https://github.com/compas-dev/compas)
-- **Governing Equation**: `H = q L² / (8 f) = 27.0 kN · |e(x)| ≤ t / 6 = 66.7 mm · χ = 2 N_v = 14 · q_net(8–13 μm) ≥ 80 W/m²`
+- **Governing Equation**: `H = q L² / (8 f) = 27.0 kN (q = 12 kN/m) · |e(x)| ≤ t / 6 = 66.67 mm · χ = 2 N_v = 14 · q_net(8–13 μm) ≥ 80 W/m²`
 - **Deterministic Generator**: `python skills/toolchain/x03/make_x03.py`
 - **Byte-Level Stdlib Verifier**: `python skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py`
 - **Planted-Defect Knockout Check**: `python skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py --planted-defect` (must exit non-zero)
 - **Primary Scite Anchor DOI**: https://doi.org/10.1016/0020-7683(66)90018-7 (Scite Report: https://scite.ai/reports/10.1016/0020-7683(66)90018-7)
 
 ## 2. Small-Studio & Independent-Practitioner Open-Tool Workflow
-- **EN**: Boutique Architecture Studio Stack (COMPAS MIT + Blender 4.2 / Bonsai + FreeCAD 1.0 + QCAD Community Edition / LibreCAD): Run make_x03.py to generate a 7-voussoir funicular arch coupled with an A.11 passive radiative sky-cooling extrados envelope across 4 open formats—x03_artifact.glb for client WebGL walkthroughs, x03_artifact.step for structural engineer coordination, x03_artifact.3mf for 1:20 desktop study models, and x03_artifact.dxf for 2D stone/CLT CNC cutting templates.
-- **ES-MX**: Stack para Pequeños Estudios de Arquitectura (COMPAS MIT + Blender 4.2 / Bonsai + FreeCAD 1.0 + QCAD Community Edition / LibreCAD): Ejecuta make_x03.py para generar un arco funicular de 7 dovelas acoplado al extradós de enfriamiento radiativo diurno A.11 en 4 formatos abiertos: x03_artifact.glb para presentaciones WebGL con clientes, x03_artifact.step para coordinación estructural, x03_artifact.3mf para maquetas físicas 1:20 y x03_artifact.dxf para plantillas de corte 2D en CNC.
+- **EN**: Small-Studio Open Stack (Python 3 stdlib + Blender 4.2 / Bonsai + FreeCAD 1.0 + QCAD Community Edition / LibreCAD; COMPAS MIT for further research): Run make_x03.py to emit an illustrative 7-voussoir arch in x03_artifact.glb (5,320 B), Part-21 POLY_LOOP x03_artifact.step (32,991 B), x03_artifact.3mf (2,491 B), and x03_artifact.dxf (4,777 B), audited offline by verify_x03.
+- **ES-MX**: Stack Abierto para Pequeños Estudios (Python 3 stdlib + Blender 4.2 / Bonsai + FreeCAD 1.0 + QCAD Community Edition / LibreCAD; COMPAS MIT para investigación adicional): Ejecuten make_x03.py para emitir un arco ilustrativo de 7 dovelas en x03_artifact.glb (5,320 B), x03_artifact.step Parte 21 (32,991 B), x03_artifact.3mf (2,491 B) y x03_artifact.dxf (4,777 B), auditados con verify_x03.
 
 ## 3. Tool-Neutral Agent Packet & Security Boundary (`security-runtime`)
 1. **Generate Deterministic 3D Artifacts Locally**: Run `python skills/toolchain/x03/make_x03.py` inside the repository working directory to emit `src/toolchain/x03/files/x03_artifact.*` and `manifest.json`.
@@ -31,28 +31,28 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 3. **Security Boundary (`security-runtime`)**: Never grant an AI agent or CAD MCP server shell execution, home-directory access, or outbound network scope when inspecting 3D binaries. Restrict file operations strictly to the project workspace directory.
 
 ## 4. Deterministic Verification & Falsification Rules
-1. Multi-Voussoir Topological Closure: Each of the N_v = 7 discrete voussoirs must be an independent closed 2-manifold (3F = 2E, χ = 2 per block, total χ = 2 N_v = 14) across GLB, 3MF, and STEP AP242 with zero non-manifold edges.
-2. Heyman Middle-Third Safe Kern Bound: At L = 6000 mm, f = 2000 mm, t = 400 mm, H = 27.0 kN, thrust eccentricity |e| must satisfy |e| ≤ t/6 = 66.7 mm so compressive stresses remain non-negative across every joint.
-3. A.11 Passive Sky-Cooling Extrados & 4-Format Volume Identity: The 8–13 μm coating (ε_{8–13 μm} = 0.95, R_solar = 0.96) must achieve q_net ≥ 80 W/m² and ΔT_eq ≤ −4.5 °C at T_a = 303.15 K, while 3D mesh volume matches 2D DXF shoelace area × b = 600 mm within 10⁻⁴ relative error.
+1. Explanation-Only Non-Design Rule: This folio and skill are an explanation of geometry and file checks, not a structural design method, omit sliding, crushing, buckling, and settlement checks, and none of their numbers or files may be used on a real structure.
+2. Four-Format 7-Block & DXF Shoelace Parity: GLB, millimeter 3MF, and Part-21 POLY_LOOP STEP must hold β_0 = 7 closed hexahedra ((8, 18, 12, χ = 2) each; total χ = 14) matching DXF R2000 ($INSUNITS = 4) CUT shoelace area × 600 mm within 10⁻⁴ relative error.
+3. Assumed-Constant Kern & Radiative Bounds: At assumed q = 12 kN/m and |e| = 18 mm, H = q L²/(8 f) = 27.0 kN and |e| ≤ t/6 = 66.67 mm, while the assumed two-band Planck balance (h_c = 8.3 W/(m²·K), ε_out = 0.90, ε_{atm,win} = 0.25, ε_{atm,out} = 0.92) satisfies q_net = 98.43 ≥ 80 W/m² and ΔT_eq = −7.08 ≤ −4.5 °C.
 
 ## 5. 4-Stage Geometry & Verification Pipeline
-- Stage 1: Funicular Thrust-Line & Joint-Normal Synthesis — Evaluate z(x_k) = f(1 − (2x_k/L)²) and unit normal n(x_k) across N_v + 1 = 8 radial stations (L = 6000 mm, f = 2000 mm, t = 400 mm) to bound 7 compression-only voussoir blocks at H = 27.0 kN.
-- Stage 2: Multi-Body Watertight Hexahedral Extrusion — Extrude each radial quad across bay width b = 600 mm into an 8-vertex, 12-triangle closed hexahedron (total V = 56, E = 126, F = 84, Euler–Poincaré characteristic χ = 2 N_v = 14).
-- Stage 3: 4-Format Studio Exchange & A.11 Extrados Coupling — Emit x03_artifact.glb, x03_artifact.step (AP242 B-rep), x03_artifact.3mf, and x03_artifact.dxf while evaluating 8–13 μm radiative sky-cooling flux across the 4.69 m² extrados shell.
-- Stage 4: Heyman Kern, Sky-Cooling & Divergence-Volume Verification — Check |e| ≤ t/6 = 66.7 mm, q_net = 98.4 W/m² ≥ 80 W/m² (ΔT_eq = −7.08 °C ≤ −4.5 °C), exact 3D volume match (1.7724 × 10⁹ mm³), and planted-defect rejection.
+- Stage 1: Parabolic Stations — Evaluate z(x_k) = f(1 − (2x_k/L)²) and unit normal n(x_k) at 8 stations (L = 6000, f = 2000, t = 400 mm; H = 27.0 kN at assumed q = 12 kN/m).
+- Stage 2: Hexahedral Extrusion — Extrude 7 radial quads across b = 600 mm into disjoint (V, E, F, χ) = (8, 18, 12, 2) hexahedra (total V = 56, E = 126, F = 84, β_0 = 7, χ = 14).
+- Stage 3: Four-Format Export & Radiative Balance — Emit GLB, Part-21 POLY_LOOP STEP, millimeter 3MF, and R2000 DXF, plus the two-band Planck flux over 4.6918 m².
+- Stage 4: Parity & Knockout Audit — Check 7-block closure in GLB/STEP/3MF, DXF shoelace × 600 mm volume match, |e| ≤ 66.67 mm, q_net ≥ 80 W/m², ΔT_eq ≤ −4.5 °C, and knockouts.
 
 ## 6. Verified Reference Telemetry (T0/T1)
-- **7-Voussoir Topology (V, E, F)**: `V=56, E=126, F=84 · χ=14`
-- **Thrust H & Heyman Kern**: `H = 27.0 kN · |e| = 18.0 ≤ 66.7 mm`
-- **A.11 Sky-Cooling Extrados**: `q_net = 98.4 W/m² · ΔT_eq = −7.08 °C`
-- **4-Format Export Verdict**: `STEP AP242 · 3MF · DXF · GLB PASS`
+- **7-Voussoir Topology (V, E, F) (fixed)**: `V=56, E=126, F=84 · χ=14`
+- **Thrust H & Heyman Kern**: `H = 27.0 kN · |e| = 18.0 ≤ 66.67 mm`
+- **2-Band Sky-Cooling Model (fixed)**: `q_net = 98.4 W/m² · ΔT_eq = −7.08 °C`
+- **4-Format & Kern Gate**: `GLB · STEP · 3MF · DXF PASS`
 
 ## 7. Exact T0–T3 Truth Boundary
 ### Verified Geometry in Repository Today (T0/T1)
-- Deterministic 4-format generator (skills/toolchain/x03/make_x03.py) emitting x03_artifact.glb, x03_artifact.step (AP242), x03_artifact.3mf, and x03_artifact.dxf.
-- Byte-level stdlib verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py) checking 7-block watertightness (χ = 14), H = 27.0 kN, A.11 sky-cooling flux (q_net = 98.4 W/m², ΔT_eq = −7.08 °C), exact volume match, and planted-defect knockout.
-- Portable SKILL.md companion tailored for small architecture studios using Blender, FreeCAD, COMPAS, and QCAD Community Edition / LibreCAD.
+- Stdlib generator (skills/toolchain/x03/make_x03.py) emitting x03_artifact.glb, Part-21 POLY_LOOP x03_artifact.step, millimeter x03_artifact.3mf, and R2000 x03_artifact.dxf.
+- Verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py + toolchain_x03_checks.py) checking β_0 = 7 hexahedra (χ = 14), DXF shoelace × 600 mm parity, MOUNTAIN chords, H = 27.0 kN, |e| ≤ 66.67 mm, two-band radiative bounds, and planted defects.
+- Synchronized WebGL2 7-voussoir parabolic rebuild, readout parity, and custom GLB, STEP, and (x, z) elevation DXF export in src/modules/glb-viewer.mjs.
 
 ### Educational Boundary & Edition 2 Horizon (T2/T3)
-- Educational Geometry Boundary: Every file on this page is an educational artifact; nothing is certified as load-bearing, printable, safe, or fit for any purpose.
-- Future Edition 2 Extensions: Polyhedral 3D graphic statics multi-rib groin vaults, hygrometric dew-point coupling on radiative extrados shells, and open-standard IFC 4.3 structural analysis view export.
+- Educational Geometry Boundary: Every file on this page is an educational artifact and an explanation, not a structural design method; nothing is certified as load-bearing, printable, safe, or fit for any purpose.
+- Open-Toolchain Horizon: 3D polyhedral graphic-statics vaults via COMPAS, OpenCascade EDGE_LOOP STEP AP242 solids, dew-point coupling, and IFC 4.3 exchange.

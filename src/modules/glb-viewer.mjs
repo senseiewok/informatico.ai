@@ -253,6 +253,11 @@ export function buildParametricMesh(parsed, scaleVec = [1.0, 1.0, 1.0], slug = "
   const bmin = [Infinity, Infinity, Infinity];
   const bmax = [-Infinity, -Infinity, -Infinity];
 
+  const isX03 =
+    String(slug || "").toLowerCase() === "x03" &&
+    vCount === 56 &&
+    Number.isFinite(Number(p0)) &&
+    Number(p0) > 0;
   const isX05 =
     String(slug || "").toLowerCase() === "x05" &&
     vCount === 16 &&
@@ -267,7 +272,77 @@ export function buildParametricMesh(parsed, scaleVec = [1.0, 1.0, 1.0], slug = "
     Number(p0) > 0 &&
     Number(p1) > 0;
 
-  if (isX05) {
+  if (isX03) {
+    const nv = 7;
+    const span = 6000.0;
+    const rise = Math.max(400.0, Number(p0));
+    const halfT = 200.0;
+    const halfB = 300.0;
+    const archZ = (x) => {
+      const u = (2.0 * x) / span;
+      return rise * (1.0 - u * u);
+    };
+    const archNormal = (x) => {
+      const dzDx = (-8.0 * rise * x) / (span * span);
+      const mag = Math.hypot(dzDx, 1.0) || 1.0;
+      return [-dzDx / mag, 1.0 / mag];
+    };
+    let vi = 0;
+    for (let i = 0; i < nv; i += 1) {
+      const x0 = -0.5 * span + i * (span / nv);
+      const x1 = -0.5 * span + (i + 1) * (span / nv);
+      const z0 = archZ(x0);
+      const z1 = archZ(x1);
+      const [nx0, nz0] = archNormal(x0);
+      const [nx1, nz1] = archNormal(x1);
+      const ix0 = x0 - halfT * nx0, iz0 = z0 - halfT * nz0;
+      const ox0 = x0 + halfT * nx0, oz0 = z0 + halfT * nz0;
+      const ix1 = x1 - halfT * nx1, iz1 = z1 - halfT * nz1;
+      const ox1 = x1 + halfT * nx1, oz1 = z1 + halfT * nz1;
+      const c8 = [
+        [ix0, -halfB, iz0], [ox0, -halfB, oz0], [ox1, -halfB, oz1], [ix1, -halfB, iz1],
+        [ix0, halfB, iz0], [ox0, halfB, oz0], [ox1, halfB, oz1], [ix1, halfB, iz1],
+      ];
+      for (let k = 0; k < 8; k += 1) {
+        const [x, y, zv] = c8[k];
+        positions[vi * 3] = x;
+        positions[vi * 3 + 1] = y;
+        positions[vi * 3 + 2] = zv;
+        const fx = positions[vi * 3];
+        const fy = positions[vi * 3 + 1];
+        const fz = positions[vi * 3 + 2];
+        if (fx < bmin[0]) bmin[0] = fx;
+        if (fy < bmin[1]) bmin[1] = fy;
+        if (fz < bmin[2]) bmin[2] = fz;
+        if (fx > bmax[0]) bmax[0] = fx;
+        if (fy > bmax[1]) bmax[1] = fy;
+        if (fz > bmax[2]) bmax[2] = fz;
+        vi += 1;
+      }
+    }
+    const acc = new Float64Array(vCount * 3);
+    for (let t = 0; t < idx.length; t += 3) {
+      const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+      const x0 = positions[a * 3], y0 = positions[a * 3 + 1], z0 = positions[a * 3 + 2];
+      const ux = positions[b * 3] - x0, uy = positions[b * 3 + 1] - y0, uz = positions[b * 3 + 2] - z0;
+      const vx = positions[c * 3] - x0, vy = positions[c * 3 + 1] - y0, vz = positions[c * 3 + 2] - z0;
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      for (const vert of [a, b, c]) {
+        acc[vert * 3] += nx;
+        acc[vert * 3 + 1] += ny;
+        acc[vert * 3 + 2] += nz;
+      }
+    }
+    for (let i = 0; i < vCount; i += 1) {
+      const nx = acc[i * 3], ny = acc[i * 3 + 1], nz = acc[i * 3 + 2];
+      const nLen = Math.hypot(nx, ny, nz) || 1.0;
+      normals[i * 3] = nx / nLen;
+      normals[i * 3 + 1] = ny / nLen;
+      normals[i * 3 + 2] = nz / nLen;
+    }
+  } else if (isX05) {
     const hw2 = Math.max(2.0, 0.5 * Number(p0));
     const hw3 = Math.max(2.0, hw2 + Math.max(0.0, Number(p1)));
     const rings = [
@@ -584,6 +659,61 @@ export function encodeCustomDxfString(parsed, scaleVec, slug, p0, p1) {
   const safeSlug = /^[a-z0-9_-]+$/i.test(String(slug || "")) ? String(slug) : "x01";
   const sp0 = Number.isFinite(Number(p0)) ? Number(p0) : 0;
   const sp1 = Number.isFinite(Number(p1)) ? Number(p1) : 0;
+  if (safeSlug.toLowerCase() === "x03" && parsed.vertexCount === 56) {
+    const nv = 7;
+    const span = 6000.0;
+    const rise = Math.max(400.0, sp0 > 0 ? sp0 : 2000.0);
+    const halfT = 200.0;
+    const archZ = (x) => {
+      const u = (2.0 * x) / span;
+      return rise * (1.0 - u * u);
+    };
+    const archNormal = (x) => {
+      const dzDx = (-8.0 * rise * x) / (span * span);
+      const mag = Math.hypot(dzDx, 1.0) || 1.0;
+      return [-dzDx / mag, 1.0 / mag];
+    };
+    const x03Lines = [
+      "999", `Informatico.ai X.03 Custom Elevation (${rise.toFixed(1)} mm rise) - Educational Artifact (CC0-1.0)`,
+      "0", "SECTION", "2", "HEADER",
+      "9", "$ACADVER", "1", "AC1015",
+      "9", "$INSUNITS", "70", "4",
+      "0", "ENDSEC",
+      "0", "SECTION", "2", "TABLES",
+      "0", "TABLE", "2", "LAYER", "70", "3",
+      "0", "LAYER", "2", "CUT", "70", "0", "62", "7", "6", "CONTINUOUS",
+      "0", "LAYER", "2", "MOUNTAIN", "70", "0", "62", "1", "6", "DASHED",
+      "0", "LAYER", "2", "VALLEY", "70", "0", "62", "5", "6", "DASHDOT",
+      "0", "ENDTAB", "0", "ENDSEC",
+      "0", "SECTION", "2", "ENTITIES",
+    ];
+    const addSeg = (layer, ax, az, bx, bz) => {
+      x03Lines.push(
+        "0", "LINE", "8", layer,
+        "10", ax.toFixed(5), "20", az.toFixed(5), "30", "0.00000",
+        "11", bx.toFixed(5), "21", bz.toFixed(5), "31", "0.00000"
+      );
+    };
+    for (let i = 0; i < nv; i += 1) {
+      const x0 = -0.5 * span + i * (span / nv);
+      const x1 = -0.5 * span + (i + 1) * (span / nv);
+      const z0 = archZ(x0);
+      const z1 = archZ(x1);
+      const [nx0, nz0] = archNormal(x0);
+      const [nx1, nz1] = archNormal(x1);
+      const ix0 = x0 - halfT * nx0, iz0 = z0 - halfT * nz0;
+      const ox0 = x0 + halfT * nx0, oz0 = z0 + halfT * nz0;
+      const ix1 = x1 - halfT * nx1, iz1 = z1 - halfT * nz1;
+      const ox1 = x1 + halfT * nx1, oz1 = z1 + halfT * nz1;
+      addSeg("CUT", ix0, iz0, ix1, iz1);
+      addSeg("CUT", ox0, oz0, ox1, oz1);
+      addSeg("CUT", ix0, iz0, ox0, oz0);
+      addSeg("CUT", ix1, iz1, ox1, oz1);
+      addSeg("MOUNTAIN", x0, z0, x1, z1);
+    }
+    x03Lines.push("0", "ENDSEC", "0", "EOF");
+    return x03Lines.join("\n") + "\n";
+  }
   const mesh = buildParametricMesh(parsed, scaleVec, safeSlug, sp0, sp1);
   const lines = [
     "0", "SECTION",
@@ -1048,7 +1178,7 @@ function mountSingleGlbViewer(container) {
 function computeParametricScaleVec(slug, p0, p1) {
   if (slug === "x01") return [p0 / 40.0, 1.0, p1 / 20.0];
   if (slug === "x02") return [1.0, Math.max(0.4, p0 / 32.0), p1 / 18.0];
-  if (slug === "x03") return [1.0, 1.0 + (p1 - 18.0) / 180.0, p0 / 2000.0];
+  if (slug === "x03") return [1.0, 1.0, 1.0];
   if (slug === "x04") {
     const cBase = Math.max(0.15, Math.cos((78 * Math.PI) / 180.0));
     const cNow = Math.max(0.15, Math.cos((p0 * Math.PI) / 180.0));
@@ -1119,13 +1249,15 @@ export function initGlbViewers(scope = document) {
           pass ? "PASS · SHA-256 VERIFIED" : "ALERT · SAGITTA > 0.10 MM",
         ];
       } else if (slug === "x03") {
-        const hThrust = (12.0 * 36.0) / (8.0 * (p0 / 1000.0));
-        pass = !knockoutActive && p1 <= 66.7;
+        const hThrust = (12.0 * 36.0) / (8.0 * (Math.max(400.0, p0) / 1000.0));
+        const kernLimit = 400.0 / 6.0;
+        const kernOk = p1 <= kernLimit;
+        pass = !knockoutActive && kernOk;
         out = [
           "V=56, E=126, F=84 · χ=14",
-          `${hThrust.toFixed(2)} kN (at L=6m, f=${(p0 / 1000).toFixed(1)}m)`,
-          `|e| = ${p1.toFixed(1)} ${pass ? "≤" : ">"} 66.7 mm (${pass ? "PASS" : "HINGE"})`,
-          pass ? "GLB · STEP · 3MF · DXF PASS" : "ALERT · KERN ECCENTRICITY BREACH",
+          `H = ${hThrust.toFixed(1)} kN · |e| = ${p1.toFixed(1)} ${kernOk ? "≤" : ">"} 66.67 mm`,
+          "q_net = 98.4 W/m² · ΔT_eq = −7.08 °C",
+          pass ? "GLB · STEP · 3MF · DXF PASS" : (kernOk ? "PLANTED DEFECT TRIGGERED" : "ALERT · KERN |e| > t/6"),
         ];
       } else if (slug === "x04") {
         const obtuse = knockoutActive ? 108 : 180 - p0;

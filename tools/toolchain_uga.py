@@ -29,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from toolchain_x01_checks import run_x01_cross_format_checks
+from toolchain_x03_checks import run_x03_vault_checks
 from toolchain_x05_checks import run_x05_strut_checks
 from toolchain_x08_checks import (
     audit_static_support_stability,
@@ -1741,6 +1742,7 @@ def verify_folio_assets(
             raise AssertionError(f"{slug} bounding box {[bmin, bmax]} != expected {[exp['bbox_min'], exp['bbox_max']]}")
 
     x01_format_checks = run_x01_cross_format_checks(files_dir, manifest) if slug == "x01" else None
+    x03_format_checks = run_x03_vault_checks(files_dir, manifest) if slug == "x03" else None
     x05_strut_checks = run_x05_strut_checks(files_dir, manifest) if slug == "x05" else None
     x08_mass_stability_checks = run_x08_mass_stability_checks(files_dir, manifest) if slug == "x08" else None
 
@@ -2085,6 +2087,8 @@ def verify_folio_assets(
         out_payload["x07_curvature_checks"] = x07_curvature_checks
     if x01_format_checks is not None:
         out_payload["x01_format_checks"] = x01_format_checks
+    if x03_format_checks is not None:
+        out_payload["x03_format_checks"] = x03_format_checks
     if x05_strut_checks is not None:
         out_payload["x05_strut_checks"] = x05_strut_checks
     if x08_mass_stability_checks is not None:

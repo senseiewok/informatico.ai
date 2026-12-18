@@ -5388,11 +5388,13 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
     sliders = tool["sliders"]
     sl0, sl1 = sliders[0], sliders[1]
+    sl0_disp = f"{sl0['unit']}{sl0['value']}" if "=" in str(sl0["unit"]) else f"{sl0['value']}{sl0['unit']}"
+    sl1_disp = f"{sl1['unit']}{sl1['value']}" if "=" in str(sl1["unit"]) else f"{sl1['value']}{sl1['unit']}"
     sliders_prose = (
         f"parameter <code>P_1</code> (<em>{esc(sl0['label'])}</em>) spanning <code>[{sl0['min']}, {sl0['max']}]</code> "
-        f"(reference <code>{esc(sl0['unit'])}{sl0['value']}</code>); and parameter <code>P_2</code> "
+        f"(reference <code>{esc(sl0_disp)}</code>); and parameter <code>P_2</code> "
         f"(<em>{esc(sl1['label'])}</em>) spanning <code>[{sl1['min']}, {sl1['max']}]</code> "
-        f"(reference <code>{esc(sl1['unit'])}{sl1['value']}</code>)"
+        f"(reference <code>{esc(sl1_disp)}</code>)"
     )
 
     stage_blocks = []
@@ -5488,8 +5490,6 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     doi_raw = esc(tool["primary_doi"])
     rt_en = tool.get("reading_time", "22 MIN READ").lower()
     rt_es = rt_en.replace("min read", "min de lectura")
-    sl0_disp = f"{sl0['unit']}{sl0['value']}" if "=" in str(sl0["unit"]) else f"{sl0['value']}{sl0['unit']}"
-    sl1_disp = f"{sl1['unit']}{sl1['value']}" if "=" in str(sl1["unit"]) else f"{sl1['value']}{sl1['unit']}"
 
     # 5-Pace Human Distillation Ladder blocks
     act1_plain_bridge_c = tool.get("act1_plain_bridge", tool.get("why_en", ""))
@@ -5649,7 +5649,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           Every enduring engineering and architectural tool begins as a human effort to turn tacit workshop craft into an inspectable, shareable language. Tracing the evolution of Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>) from its earliest formulation in {linkify_citations(esc(first_era))} to its modern open-toolchain implementation in {linkify_citations(esc(last_era))} reveals why closed binary formats and unverified polygon exports repeatedly stalled small practices. Whenever a studio or fabricator is forced to exchange geometry without an explicit mathematical invariant—here governed by <code>{esc(tool['governing_law'])}</code>—silent topological defects such as boundary cracks, flipped face normals, or missing clearance tolerances corrupt the handoff between design and physical making.
         </p>
         <p>
-          Resolving that bottleneck requires pairing neutral, royalty-free file specifications (<code>.glb</code>, <code>.step</code> AP242, <code>.3mf</code>, <code>.dxf</code>) with a zero-dependency code generator (<code>{esc(gen_rel)}</code>) and a deterministic byte-level verifier (<code>{esc(verifier_rel)}</code>). Within the parametric state space governed by {sliders_prose}, every exported file is treated not as an opaque drawing, but as a falsifiable mathematical record whose chronology of breakthroughs is summarized below:
+          Resolving that bottleneck requires pairing neutral, royalty-free file specifications (<code>.glb</code>, <code>.step</code> AP242, <code>.3mf</code>, <code>.dxf</code>) with a zero-dependency code generator (<code>{esc(gen_rel)}</code>) and a deterministic byte-level verifier (<code>{esc(verifier_rel)}</code>). Within the parametric state space governed by {sliders_prose}, every exported file is treated not as an opaque drawing, but as a falsifiable mathematical record whose chronology of milestones is summarized below:
         </p>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Toolbox {esc(fid)}">
