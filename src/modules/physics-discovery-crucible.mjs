@@ -275,7 +275,7 @@ function bindBountyWorkbench(wb) {
       const exp = (p0 + 1) / 2;
       const pL = 0.03 * Math.pow(pRatio, exp);
       const qPhys = Math.round(2 * 294 * p0 * p0);
-      pass = p1 < 0.01 && pL <= 1e-12;
+      pass = p1 < 0.01 && pL < 1e-12;
       const pLExpStr = pL < 1e-99 ? "0.00" : pL.toExponential(2);
       out = [
         `${pLExpStr} (at d = ${Math.round(p0)}, p = ${p1.toFixed(4)})`,
@@ -285,7 +285,7 @@ function bindBountyWorkbench(wb) {
       ];
       stageRatios = pass
         ? [0.92, Math.min(0.98, 1.0 - pRatio * 0.5), Math.min(0.98, p0 / 35), 0.94]
-        : [0.86, p1 >= 0.01 ? 0.22 : 0.68, pL > 1e-12 ? 0.26 : 0.82, 0.25];
+        : [0.86, p1 >= 0.01 ? 0.22 : 0.68, pL >= 1e-12 ? 0.26 : 0.82, 0.25];
       stageLabels = [
         "54e/54o",
         `p/p_th=${pRatio.toFixed(2)}`,
@@ -307,8 +307,10 @@ function bindBountyWorkbench(wb) {
       const badge = wb.querySelector("[data-bw-b02-badge]");
       if (badge) {
         badge.textContent = pass
-          ? `PYMATCHING PAIRED · P_L = ${pLExpStr}`
-          : `PERCOLATION BREACH · P_L = ${pLExpStr}`;
+          ? `SUB-THRESHOLD SCALING · P_L = ${pLExpStr}`
+          : p1 >= 0.01
+          ? `THRESHOLD BREACH · P_L = ${pLExpStr}`
+          : `SURVIVAL CEILING BREACH · P_L = ${pLExpStr}`;
         badge.setAttribute("fill", pass ? "var(--tp-verdigris)" : "var(--tp-minium)");
       }
     } else if (slug === "b03") {

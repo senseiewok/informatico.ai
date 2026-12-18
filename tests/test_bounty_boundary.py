@@ -632,6 +632,152 @@ class BountyBoundaryTests(unittest.TestCase):
         self.assertIn("explanation only, not a design method", b03_skill_lower)
         self.assertIn("none of the numbers in this folio or harness may be used on a real structure", b03_skill_lower)
 
+    def test_b02_matches_verifier_tolerances_and_rejects_planted_defect_and_bad_inputs(self) -> None:
+        import importlib.util
+
+        script = ROOT / "bounties" / "bounty_p1_surface_code_femoco.py"
+        spec = importlib.util.spec_from_file_location("bounty_p1", script)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec and spec.loader
+        spec.loader.exec_module(mod)
+
+        for bad_p in (0.0, -0.001, 1.0, 1.2, float("nan"), float("inf"), True):
+            with self.assertRaisesRegex(ValueError, r"p_phys must be finite and lie in \(0, 1\)"):
+                mod.estimate_femoco_surface_code(p_phys=bad_p)  # type: ignore[arg-type]
+            with self.assertRaisesRegex(ValueError, r"p_th must be finite and lie in \(0, 1\)"):
+                mod.estimate_femoco_surface_code(p_th=bad_p)  # type: ignore[arg-type]
+        for bad_d in (0, 1, 2, -3, 26, 27.0, True):
+            with self.assertRaisesRegex(ValueError, r"distance must be an odd integer >= 3"):
+                mod.estimate_femoco_surface_code(distance=bad_d)  # type: ignore[arg-type]
+        for bad_data in (0, -5, True):
+            with self.assertRaisesRegex(ValueError, r"n_data_tiles must be an integer >= 1"):
+                mod.estimate_femoco_surface_code(n_data_tiles=bad_data)  # type: ignore[arg-type]
+        for bad_fac in (-1, True):
+            with self.assertRaisesRegex(ValueError, r"n_factory_tiles must be an integer >= 0"):
+                mod.estimate_femoco_surface_code(n_factory_tiles=bad_fac)  # type: ignore[arg-type]
+
+        # Strict boundary checks: p_phys == p_th fails; P_L == 1e-12 fails; shallow d = 15 fails; omitted factories fail.
+        at_th = mod.estimate_femoco_surface_code(p_phys=0.01, distance=27)
+        self.assertFalse(at_th["sub_threshold"])
+        self.assertFalse(at_th["passes_surface_code_benchmark"])
+        self.assertEqual(at_th["verdict"], "FAIL")
+
+        p_exact_ceiling = 0.01 * ((1e-12 / 0.03) ** (1.0 / 14.0))
+        at_ceil = mod.estimate_femoco_surface_code(p_phys=p_exact_ceiling, distance=27)
+        self.assertTrue(at_ceil["sub_threshold"])
+        self.assertFalse(at_ceil["meets_survival_ceiling"])
+        self.assertEqual(at_ceil["verdict"], "FAIL")
+
+        shallow = mod.estimate_femoco_surface_code(p_phys=0.001, distance=15)
+        self.assertEqual(shallow["total_physical_qubits"], 132300)
+        self.assertAlmostEqual(shallow["logical_error_per_round"], 3.0e-10, places=15)
+        self.assertTrue(shallow["sub_threshold"])
+        self.assertFalse(shallow["meets_survival_ceiling"])
+        self.assertEqual(shallow["verdict"], "FAIL")
+
+        no_fac = mod.estimate_femoco_surface_code(p_phys=0.001, distance=27, n_factory_tiles=0)
+        self.assertTrue(no_fac["sub_threshold"])
+        self.assertTrue(no_fac["meets_survival_ceiling"])
+        self.assertFalse(no_fac["includes_distillation_factories"])
+        self.assertEqual(no_fac["verdict"], "FAIL")
+
+        bad_flag = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--unknown-flag"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(bad_flag.returncode, 0)
+
+        normal_text = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_text.returncode, 0, normal_text.stdout + normal_text.stderr)
+        self.assertIn("3.00e-16", normal_text.stdout)
+        self.assertIn("428,652", normal_text.stdout)
+        self.assertIn("PASS", normal_text.stdout)
+
+        normal_json = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(normal_json.returncode, 0, normal_json.stdout + normal_json.stderr)
+        payload = json.loads(normal_json.stdout)
+        self.assertEqual(payload["verdict"], "PASS")
+        self.assertTrue(payload["passes_surface_code_benchmark"])
+        self.assertEqual(payload["code_distance_d"], 27)
+        self.assertAlmostEqual(payload["logical_error_per_round"], 3.0e-16, places=21)
+        self.assertEqual(payload["total_physical_qubits"], 428652)
+
+        defect = subprocess.run(
+            [sys.executable, "-X", "utf8", str(script), "--planted-defect", "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertNotEqual(defect.returncode, 0, defect.stdout + defect.stderr)
+        defect_payload = json.loads(defect.stdout)
+        self.assertEqual(defect_payload["verdict"], "FAIL")
+        for case_key in ("above_threshold_case", "shallow_distance_case", "omitted_factory_case"):
+            self.assertEqual(defect_payload[case_key]["verdict"], "FAIL", case_key)
+            self.assertFalse(defect_payload[case_key]["passes_surface_code_benchmark"], case_key)
+        self.assertFalse(defect_payload["above_threshold_case"]["sub_threshold"])
+        self.assertTrue(defect_payload["shallow_distance_case"]["sub_threshold"])
+        self.assertFalse(defect_payload["shallow_distance_case"]["meets_survival_ceiling"])
+        self.assertTrue(defect_payload["omitted_factory_case"]["sub_threshold"])
+        self.assertTrue(defect_payload["omitted_factory_case"]["meets_survival_ceiling"])
+        self.assertFalse(defect_payload["omitted_factory_case"]["includes_distillation_factories"])
+
+        from folios.bounties.b02 import FOLIO as B02_FOLIO
+
+        self.assertEqual(B02_FOLIO["current_edition"], "REV 1.3")
+        self.assertEqual(B02_FOLIO["date_redated"], "2026-11-15")
+        b02_dump = json.dumps(B02_FOLIO, ensure_ascii=False).lower()
+        for stale in (
+            "99.7%",
+            "escudo protector indestructible",
+            "verificador determinista incorruptible",
+            "predecir con certeza",
+            "y de los conteos de teselas lógicas de reiher et al. (2017)",
+            "450 million metric tons",
+            "450 millones de toneladas métricas",
+            "global greenhouse gas emissions",
+        ):
+            self.assertNotIn(stale, b02_dump)
+        self.assertNotIn("everyday analogy:", B02_FOLIO["act2_analogy"].lower())
+        self.assertNotIn("analogía cotidiana:", B02_FOLIO["act2_analogy_es"].lower())
+
+        mjs_text = (SRC / "modules" / "physics-discovery-crucible.mjs").read_text(encoding="utf-8")
+        self.assertIn("pass = p1 < 0.01 && pL < 1e-12;", mjs_text)
+        self.assertNotIn("pymatching paired", mjs_text.lower())
+
+        for path in (
+            SRC / "bounties" / "b02" / "index.html",
+            SRC / "es-mx" / "bounties" / "b02" / "index.html",
+        ):
+            raw = path.read_text(encoding="utf-8")
+            low = raw.lower()
+            self.assertNotIn("everyday analogy: everyday analogy", low, path)
+            self.assertNotIn("analogía cotidiana: analogía cotidiana", low, path)
+            self.assertNotIn("pymatching paired", low, path)
+            self.assertNotIn("99.7%", low, path)
+            self.assertNotIn("does not yet have a planted-defect mode", low, path)
+            self.assertNotIn("todavía no tiene un modo de defecto plantado", low, path)
+            self.assertIn("--planted-defect", low, path)
+
+        b02_skill_lower = (ROOT / "skills" / "bounties" / "b02" / "SKILL.md").read_text(encoding="utf-8").lower()
+        self.assertNotIn("no planted-defect mode yet", b02_skill_lower)
+        self.assertIn("supports --planted-defect", b02_skill_lower)
+
 
 
 class CollectorTests(unittest.TestCase):

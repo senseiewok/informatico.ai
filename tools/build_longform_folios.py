@@ -3877,7 +3877,7 @@ def render_bounty_crucible_svg(bounty: dict) -> str:
       <rect x="36" y="218" width="119" height="14" rx="3" fill="var(--tp-prussian)" fill-opacity="0.2" stroke="var(--tp-prussian)" stroke-width="1.2"/>
       <text x="95" y="229" text-anchor="middle" font-size="8" font-weight="700" fill="var(--tp-prussian)">FeMoCo (54e, 54o) CAS</text>
       <text x="210" y="229" text-anchor="middle" font-size="8" fill="var(--tp-graphite)">180 FACTORY TILES</text>
-      <text data-bw-b02-badge x="157" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tp-verdigris)">PYMATCHING PAIRED · P_L = 3.00e-16</text>"""
+      <text data-bw-b02-badge x="157" y="278" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--tp-verdigris)">SUB-THRESHOLD SCALING · P_L = 3.00e-16</text>"""
 
     elif slug == "b03":
         p1_content = """<!-- Panel 1: Trabecular SIMP Slab & Mineralization -->
