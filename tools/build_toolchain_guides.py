@@ -20,6 +20,7 @@ if str(TOOLS_DIR) not in sys.path:
 
 import build_longform_folios as B  # noqa: E402
 from folios.plate_alts import PLATE_ALTS  # noqa: E402
+from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
 
 GUIDE_DATE_PUBLISHED = "2026-11-22"
 GUIDE_DATE_MODIFIED = "2026-11-22"
@@ -497,6 +498,19 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     body_inner = render_proof_observatory_body(lang) if slug == "proof-observatory" else render_ai_loop_body(lang)
     lbl_crumb = "Ruta de navegación" if es else "Breadcrumb"
 
+    pg = TOOLCHAIN_PLAYGROUNDS_META[slug]
+    pg_html = f"""    <section class="tp-playground" data-playground-slug="{B.esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{B.esc(pg['archetype'])}" aria-labelledby="tp-pg-title-{B.esc(slug)}">
+      <header class="tp-pg-head">
+        <span class="tp-pg-kicker" data-en="{B.esc(pg['kicker_en'])}" data-es="{B.esc(pg['kicker_es'])}">{B.esc(pg['kicker_es'] if es else pg['kicker_en'])}</span>
+        <h3 id="tp-pg-title-{B.esc(slug)}" class="tp-pg-title" data-en="{B.esc(pg['title_en'])}" data-es="{B.esc(pg['title_es'])}">{B.esc(pg['title_es'] if es else pg['title_en'])}</h3>
+        <div class="tp-pg-prompt" data-en="{B.esc(pg['prompt_en'])}" data-es="{B.esc(pg['prompt_es'])}">{B.esc(pg['prompt_es'] if es else pg['prompt_en'])}</div>
+      </header>
+      <div class="tp-pg-stage-wrap">
+        <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{B.esc(pg['aria_es'] if es else pg['aria_en'])}" data-aria-en="{B.esc(pg['aria_en'])}" data-aria-es="{B.esc(pg['aria_es'])}"></canvas>
+      </div>
+      <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+      <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>"""
     return f"""{head}
 <body class="tp-body tp-page-folio">
 {B.render_masthead(rel_res, "toolchain", lang)}
@@ -519,6 +533,7 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
       <img class="tp-editorial-img" src="{B.plate_src(rel_res + '/plates/', card['plate'])}" data-plate-slug="{B.esc(card['plate'])}" width="1280" height="720" alt="{B.esc(PLATE_ALTS[card['plate']])}" loading="eager" fetchpriority="high" decoding="async">
       {bi("figcaption", card["caption_en"], card["caption_es"], "tp-editorial-caption", 'id="guide-plate-cap"')}
     </figure>
+{pg_html}
 {body_inner}
   </article>
 {B.render_site_footer(rel_res)}
