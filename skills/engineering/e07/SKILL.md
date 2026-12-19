@@ -24,10 +24,10 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e07/ (
 - Stage 4 (Proposed Weld Fatigue Check): Estimated rib-to-deck weld stress ranges could be compared against AASHTO LRFD fatigue provisions; no code check is run.
 
 ## Reference values stated in the essay
-- **Reduced Wind Velocity U/(f_α B)**: `6.15 (U = 52.0 m/s, B = 36 m)`
-- **Net Torsional Damping (ζ_net)**: `+2.84% (illustrative; U_crit = 76.4 m/s)`
-- **PINN Virtual Stress Error**: `1.42% (illustrative; λ_pde = 1.00)`
-- **Bridge Aeroelastic Verdict**: `STABLE IN MODEL (ζ_net > 0)`
+- **Reduced Wind Velocity U/(f_α B)**: `6.15 · K = 1.02 (U = 52.0 m/s, model)`
+- **Net Torsional Damping (ζ_net)**: `+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)`
+- **PINN Virtual Stress Error**: `1.42% ref (fixed text; untested, no network trained)`
+- **Bridge Aeroelastic Verdict**: `STABLE IN MODEL (U < 76.4 m/s threshold)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
