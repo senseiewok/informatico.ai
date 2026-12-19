@@ -356,6 +356,38 @@
   gap: 0.28rem;
 }
 
+.fa-key-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0.14rem 0.34rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.fa-key-btn:hover {
+  background: var(--tp-vellum);
+  border-color: var(--tp-rule-strong);
+}
+
+.fa-key-btn[aria-pressed="true"] {
+  background: var(--tp-ink);
+  color: var(--tp-vellum);
+  border-color: var(--tp-ink);
+}
+
+.fa-key-btn:focus-visible {
+  outline: 2px solid var(--tp-minium);
+  outline-offset: 1px;
+}
+
 .fa-key-line-svg {
   width: 24px;
   height: 10px;
@@ -477,6 +509,16 @@
   font-size: 7.5px;
   font-weight: 700;
   fill: currentColor;
+}
+
+.fa-plate-colophon {
+  font-family: var(--tp-font-mono);
+  font-size: 7.8px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--tp-slate);
+  opacity: 0.56;
+  pointer-events: none;
 }
 
 /* Elevation contour zones & MSC2020 Field Territories */
@@ -655,6 +697,12 @@
   stroke-width: 12;
   pointer-events: stroke;
   cursor: pointer;
+}
+
+.fa-edge-hit:focus-visible {
+  outline: none;
+  stroke: var(--tp-minium);
+  stroke-opacity: 0.35;
 }
 
 .fa-edge {
@@ -1112,25 +1160,38 @@
   background: var(--tp-minium-soft);
 }
 
+.fa-pill-terr {
+  border-color: var(--tp-rule-strong);
+  background: var(--tp-vellum);
+  color: var(--tp-slate);
+}
+
+.fa-cli-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
 .fa-cli-hint {
-  margin: 0.45rem 0 0.2rem;
+  margin: 0;
   font-family: var(--tp-font-mono);
   font-size: 0.72rem;
   color: var(--tp-slate);
 }
 
 .fa-cli-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.2rem;
-  padding: 0.4rem 0.55rem;
+  display: block;
+  margin-top: 0.25rem;
+  padding: 0.42rem 0.55rem;
   border-radius: 5px;
   background: var(--tp-mortar);
   font-family: var(--tp-font-mono);
-  font-size: 0.76rem;
-  overflow-x: auto;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .fa-edge-list {
@@ -1335,6 +1396,46 @@
   .fa-node-cov-arc,
   .fa-node-reticle {
     transition: none;
+  }
+  .fa-quest-flow,
+  .fa-node.is-selected .fa-reticle-ring {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .tp-masthead,
+  .skip-link,
+  .fa-controls,
+  .fa-map-actions,
+  .fa-fallback-ledger,
+  .fa-poke-btn,
+  .fa-cli-head button,
+  .tp-footer {
+    display: none !important;
+  }
+  .fa-shell {
+    padding: 0;
+  }
+  .fa-boundary {
+    border-width: 1px;
+    margin-bottom: 0.65rem;
+  }
+  .fa-workbench,
+  .fa-workbench.is-map-fullwidth {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .fa-map-card,
+  .fa-inspector {
+    box-shadow: none;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .fa-svg {
+    max-height: none !important;
   }
   .fa-quest-flow,
   .fa-node.is-selected .fa-reticle-ring {
