@@ -863,77 +863,112 @@
       "path": "src/plates/b06.jpg",
       "governing_specification": "Museum-grade 3D polyhedral tensor-network & chiral gauge lattice sculpture in brushed brass and sapphire/ruby optical fibers",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 241196,
+      "bytes": 141124,
       "zero_baked_text_verified": true,
-      "sha256": "2e738595236b29008d5d71a8d4eec7707995d495d6cc93a246ab5f4199653d59"
+      "sha256": "646ab1ed5029e718937c6381a62b608dcf51a769dd1867d8baa0379f3d00af57",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 8/10/9 (brass nested lattice + sapphire/ruby fibers), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x01",
       "path": "src/plates/x01.jpg",
       "governing_specification": "Faceted watertight 2-manifold polyhedral solid half-milled in aerospace aluminum and half-cast in amber optical resin on granite surface plate",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 170838,
+      "bytes": 123466,
       "zero_baked_text_verified": true,
-      "sha256": "a38eccd580b40426f5d841a2b56b8085aa91423cca7ff6c0595c2d844af21eed"
+      "sha256": "46dfb5e8bab20bc3f45b4c31f6aa8db89fa824b9f5787f361148d2c90e408be7",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 9/10/9 (matching watertight 2-manifold facets across aluminum/resin seam), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x02",
       "path": "src/plates/x02.jpg",
       "governing_specification": "Three physical realizations of a parametric flanged clevis bracket (CNC stainless steel, bronze 3MF print, anodized aluminum) with brass caliper",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 218316,
+      "bytes": 117717,
       "zero_baked_text_verified": true,
-      "sha256": "cbe06d7752709c12b3662fd0324430c3a6d4cae68be51ab24a9c9b7cb652368e"
+      "sha256": "5e763ec46c0a976d665109a20185b4562c80dc74b5fbbee83a51ed578bf2224a",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP (v2); Seat 1 9/10/10 (3 identical brackets with 3 visible holes each, single-thumbwheel blank brass caliper), Seat 2 (qwen4:35b-a3b) 8/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x03",
       "path": "src/plates/x03.jpg",
       "governing_specification": "Boutique architecture studio 7-voussoir limestone & CLT compression arch scale model beside notched beechwood reciprocal frame",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 225399,
+      "bytes": 144893,
       "zero_baked_text_verified": true,
-      "sha256": "3eac9ffe6e566dc5b07dd4fc71f65ca50f026d07cf15be5d0751b17945161637"
+      "sha256": "58d615a3c20833d93d7251f1e24187285397adf26c99e9ce0144d51dbfe6e7eb",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 8/10/9 (exact 7-voussoir arch with central keystone + reciprocal ring), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x04",
       "path": "src/plates/x04.jpg",
       "governing_specification": "Kinetic deployable Miura-ori perforated brass and birch veneer solar screen beside flat laser-scored DXF crease sheet",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 230345,
+      "bytes": 173627,
       "zero_baked_text_verified": true,
-      "sha256": "b1dbb47446ec4c17048337e20af8a30abd52702c53b3941220cee67cd0ed923b"
+      "sha256": "827509548beab8f51796a5e68aa5be00b01a90ec3a9882514649c346d99a30d0",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 7/10/9 (parallelogram Miura-ori brass/birch screen + flat crease sheet), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x05",
       "path": "src/plates/x05.jpg",
       "governing_specification": "SLM 3D-printed titanium and bronze topology-optimized tapered strut lattice on steel build plate with 45-degree overhang angle gauge",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 160166,
+      "bytes": 146816,
       "zero_baked_text_verified": true,
-      "sha256": "e4d20f4e047fc8a6c7a1f8df6e9e5a9569406ae2a797be58c8f7681821266852"
+      "sha256": "80c67f4fbc881a7d89cadff779fe0ca2030dc561cb1b3e11a0b68b5d0f2f1337",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 9/10/9 (titanium-to-bronze tapered strut arch + 45-deg gauge block), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "x06",
       "path": "src/plates/x06.jpg",
       "governing_specification": "Sectioned brushed-brass and ceramic Genus-1 toroidal Helmholtz metamaterial unit cell cube beside acoustic water-ripple dish",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 195751,
+      "bytes": 109183,
       "zero_baked_text_verified": true,
-      "sha256": "6a6213f337a6f87f721ca6031eed6af482932fa2ed8a060d99cb8f25cc52cbdf"
+      "sha256": "6cc8eba9f605d5110a871711c581cc9ccc29a34dc211d9148e2211549ce1bcf2",
+      "generation": {
+        "selection": "Wave 2 B3 unanimous council SWAP; Seat 1 9/10/9 (sectioned brass Genus-1 toroidal core in ceramic cube + ripple dish), Seat 2 (qwen4:35b-a3b) 9/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B3 argon sweep)"
+      }
     },
     {
       "plate_id": "utopian-city-future",
