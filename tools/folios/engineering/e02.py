@@ -390,4 +390,51 @@ ES_TRANSLATION = {'title_es': 'Reología de Esfuerzo de Fluencia de Herschel–B
             'yd³/hr) en τ_0 = 28.0 Pa y ΔP/L = 2.40 kPa/m, con bloqueo en ΔP/L ≤ 0.896 kPa/m. El '
             'modelo omite la capa lubricante de pared (DOI 10.1016/j.cemconcomp.2015.11.002) y la '
             'tixotropía (DOI 10.1016/j.cemconres.2006.05.025). Este folio no es un método de '
-            'diseño.'}
+            'diseño.',
+ 'act1_dropcap_es': 'En *Fluidity and Plasticity* (1922), Eugene Bingham analizó un enigma de las pinturas y suspensiones de arcilla: bajo un empuje ligero actúan como sólidos, pero fluyen al superar un esfuerzo crítico. Bingham llamó a este umbral valor de fluencia, hoy conocido como esfuerzo de fluencia, vinculándolo a una viscosidad plástica constante. Cuatro años después, Winslow Herschel y Ronald Bulkley midieron caucho en benceno y hallaron que la resistencia sobre el umbral crece como una potencia fraccionaria de la velocidad de deslizamiento entre capas. Quienes bombean concreto en edificios altos o cimentaciones profundas enfrentan este equilibrio en cada colado. Si empujas con fuerza suficiente por la tubería de acero, el concreto avanza; si lo haces muy suavemente, la línea se detiene.',
+ 'act1_body_es': 'El bombeo de concreto en edificios altos o tuberías tremie depende de la reología del esfuerzo de fluencia. En este modelo de tubería homogénea, el flujo inicia cuando el gradiente de presión eleva el esfuerzo cortante en la pared sobre el esfuerzo de fluencia, creando un tapón central rígido y un anillo exterior cizallado. En la realidad, la migración de partículas (pasta y finos) crea una capa de lubricación en la pared que afecta la presión de bombeo (De Schutter & Feys 2016, DOI 10.21809/rilemtechlett.2016.15; Feys, Khayat & Khatib 2016, DOI 10.1016/j.cemconcomp.2015.11.002). Además, el concreto es tixotrópico y recupera su esfuerzo de fluencia en reposo (Roussel 2006, DOI 10.1016/j.cemconres.2006.05.025). Esta página es educativa, no un método de diseño; no uses sus valores en estructuras reales.',
+ 'act1_stakes_es': 'Las fórmulas newtonianas ignoran el esfuerzo de fluencia y la reconstrucción estructural en reposo. Desbloquear una línea detenida retrasa la obra y puede exponer al personal a la presión atrapada, aunque aquí no se estima la tasa de obstrucción. El exceso de dispersante podría segregar el agregado grueso de la pasta. Los colados reales requieren pruebas de mezcla, no este modelo no probado.',
+ 'pullquote_es': '"En este modelo de tubería homogénea, una columna de 125 mm de fluido con esfuerzo de fluencia se mueve como un tapón central rígido que desliza dentro de un anillo exterior cizallado".',
+ 'act2_analogy_es': 'Al exprimir pasta de dientes, el flujo no es uniforme. Cerca del centro, un cilindro firme avanza intacto, mientras un borde exterior delgado absorbe el cizallamiento. El núcleo no se deforma porque el esfuerzo interno es menor a la resistencia de fluencia de la pasta. La analogía termina en la pared: la pasta es uniforme, pero el concreto real deja una película de pasta rica en la pared que aquí omitimos.',
+ 'act2_plain_primer_es': 'Usa los dos deslizadores para controlar el modelo. El Esfuerzo de Fluencia del Concreto ajusta la resistencia al cizallamiento en reposo (5 a 100 Pa); si lo subes, el tapón se ensancha. El Gradiente de Presión de Bombeo fija la caída de presión por metro y el esfuerzo cortante en la pared. Si el esfuerzo cortante supera el de fluencia, el anillo exterior se cizalla y el tapón desliza; de lo contrario, el flujo se detiene.',
+ 'act2_intuition_es': 'En una tubería recta con radio R = 62.5 mm (125 mm de diámetro), el balance de fuerzas hace que el esfuerzo cortante crezca linealmente desde cero hasta tau_w = (DeltaP * R) / (2 L) en la pared. Si tau(r) es menor o igual al esfuerzo de fluencia tau_0, un fluido de Herschel–Bulkley (1926, DOI 10.1007/BF01432034) no sufre cortante, creando un tapón sólido con relación de radio phi = r_p / R = tau_0 / tau_w y cortante en r_p < r <= R. Integrando ((tau(r) - tau_0) / K)^(1/n) sin deslizamiento, el caudal de Herschel–Bulkley es Q = pi R^3 (tau_w / K)^(1/n) [(1 - phi)^(1/n + 3) / (1/n + 3) + 2 phi (1 - phi)^(1/n + 2) / (1/n + 2) + phi^2 (1 - phi)^(1/n + 1) / (1/n + 1)] (Chilton & Stainsby 1998, DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)), que para n = 1 es la ley de Buckingham–Reiner Q = (pi R^3 tau_w / (4 K)) [1 - (4/3) phi + (1/3) phi^4]. Con K = 8.5 Pa·s^n, n = 0.65, tau_0 = 28.0 Pa y DeltaP/L = 2.40 kPa/m, el resultado es tau_w = 75.0 Pa, r_p = 23.3 mm (37.3%) y Q = 6.6 m³/hr (8.6 yd³/hr), bloqueándose si DeltaP/L <= 2 tau_0 / R = 0.896 kPa/m.',
+ 'act2_deepening_es': 'El bombeo real difiere de un perfil único por la migración de partículas: el agregado grueso se desplaza al centro y la pasta con los finos crean una capa de lubricación en la pared (De Schutter & Feys 2016, DOI 10.21809/rilemtechlett.2016.15; Feys, Khayat & Khatib 2016, DOI 10.1016/j.cemconcomp.2015.11.002). Omitir esta película hace que la integral homogénea subestime la producción real. Inferimos (sin simulación) que si la presión cae, phi = tau_0 / tau_w aumenta, el caudal Q baja y el menor cortante en la pared podría permitir que la floculación tixotrópica (Roussel 2006, DOI 10.1016/j.cemconres.2006.05.025) eleve tau_0.',
+ 'act4_human_ai_es': 'Esta propuesta no probada menciona software abierto que puedes explorar; no es un trabajo ejecutado para este folio. Las curvas de presión-flujo podrían ajustarse mediante identificación dispersa (Brunton, Proctor & Kutz 2016, DOI 10.1073/pnas.1517384113; https://github.com/dynamicslab/pysindy) o discretizarse en mallas con FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456). La norma ACI 304.2R-17 se cita por contexto, pero no provee las constantes usadas aquí. El conteo de citas es de Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).',
+ 'act4_deepening_es': 'Investigaciones actuales analizan tribómetros de pared, pérdidas en codos y ligantes con bajo clínker, donde la acumulación tixotrópica (Roussel 2006, DOI 10.1016/j.cemconres.2006.05.025) y la lubricación de pared (De Schutter & Feys 2016, DOI 10.21809/rilemtechlett.2016.15) varían según la mezcla y temperatura. Los monitores de línea basados en datos no han sido verificados para control de obra; las alertas de colocación requieren pruebas físicas y juicio humano de ingeniería.',
+ 'disc_body_es': 'Bingham (1922) y Herschel–Bulkley (1926, DOI 10.1007/BF01432034) modelan fluidos con esfuerzo de fluencia uniforme. En tuberías de concreto reales, la pasta de cemento migratoria crea una capa de lubricación de pared, analizada por Feys, Khayat & Khatib (2016, DOI 10.1016/j.cemconcomp.2015.11.002) y revisada por De Schutter & Feys (2016, DOI 10.21809/rilemtechlett.2016.15).',
+ 'steps_es': [
+     'Etapa 1 (Detención sólida, τ_w ≤ τ_0): Si el esfuerzo cortante de pared es igual o menor al esfuerzo de fluencia τ_0, el modelo de tubería homogénea mantiene caudal cero.',
+     'Etapa 2 (Núcleo de tapón sin cortante, r ≤ r_p): Con τ_w > τ_0, un núcleo central de radio r_p / R = τ_0 / τ_w (23.3 mm por defecto) se desplaza sin cortante interno.',
+     'Etapa 3 (Anillo cortado, r_p < r ≤ R): El cortante se concentra en el anillo exterior usando los valores ilustrativos R = 62.5 mm, K = 8.5 Pa·sⁿ y n = 0.65.',
+     'Etapa 4 (Superplastificantes y capa de pared): Los aditivos de policarboxilato bajan el esfuerzo de fluencia; el concreto real forma una película de pasta en la pared que aquí no se modela.',
+ ],
+ 'rules_es': [
+     'Explicación, no método de diseño: no uses los valores de este folio (R = 62.5 mm, K = 8.5 Pa*s^n, n = 0.65, tau_0 = 28.0 Pa, DeltaP/L = 2.40 kPa/m, Q = 6.6 m^3/hr, o revenimiento de 650 mm) en estructuras reales.',
+     'Movilización y núcleo de tapón: el flujo requiere tau_w = (DeltaP * R)/(2L) > tau_0 (bloqueo si DeltaP/L <= 0.896 kPa/m para tau_0 = 28.0 Pa), con relación de tapón r_p / R = tau_0 / tau_w.',
+     'Integral de Herschel-Bulkley vs. Buckingham-Reiner: integra ((tau(r) - tau_0)/K)^(1/n) en r_p < r <= R (Chilton & Stainsby 1998, DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)); si n = 1, se reduce a Q = (pi R^3 tau_w / (4 K)) [1 - (4/3)(r_p/R) + (1/3)(r_p/R)^4] y omite la capa de lubricación de pared.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (Límite de bloqueo): Mantén τ_0 = 28.0 Pa y baja el Gradiente de Presión ΔP/L desde 2.40 kPa/m. A 0.90 kPa/m, τ_w = 28.1 Pa está justo sobre 28.0 Pa (tapón 99.6%, < 0.1 m³/hr, sobre el límite de 0.896 kPa/m); baja a 0.80 kPa/m (τ_w = 25.0 Pa) para llegar a 0.0 m³/hr; el modelo NO SE MOVILIZA.',
+     'Experimento 2 (Bajar el esfuerzo de fluencia): Mantén ΔP/L = 2.40 kPa/m (τ_w = 75.0 Pa) y reduce τ_0 de 68.0 Pa a 20.0 Pa. El tapón se encoge del 90.7% (56.7 mm, 0.1 m³/hr) al 26.7% (16.7 mm, 9.2 m³/hr); si τ_0 ≥ 75.0 Pa, la tubería se bloquea.',
+     'Experimento 3 (Ecuación a diagrama): Pasa el cursor o enfoca la ley gobernante en la Act II para resaltar el diagrama de tapón y velocidad (#tp-svg-stage-1) en la Placa E.02-A, y avanza por las Etapas 1 a 4.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Tubo de pasta de dientes y flujo de tapón',
+     'analogy_sub': 'Un núcleo sólido se desliza dentro de un anillo exterior cortado.',
+     'force_a_title': 'Esfuerzo de fluencia (τ_0)',
+     'force_a_sub': 'Resistencia interna en reposo contra la deformación inicial por cortante.',
+     'force_b_title': 'Gradiente de presión (ΔP/L)',
+     'force_b_sub': 'Fuerza hidráulica que genera el esfuerzo cortante de pared τ_w.',
+     'threshold_title': 'Criterio de fluencia (τ_w vs τ_0)',
+     'threshold_pass': 'Flujo movilizado: τ_w excede τ_0 y el tapón se desliza.',
+     'threshold_fail': 'Línea bloqueada: τ_w cae bajo τ_0 y la tubería se atasca.',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA LATERAL E.02-A · HERSCHEL–BULKLEY (n ≠ 1) VS. BUCKINGHAM–REINER (n = 1)',
+     'body': 'El flujo de Buckingham–Reiner aplica si n = 1 (plástico de Bingham). Con n = 0.65, evaluamos la integral de Herschel–Bulkley en forma cerrada (DOI 10.1061/(ASCE)0733-9429(1998)124:5(522)) omitiendo la capa de pared rica en pasta.',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA LATERAL E.02-B · PLACA DE ESPECIFICACIONES · CSI 03 30 00 / ACI 304.2R',
+     'body': 'Datos de bombeo ilustrativos (flujo de revenimiento de 650 mm, tubería de 125 mm); no es una especificación de mezcla ni regla de campo.',
+ },
+}
