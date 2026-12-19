@@ -412,4 +412,52 @@ ES_TRANSLATION = {'title_es': 'Reología de Extrusión e Imprimibilidad en Impre
             'pantalla), agota τ_{0,0} en 89.6 s y colapsa a H ≈ 0.04 m. En todo el rango de ambos '
             'controles, el cortante supera a A_thix —aun en 2.00 Pa/s y 0.6 m/h (2.08 Pa/s), H '
             'llega a 0.91 m—, y la tercera tarjeta queda como texto fijo porque el pandeo '
-            'elástico (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010) no se calcula aquí.'}
+            'elástico (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010) no se calcula aquí.',
+ 'act1_dropcap_es': 'En 2004, Behrokh Khoshnevis describió Contour Crafting, una boquilla que extruye cemento en capas sin cimbras. Tradicionalmente, se bombeaba mortero pero se dependía de moldes rígidos para sostener la mezcla. Eliminar el molde crea un conflicto: la pasta debe ser fluida para bombearse, pero endurecerse al salir para soportar su peso y las capas superiores. Si es muy blanda, se aplasta; si el muro es muy delgado, se pandea lateralmente.',
+ 'act1_body_es': 'El costo de la cimbra varía según la forma y planeación (Bašková et al. 2023, DOI 10.3390/buildings13071794). Para imprimir sin ella, Nicolas Roussel analizó la tixotropía (Roussel et al. 2012, DOI 10.1016/j.cemconres.2011.09.004) y los requerimientos reológicos (2018, DOI 10.1016/j.cemconres.2018.04.005), mientras A. S. J. Suiker (2018, DOI 10.1016/j.ijmecsci.2018.01.010) estudió el colapso plástico y pandeo elástico. Este folleto es educativo, no un método de diseño; no uses sus números en obras reales. El CSI MasterFormat 03 30 00 es solo una etiqueta de archivo.',
+ 'act1_stakes_es': 'Si el ascenso vertical supera la resistencia en reposo, la base cede por cortante y ocurre un colapso plástico. Muros delgados sin arriostramiento pueden pandearse elásticamente (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010). Si el robot es muy lento, se crean juntas frías débiles. Aunque usar mortero solo en rutas de carga reduciría el clínker, este folleto no calcula ahorros de carbono ni capacidad estructural.',
+ 'pullquote_es': '"El mortero extruido vive una carrera: debe fluir al salir de la boquilla, pero endurecerse rápido para evitar el colapso por peso propio."',
+ 'act2_analogy_es': 'Imagina que exprimes betún tibio con una manga pastelera. Si apilas los anillos muy rápido, la base se aplasta por el peso. La diferencia está en la química y la esbeltez: el betún endurece al enfriarse, pero el cemento lo hace por floculación e hidratación; además, los muros altos pueden pandearse elásticamente.',
+ 'act2_plain_primer_es': 'Usa dos deslizadores para el modelo lineal; la tercera tarjeta es texto fijo ya que no calculamos el pandeo elástico. La Tasa de Estructuración Tixotrópica (0.20 a 2.00 Pa/s) mide la ganancia de resistencia, y la Tasa de Construcción Vertical Robótica (0.6 a 3.8 m/h) la velocidad de ascenso. Con la densidad y gravedad asumidas, el cortante crece más rápido que la resistencia: incluso a 2.00 Pa/s y 0.6 m/h, el cortante llega a 2.1 Pa/s, limitando la altura a 0.91 m (estado NO CONSTRUIBLE). Para una impresión constante, necesitarías un fraguado más rápido o subir a menos de 0.25 m/h.',
+ 'act2_intuition_es': 'Tras colocar la primera cuenta a una tasa v_build, la altura es H(t) = v_build t, el esfuerzo vertical σ_v(t) = ρ g H(t) y el cortante de von Mises τ_b(t) = ρ g v_build t / √3. Usando la ley de Roussel τ_0(t) = τ_{0,0} + A_thix t (2018, DOI 10.1016/j.cemconres.2018.04.005) y constantes ρ = 2,200 kg/m³, g = 9.81 m/s² y τ_{0,0} = 420 Pa, tenemos el modelo. Para evitar la fluencia plástica, requiere A_thix ≥ ρ g v_build / √3. Si A_thix < ρ g v_build / √3, la resistencia se agota en t_yield = τ_{0,0} / (ρ g v_build / √3 − A_thix) y colapsa en H_plast = v_build t_yield. Con A_thix = 0.85 Pa/s y v_build = 1.6 m/hr (4.444 × 10⁻⁴ m/s), el cortante es 5.54 Pa/s, resultando en t_yield = 89.6 s y H_plast = 0.04 m. Al máximo favorable (A_thix = 2.00 Pa/s, v_build = 0.6 m/hr), el cortante de 2.08 Pa/s excede a A_thix y H_plast = 0.91 m. El pandeo elástico (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010) no se calcula aquí.',
+ 'act2_deepening_es': 'Roussel et al. (2012, DOI 10.1016/j.cemconres.2011.09.004; con 3 citas contrastantes, 12 de apoyo y 413 menciones en Scite) analizaron cómo la floculación coloidal y la hidratación temprana rigen la tixotropía. El cortante en la boquilla rompe enlaces; al detenerse, la floculación fija τ_{0,0} y la hidratación sube el esfuerzo a tasa A_thix (Roussel 2018, DOI 10.1016/j.cemconres.2018.04.005). Para muros más altos, requiere mayor resistencia (como aceleradores de fraguado) o un ascenso más lento, verificando siempre el pandeo de Suiker y la adherencia.',
+ 'act4_human_ai_es': 'Vincular la reología del Folio E.02 y la geometría del Folio A.01 con el marco de Roussel (DOI 10.1016/j.cemconres.2018.04.005) sugiere un control no probado: usar reometría en la boquilla para ajustar el acelerador o la velocidad si la resistencia es menor al cortante. Citas verificadas en Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).',
+ 'act4_deepening_es': 'La construcción aditiva de ciclo cerrado es un problema abierto. Un controlador podría usar visión óptica y estimaciones de fluencia en línea para ajustar la velocidad o aditivos antes de que haya abultamientos o juntas frías. Quedan pendientes la hidratación no lineal, el pandeo 3D de cascarones (Suiker 2018, DOI 10.1016/j.ijmecsci.2018.01.010), el refuerzo continuo y la durabilidad ante congelación y deshielo. Nada de esto se modeló aquí.',
+ 'disc_body_es': 'Basado en el flujo de Herschel–Bulkley (Folio E.02) y cascarones funiculares (Folio A.01), este folio une la ley de estructuración de Nicolas Roussel (DOI 10.1016/j.cemconres.2018.04.005), el cortante de von Mises y el pandeo de Suiker (DOI 10.1016/j.ijmecsci.2018.01.010). Sin aceleración, el cortante por gravedad supera a A_thix, prediciendo un colapso plástico temprano.',
+ 'steps_es': [
+     'Etapa 1 (Rejuvenecimiento en boquilla, cont. E.02): El cortante en el cabezal rompe los flóculos; se asume un esfuerzo de fluencia estático inicial ilustrativo τ_{0,0} = 420 Pa tras la deposición.',
+     'Etapa 2 (Estructuración de Roussel): En reposo, el esfuerzo de fluencia estático es τ_0(t) = τ_{0,0} + A_thix t (A_thix = 0.85 Pa/s), una idealización lineal de corto plazo.',
+     'Etapa 3 (Fluencia plástica vs. pandeo): Con τ_0(t) y el cortante de von Mises τ_b = ρ g H / √3 (ρ = 2,200 kg/m³, g = 9.81 m/s²), la tasa por gravedad es 5.54 Pa/s (mostrados 5.5 Pa/s) a v_build = 1.6 m/hr. La base fluye a los 89.6 s con H ≈ 0.04 m. No se calcula el pandeo elástico (Suiker 2018).',
+     'Etapa 4 (Trayectoria corrugada, cont. A.01): Curvar la pared aumenta su segundo momento de área contra el pandeo; aquí no se calcula la altura de pandeo ni el ahorro de material.',
+ ],
+ 'rules_es': [
+     'Uso educativo, no de diseño: no uses los valores asumidos (rho = 2,200 kg/m^3, g = 9.81 m/s^2, tau_00 = 420 Pa, A_thix = 0.85 Pa/s, v_build = 1.6 m/hr, H_plast = 0.04 m, t_open = 18 min, f_t = 1.8 MPa) en estructuras reales.',
+     'Compara el esfuerzo lineal tau_0(t) = tau_00 + A_thix * t contra el cortante de von Mises (rho * g * v) / sqrt(3) (v = v_build / 3600 m/s). Si A_thix < (rho * g * v) / sqrt(3), el colapso plástico ocurre en H_plast = v * tau_00 / ((rho * g * v) / sqrt(3) - A_thix).',
+     'Recuerda que el pandeo por peso propio (Suiker 2018) también limita la altura; como este folio no lo calcula, el solucionador solo reporta H_plast.',
+     'Usa el tiempo de ciclo t_cycle = L_perim / v_nozzle < t_open como verificación cualitativa de juntas frías; el solucionador no calcula t_cycle.',
+ ],
+ 'walkthrough_es': [
+     'Exp 1 (Barrido de estructuración): Arrastra A_thix de 0.25 a 1.80 Pa/s con v_build = 1.6 m/hr (ρgv/√3 ≈ 5.5 Pa/s). Como A_thix es menor a 5.5 Pa/s, H solo sube de 0.04 m (0.035 m) a 0.05 m (0.050 m) y el estado sigue en NO CONSTRUIBLE CON ESTA CONFIGURACIÓN (modelo).',
+     'Exp 2 (Velocidad y extremo crítico): Con A_thix = 0.85 Pa/s, sube v_build de 0.8 a 3.6 m/hr: ρgv/√3 pasa de 2.8 a 12.5 Pa/s y H baja de 0.05 a 0.04 m. Con A_thix = 2.00 Pa/s y v_build = 0.6 m/hr (2.1 Pa/s), H llega a 0.91 m; la Lectura 3 es texto fijo.',
+     'Exp 3 (Mecanismo de 4 etapas): Sigue las Etapas 1 a 4 para rastrear la deposición de τ_{0,0} = 420 Pa, la acumulación de A_thix, la fluencia de von Mises en H ≈ 0.04 m y los conceptos de pandeo.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Hacer un anillo con manga pastelera',
+     'analogy_sub': 'La pasta fluye en la boquilla, pero debe endurecerse en reposo',
+     'force_a_title': 'Estructuración tixotrópica (A_thix)',
+     'force_a_sub': 'Tasa de recuperación del esfuerzo de fluencia estático en reposo',
+     'force_b_title': 'Tasa de construcción vertical (v_build)',
+     'force_b_sub': 'Tasa de ascenso que añade cortante de von Mises por peso propio',
+     'threshold_title': 'Criterio de fluencia lineal (pandeo no calculado)',
+     'threshold_pass': 'Ventana estable: requiere A_thix ≥ ρgv/√3 (fuera del rango del deslizador)',
+     'threshold_fail': 'Fluencia plástica: A_thix < ρgv/√3 limita la altura a H_plast en todo el rango',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA LATERAL E.10-A · CONTINUACIÓN DEL FOLIO E.02: DEL FLUJO EN TUBERÍA A LA PARED EXTRUIDA',
+     'body': 'El Folio E.02 redujo τ_0 para el bombeo; la cuenta extruida requiere que τ_0(t) crezca en reposo. Con ρ = 2,200 kg/m³, g = 9.81 m/s² y τ_{0,0} = 420 Pa, la impresión estable exige A_thix ≥ ρ g v_build / √3: 5.54 Pa/s a 1.6 m/hr, o v_build < 0.246 m/hr con A_thix = 0.85 Pa/s.',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA LATERAL E.10-B · LÍMITE DE TIEMPO DE JUNTA FRÍA (SUPUESTO ILUSTRATIVO)',
+     'body': 'El tiempo de ciclo t_cycle = L_perim / v_nozzle debe estar dentro del tiempo abierto (t_open ilustrativo = 18 min, no calculado ni estándar) para evitar juntas frías.',
+ },
+}

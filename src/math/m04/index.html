@@ -287,9 +287,9 @@
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-m04" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>
     <tp-article-audio class="tp-article-audio" data-folio="M.04" data-reading-time="20 MIN READ" data-audio-src="../../audio/m04-en.mp3" data-audio-src-es="../../audio/m04-es.mp3"></tp-article-audio>
+    <div class="tp-lt-depth-host" data-lt-depth="m04"></div>
 
-
-    <details class="tp-es-dossier" lang="es-MX">
+    <details class="tp-es-dossier" lang="es-MX" data-no-auto-open="true">
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio M.04</strong></span>
       </summary>
@@ -312,8 +312,8 @@
         </div>
         <p>Terence Tao (2010, <a class="tp-cite-link" href="https://doi.org/10.1017/S0963548309990642" target="_blank" rel="noopener noreferrer">DOI 10.1017/S0963548309990642</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1017/S0963548309990642" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1017/S0963548309990642">[Scite &#8599;]</a>) recast sumset bounds into discrete Shannon entropy, and Tom Sanders (2012, <a class="tp-cite-link" href="https://doi.org/10.2140/apde.2012.5.627" target="_blank" rel="noopener noreferrer">DOI 10.2140/apde.2012.5.627</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.2140/apde.2012.5.627" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.2140/apde.2012.5.627">[Scite &#8599;]</a>) gave quasi-polynomial coset-progression bounds. Gowers, Green, Manners, and Tao (Annals of Mathematics 2025, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2025.201.2.5" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2025.201.2.5</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2025.201.2.5" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2025.201.2.5">[Scite &#8599;]</a>; <a class="tp-cite-link" href="https://arxiv.org/abs/2311.05762" target="_blank" rel="noopener noreferrer">arXiv:2311.05762</a>) settled Marton&#x27;s conjecture in characteristic two, noting in their abstract an extension to odd characteristic. The repository <a class="tp-cite-link" href="https://github.com/teorth/pfr" target="_blank" rel="noopener noreferrer">github.com/teorth/pfr</a> reports its Lean 4 formalization and second stage completed, while <a class="tp-cite-link" href="https://github.com/teorth/equational_theories" target="_blank" rel="noopener noreferrer">github.com/teorth/equational_theories</a> (launched 25 September 2024 per its README) tracks 4,694 magma laws across 22,028,942 ordered pairs. Neither repo was built here.</p>
         <p>A blueprint splits a proof into small lemmas on a dependency graph for parallel formalization. Lean&#x27;s kernel rejects invalid steps, while human readers still judge whether formal definitions match mathematical intent.</p>
-        
-        
+        <blockquote class="tp-pullquote"><p>Replacing sumset cardinality with Shannon entropy turns a combinatorial covering question into a chain of information inequalities.</p></blockquote>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <h3 id="ch-i-1-m04" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
@@ -322,7 +322,7 @@
         <p>
           Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>65,535 nonempty subsets of F₂⁴ (307 cosets) and stated README ceiling</code>. Specifically, the system&rsquo;s trajectory is governed by control parameter <code>P_1</code> (<em>Additive Doubling Constant K (|A + A| / |A|)</em>) spanning the admissible interval <code>[1.2, 8.0]</code> with step resolution <code>&Delta; = 0.2</code> and reference operating point <code>K = 2.4</code>; control parameter <code>P_2</code> (<em>Ruzsa Entropic Distance d_R(X, Y)</em>) spanning the admissible interval <code>[0.1, 3.0]</code> with step resolution <code>&Delta; = 0.05</code> and reference operating point <code>d_R = 0.85</code>. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II.
         </p>
-        <blockquote class="tp-pullquote"><p>Replacing sumset cardinality with Shannon entropy turns a combinatorial covering question into a chain of information inequalities.</p></blockquote>
+        
 
         <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -341,7 +341,7 @@
             </tbody>
           </table>
         </div>
-        
+        </div>
 
         <h2 id="act2-heading-m04" data-en="Act II — How It Actually Works: Plain-Language Intuition to Governing Law (M.04)" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.04)">Act II — How It Actually Works: Plain-Language Intuition to Governing Law (M.04)</h2>
         <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
@@ -389,16 +389,28 @@
             <strong>Plate M.04-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
           </figcaption>
         </figure>
-        
-        
-        
+        <section class="tp-lt-card tp-lt-poe" data-lt-poe="m04" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
+        <section class="tp-playground" data-playground-slug="m04" data-playground-pillar="math" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-m04">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Number-Set Toy · Sumset Doubling" data-es="Juego Numérico · Duplicación de Sumas">Number-Set Toy · Sumset Doubling</span>
+            <h3 id="tp-pg-title-m04" class="tp-pg-title" data-en="Build a Tiny Number Set That Barely Grows When Added to Itself" data-es="Arma un Conjunto que Casi No Crezca al Sumarse Consigo Mismo">Build a Tiny Number Set That Barely Grows When Added to Itself</h3>
+            <div class="tp-pg-prompt" data-en="Click numbers 0–11 to pick 4 numbers: a neat cluster gives only 7 sums, while scattered picks explode — try minimizing the ratio |A+A| / |A|." data-es="Elige 4 números del 0 al 11: un bloque compacto produce solo 7 sumas, mientras números dispersos se disparan.">Click numbers 0–11 to pick 4 numbers: a neat cluster gives only 7 sums, while scattered picks explode — try minimizing the ratio |A+A| / |A|.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive number picker computing all pairwise sums A+A and displaying the doubling constant." data-aria-en="Interactive number picker computing all pairwise sums A+A and displaying the doubling constant." data-aria-es="Selector numérico interactivo que calcula todas las sumas por pares A+A y su razón de crecimiento."></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+        <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m04" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
           Following Tao (2010, <a class="tp-cite-link" href="https://doi.org/10.1017/S0963548309990642" target="_blank" rel="noopener noreferrer">DOI 10.1017/S0963548309990642</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1017/S0963548309990642" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1017/S0963548309990642">[Scite &#8599;]</a>), define d_R(X, Y) = H(X − Y′) − ½(H(X) + H(Y′)) in bits for independent X, Y′. On A ⊂ F₂ⁿ with |A + A| = K|A|, uniform draws X, X′ satisfy d_R(U_A, U_A) ≤ log₂ K. Equality requires X + X′ to be uniform on A + A, yet every pair a + a = 0 lands at 0, so Pr(X + X′ = 0) = 1/|A| forces |A + A| = |A| (K = 1). Thus 0 &lt; d_R(U_A, U_A) &lt; log₂ K holds strictly whenever K &gt; 1. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-prime" class="tp-scrub">K = 2.4</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m04">PFR entropy proof · teorth/pfr README · 22,028,942 magma pairs</button><span id="tp-eq-gloss-m04" class="tp-eq-gloss" data-en=" — in plain words: entropy calculus bounds how closely a set with small doubling sits inside a subgroup, alongside automated equational deduction across millions of magma-law pairs" data-es=" — en palabras simples: el cálculo de entropía acota cuán cerca queda un conjunto de duplicación pequeña de un subgrupo, junto a deducción ecuacional automatizada sobre millones de pares de magmas"> — in plain words: entropy calculus bounds how closely a set with small doubling sits inside a subgroup, alongside automated equational deduction across millions of magma-law pairs</span>.
         </p>
         <p>Among all 65,535 nonempty subsets of F₂⁴, 307 affine cosets hit K = 1 and d_R = 0 (67 subspaces plus 240 translated cosets), while all 65,228 non-coset subsets obey 0 &lt; d_R &lt; log₂ K up to K = 16/6 ≈ 2.6667. Across K ∈ [1.2, 8.0], simplices B_k ⊂ F₂^{k−1} satisfy K(k) = (k² − k + 2)/(2k) and d_R = ((k − 1)/k) log₂(k/2) bits (1.0575 &lt; 1.1375 at k = 5). Passing from small d_R to ≤ 2·K¹² cosets is the Gowers–Green–Manners–Tao tau-minimizer argument (<a class="tp-cite-link" href="https://doi.org/10.4007/annals.2025.201.2.5" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2025.201.2.5</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2025.201.2.5" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2025.201.2.5">[Scite &#8599;]</a>).</p>
-        
-        
+        <section class="tp-lt-card tp-lt-checks" data-lt-checks="m04" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
+        <div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-m04">
@@ -491,7 +503,7 @@
             </div>
           </article>
         </section>
-        
+        </div>
 
         <h2 id="act3-heading-m04" data-en="Act III — Interactive Laboratory &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo y Verificaci&oacute;n Num&eacute;rica">Act III — Interactive Laboratory &amp; Worked Numerical Verification</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -503,18 +515,6 @@
           </ol>
         </div>
 
-        <section class="tp-playground" data-playground-slug="m04" data-playground-pillar="math" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-m04">
-          <header class="tp-pg-head">
-            <span class="tp-pg-kicker" data-en="Number-Set Toy · Sumset Doubling" data-es="Juego Numérico · Duplicación de Sumas">Number-Set Toy · Sumset Doubling</span>
-            <h3 id="tp-pg-title-m04" class="tp-pg-title" data-en="Build a Tiny Number Set That Barely Grows When Added to Itself" data-es="Arma un Conjunto que Casi No Crezca al Sumarse Consigo Mismo">Build a Tiny Number Set That Barely Grows When Added to Itself</h3>
-            <div class="tp-pg-prompt" data-en="Click numbers 0–11 to pick 4 numbers: a neat cluster gives only 7 sums, while scattered picks explode — try minimizing the ratio |A+A| / |A|." data-es="Elige 4 números del 0 al 11: un bloque compacto produce solo 7 sumas, mientras números dispersos se disparan.">Click numbers 0–11 to pick 4 numbers: a neat cluster gives only 7 sums, while scattered picks explode — try minimizing the ratio |A+A| / |A|.</div>
-          </header>
-          <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive number picker computing all pairwise sums A+A and displaying the doubling constant." data-aria-en="Interactive number picker computing all pairwise sums A+A and displaying the doubling constant." data-aria-es="Selector numérico interactivo que calcula todas las sumas por pares A+A y su razón de crecimiento."></canvas>
-          </div>
-          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
-          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
-        </section>
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="m04">
           <summary class="tp-deep-lab-summary">
             <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
@@ -623,8 +623,8 @@
         </div>
           </div>
         </details>
-        
-        
+        <section class="tp-lt-card tp-lt-worked" data-lt-worked="m04" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-worked-verification-chapter" id="ch-iii-2-m04" aria-labelledby="ch-iii-2-heading-m04">
           <h3 id="ch-iii-2-heading-m04" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -652,7 +652,7 @@
             The values above are the essay's reference values. A script that recomputes them from the governing law is not yet part of this repository.
           </p>
         </section>
-        
+        </div>
 
         <h2 id="act4-heading-m04" data-en="Act IV — Extending Human + AI Potential &amp; Frontier Discovery" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.04)">Act IV — Extending Human + AI Potential &amp; Frontier Discovery</h2>
         <p>Both projects build on Mathlib (<a class="tp-cite-link" href="https://doi.org/10.1145/3372885.3373824" target="_blank" rel="noopener noreferrer">DOI 10.1145/3372885.3373824</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1145/3372885.3373824" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1145/3372885.3373824">[Scite &#8599;]</a>). Lean&#x27;s kernel flags sorry or extra axioms via #print axioms, with the caveat that humans might still misstate definitions and must judge fidelity; external repo builds are not verified here, and <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> is unrelated.</p>
@@ -863,6 +863,7 @@ The reference values above are stated in the essay. No script in this repository
         </section>
       </div>
     </details>
+    <script type="application/json" data-learning-tools="m04">{"slug": "m04", "folio_id": "M.04", "poe": {"kicker_en": "Predict Before You Play · Entropy Bounds", "kicker_es": "Predice Antes de Jugar · Límites de Entropía", "question_en": "If you pick a subset A in F₂ⁿ that is a perfect affine coset, what happens to the Ruzsa entropic distance d_R(U_A, U_A)?", "question_es": "Si eliges un subconjunto A en F₂ⁿ que sea un coset afín perfecto, ¿qué pasa con la distancia entrópica de Ruzsa d_R(U_A, U_A)?", "choices": [{"id": "a", "label_en": "It reaches the maximum value of log₂ K", "label_es": "Alcanza el valor máximo de log₂ K", "correct": false}, {"id": "b", "label_en": "It equals exactly 0", "label_es": "Es exactamente 0", "correct": true}, {"id": "c", "label_en": "It exceeds the coset ceiling of 2·K¹²", "label_es": "Supera el techo de cosets de 2·K¹²", "correct": false}], "explain_en": "In F₂ⁿ, the Ruzsa distance d_R(U_A, U_A) equals 0 if and only if A is an affine coset. For any other subset where K > 1, the distance remains strictly positive.", "explain_es": "En F₂ⁿ, la distancia de Ruzsa d_R(U_A, U_A) es 0 si y solo si A es un coset afín. Para cualquier otro subconjunto donde K > 1, la distancia es estrictamente positiva.", "try_cta_en": "Try building a small cluster in the playground to see how the doubling constant K affects the entropy bound.", "try_cta_es": "Intenta armar un grupo pequeño en el simulador para ver cómo la constante de duplicación K afecta el límite de entropía."}, "glossary": [{"id": "additive-doubling-constant", "symbol": "K", "term_en": "Additive Doubling Constant", "term_es": "Constante de Duplicación Aditiva", "plain_en": "A ratio that measures how much a set grows when you add all its elements to each other.", "plain_es": "Es un cociente que mide cuánto crece un conjunto cuando sumas todos sus elementos entre sí."}, {"id": "ruzsa-distance", "symbol": "d_R", "term_en": "Ruzsa Entropic Distance", "term_es": "Distancia Entrópica de Ruzsa", "plain_en": "A way to measure the distance between two probability distributions using Shannon entropy.", "plain_es": "Una forma de medir la distancia entre dos distribuciones de probabilidad usando la entropía de Shannon."}, {"id": "affine-coset", "symbol": "x₀ + H", "term_en": "Affine Coset", "term_es": "Coset Afín", "plain_en": "A subspace that has been shifted by a constant vector; the most structured type of set in this context.", "plain_es": "Un subespacio que ha sido desplazado por un vector constante; es el tipo de conjunto más estructurado en este contexto."}, {"id": "magma", "symbol": "M", "term_en": "Magma", "term_es": "Magma", "plain_en": "The simplest algebraic structure, consisting of a set and a single binary operation with no required properties like associativity.", "plain_es": "La estructura algebraica más simple: un conjunto y una sola operación binaria que no requiere propiedades como la asociatividad."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Calculate the Entropy Bound", "title_es": "Calcula el Límite de Entropía", "intro_en": "We use the relation d_R(U_A, U_A) < log₂ K to find the upper bound of entropic distance.", "intro_es": "Usamos la relación d_R(U_A, U_A) < log₂ K para encontrar el límite superior de la distancia entrópica.", "step1_label_en": "Step 1 · Full Example (K = 2.0)", "step1_label_es": "Paso 1 · Ejemplo Completo (K = 2.0)", "step1_body_en": "If |A| = 8 and |A + A| = 16, then K = 16 / 8 = 2.0. The entropy bound is log₂(2.0) = 1.0 bit.", "step1_body_es": "Si |A| = 8 y |A + A| = 16, entonces K = 16 / 8 = 2.0. El límite de entropía es log₂(2.0) = 1.0 bit.", "step2_label_en": "Step 2 · Partial Scaffold (K = 4.0)", "step2_label_es": "Paso 2 · Andamiaje Parcial (K = 4.0)", "step2_body_en": "If |A| = 10 and |A + A| = 40, then K = 40 / 10 = 4.0. The entropy bound is log₂(4.0) = 2.0 bits.", "step2_body_es": "Si |A| = 10 y |A + A| = 40, entonces K = 40 / 10 = 4.0. El límite de entropía es log₂(4.0) = 2.0 bits.", "step3_label_en": "Step 3 · Your Turn (K = 1.0)", "step3_label_es": "Paso 3 · Tu Turno (K = 1.0)", "step3_question_en": "If A is an affine coset such that |A| = 16 and |A + A| = 16, what is the value of d_R(U_A, U_A)?", "step3_question_es": "Si A es un coset afín tal que |A| = 16 y |A + A| = 16, ¿cuál es el valor de d_R(U_A, U_A)?", "step3_choices": [{"id": "a", "label_en": "0 bits", "label_es": "0 bits", "correct": true}, {"id": "b", "label_en": "1 bit", "label_es": "1 bit", "correct": false}, {"id": "c", "label_en": "log₂(16) bits", "label_es": "log₂(16) bits", "correct": false}], "step3_explain_en": "When |A + A| = |A|, the doubling constant K is 1. For affine cosets, the Ruzsa distance d_R is exactly 0.", "step3_explain_es": "Cuando |A + A| = |A|, la constante de duplicación K es 1. Para los cosets afines, la distancia de Ruzsa d_R es exactamente 0."}, "micro_checks": [{"id": "m04-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "What happens to the Marton–PFR coset ceiling if the doubling constant K increases from 2.0 to 3.0?", "question_es": "¿Qué pasa con el techo de cosets de Marton–PFR si la constante de duplicación K sube de 2.0 a 3.0?", "choices": [{"id": "a", "label_en": "It remains fixed at 307 cosets", "label_es": "Se queda fijo en 307 cosets", "correct": false}, {"id": "b", "label_en": "It increases polynomially according to 2·K¹²", "label_es": "Aumenta polinomialmente según 2·K¹²", "correct": true}, {"id": "c", "label_en": "It decreases because the set becomes more scattered", "label_es": "Disminuye porque el conjunto se vuelve más disperso", "correct": false}], "explain_en": "The coset ceiling is defined as ⌊2·K¹²⌋ (or 2·K¹¹ via Liao), meaning it grows rapidly as K increases.", "explain_es": "El techo de cosets se define como ⌊2·K¹²⌋ (o 2·K¹¹ vía Liao), lo que significa que crece rápidamente conforme aumenta K."}, {"id": "m04-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "How many ordered pairs of magma laws are tracked in the Equational Theories project?", "question_es": "¿Cuántos pares ordenados de leyes de magma se rastrean en el proyecto de Equational Theories?", "choices": [{"id": "a", "label_en": "22,028,942", "label_es": "22,028,942", "correct": true}, {"id": "b", "label_en": "65,535", "label_es": "65,535", "correct": false}, {"id": "c", "label_en": "4,694", "label_es": "4,694", "correct": false}], "explain_en": "The project tracks 4,694 laws, resulting in 4,694 × 4,693 = 22,028,942 ordered pairs.", "explain_es": "El proyecto rastrea 4,694 leyes, lo que resulta en 4,694 × 4,693 = 22,028,942 pares ordenados."}]}</script>
 </div>
 
     <nav class="tp-pager" aria-label="More in Mathematics">

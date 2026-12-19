@@ -2115,10 +2115,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         pilot_playground_html = plate_html[:_idx].rstrip()
         act3_plate_html = plate_html[_idx:]
         _lt_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth_block = (
-            f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>\n'
-            f'    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
-        )
+        lt_depth_block = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
+        lt_json_script_block = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
         lt_poe_html = (
             f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" '
             f'aria-label="Predict before you play" data-aria-en="Predict before you play" '
@@ -2152,6 +2150,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         pilot_playground_html = ""
         act3_plate_html = plate_html
         lt_depth_block = ""
+        lt_json_script_block = ""
         lt_poe_html = ""
         lt_gloss_html = ""
         lt_checks_html = ""
@@ -2387,7 +2386,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           </div>
         </section>
       </div>
-    </details>
+    </details>{lt_json_script_block}
 </div>"""
 
 

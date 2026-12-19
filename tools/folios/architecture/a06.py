@@ -470,4 +470,51 @@ ES_TRANSLATION = {
         '(bajo 4.00-Log) y ≥ 4.00-Log desde 34 mJ/cm² (4.08-Log). Ninguna cifra puede usarse en '
         'una obra real.'
     ),
+ 'act1_dropcap_es': 'En los cincuenta, la botánica Käthe Seidel usó carrizos en canales de grava para probar si las raíces y microbios limpiaban aguas residuales. Luego, ingenieros civiles diseñaron flujos horizontales bajo piedra seca con Phragmites australis para ocultar el proceso. Reutilizar agua en edificios implica dos retos opuestos: afuera, el lecho de grava fomenta microbios que digieren jabones y materia orgánica; adentro, las tuberías de agua potable deben evitar biofilms antes de llegar a la llave o regadera. Esto es una explicación, no un método de diseño. No uses sus valores en sistemas reales.',
+ 'act1_body_es': 'Vymazal (2005, DOI 10.1016/j.ecoleng.2005.07.010) vincula los experimentos de Seidel con los humedales de flujo subsuperficial horizontal. Kadlec y Knight (1996) popularizaron la ecuación k-C* de primer orden; Kadlec y Wallace (2008, DOI 10.1201/9781420012514; indexada por Scite ML, Nicholson et al. 2021, DOI 10.1162/qss_a_00146) usan el modelo P-k-C* de tanques en serie. Esta página usa k-C* con constantes asumidas (eliminación de DBO_5 del 95.1% en 3.2 días). La norma ASHRAE Standard 188 gestiona riesgos de Legionella, pero no define estos valores. Las redes de aguas grises y potables están aisladas; no uses estos datos para dimensionar instalaciones.',
+ 'act1_stakes_es': 'Tradicionalmente, el agua municipal se usa una vez y se desecha. Los accesorios de bajo flujo reducen la demanda, pero crean tramos muertos donde el agua tibia se estanca. Bacterias oportunistas forman biofilms y se dispersan vía gotas (Kotay et al. 2017, DOI 10.1128/AEM.03327-16). Por eso, para mantener la higiene, el lecho de carrizos exterior debe estar estrictamente aislado del sistema de agua potable interior.',
+ 'pullquote_es': '"Dos redes, dos regímenes opuestos: cultivar biofilm en la zona radicular exterior y limitarlo en las tuberías de agua potable."',
+ 'act2_analogy_es': 'Compara una manguera estancada al sol con un arroyo sobre grava. El agua inmóvil en la manguera crea una película viscosa; el agua en movimiento sobre grava y luz solar es más clara. Pero el arroyo no tiene rizosfera de carrizos ni tubería de retorno, y la turbidez dispersa la luz UV, por lo que una sola constante no basta.',
+ 'act2_plain_primer_es': 'Usa dos deslizadores: el Tiempo de Retención Hidráulica ajusta la permanencia en grava (0.8 a 6.0 días) frente a un umbral ilustrativo del 85.0%. La Fluencia del Reactor UV-C de 254 nm ajusta la dosis interior (10 a 80 mJ/cm²) frente a un umbral de 4.00 log. La Lectura 3 es texto ilustrativo fijo (60.0 °C y 0.65 m/s). No es una verificación de seguridad ni asesoría médica.',
+ 'act2_intuition_es': 'Este modelo combina la degradación de un humedal exterior con un cálculo UV interior. Afuera, el flujo pistón k-C* dicta que C_out = C* + (C_in − C*) · e^(−k · τ_HRT) (Kadlec & Knight 1996; cf. P-k-C* en Kadlec & Wallace 2008, DOI 10.1201/9781420012514). Con C_in = 140 mg/L, C* = 3.0 mg/L y k = 1.12 d⁻¹, un τ_HRT = 3.2 d da C_out = 6.8 mg/L (95.1% de eliminación). Adentro, la Lectura 3 es fija (60.0 °C · v = 0.65 m/s). El Deslizador 2 calcula logRed = 5.4 · (H_UV / 45) = 0.12 · H_UV (5.40-Log a 45 mJ/cm²). Hijnen et al. (2006, DOI 10.1016/j.watres.2005.10.030) indican que una sola constante no representa a todos los organismos.',
+ 'act2_deepening_es': 'El lecho exterior y el circuito potable no comparten agua. En la grava, la ley de Darcy Q = K_s · A_c · S rige la filtración, aunque el script varía τ_HRT directamente. Si las aguas grises se trataran con UV, los sólidos dispersarían los fotones. Aquí, el cálculo UV-C es solo para agua potable; el diseño de la cuenca no está probado.',
+ 'act4_human_ai_es': 'Marcos como Dedalus (Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068; https://github.com/DedalusProject/dedalus) y SINDy (Brunton, Proctor, & Kutz 2016, DOI 10.1073/pnas.1517384113) podrían simular estas estimaciones hidráulicas y cinéticas. Este folio no usó estas herramientas ni fue verificado en hardware.',
+ 'act4_deepening_es': 'Futuros prototipos podrían usar sensores de temperatura y flujo para detectar estancamientos en pisos poco ocupados. Si los sensores ópticos pueden rastrear la biopelícula confiablemente es una pregunta abierta de ingeniería; este folio no llega a conclusiones clínicas u operativas.',
+ 'disc_body_es': 'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modelaron la dispersión bacteriana en trampas de lavabo con un marcador GFP. Este folio contrasta un cálculo de humedal de aguas grises exterior k-C* con un sistema UV-C interior de 45 mJ/cm² (modelo 5.40-Log) y una nota de 60 °C; los datos no dimensionan sistemas reales.',
+ 'steps_es': [
+     'Etapa 1 (Lecho de grava): El agua gris fluye horizontalmente bajo 150 mm de grava seca y 0.65 m de profundidad saturada (lecho total 0.80 m, φ = 0.38 y K_s = 120 m/d; los deslizadores no resuelven la filtración de Darcy).',
+     'Etapa 2 (Degradación k-C* de Kadlec–Knight): Con C_in = 140 mg/L, C* = 3.0 mg/L y k = 1.12 d⁻¹, τ = 3.2 d resulta en C_out = 6.804 mg/L (6.8 mg/L, eliminación del 95.1%; ≥ 85.0% desde τ = 2.0 d).',
+     'Etapa 3 (Recirculación interior): La Lectura 3 muestra texto fijo de 60.0 °C y v = 0.65 m/s (sobre un piso ilustrativo de 0.6 m/s) en un circuito potable aislado; no se recalcula con deslizadores.',
+     'Etapa 4 (Modelo UV-C 254 nm): Con 0.12 log por mJ/cm², H_UV = 45 mJ/cm² da 5.40-Log (3.96-Log a 33 mJ/cm², bajo el objetivo; ≥ 4.00-Log desde 34 mJ/cm²).',
+ ],
+ 'rules_es': [
+     'Advertencia (no probado en hardware): es un modelo educativo, no un método de diseño de plomería, humedales o control de infecciones; no uses estos datos en sistemas de agua reales.',
+     'Humedal exterior: con C_in = 140 mg/L, C* = 3.0 mg/L, k = 1.12 d^-1 (k-C* de Kadlec & Knight 1996 vs P-k-C* de Kadlec & Wallace 2008, DOI 10.1201/9781420012514), C_out = 3.0 + 137 * exp(-1.12 * tau) estima 6.8 mg/L (95.1% eliminación) en tau = 3.2 d y ≥ 85.0% desde tau = 2.0 d (87.4% vs 84.8% en 1.8 d); no modela la filtración de Darcy Q = K_s * A_c * S.',
+     'Circuito potable interior: la Lectura 3 (60.0 C, v = 0.65 m/s sobre piso ilustrativo de 0.6 m/s) es texto fijo; el Estándar 188 de ASHRAE no avala estas estimaciones no probadas.',
+     'Aritmética UV-C: logRed = 5.4 * (H_UV / 45) = 0.12 * H_UV da 5.40-Log a 45 mJ/cm^2, 3.96-Log a 33 mJ/cm^2 (< 4.00-Log) y 4.08-Log a 34 mJ/cm^2; considera estas reducciones como estimaciones, no como mediciones.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (τ_HRT): Revisa que un lecho de 48 m² (φ = 0.38, 0.65 m saturados bajo 150 mm secos) a 3.7 m³/d dé 48 × 0.65 × 0.38 / 3.7 = 3.204 d (3.2 d) y eliminación de BOD_5 del 95.1% (140 → 6.8 mg/L); al ajustar τ_HRT de 1.8 d (84.8%) a 2.0 d (87.4%), cruzas el umbral del 85.0%.',
+     'Experimento 2 (Fluencia UV-C): A H_UV = 45 mJ/cm², logRed = 0.12 × 45 = 5.40-Log. Mueve el Deslizador 2 a 33 mJ/cm² para ver 3.96-Log (bajo 4.00-Log, alerta activa) y luego a 34 mJ/cm² para ver 4.08-Log (en el objetivo).',
+     'Experimento 3 (Límite conceptual): Mueve los deslizadores y nota que la Lectura 3 (60.0 °C · v = 0.65 m/s) es texto fijo; la página solo modela aritmética, no dimensiona plomería real.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Arroyo de montaña vs manguera estancada',
+     'analogy_sub': 'El flujo de agua y la luz UV limitan la película microbiana',
+     'force_a_title': 'Tiempo de retención (τ_HRT)',
+     'force_a_sub': 'Rango 0.8-6.0 d; eliminación de BOD ≥ 85.0% desde 2.0 d',
+     'force_b_title': 'Fluencia UV-C 254 nm (H_UV)',
+     'force_b_sub': 'Rango 10-80 mJ/cm²; dosis ≥ 4.00-Log desde 34 mJ/cm²',
+     'threshold_title': 'Umbrales del modelo (No para diseño)',
+     'threshold_pass': 'Modelo: BOD_5 ≥ 85.0% y UV-C ≥ 4.00-Log (60.0 °C fijo)',
+     'threshold_fail': 'Modelo: < 85.0% (τ ≤ 1.8 d) o < 4.00-Log (H_UV ≤ 33 mJ/cm²)',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA A.06-A · NIVEL FREÁTICO',
+     'body': 'Mantén el nivel freático 150 mm bajo la grava seca (0.65 m saturados en lecho de 0.80 m) para evitar aguas grises estancadas.',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA A.06-B · CONCEPTUAL CSI 22 13 00 / 22 42 00 (NO ES ESPECIFICACIÓN)',
+     'body': 'Kotay et al. (2017, DOI 10.1128/AEM.03327-16) modelaron la dispersión en trampas de lavabo con E. coli GFP. Cualquier accesorio aquí es un bosquejo conceptual, no una especificación ni diseño real.',
+ },
 }

@@ -287,9 +287,9 @@
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-m19" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>
     <tp-article-audio class="tp-article-audio" data-folio="M.19" data-reading-time="22 MIN READ" data-audio-src="../../audio/m19-en.mp3" data-audio-src-es="../../audio/m19-es.mp3"></tp-article-audio>
+    <div class="tp-lt-depth-host" data-lt-depth="m19"></div>
 
-
-    <details class="tp-es-dossier" lang="es-MX">
+    <details class="tp-es-dossier" lang="es-MX" data-no-auto-open="true">
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio M.19</strong></span>
       </summary>
@@ -312,8 +312,8 @@
         </div>
         <p>In August 2024 the National Institute of Standards and Technology published FIPS 203, the Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM). It draws on Oded Regev&#x27;s Learning With Errors problem (Journal of the ACM, <a class="tp-cite-link" href="https://doi.org/10.1145/1568318.1568324" target="_blank" rel="noopener noreferrer">DOI 10.1145/1568318.1568324</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1145/1568318.1568324" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1145/1568318.1568324">[Scite &#8599;]</a>), with open-source code in <a class="tp-cite-link" href="https://github.com/open-quantum-safe/liboqs" target="_blank" rel="noopener noreferrer">github.com/open-quantum-safe/liboqs</a>. FIPS 203 fixes polynomial degree 256 and prime modulus 3329 across three parameter sets: ML-KEM-512, ML-KEM-768, and ML-KEM-1024, for security categories 1, 3, and 5. In ML-KEM-768, the public key hides a short secret polynomial vector inside a 768-dimensional grid perturbed by small centered binomial noise. Its security rests on the presumed hardness of module lattice problems. Regev showed that plain LWE is at least as hard, under a quantum reduction, as certain worst-case lattice problems, though no one has proved unconditional hardness.</p>
         <p>Encrypted traffic recorded on public networks today could be read decades later if its key exchange falls, a risk called harvest-now, decrypt-later. Moving protocols to ML-KEM balances three constraints: keys must fit standard network packets, arithmetic must take microseconds on phones and servers, and decryption failures must stay rare. Wider noise hides the secret better against lattice reduction, yet too much noise makes legitimate receivers decode the wrong key.</p>
-        
-        
+        <blockquote class="tp-pullquote"><p>&quot;Unlike factoring or elliptic curves, lattice problems strip away the cyclic periodicity that Shor’s quantum Fourier transform exploits—leaving attackers to search for tiny vectors across hundreds of noisy dimensions.&quot;</p></blockquote>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <h3 id="ch-i-1-m19" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
@@ -322,7 +322,7 @@
         <p>
           Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>ML-KEM-768: k = 3 · q = 3329 · n = 256 · NIST security category 3 · decapsulation failure 2^−164.8 (FIPS 203, Table 1)</code>. Specifically, the system&rsquo;s trajectory is governed by control parameter <code>P_1</code> (<em>Module-LWE Lattice Rank (k_rank × 256)</em>) spanning the admissible interval <code>[2, 4]</code> with step resolution <code>&Delta; = 1</code> and reference operating point <code>k = 3</code>; control parameter <code>P_2</code> (<em>Centered Binomial Noise Width (η_noise)</em>) spanning the admissible interval <code>[2, 3]</code> with step resolution <code>&Delta; = 1</code> and reference operating point <code>η = 2</code>. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II.
         </p>
-        <blockquote class="tp-pullquote"><p>&quot;Unlike factoring or elliptic curves, lattice problems strip away the cyclic periodicity that Shor’s quantum Fourier transform exploits—leaving attackers to search for tiny vectors across hundreds of noisy dimensions.&quot;</p></blockquote>
+        
 
         <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -341,7 +341,7 @@
             </tbody>
           </table>
         </div>
-        
+        </div>
 
         <h2 id="act2-heading-m19" data-en="Act II — Cross-Field Intuition: A 768-Dimensional Egg Carton in Thick Fog" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.19)">Act II — Cross-Field Intuition: A 768-Dimensional Egg Carton in Thick Fog</h2>
         <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
@@ -389,16 +389,28 @@
             <strong>Plate M.19-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
           </figcaption>
         </figure>
-        
-        
-        
+        <section class="tp-lt-card tp-lt-poe" data-lt-poe="m19" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
+        <section class="tp-playground" data-playground-slug="m19" data-playground-pillar="math" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-m19">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Crypto Puzzle · Learning With Errors (ML-KEM)" data-es="Reto Criptográfico · Retícula con Ruido">Crypto Puzzle · Learning With Errors (ML-KEM)</span>
+            <h3 id="tp-pg-title-m19" class="tp-pg-title" data-en="Hide a Secret Point in Lattice Noise — Good Basis vs. Skewed Basis" data-es="Esconde un Secreto en Ruido de Retícula — Base Buena vs. Sesgada">Hide a Secret Point in Lattice Noise — Good Basis vs. Skewed Basis</h3>
+            <div class="tp-pg-prompt" data-en="Click a target lattice dot to hide a secret, add tiny jitter noise, and compare how the Private Good Basis snaps right back while an Attacker&#x27;s Skewed Basis misses." data-es="Haz clic en un punto de la retícula para esconder el secreto, añade ruido y compara la base privada contra la base sesgada del atacante.">Click a target lattice dot to hide a secret, add tiny jitter noise, and compare how the Private Good Basis snaps right back while an Attacker&#x27;s Skewed Basis misses.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive 2D lattice cryptography game comparing Babai rounding with a good orthogonal basis versus a skewed basis." data-aria-en="Interactive 2D lattice cryptography game comparing Babai rounding with a good orthogonal basis versus a skewed basis." data-aria-es="Juego interactivo de criptografía de retículas comparando una base ortogonal con una base sesgada."></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+        <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m19" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
           Why can a quantum computer factor integers efficiently while lattice problems resist it? RSA and elliptic-curve cryptography rest on abelian groups whose hidden periodicity a^(x+r) = a^x mod N can be extracted by Shor’s quantum Fourier transform. Module-LWE works over the polynomial quotient ring R_q = ℤ_q[X]/(X²⁵⁶ + 1) with q = 3329 and module rank k = 3 in ML-KEM-768. The public key b = A s + e (mod q) hides the secret vector s behind small centered binomial noise e. Recovering s from (A, b) can be phrased as a closest-vector or shortest-vector problem on a lattice of dimension 768, and known classical and quantum attacks use lattice basis reduction and sieving with no exponential quantum speedup known. That is strong empirical evidence, not an unconditional hardness proof. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-prime" class="tp-scrub">k = 3</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m19">b = A s + e (mod q) · q = 3329 · n = 256 · k ∈ {2, 3, 4} (NIST FIPS 203)</button><span id="tp-eq-gloss-m19" class="tp-eq-gloss" data-en=" — in plain words: module learning-with-errors hides a secret vector behind modular matrix multiplication plus small noise at prime modulus 3329 and dimension 256 in NIST FIPS 203" data-es=" — en palabras simples: el aprendizaje con errores sobre módulos oculta un vector secreto mediante multiplicación matricial modular más ruido pequeño con módulo primo 3329 y dimensión 256 en NIST FIPS 203"> — in plain words: module learning-with-errors hides a secret vector behind modular matrix multiplication plus small noise at prime modulus 3329 and dimension 256 in NIST FIPS 203</span>.
         </p>
         <p>Regev (2009) showed that solving average-case LWE would let one solve certain worst-case lattice problems with a quantum algorithm; analogous module and ring reductions motivate practical schemes such as ML-KEM. In this folio&#x27;s controls, raising the module rank k from 2 to 4 expands the dimension of the underlying lattice from 512 to 1,024, which steeply raises the cost of block Korkine–Zolotarev (BKZ) lattice reduction. FIPS 203 fixes the noise widths (η₁ = 3 for ML-KEM-512 and 2 for ML-KEM-768 and -1024; η₂ = 2) and records decapsulation failure probabilities of 2^−138.8, 2^−164.8, and 2^−174.8 across the three parameter sets.</p>
-        
-        
+        <section class="tp-lt-card tp-lt-checks" data-lt-checks="m19" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
+        <div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-m19">
@@ -491,7 +503,7 @@
             </div>
           </article>
         </section>
-        
+        </div>
 
         <h2 id="act3-heading-m19" data-en="Act III — Interactive Laboratory &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo y Verificaci&oacute;n Num&eacute;rica">Act III — Interactive Laboratory &amp; Worked Numerical Verification</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -503,18 +515,6 @@
           </ol>
         </div>
 
-        <section class="tp-playground" data-playground-slug="m19" data-playground-pillar="math" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-m19">
-          <header class="tp-pg-head">
-            <span class="tp-pg-kicker" data-en="Crypto Puzzle · Learning With Errors (ML-KEM)" data-es="Reto Criptográfico · Retícula con Ruido">Crypto Puzzle · Learning With Errors (ML-KEM)</span>
-            <h3 id="tp-pg-title-m19" class="tp-pg-title" data-en="Hide a Secret Point in Lattice Noise — Good Basis vs. Skewed Basis" data-es="Esconde un Secreto en Ruido de Retícula — Base Buena vs. Sesgada">Hide a Secret Point in Lattice Noise — Good Basis vs. Skewed Basis</h3>
-            <div class="tp-pg-prompt" data-en="Click a target lattice dot to hide a secret, add tiny jitter noise, and compare how the Private Good Basis snaps right back while an Attacker&#x27;s Skewed Basis misses." data-es="Haz clic en un punto de la retícula para esconder el secreto, añade ruido y compara la base privada contra la base sesgada del atacante.">Click a target lattice dot to hide a secret, add tiny jitter noise, and compare how the Private Good Basis snaps right back while an Attacker&#x27;s Skewed Basis misses.</div>
-          </header>
-          <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive 2D lattice cryptography game comparing Babai rounding with a good orthogonal basis versus a skewed basis." data-aria-en="Interactive 2D lattice cryptography game comparing Babai rounding with a good orthogonal basis versus a skewed basis." data-aria-es="Juego interactivo de criptografía de retículas comparando una base ortogonal con una base sesgada."></canvas>
-          </div>
-          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
-          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
-        </section>
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="m19">
           <summary class="tp-deep-lab-summary">
             <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
@@ -643,8 +643,8 @@
         </div>
           </div>
         </details>
-        
-        
+        <section class="tp-lt-card tp-lt-worked" data-lt-worked="m19" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-worked-verification-chapter" id="ch-iii-2-m19" aria-labelledby="ch-iii-2-heading-m19">
           <h3 id="ch-iii-2-heading-m19" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -672,7 +672,7 @@
             The values above are the essay's reference values. A script that recomputes them from the governing law is not yet part of this repository.
           </p>
         </section>
-        
+        </div>
 
         <h2 id="act4-heading-m19" data-en="Act IV — Imagining Humanity&#x27;s Future: Post-Quantum Privacy &amp; Open Implementations" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.19)">Act IV — Imagining Humanity&#x27;s Future: Post-Quantum Privacy &amp; Open Implementations</h2>
         <p>Open-source post-quantum libraries such as <a class="tp-cite-link" href="https://github.com/open-quantum-safe/liboqs" target="_blank" rel="noopener noreferrer">github.com/open-quantum-safe/liboqs</a> bring NIST FIPS 203 (ML-KEM) into real TLS handshakes, SSH connections, and hardware security modules. Yet standardizing the underlying lattice mathematics is only half the bridge: constant-time implementations free of timing side channels and memory-safety bugs require disciplined engineering audits and machine-checked verification. For a hands-on guide to inspecting machine-checked proofs in Lean 4, see companion Folio <a class="tp-cite-link" href="../m12/#reading-proof-m12">M.12</a>.</p>
@@ -878,6 +878,7 @@ The reference values above are stated in the essay. No script in this repository
         </section>
       </div>
     </details>
+    <script type="application/json" data-learning-tools="m19">{"slug": "m19", "folio_id": "M.19", "poe": {"kicker_en": "Predict Before You Play · Lattice Security", "kicker_es": "Predice Antes de Jugar · Seguridad de Redes", "question_en": "If you increase the module rank k from 2 to 4, what happens to the probability of a decapsulation failure?", "question_es": "Si aumentas el rango del módulo k de 2 a 4, ¿qué pasa con la probabilidad de que falle la decapsulación?", "choices": [{"id": "a", "label_en": "The failure probability increases", "label_es": "La probabilidad de falla aumenta", "correct": false}, {"id": "b", "label_en": "The failure probability decreases", "label_es": "La probabilidad de falla disminuye", "correct": true}, {"id": "c", "label_en": "The failure probability remains constant at 2^−164.8", "label_es": "La probabilidad de falla se mantiene constante en 2^−164.8", "correct": false}], "explain_en": "According to FIPS 203 Table 1, the failure probability drops from 2^−138.8 (k=2) to 2^−174.8 (k=4) as the rank increases.", "explain_es": "Según la Tabla 1 de FIPS 203, la probabilidad de falla baja de 2^−138.8 (k=2) a 2^−174.8 (k=4) conforme aumenta el rango.", "try_cta_en": "Test how different ranks affect the lattice structure in the playground below.", "try_cta_es": "Prueba cómo afectan los diferentes rangos a la estructura de la red en el simulador de abajo."}, "glossary": [{"id": "module-lwe", "symbol": "MLWE", "term_en": "Module Learning With Errors", "term_es": "Aprendizaje con Errores en Módulos", "plain_en": "A mathematical puzzle where you try to find a secret vector in a high-dimensional grid, but the points are slightly shifted by random noise.", "plain_es": "Un acertijo matemático donde intentas hallar un vector secreto en una red de dimensiones altas, pero los puntos están ligeramente movidos por ruido aleatorio."}, {"id": "polynomial-ring", "symbol": "R_q", "term_en": "Polynomial Ring", "term_es": "Anillo de Polinomios", "plain_en": "A system for doing math with polynomials where results are kept within a fixed size and wrapped around a prime number q = 3329.", "plain_es": "Un sistema para hacer cálculos con polinomios donde los resultados se mantienen en un tamaño fijo y se ajustan mediante el número primo q = 3329."}, {"id": "binomial-noise", "symbol": "η", "term_en": "Centered Binomial Noise", "term_es": "Ruido Binomial Centrado", "plain_en": "Small, random errors added to the public key to hide the secret; it acts like a digital fog that only the private key can clear.", "plain_es": "Errores pequeños y aleatorios que se añaden a la llave pública para esconder el secreto; funciona como una niebla digital que solo la llave privada puede despejar."}, {"id": "decapsulation-failure", "symbol": "δ", "term_en": "Decapsulation Failure", "term_es": "Falla de Decapsulación", "plain_en": "The rare event where the noise is so large that the receiver cannot correctly recover the original secret key.", "plain_es": "El evento poco común donde el ruido es tan grande que quien recibe el mensaje no puede recuperar la llave secreta original."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Calculate Total Lattice Dimension", "title_es": "Calcula la Dimensión Total de la Red", "intro_en": "The total dimension of the lattice is the product of the module rank k and the polynomial degree n = 256.", "intro_es": "La dimensión total de la red es el producto del rango del módulo k y el grado del polinomio n = 256.", "step1_label_en": "Step 1 · Full Example (ML-KEM-512)", "step1_label_es": "Paso 1 · Ejemplo Completo (ML-KEM-512)", "step1_body_en": "For ML-KEM-512, the rank k = 2. Total dimension = k × n = 2 × 256 = 512.", "step1_body_es": "Para ML-KEM-512, el rango k = 2. Dimensión total = k × n = 2 × 256 = 512.", "step2_label_en": "Step 2 · Partial Scaffold (ML-KEM-768)", "step2_label_es": "Paso 2 · Andamiaje Parcial (ML-KEM-768)", "step2_body_en": "For ML-KEM-768, the rank k = 3. Total dimension = 3 × 256 = 768.", "step2_body_es": "Para ML-KEM-768, el rango k = 3. Dimensión total = 3 × 256 = 768.", "step3_label_en": "Step 3 · Your Turn (ML-KEM-1024)", "step3_label_es": "Paso 3 · Tu Turno (ML-KEM-1024)", "step3_question_en": "Using the same logic, what is the total lattice dimension for ML-KEM-1024 where k = 4?", "step3_question_es": "Usando la misma lógica, ¿cuál es la dimensión total de la red para ML-KEM-1024 donde k = 4?", "step3_choices": [{"id": "a", "label_en": "768", "label_es": "768", "correct": false}, {"id": "b", "label_en": "512", "label_es": "512", "correct": false}, {"id": "c", "label_en": "1024", "label_es": "1024", "correct": true}], "step3_explain_en": "The total dimension is calculated as 4 × 256 = 1024.", "step3_explain_es": "La dimensión total se calcula como 4 × 256 = 1024."}, "micro_checks": [{"id": "m19-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "What happens if a large fault-tolerant quantum computer runs Shor's 1994 algorithm against classical RSA keys?", "question_es": "¿Qué pasa si una computadora cuántica tolerante a fallas ejecuta el algoritmo de Shor de 1994 contra llaves RSA clásicas?", "choices": [{"id": "a", "label_en": "It finds the period r of a^x mod N in polynomial time, breaking the lock", "label_es": "Encuentra el periodo r de a^x mod N en tiempo polinomial, rompiendo el candado", "correct": true}, {"id": "b", "label_en": "It increases the noise width η to make the key stronger", "label_es": "Aumenta el ancho del ruido η para hacer la llave más fuerte", "correct": false}, {"id": "c", "label_en": "It fails because RSA is based on lattice problems", "label_es": "Falla porque RSA se basa en problemas de redes", "correct": false}], "explain_en": "Shor's algorithm efficiently finds the period of the modular exponentiation function, which allows for the factorization of the large integers used in RSA.", "explain_es": "El algoritmo de Shor encuentra eficientemente el periodo de la función de exponenciación modular, lo que permite factorizar los números grandes usados en RSA."}, {"id": "m19-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "Does a mathematical hardness reduction (like Regev 2009) guarantee that a C implementation of ML-KEM is bug-free?", "question_es": "¿Una reducción de dureza matemática (como la de Regev 2009) garantiza que una implementación en C de ML-KEM no tenga errores?", "choices": [{"id": "a", "label_en": "Yes, the math proof covers the code", "label_es": "Sí, la prueba matemática cubre el código", "correct": false}, {"id": "b", "label_en": "No, formal hardness and bug-free implementation are separate engineering tasks", "label_es": "No, la dureza formal y una implementación sin errores son tareas de ingeniería distintas", "correct": true}, {"id": "c", "label_en": "Yes, provided the modulus q is exactly 3329", "label_es": "Sí, siempre y cuando el módulo q sea exactamente 3329", "correct": false}], "explain_en": "Hardness assumptions describe the difficulty of the mathematical problem, but they do not prevent implementation bugs or side-channel vulnerabilities.", "explain_es": "Las suposiciones de dureza describen la dificultad del problema matemático, pero no evitan errores de implementación o vulnerabilidades de canal lateral."}]}</script>
 </div>
 
     <nav class="tp-pager" aria-label="More in Mathematics">

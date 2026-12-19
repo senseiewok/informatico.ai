@@ -775,21 +775,19 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Long-Span Suspension Bridge Aeroelastic Flutter, Scanlan Derivatives & Physics-Informed Neural Network (PINN) Digital Twins",
-        "subtitle": "An explanation, not a bridge or wind design method: how Robert Scanlan's flutter derivatives frame twin-box deck stability with an untested sparse-sensing proposal.",
+        "subtitle": "How Robert Scanlan's motion-dependent flutter derivatives describe the stability of a twin-box bridge girder in strong wind, paired with a design study of Physics-Informed Neural Network virtual sensing from sparse accelerometers.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "CIVIL & BRIDGE WIND · REV 1.1",
-        "primary_kernel": "tools/folios/engineering/e07.py",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
-        "governing_law": "ζ_net = ζ_s − (ρ B⁴ / [2 I_α]) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00",
+        "primary_kernel": "tools/continuum_verify.py",
+        "governing_law": "ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00",
         "governing_law_latex": "\\zeta_{\\mathrm{net}} = \\zeta_s - \\frac{\\rho B^4}{2 I_\\alpha} A_2^*(K), \\\\ L_{\\mathrm{total}} = L_{\\mathrm{data}} + \\lambda_{\\mathrm{pde}}\\|R_{\\mathrm{pde}}\\|^2, \\quad \\mathrm{CSI\\;05\\;12\\;00}",
         "colophon": {
-          "identifier": "E.07 · Bridge Aeroelastic Flutter & Proposed PINN Monitoring · CSI 05 12 00",
-          "kernels": "Scanlan Derivatives A_2*(K), H_1*(K) · Proposed Beam PINN Loss",
-          "benchmarks": "Model estimates: U/(f_α B) = 6.15, K = 1.02 · untested fixed refs 76.4 m/s, +2.84%, 1.42%",
-          "bridge": "Sparse Bridge Accelerometer PINNs (untested)"
+          "identifier": "E.07 · Bridge Aeroelastic Flutter & PINN SHM · CSI 05 12 00",
+          "kernels": "Scanlan Flutter Derivatives A_2*(K), H_1*(K) · Euler–Bernoulli PINN Loss",
+          "benchmarks": "Illustrative model values: U_crit = 76.4 m/s · PINN stress error 1.42% (8 sensors; no network trained)",
+          "bridge": "Sparse Bridge Accelerometer PINNs"
         },
         "sliders": [
           {
@@ -802,83 +800,89 @@
           },
           {
             "label": "PINN Physics Loss Weight (λ_pde)",
-            "min": "0.10",
-            "max": "2.00",
-            "step": "0.05",
-            "value": "1.00",
+            "min": 0.1,
+            "max": 2.0,
+            "step": 0.05,
+            "value": 1.0,
             "unit": "λ = "
           }
         ],
         "steps": [
-          "Stage 1 (Modal Kinematics): Assumed deck B = 36.0 m with heave f_h = 0.095 Hz and torsion f_α = 0.235 Hz; illustrative estimates, not a surveyed bridge.",
-          "Stage 2 (Scanlan Scaling): Under 1971 2B² moment scaling with per-span I_α, A_2*(K) < 0 may resist twist; U is compared against assumed U_crit = 76.4 m/s.",
-          "Stage 3 (Proposed PINN Loss): Penalizing beam and torsion residuals R_pde in L_total = L_data + λ_pde ‖R_pde‖² could aid untested 8-sensor stress estimation; no network trained.",
-          "Stage 4 (Weld Fatigue Scope): Rib-to-deck weld stress estimates (Ya et al. 2011) might be compared with Load and Resistance Factor Design (LRFD) provisions; no check runs here."
+          "Stage 1 (Modal Kinematics): Model 2,100 m span (B = 36 m) with heave h(x,t) (f_h = 0.095 Hz) and torsion α(x,t) (f_α = 0.235 Hz); illustrative values, not a surveyed bridge.",
+          "Stage 2 (Scanlan Derivatives): Under 1971 2B² moment scaling with per-span I_α, A_2*(K) < 0 keeps the vented twin-box model stable up to an illustrative U_crit = 76.4 m/s.",
+          "Stage 3 (Proposed PINN Residual): Penalizing non-dimensionalized beam and Saint-Venant PDE residuals R_pde could aid 8-sensor stress estimation; untested, no network trained.",
+          "Stage 4 (Proposed Weld Fatigue Check): Estimated rib-to-deck weld stress ranges could be compared against AASHTO LRFD fatigue provisions; no code check is run."
         ],
         "readouts": [
           {
             "label": "Reduced Wind Velocity U/(f_α B)",
-            "value": "6.15 · K = 1.02 (U = 52.0 m/s, model)"
+            "value": "6.15 (U = 52.0 m/s, B = 36 m)"
           },
           {
             "label": "Net Torsional Damping (ζ_net)",
-            "value": "+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)"
+            "value": "+2.84% (illustrative; U_crit = 76.4 m/s)"
           },
           {
             "label": "PINN Virtual Stress Error",
-            "value": "1.42% ref (fixed text; untested, no network trained)"
+            "value": "1.42% (illustrative; λ_pde = 1.00)"
           },
           {
             "label": "Bridge Aeroelastic Verdict",
-            "value": "STABLE IN MODEL (U < 76.4 m/s threshold)"
+            "value": "STABLE IN MODEL (ζ_net > 0)"
           }
         ],
+        "spec_plate": {
+          "division": "CSI MASTERFORMAT 05 12 00 / AASHTO LRFD",
+          "title": "Streamlined Twin-Box Orthotropic Steel Bridge Girder & Fiber-Bragg PINN Digital Twin",
+          "body": "Design study: vented twin-box steel girder with a 6.0 m central slot, fairings, and an 8-station accelerometer and fiber-Bragg-grating array paired with a proposed PINN monitor.",
+          "meta": "Design study · U_crit = 76.4 m/s is a model value, not a wind-tunnel result · no code compliance is claimed"
+        },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.07-A · TACOMA NARROWS FLUTTER VS. VORTEX RESONANCE",
-          "body": "Strouhal shedding f_s = St · U / D gave about 1 Hz at U = 19 m/s (for girder depth D ≈ 2.4 m and St ≈ 0.11 in Billah & Scanlan 1991, DOI 10.1119/1.16590), whereas Tacoma Narrows twisted at about 0.2 Hz under self-excited flutter (A_2*(K) > 0)."
+          "kicker": "SIDENOTE E.07-A · WHY TACOMA NARROWS WAS FLUTTER, NOT SIMPLE VORTEX RESONANCE",
+          "body": "Vortex shedding occurs near f_s = St · U / D (about 1 Hz at 19 m/s), whereas Tacoma Narrows twisted near 0.2 Hz. Billah & Scanlan (1991, DOI 10.1119/1.16590) attribute the collapse to self-excited torsional flutter (A_2*(K) > 0)."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE E.07-B · UNMEASURED WIND CAVEAT IN SPARSE RESIDUALS",
-          "body": "Penalizing bending E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero and torsion I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae might curb curvature spikes if wind loads are estimated; without wind data, sparse inversion is ill-posed."
+          "kicker": "SIDENOTE E.07-B · SPECIFICATION PLATE · CSI 05 12 00 / PINN VIRTUAL SENSING",
+          "body": "Penalizing bending E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero(x,t) and torsion I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae(x,t) might curb unphysical curvature spikes between sparse sensors if wind loads are estimated."
         },
         "skill": {
           "filename": "bridge-flutter-pinn-twin-SKILL.md",
           "name": "bridge-flutter-pinn-twin",
-          "description": "Explanatory structural and wind companion on Scanlan bridge flutter derivatives, reduced velocity U/(f_alpha B), and proposed PINN sensing (not a design method).",
+          "description": "AI-agnostic structural and wind civil engineering skill for Scanlan bridge aeroelastic flutter derivatives, critical wind speed U_crit, and Physics-Informed Neural Network (PINN) virtual stress sensing.",
           "rules": [
-            "Explanation, not a bridge, structural, or wind design method: none of these assumed model numbers (B = 36.0 m, f_alpha = 0.235 Hz, U_crit = 76.4 m/s, +2.84%, 1.42%) may be used on a real bridge or structure.",
-            "Compute U_red = U / (f_alpha * B) and K = 2 * pi / U_red (about 6.15 and 1.02 at U = 52.0 m/s, B = 36.0 m, f_alpha = 0.235 Hz).",
-            "Keep 1971 2B^2 moment scaling separate from 1994-1996 B^2 scaling: zeta_net = zeta_s - (rho * B^4 / (2 * I_alpha)) * A_2*^(1971)(K) with A_2*^(1996) = 2 * A_2*^(1971).",
-            "Separate computed U_red and the 76.4 m/s switch from untested fixed-text readouts (+2.84% damping, 1.42% PINN error); unmeasured wind makes sparse stress estimation ill-posed."
+            "Compute U_red = U / (f_alpha * B) and K = B * omega / U = 2 * pi / U_red.",
+            "Under Scanlan 1971 2B^2 moment scaling (per-span I_alpha in kg*m^2/m), evaluate zeta_net = zeta_s - (rho * B^4 / (2 * I_alpha)) * A_2*^(1971)(K) = zeta_s - (rho * B^4 / (4 * I_alpha)) * A_2*^(1996)(K) with A_2*^(1996) = 2 * A_2*^(1971); flutter starts at zeta_net <= 0.",
+            "Weight non-dimensionalized bending (E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero) and torsion (I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae) residuals in L_total = L_data + λ_pde ‖R_pde‖²; unmeasured wind makes sparse inversion ill-posed.",
+            "State that these are explanatory single-mode relations with illustrative constants: not a design or assessment method, and no value here applies to a real bridge."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. U_crit = 76.4 m/s, +2.84% damping, and 1.42% PINN error are labeled fixed illustrative estimates (no wind-tunnel test or trained network; compliance claims withdrawn), citing Scanlan & Tomko 1971, Billah & Scanlan 1991, Sarkar et al. 1994, Jain et al. 1996, Chan et al. 2006, Ya et al. 2011, Yang et al. 2015, and Al-Adly & Kripakaran 2024.",
-            "opus": "Review: primary DOIs checked in Crossref and Scite with zero retractions, Scanlan 2B² moment scaling noted, and fixed-text readouts labeled."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. U_crit = 76.4 m/s, net damping +2.84% and the 1.42% PINN error are now labeled as illustrative model values: no wind-tunnel test was run and no network was trained, and the claims of wind-tunnel verification and AASHTO LRFD compliance are withdrawn. The Tacoma Narrows account is cut back to the documented record and cites Scanlan & Tomko 1971 (DOI 10.1061/JMCEA3.0001526) and Billah & Scanlan 1991 (DOI 10.1119/1.16590). Statements that such digital twins are deployed are now written as proposals. A grounding pass on 2026-11-21 added six references (Sarkar et al. 1994, Jain et al. 1996, Chan et al. 2006, Ya et al. 2011, Yang et al. 2015, Al-Adly & Kripakaran 2024), stated the two moment-scaling conventions, and said which readouts are fixed.",
+            "opus": "Review: DOIs checked in Crossref and Scite (2026-11-14; expanded 2026-11-21), with Scanlan 2B² moment scaling and slider readouts stated."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-02",
-            "summary": "REV 1.0 (Published 2026-11-02): Volume IV monograph pairing Scanlan flutter derivatives with Raissi, Perdikaris & Karniadakis PINNs (DOI 10.1016/j.jcp.2018.10.045).",
-            "opus": "Initial check: U_crit = 76.4 m/s and 1.42% figures reviewed; \"Verified\" withdrawn in REV 1.1 as untested model estimates."
+            "summary": "REV 1.0 (Published 2026-11-02): Inaugural Volume IV civil structural & wind engineering monograph uniting Scanlan aeroelastic flutter derivatives with Raissi-Perdikaris-Karniadakis PINN bridge digital twins (DOI 10.1016/j.jcp.2018.10.045).",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified U_crit = 76.4 m/s twin-box flutter boundary and 1.42% PINN virtual sensing error at lambda_pde = 1.00. The word \"Verified\" is withdrawn in REV 1.1: both figures are illustrative model values."
           }
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,320 WORDS",
+        "reading_time": "22 MIN READ",
+        "word_count": "5,250 WORDS",
         "scite": {
-          "doi": "10.1061/JMCEA3.0001526",
-          "fetched_on": "2026-12-19",
-          "citing_publications": 1027,
-          "supporting": 0,
-          "mentioning": 160,
-          "contrasting": 0,
+          "doi": "10.1016/j.jcp.2018.10.045",
+          "fetched_on": "2026-11-21",
+          "citing_publications": 25907,
+          "supporting": 65,
+          "mentioning": 13014,
+          "contrasting": 4,
           "retracted": false,
-          "summary": "Scite index (2026-12-19; Nicholson et al. 2021, DOI 10.1162/qss_a_00146) for Scanlan & Tomko 1971 (DOI 10.1061/JMCEA3.0001526): 1,027 citing publications (statement tallies: 0 supporting, 160 mentioning, 0 contrasting) and no retraction notice. Counts describe that paper, not this untested model."
+          "summary": "Scite index entry for Raissi, Perdikaris & Karniadakis 2019 (DOI 10.1016/j.jcp.2018.10.045), fetched 2026-11-21: 25,907 citing publications (65 supporting, 13,014 mentioning, 4 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "Why do bridges twist in the wind?",
         "headline_es": "¿Por qué el viento puede torcer un puente?"

@@ -14,7 +14,8 @@ All Spanish (`es`) prompts strictly use natural Mexico City `tú`-form Spanish (
 """
 from __future__ import annotations
 
-LAW25_PILOT_SLUGS: frozenset[str] = frozenset({"e01", "p13", "m12"})
+from .learning_tools_physics import LEARNING_TOOLS_PHYSICS
+from .learning_tools_math import LEARNING_TOOLS_MATH
 
 LEARNING_TOOLS_META: dict[str, dict] = {
     "e01": {
@@ -483,3 +484,8 @@ LEARNING_TOOLS_META: dict[str, dict] = {
         ],
     },
 }
+
+LEARNING_TOOLS_META.update(LEARNING_TOOLS_PHYSICS)
+LEARNING_TOOLS_META.update(LEARNING_TOOLS_MATH)
+
+LAW25_PILOT_SLUGS: frozenset[str] = frozenset(LEARNING_TOOLS_META.keys())

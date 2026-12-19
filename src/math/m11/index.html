@@ -287,9 +287,9 @@
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-m11" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>
     <tp-article-audio class="tp-article-audio" data-folio="M.11" data-reading-time="18 MIN READ" data-audio-src="../../audio/m11-en.mp3" data-audio-src-es="../../audio/m11-es.mp3"></tp-article-audio>
+    <div class="tp-lt-depth-host" data-lt-depth="m11"></div>
 
-
-    <details class="tp-es-dossier" lang="es-MX">
+    <details class="tp-es-dossier" lang="es-MX" data-no-auto-open="true">
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio M.11</strong></span>
       </summary>
@@ -312,8 +312,8 @@
         </div>
         <p>Two separate papers appeared between May 2024 and February 2025. Larry Guth and James Maynard posted new large-value estimates for Dirichlet polynomials (<a class="tp-cite-link" href="https://arxiv.org/abs/2405.20552" target="_blank" rel="noopener noreferrer">arXiv:2405.20552</a>; Annals of Mathematics, 2026, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2026.203.2.6" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2026.203.2.6</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2026.203.2.6" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2026.203.2.6">[Scite &#8599;]</a>). Their zero-density estimate lowers the uniform 12/5 slope of Martin Huxley (1971, <a class="tp-cite-link" href="https://doi.org/10.1007/BF01418933" target="_blank" rel="noopener noreferrer">DOI 10.1007/BF01418933</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1007/BF01418933" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1007/BF01418933">[Scite &#8599;]</a>) to 30/13, improves past Albert Ingham&#x27;s 1940 estimate (<a class="tp-cite-link" href="https://doi.org/10.1093/qmath/os-11.1.201" target="_blank" rel="noopener noreferrer">DOI 10.1093/qmath/os-11.1.201</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1093/qmath/os-11.1.201" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1093/qmath/os-11.1.201">[Scite &#8599;]</a>) above abscissa seven-tenths — including the long-standing pinch at three-quarters — and yields prime estimates in short intervals with exponent 17/30. Separately, in February 2025 Hong Wang and Joshua Zahl posted a preprint (<a class="tp-cite-link" href="https://arxiv.org/abs/2502.17655" target="_blank" rel="noopener noreferrer">arXiv:2502.17655</a>, not verified here) giving volume estimates that deduce Hausdorff dimension three for Kakeya sets in three-space. Neither work appears in the <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">github.com/anthropics/formal-math</a> README read on 2026-11-14, which describes zeta23 on critical-line zeros after Brian Conrey (1989, <a class="tp-cite-link" href="https://doi.org/10.1515/crll.1989.399.1" target="_blank" rel="noopener noreferrer">DOI 10.1515/crll.1989.399.1</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1515/crll.1989.399.1" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1515/crll.1989.399.1">[Scite &#8599;]</a>).</p>
         <p>Both papers place estimates on concentration by different tools. Bounding zeta zeros off the critical line asks how often Dirichlet polynomials may grow large; Kakeya geometry asks how much thin tubes might overlap without losing dimension. Lean 4 could check such arguments in principle, though neither paper was listed in the <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">anthropics/formal-math</a> README read on 2026-11-14.</p>
-        
-        
+        <blockquote class="tp-pullquote"><p>&quot;Packing needles across every direction in space (Wang–Zahl) and bounding large values of Dirichlet polynomials (Guth–Maynard) are independent estimates linked by one theme: limits on concentration.&quot;</p></blockquote>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <h3 id="ch-i-1-m11" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
@@ -322,7 +322,7 @@
         <p>
           Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 &lt; 12/5 = 2.400 · short intervals x^(17/30+o(1))</code>. Specifically, the system&rsquo;s trajectory is governed by control parameter <code>P_1</code> (<em>Kakeya Tube Diameter (δ_tube)</em>) spanning the admissible interval <code>[0.005, 0.1]</code> with step resolution <code>&Delta; = 0.005</code> and reference operating point <code>δ = 0.02</code>; control parameter <code>P_2</code> (<em>Critical Strip Abscissa (σ_zeta)</em>) spanning the admissible interval <code>[0.52, 0.98]</code> with step resolution <code>&Delta; = 0.01</code> and reference operating point <code>σ = 0.75</code>. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II.
         </p>
-        <blockquote class="tp-pullquote"><p>&quot;Packing needles across every direction in space (Wang–Zahl) and bounding large values of Dirichlet polynomials (Guth–Maynard) are independent estimates linked by one theme: limits on concentration.&quot;</p></blockquote>
+        
 
         <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -341,7 +341,7 @@
             </tbody>
           </table>
         </div>
-        
+        </div>
 
         <h2 id="act2-heading-m11" data-en="Act II — Cross-Field Intuition: Tube Multiplicity and Zero-Density Slopes" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.11)">Act II — Cross-Field Intuition: Tube Multiplicity and Zero-Density Slopes</h2>
         <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
@@ -389,16 +389,28 @@
             <strong>Plate M.11-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
           </figcaption>
         </figure>
-        
-        
-        
+        <section class="tp-lt-card tp-lt-poe" data-lt-poe="m11" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
+        <section class="tp-playground" data-playground-slug="m11" data-playground-pillar="math" data-playground-archetype="toy" aria-labelledby="tp-pg-title-m11">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Needle-Turner Toy · Kakeya Set" data-es="Gira la Aguja · Conjunto de Kakeya">Needle-Turner Toy · Kakeya Set</span>
+            <h3 id="tp-pg-title-m11" class="tp-pg-title" data-en="Turn a Line Segment 360° Inside Ever-Smaller Painted Shapes" data-es="Gira una Aguja 360° Dentro de Figuras Cada Vez Menores">Turn a Line Segment 360° Inside Ever-Smaller Painted Shapes</h3>
+            <div class="tp-pg-prompt" data-en="Drag the needle around a full circle and switch between Disk, Triangle, and 3-Cusp Deltoid to watch how sneaky slides shrink the swept paint area." data-es="Gira la aguja una vuelta completa y cambia entre disco, triángulo y deltoide para ver cómo los deslizamientos reducen el área.">Drag the needle around a full circle and switch between Disk, Triangle, and 3-Cusp Deltoid to watch how sneaky slides shrink the swept paint area.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive Kakeya needle rotation toy comparing swept paint areas inside a disk, triangle, and deltoid." data-aria-en="Interactive Kakeya needle rotation toy comparing swept paint areas inside a disk, triangle, and deltoid." data-aria-es="Juguete interactivo de aguja de Kakeya comparando el área barrida en disco, triángulo y deltoide."></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+        <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m11" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
           Under the stated assumptions of a unit-length circular cylinder of diameter δ (radius δ/2) in ℝ³, single-tube volume is |T| = (π/4)δ² with approximately ⌊1/δ²⌋ δ-separated directions on the sphere, so nominal volume sums stay about π/4 ≈ 0.7854 while a flat unit-radius slab of thickness δ shrinks as πδ (0.0628 at δ = 0.020). In <a class="tp-cite-link" href="https://arxiv.org/abs/2502.17655" target="_blank" rel="noopener noreferrer">arXiv:2502.17655</a>, Wang and Zahl give volume estimates for δ-tubes in ℝ³ avoiding convex clustering, suggesting |⋃ T_i| ≳ δ^ε ∑ |T_i| and dim_H(K) = dim_M(K) = 3 (not verified in this browser). Separately, Guth and Maynard (<a class="tp-cite-link" href="https://doi.org/10.4007/annals.2026.203.2.6" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2026.203.2.6</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2026.203.2.6" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2026.203.2.6">[Scite &#8599;]</a>) estimate how often ∑_{n≤N} a_n n^(−it) reaches about N^(3/4) for zeta zeros and primes. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-prime" class="tp-scrub">δ = 0.02</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m11">dim_H(K) = dim_M(K) = 3 for Kakeya K ⊂ ℝ³ (Wang–Zahl preprint) · N(σ, T) ≤ T^(30(1−σ)/13+o(1)) (Guth–Maynard)</button><span id="tp-eq-gloss-m11" class="tp-eq-gloss" data-en=" — in plain words: the Wang–Zahl preprint addresses full three-dimensional dimension for Kakeya needle sets, alongside the Guth–Maynard zero-density bound for Riemann zeta zeros" data-es=" — en palabras simples: el preimpreso de Wang y Zahl aborda la dimensión completa tres para conjuntos de Kakeya, junto a la cota de densidad de ceros de Guth y Maynard para la función zeta"> — in plain words: the Wang–Zahl preprint addresses full three-dimensional dimension for Kakeya needle sets, alongside the Guth–Maynard zero-density bound for Riemann zeta zeros</span>.
         </p>
         <p>Omitting o(1) caveats to compare main zero-density estimates E(σ) on σ ∈ [1/2, 1], Huxley&#x27;s uniform line E_Hux(σ) = (12/5)(1−σ) and Guth–Maynard&#x27;s uniform line E_GM(σ) = (30/13)(1−σ) both descend linearly to 0 at σ = 1, with 30/13 ≈ 2.3077 below 12/5 = 2.400 throughout [1/2, 1). Against Ingham&#x27;s concave estimate E_Ing(σ) = 3(1−σ)/(2−σ) (<a class="tp-cite-link" href="https://doi.org/10.1093/qmath/os-11.1.201" target="_blank" rel="noopener noreferrer">DOI 10.1093/qmath/os-11.1.201</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1093/qmath/os-11.1.201" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1093/qmath/os-11.1.201">[Scite &#8599;]</a>), Ingham stays lower on [1/2, 7/10), meets E_GM at σ = 7/10 = 0.70 at 9/13 ≈ 0.6923 (below Huxley 18/25 = 0.7200), and crosses Huxley at σ = 3/4 = 0.75 at 3/5 = 0.6000 while Guth–Maynard drops to 15/26 ≈ 0.5769. Pairing Ingham below 0.70 with Guth–Maynard above 0.70 keeps the global slope at 30/13, consistent with short-interval prime length x^(17/30+o(1)) (1 − 13/30 = 17/30 ≈ 0.5667; not a prime-gap bound, and the Riemann Hypothesis remains unverified).</p>
-        
-        
+        <section class="tp-lt-card tp-lt-checks" data-lt-checks="m11" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
+        <div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-m11">
@@ -491,7 +503,7 @@
             </div>
           </article>
         </section>
-        
+        </div>
 
         <h2 id="act3-heading-m11" data-en="Act III — Interactive Laboratory &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo y Verificaci&oacute;n Num&eacute;rica">Act III — Interactive Laboratory &amp; Worked Numerical Verification</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -503,18 +515,6 @@
           </ol>
         </div>
 
-        <section class="tp-playground" data-playground-slug="m11" data-playground-pillar="math" data-playground-archetype="toy" aria-labelledby="tp-pg-title-m11">
-          <header class="tp-pg-head">
-            <span class="tp-pg-kicker" data-en="Needle-Turner Toy · Kakeya Set" data-es="Gira la Aguja · Conjunto de Kakeya">Needle-Turner Toy · Kakeya Set</span>
-            <h3 id="tp-pg-title-m11" class="tp-pg-title" data-en="Turn a Line Segment 360° Inside Ever-Smaller Painted Shapes" data-es="Gira una Aguja 360° Dentro de Figuras Cada Vez Menores">Turn a Line Segment 360° Inside Ever-Smaller Painted Shapes</h3>
-            <div class="tp-pg-prompt" data-en="Drag the needle around a full circle and switch between Disk, Triangle, and 3-Cusp Deltoid to watch how sneaky slides shrink the swept paint area." data-es="Gira la aguja una vuelta completa y cambia entre disco, triángulo y deltoide para ver cómo los deslizamientos reducen el área.">Drag the needle around a full circle and switch between Disk, Triangle, and 3-Cusp Deltoid to watch how sneaky slides shrink the swept paint area.</div>
-          </header>
-          <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive Kakeya needle rotation toy comparing swept paint areas inside a disk, triangle, and deltoid." data-aria-en="Interactive Kakeya needle rotation toy comparing swept paint areas inside a disk, triangle, and deltoid." data-aria-es="Juguete interactivo de aguja de Kakeya comparando el área barrida en disco, triángulo y deltoide."></canvas>
-          </div>
-          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
-          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
-        </section>
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="m11">
           <summary class="tp-deep-lab-summary">
             <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
@@ -637,8 +637,8 @@
         </div>
           </div>
         </details>
-        
-        
+        <section class="tp-lt-card tp-lt-worked" data-lt-worked="m11" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
+        <div class="tp-depth-deep-block" data-depth-tier="deep">
         
         <section class="tp-worked-verification-chapter" id="ch-iii-2-m11" aria-labelledby="ch-iii-2-heading-m11">
           <h3 id="ch-iii-2-heading-m11" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -666,7 +666,7 @@
             The values above are the essay's reference values. A script that recomputes them from the governing law is not yet part of this repository.
           </p>
         </section>
-        
+        </div>
 
         <h2 id="act4-heading-m11" data-en="Act IV — Formal Blueprints and Open Mathematical Questions" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (M.11)">Act IV — Formal Blueprints and Open Mathematical Questions</h2>
         <p>Neither Wang–Zahl (<a class="tp-cite-link" href="https://arxiv.org/abs/2502.17655" target="_blank" rel="noopener noreferrer">arXiv:2502.17655</a>) nor Guth–Maynard (<a class="tp-cite-link" href="https://arxiv.org/abs/2405.20552" target="_blank" rel="noopener noreferrer">arXiv:2405.20552</a>) is yet listed in the <a class="tp-cite-link" href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener noreferrer">github.com/anthropics/formal-math</a> README read on 2026-11-14. Read that day, the README describes zeta23 as a Lean 4 formalization of Alpöge–Furman, <a class="tp-cite-link" href="https://github.com/teorth/pfr" target="_blank" rel="noopener noreferrer">github.com/teorth/pfr</a> describes a Lean 4 formalization of polynomial Freiman–Ruzsa, and <a class="tp-cite-link" href="https://github.com/deepseek-ai/DeepSeek-Prover-V2" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/DeepSeek-Prover-V2</a> suggests how automated tools might assist Lean 4 lemma search.</p>
@@ -877,6 +877,7 @@ The reference values above are stated in the essay. No script in this repository
         </section>
       </div>
     </details>
+    <script type="application/json" data-learning-tools="m11">{"slug": "m11", "folio_id": "M.11", "poe": {"kicker_en": "Predict Before You Play · Dimension vs Volume", "kicker_es": "Predice Antes de Jugar · Dimensión vs Volumen", "question_en": "If a Kakeya set in 3D can have a volume of zero (measure zero), what does the Wang–Zahl preprint claim about its Hausdorff dimension?", "question_es": "Si un conjunto de Kakeya en 3D puede tener un volumen de cero (medida cero), ¿qué afirma el preprint de Wang–Zahl sobre su dimensión de Hausdorff?", "choices": [{"id": "a", "label_en": "It drops to 2", "label_es": "Baja a 2", "correct": false}, {"id": "b", "label_en": "It remains 3", "label_es": "Se mantiene en 3", "correct": true}, {"id": "c", "label_en": "It is exactly 2.5", "label_es": "Es exactamente 2.5", "correct": false}], "explain_en": "The Wang–Zahl preprint states that every Kakeya set in three-dimensional space has Hausdorff dimension three, regardless of its volume.", "explain_es": "El preprint de Wang–Zahl afirma que cada conjunto de Kakeya en el espacio tridimensional tiene una dimensión de Hausdorff de tres, sin importar su volumen.", "try_cta_en": "Test this intuition by exploring the needle rotations in the playground below.", "try_cta_es": "Prueba esta intuición explorando las rotaciones de la aguja en el simulador de abajo."}, "glossary": [{"id": "hausdorff-dimension", "symbol": "dim_H", "term_en": "Hausdorff Dimension", "term_es": "Dimensión de Hausdorff", "plain_en": "A way to measure the size of a set that allows for fractional values, which is essential for describing fractals.", "plain_es": "Una forma de medir el tamaño de un conjunto que permite valores fraccionarios, lo cual es esencial para describir fractales."}, {"id": "kakeya-set", "symbol": "K", "term_en": "Kakeya Set", "term_es": "Conjunto de Kakeya", "plain_en": "A set in space that contains a unit line segment pointing in every possible direction.", "plain_es": "Un conjunto en el espacio que contiene un segmento de línea unitario apuntando en todas las direcciones posibles."}, {"id": "zero-density-estimate", "symbol": "N(σ, T)", "term_en": "Zero-Density Estimate", "term_es": "Estimación de Densidad Cero", "plain_en": "A mathematical bound on how many zeros of the Riemann zeta function can exist in a specific region of the critical strip.", "plain_es": "Un límite matemático sobre cuántos ceros de la función zeta de Riemann pueden existir en una región específica de la franja crítica."}, {"id": "delta-tube", "symbol": "δ-tube", "term_en": "Delta-Tube", "term_es": "Tubo Delta", "plain_en": "A very thin cylinder of radius δ used to approximate line segments when calculating volumes in Kakeya problems.", "plain_es": "Un cilindro muy delgado de radio δ que se usa para aproximar segmentos de línea al calcular volúmenes en problemas de Kakeya."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Compare Zero-Density Exponents", "title_es": "Compara los Exponentes de Densidad Cero", "intro_en": "We compare the Guth–Maynard bound to the Huxley bound for a specific abscissa σ = 0.75.", "intro_es": "Comparamos el límite de Guth–Maynard con el de Huxley para una abscisa específica σ = 0.75.", "step1_label_en": "Step 1 · Full Example (Guth–Maynard)", "step1_label_es": "Paso 1 · Ejemplo Completo (Guth–Maynard)", "step1_body_en": "Using the formula (30/13)(1 − σ): (30/13) × (1 − 0.75) ≈ 2.3077 × 0.25 = 0.5769.", "step1_body_es": "Usando la fórmula (30/13)(1 − σ): (30/13) × (1 − 0.75) ≈ 2.3077 × 0.25 = 0.5769.", "step2_label_en": "Step 2 · Partial Scaffold (Huxley)", "step2_label_es": "Paso 2 · Andamiaje Parcial (Huxley)", "step2_body_en": "Using the formula (12/5)(1 − σ): (12/5) × (1 − 0.75) = 2.400 × 0.25 = 0.6000.", "step2_body_es": "Usando la fórmula (12/5)(1 − σ): (12/5) × (1 − 0.75) = 2.400 × 0.25 = 0.6000.", "step3_label_en": "Step 3 · Your Turn (Analysis)", "step3_label_es": "Paso 3 · Tu Turno (Análisis)", "step3_question_en": "If σ increases to 0.80, which bound will produce the smaller (tighter) exponent?", "step3_question_es": "Si σ sube a 0.80, ¿cuál de los dos límites producirá el exponente más pequeño (más ajustado)?", "step3_choices": [{"id": "a", "label_en": "Ingham", "label_es": "Ingham", "correct": false}, {"id": "b", "label_en": "Huxley", "label_es": "Huxley", "correct": false}, {"id": "c", "label_en": "Guth–Maynard", "label_es": "Guth–Maynard", "correct": true}], "step3_explain_en": "Since 30/13 (≈ 2.3077) is smaller than 12/5 (2.400), the Guth–Maynard exponent (30/13)(1 − σ) will always be smaller than the Huxley exponent for any σ < 1.", "step3_explain_es": "Como 30/13 (≈ 2.3077) es menor que 12/5 (2.400), el exponente de Guth–Maynard (30/13)(1 − σ) siempre será menor que el de Huxley para cualquier σ < 1."}, "micro_checks": [{"id": "m11-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "According to the folio, what is the length of the short intervals for primes deduced by Guth and Maynard?", "question_es": "Según el folio, ¿cuál es la longitud de los intervalos cortos para primos deducida por Guth y Maynard?", "choices": [{"id": "a", "label_en": "x^(17/30 + o(1))", "label_es": "x^(17/30 + o(1))", "correct": true}, {"id": "b", "label_en": "x^(12/5 + o(1))", "label_es": "x^(12/5 + o(1))", "correct": false}, {"id": "c", "label_en": "x^(3/4 + o(1))", "label_es": "x^(3/4 + o(1))", "correct": false}], "explain_en": "The Guth–Maynard abstract specifically deduces prime estimates in short intervals of length x^(17/30 + o(1)).", "explain_es": "El resumen de Guth–Maynard deduce específicamente estimaciones de primos en intervalos cortos de longitud x^(17/30 + o(1))."}, {"id": "m11-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "If you check the anthropics/formal-math README on 2026-11-14, will you find the Wang–Zahl preprint listed?", "question_es": "Si revisas el README de anthropics/formal-math el 14 de noviembre de 2026, ¿encontrarás el preprint de Wang–Zahl en la lista?", "choices": [{"id": "a", "label_en": "No", "label_es": "No", "correct": true}, {"id": "b", "label_en": "Yes", "label_es": "Sí", "correct": false}, {"id": "c", "label_en": "Only as a draft", "label_es": "Solo como borrador", "correct": false}], "explain_en": "The folio explicitly states that neither the Wang–Zahl nor the Guth–Maynard work appears in the anthropics/formal-math README read on 2026-11-14.", "explain_es": "El folio indica explícitamente que ni el trabajo de Wang–Zahl ni el de Guth–Maynard aparecen en el README de anthropics/formal-math leído el 14-11-2026."}]}</script>
 </div>
 
     <nav class="tp-pager" aria-label="More in Mathematics">
