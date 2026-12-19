@@ -533,10 +533,14 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         page.click('[data-view-mode="territories"]')
                         page.wait_for_timeout(460)
 
-                        # Select Quest I and verify summary + node highlight
+                        # Select Quest I and verify summary + Guided Quest Narrative bridge + node highlight
                         page.click('[data-quest-id="search-vs-proof"]')
                         summary_visible = page.is_visible(".fa-quest-summary")
                         self.assertTrue(summary_visible)
+                        self.assertTrue(page.is_visible(".fa-quest-bridge"))
+                        if tag == "es":
+                            self.assertIn("base de crecimiento c en c^n", page.text_content(".fa-inspector") or "")
+                            self.assertNotIn("growth base c in c^n", page.text_content(".fa-inspector") or "")
 
                         # Click node M.13 (open frontier with Squeeze Bar)
                         page.click('[data-node-id="m13"]')
@@ -558,11 +562,11 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertEqual(page.get_attribute("#fa-poke-toggle", "aria-pressed"), "true")
                         self.assertIsNotNone(page.query_selector(".fa-poke-panel.is-caught"))
 
-                        # Test clickable edge-type spotlight toggle & keyboard nav
+                        # Test clickable edge-type spotlight toggle, stage Escape clear & keyboard nav
                         page.click('[data-edge-filter="REDUCES_TO"]')
                         self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "true")
                         self.assertGreater(page.locator(".fa-edge.is-dimmed").count(), 0)
-                        page.click('[data-edge-filter="REDUCES_TO"]')
+                        page.keyboard.press("Escape")
                         self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "false")
 
                         page.focus('[data-node-id="m03"]')

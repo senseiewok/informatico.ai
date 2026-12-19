@@ -3,6 +3,16 @@
   "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
   "total_plates_replaced": 82,
   "magazine_plates_count": 82,
+  "genre_taxonomy": [
+    "living-cellular",
+    "microscopy",
+    "human-clinical",
+    "architecture-nature",
+    "physics-rig",
+    "atelier-watercolor",
+    "tactile-model"
+  ],
+  "genre_policy": "Existing 82 plates are intentionally untagged until visually inspected (no fabricated tags; validate with check_image_diversity.py --allow-missing-genre). Every newly generated or replaced plate must declare a verified genre from genre_taxonomy (tactile-model <= 1/6 per pillar, no adjacent repeats).",
   "council_seats": [
     "gemini-4-carbon (Physical Specification & Structural Plausibility Seat; formerly gemini-4-argon, rerouted mid-Dec 2026)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
@@ -15,15 +25,15 @@
       "path": "src/plates/e01.jpg",
       "governing_specification": "Clear glass slab of packed white beads with a single amber percolation stream winding top to bottom",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 126831,
+      "bytes": 125679,
       "zero_baked_text_verified": true,
-      "sha256": "9fd64589cb24cda4e420755f3364525d0c368c27a773b8ef73318e10e9be2ff9",
+      "sha256": "1b1ab8347952a5ce010949c22736fc74d4ff72e3d098798deeb84ad53e456e23",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 10/10/9 (Hele-Shaw cell + zigzag percolation), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -31,15 +41,15 @@
       "path": "src/plates/e02.jpg",
       "governing_specification": "Cutaway brushed steel pipe on a white block showing a stiff grey concrete core crossed by a fine teal line",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 184025,
+      "bytes": 102696,
       "zero_baked_text_verified": true,
-      "sha256": "b158a09dde2d36069a8ce746de567fe56e38df166871d467d10b0956e7808e34",
+      "sha256": "cbbb34cf88586c6df693fce519683b65d9b1212bb5d139facfd83c2d1ca6d380",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 8/10/9 (clean daylight concrete core + inclined teal seam), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -47,15 +57,15 @@
       "path": "src/plates/e03.jpg",
       "governing_specification": "Grid of white composite tiles with concentric coiled channels and faintly teal-lit central openings",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 158063,
+      "bytes": 136179,
       "zero_baked_text_verified": true,
-      "sha256": "910d9f3e3808eb206e36f36e78c58330ca0a71f2b6ae86519682d3bdb09e3ad1",
+      "sha256": "151c7ffd23d5d725940d5dc9511cc53d47a534b9a3a166ff9769a46986a30057",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 9/10/9 (precision ceramic composite concentric tiles), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -79,15 +89,15 @@
       "path": "src/plates/e05.jpg",
       "governing_specification": "Glass column of layered soil with a steel spiral auger and grey grout below the bore",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 95997,
+      "bytes": 107318,
       "zero_baked_text_verified": true,
-      "sha256": "d91336a0627556bf4ddd18f7da8e1b8c062baca95469c7c8b8aa3ca7114175a1",
+      "sha256": "bc1e1beb4a1ed4bad986639f116de063dda9bc32b2f27309980b47f66b4077dd",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 9/10/9 (uncropped geotechnical glass column + auger), Seat 2 (qwen4:35b-a3b) 8/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -127,15 +137,15 @@
       "path": "src/plates/e08.jpg",
       "governing_specification": "Glass block of dark soil with a miniature steel TBM and a teal-traced Gaussian surface settlement trough",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 172273,
+      "bytes": 174008,
       "zero_baked_text_verified": true,
-      "sha256": "e9ad37a4da21662e794bc37757221d3bfdb39e0356b5ec460b049d89693defc6",
+      "sha256": "695d7f41037fff2051b131fdb6fdb497a29602537023bfdbc85e787a72e5f5fe",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 10/10/9 (true Peck transverse Gaussian trough over TBM cutterhead), Seat 2 (qwen4:35b-a3b) 8/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -143,15 +153,15 @@
       "path": "src/plates/e09.jpg",
       "governing_specification": "White concrete cube on glass with a hairline crack, water droplet, crystal cavity, and teal plane",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 161063,
+      "bytes": 95739,
       "zero_baked_text_verified": true,
-      "sha256": "83a7ff085a5a69577aa6e8b3250106deec8d33081e8bef22781c25c1c1f142ea",
+      "sha256": "c8b3edb657514256a9800af3a9f15321e56c444b071f490820ebae9a4fa82197",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 9/10/9 (porous concrete cube + grounded droplet + calcite pocket), Seat 2 (qwen4:35b-a3b) 8/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -175,15 +185,15 @@
       "path": "src/plates/e11.jpg",
       "governing_specification": "Branching white structural column carrying a clear glass slab in a blue-hour gallery",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 190105,
+      "bytes": 150903,
       "zero_baked_text_verified": true,
-      "sha256": "e6530102bd1e3b90c390ab5734eb94b6b9527f8687418546e3b2b73d4e073e39",
+      "sha256": "784c2342788cbc4e0385383326aa478f3bcdf5338f4ee0c44b0e0f25d677a435",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B1 unanimous council SWAP; Seat 1 10/10/9 (branching concrete column + skylight grid), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B1 Engineering sweep; e04 kept current per Seat 1 tie-rod audit)"
       }
     },
     {
@@ -207,15 +217,15 @@
       "path": "src/plates/a01.jpg",
       "governing_specification": "Stone voussoir arch on a white plinth with a fine teal thrust line inside the stones",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 132347,
+      "bytes": 100036,
       "zero_baked_text_verified": true,
-      "sha256": "ff05cd6e6444407f0bec923125a1b4dc90fd7767ff978924bf6b0c646852a031",
+      "sha256": "0c3416c36f6cb1264c7cbd51d647c08510343cb3266288e8766e5744563f1482",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B2 unanimous council SWAP; Seat 1 9/10/10 vs 9/10/7 (daylight travertine voussoirs + fine inlaid teal line), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B2 Architecture sweep; a02, a03, a05, a06, a08 kept current by selective council)"
       }
     },
     {
@@ -303,15 +313,15 @@
       "path": "src/plates/a07.jpg",
       "governing_specification": "Smooth pink and ochre walls beside a cobalt reflecting pool crossed by a diagonal blade of daylight",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 122673,
+      "bytes": 135063,
       "zero_baked_text_verified": true,
-      "sha256": "875ae13c5e50ebeacb576d7f5dd9b9f78cbcc4158160d965b503948a4cafddef",
+      "sha256": "24a3ec14f88e1ef1203b4e595c59f7c6492281a884ba40e8da271a3126cce3ab",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B2 unanimous council SWAP; Seat 1 9/10/9 vs 8/10/7 (crisp Barragan geometry + vivid cobalt pool), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B2 Architecture sweep; a02, a03, a05, a06, a08 kept current by selective council)"
       }
     },
     {
@@ -335,15 +345,15 @@
       "path": "src/plates/a09.jpg",
       "governing_specification": "White-framed timber skins grading from curled open to flat at blue hour",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 218245,
+      "bytes": 166600,
       "zero_baked_text_verified": true,
-      "sha256": "dcaa8bc83471dda502720e8b46254f4a3169e3550ebf53ac2d5b758d9b5e3fff",
+      "sha256": "4c6d98031d3e1864bd49fd18fe58f1d2b1727396c489eeffd21559533a02f41f",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B3 unanimous council SWAP; Seat 1 9/10/9 (S-curved open to flat closed timber louver grid), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B3 sweep; a10 and a13 held current on split council votes)"
       }
     },
     {
@@ -367,15 +377,15 @@
       "path": "src/plates/a11.jpg",
       "governing_specification": "Two refractive glass polyhedra side by side on a white plinth with teal-lit edges",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 151904,
+      "bytes": 108010,
       "zero_baked_text_verified": true,
-      "sha256": "90bde5780a5c22377ca57f7fadcb123ac11c840f2462dbba1cd9bc3fac40a737",
+      "sha256": "3239bb9fc4148e6f7926c9ed1012d9404e2a4ff906d051f266522c0fdfc6a93a",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B3 unanimous council SWAP; Seat 1 8/10/9 (refractive optical glass + starburst caustics), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B3 sweep; a10 and a13 held current on split council votes)"
       }
     },
     {
@@ -383,15 +393,15 @@
       "path": "src/plates/a12.jpg",
       "governing_specification": "Slender steel strut-and-cable dome model on a white plinth against matte graphite",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 147293,
+      "bytes": 134360,
       "zero_baked_text_verified": true,
-      "sha256": "5c8045f1ffaf3982dcf78773a0423db652e0480574d8b6385196f1c8ea0252e2",
+      "sha256": "a1e3e24f1a7aead0fc54f5cafcb771f4cf71e0585731d50207a9547e7810c988",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B3 unanimous council SWAP; Seat 1 9/10/9 (machined stainless struts + brass clevises + taut cables), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B3 sweep; a10 and a13 held current on split council votes)"
       }
     },
     {
@@ -447,15 +457,15 @@
       "path": "src/plates/p03.jpg",
       "governing_specification": "Glass cube of tangled translucent fibers on dark slate with a teal bead and wandering path",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 204906,
+      "bytes": 132734,
       "zero_baked_text_verified": true,
-      "sha256": "c177e3df522a170266d8cd8329c96c09ea5a7fa97aef27ade36ae534ac586ade",
+      "sha256": "a5820fb7c1cc46b67b47ae59eaf6892275fb5e48bcd10eafc63ec8adcf515e0a",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B4 unanimous council SWAP; Seat 1 9/10/9 (chamfered 3D optical-glass cube + wispy fibers + wandering teal path), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B4 sweep; a14 and p02 held current by selective council)"
       }
     },
     {
@@ -463,15 +473,15 @@
       "path": "src/plates/p04.jpg",
       "governing_specification": "Speckled clear gel swollen on the left and collapsed flat on the right on glass and brushed metal",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 152972,
+      "bytes": 107517,
       "zero_baked_text_verified": true,
-      "sha256": "1c2b35a898397888199d71738d6a6810cf70276c1827569b2c25c735dd303f27",
+      "sha256": "6805a20ca6244bf955f99c6533445813476203d4a44dce8cddc504a8c19ced15",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B4 unanimous council SWAP; Seat 1 10/10/9 (swollen dome vs wrinkled collapsed flat disc on beveled glass), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B4 sweep; a14 and p02 held current by selective council)"
       }
     },
     {
@@ -479,15 +489,15 @@
       "path": "src/plates/p05.jpg",
       "governing_specification": "Teal glass sphere in a brushed steel hollow beside a ridge with a second sphere beyond it",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 132735,
+      "bytes": 114997,
       "zero_baked_text_verified": true,
-      "sha256": "f2a04a1580db0a540af306e26190c396f64a16628622e82944456e30749b50b0",
+      "sha256": "3e7fac7539cfb5111fd2cd7fa244335fb2d9c06378a3abd2a6150bf297cc0510",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B4 unanimous council SWAP; Seat 1 9/10/10 (machined double-well steel block + grounded caustics), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B4 sweep; a14 and p02 held current by selective council)"
       }
     },
     {
@@ -991,15 +1001,15 @@
       "path": "src/plates/e13.jpg",
       "governing_specification": "Cutaway dark caprock and sandstone block with a steel injection well and teal plume",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 180441,
+      "bytes": 174373,
       "zero_baked_text_verified": true,
-      "sha256": "0fe290c27e32658372d0b095e36a564015cbe7c2a4403f87c28c554c0ed9f138",
+      "sha256": "dacbda0708d14e86f42d90503d5586c744dba2947403ac0aec57cf1c6c648545",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B3 unanimous council SWAP; Seat 1 9/10/9 (laminated shale caprock sealing trapped teal plume), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B3 sweep; a10 and a13 held current on split council votes)"
       }
     },
     {
@@ -1087,15 +1097,15 @@
       "path": "src/plates/e16.jpg",
       "governing_specification": "Smooth white cylindrical pier in clear shallow water at blue hour with a circular gravel scour bowl",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 245786,
+      "bytes": 248261,
       "zero_baked_text_verified": true,
-      "sha256": "f70ae80ac841b97fbd6ee58eb79e68f9d15bbcb08d053ed45605ba7ad7585477",
+      "sha256": "c63b11fbe5ea7c9e9f673c703a92deb84199772fb654c28857f65d46de5174d2",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B3 unanimous council SWAP; Seat 1 8/10/8 (matte concrete + damp tide-line + circular gravel scour bowl), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B3 sweep; a10 and a13 held current on split council votes)"
       }
     },
     {
@@ -1157,22 +1167,32 @@
       "path": "src/plates/a15.jpg",
       "governing_specification": "Brushed-titanium saddle cable net between two crossed white composite arches on a matte-graphite table grazed by a fine amber beam at dusk",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 134216,
+      "bytes": 170458,
       "zero_baked_text_verified": true,
-      "sha256": "a2bc6c3d318482cd04543a1f6452f24e9c2b64542f524deccdf9dfc65f8f2789"
+      "sha256": "9d30c650871d10711fa48a72c70ddb23c8a82f70cb0cec26173accb86502fa13",
+      "generation": {
+        "selection": "Wave 4 B4 unanimous council SWAP; Seat 1 8/10/9 (true crossed arches + bolted clevises + turnbuckles), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B4 sweep; a14 and p02 held current by selective council)"
+      }
     },
     {
       "plate_id": "a16",
       "path": "src/plates/a16.jpg",
       "governing_specification": "Pale gray fine-filament mesh canopy stretched between dark steel masts over a glossy dark laboratory floor traced with a thin teal edge line",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 172301,
+      "bytes": 178315,
       "zero_baked_text_verified": true,
-      "sha256": "a9d9da03b8741ead7ed2853d76d00f06db0c861b30c05484b90371417341ac35"
+      "sha256": "211adf4f79a71db4a86fb0195e5bab03d1d3818bb67c4b03bd5d1865288590b4",
+      "generation": {
+        "selection": "Wave 4 B4 unanimous council SWAP; Seat 1 10/10/9 (guy-wired dark masts + fine-filament canopy + thin teal floor edge line), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B4 sweep; a14 and p02 held current by selective council)"
+      }
     },
     {
       "plate_id": "m17",

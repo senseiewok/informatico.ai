@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-01",
+  "updated": "2026-12-19",
   "drawing_choices": {
     "en": "Vertical elevation encodes epistemic standing, not importance or timeline. The upper ridge holds machine-checked theorems, arithmetic checks, or replicated measurements; the mid-slope holds constructive bounds and single-group leads; the lower basin holds proposed conjectures and open frontiers. Horizontal positions keep domains readable and carry no metric distance. Contours and ridgelines are visual framing.",
     "es": "La elevación vertical codifica el estado epistémico, no la importancia ni una línea de tiempo. La cresta superior reúne teoremas revisados en máquina, cotas aritméticas o mediciones replicadas; la ladera media reúne cotas constructivas e indicios de un solo grupo; la cuenca inferior reúne conjeturas propuestas y fronteras abiertas. La posición horizontal ordena dominios sin distancia métrica. Las curvas de nivel son marco visual."
@@ -456,7 +456,7 @@
       "id": "m06",
       "code": "M.06",
       "domain": "math",
-      "x": 195,
+      "x": 110,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -520,7 +520,7 @@
       "id": "m14",
       "code": "M.14",
       "domain": "math",
-      "x": 295,
+      "x": 270,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -589,7 +589,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 104,
-      "ty": 424,
+      "ty": 416,
       "qx": 132,
       "qy": 524
     },
@@ -597,7 +597,7 @@
       "id": "m16",
       "code": "M.16",
       "domain": "math",
-      "x": 390,
+      "x": 275,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -674,7 +674,7 @@
       "id": "m09",
       "code": "M.09",
       "domain": "math",
-      "x": 485,
+      "x": 440,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -732,13 +732,13 @@
       "tx": 414,
       "ty": 412,
       "qx": 718,
-      "qy": 432
+      "qy": 434
     },
     {
       "id": "m10",
       "code": "M.10",
       "domain": "math",
-      "x": 585,
+      "x": 560,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -794,15 +794,15 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 592,
-      "qx": 572,
-      "qy": 494
+      "ty": 528,
+      "qx": 558,
+      "qy": 492
     },
     {
       "id": "e01",
       "code": "E.01",
       "domain": "bridge",
-      "x": 675,
+      "x": 602,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -859,14 +859,14 @@
       "territory": "analysis_dynamics",
       "tx": 550,
       "ty": 526,
-      "qx": 718,
-      "qy": 524
+      "qx": 706,
+      "qy": 512
     },
     {
       "id": "a11",
       "code": "A.11",
       "domain": "bridge",
-      "x": 850,
+      "x": 764,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -924,13 +924,13 @@
       "tx": 410,
       "ty": 578,
       "qx": 858,
-      "qy": 494
+      "qy": 488
     },
     {
       "id": "m03",
       "code": "M.03",
       "domain": "math",
-      "x": 130,
+      "x": 105,
       "y": 394,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1007,7 +1007,7 @@
       "id": "m11",
       "code": "M.11",
       "domain": "math",
-      "x": 325,
+      "x": 280,
       "y": 394,
       "origin": "human_landmark",
       "epistemic_state": "SINGLE_RESULT_LEAD",
@@ -1076,7 +1076,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 466,
+      "ty": 446,
       "qx": 128,
       "qy": 260
     },
@@ -1084,7 +1084,7 @@
       "id": "b05",
       "code": "B.05",
       "domain": "physics",
-      "x": 715,
+      "x": 600,
       "y": 394,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1142,7 +1142,7 @@
       "territory": "quantum_crypto_ai",
       "tx": 860,
       "ty": 282,
-      "qx": 858,
+      "qx": 854,
       "qy": 402
     },
     {
@@ -1213,7 +1213,7 @@
       "id": "about",
       "code": "BRIDGE",
       "domain": "bridge",
-      "x": 780,
+      "x": 718,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1270,8 +1270,8 @@
       "territory": "analysis_dynamics",
       "tx": 546,
       "ty": 602,
-      "qx": 844,
-      "qy": 586
+      "qx": 858,
+      "qy": 576
     },
     {
       "id": "m13",
@@ -1969,7 +1969,7 @@
       "id": "m02",
       "code": "M.02",
       "domain": "math",
-      "x": 105,
+      "x": 102,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2033,7 +2033,7 @@
       "id": "m18",
       "code": "M.18",
       "domain": "math",
-      "x": 520,
+      "x": 440,
       "y": 394,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2089,9 +2089,137 @@
       ],
       "territory": "geometry_topology",
       "tx": 102,
-      "ty": 548,
+      "ty": 498,
       "qx": 276,
       "qy": 288
+    },
+    {
+      "id": "a17",
+      "code": "A.17",
+      "domain": "bridge",
+      "x": 760,
+      "y": 394,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Elastic Timber Gridshells & Interlayer Slip",
+      "title_es": "Cáscaras reticulares elásticas de madera y deslizamiento",
+      "short_en": "Gridshells",
+      "short_es": "Retículas",
+      "summary_en": "Models bending-active timber gridshells using Chebyshev scissor-net kinematics, biaxial forming stress checks, and finite-difference-verified interlayer-slip stiffening.",
+      "summary_es": "Modela cáscaras reticulares de madera flexionada activa con cinemática de red de Chebyshev, revisiones de esfuerzo biaxial y rigidización por deslizamiento entre capas.",
+      "href": "architecture/a17/",
+      "primary_doi": "10.1016/j.ijmecsci.2009.05.003",
+      "source_ref": "Girhammar (2009) · Int. J. Mech. Sci.",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/architecture/a17/verify_a17_elastic_gridshell.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1016/j.ijmecsci.2009.05.003"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 58,
+        "checker_coverage": 84,
+        "note_en": "Analytical Chebyshev equations and slip-stiffness formulas are cross-checked by independent finite differences on crown-offset coordinates.",
+        "note_es": "Las ecuaciones analíticas de Chebyshev y la rigidez por deslizamiento se contrastan mediante diferencias finitas independientes."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Ignore interlayer shear slip in a double-layer shell",
+        "title_es": "Ignorar el deslizamiento cortante en doble capa",
+        "shallow_claim_en": "Treating two bolted timber laths as one monolithic beam predicts maximum composite stiffness.",
+        "shallow_claim_es": "Tratar dos listones atornillados como una sola viga monolítica predice la máxima rigidez compuesta.",
+        "defect_kind": "monolithic beam assumption",
+        "verifier_catches_en": "The partial-composite stiffness check drops effective EI sharply once connector slip compliance is restored.",
+        "verifier_catches_es": "La revisión de rigidez compuesta parcial reduce drásticamente el EI efectivo al restaurar la flexibilidad del conector.",
+        "cli_command": "python skills/architecture/a17/verify_a17_elastic_gridshell.py --planted-defect"
+      },
+      "barrier_en": "Educational idealized mechanics only; not a structural design method for real timber buildings.",
+      "barrier_es": "Solo mecánica idealizada educativa; no es un método de diseño estructural para obras reales.",
+      "failures": [
+        {
+          "label_en": "Geodesic curvature omitted",
+          "label_es": "Curvatura geodésica omitida",
+          "detail_en": "Checking only normal curvature misses biaxial edge-forming stress spikes along twisted perimeter laths.",
+          "detail_es": "Revisar solo la curvatura normal pasa por alto picos de esfuerzo biaxial en los listones perimetrales torcidos."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 102,
+      "ty": 596,
+      "qx": 558,
+      "qy": 578
+    },
+    {
+      "id": "e17",
+      "code": "E.17",
+      "domain": "bridge",
+      "x": 880,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "R1",
+        "R2"
+      ],
+      "title_en": "Marine Concrete Chloride Diffusion & Aging",
+      "title_es": "Difusión de cloruros en concreto marino y envejecimiento",
+      "short_en": "Chloride",
+      "short_es": "Cloruros",
+      "summary_en": "Evaluates time-transformed Fickian chloride ingress in marine concrete by integrating power-law diffusivity decay against an independent Crank–Nicolson finite-difference solver.",
+      "summary_es": "Evalúa el ingreso fickiano de cloruros transformado en el tiempo integrando el decaimiento potencial de difusividad frente a un solucionador Crank–Nicolson independiente.",
+      "href": "engineering/e17/",
+      "primary_doi": "10.1016/j.cemconres.2007.01.006",
+      "source_ref": "Luping & Gulikers (2007) · Cem. Concr. Res.",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/engineering/e17/verify_e17_chloride_diffusion.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1016/j.cemconres.2007.01.006"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 52,
+        "checker_coverage": 86,
+        "note_en": "Exact integrated-time erfc solution agrees with an independent Rannacher Crank–Nicolson finite-difference marcher.",
+        "note_es": "La solución exacta con integral temporal erfc concuerda con un integrador independiente de diferencias finitas Crank–Nicolson."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Plug instantaneous D(t) into constant-D erfc",
+        "title_es": "Sustituir D(t) instantánea en erfc constante",
+        "shallow_claim_en": "Evaluating the aged diffusivity D(t) at the end time predicts slower, safer chloride ingress.",
+        "shallow_claim_es": "Evaluar la difusividad envejecida D(t) al final predice un ingreso más lento y seguro.",
+        "defect_kind": "aging-exponent plug-in trap",
+        "verifier_catches_en": "Integrating D(s) over [t0, t] yields a substantially larger effective diffusion integral than the instantaneous end-time shortcut.",
+        "verifier_catches_es": "Integrar D(s) en [t0, t] produce una integral efectiva de difusión mucho mayor que el atajo instantáneo final.",
+        "cli_command": "python skills/engineering/e17/verify_e17_chloride_diffusion.py --planted-defect"
+      },
+      "barrier_en": "Simplified 1D diffusion model; real chloride threshold dispersion and cracking remain outside scope.",
+      "barrier_es": "Modelo unidimensional simplificado; la dispersión real del umbral de cloruros y el agrietamiento quedan fuera de alcance.",
+      "failures": [
+        {
+          "label_en": "Exposure vs. age conflation",
+          "label_es": "Confusión entre exposición y edad",
+          "detail_en": "Mixing concrete age t = t0 + Δt with exposure duration Δt distorts the power-law integral near early curing.",
+          "detail_es": "Mezclar la edad del concreto t = t0 + Δt con el tiempo de exposición Δt distorsiona la integral en edades tempranas."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 234,
+      "ty": 602,
+      "qx": 706,
+      "qy": 586
     }
   ],
   "edges": [
@@ -2328,6 +2456,24 @@
       "note_en": "Relational clock observables connect canonical constraints to asymptotic infrared symmetries.",
       "note_es": "Observables relacionales conectan restricciones canónicas con simetrías infrarrojas asintóticas.",
       "citation_ref": "T.07 → T.13"
+    },
+    {
+      "id": "e27",
+      "from": "a11",
+      "to": "a17",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1016/j.ijmecsci.2009.05.003",
+      "note_en": "Equilibrium curvature checks transfer from stone vaults to bending-active Chebyshev timber gridshells.",
+      "note_es": "Las revisiones de curvatura en equilibrio pasan de bóvedas de piedra a retículas elásticas de madera."
+    },
+    {
+      "id": "e28",
+      "from": "e01",
+      "to": "e17",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1016/j.cemconres.2007.01.006",
+      "note_en": "Transport scaling and independent Crank–Nicolson checks transfer to aging marine chloride ingress.",
+      "note_es": "El escalado de transporte y el verificador Crank–Nicolson se transfieren a la difusión marina de cloruros."
     }
   ],
   "quests": [
