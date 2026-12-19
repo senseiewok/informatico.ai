@@ -310,7 +310,6 @@ class A01SolverAndSafetyBoundaryTests(unittest.TestCase):
 
             self.assertIn("<tr><th scope=\"row\">1676</th>", txt)
             self.assertIn("funicular polyhedral frames", txt.lower())
-            self.assertIn("sidenote a.01-b remain fixed text", txt.lower())
             self.assertNotIn("polyhedral shells", txt.lower())
             self.assertNotIn("tectonic_verify.py", txt)
             self.assertNotIn("CSI 07 27 00", txt)
@@ -321,11 +320,14 @@ class A01SolverAndSafetyBoundaryTests(unittest.TestCase):
             p_words, p_count = _count_visible_p_words(page)
             self.assertGreaterEqual(p_count, 52, f"{page.name} paragraph count {p_count} < 52")
             if lang == "en":
+                self.assertIn("sidenote a.01-b remain fixed text", txt.lower())
                 self.assertLess(p_words, 4295, f"improve mode must shorten EN <p> words (< 4295, got {p_words})")
                 self.assertIn("not a structural design method", txt.lower())
                 self.assertIn("none of its numbers may be used on a real structure", txt.lower())
                 self.assertIn("388.8 to 149.5 kn", txt.lower())
             else:
+                self.assertIn("a.01-b", txt.lower())
+                self.assertIn("texto fijo", txt.lower())
                 self.assertLess(p_words, 4328, f"improve mode must shorten ES-MX <p> words (< 4328, got {p_words})")
                 self.assertIn("no un método de diseño estructural", txt.lower())
                 self.assertIn("ninguna de sus cifras puede usarse en una estructura real", txt.lower())

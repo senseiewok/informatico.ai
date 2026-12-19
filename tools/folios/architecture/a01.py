@@ -456,4 +456,47 @@ ES_TRANSLATION = {
         'de ISO 13788) es texto ilustrativo fijo sin cálculo de ISO 10211; ninguna cifra aquí '
         'puede usarse en una estructura real.'
     ),
+ 'act1_dropcap_es': 'En 1670, Robert Hooke publicó un anagrama latino en A Description of Helioscopes, revelado en 1705: un arco rígido se sostiene como una cadena invertida. Una cadena colgante trabaja en tensión; invertida en piedra, los bloques trabajan a compresión. Una bóveda sin refuerzo es estable si la línea de empuje queda dentro de la mampostería. Este modelo es educativo, no un método de diseño, y no debe usarse en obras reales.',
+ 'act1_body_es': 'James Clerk Maxwell ligó forma y polígonos de fuerzas (1864, DOI 10.1080/14786446408643663). Jacques Heyman aplicó límites plásticos a mampostería (1966, DOI 10.1016/0020-7683(66)90018-7; 1995, DOI 10.1017/CBO9781107050310): sin tracción ni deslizamiento, la bóveda resiste si el empuje queda en la piedra. Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) llevaron esto a marcos poliédricos funiculares; compas-dev/compas (https://github.com/compas-dev/compas) no se usó aquí.',
+ 'act1_stakes_es': 'Cargas desiguales o estribos movidos desplazan el empuje. Superar t/6 = 100 mm abre juntas secas; t/2 = 300 mm crea una bisagra (Heyman, DOI 10.1017/CBO9781107050310). En el salmer, mampostería hacia suelo frío puede bajar la superficie al punto de rocío (ISO 13788).',
+ 'pullquote_es': 'Como cuelga la línea flexible, así, invertida, se sostendrá el arco rígido.',
+ 'act2_analogy_es': 'Carga una bolsa del súper al pecho: el peso baja en compresión. Extiende el brazo y tu espalda baja se tensa. La piedra seca tolera excentricidad dentro del tercio medio. Límite: tus músculos resisten tensión; las juntas secas dependen solo de peso, fricción y estribos.',
+ 'act2_plain_primer_es': 'Dos deslizadores controlan el script. Vault Crown Rise varía f de 2.50 a 6.50 m (claro L = 18.0 m), bajando H de 388.8 a 149.5 kN. Thrust Eccentricity varía e de 0 a 160 mm frente al límite de 100 mm; Readout 4 muestra temperatura fija.',
+ 'act2_intuition_es': 'Heyman probó que la estabilidad depende de geometría, no de resistencia de la piedra (DOI 10.1017/CBO9781107050310). Con q = 24 kN/m y L = 18.0 m, H = qL²/(8f) y V = qL/2 = 216.0 kN. Al variar f de 2.50 a 6.50 m, H baja de 388.8 a 149.5 kN (216.0 kN en f = 4.50 m). Con t = 600 mm, |e| ≤ t/6 = 100 mm da compresión total y SF = t/(2|e|) ≥ 3.00 (9.38 en 32 mm). Pasando 100 mm se abren juntas; en |e| = 300 mm surge una rótula y cuatro colapsan el arco.',
+ 'act2_deepening_es': 'En este modelo, H depende de f con q = 24 kN/m (parábola; cadena sería catenaria). e define SF = t/(2|e|), y la Lectura 4 (T_si = 16.4 °C > T_dew = 9.3 °C) es texto fijo.',
+ 'act4_human_ai_es': 'Mayor flecha acorta el radio horizontal del polígono recíproco. Puedes explorar compas-dev/compas (https://github.com/compas-dev/compas; DOI 10.1016/j.cad.2015.01.006) o FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456); aquí no se ejecutaron.',
+ 'act4_deepening_es': 'Flujo propuesto: filtrar geometrías por fuerzas recíprocas y validar puentes térmicos 2D (ISO 10211, ISO 13788) con ingeniería independiente.',
+ 'disc_body_es': 'Heyman (DOI 10.1017/CBO9781107050310) muestra estabilidad si el empuje queda en la piedra. Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) extienden esto a marcos poliédricos funiculares; este folio usa fórmulas planas.',
+ 'steps_es': [
+     'Etapa 1 (Catenaria de carga muerta): Con carga lineal uniforme, una curva de empuje parabólica sigue la línea central de la bóveda (e = 0 mm, junta de 600 mm comprimida).',
+     'Etapa 2 (Desplazamiento asimétrico del riñón): Con t = 600 mm y e = 32 mm asumidos, el factor geométrico es SF = t/(2|e|) = 600/64 = 9.38 (≥ 3.00 en el tercio medio de 100 mm).',
+     'Etapa 3 (Dual recíproco de Maxwell–Cremona): Con q = 24 kN/m, L = 18.0 m y f = 4.50 m asumidos, el empuje horizontal H = qL²/(8f) = 216.0 kN y la reacción vertical V = qL/2 = 216.0 kN cierran el polígono de fuerzas.',
+     'Etapa 4 (Nodo del salmer 1:5): Una conductividad asumida de λ = 0.19 W/(m·K) se asocia a una temperatura superficial ilustrativa T_si = 16.4 °C sobre el punto de rocío T_dew = 9.3 °C (20 °C, 50% HR); la Lectura 4 es texto fijo y no cambia con los deslizadores.',
+ ],
+ 'rules_es': [
+     'Alcance: Este es un modelo educativo. No es un método de diseño estructural; no uses sus valores en estructuras reales.',
+     'Empuje horizontal: Con q = 24 kN/m y L = 18.0 m, calcula H = q * L^2 / (8 * f). Da 216.0 kN en f = 4.50 m y oscila entre 388.8 kN (f = 2.50 m) y 149.5 kN (f = 6.50 m).',
+     'Tercio medio: Para t = 600 mm (núcleo t/6 = 100 mm), solvers.mjs marca e = 0 mm como compresión centrada. Calcula SF = 600 / (2 * |e|_mm) para 0 < |e|_mm <= 100 (9.38 a los 32 mm; 3.00 a los 100 mm) y señala |e|_mm > 100 como fuera del tercio medio (104-160 mm). Es una estimación del modelo, no una prueba de seguridad estructural.',
+     'Nodo térmico del salmer 1:5: La Lectura 4 (T_si = 16.4 C > T_dew = 9.3 C a 20 C, 50% RH) es texto ilustrativo fijo. La norma ISO 13788 define f_Rsi = (T_si - T_e) / (T_i - T_e); el objetivo f_Rsi >= 0.70 es una convención del folio, no un requisito normativo.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (Variar la flecha f): Arrastra el Deslizador 1 de 2.50 a 6.50 m; el empuje H = qL²/(8f) baja de 388.8 a 149.5 kN (216.0 kN a los 4.50 m) mientras el polo recíproco O se desplaza.',
+     'Experimento 2 (Desplazamiento y límite del núcleo): Pon el Deslizador 2 en 0 mm para compresión centrada, muévelo a 100 mm para SF = 3.00 y luego a 104 mm para activar FUERA DEL TERCIO MEDIO.',
+     'Experimento 3 (Subtítulos y nota térmica): Haz clic en los botones 1 al 4 sobre el SVG para cambiar los subtítulos; la Lectura 4 (T_si = 16.4 °C > T_dew = 9.3 °C) y la Nota A.01-B son texto fijo.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Bolsa al pecho vs brazo extendido',
+     'analogy_sub': 'Cargas centradas comprimen; brazos de palanca descentrados exigen tensión',
+     'force_a_title': 'Flecha de la clave (f)',
+     'force_a_sub': 'Mayor pendiente reduce el empuje horizontal de 388.8 a 149.5 kN',
+     'force_b_title': 'Excentricidad del empuje (e)',
+     'force_b_sub': 'El desplazamiento de 0 a 160 mm prueba el límite del tercio medio de 100 mm',
+     'threshold_title': 'Límite del núcleo (|e| <= t/6 = 100 mm)',
+     'threshold_pass': 'Modelo: |e| <= 100 mm mantiene la junta de 600 mm comprimida (SF >= 3.00)',
+     'threshold_fail': 'Modelo: |e| > 100 mm abre la junta seca; se forma una rótula a los 300 mm',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA A.01 · TEOREMA DE SEGURIDAD DE HEYMAN (1966)',
+     'body': 'Jacques Heyman (1966, DOI 10.1016/0020-7683(66)90018-7) aplicó teoremas de límite plástico a la mampostería: sin tensión, con alta compresión y sin deslizamiento, una bóveda resiste si la línea de empuje de equilibrio queda dentro de la piedra. Este modelo educativo usa la regla del tercio medio |e| ≤ t/6 para mantener la junta comprimida.',
+ },
 }

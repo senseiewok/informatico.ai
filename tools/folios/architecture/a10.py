@@ -505,4 +505,50 @@ ES_TRANSLATION = {
         'desplazadas (Tachi 2011, DOI 10.1201/b10971-24) y pruebas físicas (Attia 2017, '
         'DOI 10.5339/connect.2017.qgbc.6); ninguna cifra puede usarse en una obra real.'
     ),
+ 'act1_dropcap_es': 'En 1985, Koryo Miura diseñó un plegado en espina de pescado para desplegar membranas solares espaciales jalando dos esquinas opuestas. Cada vértice une cuatro facetas cuyos ángulos alternos suman π, coordinando el movimiento en hojas ideales. Luego se estudió para parasoles mashrabiya sin múltiples motores, aunque paneles reales tienen grosor, peso y viento. Este folio es educativo, no un método de diseño; no uses sus valores en obras reales.',
+ 'act1_body_es': 'Miura (1985) creó el plegado biaxial; Hull (2020, DOI 10.1017/9781108778633) detalla Kawasaki y Maekawa. Schenk y Guest (2013, DOI 10.1073/pnas.1217998110; Scite ML, Nicholson et al. 2021, DOI 10.1162/qss_a_00146) probaron su Poisson negativo. En Abu Dabi, Al Bahar Towers usan pantallas de PTFE tipo mashrabiya (Karanouh & Kerber 2015, DOI 10.3233/fde-150040; Attia 2017, DOI 10.5339/connect.2017.qgbc.6). No dimensiones fachadas con esto.',
+ 'act1_stakes_es': 'La mashrabiya modera sol, calor y privacidad (El Semary, Attalla & Gawad 2017, DOI 10.21625/archive.v1i1.113). Fachadas motorizadas exigen maquetas y sellos (Attia 2017, DOI 10.5339/connect.2017.qgbc.6); paneles gruesos se traban sin bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24).',
+ 'pullquote_es': '"En una hoja Miura-ori ideal, los vértices grado 4 coordinan el plegado (Miura 1985; Schenk & Guest 2013); los paneles reales exigen bisagras desplazadas (Tachi 2011)."',
+ 'act2_analogy_es': 'Jala dos esquinas de un mapa Miura: se abre sin trabarse. Límite: los paneles reales son gruesos, necesitan bisagras desplazadas y enfrentan viento, polvo y dilatación.',
+ 'act2_plain_primer_es': 'El deslizador 1 varía θ (10.0° a 80.0°), cambiando el SHGC estimado de 0.10 a 0.19 (36.0°) y 0.51. El 2 varía α (52.0° a 78.0°), moviendo γ_2 y Poisson negativo. Readout 4 es texto fijo.',
+ 'act2_intuition_es': 'Como en A.04 (m = 1) y M.05, cuatro paralelogramos con ángulo α cumplen ∑ α_even = ∑ α_odd = π y |M − V| = 2 (Hull 2020, DOI 10.1017/9781108778633). Con γ_1 = θ, tan(γ_2/2) = cos α · tan(θ/2). Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) derivan Poisson negativo; aquí cos φ = sin α · cos(θ/2) y ν_xy = −tan² φ < 0. Para α = 64.0°, θ = 36.0°: φ ≈ 31.3°, ν_xy ≈ −0.37, γ_2 ≈ 16.2°. Con SHGC_glass = 0.60 y η_shade = 0.845, SHGC = 0.60·(1 − 0.845 cos θ) = 0.19 (−68.4%). Meloni et al. (2023, DOI 10.1016/j.scs.2023.104740) reportan −61% a −90% en irradiancia y Kahramanoğlu & Çakıcı Alp (2023, DOI 10.1016/j.jobe.2023.106241) simulan confort visual; aquí no se simuló luz ni energía.',
+ 'act2_deepening_es': 'Con θ = 36.0°, α de 52.0° a 78.0° cambia ν_xy de −0.78 (γ_2 = 22.6°) a −0.16 (7.7°). θ de 10.0° a 80.0° (α = 64.0°) mueve SHGC de 0.10 (−83.2%) a 0.51 (−14.7%) y γ_2 de 4.4° a 40.4°; Lectura 4 es fija (1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)). Paneles reales piden bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24) y maquetas (Attia 2017, DOI 10.5339/connect.2017.qgbc.6).',
+ 'act4_human_ai_es': 'Con A.03, A.04 y Miura-ori (Schenk & Guest 2013, DOI 10.1073/pnas.1217998110), podrías acoplar radiancia y deslumbramiento (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241). Aquí no se ejecutaron simulaciones.',
+ 'act4_deepening_es': 'Fachadas reales enfrentan bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24), viento, polvo y mantenimiento como en Al Bahar (Attia 2017, DOI 10.5339/connect.2017.qgbc.6).',
+ 'disc_body_es': 'Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) prueban Poisson negativo en Miura-ori. Siguiendo A.04, A.03 y M.05, este modelo estima ν_xy = −0.37, γ_2 = 16.2° y SHGC = 0.19 en θ = 36.0°, α = 64.0°; valores no verificados en obra.',
+ 'steps_es': [
+     'Etapa 1 (Vértice plano de Kawasaki & Maekawa, continuando M.05): Cuatro facetas rígidas sin espesor convergen en un vértice de grado 4 que cumple las sumas de Kawasaki (π) y la paridad de Maekawa (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), con 1 grado de libertad (DOF) en la lámina ideal (Miura 1985).',
+     'Etapa 2 (Acoplamiento diedro de vértice esférico): Bajo los supuestos (γ_1 = θ), tan(γ_2/2) = cos α · tan(θ/2) estima γ_2 ≈ 16.2° con θ = 36.0°, α = 64.0° (4.4° a 10.0°, 40.4° a 80.0°); los paneles gruesos requieren bisagras con desplazamiento (Tachi 2011, DOI 10.1201/b10971-24).',
+     'Etapa 3 (Coeficiente de Poisson auxético, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest usan otra parametrización; este folio estima cos φ = sin α · cos(θ/2) (φ ≈ 31.3°) y ν_xy = −tan² φ ≈ −0.37 en la configuración predeterminada.',
+     'Etapa 4 (Regla ilustrativa de sombreado solar, continuando A.03/A.04): Asumiendo SHGC_glass = 0.60 y η_shade = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) estima 0.19 (−68.4%) a 36.0° (0.10 a 10.0°, 0.51 a 80.0°). Simulaciones de Meloni et al. 2023 (DOI 10.1016/j.scs.2023.104740) y Kahramanoğlu & Çakıcı Alp 2023 (DOI 10.1016/j.jobe.2023.106241) motivan esta advertencia; no se calculó la luz natural ni el enfriamiento.',
+ ],
+ 'rules_es': [
+     'Este folio es explicativo, no un método de diseño; no uses sus valores de modelo (α = 64°, θ = 36°, ν_xy = -0.37, SHGC = 0.19) en edificios o estructuras reales.',
+     'Revisa la plegabilidad de Kawasaki sum(alpha_even) = sum(alpha_odd) = pi y la paridad de Maekawa |M - V| = 2 en cada vértice interior de grado 4 de una lámina ideal sin espesor (Hull 2020, DOI 10.1017/9781108778633).',
+     'Evalúa cos(phi) = sin(alpha) * cos(theta / 2), tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi) y SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 o -68.4% a 36°). Considera que Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) usan otra parametrización y que la luz natural y el enfriamiento no están verificados.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (Ángulo de plegado θ_fold): Varía θ de 10.0° a 80.0° con α = 64.0° para comparar el SHGC estimado: 0.10 (−83.2%, γ_2 = 4.4°), 0.19 (−68.4%, γ_2 = 16.2° a 36.0°) y 0.51 (−14.7%, γ_2 = 40.4°).',
+     'Experimento 2 (Ángulo de sector α_sec): Mantén θ = 36.0° y varía α de 52.0° (ν_xy = −0.78, γ_2 = 22.6°) a 78.0° (ν_xy = −0.16, γ_2 = 7.7°).',
+     'Experimento 3 (Lectura fija y advertencia): Fíjate que la Lectura 4 es texto fijo en los 972 estados del deslizador; la Placa B es una superficie 3D ilustrativa no calibrada ni verificada en hardware. No uses estos números para dimensionar fachadas reales.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Red sincronizada Miura-Ori',
+     'analogy_sub': 'Se expande en longitud y anchura en una lámina rígida ideal',
+     'force_a_title': 'Ángulo de plegado (θ_fold)',
+     'force_a_sub': 'Varía de 10° a 80°; el SHGC modelado va de 0.10 a 0.51',
+     'force_b_title': 'Ángulo de sector (α_sec)',
+     'force_b_sub': 'Varía de 52° a 78°; desplaza ν_xy y el diedro γ_2',
+     'threshold_title': 'Estado cinemático explicativo (No apto para diseño)',
+     'threshold_pass': 'Modelo a 36°, 64°: ν_xy = −0.37, γ_2 = 16.2°, SHGC = 0.19',
+     'threshold_fail': 'Paneles gruesos se traban sin los desplazamientos de Tachi; el viento no ha sido probado',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA LATERAL A.10-A · CONTINUANDO A.04 MAXWELL–CALLADINE & M.05 RIGIDEZ',
+     'body': 'Los marcos del Folio A.04 no tienen mecanismos (m = 0), mientras que el Miura-ori ideal sin espesor usa un modo de plegado colectivo (m = 1; Miura 1985; Schenk & Guest 2013, DOI 10.1073/pnas.1217998110).',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA LATERAL A.10-B · NOTA CONCEPTUAL CSI 10 71 13 / 08 44 13 (NO ES UNA ESPECIFICACIÓN)',
+     'body': 'Las pantallas Mashrabiya moderan el sol y el deslumbramiento (El Semary et al. 2017, DOI 10.21625/archive.v1i1.113), inspirando fachadas dinámicas como Al Bahar (Karanouh & Kerber 2015, DOI 10.3233/fde-150040; Attia 2017, DOI 10.5339/connect.2017.qgbc.6). Este concepto no probado no estima ahorros de enfriamiento ni ha sido verificado contra viento o carga.',
+ },
 }

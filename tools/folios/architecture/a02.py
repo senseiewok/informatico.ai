@@ -435,4 +435,46 @@ ES_TRANSLATION = {
         'El guion reescala el índice ilustrativo 0.640 con M_lap (cruzando 1.000 sobre 28.75 kN en λ = 0.25, '
         'de modo que 28.8 kN muestra 1.002 > 1.000) y SF desde 3.74; ninguna cifra aquí puede usarse en una estructura real.'
     ),
+ 'act1_dropcap_es': 'En la dinastía Song del Norte, puentes de madera cruzaban el río Bian en Kaifeng con troncos cortos entrelazados (pergamino Qingming). Sin pilares, cada tronco se apoyaba en sus vecinos en anillo. Siglos después, Leonardo da Vinci esbozó rejillas similares en el Codex Atlanticus. Hoy se llaman marcos recíprocos o nexorades: apoyar barras intermedias flexiona la madera lejos de sus extremos. Es educativo, no un método de diseño; no uses sus cifras en obras reales.',
+ 'act1_body_es': 'Popovic Larsen (2007, DOI 10.4324/9780080556000) analiza rejillas de Villard de Honnecourt y marcos recíprocos. Douthe y Baverel (2009, DOI 10.1016/j.compstruc.2009.06.011) resuelven nexorades por relajación dinámica; Asefi y Bahremandi-Tolou (2019, DOI 10.1016/j.jobe.2019.100867) revisan uniones. Explora compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh, Van Mele, and Block 2015, DOI 10.1016/j.cad.2015.01.006). Aquí no se usó software externo ni carbono embebido.',
+ 'act1_stakes_es': 'Rigidez de unión y geometría de muesca rigen las grillas (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). Muescas profundas cortan fibras y concentran hendimiento perpendicular (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838).',
+ 'pullquote_es': 'Un marco recíproco cambia el nodo multiaxial por un anillo de barras solapadas que se soportan y flexionan.',
+ 'act2_analogy_es': 'Entrelaza cuatro cuchillos en una taza y empújalos desde las puntas: cada hoja se flexiona más. Límite: los cuchillos usan fricción; la madera entallada tiene fibras cortadas que pueden hendirse.',
+ 'act2_plain_primer_es': 'El deslizador 1 varía λ (0.15 a 0.45), subiendo M de 3.50 a 6.80 kN·m (18.4 kN). El 2 varía V_lap de 8.0 a 32.0 kN (1.52 a 11.82 kN·m). La lectura 3 usa un sustituto ilustrativo de 0.640 (cruza 1.000 sobre 28.75 kN en λ = 0.25), no cortante Eurocode 5.',
+ 'act2_intuition_es': 'Un bucle recíproco acopla flexión, cortante y rigidez de unión (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). Un paso e_z = 85 mm eleva el abanico. Con L = 1.493 m, V_lap en a = λL da M_lap = V_lap a (1 − λ), igual a carga nodal P = V_lap (1 − λ). Para V_lap = 18.4 kN y λ = 0.25: a = 0.373 m, M_lap = 5.15 kN·m. Eurocode 5 (EN 1995-1-1) revisa τ_d ≤ k_v f_{v,d}. Las entalladuras concentran hendimiento (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838); Dietsch and Brandner (2015, DOI 10.1016/j.conbuildmat.2015.04.028) revisan tornillos autorroscantes.',
+ 'act2_deepening_es': 'Con V_lap fijo, M_lap = V_lap L λ (1 − λ) alcanza máximo en λ ≈ 0.50. La baja tracción perpendicular hace que las muescas dominen. En la estimación asumida (K_φ = 142 kN·m/rad, N_cr = 1,280 kN, N_d = 342 kN), la flexibilidad baja el pandeo (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331).',
+ 'act4_human_ai_es': 'Inclinar una barra mueve a sus vecinas (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011). Puedes combinar compas-dev/compas (https://github.com/compas-dev/compas; DOI 10.1016/j.cad.2015.01.006) con FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456); aquí no se ejecutaron.',
+ 'act4_deepening_es': 'Propuesta no probada: acoplar relajación dinámica (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011) con fresadoras que eviten nudos. Todo techo real exige ingeniería EN 1995-1-1.',
+ 'disc_body_es': 'Según Popovic Larsen (2007, DOI 10.4324/9780080556000), Douthe & Baverel (2009, DOI 10.1016/j.compstruc.2009.06.011) y Asefi & Bahremandi-Tolou (2019, DOI 10.1016/j.jobe.2019.100867), este modelo evalúa M_lap = 5.15 kN·m; no lo uses en estructuras reales.',
+ 'steps_es': [
+     'Etapa 1 (Abanico recíproco valencia 4): Cuatro piezas de alerce GL28h se entrelazan en bucle; solo dos coinciden en cada solape.',
+     'Etapa 2 (Escalón de solape): Un desplazamiento vertical e_z = 85 mm inclina las barras para ilustrar la elevación de la cúpula (no usa deslizadores).',
+     'Etapa 3 (Flexión del solape): Con L = 1.493 m, V_lap = 18.4 kN y λ = 0.25 (a = 0.373 m), M_lap = V_lap a (1 − λ) = 5.15 kN·m; el sustituto 0.640 escala con M_lap, no con el cortante de Eurocode 5.',
+     'Etapa 4 (Boceto de bloque de cortante 1:5): Nodo conceptual no probado con clavijas de haya; no uses estos datos para dimensionar uniones reales.',
+ ],
+ 'rules_es': [
+     'Alcance: es un modelo educativo, no un método de diseño; no uses sus cifras en estructuras reales.',
+     'Momento de solape: con L = 1.493 m y lambda_lap = a / L [0.15, 0.45], calcula M_lap = V_lap * (L * lambda_lap) * (1 - lambda_lap) (5.15 kN·m si V_lap = 18.4 kN, lambda_lap = 0.25; varía de 1.52 a 11.82 kN·m en el deslizador).',
+     'Sustitutos del navegador (no son verificaciones EN 1995-1-1): solvers.mjs calcula util = 0.64 * (V_lap / 18.4) * (lambda_lap * (1 - lambda_lap) / 0.1875); compara Number(util.toFixed(3)) <= 1.0 (1.0 exacto con V_lap = 28.75 kN y lambda_lap = 0.25; 28.8 kN es 1.002 > 1.000 y (0.43, 22.0 kN) es 1.000 <= 1.000) y escala SF = 3.74 * (0.64 / max(0.1, util)).',
+ ],
+ 'walkthrough_es': [
+     'Exp 1 (Barrer relación de acoplamiento): Arrastra el Deslizador 1 (λ = a / L) de 0.15 a 0.45 con V_lap = 18.4 kN; M_lap sube de 3.50 a 6.80 kN·m.',
+     'Exp 2 (Cruzar umbral): Con λ = 0.25, ajusta el Deslizador 2 de 28.4 a 28.8 kN (> 28.75 kN) para que el sustituto cambie de 0.988 ≤ 1.000 a 1.002 > 1.000.',
+     'Exp 3 (Revisar habilidad): Lee el archivo reciprocal-timber-nexorade SKILL.md; ahí están las ecuaciones de momento de solape y el alcance no destinado al diseño.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Cuatro cuchillos entrelazados en una taza',
+     'analogy_sub': 'El solape mutuo permite cubrir claros amplios con piezas cortas',
+     'force_a_title': 'Relación de acoplamiento (λ = a/L)',
+     'force_a_sub': 'El solape interno alarga el brazo de palanca y el momento flector',
+     'force_b_title': 'Cortante del solape (V_lap)',
+     'force_b_sub': 'Fuerza vertical transferida en cada unión de solape',
+     'threshold_title': 'Sustituto de momento vs. riesgo de hendimiento',
+     'threshold_pass': 'Sustituto ≤ 1.000 en el modelo; la madera real requiere verificaciones EN 1995-1-1',
+     'threshold_fail': 'Sustituto > 1.000 en el modelo; las entalladuras pueden hendir la fibra',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA A.02 · MIEMBROS CORTOS, SOLAPES ENTALLADOS',
+     'body': 'Los marcos recíprocos cubren claros más anchos que sus barras individuales (Popovic Larsen 2007, DOI 10.4324/9780080556000). Cada entalladura genera flexión y esfuerzo de hendimiento perpendicular a la fibra (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838).',
+ },
 }

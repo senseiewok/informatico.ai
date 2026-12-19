@@ -456,7 +456,7 @@ ES_TRANSLATION = {
     'plain_es': (
         'En 1856, Henry Darcy publicó su informe sobre las fuentes públicas de Dijon y midió '
         'cómo el caudal en columnas de arena crece con la pérdida de carga y baja con el '
-        'espesor. Para verlo en la vida diaria, piensen en cómo se mueve el agua dentro de una '
+        'espesor. Para verlo en la vida diaria, piensa en cómo se mueve el agua dentro de una '
         'esponja de cocina o en un ladrillo de barro después de una lluvia intensa. Si los '
         'poros conectan, el agua avanza; bajo un umbral crítico en una red regular, los caminos '
         'se cortan y la humedad retenida con sulfato de sodio puede fracturar la piedra. Este '
@@ -472,4 +472,50 @@ ES_TRANSLATION = {
         'y rocas y morteros reales exigen micro-CT y ensayos (DOI 10.1002/2015WR017937; DOI '
         '10.3989/mc.2025.379124). Este folio no es un método de diseño.'
     ),
+ 'act1_dropcap_es': 'En 1856, Henry Darcy publicó su informe sobre las fuentes de agua de Dijon, detallando el flujo descendente en columnas de arena. Notó que el caudal aumenta con la caída de la carga hidráulica y disminuye según el espesor del lecho. Casi un siglo después, Hendrik Brinkman integró el cizallamiento interno del fluido al arrastre de Darcy, vinculando el flujo en canales abiertos con enjambres densos de granos. Sin embargo, la fricción no explicaba por qué algunas piedras compactadas filtran agua y otras no. En 1957, Simon Broadbent y John Hammersley definieron esto como percolación, analizando cuándo los pasajes azarosos conectan las caras de un sólido. En cuadrículas regulares, la conectividad cae abruptamente bajo una fracción abierta crítica.',
+ 'act1_body_es': 'El modelado de fluidos en medios porosos desordenados integra la ley de Darcy (1856), el cizallamiento viscoso de Brinkman (Crossref date 1949, DOI 10.1007/BF02120313) y la percolación de Broadbent y Hammersley (1957, DOI 10.1017/S0305004100032680). Aquí se vincula la longitud de la capa límite de Brinkman con una permeabilidad simplificada de Carman–Kozeny (constante de Kozeny unitaria y viscosidades efectiva y global iguales). En lechos reales, la permeabilidad adimensional depende del empaque y la fracción sólida (Jackson & James 1986, DOI 10.1002/cjce.5450640302). Este folio es educativo, no un método de diseño; no uses sus valores en estructuras reales. En mallas generales, Scroggs et al. (2022, DOI 10.1145/3524456) crean mapas de grados de libertad de elementos finitos conformes a la divergencia y al rotacional en FEniCS/dolfinx; aquí no se hicieron simulaciones de elementos finitos.',
+ 'act1_stakes_es': 'El agua en los poros afecta la durabilidad de la mampostería. Mediante resonancia magnética y microscopía óptica en arenisca con sales, Shahidzadeh-Bonn et al. (2010, DOI 10.1103/PhysRevE.81.066110) observaron que el sulfato de sodio hidratado crece rápido sobre microcristales anhidros, generando tensiones que superan la resistencia a la tracción de la piedra; el cloruro de sodio no causó daños. El mortero también influye: Parra-Fernández y Varas-Muriel (2025, DOI 10.3989/mc.2025.379124) hallaron que la cal aérea es la más porosa y débil, el cemento la más fuerte y menos permeable, y la cal hidráulica es intermedia. Evaluar un muro real exige datos medidos de poros, sales e higrotérmicos.',
+ 'pullquote_es': '"En el modelo de red 2D de esta página, bajo la fracción abierta phi_c = 0.5927 la red deja de abarcar la cuadrícula y la conductividad cae a cero".',
+ 'act2_analogy_es': 'Verter agua caliente en un filtro de café muestra ambas barreras. El café sin compactar deja canales conectados, pero el arrastre viscoso en cada grano ralentiza la infusión cerca de las superficies sólidas. Si compactas demasiado el café, los canales se cierran y el agua se acumula en bolsas aisladas en vez de gotear. La analogía termina en la deformación: el café húmedo se hincha y compacta bajo presión, mientras que la cuadrícula rígida de este folio tiene una fracción abierta fija.',
+ 'act2_plain_primer_es': 'Dos deslizadores controlan el modelo interactivo y actualizan las primeras tres tarjetas. La Fracción de Porosidad de Vacío ajusta la proporción de sitios abiertos (45% al 92%). Sobre el umbral de la cuadrícula cuadrada, los sitios se conectan y la longitud de Brinkman y la conductividad efectiva son positivas; si bajas del umbral, la conductividad cae a cero. La Escala del Radio del Capilar / Garganta del Poro define el radio del grano o fibra en nanómetros en la fórmula de permeabilidad, ajustando la longitud de Brinkman sin alterar la conductividad. La cuarta tarjeta, la División de Helmholtz-Hodge, es una definición fija y no se calcula aquí.',
+ 'act2_intuition_es': 'El solucionador del navegador evalúa el arrastre hidrodinámico y la conectividad como expresiones independientes. Primero, al combinar la longitud de apantallamiento de Brinkman (1949, DOI 10.1007/BF02120313) delta_B = sqrt(mu_eff kappa / mu) con la permeabilidad de Carman–Kozeny kappa(phi) = d_f^2 phi^3 / [16 c_K (1 - phi)^2] (asumiendo c_K = 1, mu_eff = mu y d_f = 2 a_f), se obtiene sqrt(kappa) = a_f phi^(3/2) / [2 (1 - phi)] (da (27 sqrt(2) / 35) × 12 nm = 13.09 nm con phi = 0.720, a_f = 12.0 nm). Segundo, la percolación en red cuadrada 2D tiene un umbral p_c = 0.59274621(13) (Newman & Ziff 2000, DOI 10.1103/PhysRevLett.85.4104), redondeado a phi_c = 0.5927. Sobre phi_c, se usa la ley de potencia D_eff / D_0 = ((phi - phi_c) / (1 - phi_c))^1.30 (0.220 D_0 con phi = 0.720, independiente de a_f), y 0.000 D_0 para phi <= phi_c. En redes cúbicas 3D, conecta hasta p_c = 0.3116077(2) (Wang et al. 2013, DOI 10.1103/PhysRevE.87.052107). La descomposición de Helmholtz–Hodge u = -nabla Phi + nabla x Psi (cf. Chorin 1968, DOI 10.1090/S0025-5718-1968-0242392-2) es una identidad de referencia; no se resuelve el campo de velocidad.',
+ 'act2_deepening_es': 'Dos límites físicos separan este modelo de la piedra y el mortero reales. Jackson y James (1986, DOI 10.1002/cjce.5450640302) demostraron que, en medios fibrosos con Reynolds bajo, la permeabilidad adimensional k / a^2 depende de la alineación de fibras y la fracción sólida 3D, no de c_K = 1. Además, una red 2D sobreestima el estrangulamiento de poros al no permitir desvíos fuera del plano (0.5927 en 2D vs 0.3116 en 3D, DOI 10.1103/PhysRevE.87.052107), y los morteros reales tienen distribuciones amplias de tamaño de garganta (Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124).',
+ 'act4_human_ai_es': 'Puedes explorar estas herramientas abiertas; no se ejecutaron en este folio. Para geometrías de poros por imagen, FEniCS/dolfinx (https://github.com/FEniCS/dolfinx; mapas de grados de libertad en Scroggs et al. 2022, DOI 10.1145/3524456) discretiza sistemas mixtos de Stokes–Brinkman, y PySR (Cranmer 2023, DOI 10.48550/arXiv.2305.01582) busca ajustes simbólicos para datos tabulados. Los conteos de citas son de Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146).',
+ 'act4_deepening_es': 'En materiales 3D, la micro-CT de rayos X sustituye redes idealizadas por la geometría real de poros. Robins et al. (2016, DOI 10.1002/2015WR017937) usaron persistencia topológica en micro-CT de esferas, arena, areniscas y caliza para estimar radios de esferas percolantes y conectividad de cúmulos. En morteros de rehabilitación, Parra-Fernández y Varas-Muriel (2025, DOI 10.3989/mc.2025.379124) mostraron que la cal aérea, hidráulica y el cemento intercambian resistencia mecánica por acceso de fluidos; la durabilidad ante la cristalización de sales (DOI 10.1103/PhysRevE.81.066110) aún requiere pruebas de laboratorio.',
+ 'disc_body_es': 'Este folio integra a Darcy (1856), Brinkman (1949, DOI 10.1007/BF02120313), Broadbent & Hammersley (1957, DOI 10.1017/S0305004100032680) y el umbral de red cuadrada de Newman & Ziff (0.5927, DOI 10.1103/PhysRevLett.85.4104), contrastándolos con escaneos de roca micro-CT 3D (DOI 10.1002/2015WR017937) y morteros de cal (DOI 10.3989/mc.2025.379124).',
+ 'steps_es': [
+     'Etapa 1 (Matriz abierta supercrítica, φ = 0.720): Sitios abiertos abarcan la red 2D; con c_K = 1, μ_eff = μ y a_f = 12.0 nm, √κ = a_f φ^(3/2) / (2(1 − φ)) = 13.09 nm.',
+     'Etapa 2 (Esqueleto crítico, φ → 0.5927): Cerca del umbral de red cuadrada 2D de 0.59274621(13) (DOI 10.1103/PhysRevLett.85.4104), las trayectorias forman un cúmulo abarcador.',
+     'Etapa 3 (Detención subcrítica, φ ≤ 0.5927): Sitios abiertos se desconectan en red 2D (0.000 D_0); la percolación en red cúbica simple 3D conecta hasta 0.3116 (DOI 10.1103/PhysRevE.87.052107).',
+     'Etapa 4 (Descomposición de Helmholtz-Hodge): Divide la velocidad incompresible en −∇Φ y ∇×Ψ (cf. Chorin 1968, DOI 10.1090/S0025-5718-1968-0242392-2); es definitoria, no se computa.',
+ ],
+ 'rules_es': [
+     'Explicación, no método de diseño: los valores asumidos (phi_c = 0.5927, c_K = 1, mu_eff = mu, sqrt(kappa) = 13.09 nm, D_eff/D_0 = 0.220 o phi = 0.68) no son para uso en estructuras reales.',
+     'Longitud de apantallamiento de Brinkman (asumido c_K = 1, mu_eff = mu, d_f = 2 a_f): une la escala de Brinkman (1949, DOI 10.1007/BF02120313) y la permeabilidad de Carman-Kozeny: sqrt(kappa) = a_f * phi^(3/2) / (2 * (1 - phi)); la permeabilidad real depende del empaque (DOI 10.1002/cjce.5450640302).',
+     'Percolación de red y proyección fija: compara phi con phi_c = 0.5927 de red cuadrada 2D (DOI 10.1103/PhysRevLett.85.4104; cúbica 3D es 0.3116, DOI 10.1103/PhysRevE.87.052107) vía ((phi - phi_c) / (1 - phi_c))^1.30; la tarjeta de Helmholtz-Hodge es texto fijo.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (Cruzando el umbral): Arrastra la Fracción de Porosidad de Vacío φ de 0.720 a 0.540 (paso 0.005). La Conductividad Efectiva cae de 0.220 D_0 (φ = 0.720) a 0.001 D_0 (φ = 0.595) y llega a 0.000 D_0 en SUBCRÍTICO (φ ≤ 0.5927, modelo) con φ = 0.590.',
+     'Experimento 2 (Escala de radio): Mantén φ = 0.720 y aumenta la Escala de Radio de Capilar / Garganta de Poro a_f de 8.0 nm a 18.0 nm. El Apantallamiento de Brinkman √κ sube de 8.73 nm a 19.64 nm; la Conductividad Efectiva sigue en 0.220 D_0 y la Descomposición de Helmholtz-Hodge es texto fijo.',
+     'Experimento 3 (Resaltado): Pasa el cursor o enfoca el chip de ley gobernante en Act II para resaltar la curva de percolación supercrítica (#tp-svg-stage-1) en la Placa E.01-A, y avanza por las Etapas 1 a 4.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Agua caliente en café molido compactado',
+     'analogy_sub': 'La fricción de los granos frena el flujo; la conectividad de los canales decide el paso.',
+     'force_a_title': 'Fracción de vacío (φ vs φ_c)',
+     'force_a_sub': 'Define la fracción de sitios abiertos y la conectividad de la red 2D.',
+     'force_b_title': 'Escala de radio (a_f)',
+     'force_b_sub': 'Escala la distancia de apantallamiento de Brinkman √κ con porosidad fija.',
+     'threshold_title': 'Umbral de red 2D (φ_c = 0.5927)',
+     'threshold_pass': 'Supercrítico: los sitios abiertos abarcan la red cuadrada 2D.',
+     'threshold_fail': 'Subcrítico: los sitios abiertos se dividen en cúmulos desconectados.',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA LATERAL E.01-A · CONSTANTES Y REDES 2D VS. 3D',
+     'body': 'Asumir c_K = 1 ignora la geometría del empaque en lechos fibrosos (DOI 10.1002/cjce.5450640302); la percolación 2D se detiene en 0.5927 vs. 0.3116 en 3D (DOI 10.1103/PhysRevE.87.052107).',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA LATERAL E.01-B · ESPECIFICACIONES · CSI 03 30 00 / 07 16 00',
+     'body': 'Entradas de mortero ilustrativas (φ = 0.68, μ ≤ 8), no es un diseño de mezcla. Los morteros de cal aérea son más porosos y débiles que los de cal hidráulica y cemento (DOI 10.3989/mc.2025.379124).',
+ },
 }

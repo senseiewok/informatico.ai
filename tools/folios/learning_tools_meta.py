@@ -14,6 +14,8 @@ All Spanish (`es`) prompts strictly use natural Mexico City `tú`-form Spanish (
 """
 from __future__ import annotations
 
+from .learning_tools_physics import LEARNING_TOOLS_PHYSICS
+from .learning_tools_math import LEARNING_TOOLS_MATH
 from .learning_tools_engineering import LEARNING_TOOLS_ENGINEERING
 from .learning_tools_architecture import LEARNING_TOOLS_ARCHITECTURE
 
@@ -485,6 +487,8 @@ LEARNING_TOOLS_META: dict[str, dict] = {
     },
 }
 
+LEARNING_TOOLS_META.update(LEARNING_TOOLS_PHYSICS)
+LEARNING_TOOLS_META.update(LEARNING_TOOLS_MATH)
 LEARNING_TOOLS_META.update(LEARNING_TOOLS_ENGINEERING)
 LEARNING_TOOLS_META.update(LEARNING_TOOLS_ARCHITECTURE)
 
