@@ -420,18 +420,7 @@ ES_TRANSLATION = {'title_es': 'El Sexto Problema de Hilbert: Una Derivación Pro
            'las ecuaciones de Navier–Stokes con producción positiva de entropía viscosa.',
  'bridge_es': 'La cota Markoviana estacionaria de Barato–Seifert (Q_TUR >= 2) y los árboles de '
               'Deng–Hani–Ma proyectan la irreversibilidad hacia la disipación viscosa continua.',
- 'plain_es': 'En palabras sencillas, imaginen que están contemplando de cerca un enorme cuadro '
-             'puntillista en un museo de arte. Si colocan su nariz a centímetros del lienzo, solo '
-             'verán pequeños puntos de pintura aislados. No hay agua ni cielo, solo manchas '
-             'separadas sobre la tela. Pero al dar varios pasos hacia atrás, los ojos integran '
-             'esos puntos en un río continuo que fluye por el paisaje. La física enfrenta '
-             'exactamente este dilema. En la escala microscópica, el aire no es un manto continuo, '
-             'sino billones de átomos diminutos rebotando entre sí como bolas de billar bajo leyes '
-             'totalmente reversibles. Sin embargo, en el mundo real, los ríos y los huracanes '
-             'fluyen siempre hacia adelante con fricción y viscosidad. Durante ciento veinticinco '
-             'años, la ciencia no tenía una derivación matemáticamente rigurosa de cómo los '
-             'choques reversibles de átomos individuales se transforman en las ecuaciones '
-             'continuas e irreversibles de los fluidos. En 2025, tres matemáticos publicaron una prepublicación con una demostración de ese puente, que sus colegas aún examinan.',
+ 'plain_es': 'En palabras sencillas, imagina que estás contemplando de cerca un enorme cuadro puntillista en un museo de arte. Si pones tu nariz a centímetros del lienzo, solo verás pequeños puntos de pintura aislados. No hay agua ni cielo, solo manchas separadas sobre la tela. Pero al dar varios pasos hacia atrás, los ojos integran esos puntos en un río continuo que fluye por el paisaje. La física enfrenta exactamente este dilema. En la escala microscópica, el aire no es un manto continuo, sino billones de átomos diminutos rebotando entre sí como bolas de billar bajo leyes totalmente reversibles. Sin embargo, en el mundo real, los ríos y los huracanes fluyen siempre hacia adelante con fricción y viscosidad. Durante ciento veinticinco años, la ciencia no tenía una derivación matemáticamente rigurosa de cómo los choques reversibles de átomos individuales se transforman en las ecuaciones continuas e irreversibles de los fluidos. En 2025, tres matemáticos publicaron una prepublicación con una demostración de ese puente, que sus colegas aún examinan.',
  'deep_es': 'La edición REV 1.4 une la termodinámica estocástica mesoscópica con la derivación propuesta para el Sexto Problema de Hilbert. En redes de saltos Markovianos en estado estacionario fuera '
             'del equilibrio (alcance explícitamente Markoviano estacionario), Barato y Seifert '
             '(2015, DOI 10.1103/PhysRevLett.114.158101) propusieron la Relación de Incertidumbre '
@@ -465,9 +454,9 @@ ES_TRANSLATION = {'title_es': 'El Sexto Problema de Hilbert: Una Derivación Pro
      'Requerir producción de entropía viscosa de Chapman-Enskog positiva sigma_visc = (2 * mu / T) * S_ij * S_ij >= 0 con mu > 0 cuando Kn -> 0 en todas las ejecuciones de operadores neuronales y del continuo.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Número de Knudsen −log10 Kn): Desplace −log10(Kn) desde 1.0 (gas rarefactor de esferas de billar rebotando) hasta 4.0 (fluido continuo). Observe cómo la nube de velocidad de partículas discretas colapsa hacia el perfil suave de líneas de corriente de Navier–Stokes.',
-     'Experimento 2 (Número de Reynolds Macroscópico Re): Varíe el Número de Reynolds de 500 a 8,000. Observe cómo la viscosidad cinemática ν de Chapman–Enskog rige la formación de la calle de vórtices.',
-     'Experimento 3 (Lupa de Precisión 1:5 🔍 y Atractor ∞): Haga clic en [🔍 Lupa 1:5] y [∞ Atractor] en la barra de herramientas SVG para hacer zoom en el árbol de recolisión microscópico de esferas rígidas dentro de la onda del continuo.',
+     'Experimento 1 (Número de Knudsen −log10 Kn): Desplaza −log10(Kn) desde 1.0 (gas rarefactor de esferas de billar rebotando) hasta 4.0 (fluido continuo). Observa cómo la nube de velocidad de partículas discretas colapsa hacia el perfil suave de líneas de corriente de Navier–Stokes.',
+     'Experimento 2 (Número de Reynolds Macroscópico Re): Varía el Número de Reynolds de 500 a 8,000. Observa cómo la viscosidad cinemática ν de Chapman–Enskog rige la formación de la calle de vórtices.',
+     'Experimento 3 (Lupa de Precisión 1:5 🔍 y Atractor ∞): Haz clic en [🔍 Lupa 1:5] y [∞ Atractor] en la barra de herramientas SVG para hacer zoom en el árbol de recolisión microscópico de esferas rígidas dentro de la onda del continuo.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Observando una pintura puntillista de un río',
