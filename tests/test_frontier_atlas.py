@@ -549,6 +549,22 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertEqual(page.get_attribute("#fa-poke-toggle", "aria-pressed"), "true")
                         self.assertIsNotNone(page.query_selector(".fa-poke-panel.is-caught"))
 
+                        # Test clickable edge-type spotlight toggle & keyboard nav
+                        page.click('[data-edge-filter="REDUCES_TO"]')
+                        self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "true")
+                        self.assertGreater(page.locator(".fa-edge.is-dimmed").count(), 0)
+                        page.click('[data-edge-filter="REDUCES_TO"]')
+                        self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "false")
+
+                        page.focus('[data-node-id="m03"]')
+                        page.keyboard.press("ArrowRight")
+                        moved_id = page.evaluate("() => document.activeElement?.getAttribute('data-node-id') || ''")
+                        self.assertTrue(moved_id and moved_id != "m03", f"Expected ArrowRight to move focus from m03, got {moved_id!r}")
+                        page.keyboard.press("Home")
+                        self.assertEqual(page.evaluate("() => document.activeElement?.getAttribute('data-node-id') || ''"), "m03")
+                        page.click('[data-node-id="m13"]')
+                        page.click("#fa-poke-toggle")
+
                         if shots_dir and tag == "en":
                             page.screenshot(path=str(shots_dir / f"atlas-territories-{vp_name}-light.png"), full_page=False)
                             page.click("#tp-blueprint-toggle")
