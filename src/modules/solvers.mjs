@@ -3191,19 +3191,58 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e07") {
-        // Folio E.07: reduced velocity U / (f_α B) with B = 36 m and f_α implied by its stated 6.15 at 52 m/s.
-        // The damping and PINN readouts are the folio's illustrative values and are not recomputed here.
-        const uWind = v0;
-        const lamPde = v1;
-        const fAlpha = 52.0 / (6.15 * 36.0);
+        // Reduced model of Folio E.07 (illustrative explanation, not a bridge, structural, or wind design method):
+        // B = 36.0 m, f_α = 0.235 Hz (f_α B = 8.46 m/s) gives U_red = U / (f_α B) and K = 2π / U_red;
+        // illustrative threshold U_crit = 76.4 m/s. Net damping (+2.84%) and PINN stress error (1.42%) are fixed text.
+        const uWind = !Number.isNaN(p0) && Number.isFinite(p0) ? Math.min(85.0, Math.max(20.0, p0)) : 52.0;
+        const lamPde = !Number.isNaN(p1) && Number.isFinite(p1) ? Math.min(2.00, Math.max(0.10, p1)) : 1.00;
+        const bDeck = 36.0;
+        const fAlpha = 0.235;
         const uCrit = 76.4;
+        const uRed = uWind / (fAlpha * bDeck);
+        const kRed = (2.0 * Math.PI) / uRed;
+        const stable = uWind < uCrit;
         if (phiLabel) phiLabel.textContent = `${uWind.toFixed(1)} m/s`;
         if (radLabel) radLabel.textContent = `λ = ${lamPde.toFixed(2)}`;
-        if (inlinePhi) inlinePhi.textContent = `U = ${uWind.toFixed(1)} m/s`;
-        if (kappaOut) kappaOut.textContent = `${(uWind / (fAlpha * 36.0)).toFixed(2)} (U = ${uWind.toFixed(1)} m/s, B = 36 m)`;
-        const stable = uWind < uCrit;
-        if (percOut) percOut.textContent = stable ? "STABLE IN MODEL (ζ_net > 0)" : "FLUTTER IN MODEL (U ≥ U_crit = 76.4 m/s)";
+        if (inlinePhi) {
+          const inlineText = `Mean Wind Velocity = ${uWind.toFixed(1)} m/s`;
+          inlinePhi.textContent = inlineText;
+          inlinePhi.setAttribute("aria-valuenow", uWind.toFixed(1));
+          inlinePhi.setAttribute("aria-valuetext", inlineText);
+        }
+        if (kappaOut) {
+          kappaOut.textContent = `${uRed.toFixed(2)} · K = ${kRed.toFixed(2)} (U = ${uWind.toFixed(1)} m/s, model)`;
+        }
+        if (deffOut) {
+          deffOut.textContent = "+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)";
+        }
+        if (outR2) {
+          outR2.textContent = "1.42% ref (fixed text; untested, no network trained)";
+        }
+        if (percOut) {
+          percOut.textContent = stable
+            ? "STABLE IN MODEL (U < 76.4 m/s threshold)"
+            : "FLUTTER IN MODEL (U ≥ 76.4 m/s threshold)";
+        }
         if (percBox) percBox.setAttribute("data-alert", stable ? "false" : "true");
+        const opDot = document.getElementById("tp-e07-op-dot");
+        if (opDot) {
+          const xSvg = 410.0 + ((uWind - 20.0) / 65.0) * 225.0;
+          const qRatio = uWind / uCrit;
+          const ySvg = 122.0 + 38.0 * qRatio * qRatio;
+          opDot.setAttribute("cx", xSvg.toFixed(1));
+          opDot.setAttribute("cy", ySvg.toFixed(1));
+          opDot.setAttribute("fill", stable ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        const flutterTxt = document.getElementById("tp-e07-svg-flutter-text");
+        if (flutterTxt) {
+          flutterTxt.textContent = `U/(f_α B) = ${uRed.toFixed(2)} · K = ${kRed.toFixed(2)} · U_crit = 76.4 m/s (model)`;
+        }
+        const pinnTxt = document.getElementById("tp-e07-pinn-text");
+        if (pinnTxt) {
+          pinnTxt.textContent = `λ_pde = ${lamPde.toFixed(2)} · 1.42% stress ref (fixed text, untested)`;
+        }
+        if (kappaOut) syncSvgStageTelemetry("e07", "Reduced Wind Velocity U/(f_α B): " + kappaOut.textContent);
         return;
       }
       if (slug === "e08") {
@@ -3789,7 +3828,7 @@ export function initPlateSolvers(scope = document) {
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17"].includes(initEngSlug) || initEngSlug === "e03") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e07") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
