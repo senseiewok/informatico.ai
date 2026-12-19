@@ -3,6 +3,16 @@
   "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
   "total_plates_replaced": 82,
   "magazine_plates_count": 82,
+  "genre_taxonomy": [
+    "living-cellular",
+    "microscopy",
+    "human-clinical",
+    "architecture-nature",
+    "physics-rig",
+    "atelier-watercolor",
+    "tactile-model"
+  ],
+  "genre_policy": "Existing 82 plates are intentionally untagged until visually inspected (no fabricated tags; validate with check_image_diversity.py --allow-missing-genre). Every newly generated or replaced plate must declare a verified genre from genre_taxonomy (tactile-model <= 1/6 per pillar, no adjacent repeats).",
   "council_seats": [
     "gemini-4-carbon (Physical Specification & Structural Plausibility Seat; formerly gemini-4-argon, rerouted mid-Dec 2026)",
     "claude-opus-5.5 (Human Perceptual Impact & Tactile Craft Seat)",
