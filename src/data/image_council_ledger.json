@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "law": "Law 8 & Law 17 \u2014 Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
+  "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
   "total_plates_replaced": 82,
   "magazine_plates_count": 82,
   "council_seats": [
@@ -517,11 +517,16 @@
       "path": "src/plates/p09.jpg",
       "governing_specification": "Stainless-steel capillary nozzle with 49.3-degree liquid Taylor cone & glowing aerosol plume",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
-      "resolution": "1280x720",
-      "bytes": 167869,
+      "winning_engine": "antigravity-image-generator-pro (1344x756 prepared)",
+      "resolution": "1344x756",
+      "bytes": 445427,
       "zero_baked_text_verified": true,
-      "sha256": "82dab37e660ae9ca3b8eef08f79fa05ed14135bd19102dce8a8a6bae5e1a9eea"
+      "sha256": "e4eff64079627b8f0d4225ed28b5d189580fb338674230da089fd8af09da021a",
+      "generation": {
+        "selection": "Round-1 unanimous council SWAP (v2 wide ~49.3 deg half-angle Taylor cone); Seat 1 measured 49.4-49.5 deg mid-cone (vs 27.3-27.8 deg prior), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-18 via multi-family visual & grounding council"
+      }
     },
     {
       "plate_id": "p10",
@@ -1013,11 +1018,16 @@
       "path": "src/plates/e17.jpg",
       "governing_specification": "Cutaway gray concrete cylinder on wet dark basalt by dusk coastal water with thin teal rim band and two brushed-steel rods inside the core",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
-      "resolution": "1280x720",
-      "bytes": 128047,
+      "winning_engine": "antigravity-image-generator-pro (1344x756 prepared)",
+      "resolution": "1344x756",
+      "bytes": 491929,
       "zero_baked_text_verified": true,
-      "sha256": "584c6333233096f429e8b7f79c82bd84c350da79c8d6bbd51abf978aec185e80"
+      "sha256": "a419ee20b3c725f85fded367373dc06c8d106434a387bb6afd806953058326b4",
+      "generation": {
+        "selection": "Round-2 unanimous council SWAP (v4 continuous symmetric horizontal teal rim band, 380/403 cols lit with 0 gaps, two recessed rods in exposed-aggregate concrete cutaway); Seat 1 9/10/10, Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-18 via multi-family visual & grounding council"
+      }
     },
     {
       "plate_id": "a15",
@@ -1090,15 +1100,15 @@
       "path": "src/plates/a17.jpg",
       "governing_specification": "Sunlit outdoor courtyard timber gridshell pavilion of twin-ply diamond wood laths with solid wood shear blocks bolted onto a dark steel perimeter ring beside limestone terrace and reflecting water",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
-      "resolution": "1280x720",
-      "bytes": 320901,
+      "winning_engine": "antigravity-image-generator-pro (1344x756 prepared)",
+      "resolution": "1344x756",
+      "bytes": 689956,
       "zero_baked_text_verified": true,
-      "sha256": "bc91683401be0f0cb7e033afa5c112eff263b73ce768cc292459626928a4f51a",
+      "sha256": "cbdeaa3e7ea9d04ef005f285d17d90eb99c3e02f9c44b576c8bdb488a8bc03bc",
       "generation": {
-        "selection": "Genre 4 outdoor pavilion look-dev selection; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "Volume VII Folio A.17 studio plate (2026-12-01)"
+        "selection": "Round-2 unanimous council SWAP (v2 twin-ply Douglas fir laths with shear blocks, bolted steel shoes, dark perimeter ring, courtyard reflection); Seat 1 9/9/10, Seat 2 (qwen4:35b-a3b) 9/10 vs 7/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-18 via multi-family visual & grounding council"
       }
     },
     {
@@ -1122,11 +1132,16 @@
       "path": "src/plates/m19.jpg",
       "governing_specification": "Clear glass block holding a three-dimensional lattice of fine points with one glowing teal node and one amber node (moved from prior M.12 ML-KEM plate)",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1280x720 prepared)",
-      "resolution": "1280x720",
-      "bytes": 190721,
+      "winning_engine": "antigravity-image-generator-pro (1344x756 prepared)",
+      "resolution": "1344x756",
+      "bytes": 536958,
       "zero_baked_text_verified": true,
-      "sha256": "6fa1a97302971c62fcfce2fc8b8bbea3f1ef3d938a4979928b01a4f09605caa4"
+      "sha256": "1c385ca8b9e1781f73040887b184f8fc11bd118b7d6f3c24b3b3fe2758369833",
+      "generation": {
+        "selection": "Round-1 unanimous council SWAP (borosilicate cube on limestone plinth, 1 crisp teal + 1 crisp amber node, 36x less bloom smear); Seat 1 9/9/9, Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-18 via multi-family visual & grounding council"
+      }
     },
     {
       "plate_id": "p13",
