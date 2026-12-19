@@ -214,7 +214,10 @@ class A03SolverAndSafetyBoundaryTests(unittest.TestCase):
             scope = strip.group(0) if strip else txt
             for tok in expected_readouts:
                 self.assertIn(str(tok), scope, page.name)
-            self.assertIn(">4 (1:5 Acoustic Baffle Sill Node A-12)</button>", txt)
+            if lang == "en":
+                self.assertIn(">4 (1:5 Acoustic Baffle Sill Node A-12)</button>", txt)
+            else:
+                self.assertIn(">4 (Nodo de zócalo de deflector acústico 1:5 A-12)</button>", txt)
             self.assertNotIn("Stages 1 -&gt; 4 above", txt)
             self.assertNotIn("Stages 1 -> 4 above", txt)
             self.assertIsNone(re.search(r"\b(?:metre|modelled)\b", txt, re.I), f"UK spelling in {page}")

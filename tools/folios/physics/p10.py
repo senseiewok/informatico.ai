@@ -399,18 +399,7 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
               'retrodispersión por rugosidad, permitiendo detectar y cuantificar ópticamente '
               'nanopartículas lipídicas individuales de 65 nm en canales microfluídicos de control '
               'de calidad.',
- 'plain_es': 'En palabras sencillas, imaginen que la luz que viaja por un cable de fibra óptica se '
-             'parece a un desfile de autos en una carretera de montaña estrecha y de doble '
-             'sentido. Si cae una roca en el camino, los autos tienen que frenar y retroceder. En '
-             'la óptica tradicional ocurre lo mismo: cada vez que la luz choca con una '
-             'imperfección de fábrica, una curva cerrada o una mota de polvo, una parte importante '
-             'de la señal rebota hacia atrás, causando interferencias y pérdida de datos. La '
-             'fotónica topológica resuelve este obstáculo creando una autopista absoluta de un '
-             'solo sentido para las ondas de luz. Al dotar a los materiales de una torsión '
-             'geométrica especial, se prohíbe matemáticamente que la luz pueda viajar hacia atrás '
-             'en los bordes del cristal. Cuando el haz de luz se topa con un obstáculo o una '
-             'esquina cerrada de noventa grados, simplemente lo rodea con total fluidez y continúa '
-             'su camino sin perder energía.',
+ 'plain_es': 'En palabras sencillas, imagina que la luz que viaja por un cable de fibra óptica se parece a un desfile de autos en una carretera de montaña estrecha y de doble sentido. Si cae una roca en el camino, los autos tienen que frenar y retroceder. En la óptica tradicional ocurre lo mismo: cada vez que la luz choca con una imperfección de fábrica, una curva cerrada o una mota de polvo, una parte importante de la señal rebota hacia atrás, causando interferencias y pérdida de datos. La fotónica topológica resuelve este obstáculo creando una autopista absoluta de un solo sentido para las ondas de luz. Al dotar a los materiales de una torsión geométrica especial, se prohíbe matemáticamente que la luz pueda viajar hacia atrás en los bordes del cristal. Cuando el haz de luz se topa con un obstáculo o una esquina cerrada de noventa grados, simplemente lo rodea con total fluidez y continúa su camino sin perder energía.',
  'deep_es': 'La física profunda de los aislantes de Chern radica en la correspondencia entre el '
             'interior del material y su frontera. El primer control regula la intensidad con que '
             'se rompe la simetría de inversión temporal; al superar la barrera de simetría '
@@ -446,9 +435,9 @@ ES_TRANSLATION = {'title_es': 'Fotónica Topológica, Aislantes de Chern Fotóni
      'Invocar la correspondencia volumen-frontera (bulk-boundary) Delta_C = C_bulk - C_clad para contar el número de modos de borde quirales unidireccionales inmunes a la retrodispersión de Anderson.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Transición de fase topológica |m_T| > |m_P|): Desplace la intensidad de ruptura de la inversión temporal m_T desde 0.05, cruzando el límite crítico m_T = m_P = 0.25, hasta 0.85. Observe cómo el número de Chern salta de C = 0 (aislante trivial) a C = +1 (aislante de Chern topológico).',
-     'Experimento 2 (Inmunidad a defectos y obstáculos de esquina de 90°): Aumente la perturbación de defecto estructural sigma_def de 0.0 a 0.80. Compare cómo una guía de onda trivial sufre una retroreflexión >65%, mientras que el modo de borde topológico C = +1 mantiene una transmisión directa >99.6%.',
-     'Experimento 3 (De la fase de Berry al biosensor en chip): Siga las etapas 1 a 4 para inspeccionar la división del cono de Dirac, los monopolos de curvatura de Berry, la dispersión de borde quiral y las cavidades de biosensores inmunes al desorden.',
+     'Experimento 1 (Transición de fase topológica |m_T| > |m_P|): Desplaza la intensidad de ruptura de la inversión temporal m_T desde 0.05, cruzando el límite crítico m_T = m_P = 0.25, hasta 0.85. Observa cómo el número de Chern salta de C = 0 (aislante trivial) a C = +1 (aislante de Chern topológico).',
+     'Experimento 2 (Inmunidad a defectos y obstáculos de esquina de 90°): Aumenta la perturbación de defecto estructural sigma_def de 0.0 a 0.80. Compara cómo una guía de onda trivial sufre una retroreflexión >65%, mientras que el modo de borde topológico C = +1 mantiene una transmisión directa >99.6%.',
+     'Experimento 3 (De la fase de Berry al biosensor en chip): Sigue las etapas 1 a 4 para inspeccionar la división del cono de Dirac, los monopolos de curvatura de Berry, la dispersión de borde quiral y las cavidades de biosensores inmunes al desorden.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Glorieta de autopista multidireccional de un solo sentido',

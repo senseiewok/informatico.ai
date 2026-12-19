@@ -535,19 +535,19 @@
             </div>
           </div>
           <div class="tp-stepper" role="group" aria-label="4-Stage Interactive Derivation Stepper">
-            <button type="button" class="tp-step-btn" aria-pressed="true" data-step-target="tp-e07-stage-caption" data-step-desc="Stage 1 (Modal Kinematics): Model 2,100 m span (B = 36 m) with heave h(x,t) (f_h = 0.095 Hz) and torsion α(x,t) (f_α = 0.235 Hz); illustrative values, not a surveyed bridge.">1 (Modal Kinematics)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Stage 2 (Scanlan Derivatives): Under 1971 2B² moment scaling with per-span I_α, A_2*(K) &lt; 0 keeps the vented twin-box model stable up to an illustrative U_crit = 76.4 m/s.">2 (Scanlan Derivatives)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Stage 3 (Proposed PINN Residual): Penalizing non-dimensionalized beam and Saint-Venant PDE residuals R_pde could aid 8-sensor stress estimation; untested, no network trained.">3 (Proposed PINN Residual)</button>
-            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Stage 4 (Proposed Weld Fatigue Check): Estimated rib-to-deck weld stress ranges could be compared against AASHTO LRFD fatigue provisions; no code check is run.">4 (Proposed Weld Fatigue Check)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="true" data-step-target="tp-e07-stage-caption" data-step-desc="Etapa 1 (Cinemática modal): Modela un tramo de 2,100 m (B = 36 m) con movimiento vertical h(x,t) (f_h = 0.095 Hz) y torsión α(x,t) (f_α = 0.235 Hz); valores ilustrativos, no de un puente relevado.">1 (Cinemática modal)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Etapa 2 (Derivadas de Scanlan): Bajo el escalado de momento 2B² de 1971 con I_α por tramo, A_2*(K) &lt; 0 mantiene estable el modelo de caja doble ventilada hasta una U_crit ilustrativa de 76.4 m/s.">2 (Derivadas de Scanlan)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Etapa 3 (Residual PINN propuesto): Penalizar los residuales de la PDE de Saint-Venant y de la viga adimensionalizados R_pde podría ayudar en la estimación de esfuerzos con 8 sensores; no probado, sin red entrenada.">3 (Residual PINN propuesto)</button>
+            <button type="button" class="tp-step-btn" aria-pressed="false" data-step-target="tp-e07-stage-caption" data-step-desc="Etapa 4 (Verificación de fatiga de soldadura propuesta): Los rangos de esfuerzo estimados en la soldadura de nervio a tablero podrían compararse con las disposiciones de fatiga de AASHTO LRFD; no se ejecuta ninguna verificación de código.">4 (Verificación de fatiga de soldadura propuesta)</button>
           </div>
-          <p id="tp-e07-stage-caption" class="tp-spec-meta">Stage 1 (Modal Kinematics): Model 2,100 m span (B = 36 m) with heave h(x,t) (f_h = 0.095 Hz) and torsion α(x,t) (f_α = 0.235 Hz); illustrative values, not a surveyed bridge.</p>
+          <p id="tp-e07-stage-caption" class="tp-spec-meta">Etapa 1 (Cinemática modal): Modela un tramo de 2,100 m (B = 36 m) con movimiento vertical h(x,t) (f_h = 0.095 Hz) y torsión α(x,t) (f_α = 0.235 Hz); valores ilustrativos, no de un puente relevado.</p>
           <div class="tp-plate-split-workbench" data-layout-mode="split">
             <div class="tp-plate-col-svg">
               
           <div class="tp-svg-wrap" role="region" aria-label="2D Interactive Mechanism &amp; Governing Curve (E.07)">
             <div class="tp-plate-head">
               <span>Plate E.07-A · 2D Interactive Mechanism &amp; Governing Curve</span>
-              <span class="tp-plate-live-badge" role="status" aria-live="polite" aria-atomic="true" data-svg-live-telemetry="true">[LIVE E.07] Reduced Wind Velocity U/(f_α B): 6.15 (U = 52.0 m/s, B = 36 m)</span>
+              <span class="tp-plate-live-badge" role="status" aria-live="polite" aria-atomic="true" data-svg-live-telemetry="true">[LIVE E.07] Reduced Wind Velocity U/(f_α B): 6.15 · K = 1.02 (U = 52.0 m/s, model)</span>
             </div>
             <svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Long-span twin-box suspension bridge cross-section with Scanlan flutter derivatives and PINN virtual sensor nodes">
             <line x1="40" y1="185" x2="640" y2="185" stroke="currentColor" stroke-opacity="0.35"/>
@@ -618,19 +618,19 @@
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
               <span class="tp-readout-k">Reduced Wind Velocity U/(f_α B)</span>
-              <span id="tp-readout-kappa" class="tp-readout-v">6.15 (U = 52.0 m/s, B = 36 m)</span>
+              <span id="tp-readout-kappa" class="tp-readout-v">6.15 · K = 1.02 (U = 52.0 m/s, model)</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k">Net Torsional Damping (ζ_net)</span>
-              <span id="tp-readout-deff" class="tp-readout-v">+2.84% (illustrative; U_crit = 76.4 m/s)</span>
+              <span id="tp-readout-deff" class="tp-readout-v">+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)</span>
             </div>
             <div class="tp-readout-box">
               <span class="tp-readout-k">PINN Virtual Stress Error</span>
-              <span id="tp-readout-eng-r2" class="tp-readout-v">1.42% (illustrative; λ_pde = 1.00)</span>
+              <span id="tp-readout-eng-r2" class="tp-readout-v">1.42% ref (fixed text; untested, no network trained)</span>
             </div>
             <div id="tp-readout-perc-box" class="tp-readout-box" data-alert="false">
               <span class="tp-readout-k">Bridge Aeroelastic Verdict</span>
-              <span id="tp-readout-perc" class="tp-readout-v">STABLE IN MODEL (ζ_net &gt; 0)</span>
+              <span id="tp-readout-perc" class="tp-readout-v">STABLE IN MODEL (U &lt; 76.4 m/s threshold)</span>
             </div>
           </div>
         </div>
@@ -642,7 +642,7 @@
         <section class="tp-worked-verification-chapter" id="ch-iii-2-e07" aria-labelledby="ch-iii-2-heading-e07">
           <h3 id="ch-iii-2-heading-e07" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>
           <p>
-            Para verificar a mano o en un cuaderno independiente el observatorio interactivo superior, evaluamos la ley gobernante <code>ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00</code> en la configuraci&oacute;n de referencia can&oacute;nica (<code>Illustrative model values: U_crit = 76.4 m/s · PINN stress error 1.42% (8 sensors; no network trained)</code>). Sustituir el parámetro de control <code>P_1</code> (<em>Mean Wind Velocity (U_wind)</em>) en el intervalo admisible <code>[20.0, 85.0]</code> con paso <code>&Delta; = 1.0</code> y punto de referencia <code>52.0 m/s</code>; el parámetro de control <code>P_2</code> (<em>PINN Physics Loss Weight (λ_pde)</em>) en el intervalo admisible <code>[0.1, 2.0]</code> con paso <code>&Delta; = 0.05</code> y punto de referencia <code>λ = 1.0</code> en las ecuaciones acopladas de las Etapas 1&ndash;4 produce los valores de referencia declarados en el ensayo: <strong>Reduced Wind Velocity U/(f_α B)</strong> registra <code>6.15 (U = 52.0 m/s, B = 36 m)</code>; <strong>Net Torsional Damping (ζ_net)</strong> registra <code>+2.84% (illustrative; U_crit = 76.4 m/s)</code>; <strong>PINN Virtual Stress Error</strong> registra <code>1.42% (illustrative; λ_pde = 1.00)</code>; <strong>Bridge Aeroelastic Verdict</strong> registra <code>STABLE IN MODEL (ζ_net &gt; 0)</code>.
+            Para verificar a mano o en un cuaderno independiente el observatorio interactivo superior, evaluamos la ley gobernante <code>ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00</code> en la configuraci&oacute;n de referencia can&oacute;nica (<code>Illustrative model values: U_crit = 76.4 m/s · PINN stress error 1.42% (8 sensors; no network trained)</code>). Sustituir el parámetro de control <code>P_1</code> (<em>Mean Wind Velocity (U_wind)</em>) en el intervalo admisible <code>[20.0, 85.0]</code> con paso <code>&Delta; = 1.0</code> y punto de referencia <code>52.0 m/s</code>; el parámetro de control <code>P_2</code> (<em>PINN Physics Loss Weight (λ_pde)</em>) en el intervalo admisible <code>[0.1, 2.0]</code> con paso <code>&Delta; = 0.05</code> y punto de referencia <code>λ = 1.0</code> en las ecuaciones acopladas de las Etapas 1&ndash;4 produce los valores de referencia declarados en el ensayo: <strong>Reduced Wind Velocity U/(f_α B)</strong> registra <code>6.15 · K = 1.02 (U = 52.0 m/s, model)</code>; <strong>Net Torsional Damping (ζ_net)</strong> registra <code>+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)</code>; <strong>PINN Virtual Stress Error</strong> registra <code>1.42% ref (fixed text; untested, no network trained)</code>; <strong>Bridge Aeroelastic Verdict</strong> registra <code>STABLE IN MODEL (U &lt; 76.4 m/s threshold)</code>.
           </p>
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Tabla de verificación numérica de referencia para el Folio E.07" data-aria-en="Reference numerical verification benchmark for Folio E.07" data-aria-es="Tabla de verificación numérica de referencia para el Folio E.07">
@@ -654,10 +654,10 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Reduced Wind Velocity U/(f_α B)</th><td><code>6.15 (U = 52.0 m/s, B = 36 m)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">Net Torsional Damping (ζ_net)</th><td><code>+2.84% (illustrative; U_crit = 76.4 m/s)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">PINN Virtual Stress Error</th><td><code>1.42% (illustrative; λ_pde = 1.00)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
-<tr><th scope="row">Bridge Aeroelastic Verdict</th><td><code>STABLE IN MODEL (ζ_net &gt; 0)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+                <tr><th scope="row">Reduced Wind Velocity U/(f_α B)</th><td><code>6.15 · K = 1.02 (U = 52.0 m/s, model)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+<tr><th scope="row">Net Torsional Damping (ζ_net)</th><td><code>+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+<tr><th scope="row">PINN Virtual Stress Error</th><td><code>1.42% ref (fixed text; untested, no network trained)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
+<tr><th scope="row">Bridge Aeroelastic Verdict</th><td><code>STABLE IN MODEL (U &lt; 76.4 m/s threshold)</code></td><td data-en="Stated in the essay" data-es="Declarado en el ensayo">Declarado en el ensayo</td></tr>
               </tbody>
             </table>
           </div>
@@ -841,10 +841,10 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e07/ (
 - Stage 4 (Proposed Weld Fatigue Check): Estimated rib-to-deck weld stress ranges could be compared against AASHTO LRFD fatigue provisions; no code check is run.
 
 ## Reference values stated in the essay
-- **Reduced Wind Velocity U/(f_α B)**: `6.15 (U = 52.0 m/s, B = 36 m)`
-- **Net Torsional Damping (ζ_net)**: `+2.84% (illustrative; U_crit = 76.4 m/s)`
-- **PINN Virtual Stress Error**: `1.42% (illustrative; λ_pde = 1.00)`
-- **Bridge Aeroelastic Verdict**: `STABLE IN MODEL (ζ_net &gt; 0)`
+- **Reduced Wind Velocity U/(f_α B)**: `6.15 · K = 1.02 (U = 52.0 m/s, model)`
+- **Net Torsional Damping (ζ_net)**: `+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)`
+- **PINN Virtual Stress Error**: `1.42% ref (fixed text; untested, no network trained)`
+- **Bridge Aeroelastic Verdict**: `STABLE IN MODEL (U &lt; 76.4 m/s threshold)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay&#x27;s claims and check them against the primary source before relying on them.

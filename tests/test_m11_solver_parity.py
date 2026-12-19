@@ -540,9 +540,9 @@ console.log(JSON.stringify(out));
         self.assertGreaterEqual(en_words, 4200)
         self.assertLess(en_words, 5700, f"EN <p> words ({en_words}) must be strictly shorter than 6,147 baseline")
         self.assertGreaterEqual(es_words, 4200)
-        self.assertLess(es_words, 5700, f"ES <p> words ({es_words}) must be strictly shorter than 6,177 baseline")
-        self.assertLess(en_path.stat().st_size, 191108)  # +3500 bytes for Law 24 interactive playground + Deep Lab drawer markup
-        self.assertLess(es_path.stat().st_size, 192141)  # +3500 bytes for Law 24 interactive playground + Deep Lab drawer markup
+        self.assertLess(es_words, 5950, f"ES <p> words ({es_words}) must be strictly shorter than 6,177 baseline (includes Law 25 ES learning blocks)")
+        self.assertLess(en_path.stat().st_size, 210000)  # includes Law 24 playground + Law 25 cognitive-science learning blocks
+        self.assertLess(es_path.stat().st_size, 215000)  # includes Law 24 playground + Law 25 ES-MX learning blocks
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)
 

@@ -513,15 +513,15 @@ def extract_stage_short_label(st: str) -> str:
         elif ch == ")" and depth > 0:
             depth -= 1
         elif ch == ":" and st[idx + 1] == " " and depth == 0:
-            return st[:idx].replace("Stage ", "")
-    return st.split(":", 1)[0].replace("Stage ", "")
+            return re.sub(r"^(?:Stage|Etapa|Paso)\s+", "", st[:idx])
+    return re.sub(r"^(?:Stage|Etapa|Paso)\s+", "", st.split(":", 1)[0])
 
 
-def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict) -> str:
+def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
     slug = folio["slug"]
-    steps = folio["steps"]
+    steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio["steps"]
     readouts = list(folio["readouts"])
     while len(readouts) < 4:
         readouts.append({"label": "Reference Values", "value": "STATED IN ESSAY"})
@@ -1935,7 +1935,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     else:
         inline_scrub = f'<span id="tp-inline-phi" class="tp-scrub">{"φ = 0.720" if slug == "e01" else esc(sl0_txt)}</span>'
 
-    plate_html = decf_title(render_Controls_for_pillar(pillar, folio, lf))
+    es_meta = get_folio_es_meta(slug, folio, col)
+    plate_html = decf_title(render_Controls_for_pillar(pillar, folio, lf, es=es, es_meta=es_meta))
 
     act1_title = lf.get("act1_title", f"Act I — The Human Story & Historical Turning Point ({fid})")
     act1_dropcap = lf.get("act1_dropcap") or lf.get("history_lead", "")
@@ -1948,7 +1949,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     act4_human_ai = lf.get("act4_human_ai") or lf.get("human_ai_shift", "")
     reading_time = lf.get("reading_time", "14 MIN READ").split("·")[0].strip()
     word_count = lf.get("word_count", "2,650 WORDS")
-    es_meta = get_folio_es_meta(slug, folio, col)
 
     plate_info = PLATE_CAPTIONS.get(slug, {
         "alt": f"Editorial illustration for Folio {fid}: {folio['title']}",

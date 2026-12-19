@@ -816,19 +816,19 @@
         "readouts": [
           {
             "label": "Reduced Wind Velocity U/(f_α B)",
-            "value": "6.15 (U = 52.0 m/s, B = 36 m)"
+            "value": "6.15 · K = 1.02 (U = 52.0 m/s, model)"
           },
           {
             "label": "Net Torsional Damping (ζ_net)",
-            "value": "+2.84% (illustrative; U_crit = 76.4 m/s)"
+            "value": "+2.84% ref (fixed text; U_crit = 76.4 m/s, not computed)"
           },
           {
             "label": "PINN Virtual Stress Error",
-            "value": "1.42% (illustrative; λ_pde = 1.00)"
+            "value": "1.42% ref (fixed text; untested, no network trained)"
           },
           {
             "label": "Bridge Aeroelastic Verdict",
-            "value": "STABLE IN MODEL (ζ_net > 0)"
+            "value": "STABLE IN MODEL (U < 76.4 m/s threshold)"
           }
         ],
         "spec_plate": {
