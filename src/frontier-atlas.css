@@ -105,44 +105,118 @@
 .fa-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
-  margin-bottom: 0.65rem;
-  padding: 0.52rem 0.8rem;
+  gap: 0.38rem;
+  margin-bottom: 0.6rem;
+  padding: 0.48rem 0.72rem;
   background: var(--tp-vellum);
   border: 1px solid var(--tp-rule);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .fa-control-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.32rem 0.4rem;
 }
 
 .fa-control-label {
   font-family: var(--tp-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.69rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--tp-slate);
-  margin-right: 0.3rem;
+  margin-right: 0.15rem;
+}
+
+.fa-control-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--tp-rule-strong);
+  margin: 0 0.25rem;
+  flex-shrink: 0;
+}
+
+.fa-segmented {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--tp-rule-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--tp-stone);
+}
+
+.fa-segmented .fa-btn {
+  border: 0;
+  border-right: 1px solid var(--tp-rule);
+  border-radius: 0;
+  background: transparent;
+  font-weight: 600;
+}
+
+.fa-segmented .fa-btn:last-child {
+  border-right: 0;
+}
+
+.fa-segmented .fa-btn:focus-visible {
+  outline-offset: -2.5px;
+}
+
+.fa-segmented .fa-btn[aria-pressed="true"] {
+  background: var(--tp-prussian);
+  color: var(--tp-vellum);
 }
 
 .fa-btn {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
   border: 1px solid var(--tp-rule-strong);
   background: var(--tp-stone);
   color: var(--tp-ink);
   font-family: var(--tp-font-ui);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.2;
-  padding: 0.34rem 0.62rem;
-  border-radius: 6px;
+  padding: 0.3rem 0.56rem;
+  border-radius: 5px;
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.fa-swatch-svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.fa-swatch-solid-proved { fill: var(--tp-verdigris); }
+.fa-swatch-solid-bound { fill: var(--tp-prussian); }
+.fa-swatch-hatch-lead { fill: url(#fa-swatch-hatch); stroke: var(--tp-sienna); stroke-width: 1; }
+.fa-swatch-ring-conj { fill: var(--tp-vellum); stroke: var(--tp-minium); stroke-width: 2; }
+.fa-swatch-ring-open { fill: var(--tp-vellum); stroke: var(--tp-minium); stroke-width: 1.6; stroke-dasharray: 2.2 1.6; }
+.fa-swatch-shape { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+.fa-btn-quest {
+  border-color: var(--tp-rule-strong);
+  background: var(--tp-vellum);
+}
+
+.fa-btn-quest[aria-pressed="true"] {
+  background: var(--tp-verdigris);
+  border-color: var(--tp-verdigris);
+  color: var(--tp-vellum);
+}
+
+.fa-reset-btn {
+  margin-left: auto;
+  font-family: var(--tp-font-mono);
+  font-size: 0.72rem;
 }
 
 .fa-btn:hover {
@@ -172,12 +246,52 @@
 
 .fa-quest-summary {
   margin: 0;
-  padding: 0.55rem 0.8rem;
+  padding: 0.4rem 0.7rem;
   border-left: 3px solid var(--tp-verdigris);
   background: var(--tp-verdigris-soft);
   color: var(--tp-ink);
-  font-size: 0.9rem;
-  border-radius: 0 6px 6px 0;
+  font-size: 0.84rem;
+  border-radius: 0 5px 5px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.fa-quest-summary[hidden] {
+  display: none;
+}
+
+.fa-quest-text {
+  margin: 0;
+  flex: 1 1 320px;
+}
+
+.fa-quest-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.fa-step-pip {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--tp-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.fa-step-pip[aria-pressed="true"] {
+  background: var(--tp-verdigris);
+  border-color: var(--tp-verdigris);
+  color: var(--tp-vellum);
 }
 
 .fa-workbench {
@@ -192,6 +306,7 @@
 }
 
 .fa-map-card {
+  min-width: 0;
   border: 1px solid var(--tp-rule-strong);
   border-radius: 10px;
   background: var(--tp-vellum);
@@ -204,12 +319,12 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.35rem 0.65rem;
-  padding: 0.42rem 0.75rem;
+  gap: 0.3rem 0.7rem;
+  padding: 0.38rem 0.72rem;
   border-bottom: 1px solid var(--tp-rule);
   background: var(--tp-mortar);
   font-family: var(--tp-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--tp-graphite);
 }
 
@@ -217,20 +332,53 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   margin-left: auto;
 }
 
 .fa-legend-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.fa-legend-sep {
+  width: 1px;
+  height: 13px;
+  background: var(--tp-rule-strong);
+  display: inline-block;
 }
 
 .fa-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.28rem;
+}
+
+.fa-key-line-svg {
+  width: 24px;
+  height: 10px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.fa-key-line {
+  fill: none;
+  stroke-width: 1.9;
+}
+
+.fa-key-formalizes { stroke: var(--tp-verdigris); }
+.fa-key-reduces { stroke: var(--tp-prussian); stroke-dasharray: 6 3; }
+.fa-key-bounds { stroke: var(--tp-sienna); stroke-dasharray: 2.5 2.5; }
+.fa-key-transfers { stroke: var(--tp-slate); stroke-dasharray: 1.4 3.4; stroke-linecap: round; }
+
+.fa-key-shape-svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+  color: var(--tp-graphite);
+  flex-shrink: 0;
 }
 
 .fa-dot {
@@ -262,6 +410,75 @@
   }
 }
 
+/* Cartographic Plate Chrome (neatline, graticule stipple, registration crosshairs, compass rose) */
+.fa-plate-stipple {
+  fill: url(#fa-draft-grid);
+  pointer-events: none;
+}
+
+.fa-draft-grid-line {
+  stroke: var(--tp-ink);
+  stroke-width: 0.6;
+  opacity: 0.08;
+}
+
+.fa-neatline-outer {
+  fill: none;
+  stroke: var(--tp-rule-strong);
+  stroke-width: 1.1;
+}
+
+.fa-neatline-inner {
+  fill: none;
+  stroke: var(--tp-rule);
+  stroke-width: 0.75;
+}
+
+.fa-reg-mark {
+  fill: none;
+  stroke: var(--tp-slate);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+
+.fa-margin-tick {
+  stroke: var(--tp-rule-strong);
+  stroke-width: 0.75;
+  opacity: 0.6;
+}
+
+.fa-margin-coord {
+  font-family: var(--tp-font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  fill: var(--tp-slate);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.fa-compass {
+  color: var(--tp-slate);
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.fa-compass-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.9;
+}
+
+.fa-compass-needle {
+  fill: currentColor;
+}
+
+.fa-compass-label {
+  font-family: var(--tp-font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  fill: currentColor;
+}
+
 /* Elevation contour zones & MSC2020 Field Territories */
 .fa-bg-layer {
   transition: opacity 240ms ease;
@@ -283,42 +500,75 @@
 .fa-contour-line {
   fill: none;
   stroke: var(--tp-rule-strong);
-  stroke-width: 1.1;
+  stroke-width: 1.05;
   stroke-dasharray: 4 4;
+}
+
+.fa-topo-contour {
+  fill: none;
+  stroke: var(--tp-slate);
+  stroke-width: 0.85;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.fa-topo-contour-strong {
+  stroke-width: 1.05;
+  opacity: 0.32;
+}
+
+.fa-elev-ruler {
+  stroke: var(--tp-slate);
+  stroke-width: 0.9;
+  opacity: 0.45;
+}
+
+.fa-elev-tri {
+  fill: var(--tp-slate);
+  opacity: 0.55;
 }
 
 .fa-zone-label {
   font-family: var(--tp-font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   fill: var(--tp-slate);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .fa-territory-card {
   stroke: var(--tp-rule-strong);
-  stroke-width: 1.25;
+  stroke-width: 1.2;
 }
 
-.fa-territory-inner {
+.fa-territory-rule {
+  stroke: var(--tp-rule-strong);
+  stroke-width: 0.75;
+  opacity: 0.7;
+}
+
+.fa-territory-bracket {
   fill: none;
-  stroke: var(--tp-rule);
+  stroke: var(--tp-slate);
   stroke-width: 0.9;
-  stroke-dasharray: 3 4;
+  opacity: 0.42;
 }
 
 .fa-stop-foundations-a,
-.fa-stop-gravity-a { stop-color: var(--tp-minium); stop-opacity: 0.10; }
+.fa-stop-gravity-a { stop-color: var(--tp-minium); stop-opacity: 0.09; }
 .fa-stop-foundations-b,
-.fa-stop-gravity-b { stop-color: var(--tp-vellum); stop-opacity: 0.02; }
+.fa-stop-gravity-b { stop-color: var(--tp-vellum); stop-opacity: 0.015; }
 .fa-stop-combinatorics-a,
-.fa-stop-analysis-a { stop-color: var(--tp-prussian); stop-opacity: 0.09; }
+.fa-stop-analysis-a { stop-color: var(--tp-prussian); stop-opacity: 0.085; }
 .fa-stop-combinatorics-b,
-.fa-stop-analysis-b { stop-color: var(--tp-vellum); stop-opacity: 0.02; }
+.fa-stop-analysis-b { stop-color: var(--tp-vellum); stop-opacity: 0.015; }
 .fa-stop-quantum-a,
-.fa-stop-geometry-a { stop-color: var(--tp-verdigris); stop-opacity: 0.10; }
+.fa-stop-geometry-a { stop-color: var(--tp-verdigris); stop-opacity: 0.09; }
 .fa-stop-quantum-b,
-.fa-stop-geometry-b { stop-color: var(--tp-vellum); stop-opacity: 0.02; }
+.fa-stop-geometry-b { stop-color: var(--tp-vellum); stop-opacity: 0.015; }
+
+.fa-hatch-bg { fill: var(--tp-vellum); }
+.fa-hatch-stroke { stroke: var(--tp-sienna); stroke-width: 1.5; }
 
 .fa-territory-title {
   font-family: var(--tp-font-editorial);
@@ -329,15 +579,15 @@
 
 .fa-territory-msc {
   font-family: var(--tp-font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   fill: var(--tp-slate);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 .fa-territory-glyph {
   color: var(--tp-prussian);
-  opacity: 0.38;
+  opacity: 0.36;
   pointer-events: none;
 }
 
@@ -359,14 +609,28 @@
 
 .fa-quad-pure { fill: var(--tp-prussian-soft); }
 .fa-quad-frontier { fill: var(--tp-verdigris-soft); }
-.fa-quad-formal { fill: var(--tp-stone); fill-opacity: 0.65; }
+.fa-quad-formal { fill: var(--tp-stone); fill-opacity: 0.62; }
 .fa-quad-applied { fill: var(--tp-minium-soft); }
 
 .fa-quad-crosshair {
   fill: none;
   stroke: var(--tp-rule-strong);
-  stroke-width: 1.4;
+  stroke-width: 1.25;
   stroke-dasharray: 5 4;
+}
+
+.fa-quad-reticle {
+  fill: none;
+  stroke: var(--tp-slate);
+  stroke-width: 0.8;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.fa-quad-tick {
+  stroke: var(--tp-slate);
+  stroke-width: 0.85;
+  opacity: 0.48;
 }
 
 .fa-quad-title {
@@ -378,88 +642,217 @@
 
 .fa-quad-axis-label {
   font-family: var(--tp-font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   fill: var(--tp-slate);
   letter-spacing: 0.03em;
 }
 
-/* Typed dependency edges */
+/* Typed dependency edges (NO pathLength="1" on resting lines so dashes render cleanly!) */
+.fa-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 12;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
 .fa-edge {
   fill: none;
-  stroke-width: 1.8;
-  opacity: 0.42;
+  stroke-width: 1.5;
+  opacity: 0.38;
+  pointer-events: none;
   transition: opacity 150ms ease, stroke-width 150ms ease;
 }
 
 .fa-edge-formalizes { stroke: var(--tp-verdigris); }
-.fa-edge-reduces { stroke: var(--tp-prussian); stroke-dasharray: 7 3; }
+.fa-edge-reduces { stroke: var(--tp-prussian); stroke-dasharray: 8 4; }
 .fa-edge-bounds { stroke: var(--tp-sienna); stroke-dasharray: 3 3; }
-.fa-edge-transfers { stroke: var(--tp-slate); stroke-dasharray: 2 5; }
+.fa-edge-transfers { stroke: var(--tp-slate); stroke-dasharray: 1.5 4.8; stroke-linecap: round; }
 
 .fa-edge.is-quest,
-.fa-edge.is-connected {
+.fa-edge.is-connected,
+.fa-edge.is-hover-edge {
   opacity: 0.96;
-  stroke-width: 2.9;
+  stroke-width: 2.5;
 }
 
 .fa-edge.is-dimmed {
-  opacity: 0.1;
+  opacity: 0.09;
 }
 
-@keyframes fa-edge-draw {
-  0% { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  99% { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  100% { stroke-dasharray: none; stroke-dashoffset: 0; }
+.fa-svg.is-hover-dim .fa-edge:not(.is-hover-edge) {
+  opacity: 0.08;
 }
 
-@keyframes fa-halo-pulse {
-  0%, 100% { stroke-width: 2.4; opacity: 0.96; }
-  50% { stroke-width: 3.6; opacity: 0.58; }
+.fa-quest-flow {
+  fill: none;
+  stroke: var(--tp-vellum);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 12;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fa-quest-flow.is-quest-active {
+  opacity: 0.85;
+}
+
+@keyframes fa-march-flow {
+  to { stroke-dashoffset: -32; }
+}
+
+@keyframes fa-reticle-pulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.5; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fa-svg:not(.is-svg-paused) .fa-edge.is-edge-draw {
-    animation: fa-edge-draw 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .fa-svg:not(.is-svg-paused) .fa-quest-flow.is-quest-active {
+    animation: fa-march-flow 2.2s linear infinite;
   }
-  .fa-svg:not(.is-svg-paused) .fa-node.is-selected .fa-node-halo {
-    animation: fa-halo-pulse 2.6s ease-in-out infinite;
+  .fa-svg:not(.is-svg-paused) .fa-node.is-selected .fa-reticle-ring {
+    animation: fa-reticle-pulse 2.6s ease-in-out infinite;
   }
 }
 
-.is-svg-frozen-time .fa-edge.is-edge-draw,
-.fa-svg.is-svg-paused .fa-edge.is-edge-draw {
-  stroke-dasharray: revert !important;
-  stroke-dashoffset: 0 !important;
+.is-svg-frozen-time .fa-quest-flow,
+.fa-svg.is-svg-paused .fa-quest-flow,
+.is-svg-frozen-time .fa-node.is-selected .fa-reticle-ring,
+.fa-svg.is-svg-paused .fa-node.is-selected .fa-reticle-ring {
   animation: none !important;
 }
 
-.is-svg-frozen-time .fa-node.is-selected .fa-node-halo,
-.fa-svg.is-svg-paused .fa-node.is-selected .fa-node-halo {
-  animation: none !important;
-}
-
-/* Atlas Nodes */
+/* Atlas Nodes — Multi-Channel Cartographic Point Symbols */
 .fa-node {
   cursor: pointer;
   transition: opacity 150ms ease;
 }
 
 .fa-node.is-dimmed {
-  opacity: 0.24;
+  opacity: 0.22;
 }
 
-.fa-node-halo {
-  fill: none;
-  stroke: var(--tp-minium);
-  stroke-width: 2.5;
-  opacity: 0;
-  pointer-events: none;
+.fa-svg.is-hover-dim .fa-node:not(.is-hover-focus):not(.is-neighbor) {
+  opacity: 0.34;
 }
 
 .fa-node-hit {
   fill: transparent;
   pointer-events: all;
+}
+
+.fa-node-cov-track {
+  fill: none;
+  stroke: var(--tp-rule);
+  stroke-width: 1.5;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.fa-node-cov-arc {
+  fill: none;
+  stroke: var(--tp-verdigris);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  opacity: 0.62;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.fa-node.is-selected .fa-node-cov-arc,
+.fa-node.is-hover-focus .fa-node-cov-arc,
+.fa-node.is-neighbor .fa-node-cov-arc {
+  opacity: 1;
+}
+
+.fa-node.is-dimmed .fa-node-cov-track,
+.fa-node.is-dimmed .fa-node-cov-arc,
+.fa-node.is-dimmed .fa-squeeze-tick {
+  opacity: 0.14;
+}
+
+.fa-squeeze-tick {
+  fill: none;
+  stroke: var(--tp-prussian);
+  stroke-width: 1.35;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.fa-node-reticle {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.fa-reticle-ring {
+  fill: none;
+  stroke: var(--tp-minium);
+  stroke-width: 1.8;
+}
+
+.fa-reticle-tick {
+  stroke: var(--tp-minium);
+  stroke-width: 1.5;
+}
+
+.fa-node.is-selected .fa-node-reticle {
+  opacity: 1;
+}
+
+.fa-node.is-hover-focus:not(.is-selected) .fa-node-reticle {
+  opacity: 0.55;
+}
+
+.fa-node-shape {
+  stroke: var(--tp-vellum);
+  stroke-width: 1.75;
+}
+
+.fa-state-proved { fill: var(--tp-verdigris); }
+.fa-state-bound { fill: var(--tp-prussian); }
+.fa-state-lead { fill: url(#fa-hatch-sienna); stroke: var(--tp-sienna); stroke-width: 1.6; }
+.fa-state-conjecture { fill: var(--tp-vellum); stroke: var(--tp-minium); stroke-width: 2.3; }
+.fa-state-open { fill: var(--tp-vellum); stroke: var(--tp-minium); stroke-width: 2; stroke-dasharray: 3 2; }
+
+.fa-node-inner-dot {
+  fill: var(--tp-minium);
+  pointer-events: none;
+}
+
+.fa-node-inner-cross {
+  stroke: var(--tp-minium);
+  stroke-width: 1;
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+.fa-node.is-quest-node .fa-node-shape {
+  stroke-width: 2.2;
+}
+
+.fa-quest-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fa-quest-badge.is-visible {
+  opacity: 1;
+}
+
+.fa-quest-badge-bg {
+  fill: var(--tp-ink);
+  stroke: var(--tp-vellum);
+  stroke-width: 1.3;
+}
+
+.fa-quest-badge-num {
+  font-family: var(--tp-font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--tp-vellum);
 }
 
 .fa-sr-only {
@@ -474,46 +867,68 @@
   border: 0;
 }
 
-.fa-node.is-selected .fa-node-halo {
-  opacity: 1;
-  filter: url(#fa-focal-glow);
-}
-
-.fa-node.is-quest-node .fa-node-ring {
-  stroke: var(--tp-ink);
-  stroke-width: 2.6;
-}
-
-.fa-node-circle {
-  stroke: var(--tp-vellum);
-  stroke-width: 2;
-}
-
-.fa-state-proved { fill: var(--tp-verdigris); }
-.fa-state-bound { fill: var(--tp-prussian); }
-.fa-state-lead { fill: var(--tp-sienna); }
-.fa-state-conjecture { fill: var(--tp-minium); }
-.fa-state-open { fill: var(--tp-minium); }
-
 .fa-node-badge {
   font-family: var(--tp-font-mono);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
   fill: var(--tp-ink);
   pointer-events: none;
 }
 
-.fa-node-sub {
+.fa-node-code {
+  font-weight: 700;
+  fill: var(--tp-ink);
+}
+
+.fa-node-sep {
+  fill: var(--tp-slate);
+}
+
+.fa-node-name {
   font-family: var(--tp-font-ui);
-  font-size: 12px;
   font-weight: 500;
   fill: var(--tp-graphite);
-  pointer-events: none;
 }
 
 .fa-node-label-bg {
   fill: var(--tp-vellum);
-  fill-opacity: 0.86;
+  fill-opacity: 0.96;
+  stroke: var(--tp-rule);
+  stroke-width: 0.75;
+}
+
+.fa-node.is-selected .fa-node-label-bg,
+.fa-node.is-hover-focus .fa-node-label-bg {
+  stroke: var(--tp-minium);
+  stroke-width: 1.1;
+}
+
+/* Reused On-Map SVG Edge Tooltip */
+.fa-tooltip {
+  pointer-events: none;
+  transition: opacity 110ms ease;
+}
+
+.fa-tooltip.is-hidden {
+  opacity: 0;
+}
+
+.fa-tooltip-bg {
+  fill: var(--tp-vellum);
+  stroke: var(--tp-rule-strong);
+  stroke-width: 1.1;
+}
+
+.fa-tooltip-head {
+  font-family: var(--tp-font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--tp-prussian);
+}
+
+.fa-tooltip-body {
+  font-family: var(--tp-font-ui);
+  font-size: 9.5px;
+  fill: var(--tp-graphite);
 }
 
 /* Inspector Drawer */
@@ -673,6 +1088,7 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
+  white-space: normal;
 }
 
 .fa-poke-btn[aria-pressed="true"] {
@@ -857,7 +1273,7 @@
 
 @media (max-width: 1180px) {
   .fa-workbench {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .fa-inspector,
   .fa-workbench.is-map-fullwidth .fa-inspector {
@@ -873,10 +1289,40 @@
 
 @media (max-width: 640px) {
   .fa-controls {
-    padding: 0.65rem 0.7rem;
+    padding: 0.55rem 0.65rem;
+  }
+  .fa-segmented {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .fa-segmented .fa-btn {
+    border-right: 0;
+    border-bottom: 1px solid var(--tp-rule);
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .fa-segmented .fa-btn:last-child {
+    border-bottom: 0;
+  }
+  .fa-btn {
+    white-space: normal;
+  }
+  .fa-control-sep,
+  .fa-legend-sep {
+    display: none;
   }
   .fa-map-bar {
-    padding: 0.5rem 0.65rem;
+    padding: 0.45rem 0.6rem;
+    min-width: 0;
+  }
+  .fa-legend-pills {
+    min-width: 0;
+  }
+  .fa-map-actions {
+    margin-left: 0;
+  }
+  .fa-reset-btn {
+    margin-left: 0;
   }
 }
 
@@ -884,15 +1330,14 @@
   .fa-btn,
   .fa-edge,
   .fa-node,
-  .fa-bg-layer {
+  .fa-bg-layer,
+  .fa-tooltip,
+  .fa-node-cov-arc,
+  .fa-node-reticle {
     transition: none;
   }
-  .fa-edge.is-edge-draw {
-    stroke-dasharray: revert !important;
-    stroke-dashoffset: 0 !important;
-    animation: none !important;
-  }
-  .fa-node.is-selected .fa-node-halo {
+  .fa-quest-flow,
+  .fa-node.is-selected .fa-reticle-ring {
     animation: none !important;
   }
 }

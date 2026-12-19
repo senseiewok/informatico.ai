@@ -72,6 +72,26 @@ const I18N = {
       BOUNDS: "BOUNDS",
       TRANSFERS_METHOD: "TRANSFERS METHOD",
     },
+    edgeKeyShort: {
+      FORMALIZES: "Formalizes",
+      REDUCES_TO: "Reduces",
+      BOUNDS: "Bounds",
+      TRANSFERS_METHOD: "Transfers",
+    },
+    shapeKey: {
+      ai_verifier_frontier: "AI+Verifier",
+      human_landmark: "Human",
+      open_quest: "Open",
+    },
+    questShort: {
+      "search-vs-proof": "I · Search vs Proof",
+      "formal-physics": "II · Physical Law",
+      "equations-to-matter": "III · Matter & Life",
+      "gravity-and-clocks": "IV · Gravity & Clocks",
+    },
+    prevStep: "← Prev",
+    nextStep: "Next →",
+    allQuestsShort: "All",
     zones: {
       ridge: "Ridge · Machine-Checked / Measured",
       slope: "Mid-Slope · Bounds & Leads",
@@ -154,6 +174,26 @@ const I18N = {
       BOUNDS: "ACOTA",
       TRANSFERS_METHOD: "TRANSFIERE MÉTODO",
     },
+    edgeKeyShort: {
+      FORMALIZES: "Formaliza",
+      REDUCES_TO: "Reduce",
+      BOUNDS: "Acota",
+      TRANSFERS_METHOD: "Transfiere",
+    },
+    shapeKey: {
+      ai_verifier_frontier: "IA+Verif.",
+      human_landmark: "Humano",
+      open_quest: "Abierta",
+    },
+    questShort: {
+      "search-vs-proof": "I · Búsqueda vs prueba",
+      "formal-physics": "II · Ley física",
+      "equations-to-matter": "III · Materia y vida",
+      "gravity-and-clocks": "IV · Gravedad y relojes",
+    },
+    prevStep: "← Anterior",
+    nextStep: "Siguiente →",
+    allQuestsShort: "Todas",
     zones: {
       ridge: "Cresta · Verificado en máquina / Medido",
       slope: "Ladera media · Cotas e indicios",
@@ -374,9 +414,199 @@ async function sha256Hex(buffer) {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+function edgeMarkerUrl(edgeType) {
+  if (edgeType === "BOUNDS") return "url(#fa-arrow-bound)";
+  if (edgeType === "TRANSFERS_METHOD") return "url(#fa-arrow-transfer)";
+  return "url(#fa-arrow)";
+}
+
+function trimmedEdgePathD(srcPos, dstPos, idx = 0, rStart = 17, rEnd = 19) {
+  const dx = dstPos.x - srcPos.x;
+  const dy = dstPos.y - srcPos.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  const nx = -uy;
+  const ny = ux;
+  const safeRStart = len > rStart + rEnd + 10 ? rStart : Math.min(rStart, len * 0.25);
+  const safeREnd = len > rStart + rEnd + 10 ? rEnd : Math.min(rEnd, len * 0.25);
+  const sx = srcPos.x + ux * safeRStart;
+  const sy = srcPos.y + uy * safeRStart;
+  const ex = dstPos.x - ux * safeREnd;
+  const ey = dstPos.y - uy * safeREnd;
+  const curve = Math.max(10, Math.min(30, len * 0.11)) * (idx % 2 === 0 ? 1 : -1);
+  const cx = (sx + ex) / 2 + nx * curve;
+  const cy = (sy + ey) / 2 + ny * curve;
+  return `M ${sx.toFixed(1)} ${sy.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+}
+
+function coverageArcPath(cx, cy, r, pct) {
+  const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+  if (clamped <= 0) return "";
+  if (clamped >= 99.5) {
+    return `M ${cx} ${(cy - r).toFixed(1)} A ${r} ${r} 0 1 1 ${cx} ${(cy + r).toFixed(1)} A ${r} ${r} 0 1 1 ${cx} ${(cy - r).toFixed(1)}`;
+  }
+  const startA = -Math.PI / 2;
+  const endA = startA + (clamped / 100) * Math.PI * 2;
+  const x0 = cx + r * Math.cos(startA);
+  const y0 = cy + r * Math.sin(startA);
+  const x1 = cx + r * Math.cos(endA);
+  const y1 = cy + r * Math.sin(endA);
+  const large = clamped > 50 ? 1 : 0;
+  return `M ${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+
+function wrapSvgText(text, maxChars = 34, maxLines = 2) {
+  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let current = "";
+  for (const w of words) {
+    const next = current ? `${current} ${w}` : w;
+    if (!current || next.length <= maxChars) {
+      current = next;
+    } else if (lines.length + 1 < maxLines) {
+      lines.push(current);
+      current = w;
+    } else {
+      const clipped = `${current} ${w}`.slice(0, Math.max(4, maxChars - 1)).trimEnd();
+      lines.push(`${clipped}…`);
+      return lines;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, maxLines);
+}
+
+function hexPoints(r) {
+  const pts = [];
+  for (let k = 0; k < 6; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 3;
+    pts.push(`${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`);
+  }
+  return pts.join(" ");
+}
+
+function buildOriginShapeEl(origin, cls, radius = 11.5) {
+  if (origin === "ai_verifier_frontier") {
+    return svgEl("polygon", { points: hexPoints(radius + 0.8), class: cls });
+  }
+  if (origin === "open_quest") {
+    const d = radius + 1.2;
+    return svgEl("polygon", { points: `0,${(-d).toFixed(1)} ${d.toFixed(1)},0 0,${d.toFixed(1)} ${(-d).toFixed(1)},0`, class: cls });
+  }
+  return svgEl("circle", { cx: 0, cy: 0, r: radius.toFixed(1), class: cls });
+}
+
+function buildShapeSwatchSvg(origin, extraClass = "fa-swatch-svg") {
+  const s = svgEl("svg", { viewBox: "0 0 14 14", class: extraClass, "aria-hidden": "true" });
+  if (origin === "ai_verifier_frontier") {
+    s.appendChild(svgEl("polygon", { points: "7,1.4 11.8,4.2 11.8,9.8 7,12.6 2.2,9.8 2.2,4.2", class: "fa-swatch-shape" }));
+  } else if (origin === "open_quest") {
+    s.appendChild(svgEl("polygon", { points: "7,1.2 12.8,7 7,12.8 1.2,7", class: "fa-swatch-shape" }));
+  } else {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 5, class: "fa-swatch-shape" }));
+  }
+  return s;
+}
+
+function buildStateSwatchSvg(state) {
+  const s = svgEl("svg", { viewBox: "0 0 14 14", class: "fa-swatch-svg", "aria-hidden": "true" });
+  if (state === "PROVED_MEASURED") {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 5, class: "fa-swatch-solid-proved" }));
+  } else if (state === "BOUND_CONSTRUCTED") {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 5, class: "fa-swatch-solid-bound" }));
+  } else if (state === "SINGLE_RESULT_LEAD") {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 4.6, class: "fa-swatch-ring-conj fa-state-lead-swatch" }));
+    s.appendChild(svgEl("line", { x1: 3.6, y1: 10.2, x2: 10.2, y2: 3.6, class: "fa-hatch-stroke" }));
+    s.appendChild(svgEl("line", { x1: 6.2, y1: 11.2, x2: 11.2, y2: 6.2, class: "fa-hatch-stroke" }));
+  } else if (state === "CONJECTURE_PROPOSED") {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 4.4, class: "fa-swatch-ring-conj" }));
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 1.7, class: "fa-node-inner-dot" }));
+  } else {
+    s.appendChild(svgEl("circle", { cx: 7, cy: 7, r: 4.6, class: "fa-swatch-ring-open" }));
+  }
+  return s;
+}
+
+function buildEdgeKeySwatchSvg(edgeType) {
+  const s = svgEl("svg", { viewBox: "0 0 26 10", class: "fa-key-line-svg", "aria-hidden": "true" });
+  const cls =
+    edgeType === "FORMALIZES" ? "fa-key-line fa-key-formalizes" :
+    edgeType === "REDUCES_TO" ? "fa-key-line fa-key-reduces" :
+    edgeType === "BOUNDS" ? "fa-key-line fa-key-bounds" :
+    "fa-key-line fa-key-transfers";
+  s.appendChild(svgEl("line", { x1: 1, y1: 5, x2: 24, y2: 5, class: cls }));
+  return s;
+}
+
+function buildPlateChrome() {
+  const g = svgEl("g", { id: "fa-layer-plate-chrome", "aria-hidden": "true" });
+  // Subtle vector stipple background
+  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 644, class: "fa-plate-stipple" }));
+  // Double Swiss folio neatline
+  g.appendChild(svgEl("rect", { x: 3, y: 3, width: 954, height: 654, rx: 2, class: "fa-neatline-outer" }));
+  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 644, rx: 1, class: "fa-neatline-inner" }));
+  // Corner registration crosshairs
+  for (const [cx, cy] of [[10, 10], [950, 10], [10, 650], [950, 650]]) {
+    g.appendChild(svgEl("path", { d: `M ${cx - 5} ${cy} H ${cx + 5} M ${cx} ${cy - 5} V ${cy + 5}`, class: "fa-reg-mark" }));
+  }
+  // Margin coordinate ticks & labels (A..F horizontal, 1..4 vertical)
+  const cols = ["A", "B", "C", "D", "E", "F"];
+  for (let i = 0; i < cols.length; i++) {
+    const x = Math.round(80 + i * 160);
+    g.appendChild(svgEl("line", { x1: x, y1: 3, x2: x, y2: 8, class: "fa-margin-tick" }));
+    g.appendChild(svgEl("line", { x1: x, y1: 652, x2: x, y2: 657, class: "fa-margin-tick" }));
+    g.appendChild(svgEl("text", { x: x + 4, y: 15, class: "fa-margin-coord" }, cols[i]));
+  }
+  const rows = ["1", "2", "3", "4"];
+  for (let i = 0; i < rows.length; i++) {
+    const y = Math.round(90 + i * 160);
+    g.appendChild(svgEl("line", { x1: 3, y1: y, x2: 8, y2: y, class: "fa-margin-tick" }));
+    g.appendChild(svgEl("line", { x1: 952, y1: y, x2: 957, y2: y, class: "fa-margin-tick" }));
+    g.appendChild(svgEl("text", { x: 11, y: y - 3, class: "fa-margin-coord" }, rows[i]));
+  }
+  // Minimal clean-room compass rose in bottom-right gutter
+  const rose = svgEl("g", { class: "fa-compass", transform: "translate(932, 626)" });
+  rose.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 10, class: "fa-compass-ring" }));
+  rose.appendChild(svgEl("polygon", { points: "0,-9 2.4,-2 0,0 -2.4,-2", class: "fa-compass-needle" }));
+  rose.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 8, class: "fa-compass-ring" }));
+  rose.appendChild(svgEl("line", { x1: -8, y1: 0, x2: 8, y2: 0, class: "fa-compass-ring" }));
+  rose.appendChild(svgEl("text", { x: 0, y: -12, "text-anchor": "middle", class: "fa-compass-label" }, "N"));
+  g.appendChild(rose);
+  return g;
+}
+
 function appendAtlasDefs(defs, territories) {
+  // Slim filled dart for FORMALIZES / REDUCES_TO
   const marker = svgEl("marker", {
     id: "fa-arrow",
+    viewBox: "0 0 10 10",
+    refX: "8.5",
+    refY: "5",
+    markerWidth: "5.8",
+    markerHeight: "5.8",
+    orient: "auto-start-reverse",
+  });
+  marker.appendChild(svgEl("path", { d: "M 0 1.4 L 9.4 5 L 0 8.6 L 2.2 5 z", fill: "context-stroke" }));
+  defs.appendChild(marker);
+
+  // Perpendicular stop bar for BOUNDS
+  const boundMarker = svgEl("marker", {
+    id: "fa-arrow-bound",
+    viewBox: "0 0 10 10",
+    refX: "7",
+    refY: "5",
+    markerWidth: "6",
+    markerHeight: "6",
+    orient: "auto-start-reverse",
+  });
+  boundMarker.appendChild(svgEl("line", { x1: "7", y1: "1.2", x2: "7", y2: "8.8", stroke: "context-stroke", "stroke-width": "2" }));
+  defs.appendChild(boundMarker);
+
+  // Open chevron for TRANSFERS_METHOD
+  const transMarker = svgEl("marker", {
+    id: "fa-arrow-transfer",
     viewBox: "0 0 10 10",
     refX: "8",
     refY: "5",
@@ -384,22 +614,19 @@ function appendAtlasDefs(defs, territories) {
     markerHeight: "6",
     orient: "auto-start-reverse",
   });
-  marker.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "context-stroke" }));
-  defs.appendChild(marker);
+  transMarker.appendChild(svgEl("path", { d: "M 1.5 1.6 L 8.2 5 L 1.5 8.4", fill: "none", stroke: "context-stroke", "stroke-width": "1.6", "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  defs.appendChild(transMarker);
 
-  const glow = svgEl("filter", {
-    id: "fa-focal-glow",
-    x: "-35%",
-    y: "-35%",
-    width: "170%",
-    height: "170%",
-  });
-  glow.appendChild(svgEl("feGaussianBlur", { in: "SourceGraphic", stdDeviation: "2.3", result: "blur" }));
-  const merge = svgEl("feMerge");
-  merge.appendChild(svgEl("feMergeNode", { in: "blur" }));
-  merge.appendChild(svgEl("feMergeNode", { in: "SourceGraphic" }));
-  glow.appendChild(merge);
-  defs.appendChild(glow);
+  // Vector drafting stipple grid (zero feTurbulence, theme-adaptive)
+  const draftGrid = svgEl("pattern", { id: "fa-draft-grid", width: "24", height: "24", patternUnits: "userSpaceOnUse" });
+  draftGrid.appendChild(svgEl("path", { d: "M 12 10.5 V 13.5 M 10.5 12 H 13.5", class: "fa-draft-grid-line" }));
+  defs.appendChild(draftGrid);
+
+  // 45° diagonal engraving hatch for SINGLE_RESULT_LEAD (fixes Sienna vs. Minium & grayscale readability)
+  const siennaHatch = svgEl("pattern", { id: "fa-hatch-sienna", width: "6", height: "6", patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+  siennaHatch.appendChild(svgEl("rect", { x: 0, y: 0, width: 6, height: 6, class: "fa-hatch-bg" }));
+  siennaHatch.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, class: "fa-hatch-stroke" }));
+  defs.appendChild(siennaHatch);
 
   const seenTones = new Set();
   for (const terr of territories) {
@@ -598,11 +825,12 @@ export async function initFrontierAtlas(scope = document) {
   let prefersReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
   const canAnimate = () => !prefersReduced && !isPaused && !isFrozenTime;
 
-  // Controls
+  // Controls — Compact 2-row Swiss Control Deck
   const controls = el("div", { class: "fa-controls" });
   const questRow = el("div", { class: "fa-control-row", role: "group", "aria-label": `${t.viewModeLabel} / ${t.questsLabel}` });
   questRow.appendChild(el("span", { class: "fa-control-label" }, t.viewModeLabel));
 
+  const segGroup = el("div", { class: "fa-segmented", role: "group", "aria-label": t.viewModeLabel });
   const viewBtns = new Map();
   for (const [modeKey, modeLabel] of [
     ["territories", t.viewTerritories],
@@ -622,14 +850,21 @@ export async function initFrontierAtlas(scope = document) {
       render();
     });
     viewBtns.set(modeKey, btn);
-    questRow.appendChild(btn);
+    segGroup.appendChild(btn);
   }
-
+  questRow.appendChild(segGroup);
+  questRow.appendChild(el("span", { class: "fa-control-sep", "aria-hidden": "true" }));
   questRow.appendChild(el("span", { class: "fa-control-label" }, t.questsLabel));
 
   const questBtns = new Map();
-  const makeQuestBtn = (id, label) => {
-    const btn = el("button", { type: "button", class: "fa-btn", "data-quest-id": id, "aria-pressed": id === activeQuest ? "true" : "false" }, label);
+  const makeQuestBtn = (id, label, fullTitle) => {
+    const btn = el("button", {
+      type: "button",
+      class: id === "all" ? "fa-btn" : "fa-btn fa-btn-quest",
+      "data-quest-id": id,
+      "aria-pressed": id === activeQuest ? "true" : "false",
+      title: fullTitle || label,
+    }, label);
     btn.addEventListener("click", () => {
       activeQuest = id;
       const qState = computeQuestState(data.quests, activeQuest);
@@ -642,9 +877,11 @@ export async function initFrontierAtlas(scope = document) {
     questBtns.set(id, btn);
     questRow.appendChild(btn);
   };
-  makeQuestBtn("all", t.allQuests);
+  makeQuestBtn("all", t.allQuestsShort, t.allQuests);
   for (const q of data.quests) {
-    makeQuestBtn(q.id, isEs ? q.title_es : q.title_en);
+    const fullTitle = isEs ? q.title_es : q.title_en;
+    const shortTitle = Object.hasOwn(t.questShort, q.id) ? t.questShort[q.id] : fullTitle;
+    makeQuestBtn(q.id, shortTitle, fullTitle);
   }
   controls.appendChild(questRow);
 
@@ -652,7 +889,9 @@ export async function initFrontierAtlas(scope = document) {
   filterRow.appendChild(el("span", { class: "fa-control-label" }, t.originLabel));
   const originBtns = new Map();
   for (const [origKey, origLabel] of Object.entries(t.origins)) {
-    const btn = el("button", { type: "button", class: "fa-btn", "data-origin": origKey, "aria-pressed": origKey === activeOrigin ? "true" : "false" }, origLabel);
+    const btn = el("button", { type: "button", class: "fa-btn", "data-origin": origKey, "aria-pressed": origKey === activeOrigin ? "true" : "false" });
+    if (origKey !== "all") btn.appendChild(buildShapeSwatchSvg(origKey));
+    btn.appendChild(el("span", {}, origLabel));
     btn.addEventListener("click", () => {
       activeOrigin = origKey;
       render();
@@ -661,10 +900,13 @@ export async function initFrontierAtlas(scope = document) {
     filterRow.appendChild(btn);
   }
 
+  filterRow.appendChild(el("span", { class: "fa-control-sep", "aria-hidden": "true" }));
   filterRow.appendChild(el("span", { class: "fa-control-label" }, t.stateLabel));
   const stateBtns = new Map();
   const makeStateBtn = (key, label) => {
-    const btn = el("button", { type: "button", class: "fa-btn", "data-state": key, "aria-pressed": key === activeState ? "true" : "false" }, label);
+    const btn = el("button", { type: "button", class: "fa-btn", "data-state": key, "aria-pressed": key === activeState ? "true" : "false" });
+    if (key !== "all") btn.appendChild(buildStateSwatchSvg(key));
+    btn.appendChild(el("span", {}, label));
     btn.addEventListener("click", () => {
       activeState = key;
       render();
@@ -689,7 +931,11 @@ export async function initFrontierAtlas(scope = document) {
   filterRow.appendChild(resetBtn);
   controls.appendChild(filterRow);
 
-  const questSummaryEl = el("p", { class: "fa-quest-summary", hidden: "true" });
+  const questSummaryEl = el("div", { class: "fa-quest-summary", hidden: "true" });
+  const questTextEl = el("p", { class: "fa-quest-text" });
+  const questStepperEl = el("div", { class: "fa-quest-stepper" });
+  questSummaryEl.appendChild(questTextEl);
+  questSummaryEl.appendChild(questStepperEl);
   controls.appendChild(questSummaryEl);
   rootMount.appendChild(controls);
 
@@ -699,15 +945,17 @@ export async function initFrontierAtlas(scope = document) {
   const mapBar = el("div", { class: "fa-map-bar" });
   const countEl = el("span", { id: "fa-visible-count", role: "status", "aria-live": "polite" });
   const legendEl = el("div", { class: "fa-legend-pills" });
-  for (const [cls, txt] of [
-    ["fa-dot-proved", t.legend.proved],
-    ["fa-dot-bound", t.legend.bound],
-    ["fa-dot-lead", t.legend.lead],
-    ["fa-dot-fog", t.legend.fog],
-  ]) {
+  for (const eType of VALID_EDGE_TYPES) {
     const item = el("span", { class: "fa-legend-item" });
-    item.appendChild(el("span", { class: `fa-dot ${cls}`, "aria-hidden": "true" }));
-    item.appendChild(el("span", {}, txt));
+    item.appendChild(buildEdgeKeySwatchSvg(eType));
+    item.appendChild(el("span", {}, t.edgeKeyShort[eType]));
+    legendEl.appendChild(item);
+  }
+  legendEl.appendChild(el("span", { class: "fa-legend-sep", "aria-hidden": "true" }));
+  for (const origKey of ["ai_verifier_frontier", "human_landmark", "open_quest"]) {
+    const item = el("span", { class: "fa-legend-item" });
+    item.appendChild(buildShapeSwatchSvg(origKey, "fa-key-shape-svg"));
+    item.appendChild(el("span", {}, t.shapeKey[origKey]));
     legendEl.appendChild(item);
   }
   mapBar.appendChild(countEl);
@@ -782,27 +1030,41 @@ export async function initFrontierAtlas(scope = document) {
   appendAtlasDefs(defs, data.territories);
   svg.appendChild(defs);
 
+  // Engraved Swiss Folio Plate Chrome (neatline, stipple grid, coordinates, compass rose)
+  svg.appendChild(buildPlateChrome());
+
   // Layer A: Clean-room MSC2020 / PhySH Field Territories
   const territoriesLayer = svgEl("g", { id: "fa-layer-territories", class: "fa-bg-layer is-layer-active" });
   for (const terr of data.territories) {
     const tg = svgEl("g", { class: `fa-territory-group fa-tone-${terr.tone}`, "data-territory-id": terr.id });
     tg.appendChild(svgEl("rect", {
-      x: terr.x, y: terr.y, width: terr.w, height: terr.h, rx: 12,
+      x: terr.x, y: terr.y, width: terr.w, height: terr.h, rx: 3,
       fill: `url(#fa-grad-${terr.tone})`,
       class: "fa-territory-card",
     }));
-    tg.appendChild(svgEl("rect", {
-      x: terr.x + 6, y: terr.y + 6, width: terr.w - 12, height: terr.h - 12, rx: 8,
-      class: "fa-territory-inner",
+    // Delicate L-bracket inner corner marks
+    const bx0 = terr.x + 6;
+    const by0 = terr.y + 6;
+    const bx1 = terr.x + terr.w - 6;
+    const by1 = terr.y + terr.h - 6;
+    tg.appendChild(svgEl("path", {
+      d: `M ${bx0} ${by0 + 10} V ${by0} H ${bx0 + 10} M ${bx1 - 10} ${by0} H ${bx1} V ${by0 + 10} M ${bx0} ${by1 - 10} V ${by1} H ${bx0 + 10} M ${bx1 - 10} ${by1} H ${bx1} V ${by1 - 10}`,
+      class: "fa-territory-bracket",
     }));
-    tg.appendChild(svgEl("text", { x: terr.x + 16, y: terr.y + 28, class: "fa-territory-title" }, isEs ? terr.title_es : terr.title_en));
-    tg.appendChild(svgEl("text", { x: terr.x + 16, y: terr.y + 45, class: "fa-territory-msc" }, terr.msc_tag));
+    // Header divider hairline
+    tg.appendChild(svgEl("line", {
+      x1: terr.x + 14, y1: terr.y + 52,
+      x2: terr.x + terr.w - 14, y2: terr.y + 52,
+      class: "fa-territory-rule",
+    }));
+    tg.appendChild(svgEl("text", { x: terr.x + 15, y: terr.y + 27, class: "fa-territory-title" }, isEs ? terr.title_es : terr.title_en));
+    tg.appendChild(svgEl("text", { x: terr.x + 15, y: terr.y + 43, class: "fa-territory-msc" }, terr.msc_tag));
     const useEl = svgEl("use", {
       href: `#${terr.glyph}`,
-      x: terr.x + terr.w - 58,
-      y: terr.y + 8,
-      width: 46,
-      height: 46,
+      x: terr.x + terr.w - 54,
+      y: terr.y + 7,
+      width: 42,
+      height: 42,
       class: "fa-territory-glyph",
       "aria-hidden": "true",
     });
@@ -813,32 +1075,57 @@ export async function initFrontierAtlas(scope = document) {
 
   // Layer B: Discovery x Applications Plane
   const quadrantLayer = svgEl("g", { id: "fa-layer-quadrant", class: "fa-bg-layer is-layer-hidden" });
-  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 24, width: 442, height: 302, rx: 10, class: "fa-quad-card fa-quad-pure" }));
-  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 24, width: 442, height: 302, rx: 10, class: "fa-quad-card fa-quad-frontier" }));
-  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 334, width: 442, height: 292, rx: 10, class: "fa-quad-card fa-quad-formal" }));
-  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 334, width: 442, height: 292, rx: 10, class: "fa-quad-card fa-quad-applied" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 24, width: 442, height: 302, rx: 3, class: "fa-quad-card fa-quad-pure" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 24, width: 442, height: 302, rx: 3, class: "fa-quad-card fa-quad-frontier" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 334, width: 442, height: 292, rx: 3, class: "fa-quad-card fa-quad-formal" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 334, width: 442, height: 292, rx: 3, class: "fa-quad-card fa-quad-applied" }));
 
   quadrantLayer.appendChild(svgEl("path", { d: "M 492 20 V 630 M 42 330 H 942", class: "fa-quad-crosshair" }));
+  quadrantLayer.appendChild(svgEl("circle", { cx: 492, cy: 330, r: 16, class: "fa-quad-reticle" }));
+  quadrantLayer.appendChild(svgEl("circle", { cx: 492, cy: 330, r: 34, class: "fa-quad-reticle" }));
+  for (let tx = 132; tx <= 852; tx += 90) {
+    quadrantLayer.appendChild(svgEl("line", { x1: tx, y1: 326, x2: tx, y2: 334, class: "fa-quad-tick" }));
+  }
+  for (let ty = 90; ty <= 570; ty += 80) {
+    quadrantLayer.appendChild(svgEl("line", { x1: 488, y1: ty, x2: 496, y2: ty, class: "fa-quad-tick" }));
+  }
   quadrantLayer.appendChild(svgEl("text", { x: 60, y: 46, class: "fa-quad-title" }, t.quadrants.pure));
   quadrantLayer.appendChild(svgEl("text", { x: 510, y: 46, class: "fa-quad-title" }, t.quadrants.frontier));
   quadrantLayer.appendChild(svgEl("text", { x: 60, y: 356, class: "fa-quad-title" }, t.quadrants.formal));
   quadrantLayer.appendChild(svgEl("text", { x: 510, y: 356, class: "fa-quad-title" }, t.quadrants.applied));
-  quadrantLayer.appendChild(svgEl("text", { x: 492, y: 648, "text-anchor": "middle", class: "fa-quad-axis-label" }, t.quadrants.axisX));
-  quadrantLayer.appendChild(svgEl("text", { x: 24, y: 330, "text-anchor": "middle", transform: "rotate(-90 24 330)", class: "fa-quad-axis-label" }, t.quadrants.axisY));
+  quadrantLayer.appendChild(svgEl("text", { x: 492, y: 646, "text-anchor": "middle", class: "fa-quad-axis-label" }, t.quadrants.axisX));
+  quadrantLayer.appendChild(svgEl("text", { x: 26, y: 330, "text-anchor": "middle", transform: "rotate(-90 26 330)", class: "fa-quad-axis-label" }, t.quadrants.axisY));
   svg.appendChild(quadrantLayer);
 
-  // Layer C: Elevation bands (Ridge y=18..212, Mid-Slope y=224..432, Fog y=444..648)
+  // Layer C: Elevation bands (Ridge y=18..212, Mid-Slope y=224..432, Fog y=444..648) with nested hypsometric contours
   const elevationLayer = svgEl("g", { id: "fa-layer-elevation", class: "fa-bg-layer is-layer-hidden" });
-  elevationLayer.appendChild(svgEl("rect", { x: 16, y: 18, width: 928, height: 194, rx: 10, class: "fa-zone-proved" }));
-  elevationLayer.appendChild(svgEl("rect", { x: 16, y: 224, width: 928, height: 208, rx: 10, class: "fa-zone-bound" }));
-  elevationLayer.appendChild(svgEl("rect", { x: 16, y: 444, width: 928, height: 204, rx: 10, class: "fa-zone-fog" }));
+  elevationLayer.appendChild(svgEl("rect", { x: 22, y: 18, width: 918, height: 194, rx: 3, class: "fa-zone-proved" }));
+  elevationLayer.appendChild(svgEl("rect", { x: 22, y: 224, width: 918, height: 208, rx: 3, class: "fa-zone-bound" }));
+  elevationLayer.appendChild(svgEl("rect", { x: 22, y: 444, width: 918, height: 204, rx: 3, class: "fa-zone-fog" }));
 
-  elevationLayer.appendChild(svgEl("path", { d: "M 16 218 Q 300 206 520 222 T 944 216", class: "fa-contour-line" }));
-  elevationLayer.appendChild(svgEl("path", { d: "M 16 438 Q 260 450 540 432 T 944 438", class: "fa-contour-line" }));
-
-  elevationLayer.appendChild(svgEl("text", { x: 30, y: 38, class: "fa-zone-label" }, t.zones.ridge));
-  elevationLayer.appendChild(svgEl("text", { x: 30, y: 244, class: "fa-zone-label" }, t.zones.slope));
-  elevationLayer.appendChild(svgEl("text", { x: 30, y: 464, class: "fa-zone-label" }, t.zones.fog));
+  // Nested organic contour isolines (pure framing, explicitly non-metric)
+  const contourPaths = [
+    ["M 22 184 Q 210 156 420 182 T 940 168", "fa-topo-contour"],
+    ["M 22 198 Q 270 176 490 202 T 940 192", "fa-topo-contour fa-topo-contour-strong"],
+    ["M 22 218 Q 300 206 520 222 T 940 216", "fa-contour-line"],
+    ["M 22 246 Q 230 268 480 244 T 940 258", "fa-topo-contour"],
+    ["M 22 396 Q 280 422 510 398 T 940 412", "fa-topo-contour"],
+    ["M 22 418 Q 250 434 520 414 T 940 426", "fa-topo-contour fa-topo-contour-strong"],
+    ["M 22 438 Q 260 450 540 432 T 940 438", "fa-contour-line"],
+    ["M 22 478 Q 290 462 560 486 T 940 470", "fa-topo-contour"],
+    ["M 22 572 Q 310 598 590 568 T 940 584", "fa-topo-contour"],
+  ];
+  for (const [d, cls] of contourPaths) {
+    elevationLayer.appendChild(svgEl("path", { d, class: cls }));
+  }
+  // Left-edge vertical survey ruler with benchmark triangles (▲)
+  elevationLayer.appendChild(svgEl("line", { x1: 15, y1: 28, x2: 15, y2: 638, class: "fa-elev-ruler" }));
+  for (const ty of [112, 326, 540]) {
+    elevationLayer.appendChild(svgEl("polygon", { points: `15,${ty - 4} 19,${ty + 3} 11,${ty + 3}`, class: "fa-elev-tri" }));
+  }
+  elevationLayer.appendChild(svgEl("text", { x: 34, y: 38, class: "fa-zone-label" }, t.zones.ridge));
+  elevationLayer.appendChild(svgEl("text", { x: 34, y: 244, class: "fa-zone-label" }, t.zones.slope));
+  elevationLayer.appendChild(svgEl("text", { x: 34, y: 464, class: "fa-zone-label" }, t.zones.fog));
   svg.appendChild(elevationLayer);
 
   const edgeLayer = svgEl("g", { class: "fa-edges-layer" });
@@ -846,35 +1133,124 @@ export async function initFrontierAtlas(scope = document) {
   svg.appendChild(edgeLayer);
   svg.appendChild(nodeLayer);
 
-  function edgePathD(srcPos, dstPos) {
-    const mx = Math.round((srcPos.x + dstPos.x) / 2);
-    const my = Math.round((srcPos.y + dstPos.y) / 2) - 18;
-    return `M ${srcPos.x} ${srcPos.y} Q ${mx} ${my} ${dstPos.x} ${dstPos.y}`;
+  // Single reused SVG edge tooltip (zero .style.*, positioned via transform)
+  const tooltipEl = svgEl("g", { id: "fa-edge-tooltip", class: "fa-tooltip is-hidden", "pointer-events": "none" });
+  const tooltipBg = svgEl("rect", { x: 0, y: 0, width: 224, height: 50, rx: 3, class: "fa-tooltip-bg" });
+  const tooltipHead = svgEl("text", { x: 9, y: 15, class: "fa-tooltip-head" });
+  const tooltipLine1 = svgEl("text", { x: 9, y: 30, class: "fa-tooltip-body" });
+  const tooltipLine2 = svgEl("text", { x: 9, y: 42, class: "fa-tooltip-body" });
+  tooltipEl.appendChild(tooltipBg);
+  tooltipEl.appendChild(tooltipHead);
+  tooltipEl.appendChild(tooltipLine1);
+  tooltipEl.appendChild(tooltipLine2);
+  svg.appendChild(tooltipEl);
+
+  const showEdgeTooltip = (edge, srcPos, dstPos) => {
+    const srcNode = nodeById.get(edge.from);
+    const dstNode = nodeById.get(edge.to);
+    if (!srcNode || !dstNode) return;
+    tooltipHead.textContent = `${srcNode.code} → ${dstNode.code} · ${t.edgeTypes[edge.edge_type]}`;
+    const note = isEs ? edge.note_es : edge.note_en;
+    const lines = wrapSvgText(note, 38, 2);
+    tooltipLine1.textContent = lines[0] || "";
+    tooltipLine2.textContent = lines[1] || "";
+    const boxH = lines.length > 1 ? 50 : 37;
+    tooltipBg.setAttribute("height", String(boxH));
+    const mx = (srcPos.x + dstPos.x) / 2;
+    const my = (srcPos.y + dstPos.y) / 2;
+    const tx = Math.max(16, Math.min(944 - 224, Math.round(mx - 112)));
+    const ty = my > 90 ? Math.max(16, Math.round(my - boxH - 12)) : Math.min(644 - boxH, Math.round(my + 16));
+    tooltipEl.setAttribute("transform", `translate(${tx}, ${ty})`);
+    tooltipEl.classList.remove("is-hidden");
+  };
+  const hideEdgeTooltip = () => tooltipEl.classList.add("is-hidden");
+
+  // Precompute 1-hop adjacency for instant neighborhood hover preview
+  const neighborsByNode = new Map();
+  for (const n of data.nodes) neighborsByNode.set(n.id, new Set());
+  for (const e of data.edges) {
+    neighborsByNode.get(e.from)?.add(e.to);
+    neighborsByNode.get(e.to)?.add(e.from);
   }
+
+  let hoveredNodeId = null;
+  const applyHoverPreview = (nid) => {
+    hoveredNodeId = nid;
+    if (!nid) {
+      svg.classList.remove("is-hover-dim");
+      for (const g of nodeEls.values()) {
+        g.classList.remove("is-hover-focus");
+        g.classList.remove("is-neighbor");
+      }
+      for (const entry of edgeEls.values()) {
+        entry.el.classList.remove("is-hover-edge");
+      }
+      return;
+    }
+    const nbrs = neighborsByNode.get(nid) || new Set();
+    svg.classList.add("is-hover-dim");
+    for (const [id, g] of nodeEls.entries()) {
+      g.classList.toggle("is-hover-focus", id === nid);
+      g.classList.toggle("is-neighbor", nbrs.has(id));
+    }
+    for (const entry of edgeEls.values()) {
+      const touches = entry.edge.from === nid || entry.edge.to === nid;
+      entry.el.classList.toggle("is-hover-edge", touches);
+    }
+  };
 
   const edgeEls = new Map();
-  for (const edge of data.edges) {
+  data.edges.forEach((edge, idx) => {
     const src = getNodePosition(nodeById.get(edge.from), viewMode);
     const dst = getNodePosition(nodeById.get(edge.to), viewMode);
+    const dStr = trimmedEdgePathD(src, dst, idx);
+    const hit = svgEl("path", {
+      d: dStr,
+      class: "fa-edge-hit",
+      "data-edge-hit": edge.id,
+    });
     const p = svgEl("path", {
-      d: edgePathD(src, dst),
+      d: dStr,
       class: edgeClass(edge.edge_type),
       "vector-effect": "non-scaling-stroke",
-      pathLength: "1",
       "data-edge-id": edge.id,
-      "marker-end": "url(#fa-arrow)",
+      "marker-end": edgeMarkerUrl(edge.edge_type),
     });
-    p.addEventListener("animationend", () => p.classList.remove("is-edge-draw"));
-    edgeEls.set(edge.id, { el: p, edge });
+    const flow = svgEl("path", {
+      d: dStr,
+      class: "fa-quest-flow",
+      "vector-effect": "non-scaling-stroke",
+    });
+    hit.addEventListener("pointerenter", () => {
+      const curSrc = nodePosCache.get(edge.from) || getNodePosition(nodeById.get(edge.from), viewMode);
+      const curDst = nodePosCache.get(edge.to) || getNodePosition(nodeById.get(edge.to), viewMode);
+      p.classList.add("is-hover-edge");
+      showEdgeTooltip(edge, curSrc, curDst);
+    });
+    hit.addEventListener("pointerleave", () => {
+      p.classList.remove("is-hover-edge");
+      hideEdgeTooltip();
+    });
+    hit.addEventListener("click", () => {
+      selectedId = edge.to;
+      isPoked = false;
+      hideEdgeTooltip();
+      render();
+    });
+    edgeEls.set(edge.id, { el: p, hit, flow, edge, idx });
+    edgeLayer.appendChild(hit);
     edgeLayer.appendChild(p);
-  }
+    edgeLayer.appendChild(flow);
+  });
 
   const nodeEls = new Map();
+  const nodeBadges = new Map();
   const nodePosCache = new Map();
   for (const node of data.nodes) {
     const initPos = getNodePosition(node, viewMode);
     nodePosCache.set(node.id, initPos);
-    const labelText = `${node.code} · ${isEs ? node.short_es : node.short_en}`;
+    const shortLabel = isEs ? node.short_es : node.short_en;
+    const labelText = `${node.code} · ${shortLabel}`;
     const fullTitle = isEs ? node.title_es : node.title_en;
     const g = svgEl("g", {
       class: "fa-node",
@@ -887,30 +1263,71 @@ export async function initFrontierAtlas(scope = document) {
       "aria-label": `${labelText} — ${fullTitle}`,
     });
     g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 35, class: "fa-node-hit" }));
-    g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 18, class: "fa-node-halo" }));
-    g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12, class: `fa-node-circle fa-node-ring ${stateDotClass(node.epistemic_state)}` }));
 
-    const approxW = Math.max(76, labelText.length * 7.2 + 12);
+    // Razor-sharp double surveyor's reticle for active selection / hover
+    const reticle = svgEl("g", { class: "fa-node-reticle", "aria-hidden": "true" });
+    reticle.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 19, class: "fa-reticle-ring" }));
+    reticle.appendChild(svgEl("path", { d: "M 0 -22.5 V -16 M 0 16 V 22.5 M -22.5 0 H -16 M 16 0 H 22.5", class: "fa-reticle-tick" }));
+    g.appendChild(reticle);
+
+    // Checker coverage outer progress arc (r=15.5)
+    g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 15.5, class: "fa-node-cov-track", "aria-hidden": "true" }));
+    const covD = coverageArcPath(0, 0, 15.5, node.verifier_gap.checker_coverage);
+    if (covD) {
+      g.appendChild(svgEl("path", { d: covD, class: "fa-node-cov-arc", "aria-hidden": "true" }));
+    }
+
+    // Squeeze caliper ticks ([ ]) on nodes carrying a Squeeze Bar
+    if (node.squeeze) {
+      g.appendChild(svgEl("path", { d: "M -18 -5 H -21 V 5 H -18 M 18 -5 H 21 V 5 H 18", class: "fa-squeeze-tick", "aria-hidden": "true" }));
+    }
+
+    // Origin silhouette + Standing engraving treatment
+    g.appendChild(buildOriginShapeEl(node.origin, `fa-node-shape ${stateDotClass(node.epistemic_state)}`, 11.2));
+    if (node.epistemic_state === "CONJECTURE_PROPOSED") {
+      g.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 2.6, class: "fa-node-inner-dot", "aria-hidden": "true" }));
+    } else if (node.epistemic_state === "OPEN_FRONTIER") {
+      g.appendChild(svgEl("path", { d: "M -4 0 H 4 M 0 -4 V 4", class: "fa-node-inner-cross", "aria-hidden": "true" }));
+    }
+
+    // Quest expedition numbered waypoint badge (hidden until quest active)
+    const qBadge = svgEl("g", { class: "fa-quest-badge", transform: "translate(-15, -14)", "aria-hidden": "true" });
+    qBadge.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 7.2, class: "fa-quest-badge-bg" }));
+    const qNum = svgEl("text", { x: 0, y: 3, "text-anchor": "middle", class: "fa-quest-badge-num" }, "");
+    qBadge.appendChild(qNum);
+    g.appendChild(qBadge);
+    nodeBadges.set(node.id, { el: qBadge, num: qNum });
+
+    // Museum callout plaque with bold mono code + medium short name
+    const approxW = Math.max(76, labelText.length * 6.5 + 14);
     g.appendChild(svgEl("rect", {
       x: Math.round(-approxW / 2),
-      y: 15,
+      y: 16,
       width: Math.round(approxW),
-      height: 19,
-      rx: 4,
+      height: 18,
+      rx: 2,
       class: "fa-node-label-bg",
     }));
-    g.appendChild(svgEl("text", {
+    const textEl = svgEl("text", {
       x: 0,
-      y: 28,
+      y: 28.5,
       "text-anchor": "middle",
       class: "fa-node-badge",
-    }, labelText));
+    });
+    textEl.appendChild(svgEl("tspan", { class: "fa-node-code" }, node.code));
+    textEl.appendChild(svgEl("tspan", { class: "fa-node-sep" }, " · "));
+    textEl.appendChild(svgEl("tspan", { class: "fa-node-name" }, shortLabel));
+    g.appendChild(textEl);
 
     const selectNode = () => {
       selectedId = node.id;
       isPoked = false;
       render();
     };
+    g.addEventListener("pointerenter", () => applyHoverPreview(node.id));
+    g.addEventListener("pointerleave", () => applyHoverPreview(null));
+    g.addEventListener("focus", () => applyHoverPreview(node.id));
+    g.addEventListener("blur", () => { if (hoveredNodeId === node.id) applyHoverPreview(null); });
     g.addEventListener("click", selectNode);
     g.addEventListener("keydown", (ev) => {
       if (ev.key === "Enter" || ev.key === " ") {
@@ -1127,13 +1544,54 @@ export async function initFrontierAtlas(scope = document) {
 
     if (qState.quest) {
       questSummaryEl.hidden = false;
-      questSummaryEl.textContent = isEs ? qState.quest.summary_es : qState.quest.summary_en;
+      questTextEl.textContent = isEs ? qState.quest.summary_es : qState.quest.summary_en;
+      clearNode(questStepperEl);
+      const steps = qState.quest.node_ids || [];
+      const curIdx = Math.max(0, steps.indexOf(selectedId));
+      const prevBtn = el("button", { type: "button", class: "fa-btn fa-btn-compact", "aria-label": t.prevStep }, t.prevStep);
+      prevBtn.addEventListener("click", () => {
+        if (!steps.length) return;
+        selectedId = steps[(curIdx - 1 + steps.length) % steps.length];
+        isPoked = false;
+        render();
+      });
+      questStepperEl.appendChild(prevBtn);
+      steps.forEach((stepNid, sIdx) => {
+        const stepNode = nodeById.get(stepNid);
+        const pip = el("button", {
+          type: "button",
+          class: "fa-btn fa-step-pip",
+          "aria-pressed": stepNid === selectedId ? "true" : "false",
+          "aria-label": stepNode ? `${sIdx + 1}: ${stepNode.code}` : String(sIdx + 1),
+          title: stepNode ? `${stepNode.code} · ${isEs ? stepNode.short_es : stepNode.short_en}` : String(sIdx + 1),
+        }, String(sIdx + 1));
+        pip.addEventListener("click", () => {
+          selectedId = stepNid;
+          isPoked = false;
+          render();
+        });
+        questStepperEl.appendChild(pip);
+      });
+      const nextBtn = el("button", { type: "button", class: "fa-btn fa-btn-compact", "aria-label": t.nextStep }, t.nextStep);
+      nextBtn.addEventListener("click", () => {
+        if (!steps.length) return;
+        selectedId = steps[(curIdx + 1) % steps.length];
+        isPoked = false;
+        render();
+      });
+      questStepperEl.appendChild(nextBtn);
     } else {
       questSummaryEl.hidden = true;
-      questSummaryEl.textContent = "";
+      questTextEl.textContent = "";
+      clearNode(questStepperEl);
     }
 
     countEl.textContent = t.visibleCount(matched.size, data.nodes.length);
+
+    const questOrderMap = new Map();
+    if (qState.quest) {
+      (qState.quest.node_ids || []).forEach((nid, i) => questOrderMap.set(nid, i + 1));
+    }
 
     for (const [nid, g] of nodeEls.entries()) {
       const node = nodeById.get(nid);
@@ -1159,18 +1617,24 @@ export async function initFrontierAtlas(scope = document) {
       g.classList.toggle("is-selected", isSel);
       g.classList.toggle("is-dimmed", !matched.has(nid));
       g.classList.toggle("is-quest-node", Boolean(qState.nodeIds && qState.nodeIds.has(nid)));
+      const badgeEntry = nodeBadges.get(nid);
+      if (badgeEntry) {
+        const stepNum = questOrderMap.get(nid);
+        badgeEntry.el.classList.toggle("is-visible", Boolean(stepNum));
+        badgeEntry.num.textContent = stepNum ? String(stepNum) : "";
+      }
     }
 
     for (const [eid, entry] of edgeEls.entries()) {
-      const { el: p, edge } = entry;
+      const { el: p, hit, flow, edge, idx } = entry;
       if (modeChanged) {
         const srcPos = nodePosCache.get(edge.from) || getNodePosition(nodeById.get(edge.from), viewMode);
         const dstPos = nodePosCache.get(edge.to) || getNodePosition(nodeById.get(edge.to), viewMode);
-        p.setAttribute("d", edgePathD(srcPos, dstPos));
-        if (canAnimate()) {
-          p.classList.remove("is-edge-draw");
-          p.classList.add("is-edge-draw");
-        }
+        const dStr = trimmedEdgePathD(srcPos, dstPos, idx);
+        p.setAttribute("d", dStr);
+        hit.setAttribute("d", dStr);
+        flow.setAttribute("d", dStr);
+        hideEdgeTooltip();
       }
       const inQuest = qState.edgeIds.has(eid);
       const touchesSel = edge.from === selectedId || edge.to === selectedId;
@@ -1178,6 +1642,7 @@ export async function initFrontierAtlas(scope = document) {
       p.classList.toggle("is-quest", inQuest);
       p.classList.toggle("is-connected", !qState.quest && touchesSel);
       p.classList.toggle("is-dimmed", qState.quest ? !inQuest : !bothVisible && !touchesSel);
+      flow.classList.toggle("is-quest-active", inQuest);
     }
 
     const activeNode = nodeById.get(selectedId) || data.nodes[0];
