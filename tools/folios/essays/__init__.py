@@ -1,4 +1,4 @@
-"""Cross-Scale Featured Essays (ES.01–ES.15) for Informatico.ai."""
+"""Cross-Scale Featured Essays (ES.01–ES.16) for Informatico.ai."""
 from __future__ import annotations
 
 from .e01_mesoscopic import ESSAY as E01
@@ -16,7 +16,8 @@ from .e12_cycle_affinity_gates import ESSAY as E12
 from .e13_embedding_steric_sieve import ESSAY as E13
 from .e14_porosity_throat_sieve import ESSAY as E14
 from .e15_diffusive_lag_sieve import ESSAY as E15
+from .e16_damping_paradox_resonance_sieve import ESSAY as E16
 
-ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15)
+ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16)
 
-__all__ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "ESSAYS"]
+__all__ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "ESSAYS"]

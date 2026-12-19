@@ -5502,6 +5502,20 @@
     "unclassified": 19,
     "year": 2006
   },
+  "scite:10.1016/j.engstruct.2005.09.018": {
+    "citing_publications": 493,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Engineering Structures",
+    "mentioning": 241,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Fiber Bragg grating sensors for structural health monitoring of Tsing Ma bridge: Background and experimental observation",
+    "total_smart_citations": 244,
+    "unclassified": 2,
+    "year": 2006
+  },
   "scite:10.1016/j.ijmecsci.2009.05.003": {
     "citing_publications": 118,
     "contrasting": 0,
@@ -5517,16 +5531,17 @@
     "year": 2009
   },
   "scite:10.1016/j.jcp.2018.10.045": {
-    "citing_publications": 25907,
+    "citing_publications": 30872,
     "contrasting": 4,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-19",
     "found": true,
     "journal": "Journal of Computational Physics",
-    "mentioning": 13014,
+    "mentioning": 13947,
     "retracted": false,
-    "supporting": 65,
+    "supporting": 70,
     "title": "Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations",
-    "total_smart_citations": 13113,
+    "total_smart_citations": 14051,
+    "unclassified": 30,
     "year": 2019
   },
   "scite:10.1016/j.jobe.2019.100867": {
@@ -5634,6 +5649,20 @@
     "total_smart_citations": 298,
     "unclassified": 7,
     "year": 1995
+  },
+  "scite:10.1017/dce.2024.4": {
+    "citing_publications": 64,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Data-Centric Engineering",
+    "mentioning": 21,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Physics-informed neural networks for structural health monitoring: a case study for Kirchhoff-Love plates",
+    "total_smart_citations": 21,
+    "unclassified": 0,
+    "year": 2024
   },
   "scite:10.1017/fmp.2017.1": {
     "citing_publications": 498,
@@ -6060,6 +6089,62 @@
     "total_smart_citations": 4681,
     "unclassified": 9
   },
+  "scite:10.1061/(ASCE)0733-9399(1994)120:8(1718)": {
+    "citing_publications": 195,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Journal of Engineering Mechanics",
+    "mentioning": 61,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Identification of Aeroelastic Parameters of Flexible Bridges",
+    "total_smart_citations": 62,
+    "unclassified": 1,
+    "year": 1994
+  },
+  "scite:10.1061/(ASCE)0733-9445(1996)122:7(716)": {
+    "citing_publications": 317,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Journal of Structural Engineering",
+    "mentioning": 85,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Coupled Flutter and Buffeting Analysis of Long-Span Bridges",
+    "total_smart_citations": 86,
+    "unclassified": 1,
+    "year": 1996
+  },
+  "scite:10.1061/(ASCE)BE.1943-5592.0000181": {
+    "citing_publications": 225,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Journal of Bridge Engineering",
+    "mentioning": 69,
+    "retracted": false,
+    "supporting": 3,
+    "title": "Fatigue Evaluation of Rib-to-Deck Welded Joints of Orthotropic Steel Bridge Deck",
+    "total_smart_citations": 72,
+    "unclassified": 0,
+    "year": 2011
+  },
+  "scite:10.1061/(ASCE)BE.1943-5592.0000645": {
+    "citing_publications": 72,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Journal of Bridge Engineering",
+    "mentioning": 24,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Aerodynamic Stabilization Mechanism of a Twin Box Girder with Various Slot Widths",
+    "total_smart_citations": 25,
+    "unclassified": 0,
+    "year": 2015
+  },
   "scite:10.1061/(asce)0733-9429(1998)124:5(522)": {
     "citing_publications": 134,
     "contrasting": 0,
@@ -6115,6 +6200,20 @@
     "total_smart_citations": 57,
     "unclassified": 0,
     "year": 2021
+  },
+  "scite:10.1061/JMCEA3.0001526": {
+    "citing_publications": 1027,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Journal of the Engineering Mechanics Division",
+    "mentioning": 160,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Airfoil and Bridge Deck Flutter Derivatives",
+    "total_smart_citations": 162,
+    "unclassified": 2,
+    "year": 1971
   },
   "scite:10.1063/1.329270": {
     "citing_publications": 592,
@@ -6183,6 +6282,20 @@
     "total_smart_citations": 783,
     "unclassified": 0,
     "year": 2013
+  },
+  "scite:10.1073/pnas.1517384113": {
+    "citing_publications": 7384,
+    "contrasting": 1,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "mentioning": 5136,
+    "retracted": false,
+    "supporting": 26,
+    "title": "Discovering governing equations from data by sparse identification of nonlinear dynamical systems",
+    "total_smart_citations": 5186,
+    "unclassified": 23,
+    "year": 2016
   },
   "scite:10.1073/pnas.1815287115": {
     "citing_publications": 284,
@@ -7338,6 +7451,20 @@
     "unclassified": 39,
     "year": 1960
   },
+  "scite:10.1119/1.16590": {
+    "citing_publications": 512,
+    "contrasting": 0,
+    "fetched": "2026-12-19",
+    "found": true,
+    "journal": "American Journal of Physics",
+    "mentioning": 203,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Resonance, Tacoma Narrows bridge failure, and undergraduate physics textbooks",
+    "total_smart_citations": 214,
+    "unclassified": 7,
+    "year": 1991
+  },
   "scite:10.1121/1.1901884": {
     "citing_publications": 146,
     "contrasting": 0,
@@ -7732,16 +7859,16 @@
     "year": 2020
   },
   "scite:10.1162/qss_a_00146": {
-    "citing_publications": 196,
+    "citing_publications": 247,
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-19",
     "found": true,
     "journal": "Quantitative Science Studies",
-    "mentioning": 83,
+    "mentioning": 88,
     "retracted": false,
     "supporting": 1,
     "title": "scite: A smart citation index that displays the context of citations and classifies their intent using deep learning",
-    "total_smart_citations": 86,
+    "total_smart_citations": 91,
     "unclassified": 2,
     "year": 2021
   },

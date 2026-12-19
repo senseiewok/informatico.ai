@@ -1166,6 +1166,127 @@ def generate_essay_plates() -> dict[str, str]:
     p15_bytes = _encode_png(w, h, b15)
     (PLATES_DIR / "essay15.png").write_bytes(p15_bytes)
     hashes["essay15"] = hashlib.sha256(p15_bytes).hexdigest()[:8]
+
+    # Plate 16: essay16.png (Damping Paradoxes, Critical Coupling & Den Hartog Fixed Points: zero text, Okabe-Ito triptych)
+    b16 = _make_canvas(w, h, stone)
+    _fill_rect(b16, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b16, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b16, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+
+    # Left panel: 1-DOF Kelvin-Voigt T(r, zeta) for zeta=0.1 (blue) vs zeta=1.0 (vermillion) crossing at r=sqrt(2)
+    kx0, kx1, ky0, ky1 = 92.0, 544.0, 96.0, 534.0
+    for gx in range(156, 540, 76):
+        _draw_line(b16, w, h, float(gx), ky0, float(gx), ky1, 1.0, rule, 0.55)
+    for gy in range(150, 530, 76):
+        _draw_line(b16, w, h, kx0, float(gy), kx1, float(gy), 1.0, rule, 0.55)
+    _draw_line(b16, w, h, kx0, ky1, kx1, ky1, 2.6, ink, 0.9)
+    _draw_line(b16, w, h, kx0, ky0, kx0, ky1, 2.6, ink, 0.9)
+
+    def _kpx(rv: float) -> float:
+        return kx0 + ((rv - 0.2) / 3.3) * (kx1 - kx0)
+
+    def _kpy(tv: float) -> float:
+        return ky1 - (min(3.2, tv) / 3.2) * (ky1 - ky0)
+
+    # Crossover guides at r = sqrt(2) and T = 1.0
+    x_sqrt2 = _kpx(math.sqrt(2.0))
+    y_t1 = _kpy(1.0)
+    for dy_i in range(int(ky0), int(ky1), 16):
+        _draw_line(b16, w, h, x_sqrt2, float(dy_i), x_sqrt2, float(min(ky1, dy_i + 9)), 2.0, ink, 0.45)
+    for dx_i in range(int(kx0), int(kx1), 16):
+        _draw_line(b16, w, h, float(dx_i), y_t1, float(min(kx1, dx_i + 9)), y_t1, 2.0, ink, 0.45)
+
+    # Curves for zeta=0.1 (oi_blue), zeta=0.5 (oi_green), zeta=1.0 (oi_vermillion), and naive skyhook zeta=1.0 (dashed amber)
+    for zv, col_z, lw_z in ((0.1, oi_blue, 4.6), (0.5, oi_green, 3.0), (1.0, oi_vermillion, 4.4)):
+        prev_pt = None
+        for step_i in range(140):
+            rv = 0.2 + (step_i / 139.0) * 3.3
+            r2 = rv * rv
+            d2 = (2.0 * zv * rv) ** 2
+            tv = math.sqrt((1.0 + d2) / ((1.0 - r2) ** 2 + d2))
+            pt = (_kpx(rv), _kpy(tv))
+            if prev_pt is not None:
+                _draw_line(b16, w, h, prev_pt[0], prev_pt[1], pt[0], pt[1], lw_z, col_z, 0.94)
+            prev_pt = pt
+
+    # Highlight vertical penalty bar at r = 3 (T=0.1454 vs T=0.6083) and crossover disc at (sqrt(2), 1)
+    x_r3 = _kpx(3.0)
+    y_r3_l = _kpy(math.sqrt(34.0 / 1609.0))
+    y_r3_c = _kpy(math.sqrt(0.37))
+    _draw_line(b16, w, h, x_r3, y_r3_c, x_r3, y_r3_l, 5.2, oi_amber, 0.95)
+    for mx, my, col_m in (
+        (x_sqrt2, y_t1, ink),
+        (x_r3, y_r3_l, oi_blue),
+        (x_r3, y_r3_c, oi_vermillion),
+    ):
+        _draw_disc(b16, w, h, mx, my, 11.5, vellum)
+        _draw_ring(b16, w, h, mx, my, 11.5, 3.6, col_m)
+        _draw_disc(b16, w, h, mx, my, 4.8, col_m)
+
+    # Right-top panel: Single-port critical coupling A(gamma_i / gamma_r) over log10(ratio) in [-1, +1]
+    rx0, rx1, ry_top, ry_mid = 668.0, 1126.0, 82.0, 294.0
+    _fill_rect(b16, w, h, int(rx0), int(ry_top), int(rx1), int(ry_mid), stone, 0.45)
+    _draw_line(b16, w, h, rx0, ry_mid, rx1, ry_mid, 2.2, ink, 0.85)
+    _draw_line(b16, w, h, rx0, ry_top, rx0, ry_mid, 2.2, ink, 0.85)
+    rmid_x = 0.5 * (rx0 + rx1)
+    _draw_line(b16, w, h, rmid_x, ry_top, rmid_x, ry_mid, 2.0, oi_green, 0.65)
+    y_a75 = ry_mid - 0.75 * (ry_mid - ry_top - 14.0)
+    for dx_i in range(int(rx0), int(rx1), 16):
+        _draw_line(b16, w, h, float(dx_i), y_a75, float(min(rx1, dx_i + 9)), y_a75, 2.0, oi_amber, 0.85)
+    prev_cc = None
+    for step_i in range(100):
+        lg = -1.0 + (step_i / 99.0) * 2.0
+        rat = 10.0 ** lg
+        av = (4.0 * rat) / ((1.0 + rat) ** 2)
+        px = rx0 + ((lg + 1.0) / 2.0) * (rx1 - rx0)
+        py = ry_mid - av * (ry_mid - ry_top - 14.0)
+        if prev_cc is not None:
+            _draw_line(b16, w, h, prev_cc[0], prev_cc[1], px, py, 4.6, oi_blue, 0.95)
+        prev_cc = (px, py)
+    for rat_m, col_m in ((1.0 / 9.0, oi_amber), (1.0, oi_green), (9.0, oi_vermillion)):
+        lg_m = math.log10(rat_m)
+        av_m = (4.0 * rat_m) / ((1.0 + rat_m) ** 2)
+        px_m = rx0 + ((lg_m + 1.0) / 2.0) * (rx1 - rx0)
+        py_m = ry_mid - av_m * (ry_mid - ry_top - 14.0)
+        _draw_disc(b16, w, h, px_m, py_m, 10.5, vellum)
+        _draw_ring(b16, w, h, px_m, py_m, 10.5, 3.2, col_m)
+        _draw_disc(b16, w, h, px_m, py_m, 4.5, col_m)
+
+    # Right-bottom panel: 2-DOF Den Hartog absorber (mu=0.1, f=10/11) curves passing through fixed points P, Q
+    dy0, dy1 = 352.0, 548.0
+    _draw_line(b16, w, h, rx0, dy1, rx1, dy1, 2.4, ink, 0.9)
+    _draw_line(b16, w, h, rx0, dy0, rx0, dy1, 2.4, ink, 0.9)
+    mu_p = 0.1
+    f_p = 1.0 / (1.0 + mu_p)
+    f2_p = f_p * f_p
+    y_fp = dy1 - (math.sqrt(21.0) / 10.0) * (dy1 - dy0)
+    for dx_i in range(int(rx0), int(rx1), 16):
+        _draw_line(b16, w, h, float(dx_i), y_fp, float(min(rx1, dx_i + 9)), y_fp, 2.0, oi_amber, 0.85)
+    for z2_v, col_z2, lw_z2 in ((0.06, oi_amber, 3.2), (1.20, oi_vermillion, 3.2), (0.184637, oi_green, 4.6)):
+        prev_dh = None
+        for step_i in range(110):
+            rv = 0.55 + (step_i / 109.0) * 0.80
+            r2 = rv * rv
+            zt = (2.0 * z2_v * f_p * rv) ** 2
+            num_h = (f2_p - r2) ** 2 + zt
+            den_h = ((1.0 - r2) * (f2_p - r2) - mu_p * f2_p * r2) ** 2 + zt * ((1.0 - (1.0 + mu_p) * r2) ** 2)
+            hv = math.sqrt(num_h / max(den_h, 1e-12))
+            px = rx0 + ((rv - 0.55) / 0.80) * (rx1 - rx0)
+            py = dy1 - (min(10.0, hv) / 10.0) * (dy1 - dy0)
+            if prev_dh is not None:
+                _draw_line(b16, w, h, prev_dh[0], prev_dh[1], px, py, lw_z2, col_z2, 0.94)
+            prev_dh = (px, py)
+    r_p_p = math.sqrt((1.0 / 1.1) * (1.0 - math.sqrt(0.1 / 2.1)))
+    r_q_p = math.sqrt((1.0 / 1.1) * (1.0 + math.sqrt(0.1 / 2.1)))
+    for rf_m in (r_p_p, r_q_p):
+        px_m = rx0 + ((rf_m - 0.55) / 0.80) * (rx1 - rx0)
+        _draw_disc(b16, w, h, px_m, y_fp, 10.0, vellum)
+        _draw_ring(b16, w, h, px_m, y_fp, 10.0, 3.4, oi_blue)
+        _draw_disc(b16, w, h, px_m, y_fp, 4.4, oi_blue)
+
+    p16_bytes = _encode_png(w, h, b16)
+    (PLATES_DIR / "essay16.png").write_bytes(p16_bytes)
+    hashes["essay16"] = hashlib.sha256(p16_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2218,6 +2339,126 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "damping_resonance_sieve":
+        svg_aria_en = (
+            "Three-zone damping paradox observatory: 1-DOF Kelvin-Voigt transmissibility crossover at r equals square root of two, "
+            "single-port critical coupling absorption bell curve, and 2-DOF Den Hartog fixed-point curves"
+        )
+        svg_aria_es = (
+            "Observatorio de tres zonas de paradojas de amortiguamiento: cruce de transmisibilidad Kelvin-Voigt en raíz de dos, "
+            "curva de acoplamiento crítico de un puerto y puntos fijos de Den Hartog en dos grados de libertad"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+        # Zone 1: static reference curves for zeta=0.1 (light) and zeta=1.0 (critical), r in [0.4, 3.5], T in [0, 3.0]
+        kv_light_pts, kv_crit_pts = [], []
+        for idx_k in range(63):
+            rv = 0.4 + (idx_k / 62.0) * 3.1
+            kx = 32.0 + ((rv - 0.4) / 3.1) * 228.0
+            r2 = rv * rv
+            d_l = (2.0 * 0.1 * rv) ** 2
+            d_c = (2.0 * 1.0 * rv) ** 2
+            tl = math.sqrt((1.0 + d_l) / ((1.0 - r2) ** 2 + d_l))
+            tc = math.sqrt((1.0 + d_c) / ((1.0 - r2) ** 2 + d_c))
+            kv_light_pts.append(f"{kx:.1f},{250.0 - (min(3.0, tl) / 3.0) * 202.0:.1f}")
+            kv_crit_pts.append(f"{kx:.1f},{250.0 - (min(3.0, tc) / 3.0) * 202.0:.1f}")
+        kv_light_poly = " ".join(kv_light_pts)
+        kv_crit_poly = " ".join(kv_crit_pts)
+
+        # Zone 2: single-port absorption A(ratio) over log10(gamma_i/gamma_r) in [-1, 1]
+        cc_pts = []
+        for idx_c in range(41):
+            lg = -1.0 + (idx_c / 40.0) * 2.0
+            rat = 10.0 ** lg
+            av = (4.0 * rat) / ((1.0 + rat) ** 2)
+            cx_v = 304.0 + ((lg + 1.0) / 2.0) * 232.0
+            cy_v = 128.0 - av * 86.0
+            cc_pts.append(f"{cx_v:.1f},{cy_v:.1f}")
+        cc_poly = " ".join(cc_pts)
+
+        # Zone 3: 2-DOF Den Hartog curve for default zeta2 = 0.20, mu = 0.1, f = 10/11, r in [0.55, 1.35], H1 in [0, 10]
+        mu_i = 0.1
+        f_i = 1.0 / 1.1
+        f2_i = f_i * f_i
+        dh_pts = []
+        for idx_d in range(55):
+            rv = 0.55 + (idx_d / 54.0) * 0.80
+            r2 = rv * rv
+            zt = (2.0 * 0.20 * f_i * rv) ** 2
+            hv = math.sqrt(((f2_i - r2) ** 2 + zt) / max(((1.0 - r2) * (f2_i - r2) - mu_i * f2_i * r2) ** 2 + zt * ((1.0 - 1.1 * r2) ** 2), 1e-12))
+            dx_v = 304.0 + ((rv - 0.55) / 0.80) * 232.0
+            dy_v = 276.0 - (min(10.0, hv) / 10.0) * 88.0
+            dh_pts.append(f"{dx_v:.1f},{dy_v:.1f}")
+        dh_poly = " ".join(dh_pts)
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="damping_resonance_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Damping Paradox, Critical Coupling &amp; Fixed-Point Observatory · ES.16" data-es="Observatorio Interactivo de Amortiguamiento, Acoplamiento Crítico y Puntos Fijos · ES.16">Interactive Damping Paradox, Critical Coupling &amp; Fixed-Point Observatory · ES.16</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Kelvin–Voigt r = √2 Crossover, Single-Port γ_i = γ_r Match &amp; Den Hartog Fixed Points" data-es="Cruce Kelvin–Voigt en r = √2, Acoplamiento γ_i = γ_r y Puntos Fijos de Den Hartog">Kelvin–Voigt r = √2 Crossover, Single-Port γ_i = γ_r Match &amp; Den Hartog Fixed Points</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · 1-DOF T(r, ζ) &amp; r = √2 Crossover" data-es="1 · 1-GDL T(r, ζ) y Cruce r = √2">1 · 1-DOF T(r, ζ) &amp; r = √2 Crossover</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="106.6" y1="48" x2="106.6" y2="250" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="32" y1="182.7" x2="260" y2="182.7" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="32" y1="216.3" x2="260" y2="216.3" stroke="var(--tp-minium)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <polyline points="{kv_light_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
+          <polyline points="{kv_crit_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline data-dr-kv-curve points="{kv_crit_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.8"/>
+          <line data-dr-kv-gap x1="223.2" y1="209.0" x2="223.2" y2="243.3" stroke="var(--tp-sienna)" stroke-width="2.4"/>
+          <circle data-dr-naive-dot cx="223.2" cy="243.3" r="4.6" fill="var(--tp-sienna)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <circle data-dr-kv-dot cx="223.2" cy="209.0" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="kv_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5">T = 0.6083 · T² = 0.3700 (r = 3.00)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Single-Port A(γ_i / γ_r) &amp; Γ" data-es="2 · Un Puerto A(γ_i / γ_r) y Γ">2 · Single-Port A(γ_i / γ_r) &amp; Γ</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="420" y1="42" x2="420" y2="128" stroke="var(--tp-verdigris)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="304" y1="63.5" x2="536" y2="63.5" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{cc_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <circle data-dr-cc-dot cx="530.7" cy="97.0" r="5.4" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="cc_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5">A = 0.360 · Γ = -0.80 (9:1)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · 2-DOF Den Hartog Fixed Points (μ = 0.1)" data-es="3 · Puntos Fijos Den Hartog (μ = 0.1)">3 · 2-DOF Den Hartog Fixed Points (μ = 0.1)</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="235.7" x2="536" y2="235.7" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline data-dr-dh-curve points="{dh_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle cx="389.0" cy="235.7" r="4.6" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <circle cx="449.7" cy="235.7" r="4.6" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="1.4"/>
+          <text data-cs-read="dh_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="peak H₁ = 4.65 · FP = 4.58 (ζ₂ = 0.20)" data-es="pico H₁ = 4.65 · PF = 4.58 (ζ₂ = 0.20)">peak H₁ = 4.65 · FP = 4.58 (ζ₂ = 0.20)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="1-DOF frequency ratio r = ω / ω₀" data-es="Razón de frecuencia 1-GDL r = ω / ω₀">1-DOF frequency ratio r = ω / ω₀</span>
+            <strong data-cs-read="freq_r">3.00 (r² = 9.00)</strong>
+            <input type="range" min="0.40" max="3.50" step="0.05" value="3.00" data-cs-input="freq_r">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="1-DOF Kelvin–Voigt damping ratio ζ" data-es="Amortiguamiento Kelvin–Voigt 1-GDL ζ">1-DOF Kelvin–Voigt damping ratio ζ</span>
+            <strong data-cs-read="zeta1">1.00</strong>
+            <input type="range" min="0.10" max="1.50" step="0.05" value="1.00" data-cs-input="zeta1">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="2-DOF absorber damping ζ₂ (μ = 0.1, f = 10/11)" data-es="Amortiguamiento del absorbedor ζ₂ (μ = 0.1, f = 10/11)">2-DOF absorber damping ζ₂ (μ = 0.1, f = 10/11)</span>
+            <strong data-cs-read="zeta2">0.20</strong>
+            <input type="range" min="0.02" max="2.00" step="0.02" value="0.20" data-cs-input="zeta2">
+          </label>
+          <button type="button" class="tp-cta" data-cs-ccmode="undercoupled" aria-pressed="false" data-en="Single-Port Ratio: γ_i/γ_r = 9:1 (Undercoupled) ⇄ Cycle" data-es="Razón de Un Puerto: γ_i/γ_r = 9:1 (Subacoplado) ⇄ Cambiar">Single-Port Ratio: γ_i/γ_r = 9:1 (Undercoupled) ⇄ Cycle</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="1-DOF Isolation (T² ≤ 0.25):" data-es="Aislamiento 1-GDL (T² ≤ 0.25):">1-DOF Isolation (T² ≤ 0.25):</span> <strong data-cs-read="kv_gate" data-en="T² = 0.3700 &gt; 0.25 (FAIL · 4.18× vs ζ=0.1)" data-es="T² = 0.3700 &gt; 0.25 (FALLA · 4.18× vs ζ=0.1)">T² = 0.3700 &gt; 0.25 (FAIL · 4.18× vs ζ=0.1)</strong></div>
+            <div><span data-en="Single-Port Coupling (A ≥ 0.75):" data-es="Acoplamiento Un Puerto (A ≥ 0.75):">Single-Port Coupling (A ≥ 0.75):</span> <strong data-cs-read="cc_gate" data-en="A = 0.360 &lt; 0.75 (FAIL · Γ = -0.80)" data-es="A = 0.360 &lt; 0.75 (FALLA · Γ = -0.80)">A = 0.360 &lt; 0.75 (FAIL · Γ = -0.80)</strong></div>
+            <div><span data-en="Den Hartog Peak (≥ √21 = 4.58):" data-es="Pico Den Hartog (≥ √21 = 4.58):">Den Hartog Peak (≥ √21 = 4.58):</span> <strong data-cs-read="dh_gate" data-en="peak 4.65 · H₁(r_P,r_Q) = 4.58 (BALANCED)" data-es="pico 4.65 · H₁(r_P,r_Q) = 4.58 (BALANCEADO)">peak 4.65 · H₁(r_P,r_Q) = 4.58 (BALANCED)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Skyhook / Monotone-Friction Defect" data-es="Alternar Defecto Skyhook / Fricción Monótona">Toggle Naive Skyhook / Monotone-Friction Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2551,12 +2792,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     cards_m3 = render_essay_cards(essays[6:9], rel_res, is_es=is_es)
     cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
     cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
+    cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
     aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
     aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
+    aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
 
     m2_section = ""
     if essays[3:6]:
@@ -2610,6 +2853,19 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </div>
     </section>"""
 
+    m6_section = ""
+    if essays[15:18]:
+        m6_section = f"""
+    <section class="tp-issue-rack" aria-label="{aria_rack6}">
+      <div class="tp-section-head">
+        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16" data-es="Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia · ES.16">Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16</p>
+        <h2 class="tp-h2" data-en="High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points" data-es="Cruce de Alta Frecuencia, Acoplamiento Crítico y Puntos Fijos del Absorbedor">High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points</h2>
+      </div>
+      <div class="tp-rack-grid">
+{cards_m6}
+      </div>
+    </section>"""
+
     return f"""{head}
 <body class="tp-body tp-page-hub">
 {B.render_masthead(rel_res, "physics", lang)}
@@ -2622,14 +2878,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 15 Standalone Essays · Five Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 15 Ensayos Independientes · Cinco Movimientos y Verificación Formal">Featured Synthesis · 15 Standalone Essays · Five Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 16 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Fifteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, and parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes." data-es="Quince ensayos independientes en cinco movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, y el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros y membranas biológicas a nanoescala.">Fifteen standalone essays in five movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, and parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes." data-es="Dieciséis ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, y el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas y membranas biológicas a nanoescala.">Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="diffusive-lag-penetration-sieve/" data-en="Read Movement V · ES.15 Diffusive Lag &amp; Reaction Sieves →" data-es="Leer Movimiento V · ES.15 Rezago Difusivo y Cribas →">Read Movement V · ES.15 Diffusive Lag &amp; Reaction Sieves →</a>
+        <a class="tp-cta" href="damping-paradox-resonance-sieve/" data-en="Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →" data-es="Leer Movimiento VI · ES.16 Paradojas de Amortiguamiento →">Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
@@ -2641,7 +2897,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       <div class="tp-rack-grid">
 {cards_m1}
       </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}
+    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
