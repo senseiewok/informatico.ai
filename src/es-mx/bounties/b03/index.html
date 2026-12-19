@@ -635,14 +635,33 @@
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b03" aria-label="Interactive Bounty Proof Workbench for B.03">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+        <section class="tp-playground" data-playground-slug="b03" data-playground-pillar="bounties" data-playground-archetype="sandbox" aria-labelledby="tp-pg-title-b03">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Carbon Slab Sandbox · SIMP Mineralized Concrete" data-es="Taller de Losa · Concreto Mineralizado SIMP">Taller de Losa · Concreto Mineralizado SIMP</span>
+            <h3 id="tp-pg-title-b03" class="tp-pg-title" data-en="Carve Dead Concrete &amp; Lock In Carbon — Stay Under 45 kg CO₂e/m²" data-es="Recorta Concreto Inútil y Captura Carbono — Bajo 45 kg CO₂e/m²">Recorta Concreto Inútil y Captura Carbono — Bajo 45 kg CO₂e/m²</h3>
+            <div class="tp-pg-prompt" data-en="Click cells in the beam cross-section (or choose Solid / SIMP Arch / Mineralized) to trim weight while keeping the slab stiff and cutting net carbon." data-es="Haz clic en la sección de la viga (o elige Sólida / Arco SIMP / Mineralizada) para quitar peso innecesario y bajar la huella de carbono.">Haz clic en la sección de la viga (o elige Sólida / Arco SIMP / Mineralizada) para quitar peso innecesario y bajar la huella de carbono.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Taller interactivo de topología en losa de concreto que equilibra rigidez y CO2e neto por metro cuadrado." data-aria-en="Interactive concrete slab topology sandbox balancing structural stiffness against net CO2e per square meter." data-aria-es="Taller interactivo de topología en losa de concreto que equilibra rigidez y CO2e neto por metro cuadrado."></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.03">
-            <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.03 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
+          <div class="tp-pg-bar" role="group" aria-label="Controles del simulador interactivo" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="b03">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b03" aria-label="Interactive Bounty Proof Workbench for B.03">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.03">
+                <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.03 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
       <!-- Panel 1: Trabecular SIMP Slab & Mineralization -->
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.03 · TRABECULAR SIMP SLAB &amp; MINERALIZATION</text>
@@ -689,25 +708,25 @@
       <text data-bw-bar-val="3" x="855" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--tp-prussian)">PASS</text>
       <text x="855" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Stage 4</text>
     </svg>
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.03) — All 4 stage invariants satisfied (bounties/bounty_e1_simp_carbon_slab.py)." data-es="Régimen de Referencia Verificado (B.03) — Las 4 etapas e invariantes se cumplen (bounties/bounty_e1_simp_carbon_slab.py).">Régimen de Referencia Verificado (B.03) — Las 4 etapas e invariantes se cumplen (bounties/bounty_e1_simp_carbon_slab.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-b03">
-                <span>SIMP Volume Fraction V / V₀</span>
-                <span data-bw-val="0" data-unit="V/V₀ = ">V/V₀ = 0.35</span>
-              </label>
-              <input id="tp-bw-s0-b03" data-bw-slider="0" type="range" min="0.2" max="0.7" step="0.01" value="0.35">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-b03">
-                <span>Mineralized CO₂ Uptake (kg/m²)</span>
-                <span data-bw-val="1" data-unit="m_CO₂ = ">m_CO₂ = 12.4</span>
-              </label>
-              <input id="tp-bw-s1-b03" data-bw-slider="1" type="range" min="0.0" max="20.0" step="0.4" value="12.4">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.03) — All 4 stage invariants satisfied (bounties/bounty_e1_simp_carbon_slab.py)." data-es="Régimen de Referencia Verificado (B.03) — Las 4 etapas e invariantes se cumplen (bounties/bounty_e1_simp_carbon_slab.py).">Régimen de Referencia Verificado (B.03) — Las 4 etapas e invariantes se cumplen (bounties/bounty_e1_simp_carbon_slab.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-b03">
+                    <span>SIMP Volume Fraction V / V₀</span>
+                    <span data-bw-val="0" data-unit="V/V₀ = ">V/V₀ = 0.35</span>
+                  </label>
+                  <input id="tp-bw-s0-b03" data-bw-slider="0" type="range" min="0.2" max="0.7" step="0.01" value="0.35">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-b03">
+                    <span>Mineralized CO₂ Uptake (kg/m²)</span>
+                    <span data-bw-val="1" data-unit="m_CO₂ = ">m_CO₂ = 12.4</span>
+                  </label>
+                  <input id="tp-bw-s1-b03" data-bw-slider="1" type="range" min="0.0" max="20.0" step="0.4" value="12.4">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-bw-readout-box="0" data-alert="false">
             <span class="tp-readout-k">Net Embodied Carbon e_net (Model)</span>
             <span class="tp-readout-v" data-bw-readout="0">39.40 kg CO₂e/m² (&lt; 45.0 folio target)</span>
@@ -724,8 +743,10 @@
             <span class="tp-readout-k">Verifier Verdict (Worked Example)</span>
             <span class="tp-readout-v" data-bw-readout="3">PASS · SUB-45 KG CO₂E/M²</span>
           </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b03" aria-labelledby="ch-iii-2-heading-b03">
           <h3 id="ch-iii-2-heading-b03" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>

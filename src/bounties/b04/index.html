@@ -635,14 +635,33 @@
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b04" aria-label="Interactive Bounty Proof Workbench for B.04">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+        <section class="tp-playground" data-playground-slug="b04" data-playground-pillar="bounties" data-playground-archetype="toy" aria-labelledby="tp-pg-title-b04">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Vault &amp; Roof Toy · Zero-Rebar Arch + Sky Cooling" data-es="Bóveda y Techo · Arco sin Acero + Enfriamiento Radiativo">Vault &amp; Roof Toy · Zero-Rebar Arch + Sky Cooling</span>
+            <h3 id="tp-pg-title-b04" class="tp-pg-title" data-en="Raise the Clay Vault &amp; Brighten the Roof — Less Thrust, Cooler Air" data-es="Eleva la Bóveda y Aclara el Techo — Menos Empuje, Más Fresco">Raise the Clay Vault &amp; Brighten the Roof — Less Thrust, Cooler Air</h3>
+            <div class="tp-pg-prompt" data-en="Slide vault crown rise (1.5–5.5 m) to shrink sideways thrust without rebar, and brighten roof albedo to bounce solar heat away." data-es="Ajusta la altura de la bóveda (1.5–5.5 m) para reducir el empuje lateral sin acero y sube la reflectancia del techo para bajar el calor.">Slide vault crown rise (1.5–5.5 m) to shrink sideways thrust without rebar, and brighten roof albedo to bounce solar heat away.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive masonry vault and sky-cooling roof explorer showing thrust arrows and reflected solar rays." data-aria-en="Interactive masonry vault and sky-cooling roof explorer showing thrust arrows and reflected solar rays." data-aria-es="Explorador interactivo de bóveda de ladrillo y techo reflectante con flechas de empuje y rayos solares."></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.04">
-            <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.04 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="b04">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b04" aria-label="Interactive Bounty Proof Workbench for B.04">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.04">
+                <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.04 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
       <!-- Panel 1: 16 m Funicular Vault & Sky Cooling -->
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.04 · 16 m FUNICULAR VAULT &amp; SKY COOLING</text>
@@ -688,25 +707,25 @@
       <text data-bw-bar-val="3" x="855" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--tp-prussian)">PASS</text>
       <text x="855" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Stage 4</text>
     </svg>
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.04) — All 4 stage invariants satisfied (bounties/bounty_a1_graphic_statics_sky_cooling.py)." data-es="Régimen de Referencia Verificado (B.04) — Las 4 etapas e invariantes se cumplen (bounties/bounty_a1_graphic_statics_sky_cooling.py).">Verified Benchmark Regime (B.04) — All 4 stage invariants satisfied (bounties/bounty_a1_graphic_statics_sky_cooling.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-b04">
-                <span>Vault Crown Rise f (m, L = 16 m)</span>
-                <span data-bw-val="0" data-unit="f = ">f = 2.56</span>
-              </label>
-              <input id="tp-bw-s0-b04" data-bw-slider="0" type="range" min="1.6" max="4.0" step="0.08" value="2.56">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-b04">
-                <span>Solar Reflectance Albedo R_sol</span>
-                <span data-bw-val="1" data-unit="R_sol = ">R_sol = 0.97</span>
-              </label>
-              <input id="tp-bw-s1-b04" data-bw-slider="1" type="range" min="0.85" max="0.99" step="0.01" value="0.97">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.04) — All 4 stage invariants satisfied (bounties/bounty_a1_graphic_statics_sky_cooling.py)." data-es="Régimen de Referencia Verificado (B.04) — Las 4 etapas e invariantes se cumplen (bounties/bounty_a1_graphic_statics_sky_cooling.py).">Verified Benchmark Regime (B.04) — All 4 stage invariants satisfied (bounties/bounty_a1_graphic_statics_sky_cooling.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-b04">
+                    <span>Vault Crown Rise f (m, L = 16 m)</span>
+                    <span data-bw-val="0" data-unit="f = ">f = 2.56</span>
+                  </label>
+                  <input id="tp-bw-s0-b04" data-bw-slider="0" type="range" min="1.6" max="4.0" step="0.08" value="2.56">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-b04">
+                    <span>Solar Reflectance Albedo R_sol</span>
+                    <span data-bw-val="1" data-unit="R_sol = ">R_sol = 0.97</span>
+                  </label>
+                  <input id="tp-bw-s1-b04" data-bw-slider="1" type="range" min="0.85" max="0.99" step="0.01" value="0.97">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-bw-readout-box="0" data-alert="false">
             <span class="tp-readout-k">Horizontal Vault Thrust H (0 kg rebar fixed)</span>
             <span class="tp-readout-v" data-bw-readout="0">100.00 kN (f/L = 0.160 · 0 kg rebar)</span>
@@ -723,8 +742,10 @@
             <span class="tp-readout-k">Verifier Verdict (Worked Example)</span>
             <span class="tp-readout-v" data-bw-readout="3">PASS · ZERO-REBAR + SUB-AMBIENT</span>
           </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b04" aria-labelledby="ch-iii-2-heading-b04">
           <h3 id="ch-iii-2-heading-b04" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>

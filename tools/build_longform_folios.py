@@ -37,6 +37,7 @@ from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
 from folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
+from folios.bounty_playgrounds_meta import BOUNTY_PLAYGROUNDS_META  # noqa: E402
 from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
 from folios.toolchain_data import PILLAR_FOLIO_TO_TOOLCHAIN, TOOLCHAIN_BY_SLUG, TOOLCHAIN_FOLIOS  # noqa: E402
@@ -4756,36 +4757,57 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="{esc(slug)}" aria-label="Interactive Bounty Proof Workbench for {esc(fid)}">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="bounties" data-playground-archetype="{esc(BOUNTY_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for {esc(fid)}">
-            {render_bounty_crucible_svg(bounty)}
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen de Referencia Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Benchmark Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-{esc(slug)}">
-                <span>{esc(sl0['label'])}</span>
-                <span data-bw-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
-              </label>
-              <input id="tp-bw-s0-{esc(slug)}" data-bw-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-{esc(slug)}">
-                <span>{esc(sl1['label'])}</span>
-                <span data-bw-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
-              </label>
-              <input id="tp-bw-s1-{esc(slug)}" data-bw-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
-{readouts_boxes_html}
-          </div>
+          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">{"Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas" if es else "Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness"}</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">{"Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría" if es else "For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry"}</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="{esc(slug)}" aria-label="Interactive Bounty Proof Workbench for {esc(fid)}">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for {esc(fid)}">
+                {render_bounty_crucible_svg(bounty)}
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen de Referencia Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Benchmark Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-{esc(slug)}">
+                    <span>{esc(sl0['label'])}</span>
+                    <span data-bw-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
+                  </label>
+                  <input id="tp-bw-s0-{esc(slug)}" data-bw-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-{esc(slug)}">
+                    <span>{esc(sl1['label'])}</span>
+                    <span data-bw-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
+                  </label>
+                  <input id="tp-bw-s1-{esc(slug)}" data-bw-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
+{readouts_boxes_html}
+              </div>
+            </section>
+          </div>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>

@@ -14,6 +14,7 @@ const PILLAR_LOADERS = {
   architecture: () => import("./playgrounds-architecture.mjs"),
   engineering: () => import("./playgrounds-engineering.mjs"),
   physics: () => import("./playgrounds-physics.mjs"),
+  bounties: () => import("./playgrounds-bounties.mjs"),
 };
 
 function isEsActive() {
