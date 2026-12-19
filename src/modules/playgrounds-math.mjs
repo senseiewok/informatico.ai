@@ -858,7 +858,7 @@ function m07(pg) {
     labelEn: "Reset Optimal Strategy",
     labelEs: "Estrategia Óptima",
     onClick: () => {
-      ["deploy", "harvest", "deploy", "harvest", "coast", "harvest"].forEach((m, i) => {
+      ["deploy", "deploy", "harvest", "deploy", "harvest", "deploy"].forEach((m, i) => {
         sectors[i].mode = m;
       });
       syncInsight();
@@ -1470,6 +1470,40 @@ function m11(pg) {
     const pal = pg.pal;
     pg.clear();
     pg.text(pg.L("DRAG TO ROTATE NEEDLE 360° INSIDE SHAPE", "ARRASTRA PARA GIRAR LA AGUJA 360°"), 310, 34, { align: "center", size: 11, color: pal.slate });
+
+    // Outer shape boundary matching current Kakeya domain
+    const cx = 310;
+    const cy = 205;
+    const half = 95;
+    pg.c2d.save();
+    pg.c2d.strokeStyle = pal.ruleStrong;
+    pg.c2d.lineWidth = 2;
+    pg.c2d.setLineDash([6, 4]);
+    pg.c2d.beginPath();
+    if (shape === "disk") {
+      pg.c2d.arc(cx, cy, half, 0, Math.PI * 2);
+    } else if (shape === "triangle") {
+      // Equilateral triangle boundary sized to height = 2*half
+      const hTri = half * 2;
+      const side = (2 * hTri) / Math.sqrt(3);
+      pg.c2d.moveTo(cx, cy - half * 1.15);
+      pg.c2d.lineTo(cx + side * 0.56, cy + half * 0.85);
+      pg.c2d.lineTo(cx - side * 0.56, cy + half * 0.85);
+      pg.c2d.closePath();
+    } else {
+      // 3-cusp deltoid hypocycloid envelope for unit segment (a = half/2 = 47.5)
+      const a = 47.5;
+      for (let i = 0; i <= 120; i++) {
+        const phi = (i / 120) * Math.PI * 2;
+        const px = cx + a * (2 * Math.cos(phi) + Math.cos(2 * phi));
+        const py = cy - a * (2 * Math.sin(phi) - Math.sin(2 * phi));
+        if (i === 0) pg.c2d.moveTo(px, py);
+        else pg.c2d.lineTo(px, py);
+      }
+      pg.c2d.closePath();
+    }
+    pg.c2d.stroke();
+    pg.c2d.restore();
 
     const trailCol = pal.dark ? "rgba(138,200,255,0.24)" : "rgba(21,53,86,0.16)";
     trails.forEach((th) => {

@@ -4183,6 +4183,31 @@ REVAMP_CSS = r"""
     min-height: 2.6rem;
   }
 
+  .tp-pg-bridge {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.65rem;
+  }
+
+  .tp-pg-bridge-btn {
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.88rem;
+    font-weight: 600;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--tp-rule-strong);
+    border-radius: 999px;
+    background-color: var(--tp-vellum);
+    color: var(--tp-prussian);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .tp-pg-bridge-btn:hover {
+    background-color: var(--tp-stone-deep);
+    border-color: var(--tp-prussian);
+  }
+
   .tp-deep-lab-drawer {
     margin: 0.85rem 0 1.75rem;
     border: 1px solid var(--tp-rule-strong);
@@ -4248,8 +4273,19 @@ REVAMP_CSS = r"""
     }
 
     .tp-pg-btn,
-    .tp-pg-range-wrap {
-      font-size: 0.84rem;
+    .tp-pg-range-wrap,
+    .tp-pg-bridge-btn {
+      font-size: 0.86rem;
+      min-height: 2.75rem;
+    }
+
+    .tp-pg-bridge {
+      justify-content: stretch;
+    }
+
+    .tp-pg-bridge-btn {
+      width: 100%;
+      text-align: center;
     }
 
     .tp-deep-lab-body {
