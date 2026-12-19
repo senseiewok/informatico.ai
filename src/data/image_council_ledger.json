@@ -217,15 +217,15 @@
       "path": "src/plates/a01.jpg",
       "governing_specification": "Stone voussoir arch on a white plinth with a fine teal thrust line inside the stones",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 132347,
+      "bytes": 100036,
       "zero_baked_text_verified": true,
-      "sha256": "ff05cd6e6444407f0bec923125a1b4dc90fd7767ff978924bf6b0c646852a031",
+      "sha256": "0c3416c36f6cb1264c7cbd51d647c08510343cb3266288e8766e5744563f1482",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B2 unanimous council SWAP; Seat 1 9/10/10 vs 9/10/7 (daylight travertine voussoirs + fine inlaid teal line), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B2 Architecture sweep; a02, a03, a05, a06, a08 kept current by selective council)"
       }
     },
     {
@@ -313,15 +313,15 @@
       "path": "src/plates/a07.jpg",
       "governing_specification": "Smooth pink and ochre walls beside a cobalt reflecting pool crossed by a diagonal blade of daylight",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 122673,
+      "bytes": 135063,
       "zero_baked_text_verified": true,
-      "sha256": "875ae13c5e50ebeacb576d7f5dd9b9f78cbcc4158160d965b503948a4cafddef",
+      "sha256": "24a3ec14f88e1ef1203b4e595c59f7c6492281a884ba40e8da271a3126cce3ab",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B2 unanimous council SWAP; Seat 1 9/10/9 vs 8/10/7 (crisp Barragan geometry + vivid cobalt pool), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B2 Architecture sweep; a02, a03, a05, a06, a08 kept current by selective council)"
       }
     },
     {
