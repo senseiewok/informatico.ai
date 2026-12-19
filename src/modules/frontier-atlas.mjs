@@ -574,6 +574,8 @@ function buildPlateChrome() {
   rose.appendChild(svgEl("line", { x1: -8, y1: 0, x2: 8, y2: 0, class: "fa-compass-ring" }));
   rose.appendChild(svgEl("text", { x: 0, y: -12, "text-anchor": "middle", class: "fa-compass-label" }, "N"));
   g.appendChild(rose);
+  // Whisper-quiet dynamic colophon stamp in bottom-left margin (compact, zero overlap across all 3 views)
+  g.appendChild(svgEl("text", { id: "fa-plate-colophon", x: 16, y: 649, class: "fa-plate-colophon" }, ""));
   return g;
 }
 
@@ -813,6 +815,7 @@ export async function initFrontierAtlas(scope = document) {
   let isPoked = false;
   let isPaused = false;
   let isFullWidth = false;
+  let activeEdgeType = null;
 
   const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
   const frozenTimeParam = urlParams ? urlParams.get("t") : null;
@@ -924,6 +927,7 @@ export async function initFrontierAtlas(scope = document) {
     activeQuest = "all";
     activeOrigin = "all";
     activeState = "all";
+    activeEdgeType = null;
     selectedId = defaultId;
     isPoked = false;
     render();
@@ -945,11 +949,22 @@ export async function initFrontierAtlas(scope = document) {
   const mapBar = el("div", { class: "fa-map-bar" });
   const countEl = el("span", { id: "fa-visible-count", role: "status", "aria-live": "polite" });
   const legendEl = el("div", { class: "fa-legend-pills" });
+  const edgeKeyBtns = new Map();
   for (const eType of VALID_EDGE_TYPES) {
-    const item = el("span", { class: "fa-legend-item" });
-    item.appendChild(buildEdgeKeySwatchSvg(eType));
-    item.appendChild(el("span", {}, t.edgeKeyShort[eType]));
-    legendEl.appendChild(item);
+    const keyBtn = el("button", {
+      type: "button",
+      class: "fa-key-btn",
+      "data-edge-filter": eType,
+      "aria-pressed": "false",
+    });
+    keyBtn.appendChild(buildEdgeKeySwatchSvg(eType));
+    keyBtn.appendChild(el("span", {}, t.edgeKeyShort[eType]));
+    keyBtn.addEventListener("click", () => {
+      activeEdgeType = activeEdgeType === eType ? null : eType;
+      render();
+    });
+    edgeKeyBtns.set(eType, keyBtn);
+    legendEl.appendChild(keyBtn);
   }
   legendEl.appendChild(el("span", { class: "fa-legend-sep", "aria-hidden": "true" }));
   for (const origKey of ["ai_verifier_frontier", "human_landmark", "open_quest"]) {
@@ -1333,6 +1348,52 @@ export async function initFrontierAtlas(scope = document) {
       if (ev.key === "Enter" || ev.key === " ") {
         ev.preventDefault();
         selectNode();
+        return;
+      }
+      if (ev.key === "Home") {
+        ev.preventDefault();
+        selectedId = defaultId;
+        isPoked = false;
+        render();
+        nodeEls.get(defaultId)?.focus();
+        return;
+      }
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        activeEdgeType = null;
+        applyHoverPreview(null);
+        hideEdgeTooltip();
+        render();
+        return;
+      }
+      const dirVec =
+        ev.key === "ArrowRight" ? [1, 0] :
+        ev.key === "ArrowLeft" ? [-1, 0] :
+        ev.key === "ArrowDown" ? [0, 1] :
+        ev.key === "ArrowUp" ? [0, -1] : null;
+      if (!dirVec) return;
+      ev.preventDefault();
+      const curPos = nodePosCache.get(node.id) || getNodePosition(node, viewMode);
+      let bestId = null;
+      let bestScore = Infinity;
+      for (const [candId, candPos] of nodePosCache.entries()) {
+        if (candId === node.id) continue;
+        const dx = candPos.x - curPos.x;
+        const dy = candPos.y - curPos.y;
+        const proj = dx * dirVec[0] + dy * dirVec[1];
+        if (proj <= 8) continue;
+        const perp = Math.abs(-dx * dirVec[1] + dy * dirVec[0]);
+        const score = proj + perp * 2.2;
+        if (score < bestScore) {
+          bestScore = score;
+          bestId = candId;
+        }
+      }
+      if (bestId) {
+        selectedId = bestId;
+        isPoked = false;
+        render();
+        nodeEls.get(bestId)?.focus();
       }
     });
     nodeEls.set(node.id, g);
@@ -1365,8 +1426,10 @@ export async function initFrontierAtlas(scope = document) {
     const badges = el("div", { class: "fa-insp-badges" });
     const stateLabel = Object.hasOwn(t.states, node.epistemic_state) ? t.states[node.epistemic_state] : node.epistemic_state;
     const originLabel = Object.hasOwn(t.origins, node.origin) ? t.origins[node.origin] : "";
+    const terrObj = data.territories.find((tr) => tr.id === node.territory);
     badges.appendChild(el("span", { class: statePillClass(node.epistemic_state) }, stateLabel));
     if (originLabel) badges.appendChild(el("span", { class: "fa-pill" }, originLabel));
+    if (terrObj) badges.appendChild(el("span", { class: "fa-pill fa-pill-terr", title: isEs ? terrObj.title_es : terrObj.title_en }, terrObj.msc_tag));
     for (const rep of node.representations) {
       badges.appendChild(el("span", { class: "fa-pill" }, rep));
     }
@@ -1431,10 +1494,9 @@ export async function initFrontierAtlas(scope = document) {
     pokePanel.appendChild(pokeLead);
     pokePanel.appendChild(el("span", {}, pokeInfo.body));
 
-    pokePanel.appendChild(el("p", { class: "fa-cli-hint" }, t.cliHint));
-    const cliRow = el("div", { class: "fa-cli-row" });
-    cliRow.appendChild(el("code", {}, pokeInfo.cliCommand));
-    const copyBtn = el("button", { type: "button", class: "fa-btn" }, t.copyCli);
+    const cliHead = el("div", { class: "fa-cli-head" });
+    cliHead.appendChild(el("p", { class: "fa-cli-hint" }, t.cliHint));
+    const copyBtn = el("button", { type: "button", class: "fa-btn fa-btn-compact" }, t.copyCli);
     copyBtn.addEventListener("click", async () => {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1446,7 +1508,10 @@ export async function initFrontierAtlas(scope = document) {
         // Ignore clipboard errors in restricted frames
       }
     });
-    cliRow.appendChild(copyBtn);
+    cliHead.appendChild(copyBtn);
+    pokePanel.appendChild(cliHead);
+    const cliRow = el("div", { class: "fa-cli-row" });
+    cliRow.appendChild(el("code", {}, pokeInfo.cliCommand));
     pokePanel.appendChild(cliRow);
     pokeBox.appendChild(pokePanel);
     inspector.appendChild(pokeBox);
@@ -1540,6 +1605,18 @@ export async function initFrontierAtlas(scope = document) {
     }
     for (const [key, btn] of stateBtns.entries()) {
       btn.setAttribute("aria-pressed", key === activeState ? "true" : "false");
+    }
+    for (const [eType, btn] of edgeKeyBtns.entries()) {
+      btn.setAttribute("aria-pressed", eType === activeEdgeType ? "true" : "false");
+    }
+
+    const colophonEl = svg.querySelector("#fa-plate-colophon");
+    if (colophonEl) {
+      const modeTag = isTerr
+        ? (isEs ? "TERRITORIOS" : "TERRITORIES")
+        : (isQuad ? (isEs ? "CUADRANTE" : "QUADRANT") : (isEs ? "ELEVACIÓN" : "ELEVATION"));
+      const edgeTag = activeEdgeType ? ` · ${t.edgeKeyShort[activeEdgeType].toUpperCase()}` : "";
+      colophonEl.textContent = `${modeTag} · ${matched.size}/${data.nodes.length}${edgeTag}`;
     }
 
     if (qState.quest) {
@@ -1637,12 +1714,13 @@ export async function initFrontierAtlas(scope = document) {
         hideEdgeTooltip();
       }
       const inQuest = qState.edgeIds.has(eid);
+      const matchesEdgeFilter = !activeEdgeType || edge.edge_type === activeEdgeType;
       const touchesSel = edge.from === selectedId || edge.to === selectedId;
       const bothVisible = matched.has(edge.from) && matched.has(edge.to);
-      p.classList.toggle("is-quest", inQuest);
-      p.classList.toggle("is-connected", !qState.quest && touchesSel);
-      p.classList.toggle("is-dimmed", qState.quest ? !inQuest : !bothVisible && !touchesSel);
-      flow.classList.toggle("is-quest-active", inQuest);
+      p.classList.toggle("is-quest", inQuest && matchesEdgeFilter);
+      p.classList.toggle("is-connected", Boolean(activeEdgeType ? (edge.edge_type === activeEdgeType && bothVisible) : (!qState.quest && touchesSel)));
+      p.classList.toggle("is-dimmed", activeEdgeType ? !matchesEdgeFilter : (qState.quest ? !inQuest : !bothVisible && !touchesSel));
+      flow.classList.toggle("is-quest-active", inQuest && matchesEdgeFilter);
     }
 
     const activeNode = nodeById.get(selectedId) || data.nodes[0];
