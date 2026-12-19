@@ -2388,59 +2388,90 @@ export function initPlateSolvers(scope = document) {
         if (cLabel) cLabel.textContent = `M = ${mDeg}`;
         if (inlineP) inlineP.textContent = `d = ${dVal}`;
 
-        // Exact lattice densities & offline Laguerre-Gaussian Cohn-Elkies bounds (from verify_m14_sphere_packing.py)
+        // Lattice benchmarks & 46-state offline Laguerre-Gaussian Cohn-Elkies bounds (from verify_m14_sphere_packing.py)
         const LATTICE_MAP = {
-          2: { name: "A_2", formula: "π/√12", dens: Math.PI / Math.sqrt(12.0), tau: "6", settled: true, note: "A_2 MATCHED (FEJES TÓTH, d = 2)" },
+          2: { name: "A_2", formula: "π/√12", dens: Math.PI / Math.sqrt(12.0), tau: "6", settled: true, note: "A_2 HEXAGONAL LATTICE MATCHED (d = 2)" },
           3: { name: "D_3 (FCC)", formula: "π/(3√2)", dens: Math.PI / (3.0 * Math.sqrt(2.0)), tau: "12", settled: true, note: "FCC MATCHED (HALES FLYSPECK, d = 3)" },
           4: { name: "D_4", formula: "π^2/16", dens: (Math.PI * Math.PI) / 16.0, tau: "24", settled: false, note: "OPEN DENSITY GAP (τ_4 = 24 BY MUSIN 2008)" },
-          5: { name: "D_5", formula: "π^2/(15√2)", dens: (Math.PI * Math.PI) / (15.0 * Math.sqrt(2.0)), tau: "40", settled: false, note: "OPEN DENSITY GAP (D_5 LATTICE BENCHMARK, d = 5)" },
-          6: { name: "E_6", formula: "π^3/(48√3)", dens: Math.pow(Math.PI, 3) / (48.0 * Math.sqrt(3.0)), tau: "72", settled: false, note: "OPEN DENSITY GAP (E_6 LATTICE BENCHMARK, d = 6)" },
-          7: { name: "E_7", formula: "π^3/105", dens: Math.pow(Math.PI, 3) / 105.0, tau: "126", settled: false, note: "OPEN DENSITY GAP (E_7 LATTICE BENCHMARK, d = 7)" },
+          5: { name: "D_5", formula: "π^2/(15√2)", dens: (Math.PI * Math.PI) / (15.0 * Math.sqrt(2.0)), tau: "40", settled: false, note: "OPEN DENSITY GAP (D_5 CHECKERBOARD BENCHMARK, d = 5)" },
+          6: { name: "E_6", formula: "π^3/(48√3)", dens: Math.pow(Math.PI, 3) / (48.0 * Math.sqrt(3.0)), tau: "72", settled: false, note: "OPEN DENSITY GAP (E_6 ROOT LATTICE BENCHMARK, d = 6)" },
+          7: { name: "E_7", formula: "π^3/105", dens: Math.pow(Math.PI, 3) / 105.0, tau: "126", settled: false, note: "OPEN DENSITY GAP (E_7 ROOT LATTICE BENCHMARK, d = 7)" },
           8: { name: "E_8", formula: "π^4/384", dens: Math.pow(Math.PI, 4) / 384.0, tau: "240", settled: true, note: "E_8 MATCHED BY VIAZOVSKA LP LIMIT (d = 8)" },
           24: { name: "Λ_24 (Leech)", formula: "π^12/12!", dens: Math.pow(Math.PI, 12) / 479001600.0, tau: "196,560", settled: true, note: "LEECH Λ_24 MATCHED BY CKMRV LP LIMIT (d = 24)" },
         };
-        const CE_CERTS = {
-          4: { 3: { b: 0.700415, rc: 1.2162 }, 5: { b: 0.672477, rc: 1.3893 } },
-          8: { 3: { b: 0.346486, rc: 1.4776 }, 5: { b: 0.303541, rc: 1.6683 } },
-          24: { 3: { b: 0.087466, rc: 2.2508 }, 5: { b: 0.008955, rc: 2.3127 } },
+        const M14_CE_TABLE = {
+          2: { 3: { b: 0.93634487, rc: 1.0039 }, 5: { b: 0.91288099, rc: 1.2844 } },
+          3: { 3: { b: 0.83725701, rc: 1.0801 }, 5: { b: 0.79391091, rc: 1.3340 } },
+          4: { 3: { b: 0.70041477, rc: 1.2162 }, 5: { b: 0.67247746, rc: 1.3893 } },
+          5: { 3: { b: 0.63314933, rc: 1.2188 }, 5: { b: 0.56142333, rc: 1.4382 } },
+          6: { 3: { b: 0.54229833, rc: 1.2826 }, 5: { b: 0.46951712, rc: 1.5191 } },
+          7: { 3: { b: 0.46170607, rc: 1.3433 }, 5: { b: 0.38301484, rc: 1.5657 } },
+          8: { 3: { b: 0.34648564, rc: 1.4776 }, 5: { b: 0.30354062, rc: 1.6683 } },
+          9: { 3: { b: 0.33128798, rc: 1.4746 }, 5: { b: 0.25018522, rc: 1.6965 } },
+          10: { 3: { b: 0.27904851, rc: 1.5275 }, 5: { b: 0.20243870, rc: 1.7399 } },
+          11: { 3: { b: 0.23459474, rc: 1.5787 }, 5: { b: 0.16365333, rc: 1.7828 } },
+          12: { 3: { b: 0.19691831, rc: 1.6283 }, 5: { b: 0.13223211, rc: 1.8250 } },
+          13: { 3: { b: 0.16508405, rc: 1.6764 }, 5: { b: 0.10681998, rc: 1.8666 } },
+          14: { 3: { b: 0.13825075, rc: 1.7232 }, 5: { b: 0.08628903, rc: 1.9075 } },
+          15: { 3: { b: 0.11567622, rc: 1.7687 }, 5: { b: 0.06971146, rc: 1.9477 } },
+          16: { 3: { b: 0.09671424, rc: 1.8132 }, 5: { b: 0.05632984, rc: 1.9873 } },
+          17: { 3: { b: 0.08080731, rc: 1.8565 }, 5: { b: 0.04552881, rc: 2.0262 } },
+          18: { 3: { b: 0.06747768, rc: 1.8989 }, 5: { b: 0.03681005, rc: 2.0645 } },
+          19: { 3: { b: 0.05631809, rc: 1.9403 }, 5: { b: 0.02977086, rc: 2.1022 } },
+          20: { 3: { b: 0.04698268, rc: 1.9809 }, 5: { b: 0.02408625, rc: 2.1393 } },
+          21: { 3: { b: 0.03917867, rc: 2.0207 }, 5: { b: 0.01949416, rc: 2.1758 } },
+          22: { 3: { b: 0.03265880, rc: 2.0597 }, 5: { b: 0.01578336, rc: 2.2117 } },
+          23: { 3: { b: 0.02721471, rc: 2.0980 }, 5: { b: 0.01278364, rc: 2.2471 } },
+          24: { 3: { b: 0.08746583, rc: 2.2508 }, 5: { b: 0.00895512, rc: 2.3127 } },
         };
-        const known = LATTICE_MAP[dVal];
-        const blichfeldtUpper = ((dVal + 2.0) / 2.0) * Math.pow(2.0, -0.5 * dVal);
-        const minkowskiLower = Math.pow(2.0, 1.0 - dVal);
-        const ceApprox = CE_CERTS[dVal] ? CE_CERTS[dVal][mDeg] : null;
-        const densShow = known ? known.dens : minkowskiLower;
-        const ceShow = ceApprox ? ceApprox.b : blichfeldtUpper;
-        const ratio = ceShow / Math.max(1e-9, densShow);
+        const gammaHalfPlusOne = (dim) => {
+          if (dim % 2 === 0) {
+            let acc = 1.0;
+            for (let k = 2; k <= dim / 2; k += 1) acc *= k;
+            return acc;
+          }
+          let acc = Math.sqrt(Math.PI);
+          for (let num = 1; num <= dim; num += 2) acc *= num / 2.0;
+          return acc;
+        };
+        const lat = LATTICE_MAP[dVal] || {
+          name: `D_${dVal}`,
+          formula: "checkerboard",
+          dens: Math.pow(Math.PI, 0.5 * dVal) / (Math.pow(2.0, 0.5 * (dVal + 2.0)) * gammaHalfPlusOne(dVal)),
+          tau: String(2 * dVal * (dVal - 1)),
+          settled: false,
+          note: `OPEN DENSITY GAP (D_${dVal} CHECKERBOARD BENCHMARK, d = ${dVal})`,
+        };
+        const ce = M14_CE_TABLE[dVal][mDeg];
+        const densShow = lat.dens;
+        const ceShow = ce.b;
+        const ratio = ceShow / Math.max(1e-12, densShow);
 
         if (barrierOut) {
-          barrierOut.textContent = known
-            ? `${known.dens.toFixed(6)} (${known.name}, ${known.formula}, τ = ${known.tau})`
-            : `${densShow.toFixed(6)} (Minkowski lower floor 2^(1−d), open d = ${dVal})`;
+          barrierOut.textContent = `${densShow.toFixed(6)} (${lat.name}, ${lat.formula}, τ = ${lat.tau})`;
         }
         if (fluxOut) {
-          fluxOut.textContent = ceApprox
-            ? `${ceApprox.b.toFixed(6)} (r_cut = ${ceApprox.rc.toFixed(4)}, model)`
-            : `${ceShow.toFixed(6)} (Blichfeldt 1929 upper bound (d+2)/2 · 2^(−d/2))`;
+          fluxOut.textContent = `${ceShow.toFixed(6)} (M = ${mDeg}, r_cut = ${ce.rc.toFixed(4)}, model)`;
         }
         if (ethOut) {
           ethOut.textContent = dVal === 8
             ? `${ratio.toFixed(4)}x (E_8 density, shown optimal: 1.0000x)`
             : dVal === 24
               ? `${ratio.toFixed(4)}x (CKMRV modular limit: 1.0000x)`
-              : ceApprox
-                ? `${ratio.toFixed(4)}x (deg-${mDeg} LP vs ${known.name})`
-                : `${ratio.toFixed(4)}x (Blichfeldt upper vs baseline)`;
+              : lat.settled
+                ? `${ratio.toFixed(4)}x (deg-${mDeg} LP vs ${lat.name}, optimal: 1.0000x)`
+                : `${ratio.toFixed(4)}x (deg-${mDeg} LP vs ${lat.name})`;
         }
         if (qedOut) {
-          qedOut.textContent = known ? known.note : `OPEN DIMENSION d = ${dVal} (BLICHFELDT UPPER = ${blichfeldtUpper.toFixed(5)})`;
+          qedOut.textContent = lat.note;
         }
-        if (qedBox) qedBox.setAttribute("data-alert", known && known.settled ? "false" : "true");
+        if (qedBox) qedBox.setAttribute("data-alert", lat.settled ? "false" : "true");
 
         const latBar = document.getElementById("tp-m14-lat-bar");
         const ceBar = document.getElementById("tp-m14-ce-bar");
         const m14Pt = document.getElementById("tp-m14-point");
         const statusLbl = document.getElementById("tp-m14-status-lbl");
-        const logMap = (val) => Math.max(8, Math.min(136, Math.round(136 - Math.min(1.0, Math.max(0.0, -Math.log10(Math.max(1e-4, val)) / 3.2)) * 124)));
+        const logMap = (val) => Math.max(8, Math.min(136, Math.round(136 - Math.min(1.0, Math.max(0.0, -Math.log10(Math.max(1e-6, val)) / 5.4)) * 124)));
         const hLat = logMap(densShow);
         const hCe = logMap(ceShow);
         if (latBar) {
@@ -2458,10 +2489,10 @@ export function initPlateSolvers(scope = document) {
           m14Pt.setAttribute("cy", String(cy));
         }
         if (statusLbl) {
-          const tag = known ? known.name.split(" ")[0] : "Open";
-          const boundLabel = ceApprox ? `Deg-${mDeg} LP` : "Blichfeldt";
-          statusLbl.textContent = `d = ${dVal} (${tag}): Δ = ${densShow.toFixed(6)} · ${boundLabel} = ${ceShow.toFixed(6)}`;
+          const tag = lat.name.split(" ")[0];
+          statusLbl.textContent = `d = ${dVal} (${tag}): Δ = ${densShow.toFixed(6)} · Deg-${mDeg} LP = ${ceShow.toFixed(6)}`;
         }
+        if (barrierOut) syncSvgStageTelemetry("m14", barrierOut.textContent);
         return;
       }
 
@@ -3047,7 +3078,7 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

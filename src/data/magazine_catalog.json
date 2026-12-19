@@ -7361,10 +7361,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Lattice Geometry & Kissing Numbers from d = 2 to d = 24): Packing equal spheres in Euclidean space asks what fraction of volume non-overlapping balls can fill. In dimension 2 the hexagonal lattice A_2 fills π/√12 ≈ 0.906900 with 6 neighbors; in dimension 3, Hales et al. (2017, DOI 10.1017/fmp.2017.1) completed the formal Flyspeck check of the Kepler conjecture at π/(3√2) ≈ 0.740480 with 12 neighbors. In dimension 4, the checkerboard lattice D_4 has density π²/16 ≈ 0.616850 and Musin (2008, DOI 10.4007/annals.2008.168.1) settled the kissing number at τ_4 = 24, yet packing optimality in dimension 4 remains open.",
-          "Stage 2 (Cohn–Elkies Fourier Linear Programming Bound): Cohn and Elkies (2003, DOI 10.4007/annals.2003.157.689) developed a linear programming bound for sphere packing. In the form used here: a radial Schwartz function f with f̂(0) > 0, f̂(t) ≥ 0 everywhere and f(x) ≤ 0 for |x| ≥ r_cut gives Δ_d ≤ Vol(B_d(r_cut/2)) · f(0)/f̂(0). The functions ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²) are Fourier eigenfunctions with eigenvalue (−1)^k, which lets our offline verifier build such an f from rational polynomials and check it exactly.",
-          "Stage 3 (Dimensions 8 and 24): Viazovska (2017, DOI 10.4007/annals.2017.185.3.7) showed that no packing of unit balls in ℝ^8 is denser than the E_8 lattice packing (τ_8 = 240, Δ_8 = π⁴/384 ≈ 0.253670). Building on that result, Cohn, Kumar, Miller, Radchenko and Viazovska (2017, DOI 10.4007/annals.2017.185.3.8) showed that the Leech lattice Λ_24 is the densest packing of congruent spheres in ℝ^24 (Δ_24 = π¹²/12! ≈ 0.001930, τ_24 = 196,560), using an auxiliary function for the linear programming bound. In 2022 the same five authors showed that E_8 and Λ_24 are universally optimal: they minimize energy for every potential that is a completely monotonic function of squared distance (DOI 10.4007/annals.2022.196.3.3).",
-          "Stage 4 (What this page computes, and what stays open): Our hand-picked degree-3 and degree-5 test functions give valid, unoptimized bounds: 0.346486 and 0.303541 in d = 8, 0.087466 and 0.008955 in d = 24, 0.700415 and 0.672477 in d = 4, where the degree-5 bound sits 9.02% above D_4’s π²/16 ≈ 0.616850. No admissible function can go below π²/16, since D_4 attains it. Whether any packing of ℝ^4 beats D_4 is open."
+          "Stage 1 (Lattice Geometry & Kissing Numbers, d = 2..24): Sphere packing asks what volume fraction non-overlapping equal balls can fill. In d = 2, A_2 fills π/√12 ≈ 0.906900 (6 neighbors); in d = 3, Hales et al. (2017, DOI 10.1017/fmp.2017.1) completed the Flyspeck check of Kepler at π/(3√2) ≈ 0.740480 (12 neighbors). In d = 4, D_4 reaches π²/16 ≈ 0.616850 and Musin (2008, DOI 10.4007/annals.2008.168.1) settled τ_4 = 24, yet packing optimality in d = 4 remains open.",
+          "Stage 2 (Cohn–Elkies Fourier Linear Programming Bound): Cohn and Elkies (2003, DOI 10.4007/annals.2003.157.689) showed that a radial Schwartz function f with f̂(0) > 0, f̂(t) ≥ 0 everywhere and f(x) ≤ 0 for |x| ≥ r_cut gives Δ_d ≤ Vol(B_d(r_cut/2)) · f(0)/f̂(0). Because ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²) has Fourier eigenvalue (−1)^k, our offline verifier builds f from rational polynomials and checks it algebraically.",
+          "Stage 3 (Dimensions 8 and 24): Viazovska (2017, DOI 10.4007/annals.2017.185.3.7) showed no unit-ball packing in ℝ^8 beats E_8 (τ_8 = 240, Δ_8 = π⁴/384 ≈ 0.253670). Cohn, Kumar, Miller, Radchenko and Viazovska (2017, DOI 10.4007/annals.2017.185.3.8) then showed Leech Λ_24 is densest in ℝ^24 (Δ_24 = π¹²/12! ≈ 0.001930, τ_24 = 196,560). In 2022 the same five authors showed E_8 and Λ_24 minimize energy for all completely monotonic potentials of squared distance (DOI 10.4007/annals.2022.196.3.3).",
+          "Stage 4 (Offline Bounds & Open Gaps): Our unoptimized degree-3 and degree-5 test functions yield valid bounds: 0.346486 and 0.303541 in d = 8, 0.087466 and 0.008955 in d = 24, and 0.700415 and 0.672477 in d = 4 (9.02% above D_4’s π²/16 ≈ 0.616850). No admissible bound can drop below π²/16, which D_4 attains; whether any ℝ^4 packing beats D_4 stays open."
         ],
         "readouts": [
           {
@@ -7372,8 +7372,8 @@
             "value": "0.253670 (E_8, π^4/384, τ = 240)"
           },
           {
-            "label": "Laguerre Cohn–Elkies Bound (M = 5)",
-            "value": "0.303541 (r_cut = 1.6683, model)"
+            "label": "Laguerre Cohn–Elkies Upper Bound",
+            "value": "0.303541 (M = 5, r_cut = 1.6683, model)"
           },
           {
             "label": "Polynomial-to-Lattice Ratio",
@@ -7387,7 +7387,7 @@
         "spec_plate": {
           "division": "COMBINATORIAL & HARMONIC GEOMETRY / COHN–ELKIES LINEAR PROGRAMMING",
           "title": "Exact Rational Laguerre–Gaussian Bounds, E_8 & Golay G_24 Leech Lattice Enumeration",
-          "body": "Offline verification specification: under the Fourier transform f̂(t) = ∫ f(x) exp(−2πi x·t) dx, radial eigenfunctions L_k^(d/2−1)(2π|x|²) exp(−π|x|²) carry eigenvalue (−1)^k. Setting P̂(u) = (u + α)∏(u − s_j)² in exact rational arithmetic guarantees f̂(t) ≥ 0, while checking that every coefficient of shifted P(u_cut + w) is ≤ 0 shows f(x) ≤ 0 for |x| ≥ r_cut. The degree-3 and degree-5 functions bound the density of every packing from above, but stay above the lattice densities.",
+          "body": "Offline verification specification: under the Fourier transform f̂(t) = ∫ f(x) exp(−2πi x·t) dx, radial eigenfunctions L_k^(d/2−1)(2π|x|²) exp(−π|x|²) carry eigenvalue (−1)^k. Setting P̂(u) = (u + α)∏(u − s_j)² in exact rational arithmetic keeps f̂(t) ≥ 0, while checking that every coefficient of shifted P(u_cut + w) is ≤ 0 shows f(x) ≤ 0 for |x| ≥ r_cut. The degree-3 and degree-5 functions bound the density of every packing from above, but stay above the lattice densities.",
           "meta": "Primary anchors: Rogers 1958 (DOI 10.1112/plms/s3-8.4.609) · Cohn & Elkies 2003 (DOI 10.4007/annals.2003.157.689) · Musin 2008 (DOI 10.4007/annals.2008.168.1) · Viazovska 2017 (DOI 10.4007/annals.2017.185.3.7) · CKMRV 2017 (DOI 10.4007/annals.2017.185.3.8)"
         },
         "sidenote_1": {
@@ -7426,11 +7426,13 @@
           "doi": "10.4007/annals.2003.157.689",
           "fetched_on": "2026-11-21",
           "citing_publications": 377,
+          "total_smart_citations": 549,
           "supporting": 3,
           "mentioning": 541,
           "contrasting": 0,
+          "unclassified": 5,
           "retracted": false,
-          "summary": "Scite Smart Citation Index entry for Cohn & Elkies 2003, \"New upper bounds on sphere packings I\" (Annals of Mathematics, DOI 10.4007/annals.2003.157.689), fetched 2026-11-21: 377 citing publications (3 supporting, 541 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
+          "summary": "Scite Smart Citation Index entry for Cohn & Elkies 2003, \"New upper bounds on sphere packings I\" (Annals of Mathematics, DOI 10.4007/annals.2003.157.689) [observed: Scite ML citation classification, accessed 2026-11-21]: 377 citing publications and 549 classified citation statements (3 supporting, 541 mentioning, 0 contrasting, 5 unclassified), with no retraction notice. These counts describe that paper, not this folio."
         },
         "headline": "How tightly can you cram marbles into a room?",
         "headline_es": "¿Qué fracción de una sala puedes llenar con canicas?"

@@ -676,10 +676,10 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "kicker_es": "Bandeja de Empaque · Monedas y Dimensiones",
         "title_en": "Square Grid vs. Honeycomb — Why Staggered Coins Win",
         "title_es": "Cuadrícula vs. Panal — Por Qué Gana el Panal de Abejas",
-        "prompt_en": "Flip the coin tray between Square Grid (78.5% full) and Honeycomb (90.7% full), then inspect how optimal packing densifies in 3D, 8D, and 24D.",
-        "prompt_es": "Alterna la bandeja entre cuadrícula cuadrada (78.5%) y panal hexagonal (90.7%), y explora el salto hasta 8D y 24D.",
+        "prompt_en": "Flip the coin tray between Square Grid (78.5% full) and Honeycomb (90.7% full), then compare how optimal packing thins out across 3D, 8D, and 24D.",
+        "prompt_es": "Alterna la bandeja entre cuadrícula cuadrada (78.5%) y panal hexagonal (90.7%), y compara cómo cae la fracción llena en 3D, 8D y 24D.",
         "aria_en": "Interactive coin packing tray comparing square and hexagonal lattice densities alongside 3D, 8D, and 24D dimensions.",
-        "aria_es": "Bandeja interactiva de empaque de monedas comparando redes cuadrada y hexagonal junto con dimensiones altas.",
+        "aria_es": "Bandeja interactiva de empaque de monedas comparando redes cuadrada y hexagonal junto con 3D, 8D y 24D.",
     },
     "m15": {
         "archetype": "challenge",
