@@ -1054,11 +1054,16 @@
       "path": "src/plates/m16.jpg",
       "governing_specification": "Clear hemispherical borosilicate glass bowl mounted in a plain ungraduated brushed-brass ring holding cobalt-indigo and emerald-verdigris glass spheres along a single horizontal latitude ring, beside a five-rod dark walnut abacus with unnumbered boxwood beads and a shallow illuminated two-rod water ripple tank with concentric wave interference fringes on cream limestone vellum",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-pro-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 171552,
+      "bytes": 151617,
       "zero_baked_text_verified": true,
-      "sha256": "aa3217906cbed1f7f5a376ff888b0fea047d9b921c45bd33d899f84c9693578d"
+      "sha256": "84742eabf1d6a007cd3c40c43ff49a6809f64e9fdf97cf79f1b8ff7c1d0dc6ef",
+      "generation": {
+        "selection": "Wave 3 unanimous council SWAP; Seat 1 8/10/9 (exact 5 abacus rods vs 6 prior + 2 ripple rods), Seat 2 (qwen4:35b-a3b) 9/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 3 pro_old sweep; m15 and x08 kept current per Seat 1 physics/count audit)"
+      }
     },
     {
       "plate_id": "x08",
