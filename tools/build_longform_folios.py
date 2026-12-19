@@ -38,6 +38,7 @@ from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
 from folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
 from folios.bounty_playgrounds_meta import BOUNTY_PLAYGROUNDS_META  # noqa: E402
+from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
 from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
 from folios.toolchain_data import PILLAR_FOLIO_TO_TOOLCHAIN, TOOLCHAIN_BY_SLUG, TOOLCHAIN_FOLIOS  # noqa: E402
@@ -6060,6 +6061,19 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </ol>
         </div>
 
+        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
         <section class="tp-glb-viewer" data-glb-viewer="{esc(slug)}" data-glb-b64="{glb_b64}" aria-label="Interactive WebGL2 3D GLB Inspector for {esc(fid)}">
           <div class="tp-glb-toolbar">
             <span class="tp-glb-status" data-glb-status data-en="Loading {esc(slug)}_artifact.glb…" data-es="Cargando {esc(slug)}_artifact.glb…">Loading {esc(slug)}_artifact.glb&hellip;</span>
@@ -6080,38 +6094,46 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 {files_grid_html}
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="{esc(slug)}" aria-label="Interactive Toolbox Workbench for {esc(fid)}">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen Geométrico Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-tc-s0-{esc(slug)}">
-                <span>{esc(sl0['label'])}</span>
-                <span data-tc-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
-              </label>
-              <input id="tp-tc-s0-{esc(slug)}" data-tc-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-tc-s1-{esc(slug)}">
-                <span>{esc(sl1['label'])}</span>
-                <span data-tc-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
-              </label>
-              <input id="tp-tc-s1-{esc(slug)}" data-tc-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls" data-es="Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación">{"Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación" if es else "Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls"}</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export" data-es="Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF">{"Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF" if es else "For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export"}</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="{esc(slug)}" aria-label="Interactive Toolbox Workbench for {esc(fid)}">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen Geométrico Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-tc-s0-{esc(slug)}">
+                    <span>{esc(sl0['label'])}</span>
+                    <span data-tc-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
+                  </label>
+                  <input id="tp-tc-s0-{esc(slug)}" data-tc-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-tc-s1-{esc(slug)}">
+                    <span>{esc(sl1['label'])}</span>
+                    <span data-tc-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
+                  </label>
+                  <input id="tp-tc-s1-{esc(slug)}" data-tc-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
 {readouts_boxes_html}
+              </div>
+              <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
+                <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
+            </section>
           </div>
-          <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
-            <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>

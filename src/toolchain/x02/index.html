@@ -541,6 +541,19 @@
           </ol>
         </div>
 
+        <section class="tp-playground" data-playground-slug="x02" data-playground-pillar="toolchain" data-playground-archetype="comparator" aria-labelledby="tp-pg-title-x02">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Tessellation Comparator · Polygons vs. Exact Circles" data-es="Comparador de Teselación · Polígonos vs. Círculo Exacto">Tessellation Comparator · Polygons vs. Exact Circles</span>
+            <h3 id="tp-pg-title-x02" class="tp-pg-title" data-en="How Many Flat Facets Does It Take to Fool Your Eye?" data-es="¿Cuántas Caras Planas Hacen Falta Para Parecer un Círculo?">How Many Flat Facets Does It Take to Fool Your Eye?</h3>
+            <div class="tp-pg-prompt" data-en="Slide facet count N from 6 to 64 and watch chord error shrink and polygonal area catch up to the exact STEP circle." data-es="Desliza el número de facetas N de 6 a 64 y mira cómo cae el error de cuerda frente al círculo exacto.">Slide facet count N from 6 to 64 and watch chord error shrink and polygonal area catch up to the exact STEP circle.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive tessellation comparator comparing an N-sided polygon against an exact circle." data-aria-en="Interactive tessellation comparator comparing an N-sided polygon against an exact circle." data-aria-es="Comparador interactivo de un polígono de N lados frente a un círculo exacto."></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
         <section class="tp-glb-viewer" data-glb-viewer="x02" data-glb-b64="Z2xURgIAAAB0CwAAyAcAAEpTT057ImFjY2Vzc29ycyI6W3siYnVmZmVyVmlldyI6MCwiYnl0ZU9mZnNldCI6MCwiY29tcG9uZW50VHlwZSI6NTEyNiwiY291bnQiOjE2LCJtYXgiOlszMC4wLDIwLjAsMzAuMF0sIm1pbiI6Wy0zMC4wLC0yMC4wLDAuMF0sInR5cGUiOiJWRUMzIn0seyJidWZmZXJWaWV3IjoxLCJieXRlT2Zmc2V0IjowLCJjb21wb25lbnRUeXBlIjo1MTI2LCJjb3VudCI6MTYsInR5cGUiOiJWRUMzIn0seyJidWZmZXJWaWV3IjoyLCJieXRlT2Zmc2V0IjowLCJjb21wb25lbnRUeXBlIjo1MTI2LCJjb3VudCI6MTYsInR5cGUiOiJWRUMzIn0seyJidWZmZXJWaWV3IjozLCJieXRlT2Zmc2V0IjowLCJjb21wb25lbnRUeXBlIjo1MTI1LCJjb3VudCI6ODQsInR5cGUiOiJTQ0FMQVIifV0sImFzc2V0Ijp7ImNvcHlyaWdodCI6IkNDMC0xLjAgLyBDQy1CWS00LjAgKEVkdWNhdGlvbmFsIGFydGlmYWN0OyBub3QgY2VydGlmaWVkIGZvciBmaXRuZXNzKSIsImV4dHJhcyI6eyJib3VuZGFyeSI6IkV2ZXJ5IGZpbGUgb24gdGhpcyBwYWdlIGlzIGFuIGVkdWNhdGlvbmFsIGFydGlmYWN0IGdlbmVyYXRlZCBieSB0aGUgc2NyaXB0IGJlc2lkZSBpdC4gTm90aGluZyBoZXJlIGlzIGNlcnRpZmllZCBhcyBsb2FkLWJlYXJpbmcsIHByaW50YWJsZSwgc2FmZSwgb3IgZml0IGZvciBhbnkgcHVycG9zZS4gVGhlIHZlcmlmaWVyIGNoZWNrcyBnZW9tZXRyeSwgbm90IGZpdG5lc3MuIiwiZm9saW9faWQiOiJYLjAyIiwiZ2VuZXJhdG9yX3NjcmlwdCI6InNraWxscy90b29sY2hhaW4veDAyL21ha2VfeDAyLnB5IiwiZ2VuZXJhdG9yX3NjcmlwdF9zaGEyNTYiOiIwYzhmOTM5YWQyYjVmOWYzZDEzZmFlZTg2NWMxZTZmYmRiODkxYzNmY2JmYjRlZDhlMmE2NjBhZDc3ZWVlYmQxIiwibGljZW5zZSI6IkNDMC0xLjAgLyBDQy1CWS00LjAiLCJwYXJhbWV0ZXJzIjp7ImJvc3NfbW0iOls0MC4wLDIwLjAsMTguMF0sImNob3JkYWxfc2FnaXR0YV9tbSI6MC4wNzIyMjksImNob3JkYWxfc2VnbWVudHMiOjMyLCJmbGFuZ2VfbW0iOls2MC4wLDQwLjAsMTIuMF0sInJlZmVyZW5jZV9ib3JlX3JhZGl1c19tbSI6MTUuMH0sInNsdWciOiJ4MDIiLCJ0aXRsZSI6IkNvZGUtRmlyc3QgUGFyYW1ldHJpYyBTb2xpZHMgJiBNZWFzdXJlZCBTVEVQIEFQMjQyLCAzTUYsIGFuZCBHTEIgUm91bmQtVHJpcCBGaWRlbGl0eSIsInRvb2xfdmVyc2lvbnMiOnsicHl0aG9uIjoiMy54LXN0ZGxpYiIsInVnYV9rZXJuZWwiOiIxLjAuMCJ9fSwiZ2VuZXJhdG9yIjoiaW5mb3JtYXRpY28uYWkvdG9vbHMvdG9vbGNoYWluX3VnYS5weSIsInZlcnNpb24iOiIyLjAifSwiYnVmZmVyVmlld3MiOlt7ImJ1ZmZlciI6MCwiYnl0ZUxlbmd0aCI6MTkyLCJieXRlT2Zmc2V0IjowLCJ0YXJnZXQiOjM0OTYyfSx7ImJ1ZmZlciI6MCwiYnl0ZUxlbmd0aCI6MTkyLCJieXRlT2Zmc2V0IjoxOTIsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlTGVuZ3RoIjoxOTIsImJ5dGVPZmZzZXQiOjM4NCwidGFyZ2V0IjozNDk2Mn0seyJidWZmZXIiOjAsImJ5dGVMZW5ndGgiOjMzNiwiYnl0ZU9mZnNldCI6NTc2LCJ0YXJnZXQiOjM0OTYzfV0sImJ1ZmZlcnMiOlt7ImJ5dGVMZW5ndGgiOjkxMn1dLCJtYXRlcmlhbHMiOlt7ImRvdWJsZVNpZGVkIjpmYWxzZSwibmFtZSI6IlRvb2xib3hNYXRlcmlhbCIsInBick1ldGFsbGljUm91Z2huZXNzIjp7ImJhc2VDb2xvckZhY3RvciI6WzEuMCwxLjAsMS4wLDEuMF0sIm1ldGFsbGljRmFjdG9yIjowLjE1LCJyb3VnaG5lc3NGYWN0b3IiOjAuNTV9fV0sIm1lc2hlcyI6W3sibmFtZSI6IlRvb2xib3hNZXNoIiwicHJpbWl0aXZlcyI6W3siYXR0cmlidXRlcyI6eyJDT0xPUl8wIjoyLCJOT1JNQUwiOjEsIlBPU0lUSU9OIjowfSwiaW5kaWNlcyI6MywibWF0ZXJpYWwiOjAsIm1vZGUiOjR9XX1dLCJub2RlcyI6W3sibWVzaCI6MCwibmFtZSI6IlRvb2xib3hTb2xpZCJ9XSwic2NlbmUiOjAsInNjZW5lcyI6W3sibmFtZSI6IlRvb2xib3hTY2VuZSIsIm5vZGVzIjpbMF19XX2QAwAAQklOAAAA8MEAAKDBAAAAAAAA8EEAAKDBAAAAAAAA8EEAAKBBAAAAAAAA8MEAAKBBAAAAAAAA8MEAAKDBAABAQQAA8EEAAKDBAABAQQAA8EEAAKBBAABAQQAA8MEAAKBBAABAQQAAoMEAACDBAABAQQAAoEEAACDBAABAQQAAoEEAACBBAABAQQAAoMEAACBBAABAQQAAoMEAACDBAADwQQAAoEEAACDBAADwQQAAoEEAACBBAADwQQAAoMEAACBBAADwQeZEw72tc5K+IBZ0v78ttz5PYom+Lvlkv+ZEwz2tc5I+IBZ0v78tt75PYok+LvlkvzZIBb9R7Me+pF5CP+wFfj5xhD6/tMMePzZIBT9R7Mc+pF5CP+wFfr5xhD4/tMMePxv5Tb4b+U2/bwkPP+E86j7hPOq+uzJDPxv5TT4b+U0/bwkPP+E86r7hPOo+uzJDP3Ngwr5zYMK+Y/lXP92fWj7dn1q/g+ryPnNgwj5zYMI+Y/lXP92fWr7dn1o/g+ryPo/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmP4/C9T2uR+E+ZmYmPwrXIz4K1yM/j8L1PgrXIz4K1yM/j8L1PgrXIz4K1yM/j8L1PgrXIz4K1yM/j8L1PgAAAAADAAAAAgAAAAAAAAACAAAAAQAAAAAAAAABAAAABQAAAAAAAAAFAAAABAAAAAEAAAACAAAABgAAAAEAAAAGAAAABQAAAAIAAAADAAAABwAAAAIAAAAHAAAABgAAAAMAAAAAAAAABAAAAAMAAAAEAAAABwAAAAQAAAAFAAAACQAAAAQAAAAJAAAACAAAAAUAAAAGAAAACgAAAAUAAAAKAAAACQAAAAYAAAAHAAAACwAAAAYAAAALAAAACgAAAAcAAAAEAAAACAAAAAcAAAAIAAAACwAAAAgAAAAJAAAADQAAAAgAAAANAAAADAAAAAkAAAAKAAAADgAAAAkAAAAOAAAADQAAAAoAAAALAAAADwAAAAoAAAAPAAAADgAAAAsAAAAIAAAADAAAAAsAAAAMAAAADwAAAAwAAAANAAAADgAAAAwAAAAOAAAADwAAAA==" aria-label="Interactive WebGL2 3D GLB Inspector for X.02">
           <div class="tp-glb-toolbar">
             <span class="tp-glb-status" data-glb-status data-en="Loading x02_artifact.glb…" data-es="Cargando x02_artifact.glb…">Loading x02_artifact.glb&hellip;</span>
@@ -580,29 +593,35 @@
             </a>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="x02" aria-label="Interactive Toolbox Workbench for X.02">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime (X.02) — All 4 stage invariants satisfied (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py)." data-es="Régimen Geométrico Verificado (X.02) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py).">Verified Geometry Regime (X.02) — All 4 stage invariants satisfied (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-tc-s0-x02">
-                <span>Circumferential Tessellation Facets N</span>
-                <span data-tc-val="0" data-unit="N = ">N = 32</span>
-              </label>
-              <input id="tp-tc-s0-x02" data-tc-slider="0" type="range" min="8" max="64" step="4" value="32">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-tc-s1-x02">
-                <span>Upper Boss Height H_boss</span>
-                <span data-tc-val="1" data-unit=" mm">18 mm</span>
-              </label>
-              <input id="tp-tc-s1-x02" data-tc-slider="1" type="range" min="10" max="30" step="2" value="18">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="x02">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls" data-es="Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación">Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export" data-es="Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF">For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="x02" aria-label="Interactive Toolbox Workbench for X.02">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime (X.02) — All 4 stage invariants satisfied (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py)." data-es="Régimen Geométrico Verificado (X.02) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py).">Verified Geometry Regime (X.02) — All 4 stage invariants satisfied (skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-tc-s0-x02">
+                    <span>Circumferential Tessellation Facets N</span>
+                    <span data-tc-val="0" data-unit="N = ">N = 32</span>
+                  </label>
+                  <input id="tp-tc-s0-x02" data-tc-slider="0" type="range" min="8" max="64" step="4" value="32">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-tc-s1-x02">
+                    <span>Upper Boss Height H_boss</span>
+                    <span data-tc-val="1" data-unit=" mm">18 mm</span>
+                  </label>
+                  <input id="tp-tc-s1-x02" data-tc-slider="1" type="range" min="10" max="30" step="2" value="18">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-tc-readout-box="0" data-alert="false">
              <span class="tp-readout-k">Planar B-Rep / Mesh Volume</span>
              <span class="tp-readout-v" data-tc-readout="0">43,200.0 mm³ (ΔV = 0.00%)</span>
@@ -619,14 +638,16 @@
              <span class="tp-readout-k">3MF &amp; GLB Parity Verdict</span>
              <span class="tp-readout-v" data-tc-readout="3">PASS · SHA-256 VERIFIED</span>
            </div>
+              </div>
+              <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
+                <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
+            </section>
           </div>
-          <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
-            <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x02" aria-labelledby="ch-iii-3-heading-x02">
           <h3 id="ch-iii-3-heading-x02" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
