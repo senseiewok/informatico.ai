@@ -19,6 +19,7 @@ import { initLabLink } from "./lab-link.mjs";
 import { initFilmFacade } from "./film-facade.mjs";
 import { initCardImages } from "./card-images.mjs";
 import { initPlaygrounds } from "./playground-host.mjs";
+import { initLearningTools } from "./learning-tools.mjs";
 
 function bootMagazine(scope = document) {
   initThemePlate();
@@ -26,6 +27,7 @@ function bootMagazine(scope = document) {
   initFilmFacade(scope);
   initCardImages(scope);
   initArticleAudio(scope);
+  initLearningTools(scope);
   initPlaygrounds(scope);
   initPlateSolvers(scope);
   initCompanionAndLedger(scope);
