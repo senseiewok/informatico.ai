@@ -1172,6 +1172,7 @@ function mountSingleGlbViewer(container) {
     });
   });
 
+  window.addEventListener("resize", draw);
   draw();
 }
 

@@ -479,7 +479,7 @@ ES_TRANSLATION = {
     ),
     'plain_es': (
         'En palabras sencillas, este acertijo pregunta qué tanto debe parecerse una colección '
-        'desordenada de puntos a una cuadrícula ordenada. Imaginen arrojar monedas sobre un '
+        'desordenada de puntos a una cuadrícula ordenada. Imagina arrojar monedas sobre un '
         'mantel cuadriculado y combinar las coordenadas de cada par. Si casi no aparecen casillas '
         'nuevas, las monedas guardan una alineación oculta. Marton preguntó cuántas copias '
         'desplazadas de una cuadrícula limpia bastan para cubrirlas. El argumento con entropía '
@@ -499,4 +499,50 @@ ES_TRANSLATION = {
         'en K = 2.4 dan ⌊2·K¹²⌋ = 73,040 y ⌊2·K¹¹⌋ = 30,433), y teorth/equational_theories reporta '
         '4,694 × 4,693 = 22,028,942 pares; ningún repositorio Lean se compiló aquí.'
     ),
+ 'act1_dropcap_es': 'En noviembre de 2023, Timothy Gowers, Ben Green, Freddie Manners y Terence Tao resolvieron una vieja pregunta de Katalin Marton sobre tablas binarias. Toma una lista finita de cadenas binarias y súmalas coordenada a coordenada sin acarreos: si la tabla crece por un factor moderado, la lista no puede estar dispersa. Métodos previos requerían subespacios desplazados que crecían superpolinomialmente; Marton preguntó si bastaba un conteo polinomial. Cambiar conteos de puntos por entropía de Shannon dio un "sí" en característica dos.',
+ 'act1_body_es': 'Terence Tao (2010, DOI 10.1017/S0963548309990642) reformuló límites de conjuntos suma con entropía de Shannon, y Tom Sanders (2012, DOI 10.2140/apde.2012.5.627) dio límites cuasipolinomiales de cosets. Gowers, Green, Manners y Tao (Annals of Mathematics 2025, DOI 10.4007/annals.2025.201.2.5; arXiv:2311.05762) resolvieron la conjetura de Marton en característica dos y sugieren extenderla a impar. https://github.com/teorth/pfr reporta lista su formalización Lean 4 y segunda etapa; https://github.com/teorth/equational_theories (25 de septiembre de 2024) rastrea 4,694 leyes de magma en 22,028,942 pares ordenados. Ningún repositorio se compiló aquí.',
+ 'act1_stakes_es': 'Un esquema divide la demostración en lemas pequeños dentro de un grafo de dependencias para formalizar en paralelo. El núcleo de Lean rechaza pasos inválidos, pero los humanos deben juzgar si las definiciones formales coinciden con la intención matemática.',
+ 'pullquote_es': 'Cambiar la cardinalidad del conjunto suma por la entropía de Shannon convierte una pregunta de recubrimiento combinatorio en una cadena de desigualdades de información.',
+ 'act2_analogy_es': 'Alisar una sábana arrugada. Jalar un pliegue solo lo mueve de lugar, pero una plancha caliente relaja la tela al instante. Límite de la analogía: la tela obedece a la fricción; la entropía de Shannon suma pesos de probabilidad finitos.',
+ 'act2_plain_primer_es': 'Usa el primer deslizador para ajustar la constante de duplicación (1.2 a 8.0), actualizando el techo de cosets del README a la potencia doce y el refinamiento a la potencia once de la Lectura 1. Con el segundo, prueba una autodistancia (0.10 a 3.00 bits) frente al logaritmo en base dos de la duplicación en la Lectura 2. Las Lecturas 3 y 4 son texto fijo.',
+ 'act2_intuition_es': 'Siguiendo a Tao (2010, DOI 10.1017/S0963548309990642), define d_R(X, Y) = H(X − Y′) − ½(H(X) + H(Y′)) en bits para X, Y′ independientes. En A ⊂ F₂ⁿ con |A + A| = K|A|, las extracciones uniformes X, X′ cumplen d_R(U_A, U_A) ≤ log₂ K. La igualdad exige que X + X′ sea uniforme en A + A, pero como cada par a + a = 0, Pr(X + X′ = 0) = 1/|A| obliga a que |A + A| = |A| (K = 1). Así, 0 < d_R(U_A, U_A) < log₂ K se cumple estrictamente si K > 1.',
+ 'act2_deepening_es': 'De los 65,535 subconjuntos no vacíos de F₂⁴, 307 cosets afines alcanzan K = 1 y d_R = 0 (67 subespacios y 240 cosets trasladados); los 65,228 restantes cumplen 0 < d_R < log₂ K hasta K = 16/6 ≈ 2.6667. Para K ∈ [1.2, 8.0], los simplices B_k ⊂ F₂^{k−1} cumplen K(k) = (k² − k + 2)/(2k) y d_R = ((k − 1)/k) log₂(k/2) bits (1.0575 < 1.1375 en k = 5). Pasar de un d_R pequeño a ≤ 2·K¹² cosets es el argumento del tau-minimizer de Gowers–Green–Manners–Tao (DOI 10.4007/annals.2025.201.2.5).',
+ 'act4_human_ai_es': "Ambos proyectos usan Mathlib (DOI 10.1145/3372885.3373824). El kernel de Lean marca 'sorry' o axiomas adicionales con #print axioms; recuerda que los humanos pueden plantear mal las definiciones y deben juzgar la fidelidad. No verificamos compilaciones de repositorios externos y anthropics/formal-math no está relacionado.",
+ 'act4_deepening_es': 'Un DAG de dependencias permite revisar lemas aislados o pares de magma entre 4,694 × 4,693 = 22,028,942 implicaciones sin depender de resúmenes en prosa. El progreso en teorth/equational_theories no se ha auditado aquí, y las extensiones de característica impar siguen sin probarse.',
+ 'disc_body_es': 'Gowers, Green, Manners & Tao (2025, DOI 10.4007/annals.2025.201.2.5) cubren A ⊂ F₂ⁿ con |A + A| ≤ K|A| usando ≤ 2·K¹² cosets según el README de teorth/pfr (2·K¹¹ en la segunda etapa). En F₂⁴, 307 cosets cumplen K = 1 y d_R = 0, mientras que los otros 65,228 subconjuntos no vacíos cumplen 0 < d_R(U_A, U_A) < log₂ K; teorth/equational_theories indica 4,694 × 4,693 = 22,028,942 pares de magma, y no se compilaron repositorios de Lean.',
+ 'steps_es': [
+     'Etapa 1 (Duplicación pequeña): Un subconjunto A ⊂ F₂ⁿ cumple |A + A| ≤ K|A|; Sanders (2012, DOI 10.2140/apde.2012.5.627) dio límites cuasi-polinomiales para progresiones de cosets.',
+     'Etapa 2 (Entropía de Ruzsa, Tao 2010): Define d_R(X, Y) = H(X − Y′) − ½(H(X) + H(Y′)) para copias independientes X, Y′ (DOI 10.1017/S0963548309990642).',
+     'Etapa 3 (Techo estricto de F₂ⁿ): Para K = |A + A|/|A| > 1, se cumple 0 < d_R(U_A, U_A) < log₂ K (65,228 de 65,535 subconjuntos no vacíos de F₂⁴; 307 cosets alcanzan 0). El deslizador solo revisa log₂ K.',
+     'Etapa 4 (Cosets y pares de magma): Según el README de teorth/pfr, ≤ 2·K¹² cosets cubren A (2·K¹¹ vía Liao); teorth/equational_theories rastrea 4,694 × 4,693 = 22,028,942 pares.',
+ ],
+ 'rules_es': [
+     "Calcula d_R(X, Y) = H(X - Y') - 0.5*(H(X) + H(Y')) en bits para X, Y' independientes; en F_2^n, cualquier subconjunto A con K = |A + A|/|A| > 1 cumple 0 < d_R(U_A, U_A) < log_2(K) estrictamente, y d_R(U_A, U_A) = 0 si y solo si A = x_0 + H es un coset afín (K = 1).",
+     'Atribuye la resolución de la PFR de característica 2 a Gowers, Green, Manners & Tao (2025) y el límite ≤ 2 * K^12 (2 * K^11 vía Liao) al README de teorth/pfr; advierte que no se verifican compilaciones externas. F_2^4 limita K a ≈ 2.67 (8/3), mientras que los simplices B_k podrían alcanzar (k^2 - k + 2)/(2k).',
+     'Cuenta los pares ordenados de leyes de magma como 4,694 * 4,693 = 22,028,942, e indica si los repositorios de Lean 4 no se han probado ni compilado localmente.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (K = 2.4): La lectura 1 muestra ⌊2 · 2.4¹²⌋ = 73,040 cosets (Liao ⌊2 · 2.4¹¹⌋ = 30,433), y la lectura 2 muestra 0.85 < log₂(2.4) = 1.2630 bits (+0.4130 de holgura).',
+     'Experimento 2 (Exceder log₂ K): Con K = 2.4, arrastra d_R hasta 1.50 bits; la lectura 2 marca d_R ≥ 1.2630 bits como imposible para un U_A uniforme.',
+     'Experimento 3 (K = 4.0): La lectura 1 sube a 33,554,432 cosets; las lecturas 3 y 4 son texto fijo (22,028,942 pares y alcance finito de F₂⁴).',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Planchado a vapor de una sábana arrugada',
+     'analogy_sub': 'Mide el desorden global de la sábana, no pliegues individuales',
+     'force_a_title': 'Constante de duplicación K (|A+A|/|A|)',
+     'force_a_sub': 'Limita el crecimiento del soporte XOR y fija el techo log₂ K',
+     'force_b_title': 'Distancia entrópica de Ruzsa d_R',
+     'force_b_sub': 'Cumple 0 < d_R(U_A, U_A) < log₂ K para cada K > 1 en F₂ⁿ',
+     'threshold_title': 'Horizonte de cobertura de cosets de Marton',
+     'threshold_pass': 'Cubierto por ≤ 2 K^12 cosets en F₂ⁿ (según README de teorth/pfr)',
+     'threshold_fail': 'Un d_R ≥ log₂ K de prueba es imposible para U_A uniforme',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA M.04-A · LO QUE INDICA EL README DEL PROYECTO',
+     'body': 'El README de teorth/pfr describe una formalización en Lean 4 con plano humano; indica que se completó el objetivo principal y la segunda etapa (exponente de 12 a 11 de Jyun-Jie Liao). No menciona la duración.',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA M.04-B · UNA ANALOGÍA APROXIMADA',
+     'body': 'Comparar la distancia entrópica de un subespacio con la agrupación de perfiles de variantes es solo una analogía: no es para datos de CFTR y no es asesoría médica.',
+ },
 }

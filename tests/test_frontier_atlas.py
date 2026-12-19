@@ -326,6 +326,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {{
   validateAtlasData,
+  parseAtlasUrlState,
   getNodePosition,
   safeHref,
   filterNodes,
@@ -336,6 +337,14 @@ import {{
 
 const data = JSON.parse(fs.readFileSync(new URL({json.dumps(data_uri)}), "utf8"));
 assert.equal(validateAtlasData(data), true);
+assert.deepEqual(
+  parseAtlasUrlState("?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO", data),
+  {{ viewMode: "quadrant", activeQuest: "search-vs-proof", selectedId: "m13", activeEdgeType: "REDUCES_TO" }}
+);
+assert.deepEqual(
+  parseAtlasUrlState("?view=evil&quest=nope&node=../../etc&edge=unlocks", data),
+  {{ viewMode: "territories", activeQuest: "all", selectedId: null, activeEdgeType: null }}
+);
 const m03 = data.nodes.find((n) => n.id === "m03");
 assert.deepEqual(getNodePosition(m03, "territories"), {{ x: m03.tx, y: m03.ty }});
 assert.deepEqual(getNodePosition(m03, "quadrant"), {{ x: m03.qx, y: m03.qy }});
@@ -549,16 +558,44 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         self.assertEqual(page.get_attribute("#fa-poke-toggle", "aria-pressed"), "true")
                         self.assertIsNotNone(page.query_selector(".fa-poke-panel.is-caught"))
 
+                        # Test clickable edge-type spotlight toggle & keyboard nav
+                        page.click('[data-edge-filter="REDUCES_TO"]')
+                        self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "true")
+                        self.assertGreater(page.locator(".fa-edge.is-dimmed").count(), 0)
+                        page.click('[data-edge-filter="REDUCES_TO"]')
+                        self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "false")
+
+                        page.focus('[data-node-id="m03"]')
+                        page.keyboard.press("ArrowRight")
+                        moved_id = page.evaluate("() => document.activeElement?.getAttribute('data-node-id') || ''")
+                        self.assertTrue(moved_id and moved_id != "m03", f"Expected ArrowRight to move focus from m03, got {moved_id!r}")
+                        page.keyboard.press("Home")
+                        self.assertEqual(page.evaluate("() => document.activeElement?.getAttribute('data-node-id') || ''"), "m03")
+                        page.click('[data-node-id="m13"]')
+                        page.click("#fa-poke-toggle")
+
                         if shots_dir and tag == "en":
                             page.screenshot(path=str(shots_dir / f"atlas-territories-{vp_name}-light.png"), full_page=False)
                             page.click("#tp-blueprint-toggle")
                             page.wait_for_timeout(120)
                             page.screenshot(path=str(shots_dir / f"atlas-territories-{vp_name}-dark.png"), full_page=False)
 
-                        # Verify ?t=0.5 deterministic frozen-time URL hook
-                        page.goto(self.base_url + route + "?t=0.5", wait_until="networkidle")
+                        # Verify keyboard-focusable edge tooltip corridor & Copy link control
+                        self.assertTrue(page.is_visible("#fa-copy-link"))
+                        first_edge_hit = page.locator(".fa-edge-hit").first
+                        first_edge_hit.focus()
+                        self.assertFalse(page.evaluate("() => document.getElementById('fa-edge-tooltip').classList.contains('is-hidden')"))
+                        page.keyboard.press("Escape")
+                        self.assertTrue(page.evaluate("() => document.getElementById('fa-edge-tooltip').classList.contains('is-hidden')"))
+
+                        # Verify deep-link URL hydration + ?t=0.5 deterministic frozen-time URL hook
+                        page.goto(self.base_url + route + "?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO&t=0.5", wait_until="networkidle")
                         page.wait_for_selector("#fa-atlas-svg .fa-node")
                         self.assertTrue(page.evaluate("() => document.documentElement.classList.contains('is-svg-frozen-time')"))
+                        self.assertEqual(page.get_attribute('[data-view-mode="quadrant"]', "aria-pressed"), "true")
+                        self.assertEqual(page.get_attribute('[data-quest-id="search-vs-proof"]', "aria-pressed"), "true")
+                        self.assertEqual(page.get_attribute('[data-node-id="m13"]', "aria-pressed"), "true")
+                        self.assertEqual(page.get_attribute('[data-edge-filter="REDUCES_TO"]', "aria-pressed"), "true")
 
                         self.assertEqual(errors, [], f"Console/Page errors on {route} {vp_name}: {errors}")
                         context.close()

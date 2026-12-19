@@ -265,7 +265,7 @@
     </section>
 
     <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="e06" role="group" aria-label="Lead illustration for Folio E.06">
-      <picture><source type="image/avif" srcset="../../../plates/e06-640.avif?v=33d7f1a8 640w, ../../../plates/e06-960.avif?v=c0db0140 960w, ../../../plates/e06-1280.avif?v=4fe45102 1280w" sizes="(min-width: 1350px) 1280px, 95vw"><img class="tp-editorial-img" src="../../../plates/e06.jpg?v=81072cb9" data-plate-slug="e06" width="1280" height="720" alt="Black laminated rubber-and-steel bearing under a concrete column on a steel test frame in a laboratory." loading="eager" fetchpriority="high" decoding="async"></picture>
+      <picture><source type="image/avif" srcset="../../../plates/e06-640.avif?v=1d20acf1 640w, ../../../plates/e06-960.avif?v=8767630a 960w, ../../../plates/e06-1280.avif?v=535b0c28 1280w" sizes="(min-width: 1350px) 1280px, 95vw"><img class="tp-editorial-img" src="../../../plates/e06.jpg?v=1c1d85f2" data-plate-slug="e06" width="1280" height="720" alt="Black laminated rubber-and-steel bearing under a concrete column on a steel test frame in a laboratory." loading="eager" fetchpriority="high" decoding="async"></picture>
       <figcaption class="tp-editorial-caption">
         Conceptual Vision Plate E.06-V (Imagining What It Would Look Like) · Artistic structural cutaway imagining a laminated Lead-Rubber Bearing (LRB) and Malcolm Smith ball-screw flywheel mechanical inerter beneath a hospital podium slab.
         <details class="tp-plate-provenance-details">
@@ -286,6 +286,7 @@
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-e06" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Crucigrama</a>
     </nav>
     <tp-article-audio class="tp-article-audio" data-folio="E.06" data-reading-time="22 MIN READ" data-audio-src="../../../audio/e06-en.mp3" data-audio-src-es="../../../audio/e06-es.mp3"></tp-article-audio>
+
 
     <details class="tp-es-dossier" lang="es-MX">
       <summary class="tp-es-summary">
@@ -310,6 +311,8 @@
         </div>
         <p>Para que un hospital o laboratorio siga siendo funcional después de un sismo, hace falta más que una estructura que se mantenga en pie: el equipo, las tuberías y los plafones también deben resistir. El Capítulo 17 de la norma ASCE/SEI 7-22 (<a class="tp-cite-link" href="https://doi.org/10.1061/9780784415788" target="_blank" rel="noopener noreferrer">DOI 10.1061/9780784415788</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1061/9780784415788" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1061/9780784415788">[Scite &#8599;]</a>) establece los requisitos para edificios instalados sobre aisladores sísmicos. En esta página, los aisladores prolongan un periodo asumido de base fija de 0.65 s a 2.85 s, lo que desplaza el edificio más allá en la rama descendente (1/T) del espectro de diseño, y el núcleo de plomo disipa energía mediante ciclos de histéresis bilineales. En el modelo de esta página, estos dos efectos reducen el coeficiente de cortante basal de 0.92 a 0.137, aproximadamente un 85%. Este folio es una explicación, no un método de diseño, y ninguno de sus valores puede usarse en una estructura real. Qué tanto disminuyen las aceleraciones de piso de un edificio real depende de la construcción y del sismo, y el hecho de que siga operativo también depende del diseño no estructural.</p>
         <p>Un edificio diseñado para fluir puede evitar el colapso y aun así quedar inutilizable. En el modelo de esta página, la estructura de base fija presenta una aceleración espectral de 0.92 g; la aislada presenta 0.21 g antes de contabilizar el amortiguamiento. El aislamiento busca que el edificio siga siendo funcional, aunque ningún diseño lo garantiza. El Capítulo 17 de la norma ASCE/SEI 7-22 exige que los aisladores sean probados y que el diseño demuestre que los desplazamientos se mantienen dentro del espacio libre de la fosa; esta página no hace ninguna de las dos cosas.</p>
+        
+        
         
         <h3 id="ch-i-1-e06" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">§ I.1 · Obstrucción Clásica y Frontera Estructural</h3>
         <p>
@@ -337,6 +340,7 @@
             </tbody>
           </table>
         </div>
+        
 
         <h2 id="act2-heading-e06" data-en="Act II — How It Actually Works: Equation of Motion, Effective Period T_M &amp; Bilinear Hysteresis" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (E.06)">Acto II — Cómo funciona: de la intuición a la ley gobernante (E.06)</h2>
         <div class="tp-analogy-box" role="region" aria-label="Intuición cotidiana y guía de deslizadores" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
@@ -384,11 +388,16 @@
             <strong>Lámina E.06-D · Puente de intuición visual:</strong> Antes de pasar a las ecuaciones formales, sigue cómo la analogía cotidiana (izquierda) pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente con los dos deslizadores en el Acto III.
           </figcaption>
         </figure>
+        
+        
+        
         <p>
           Una estructura con aislamiento de base obedece la ecuación de movimiento matricial no lineal acoplada M * u_ddot + C * u_dot + F_s(u, u_dot) = -M * r * u_ddot_g(t), donde F_s(u) representa la fuerza restauradora bilineal a través del plano de aislamiento: la resistencia característica al fluencia del plomo Q_d más la rigidez elastomérica post-fluencia k_d * u. En el desplazamiento máximo D_M, la rigidez secante k_eff = Q_d / D_M + k_d desplaza el periodo estructural a T_M = 2 * pi * sqrt(W / (g * k_eff)). El amortiguamiento histerético equivalente beta_eff = E_loop / (2 * pi * k_eff * D_M^2) incrementa el multiplicador de amortiguamiento B_M de ASCE 7-22, reduciendo el desplazamiento espectral D_M. Con los supuestos de la página (S_D1 = 0.60 g, T_M = 2.85 s, B_M = 1.54), D_M = 9.81 × 0.60 × 2.85 / (4π² × 1.54) m = 276 mm y C_s = 0.60 / (2.85 × 1.54) = 0.137. Hay dos supuestos en estas fórmulas: S_D1 = 0.60 S_DS es la elección de esta página, y la norma indica qué valor espectral entra en D_M, así que tómalo de la edición actual; C_s = S_D1 / (T_M B_M) es la simplificación de esta página, no el procedimiento de cortante basal de la norma. Estas son estimaciones lineales equivalentes; un diseño real también requeriría análisis no lineales de historial de respuesta. No se realizó ninguno para este folio. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Acoplamiento en vivo:</span> <span id="tp-inline-sds" class="tp-scrub">S_DS = 1.00 g</span> <span data-en="under governing law" data-es="bajo la ley gobernante">bajo la ley gobernante</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-e06">M ü + C u̇ + F_s(u) = −M ü_g(t) · V_b = C_s W · μ_Δ = Δ_max / Δ_y</button><span id="tp-eq-gloss-e06" class="tp-eq-gloss" data-en=" — in plain words: inertia, damping, and nonlinear restoring force balance ground acceleration, linking base shear and ductility demand to peak roof displacement" data-es=" — en palabras simples: la inercia, la amortiguación y la fuerza restauradora no lineal equilibran la aceleración del suelo, ligando el cortante basal y la ductilidad al desplazamiento máximo"> — en palabras simples: la inercia, la amortiguación y la fuerza restauradora no lineal equilibran la aceleración del suelo, ligando el cortante basal y la ductilidad al desplazamiento máximo</span>.
         </p>
         <p>Robinson (1982) probó apoyos de caucho con núcleo de plomo y encontró que el plomo se comportaba aproximadamente como un sólido elástico-plástico, con un esfuerzo de fluencia por cortante de unos 10.5 MPa (<a class="tp-cite-link" href="https://doi.org/10.1002/eqe.4290100408" target="_blank" rel="noopener noreferrer">DOI 10.1002/eqe.4290100408</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/eqe.4290100408" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/eqe.4290100408">[Scite &#8599;]</a>). El trabajo plástico de la fluencia se convierte en calor. Yang et al. (2026, <a class="tp-cite-link" href="https://doi.org/10.3390/polym18111306" target="_blank" rel="noopener noreferrer">DOI 10.3390/polym18111306</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.3390/polym18111306" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.3390/polym18111306">[Scite &#8599;]</a>) probaron apoyos a escala real y encontraron que en los primeros ciclos la resistencia característica y la energía disipada por ciclo caen marcadamente; también citan experimentos previos que reportan temperaturas en el núcleo de plomo de 150–200 °C bajo cortante cíclico. Los modelos no lineales de historial de respuesta pueden incluir este calentamiento. El modelo lineal equivalente de esta página no lo hace.</p>
+        
+        
         
         <section class="tp-proof-spine" aria-label="Demostración formal y derivación gobernante en cuatro capítulos" data-aria-en="Multi-Chapter Formal Proof and Governing Derivation" data-aria-es="Demostración formal y derivación gobernante en cuatro capítulos">
           <article class="tp-proof-chapter" id="ch-ii-1-e06">
@@ -485,6 +494,7 @@
             </div>
           </article>
         </section>
+        
 
         <h2 id="act3-heading-e06" data-en="Act III — Interactive Laboratory &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo y Verificaci&oacute;n Num&eacute;rica">Acto III — Laboratorio Interactivo y Verificación Numérica</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -617,6 +627,8 @@
           </div>
         </details>
         
+        
+        
         <section class="tp-worked-verification-chapter" id="ch-iii-2-e06" aria-labelledby="ch-iii-2-heading-e06">
           <h3 id="ch-iii-2-heading-e06" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>
           <p>
@@ -643,6 +655,7 @@
             Los valores anteriores corresponden a las cifras de referencia del ensayo. Todavía no existe un script en este repositorio que los recalcule desde la ley gobernante.
           </p>
         </section>
+        
 
         <h2 id="act4-heading-e06" data-en="Act IV — Real-Time Structural Health Monitoring &amp; the Structural &amp; Civil Engineering Specification Bridge" data-es="Acto IV — Potencial humano + IA y transferencia entre escalas (E.06)">Acto IV — Potencial humano + IA y transferencia entre escalas (E.06)</h2>
         <p>Una propuesta, no una descripción de sistemas implementados: acelerómetros arriba y abajo del plano de aislamiento podrían alimentar un modelo de histéresis de Bouc–Wen para estimar el desplazamiento del aislador y el recentrado después de un sismo, brindando a los ingenieros una primera vista rápida antes de la inspección. Puedes explorar esto con identificación dispersa (<a class="tp-cite-link" href="https://github.com/dynamicslab/pysindy" target="_blank" rel="noopener noreferrer">dynamicslab/pysindy</a>, <a class="tp-cite-link" href="https://github.com/dynamicslab/pysindy" target="_blank" rel="noopener noreferrer">github.com/dynamicslab/pysindy</a>, <a class="tp-cite-link" href="https://doi.org/10.1073/pnas.1517384113" target="_blank" rel="noopener noreferrer">DOI 10.1073/pnas.1517384113</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1073/pnas.1517384113" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1073/pnas.1517384113">[Scite &#8599;]</a>) o la librería de elementos finitos <a class="tp-cite-link" href="https://github.com/FEniCS/dolfinx" target="_blank" rel="noopener noreferrer">FEniCS/dolfinx</a> (uno de sus artículos de método: <a class="tp-cite-link" href="https://doi.org/10.1145/3524456" target="_blank" rel="noopener noreferrer">DOI 10.1145/3524456</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1145/3524456" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1145/3524456">[Scite &#8599;]</a>). No se ejecutó ninguno para este folio, y las decisiones de seguridad después de un sismo corresponden a ingenieros calificados. Las referencias fueron verificadas en el índice Scite (<a class="tp-cite-link" href="https://doi.org/10.1162/qss_a_00146" target="_blank" rel="noopener noreferrer">DOI 10.1162/qss_a_00146</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1162/qss_a_00146" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1162/qss_a_00146">[Scite &#8599;]</a>).</p>
