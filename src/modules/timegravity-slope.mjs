@@ -250,7 +250,7 @@ function initSlope(root) {
       status.setAttribute("data-state", st);
       status.textContent = isFlat ? S.flat : state.flip ? S.flip : (Math.abs(scale - 1) < 1e-9 ? S.falls : S.scaled);
     }
-    if (rateCol) rateCol.style.opacity = isFlat ? "0.15" : String(0.35 + 0.5 * Math.min(1, scale / 2));
+    if (rateCol) rateCol.setAttribute("opacity", isFlat ? "0.15" : String(0.35 + 0.5 * Math.min(1, scale / 2)));
     const relErr = scale > 0 ? Math.abs(aEff + G0 * scale) / (G0 * scale) : 0;
     if (reads.grad) reads.grad.textContent = `${fmt(scale, 2)} ×`;
     if (reads.slope) reads.slope.textContent = `${slopeAp.toExponential(3)} 1/m`;
@@ -269,12 +269,12 @@ function initSlope(root) {
     const length = path.getTotalLength ? path.getTotalLength() : 0;
     if (!doAnimate || reducedMotion()) {
       place(1);
-      path.style.strokeDasharray = "";
-      path.style.strokeDashoffset = "";
+      path.removeAttribute("stroke-dasharray");
+      path.removeAttribute("stroke-dashoffset");
       return;
     }
     state.raf = animate(2200, (frac) => {
-      if (length) { path.style.strokeDasharray = `${length}`; path.style.strokeDashoffset = `${length * (1 - frac)}`; }
+      if (length) { path.setAttribute("stroke-dasharray", `${length}`); path.setAttribute("stroke-dashoffset", `${length * (1 - frac)}`); }
       place(frac);
     });
   }
@@ -435,11 +435,11 @@ function initPoisson(root) {
       const rr = 1.0 + 0.4 * (k + 1);
       const i = Math.min(n, Math.round(rr / 4.0 * n));
       const depth = sol ? Math.abs(sol.phi[i]) / Math.abs(sol.phi[Math.round(n / 4)]) : 0;
-      ring.style.opacity = sol ? String(0.15 + 0.6 * depth) : "0.03";
+      ring.setAttribute("opacity", sol ? String(0.15 + 0.6 * depth) : "0.03");
       ring.setAttribute("stroke-width", (3 + 6 * depth).toFixed(1));
     });
     if (massLabel) massLabel.textContent = `M = ${fmt(mFactor, 1)} M⊕`;
-    if (massDisc) massDisc.style.opacity = mass > 0 ? "1" : "0.15";
+    if (massDisc) massDisc.setAttribute("opacity", mass > 0 ? "1" : "0.15");
     if (curve) {
       if (sol) {
         const pts = [];
@@ -587,11 +587,11 @@ function initPw(root) {
       dot.setAttribute("cx", toX(i).toFixed(1));
       dot.setAttribute("cy", toY(s.pPlus).toFixed(1));
     });
-    if (curve) curve.style.opacity = state.knockout ? "0.25" : "1";
+    if (curve) curve.setAttribute("opacity", state.knockout ? "0.25" : "1");
     tiles.forEach((tile) => {
       const tn = Number(tile.getAttribute("data-n")), col = Number(tile.getAttribute("data-col"));
       const p = state.knockout ? 0.5 : res.cond[tn].pPlus;
-      tile.style.opacity = String(0.08 + 0.85 * (col === 0 ? p : 1 - p));
+      tile.setAttribute("opacity", String(0.08 + 0.85 * (col === 0 ? p : 1 - p)));
     });
     if (marker) marker.setAttribute("y", (ty0 - 2 + n * th).toFixed(1));
     const st = state.flip ? "flip" : state.knockout ? "flat" : "fall";
@@ -818,8 +818,8 @@ function initPage(root) {
     if (hawkLabel) { hawkLabel.setAttribute("x", (toX(N, N) - 4).toFixed(1)); hawkLabel.setAttribute("y", (toY(N * Math.LN2) - 8).toFixed(1)); }
     const half = Math.floor(N / 2);
     const peak = pageAverageEntropy(2 ** half, 2 ** (N - half));
-    if (pageLabel) { pageLabel.setAttribute("x", toX(N / 2, N).toFixed(1)); pageLabel.setAttribute("y", (toY(state.knockout ? N * Math.LN2 / 2 : peak) - 14).toFixed(1)); pageLabel.style.opacity = state.knockout ? "0.3" : "1"; }
-    if (dots) dots.style.opacity = (N === toyN && !state.knockout && !state.flip) ? "1" : "0.15";
+    if (pageLabel) { pageLabel.setAttribute("x", toX(N / 2, N).toFixed(1)); pageLabel.setAttribute("y", (toY(state.knockout ? N * Math.LN2 / 2 : peak) - 14).toFixed(1)); pageLabel.setAttribute("opacity", state.knockout ? "0.3" : "1"); }
+    if (dots) dots.setAttribute("opacity", (N === toyN && !state.knockout && !state.flip) ? "1" : "0.15");
     if (reads.N) reads.N.textContent = String(N);
     if (reads.xlabel) reads.xlabel.textContent = `${L.label}${N}`;
     if (reads.peak) reads.peak.textContent = `${fmt(peak, 3)} nats`;
@@ -1378,7 +1378,7 @@ function initHorizon(root) {
       curvePts.push(`${n === 0 ? "M" : "L"} ${(bx + 17).toFixed(1)} ${by.toFixed(1)}`);
     }
     if (planckCurve) planckCurve.setAttribute("d", curvePts.join(" "));
-    if (link) link.style.opacity = state.knockout ? "0.12" : "1";
+    if (link) link.setAttribute("opacity", state.knockout ? "0.12" : "1");
     if (reads.xi) reads.xi.textContent = fmt(xi, 2);
     if (reads.msun) reads.msun.textContent = fmt(msun, 1);
     if (reads.entropy) reads.entropy.textContent = `${fmt(w.entropy, 4)} nats · n̄ = ${fmt(w.nBar, 4)}`;

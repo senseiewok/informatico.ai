@@ -305,6 +305,24 @@
       <a class="tg-jump-pill" href="#open" data-en="III · Not said" data-es="III · No dicho">III · Not said</a>
       <a class="tg-jump-pill" href="#humans" data-en="The Humans" data-es="Las Personas">The Humans</a>
     </nav>
+    <section class="tp-playground" data-playground-slug="t07" data-playground-pillar="timegravity" data-playground-archetype="stepper" aria-labelledby="tp-pg-title-t07">
+      <header class="tp-pg-head">
+        <span class="tp-pg-kicker" data-en="Page–Wootters Clock · Timeless Whole, Ticking Parts" data-es="Reloj Page–Wootters · Todo Sin Tiempo, Partes Que Avanzan">Page–Wootters Clock · Timeless Whole, Ticking Parts</span>
+        <h3 id="tp-pg-title-t07" class="tp-pg-title" data-en="Pick a Clock Hand — Read the Rest of the Universe" data-es="Elige la Hora del Reloj — Lee el Estado del Resto">Pick a Clock Hand — Read the Rest of the Universe</h3>
+        <div class="tp-pg-prompt" data-en="Advance the internal clock hand t across 0–4 to watch the frozen total state slice cleanly into a moving conditional history." data-es="Avanza la manecilla interna t de 0 a 4 para ver cómo un estado global estático se revela como una historia en movimiento.">Advance the internal clock hand t across 0–4 to watch the frozen total state slice cleanly into a moving conditional history.</div>
+      </header>
+      <div class="tp-pg-stage-wrap">
+        <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive Page-Wootters conditional history explorer stepping an internal clock angle." data-aria-en="Interactive Page-Wootters conditional history explorer stepping an internal clock angle." data-aria-es="Explorador interactivo de Page-Wootters avanzando un reloj interno."></canvas>
+      </div>
+      <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+      <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <details class="tp-deep-lab-drawer" data-deep-lab-slug="t07">
+      <summary class="tp-deep-lab-summary">
+        <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness</span>
+        <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry</span>
+      </summary>
+      <div class="tp-deep-lab-body">
     <section class="tg-instrument" id="instrument" data-tg-instrument="pw" data-tg-d="16" data-tg-k="1" aria-labelledby="tg-instrument-heading-t07">
       <h2 id="tg-instrument-heading-t07" class="tp-h2" data-en="Instrument · A stationary whole, and a clock inside it that still reads time" data-es="Instrumento · Un todo estacionario, y un reloj adentro que aún lee el tiempo">Instrument · A stationary whole, and a clock inside it that still reads time</h2>
       <p class="tg-how" data-en="Left: the global state |Ψ⟩⟩ as a grid, one row per clock reading tₙ, two columns for the qubit&#x27;s |+x⟩ and |−x⟩ parts; darker means more weight. Nothing in this grid changes: the state is stationary, Ĥ|Ψ⟩⟩ = 0, and the residual is shown in the readout. Right: what the qubit looks like given each clock reading, P(+x | tₙ), against the closed-form Schrödinger curve cos²(ε tₙ/2). The slider picks a reading. The knockout reads the clock in its energy basis instead: a different split of the same state, and the curve goes flat at 1/2, no time at all. The planted defect bends the clock&#x27;s spectrum so its generator no longer matches the constraint; the residual leaves zero and the verifier rejects the run. Keyboard: Tab and arrows. With reduced motion on, nothing animates." data-es="Izquierda: el estado global |Ψ⟩⟩ como una cuadrícula, una fila por lectura del reloj tₙ, dos columnas para las partes |+x⟩ y |−x⟩ del qubit; más oscuro significa más peso. Nada en esta cuadrícula cambia: el estado es estacionario, Ĥ|Ψ⟩⟩ = 0, y el residuo se muestra en la lectura. Derecha: cómo se ve el qubit dada cada lectura del reloj, P(+x | tₙ), frente a la curva cerrada de Schrödinger cos²(ε tₙ/2). El deslizador elige una lectura. El apagado lee el reloj en su base de energía: otra partición del mismo estado, y la curva queda plana en 1/2, sin tiempo alguno. El defecto plantado dobla el espectro del reloj para que su generador ya no coincida con la restricción; el residuo deja de ser cero y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima.">Left: the global state |Ψ⟩⟩ as a grid, one row per clock reading tₙ, two columns for the qubit's |+x⟩ and |−x⟩ parts; darker means more weight. Nothing in this grid changes: the state is stationary, Ĥ|Ψ⟩⟩ = 0, and the residual is shown in the readout. Right: what the qubit looks like given each clock reading, P(+x | tₙ), against the closed-form Schrödinger curve cos²(ε tₙ/2). The slider picks a reading. The knockout reads the clock in its energy basis instead: a different split of the same state, and the curve goes flat at 1/2, no time at all. The planted defect bends the clock's spectrum so its generator no longer matches the constraint; the residual leaves zero and the verifier rejects the run. Keyboard: Tab and arrows. With reduced motion on, nothing animates.</p>
@@ -370,6 +388,8 @@
       </div>
       <p id="tg-status-t07" class="tg-status" data-tg-status data-state="fall" aria-live="polite" data-en="Stationary whole, moving part: conditioning on the clock's time states recovers the Schrödinger curve exactly." data-es="Todo estacionario, parte en movimiento: condicionar a los estados de tiempo del reloj recupera la curva de Schrödinger exactamente.">Stationary whole, moving part: conditioning on the clock's time states recovers the Schrödinger curve exactly.</p>
     </section>
+      </div>
+    </details>
     <section class="tp-folio-layout" aria-label="Essay">
       <div class="tp-prose">
         <h2 id="measured" class="tp-h2" data-en="I · What a two-level system does, measured since 1938" data-es="I · Lo que hace un sistema de dos niveles, medido desde 1938">I · What a two-level system does, measured since 1938</h2>

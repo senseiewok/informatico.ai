@@ -305,6 +305,24 @@
       <a class="tg-jump-pill" href="#open" data-en="III · Not said" data-es="III · No dicho">III · No dicho</a>
       <a class="tg-jump-pill" href="#humans" data-en="The Humans" data-es="Las Personas">Las Personas</a>
     </nav>
+    <section class="tp-playground" data-playground-slug="t04" data-playground-pillar="timegravity" data-playground-archetype="comparator" aria-labelledby="tp-pg-title-t04">
+      <header class="tp-pg-head">
+        <span class="tp-pg-kicker" data-en="Quantum Clock Interference · One Atom, Two Heights" data-es="Interferencia Cuántica · Un Reloj en Dos Alturas">Interferencia Cuántica · Un Reloj en Dos Alturas</span>
+        <h3 id="tp-pg-title-t04" class="tp-pg-title" data-en="Separate Two Paths by Height — Watch Interference Fade Out" data-es="Separa Dos Caminos en Altura — Mira Apagarse la Interferencia">Separa Dos Caminos en Altura — Mira Apagarse la Interferencia</h3>
+        <div class="tp-pg-prompt" data-en="Increase height gap Δh between the upper and lower clock arms and watch the interference fringe visibility oscillate down as proper-time paths disagree." data-es="Aumenta la separación Δh entre ambos brazos del reloj para ver oscilar y caer la visibilidad de interferencia.">Aumenta la separación Δh entre ambos brazos del reloj para ver oscilar y caer la visibilidad de interferencia.</div>
+      </header>
+      <div class="tp-pg-stage-wrap">
+        <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interferómetro cuántico interactivo que muestra la visibilidad frente a la diferencia de altura." data-aria-en="Interactive quantum clock interferometer showing fringe visibility versus path height separation." data-aria-es="Interferómetro cuántico interactivo que muestra la visibilidad frente a la diferencia de altura."></canvas>
+      </div>
+      <div class="tp-pg-bar" role="group" aria-label="Controles del simulador interactivo" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+      <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <details class="tp-deep-lab-drawer" data-deep-lab-slug="t04">
+      <summary class="tp-deep-lab-summary">
+        <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas</span>
+        <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría</span>
+      </summary>
+      <div class="tp-deep-lab-body">
     <section class="tg-instrument" id="instrument" data-tg-instrument="zych" data-tg-g="9.80665" aria-labelledby="tg-instrument-heading-t04">
       <h2 id="tg-instrument-heading-t04" class="tp-h2" data-en="Instrument · Visibility of a clock in superposition of two heights" data-es="Instrumento · Visibilidad de un reloj en superposición de dos alturas">Instrumento · Visibilidad de un reloj en superposición de dos alturas</h2>
       <p class="tg-how" data-en="Left: the two arms of the interferometer, one above the other by Δh, each with a clock face; the lower clock accumulates less proper time over the hold time T. Right: the interferometric visibility V = |cos(ω Δτ/2)| against Δh for the chosen T and clock frequency ω; the marker is the current setting. Sliders set Δh, T and log₁₀(ω/2π). The knockout switches gravity off (g → 0): no proper-time difference, no which-path information, V = 1 everywhere. The planted defect is a clock that never ticks (ω → 0), also V = 1 everywhere, which is why the verifier insists that the visibility reach zero for a real clock. Keyboard: Tab and arrows. With reduced motion on, nothing animates." data-es="Izquierda: los dos brazos del interferómetro, uno sobre el otro a Δh, cada uno con una carátula de reloj; el reloj de abajo acumula menos tiempo propio durante el tiempo de espera T. Derecha: la visibilidad interferométrica V = |cos(ω Δτ/2)| frente a Δh para la T y la frecuencia de reloj ω elegidas; el marcador es el ajuste actual. Los deslizadores fijan Δh, T y log₁₀(ω/2π). El apagado quita la gravedad (g → 0): sin diferencia de tiempo propio, sin información de camino, V = 1 en todas partes. El defecto plantado es un reloj que nunca marcha (ω → 0), también V = 1 en todas partes, por eso el verificador insiste en que la visibilidad llegue a cero para un reloj real. Teclado: Tab y flechas. Con movimiento reducido, nada se anima.">Izquierda: los dos brazos del interferómetro, uno sobre el otro a Δh, cada uno con una carátula de reloj; el reloj de abajo acumula menos tiempo propio durante el tiempo de espera T. Derecha: la visibilidad interferométrica V = |cos(ω Δτ/2)| frente a Δh para la T y la frecuencia de reloj ω elegidas; el marcador es el ajuste actual. Los deslizadores fijan Δh, T y log₁₀(ω/2π). El apagado quita la gravedad (g → 0): sin diferencia de tiempo propio, sin información de camino, V = 1 en todas partes. El defecto plantado es un reloj que nunca marcha (ω → 0), también V = 1 en todas partes, por eso el verificador insiste en que la visibilidad llegue a cero para un reloj real. Teclado: Tab y flechas. Con movimiento reducido, nada se anima.</p>
@@ -372,6 +390,8 @@
       </div>
       <p id="tg-status-t04" class="tg-status" data-tg-status data-state="fall" aria-live="polite" data-en="A proposal, not a result: the clock's two readings overlap less as Δh·T grows, and the interference fades by exactly that overlap." data-es="Una propuesta, no un resultado: las dos lecturas del reloj se solapan menos conforme crece Δh·T, y la interferencia se desvanece exactamente por ese solape.">Una propuesta, no un resultado: las dos lecturas del reloj se solapan menos conforme crece Δh·T, y la interferencia se desvanece exactamente por ese solape.</p>
     </section>
+      </div>
+    </details>
     <section class="tp-folio-layout" aria-label="Essay">
       <div class="tp-prose">
         <h2 id="proposal" class="tp-h2" data-en="I · The proposal, and the number it predicts" data-es="I · La propuesta, y el número que predice">I · La propuesta, y el número que predice</h2>
