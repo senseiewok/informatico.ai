@@ -695,4 +695,112 @@ function x08(pg) {
   });
 }
 
-export const PLAYGROUNDS = { x01, x02, x03, x04, x05, x06, x07, x08 };
+// =========================================================================
+// Guide: Lean 4 Proof Observatory Kernel Gate
+// =========================================================================
+function proofObservatory(pg) {
+  let state = "clean"; // "clean" | "sorry" | "axiom"
+  const cfg = {
+    clean: { ok: true, labelEn: "0 sorryAx · Standard axioms only", labelEs: "0 sorryAx · Solo axiomas estándar" },
+    sorry: { ok: false, labelEn: "sorryAx hole detected!", labelEs: "¡Hueco sorryAx detectado!" },
+    axiom: { ok: false, labelEn: "Custom axiom unreviewed!", labelEs: "¡Axioma extra sin auditar!" },
+  };
+  pg.addToggleGroup({
+    options: [
+      { id: "clean", labelEn: "Clean Replay", labelEs: "Prueba Limpia" },
+      { id: "sorry", labelEn: "Plant sorry", labelEs: "Plantar sorry" },
+      { id: "axiom", labelEn: "Extra Axiom", labelEs: "Axioma Extra" },
+    ],
+    value: state,
+    onChange: (v) => { state = v; sync(); },
+  });
+  function sync() {
+    const c = cfg[state];
+    pg.setInsight(
+      c.ok ? "Kernel replay passed: zero sorryAx stubs and only standard axioms used across every lemma." : `${c.labelEn} Small kernel holds hard veto power — proof cannot pass until resolved.`,
+      c.ok ? "Reproducción limpia: cero sorryAx y solo axiomas estándar en cada lema." : `${c.labelEs} El núcleo conserva el veto duro.`
+    );
+  }
+  pg.onKey((ev) => {
+    const keys = ["clean", "sorry", "axiom"];
+    const i = keys.indexOf(state);
+    if (ev.key === "ArrowRight") { state = keys[(i + 1) % keys.length]; sync(); return true; }
+    if (ev.key === "ArrowLeft") { state = keys[(i + keys.length - 1) % keys.length]; sync(); return true; }
+    return false;
+  });
+  sync();
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    const ok = cfg[state].ok;
+    const steps = [
+      { t: "01 Spec", c: pal.prussian },
+      { t: "02 DAG", c: pal.prussian },
+      { t: "03 Tactics", c: state === "sorry" ? pal.minium : pal.sienna },
+      { t: "04 Kernel", c: ok ? pal.verdigris : pal.minium },
+    ];
+    steps.forEach((st, i) => {
+      const x = 48 + i * 102;
+      pg.roundRect(x, 148, 86, 98, 8, st.c, pal.card, 1.5);
+      pg.text(st.t, x + 43, 197, { align: "center", baseline: "middle", size: 12, font: "mono", color: pal.card });
+    });
+    drawPanel(pg, 476, 60, 238, 270, pg.L("KERNEL VERDICT", "DICTAMEN"));
+    pg.text(ok ? "PASS" : "BLOCKED", 595, 146, { align: "center", size: 32, font: "mono", color: ok ? pal.verdigris : pal.minium });
+    pg.pill(ok ? pg.L("0 SORRY HOLES", "0 HUECOS") : pg.L("VETO TRIGGERED", "VETO ACTIVO"), 595, 268, { align: "center", fill: ok ? pal.verdigris : pal.minium, stroke: ok ? pal.verdigris : pal.minium, color: pal.card });
+  });
+}
+
+// =========================================================================
+// Guide: The AI Loop (Verifier + Blind Review Gate)
+// =========================================================================
+function aiLoop(pg) {
+  let mode = "both"; // "none" | "review" | "both"
+  const rates = { none: 38, review: 16, both: 3 };
+  pg.addToggleGroup({
+    options: [
+      { id: "none", labelEn: "Draft Only", labelEs: "Solo Borrador" },
+      { id: "review", labelEn: "+ Blind Review", labelEs: "+ Revisión Ciega" },
+      { id: "both", labelEn: "+ Python Verifier", labelEs: "+ Verificador Python" },
+    ],
+    value: mode,
+    onChange: (v) => { mode = v; sync(); },
+  });
+  function sync() {
+    const r = rates[mode];
+    pg.setInsight(
+      mode === "both" ? `Both gates active: illustrative defect escape drops to ~${r}% — deterministic checks hold hard veto power.` : `Illustrative escape rate jumps to ~${r}% when skipping deterministic verification or blind review!`,
+      mode === "both" ? `Ambas compuertas activas: la fuga ilustrativa baja a ~${r}%.` : `Sin verificador o revisión ciega, la fuga ilustrativa sube a ~${r}%.`
+    );
+  }
+  pg.onKey((ev) => {
+    const keys = ["none", "review", "both"];
+    const i = keys.indexOf(mode);
+    if (ev.key === "ArrowRight") { mode = keys[(i + 1) % keys.length]; sync(); return true; }
+    if (ev.key === "ArrowLeft") { mode = keys[(i + keys.length - 1) % keys.length]; sync(); return true; }
+    return false;
+  });
+  sync();
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    const r = rates[mode];
+    pg.roundRect(46, 60, 404, 270, 10, pal.card, pal.ruleStrong, 1.3);
+    pg.text(pg.L("ILLUSTRATIVE PLANTED-DEFECT ESCAPE RATE", "TASA ILUSTRATIVA DE FUGA DE DEFECTOS"), 248, 86, { align: "center", size: 11, color: pal.slate });
+    const rows = [
+      { id: "none", label: pg.L("Draft only", "Solo borrador"), y: 126, val: 38, col: pal.minium },
+      { id: "review", label: pg.L("+ Blind review", "+ Revisión ciega"), y: 194, val: 16, col: pal.sienna },
+      { id: "both", label: pg.L("+ Python verifier", "+ Verificador"), y: 262, val: 3, col: pal.verdigris },
+    ];
+    rows.forEach((rw) => {
+      pg.text(rw.label, 68, rw.y - 8, { size: 12, color: pal.ink });
+      pg.text(`${rw.val}%`, 422, rw.y - 8, { align: "right", size: 11, font: "mono", color: rw.id === mode ? rw.col : pal.slate });
+      pg.roundRect(68, rw.y, 354, 24, 6, pal.deep);
+      pg.roundRect(68, rw.y, Math.max(18, (rw.val / 40) * 354), 24, 6, rw.id === mode ? rw.col : pal.slate);
+    });
+    drawPanel(pg, 476, 60, 238, 270, pg.L("ESCAPE RISK", "RIESGO"));
+    pg.text(`~${r}%`, 595, 146, { align: "center", size: 38, font: "mono", color: mode === "both" ? pal.verdigris : mode === "review" ? pal.sienna : pal.minium });
+    pg.pill(mode === "both" ? pg.L("CLOSED LOOP", "CICLO CERRADO") : pg.L("OPEN RISK", "RIESGO ABIERTO"), 595, 268, { align: "center", fill: mode === "both" ? pal.verdigris : mode === "review" ? pal.sienna : pal.minium, stroke: mode === "both" ? pal.verdigris : mode === "review" ? pal.sienna : pal.minium, color: pal.card });
+  });
+}
+
+export const PLAYGROUNDS = { x01, x02, x03, x04, x05, x06, x07, x08, "proof-observatory": proofObservatory, "ai-loop": aiLoop };
