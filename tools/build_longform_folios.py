@@ -37,6 +37,7 @@ from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
 from folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from folios.bounty_playgrounds_meta import BOUNTY_PLAYGROUNDS_META  # noqa: E402
 from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
 from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
@@ -2107,6 +2108,59 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
     why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
     hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
+    is_law25 = slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META
+    if is_law25:
+        _split_marker = '<details class="tp-deep-lab-drawer"'
+        _idx = plate_html.index(_split_marker)
+        pilot_playground_html = plate_html[:_idx].rstrip()
+        act3_plate_html = plate_html[_idx:]
+        _lt_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_depth_block = (
+            f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>\n'
+            f'    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
+        )
+        lt_poe_html = (
+            f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" '
+            f'aria-label="Predict before you play" data-aria-en="Predict before you play" '
+            f'data-aria-es="Predice antes de jugar"></section>'
+        )
+        lt_gloss_html = (
+            f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" '
+            f'aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" '
+            f'data-aria-es="Glosario de ideas clave"></section>'
+        )
+        lt_checks_html = (
+            f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" '
+            f'aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" '
+            f'data-aria-es="Retos de memoria activa"></section>'
+        )
+        lt_worked_html = (
+            f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" '
+            f'aria-label="Faded worked example" data-aria-en="Faded worked example" '
+            f'data-aria-es="Ejemplo resuelto progresivo"></section>'
+        )
+        lt_fold_cta_html = (
+            '<div class="tp-depth-fold-banner">'
+            '<button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">'
+            'Show formal proof &amp; technical section &darr;</button></div>'
+        )
+        es_dossier_attr = ' data-no-auto-open="true"'
+        act1_deep_open, act1_deep_close = '<div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+        proof_deep_open, proof_deep_close = f'{lt_fold_cta_html}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+        worked_deep_open, worked_deep_close = '<div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+    else:
+        pilot_playground_html = ""
+        act3_plate_html = plate_html
+        lt_depth_block = ""
+        lt_poe_html = ""
+        lt_gloss_html = ""
+        lt_checks_html = ""
+        lt_worked_html = ""
+        es_dossier_attr = ""
+        act1_deep_open = act1_deep_close = ""
+        proof_deep_open = proof_deep_close = ""
+        worked_deep_open = worked_deep_close = ""
+
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
@@ -2119,7 +2173,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>"""
         audio_scope_html = ""
-        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX"{es_dossier_attr}>
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
@@ -2143,7 +2197,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>"""
         audio_scope_html = ""
-        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX"{es_dossier_attr}>
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
@@ -2170,6 +2224,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 
 {jump_nav_html}
     <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>{audio_scope_html}
+{lt_depth_block}
 
 {es_dossier_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
@@ -2180,8 +2235,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {plain_bridge_html}
         <p>{linkify_citations(esc(act1_body_c))}</p>
         {act1_stakes_html}
+        {pullquote_html if is_law25 else ""}
+        {act1_deep_open}
         {act1_subchapter_html}
-        {pullquote_html}
+        {"" if is_law25 else pullquote_html}
 
         <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -2197,16 +2254,23 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
             </tbody>
           </table>
         </div>
+        {act1_deep_close}
 
         <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
         {analogy_box_html}
         {distill_svg_html}
+        {lt_poe_html}
+        {pilot_playground_html}
+        {lt_gloss_html}
         <p>
           {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
         {act2_deepening_html}
+        {lt_checks_html}
+        {proof_deep_open}
         {act2_proof_spine_html}
+        {proof_deep_close}
 {(f'''      </div>
 
       <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
@@ -2230,8 +2294,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           </ol>
         </div>
 
-        {plate_html}
+        {act3_plate_html}
+        {lt_worked_html}
+        {worked_deep_open}
         {act3_worked_verification_html}
+        {worked_deep_close}
 {(f'''      </div>
     </section>
 

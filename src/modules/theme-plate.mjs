@@ -159,7 +159,7 @@ export function applyMagazineLanguage(isEs, scope = document) {
 
   const dossiers = rootScope.querySelectorAll("details.tp-es-dossier");
   dossiers.forEach((d) => {
-    if (isEs) {
+    if (isEs && d.dataset.noAutoOpen !== "true") {
       d.open = true;
     }
   });
