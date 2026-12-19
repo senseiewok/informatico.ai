@@ -17,6 +17,7 @@ const PILLAR_LOADERS = {
   bounties: () => import("./playgrounds-bounties.mjs"),
   toolchain: () => import("./playgrounds-toolchain.mjs"),
   timegravity: () => import("./playgrounds-timegravity.mjs"),
+  essays: () => import("./playgrounds-essays.mjs"),
 };
 
 function isEsActive() {

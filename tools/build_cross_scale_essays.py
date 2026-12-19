@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_longform_folios as B  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
+from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
 
 RESEARCH = ROOT / "src"
 PLATES_DIR = RESEARCH / "plates"
@@ -2735,7 +2736,27 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 {jump_html}
       </nav>
 {render_predict_box(essay, is_es=is_es)}
+      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        <header class="tp-pg-head">
+          <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+          <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+          <div class="tp-pg-prompt" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['prompt_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['prompt_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+        </header>
+        <div class="tp-pg-stage-wrap">
+          <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{a(ESSAYS_PLAYGROUNDS_META[slug]['aria_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
+        </div>
+        <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if is_es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+        <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}">
+        <summary class="tp-deep-lab-summary">
+          <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
+          <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
+        </summary>
+        <div class="tp-deep-lab-body">
 {render_instrument(essay, is_es=is_es)}
+        </div>
+      </details>
       <section class="tp-folio-layout" aria-label="{aria_essay}">
         <div class="tp-prose">
 {render_sections(essay)}
