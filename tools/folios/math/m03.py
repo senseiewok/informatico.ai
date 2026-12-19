@@ -534,7 +534,7 @@ ES_TRANSLATION = {
     'plain_es': (
         'En palabras sencillas, el problema del conjunto cap plantea una pregunta directa: '
         '¿cuántos objetos podemos reunir sin que un patrón no deseado se vuelva inevitable? '
-        'Imaginen repartir cartas del juego de mesa Set sobre la mesa evitando cualquier trío '
+        'Imagina repartir cartas del juego de mesa Set sobre la mesa evitando cualquier trío '
         'coincidente. Al principio sobran lugares libres. Pronto cada carta nueva bloquea '
         'combinaciones y vuelve escasos los sitios seguros. Los matemáticos preguntan qué tan '
         'rápido sube ese tope cuando las dimensiones crecen de cuatro a ocho. Una pregunta '
@@ -555,4 +555,50 @@ ES_TRANSLATION = {
         '(arXiv:2506.13131) reporta un tensor bilineal de rango 48 sobre ℂ; ningún sistema se '
         'reprodujo aquí.'
     ),
+ 'act1_dropcap_es': 'En 1970, Giuseppe Pellegrino analizó una cuadrícula de 81 puntos con cuatro rasgos ternarios: ¿cuántas cartas de Set caben boca arriba sin formar un trío coincidente? Tres cartas forman una línea prohibida si cada rasgo es igual o distinto en las tres. Pellegrino probó que caben veinte, pero la veintiuna fuerza una línea. Extender el reto a dimensiones mayores creó el problema del cap set en combinatoria aditiva, donde el espacio candidato supera la fuerza bruta y la tasa asintótica sigue abierta.',
+ 'act1_body_es': 'Ernie Croot, Vsevolod Lev y Péter Pál Pach (2017, DOI 10.4007/annals.2017.185.1.7) propusieron un método polinomial para conjuntos libres de progresiones en (Z/4Z)ⁿ. Jordan Ellenberg y Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) lo adaptaron a F_qⁿ, acotando los conjuntos cap en F₃ⁿ por o(2.756ⁿ). Siete años después, Romera-Paredes et al. (Nature 2023, DOI 10.1038/s41586-023-06924-6) reportaron que FunSearch evolucionó funciones de prioridad en Python para crear un conjunto cap de 512 puntos en F₃⁸. Novikov et al. (arXiv:2506.13131) informaron luego sobre 48 productos complejos para matrices de 4×4, superando los 49 de Strassen (1969, DOI 10.1007/BF02165411).',
+ 'act1_stakes_es': 'Vincular un modelo generativo con un verificador aritmético permite validar que cada conjunto candidato evite líneas antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque la transferencia a otros dominios sigue sin probarse.',
+ 'pullquote_es': 'FunSearch busca el programa que construye el conjunto cap, no el conjunto mismo; sus autores indican que estos programas son más fáciles de interpretar que las soluciones brutas.',
+ 'act2_analogy_es': 'Imagina plantar manzanos en un huerto sin que tres troncos compartan línea de visión. Cavar al azar bloquea el terreno, pero una regla de colocación simple mantiene la visibilidad. Límite de la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.',
+ 'act2_plain_primer_es': 'Usa el primer deslizador para ajustar la dimensión afín de 3 a 8; esto actualiza la Lectura 1 con el tamaño de la cuadrícula y el recuento de líneas afines. El segundo ajusta las multiplicaciones escalares (46 a 49) para matrices de 4×4, actualizando la Lectura 2 con el exponente de recursión de bloques en base cuatro. Ambos son independientes; las Lecturas 3 y 4 son texto fijo.',
+ 'act2_intuition_es': 'En F₃ⁿ hay 3ⁿ puntos y 3ⁿ(3ⁿ − 1)/6 rectas de tres puntos (6,561 puntos y 7,173,360 rectas para n = 8; 81 puntos y 1,080 rectas para n = 4). Elegir 512 puntos de 6,561 implica C(6561, 512) ≈ 7.15 × 10^778 (≈ 10^779) subconjuntos. FunSearch (DOI 10.1038/s41586-023-06924-6) evoluciona funciones de prioridad en Python, evaluadas por un constructor voraz libre de rectas. Ellenberg y Gijswijt (DOI 10.4007/annals.2017.185.1.8, Corolario 5) limitan |S| = o(2.756ⁿ) al minimizar (1 + x + x²)x^(−2/3) en x₀ = (√33 − 1)/8 ≈ 0.5931, resultando en una base ≈ 2.7551. Los productos tensoriales del conjunto de 512 puntos rinden al menos 512^(1/8) ≈ 2.1810 por dimensión (cálculo de este folio, no del artículo).',
+ 'act2_deepening_es': 'La multiplicación de matrices 4×4 estándar usa 64 productos; el método de Strassen (1969, DOI 10.1007/BF02165411) usa 7² = 49 productos bilineales (log₄ 49 = log₂ 7 ≈ 2.8074). AlphaEvolve (arXiv:2506.13131) reporta una descomposición de tensor bilineal de rango 48 sobre ℂ con factores (U, V, W) que cumplen las 4⁶ = 4,096 ecuaciones de Brent; bajo supuestos de recursión de bloques no conmutativa, log₄(48) ≈ 2.7925 (distinto del rango de borde o esquemas conmutativos). Valores R < 48 en el deslizador ilustran objetivos bilineales complejos hipotéticos no reportados sobre ℂ.',
+ 'act4_human_ai_es': 'Romera-Paredes et al. sugieren que los programas de puntuación compactos facilitan que los especialistas lean y perfeccionen heurísticas de búsqueda más que las tablas de 512 vectores. Este folio no ejecutó FunSearch, AlphaEvolve, PySR (DOI 10.48550/arXiv.2305.01582) ni Mathlib (DOI 10.1145/3372885.3373824); los resultados externos no se verificaron aquí.',
+ 'act4_deepening_es': 'En un ciclo de búsqueda, un modelo propone funciones candidatas y un evaluador determinista rechaza las inválidas. Que este ciclo funcione en otros problemas depende de la estructura de cada uno, siendo una advertencia empírica; la tasa de crecimiento asintótico de los cap sets sigue siendo un problema abierto.',
+ 'disc_body_es': 'Romera-Paredes et al. (Nature 2023, DOI 10.1038/s41586-023-06924-6) reportan un cap set de 512 puntos en F₃⁸ vía evolución de funciones de prioridad en Python, bajo el límite o(2.756ⁿ) de Ellenberg–Gijswijt (DOI 10.4007/annals.2017.185.1.8). Novikov et al. (arXiv:2506.13131) reportan 48 productos escalares para matrices complejas de 4×4; ninguna búsqueda se repitió aquí.',
+ 'steps_es': [
+     'Etapa 1 (Restricción afín libre de rectas): Un subconjunto S ⊂ F₃ⁿ es un cap set si ningún grupo de tres vectores distintos x, y, z ∈ S satisface x + y + z = 0 (mod 3) en las 3ⁿ(3ⁿ − 1)/6 rectas.',
+     'Etapa 2 (Método polinomial de Croot–Lev–Pach y Ellenberg–Gijswijt): Los límites de slice-rank dan |S| = o(2.756ⁿ) en F₃ⁿ (Ellenberg–Gijswijt, Corolario 5).',
+     'Etapa 3 (Búsqueda de funciones de prioridad de FunSearch): Romera-Paredes et al. (2023) reportan la evolución de funciones de prioridad en Python para crear un cap set de 512 puntos en F₃⁸.',
+     'Etapa 4 (Tensor de 48 productos de AlphaEvolve): Novikov et al. (arXiv:2506.13131) reportan 48 multiplicaciones escalares para matrices complejas de 4×4, frente a los 7² = 49 de Strassen (1969).',
+ ],
+ 'rules_es': [
+     'Revisa que el cap set evite las 3^n(3^n - 1)/6 rectas de tres puntos: para x, y, z distintos en S de F_3^n, requiere que x + y + z != 0 (mod 3) coordenada por coordenada.',
+     'Cita el límite de Ellenberg-Gijswijt |S| = o(2.756^n) (Corolario 5), donde min_{0 < x < 1} (1 + x + x^2)/x^(2/3) en x_0 = (sqrt(33) - 1)/8 es aprox. 2.7551, y reporta el tamaño de 512 de FunSearch en F_3^8.',
+     'Distingue el rango de tensor bilineal R (recursivo de bloques no conmutativo sobre un anillo) del rango de borde o esquemas conmutativos al verificar sum_{r=1}^R (u_r . A)(v_r . B) w_r = A B en las n^6 ecuaciones de Brent.',
+ ],
+ 'walkthrough_es': [
+     'Experimento 1 (Escalado de cuadrícula y rectas): Varía n de 3 a 8; la Lectura 1 pasa de 27 puntos (117 rectas) en F₃³ y 81 puntos (1,080 rectas) en F₃⁴ a 6,561 puntos (7,173,360 rectas) en F₃⁸.',
+     'Experimento 2 (Exponente de recursión de bloques): Compara R = 49 (Strassen log₂ 7 = 2.8074) con R = 48 (log₄ 48 = 2.7925 si es bilineal sobre ℂ) y los valores hipotéticos R = 46, 47.',
+     'Experimento 3 (Benchmarks reportados fijos): Fíjate que las Lecturas 3 y 4 son texto fijo que resume el cap set de 512, el techo de o(2.756ⁿ) y los 48 productos complejos.',
+ ],
+ 'distill_diagram_es': {
+     'analogy_title': 'Plantones no colineales en el huerto',
+     'analogy_sub': 'Planta plantones para que ningún grupo de tres comparta una línea de visión recta',
+     'force_a_title': 'Dimensión afín en F₃ⁿ (n)',
+     'force_a_sub': 'Escala la cuadrícula de 27 puntos (117 rectas) a 6,561 puntos (7,173,360 rectas)',
+     'force_b_title': 'Multiplicaciones escalares (R)',
+     'force_b_sub': 'Compara el rango bilineal R de 4×4 frente al recursivo de Strassen 7² = 49',
+     'threshold_title': 'Techo de slice-rank vs búsqueda de programas',
+     'threshold_pass': 'Cap set de 512 de FunSearch en F₃⁸ y 48 productos complejos de AlphaEvolve, según lo reportado',
+     'threshold_fail': 'La búsqueda por fuerza bruta enfrentaría unos 10^779 subconjuntos de tamaño 512',
+ },
+ 'sidenote_1_es': {
+     'kicker': 'NOTA LATERAL M.03-A · NATURE DOI 10.1038/s41586-023-06924-6',
+     'body': 'Romera-Paredes et al. (2023) reportan que FunSearch busca programas para construir candidatos en vez de coordenadas brutas; la Figura 4b muestra la función de prioridad que genera 512 puntos en dimensión 8.',
+ },
+ 'sidenote_2_es': {
+     'kicker': 'NOTA LATERAL M.03-B · UNA ANALOGÍA FLEXIBLE',
+     'body': 'Comparar restricciones de secuencia con cap sets libres de rectas es solo una analogía: no implica métodos de diseño reales, no se ha probado en biología y no es asesoría médica.',
+ },
 }
