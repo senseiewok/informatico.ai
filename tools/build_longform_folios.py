@@ -37,7 +37,9 @@ from folios.classics import SPECIAL_FEATURES  # noqa: E402
 from folios.css_bundle import REVAMP_CSS, update_informatico_css  # noqa: E402
 from folios.mathml_render import get_cached_mathml  # noqa: E402
 from folios.playgrounds_meta import PLAYGROUNDS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from folios.bounty_playgrounds_meta import BOUNTY_PLAYGROUNDS_META  # noqa: E402
+from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
 from folios.math import m12_reading_proof  # noqa: E402  (M.12 "Reading a machine-checked proof" section)
 from folios.bounties_data import BOUNTY_BY_SLUG, BOUNTY_FOLIOS  # noqa: E402
 from folios.toolchain_data import PILLAR_FOLIO_TO_TOOLCHAIN, TOOLCHAIN_BY_SLUG, TOOLCHAIN_FOLIOS  # noqa: E402
@@ -2106,6 +2108,59 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     reading_proof_html = m12_reading_proof.render_reading_proof_section(rel_res) if slug == "m12" else ""
     why_en_c = decf(lf.get("why_it_matters", "")) or act2_analogy_c
     hero_why_en, hero_why_es = (m12_reading_proof.WHY_EN, m12_reading_proof.WHY_ES) if slug == "m12" else (why_en_c, why_es_c)
+    is_law25 = slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META
+    if is_law25:
+        _split_marker = '<details class="tp-deep-lab-drawer"'
+        _idx = plate_html.index(_split_marker)
+        pilot_playground_html = plate_html[:_idx].rstrip()
+        act3_plate_html = plate_html[_idx:]
+        _lt_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_depth_block = (
+            f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>\n'
+            f'    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
+        )
+        lt_poe_html = (
+            f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" '
+            f'aria-label="Predict before you play" data-aria-en="Predict before you play" '
+            f'data-aria-es="Predice antes de jugar"></section>'
+        )
+        lt_gloss_html = (
+            f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" '
+            f'aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" '
+            f'data-aria-es="Glosario de ideas clave"></section>'
+        )
+        lt_checks_html = (
+            f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" '
+            f'aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" '
+            f'data-aria-es="Retos de memoria activa"></section>'
+        )
+        lt_worked_html = (
+            f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" '
+            f'aria-label="Faded worked example" data-aria-en="Faded worked example" '
+            f'data-aria-es="Ejemplo resuelto progresivo"></section>'
+        )
+        lt_fold_cta_html = (
+            '<div class="tp-depth-fold-banner">'
+            '<button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">'
+            'Show formal proof &amp; technical section &darr;</button></div>'
+        )
+        es_dossier_attr = ' data-no-auto-open="true"'
+        act1_deep_open, act1_deep_close = '<div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+        proof_deep_open, proof_deep_close = f'{lt_fold_cta_html}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+        worked_deep_open, worked_deep_close = '<div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+    else:
+        pilot_playground_html = ""
+        act3_plate_html = plate_html
+        lt_depth_block = ""
+        lt_poe_html = ""
+        lt_gloss_html = ""
+        lt_checks_html = ""
+        lt_worked_html = ""
+        es_dossier_attr = ""
+        act1_deep_open = act1_deep_close = ""
+        proof_deep_open = proof_deep_close = ""
+        worked_deep_open = worked_deep_close = ""
+
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
@@ -2118,7 +2173,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>"""
         audio_scope_html = ""
-        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX"{es_dossier_attr}>
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
@@ -2142,7 +2197,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       <a class="tp-act-pill tp-act-pill-puzzle" href="#act-puzzle-{esc(slug)}" data-en="VI · Puzzle" data-es="VI · Crucigrama">VI · Puzzle</a>
     </nav>"""
         audio_scope_html = ""
-        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX">
+        es_dossier_html = f"""    <details class="tp-es-dossier" lang="es-MX"{es_dossier_attr}>
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
@@ -2169,6 +2224,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 
 {jump_nav_html}
     <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(reading_time)}"{audio_attrs}></tp-article-audio>{audio_scope_html}
+{lt_depth_block}
 
 {es_dossier_html}
     <section class="tp-folio-layout" aria-labelledby="act1-heading-{esc(slug)}">
@@ -2179,8 +2235,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {plain_bridge_html}
         <p>{linkify_citations(esc(act1_body_c))}</p>
         {act1_stakes_html}
+        {pullquote_html if is_law25 else ""}
+        {act1_deep_open}
         {act1_subchapter_html}
-        {pullquote_html}
+        {"" if is_law25 else pullquote_html}
 
         <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -2196,16 +2254,23 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
             </tbody>
           </table>
         </div>
+        {act1_deep_close}
 
         <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
         {analogy_box_html}
         {distill_svg_html}
+        {lt_poe_html}
+        {pilot_playground_html}
+        {lt_gloss_html}
         <p>
           {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
         {act2_deepening_html}
+        {lt_checks_html}
+        {proof_deep_open}
         {act2_proof_spine_html}
+        {proof_deep_close}
 {(f'''      </div>
 
       <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
@@ -2229,8 +2294,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           </ol>
         </div>
 
-        {plate_html}
+        {act3_plate_html}
+        {lt_worked_html}
+        {worked_deep_open}
         {act3_worked_verification_html}
+        {worked_deep_close}
 {(f'''      </div>
     </section>
 
@@ -6060,6 +6128,19 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </ol>
         </div>
 
+        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
         <section class="tp-glb-viewer" data-glb-viewer="{esc(slug)}" data-glb-b64="{glb_b64}" aria-label="Interactive WebGL2 3D GLB Inspector for {esc(fid)}">
           <div class="tp-glb-toolbar">
             <span class="tp-glb-status" data-glb-status data-en="Loading {esc(slug)}_artifact.glb…" data-es="Cargando {esc(slug)}_artifact.glb…">Loading {esc(slug)}_artifact.glb&hellip;</span>
@@ -6080,38 +6161,46 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 {files_grid_html}
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="{esc(slug)}" aria-label="Interactive Toolbox Workbench for {esc(fid)}">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen Geométrico Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-tc-s0-{esc(slug)}">
-                <span>{esc(sl0['label'])}</span>
-                <span data-tc-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
-              </label>
-              <input id="tp-tc-s0-{esc(slug)}" data-tc-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-tc-s1-{esc(slug)}">
-                <span>{esc(sl1['label'])}</span>
-                <span data-tc-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
-              </label>
-              <input id="tp-tc-s1-{esc(slug)}" data-tc-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls" data-es="Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación">{"Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación" if es else "Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls"}</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export" data-es="Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF">{"Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF" if es else "For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export"}</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="{esc(slug)}" aria-label="Interactive Toolbox Workbench for {esc(fid)}">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Verified Geometry Regime (Verifier PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)})." data-es="Régimen Geométrico Verificado ({esc(fid)}) — Las 4 etapas e invariantes se cumplen ({esc(verifier_rel)}).">Verified Geometry Regime ({esc(fid)}) — All 4 stage invariants satisfied ({esc(verifier_rel)}).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-tc-s0-{esc(slug)}">
+                    <span>{esc(sl0['label'])}</span>
+                    <span data-tc-val="0" data-unit="{esc(sl0['unit'])}">{esc(sl0_disp)}</span>
+                  </label>
+                  <input id="tp-tc-s0-{esc(slug)}" data-tc-slider="0" type="range" min="{sl0['min']}" max="{sl0['max']}" step="{sl0['step']}" value="{sl0['value']}">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-tc-s1-{esc(slug)}">
+                    <span>{esc(sl1['label'])}</span>
+                    <span data-tc-val="1" data-unit="{esc(sl1['unit'])}">{esc(sl1_disp)}</span>
+                  </label>
+                  <input id="tp-tc-s1-{esc(slug)}" data-tc-slider="1" type="range" min="{sl1['min']}" max="{sl1['max']}" step="{sl1['step']}" value="{sl1['value']}">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
 {readouts_boxes_html}
+              </div>
+              <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
+                <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
+            </section>
           </div>
-          <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
-            <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">&darr; Export Custom .GLB (Slider Scale)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">&darr; Export Custom .STEP (ISO 10303-21)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">&darr; Export Custom .DXF (Laser/CNC)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser.</p>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
