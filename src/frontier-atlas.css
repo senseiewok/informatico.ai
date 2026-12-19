@@ -699,6 +699,12 @@
   cursor: pointer;
 }
 
+.fa-edge-hit:focus-visible {
+  outline: none;
+  stroke: var(--tp-minium);
+  stroke-opacity: 0.35;
+}
+
 .fa-edge {
   fill: none;
   stroke-width: 1.5;
@@ -1390,6 +1396,46 @@
   .fa-node-cov-arc,
   .fa-node-reticle {
     transition: none;
+  }
+  .fa-quest-flow,
+  .fa-node.is-selected .fa-reticle-ring {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .tp-masthead,
+  .skip-link,
+  .fa-controls,
+  .fa-map-actions,
+  .fa-fallback-ledger,
+  .fa-poke-btn,
+  .fa-cli-head button,
+  .tp-footer {
+    display: none !important;
+  }
+  .fa-shell {
+    padding: 0;
+  }
+  .fa-boundary {
+    border-width: 1px;
+    margin-bottom: 0.65rem;
+  }
+  .fa-workbench,
+  .fa-workbench.is-map-fullwidth {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .fa-map-card,
+  .fa-inspector {
+    box-shadow: none;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    break-inside: avoid;
+  }
+  .fa-svg {
+    max-height: none !important;
   }
   .fa-quest-flow,
   .fa-node.is-selected .fa-reticle-ring {

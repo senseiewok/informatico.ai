@@ -117,6 +117,8 @@ const I18N = {
     cliHint: "Run from repo root:",
     copyCli: "Copy CLI",
     copied: "Copied",
+    copyLink: "Copy link",
+    linkCopied: "Link copied",
     connectionsTitle: "Typed Dependencies & Downstream Effects",
     noConnections: "No direct edges on this node.",
     failuresTitle: "Barrier, Dead Ends & Scope Limits",
@@ -219,6 +221,8 @@ const I18N = {
     cliHint: "Ejecuta desde la raíz del repo:",
     copyCli: "Copiar CLI",
     copied: "Copiado",
+    copyLink: "Copiar enlace",
+    linkCopied: "Enlace copiado",
     connectionsTitle: "Dependencias tipadas y qué habilita",
     noConnections: "Sin aristas directas en este nodo.",
     failuresTitle: "Barrera, callejones sin salida y límites",
@@ -240,6 +244,23 @@ function isPlainObject(val) {
 
 function isFinitePct(val) {
   return typeof val === "number" && Number.isFinite(val) && val >= 0 && val <= 100;
+}
+
+export function parseAtlasUrlState(search, data) {
+  const params = new URLSearchParams(String(search || ""));
+  const validViews = new Set(["territories", "quadrant", "elevation"]);
+  const nodeIds = new Set((data?.nodes || []).map((n) => n.id));
+  const questIds = new Set((data?.quests || []).map((q) => q.id));
+  const rawView = params.get("view");
+  const rawQuest = params.get("quest");
+  const rawNode = params.get("node");
+  const rawEdge = params.get("edge");
+  return {
+    viewMode: rawView && validViews.has(rawView) ? rawView : "territories",
+    activeQuest: rawQuest && questIds.has(rawQuest) ? rawQuest : "all",
+    selectedId: rawNode && nodeIds.has(rawNode) ? rawNode : null,
+    activeEdgeType: rawEdge && VALID_EDGE_TYPES.includes(rawEdge) ? rawEdge : null,
+  };
 }
 
 export function getNodePosition(node, viewMode = "territories") {
@@ -806,18 +827,20 @@ export async function initFrontierAtlas(scope = document) {
 
   const nodeById = new Map(data.nodes.map((n) => [n.id, n]));
   const defaultId = nodeById.has("m03") ? "m03" : data.nodes[0].id;
-  let viewMode = "territories";
+  const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+  const urlState = parseAtlasUrlState(typeof window !== "undefined" ? window.location.search : "", data);
+  let viewMode = urlState.viewMode;
   let lastViewMode = viewMode;
-  let activeQuest = "all";
+  let activeQuest = urlState.activeQuest;
   let activeOrigin = "all";
   let activeState = "all";
-  let selectedId = defaultId;
+  let selectedId = urlState.selectedId || defaultId;
   let isPoked = false;
   let isPaused = false;
   let isFullWidth = false;
-  let activeEdgeType = null;
+  let activeEdgeType = urlState.activeEdgeType;
+  let hasMounted = false;
 
-  const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
   const frozenTimeParam = urlParams ? urlParams.get("t") : null;
   const isFrozenTime = frozenTimeParam !== null && frozenTimeParam !== "" && Number.isFinite(Number(frozenTimeParam));
   if (isFrozenTime && typeof document !== "undefined" && document.documentElement) {
@@ -976,6 +999,22 @@ export async function initFrontierAtlas(scope = document) {
   mapBar.appendChild(countEl);
   mapBar.appendChild(legendEl);
   const actionsWrap = el("div", { class: "fa-map-actions" });
+  const copyLinkBtn = el("button", {
+    type: "button",
+    id: "fa-copy-link",
+    class: "fa-btn fa-btn-compact",
+  }, t.copyLink);
+  copyLinkBtn.addEventListener("click", async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(window.location.href);
+        copyLinkBtn.textContent = t.linkCopied;
+        setTimeout(() => { copyLinkBtn.textContent = t.copyLink; }, 1400);
+      }
+    } catch {
+      // Ignore clipboard errors in restricted frames
+    }
+  });
   const expandBtn = el("button", {
     type: "button",
     id: "fa-expand-toggle",
@@ -996,6 +1035,7 @@ export async function initFrontierAtlas(scope = document) {
     expandBtn.textContent = isFullWidth ? t.splitView : t.expandMap;
     liveAnnouncerEl.textContent = t.layoutChangedAnnouncement(isFullWidth);
   });
+  actionsWrap.appendChild(copyLinkBtn);
   actionsWrap.appendChild(expandBtn);
   actionsWrap.appendChild(motionBtn);
   mapBar.appendChild(actionsWrap);
@@ -1219,9 +1259,15 @@ export async function initFrontierAtlas(scope = document) {
     const src = getNodePosition(nodeById.get(edge.from), viewMode);
     const dst = getNodePosition(nodeById.get(edge.to), viewMode);
     const dStr = trimmedEdgePathD(src, dst, idx);
+    const srcNode = nodeById.get(edge.from);
+    const dstNode = nodeById.get(edge.to);
+    const edgeAria = srcNode && dstNode ? `${srcNode.code} ${t.edgeTypes[edge.edge_type]} ${dstNode.code}` : edge.id;
     const hit = svgEl("path", {
       d: dStr,
       class: "fa-edge-hit",
+      tabindex: "0",
+      role: "button",
+      "aria-label": edgeAria,
       "data-edge-hit": edge.id,
     });
     const p = svgEl("path", {
@@ -1236,21 +1282,36 @@ export async function initFrontierAtlas(scope = document) {
       class: "fa-quest-flow",
       "vector-effect": "non-scaling-stroke",
     });
-    hit.addEventListener("pointerenter", () => {
+    const onEdgeShow = () => {
       const curSrc = nodePosCache.get(edge.from) || getNodePosition(nodeById.get(edge.from), viewMode);
       const curDst = nodePosCache.get(edge.to) || getNodePosition(nodeById.get(edge.to), viewMode);
       p.classList.add("is-hover-edge");
       showEdgeTooltip(edge, curSrc, curDst);
-    });
-    hit.addEventListener("pointerleave", () => {
+    };
+    const onEdgeHide = () => {
       p.classList.remove("is-hover-edge");
       hideEdgeTooltip();
-    });
-    hit.addEventListener("click", () => {
+    };
+    const onEdgeJump = (focusTitle = false) => {
       selectedId = edge.to;
       isPoked = false;
       hideEdgeTooltip();
-      render();
+      render(focusTitle ? "fa-insp-title" : null);
+    };
+    hit.addEventListener("pointerenter", onEdgeShow);
+    hit.addEventListener("pointerleave", onEdgeHide);
+    hit.addEventListener("focus", onEdgeShow);
+    hit.addEventListener("blur", onEdgeHide);
+    hit.addEventListener("click", () => onEdgeJump(false));
+    hit.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        onEdgeJump(true);
+      } else if (ev.key === "Escape") {
+        ev.preventDefault();
+        onEdgeHide();
+        hit.blur();
+      }
     });
     edgeEls.set(edge.id, { el: p, hit, flow, edge, idx });
     edgeLayer.appendChild(hit);
@@ -1573,6 +1634,25 @@ export async function initFrontierAtlas(scope = document) {
     }
   }
 
+  function syncUrlState() {
+    if (typeof window === "undefined" || !window.history || typeof window.history.replaceState !== "function") return;
+    const params = new URLSearchParams(window.location.search);
+    if (viewMode === "territories") params.delete("view");
+    else params.set("view", viewMode);
+    if (activeQuest === "all") params.delete("quest");
+    else params.set("quest", activeQuest);
+    if (selectedId === defaultId) params.delete("node");
+    else params.set("node", selectedId);
+    if (!activeEdgeType) params.delete("edge");
+    else params.set("edge", activeEdgeType);
+    const qs = params.toString();
+    const target = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (target !== current) {
+      try { window.history.replaceState(null, "", target); } catch { /* ignore in sandboxed frames */ }
+    }
+  }
+
   function render(focusTargetId = null) {
     const qState = computeQuestState(data.quests, activeQuest);
     const matched = filterNodes(data.nodes, {
@@ -1730,6 +1810,8 @@ export async function initFrontierAtlas(scope = document) {
       liveAnnouncerEl.textContent = t.selectedAnnouncement(activeNode.code, isEs ? activeNode.title_es : activeNode.title_en);
     }
 
+    if (hasMounted) syncUrlState();
+    hasMounted = true;
     renderInspector(qState, focusTargetId);
   }
 
