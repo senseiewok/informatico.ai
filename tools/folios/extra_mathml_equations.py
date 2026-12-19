@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verified LaTeX mappings for display equations in Cross-Scale Essays (37) and Time & Gravity (16).
+"""Verified LaTeX mappings for display equations in Cross-Scale Essays (40) and Time & Gravity (16).
 
 Each key matches the exact raw formula string stored in tools/folios/essays/ or
 tools/folios/timegravity/ (plus the shared T.01 geodesic spine equation in build_timegravity.py).
@@ -9,7 +9,7 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
-    # ---------------- CROSS-SCALE ESSAYS (37 equations across 15 essays) ----------------
+    # ---------------- CROSS-SCALE ESSAYS (40 equations across 16 essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
     ),
@@ -120,6 +120,15 @@ EXTRA_EQUATIONS: dict[str, str] = {
     ),
     "f_wall(φ) = 1 / cosh(φ) ≤ 24 / (24 + 12 φ² + φ⁴)   |   η(φ) = tanh(φ) / φ   (φ = L √(k/D) ≥ 0)": (
         r"f_{\mathrm{wall}}(\varphi) = \frac{1}{\cosh\varphi} \le \frac{24}{24 + 12\varphi^2 + \varphi^4}, \\ \eta(\varphi) = \frac{\tanh\varphi}{\varphi}\;\left(\varphi = L\sqrt{\frac{k}{D}} \ge 0\right)"
+    ),
+    "T²(r, ζ) − 1 = r²(2 − r²) / [(1 − r²)² + (2 ζ r)²]   |   ∂T²/∂(ζ²) = 4 r⁴ (r² − 2) / [(1 − r²)² + (2 ζ r)²]²": (
+        r"T^2(r, \zeta) - 1 = \frac{r^2(2 - r^2)}{(1 - r^2)^2 + (2\zeta r)^2}, \\ \frac{\partial T^2}{\partial(\zeta^2)} = \frac{4 r^4 (r^2 - 2)}{\left[(1 - r^2)^2 + (2\zeta r)^2\right]^2}"
+    ),
+    "A(γ_i, γ_r) = 4 γ_i γ_r / (γ_i + γ_r)² = 1 − [(γ_i − γ_r) / (γ_i + γ_r)]² ≤ 1   |   Γ = (γ_r − γ_i) / (γ_r + γ_i)": (
+        r"A(\gamma_i, \gamma_r) = \frac{4 \gamma_i \gamma_r}{(\gamma_i + \gamma_r)^2} = 1 - \left(\frac{\gamma_i - \gamma_r}{\gamma_i + \gamma_r}\right)^2 \le 1, \\ \Gamma = \frac{\gamma_r - \gamma_i}{\gamma_r + \gamma_i}"
+    ),
+    "r_{P,Q}² = [1 / (1 + μ)] (1 ∓ √[μ / (2 + μ)])   ⟹   H₁²(r_P) = H₁²(r_Q) = 1 + 2/μ   (∀ ζ₂ ≥ 0)": (
+        r"r_{P,Q}^2 = \frac{1}{1 + \mu}\left(1 \mp \sqrt{\frac{\mu}{2 + \mu}}\right), \\ \Longrightarrow\; H_1^2(r_P) = H_1^2(r_Q) = 1 + \frac{2}{\mu}\;(\forall\,\zeta_2 \ge 0)"
     ),
 
     # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------

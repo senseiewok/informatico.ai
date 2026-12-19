@@ -2872,6 +2872,277 @@ function initDiffusiveLagSieve(root) {
   render();
 }
 
+function initDampingResonanceSieve(root) {
+  const freqInput = root.querySelector('[data-cs-input="freq_r"]');
+  const z1Input = root.querySelector('[data-cs-input="zeta1"]');
+  const z2Input = root.querySelector('[data-cs-input="zeta2"]');
+  const ccBtn = root.querySelector("[data-cs-ccmode]");
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const svgEl = root.querySelector(".tp-essay-svg");
+  const kvCurve = root.querySelector("[data-dr-kv-curve]");
+  const kvGap = root.querySelector("[data-dr-kv-gap]");
+  const naiveDot = root.querySelector("[data-dr-naive-dot]");
+  const kvDot = root.querySelector("[data-dr-kv-dot]");
+  const ccDot = root.querySelector("[data-dr-cc-dot]");
+  const dhCurve = root.querySelector("[data-dr-dh-curve]");
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  const CC_MODES = [
+    { id: "undercoupled", gi: 9.0, gr: 1.0, labelEn: "9:1 (Undercoupled)", labelEs: "9:1 (Subacoplado)" },
+    { id: "critical", gi: 1.0, gr: 1.0, labelEn: "1:1 (Critical Match)", labelEs: "1:1 (Acoplamiento Crítico)" },
+    { id: "overcoupled", gi: 1.0, gr: 9.0, labelEn: "1:9 (Overcoupled)", labelEs: "1:9 (Sobreacoplado)" },
+  ];
+  let ccIdx = 0;
+  let knockout = false;
+
+  const MU = 0.1;
+  const F_OPT = 1.0 / (1.0 + MU);
+  const F2_OPT = F_OPT * F_OPT;
+  const FP_AMP = Math.sqrt(1.0 + 2.0 / MU);
+  const T_SQ_CEIL = 0.25;
+  const A_FLOOR = 0.75;
+
+  function clampFinite(raw, fallback, lo, hi) {
+    const v = Number(raw);
+    if (!Number.isFinite(v)) return fallback;
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function kvTrans(r, z) {
+    const r2 = r * r;
+    const d2 = (2.0 * z * r) * (2.0 * z * r);
+    const den = (1.0 - r2) * (1.0 - r2) + d2;
+    const tSq = (1.0 + d2) / Math.max(den, 1e-12);
+    const tNaiveSq = 1.0 / Math.max(den, 1e-12);
+    return { tSq, tAmp: Math.sqrt(tSq), tNaiveSq, tNaiveAmp: Math.sqrt(tNaiveSq) };
+  }
+
+  function dhAmp(r, z2) {
+    const r2 = r * r;
+    const zt = (2.0 * z2 * F_OPT * r) * (2.0 * z2 * F_OPT * r);
+    const num = (F2_OPT - r2) * (F2_OPT - r2) + zt;
+    const c = (1.0 - r2) * (F2_OPT - r2) - MU * F2_OPT * r2;
+    const d = 1.0 - (1.0 + MU) * r2;
+    const den = c * c + zt * d * d;
+    return Math.sqrt(num / Math.max(den, 1e-12));
+  }
+
+  function render() {
+    const isEs = lang() === "es";
+    const r = clampFinite(freqInput ? freqInput.value : 3.0, 3.0, 0.4, 3.5);
+    const z1 = clampFinite(z1Input ? z1Input.value : 1.0, 1.0, 0.1, 1.5);
+    const z2 = clampFinite(z2Input ? z2Input.value : 0.2, 0.2, 0.02, 2.0);
+    const cc = CC_MODES[ccIdx];
+
+    if (svgEl) {
+      const aria = svgEl.getAttribute(isEs ? "data-aria-es" : "data-aria-en");
+      if (aria) svgEl.setAttribute("aria-label", aria);
+    }
+
+    const kv = kvTrans(r, z1);
+    const kvLight = kvTrans(r, 0.1);
+    const ampVsLight = kv.tAmp / Math.max(kvLight.tAmp, 1e-9);
+    const kvPass = kv.tSq <= T_SQ_CEIL;
+
+    const aVal = (4.0 * cc.gi * cc.gr) / ((cc.gi + cc.gr) * (cc.gi + cc.gr));
+    const gammaVal = (cc.gr - cc.gi) / (cc.gr + cc.gi);
+    const naiveA = cc.gi / (cc.gi + cc.gr);
+    const ccPass = aVal >= A_FLOOR;
+
+    // Zone 1 dynamic curve + markers
+    if (kvCurve) {
+      const pts = [];
+      for (let i = 0; i <= 62; i += 1) {
+        const rv = 0.4 + (i / 62.0) * 3.1;
+        const tv = kvTrans(rv, z1).tAmp;
+        const x = 32.0 + ((rv - 0.4) / 3.1) * 228.0;
+        const y = 250.0 - (Math.min(3.0, tv) / 3.0) * 202.0;
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+      kvCurve.setAttribute("points", pts.join(" "));
+    }
+    const sx = 32.0 + ((r - 0.4) / 3.1) * 228.0;
+    const syKv = 250.0 - (Math.min(3.0, kv.tAmp) / 3.0) * 202.0;
+    const syNaive = 250.0 - (Math.min(3.0, kv.tNaiveAmp) / 3.0) * 202.0;
+    if (kvGap) {
+      kvGap.setAttribute("x1", sx.toFixed(1));
+      kvGap.setAttribute("x2", sx.toFixed(1));
+      kvGap.setAttribute("y1", Math.min(syKv, syNaive).toFixed(1));
+      kvGap.setAttribute("y2", Math.max(syKv, syNaive).toFixed(1));
+    }
+    if (naiveDot) {
+      naiveDot.setAttribute("cx", sx.toFixed(1));
+      naiveDot.setAttribute("cy", syNaive.toFixed(1));
+    }
+    if (kvDot) {
+      kvDot.setAttribute("cx", sx.toFixed(1));
+      kvDot.setAttribute("cy", syKv.toFixed(1));
+      kvDot.setAttribute("fill", (!kvPass || knockout) ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    // Zone 2 critical-coupling dot
+    const lg = Math.log10(cc.gi / cc.gr);
+    const ccx = 304.0 + ((lg + 1.0) / 2.0) * 232.0;
+    const ccy = 128.0 - (knockout ? naiveA : aVal) * 86.0;
+    if (ccDot) {
+      ccDot.setAttribute("cx", ccx.toFixed(1));
+      ccDot.setAttribute("cy", ccy.toFixed(1));
+      ccDot.setAttribute("fill", (!ccPass || knockout) ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    // Zone 3 Den Hartog curve & peak scan (400-point grid + seeded critical points + local refinement)
+    let peakDh = 0.0;
+    let bestR = Math.sqrt(F_OPT);
+    const seedRs = [
+      Math.sqrt(F_OPT),
+      Math.sqrt((1.0 + 0.5 * MU - 0.5 * Math.sqrt(MU * (MU + 4.0))) / (1.0 + MU)),
+      Math.sqrt((1.0 + 0.5 * MU + 0.5 * Math.sqrt(MU * (MU + 4.0))) / (1.0 + MU)),
+    ];
+    for (let j = 0; j < seedRs.length; j += 1) {
+      const hv = dhAmp(seedRs[j], z2);
+      if (hv > peakDh) { peakDh = hv; bestR = seedRs[j]; }
+    }
+    const dhPts = [];
+    for (let i = 0; i <= 400; i += 1) {
+      const rv = 0.55 + (i / 400.0) * 0.80;
+      const hv = dhAmp(rv, z2);
+      if (hv > peakDh) { peakDh = hv; bestR = rv; }
+      if (i % 8 === 0) {
+        const dx = 304.0 + ((rv - 0.55) / 0.80) * 232.0;
+        const dy = 276.0 - (Math.min(10.0, hv) / 10.0) * 88.0;
+        dhPts.push(`${dx.toFixed(1)},${dy.toFixed(1)}`);
+      }
+    }
+    for (let k = -20; k <= 20; k += 1) {
+      const rv = Math.min(1.35, Math.max(0.55, bestR + k * 0.000125));
+      const hv = dhAmp(rv, z2);
+      if (hv > peakDh) peakDh = hv;
+    }
+    if (dhCurve) {
+      dhCurve.setAttribute("points", dhPts.join(" "));
+      dhCurve.setAttribute("stroke", peakDh > 5.5 ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (ccBtn) {
+      ccBtn.setAttribute("data-cs-ccmode", cc.id);
+      ccBtn.setAttribute("aria-pressed", String(cc.id === "critical"));
+      ccBtn.textContent = isEs
+        ? `Razón de Un Puerto: γ_i/γ_r = ${cc.labelEs} ⇄ Cambiar`
+        : `Single-Port Ratio: γ_i/γ_r = ${cc.labelEn} ⇄ Cycle`;
+    }
+
+    if (reads.freq_r) reads.freq_r.textContent = `${r.toFixed(2)} (r² = ${(r * r).toFixed(2)})`;
+    if (reads.zeta1) reads.zeta1.textContent = z1.toFixed(2);
+    if (reads.zeta2) reads.zeta2.textContent = z2.toFixed(2);
+
+    if (reads.kv_svg) {
+      reads.kv_svg.textContent = knockout
+        ? (isEs
+          ? `DEFECTO: T²_sky = ${kv.tNaiveSq.toFixed(4)} (oculta ${kv.tSq.toFixed(4)})`
+          : `DEFECT: T²_sky = ${kv.tNaiveSq.toFixed(4)} (hides ${kv.tSq.toFixed(4)})`)
+        : `T = ${kv.tAmp.toFixed(4)} · T² = ${kv.tSq.toFixed(4)} (r = ${r.toFixed(2)})`;
+    }
+    const gSign = gammaVal > 0 ? "+" : "";
+    const ratioTag = cc.id === "critical" ? "1:1" : (cc.id === "undercoupled" ? "9:1" : "1:9");
+    if (reads.cc_svg) {
+      reads.cc_svg.textContent = knockout
+        ? (isEs
+          ? `DEFECTO: A_ingenuo = ${naiveA.toFixed(3)} (oculta ${aVal.toFixed(3)})`
+          : `DEFECT: A_naive = ${naiveA.toFixed(3)} (hides ${aVal.toFixed(3)})`)
+        : `A = ${aVal.toFixed(3)} · Γ = ${gSign}${gammaVal.toFixed(2)} (${ratioTag})`;
+    }
+    if (reads.dh_svg) {
+      reads.dh_svg.textContent = knockout
+        ? (isEs
+          ? `DEFECTO: asume H₁ = 1.00 (pico ${peakDh.toFixed(2)})`
+          : `DEFECT: assumes H₁ = 1.00 (peak ${peakDh.toFixed(2)})`)
+        : (isEs
+          ? `pico H₁ = ${peakDh.toFixed(2)} · PF = ${FP_AMP.toFixed(2)} (ζ₂ = ${z2.toFixed(2)})`
+          : `peak H₁ = ${peakDh.toFixed(2)} · FP = ${FP_AMP.toFixed(2)} (ζ₂ = ${z2.toFixed(2)})`);
+    }
+
+    if (reads.kv_gate) {
+      if (knockout) {
+        const tag = (!kvPass && kv.tNaiveSq <= T_SQ_CEIL)
+          ? (isEs ? "FALSO PASE" : "FALSE-PASS")
+          : (isEs ? "skyhook" : "skyhook");
+        reads.kv_gate.textContent = `T² = ${kv.tNaiveSq.toFixed(4)} ${kv.tNaiveSq <= T_SQ_CEIL ? "≤" : ">"} 0.25 (${tag})`;
+      } else {
+        const pf = kvPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+        reads.kv_gate.textContent = `T² = ${kv.tSq.toFixed(4)} ${kvPass ? "≤" : ">"} 0.25 (${pf} · ${ampVsLight.toFixed(2)}× vs ζ=0.1)`;
+      }
+    }
+    if (reads.cc_gate) {
+      if (knockout) {
+        const tag = (!ccPass && naiveA >= A_FLOOR)
+          ? (isEs ? "FALSO PASE" : "FALSE-PASS")
+          : (isEs ? "monótono" : "monotone");
+        reads.cc_gate.textContent = `A = ${naiveA.toFixed(3)} ${naiveA >= A_FLOOR ? "≥" : "<"} 0.75 (${tag})`;
+      } else {
+        const pf = ccPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+        reads.cc_gate.textContent = `A = ${aVal.toFixed(3)} ${ccPass ? "≥" : "<"} 0.75 (${pf} · Γ = ${gSign}${gammaVal.toFixed(2)})`;
+      }
+    }
+    if (reads.dh_gate) {
+      if (knockout) {
+        reads.dh_gate.textContent = isEs
+          ? `asume 1.00 (oculta pico ${peakDh.toFixed(2)} y cota √21)`
+          : `assumes 1.00 (hides peak ${peakDh.toFixed(2)} & √21 floor)`;
+      } else {
+        const tag = peakDh <= 5.5
+          ? (isEs ? "BALANCEADO" : "BALANCED")
+          : (z2 < 0.18 ? (isEs ? "PICOS GEMELOS" : "TWIN SPIKES") : (isEs ? "PICO BLOQUEADO" : "LOCKED SPIKE"));
+        reads.dh_gate.textContent = isEs
+          ? `pico ${peakDh.toFixed(2)} · H₁(r_P,r_Q) = 4.58 (${tag})`
+          : `peak ${peakDh.toFixed(2)} · H₁(r_P,r_Q) = 4.58 (${tag})`;
+      }
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto plantado activo: sustituye T² (${kv.tSq.toFixed(4)}) por el proxy skyhook (${kv.tNaiveSq.toFixed(4)}), sustituye A (${aVal.toFixed(3)}) por el proxy monótono (${naiveA.toFixed(3)}), e ignora el pico Den Hartog (${peakDh.toFixed(2)}).`
+          : `Planted defect active: substitutes skyhook proxy (${kv.tNaiveSq.toFixed(4)}) for Kelvin–Voigt T² (${kv.tSq.toFixed(4)}), replaces A (${aVal.toFixed(3)}) with monotone friction (${naiveA.toFixed(3)}), and ignores the Den Hartog peak (${peakDh.toFixed(2)}).`;
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!kvPass || !ccPass || peakDh > 5.5) {
+        statusEl.textContent = isEs
+          ? `Alerta de paradoja: en r = ${r.toFixed(2)}, ζ = ${z1.toFixed(2)} da T² = ${kv.tSq.toFixed(4)}; un puerto ${ratioTag} da A = ${aVal.toFixed(3)} (Γ = ${gSign}${gammaVal.toFixed(2)}); absorbedor en ζ₂ = ${z2.toFixed(2)} alcanza pico ${peakDh.toFixed(2)} (cota √21 = 4.58).`
+          : `Damping-paradox alert: at r = ${r.toFixed(2)}, ζ = ${z1.toFixed(2)} yields T² = ${kv.tSq.toFixed(4)}; single-port ${ratioTag} gives A = ${aVal.toFixed(3)} (Γ = ${gSign}${gammaVal.toFixed(2)}); absorber at ζ₂ = ${z2.toFixed(2)} hits peak ${peakDh.toFixed(2)} (√21 = 4.58 floor).`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Las tres compuertas en equilibrio: T² = ${kv.tSq.toFixed(4)} ≤ 0.25, acoplamiento crítico A = ${aVal.toFixed(3)} ≥ 0.75 (Γ = ${gSign}${gammaVal.toFixed(2)}), y pico Den Hartog ${peakDh.toFixed(2)} cerca de la cota √21 = 4.58.`
+          : `All three gates balanced: T² = ${kv.tSq.toFixed(4)} ≤ 0.25, single-port coupling A = ${aVal.toFixed(3)} ≥ 0.75 (Γ = ${gSign}${gammaVal.toFixed(2)}), and Den Hartog peak ${peakDh.toFixed(2)} near the √21 = 4.58 floor.`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [freqInput, z1Input, z2Input].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (ccBtn) {
+    ccBtn.addEventListener("click", () => {
+      ccIdx = (ccIdx + 1) % CC_MODES.length;
+      render();
+    });
+  }
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -2892,6 +3163,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="embedding_sieve"]', initEmbeddingSieve);
   once('[data-cs-instrument="conductance_sieve"]', initConductanceSieve);
   once('[data-cs-instrument="diffusive_lag_sieve"]', initDiffusiveLagSieve);
+  once('[data-cs-instrument="damping_resonance_sieve"]', initDampingResonanceSieve);
 }
 
 initCrossScaleEssays(document);
