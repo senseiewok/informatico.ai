@@ -1199,33 +1199,48 @@
       "path": "src/plates/m17.jpg",
       "governing_specification": "Muted matte ceramic hexagons on dark slate with seven brushed-steel spheres linked by glowing amber glass rods on clear glass pins",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 127513,
+      "bytes": 169941,
       "zero_baked_text_verified": true,
-      "sha256": "465e12bf3eadd1e1a5cc050411511c843824fd3bc008462fc8e48be9983471cf"
+      "sha256": "da0fbc7b0c1f515f9a21c818e1de78e723149d36cd426fc097de801a4995ec84",
+      "generation": {
+        "selection": "wave4-b6-unanimous-council",
+        "text_gate": "glm-ocr:q8_0 clean",
+        "note": "Unanimous council SWAP (Wave 4 B6: Seat 1 pro + Seat 2 qwen4:35b-a3b; glm-ocr clean). Exact 7 brushed-steel spheres, 12 amber glass rods, 7/7 centered glass pins on matte taupe ceramic hexagons over dark slate."
+      }
     },
     {
       "plate_id": "m18",
       "path": "src/plates/m18.jpg",
       "governing_specification": "Mirror-chrome spheres in a square grid left and hexagonal lattice right on clear glass with thin teal rays rising above",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 143849,
+      "bytes": 167562,
       "zero_baked_text_verified": true,
-      "sha256": "4a15ed52c86b5e9567cbfaab6bca5caa8a0c87ed5e95cf8d3a64135cd5ff919e"
+      "sha256": "9f42ec8d9e4170f0b22986307b907a43c2777e65d346be257a4452723d7e34b0",
+      "generation": {
+        "selection": "wave4-b6-unanimous-council",
+        "text_gate": "glm-ocr:q8_0 clean",
+        "note": "Unanimous council SWAP (Wave 4 B6: Seat 1 pro + Seat 2 qwen4:35b-a3b; glm-ocr clean). Exact 6x6 square grid (36) left vs H4 hexagonal close-packed lattice (37) right on clear glass with vertical teal rays above both."
+      }
     },
     {
       "plate_id": "proof-observatory",
       "path": "src/plates/proof-observatory.jpg",
       "governing_specification": "Clear optical crystal cube on a matte brushed-titanium post on a dark bench with thin teal laser beams meeting inside the core",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 125585,
+      "bytes": 105061,
       "zero_baked_text_verified": true,
-      "sha256": "7d11d67f34ad5de4cc97db23afa1360553280cd8abe31944e2dd4d92e1218013"
+      "sha256": "9c627dd5a85efb093bb874eba286c32d071b78f430c230768129f478a466f637",
+      "generation": {
+        "selection": "wave4-b6-unanimous-council",
+        "text_gate": "glm-ocr:q8_0 clean",
+        "note": "Unanimous council SWAP (Wave 4 B6: Seat 1 pro + Seat 2 qwen4:35b-a3b; glm-ocr clean). Single optical crystal cube on matte brushed-titanium post over tapped dark optical breadboard with crossing teal laser beams meeting at core."
+      }
     },
     {
       "plate_id": "ai-loop",
@@ -1259,15 +1274,15 @@
       "path": "src/plates/m12.jpg",
       "governing_specification": "Open blank linen-bound cream-paper folio beside a clear glass magnifying block over a blank cream index card in a brass clip and three stepped brass and Prussian-teal blocks on pale limestone",
       "human_perceptual_grounding": "archival_still_life_warm_limestone_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 151378,
+      "bytes": 137009,
       "zero_baked_text_verified": true,
-      "sha256": "90dd65edf01d720c0ed4fc45c62e73ee41a0506362505dc02f6f48d97b1c8d66",
+      "sha256": "c7832516442fb269289318153ff618f6d5e71d9bd8204f3064ca0184fc8f7424",
       "generation": {
-        "selection": "bespoke 16:9 archival still life (2026-12-01) replacing prior ML-KEM glass-lattice plate moved to m19",
-        "text_gate": "tools/check_plate_text.py m12 m19: 2 plate(s) scanned; 0 with text read; full-size inspection found none",
-        "note": "Created for dedicated M.12 Reading a Machine-Checked Proof walkthrough"
+        "selection": "wave4-b6-unanimous-council",
+        "text_gate": "glm-ocr:q8_0 clean",
+        "note": "Unanimous council SWAP (Wave 4 B6: Seat 1 pro + Seat 2 qwen4:35b-a3b; glm-ocr clean). Blank cream-paper folio, clear glass magnifying block over blank index card in brass clip, and 3 ascending brass/Prussian-teal/brass blocks on pale limestone."
       }
     },
     {
