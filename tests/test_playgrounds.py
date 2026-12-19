@@ -195,6 +195,67 @@ class PlaygroundBrowserSmokeTests(unittest.TestCase):
 
                         # Council regressions check (desktop): Deep Lab Dark Mode WebGL2, M.10 Betti-1, M.16 9-cap, M.17 keyboard
                         if vp["width"] > 1000:
+                            # Test CSP securitypolicyviolation listener + 1-click Deep Lab bridge
+                            page.add_init_script(
+                                """window.__cspViolations = [];
+                                document.addEventListener('securitypolicyviolation', (e) => {
+                                  window.__cspViolations.push(e.violatedDirective + ':' + e.effectiveDirective);
+                                });"""
+                            )
+                            page.goto(f"http://127.0.0.1:{port}/math/m17/", wait_until="load")
+                            page.wait_for_timeout(250)
+                            bridge_btn = page.locator(".tp-pg-bridge-btn")
+                            self.assertEqual(bridge_btn.count(), 1, "Missing sibling .tp-pg-bridge-btn on /math/m17/")
+                            # Confirm bridge button is NOT inside live region .tp-pg-insight
+                            inside_live = page.evaluate(
+                                "() => Boolean(document.querySelector('.tp-pg-insight .tp-pg-bridge-btn'))"
+                            )
+                            self.assertFalse(inside_live, "Bridge button must not sit inside aria-live .tp-pg-insight")
+                            bridge_btn.click()
+                            page.wait_for_timeout(200)
+                            bridge_state = page.evaluate(
+                                """() => ({
+                                  open: document.querySelector('details.tp-deep-lab-drawer')?.open === true,
+                                  focusedSummary: document.activeElement?.matches('summary.tp-deep-lab-summary') === true,
+                                  csp: window.__cspViolations || [],
+                                })"""
+                            )
+                            self.assertTrue(bridge_state["open"], "Bridge click must open Deep Lab drawer")
+                            self.assertTrue(bridge_state["focusedSummary"], "Bridge click must focus Deep Lab summary")
+                            self.assertEqual(bridge_state["csp"], [], f"CSP violations on bridge click: {bridge_state['csp']}")
+
+                            page.goto(f"http://127.0.0.1:{port}/math/m07/", wait_until="load")
+                            page.wait_for_timeout(220)
+                            page.get_by_role("button", name="Reset Optimal Strategy").click()
+                            page.wait_for_timeout(120)
+                            self.assertIn("-1.20s", page.locator(".tp-pg-insight").inner_text())
+
+                            page.goto(f"http://127.0.0.1:{port}/physics/p11/", wait_until="load")
+                            page.wait_for_timeout(220)
+                            # Clear initial error on q4, then inject weight-3 X logical error {0, 3, 6} -> Wait: check column X_L=[0,3], Z_B=[6,7] -> row {0,1,2} crosses left-right! Let's check exact row/col via Z checks.
+                            # In p11: Z-TL=[0,1,3,4], Z-BR=[4,5,7,8], Z-T=[1,2], Z-B=[6,7]. So qX=[0,3,6] hits Z-TL twice (0), Z-BR 0 (0), Z-T 0 (0), Z-B once (1)!
+                            # qX=[0,4,8] hits Z-TL twice (0), Z-BR twice (0), Z-T 0 (0), Z-B 0 (0) => true zero-syndrome logical error!
+                            page.get_by_role("button", name="X Flip").click()
+                            # Clear initial error on q4 first, THEN focus canvas before pressing arrow/Enter keys
+                            page.get_by_role("button", name="Heal Error").click()
+                            page.wait_for_timeout(80)
+                            page.locator("canvas.tp-pg-canvas").focus()
+                            # Cursor starts at 4 -> Enter sets qX[4]=true; Left+Up -> 0; Down+Right+Down+Right -> 8
+                            page.keyboard.press("Enter")  # q4
+                            page.keyboard.press("ArrowLeft")
+                            page.keyboard.press("ArrowUp")
+                            page.keyboard.press("Enter")  # q0
+                            page.keyboard.press("ArrowRight")
+                            page.keyboard.press("ArrowRight")
+                            page.keyboard.press("ArrowDown")
+                            page.keyboard.press("ArrowDown")
+                            page.keyboard.press("Enter")  # q8
+                            page.wait_for_timeout(100)
+                            self.assertIn("Silent logical error", page.locator(".tp-pg-insight").inner_text())
+                            page.get_by_role("button", name="Heal Error").click()
+                            page.wait_for_timeout(100)
+                            self.assertIn("Silent logical error", page.locator(".tp-pg-insight").inner_text())
+
                             page.goto(f"http://127.0.0.1:{port}/math/m17/", wait_until="load")
                             page.wait_for_timeout(250)
                             page.evaluate("() => { document.documentElement.setAttribute('data-theme', 'blueprint'); document.documentElement.setAttribute('data-plate-theme', 'dark'); }")

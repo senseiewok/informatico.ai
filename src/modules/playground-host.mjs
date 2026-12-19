@@ -494,33 +494,70 @@ function createPlaygroundContext(section) {
 
   function text(str, x, y, opts = {}) {
     c2d.save();
-    const size = opts.size || 13;
+    const size = Math.max(11, opts.size || 13);
     const weight = opts.weight || "600";
     const family = opts.font === "serif" ? pal.fontSerif : opts.font === "mono" ? pal.fontMono : pal.fontSans;
     c2d.font = `${weight} ${size}px ${family}`;
     c2d.fillStyle = opts.color || pal.ink;
     c2d.textAlign = opts.align || "left";
     c2d.textBaseline = opts.baseline || "alphabetic";
-    c2d.fillText(String(str), x, y);
+    if (opts.maxWidth) c2d.fillText(String(str), x, y, opts.maxWidth);
+    else c2d.fillText(String(str), x, y);
     c2d.restore();
   }
 
   function pill(str, x, y, opts = {}) {
-    const size = opts.size || 12;
+    const size = Math.max(12, opts.size || 12);
     c2d.save();
     c2d.font = `700 ${size}px ${pal.fontSans}`;
     const padX = opts.padX || 10;
-    const w = c2d.measureText(String(str)).width + padX * 2;
-    const h = opts.h || 24;
+    const rawW = c2d.measureText(String(str)).width + padX * 2;
+    const w = Math.min(rawW, W - 8);
+    const h = Math.max(opts.h || 24, size + 10);
     const align = opts.align || "left";
-    const rx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    const rawRx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+    const rx = Math.max(4, Math.min(W - w - 4, rawRx));
     const ry = y - h / 2;
     roundRect(rx, ry, w, h, h / 2, opts.fill || pal.card, opts.stroke || pal.ruleStrong, 1.2);
     c2d.fillStyle = opts.color || pal.ink;
     c2d.textAlign = "center";
     c2d.textBaseline = "middle";
-    c2d.fillText(String(str), rx + w / 2, y + 0.5);
+    c2d.fillText(String(str), rx + w / 2, y + 0.5, w - padX);
     c2d.restore();
+  }
+
+  // Sibling 1-click bridge to Layer 2 Deep Lab (kept outside aria-live .tp-pg-insight and .tp-pg-bar)
+  const slugForBridge = section.getAttribute("data-playground-slug");
+  const deepLabDrawer =
+    (slugForBridge && document.querySelector(`details.tp-deep-lab-drawer[data-deep-lab-slug="${slugForBridge}"]`)) ||
+    section.parentElement?.querySelector("details.tp-deep-lab-drawer") ||
+    null;
+  if (deepLabDrawer && !section.querySelector(".tp-pg-bridge")) {
+    const bridgeWrap = document.createElement("div");
+    bridgeWrap.className = "tp-pg-bridge";
+    const bridgeBtn = document.createElement("button");
+    bridgeBtn.type = "button";
+    bridgeBtn.className = "tp-pg-bridge-btn";
+    const syncBridgeLabel = () => {
+      bridgeBtn.textContent = isEsActive()
+        ? "Ver las matemáticas · Abrir Laboratorio Profundo ↓"
+        : "See the math · Open Deep Lab ↓";
+    };
+    syncBridgeLabel();
+    langListeners.push(syncBridgeLabel);
+    bridgeBtn.addEventListener("click", () => {
+      if (!deepLabDrawer.open) deepLabDrawer.open = true;
+      const summary = deepLabDrawer.querySelector("summary.tp-deep-lab-summary");
+      const behavior = reduceQuery.matches ? "auto" : "smooth";
+      if (typeof deepLabDrawer.scrollIntoView === "function") {
+        deepLabDrawer.scrollIntoView({ behavior, block: "start" });
+      }
+      if (summary && typeof summary.focus === "function") {
+        summary.focus({ preventScroll: true });
+      }
+    });
+    bridgeWrap.appendChild(bridgeBtn);
+    section.appendChild(bridgeWrap);
   }
 
   if (typeof IntersectionObserver !== "undefined") {

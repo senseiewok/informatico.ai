@@ -1120,7 +1120,7 @@ function e05(pg) {
   function stats() {
     const loadKpa = stories * 32;
     const settleMm = foundation === "piles" ? stories * 1.6 : stories * 38 * consolT;
-    const poreKpa = loadKpa * (1 - consolT);
+    const poreKpa = foundation === "piles" ? 0 : loadKpa * (1 - consolT);
     return { loadKpa, settleMm, poreKpa };
   }
 
@@ -1303,7 +1303,12 @@ function e05(pg) {
     pg.text(`${stories} (${st.loadKpa} kPa)`, px + 14, py + 72, { size: 14, font: "mono", color: pal.ink });
 
     pg.text(pg.L("Drainage Progress", "Drenaje de poros"), px + 14, py + 106, { size: 10, color: pal.slate });
-    pg.text(`${Math.round(consolT * 100)}%`, px + 14, py + 124, { size: 15, font: "mono", color: pal.prussian });
+    pg.text(
+      foundation === "piles" ? pg.L("Bypassed", "Evitada") : `${Math.round(consolT * 100)}%`,
+      px + 14,
+      py + 124,
+      { size: 15, font: "mono", color: foundation === "piles" ? pal.verdigris : pal.prussian }
+    );
 
     pg.text(pg.L("Pore Pressure u", "Presión de poro u"), px + 14, py + 158, { size: 10, color: pal.slate });
     pg.text(`${st.poreKpa.toFixed(0)} kPa`, px + 14, py + 176, { size: 14, font: "mono", color: pal.sienna });
@@ -1577,7 +1582,7 @@ function e06(pg) {
     };
     drawTrace(traceFixed, pal.minium);
     drawTrace(traceIso, pal.verdigris);
-    pg.text(pg.L("Roof Acceleration Trace — Red: Fixed-Base · Green: Isolated", "Aceleración en Azotea — Rojo: Fijo · Verde: Aislado"), pg.W / 2, 388, {
+    pg.text(pg.L("Roof Displacement Trace — Red: Fixed-Base · Green: Isolated", "Desplazamiento en Azotea — Rojo: Fijo · Verde: Aislado"), pg.W / 2, 388, {
       align: "center",
       size: 10,
       color: pal.slate,
@@ -2083,12 +2088,11 @@ function e09(pg) {
     labelEs: "Abrir Grieta",
     accent: true,
     onClick: () => {
-      if (cracks.length < 5) {
-        const candidates = [180, 250, 390, 455, 130];
-        const nextX = candidates.find((cx) => cracks.every((c) => Math.abs(c.x - cx) > 36)) || 210 + cracks.length * 48;
-        cracks.push({ x: nextX, heal: moisture === "rain" && pg.reducedMotion() ? 0.5 : 0 });
-        syncInsight();
-      }
+      if (cracks.length >= 5) cracks.shift();
+      const candidates = [180, 250, 390, 455, 130, 320];
+      const nextX = candidates.find((cx) => cracks.every((c) => Math.abs(c.x - cx) > 36)) || 140 + ((cracks.length * 73) % 340);
+      cracks.push({ x: nextX, heal: moisture === "rain" && pg.reducedMotion() ? 0.5 : 0 });
+      syncInsight();
     },
   });
 

@@ -2340,12 +2340,28 @@ function p11(pg) {
     return { xF, zF, zFired, xFired };
   }
 
+  let logicalErrorFlag = false;
+
   function updateInsight(justHealed = false) {
     const { xF, zF, zFired, xFired } = activeCounts();
     if (justHealed) {
+      if (logicalErrorFlag) {
+        syncInsight(
+          "Silent logical error! All 8 parity checks read zero, yet an undetected chain of flips shifted the logical state.",
+          "¡Error lógico silencioso! Los 8 sensores marcan cero, pero una cadena de fallos alteró el estado lógico."
+        );
+      } else {
+        syncInsight(
+          "Minimum-weight syndrome decoder applied the inverse flips — all 8 parity stabilizers are quiet again!",
+          "El decodificador aplicó las correcciones mínimas — ¡los 8 estabilizadores de paridad volvieron a cero!"
+        );
+      }
+      return;
+    }
+    if (zFired === 0 && xFired === 0 && (xF > 0 || zF > 0)) {
       syncInsight(
-        "Minimum-weight syndrome decoder applied the inverse flips — all 8 parity stabilizers are quiet again!",
-        "El decodificador aplicó las correcciones mínimas — ¡los 8 estabilizadores de paridad volvieron a cero!"
+        "Silent logical error! Zero parity checks fired because the error spans the code distance undetected.",
+        "¡Error lógico silencioso! Ningún sensor se encendió porque la cadena cruza la distancia del código sin ser detectada."
       );
       return;
     }
@@ -2399,11 +2415,12 @@ function p11(pg) {
       const fixZ = decodeMinWeight(mX, xChecks);
       if (fixX) fixX.forEach((q) => { qX[q] = !qX[q]; });
       if (fixZ) fixZ.forEach((q) => { qZ[q] = !qZ[q]; });
-      if (syndromeMask(qX, zChecks) === 0 && syndromeMask(qZ, xChecks) === 0) {
-        qX.fill(false);
-        qZ.fill(false);
-      }
-      healedFlag = true;
+      const { xF, zF } = activeCounts();
+      logicalErrorFlag =
+        syndromeMask(qX, zChecks) === 0 &&
+        syndromeMask(qZ, xChecks) === 0 &&
+        (xF > 0 || zF > 0);
+      healedFlag = !logicalErrorFlag;
       updateInsight(true);
     },
   });
