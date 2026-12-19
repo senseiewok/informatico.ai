@@ -648,14 +648,33 @@ Fowler et al. (2012) resumen este comportamiento sub-umbral mediante la ley feno
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b02" aria-label="Interactive Bounty Proof Workbench for B.02">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+        <section class="tp-playground" data-playground-slug="b02" data-playground-pillar="bounties" data-playground-archetype="comparator" aria-labelledby="tp-pg-title-b02">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Threshold Comparator · Quantum Surface Code" data-es="Comparador de Umbral · Código de Superficie Cuántico">Comparador de Umbral · Código de Superficie Cuántico</span>
+            <h3 id="tp-pg-title-b02" class="tp-pg-title" data-en="Drop Gate Error Below 1% — Watch Bigger Grids Beat Small Ones" data-es="Baja el Error Bajo 1% — Mira Cómo Mallas Grandes Ganan">Baja el Error Bajo 1% — Mira Cómo Mallas Grandes Ganan</h3>
+            <div class="tp-pg-prompt" data-en="Slide the physical gate error rate across the ~1% threshold and compare d=3, d=7, and d=15 logical error rates side by side." data-es="Desliza la tasa de error físico alrededor del umbral (~1%) y compara las mallas d=3, d=7 y d=15 lado a lado.">Desliza la tasa de error físico alrededor del umbral (~1%) y compara las mallas d=3, d=7 y d=15 lado a lado.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Comparador interactivo de tasas de error lógico del código de superficie por encima y debajo del umbral." data-aria-en="Interactive comparator showing quantum surface-code logical error rates above and below the fault-tolerance threshold." data-aria-es="Comparador interactivo de tasas de error lógico del código de superficie por encima y debajo del umbral."></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.02">
-            <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.02 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
+          <div class="tp-pg-bar" role="group" aria-label="Controles del simulador interactivo" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="b02">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b02" aria-label="Interactive Bounty Proof Workbench for B.02">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.02">
+                <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.02 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
       <!-- Panel 1: 49-Qubit d=7 Surface Code Lattice & FeMoCo CAS -->
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.02 · 49-QUBIT d=7 SURFACE CODE &amp; FeMoCo</text>
@@ -701,25 +720,25 @@ Fowler et al. (2012) resumen este comportamiento sub-umbral mediante la ley feno
       <text data-bw-bar-val="3" x="855" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--tp-prussian)">PASS</text>
       <text x="855" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Stage 4</text>
     </svg>
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.02) — All 4 stage invariants satisfied (bounties/bounty_p1_surface_code_femoco.py)." data-es="Régimen de Referencia Verificado (B.02) — Las 4 etapas e invariantes se cumplen (bounties/bounty_p1_surface_code_femoco.py).">Régimen de Referencia Verificado (B.02) — Las 4 etapas e invariantes se cumplen (bounties/bounty_p1_surface_code_femoco.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-b02">
-                <span>Surface-Code Distance d</span>
-                <span data-bw-val="0" data-unit="d = ">d = 27</span>
-              </label>
-              <input id="tp-bw-s0-b02" data-bw-slider="0" type="range" min="7" max="35" step="2" value="27">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-b02">
-                <span>Physical Gate Error Rate p_phys</span>
-                <span data-bw-val="1" data-unit="p = ">p = 0.001</span>
-              </label>
-              <input id="tp-bw-s1-b02" data-bw-slider="1" type="range" min="0.0005" max="0.012" step="0.0005" value="0.001">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.02) — All 4 stage invariants satisfied (bounties/bounty_p1_surface_code_femoco.py)." data-es="Régimen de Referencia Verificado (B.02) — Las 4 etapas e invariantes se cumplen (bounties/bounty_p1_surface_code_femoco.py).">Régimen de Referencia Verificado (B.02) — Las 4 etapas e invariantes se cumplen (bounties/bounty_p1_surface_code_femoco.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-b02">
+                    <span>Surface-Code Distance d</span>
+                    <span data-bw-val="0" data-unit="d = ">d = 27</span>
+                  </label>
+                  <input id="tp-bw-s0-b02" data-bw-slider="0" type="range" min="7" max="35" step="2" value="27">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-b02">
+                    <span>Physical Gate Error Rate p_phys</span>
+                    <span data-bw-val="1" data-unit="p = ">p = 0.001</span>
+                  </label>
+                  <input id="tp-bw-s1-b02" data-bw-slider="1" type="range" min="0.0005" max="0.012" step="0.0005" value="0.001">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-bw-readout-box="0" data-alert="false">
             <span class="tp-readout-k">Logical Error / Round P_L</span>
             <span class="tp-readout-v" data-bw-readout="0">3.00 × 10⁻¹⁶ (at d = 27, p = 0.001)</span>
@@ -736,8 +755,10 @@ Fowler et al. (2012) resumen este comportamiento sub-umbral mediante la ley feno
             <span class="tp-readout-k">Verifier Verdict (Worked Example)</span>
             <span class="tp-readout-v" data-bw-readout="3">PASS · FAULT-TOLERANT REGIME</span>
           </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b02" aria-labelledby="ch-iii-2-heading-b02">
           <h3 id="ch-iii-2-heading-b02" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>

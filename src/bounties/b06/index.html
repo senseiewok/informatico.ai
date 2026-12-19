@@ -637,14 +637,33 @@ En física de muchos cuerpos, simular N espines en 2^N estados enfrenta una esca
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b06" aria-label="Interactive Bounty Proof Workbench for B.06">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+        <section class="tp-playground" data-playground-slug="b06" data-playground-pillar="bounties" data-playground-archetype="comparator" aria-labelledby="tp-pg-title-b06">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Quantum Balance · Tensor Networks &amp; Gauge Anomaly" data-es="Equilibrio Cuántico · Redes Tensoriales y Anomalías">Quantum Balance · Tensor Networks &amp; Gauge Anomaly</span>
+            <h3 id="tp-pg-title-b06" class="tp-pg-title" data-en="Grow Bond Dimension χ &amp; Check Hypercharge Balance (ΣY³ = 0)" data-es="Crece la Dimensión χ y Verifica el Balance de Hipercarga (ΣY³ = 0)">Grow Bond Dimension χ &amp; Check Hypercharge Balance (ΣY³ = 0)</h3>
+            <div class="tp-pg-prompt" data-en="Increase MPS bond dimension χ to watch the approximated wave converge on the exact curve, then perturb δY to see gauge anomaly cancellation break." data-es="Aumenta la dimensión de enlace χ para ver converger la onda aproximada y altera δY para observar la ruptura del balance de anomalía.">Increase MPS bond dimension χ to watch the approximated wave converge on the exact curve, then perturb δY to see gauge anomaly cancellation break.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Interactive tensor-network bond-dimension comparator paired with a hypercharge gauge anomaly balance meter." data-aria-en="Interactive tensor-network bond-dimension comparator paired with a hypercharge gauge anomaly balance meter." data-aria-es="Comparador interactivo de dimensión de enlace en redes tensoriales junto con un medidor de anomalía de hipercarga."></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.06">
-            <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.06 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
+          <div class="tp-pg-bar" role="group" aria-label="Interactive playground controls" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="b06">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b06" aria-label="Interactive Bounty Proof Workbench for B.06">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Verified Benchmark Regime (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Counterfactual Axiom-Knockout (Boundary Violation)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Auto-Sweep Animation</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.06">
+                <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.06 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
       <!-- Panel 1: Chiral Triangle & 1D MPS Tensor Chain -->
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.06 · CHIRAL TRIANGLE &amp; 1D MPS TENSOR CHAIN</text>
@@ -698,25 +717,25 @@ En física de muchos cuerpos, simular N espines en 2^N estados enfrenta una esca
       <text data-bw-bar-val="3" x="855" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--tp-prussian)">PASS</text>
       <text x="855" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Stage 4</text>
     </svg>
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.06) — All 4 stage invariants satisfied (bounties/bounty_m2_physlean_itensor_quantum_gauge.py)." data-es="Régimen de Referencia Verificado (B.06) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m2_physlean_itensor_quantum_gauge.py).">Verified Benchmark Regime (B.06) — All 4 stage invariants satisfied (bounties/bounty_m2_physlean_itensor_quantum_gauge.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-b06">
-                <span>MPS Bond Dimension χ (ITensors.jl)</span>
-                <span data-bw-val="0" data-unit="χ = ">χ = 64</span>
-              </label>
-              <input id="tp-bw-s0-b06" data-bw-slider="0" type="range" min="1" max="128" step="1" value="64">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-b06">
-                <span>Hypercharge Perturbation δY (PhysLean)</span>
-                <span data-bw-val="1" data-unit="δY = ">δY = 0.0</span>
-              </label>
-              <input id="tp-bw-s1-b06" data-bw-slider="1" type="range" min="0.0" max="0.2" step="0.01" value="0.0">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.06) — All 4 stage invariants satisfied (bounties/bounty_m2_physlean_itensor_quantum_gauge.py)." data-es="Régimen de Referencia Verificado (B.06) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m2_physlean_itensor_quantum_gauge.py).">Verified Benchmark Regime (B.06) — All 4 stage invariants satisfied (bounties/bounty_m2_physlean_itensor_quantum_gauge.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-b06">
+                    <span>MPS Bond Dimension χ (ITensors.jl)</span>
+                    <span data-bw-val="0" data-unit="χ = ">χ = 64</span>
+                  </label>
+                  <input id="tp-bw-s0-b06" data-bw-slider="0" type="range" min="1" max="128" step="1" value="64">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-b06">
+                    <span>Hypercharge Perturbation δY (PhysLean)</span>
+                    <span data-bw-val="1" data-unit="δY = ">δY = 0.0</span>
+                  </label>
+                  <input id="tp-bw-s1-b06" data-bw-slider="1" type="range" min="0.0" max="0.2" step="0.01" value="0.0">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-bw-readout-box="0" data-alert="false">
             <span class="tp-readout-k">PhysLean Cubic Trace Tr[Y³]</span>
             <span class="tp-readout-v" data-bw-readout="0">0.000000000000 (Anomaly-Free)</span>
@@ -733,8 +752,10 @@ En física de muchos cuerpos, simular N espines en 2^N estados enfrenta una esca
             <span class="tp-readout-k">Verifier Verdict (Worked Example)</span>
             <span class="tp-readout-v" data-bw-readout="3">PASS · ANOMALY-FREE &amp; AREA-LAW</span>
           </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b06" aria-labelledby="ch-iii-2-heading-b06">
           <h3 id="ch-iii-2-heading-b06" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>

@@ -643,14 +643,33 @@ Hallar la capacidad asintótica de estos conjuntos sigue abierto desde los años
           </ol>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b01" aria-label="Interactive Bounty Proof Workbench for B.01">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
-            <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+        <section class="tp-playground" data-playground-slug="b01" data-playground-pillar="bounties" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-b01">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Ruler Puzzle · Sidon B₂ / Golomb Ruler" data-es="Reto de la Regla · Conjunto de Sidon / Regla de Golomb">Reto de la Regla · Conjunto de Sidon / Regla de Golomb</span>
+            <h3 id="tp-pg-title-b01" class="tp-pg-title" data-en="Place 5 Marks on a 12-Tick Ruler — Never Repeat Any Gap" data-es="Coloca 5 Marcas en una Regla de 12 — Sin Repetir Distancias">Coloca 5 Marcas en una Regla de 12 — Sin Repetir Distancias</h3>
+            <div class="tp-pg-prompt" data-en="Click ticks 0–11 to place marks so every pairwise gap is distinct. Duplicate gaps light up in terracotta arcs — can you pack 5 marks inside 0–11?" data-es="Haz clic en las marcas 0–11 para que todas las distancias entre pares sean distintas. Los arcos terracota señalan distancias repetidas.">Haz clic en las marcas 0–11 para que todas las distancias entre pares sean distintas. Los arcos terracota señalan distancias repetidas.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Acertijo interactivo de regla de Golomb de 12 marcas que detecta distancias repetidas entre pares." data-aria-en="Interactive 12-tick Golomb ruler and Sidon B2 set puzzle flagging duplicate pairwise distances." data-aria-es="Acertijo interactivo de regla de Golomb de 12 marcas que detecta distancias repetidas entre pares."></canvas>
           </div>
-          <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.01">
-            <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.01 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
+          <div class="tp-pg-bar" role="group" aria-label="Controles del simulador interactivo" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="b01">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Proof Workbench &amp; Axiom-Knockout Harness" data-es="Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas">Laboratorio Profundo · Mesa Técnica de Prueba y Supresión de Axiomas</span>
+            <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: benchmark regime, counterfactual knockout, sliders &amp; stage verifier telemetry" data-es="Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría">Para investigación e ingeniería: régimen de referencia, supresión contrafactual, deslizadores y telemetría</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-bounty-workbench="b01" aria-label="Interactive Bounty Proof Workbench for B.01">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select benchmark or counterfactual mode">
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Benchmark Regime (T0/T1 PASS)" data-es="⚛ Régimen de Referencia Verificado (T0/T1 PASS)">⚛ Régimen de Referencia Verificado (T0/T1 PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="knockout" aria-pressed="false" data-en="⚡ Counterfactual Axiom-Knockout (Boundary Violation)" data-es="⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)">⚡ Supresión Contrafactual de Axiomas (Violación de Umbral)</button>
+                <button type="button" class="tp-sym-regime-btn" data-bounty-mode="sweep" aria-pressed="false" data-en="▶ Auto-Sweep Animation" data-es="▶ Animación de Barrido Automático">▶ Animación de Barrido Automático</button>
+              </div>
+              <div class="tp-bounty-svg-wrap" role="region" aria-label="Interactive trajectory and stage verification chart for B.01">
+                <svg class="tp-bounty-crucible-svg" viewBox="0 0 920 310" role="img" aria-label="Interactive 3-Panel Bounty B.01 Physical Apparatus, State-Space Trajectory, and 4-Stage Invariant Spectrum">
       <!-- Panel 1: Golomb Ruler & 6x6 Pairwise Sum Matrix -->
       <rect x="10" y="10" width="295" height="288" rx="8" fill="var(--tp-stone)" stroke="var(--tp-rule-strong)" stroke-width="1.2"/>
       <text x="157" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--tp-prussian)">B.01 · GOLOMB RULER &amp; PAIRWISE SUM MATRIX</text>
@@ -732,25 +751,25 @@ Hallar la capacidad asintótica de estos conjuntos sigue abierto desde los años
       <text data-bw-bar-val="3" x="855" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="var(--tp-prussian)">PASS</text>
       <text x="855" y="254" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">Stage 4</text>
     </svg>
-          </div>
-          <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.01) — All 4 stage invariants satisfied (bounties/bounty_m1_erdos_sidon_lean4.py)." data-es="Régimen de Referencia Verificado (B.01) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m1_erdos_sidon_lean4.py).">Régimen de Referencia Verificado (B.01) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m1_erdos_sidon_lean4.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-bw-s0-b01">
-                <span>Interval Horizon N</span>
-                <span data-bw-val="0" data-unit="N = ">N = 500</span>
-              </label>
-              <input id="tp-bw-s0-b01" data-bw-slider="0" type="range" min="100" max="900" step="20" value="500">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-bw-s1-b01">
-                <span>Candidate Set Cardinality |A|</span>
-                <span data-bw-val="1" data-unit="|A| = ">|A| = 20</span>
-              </label>
-              <input id="tp-bw-s1-b01" data-bw-slider="1" type="range" min="10" max="40" step="1" value="20">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+              </div>
+              <p class="tp-sym-caption" data-bw-caption data-en="Verified Benchmark Regime (B.01) — All 4 stage invariants satisfied (bounties/bounty_m1_erdos_sidon_lean4.py)." data-es="Régimen de Referencia Verificado (B.01) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m1_erdos_sidon_lean4.py).">Régimen de Referencia Verificado (B.01) — Las 4 etapas e invariantes se cumplen (bounties/bounty_m1_erdos_sidon_lean4.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-bw-s0-b01">
+                    <span>Interval Horizon N</span>
+                    <span data-bw-val="0" data-unit="N = ">N = 500</span>
+                  </label>
+                  <input id="tp-bw-s0-b01" data-bw-slider="0" type="range" min="100" max="900" step="20" value="500">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-bw-s1-b01">
+                    <span>Candidate Set Cardinality |A|</span>
+                    <span data-bw-val="1" data-unit="|A| = ">|A| = 20</span>
+                  </label>
+                  <input id="tp-bw-s1-b01" data-bw-slider="1" type="range" min="10" max="40" step="1" value="20">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-bw-readout-box="0" data-alert="false">
             <span class="tp-readout-k">Mian–Chowla Greedy |A(N)|</span>
             <span class="tp-readout-v" data-bw-readout="0">20 elements (at N = 500)</span>
@@ -767,8 +786,10 @@ Hallar la capacidad asintótica de estos conjuntos sigue abierto desde los años
             <span class="tp-readout-k">B₂ Invariant Check (Python, Worked Example)</span>
             <span class="tp-readout-v" data-bw-readout="3">PASS · ZERO COLLISIONS</span>
           </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-b01" aria-labelledby="ch-iii-2-heading-b01">
           <h3 id="ch-iii-2-heading-b01" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">§ III.2 · Verificación Numérica Paso a Paso y Telemetría de Referencia</h3>
