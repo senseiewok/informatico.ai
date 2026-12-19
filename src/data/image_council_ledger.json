@@ -521,15 +521,15 @@
       "path": "src/plates/p07.jpg",
       "governing_specification": "Unmarked white aerodynamic buck on wind-tunnel struts with teal underfloor Venturi smoke",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 160369,
+      "bytes": 128988,
       "zero_baked_text_verified": true,
-      "sha256": "4bb88f74ab8ef588ee9f015530968332a6408dd5904bfb14eff9cee66e6b383c",
+      "sha256": "feef6d7acc24e0f3669fd7e664bbdfa1168ebc5ce9189f8ec801ac883f5840d3",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B5 unanimous council SWAP; Seat 1 9/10/9 (coherent unmarked aero buck + diffuser vortices), Seat 2 (qwen4:35b-a3b) 9/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B5 sweep; p12, p13, m05 held current on split council votes)"
       }
     },
     {
@@ -569,15 +569,15 @@
       "path": "src/plates/p10.jpg",
       "governing_specification": "Hexagonal array of clear glass rods on black optical bench with a teal beam turning along the outer corner",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 137099,
+      "bytes": 181952,
       "zero_baked_text_verified": true,
-      "sha256": "8bcf537c9f574781b83114a18d9f02193b156bc4bb8255da45a20bbad23eb729",
+      "sha256": "842a507ea8e4486d4bcebbf098e03a0e5b7a533372c749cd11153a30c4565112",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B5 unanimous council SWAP; Seat 1 10/10/9 (tapped optical breadboard + hex lattice + edge-mode beam), Seat 2 (qwen4:35b-a3b) 9/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B5 sweep; p12, p13, m05 held current on split council votes)"
       }
     },
     {
@@ -729,15 +729,15 @@
       "path": "src/plates/m08.jpg",
       "governing_specification": "White light beam through a glass prism dispersing into a curved spectrum across a pale curved surface",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 112495,
+      "bytes": 87354,
       "zero_baked_text_verified": true,
-      "sha256": "ff0f2621ef4e4e0895788d79b0b464571bd7e72e530f259259368d5e1ad5c23c",
+      "sha256": "ff50bbe60905fb3a698bcdefdfdd8b902152194c75eeef314d585787ee92708b",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B5 unanimous council SWAP; Seat 1 9/10/9 (continuous spectrum on curved stone cove), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B5 sweep; p12, p13, m05 held current on split council votes)"
       }
     },
     {
@@ -745,15 +745,15 @@
       "path": "src/plates/m09.jpg",
       "governing_specification": "Two pale powder mounds linked by fine grains along straight titanium rails on a glossy white table",
       "human_perceptual_grounding": "futuristic_clean_high_tech_materials_light_as_feature_restrained_accents_zero_text",
-      "winning_engine": "antigravity-image-generator-pro (1376x768 -> 1280x720 prepared)",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 94734,
+      "bytes": 87005,
       "zero_baked_text_verified": true,
-      "sha256": "98b6e482b729c682b93a2c8a4d9f1e53f57216d3b365aee6b6ee7d3d665c0cad",
+      "sha256": "54d7a11e6309d16d508982566620fb0c7cd4204ee17fde6513d63da35f386393",
       "generation": {
-        "selection": "blind 3-seat council (local gemma4:31b-it-q4_K_M + 2 cloud vision seats) vs current plate; passed glm-ocr:q8_0 and full-size inspection",
-        "text_gate": "tools/check_plate_text.py: no text read; full-size inspection found none",
-        "note": "futuristic Gemini candidate round (2026-11-29); beat current plate in blind council"
+        "selection": "Wave 4 B5 unanimous council SWAP; Seat 1 10/10/9 (balanced uncropped powder mounds + 7 titanium rails), Seat 2 (qwen4:35b-a3b) 8/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 4 B5 sweep; p12, p13, m05 held current on split council votes)"
       }
     },
     {
