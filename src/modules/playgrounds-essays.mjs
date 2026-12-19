@@ -1,0 +1,397 @@
+/**
+ * @module playgrounds-essays
+ * Phenomenon-first interactive playgrounds for Informatico.ai Cross-Scale Essays (Law 24).
+ * Pure HTML5 Canvas 2D + DOM helpers via playground-host.mjs.
+ * Zero innerHTML, zero inline styles, strict CSP & Trusted Types safe.
+ */
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function drawPanel(pg, x, y, w, h, title) {
+  const pal = pg.pal;
+  pg.roundRect(x, y, w, h, 10, pal.card, pal.ruleStrong, 1.3);
+  if (title) {
+    pg.text(title, x + 12, y + 20, { size: 11, weight: "700", color: pal.slate });
+    pg.line(x + 10, y + 28, x + w - 10, y + 28, pal.rule, 1);
+  }
+}
+
+function makeBarPlay(pg, cfg) {
+  let v = cfg.init;
+  const s = pg.addRange({
+    labelEn: cfg.labelEn,
+    labelEs: cfg.labelEs,
+    min: cfg.min,
+    max: cfg.max,
+    step: cfg.step,
+    value: v,
+    formatValue: cfg.fmt,
+    onInput: (nv) => { v = nv; sync(); },
+  });
+  function sync() {
+    const [en, es] = cfg.insight(v);
+    pg.setInsight(en, es);
+  }
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { v = clamp(Number((v + cfg.step).toFixed(3)), cfg.min, cfg.max); s.setValue(v); sync(); return true; }
+    if (ev.key === "ArrowLeft") { v = clamp(Number((v - cfg.step).toFixed(3)), cfg.min, cfg.max); s.setValue(v); sync(); return true; }
+    return false;
+  });
+  sync();
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    cfg.draw(pg, v, pal);
+  });
+}
+
+function eBarriers(pg) {
+  makeBarPlay(pg, {
+    init: 0.7, min: 0.3, max: 1.0, step: 0.05, labelEn: "Pore Radius r", labelEs: "Radio Poro r", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (r) => [
+      `At ${Math.round(r * 100)}% radius, Poiseuille flow drops to ${(Math.pow(r, 4) * 100).toFixed(1)}% (∝ r⁴) while transit lag stretches ${(1 / (r * r)).toFixed(1)}×.`,
+      `Al ${Math.round(r * 100)}% de radio, el flujo cae a ${(Math.pow(r, 4) * 100).toFixed(1)}% (∝ r⁴) y el retardo sube ${(1 / (r * r)).toFixed(1)}×.`,
+    ],
+    draw: (p, r, pal) => {
+      const flow = Math.pow(r, 4);
+      p.roundRect(48, 86, 396, 224, 10, pal.card, pal.ruleStrong, 1.3);
+      const gap = 24 + r * 68;
+      p.roundRect(78, 104, 336, 92 - gap / 2, 4, pal.graphite);
+      p.roundRect(78, 204 + gap / 2, 336, 92 - gap / 2, 4, pal.graphite);
+      p.roundRect(78, 198 - gap / 2, 336 * flow, gap, 6, pal.prussian);
+      drawPanel(p, 476, 56, 238, 286, p.L("FLOW (r⁴)", "FLUJO (r⁴)"));
+      p.text(`${(flow * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: flow < 0.3 ? pal.minium : pal.verdigris });
+      p.pill(flow < 0.3 ? p.L("THROTTLED", "ESTRANGULADO") : p.L("OPEN FLOW", "FLUJO ABIERTO"), 595, 272, { align: "center", fill: flow < 0.3 ? pal.minium : pal.verdigris, stroke: flow < 0.3 ? pal.minium : pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eCoupled(pg) {
+  makeBarPlay(pg, {
+    init: 0.35, min: 0.05, max: 0.65, step: 0.05, labelEn: "Lock Tightness", labelEs: "Cierre", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (v) => {
+      const band = Math.max(0, 1 - 2 * v);
+      return [
+        band > 0.01 ? `Surviving feasible window: ${Math.round(band * 100)}% wide — both coupled locks hold simultaneously.` : "No overlap left! Tightening both locks past 50% closes the feasible window completely.",
+        band > 0.01 ? `Ventana válida: ${Math.round(band * 100)}% — ambos candados se cumplen a la vez.` : "¡Sin intersección! Apretar ambos candados más del 50% cierra la ventana.",
+      ];
+    },
+    draw: (p, v, pal) => {
+      const w = 396;
+      const x0 = 48;
+      p.roundRect(x0, 150, w, 56, 8, pal.deep, pal.ruleStrong, 1.3);
+      p.roundRect(x0, 152, w * v, 52, 6, pal.minium);
+      p.roundRect(x0 + w * (1 - v), 152, w * v, 52, 6, pal.prussian);
+      const band = Math.max(0, 1 - 2 * v);
+      if (band > 0) p.roundRect(x0 + w * v, 152, w * band, 52, 4, pal.verdigris);
+      drawPanel(p, 476, 56, 238, 286, p.L("SAFE WINDOW", "VENTANA SEGURA"));
+      p.text(`${Math.round(band * 100)}%`, 595, 146, { align: "center", size: 38, font: "mono", color: band > 0 ? pal.verdigris : pal.minium });
+      p.pill(band > 0 ? p.L("FEASIBLE", "VIABLE") : p.L("EMPTY SET", "VACÍO"), 595, 272, { align: "center", fill: band > 0 ? pal.verdigris : pal.minium, stroke: band > 0 ? pal.verdigris : pal.minium, color: pal.card });
+    },
+  });
+}
+
+function eCycle(pg) {
+  makeBarPlay(pg, {
+    init: 1.5, min: 0.0, max: 4.0, step: 0.2, labelEn: "Affinity A", labelEs: "Afinidad A", fmt: (v) => v.toFixed(1),
+    insight: (a) => {
+      const rect = Math.tanh(a / 2);
+      return [
+        `At cycle affinity A = ${a.toFixed(1)}, forward bias reaches ${Math.round(rect * 100)}% (equilibrium at A = 0 has zero net flow).`,
+        `Con afinidad A = ${a.toFixed(1)}, el sesgo directo llega a ${Math.round(rect * 100)}%.`,
+      ];
+    },
+    draw: (p, a, pal) => {
+      const rect = Math.tanh(a / 2);
+      p.circle(246, 200, 92, pal.card, pal.prussian, 2.5);
+      p.arrow(246 + 92, 190, 246 + 92, 190 + 36 * Math.max(0.15, rect), pal.verdigris, 4, 10);
+      p.text(`A = ${a.toFixed(1)}`, 246, 204, { align: "center", size: 22, font: "mono", color: pal.ink });
+      drawPanel(p, 476, 56, 238, 286, p.L("DIRECTIONALITY", "DIRECCIÓN"));
+      p.text(`${Math.round(rect * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: pal.verdigris });
+      p.pill(a < 0.2 ? p.L("EQUILIBRIUM", "EQUILIBRIO") : p.L("DRIVEN GATE", "COMPUERTA ACTIVA"), 595, 272, { align: "center", fill: a < 0.2 ? pal.slate : pal.verdigris, stroke: a < 0.2 ? pal.slate : pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eDamping(pg) {
+  makeBarPlay(pg, {
+    init: 0.45, min: 0.1, max: 1.5, step: 0.05, labelEn: "Damping ζ", labelEs: "Amort. ζ", fmt: (v) => v.toFixed(2),
+    insight: (z) => [
+      `At ζ = ${z.toFixed(2)}, resonance peak drops while high-frequency isolation above √2 gets worse — the damping crossover!`,
+      `Con ζ = ${z.toFixed(2)}, baja la resonancia pero empeora el aislamiento por encima de √2.`,
+    ],
+    draw: (p, z, pal) => {
+      const c2d = p.c2d;
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      c2d.save();
+      c2d.strokeStyle = pal.prussian;
+      c2d.lineWidth = 2.6;
+      c2d.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const r = 0.2 + (i / 100) * 2.6;
+        const num = Math.sqrt(1 + Math.pow(2 * z * r, 2));
+        const den = Math.sqrt(Math.pow(1 - r * r, 2) + Math.pow(2 * z * r, 2));
+        const T = clamp(num / den, 0, 3.2);
+        const x = 68 + (i / 100) * 360;
+        const y = 312 - (T / 3.2) * 224;
+        if (i === 0) c2d.moveTo(x, y);
+        else c2d.lineTo(x, y);
+      }
+      c2d.stroke();
+      c2d.restore();
+      const crossX = 68 + ((Math.SQRT2 - 0.2) / 2.6) * 360;
+      p.line(crossX, 88, crossX, 318, pal.minium, 1.8, [5, 4]);
+      p.text("√2", crossX, 332, { align: "center", size: 11, font: "mono", color: pal.minium });
+      drawPanel(p, 476, 56, 238, 286, p.L("DAMPING ζ", "AMORTIGUAMIENTO"));
+      p.text(z.toFixed(2), 595, 146, { align: "center", size: 38, font: "mono", color: pal.prussian });
+      p.pill(z < 0.7 ? p.L("UNDERDAMPED", "SUBAMORTIGUADO") : p.L("HEAVY DAMP", "ALTO FRENO"), 595, 272, { align: "center", fill: z < 0.7 ? pal.sienna : pal.verdigris, stroke: z < 0.7 ? pal.sienna : pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eDerived(pg) {
+  makeBarPlay(pg, {
+    init: 6, min: 0, max: 20, step: 1, labelEn: "Input Error %", labelEs: "Error Dato %", fmt: (v) => `${v}%`,
+    insight: (err) => [
+      `Kernel precision is 10⁻¹⁵, yet output uncertainty still sits at ±${err}% because exact math propagates measured error bars.`,
+      `Aunque el kernel calcula con 10⁻¹⁵, el resultado conserva ±${err}% de incertidumbre del dato medido.`,
+    ],
+    draw: (p, err, pal) => {
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.roundRect(84, 150, 328, 34, 6, pal.deep);
+      const bw = Math.max(8, (err / 20) * 320);
+      p.roundRect(248 - bw / 2, 146, bw, 42, 6, err > 10 ? pal.minium : pal.sienna);
+      p.line(248, 120, 248, 214, pal.verdigris, 3);
+      p.text(p.L("GREEN: EXACT KERNEL · BAR: MEASURED ERROR", "VERDE: KERNEL · BARRA: ERROR MEDIDO"), 248, 250, { align: "center", size: 11, color: pal.slate });
+      drawPanel(p, 476, 56, 238, 286, p.L("TRUE ERROR BAR", "INCERTIDUMBRE"));
+      p.text(`±${err}%`, 595, 146, { align: "center", size: 36, font: "mono", color: err > 10 ? pal.minium : pal.sienna });
+      p.pill(p.L("DERIVED ≠ MEASURED", "DERIVADO ≠ MEDIDO"), 595, 272, { align: "center", fill: pal.prussian, stroke: pal.prussian, color: pal.card });
+    },
+  });
+}
+
+function eLag(pg) {
+  makeBarPlay(pg, {
+    init: 1.5, min: 0.5, max: 3.0, step: 0.1, labelEn: "Thickness L", labelEs: "Espesor L", fmt: (v) => `${v.toFixed(1)}×`,
+    insight: (L) => [
+      `At L = ${L.toFixed(1)}×, steady resistance grows ${L.toFixed(1)}×, while arrival lag jumps ${(L * L).toFixed(2)}× (∝ L²)!`,
+      `Con L = ${L.toFixed(1)}×, la resistencia crece ${L.toFixed(1)}× pero el retardo salta ${(L * L).toFixed(2)}× (∝ L²).`,
+    ],
+    draw: (p, L, pal) => {
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.text(p.L("LINEAR RESISTANCE (L)", "RESISTENCIA (L)"), 78, 128, { size: 12, color: pal.ink });
+      p.roundRect(78, 140, (L / 3) * 330, 32, 6, pal.prussian);
+      p.text(p.L("ARRIVAL LAG (L²)", "RETARDO (L²)"), 78, 218, { size: 12, color: pal.ink });
+      p.roundRect(78, 230, ((L * L) / 9) * 330, 32, 6, pal.minium);
+      drawPanel(p, 476, 56, 238, 286, p.L("LAG FACTOR", "FACTOR L²"));
+      p.text(`${(L * L).toFixed(2)}×`, 595, 146, { align: "center", size: 34, font: "mono", color: pal.minium });
+      p.pill(p.L("SQUARE-LENGTH LAG", "ESCALA L²"), 595, 272, { align: "center", fill: pal.minium, stroke: pal.minium, color: pal.card });
+    },
+  });
+}
+
+function eEmbedding(pg) {
+  makeBarPlay(pg, {
+    init: 24, min: 0, max: 96, step: 4, labelEn: "Inner Shift", labelEs: "Desplaz.", fmt: (v) => `${v} px`,
+    insight: (dx) => {
+      const hit = dx >= 44;
+      return [
+        hit ? "Self-intersection! Both rings stay watertight, yet the inner loop punches right through the outer shell." : "Clear embedded spacing — watertight and non-overlapping.",
+        hit ? "¡Auto-intersección! Ambos anillos siguen cerrados, pero el interno atraviesa el externo." : "Espacio libre — hermético y sin cruce.",
+      ];
+    },
+    draw: (p, dx, pal) => {
+      const hit = dx >= 44;
+      p.circle(236, 200, 96, null, pal.prussian, 4);
+      p.circle(236 + dx, 200, 52, null, hit ? pal.minium : pal.verdigris, 4);
+      drawPanel(p, 476, 56, 238, 286, p.L("CLEARANCE", "HOLGURA"));
+      p.text(`${Math.max(0, 44 - dx)}`, 595, 146, { align: "center", size: 38, font: "mono", color: hit ? pal.minium : pal.verdigris });
+      p.pill(hit ? p.L("INTERSECTING", "CON CRUCE") : p.L("EMBEDDED OK", "SIN CRUCE"), 595, 272, { align: "center", fill: hit ? pal.minium : pal.verdigris, stroke: hit ? pal.minium : pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function makeGateSieve(pg, total) {
+  makeBarPlay(pg, {
+    init: Math.min(2, total), min: 1, max: total, step: 1, labelEn: "Active Gates", labelEs: "Compuertas", fmt: (v) => `${v}/${total}`,
+    insight: (g) => {
+      const pct = Math.pow(0.58, g) * 100;
+      return [
+        `Passing ${g} independent gates leaves just ${pct.toFixed(1)}% of the initial parameter space standing.`,
+        `Pasar ${g} compuertas independientes deja solo ${pct.toFixed(1)}% del espacio inicial.`,
+      ];
+    },
+    draw: (p, g, pal) => {
+      const pct = Math.pow(0.58, g);
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      for (let i = 0; i < total; i++) {
+        const x = 74 + i * (348 / total);
+        const w = (348 / total) - 8;
+        const active = i < g;
+        p.roundRect(x, 128, w, 140, 6, active ? pal.verdigris : pal.deep, active ? pal.verdigris : pal.rule, 1.2);
+        p.text(`G${i + 1}`, x + w / 2, 198, { align: "center", baseline: "middle", size: 12, font: "mono", color: active ? pal.card : pal.slate });
+      }
+      drawPanel(p, 476, 56, 238, 286, p.L("SURVIVING AREA", "ÁREA VIABLE"));
+      p.text(`${(pct * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: pal.verdigris });
+      p.pill(`${g}/${total} GATES`, 595, 272, { align: "center", fill: pal.prussian, stroke: pal.prussian, color: pal.card });
+    },
+  });
+}
+
+function eIslands(pg) {
+  makeBarPlay(pg, {
+    init: 0.5, min: 0, max: 1, step: 0.05, labelEn: "Progress", labelEs: "Avance", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (u) => [
+      `At ${Math.round(u * 100)}%: unchecked climbs, island bends back down, and conditioned survival filters the upper tail.`,
+      `Al ${Math.round(u * 100)}%: una sube sin freno, la isla baja y el filtrado recorta la cola.`,
+    ],
+    draw: (p, u, pal) => {
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.line(74, 298, 420, 96, pal.minium, 2.2, [6, 4]);
+      p.line(74, 298, 247, 128, pal.verdigris, 3);
+      p.line(247, 128, 420, 298, pal.verdigris, 3);
+      p.line(74, 298, 420, 210, pal.prussian, 2.5);
+      p.circle(74 + u * 346, 298 - Math.min(u, 1 - u) * 2 * 170, 7, pal.verdigris, pal.card, 2);
+      drawPanel(p, 476, 56, 238, 286, p.L("CURVE STAGE", "ETAPA"));
+      p.text(`${Math.round(u * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: pal.prussian });
+      p.pill(u > 0.5 ? p.L("TURNOVER", "GIRO") : p.L("RISING", "SUBIENDO"), 595, 272, { align: "center", fill: u > 0.5 ? pal.verdigris : pal.sienna, stroke: u > 0.5 ? pal.verdigris : pal.sienna, color: pal.card });
+    },
+  });
+}
+
+function eParallel(pg) {
+  makeBarPlay(pg, {
+    init: 0.4, min: 0.05, max: 1.0, step: 0.05, labelEn: "Bath Noise", labelEs: "Ruido Térm.", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (n) => [
+      n <= 0.45 ? "Cryogenic quietness achieved — thermal noise sits below the signal window." : "Too warm! Thermal jitter buries the subtle parallel-horizon signal.",
+      n <= 0.45 ? "Quietud criogénica — el ruido térmico queda bajo la señal." : "Demasiado calor — el ruido tapa la señal.",
+    ],
+    draw: (p, n, pal) => {
+      const ok = n <= 0.45;
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.line(74, 200, 420, 200, pal.verdigris, 2.2, [6, 4]);
+      const h = n * 220;
+      p.roundRect(170, 312 - h, 152, h, 8, ok ? pal.prussian : pal.minium);
+      drawPanel(p, 476, 56, 238, 286, p.L("SIGNAL WINDOW", "VENTANA"));
+      p.text(`${Math.round(n * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: ok ? pal.verdigris : pal.minium });
+      p.pill(ok ? p.L("WINDOW OPEN", "VENTANA ABIERTA") : p.L("BURIED IN NOISE", "TAPADA"), 595, 272, { align: "center", fill: ok ? pal.verdigris : pal.minium, stroke: ok ? pal.verdigris : pal.minium, color: pal.card });
+    },
+  });
+}
+
+function eMesoscopic(pg) {
+  makeBarPlay(pg, {
+    init: 0.5, min: 0.1, max: 1.0, step: 0.05, labelEn: "Particle Size", labelEs: "Tamaño", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (s) => [
+      s < 0.35 ? "Quantum-dominated regime: thermal kicks and wave spread rule." : s > 0.7 ? "Classical regime: gravity dominates smoothly." : "Mesoscopic middle ground: both regimes fight side by side!",
+      s < 0.35 ? "Régimen cuántico: domina la agitación térmica." : s > 0.7 ? "Régimen clásico: domina la gravedad." : "Escala intermedia: ambos compiten.",
+    ],
+    draw: (p, s, pal) => {
+      p.circle(246, 200, 18 + s * 84, pal.prussian, pal.card, 2.5);
+      drawPanel(p, 476, 56, 238, 286, p.L("SCALE REGIME", "RÉGIMEN"));
+      p.text(`${Math.round(s * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: pal.prussian });
+      p.pill(s < 0.35 ? "QUANTUM" : s > 0.7 ? "CLASSICAL" : "MESOSCOPIC", 595, 272, { align: "center", fill: pal.verdigris, stroke: pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eWitness(pg) {
+  makeBarPlay(pg, {
+    init: 0.65, min: 0.1, max: 1.0, step: 0.05, labelEn: "Fidelity", labelEs: "Fidelidad", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (f) => [
+      f > 0.5 ? `Fidelity ${Math.round(f * 100)}% clears the 50% classical ceiling — entanglement witness fires!` : `Fidelity ${Math.round(f * 100)}% stays below 50% — classical mixtures can imitate it.`,
+      f > 0.5 ? `Fidelidad ${Math.round(f * 100)}% supera el 50% clásico.` : `Fidelidad ${Math.round(f * 100)}% queda bajo el límite clásico.`,
+    ],
+    draw: (p, f, pal) => {
+      const ok = f > 0.5;
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.line(248, 88, 248, 308, pal.minium, 2, [5, 4]);
+      p.roundRect(74, 172, f * 348, 52, 8, ok ? pal.verdigris : pal.sienna);
+      drawPanel(p, 476, 56, 238, 286, p.L("WITNESS", "TESTIGO"));
+      p.text(`${Math.round(f * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: ok ? pal.verdigris : pal.sienna });
+      p.pill(ok ? p.L("ABOVE CEILING", "SOBRE TECHO") : p.L("CLASSICAL BAND", "ZONA CLÁSICA"), 595, 272, { align: "center", fill: ok ? pal.verdigris : pal.sienna, stroke: ok ? pal.verdigris : pal.sienna, color: pal.card });
+    },
+  });
+}
+
+function ePorosity(pg) {
+  makeBarPlay(pg, {
+    init: 0.45, min: 0.15, max: 1.0, step: 0.05, labelEn: "Throat Pinch", labelEs: "Garganta", fmt: (v) => `${Math.round(v * 100)}%`,
+    insight: (t) => [
+      `Average porosity barely moves (~${Math.round(70 + t * 15)}%), yet pinching one series throat slashes net flow to ${Math.round(t * t * 100)}%!`,
+      `La porosidad media casi no cambia (~${Math.round(70 + t * 15)}%), pero el flujo cae a ${Math.round(t * t * 100)}%.`,
+    ],
+    draw: (p, t, pal) => {
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.roundRect(74, 144, 110, 112, 8, pal.prussian);
+      const th = 22 + t * 90;
+      p.roundRect(184, 200 - th / 2, 128, th, 6, t < 0.4 ? pal.minium : pal.verdigris);
+      p.roundRect(312, 144, 110, 112, 8, pal.prussian);
+      drawPanel(p, 476, 56, 238, 286, p.L("NET FLOW", "FLUJO NETO"));
+      p.text(`${Math.round(t * t * 100)}%`, 595, 146, { align: "center", size: 36, font: "mono", color: t < 0.4 ? pal.minium : pal.verdigris });
+      p.pill(t < 0.4 ? p.L("CHOKE POINT", "CUELLO") : p.L("OPEN THROAT", "ABIERTO"), 595, 272, { align: "center", fill: t < 0.4 ? pal.minium : pal.verdigris, stroke: t < 0.4 ? pal.minium : pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eSchur(pg) {
+  makeBarPlay(pg, {
+    init: 0.4, min: -1.0, max: 1.0, step: 0.1, labelEn: "Baseline Drift", labelEs: "Deriva Base", fmt: (v) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}`,
+    insight: (d) => [
+      `Even with ${d >= 0 ? "+" : ""}${d.toFixed(1)} baseline drift, the 3-point difference cancels the nuisance offset and recovers the true slope!`,
+      `Incluso con deriva de ${d >= 0 ? "+" : ""}${d.toFixed(1)}, la diferencia de 3 puntos recupera la pendiente exacta.`,
+    ],
+    draw: (p, d, pal) => {
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.line(74, 278, 420, 128, pal.verdigris, 2.5, [6, 4]);
+      p.line(74, 278 - d * 55, 420, 128 - d * 55, pal.minium, 3);
+      drawPanel(p, 476, 56, 238, 286, p.L("TRUE SLOPE", "PENDIENTE REAL"));
+      p.text("1.00", 595, 146, { align: "center", size: 38, font: "mono", color: pal.verdigris });
+      p.pill(p.L("DRIFT CANCELLED", "DERIVA CANCELADA"), 595, 272, { align: "center", fill: pal.verdigris, stroke: pal.verdigris, color: pal.card });
+    },
+  });
+}
+
+function eTensegrity(pg) {
+  makeBarPlay(pg, {
+    init: 5, min: 2, max: 6, step: 1, labelEn: "Struts / Edges", labelEs: "Barras", fmt: (v) => `${v}/6`,
+    insight: (m) => {
+      const zeroModes = Math.max(0, 5 - m);
+      return [
+        zeroModes === 0 ? `With ${m} bars on a 4-node frame, zero floppy modes remain — rigid structure!` : `${zeroModes} floppy zero mode(s) left — add diagonal bracing until it locks rigid!`,
+        zeroModes === 0 ? `Con ${m} barras el marco queda rígido — 0 modos libres.` : `Quedan ${zeroModes} modo(s) libres — añade diagonales.`,
+      ];
+    },
+    draw: (p, m, pal) => {
+      const pts = [[148, 122], [344, 122], [344, 278], [148, 278]];
+      const edges = [[0, 1], [1, 2], [2, 3], [3, 0], [0, 2], [1, 3]];
+      edges.slice(0, m).forEach(([a, b]) => p.line(pts[a][0], pts[a][1], pts[b][0], pts[b][1], m >= 5 ? pal.verdigris : pal.prussian, 3.5));
+      pts.forEach(([x, y]) => p.circle(x, y, 8, pal.sienna, pal.card, 2));
+      const zm = Math.max(0, 5 - m);
+      drawPanel(p, 476, 56, 238, 286, p.L("ZERO MODES", "MODOS CERO"));
+      p.text(`${zm}`, 595, 146, { align: "center", size: 42, font: "mono", color: zm === 0 ? pal.verdigris : pal.minium });
+      p.pill(zm === 0 ? p.L("RIGID FRAME", "RÍGIDO") : p.L("FLOPPY", "MÓVIL"), 595, 272, { align: "center", fill: zm === 0 ? pal.verdigris : pal.minium, stroke: zm === 0 ? pal.verdigris : pal.minium, color: pal.card });
+    },
+  });
+}
+
+export const PLAYGROUNDS = {
+  "barriers-pores-clocks": eBarriers,
+  "coupled-constraints-formal-proof": eCoupled,
+  "cycle-affinity-tur-gates": eCycle,
+  "damping-paradox-resonance-sieve": eDamping,
+  "derived-not-measured": eDerived,
+  "diffusive-lag-penetration-sieve": eLag,
+  "embedding-winding-steric-sieve": eEmbedding,
+  "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
+  "islands-blinders-conditional-survival": eIslands,
+  "loophole-free-parallel-horizon": eParallel,
+  "mesoscopic-floor": eMesoscopic,
+  "multipartite-witnesses-active-clocks": eWitness,
+  "porosity-throat-conductance-sieve": ePorosity,
+  "schur-complements-nuisance-identifiability": eSchur,
+  "seven-gate-crown-sieve": (pg) => makeGateSieve(pg, 7),
+  "tensegrity-microcausality-zero-modes": eTensegrity,
+};
