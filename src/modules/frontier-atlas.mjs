@@ -92,6 +92,9 @@ const I18N = {
     prevStep: "← Prev",
     nextStep: "Next →",
     allQuestsShort: "All",
+    stepPrefix: (i, n) => `Step ${i}/${n}`,
+    finalStepNote: "Final stop on this path. Inspect the linked dependencies or failure drawer below.",
+    squeezeUnits: {},
     zones: {
       ridge: "Ridge · Machine-Checked / Measured",
       slope: "Mid-Slope · Bounds & Leads",
@@ -196,6 +199,18 @@ const I18N = {
     prevStep: "← Anterior",
     nextStep: "Siguiente →",
     allQuestsShort: "Todas",
+    stepPrefix: (i, n) => `Paso ${i}/${n}`,
+    finalStepNote: "Parada final de la ruta. Explora los enlaces o la tabla de límites abajo.",
+    squeezeUnits: {
+      "d=4 density Δ₄": "densidad d=4 Δ₄",
+      "exponent β in exp(-c·log^β N)": "exponente β en exp(-c·log^β N)",
+      "growth base c in c^n": "base de crecimiento c en c^n",
+      "zero-density coeff A(σ) at σ=3/4": "coef. de densidad cero A(σ) en σ=3/4",
+      "zero-error capacity Θ(C₇)": "capacidad de error cero Θ(C₇)",
+      "vertices for R(5, 5)": "vértices para R(5, 5)",
+      "colors χ(ℝ²)": "colores χ(ℝ²)",
+      "elements |A(500)|": "elementos |A(500)|",
+    },
     zones: {
       ridge: "Cresta · Verificado en máquina / Medido",
       slope: "Ladera media · Cotas e indicios",
@@ -961,8 +976,10 @@ export async function initFrontierAtlas(scope = document) {
   const questSummaryEl = el("div", { class: "fa-quest-summary", hidden: "true" });
   const questTextEl = el("p", { class: "fa-quest-text" });
   const questStepperEl = el("div", { class: "fa-quest-stepper" });
+  const questBridgeEl = el("p", { class: "fa-quest-bridge", hidden: "true" });
   questSummaryEl.appendChild(questTextEl);
   questSummaryEl.appendChild(questStepperEl);
+  questSummaryEl.appendChild(questBridgeEl);
   controls.appendChild(questSummaryEl);
   rootMount.appendChild(controls);
 
@@ -1523,7 +1540,8 @@ export async function initFrontierAtlas(scope = document) {
     // Mini Squeeze Bar (if present)
     if (node.squeeze) {
       const sqBox = el("div", { class: "fa-box" });
-      sqBox.appendChild(el("h4", { class: "fa-box-title" }, `${t.squeezeTitle} (${node.squeeze.unit})`));
+      const sqUnit = isEs && Object.hasOwn(t.squeezeUnits, node.squeeze.unit) ? t.squeezeUnits[node.squeeze.unit] : node.squeeze.unit;
+      sqBox.appendChild(el("h4", { class: "fa-box-title" }, `${t.squeezeTitle} (${sqUnit})`));
       sqBox.appendChild(buildSqueezeSvg(node.squeeze, isEs));
       sqBox.appendChild(el("p", { class: "fa-box-note" }, isEs ? node.squeeze.note_es : node.squeeze.note_en));
       inspector.appendChild(sqBox);
@@ -1737,10 +1755,32 @@ export async function initFrontierAtlas(scope = document) {
         render();
       });
       questStepperEl.appendChild(nextBtn);
+      // Guided Quest Narrative: show typed link connecting current step to next stop
+      const curStepId = steps[curIdx];
+      const nextStepId = curIdx + 1 < steps.length ? steps[curIdx + 1] : null;
+      clearNode(questBridgeEl);
+      questBridgeEl.hidden = false;
+      if (nextStepId) {
+        const bridgeEdge = data.edges.find((e) => (e.from === curStepId && e.to === nextStepId) || (e.from === nextStepId && e.to === curStepId));
+        const curNode = nodeById.get(curStepId);
+        const nextNode = nodeById.get(nextStepId);
+        if (bridgeEdge && curNode && nextNode) {
+          questBridgeEl.appendChild(el("strong", {}, `${t.stepPrefix(curIdx + 1, steps.length)} · ${curNode.code} → ${nextNode.code} · ${t.edgeTypes[bridgeEdge.edge_type]}: `));
+          questBridgeEl.appendChild(el("span", {}, isEs ? bridgeEdge.note_es : bridgeEdge.note_en));
+        } else if (curNode && nextNode) {
+          questBridgeEl.appendChild(el("strong", {}, `${t.stepPrefix(curIdx + 1, steps.length)} · ${curNode.code} → ${nextNode.code}: `));
+          questBridgeEl.appendChild(el("span", {}, isEs ? nextNode.title_es : nextNode.title_en));
+        }
+      } else {
+        questBridgeEl.appendChild(el("strong", {}, `${t.stepPrefix(curIdx + 1, steps.length)}: `));
+        questBridgeEl.appendChild(el("span", {}, t.finalStepNote));
+      }
     } else {
       questSummaryEl.hidden = true;
       questTextEl.textContent = "";
       clearNode(questStepperEl);
+      clearNode(questBridgeEl);
+      questBridgeEl.hidden = true;
     }
 
     countEl.textContent = t.visibleCount(matched.size, data.nodes.length);
@@ -1814,6 +1854,15 @@ export async function initFrontierAtlas(scope = document) {
     hasMounted = true;
     renderInspector(qState, focusTargetId);
   }
+
+  stage.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    const hadState = Boolean(activeEdgeType || hoveredNodeId);
+    activeEdgeType = null;
+    applyHoverPreview(null);
+    hideEdgeTooltip();
+    if (hadState) render();
+  });
 
   render();
 }
