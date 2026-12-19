@@ -607,11 +607,16 @@
       "path": "src/plates/m01.jpg",
       "governing_specification": "Tactile ink-on-vellum torus-to-icosahedron modularity lifting & Taylor-Wiles bridge",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 1040252,
+      "bytes": 128832,
       "zero_baked_text_verified": true,
-      "sha256": "cd153858b11e202fdce90a18f5fb2639cf1dce56149bd501500d472681e3e8a8"
+      "sha256": "a113fb0dba9476a8b727c58d3054b9f75b7f58b03d40d84525bd022fbe78260a",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 8/10/9 vs 4/10/7 (teal torus, brass bridge & crystal icosahedron on vellum), Seat 2 (qwen4:35b-a3b) 9/10 vs 4/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "m02",
@@ -634,22 +639,32 @@
       "path": "src/plates/m03.jpg",
       "governing_specification": "3SUM-to-APSP combinatorial fine-grained complexity reduction polyhedron on vellum",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 251282,
+      "bytes": 104168,
       "zero_baked_text_verified": true,
-      "sha256": "d52518768a1db99aa93e78bd55db576e87264f61a09e1b1555f690c608312ef2"
+      "sha256": "06a60198b36936201150bde7d678b78ab685d4635681fda5edf6cded0c71bce9",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 8/10/10 vs 3/10/3 (smoked-glass & steel icosahedron on vellum), Seat 2 (qwen4:35b-a3b) 9/10 vs 4/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "m04",
       "path": "src/plates/m04.jpg",
       "governing_specification": "Polynomial Freiman-Ruzsa additive combinatorics entropic lattice crystal on vellum",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 976350,
+      "bytes": 116889,
       "zero_baked_text_verified": true,
-      "sha256": "24987772a0bb9ae77981a79401709a44a68c45045b79bb2707b4fb3931884da0"
+      "sha256": "ce11b7014ec98513edc4b387233844bc1bf430c5db28d5ec5b9192c0e874af08",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 8/10/9 vs 2/10/6 (replaced off-spec Chladni plate & violin bow with 3D glass lattice crystal on vellum), Seat 2 (qwen4:35b-a3b) 9/10 vs 3/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "m05",
@@ -768,44 +783,64 @@
       "path": "src/plates/b01.jpg",
       "governing_specification": "Handcrafted brushed-brass and ebony-wood Golomb ruler & Sidon set mathematical instrument with glass prism on vellum",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 165493,
+      "bytes": 153438,
       "zero_baked_text_verified": true,
-      "sha256": "d1cc0aa4f5604466f8588d7120ba2ddc022966b8ced67485b560ed2ac7f8a970"
+      "sha256": "f8adcdbde4f8bcb5bcd0686a381dbf21fef15c4c0ed4170d0effdae42228b635",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 7/10/10 vs 4/10/7 (numeral-free inlaid brass marks + triangular prism; caveat: gaps appear close under foreshortening), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "b02",
       "path": "src/plates/b02.jpg",
       "governing_specification": "Gold-plated superconducting surface-code quantum processor wafer stage beside natural iron-molybdenum-sulfur mineral crystal",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 282461,
+      "bytes": 159885,
       "zero_baked_text_verified": true,
-      "sha256": "06d85cb16dbdad563eb32ff54b0c85e134c314b219c686fb61878faf250d6187"
+      "sha256": "e3de593f2e1bf753cd365cc6b3df66a557abfaa9a1227ebc830cabdd014548c1",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 8/10/10 vs 7/10/5 (machined gold cryogenic package + sulfide mineral crystal on tray), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "b03",
       "path": "src/plates/b03.jpg",
       "governing_specification": "Full-scale topology-optimized SIMP carbonated mineral concrete vaulted floor slab cutaway on timber sawhorses",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 295349,
+      "bytes": 175206,
       "zero_baked_text_verified": true,
-      "sha256": "ceef0cbff2460b2c64854076d6c330a7b7c36587252831dd0d8060a7722eb673"
+      "sha256": "aa79b4791f1be6ae2fde9961334c168feb0f4128fabd277f56406d78516e2bb5",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 9/10/10 vs 6/10/6 (flat-topped vaulted SIMP concrete floor slab on timber sawhorses), Seat 2 (qwen4:35b-a3b) 9/10 vs 6/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "b04",
       "path": "src/plates/b04.jpg",
       "governing_specification": "Zero-rebar Catalan Guastavino herringbone terracotta tile & cut-limestone funicular vault beneath mirror-white sky-cooling roof",
       "human_perceptual_grounding": "pure_tactile_physical_or_vellum_photography_zero_wireframe_soup",
-      "winning_engine": "image-generator-argon-spec-verified",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
       "resolution": "1280x720",
-      "bytes": 303443,
+      "bytes": 176595,
       "zero_baked_text_verified": true,
-      "sha256": "b793785ce108ce98754374e290d085ef8ef907b3c71e4107995f2612cc525f5d"
+      "sha256": "16dbb3b289a7914fc6bba14c885c1b77a796b13a2193158743d24527ab9067a6",
+      "generation": {
+        "selection": "Wave 2 B2 unanimous council SWAP; Seat 1 8/10/10 vs 8/10/7 (funicular sail vault with herringbone terracotta & limestone colonnade), Seat 2 (qwen4:35b-a3b) 9/10 vs 5/10",
+        "text_gate": "glm-ocr:q8_0: no text read; visual inspection found none",
+        "note": "Refreshed 2026-12-19 (Wave 2 B2 argon sweep)"
+      }
     },
     {
       "plate_id": "b05",
