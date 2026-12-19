@@ -543,6 +543,19 @@
           </ol>
         </div>
 
+        <section class="tp-playground" data-playground-slug="x01" data-playground-pillar="toolchain" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-x01">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="Manifold Toy · Euler Characteristic V − E + F = 2" data-es="Juguete Topológico · Característica de Euler V − E + F = 2">Juguete Topológico · Característica de Euler V − E + F = 2</span>
+            <h3 id="tp-pg-title-x01" class="tp-pg-title" data-en="Poke a Hole in a Solid Mesh — Watch Euler&#x27;s Balance Break" data-es="Abre un Hueco en la Malla — Mira Romperse el Balance de Euler">Abre un Hueco en la Malla — Mira Romperse el Balance de Euler</h3>
+            <div class="tp-pg-prompt" data-en="Toggle intact faces, drop one face to create an open boundary, or pinch a redundant edge to see why 3D printers require watertight 2-manifold shells." data-es="Alterna entre una carcasa cerrada, una cara abierta o una arista extra para ver por qué las impresoras 3D exigen mallas herméticas.">Alterna entre una carcasa cerrada, una cara abierta o una arista extra para ver por qué las impresoras 3D exigen mallas herméticas.</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="Verificador interactivo de la característica de Euler y mallas herméticas con defectos." data-aria-en="Interactive Euler characteristic and watertight 2-manifold mesh checker toggling defects." data-aria-es="Verificador interactivo de la característica de Euler y mallas herméticas con defectos."></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="Controles del simulador interactivo" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>
+
         <section class="tp-glb-viewer" data-glb-viewer="x01" data-glb-b64="Z2xURgIAAACcCgAAaAcAAEpTT057ImFjY2Vzc29ycyI6W3siYnVmZmVyVmlldyI6MCwiYnl0ZU9mZnNldCI6MCwiY29tcG9uZW50VHlwZSI6NTEyNiwiY291bnQiOjE0LCJtYXgiOlsyMC4wLDE1LjAsMTAuMF0sIm1pbiI6Wy0yMC4wLC0xNS4wLC0xMC4wXSwidHlwZSI6IlZFQzMifSx7ImJ1ZmZlclZpZXciOjEsImJ5dGVPZmZzZXQiOjAsImNvbXBvbmVudFR5cGUiOjUxMjYsImNvdW50IjoxNCwidHlwZSI6IlZFQzMifSx7ImJ1ZmZlclZpZXciOjIsImJ5dGVPZmZzZXQiOjAsImNvbXBvbmVudFR5cGUiOjUxMjYsImNvdW50IjoxNCwidHlwZSI6IlZFQzMifSx7ImJ1ZmZlclZpZXciOjMsImJ5dGVPZmZzZXQiOjAsImNvbXBvbmVudFR5cGUiOjUxMjUsImNvdW50Ijo3MiwidHlwZSI6IlNDQUxBUiJ9XSwiYXNzZXQiOnsiY29weXJpZ2h0IjoiQ0MwLTEuMCAvIENDLUJZLTQuMCAoRWR1Y2F0aW9uYWwgYXJ0aWZhY3Q7IG5vdCBjZXJ0aWZpZWQgZm9yIGZpdG5lc3MpIiwiZXh0cmFzIjp7ImJvdW5kYXJ5IjoiRXZlcnkgZmlsZSBvbiB0aGlzIHBhZ2UgaXMgYW4gZWR1Y2F0aW9uYWwgYXJ0aWZhY3QgZ2VuZXJhdGVkIGJ5IHRoZSBzY3JpcHQgYmVzaWRlIGl0LiBOb3RoaW5nIGhlcmUgaXMgY2VydGlmaWVkIGFzIGxvYWQtYmVhcmluZywgcHJpbnRhYmxlLCBzYWZlLCBvciBmaXQgZm9yIGFueSBwdXJwb3NlLiBUaGUgdmVyaWZpZXIgY2hlY2tzIGdlb21ldHJ5LCBub3QgZml0bmVzcy4iLCJmb2xpb19pZCI6IlguMDEiLCJnZW5lcmF0b3Jfc2NyaXB0Ijoic2tpbGxzL3Rvb2xjaGFpbi94MDEvbWFrZV94MDEucHkiLCJnZW5lcmF0b3Jfc2NyaXB0X3NoYTI1NiI6IjZhMzA3NzQ0MTFlOWNhM2Y1Yzg4YWM3ZmIzMzk4MmFkMWRlNzNjNzJlNDAyYWM5OGM1MzBiNWM0MWVkYjU0ODAiLCJsaWNlbnNlIjoiQ0MwLTEuMCAvIENDLUJZLTQuMCIsInBhcmFtZXRlcnMiOnsiaGVpZ2h0X21tIjoyMC4wLCJsZW5ndGhfbW0iOjQwLjAsIndpZHRoX21tIjozMC4wfSwic2x1ZyI6IngwMSIsInRpdGxlIjoiWmVyby1CdWlsZCBXZWJHTDIgR0xCIEluc3BlY3RvciAmIEJ5dGUtTGV2ZWwgMi1NYW5pZm9sZCBHZW9tZXRyeSBWZXJpZmllciIsInRvb2xfdmVyc2lvbnMiOnsicHl0aG9uIjoiMy54LXN0ZGxpYiIsInVnYV9rZXJuZWwiOiIxLjAuMCJ9fSwiZ2VuZXJhdG9yIjoiaW5mb3JtYXRpY28uYWkvdG9vbHMvdG9vbGNoYWluX3VnYS5weSIsInZlcnNpb24iOiIyLjAifSwiYnVmZmVyVmlld3MiOlt7ImJ1ZmZlciI6MCwiYnl0ZUxlbmd0aCI6MTY4LCJieXRlT2Zmc2V0IjowLCJ0YXJnZXQiOjM0OTYyfSx7ImJ1ZmZlciI6MCwiYnl0ZUxlbmd0aCI6MTY4LCJieXRlT2Zmc2V0IjoxNjgsInRhcmdldCI6MzQ5NjJ9LHsiYnVmZmVyIjowLCJieXRlTGVuZ3RoIjoxNjgsImJ5dGVPZmZzZXQiOjMzNiwidGFyZ2V0IjozNDk2Mn0seyJidWZmZXIiOjAsImJ5dGVMZW5ndGgiOjI4OCwiYnl0ZU9mZnNldCI6NTA0LCJ0YXJnZXQiOjM0OTYzfV0sImJ1ZmZlcnMiOlt7ImJ5dGVMZW5ndGgiOjc5Mn1dLCJtYXRlcmlhbHMiOlt7ImRvdWJsZVNpZGVkIjpmYWxzZSwibmFtZSI6IlRvb2xib3hNYXRlcmlhbCIsInBick1ldGFsbGljUm91Z2huZXNzIjp7ImJhc2VDb2xvckZhY3RvciI6WzEuMCwxLjAsMS4wLDEuMF0sIm1ldGFsbGljRmFjdG9yIjowLjE1LCJyb3VnaG5lc3NGYWN0b3IiOjAuNTV9fV0sIm1lc2hlcyI6W3sibmFtZSI6IlRvb2xib3hNZXNoIiwicHJpbWl0aXZlcyI6W3siYXR0cmlidXRlcyI6eyJDT0xPUl8wIjoyLCJOT1JNQUwiOjEsIlBPU0lUSU9OIjowfSwiaW5kaWNlcyI6MywibWF0ZXJpYWwiOjAsIm1vZGUiOjR9XX1dLCJub2RlcyI6W3sibWVzaCI6MCwibmFtZSI6IlRvb2xib3hTb2xpZCJ9XSwic2NlbmUiOjAsInNjZW5lcyI6W3sibmFtZSI6IlRvb2xib3hTY2VuZSIsIm5vZGVzIjpbMF19XX0gICAYAwAAQklOAAAAoMEAAHDBAAAgwQAAoEEAAHDBAAAgwQAAoEEAAHBBAAAgwQAAoMEAAHBBAAAgwQAAoMEAAHDBAAAgQQAAoEEAAHDBAAAgQQAAoEEAAHBBAAAgQQAAoMEAAHBBAAAgQQAAAAAAAAAAAAAgwQAAAAAAAAAAAAAgQQAAAAAAAHDBAAAAAAAAoEEAAAAAAAAAAAAAAAAAAHBBAAAAAAAAoMEAAAAAAAAAACaqxL4aHAO/JqpEvyaqxD4aHAO/JqpEvyaqxD4aHAM/JqpEvyaqxL4aHAM/JqpEvyaqxL4aHAO/JqpEPyaqxD4aHAO/JqpEPyaqxD4aHAM/JqpEPyaqxL4aHAM/JqpEPwAAAAAAAAAAAACAvwAAAAAAAAAAAACAPwAAAAAAAIC/AAAAAAAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAgL8AAAAAAAAAAM3MzD09Ctc+UrgeP83MzD09Ctc+UrgeP83MzD09Ctc+UrgeP83MzD09Ctc+UrgePylcDz5SuB4/AAAAPylcDz5SuB4/AAAAPylcDz5SuB4/AAAAPylcDz5SuB4/AAAAP83MzD09Ctc+UrgePylcDz5SuB4/AAAAP4XrUT89Ctc+7FE4PoXrUT89Ctc+7FE4PoXrUT89Ctc+7FE4PoXrUT89Ctc+7FE4PgAAAAADAAAACAAAAAMAAAACAAAACAAAAAIAAAABAAAACAAAAAEAAAAAAAAACAAAAAQAAAAFAAAACQAAAAUAAAAGAAAACQAAAAYAAAAHAAAACQAAAAcAAAAEAAAACQAAAAAAAAABAAAACgAAAAEAAAAFAAAACgAAAAUAAAAEAAAACgAAAAQAAAAAAAAACgAAAAEAAAACAAAACwAAAAIAAAAGAAAACwAAAAYAAAAFAAAACwAAAAUAAAABAAAACwAAAAIAAAADAAAADAAAAAMAAAAHAAAADAAAAAcAAAAGAAAADAAAAAYAAAACAAAADAAAAAMAAAAAAAAADQAAAAAAAAAEAAAADQAAAAQAAAAHAAAADQAAAAcAAAADAAAADQAAAA==" aria-label="Interactive WebGL2 3D GLB Inspector for X.01">
           <div class="tp-glb-toolbar">
             <span class="tp-glb-status" data-glb-status data-en="Loading x01_artifact.glb…" data-es="Cargando x01_artifact.glb…">Cargando x01_artifact.glb…</span>
@@ -582,29 +595,35 @@
             </a>
         </div>
 
-        <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="x01" aria-label="Interactive Toolbox Workbench for X.01">
-          <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Régimen Geométrico Verificado (Verificador PASS)</button>
-            <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Defecto Plantado / Violación de Umbral (FAIL)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime (X.01) — All 4 stage invariants satisfied (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py)." data-es="Régimen Geométrico Verificado (X.01) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py).">Régimen Geométrico Verificado (X.01) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py).</p>
-          <div class="tp-controls-row">
-            <div class="tp-control-group">
-              <label for="tp-tc-s0-x01">
-                <span>Calibration Prism Length</span>
-                <span data-tc-val="0" data-unit=" mm">40 mm</span>
-              </label>
-              <input id="tp-tc-s0-x01" data-tc-slider="0" type="range" min="20" max="80" step="2" value="40">
-            </div>
-            <div class="tp-control-group">
-              <label for="tp-tc-s1-x01">
-                <span>Calibration Prism Height</span>
-                <span data-tc-val="1" data-unit=" mm">20 mm</span>
-              </label>
-              <input id="tp-tc-s1-x01" data-tc-slider="1" type="range" min="10" max="40" step="2" value="20">
-            </div>
-          </div>
-          <div class="tp-readout-strip">
+        <details class="tp-deep-lab-drawer" data-deep-lab-slug="x01">
+          <summary class="tp-deep-lab-summary">
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Parametric CAD Workbench, Sliders &amp; Export Controls" data-es="Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación">Laboratorio Profundo · Mesa CAD Paramétrica, Deslizadores y Exportación</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; makers: planted-defect canary, live parametric sliders, telemetry &amp; GLB/STEP/DXF export" data-es="Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF">Para ingeniería y makers: defecto plantado, deslizadores paramétricos, telemetría y exportación GLB/STEP/DXF</span>
+          </summary>
+          <div class="tp-deep-lab-body">
+            <section class="tp-plate-card tp-bounty-workbench" data-toolchain-workbench="x01" aria-label="Interactive Toolbox Workbench for X.01">
+              <div class="tp-symbolic-regime-bar" role="group" aria-label="Select verified geometry or planted-defect knockout mode">
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="benchmark" aria-pressed="true" data-en="⚛ Verified Geometry Regime (Verifier PASS)" data-es="⚛ Régimen Geométrico Verificado (Verificador PASS)">⚛ Régimen Geométrico Verificado (Verificador PASS)</button>
+                <button type="button" class="tp-sym-regime-btn" data-tc-mode="knockout" aria-pressed="false" data-en="⚡ Planted-Defect / Boundary Knockout (Verifier FAIL)" data-es="⚡ Defecto Plantado / Violación de Umbral (FAIL)">⚡ Defecto Plantado / Violación de Umbral (FAIL)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-caption data-en="Verified Geometry Regime (X.01) — All 4 stage invariants satisfied (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py)." data-es="Régimen Geométrico Verificado (X.01) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py).">Régimen Geométrico Verificado (X.01) — Las 4 etapas e invariantes se cumplen (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py).</p>
+              <div class="tp-controls-row">
+                <div class="tp-control-group">
+                  <label for="tp-tc-s0-x01">
+                    <span>Calibration Prism Length</span>
+                    <span data-tc-val="0" data-unit=" mm">40 mm</span>
+                  </label>
+                  <input id="tp-tc-s0-x01" data-tc-slider="0" type="range" min="20" max="80" step="2" value="40">
+                </div>
+                <div class="tp-control-group">
+                  <label for="tp-tc-s1-x01">
+                    <span>Calibration Prism Height</span>
+                    <span data-tc-val="1" data-unit=" mm">20 mm</span>
+                  </label>
+                  <input id="tp-tc-s1-x01" data-tc-slider="1" type="range" min="10" max="40" step="2" value="20">
+                </div>
+              </div>
+              <div class="tp-readout-strip">
           <div class="tp-readout-box" data-tc-readout-box="0" data-alert="false">
              <span class="tp-readout-k">GLB Binary Header &amp; Chunks</span>
              <span class="tp-readout-v" data-tc-readout="0">glTF v2 · 2,716 B (PASS)</span>
@@ -621,14 +640,16 @@
              <span class="tp-readout-k">Fuzz &amp; Knockout Gate</span>
              <span class="tp-readout-v" data-tc-readout="3">4/4 Fuzz + Defect REJECTED</span>
            </div>
+              </div>
+              <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
+                <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">↓ Exportar .GLB a Medida (Sliders)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">↓ Exportar .STEP a Medida (ISO 10303-21)</button>
+                <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">↓ Exportar .DXF a Medida (Láser/CNC)</button>
+              </div>
+              <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.</p>
+            </section>
           </div>
-          <div class="tp-studio-pill-row" role="group" aria-label="Export custom-scaled 3D and 2D CAD files from current slider values">
-            <button type="button" class="tp-studio-dl-pill tp-studio-dl-pill--primary" data-tc-export="glb" data-en="&darr; Export Custom .GLB (Slider Scale)" data-es="&darr; Exportar .GLB a Medida (Sliders)">↓ Exportar .GLB a Medida (Sliders)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="step" data-en="&darr; Export Custom .STEP (ISO 10303-21)" data-es="&darr; Exportar .STEP a Medida (ISO 10303-21)">↓ Exportar .STEP a Medida (ISO 10303-21)</button>
-            <button type="button" class="tp-studio-dl-pill" data-tc-export="dxf" data-en="&darr; Export Custom .DXF (Laser/CNC)" data-es="&darr; Exportar .DXF a Medida (Láser/CNC)">↓ Exportar .DXF a Medida (Láser/CNC)</button>
-          </div>
-          <p class="tp-sym-caption" data-tc-export-status data-en="Drag either slider above to scale the live 3D WebGL2 mesh in real time, then click any Export button to synthesize a custom-sized .glb, .step, or .dxf file directly in your browser." data-es="Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.">Arrastra cualquiera de los deslizadores para escalar la malla 3D WebGL2 en vivo y haz clic en Exportar para generar un archivo .glb, .step o .dxf a medida directamente en tu navegador.</p>
-        </section>
+        </details>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x01" aria-labelledby="ch-iii-3-heading-x01">
           <h3 id="ch-iii-3-heading-x01" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">§ III.3 · Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia</h3>
