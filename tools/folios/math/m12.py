@@ -38,7 +38,7 @@ FOLIO = {'folio_id': 'M.12',
  'kernel_verdict': 'Not independently verified',
  'kernel_verdict_es': 'Sin verificación independiente',
  'governing_law': 'Γ ⊢ t : P (kernel) · axioms(P) ⊆ {propext, Classical.choice, Quot.sound} · comparator(P_sol, P_sealed)',
- 'governing_law_latex': r"\Gamma \vdash t : P, \\ \mathrm{axioms}(P) \subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}, \\ \text{comparator}(P_{\text{sol}}, P_{\text{sealed}})",
+ 'governing_law_latex': r"\Gamma \vdash t : P, \\ \begin{array}{l} \mathrm{axioms}(P) \subseteq \\ \{\text{propext},\,\text{Classical.choice}, \\ \text{Quot.sound}\}, \end{array} \\ \text{comparator}(P_{\text{sol}}, P_{\text{sealed}})",
  'colophon': {'identifier': 'M.12 · Reading a Machine-Checked Proof & Lean 4 Audit',
               'kernels': 'Lean 4 Type Kernel · #print axioms · comparator / nanoda · anthropics/fermats-last-theorem',
               'benchmarks': 'Challenge.lean 868 bytes · 60,475 modules · 29,511 theorems · 1,052,234 declarations '
