@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "drawing_choices": {
     "en": "Vertical elevation encodes epistemic standing, not importance or timeline. The upper ridge holds machine-checked theorems, arithmetic checks, or replicated measurements; the mid-slope holds constructive bounds and single-group leads; the lower basin holds proposed conjectures and open frontiers. Horizontal positions keep domains readable and carry no metric distance. Contours and ridgelines are visual framing.",
     "es": "La elevación vertical codifica el estado epistémico, no la importancia ni una línea de tiempo. La cresta superior reúne teoremas revisados en máquina, cotas aritméticas o mediciones replicadas; la ladera media reúne cotas constructivas e indicios de un solo grupo; la cuenca inferior reúne conjeturas propuestas y fronteras abiertas. La posición horizontal ordena dominios sin distancia métrica. Las curvas de nivel son marco visual."
@@ -448,7 +448,7 @@
       ],
       "territory": "analysis_dynamics",
       "tx": 546,
-      "ty": 442,
+      "ty": 438,
       "qx": 572,
       "qy": 174
     },
@@ -456,7 +456,7 @@
       "id": "m06",
       "code": "M.06",
       "domain": "math",
-      "x": 110,
+      "x": 100,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -520,7 +520,7 @@
       "id": "m14",
       "code": "M.14",
       "domain": "math",
-      "x": 270,
+      "x": 248,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -589,7 +589,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 104,
-      "ty": 416,
+      "ty": 412,
       "qx": 132,
       "qy": 524
     },
@@ -597,7 +597,7 @@
       "id": "m16",
       "code": "M.16",
       "domain": "math",
-      "x": 275,
+      "x": 262,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -674,7 +674,7 @@
       "id": "m09",
       "code": "M.09",
       "domain": "math",
-      "x": 440,
+      "x": 414,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -729,16 +729,16 @@
         }
       ],
       "territory": "analysis_dynamics",
-      "tx": 414,
-      "ty": 412,
-      "qx": 718,
-      "qy": 434
+      "tx": 416,
+      "ty": 408,
+      "qx": 698,
+      "qy": 426
     },
     {
       "id": "m10",
       "code": "M.10",
       "domain": "math",
-      "x": 560,
+      "x": 566,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -794,7 +794,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 528,
+      "ty": 526,
       "qx": 558,
       "qy": 492
     },
@@ -802,7 +802,7 @@
       "id": "e01",
       "code": "E.01",
       "domain": "bridge",
-      "x": 602,
+      "x": 576,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -857,16 +857,16 @@
         }
       ],
       "territory": "analysis_dynamics",
-      "tx": 550,
-      "ty": 526,
+      "tx": 406,
+      "ty": 560,
       "qx": 706,
-      "qy": 512
+      "qy": 500
     },
     {
       "id": "a11",
       "code": "A.11",
       "domain": "bridge",
-      "x": 764,
+      "x": 728,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -921,8 +921,8 @@
         }
       ],
       "territory": "analysis_dynamics",
-      "tx": 410,
-      "ty": 578,
+      "tx": 552,
+      "ty": 586,
       "qx": 858,
       "qy": 488
     },
@@ -930,7 +930,7 @@
       "id": "m03",
       "code": "M.03",
       "domain": "math",
-      "x": 105,
+      "x": 92,
       "y": 394,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1007,7 +1007,7 @@
       "id": "m11",
       "code": "M.11",
       "domain": "math",
-      "x": 280,
+      "x": 246,
       "y": 394,
       "origin": "human_landmark",
       "epistemic_state": "SINGLE_RESULT_LEAD",
@@ -1076,7 +1076,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 446,
+      "ty": 442,
       "qx": 128,
       "qy": 260
     },
@@ -1084,7 +1084,7 @@
       "id": "b05",
       "code": "B.05",
       "domain": "physics",
-      "x": 600,
+      "x": 568,
       "y": 394,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1213,7 +1213,7 @@
       "id": "about",
       "code": "BRIDGE",
       "domain": "bridge",
-      "x": 718,
+      "x": 724,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -1268,8 +1268,8 @@
         }
       ],
       "territory": "analysis_dynamics",
-      "tx": 546,
-      "ty": 602,
+      "tx": 552,
+      "ty": 662,
       "qx": 858,
       "qy": 576
     },
@@ -1641,8 +1641,8 @@
         }
       ],
       "territory": "analysis_dynamics",
-      "tx": 410,
-      "ty": 496,
+      "tx": 408,
+      "ty": 488,
       "qx": 858,
       "qy": 174
     },
@@ -1969,7 +1969,7 @@
       "id": "m02",
       "code": "M.02",
       "domain": "math",
-      "x": 102,
+      "x": 92,
       "y": 266,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2033,7 +2033,7 @@
       "id": "m18",
       "code": "M.18",
       "domain": "math",
-      "x": 440,
+      "x": 408,
       "y": 394,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2089,7 +2089,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 102,
-      "ty": 498,
+      "ty": 496,
       "qx": 276,
       "qy": 288
     },
@@ -2097,7 +2097,7 @@
       "id": "a17",
       "code": "A.17",
       "domain": "bridge",
-      "x": 760,
+      "x": 722,
       "y": 394,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2153,15 +2153,15 @@
       ],
       "territory": "geometry_topology",
       "tx": 102,
-      "ty": 596,
+      "ty": 580,
       "qx": 558,
-      "qy": 578
+      "qy": 576
     },
     {
       "id": "e17",
       "code": "E.17",
       "domain": "bridge",
-      "x": 880,
+      "x": 874,
       "y": 330,
       "origin": "human_landmark",
       "epistemic_state": "BOUND_CONSTRUCTED",
@@ -2217,9 +2217,201 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 602,
+      "ty": 608,
       "qx": 706,
-      "qy": 586
+      "qy": 576
+    },
+    {
+      "id": "p13",
+      "code": "P.13",
+      "domain": "physics",
+      "x": 872,
+      "y": 266,
+      "origin": "ai_verifier_frontier",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-SIM",
+        "P-DERIV"
+      ],
+      "title_en": "Neural Weather Surrogates & Conservation Drift",
+      "title_es": "Sustitutos Neuronales del Tiempo y Deriva Física",
+      "short_en": "Weather AI",
+      "short_es": "Clima IA",
+      "summary_en": "Compares fast autoregressive storm rollouts with NeuralGCM-style dynamical-core hybrids, isolating why global energy rescaling still leaves potential enstrophy depleted in a 1.5-layer QG channel.",
+      "summary_es": "Compara pronósticos autorregresivos rápidos con híbridos de núcleo dinámico tipo NeuralGCM, aislando por qué reescalar la energía global aún deja mermada la enstrofía potencial en un canal QG de 1.5 capas.",
+      "href": "physics/p13/",
+      "primary_doi": "10.1038/s41586-024-07744-y",
+      "source_ref": "Kochkov et al. (2024) · Nature · NeuralGCM",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "skills/physics/p13/verify_p13_neural_weather_surrogate.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/s41586-024-07744-y"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 82,
+        "checker_coverage": 54,
+        "note_en": "Independent RK4 cross-checking holds dual energy-enstrophy invariants within 1e-9 in the 1D QG model, while 3D moist climate dynamics remain outside the linear channel.",
+        "note_es": "La verificación cruzada con RK4 independiente sostiene energía y enstrofía dentro de 1e-9 en el canal QG 1D, mientras la dinámica climática húmeda 3D queda fuera del modelo lineal."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Rescale global energy only",
+        "title_es": "Reescalar solo la energía global",
+        "shallow_claim_en": "Forcing E/E_0 = 1.000 after each rollout step preserves sharp storm vorticity peaks.",
+        "shallow_claim_es": "Forzar E/E_0 = 1.000 en cada paso conserva los picos agudos de vorticidad de tormenta.",
+        "defect_kind": "enstrophy depletion leak",
+        "verifier_catches_en": "Even with E/E_0 = 1.000, potential enstrophy drops to Z/Z_0 = 0.833 and fine-scale storm power collapses.",
+        "verifier_catches_es": "Incluso con E/E_0 = 1.000, la enstrofía potencial cae a Z/Z_0 = 0.833 y la potencia fina de tormenta colapsa.",
+        "cli_command": "python skills/physics/p13/verify_p13_neural_weather_surrogate.py --planted-defect"
+      },
+      "barrier_en": "The idealized 1D linear QG channel omits 3D nonlinear triad cascades, baroclinic instability, and moist convection.",
+      "barrier_es": "El canal QG lineal 1D idealizado omite cascadas triádicas no lineales 3D, inestabilidad baroclínica y convección húmeda.",
+      "failures": [
+        {
+          "label_en": "Autoregressive fine-scale smoothing",
+          "label_es": "Suavizado autorregresivo de escala fina",
+          "detail_en": "In the hand-parameterized 10-day surrogate rollout, fine-scale storm enstrophy (k=4..8) drops to 0.131 and the storm crest lags by 773 km.",
+          "detail_es": "En el modelo pedagógico de 10 días, la enstrofía de tormenta (k=4..8) cae a 0.131 y la cresta se atrasa 773 km."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 554,
+      "ty": 510,
+      "qx": 706,
+      "qy": 650
+    },
+    {
+      "id": "b03",
+      "code": "B.03",
+      "domain": "bridge",
+      "x": 414,
+      "y": 330,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "SIMP Floor Slab Model: XPRIZE Carbon Context",
+      "title_es": "Modelo de Losas SIMP: Contexto XPRIZE Carbon",
+      "short_en": "SIMP Slab",
+      "short_es": "Losa SIMP",
+      "summary_en": "Illustrates a two-equation compliance surrogate and carbon mass balance inspired by SIMP topology optimization, yielding e_net = 39.40 kg CO2e/m2 at V/V_0 = 0.35 as an educational worked example.",
+      "summary_es": "Ilustra un modelo de dos ecuaciones de flexibilidad y balance de carbono inspirado en optimización topológica SIMP, con e_net = 39.40 kg CO2e/m2 en V/V_0 = 0.35 como ejemplo educativo.",
+      "href": "bounties/b03/",
+      "primary_doi": "10.1007/bf01650949",
+      "source_ref": "Bendsøe (1989) · Structural Optimization · XPRIZE Carbon context",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "bounties/bounty_e1_simp_carbon_slab.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/bf01650949"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 46,
+        "checker_coverage": 62,
+        "note_en": "The harness checks the two-equation surrogate and mass balance in Python; it does not run finite-element meshes or building-code checks.",
+        "note_es": "El script verifica el modelo de dos ecuaciones y el balance de carbono en Python; no ejecuta mallas de elementos finitos ni normativa estructural."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Zero mineralization offset or excess volume",
+        "title_es": "Anular la mineralización o exceder volumen",
+        "shallow_claim_en": "Any volume ratio below 0.50 meets the sub-45 kg CO2e/m2 folio target regardless of mineralization.",
+        "shallow_claim_es": "Cualquier fracción de volumen menor a 0.50 cumple la meta de 45 kg CO2e/m2 sin importar la mineralización.",
+        "defect_kind": "carbon/compliance bound breach",
+        "verifier_catches_en": "The planted-defect controls flag m_CO2 = 0.0, V/V_0 = 0.50, and V/V_0 = 0.08 against the net-carbon and compliance limits.",
+        "verifier_catches_es": "Los controles de defecto plantado rechazan m_CO2 = 0.0, V/V_0 = 0.50 y V/V_0 = 0.08 frente a las cotas de carbono y flexibilidad.",
+        "cli_command": "python bounties/bounty_e1_simp_carbon_slab.py --planted-defect"
+      },
+      "barrier_en": "Real structural slabs require licensed engineering, full-scale load tests, and ISO 14040/14044 life-cycle review beyond this surrogate.",
+      "barrier_es": "Una losa real exige ingeniería profesional con licencia, ensayos de carga a escala real y revisión ISO 14040/14044 más allá de este modelo.",
+      "failures": [
+        {
+          "label_en": "Not a finite-element design tool",
+          "label_es": "No es herramienta de diseño por elementos finitos",
+          "detail_en": "Does not execute FEniCS/dolfinx or verify code deflection limits; values are explanation-only model targets.",
+          "detail_es": "No ejecuta FEniCS/dolfinx ni verifica deflexiones reglamentarias; los valores son solo ejemplos explicativos."
+        }
+      ],
+      "territory": "analysis_dynamics",
+      "tx": 404,
+      "ty": 636,
+      "qx": 558,
+      "qy": 650
+    },
+    {
+      "id": "b04",
+      "code": "B.04",
+      "domain": "bridge",
+      "x": 870,
+      "y": 394,
+      "origin": "human_landmark",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Zero-Rebar Vaults and Sky-Cooling: Prize Context",
+      "title_es": "Bóvedas sin Acero y Enfriamiento: Contexto de Premios",
+      "short_en": "3D Vaults",
+      "short_es": "Bóvedas 3D",
+      "summary_en": "Pairs 2D parabolic abutment thrust (H = 100.00 kN at f/L = 0.160) with a linearized 8-13 um noon sky-cooling balance (q_net = 98.4 W/m2, dT = -5.2 C) grounded in 3D graphic statics literature.",
+      "summary_es": "Combina empuje parabólico 2D (H = 100.00 kN en f/L = 0.160) con un balance linealizado de enfriamiento celeste 8-13 um (q_net = 98.4 W/m2, dT = -5.2 C) apoyado en estática gráfica 3D.",
+      "href": "bounties/b04/",
+      "primary_doi": "10.1016/j.cad.2015.01.006",
+      "source_ref": "Akbarzadeh et al. (2015) · Computer-Aided Design · Holcim / Cooling Prize context",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "bounties/bounty_a1_graphic_statics_sky_cooling.py"
+        },
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1016/j.cad.2015.01.006"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 42,
+        "checker_coverage": 64,
+        "note_en": "Parabolic thrust and linearized radiative window equations run deterministically in Python; 3D buckling, wind, and soiling stay outside the model.",
+        "note_es": "El empuje parabólico y el balance radiativo lineal corren de forma determinista en Python; pandeo 3D, viento y suciedad quedan fuera del modelo."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Flatten vault rise or drop solar reflectance",
+        "title_es": "Aplanar la bóveda o bajar reflectancia solar",
+        "shallow_claim_en": "A shallow vault and low-reflectance coat still meet low thrust and sub-ambient noon targets.",
+        "shallow_claim_es": "Una bóveda baja y recubrimiento poco reflectante aún cumplen bajo empuje y enfriamiento subambiental.",
+        "defect_kind": "thrust/cooling bound breach",
+        "verifier_catches_en": "Planted defects trigger failures when f < 1.60 m pushes H above 160 kN or R_sol drops below 0.952 for q_net >= 80 W/m2.",
+        "verifier_catches_es": "Los defectos plantados fallan cuando f < 1.60 m eleva H sobre 160 kN o R_sol cae bajo 0.952 para q_net >= 80 W/m2.",
+        "cli_command": "python bounties/bounty_a1_graphic_statics_sky_cooling.py --planted-defect"
+      },
+      "barrier_en": "3D shell buckling, asymmetric loads, abutment settlement, condensation, and outdoor soiling are omitted from this worked example.",
+      "barrier_es": "El pandeo de cáscara 3D, cargas asimétricas, asentamiento de apoyos, condensación y suciedad exterior quedan omitidos en este ejemplo.",
+      "failures": [
+        {
+          "label_en": "Explanation-only surrogate constants",
+          "label_es": "Constantes ilustrativas de modelo",
+          "detail_en": "Does not execute COMPAS, FEniCS, or EnergyPlus; 0.0 kg rebar is held as a fixed illustrative constant.",
+          "detail_es": "No ejecuta COMPAS, FEniCS ni EnergyPlus; 0.0 kg de acero se mantiene como constante ilustrativa fija."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 168,
+      "ty": 660,
+      "qx": 858,
+      "qy": 650
     }
   ],
   "edges": [
@@ -2474,6 +2666,33 @@
       "citation_ref": "DOI 10.1016/j.cemconres.2007.01.006",
       "note_en": "Transport scaling and independent Crank–Nicolson checks transfer to aging marine chloride ingress.",
       "note_es": "El escalado de transporte y el verificador Crank–Nicolson se transfieren a la difusión marina de cloruros."
+    },
+    {
+      "id": "e29",
+      "from": "p12",
+      "to": "p13",
+      "edge_type": "BOUNDS",
+      "citation_ref": "DOI 10.1038/s41586-024-07744-y",
+      "note_en": "Global kinetic conservation requirements constrain autoregressive neural weather rollouts and hybrid dynamical cores.",
+      "note_es": "Las exigencias de conservación cinética acotan los pronósticos neuronales autorregresivos y los núcleos híbridos."
+    },
+    {
+      "id": "e30",
+      "from": "m09",
+      "to": "b03",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1007/bf01650949",
+      "note_en": "Variational mass-allocation principles transfer from optimal transport to SIMP material-distribution floor slab surrogates.",
+      "note_es": "Los principios variacionales de reparto de masa pasan del transporte óptimo a modelos de losas SIMP."
+    },
+    {
+      "id": "e31",
+      "from": "a11",
+      "to": "b04",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1016/j.cad.2015.01.006",
+      "note_en": "Reciprocal equilibrium vaults connect stone compression shells to 3D graphic statics and passive sky-cooling envelopes.",
+      "note_es": "Las bóvedas en equilibrio recíproco enlazan cáscaras de piedra con estática gráfica 3D y envolventes de enfriamiento celeste."
     }
   ],
   "quests": [
@@ -2611,7 +2830,7 @@
       "x": 16,
       "y": 336,
       "w": 302,
-      "h": 310,
+      "h": 370,
       "tone": "geometry",
       "glyph": "fa-glyph-geometry"
     },
@@ -2623,7 +2842,7 @@
       "x": 326,
       "y": 336,
       "w": 308,
-      "h": 310,
+      "h": 370,
       "tone": "analysis",
       "glyph": "fa-glyph-analysis"
     },
@@ -2635,7 +2854,7 @@
       "x": 642,
       "y": 336,
       "w": 302,
-      "h": 310,
+      "h": 370,
       "tone": "gravity",
       "glyph": "fa-glyph-gravity"
     }
