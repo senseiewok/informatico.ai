@@ -43,7 +43,7 @@ FOLIO_ROUTES = (
     [("math", f"m{i:02d}") for i in range(1, 20)]
     + [("physics", f"p{i:02d}") for i in range(1, 14)]
     + [("engineering", f"e{i:02d}") for i in range(1, 18)]
-    + [("architecture", f"a{i:02d}") for i in range(1, 18)]
+    + [("architecture", f"a{i:02d}") for i in range(1, 19)]
     + [("bounties", f"b{i:02d}") for i in range(1, 7)]
     + [("toolchain", f"x{i:02d}") for i in range(1, 9)]
 )
@@ -90,7 +90,7 @@ def find_es_leaks(html_text: str) -> list[str]:
 
 class EsMxParityTests(unittest.TestCase):
     def test_all_80_es_mx_folios_have_zero_english_generator_leaks(self) -> None:
-        self.assertEqual(len(FOLIO_ROUTES), 80)
+        self.assertEqual(len(FOLIO_ROUTES), 81)
         for section, slug in FOLIO_ROUTES:
             page = ES_SRC / section / slug / "index.html"
             self.assertTrue(page.is_file(), f"Missing Spanish folio page: {page}")

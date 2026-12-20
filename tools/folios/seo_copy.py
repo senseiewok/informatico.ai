@@ -221,6 +221,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Retículas Elásticas de Madera y Bloques",
         "Cómo tiras delgadas de madera se curvan en domo deslizando libremente y se rigidizan al trabar bloques de cortante; explicación, no método de diseño.",
     ),
+    "a18": (
+        "Shaded Courtyard Streets vs. Glass Avenues",
+        "How street-canyon aspect ratio, matte walls, mirror down-bounce and night sky view shape pedestrian radiant heat; an explanation, not a design method.",
+        "Calles de Patio Encaladas vs. Avenidas Vítreas",
+        "Cómo la proporción del cañón urbano, los muros mates, el rebote espejo y la visión de cielo rigen el calor radiante; explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",

@@ -47,7 +47,7 @@ PILOT_PAGES = [
     ("physics", "p12"),
     ("physics", "p13"),
     *[( "engineering", f"e{i:02d}") for i in range(1, 18)],
-    *[( "architecture", f"a{i:02d}") for i in range(1, 18)],
+    *[( "architecture", f"a{i:02d}") for i in range(1, 19)],
     *[( "bounties", f"b{i:02d}") for i in range(1, 7)],
     *[( "toolchain", f"x{i:02d}") for i in range(1, 9)],
 ]

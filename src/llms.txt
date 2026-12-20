@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 66 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 67 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (113 SKILL.md companions, 63 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (114 SKILL.md companions, 64 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -64,6 +64,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.15 Cable Nets and the Force Density Method](https://informatico.ai/architecture/a15/): How fixing each cable's force per meter turns a tension net's hanging shape into linear equations, worked on a model net. An explanation, not a design method.
 - [A.16 Dynamic Relaxation for Cable Nets](https://informatico.ai/architecture/a16/): How a cable net's shape is found by letting it settle, with kinetic damping and a time-step limit, worked on a model net. An explanation, not a design method.
 - [A.17 Elastic Timber Gridshells and Interlayer Slip](https://informatico.ai/architecture/a17/): How thin timber laths bend onto a curved dome while sliding freely and stiffen after shear blocks clamp the layers; an explanation, not a design method.
+- [A.18 Shaded Courtyard Streets vs. Glass Avenues](https://informatico.ai/architecture/a18/): How street-canyon aspect ratio, matte walls, mirror down-bounce and night sky view shape pedestrian radiant heat; an explanation, not a design method.
 
 ## Physics
 

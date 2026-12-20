@@ -147,6 +147,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "pinned crossing laths scissor across a dome according to sphere curvature, bend gently while sliding apart during lifting, and gain composite rib stiffness and buckling capacity once shear blocks clamp the two layers",
         "es": "listones articulados giran en tijera sobre un domo según la curvatura esférica, se doblan suavemente mientras deslizan al izarse y ganan rigidez compuesta y margen al pandeo cuando bloques de cortante traban ambas capas",
     },
+    "a18": {
+        "en": "crossed-string distances set how much sky and neighbor wall each street strip sees, balancing absorbed daylight, infrared radiation, air convection, and ground conduction to govern pedestrian radiant temperature by day and sky cooling at night",
+        "es": "las distancias de cuerdas cruzadas fijan cuánto cielo y muro vecino ve cada franja de la calle, equilibrando luz absorbida, radiación infrarroja, convección y conducción al suelo para regir el calor radiante diurno y la purga nocturna",
+    },
     # Physics (P.01 - P.12)
     "p01": {
         "en": "equilibrium fluctuation covariance tracks entropy curvature, while chemical affinity equals thermal energy times the log ratio of forward to reverse transition rates",

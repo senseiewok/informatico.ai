@@ -1194,7 +1194,14 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
                 [6.0 / 20.0, 10.0 / 45.0],
                 [16.0 / 20.0, 20.0 / 45.0],
               ]
-            : [
+            : folioId === "A.18"
+              ? [
+                  [4.0 / 20.0, 35.0 / 55.0],
+                  [4.0 / 20.0, 20.0 / 55.0],
+                  [16.0 / 20.0, 35.0 / 55.0],
+                  [0.0, 35.0 / 55.0],
+                ]
+              : [
                 [0.24, 0.28],
                 [0.52, 0.45],
                 [0.78, 0.62],
@@ -1880,6 +1887,401 @@ export function initPlateSolvers(scope = document) {
         }
         return;
       }
+      if (slug === "a18") {
+        // Folio A.18 36-strip Hottel crossed-string + specular down-bounce + Stefan-Boltzmann street-canyon model.
+        // Pinned constant A18_I_BEAM_W_M2 is checked offline by skills/architecture/a18/verify_a18_courtyard_canyon.py.
+        const A18_I_BEAM_W_M2 = 880.0;
+        const A18_I_DIFF_W_M2 = 110.0;
+        const A18_SIGMA = 5.670374419e-8;
+        const A18_H_M = 12.0;
+        const A18_EPS_LW = 0.92;
+        const fmtA18 = (val, dec) => {
+          if (val < 0.0) return "-" + fmtA18(-val, dec);
+          const scale = Math.pow(10, dec);
+          const scaled = Math.floor(val * scale + 0.5 + 1e-12);
+          if (dec === 0) return String(scaled);
+          const intPart = Math.floor(scaled / scale);
+          const fracPart = String(scaled % scale).padStart(dec, "0");
+          return `${intPart}.${fracPart}`;
+        };
+        const solveLinA18 = (mat, rhs) => {
+          const n = rhs.length;
+          const a = mat.map((row, idx) => [...row, rhs[idx]]);
+          for (let col = 0; col < n; col += 1) {
+            let piv = col;
+            for (let r = col + 1; r < n; r += 1) {
+              if (Math.abs(a[r][col]) > Math.abs(a[piv][col])) piv = r;
+            }
+            if (piv !== col) {
+              const tmp = a[col];
+              a[col] = a[piv];
+              a[piv] = tmp;
+            }
+            const div = a[col][col];
+            for (let c = col; c <= n; c += 1) a[col][c] /= div;
+            for (let r = 0; r < n; r += 1) {
+              if (r !== col && a[r][col] !== 0.0) {
+                const fac = a[r][col];
+                for (let c = col; c <= n; c += 1) a[r][c] -= fac * a[col][c];
+              }
+            }
+          }
+          return a.map((row) => row[n]);
+        };
+
+        const rawW = parseFloat(archSpanInput.value);
+        const rawB = parseFloat(archLoadInput.value);
+        const wM = !Number.isNaN(rawW) ? Math.min(24.0, Math.max(4.0, rawW)) : 8.0;
+        const bDeg = !Number.isNaN(rawB) ? Math.min(80.0, Math.max(25.0, rawB)) : 60.0;
+
+        const m = 12;
+        const strips = [];
+        const dz = A18_H_M / m;
+        for (let k = 0; k < m; k += 1) {
+          const zHi = A18_H_M - k * dz;
+          const zLo = A18_H_M - (k + 1) * dz;
+          strips.push({ face: "L", p1: [0.0, zHi], p2: [0.0, zLo], len: dz, lo: zLo, hi: zHi });
+        }
+        const dx = wM / m;
+        for (let k = 0; k < m; k += 1) {
+          const xLo = k * dx;
+          const xHi = (k + 1) * dx;
+          strips.push({ face: "F", p1: [xLo, 0.0], p2: [xHi, 0.0], len: dx, lo: xLo, hi: xHi });
+        }
+        for (let k = 0; k < m; k += 1) {
+          const zLo = k * dz;
+          const zHi = (k + 1) * dz;
+          strips.push({ face: "R", p1: [wM, zLo], p2: [wM, zHi], len: dz, lo: zLo, hi: zHi });
+        }
+        const n = strips.length;
+        const vf = Array.from({ length: n }, () => new Array(n).fill(0.0));
+        const vfSky = new Array(n).fill(0.0);
+        for (let i = 0; i < n; i += 1) {
+          const si = strips[i];
+          const [p1, p2] = [si.p1, si.p2];
+          for (let j = 0; j < n; j += 1) {
+            const sj = strips[j];
+            if (si.face === sj.face) continue;
+            const [q1, q2] = [sj.p1, sj.p2];
+            const cr = Math.hypot(p1[0] - q1[0], p1[1] - q1[1]) + Math.hypot(p2[0] - q2[0], p2[1] - q2[1]);
+            const un = Math.hypot(p2[0] - q1[0], p2[1] - q1[1]) + Math.hypot(p1[0] - q2[0], p1[1] - q2[1]);
+            vf[i][j] = Math.max(0.0, (cr - un) / (2.0 * si.len));
+          }
+          const crS = Math.hypot(p1[0] - wM, p1[1] - A18_H_M) + Math.hypot(p2[0], p2[1] - A18_H_M);
+          const unS = Math.hypot(p2[0] - wM, p2[1] - A18_H_M) + Math.hypot(p1[0], p1[1] - A18_H_M);
+          vfSky[i] = Math.max(0.0, (crS - unS) / (2.0 * si.len));
+        }
+
+        const beta = (bDeg * Math.PI) / 180.0;
+        const sinB = Math.sin(beta);
+        const cosB = Math.cos(beta);
+        const tanB = Math.tan(beta);
+        const cotB = 1.0 / tanB;
+        const xSh = A18_H_M * cotB;
+        const zSh = Math.max(0.0, A18_H_M - wM * tanB);
+        const ovA18 = (a0, a1, b0, b1) => Math.max(0.0, Math.min(a1, b1) - Math.max(a0, b0));
+
+        const evalProf = (wSpec, wDiff, wAbs, wU, fDiff, fAbs, fU, calcNight) => {
+          const eCol = new Array(n).fill(0.0);
+          for (let i = 0; i < n; i += 1) {
+            const s = strips[i];
+            if (s.face === "F") eCol[i] += A18_I_BEAM_W_M2 * sinB * (ovA18(s.lo, s.hi, xSh, wM) / s.len);
+            else if (s.face === "R") eCol[i] += A18_I_BEAM_W_M2 * cosB * (ovA18(s.lo, s.hi, zSh, A18_H_M) / s.len);
+          }
+          const specRibbons = [];
+          if (wSpec > 0.0 && A18_H_M > zSh) {
+            let curFace = "R";
+            let cLo = zSh;
+            let cHi = A18_H_M;
+            let curI = A18_I_BEAM_W_M2 * wSpec;
+            const dzDrop = wM * tanB;
+            while (curI > 1e-12 && cHi > cLo + 1e-12) {
+              specRibbons.push([curFace, cLo, cHi, curI]);
+              const fHi = Math.min(cHi, dzDrop);
+              if (fHi > cLo) {
+                const xLo = curFace === "R" ? wM - fHi * cotB : cLo * cotB;
+                const xHi = curFace === "R" ? wM - cLo * cotB : fHi * cotB;
+                for (let i = m; i < 2 * m; i += 1) {
+                  const o = ovA18(strips[i].lo, strips[i].hi, xLo, xHi);
+                  if (o > 0.0) eCol[i] += curI * sinB * (o / strips[i].len);
+                }
+              }
+              const wLoSrc = Math.max(cLo, dzDrop);
+              if (cHi > wLoSrc) {
+                const opp = curFace === "R" ? "L" : "R";
+                const oLo = wLoSrc - dzDrop;
+                const oHi = cHi - dzDrop;
+                for (let i = 0; i < n; i += 1) {
+                  if (strips[i].face === opp) {
+                    const o = ovA18(strips[i].lo, strips[i].hi, oLo, oHi);
+                    if (o > 0.0) eCol[i] += curI * cosB * (o / strips[i].len);
+                  }
+                }
+                curFace = opp;
+                cLo = oLo;
+                cHi = oHi;
+                curI *= wSpec;
+              } else {
+                break;
+              }
+            }
+          }
+
+          const matSw = Array.from({ length: n }, () => new Array(n).fill(0.0));
+          const rhsSw = new Array(n).fill(0.0);
+          for (let i = 0; i < n; i += 1) {
+            const isW = strips[i].face !== "F";
+            const rD = isW ? wDiff : fDiff;
+            const rH = rD + (isW ? wSpec : 0.0);
+            rhsSw[i] = rD * eCol[i] + rH * A18_I_DIFF_W_M2 * vfSky[i];
+            for (let j = 0; j < n; j += 1) matSw[i][j] = (i === j ? 1.0 : 0.0) - rH * vf[i][j];
+          }
+          const jSw = solveLinA18(matSw, rhsSw);
+          const pIn = wM * (A18_I_BEAM_W_M2 * sinB + A18_I_DIFF_W_M2);
+          let pEsc = 0.0;
+          const qSwAbs = new Array(n).fill(0.0);
+          for (let i = 0; i < n; i += 1) {
+            const aExt = strips[i].face !== "F" ? wAbs : fAbs;
+            let gD = A18_I_DIFF_W_M2 * vfSky[i];
+            for (let j = 0; j < n; j += 1) gD += vf[i][j] * jSw[j];
+            qSwAbs[i] = aExt * (eCol[i] + gD);
+            pEsc += strips[i].len * vfSky[i] * jSw[i];
+          }
+          const albedoEff = pEsc / pIn;
+
+          const tAirK = 34.0 + 273.15;
+          const tCoreK = 27.0 + 273.15;
+          const jSkyDay = 0.78 * A18_SIGMA * Math.pow(tAirK, 4);
+          const tK = new Array(n).fill(tAirK + 4.0);
+          let jLw = new Array(n).fill(A18_SIGMA * Math.pow(tAirK, 4));
+          for (let it = 0; it < 45; it += 1) {
+            let maxChg = 0.0;
+            const jNext = new Array(n).fill(0.0);
+            for (let i = 0; i < n; i += 1) {
+              const uSub = strips[i].face !== "F" ? wU : fU;
+              let gLw = vfSky[i] * jSkyDay;
+              for (let j = 0; j < n; j += 1) gLw += vf[i][j] * jLw[j];
+              const ti = tK[i];
+              const fv = qSwAbs[i] + A18_EPS_LW * (gLw - A18_SIGMA * Math.pow(ti, 4)) - 10.5 * (ti - tAirK) - uSub * (ti - tCoreK);
+              const df = -4.0 * A18_EPS_LW * A18_SIGMA * Math.pow(ti, 3) - 10.5 - uSub;
+              const dt = -fv / df;
+              const tn = ti + dt;
+              tK[i] = tn;
+              const ji = A18_EPS_LW * A18_SIGMA * Math.pow(tn, 4) + (1.0 - A18_EPS_LW) * gLw;
+              jNext[i] = ji;
+              maxChg = Math.max(maxChg, Math.abs(dt), Math.abs(ji - jLw[i]));
+            }
+            jLw = jNext;
+            if (maxChg < 1e-12) break;
+          }
+
+          const rPed = 0.14;
+          const hPed = 1.70;
+          const zPed = 1.10;
+          const aTot = 2.0 * Math.PI * rPed * hPed + Math.PI * rPed * rPed;
+          const fpBeam = (2.0 * rPed * hPed * cosB + Math.PI * rPed * rPed * sinB) / aTot;
+          let tmrtAcc = 0.0;
+          for (let q = 0; q < 8; q += 1) {
+            const xp = (0.35 + 0.30 * ((q + 0.5) / 8.0)) * wM;
+            const subtended = (ax, az, bx, bz) => {
+              let da = (Math.atan2(bz - zPed, bx - xp) - Math.atan2(az - zPed, ax - xp)) % (2.0 * Math.PI);
+              if (da < 0.0) da += 2.0 * Math.PI;
+              if (da > Math.PI) da = 2.0 * Math.PI - da;
+              return da / (2.0 * Math.PI);
+            };
+            const wSky = subtended(wM, A18_H_M, 0.0, A18_H_M);
+            let swDiffP = wSky * A18_I_DIFF_W_M2;
+            let lwP = wSky * jSkyDay;
+            for (let i = 0; i < n; i += 1) {
+              const ws = subtended(strips[i].p1[0], strips[i].p1[1], strips[i].p2[0], strips[i].p2[1]);
+              swDiffP += ws * jSw[i];
+              lwP += ws * jLw[i];
+            }
+            let swColP = zPed + xp * tanB > A18_H_M ? fpBeam * A18_I_BEAM_W_M2 : 0.0;
+            for (const [rFace, rLo, rHi, beamI] of specRibbons) {
+              const zHit = rFace === "R" ? zPed + (wM - xp) * tanB : zPed + xp * tanB;
+              if (zHit >= rLo && zHit <= rHi) swColP += fpBeam * beamI;
+            }
+            const sRad = 0.62 * (swColP + swDiffP) + 0.97 * lwP;
+            tmrtAcc += Math.pow(sRad / (0.97 * A18_SIGMA), 0.25) - 273.15;
+          }
+          const tmrtC = tmrtAcc / 8.0;
+          let tfDaySum = 0.0;
+          for (let i = m; i < 2 * m; i += 1) tfDaySum += tK[i] - 273.15;
+          const tFloorDayC = tfDaySum / m;
+
+          let qNight = 0.0;
+          if (calcNight) {
+            const tAirNK = 23.0 + 273.15;
+            const tCoreNK = 29.5 + 273.15;
+            const jSkyNight = 0.72 * A18_SIGMA * Math.pow(tAirNK, 4);
+            const tnK = new Array(n).fill(0.5 * (tAirNK + tCoreNK));
+            let jN = new Array(n).fill(A18_SIGMA * Math.pow(tnK[0], 4));
+            for (let it = 0; it < 45; it += 1) {
+              let maxChg = 0.0;
+              const jNext = new Array(n).fill(0.0);
+              for (let i = 0; i < n; i += 1) {
+                const uSub = strips[i].face !== "F" ? wU : fU;
+                let gN = vfSky[i] * jSkyNight;
+                for (let j = 0; j < n; j += 1) gN += vf[i][j] * jN[j];
+                const ti = tnK[i];
+                const fv = A18_EPS_LW * (gN - A18_SIGMA * Math.pow(ti, 4)) - 5.5 * (ti - tAirNK) - uSub * (ti - tCoreNK);
+                const df = -4.0 * A18_EPS_LW * A18_SIGMA * Math.pow(ti, 3) - 5.5 - uSub;
+                const dt = -fv / df;
+                const tn = ti + dt;
+                tnK[i] = tn;
+                const ji = A18_EPS_LW * A18_SIGMA * Math.pow(tn, 4) + (1.0 - A18_EPS_LW) * gN;
+                jNext[i] = ji;
+                maxChg = Math.max(maxChg, Math.abs(dt), Math.abs(ji - jN[i]));
+              }
+              jN = jNext;
+              if (maxChg < 1e-12) break;
+            }
+            let qSum = 0.0;
+            for (let i = m; i < 2 * m; i += 1) {
+              let gN = vfSky[i] * jSkyNight;
+              for (let j = 0; j < n; j += 1) gN += vf[i][j] * jN[j];
+              qSum += strips[i].len * A18_EPS_LW * (A18_SIGMA * Math.pow(tnK[i], 4) - gN);
+            }
+            qNight = qSum / wM;
+          }
+          return { tmrtC, tFloorDayC, albedoEff, qNight };
+        };
+
+        const court = evalProf(0.0, 0.50, 0.50, 5.5, 0.28, 0.72, 6.5, true);
+        const glass = evalProf(0.42, 0.06, 0.30, 1.8, 0.08, 0.92, 3.8, false);
+
+        const aspectHw = A18_H_M / wM;
+        const svfFloor = Math.sqrt(1.0 + aspectHw * aspectHw) - aspectHw;
+        const shadePct = Math.min(100.0, (xSh / wM) * 100.0);
+        const withinDay = court.tmrtC <= 50.00;
+        const withinNight = court.qNight >= 30.00;
+        const okState = withinDay && withinNight;
+
+        const hwStr = fmtA18(aspectHw, 2);
+        const shadeStr = fmtA18(shadePct, 1);
+        const svfStr = fmtA18(svfFloor, 4);
+        const r0Txt = `H/W = ${hwStr} · ${shadeStr}% Floor Shade · ψ_sky = ${svfStr}`;
+
+        const tmrt2 = fmtA18(court.tmrtC, 2);
+        const tmrtStr = !withinDay && tmrt2 === "50.00" ? fmtA18(court.tmrtC, 3) : tmrt2;
+        const tfCStr = fmtA18(court.tFloorDayC, 2);
+        const albStr = fmtA18(court.albedoEff, 3);
+        const r1Txt = `${tmrtStr} °C ${withinDay ? "≤" : ">"} 50.00 °C (Floor ${tfCStr} °C · α_eff = ${albStr}, model)`;
+
+        const diffG = glass.tmrtC - court.tmrtC;
+        const tgStr = fmtA18(glass.tmrtC, 2);
+        const tfGStr = fmtA18(glass.tFloorDayC, 2);
+        const absDiffStr = fmtA18(Math.abs(diffG), 2);
+        const r2Txt =
+          diffG >= -1e-9
+            ? `${tgStr} °C (+${absDiffStr} °C vs. Courtyard · Asphalt ${tfGStr} °C, model)`
+            : `${tgStr} °C (−${absDiffStr} °C Unshaded Albedo · Asphalt ${tfGStr} °C, model)`;
+
+        const qn2 = fmtA18(court.qNight, 2);
+        const qnStr = !withinNight && qn2 === "30.00" ? fmtA18(court.qNight, 3) : qn2;
+        let r3Txt = "";
+        if (withinDay && withinNight) {
+          r3Txt = `${qnStr} W/m² ≥ 30.00 · Within Day Shade & Night Purge Bounds`;
+        } else if (!withinDay && withinNight) {
+          r3Txt = `${qnStr} W/m² ≥ 30.00 · DAYTIME RADIANT OVERHEAT (> 50.00 °C)`;
+        } else if (withinDay && !withinNight) {
+          r3Txt = `${qnStr} W/m² < 30.00 · NOCTURNAL SKY-TRAP DEFICIT`;
+        } else {
+          r3Txt = `${qnStr} W/m² < 30.00 · DAY OVERHEAT & NIGHT SKY-TRAP`;
+        }
+
+        const isEsDoc = (document.documentElement?.getAttribute?.("lang") || "").toLowerCase().startsWith("es");
+        if (riseLabel) riseLabel.textContent = `${fmtA18(wM, 1)} m`;
+        if (loadLabel) loadLabel.textContent = `${fmtA18(bDeg, 0)}°`;
+        if (inlineRise) {
+          const inlineText = isEsDoc
+            ? `Ancho de Calle = ${fmtA18(wM, 1)} m`
+            : `Street Canyon Width = ${fmtA18(wM, 1)} m`;
+          inlineRise.textContent = inlineText;
+          inlineRise.setAttribute("aria-valuenow", fmtA18(wM, 1));
+          inlineRise.setAttribute("aria-valuetext", inlineText);
+        }
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", okState ? "false" : "true");
+        syncSvgStageTelemetry("a18", `Daytime Courtyard Walkway T_mrt: ${r1Txt}`);
+
+        const wallL = document.getElementById("tp-a18-wall-l");
+        const wallR = document.getElementById("tp-a18-wall-r");
+        const floorEl = document.getElementById("tp-a18-floor");
+        const shadowPoly = document.getElementById("tp-a18-shadow");
+        const bounceRay = document.getElementById("tp-a18-bounce-ray");
+        const canyonLbl = document.getElementById("tp-a18-canyon-lbl");
+        const courtBar = document.getElementById("tp-a18-court-bar");
+        const glassBar = document.getElementById("tp-a18-glass-bar");
+        const nightBar = document.getElementById("tp-a18-night-bar");
+        const courtLbl = document.getElementById("tp-a18-court-lbl");
+        const glassLbl = document.getElementById("tp-a18-glass-lbl");
+        const nightLbl = document.getElementById("tp-a18-night-lbl");
+        const statusLbl = document.getElementById("tp-a18-status-lbl");
+
+        const pxPerM = 8.4;
+        const cxSvg = 196.0;
+        const roofSvgY = 66.0;
+        const floorSvgY = 166.8;
+        const halfCanyon = 0.5 * wM * pxPerM;
+        const lx = cxSvg - halfCanyon;
+        const rx = cxSvg + halfCanyon;
+        if (wallL) wallL.setAttribute("x", fmtA18(lx - 26.0, 1));
+        if (wallR) wallR.setAttribute("x", fmtA18(rx, 1));
+        if (floorEl) {
+          floorEl.setAttribute("x1", fmtA18(lx, 1));
+          floorEl.setAttribute("x2", fmtA18(rx, 1));
+        }
+        if (shadowPoly) {
+          if (xSh < wM) {
+            const xHitSvg = lx + xSh * pxPerM;
+            shadowPoly.setAttribute(
+              "points",
+              `${fmtA18(lx, 1)},${roofSvgY} ${fmtA18(xHitSvg, 1)},${floorSvgY} ${fmtA18(lx, 1)},${floorSvgY}`
+            );
+          } else {
+            const yHitSvg = floorSvgY - zSh * pxPerM;
+            shadowPoly.setAttribute(
+              "points",
+              `${fmtA18(lx, 1)},${roofSvgY} ${fmtA18(rx, 1)},${fmtA18(yHitSvg, 1)} ${fmtA18(rx, 1)},${floorSvgY} ${fmtA18(lx, 1)},${floorSvgY}`
+            );
+          }
+        }
+        if (bounceRay) {
+          const zMidLit = 0.5 * (zSh + A18_H_M);
+          const ySrc = floorSvgY - zMidLit * pxPerM;
+          const xDstM = wM - zMidLit * cotB;
+          const xDst = xDstM >= 0.0 ? lx + xDstM * pxPerM : lx;
+          const yDst = xDstM >= 0.0 ? floorSvgY : floorSvgY - (zMidLit - wM * tanB) * pxPerM;
+          bounceRay.setAttribute("x1", fmtA18(rx, 1));
+          bounceRay.setAttribute("y1", fmtA18(ySrc, 1));
+          bounceRay.setAttribute("x2", fmtA18(xDst, 1));
+          bounceRay.setAttribute("y2", fmtA18(yDst, 1));
+        }
+        if (canyonLbl) {
+          canyonLbl.textContent = `W = ${fmtA18(wM, 1)} m (H/W = ${hwStr}) · β_⊥ = ${fmtA18(bDeg, 0)}° · Shade ${shadeStr}%`;
+        }
+        const courtH = Math.max(8, Math.min(118, Math.round((court.tmrtC / 72.0) * 108.0)));
+        const glassH = Math.max(8, Math.min(118, Math.round((glass.tmrtC / 72.0) * 108.0)));
+        const nightH = Math.max(8, Math.min(118, Math.round((court.qNight / 68.0) * 108.0)));
+        if (courtBar) { courtBar.setAttribute("y", String(176 - courtH)); courtBar.setAttribute("height", String(courtH)); }
+        if (glassBar) { glassBar.setAttribute("y", String(176 - glassH)); glassBar.setAttribute("height", String(glassH)); }
+        if (nightBar) { nightBar.setAttribute("y", String(176 - nightH)); nightBar.setAttribute("height", String(nightH)); }
+        if (courtLbl) { courtLbl.setAttribute("y", String(169 - courtH)); courtLbl.textContent = `${tmrtStr} °C`; }
+        if (glassLbl) { glassLbl.setAttribute("y", String(169 - glassH)); glassLbl.textContent = `${tgStr} °C`; }
+        if (nightLbl) { nightLbl.setAttribute("y", String(169 - nightH)); nightLbl.textContent = `${qnStr} W/m²`; }
+        if (statusLbl) {
+          statusLbl.textContent = okState
+            ? `Within Day Shade (≤ 50.00 °C) & Night Purge (≥ 30.00 W/m²) · Model Only (Not a Design Method)`
+            : `Outside Day Shade or Night Sky-Purge Window · Model Only (Not a Design Method)`;
+          statusLbl.setAttribute("fill", okState ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        return;
+      }
       if (slug === "a16") {
         // Folio A.16 dynamic relaxation of the A.15 model net (30 m square, 10 x 10 bays, w = 0.30 kN/m2 fixed).
         // The undamped explicit update is stable below dt_max = 2 sqrt(m / lambda_max), with lambda_max = A16_LAMBDA_COEFF * q
@@ -2111,7 +2513,8 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a06" ||
       initArchSlug === "a08" ||
       initArchSlug === "a10" ||
-      initArchSlug === "a17"
+      initArchSlug === "a17" ||
+      initArchSlug === "a18"
     ) {
       updateArch();
     }

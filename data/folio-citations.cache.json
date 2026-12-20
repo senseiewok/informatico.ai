@@ -143,6 +143,14 @@
     "title": "R(5,5)≤46",
     "year": 2026
   },
+  "doi:10.1002/joc.3370010304": {
+    "fetched": "2026-12-20",
+    "first_author": "Oke",
+    "found": true,
+    "journal": "Journal of Climatology",
+    "title": "Canyon geometry and the nocturnal urban heat island: Comparison of scale model and field observations",
+    "year": 1981
+  },
   "doi:10.1002/nme.3072": {
     "fetched": "2026-11-24",
     "first_author": "Lazarov",
@@ -527,6 +535,14 @@
     "title": "An improved construction of progression-free sets",
     "year": 2011
   },
+  "doi:10.1007/s12273-024-1153-2": {
+    "fetched": "2026-12-20",
+    "first_author": "Domínguez-Torres",
+    "found": true,
+    "journal": "Building Simulation",
+    "title": "Impact of radiative cooling on the energy performance of courtyards in Mediterranean climate",
+    "year": 2024
+  },
   "doi:10.1007/s41468-021-00071-5": {
     "fetched": "2026-11-24",
     "first_author": "Bauer",
@@ -687,6 +703,14 @@
     "title": "Engineering LNPs with polysarcosine lipids for mRNA delivery",
     "year": 2024
   },
+  "doi:10.1016/j.buildenv.2005.01.013": {
+    "fetched": "2026-12-20",
+    "first_author": "Ali-Toudert",
+    "found": true,
+    "journal": "Building and Environment",
+    "title": "Numerical study on the effects of aspect ratio and orientation of an urban street canyon on outdoor thermal comfort in hot and dry climate",
+    "year": 2006
+  },
   "doi:10.1016/j.buildenv.2006.06.024": {
     "fetched": "2026-11-04",
     "first_author": "Saelens",
@@ -694,6 +718,14 @@
     "journal": "Building and Environment",
     "title": "Strategies to improve the energy performance of multiple-skin facades",
     "year": 2008
+  },
+  "doi:10.1016/j.buildenv.2021.108459": {
+    "fetched": "2026-12-20",
+    "first_author": "Salvati",
+    "found": true,
+    "journal": "Building and Environment",
+    "title": "Impact of reflective materials on urban canyon albedo, outdoor and indoor microclimates",
+    "year": 2022
   },
   "doi:10.1016/j.cad.2014.02.010": {
     "fetched": "2026-11-24",
@@ -1182,6 +1214,14 @@
     "journal": "Macromolecules",
     "title": "An Obstruction-Scaling Model for Diffusion in Homogeneous Hydrogels",
     "year": 1999
+  },
+  "doi:10.1023/a:1026029822517": {
+    "fetched": "2026-12-20",
+    "first_author": "Harman",
+    "found": true,
+    "journal": "Boundary-Layer Meteorology",
+    "title": "Radiative Exchange in an Urban Street Canyon",
+    "year": 2004
   },
   "doi:10.1029/2000wr900090": {
     "fetched": "2026-11-21",
@@ -4183,6 +4223,14 @@
     "title": "Multi-Level Numerical Modelling and Analysis of Tile Vaults",
     "year": 2023
   },
+  "doi:10.3390/en18205433": {
+    "fetched": "2026-12-20",
+    "first_author": "Zhou",
+    "found": true,
+    "journal": "Energies",
+    "title": "Impact of Courtyard Microclimate on Building Thermal Performance Under Hot Weather Conditions: A Review",
+    "year": 2025
+  },
   "doi:10.3390/ma16020637": {
     "fetched": "2026-11-30",
     "first_author": "Szweda",
@@ -5059,6 +5107,21 @@
     "unclassified": 0,
     "year": 2026
   },
+  "scite:10.1002/joc.3370010304": {
+    "citing_publications": 1347,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Climatology",
+    "mentioning": 685,
+    "retracted": false,
+    "supporting": 27,
+    "title": "Canyon geometry and the nocturnal urban heat island: Comparison of scale model and field observations",
+    "total_smart_citations": 830,
+    "unclassified": 117,
+    "year": 1981
+  },
   "scite:10.1002/nme.3072": {
     "citing_publications": 1255,
     "contrasting": 0,
@@ -5275,6 +5338,21 @@
     "total_smart_citations": 30,
     "unclassified": 0
   },
+  "scite:10.1007/s12273-024-1153-2": {
+    "citing_publications": 10,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Building Simulation",
+    "mentioning": 5,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Impact of radiative cooling on the energy performance of courtyards in Mediterranean climate",
+    "total_smart_citations": 5,
+    "unclassified": 0,
+    "year": 2024
+  },
   "scite:10.1016/0020-7683(86)90014-4": {
     "citing_publications": 833,
     "contrasting": 0,
@@ -5393,6 +5471,36 @@
     "title": "Time-optimal gearshift and energy management strategies for a hybrid electric race car",
     "total_smart_citations": 28,
     "year": 2021
+  },
+  "scite:10.1016/j.buildenv.2005.01.013": {
+    "citing_publications": 1128,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Building and Environment",
+    "mentioning": 474,
+    "retracted": false,
+    "supporting": 41,
+    "title": "Numerical study on the effects of aspect ratio and orientation of an urban street canyon on outdoor thermal comfort in hot and dry climate",
+    "total_smart_citations": 551,
+    "unclassified": 35,
+    "year": 2006
+  },
+  "scite:10.1016/j.buildenv.2021.108459": {
+    "citing_publications": 168,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Building and Environment",
+    "mentioning": 55,
+    "retracted": false,
+    "supporting": 8,
+    "title": "Impact of reflective materials on urban canyon albedo, outdoor and indoor microclimates",
+    "total_smart_citations": 65,
+    "unclassified": 2,
+    "year": 2022
   },
   "scite:10.1016/j.cad.2015.01.006": {
     "citing_publications": 93,
@@ -5773,6 +5881,21 @@
     "total_smart_citations": 1045,
     "unclassified": 5,
     "year": 2021
+  },
+  "scite:10.1023/a:1026029822517": {
+    "citing_publications": 145,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Boundary-Layer Meteorology",
+    "mentioning": 138,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Radiative Exchange in an Urban Street Canyon",
+    "total_smart_citations": 140,
+    "unclassified": 1,
+    "year": 2004
   },
   "scite:10.1038/nature02276": {
     "citing_publications": 388,
@@ -8227,6 +8350,21 @@
     "total_smart_citations": 1353,
     "unclassified": 39,
     "year": 1995
+  },
+  "scite:10.3390/en18205433": {
+    "citing_publications": 13,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Energies",
+    "mentioning": 2,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Impact of Courtyard Microclimate on Building Thermal Performance Under Hot Weather Conditions: A Review",
+    "total_smart_citations": 2,
+    "unclassified": 0,
+    "year": 2025
   },
   "scite:10.3390/ma16020637": {
     "citing_publications": 27,

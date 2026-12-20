@@ -1736,6 +1736,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("TORRE", "Cada una de las 18 agujas de perfil parabólico, coronadas a 172.5 m en 2026 debajo de Montjuïc", "Parte IV"),
         ],
     },
+    "a18": {
+        "title_en": "Folio A.18 · Shaded Courtyard Canyons & Sky-View Radiosity Crossword",
+        "title_es": "Folio A.18 · Crucigrama de Cañones Encalados y Visión de Cielo",
+        "en": [
+            ("CANYON", "Open-topped street corridor of height H and width W whose H/W ratio sets shade and sky view", "Act I"),
+            ("HOTTEL", "Heat-transfer pioneer whose crossed-string formula gives exact 2D enclosure view factors", "Act II"),
+            ("ALBEDO", "Effective fraction α_eff of incoming canyon shortwave power that escapes back to the sky", "Act II"),
+            ("SHADE", "Geometric cornice shadow covering 86.6% of the 8.0 m courtyard floor at 60° solar altitude", "Act II"),
+            ("MIRROR", "Specular curtain-wall reflection mode that folds upper-story sun rays downward onto walkers", "Act II"),
+            ("PLASTER", "Matte lime-washed masonry finish that scatters high sunlight diffusely without downward glare", "Act I"),
+        ],
+        "es": [
+            ("ENCALADO", "Acabado mate de cal que dispersa la luz alta hacia el cielo sin deslumbrar la banqueta", "Acto I"),
+            ("SOMBRA", "Protección solar proyectada por la cornisa que cubre 86.6% del piso de 8.0 m a 60°", "Acto II"),
+            ("CALLEJON", "Pasaje demasiado angosto (W ≤ 6.5 m) donde los muros tibios atrapan el infrarrojo de noche", "Acto IV"),
+            ("ESPEJO", "Modo de reflexión especular en fachadas de cristal que dobla el haz solar hacia abajo", "Acto II"),
+            ("CIELO", "Sumidero radiativo nocturno cuya visibilidad desde el piso sigue ψ_sky = √(1 + [H/W]²) − H/W", "Acto II"),
+            ("PIEDRA", "Pavimento claro del patio que se mantiene a 39.93 °C frente a 51.47 °C en asfalto oscuro", "Acto III"),
+        ],
+    },
 }
 
 

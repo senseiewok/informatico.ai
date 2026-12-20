@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 66-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 66,
+  "title": "Informatico.ai — 7-Volume, 67-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 67,
   "pillars": {
     "engineering": [
       {
@@ -4149,6 +4149,126 @@
         },
         "headline": "Thin wood strips bend easily, then clamp stiff",
         "headline_es": "Tiras de madera que se curvan y luego se traban"
+      },
+      {
+        "folio_id": "A.18",
+        "slug": "a18",
+        "pillar": "architecture",
+        "category_code": "A",
+        "parent_folios": [
+          "A.03",
+          "A.07",
+          "A.08",
+          "A.12"
+        ],
+        "lineage_mode": "CONTINUATION · Continues A.03 Ventilated Facades, A.07 Courtyard Radiosity, A.08 Radiative Sky-Cooling & A.12 Canopy Thermal Rejection",
+        "title": "Shaded Courtyard Street Canyons vs. Specular Glass Avenues: Hottel Crossed-String Radiosity, Curtain-Wall Mirror Down-Bounce & Nocturnal Sky-View Purge",
+        "subtitle": "Continuing A.03 facade solar control, A.07 courtyard wall radiosity, and A.08/A.12 radiative sky cooling with an explanation of how aspect ratio and matte lime-washed walls balance daytime pedestrian shade against nighttime infrared escape, checked by two independent solvers while 3D wind and humidity stay open.",
+        "date_published": "2026-12-20",
+        "date_redated": "2026-12-20",
+        "current_edition": "REV 1.0",
+        "status_badge": "COURTYARD CANYON · REV 1.0",
+        "primary_kernel": "skills/architecture/a18/verify_a18_courtyard_canyon.py",
+        "governing_law": "F_{i→j} = (|p_1−q_1| + |p_2−q_2| − |p_2−q_1| − |p_1−q_2|) / (2 L_i) · ψ_sky = √(1 + (H/W)²) − H/W · q_sw,i + ε(G_lw,i − σ T_i⁴) = h_c(T_i − T_air) + u_sub(T_i − T_core) · T_mrt = (S_rad / [ε_p σ])^(1/4)",
+        "governing_law_latex": "F_{i\\to j} = \\frac{|\\mathbf{p}_1-\\mathbf{q}_1|+|\\mathbf{p}_2-\\mathbf{q}_2|-|\\mathbf{p}_2-\\mathbf{q}_1|-|\\mathbf{p}_1-\\mathbf{q}_2|}{2 L_i}, \\\\ \\psi_{\\mathrm{sky}} = \\sqrt{1 + \\left(\\frac{H}{W}\\right)^2} - \\frac{H}{W}, \\\\ q_{\\mathrm{sw},i} + \\varepsilon(G_{\\mathrm{lw},i} - \\sigma T_i^4) = h_c(T_i - T_{\\mathrm{air}}) + u_{\\mathrm{sub}}(T_i - T_{\\mathrm{core}}), \\\\ T_{\\mathrm{mrt}} = \\left(\\frac{S_{\\mathrm{rad}}}{\\varepsilon_p \\sigma}\\right)^{1/4}",
+        "colophon": {
+          "identifier": "A.18 · Shaded Courtyard Street Canyons vs. Specular Glass Avenues · REV 1.0",
+          "kernels": "36-Strip Hottel Crossed-String Enclosure · Multi-Bounce Specular Down-Folding · Nonlinear Stefan–Boltzmann Pedestrian T_mrt & Nocturnal Sky Purge",
+          "benchmarks": "Assumed model values (not field measurements): H = 12.0 m · W = 8.0 m (H/W = 1.50) · β_⊥ = 60° · 86.6% floor shade · ψ_sky = 0.3028 · Courtyard T_mrt = 47.51 °C ≤ 50.00 °C (floor 39.93 °C, α_eff = 0.169) · Same-width specular glass 50.81 °C (+3.30 °C; +6.81 °C at 45°; 20 m avenue 64.82 °C, asphalt 60.26 °C) · Night floor purge 34.78 W/m² ≥ 30.00 (19.02 at W = 4.0 m)",
+          "bridge": "Continues A.03/A.07/A.08/A.12 · An explanation of an idealized 2D radiative canyon model, not an urban or architectural design method"
+        },
+        "sliders": [
+          {
+            "label": "Street Canyon Width",
+            "min": 4.0,
+            "max": 24.0,
+            "step": 0.5,
+            "value": 8.0,
+            "unit": " m"
+          },
+          {
+            "label": "Cross-Canyon Solar Altitude",
+            "min": 25,
+            "max": 80,
+            "step": 1,
+            "value": 60,
+            "unit": "°"
+          }
+        ],
+        "steps": [
+          "Stage 1 (Hottel Crossed-String Enclosure & Floor Sky-View Geometry): Subdividing left wall, street floor, and right wall of an idealized H = 12.0 m 2D street canyon into 12 strips each (36 strips total) gives exact pairwise view factors F_{i→j} = (|p_1−q_1| + |p_2−q_2| − |p_2−q_1| − |p_1−q_2|) / (2 L_i) satisfying reciprocity to 10⁻¹⁵ and row closure ∑_j F_{i→j} + F_{i→S} = 1 (topic lineage: Harman, Best, and Belcher 2004, DOI 10.1023/a:1026029822517; bibliographic record read). At default width W = 8.0 m (aspect ratio H/W = 1.50) and cross-canyon solar altitude β_⊥ = 60°, the floor-average sky-view factor equals ψ_sky = √(1 + [H/W]²) − H/W = 0.3028 while the left cornice casts shadow across x_sh = H cot 60° = 6.928 m, shading 86.6% of the street floor and 100% of the central walkway [0.35 W, 0.65 W].",
+          "Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic lineage: Salvati, Kolokotroni, and Kotopouleas 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt (ρ_diff = 0.08, a_ext = 0.92) folds direct beam radiation downward into geometric shadow, cutting α_eff to 0.046 and raising walkway T_mrt by +3.30 °C at 60° and +6.81 °C at β_⊥ = 45° (48.73 vs. 41.91 °C under 100% floor shade).",
+          "Stage 3 (Nonlinear Stefan–Boltzmann Balance & Wide-Avenue Overheat): Coupling absorbed shortwave q_sw,i with ε = 0.92 gray longwave enclosure radiosity, daytime convection (h_c = 10.5 W/[m²·K] at assumed T_air = 34.0 °C), and substrate conductance to an assumed 27.0 °C thermal-mass core yields daytime surface temperatures and 8-point walkway standing-cylinder Mean Radiant Temperature T_mrt (topic lineage: Ali-Toudert and Mayer 2006, DOI 10.1016/j.buildenv.2005.01.013; Zhou, Antonini, and Gaspari 2025, DOI 10.3390/en18205433; bibliographic records read). At W = 8.0 m, β_⊥ = 60°, courtyard pavers settle at 39.93 °C and walkway T_mrt stays at 47.51 °C ≤ 50.00 °C (model bound). Widening to a W = 20.0 m glass avenue (H/W = 0.60, 34.6% shade) heats dark asphalt to 60.26 °C and lifts walkway T_mrt to 64.82 °C (+17.31 °C above the 8.0 m courtyard), while unshaded bright stone at 20.0 m reaches 69.20 °C from upward shortwave scatter.",
+          "Stage 4 (Nocturnal Sky-View Purge vs. Narrow-Alley Infrared Trap): After sunset (q_sw = 0, assumed T_air,night = 23.0 °C, stored thermal-mass core T_core,night = 29.5 °C, clear-sky emissivity ε_sky,night = 0.72), the street floor cools by radiating infrared energy through its sky-view wedge ψ_sky (topic lineage: Oke 1981, DOI 10.1002/joc.3370010304; Domínguez-Torres and Domínguez-Delgado 2024, DOI 10.1007/s12273-024-1153-2; bibliographic records read). At W = 8.0 m (ψ_sky = 0.3028), net nocturnal floor radiative loss is 34.78 W/m² ≥ 30.00 W/m² (cooling stone to 23.62 °C). Narrowing the canyon to W = 4.0 m (H/W = 3.00, ψ_sky = 0.1623) traps warm wall infrared so floor purge drops to 19.02 W/m² < 30.00 W/m² (floor 24.94 °C); omitting 3D wind advection, evapotranspiration, transient storage, and humidity restricts this model strictly to mathematical explanation."
+        ],
+        "readouts": [
+          {
+            "label": "Canyon Aspect, Shade & Floor SVF",
+            "value": "H/W = 1.50 · 86.6% Floor Shade · ψ_sky = 0.3028"
+          },
+          {
+            "label": "Daytime Courtyard Walkway T_mrt",
+            "value": "47.51 °C ≤ 50.00 °C (Floor 39.93 °C · α_eff = 0.169, model)"
+          },
+          {
+            "label": "Specular Glass & Asphalt Comparator",
+            "value": "50.81 °C (+3.30 °C vs. Courtyard · Asphalt 51.47 °C, model)"
+          },
+          {
+            "label": "Nocturnal Purge & Two-Sided Window",
+            "value": "34.78 W/m² ≥ 30.00 · Within Day Shade & Night Purge Bounds"
+          }
+        ],
+        "spec_plate": {
+          "division": "EXPLANATORY MODEL · URBAN CANYON RADIATIVE GEOMETRY (NOT A DESIGN SPEC)",
+          "title": "Stratified 36-Strip 2D Courtyard Canyon vs. Specular Curtain-Wall Radiosity (12.0 m Wall Model)",
+          "body": "An explanation of a simplified steady-state 2D radiative enclosure model (not an architectural, urban-planning, or HVAC design method; none of its assumed numbers may be used on a real building, street, or structure, or as clinical heat-safety advice) contrasting matte lime-washed courtyard facades and pale stone paving against specular solar-control glass curtain walls and dark asphalt across H = 12.0 m street canyons. Figures omit 3D intersection wind channeling, tree transpiration, transient diurnal thermal-wave phase lag, air-conditioning waste heat rejection, and sweat humidity limits.",
+          "meta": "Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 (DOI 10.1016/j.buildenv.2005.01.013) · Salvati, Kolokotroni & Kotopouleas 2022 (DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 (DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · Assumed model values, not measurements"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE A.18-A · SPECULAR DOWN-BOUNCE VS. THE UNSHADED HIGH-ALBEDO REVERSAL",
+          "body": "Why does the specular glass comparator add +6.81 °C to walkway T_mrt inside a fully shaded W = 8.0 m canyon at β_⊥ = 45° (48.73 vs. 41.91 °C) yet read −4.38 °C below bright stone on a wide unshaded W = 20.0 m boulevard at β_⊥ = 60° (64.82 vs. 69.20 °C, even while dark asphalt reaches 60.26 °C vs. 49.85 °C stone)? Inside a shaded canyon, direct sunlight hits only the upper wall; matte plaster scatters half that flux upward out the sky slot, whereas a mirror-like curtain wall folds collimated rays downward onto the shaded pedestrian torso. Once a boulevard widens enough to lose wall shade, bright diffuse paving and walls reflect extra shortwave upward onto an already sun-struck body (topic context: Salvati et al. 2022, DOI 10.1016/j.buildenv.2021.108459), showing why pale surfaces work best as partners to geometric shade rather than substitutes for it."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE A.18-B · POLAR ANGULAR RAY-QUADRATURE CROSS-CHECK (ZERO HOTTEL STRINGS)",
+          "body": "To check that 36-strip Hottel crossed-string matrices and atan2 pedestrian view weights introduce no hidden algebraic slip, skills/architecture/a18/check_a18_independent_ray_radiosity.py solves the same canyon from scratch with zero Hottel formulas and zero Gaussian elimination. It integrates cosine Lambertian emission (0.5 cos φ dφ) across 180 polar ray angles per sub-panel, traces 1,600 discrete solar rays bounce-by-bounce, propagates diffuse radiosity by Neumann iteration, and samples pedestrian irradiance with 360 polar rays. At W = 8.0 m and β_⊥ = 60°, Method B gives ψ_sky = 0.30301 (vs. 0.30278), courtyard T_mrt = 47.47 °C (vs. 47.51 °C; 288-strip Hottel 47.49 °C), glass T_mrt = 50.80 °C (vs. 50.81 °C), and nocturnal floor purge 34.79 W/m² (vs. 34.78 W/m²)."
+        },
+        "skill": {
+          "filename": "courtyard-street-canyon-radiosity-SKILL.md",
+          "name": "courtyard-street-canyon-radiosity",
+          "description": "AI-agnostic urban microclimate and radiative architecture skill for 2D street canyons, combining 36-strip Hottel crossed-string view factors, multi-bounce specular curtain-wall downward reflection, nonlinear Stefan-Boltzmann surface energy balance, standing-cylinder pedestrian mean radiant temperature, and nocturnal sky-view cooling cross-checked by polar ray quadrature. An explanation of a simplified model, not an architectural or urban design method.",
+          "rules": [
+            "This is an explanation of an idealized 2D mathematical model, not an architectural, urban-design, or mechanical-cooling method; none of its assumed parameters or numbers may be used on a real building, street, or structure, or as clinical heat-safety advice.",
+            "Subdivide left wall, floor, and right wall into M >= 12 strips each in counterclockwise perimeter order; compute pairwise Hottel crossed-string view factors F_{i->j} = (|p_1-q_1| + |p_2-q_2| - |p_2-q_1| - |p_1-q_2|) / (2 L_i), checking reciprocity L_i F_{i->j} = L_j F_{j->i} and row closure sum_j F_{i->j} + F_{i->S} = 1 within 1e-12.",
+            "Enforce strict surface optical closure rho_spec + rho_diff + a_ext + tau_win = 1 on walls and floor; fold collimated wall specular reflections downward across width W by vertical drop Delta_z = W tan(beta_perp) until termination on the matte floor, solve isotropic diffuse radiosity with rho_hem = rho_diff + rho_spec, and check total shortwave power closure W (I_b sin(beta_perp) + I_d) = P_abs + P_trans + P_esc within 1e-9 W/m.",
+            "Solve nonlinear gray-body Stefan-Boltzmann surface balance q_sw,i + eps (G_lw,i - sigma T_i^4) = h_c (T_i - T_air) + u_sub (T_i - T_core) with J_sky = eps_sky sigma T_air^4, and evaluate pedestrian T_mrt = (S_rad / [eps_p sigma])^(1/4) using the disclosed mixed 3D capped-cylinder beam factor f_p(beta_perp) paired with 2D planar subtended-angle view weights w_i = Delta_theta_i / (2 pi) across 8 walkway points over [0.35 W, 0.65 W] at z_p = 1.10 m.",
+            "Evaluate both daytime shade T_mrt and nocturnal floor net radiative loss q_floor,night across the same canyon geometry so narrow-alley nocturnal sky-view trapping (low psi_sky) is tested alongside wide-avenue daytime solar overheat, stating omitted 3D wind, tree transpiration, transient mass, and humidity physics explicitly."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-20",
+            "summary": "REV 1.0 (Published 2026-12-20): Volume VII Architecture folio continuing A.03, A.07, A.08, and A.12 with 36-strip Hottel crossed-string canyon radiosity, multi-bounce specular curtain-wall down-folding, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge verified against an independent polar angular ray-quadrature solver.",
+            "opus": "Independent verification: all seven cited DOIs resolved on Crossref and Scite on 2026-12-20 with zero retraction notices; because only bibliographic index records and Scite tallies were read in this run, each source is cited strictly for its bibliographic subject, while every equation, 36-strip Hottel solve, 288-strip mesh check, and polar ray-quadrature cross-check is recomputed offline by skills/architecture/a18/verify_a18_courtyard_canyon.py and skills/architecture/a18/check_a18_independent_ray_radiosity.py (both with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "22 MIN READ",
+        "word_count": "4,950 WORDS",
+        "scite": {
+          "doi": "10.1002/joc.3370010304",
+          "fetched_on": "2026-12-20",
+          "citing_publications": 1347,
+          "supporting": 27,
+          "mentioning": 685,
+          "contrasting": 1,
+          "retracted": false,
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-20] for Oke, \"Canyon geometry and the nocturnal urban heat island: Comparison of scale model and field observations\" (Journal of Climatology 1(3), 237–254, 1981, DOI 10.1002/joc.3370010304): 1,347 citing publications, with 27 supporting, 685 mentioning, and 1 contrasting classified citation statements (830 total smart citations including 117 unclassified), and zero retraction notices. Counts describe Oke's 1981 paper, not this folio's idealized 2D radiative canyon model."
+        },
+        "headline": "Matte walls shade noon, open sky cools night",
+        "headline_es": "Muros altos sombrean el día y el cielo purga la noche"
       }
     ],
     "physics": [
@@ -8152,9 +8272,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 18 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 19 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -8167,6 +8287,7 @@
         "a15",
         "a16",
         "a17",
+        "a18",
         "p13",
         "m13",
         "m14",
