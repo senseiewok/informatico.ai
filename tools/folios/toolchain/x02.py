@@ -336,9 +336,9 @@ FOLIO = {
     ),
     'plain_es': (
         'Diseñar un soporte metálico mediante código funciona como escribir una receta clara de '
-        'taller. En vez de arrastrar líneas a mano en la computadora, ustedes definen cada '
-        'medida como una regla. Fijan una brida base de sesenta milímetros y centran encima un '
-        'bloque escalonado. Cambian un número y toda la pieza se actualiza junta. El problema '
+        'taller. En vez de arrastrar líneas a mano en la computadora, defines cada '
+        'medida como una regla. Fijas una brida base de sesenta milímetros y centras encima un '
+        'bloque escalonado. Cambias un número y toda la pieza se actualiza junta. El problema '
         'suele aparecer al compartir el archivo con un taller de maquinado o impresión. El '
         'maquinado lee fronteras geométricas continuas, mientras las mallas de impresión cortan '
         'los barrenos redondos en caras planas. Cada cara plana reduce un poco el claro '

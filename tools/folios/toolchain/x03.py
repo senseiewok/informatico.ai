@@ -346,7 +346,7 @@ FOLIO = {
         'compresión. En esta página, un taller pequeño de arquitectura o cualquier estudiante '
         'puede explorar un arco parabólico ilustrativo de siete dovelas directamente en su '
         'computadora. Dos deslizadores ajustan la flecha en la clave y la excentricidad mientras '
-        'el empuje horizontal se actualiza en pantalla. Ustedes pueden descargar cuatro archivos '
+        'el empuje horizontal se actualiza en pantalla. Puedes descargar cuatro archivos '
         'abiertos para visualización tridimensional, modelado sólido, impresión de maquetas y '
         'trazo plano, y correr el verificador en Python fuera de línea. Este folio es una '
         'explicación, no un método de diseño estructural. Ninguna de sus cifras o archivos puede '

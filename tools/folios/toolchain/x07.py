@@ -270,8 +270,8 @@ FOLIO = {
                       'Checking Gauss–Bonnet closure alongside cotangent sign bounds in Toolbox X.07 equips small '
                       'studios and solo researchers with the same geometric safeguards that anchor larger '
                       'computational mechanics pipelines, without proprietary runtime dependencies.',
-    'plain_es': 'Imaginen envolver un balón con pequeños triángulos planos de papel pegados cuidadosamente borde con '
-                'borde. Si colocan las esquinas de papel alrededor de un punto sobre una mesa plana, notarán que falta '
+    'plain_es': 'Imagina envolver un balón con pequeños triángulos planos de papel pegados cuidadosamente borde con '
+                'borde. Si colocas las esquinas de papel alrededor de un punto sobre una mesa plana, notarás que falta '
                 'una pequeña rebanada para cerrar el círculo completo porque el balón es curvo. Al sumar todas esas '
                 'rebanadas faltantes en cada esquina del balón cerrado, el total da exactamente la misma cantidad sin '
                 'importar cuántos triángulos usen. Esa suma constante sirve como una brújula rápida para revisar '

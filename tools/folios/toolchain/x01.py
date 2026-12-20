@@ -352,7 +352,7 @@ FOLIO = {
         'https://github.com/elalish/manifold',
     ],
     'plain_es': (
-        'Imaginen una linterna hueca armada con pequeños triángulos planos de cartulina. Para cerrar '
+        'Imagina una linterna hueca armada con pequeños triángulos planos de cartulina. Para cerrar '
         'el volumen sin huecos, cada costura debe unir dos triángulos vecinos con el lado exterior '
         'orientado hacia afuera. En geometría digital, esa cáscara continua se llama malla hermética. '
         'Al exportar archivos entre programas de diseño, suelen aparecer fallos silenciosos: bordes '

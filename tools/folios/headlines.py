@@ -36,7 +36,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "How water seeps through a sponge or a brick",
         "headline_es": "Cómo se mueve el agua en una esponja o un ladrillo",
         "support_en": "Think of how water seeps through a kitchen sponge, a sandy garden bed, or an antique limestone brick after heavy rain.",
-        "support_es": "piensen en cómo se mueve el agua dentro de una esponja de cocina o en un ladrillo de barro después de una lluvia intensa.",
+        "support_es": "piensa en cómo se mueve el agua dentro de una esponja de cocina o en un ladrillo de barro después de una lluvia intensa.",
     },
     "e02": {
         "headline_en": "Why pumped concrete can lock into a solid plug",
@@ -267,7 +267,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "La compuerta celular que funciona como un motor pequeño",
         "support_en": "The cell operates this gate like a tiny motor that runs on chemical fuel.",
         "support_es": (
-            "imaginen una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
+            "imagina una compuerta microscópica en la pared de una célula que deja pasar sales minerales indispensables.",
             "Esta compuerta funciona exactamente como un motor pequeño con una cadena de bicicleta.",
         ),
     },
@@ -281,14 +281,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Mucus as a dense, tangled fishing net",
         "headline_es": "El moco como una red de pescar enredada",
         "support_en": "picture the protective mucus blanket as a dense tangled fishing net.",
-        "support_es": "imaginen que el moco protector es como una red de pescar enredada.",
+        "support_es": "imagina que el moco protector es como una red de pescar enredada.",
     },
     "p04": {
         "headline_en": "The airway surface as a mattress and a blanket",
         "headline_es": "Las vías respiratorias: un colchón bajo una sábana",
         "support_en": "To visualize the airway surface, imagine a springy memory-foam mattress covered by a soft blanket.",
         "support_es": (
-            "imaginen un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo).",
+            "imagina un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo).",
             "En nuestras vías respiratorias, esta fuerza define una batalla vital entre dos geles.",
         ),
     },
@@ -411,7 +411,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Can water cross a sponge from side to side?",
         "headline_es": "¿Puede el agua cruzar una esponja de lado a lado?",
         "support_en": "Hold a dry sponge toward light. Can water cross from side to side?",
-        "support_es": "Sostengan ustedes una esponja de cocina seca frente a una lámpara de escritorio. ¿Puede cruzar el agua de un lado al otro?",
+        "support_es": "Sostén una esponja de cocina seca frente a una lámpara de escritorio. ¿Puede cruzar el agua de un lado al otro?",
     },
     "m11": {
         "headline_en": "How tightly can lines in every direction pack?",
@@ -430,8 +430,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Para transmitir sin error, evita las letras vecinas",
         "support_en": "When you want zero mistakes, you must skip neighbors and pick letters that do not overlap at the receiver.",
         "support_es": (
-            "imaginen un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
-            "Si desean transmitir sin un solo error, deben evitar vecinos contiguos.",
+            "imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
+            "Si deseas transmitir sin un solo error, debes evitar vecinos contiguos.",
         ),
     },
     "m14": {
@@ -468,7 +468,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Hiding a marble in 768 dimensions of fog",
         "headline_es": "Ocultar una canica en 768 dimensiones de niebla",
         "support_en": "Picture a giant egg carton floating in 768 dimensions and hidden behind thick fog. Dropping a marble near a private grid point is fast, while recovering that specific valley from the foggy coordinates alone has resisted known quantum algorithms.",
-        "support_es": "Imaginen un enorme cartón de huevos en 768 dimensiones cubierto por una densa niebla. Soltar una canica cerca de un punto privado de la malla es fácil, pero recuperar ese valle específico desde las coordenadas con niebla ha resistido los algoritmos cuánticos conocidos.",
+        "support_es": "Imagina un enorme cartón de huevos en 768 dimensiones cubierto por una densa niebla. Soltar una canica cerca de un punto privado de la malla es fácil, pero recuperar ese valle específico desde las coordenadas con niebla ha resistido los algoritmos cuánticos conocidos.",
     },
     # ------------------------------------------------------------------ Open problems
     "b01": {
@@ -519,7 +519,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_es": "Un modelo 3D: una linterna hueca de triángulos planos",
         "support_en": "Think of a digital three-dimensional model like a hollow paper lantern built from flat triangles.",
         "support_es": (
-            "Imaginen una linterna hueca armada con pequeños triángulos planos de cartulina.",
+            "Imagina una linterna hueca armada con pequeños triángulos planos de cartulina.",
             "En geometría digital, esa cáscara continua se llama malla hermética.",
         ),
     },
@@ -545,7 +545,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Why a 3D print needs every seam closed",
         "headline_es": "Por qué una impresión 3D necesita cada arista sellada",
         "support_en": "Think of a digital part for a three-dimensional printer like a cardboard shell taped along every corner, where one open seam or flipped triangle leaves slicing software unable to separate solid interior from empty air.",
-        "support_es": "Piensen en una pieza digital para impresión tridimensional como una maqueta de cartón sellada en cada arista, donde una unión abierta o un triángulo invertido impide distinguir el interior sólido del aire vacío.",
+        "support_es": "Piensa en una pieza digital para impresión tridimensional como una maqueta de cartón sellada en cada arista, donde una unión abierta o un triángulo invertido impide distinguir el interior sólido del aire vacío.",
     },
     "x06": {
         "headline_en": "The tunnel that turns a block into a resonator",
@@ -557,7 +557,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Wrapping a basketball in flat paper triangles",
         "headline_es": "Envolver un balón con triángulos planos de papel",
         "support_en": "imagine wrapping a basketball with flat paper triangles taped neatly edge to edge.",
-        "support_es": "Imaginen envolver un balón con pequeños triángulos planos de papel pegados cuidadosamente borde con borde.",
+        "support_es": "Imagina envolver un balón con pequeños triángulos planos de papel pegados cuidadosamente borde con borde.",
     },
     "x08": {
         "headline_en": "Why a watertight 3D file can still tip over",
