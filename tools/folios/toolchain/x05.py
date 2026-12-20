@@ -348,13 +348,13 @@ FOLIO = {
         'formulate Monge–Kantorovich mass transfer as continuum density flow between cross-sections.'
     ),
     'plain_es': (
-        'Piensen en una pieza digital para impresión tridimensional como una maqueta de cartón '
+        'Piensa en una pieza digital para impresión tridimensional como una maqueta de cartón '
         'sellada en cada arista, donde una unión abierta o un triángulo invertido impide distinguir '
         'el interior sólido del aire vacío. Los voladizos crean otro reto. Las paredes muy '
         'inclinadas ceden sin soportes temporales debajo. Aquí se teje un puntal ahusado ilustrativo '
-        'con cuatro anillos cuadrados horizontales para cerrar cada arista desde el origen. Ustedes '
-        'pueden mover los dos controles para ajustar la cintura central y el ensanchamiento superior '
-        'mientras cambian el volumen y la inclinación. Descarguen los archivos abiertos y corran el '
+        'con cuatro anillos cuadrados horizontales para cerrar cada arista desde el origen. Puedes '
+        'mover los dos controles para ajustar la cintura central y el ensanchamiento superior '
+        'mientras cambian el volumen y la inclinación. Descarga los archivos abiertos y corre el '
         'verificador en Python fuera de línea. Este folio es una explicación, no un método de diseño '
         'estructural. Ninguna de sus cifras o archivos puede usarse en una estructura real.'
     ),

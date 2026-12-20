@@ -365,7 +365,7 @@ FOLIO = {'slug': 'b05',
                    'codes keeps this synthetic benchmark reproducible and flags silent '
                    'regressions before publication.',
  'plain_es': 'Para entender cómo una computadora puede descubrir leyes de la física a partir de '
-             'mediciones ruidosas, imaginen a un jardinero que poda un huerto frutal después de '
+             'mediciones ruidosas, imagina a un jardinero que poda un huerto frutal después de '
              'una fuerte tormenta. Las ramas del árbol representan las fuerzas reales del agua en '
              'movimiento: una rama gruesa empuja las olas hacia adelante y otra rama distribuye la '
              'savia para suavizar los remolinos. Sin embargo, la tormenta ha cubierto el árbol de '

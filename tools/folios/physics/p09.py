@@ -356,7 +356,7 @@ ES_TRANSLATION = {'title_es': 'Conos Electrohidrodinámicos de Taylor (49.3°), 
  'bridge_es': 'Este folio modela solo el tamaño y la carga de las gotas. No modela cuánto ARNm '
               'encapsulado (nanopartículas lipídicas con ARNm de CFTR) sobrevive al rociado; la '
               'cifra de al menos 95% de encapsulación es una meta de diseño, no una medición.',
- 'plain_es': 'Piensen en rociar agua con una manguera de jardín o un atomizador de perfume. Las '
+ 'plain_es': 'Piensa en rociar agua con una manguera de jardín o un atomizador de perfume. Las '
              'boquillas cotidianas empujan el líquido por orificios diminutos a gran velocidad. '
              'Ese empuje rompe el chorro en gotas de muchos tamaños distintos. La aspersión '
              'electrohidrodinámica toma otro camino. En lugar de presión mecánica, un campo '
