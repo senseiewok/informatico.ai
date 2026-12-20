@@ -579,31 +579,31 @@ function buildEdgeKeySwatchSvg(edgeType) {
 function buildPlateChrome() {
   const g = svgEl("g", { id: "fa-layer-plate-chrome", "aria-hidden": "true" });
   // Subtle vector stipple background
-  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 644, class: "fa-plate-stipple" }));
+  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 704, class: "fa-plate-stipple" }));
   // Double Swiss folio neatline
-  g.appendChild(svgEl("rect", { x: 3, y: 3, width: 954, height: 654, rx: 2, class: "fa-neatline-outer" }));
-  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 644, rx: 1, class: "fa-neatline-inner" }));
+  g.appendChild(svgEl("rect", { x: 3, y: 3, width: 954, height: 714, rx: 2, class: "fa-neatline-outer" }));
+  g.appendChild(svgEl("rect", { x: 8, y: 8, width: 944, height: 704, rx: 1, class: "fa-neatline-inner" }));
   // Corner registration crosshairs
-  for (const [cx, cy] of [[10, 10], [950, 10], [10, 650], [950, 650]]) {
+  for (const [cx, cy] of [[10, 10], [950, 10], [10, 710], [950, 710]]) {
     g.appendChild(svgEl("path", { d: `M ${cx - 5} ${cy} H ${cx + 5} M ${cx} ${cy - 5} V ${cy + 5}`, class: "fa-reg-mark" }));
   }
-  // Margin coordinate ticks & labels (A..F horizontal, 1..4 vertical)
+  // Margin coordinate ticks & labels (A..F horizontal, 1..5 vertical)
   const cols = ["A", "B", "C", "D", "E", "F"];
   for (let i = 0; i < cols.length; i++) {
     const x = Math.round(80 + i * 160);
     g.appendChild(svgEl("line", { x1: x, y1: 3, x2: x, y2: 8, class: "fa-margin-tick" }));
-    g.appendChild(svgEl("line", { x1: x, y1: 652, x2: x, y2: 657, class: "fa-margin-tick" }));
+    g.appendChild(svgEl("line", { x1: x, y1: 712, x2: x, y2: 717, class: "fa-margin-tick" }));
     g.appendChild(svgEl("text", { x: x + 4, y: 15, class: "fa-margin-coord" }, cols[i]));
   }
-  const rows = ["1", "2", "3", "4"];
+  const rows = ["1", "2", "3", "4", "5"];
   for (let i = 0; i < rows.length; i++) {
-    const y = Math.round(90 + i * 160);
+    const y = Math.round(90 + i * 145);
     g.appendChild(svgEl("line", { x1: 3, y1: y, x2: 8, y2: y, class: "fa-margin-tick" }));
     g.appendChild(svgEl("line", { x1: 952, y1: y, x2: 957, y2: y, class: "fa-margin-tick" }));
     g.appendChild(svgEl("text", { x: 11, y: y - 3, class: "fa-margin-coord" }, rows[i]));
   }
   // Minimal clean-room compass rose in bottom-right gutter
-  const rose = svgEl("g", { class: "fa-compass", transform: "translate(932, 626)" });
+  const rose = svgEl("g", { class: "fa-compass", transform: "translate(932, 686)" });
   rose.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 10, class: "fa-compass-ring" }));
   rose.appendChild(svgEl("polygon", { points: "0,-9 2.4,-2 0,0 -2.4,-2", class: "fa-compass-needle" }));
   rose.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 8, class: "fa-compass-ring" }));
@@ -611,7 +611,7 @@ function buildPlateChrome() {
   rose.appendChild(svgEl("text", { x: 0, y: -12, "text-anchor": "middle", class: "fa-compass-label" }, "N"));
   g.appendChild(rose);
   // Whisper-quiet dynamic colophon stamp in bottom-left margin (compact, zero overlap across all 3 views)
-  g.appendChild(svgEl("text", { id: "fa-plate-colophon", x: 16, y: 649, class: "fa-plate-colophon" }, ""));
+  g.appendChild(svgEl("text", { id: "fa-plate-colophon", x: 16, y: 709, class: "fa-plate-colophon" }, ""));
   return g;
 }
 
@@ -1062,7 +1062,7 @@ export async function initFrontierAtlas(scope = document) {
   const svg = svgEl("svg", {
     id: "fa-atlas-svg",
     class: "fa-svg",
-    viewBox: "0 0 960 660",
+    viewBox: "0 0 960 720",
     role: "region",
     "aria-label": t.svgAriaTerritories,
   });
@@ -1149,31 +1149,31 @@ export async function initFrontierAtlas(scope = document) {
   const quadrantLayer = svgEl("g", { id: "fa-layer-quadrant", class: "fa-bg-layer is-layer-hidden" });
   quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 24, width: 442, height: 302, rx: 3, class: "fa-quad-card fa-quad-pure" }));
   quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 24, width: 442, height: 302, rx: 3, class: "fa-quad-card fa-quad-frontier" }));
-  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 334, width: 442, height: 292, rx: 3, class: "fa-quad-card fa-quad-formal" }));
-  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 334, width: 442, height: 292, rx: 3, class: "fa-quad-card fa-quad-applied" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 46, y: 334, width: 442, height: 352, rx: 3, class: "fa-quad-card fa-quad-formal" }));
+  quadrantLayer.appendChild(svgEl("rect", { x: 496, y: 334, width: 442, height: 352, rx: 3, class: "fa-quad-card fa-quad-applied" }));
 
-  quadrantLayer.appendChild(svgEl("path", { d: "M 492 20 V 630 M 42 330 H 942", class: "fa-quad-crosshair" }));
+  quadrantLayer.appendChild(svgEl("path", { d: "M 492 20 V 690 M 42 330 H 942", class: "fa-quad-crosshair" }));
   quadrantLayer.appendChild(svgEl("circle", { cx: 492, cy: 330, r: 16, class: "fa-quad-reticle" }));
   quadrantLayer.appendChild(svgEl("circle", { cx: 492, cy: 330, r: 34, class: "fa-quad-reticle" }));
   for (let tx = 132; tx <= 852; tx += 90) {
     quadrantLayer.appendChild(svgEl("line", { x1: tx, y1: 326, x2: tx, y2: 334, class: "fa-quad-tick" }));
   }
-  for (let ty = 90; ty <= 570; ty += 80) {
+  for (let ty = 90; ty <= 650; ty += 80) {
     quadrantLayer.appendChild(svgEl("line", { x1: 488, y1: ty, x2: 496, y2: ty, class: "fa-quad-tick" }));
   }
   quadrantLayer.appendChild(svgEl("text", { x: 60, y: 46, class: "fa-quad-title" }, t.quadrants.pure));
   quadrantLayer.appendChild(svgEl("text", { x: 510, y: 46, class: "fa-quad-title" }, t.quadrants.frontier));
   quadrantLayer.appendChild(svgEl("text", { x: 60, y: 356, class: "fa-quad-title" }, t.quadrants.formal));
   quadrantLayer.appendChild(svgEl("text", { x: 510, y: 356, class: "fa-quad-title" }, t.quadrants.applied));
-  quadrantLayer.appendChild(svgEl("text", { x: 492, y: 646, "text-anchor": "middle", class: "fa-quad-axis-label" }, t.quadrants.axisX));
+  quadrantLayer.appendChild(svgEl("text", { x: 492, y: 706, "text-anchor": "middle", class: "fa-quad-axis-label" }, t.quadrants.axisX));
   quadrantLayer.appendChild(svgEl("text", { x: 26, y: 330, "text-anchor": "middle", transform: "rotate(-90 26 330)", class: "fa-quad-axis-label" }, t.quadrants.axisY));
   svg.appendChild(quadrantLayer);
 
-  // Layer C: Elevation bands (Ridge y=18..212, Mid-Slope y=224..432, Fog y=444..648) with nested hypsometric contours
+  // Layer C: Elevation bands (Ridge y=18..212, Mid-Slope y=224..432, Fog y=444..708) with nested hypsometric contours
   const elevationLayer = svgEl("g", { id: "fa-layer-elevation", class: "fa-bg-layer is-layer-hidden" });
   elevationLayer.appendChild(svgEl("rect", { x: 22, y: 18, width: 918, height: 194, rx: 3, class: "fa-zone-proved" }));
   elevationLayer.appendChild(svgEl("rect", { x: 22, y: 224, width: 918, height: 208, rx: 3, class: "fa-zone-bound" }));
-  elevationLayer.appendChild(svgEl("rect", { x: 22, y: 444, width: 918, height: 204, rx: 3, class: "fa-zone-fog" }));
+  elevationLayer.appendChild(svgEl("rect", { x: 22, y: 444, width: 918, height: 264, rx: 3, class: "fa-zone-fog" }));
 
   // Nested organic contour isolines (pure framing, explicitly non-metric)
   const contourPaths = [
@@ -1186,13 +1186,14 @@ export async function initFrontierAtlas(scope = document) {
     ["M 22 438 Q 260 450 540 432 T 940 438", "fa-contour-line"],
     ["M 22 478 Q 290 462 560 486 T 940 470", "fa-topo-contour"],
     ["M 22 572 Q 310 598 590 568 T 940 584", "fa-topo-contour"],
+    ["M 22 642 Q 260 666 520 638 T 940 656", "fa-topo-contour"],
   ];
   for (const [d, cls] of contourPaths) {
     elevationLayer.appendChild(svgEl("path", { d, class: cls }));
   }
   // Left-edge vertical survey ruler with benchmark triangles (▲)
-  elevationLayer.appendChild(svgEl("line", { x1: 15, y1: 28, x2: 15, y2: 638, class: "fa-elev-ruler" }));
-  for (const ty of [112, 326, 540]) {
+  elevationLayer.appendChild(svgEl("line", { x1: 15, y1: 28, x2: 15, y2: 698, class: "fa-elev-ruler" }));
+  for (const ty of [112, 326, 572]) {
     elevationLayer.appendChild(svgEl("polygon", { points: `15,${ty - 4} 19,${ty + 3} 11,${ty + 3}`, class: "fa-elev-tri" }));
   }
   elevationLayer.appendChild(svgEl("text", { x: 34, y: 38, class: "fa-zone-label" }, t.zones.ridge));
@@ -1231,7 +1232,7 @@ export async function initFrontierAtlas(scope = document) {
     const mx = (srcPos.x + dstPos.x) / 2;
     const my = (srcPos.y + dstPos.y) / 2;
     const tx = Math.max(16, Math.min(944 - 224, Math.round(mx - 112)));
-    const ty = my > 90 ? Math.max(16, Math.round(my - boxH - 12)) : Math.min(644 - boxH, Math.round(my + 16));
+    const ty = my > 90 ? Math.max(16, Math.round(my - boxH - 12)) : Math.min(704 - boxH, Math.round(my + 16));
     tooltipEl.setAttribute("transform", `translate(${tx}, ${ty})`);
     tooltipEl.classList.remove("is-hidden");
   };

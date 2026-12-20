@@ -2,7 +2,7 @@
 """Deterministic validator for The Frontier Atlas (data/frontier_atlas.json).
 
 Enforces:
-  - Schema shape, unique IDs, coordinate bounds (960x580), and minimum node spacing (>= 52 units)
+  - Schema shape, unique IDs, coordinate bounds (960x720), and minimum node spacing (>= 52 units)
   - Strict epistemic state enums, origin tags, representation tags, and typed edge enums (no "unlocks")
   - PROVED_MEASURED nodes require formal_proof, exact_certificate, or replicated_measurement
   - OPEN_FRONTIER / CONJECTURE_PROPOSED nodes require barrier_en, barrier_es, and >= 1 failure entry
@@ -98,8 +98,8 @@ ELEVATION_BANDS = {
     "PROVED_MEASURED": (60, 212),
     "BOUND_CONSTRUCTED": (224, 432),
     "SINGLE_RESULT_LEAD": (224, 432),
-    "CONJECTURE_PROPOSED": (444, 615),
-    "OPEN_FRONTIER": (444, 615),
+    "CONJECTURE_PROPOSED": (444, 675),
+    "OPEN_FRONTIER": (444, 675),
 }
 
 
@@ -230,9 +230,9 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
             or not isinstance(x, (int, float))
             or not isinstance(y, (int, float))
             or not (math.isfinite(float(x)) and math.isfinite(float(y)))
-            or not (55 <= x <= 905 and 60 <= y <= 615)
+            or not (55 <= x <= 905 and 60 <= y <= 675)
         ):
-            errors.append(f"{nid}: coordinates ({x!r}, {y!r}) outside safe viewBox [55..905, 60..615]")
+            errors.append(f"{nid}: coordinates ({x!r}, {y!r}) outside safe viewBox [55..905, 60..675]")
         else:
             if isinstance(state, str) and state in ELEVATION_BANDS:
                 ymin, ymax = ELEVATION_BANDS[state]
@@ -262,9 +262,9 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
             or not isinstance(qx, (int, float))
             or not isinstance(qy, (int, float))
             or not (math.isfinite(float(qx)) and math.isfinite(float(qy)))
-            or not (46 <= qx <= 938 and 76 <= qy <= 626)
+            or not (46 <= qx <= 938 and 76 <= qy <= 686)
         ):
-            errors.append(f"{nid}: quadrant coordinates ({qx!r}, {qy!r}) outside safe viewBox [46..938, 76..626]")
+            errors.append(f"{nid}: quadrant coordinates ({qx!r}, {qy!r}) outside safe viewBox [46..938, 76..686]")
         else:
             qcoords.append((nid, float(qx), float(qy), str(code or ""), str(node.get("short_en") if isinstance(node.get("short_en"), str) else ""), str(node.get("short_es") if isinstance(node.get("short_es"), str) else "")))
 
@@ -458,8 +458,8 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
         for lang_tag, short_a in (("en", en_a), ("es", es_a)):
             wa = max(76.0, len(f"{code_a} · {short_a}") * 7.2 + 12.0)
             ax0, ax1 = ax - wa / 2.0, ax + wa / 2.0
-            if ax0 < 46.0 or ax1 > 938.0 or ay + 35.0 > 626.0:
-                errors.append(f"quadrant clip ({lang_tag}): {id_a} pill outside [46..938, 76..626]")
+            if ax0 < 46.0 or ax1 > 938.0 or ay + 35.0 > 686.0:
+                errors.append(f"quadrant clip ({lang_tag}): {id_a} pill outside [46..938, 76..686]")
         for j in range(i + 1, len(qcoords)):
             id_b, bx, by, code_b, en_b, es_b = qcoords[j]
             dist = math.hypot(ax - bx, ay - by)
