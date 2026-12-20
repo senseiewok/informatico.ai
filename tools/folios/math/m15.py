@@ -8,17 +8,21 @@ PILLAR = 'math'
 
 _SCITE = {
     'doi': '10.1112/plms/s2-30.1.264',
-    'fetched_on': '2026-11-21',
-    'citing_publications': 2255,
+    'fetched_on': '2026-12-20',
+    'citing_publications': 2586,
+    'total_smart_citations': 891,
     'supporting': 4,
-    'mentioning': 845,
+    'mentioning': 871,
     'contrasting': 0,
+    'unclassified': 16,
     'retracted': False,
     'summary': (
         'Scite Smart Citation Index entry for Ramsey 1930, "On a Problem of Formal Logic" '
-        '(Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264), fetched 2026-11-21: '
-        '2,255 citing publications (4 supporting, 845 mentioning, 0 contrasting) and no retraction notice. '
-        'These counts describe that foundational paper, not this folio.'
+        '(Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264) '
+        '[observed: Scite ML citation classification, accessed 2026-12-20]: '
+        '2,586 citing publications and 891 classified citation statements '
+        '(4 supporting, 871 mentioning, 0 contrasting, 16 unclassified), with no retraction notice. '
+        'These counts describe that paper, not this folio.'
     ),
 }
 
@@ -180,8 +184,10 @@ FOLIO = {
                 'n_1(k, p) at k = 3 (n_1 = 3 across [0.20, 0.80]) and k = 4 (n_1 = 6 across [0.40, 0.60]).'
             ),
             (
-                'Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, '
-                'and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.'
+                'Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity >= 2), and check lower '
+                'witnesses R(3, 4) > 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) > 17 (self-complementary Paley P(17) '
+                'over F_17), noting that matching upper bounds R(3, 4) <= 9 and R(4, 4) <= 18 are restated classical '
+                'degree arguments rather than enumerated checks.'
             ),
             (
                 'Keep R(5, 5) explicitly labeled OPEN inside [43, 46] (Exoo 1989; Angeltveit & McKay 2026) and state the '
@@ -226,50 +232,45 @@ LONGFORM_DATA = {
     'act1_title': 'Act I — Cool Fact & Human Story: Seventeen Brass Pins, Coin Flips, and an Eighty-Eight-Year Ceiling',
     'act1_dropcap': (
         'Seventeen brass pins stand in a circle on an ash pegboard, linked across every pair by taut crimson or indigo '
-        'silk threads. Inspect all two thousand three hundred eighty quartets of pins and not one quartet shares a '
-        'single thread color. Add an eighteenth pin, however, and every possible lacing contains at least one solid '
-        'crimson quartet or one solid indigo quartet. Frank Plumpton Ramsey showed in nineteen thirty that such '
-        'monochromatic order is unavoidable in general, and Robert Greenwood and Andrew Gleason settled this '
-        'eighteen-pin quartet threshold in nineteen fifty-five. Yet finding the threshold for five pins has resisted '
-        'search for decades: today mathematicians know only that the five-pin threshold sits at forty-three, '
-        'forty-four, forty-five, or forty-six. For general clique size k, Paul Erdős showed in nineteen forty-seven '
-        'that tossing a fair coin for each thread yields exponential lower base √2, showing that a clique-free '
-        'coloring exists without exhibiting one.'
+        'silk threads. Inspect all two thousand three hundred eighty quartets of pins, and not one quartet shares a '
+        'single thread color. Add an eighteenth pin, however, and every possible lacing holds at least one solid '
+        'crimson quartet or one solid indigo quartet. Frank Plumpton Ramsey showed in nineteen thirty that '
+        'monochromatic order becomes unavoidable in large enough colored networks. Robert Greenwood and Andrew Gleason '
+        'settled this eighteen-pin quartet threshold in nineteen fifty-five. Yet the five-pin threshold still resists '
+        'exhaustive search, sitting today at forty-three, forty-four, forty-five, or forty-six. For any target group '
+        'size, Paul Erdős showed in nineteen forty-seven that fair coin flips yield an exponential lower base equal to '
+        'the square root of two. Randomness thus shows a valid coloring exists without exhibiting one.'
     ),
     'act1_plain_bridge': (
         'In plain words, gather six strangers in a room. Either three of them have all met before, or three of them '
         'are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a '
         'single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that '
-        'cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For clusters of four dots, '
-        'seventeen dots can dodge every four-dot group, while eighteen dots force one. For clusters of five dots, all '
-        'modern computers have narrowed the tipping point to four whole numbers between forty-three and forty-six. At '
-        'large cluster sizes, nobody knows the growth rate, though a book method posted as a preprint in 2023—eighty-eight '
-        'years after the 1935 upper bound—and published in 2026 pushed the upper ceiling downward by an exponential step.'
+        'cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For four dots, seventeen '
+        'dots can dodge every single-color group, while eighteen dots force one. For five dots, modern computers have '
+        'narrowed the tipping point to integers from forty-three to forty-six. At large cluster sizes, nobody knows '
+        'the asymptotic growth rate. Still, a book method posted in 2023—eighty-eight years after the 1935 bound—and '
+        'published in 2026 lowered the exponential ceiling.'
     ),
     'act1_body': (
-        'Ramsey introduced his theorem in Proceedings of the London Mathematical Society while studying decision '
+        'Ramsey published his theorem in Proceedings of the London Mathematical Society while studying decision '
         'procedures in formal logic (1930, DOI 10.1112/plms/s2-30.1.264). Five years later, Paul Erdős and George '
-        'Szekeres (1935) gave a finite graph version in a paper on a combinatorial problem in geometry. '
-        'By picking one pivot vertex and splitting its neighbors into red neighbors and blue neighbors, '
-        'they bounded each threshold by the sum of two smaller thresholds, yielding a central binomial ceiling that '
-        'grows near powers of four. Twelve years after that, Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1) flipped '
-        'the problem upside down: instead of building a clever coloring by hand, he colored every edge independently by '
-        'a fair coin toss and summed the average count of monochromatic cliques. Whenever that average stays below one, '
-        'a valid coloring exists even if nobody can point to it.'
+        'Szekeres (1935) gave a finite graph version in a geometry paper. They picked one pivot vertex and split its '
+        'neighbors into red and blue sets, bounding each threshold by the sum of two smaller ones near powers of four. '
+        'In 1947, Erdős (DOI 10.1090/S0002-9904-1947-08785-1) inverted the search: he colored every edge by a fair '
+        'coin toss and summed expected monochromatic cliques. Whenever that average stays below one, a clique-free '
+        'coloring exists.'
     ),
     'act1_stakes': (
-        'For small cliques, algebraic symmetry outran random coin tosses. Robert Greenwood and Andrew Gleason (1955, '
-        'DOI 10.4153/CJM-1955-001-4) built a seventeen-vertex coloring from quadratic residues modulo seventeen that '
-        'settled the four-clique number at eighteen, while Adolph Goodman (1959, DOI 10.1080/00029890.1959.11989408) '
-        'counted monochromatic triangles directly from vertex degrees. Brendan McKay and Stanisław Radziszowski (1995, '
-        'DOI 10.1002/jgt.3190190304) settled the mixed four-versus-five threshold at twenty-five. On symmetric '
-        'five-cliques, Geoffrey Exoo (1989, DOI 10.1002/jgt.3190130113) found a forty-two-vertex coloring and Vigleik '
-        'Angeltveit and Brendan McKay (2026, DOI 10.1002/jgt.70029) lowered the upper ceiling to forty-six via linear '
-        'programming and independent computer checks. Asymptotically, Joel Spencer (1975, DOI 10.1016/0097-3165(75)90071-0) '
-        'doubled Erdős’s random floor, while Andrew Thomason (1988, DOI 10.1002/jgt.3190120406), David Conlon (2009, '
-        'DOI 10.4007/annals.2009.170.941), and Ashwin Sah (2023, DOI 10.1215/00127094-2022-0048) shaved sub-exponential '
-        'factors off powers of four before Marcelo Campos, Simon Griffiths, Robert Morris, and Julian Sahasrabudhe '
-        '(2026, DOI 10.4007/annals.2026.203.3.4) lowered the exponential base itself below four.'
+        'For small cliques, algebraic symmetry outran coin tosses. Greenwood and Gleason (1955, '
+        'DOI 10.4153/CJM-1955-001-4) built a seventeen-vertex quadratic-residue coloring settling four-cliques at '
+        'eighteen, and Adolph Goodman (1959, DOI 10.1080/00029890.1959.11989408) counted triangles from vertex '
+        'degrees. Brendan McKay and Stanisław Radziszowski (1995, DOI 10.1002/jgt.3190190304) pinned four-versus-five '
+        'at twenty-five. For five-cliques, Geoffrey Exoo (1989, DOI 10.1002/jgt.3190130113) found a forty-two-vertex '
+        'coloring, and Vigleik Angeltveit and McKay (2026, DOI 10.1002/jgt.70029) cut the ceiling to forty-six. '
+        'Asymptotically, Joel Spencer (1975, DOI 10.1016/0097-3165(75)90071-0) doubled Erdős’s floor. Andrew Thomason '
+        '(1988, DOI 10.1002/jgt.3190120406), David Conlon (2009, DOI 10.4007/annals.2009.170.941), and Ashwin Sah '
+        '(2023, DOI 10.1215/00127094-2022-0048) shaved sub-exponential factors before Marcelo Campos, Simon Griffiths, '
+        'Robert Morris, and Julian Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) pushed the base below four.'
     ),
     'pullquote': (
         '"Tossing a fair coin for every edge gives exponential lower base √2, showing that a clique-free coloring '
@@ -315,12 +316,11 @@ LONGFORM_DATA = {
     ],
     'act2_title': 'Act II — Cross-Field Intuition: Switchboard Patch Cords, Convex Coin Bias & Book Subgraphs',
     'act2_analogy': (
-        'Everyday analogy: Consider an old telephone switchboard where every pair of jacks is linked by either a '
-        'crimson patch cord or an indigo patch cord. An operator scanning for a tangled group of five mutually '
-        'cross-patched jacks pulls one master jack and sorts its remaining cords into a crimson bundle and an indigo '
-        'bundle; whichever bundle holds at least half the board becomes the next search pool. A newer strategy instead builds, one jack at a time, a small group of mutually crimson jacks (the spine) that all share one large crimson neighborhood (the pages): a combinatorial book. Where the '
-        'analogy stops: physical patch cords sit on a small fixed panel, whereas graph neighborhoods lose half their '
-        'vertices at each balanced step and shift edge density dynamically across dozens of recursive stages.'
+        'On an old telephone switchboard, every pair of jacks is linked by a crimson or an indigo patch cord. '
+        'An operator hunting five mutually cross-patched jacks pulls one master jack and splits its cords into '
+        'crimson and indigo bundles; the larger half becomes the next pool. A newer book strategy instead grows a '
+        'small crimson spine sharing one wide crimson page pool. Where the analogy stops: physical cords sit on a '
+        'fixed panel, whereas graph neighborhoods halve at balanced steps and shift edge density recursively.'
     ),
     'act2_plain_primer': (
         'Our interactive Ramsey workbench has two controls and mirrors, in the browser, the arithmetic of our rational Python verifier. The first '
@@ -476,10 +476,10 @@ LONGFORM_DATA = {
         '            <text x="156" y="176" font-size="8.8" fill="var(--tp-verdigris)">Floor n_1(k, p) + 1</text>\n'
         '            <line x1="366" y1="24" x2="366" y2="192" stroke="currentColor" stroke-opacity="0.2"/>\n'
         '            <text x="378" y="20" font-size="10.2" font-weight="600" fill="currentColor">Small Witnesses &amp; Open R(5, 5)</text>\n'
-        '            <rect x="378" y="36" width="194" height="62" rx="6" fill="var(--tp-stone)" fill-opacity="0.28" stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
+        '            <rect x="378" y="36" width="288" height="62" rx="6" fill="var(--tp-stone)" fill-opacity="0.28" stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
         '            <text id="tp-m15-status-lbl" x="388" y="58" font-size="8.6" font-weight="600" fill="var(--tp-prussian)">k = 5, p = 0.50: floor ≥ 12 · C(8,4) = 70</text>\n'
-        '            <text x="388" y="78" font-size="8.6" fill="var(--tp-verdigris)">Paley P(17): SRG(17,8,3,4) → R(4,4) = 18</text>\n'
-        '            <rect x="378" y="112" width="194" height="58" rx="6" fill="var(--tp-verdigris)" fill-opacity="0.12" stroke="var(--tp-verdigris)" stroke-width="1.4"/>\n'
+        '            <text x="388" y="78" font-size="8.6" fill="var(--tp-verdigris)">Paley P(17) + 2·R(3,4): R(4,4) = 18</text>\n'
+        '            <rect x="378" y="112" width="288" height="58" rx="6" fill="var(--tp-verdigris)" fill-opacity="0.12" stroke="var(--tp-verdigris)" stroke-width="1.4"/>\n'
         '            <text x="388" y="134" font-size="8.8" font-weight="600" fill="var(--tp-prussian)">Open R(5, 5) ∈ [43, 46] · K_6 min K_3 = 2</text>\n'
         '            <text x="388" y="154" font-size="8.6" fill="var(--tp-minium)">Root base: √2 ≤ lim inf ≤ lim sup ≤ 4 − ε</text>\n'
         '            <text x="48" y="206" font-size="10" fill="var(--tp-verdigris)">Rational Fraction &amp; 32,768 K_6 checks · Recomputed offline by verify_m15_ramsey_bounds.py</text>\n'
@@ -488,18 +488,11 @@ LONGFORM_DATA = {
 }
 
 PLATE_CAPTION = {
-    'alt': (
-        'Conceptual visualization imagining what a seventeen-pin circular ash-wood pegboard for two-color Ramsey '
-        'graph theory would look like: seventeen turned solid-brass pins laced with taut crimson-terracotta and '
-        'Prussian-indigo silk threads beside two wooden thread spools and antique brass dividers on cream archival '
-        'vellum over dark slate (artistic impression, not a measured physical specimen; exact structure and '
-        'specifications are kept strictly intact in the deterministic Plate below)'
-    ),
+    'alt': 'Wooden disk with pegs around its edge and red and dark threads strung across, beside spools and compasses.',
     'caption': (
-        'Conceptual Vision Plate M.15-V (Imagining What It Would Look Like) · Conceptual visualization imagining '
-        'what a seventeen-pin circular pegboard laced with crimson and Prussian-indigo silk threads would look like '
-        '(artistic impression, not a measured structure or specification; exact structure and specifications are kept '
-        'strictly intact in the deterministic Plate M.15-A and verify_m15_ramsey_bounds.py below).'
+        'Conceptual Vision Plate M.15-V (Imagining What It Would Look Like) · Artistic impression of a seventeen-pin '
+        'circular pegboard laced with crimson and indigo threads (not a measured structure or specification; bounds '
+        'and structure live in Plate M.15-A and verify_m15_ramsey_bounds.py below).'
     ),
 }
 
@@ -535,15 +528,14 @@ ES_TRANSLATION = {
         'sin embargo, para grupos de cinco personas el umbral sigue abierto entre cuarenta y tres y cuarenta y seis.'
     ),
     'plain_es': (
-        'En palabras sencillas, reúnan a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o '
-        'bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintan de rojo o azul cada enlace '
+        'En palabras sencillas, reúne a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o '
+        'bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace '
         'entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto '
         'puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. '
-        'Para grupos de cuatro puntos, diecisiete puntos logran esquivar cada cuarteto monocromático, pero dieciocho '
-        'puntos fuerzan uno. Para grupos de cinco puntos, las computadoras actuales han acotado el umbral a cuatro '
-        'enteros entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de crecimiento, '
-        'aunque el método del libro—difundido como preprint en 2023, ochenta y ocho años después de la cota de 1935, '
-        'y publicado en 2026—redujo exponencialmente ese techo superior.'
+        'Para cuatro puntos, diecisiete puntos esquivan cada cuarteto monocromático, pero dieciocho puntos fuerzan '
+        'uno. Para cinco puntos, las computadoras actuales han acotado el umbral entre cuarenta y tres y cuarenta y '
+        'seis. En tamaños grandes nadie conoce la tasa de crecimiento. Aun así, el método del libro—difundido en '
+        '2023, ochenta y ocho años tras la cota de 1935, y publicado en 2026—bajó ese techo exponencialmente.'
     ),
     'deep_es': (
         'En el argumento probabilístico de Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1), que da una cota inferior para los números de Ramsey (1930, DOI 10.1112/plms/s2-30.1.264), colorear cada arista de K_n en rojo con probabilidad p produce un '
@@ -565,19 +557,54 @@ ES_TRANSLATION = {
         'R(3, 4) > 8 en Z_8 y R(4, 4) > 17 mediante P(17) (con las cotas superiores clásicas enunciadas, no comprobadas '
         'por máquina), evalúa pisos racionales de Erdős y expone las brechas abiertas en R(5, 5) y en [√2, 4 − ε].'
     ),
- 'act1_dropcap_es': 'Diecisiete pines de latón están dispuestos en círculo sobre un tablero de madera de fresno, conectados entre cada par por hilos de seda tensos en colores carmesí o índigo. Si revisas los dos mil trescientos ochenta cuartetos de pines, notarás que ni un solo cuarteto comparte un mismo color de hilo. Sin embargo, al añadir un decimoctavo pin, cualquier forma de entrelazarlos contendrá al menos un cuarteto completamente carmesí o uno completamente índigo. Frank Plumpton Ramsey demostró en mil novecientos treinta que este tipo de orden monocromático es inevitable en general, y Robert Greenwood y Andrew Gleason definieron este umbral de dieciocho pines para los cuartetos en mil novecientos cincuenta y cinco. No obstante, encontrar el umbral para cinco pines ha resistido la búsqueda durante décadas: hoy los matemáticos solo saben que el umbral de cinco pines se encuentra entre cuarenta y tres, cuarenta y cuatro, cuarenta y cinco o cuarenta y seis. Para un tamaño de clique k general, Paul Erdős demostró en mil novecientos cuarenta y siete que lanzar una moneda justa para cada hilo produce una base inferior exponencial √2, probando que existe un coloreo libre de cliques sin necesidad de exhibir uno.',
- 'act1_body_es': 'Ramsey presentó su teorema en Proceedings of the London Mathematical Society mientras estudiaba procedimientos de decisión en lógica formal (1930, DOI 10.1112/plms/s2-30.1.264). Cinco años después, Paul Erdős y George Szekeres (1935) propusieron una versión de grafo finito en un artículo sobre un problema combinatorio en geometría. Al elegir un vértice pivote y dividir sus vecinos en vecinos rojos y vecinos azules, limitaron cada umbral mediante la suma de dos umbrales más pequeños, resultando en un techo binomial central que crece cerca de potencias de cuatro. Doce años más tarde, Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1) le dio la vuelta al problema: en lugar de construir un coloreo ingenioso a mano, coloreó cada arista de forma independiente mediante el lanzamiento de una moneda justa y sumó el conteo promedio de cliques monocromáticos. Siempre que ese promedio se mantenga por debajo de uno, existe un coloreo válido, aunque nadie pueda señalarlo.',
- 'act1_stakes_es': 'Para cliques pequeños, la simetría algebraica superó a los lanzamientos aleatorios de moneda. Robert Greenwood y Andrew Gleason (1955, DOI 10.4153/CJM-1955-001-4) construyeron un coloreo de diecisiete vértices a partir de residuos cuadráticos módulo diecisiete que fijó el número de clique de cuatro en dieciocho, mientras que Adolph Goodman (1959, DOI 10.1080/00029890.1959.11989408) contó los triángulos monocromáticos directamente desde los grados de los vértices. Brendan McKay y Stanisław Radziszowski (1995, DOI 10.1002/jgt.3190190304) definieron el umbral mixto de cuatro contra cinco en veinticinco. En cuanto a los cliques simétricos de cinco, Geoffrey Exoo (1989, DOI 10.1002/jgt.3190130113) encontró un coloreo de cuarenta y dos vértices, y Vigleik Angeltveit y Brendan McKay (2026, DOI 10.1002/jgt.70029) bajaron el techo superior a cuarenta y seis mediante programación lineal y verificaciones computacionales independientes. Asintóticamente, Joel Spencer (1975, DOI 10.1016/0097-3165(75)90071-0) duplicó el piso aleatorio de Erdős, mientras que Andrew Thomason (1988, DOI 10.1002/jgt.3190120406), David Conlon (2009, DOI 10.4007/annals.2009.170.941) y Ashwin Sah (2023, DOI 10.1215/00127094-2022-0048) eliminaron factores subexponenciales de las potencias de cuatro antes de que Marcelo Campos, Simon Griffiths, Robert Morris y Julian Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) bajaran la base exponencial misma por debajo de cuatro.',
- 'pullquote_es': '"Lanzar una moneda justa para cada arista da una base inferior exponencial √2, demostrando que existe un coloreo libre de cliques sin necesidad de exhibirlo, mientras que diecisiete pines de latón módulo diecisiete definen los cliques de cuatro mediante simetría cuadrática".',
- 'act2_analogy_es': 'Imagina una antigua central telefónica donde cada par de conectores está unido por un cable de parcheo carmesí o uno índigo. Un operador que busca un grupo enredado de cinco conectores conectados mutuamente extrae un conector maestro y clasifica los cables restantes en un haz carmesí y un haz índigo; el haz que contenga al menos la mitad del tablero se convierte en el siguiente grupo de búsqueda. Una estrategia más reciente construye, conector por conector, un grupo pequeño de conectores mutuamente carmesíes (la columna vertebral) que comparten un vecindario carmesí amplio (las páginas): un libro combinatorio. Aquí termina la analogía: los cables de parcheo físicos están en un panel pequeño y fijo, mientras que los vecindarios de grafos pierden la mitad de sus vértices en cada paso equilibrado y cambian la densidad de aristas dinámicamente a través de docenas de etapas recursivas.',
+ 'act1_dropcap_es': (
+     'Diecisiete pines de latón forman un círculo sobre un tablero de fresno, unidos entre cada par por hilos tensos '
+     'en carmesí o índigo. Si revisas los dos mil trescientos ochenta cuartetos de pines, verás que ningún cuarteto '
+     'comparte un solo color de hilo. Al añadir un decimoctavo pin, cualquier tejido contiene al menos un cuarteto '
+     'todo carmesí o uno todo índigo. Frank Plumpton Ramsey mostró en mil novecientos treinta que ese orden de un '
+     'solo color es inevitable en redes grandes. Robert Greenwood y Andrew Gleason fijaron este umbral de dieciocho '
+     'pines para cuartetos en mil novecientos cincuenta y cinco. En cambio, el umbral para cinco pines sigue abierto '
+     'en cuarenta y tres, cuarenta y cuatro, cuarenta y cinco o cuarenta y seis. Para cualquier tamaño de grupo, Paul '
+     'Erdős mostró en mil novecientos cuarenta y siete que monedas justas dan una base inferior igual a la raíz '
+     'cuadrada de dos. Así el azar muestra que existe un coloreo válido sin exhibirlo.'
+ ),
+ 'act1_body_es': (
+     'Ramsey publicó su teorema en Proceedings of the London Mathematical Society al estudiar procedimientos de '
+     'decisión en lógica formal (1930, DOI 10.1112/plms/s2-30.1.264). Cinco años después, Paul Erdős y George Szekeres '
+     '(1935) dieron una versión finita en geometría. Al elegir un vértice pivote y dividir sus vecinos en rojos y '
+     'azules, acotaron cada umbral con dos umbrales menores cerca de potencias de cuatro. En 1947, Erdős '
+     '(DOI 10.1090/S0002-9904-1947-08785-1) invirtió la búsqueda: coloreó cada arista lanzando una moneda justa y sumó '
+     'el promedio de cliques monocromáticos. Cuando ese promedio queda bajo uno, existe un coloreo libre de cliques.'
+ ),
+ 'act1_stakes_es': (
+     'Para cliques pequeños, la simetría algebraica superó al azar. Greenwood y Gleason (1955, '
+     'DOI 10.4153/CJM-1955-001-4) construyeron un coloreo de diecisiete vértices con residuos cuadráticos que fijó '
+     'los cuartetos en dieciocho, y Adolph Goodman (1959, DOI 10.1080/00029890.1959.11989408) contó triángulos desde '
+     'los grados. Brendan McKay y Stanisław Radziszowski (1995, DOI 10.1002/jgt.3190190304) fijaron cuatro contra '
+     'cinco en veinticinco. En cinco-cliques, Geoffrey Exoo (1989, DOI 10.1002/jgt.3190130113) halló un coloreo de '
+     'cuarenta y dos vértices, y Vigleik Angeltveit y McKay (2026, DOI 10.1002/jgt.70029) bajaron el techo a cuarenta '
+     'y seis. Asintóticamente, Joel Spencer (1975, DOI 10.1016/0097-3165(75)90071-0) duplicó el piso de Erdős. Andrew '
+     'Thomason (1988, DOI 10.1002/jgt.3190120406), David Conlon (2009, DOI 10.4007/annals.2009.170.941) y Ashwin Sah '
+     '(2023, DOI 10.1215/00127094-2022-0048) redujeron factores subexponenciales antes de que Marcelo Campos, Simon '
+     'Griffiths, Robert Morris y Julian Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) bajaran la base bajo cuatro.'
+ ),
+ 'pullquote_es': '"Lanzar una moneda justa para cada arista da una base inferior exponencial √2, mostrando que existe un coloreo libre de cliques sin necesidad de exhibirlo, mientras que diecisiete pines de latón módulo diecisiete fijan los cliques de cuatro mediante simetría cuadrática".',
+ 'act2_analogy_es': (
+     'En una antigua central telefónica, cada par de conectores está unido por un cable carmesí o índigo. Quien busca '
+     'cinco conectores mutuamente unidos toma un conector maestro y separa sus cables en haces carmesí e índigo; la '
+     'mitad mayor pasa a la siguiente ronda. El método del libro construye en cambio un pequeño lomo carmesí con un '
+     'amplio vecindario común de páginas. Dónde termina la analogía: los cables físicos ocupan un panel fijo, '
+     'mientras que los vecindarios del grafo pierden la mitad de sus vértices en pasos equilibrados y cambian de '
+     'densidad recursivamente.'
+ ),
  'act2_plain_primer_es': 'Nuestro banco de trabajo interactivo de Ramsey tiene dos controles y refleja, en el navegador, la aritmética de nuestro verificador racional de Python. El primer deslizador ajusta el Tamaño Objetivo del Clique desde tres hasta diez vértices, avanzando desde los números ya establecidos de cliques de tres y cuatro, pasando por la ventana abierta de cliques de cinco y entrando en el territorio asintótico donde solo se conocen límites exponenciales. El segundo deslizador ajusta la Densidad de Aristas Rojas entre el veinte por ciento y el ochenta por ciento en pasos del cinco por ciento, para que veas cómo sesgar un coloreo aleatorio para alejarlo del equilibrio cincuenta-cincuenta acelera los cliques mayoritarios y reduce el tamaño máximo del grafo cuyo conteo esperado de cliques monocromáticos se mantiene por debajo de uno.',
  'act2_intuition_es': 'Sea K_n el grafo completo de n vértices con C(n, 2) aristas, donde cada una se colorea de rojo con probabilidad p y de azul con probabilidad 1 − p de forma independiente. Un subconjunto fijo de k vértices abarca m = C(k, 2) = k(k − 1)/2 aristas, por lo que forma una K_k roja con probabilidad p^m y una K_k azul con probabilidad (1 − p)^m. Por la linealidad de la esperanza —que se mantiene aunque los subconjuntos de k vértices se solapen y compartan aristas—, el número esperado de cliques monocromáticas es E[X_k(n, p)] = C(n, k)[p^m + (1 − p)^m]. Debido a que X_k toma valores enteros no negativos, una desigualdad estricta E[X_k(n, p)] < 1 obliga a que Pr(X_k = 0) > 0, lo que significa que al menos una coloración rojo-azul de K_n tiene cero K_k monocromáticas y, por lo tanto, R(k, k) ≥ n + 1. Fíjate por qué la desigualdad estricta < 1 es esencial: para k = 3, n = 4 y p = 0.50, E[X_3(4, 0.50)] = 4 × (1/8 + 1/8) = 1, lo cual todavía permite una coloración de K_4 con cero triángulos monocromáticos (como un ciclo rojo C_4 con diagonales azules); sin embargo, E ≤ 1 por sí solo no puede descartar una distribución constante en uno sin inspeccionar momentos superiores o presentar un testigo explícito.',
- 'act2_deepening_es': 'Al derivar φ_m(p) = p^m + (1 − p)^m dos veces, obtenemos φ_m″(p) = m(m − 1)[p^(m−2) + (1 − p)^(m−2)] > 0 para m = C(k, 2) ≥ 3, por lo que φ_m es estrictamente convexa en [0, 1] con un mínimo único 2^(1−m) en p = 1/2. Usando la cota de Stirling C(n, k) ≤ n^k / k! < (1 / √(2πk)) (en/k)^k, al fijar p = 1/2 obtenemos E[X_k(n, 1/2)] < 2 / √(2πk) < 1 para todo k ≥ 3 siempre que n ≤ (1/(e√2)) k 2^(k/2), anclando la base de Erdős de 1947 en √2 ≈ 1.414214; Spencer (1975) aplicó el Lema Local de Lovász simétrico a subconjuntos de k vértices débilmente dependientes que comparten al menos dos vértices, duplicando el prefactor inferior a (√2/e) k 2^(k/2). Por el lado superior, Erdős–Szekeres avanza un vértice a la vez, reduciendo a la mitad el conjunto remanente en el peor de los casos y produciendo C(2k − 2, k − 1) < 4^(k−1). Campos, Griffiths, Morris y Sahasrabudhe (2026) introdujeron un algoritmo de libro que, sin usar cuasialgebraicidad, construye un libro monocromático grande (una clique unida en un solo color a un conjunto común de vértices) paso a paso mediante etapas de rojo, azul-grande y aumento de densidad, resultando en R(k, k) ≤ (4 − ε)^k para una constante positiva ε > 0.',
- 'act4_human_ai_es': 'Dos ideas contrastantes atraviesan estas cotas: el método probabilístico (Erdős 1947; Folio M.03), que demuestra que existe una coloración libre de cliques mediante el promedio de coloraciones aleatorias, y los testigos algebraicos explícitos, como los grafos de residuos cuadráticos de Paley (Greenwood & Gleason 1955). En instancias finitas de Ramsey, la programación lineal y las verificaciones computacionales de casos extensos reducen los umbrales pequeños restantes, como en la cota superior de Angeltveit y McKay de 2026, R(5, 5) ≤ 46 (DOI 10.1002/jgt.70029).',
+ 'act2_deepening_es': 'Al derivar φ_m(p) = p^m + (1 − p)^m dos veces, obtenemos φ_m″(p) = m(m − 1)[p^(m−2) + (1 − p)^(m−2)] > 0 para m = C(k, 2) ≥ 3, por lo que φ_m es estrictamente convexa en [0, 1] con un mínimo único 2^(1−m) en p = 1/2. Usando la cota de Stirling C(n, k) ≤ n^k / k! < (1 / √(2πk)) (en/k)^k, al fijar p = 1/2 obtenemos E[X_k(n, 1/2)] < 2 / √(2πk) < 1 para todo k ≥ 3 siempre que n ≤ (1/(e√2)) k 2^(k/2), anclando la base de Erdős de 1947 en √2 ≈ 1.414214; Spencer (1975) aplicó el Lema Local de Lovász simétrico a subconjuntos de k vértices débilmente dependientes que comparten al menos dos vértices, duplicando el prefactor inferior a (√2/e) k 2^(k/2). Por el lado superior, Erdős–Szekeres avanza un vértice a la vez, reduciendo a la mitad el conjunto remanente en el peor de los casos y produciendo C(2k − 2, k − 1) < 4^(k−1). Campos, Griffiths, Morris y Sahasrabudhe (2026) introdujeron un algoritmo de libro que, sin usar cuasialeatoriedad, construye un libro monocromático grande (una clique unida en un solo color a un conjunto común de vértices) paso a paso mediante etapas de rojo, azul-grande y aumento de densidad, resultando en R(k, k) ≤ (4 − ε)^k para una constante positiva ε > 0.',
+ 'act4_human_ai_es': 'Dos ideas contrastantes atraviesan estas cotas: el método probabilístico (Erdős 1947; Folio M.03), que muestra que existe una coloración libre de cliques mediante el promedio de coloraciones aleatorias, y los testigos algebraicos explícitos, como los grafos de residuos cuadráticos de Paley (Greenwood & Gleason 1955). En instancias finitas de Ramsey, la programación lineal y las verificaciones computacionales de casos extensos reducen los umbrales pequeños restantes, como en la cota superior de Angeltveit y McKay de 2026, R(5, 5) ≤ 46 (DOI 10.1002/jgt.70029).',
  'act4_deepening_es': 'Bajo la disciplina de evidencia Tier T0–T1 de esta monografía, tres capas se mantienen estrictamente separadas. Primero, nuestro script de Python puro skills/math/m15/verify_m15_ramsey_bounds.py recalcula R(3, 3) = 6 (todas las 32,768 coloraciones de K_6) y los testigos de la cota inferior para R(3, 4) > 8 (circulante Z_8 {1, 4, 7}) y R(4, 4) > 17 (todos los 2,380 subconjuntos de cuatro vértices de Paley P(17)); el script reafirma, pero no verifica mediante computadora, los argumentos de la cota superior correspondiente (suma de grados impares de K_9 igual a 27, y 9 + 9 = 18); además, calcula cotas de unión de Fracción racional n_1(k, p) para k ∈ [3..10] y p ∈ [0.20..0.80], fallando determinísticamente bajo --planted-defect cuando C_5, Z_8, P(17) o la desigualdad estricta < 1 están corruptos. Segundo, las cotas 43 ≤ R(5, 5) ≤ 46 (Exoo 1989; Angeltveit & McKay 2026) y R(k, k) ≤ (4 − ε)^k (Campos, Griffiths, Morris & Sahasrabudhe 2026) se citan de publicaciones revisadas por pares, manteniendo ε > 0 como un símbolo, tal como aparece en el resumen de Annals. Tercero, tanto el valor entero de R(5, 5) ∈ {43, 44, 45, 46} como la existencia de lim_{k→∞} R(k, k)^(1/k) dentro de [√2, 4 − ε] permanecen ABIERTOS: presentar una coloración de 43 vértices libre de (K_5, K_5) refutaría R(5, 5) = 43, mientras que una familia de grafos explícita que supere la base exponencial √2 falsificaría la precisión de la base inferior aleatoria de Erdős.',
  'disc_body_es': 'Durante ochenta y ocho años después de Erdős y Szekeres (1935), hasta el preprint de 2023 de Campos, Griffiths, Morris y Sahasrabudhe (arXiv:2303.09521; publicado en 2026 en Annals of Mathematics, DOI 10.4007/annals.2026.203.3.4), las cotas superiores de los números de Ramsey diagonales R(k, k) se mantuvieron en la base 4 − o(1). Su algoritmo de libro asimétrico redujo la base exponencial a 4 − ε, resultando en R(k, k) ≤ (4 − ε)^k, mientras que Angeltveit y McKay (2026, DOI 10.1002/jgt.70029) comprimieron R(5, 5) en el intervalo [43, 46].',
  'steps_es': [
-     'Etapa 1 (Umbrales pequeños establecidos y multiplicidad de Goodman, 1930–1959): Frank Ramsey (1930, DOI 10.1112/plms/s2-30.1.264) demostró que cualquier coloración de dos colores de un grafo completo lo suficientemente grande contiene una clique monocromática de tamaño k. En cinco vértices, un pentágono rojo C_5 y su complemento pentagrama azul evitan los triángulos monocromáticos, mientras que en K_6 la identidad de grados de Goodman (1959, DOI 10.1080/00029890.1959.11989408) indica que T_mono = 20 − (1/2)∑ d_r(v)(5 − d_r(v)) ≥ 2 en todas las 32,768 coloraciones (alcanzado 1,760 veces), fijando R(3, 3) = 6. En ocho vértices, el conjunto de pasos circulantes {1, 4, 7} evita K_3 rojos y K_4 azules, mientras que la regularidad forzada de grado 3 en K_9 produce una suma de grados impar de 9 × 3 = 27, fijando R(3, 4) = 9.',
+     'Etapa 1 (Umbrales pequeños establecidos y multiplicidad de Goodman, 1930–1959): Frank Ramsey (1930, DOI 10.1112/plms/s2-30.1.264) mostró que cualquier coloración de dos colores de un grafo completo lo suficientemente grande contiene una clique monocromática de tamaño k. En cinco vértices, un pentágono rojo C_5 y su complemento pentagrama azul evitan los triángulos monocromáticos, mientras que en K_6 la identidad de grados de Goodman (1959, DOI 10.1080/00029890.1959.11989408) indica que T_mono = 20 − (1/2)∑ d_r(v)(5 − d_r(v)) ≥ 2 en todas las 32,768 coloraciones (alcanzado 1,760 veces), fijando R(3, 3) = 6. En ocho vértices, el conjunto de pasos circulantes {1, 4, 7} evita K_3 rojos y K_4 azules, mientras que la regularidad forzada de grado 3 en K_9 produce una suma de grados impar de 9 × 3 = 27, fijando R(3, 4) = 9.',
      'Etapa 2 (Residuos cuadráticos en F_17 y la ventana abierta de la clique de cinco, 1955–2026): Greenwood y Gleason (1955, DOI 10.4153/CJM-1955-001-4) colorearon K_17 conectando u y v en rojo siempre que (v − u) mod 17 pertenezca al conjunto de residuos cuadráticos {1, 2, 4, 8, 9, 13, 15, 16}. La multiplicación por el no residuo 3 mod 17 intercambia las aristas rojas y azules, produciendo el grafo de Paley fuertemente regular P(17) = SRG(17, 8, 3, 4) con cero K_4 monocromáticas en todos los 2,380 subconjuntos de cuatro vértices; al combinar esto con R(4, 4) ≤ R(3, 4) + R(4, 3) = 18, se establece que R(4, 4) = 18. Por el contrario, R(5, 5) permanece abierto entre 43 (Exoo 1989, DOI 10.1002/jgt.3190130113) y 46 (Angeltveit & McKay 2026, DOI 10.1002/jgt.70029).',
      'Etapa 3 (Suelo del primer momento de Erdős, convexidad en p = 1/2 y el Lema Local de Spencer, 1947–1975): Paul Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1) contó las coloraciones en p = 1/2; este folio extiende ese mismo conteo a una probabilidad roja general p, dando el número esperado de cliques monocromáticas E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)]. Siempre que E[X_k(n, p)] < 1, al menos una coloración evita las K_k monocromáticas, por lo que R(k, k) ≥ n_1(k, p) + 1. La convexidad de p^m + (1 − p)^m minimiza E[X_k] en p = 0.50, produciendo la base asintótica √2 ≈ 1.414214; Joel Spencer (1975, DOI 10.1016/0097-3165(75)90071-0) duplicó el prefactor a (1 + o(1)) (√2/e) k 2^(k/2) mediante el Lema Local de Lovász.',
      'Etapa 4 (Algoritmo de libro asimétrico, hipótesis Tier T0–T1 y condiciones de falsación, 1988–2026): Thomason (1988, DOI 10.1002/jgt.3190120406), Conlon (2009, DOI 10.4007/annals.2009.170.941) y Sah (2023, DOI 10.1215/00127094-2022-0048) eliminaron factores subexponenciales de la cota de Erdős–Szekeres C(2k − 2, k − 1) < 4^k. Campos, Griffiths, Morris y Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) lograron una reducción exponencial R(k, k) ≤ (4 − ε)^k para una constante ε > 0 mediante un algoritmo de libro asimétrico. Desviar p de 0.50 reduce n_1(k, p) para cada k de 5 a 10 en la cuadrícula de 0.05 (de 100 en p = 0.50 a 71 en p = 0.45 y 17 en p = 0.20 cuando k = 10); Hipótesis (Tier T0–T1): que esa caída al alejarse de p = 0.50 se extiende a valores de k más grandes, mientras que las coloraciones algebraicas finitas superan n_1 + 1 en k = 3, 4, 5, y tanto R(5, 5) ∈ [43, 46] como la existencia de lim R(k, k)^(1/k) dentro de [√2, 4 − ε] permanecen abiertos. Cualquier coloración de 43 vértices libre de (K_5, K_5) refuta R(5, 5) = 43; cualquier familia que supere la base √2 reduce la brecha asintótica desde abajo.',
@@ -585,7 +612,7 @@ ES_TRANSLATION = {
  'rules_es': [
      'Requiere una desigualdad estricta E[X_k(n, p)] = C(n, k) * (p^C(k,2) + (1 - p)^C(k,2)) < 1 en aritmética racional al calcular el testigo del primer momento n_1(k, p), ya que E = 1 (como en k = 3, n = 4, p = 0.50) permite variables aleatorias constantes en 1 con cero coloraciones libres de cliques.',
      'Distingue la minimización de la esperanza continua en p = 0.50 de las mesetas de cuantización entera de n_1(k, p) en k = 3 (n_1 = 3 en el intervalo [0.20, 0.80]) y k = 4 (n_1 = 6 en el intervalo [0.40, 0.60]).',
-     'Verifica R(3, 3) = 6, R(3, 4) = 9 y R(4, 4) = 18 mediante testigos explícitos (C_5, circulante Z_8 {1, 4, 7} y Paley P(17) autocomplementario sobre F_17) junto con la multiplicidad de Goodman y la paridad de la suma de grados.',
+     'Comprueba R(3, 3) = 6 mediante C_5 y las 32,768 coloraciones de K_6 (multiplicidad de Goodman >= 2), y comprueba los testigos inferiores R(3, 4) > 8 (circulante Z_8 {1, 4, 7}) y R(4, 4) > 17 (Paley P(17) autocomplementario sobre F_17), indicando que las cotas superiores correspondientes R(3, 4) <= 9 y R(4, 4) <= 18 son argumentos clásicos de grados reafirmados y no enumeraciones exhaustivas.',
      'Mantén R(5, 5) explícitamente etiquetado como ABIERTO dentro de [43, 46] (Exoo 1989; Angeltveit & McKay 2026) e indica el corchete de la raíz asintótica como lim inf >= sqrt(2) y lim sup <= 4 - epsilon (Campos et al. 2026) sin asumir que el límite exista ni inventar un valor numérico para epsilon.',
  ],
  'walkthrough_es': [

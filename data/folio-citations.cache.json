@@ -5003,6 +5003,62 @@
     "unclassified": 1,
     "year": 1920
   },
+  "scite:10.1002/jgt.3190120406": {
+    "citing_publications": 85,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Graph Theory",
+    "mentioning": 44,
+    "retracted": false,
+    "supporting": 0,
+    "title": "An upper bound for some ramsey numbers",
+    "total_smart_citations": 44,
+    "unclassified": 0,
+    "year": 1988
+  },
+  "scite:10.1002/jgt.3190130113": {
+    "citing_publications": 59,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Graph Theory",
+    "mentioning": 32,
+    "retracted": false,
+    "supporting": 0,
+    "title": "A lower bound for r(5, 5)",
+    "total_smart_citations": 32,
+    "unclassified": 0,
+    "year": 1989
+  },
+  "scite:10.1002/jgt.3190190304": {
+    "citing_publications": 93,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Graph Theory",
+    "mentioning": 77,
+    "retracted": false,
+    "supporting": 0,
+    "title": "<i>R</i>(4, 5) = 25",
+    "total_smart_citations": 77,
+    "unclassified": 0,
+    "year": 1995
+  },
+  "scite:10.1002/jgt.70029": {
+    "citing_publications": 19,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Graph Theory",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "R(5,5)≤46",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2026
+  },
   "scite:10.1002/nme.3072": {
     "citing_publications": 1255,
     "contrasting": 0,
@@ -5244,6 +5300,20 @@
     "supporting": 1,
     "title": "The radiative cooling of selective surfaces",
     "total_smart_citations": 294,
+    "unclassified": 2,
+    "year": 1975
+  },
+  "scite:10.1016/0097-3165(75)90071-0": {
+    "citing_publications": 223,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Journal of Combinatorial Theory Series A",
+    "mentioning": 115,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Ramsey's theorem—A new lower bound",
+    "total_smart_citations": 121,
     "unclassified": 2,
     "year": 1975
   },
@@ -6311,6 +6381,20 @@
     "unclassified": 1,
     "year": 2018
   },
+  "scite:10.1080/00029890.1959.11989408": {
+    "citing_publications": 381,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "American Mathematical Monthly",
+    "mentioning": 144,
+    "retracted": false,
+    "supporting": 1,
+    "title": "On Sets of Acquaintances and Strangers at any Party",
+    "total_smart_citations": 145,
+    "unclassified": 0,
+    "year": 1959
+  },
   "scite:10.1080/00207179.2014.900705": {
     "citing_publications": 87,
     "contrasting": 0,
@@ -6520,6 +6604,20 @@
     "total_smart_citations": 151,
     "unclassified": 0,
     "year": 2021
+  },
+  "scite:10.1090/s0002-9904-1947-08785-1": {
+    "citing_publications": 824,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Bulletin of the American Mathematical Society",
+    "mentioning": 417,
+    "retracted": false,
+    "supporting": 7,
+    "title": "Some remarks on the theory of graphs",
+    "total_smart_citations": 434,
+    "unclassified": 10,
+    "year": 1947
   },
   "scite:10.1090/s0002-9904-1954-09848-8": {
     "citing_publications": 1547,
@@ -7423,6 +7521,20 @@
     "total_smart_citations": 202,
     "unclassified": 3
   },
+  "scite:10.1112/plms/s2-30.1.264": {
+    "citing_publications": 2586,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Proceedings of the London Mathematical Society",
+    "mentioning": 871,
+    "retracted": false,
+    "supporting": 4,
+    "title": "On a Problem of Formal Logic",
+    "total_smart_citations": 891,
+    "unclassified": 16,
+    "year": 1930
+  },
   "scite:10.1112/plms/s3-8.4.609": {
     "citing_publications": 214,
     "contrasting": 0,
@@ -7861,7 +7973,7 @@
   "scite:10.1162/qss_a_00146": {
     "citing_publications": 247,
     "contrasting": 0,
-    "fetched": "2026-12-19",
+    "fetched": "2026-12-20",
     "found": true,
     "journal": "Quantitative Science Studies",
     "mentioning": 88,
@@ -7899,6 +8011,20 @@
     "total_smart_citations": 1460,
     "unclassified": 143,
     "year": 2008
+  },
+  "scite:10.1215/00127094-2022-0048": {
+    "citing_publications": 80,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Duke Mathematical Journal",
+    "mentioning": 16,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Diagonal Ramsey via effective quasirandomness",
+    "total_smart_citations": 17,
+    "unclassified": 0,
+    "year": 2023
   },
   "scite:10.1260/0266-3511.26.4.331": {
     "citing_publications": 20,
@@ -8154,6 +8280,20 @@
     "unclassified": 6,
     "year": 2008
   },
+  "scite:10.4007/annals.2009.170.941": {
+    "citing_publications": 225,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Annals of Mathematics",
+    "mentioning": 197,
+    "retracted": false,
+    "supporting": 1,
+    "title": "A new upper bound for diagonal Ramsey numbers",
+    "total_smart_citations": 199,
+    "unclassified": 1,
+    "year": 2009
+  },
   "scite:10.4007/annals.2015.181.1.2": {
     "citing_publications": 546,
     "contrasting": 0,
@@ -8253,6 +8393,34 @@
     "total_smart_citations": 3,
     "unclassified": 0,
     "year": 2026
+  },
+  "scite:10.4007/annals.2026.203.3.4": {
+    "citing_publications": 125,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Annals of Mathematics",
+    "mentioning": 5,
+    "retracted": false,
+    "supporting": 0,
+    "title": "An exponential improvement for diagonal Ramsey",
+    "total_smart_citations": 5,
+    "unclassified": 0,
+    "year": 2026
+  },
+  "scite:10.4153/cjm-1955-001-4": {
+    "citing_publications": 422,
+    "contrasting": 0,
+    "fetched": "2026-12-20",
+    "found": true,
+    "journal": "Canadian Journal of Mathematics",
+    "mentioning": 205,
+    "retracted": false,
+    "supporting": 2,
+    "title": "Combinatorial Relations and Chromatic Graphs",
+    "total_smart_citations": 208,
+    "unclassified": 1,
+    "year": 1955
   },
   "scite:10.4171/jems/236": {
     "citing_publications": 49,

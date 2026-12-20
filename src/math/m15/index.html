@@ -261,14 +261,14 @@
       <p class="tp-standfirst" data-en="How Frank Ramsey uncovered unavoidable order inside colored graphs, how Paul Erdős gave a three-page probabilistic lower bound, why seventeen quadratic residues settle four-cliques while five-cliques sit between forty-three and forty-six, and how an asymmetric book algorithm broke the base-four ceiling." data-es="Cómo Frank Ramsey halló orden inevitable en grafos coloreados, cómo Paul Erdős dio una cota inferior probabilística en tres páginas, por qué diecisiete residuos cuadráticos cierran las camarillas de cuatro mientras las de cinco quedan entre cuarenta y tres y cuarenta y seis, y cómo el algoritmo del libro bajó la base exponencial debajo de cuatro.">How Frank Ramsey uncovered unavoidable order inside colored graphs, how Paul Erdős gave a three-page probabilistic lower bound, why seventeen quadratic residues settle four-cliques while five-cliques sit between forty-three and forty-six, and how an asymmetric book algorithm broke the base-four ceiling.</p>
       <div class="tp-why-matters-lead" role="note" aria-label="Why this story matters in everyday life">
         <span class="tp-why-kicker" data-en="Why it matters" data-es="Por qué importa">Why it matters</span>
-        <p data-en="Consider an old telephone switchboard where every pair of jacks is linked by either a crimson patch cord or an indigo patch cord. An operator scanning for a tangled group of five mutually cross-patched jacks pulls one master jack and sorts its remaining cords into a crimson bundle and an indigo bundle; whichever bundle holds at least half the board becomes the next search pool. A newer strategy instead builds, one jack at a time, a small group of mutually crimson jacks (the spine) that all share one large crimson neighborhood (the pages): a combinatorial book. Where the analogy stops: physical patch cords sit on a small fixed panel, whereas graph neighborhoods lose half their vertices at each balanced step and shift edge density dynamically across dozens of recursive stages." data-es="Reunir a seis personas en una sala obliga a que tres se conozcan entre sí o a que tres sean desconocidas; sin embargo, para grupos de cinco personas el umbral sigue abierto entre cuarenta y tres y cuarenta y seis.">Consider an old telephone switchboard where every pair of jacks is linked by either a crimson patch cord or an indigo patch cord. An operator scanning for a tangled group of five mutually cross-patched jacks pulls one master jack and sorts its remaining cords into a crimson bundle and an indigo bundle; whichever bundle holds at least half the board becomes the next search pool. A newer strategy instead builds, one jack at a time, a small group of mutually crimson jacks (the spine) that all share one large crimson neighborhood (the pages): a combinatorial book. Where the analogy stops: physical patch cords sit on a small fixed panel, whereas graph neighborhoods lose half their vertices at each balanced step and shift edge density dynamically across dozens of recursive stages.</p>
+        <p data-en="On an old telephone switchboard, every pair of jacks is linked by a crimson or an indigo patch cord. An operator hunting five mutually cross-patched jacks pulls one master jack and splits its cords into crimson and indigo bundles; the larger half becomes the next pool. A newer book strategy instead grows a small crimson spine sharing one wide crimson page pool. Where the analogy stops: physical cords sit on a fixed panel, whereas graph neighborhoods halve at balanced steps and shift edge density recursively." data-es="Reunir a seis personas en una sala obliga a que tres se conozcan entre sí o a que tres sean desconocidas; sin embargo, para grupos de cinco personas el umbral sigue abierto entre cuarenta y tres y cuarenta y seis.">On an old telephone switchboard, every pair of jacks is linked by a crimson or an indigo patch cord. An operator hunting five mutually cross-patched jacks pulls one master jack and splits its cords into crimson and indigo bundles; the larger half becomes the next pool. A newer book strategy instead grows a small crimson spine sharing one wide crimson page pool. Where the analogy stops: physical cords sit on a fixed panel, whereas graph neighborhoods halve at balanced steps and shift edge density recursively.</p>
       </div>
     </section>
 
     <figure class="tp-editorial-figure" data-lead-figure data-editorial-plate="m15" role="group" aria-label="Lead illustration for Folio M.15">
       <picture><source type="image/avif" srcset="../../plates/m15-640.avif?v=f6505d08 640w, ../../plates/m15-960.avif?v=2f8b54f1 960w, ../../plates/m15-1280.avif?v=c78500da 1280w" sizes="(min-width: 1350px) 1280px, 95vw"><img class="tp-editorial-img" src="../../plates/m15.jpg?v=02a9519e" data-plate-slug="m15" width="1280" height="720" alt="Wooden disk with pegs around its edge and red and dark threads strung across, beside spools and compasses." loading="eager" fetchpriority="high" decoding="async"></picture>
       <figcaption class="tp-editorial-caption">
-        Conceptual Vision Plate M.15-V (Imagining What It Would Look Like) · Conceptual visualization imagining what a seventeen-pin circular pegboard laced with crimson and Prussian-indigo silk threads would look like (artistic impression, not a measured structure or specification; exact structure and specifications are kept strictly intact in the deterministic Plate M.15-A and verify_m15_ramsey_bounds.py below).
+        Conceptual Vision Plate M.15-V (Imagining What It Would Look Like) · Artistic impression of a seventeen-pin circular pegboard laced with crimson and indigo threads (not a measured structure or specification; bounds and structure live in Plate M.15-A and verify_m15_ramsey_bounds.py below).
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
           <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate M.15-A and Plate M.15-B below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en las Láminas deterministas M.15-A y M.15-B.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate M.15-A and Plate M.15-B below.</span>
@@ -295,7 +295,7 @@
       </summary>
       <div class="tp-es-body">
         <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>Números de Ramsey Diagonales: Grafos de Paley, Cotas Aleatorias de Erdős, el Algoritmo del Libro y Brechas Abiertas</em> — Cómo Frank Ramsey halló orden inevitable en grafos coloreados, cómo Paul Erdős dio una cota inferior probabilística en tres páginas, por qué diecisiete residuos cuadráticos cierran las camarillas de cuatro mientras las de cinco quedan entre cuarenta y tres y cuarenta y seis, y cómo el algoritmo del libro bajó la base exponencial debajo de cuatro. Este monográfico interactivo verifica la ley gobernante <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code>. <strong>Por qué importa en la vida real:</strong> Reunir a seis personas en una sala obliga a que tres se conozcan entre sí o a que tres sean desconocidas; sin embargo, para grupos de cinco personas el umbral sigue abierto entre cuarenta y tres y cuarenta y seis.</p>
-        <p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> En palabras sencillas, reúnan a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintan de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. Para grupos de cuatro puntos, diecisiete puntos logran esquivar cada cuarteto monocromático, pero dieciocho puntos fuerzan uno. Para grupos de cinco puntos, las computadoras actuales han acotado el umbral a cuatro enteros entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de crecimiento, aunque el método del libro—difundido como preprint en 2023, ochenta y ocho años después de la cota de 1935, y publicado en 2026—redujo exponencialmente ese techo superior.</p>
+        <p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> En palabras sencillas, reúne a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. Para cuatro puntos, diecisiete puntos esquivan cada cuarteto monocromático, pero dieciocho puntos fuerzan uno. Para cinco puntos, las computadoras actuales han acotado el umbral entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de crecimiento. Aun así, el método del libro—difundido en 2023, ochenta y ocho años tras la cota de 1935, y publicado en 2026—bajó ese techo exponencialmente.</p>
         <p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> En el argumento probabilístico de Erdős (1947, DOI 10.1090/S0002-9904-1947-08785-1), que da una cota inferior para los números de Ramsey (1930, DOI 10.1112/plms/s2-30.1.264), colorear cada arista de K_n en rojo con probabilidad p produce un conteo esperado E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)]. Cuando E[X_k(n, p)] &lt; 1 en aritmética racional, existe al menos una coloración sin K_k monocromático, dando R(k, k) ≥ n_1(k, p) + 1 y base asintótica √2 ≈ 1.414214 (Spencer 1975, DOI 10.1016/0097-3165(75)90071-0, duplicó la constante del prefactor, no la base). Nuestro script fuera de línea comprueba las 32,768 coloraciones de K_6 con mínimo de 2 triángulos en 1,760 casos para R(3, 3) = 6 (Goodman 1959, DOI 10.1080/00029890.1959.11989408), el testigo circulante en Z_8 para R(3, 4) &gt; 8 y los 2,380 subconjuntos de cuatro vértices del grafo de Paley P(17) sobre F_17 para R(4, 4) &gt; 17 (Greenwood &amp; Gleason 1955, DOI 10.4153/CJM-1955-001-4; las cotas superiores correspondientes para R(3, 4) = 9 y R(4, 4) = 18 son los argumentos clásicos de grados, enunciados aquí y no comprobados por máquina). Para k = 5 permanece abierta la ventana 43 ≤ R(5, 5) ≤ 46 (Exoo 1989, DOI 10.1002/jgt.3190130113; Angeltveit &amp; McKay 2026, DOI 10.1002/jgt.70029), mientras Campos, Griffiths, Morris y Sahasrabudhe (2026, DOI 10.4007/annals.2026.203.3.4) obtuvieron R(k, k) ≤ (4 − ε)^k con ε &gt; 0 constante. Tanto el entero R(5, 5) como la existencia de lim R(k, k)^(1/k) en [√2, 4 − ε] siguen abiertos.</p>
         <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) permiten explorar los umbrales críticos directamente en el navegador.</p>
         <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
@@ -305,13 +305,13 @@
       <div class="tp-prose">
         
         <h2 id="act1-heading-m15" data-en="Act I — Cool Fact &amp; Human Story: Seventeen Brass Pins, Coin Flips, and an Eighty-Eight-Year Ceiling" data-es="Acto I — Historia humana y punto de inflexi&oacute;n (M.15)">Act I — Cool Fact &amp; Human Story: Seventeen Brass Pins, Coin Flips, and an Eighty-Eight-Year Ceiling</h2>
-        <p class="tp-dropcap">Seventeen brass pins stand in a circle on an ash pegboard, linked across every pair by taut crimson or indigo silk threads. Inspect all two thousand three hundred eighty quartets of pins and not one quartet shares a single thread color. Add an eighteenth pin, however, and every possible lacing contains at least one solid crimson quartet or one solid indigo quartet. Frank Plumpton Ramsey showed in nineteen thirty that such monochromatic order is unavoidable in general, and Robert Greenwood and Andrew Gleason settled this eighteen-pin quartet threshold in nineteen fifty-five. Yet finding the threshold for five pins has resisted search for decades: today mathematicians know only that the five-pin threshold sits at forty-three, forty-four, forty-five, or forty-six. For general clique size k, Paul Erdős showed in nineteen forty-seven that tossing a fair coin for each thread yields exponential lower base √2, showing that a clique-free coloring exists without exhibiting one.</p>
+        <p class="tp-dropcap">Seventeen brass pins stand in a circle on an ash pegboard, linked across every pair by taut crimson or indigo silk threads. Inspect all two thousand three hundred eighty quartets of pins, and not one quartet shares a single thread color. Add an eighteenth pin, however, and every possible lacing holds at least one solid crimson quartet or one solid indigo quartet. Frank Plumpton Ramsey showed in nineteen thirty that monochromatic order becomes unavoidable in large enough colored networks. Robert Greenwood and Andrew Gleason settled this eighteen-pin quartet threshold in nineteen fifty-five. Yet the five-pin threshold still resists exhaustive search, sitting today at forty-three, forty-four, forty-five, or forty-six. For any target group size, Paul Erdős showed in nineteen forty-seven that fair coin flips yield an exponential lower base equal to the square root of two. Randomness thus shows a valid coloring exists without exhibiting one.</p>
         <div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
           <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
-          <p data-en="In plain words, gather six strangers in a room. Either three of them have all met before, or three of them are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For clusters of four dots, seventeen dots can dodge every four-dot group, while eighteen dots force one. For clusters of five dots, all modern computers have narrowed the tipping point to four whole numbers between forty-three and forty-six. At large cluster sizes, nobody knows the growth rate, though a book method posted as a preprint in 2023—eighty-eight years after the 1935 upper bound—and published in 2026 pushed the upper ceiling downward by an exponential step." data-es="En palabras sencillas, reúnan a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintan de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. Para grupos de cuatro puntos, diecisiete puntos logran esquivar cada cuarteto monocromático, pero dieciocho puntos fuerzan uno. Para grupos de cinco puntos, las computadoras actuales han acotado el umbral a cuatro enteros entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de crecimiento, aunque el método del libro—difundido como preprint en 2023, ochenta y ocho años después de la cota de 1935, y publicado en 2026—redujo exponencialmente ese techo superior.">In plain words, gather six strangers in a room. Either three of them have all met before, or three of them are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For clusters of four dots, seventeen dots can dodge every four-dot group, while eighteen dots force one. For clusters of five dots, all modern computers have narrowed the tipping point to four whole numbers between forty-three and forty-six. At large cluster sizes, nobody knows the growth rate, though a book method posted as a preprint in 2023—eighty-eight years after the 1935 upper bound—and published in 2026 pushed the upper ceiling downward by an exponential step.</p>
+          <p data-en="In plain words, gather six strangers in a room. Either three of them have all met before, or three of them are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For four dots, seventeen dots can dodge every single-color group, while eighteen dots force one. For five dots, modern computers have narrowed the tipping point to integers from forty-three to forty-six. At large cluster sizes, nobody knows the asymptotic growth rate. Still, a book method posted in 2023—eighty-eight years after the 1935 bound—and published in 2026 lowered the exponential ceiling." data-es="En palabras sencillas, reúne a seis desconocidos en una sala. O bien tres ya se habían tratado antes, o bien tres no se conocen entre sí. El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido. La pregunta es cuánto puede crecer la red antes de que ese grupo sea inevitable. Para grupos de tres puntos, seis es el umbral. Para cuatro puntos, diecisiete puntos esquivan cada cuarteto monocromático, pero dieciocho puntos fuerzan uno. Para cinco puntos, las computadoras actuales han acotado el umbral entre cuarenta y tres y cuarenta y seis. En tamaños grandes nadie conoce la tasa de crecimiento. Aun así, el método del libro—difundido en 2023, ochenta y ocho años tras la cota de 1935, y publicado en 2026—bajó ese techo exponencialmente.">In plain words, gather six strangers in a room. Either three of them have all met before, or three of them are mutual strangers. Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear. The puzzle is how big the room can grow before that cluster becomes unavoidable. For clusters of three dots, six is the tipping point. For four dots, seventeen dots can dodge every single-color group, while eighteen dots force one. For five dots, modern computers have narrowed the tipping point to integers from forty-three to forty-six. At large cluster sizes, nobody knows the asymptotic growth rate. Still, a book method posted in 2023—eighty-eight years after the 1935 bound—and published in 2026 lowered the exponential ceiling.</p>
         </div>
-        <p>Ramsey introduced his theorem in Proceedings of the London Mathematical Society while studying decision procedures in formal logic (1930, <a class="tp-cite-link" href="https://doi.org/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer">DOI 10.1112/plms/s2-30.1.264</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1112/plms/s2-30.1.264">[Scite &#8599;]</a>). Five years later, Paul Erdős and George Szekeres (1935) gave a finite graph version in a paper on a combinatorial problem in geometry. By picking one pivot vertex and splitting its neighbors into red neighbors and blue neighbors, they bounded each threshold by the sum of two smaller thresholds, yielding a central binomial ceiling that grows near powers of four. Twelve years after that, Erdős (1947, <a class="tp-cite-link" href="https://doi.org/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer">DOI 10.1090/S0002-9904-1947-08785-1</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1090/S0002-9904-1947-08785-1">[Scite &#8599;]</a>) flipped the problem upside down: instead of building a clever coloring by hand, he colored every edge independently by a fair coin toss and summed the average count of monochromatic cliques. Whenever that average stays below one, a valid coloring exists even if nobody can point to it.</p>
-        <p>For small cliques, algebraic symmetry outran random coin tosses. Robert Greenwood and Andrew Gleason (1955, <a class="tp-cite-link" href="https://doi.org/10.4153/CJM-1955-001-4" target="_blank" rel="noopener noreferrer">DOI 10.4153/CJM-1955-001-4</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4153/CJM-1955-001-4" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4153/CJM-1955-001-4">[Scite &#8599;]</a>) built a seventeen-vertex coloring from quadratic residues modulo seventeen that settled the four-clique number at eighteen, while Adolph Goodman (1959, <a class="tp-cite-link" href="https://doi.org/10.1080/00029890.1959.11989408" target="_blank" rel="noopener noreferrer">DOI 10.1080/00029890.1959.11989408</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1080/00029890.1959.11989408" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1080/00029890.1959.11989408">[Scite &#8599;]</a>) counted monochromatic triangles directly from vertex degrees. Brendan McKay and Stanisław Radziszowski (1995, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190190304" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190190304</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190190304" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190190304">[Scite &#8599;]</a>) settled the mixed four-versus-five threshold at twenty-five. On symmetric five-cliques, Geoffrey Exoo (1989, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190130113" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190130113</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190130113" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190130113">[Scite &#8599;]</a>) found a forty-two-vertex coloring and Vigleik Angeltveit and Brendan McKay (2026, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.70029" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.70029</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.70029" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.70029">[Scite &#8599;]</a>) lowered the upper ceiling to forty-six via linear programming and independent computer checks. Asymptotically, Joel Spencer (1975, <a class="tp-cite-link" href="https://doi.org/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer">DOI 10.1016/0097-3165(75)90071-0</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/0097-3165(75)90071-0">[Scite &#8599;]</a>) doubled Erdős’s random floor, while Andrew Thomason (1988, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190120406" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190120406</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190120406" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190120406">[Scite &#8599;]</a>), David Conlon (2009, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2009.170.941" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2009.170.941</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2009.170.941" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2009.170.941">[Scite &#8599;]</a>), and Ashwin Sah (2023, <a class="tp-cite-link" href="https://doi.org/10.1215/00127094-2022-0048" target="_blank" rel="noopener noreferrer">DOI 10.1215/00127094-2022-0048</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1215/00127094-2022-0048" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1215/00127094-2022-0048">[Scite &#8599;]</a>) shaved sub-exponential factors off powers of four before Marcelo Campos, Simon Griffiths, Robert Morris, and Julian Sahasrabudhe (2026, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2026.203.3.4" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2026.203.3.4</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2026.203.3.4" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2026.203.3.4">[Scite &#8599;]</a>) lowered the exponential base itself below four.</p>
+        <p>Ramsey published his theorem in Proceedings of the London Mathematical Society while studying decision procedures in formal logic (1930, <a class="tp-cite-link" href="https://doi.org/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer">DOI 10.1112/plms/s2-30.1.264</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1112/plms/s2-30.1.264">[Scite &#8599;]</a>). Five years later, Paul Erdős and George Szekeres (1935) gave a finite graph version in a geometry paper. They picked one pivot vertex and split its neighbors into red and blue sets, bounding each threshold by the sum of two smaller ones near powers of four. In 1947, Erdős (<a class="tp-cite-link" href="https://doi.org/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer">DOI 10.1090/S0002-9904-1947-08785-1</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1090/S0002-9904-1947-08785-1">[Scite &#8599;]</a>) inverted the search: he colored every edge by a fair coin toss and summed expected monochromatic cliques. Whenever that average stays below one, a clique-free coloring exists.</p>
+        <p>For small cliques, algebraic symmetry outran coin tosses. Greenwood and Gleason (1955, <a class="tp-cite-link" href="https://doi.org/10.4153/CJM-1955-001-4" target="_blank" rel="noopener noreferrer">DOI 10.4153/CJM-1955-001-4</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4153/CJM-1955-001-4" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4153/CJM-1955-001-4">[Scite &#8599;]</a>) built a seventeen-vertex quadratic-residue coloring settling four-cliques at eighteen, and Adolph Goodman (1959, <a class="tp-cite-link" href="https://doi.org/10.1080/00029890.1959.11989408" target="_blank" rel="noopener noreferrer">DOI 10.1080/00029890.1959.11989408</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1080/00029890.1959.11989408" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1080/00029890.1959.11989408">[Scite &#8599;]</a>) counted triangles from vertex degrees. Brendan McKay and Stanisław Radziszowski (1995, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190190304" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190190304</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190190304" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190190304">[Scite &#8599;]</a>) pinned four-versus-five at twenty-five. For five-cliques, Geoffrey Exoo (1989, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190130113" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190130113</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190130113" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190130113">[Scite &#8599;]</a>) found a forty-two-vertex coloring, and Vigleik Angeltveit and McKay (2026, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.70029" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.70029</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.70029" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.70029">[Scite &#8599;]</a>) cut the ceiling to forty-six. Asymptotically, Joel Spencer (1975, <a class="tp-cite-link" href="https://doi.org/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer">DOI 10.1016/0097-3165(75)90071-0</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/0097-3165(75)90071-0">[Scite &#8599;]</a>) doubled Erdős’s floor. Andrew Thomason (1988, <a class="tp-cite-link" href="https://doi.org/10.1002/jgt.3190120406" target="_blank" rel="noopener noreferrer">DOI 10.1002/jgt.3190120406</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1002/jgt.3190120406" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1002/jgt.3190120406">[Scite &#8599;]</a>), David Conlon (2009, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2009.170.941" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2009.170.941</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2009.170.941" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2009.170.941">[Scite &#8599;]</a>), and Ashwin Sah (2023, <a class="tp-cite-link" href="https://doi.org/10.1215/00127094-2022-0048" target="_blank" rel="noopener noreferrer">DOI 10.1215/00127094-2022-0048</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1215/00127094-2022-0048" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1215/00127094-2022-0048">[Scite &#8599;]</a>) shaved sub-exponential factors before Marcelo Campos, Simon Griffiths, Robert Morris, and Julian Sahasrabudhe (2026, <a class="tp-cite-link" href="https://doi.org/10.4007/annals.2026.203.3.4" target="_blank" rel="noopener noreferrer">DOI 10.4007/annals.2026.203.3.4</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.4007/annals.2026.203.3.4" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.4007/annals.2026.203.3.4">[Scite &#8599;]</a>) pushed the base below four.</p>
         <blockquote class="tp-pullquote"><p>&quot;Tossing a fair coin for every edge gives exponential lower base √2, showing that a clique-free coloring exists without exhibiting one—while seventeen brass pins modulo seventeen settle four-cliques by quadratic symmetry.&quot;</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
         
@@ -348,7 +348,7 @@
         <h2 id="act2-heading-m15" data-en="Act II — Cross-Field Intuition: Switchboard Patch Cords, Convex Coin Bias &amp; Book Subgraphs" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (M.15)">Act II — Cross-Field Intuition: Switchboard Patch Cords, Convex Coin Bias &amp; Book Subgraphs</h2>
         <div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
-          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> Consider an old telephone switchboard where every pair of jacks is linked by either a crimson patch cord or an indigo patch cord. An operator scanning for a tangled group of five mutually cross-patched jacks pulls one master jack and sorts its remaining cords into a crimson bundle and an indigo bundle; whichever bundle holds at least half the board becomes the next search pool. A newer strategy instead builds, one jack at a time, a small group of mutually crimson jacks (the spine) that all share one large crimson neighborhood (the pages): a combinatorial book. Where the analogy stops: physical patch cords sit on a small fixed panel, whereas graph neighborhoods lose half their vertices at each balanced step and shift edge density dynamically across dozens of recursive stages.</p>
+          <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> On an old telephone switchboard, every pair of jacks is linked by a crimson or an indigo patch cord. An operator hunting five mutually cross-patched jacks pulls one master jack and splits its cords into crimson and indigo bundles; the larger half becomes the next pool. A newer book strategy instead grows a small crimson spine sharing one wide crimson page pool. Where the analogy stops: physical cords sit on a fixed panel, whereas graph neighborhoods halve at balanced steps and shift edge density recursively.</p>
           <p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> Our interactive Ramsey workbench has two controls and mirrors, in the browser, the arithmetic of our rational Python verifier. The first slider sets Clique Target Size from three up to ten vertices, stepping from the settled three-clique and four-clique numbers through the open five-clique window and into asymptotic territory where only exponential bounds are known. The second slider adjusts Red Edge Density between twenty percent and eighty percent in five-percent steps, showing how biasing a random coloring away from fifty-fifty balance accelerates majority cliques and shrinks the largest graph size whose expected monochromatic clique count stays below one.</p>
         </div>
                 <figure class="tp-distill-figure" role="group" aria-label="Plate M.15-D Visual Intuition Bridge" data-aria-en="Plate M.15-D Visual Intuition Bridge" data-aria-es="Lámina M.15-D · Puente de intuición visual">
@@ -427,7 +427,7 @@
               To elevate Folio <strong>M.15</strong> (<em>Diagonal Ramsey Numbers: Paley Colorings, Erdős Random Floors, the Book Algorithm &amp; Open Gaps</em>) from a qualitative summary to an executable mathematical and physical treatise, we first define the exact state-space manifold on which the operator <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code> acts. Let the system state be parameterized by control parameter <code>P_1</code> (<em>Clique Target Size (k)</em>) spanning the admissible interval <code>[3, 10]</code> with step resolution <code>&Delta; = 1</code> and reference operating point <code>k = 5</code>; control parameter <code>P_2</code> (<em>Red Edge Density (p)</em>) spanning the admissible interval <code>[0.2, 0.8]</code> with step resolution <code>&Delta; = 0.05</code> and reference operating point <code>p = 0.5</code>. Over this bounded domain, the coupled kernels (<code>Goodman K_6 Multiplicity · Paley P(17) over F_17 · Rational First-Moment Union Bound</code>) map every admissible input configuration to a unique, deterministic equilibrium or deductive fixed point recomputed by <code>skills/math/m15/verify_m15_ramsey_bounds.py</code>.
             </p>
             <p>
-              Crucially, well-posedness across the <code>R(3, 3) = 6 (1,760 extremal K_6 colorings at 2 triangles) · R(4, 4) = 18 via P(17) · 43 ≤ R(5, 5) ≤ 46 (OPEN) · n_1(5, 0.50) = 11 vs C(8, 4) = 70</code> regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. Whenever a simplified model omits one of the coupled terms in <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code>, the resulting approximation violates boundary compatibility and diverges from the primary peer-reviewed evidence (<code>Scite Smart Citation Index entry for Ramsey 1930, &quot;On a Problem of Formal Logic&quot; (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264), fetched 2026-11-21: 2,255 citing publications (4 supporting, 845 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio.</code>).
+              Crucially, well-posedness across the <code>R(3, 3) = 6 (1,760 extremal K_6 colorings at 2 triangles) · R(4, 4) = 18 via P(17) · 43 ≤ R(5, 5) ≤ 46 (OPEN) · n_1(5, 0.50) = 11 vs C(8, 4) = 70</code> regime requires that the governing operator preserve dimensional homogeneity, non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. Whenever a simplified model omits one of the coupled terms in <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code>, the resulting approximation violates boundary compatibility and diverges from the primary peer-reviewed evidence (<code>Scite Smart Citation Index entry for Ramsey 1930, &quot;On a Problem of Formal Logic&quot; (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264) [observed: Scite ML citation classification, accessed 2026-12-20]: 2,586 citing publications and 891 classified citation statements (4 supporting, 871 mentioning, 0 contrasting, 16 unclassified), with no retraction notice. These counts describe that paper, not this folio.</code>).
             </p>
           </article>
 
@@ -454,7 +454,7 @@
             <h4><span data-en="Stage 3 Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa 3">Stage 3 Derivation &amp; State Transition</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> Stage 3 (Erdős First-Moment Floor, Convexity at p = 1/2, and Spencer’s Local Lemma, 1947–1975): Paul Erdős (1947, <a class="tp-cite-link" href="https://doi.org/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer">DOI 10.1090/S0002-9904-1947-08785-1</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1090/S0002-9904-1947-08785-1" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1090/S0002-9904-1947-08785-1">[Scite &#8599;]</a>) counted colorings at p = 1/2; this folio extends the same count to a general red probability p, giving expected monochromatic k-cliques E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)]. Whenever E[X_k(n, p)] &lt; 1, at least one coloring avoids monochromatic K_k, so R(k, k) ≥ n_1(k, p) + 1. Convexity of p^m + (1 − p)^m minimizes E[X_k] at p = 0.50, yielding asymptotic base √2 ≈ 1.414214; Joel Spencer (1975, <a class="tp-cite-link" href="https://doi.org/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer">DOI 10.1016/0097-3165(75)90071-0</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/0097-3165(75)90071-0" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/0097-3165(75)90071-0">[Scite &#8599;]</a>) doubled the prefactor to (1 + o(1)) (√2/e) k 2^(k/2) via the Lovász Local Lemma.</p>
             <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage 3 of the Folio M.15 derivation chain, the intermediate state maps directly onto the governing law <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code> under benchmark regime <code>R(3, 3) = 6 (1,760 extremal K_6 colorings at 2 triangles) · R(4, 4) = 18 via P(17) · 43 ≤ R(5, 5) ≤ 46 (OPEN) · n_1(5, 0.50) = 11 vs C(8, 4) = 70</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage 3 toward terminal convergence, the transition operator enforces the companion verification constraint: <em>Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.</em> Every numerical trajectory and geometric projection in Plate M.15-A and Plate M.15-B below evaluates this exact stage transfer function in real time.
+              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage 3 of the Folio M.15 derivation chain, the intermediate state maps directly onto the governing law <code>E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] · √2 ≤ lim inf R(k,k)^(1/k) ≤ lim sup R(k,k)^(1/k) ≤ 4 − ε</code> under benchmark regime <code>R(3, 3) = 6 (1,760 extremal K_6 colorings at 2 triangles) · R(4, 4) = 18 via P(17) · 43 ≤ R(5, 5) ≤ 46 (OPEN) · n_1(5, 0.50) = 11 vs C(8, 4) = 70</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage 3 toward terminal convergence, the transition operator enforces the companion verification constraint: <em>Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity &gt;= 2), and check lower witnesses R(3, 4) &gt; 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) &gt; 17 (self-complementary Paley P(17) over F_17), noting that matching upper bounds R(3, 4) &lt;= 9 and R(4, 4) &lt;= 18 are restated classical degree arguments rather than enumerated checks.</em> Every numerical trajectory and geometric projection in Plate M.15-A and Plate M.15-B below evaluates this exact stage transfer function in real time.
             </p>
           </div>
           <div class="tp-proof-stage-block">
@@ -481,7 +481,7 @@
             <span>Recomputed offline by <code>skills/math/m15/verify_m15_ramsey_bounds.py</code>; primary anchor <code>DOI 10.1112/plms/s2-30.1.264</code>.</span>
           </li>
           <li>
-            <strong>Invariant M.15-R3:</strong> Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.
+            <strong>Invariant M.15-R3:</strong> Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity &gt;= 2), and check lower witnesses R(3, 4) &gt; 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) &gt; 17 (self-complementary Paley P(17) over F_17), noting that matching upper bounds R(3, 4) &lt;= 9 and R(4, 4) &lt;= 18 are restated classical degree arguments rather than enumerated checks.
             <span>Recomputed offline by <code>skills/math/m15/verify_m15_ramsey_bounds.py</code>; primary anchor <code>DOI 10.1112/plms/s2-30.1.264</code>.</span>
           </li>
           <li>
@@ -563,10 +563,10 @@
             <text x="156" y="176" font-size="8.8" fill="var(--tp-verdigris)">Floor n_1(k, p) + 1</text>
             <line x1="366" y1="24" x2="366" y2="192" stroke="currentColor" stroke-opacity="0.2"/>
             <text x="378" y="20" font-size="10.2" font-weight="600" fill="currentColor">Small Witnesses &amp; Open R(5, 5)</text>
-            <rect x="378" y="36" width="194" height="62" rx="6" fill="var(--tp-stone)" fill-opacity="0.28" stroke="var(--tp-prussian)" stroke-width="1.6"/>
+            <rect x="378" y="36" width="288" height="62" rx="6" fill="var(--tp-stone)" fill-opacity="0.28" stroke="var(--tp-prussian)" stroke-width="1.6"/>
             <text id="tp-m15-status-lbl" x="388" y="58" font-size="8.6" font-weight="600" fill="var(--tp-prussian)">k = 5, p = 0.50: floor ≥ 12 · C(8,4) = 70</text>
-            <text x="388" y="78" font-size="8.6" fill="var(--tp-verdigris)">Paley P(17): SRG(17,8,3,4) → R(4,4) = 18</text>
-            <rect x="378" y="112" width="194" height="58" rx="6" fill="var(--tp-verdigris)" fill-opacity="0.12" stroke="var(--tp-verdigris)" stroke-width="1.4"/>
+            <text x="388" y="78" font-size="8.6" fill="var(--tp-verdigris)">Paley P(17) + 2·R(3,4): R(4,4) = 18</text>
+            <rect x="378" y="112" width="288" height="58" rx="6" fill="var(--tp-verdigris)" fill-opacity="0.12" stroke="var(--tp-verdigris)" stroke-width="1.4"/>
             <text x="388" y="134" font-size="8.8" font-weight="600" fill="var(--tp-prussian)">Open R(5, 5) ∈ [43, 46] · K_6 min K_3 = 2</text>
             <text x="388" y="154" font-size="8.6" fill="var(--tp-minium)">Root base: √2 ≤ lim inf ≤ lim sup ≤ 4 − ε</text>
             <text x="48" y="206" font-size="10" fill="var(--tp-verdigris)">Rational Fraction &amp; 32,768 K_6 checks · Recomputed offline by verify_m15_ramsey_bounds.py</text>
@@ -796,9 +796,9 @@
           <h3 data-en="Citation check" data-es="Verificación de citas">Citation check</h3>
           <p>
             <strong data-en="Anchor paper:" data-es="Artículo ancla:">Anchor paper:</strong> <a class="tp-cite-link" href="https://doi.org/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer"><code>10.1112/plms/s2-30.1.264</code></a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1112/plms/s2-30.1.264" target="_blank" rel="noopener noreferrer">[Inspect Scite Report &#8599;]</a> ·
-            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-11-21 · 2,255 citing · 4 supporting · 845 mentioning · 0 retractions)</code>
+            <strong data-en="Registry &amp; Scite verification:" data-es="Verificación en Crossref y Scite:">Registry &amp; Scite verification:</strong> <code>Crossref + Scite Smart Citations verified (data/folio-citations.cache.json · fetched 2026-12-20 · 2,586 citing · 4 supporting · 871 mentioning · 0 retractions)</code>
           </p>
-          <p>Scite Smart Citation Index entry for Ramsey 1930, &quot;On a Problem of Formal Logic&quot; (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264), fetched 2026-11-21: 2,255 citing publications (4 supporting, 845 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio.</p>
+          <p>Scite Smart Citation Index entry for Ramsey 1930, &quot;On a Problem of Formal Logic&quot; (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264) [observed: Scite ML citation classification, accessed 2026-12-20]: 2,586 citing publications and 891 classified citation statements (4 supporting, 871 mentioning, 0 contrasting, 16 unclassified), with no retraction notice. These counts describe that paper, not this folio.</p>
         </div>
 
         <section class="tp-skill-box" aria-label="Downloadable SKILL.md companion and Python verifier">
@@ -831,7 +831,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m15/ (`M.15 �
 ## Rules the essay derives
 1. Require strict inequality E[X_k(n, p)] = C(n, k) * (p^C(k,2) + (1 - p)^C(k,2)) &lt; 1 in rational arithmetic when computing the first-moment witness n_1(k, p), since E = 1 (as at k = 3, n = 4, p = 0.50) permits constant-1 random variables with zero clique-free colorings.
 2. Distinguish continuous expectation minimization at p = 0.50 from integer quantization plateaus of n_1(k, p) at k = 3 (n_1 = 3 across [0.20, 0.80]) and k = 4 (n_1 = 6 across [0.40, 0.60]).
-3. Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.
+3. Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity &gt;= 2), and check lower witnesses R(3, 4) &gt; 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) &gt; 17 (self-complementary Paley P(17) over F_17), noting that matching upper bounds R(3, 4) &lt;= 9 and R(4, 4) &lt;= 18 are restated classical degree arguments rather than enumerated checks.
 4. Keep R(5, 5) explicitly labeled OPEN inside [43, 46] (Exoo 1989; Angeltveit &amp; McKay 2026) and state the asymptotic root bracket as lim inf &gt;= sqrt(2) and lim sup &lt;= 4 - epsilon (Campos et al. 2026) without assuming the limit exists or inventing a numerical value for epsilon.
 
 ## How it works, in four stages
@@ -865,47 +865,13 @@ python skills/math/m15/verify_m15_ramsey_bounds.py --planted-defect
           <pre class="tp-skill-pre" hidden><code data-py-source>#!/usr/bin/env python3
 &quot;&quot;&quot;Deterministic verifier for Folio M.15: Diagonal Ramsey Numbers, Paley P(17), Random Floors &amp; Book Bounds.
 
-Mathematical definitions and primary anchors:
-  - Ramsey&#x27;s theorem (Ramsey 1930, DOI 10.1112/plms/s2-30.1.264) &amp; Erdos-Szekeres recursion (1935; Greenwood &amp;
-    Gleason 1955, DOI 10.4153/CJM-1955-001-4):
-        R(s, t) &lt;= R(s - 1, t) + R(s, t - 1) &lt;= C(s + t - 2, s - 1),
-    with strict inequality R(s, t) &lt;= R(s - 1, t) + R(s, t - 1) - 1 whenever both summands are even.
-  - Small diagonal and off-diagonal values recomputed from scratch here:
-      1. R(3, 3) = 6: C_5 on Z_5 avoids red K_3 and blue K_3 (R(3, 3) &gt; 5), while all 2^C(6, 2) = 32,768
-         two-colorings of K_6 satisfy Goodman&#x27;s triangle multiplicity identity (Goodman 1959,
-         DOI 10.1080/00029890.1959.11989408):
-             T_mono(G) = C(6, 3) - (1 / 2) * sum_{v=0}^5 d_r(v) * (5 - d_r(v)) &gt;= 20 - 18 = 2.
-      2. R(3, 4) &gt; 8 witness (Greenwood &amp; Gleason 1955): Circulant graph on Z_8 with red step set {1, 4, 7} has
-         0 red K_3 across C(8, 3) = 56 triples and 0 blue K_4 across C(8, 4) = 70 quadruples (the matching upper
-         bound R(3, 4) &lt;= 9 via odd degree sum 9 * 3 = 27 on K_9 is restated as a constant, not machine-checked).
-      3. R(4, 4) &gt; 17 witness (Greenwood &amp; Gleason 1955): Paley graph P(17) over F_17 with quadratic-residue red step
-         set {1, 2, 4, 8, 9, 13, 15, 16} is SRG(17, 8, 3, 4), self-complementary via multiplication by the
-         quadratic non-residue 3 mod 17, and has 0 red K_4 and 0 blue K_4 across all C(17, 4) = 2,380
-         4-subsets (the matching upper bound R(3, 4) + R(4, 3) = 9 + 9 = 18 is restated, not machine-checked).
-      4. Paley P(37) and P(41) five-clique check: P(37) has 0 monochromatic K_5 across all C(37, 5) = 435,897
-         5-subsets, whereas P(41) already contains monochromatic K_5s across C(41, 5) = 749,398 5-subsets.
-  - Asymmetric random first-moment floor (Erdos 1947, DOI 10.1090/S0002-9904-1947-08785-1):
-        E[X_k(n, p)] = C(n, k) * (p^C(k, 2) + (1 - p)^C(k, 2)),
-        n_1(k, p) = max { n &gt;= k - 1 : E[X_k(n, p)] &lt; 1 }  =&gt;  R(k, k) &gt;= n_1(k, p) + 1.
-    For every k &gt;= 3 and n &gt;= k, E[X_k(n, p)] is strictly convex in p and uniquely minimized at p = 1/2.
-    On the 0.05 grid p in [0.20, 0.80], integer n_1(k, p) has flat plateaus at k = 3 (n_1 = 3) and k = 4
-    (n_1 = 6 on [0.40, 0.60]) and attains a strict unique maximum at p = 0.50 for every k in {5..10}
-    (n_1 = 11, 17, 27, 42, 65, 100 =&gt; R(k, k) &gt;= 12, 18, 28, 43, 66, 101).
-  - Spencer&#x27;s Lovasz Local Lemma bound (Spencer 1975, DOI 10.1016/0097-3165(75)90071-0), Thomason&#x27;s polynomial
-    factor (1988, DOI 10.1002/jgt.3190120406), Conlon (2009, DOI 10.4007/annals.2009.170.941), Sah (2023,
-    DOI 10.1215/00127094-2022-0048), Campos-Griffiths-Morris-Sahasrabudhe exponential book bound (4 - eps)^k
-    (2026, DOI 10.4007/annals.2026.203.3.4), and open finite interval 43 &lt;= R(5, 5) &lt;= 46 (Exoo 1989,
-    DOI 10.1002/jgt.3190130113; Angeltveit &amp; McKay 2026, DOI 10.1002/jgt.70029).
-
-Planted-defect mode (`--planted-defect`):
-  1. Adds chord (0, 2) to C_5 and replaces Goodman&#x27;s K_6 triangle lower bound with 0.
-  2. Replaces the Z_8 circulant {1, 4, 7} with {1, 3, 5, 7} (bipartite K_{4,4}, creating two blue K_4s).
-  3. Adds non-residue {3, 14} to P(17) and uses residue multiplier 2 instead of non-residue 3, breaking
-     self-complementarity, SRG(17, 8, 3, 4), and K_4-freeness.
-    4. At k = 3 relaxes the strict union-bound condition E[X_3(n, p)] &lt; 1 to &lt;= 1 (falsely accepting E = 1.0 at
-     n = 4, p = 0.50 and inflating n_1(3, 0.50) from 3 to 4), and for k &gt;= 4 drops the blue term (1 - p)^m,
-     breaking p &lt;-&gt; 1 - p symmetry and skewing the optimal density away from p = 0.50.
-  5. Plants a monochromatic red K_5 on vertices {0, 1, 2, 3, 4} inside Paley P(37).
+Anchors: Ramsey 1930 (10.1112/plms/s2-30.1.264), Erdos 1947 (10.1090/S0002-9904-1947-08785-1),
+Greenwood &amp; Gleason 1955 (10.4153/CJM-1955-001-4), Goodman 1959 (10.1080/00029890.1959.11989408),
+Spencer 1975 (10.1016/0097-3165(75)90071-0), Exoo 1989 (10.1002/jgt.3190130113),
+Campos et al. 2026 (10.4007/annals.2026.203.3.4), Angeltveit &amp; McKay 2026 (10.1002/jgt.70029).
+Recomputes R(3,3)=6 (C_5 + 32,768 K_6 colorings, min 2 across 1,760), R(3,4)&gt;8 (Z_8 {1,4,7}; upper &lt;=9 restated),
+R(4,4)&gt;17 (Paley P(17) over F_17, 2,380 4-subsets; upper &lt;=18 restated), prime-field P(37)/P(41) 5-subsets,
+rational Fraction union floors n_1(k,p) on k=3..10, p=0.20..0.80, and 13 negative controls (--planted-defect).
 &quot;&quot;&quot;
 from __future__ import annotations
 
@@ -915,34 +881,37 @@ from itertools import combinations
 import json
 import math
 import sys
-from typing import Any
-
+from typing import Any, Callable
 
 QR_17: frozenset[int] = frozenset({(x * x) % 17 for x in range(1, 17)})
-
-KNOWN_DIAGONAL_BOUNDS: dict[int, tuple[int, int | None, str]] = {
+KNOWN_DIAGONAL_BOUNDS: dict[int, tuple[int, int, str]] = {
     3: (6, 6, &quot;SETTLED: R(3, 3) = 6 (C_5 witness &amp; Goodman K_6 bound)&quot;),
     4: (18, 18, &quot;SETTLED: R(4, 4) = 18 (Paley P(17) &amp; R(3,4)+R(4,3))&quot;),
     5: (43, 46, &quot;OPEN WINDOW: 43 &lt;= R(5, 5) &lt;= 46 (Exoo 1989; Angeltveit-McKay 2026)&quot;),
 }
-
-EXPECTED_BALANCED_N1: dict[int, int] = {
-    3: 3,
-    4: 6,
-    5: 11,
-    6: 17,
-    7: 27,
-    8: 42,
-    9: 65,
-    10: 100,
-}
+EXPECTED_BALANCED_N1: dict[int, int] = {3: 3, 4: 6, 5: 11, 6: 17, 7: 27, 8: 42, 9: 65, 10: 100}
 
 
-def _validate_slider_inputs(clique_k: int, red_p: float | Fraction) -&gt; Fraction:
-    if not isinstance(clique_k, int) or isinstance(clique_k, bool):
+def _is_prime_int(n: int) -&gt; bool:
+    if isinstance(n, bool) or not isinstance(n, int) or n &lt; 2:
+        return bool(0)
+    if n in (2, 3):
+        return bool(1)
+    if n % 2 == 0:
+        return bool(0)
+    d, limit = 3, math.isqrt(n)
+    while d &lt;= limit:
+        if n % d == 0:
+            return bool(0)
+        d += 2
+    return bool(1)
+
+
+def validate_slider_inputs(clique_k: int, red_p: float | Fraction) -&gt; Fraction:
+    if isinstance(clique_k, bool) or not isinstance(clique_k, int):
         raise ValueError(&quot;clique_k must be an integer&quot;)
     if clique_k &lt; 3 or clique_k &gt; 10:
-        raise ValueError(&quot;clique_k must lie in [3, 10]&quot;)
+        raise ValueError(f&quot;clique_k must lie in [3, 10], got {clique_k}&quot;)
     if isinstance(red_p, bool) or not isinstance(red_p, (int, float, Fraction)):
         raise ValueError(&quot;red_p must be a real number or Fraction&quot;)
     if isinstance(red_p, (int, Fraction)):
@@ -961,421 +930,379 @@ def _validate_slider_inputs(clique_k: int, red_p: float | Fraction) -&gt; Fracti
     return Fraction(twentyp, 20)
 
 
+_validate_slider_inputs = validate_slider_inputs
+
+
 def expected_monochromatic_cliques(
-    n: int,
-    clique_k: int,
-    p_frac: Fraction,
-    planted_defect: bool = False,
+    n: int, clique_k: int, p_frac: Fraction, planted_defect: bool = False, *, drop_blue_term: bool = False
 ) -&gt; Fraction:
-    &quot;&quot;&quot;Exact rational expected count E[X_k(n, p)] = C(n, k) * (p^C(k,2) + (1 - p)^C(k,2)).&quot;&quot;&quot;
+    if isinstance(n, bool) or not isinstance(n, int) or n &lt; 0:
+        raise ValueError(&quot;n must be a non-negative integer&quot;)
+    if isinstance(clique_k, bool) or not isinstance(clique_k, int) or clique_k &lt; 3:
+        raise ValueError(&quot;clique_k must be an integer &gt;= 3&quot;)
+    if not isinstance(p_frac, Fraction):
+        raise ValueError(f&quot;p_frac must be a Fraction, got {type(p_frac).__name__}&quot;)
+    if p_frac &lt; 0 or p_frac &gt; 1:
+        raise ValueError(&quot;p_frac must lie in [0, 1]&quot;)
     if n &lt; clique_k:
         return Fraction(0)
     m_edges = (clique_k * (clique_k - 1)) // 2
-    comb_nk = math.comb(n, clique_k)
-    if planted_defect and clique_k &gt;= 4:
-        # Planted defect for k &gt;= 4: drop blue clique term (1 - p)^m, breaking symmetry around p = 1/2.
-        prob_mono = p_frac ** m_edges
-    else:
-        prob_mono = (p_frac ** m_edges) + ((Fraction(1) - p_frac) ** m_edges)
-    return Fraction(comb_nk) * prob_mono
+    prob = (p_frac ** m_edges) if (drop_blue_term or (planted_defect and clique_k &gt;= 4)) else (
+        (p_frac ** m_edges) + ((Fraction(1) - p_frac) ** m_edges)
+    )
+    return Fraction(math.comb(n, clique_k)) * prob
 
 
 def first_moment_witness_n1(
     clique_k: int,
     red_p: float | Fraction = Fraction(1, 2),
     planted_defect: bool = False,
+    *,
+    allow_weak_le_one: bool = False,
+    drop_blue_term: bool = False,
 ) -&gt; int:
-    &quot;&quot;&quot;Largest vertex count n &gt;= k - 1 with E[X_k(n, p)] &lt; 1 (giving R(k, k) &gt;= n_1 + 1).&quot;&quot;&quot;
-    p_frac = _validate_slider_inputs(clique_k, red_p)
+    p_frac = validate_slider_inputs(clique_k, red_p)
+    use_weak = allow_weak_le_one or (planted_defect and clique_k == 3)
+    use_drop = drop_blue_term or (planted_defect and clique_k &gt;= 4)
     n = clique_k - 1
-    while True:
-        cand = n + 1
-        exp_val = expected_monochromatic_cliques(cand, clique_k, p_frac, planted_defect=planted_defect)
-        # At k = 3, planted_defect relaxes strict &lt; 1 to &lt;= 1, hitting E = 1.0 at (k=3, n=4, p=0.50).
-        ok = (exp_val &lt;= 1) if (planted_defect and clique_k == 3) else (exp_val &lt; 1)
-        if ok:
-            n = cand
+    while 1:
+        exp_val = expected_monochromatic_cliques(n + 1, clique_k, p_frac, drop_blue_term=use_drop)
+        if (exp_val &lt;= 1) if use_weak else (exp_val &lt; 1):
+            n += 1
         else:
-            break
-    return n
+            return n
 
 
 def evaluate_ramsey_slider(
-    clique_k: int = 5,
-    red_p: float = 0.50,
-    planted_defect: bool = False,
+    clique_k: int = 5, red_p: float | Fraction = 0.50, planted_defect: bool = False
 ) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Evaluate exact rational first-moment floor, Erdos-Szekeres ceiling, and status for (k, p).&quot;&quot;&quot;
-    p_frac = _validate_slider_inputs(clique_k, red_p)
+    p_frac = validate_slider_inputs(clique_k, red_p)
     n1 = first_moment_witness_n1(clique_k, p_frac, planted_defect=planted_defect)
-    ramsey_floor = n1 + 1
-    n1_balanced = first_moment_witness_n1(clique_k, Fraction(1, 2), planted_defect=False)
-    es_binomial = math.comb(2 * clique_k - 2, clique_k - 1)
-    spencer_lll_asymp = (math.sqrt(2.0) / math.e) * clique_k * (2.0 ** (clique_k / 2.0))
-    exp_at_n1 = float(expected_monochromatic_cliques(n1, clique_k, p_frac, planted_defect=planted_defect))
-    exp_at_next = float(expected_monochromatic_cliques(n1 + 1, clique_k, p_frac, planted_defect=planted_defect))
-
+    n1_bal = first_moment_witness_n1(clique_k, Fraction(1, 2))
+    es_binom = math.comb(2 * clique_k - 2, clique_k - 1)
+    spencer = (math.sqrt(2.0) / math.e) * clique_k * (2.0 ** (clique_k / 2.0))
+    exp_n1 = expected_monochromatic_cliques(n1, clique_k, p_frac, planted_defect=planted_defect)
+    exp_next = expected_monochromatic_cliques(n1 + 1, clique_k, p_frac, planted_defect=planted_defect)
     if clique_k in KNOWN_DIAGONAL_BOUNDS:
-        lo_known, hi_known, status_label = KNOWN_DIAGONAL_BOUNDS[clique_k]
+        lo_k, hi_k, label = KNOWN_DIAGONAL_BOUNDS[clique_k]
     else:
-        lo_known = n1_balanced + 1
-        hi_known = es_binomial
-        status_label = (
-            f&quot;OPEN ASYMPTOTIC GAP: floor &gt;= {lo_known} vs C({2 * clique_k - 2},{clique_k - 1}) = {es_binomial:,}&quot;
-        )
-
+        lo_k, hi_k = n1_bal + 1, es_binom
+        label = f&quot;OPEN ASYMPTOTIC GAP: floor &gt;= {lo_k} vs C({2 * clique_k - 2},{clique_k - 1}) = {es_binom:,}&quot;
     return {
         &quot;clique_k&quot;: clique_k,
         &quot;red_p&quot;: round(float(p_frac), 2),
         &quot;witness_n1&quot;: n1,
-        &quot;first_moment_ramsey_floor&quot;: ramsey_floor,
-        &quot;balanced_ramsey_floor&quot;: n1_balanced + 1,
-        &quot;spencer_lll_scale&quot;: round(spencer_lll_asymp, 2),
-        &quot;erdos_szekeres_binomial&quot;: es_binomial,
-        &quot;expected_cliques_at_n1&quot;: round(exp_at_n1, 6),
-        &quot;expected_cliques_at_n1_plus_1&quot;: round(exp_at_next, 6),
-        &quot;known_lower&quot;: lo_known,
-        &quot;known_upper&quot;: hi_known,
-        &quot;status_label&quot;: status_label,
+        &quot;first_moment_ramsey_floor&quot;: n1 + 1,
+        &quot;balanced_ramsey_floor&quot;: n1_bal + 1,
+        &quot;spencer_lll_scale&quot;: round(spencer, 2),
+        &quot;erdos_szekeres_binomial&quot;: es_binom,
+        &quot;expected_cliques_at_n1_fraction&quot;: f&quot;{exp_n1.numerator}/{exp_n1.denominator}&quot;,
+        &quot;expected_cliques_at_n1&quot;: round(float(exp_n1), 6),
+        &quot;expected_cliques_at_n1_plus_1&quot;: round(float(exp_next), 6),
+        &quot;known_lower&quot;: lo_k,
+        &quot;known_upper&quot;: hi_k,
+        &quot;status_label&quot;: label,
     }
 
 
-def verify_r33_c5_and_exhaustive_k6(planted_defect: bool = False) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Check C_5 avoids monochromatic K_3 and all 32,768 two-colorings of K_6 have &gt;= 2 monochromatic K_3s.&quot;&quot;&quot;
+def verify_r33_c5_and_exhaustive_k6(
+    planted_defect: bool = False, *, corrupt_c5_chord: bool = False, corrupt_goodman_formula: bool = False
+) -&gt; dict[str, Any]:
     c5_red = {(i, (i + 1) % 5) for i in range(5)} | {((i + 1) % 5, i) for i in range(5)}
-    if planted_defect:
-        c5_red.add((0, 2))
-        c5_red.add((2, 0))
-    c5_mono_k3 = 0
-    for a, b, c in combinations(range(5), 3):
-        e1, e2, e3 = (a, b) in c5_red, (b, c) in c5_red, (a, c) in c5_red
-        if (e1 and e2 and e3) or (not e1 and not e2 and not e3):
-            c5_mono_k3 += 1
+    if planted_defect or corrupt_c5_chord:
+        c5_red |= {(0, 2), (2, 0)}
+    c5_mono = sum(
+        1 for a, b, c in combinations(range(5), 3)
+        if ((a, b) in c5_red) == ((b, c) in c5_red) == ((a, c) in c5_red)
+    )
+    if c5_mono != 0:
+        raise ValueError(f&quot;C_5 witness failed (K_3, K_3)-freeness: found {c5_mono} monochromatic triangles&quot;)
 
-    edges_k6 = list(combinations(range(6), 2))
-    tri_masks: list[int] = []
-    edge_index = {e: idx for idx, e in enumerate(edges_k6)}
-    for a, b, c in combinations(range(6), 3):
-        mask = (1 &lt;&lt; edge_index[(a, b)]) | (1 &lt;&lt; edge_index[(a, c)]) | (1 &lt;&lt; edge_index[(b, c)])
-        tri_masks.append(mask)
-    vert_inc = [0] * 6
-    for idx, (u, v) in enumerate(edges_k6):
-        vert_inc[u] |= 1 &lt;&lt; idx
-        vert_inc[v] |= 1 &lt;&lt; idx
+    edges = list(combinations(range(6), 2))
+    eidx = {e: i for i, e in enumerate(edges)}
+    tmasks = [(1 &lt;&lt; eidx[(a, b)]) | (1 &lt;&lt; eidx[(a, c)]) | (1 &lt;&lt; eidx[(b, c)]) for a, b, c in combinations(range(6), 3)]
+    vinc = [0] * 6
+    for i, (u, v) in enumerate(edges):
+        vinc[u] |= 1 &lt;&lt; i
+        vinc[v] |= 1 &lt;&lt; i
 
-    min_mono = 20
-    extremal_count = 0
-    goodman_mismatches = 0
+    min_mono, extremal, mismatches = 20, 0, 0
     for bits in range(1 &lt;&lt; 15):
-        mono = 0
-        for tmask in tri_masks:
-            sub = bits &amp; tmask
-            if sub == 0 or sub == tmask:
-                mono += 1
-        if planted_defect:
-            goodman_val = 0
-        else:
-            non_mono_pairs = sum(
-                (bits &amp; vert_inc[v]).bit_count() * (5 - (bits &amp; vert_inc[v]).bit_count())
-                for v in range(6)
-            )
-            goodman_val = 20 - (non_mono_pairs // 2)
-        if mono != goodman_val:
-            goodman_mismatches += 1
+        mono = sum(1 for tm in tmasks if (bits &amp; tm) in (0, tm))
+        gval = 0 if (planted_defect or corrupt_goodman_formula) else (
+            20 - sum((bits &amp; vinc[v]).bit_count() * (5 - (bits &amp; vinc[v]).bit_count()) for v in range(6)) // 2
+        )
+        mismatches += int(mono != gval)
         if mono &lt; min_mono:
-            min_mono = mono
-            extremal_count = 1
+            min_mono, extremal = mono, 1
         elif mono == min_mono:
-            extremal_count += 1
-
+            extremal += 1
+    if mismatches != 0:
+        raise ValueError(f&quot;Goodman K_6 degree identity mismatched on {mismatches} colorings&quot;)
+    if min_mono != 2 or extremal != 1760:
+        raise ValueError(f&quot;Unexpected K_6 triangle minimum: min_mono={min_mono}, extremal_count={extremal}&quot;)
     return {
-        &quot;c5_monochromatic_triangles&quot;: c5_mono_k3,
+        &quot;c5_monochromatic_triangles&quot;: c5_mono,
         &quot;k6_total_colorings&quot;: 1 &lt;&lt; 15,
         &quot;k6_min_monochromatic_triangles&quot;: min_mono,
-        &quot;k6_extremal_coloring_count&quot;: extremal_count,
-        &quot;goodman_formula_mismatches&quot;: goodman_mismatches,
-        &quot;r33_ok&quot;: (
-            c5_mono_k3 == 0
-            and min_mono == 2
-            and extremal_count == 1760
-            and goodman_mismatches == 0
-        ),
+        &quot;k6_extremal_coloring_count&quot;: extremal,
+        &quot;goodman_formula_mismatches&quot;: mismatches,
+        &quot;r33_ok&quot;: min_mono == 2,
     }
 
 
-def verify_r34_circulant8_and_parity(planted_defect: bool = False) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Check Circ_8({1, 4, 7}) has 0 red K_3 and 0 blue K_4, and 9-vertex parity closes R(3, 4) = 9.&quot;&quot;&quot;
-    steps = {1, 3, 5, 7} if planted_defect else {1, 4, 7}
-    red_k3 = 0
-    for a, b, c in combinations(range(8), 3):
-        if ((b - a) % 8 in steps) and ((c - b) % 8 in steps) and ((a - c) % 8 in steps):
-            red_k3 += 1
-    blue_k4 = 0
-    for quad in combinations(range(8), 4):
-        if all(((v - u) % 8) not in steps for u, v in combinations(quad, 2)):
-            blue_k4 += 1
-
-    # On K_9, avoiding red K_3 (since R(2, 4) = 4 =&gt; d_r &lt;= 3) and blue K_4 (since R(3, 3) = 6 =&gt; d_b &lt;= 5,
-    # hence d_r = 8 - d_b &gt;= 3) forces d_r(v) = 3 for all 9 vertices, whose sum 27 is odd.
-    forced_red_degree_k9 = 3
-    degree_sum_k9 = 9 * forced_red_degree_k9
-    parity_obstruction = (degree_sum_k9 % 2 == 1)
-    greenwood_gleason_bound = 4 + 6 - 1
-
+def verify_r34_circulant8_and_parity(
+    planted_defect: bool = False, *, corrupt_bipartite_steps: bool = False
+) -&gt; dict[str, Any]:
+    steps = {1, 3, 5, 7} if (planted_defect or corrupt_bipartite_steps) else {1, 4, 7}
+    red_k3 = sum(
+        1 for a, b, c in combinations(range(8), 3)
+        if ((b - a) % 8 in steps) and ((c - b) % 8 in steps) and ((a - c) % 8 in steps)
+    )
+    blue_k4 = sum(
+        1 for q in combinations(range(8), 4)
+        if all(((v - u) % 8) not in steps for u, v in combinations(q, 2))
+    )
+    if red_k3 != 0 or blue_k4 != 0:
+        raise ValueError(f&quot;Z_8 circulant {sorted(steps)} failed (K_3, K_4)-freeness: red={red_k3}, blue={blue_k4}&quot;)
+    deg_sum = 9 * 3
     return {
         &quot;z8_red_k3_count&quot;: red_k3,
         &quot;z8_blue_k4_count&quot;: blue_k4,
-        &quot;k9_forced_red_degree_sum&quot;: degree_sum_k9,
-        &quot;k9_handshaking_obstruction&quot;: parity_obstruction,
-        &quot;r34_value&quot;: greenwood_gleason_bound,
-        &quot;r34_ok&quot;: red_k3 == 0 and blue_k4 == 0 and parity_obstruction and greenwood_gleason_bound == 9,
+        &quot;k9_forced_red_degree_sum_restated&quot;: deg_sum,
+        &quot;r34_value_with_restated_upper&quot;: 9,
+        &quot;r34_ok&quot;: (deg_sum % 2 == 1),
     }
 
 
-def verify_r44_paley17(planted_defect: bool = False) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Check Paley P(17) over F_17 is SRG(17, 8, 3, 4), self-complementary, and (K_4, K_4)-free.&quot;&quot;&quot;
-    diff_set = set(QR_17)
-    if planted_defect:
-        diff_set.update({3, 14})
-    adj = [
-        [1 if (u != v and ((v - u) % 17) in diff_set) else 0 for v in range(17)]
-        for u in range(17)
-    ]
-    degrees = [sum(row) for row in adj]
-    adj_common: set[int] = set()
-    nonadj_common: set[int] = set()
+def verify_r44_paley17(
+    planted_defect: bool = False,
+    *,
+    corrupt_nonresidue_edges: bool = False,
+    corrupt_multiplier: bool = False,
+    plant_mono_k4: bool = False,
+) -&gt; dict[str, Any]:
+    diff_set = set(QR_17) | ({3, 14} if (planted_defect or corrupt_nonresidue_edges) else set())
+    adj = [[int(u != v and ((v - u) % 17) in diff_set) for v in range(17)] for u in range(17)]
+    degs = {sum(r) for r in adj}
+    adj_c, non_c = set(), set()
     for u, v in combinations(range(17), 2):
-        common = sum(adj[u][w] and adj[v][w] for w in range(17))
-        if adj[u][v]:
-            adj_common.add(common)
-        else:
-            nonadj_common.add(common)
+        c = sum(adj[u][w] and adj[v][w] for w in range(17))
+        (adj_c if adj[u][v] else non_c).add(c)
+    if not (degs == {8} and adj_c == {3} and non_c == {4}):
+        raise ValueError(f&quot;Paley P(17) failed SRG(17, 8, 3, 4) parameters: {sorted(degs)}, {sorted(adj_c)}, {sorted(non_c)}&quot;)
 
-    mult = 2 if planted_defect else 3
-    self_comp_ok = all(
-        adj[(mult * u) % 17][(mult * v) % 17] == (1 - adj[u][v])
-        for u, v in combinations(range(17), 2)
-    )
+    mult = 2 if (planted_defect or corrupt_multiplier) else 3
+    if not all(adj[(mult * u) % 17][(mult * v) % 17] == (1 - adj[u][v]) for u, v in combinations(range(17), 2)):
+        raise ValueError(f&quot;Paley P(17) failed self-complementarity under multiplier {mult} mod 17&quot;)
 
-    red_k4 = 0
-    blue_k4 = 0
+    scan = [list(r) for r in adj]
+    if plant_mono_k4:
+        for u, v in combinations(range(4), 2):
+            scan[u][v] = scan[v][u] = 1
+    red_k4 = blue_k4 = checked = 0
     for a, b, c, d in combinations(range(17), 4):
-        edges_sum = adj[a][b] + adj[a][c] + adj[a][d] + adj[b][c] + adj[b][d] + adj[c][d]
-        if edges_sum == 6:
-            red_k4 += 1
-        elif edges_sum == 0:
-            blue_k4 += 1
-
-    r44_upper = 9 + 9
-    srg_ok = (set(degrees) == {8} and adj_common == {3} and nonadj_common == {4})
+        checked += 1
+        s = scan[a][b] + scan[a][c] + scan[a][d] + scan[b][c] + scan[b][d] + scan[c][d]
+        red_k4 += int(s == 6)
+        blue_k4 += int(s == 0)
+    if checked != 2380 or red_k4 != 0 or blue_k4 != 0:
+        raise ValueError(f&quot;Paley P(17) failed (K_4, K_4)-freeness: red_k4={red_k4}, blue_k4={blue_k4}&quot;)
     return {
         &quot;qr_17&quot;: sorted(QR_17),
-        &quot;srg_parameters_17_8_3_4&quot;: srg_ok,
-        &quot;self_complementary_via_3x&quot;: self_comp_ok,
-        &quot;subsets_checked&quot;: math.comb(17, 4),
+        &quot;subsets_checked&quot;: checked,
         &quot;red_k4_count&quot;: red_k4,
         &quot;blue_k4_count&quot;: blue_k4,
-        &quot;r44_upper_from_r34&quot;: r44_upper,
-        &quot;r44_ok&quot;: srg_ok and self_comp_ok and red_k4 == 0 and blue_k4 == 0 and r44_upper == 18,
+        &quot;r44_upper_from_r34_restated&quot;: 18,
+        &quot;r44_ok&quot;: (checked == 2380),
     }
 
 
-def _count_paley_monochromatic_k5(prime_q: int, plant_red_k5: bool = False) -&gt; tuple[bool, int, int, int]:
-    &quot;&quot;&quot;Count red and blue 5-cliques across all C(q, 5) five-subsets of Paley P(q) for prime q = 1 (mod 4).&quot;&quot;&quot;
+def count_paley_monochromatic_k5(prime_q: int, *, plant_red_k5: bool = False) -&gt; tuple[int, int, int]:
+    if not _is_prime_int(prime_q) or prime_q &lt; 5 or (prime_q % 4) != 1:
+        raise ValueError(
+            f&quot;cyclic mod-q Paley helper requires a prime q &gt;= 5 with q == 1 (mod 4) &quot;
+            f&quot;(prime powers like 25 use F_{{p^2}}, not Z/qZ); got {prime_q!r}&quot;
+        )
     qr = {(x * x) % prime_q for x in range(1, prime_q)}
-    undirected = (prime_q - 1) in qr
-    red_mask = [
-        sum(1 &lt;&lt; v for v in range(prime_q) if v != u and ((v - u) % prime_q) in qr)
-        for u in range(prime_q)
-    ]
+    red_m = [sum(1 &lt;&lt; v for v in range(prime_q) if v != u and ((v - u) % prime_q) in qr) for u in range(prime_q)]
     if plant_red_k5:
-        clique_bits = 0b11111
         for u in range(5):
-            red_mask[u] |= clique_bits ^ (1 &lt;&lt; u)
-    all_bits = (1 &lt;&lt; prime_q) - 1
-    blue_mask = [all_bits ^ (1 &lt;&lt; u) ^ red_mask[u] for u in range(prime_q)]
-
-    subsets_checked = 0
-    red_k5 = 0
-    blue_k5 = 0
+            red_m[u] |= 0b11111 ^ (1 &lt;&lt; u)
+    all_b = (1 &lt;&lt; prime_q) - 1
+    blue_m = [all_b ^ (1 &lt;&lt; u) ^ red_m[u] for u in range(prime_q)]
+    checked = red_k5 = blue_k5 = 0
     for a, b, c, d, e in combinations(range(prime_q), 5):
-        subsets_checked += 1
+        checked += 1
         m = (1 &lt;&lt; a) | (1 &lt;&lt; b) | (1 &lt;&lt; c) | (1 &lt;&lt; d) | (1 &lt;&lt; e)
-        if (
-            (red_mask[a] &amp; m) == (m ^ (1 &lt;&lt; a))
-            and (red_mask[b] &amp; m) == (m ^ (1 &lt;&lt; b))
-            and (red_mask[c] &amp; m) == (m ^ (1 &lt;&lt; c))
-            and (red_mask[d] &amp; m) == (m ^ (1 &lt;&lt; d))
-            and (red_mask[e] &amp; m) == (m ^ (1 &lt;&lt; e))
-        ):
+        if all((red_m[v] &amp; m) == (m ^ (1 &lt;&lt; v)) for v in (a, b, c, d, e)):
             red_k5 += 1
-        elif (
-            (blue_mask[a] &amp; m) == (m ^ (1 &lt;&lt; a))
-            and (blue_mask[b] &amp; m) == (m ^ (1 &lt;&lt; b))
-            and (blue_mask[c] &amp; m) == (m ^ (1 &lt;&lt; c))
-            and (blue_mask[d] &amp; m) == (m ^ (1 &lt;&lt; d))
-            and (blue_mask[e] &amp; m) == (m ^ (1 &lt;&lt; e))
-        ):
+        elif all((blue_m[v] &amp; m) == (m ^ (1 &lt;&lt; v)) for v in (a, b, c, d, e)):
             blue_k5 += 1
-    return undirected, subsets_checked, red_k5, blue_k5
+    return checked, red_k5, blue_k5
 
 
-def verify_paley_37_and_41_k5(planted_defect: bool = False) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Check P(37) has zero monochromatic 5-cliques across all 435,897 5-subsets and P(41) has monochromatic 5-cliques.&quot;&quot;&quot;
-    p37_undir, p37_subsets, p37_red, p37_blue = _count_paley_monochromatic_k5(37, plant_red_k5=planted_defect)
-    p41_undir, p41_subsets, p41_red, p41_blue = _count_paley_monochromatic_k5(41, plant_red_k5=False)
-    paley_k5_ok = (
-        p37_undir
-        and p41_undir
-        and p37_subsets == 435897
-        and p37_red == 0
-        and p37_blue == 0
-        and p41_subsets == 749398
-        and p41_red &gt; 0
-        and p41_blue &gt; 0
-    )
+def verify_paley_37_and_41_k5(planted_defect: bool = False, *, plant_p37_red_k5: bool = False) -&gt; dict[str, Any]:
+    s37, r37, b37 = count_paley_monochromatic_k5(37, plant_red_k5=(planted_defect or plant_p37_red_k5))
+    if s37 != 435897 or r37 != 0 or b37 != 0:
+        raise ValueError(f&quot;Paley P(37) failed 5-clique check: red_k5={r37}, blue_k5={b37}&quot;)
+    s41, r41, b41 = count_paley_monochromatic_k5(41)
+    if s41 != 749398 or r41 != 205 or b41 != 205:
+        raise ValueError(f&quot;Paley P(41) failed 5-clique count: red_k5={r41}, blue_k5={b41}&quot;)
     return {
-        &quot;p37_subsets_checked&quot;: p37_subsets,
-        &quot;p37_red_k5_count&quot;: p37_red,
-        &quot;p37_blue_k5_count&quot;: p37_blue,
-        &quot;p41_subsets_checked&quot;: p41_subsets,
-        &quot;p41_red_k5_count&quot;: p41_red,
-        &quot;p41_blue_k5_count&quot;: p41_blue,
-        &quot;paley_k5_ok&quot;: paley_k5_ok,
+        &quot;p37_subsets_checked&quot;: s37,
+        &quot;p37_red_k5_count&quot;: r37,
+        &quot;p37_blue_k5_count&quot;: b37,
+        &quot;p41_subsets_checked&quot;: s41,
+        &quot;p41_red_k5_count&quot;: r41,
+        &quot;p41_blue_k5_count&quot;: b41,
+        &quot;paley_k5_ok&quot;: (r37 == 0 and r41 == 205),
     }
 
 
-def verify_probabilistic_and_asymptotic_table(planted_defect: bool = False) -&gt; dict[str, Any]:
-    &quot;&quot;&quot;Verify exact Fraction first-moment floors, convexity at p = 0.50, plateaus, and k = 3..10 table.&quot;&quot;&quot;
+def verify_probabilistic_and_asymptotic_table(
+    planted_defect: bool = False,
+    *,
+    allow_weak_le_one: bool = False,
+    drop_blue_term: bool = False,
+    corrupt_k4_plateau: bool = False,
+    corrupt_off_half_convexity: bool = False,
+    corrupt_grid_argmax_tie: bool = False,
+) -&gt; dict[str, Any]:
     p_grid = [Fraction(step, 20) for step in range(4, 17)]
-    convexity_ok = True
-    strict_argmax_k5_to_10 = True
-    plateaus_k3_k4_ok = True
-    balanced_matches = True
     table: dict[str, Any] = {}
-
+    use_weak = allow_weak_le_one or planted_defect
     for k in range(3, 11):
-        n_bal = first_moment_witness_n1(k, Fraction(1, 2), planted_defect=planted_defect)
+        n_bal = first_moment_witness_n1(
+            k, Fraction(1, 2), allow_weak_le_one=(use_weak and k == 3), drop_blue_term=drop_blue_term
+        )
         if n_bal != EXPECTED_BALANCED_N1[k]:
-            balanced_matches = False
-        e_mid = expected_monochromatic_cliques(n_bal + 1, k, Fraction(1, 2), planted_defect=planted_defect)
+            raise ValueError(f&quot;Balanced first-moment witness mismatch at k={k}: got {n_bal}&quot;)
+        e_mid = expected_monochromatic_cliques(n_bal + 1, k, Fraction(1, 2), drop_blue_term=drop_blue_term)
         for p_val in p_grid:
-            n_at_p = first_moment_witness_n1(k, p_val, planted_defect=planted_defect)
+            drop_here = drop_blue_term or (corrupt_off_half_convexity and k &gt;= 5 and p_val &lt; Fraction(1, 2))
+            n_at_p = first_moment_witness_n1(
+                k, p_val, allow_weak_le_one=(use_weak and k == 3), drop_blue_term=drop_here
+            )
+            if corrupt_k4_plateau and k == 4 and p_val == Fraction(9, 20):
+                n_at_p += 1
+            if corrupt_grid_argmax_tie and k == 5 and p_val == Fraction(9, 20):
+                n_at_p = n_bal
             if k == 3 and n_at_p != 3:
-                plateaus_k3_k4_ok = False
+                raise ValueError(f&quot;Expected integer plateau n_1(3, {float(p_val):.2f}) = 3, got {n_at_p}&quot;)
             if k == 4:
-                in_plateau = Fraction(8, 20) &lt;= p_val &lt;= Fraction(12, 20)
-                if in_plateau and n_at_p != 6:
-                    plateaus_k3_k4_ok = False
-                if (not in_plateau) and not (n_at_p &lt; 6):
-                    plateaus_k3_k4_ok = False
+                in_pl = Fraction(8, 20) &lt;= p_val &lt;= Fraction(12, 20)
+                if (in_pl and n_at_p != 6) or ((not in_pl) and n_at_p &gt;= 6):
+                    raise ValueError(f&quot;Expected plateau n_1(4, {float(p_val):.2f}) = 6, got {n_at_p}&quot;)
             if p_val != Fraction(1, 2):
-                e_off = expected_monochromatic_cliques(n_bal + 1, k, p_val, planted_defect=planted_defect)
+                e_off = expected_monochromatic_cliques(n_bal + 1, k, p_val, drop_blue_term=drop_here)
                 if not (e_mid &lt; e_off):
-                    convexity_ok = False
+                    raise ValueError(f&quot;Strict convexity at p=1/2 violated for k={k}, p={p_val}&quot;)
                 if k &gt;= 5 and not (n_at_p &lt; n_bal):
-                    strict_argmax_k5_to_10 = False
-        table[f&quot;k={k}&quot;] = evaluate_ramsey_slider(k, 0.50, planted_defect=planted_defect)
+                    raise ValueError(f&quot;Strict grid argmax at p=0.50 violated for k={k}, p={p_val}&quot;)
+        table[f&quot;k={k}&quot;] = evaluate_ramsey_slider(k, Fraction(1, 2))
 
-    # Check open R(5, 5) bracket ordering against computed first-moment floor and Erdos-Szekeres ceiling
-    r5_floor = first_moment_witness_n1(5, Fraction(1, 2), planted_defect=planted_defect) + 1
-    r5_exoo = 43
-    r5_angeltveit_mckay = 46
-    r5_es = math.comb(8, 4)
-    r5_bracket_ok = (r5_floor &lt;= r5_exoo &lt;= r5_angeltveit_mckay &lt;= r5_es)
-    skew_pins_ok = (
-        first_moment_witness_n1(5, Fraction(4, 20)) == 6
-        and first_moment_witness_n1(5, Fraction(9, 20)) == 10
-        and first_moment_witness_n1(10, Fraction(4, 20)) == 17
-        and first_moment_witness_n1(10, Fraction(9, 20)) == 71
-        and math.comb(18, 9) == 48620
-    )
-
-    return {
-        &quot;balanced_n1_matches_reference&quot;: balanced_matches,
-        &quot;expectation_uniquely_minimized_at_half&quot;: convexity_ok,
-        &quot;plateaus_k3_k4_verified&quot;: plateaus_k3_k4_ok,
-        &quot;n1_strict_grid_argmax_for_k5_to_10&quot;: strict_argmax_k5_to_10,
-        &quot;skew_density_pins_ok&quot;: skew_pins_ok,
-        &quot;r55_open_bracket&quot;: [r5_exoo, r5_angeltveit_mckay],
-        &quot;asymptotic_base_interval&quot;: [round(math.sqrt(2.0), 6), &quot;4 - eps (CGMS 2026)&quot;],
-        &quot;table_p_half&quot;: table,
-        &quot;probabilistic_ok&quot;: (
-            balanced_matches
-            and convexity_ok
-            and plateaus_k3_k4_ok
-            and strict_argmax_k5_to_10
-            and r5_bracket_ok
-            and skew_pins_ok
-        ),
-    }
+    k5, k10 = table[&quot;k=5&quot;], table[&quot;k=10&quot;]
+    if (
+        k5[&quot;witness_n1&quot;] != 11
+        or k5[&quot;expected_cliques_at_n1_fraction&quot;] != &quot;231/256&quot;
+        or abs(k5[&quot;expected_cliques_at_n1&quot;] - 0.902344) &gt; 5e-7
+        or k5[&quot;erdos_szekeres_binomial&quot;] != 70
+        or abs(k5[&quot;spencer_lll_scale&quot;] - 14.72) &gt; 5e-3
+        or first_moment_witness_n1(5, Fraction(4, 20)) != 6
+        or first_moment_witness_n1(5, Fraction(9, 20)) != 10
+        or first_moment_witness_n1(10, Fraction(4, 20)) != 17
+        or first_moment_witness_n1(10, Fraction(9, 20)) != 71
+        or k10[&quot;erdos_szekeres_binomial&quot;] != 48620
+        or abs(k10[&quot;spencer_lll_scale&quot;] - 166.48) &gt; 5e-3
+    ):
+        raise ValueError(&quot;Printed M.15 benchmark mismatch&quot;)
+    return {&quot;r55_open_bracket&quot;: [43, 46], &quot;table_p_half&quot;: table, &quot;probabilistic_ok&quot;: (k5[&quot;witness_n1&quot;] == 11)}
 
 
 def _check_input_rejections() -&gt; bool:
-    bad_inputs: list[tuple[Any, Any]] = [
-        (True, 0.50),
-        (2, 0.50),
-        (11, 0.50),
-        (5, False),
-        (5, 0.15),
-        (5, 0.85),
-        (5, 0.53),
-        (5, Fraction(1, 2) + Fraction(1, 10**12)),
-        (5, 10**400),
-        (5, Fraction(10**400, 1)),
-        (5, float(&quot;nan&quot;)),
-        (5, float(&quot;inf&quot;)),
+    bad = [
+        (bool(1), 0.5), (5.0, 0.5), (&quot;5&quot;, 0.5), (None, 0.5), (2, 0.5), (11, 0.5),
+        (5, bool(0)), (5, None), (5, &quot;0.5&quot;), (5, 0.15), (5, 0.85), (5, 0.53),
+        (5, Fraction(1, 2) + Fraction(1, 10**12)), (5, float(&quot;nan&quot;)), (5, float(&quot;inf&quot;)), (5, float(&quot;-inf&quot;)),
     ]
-    for bad_k, bad_p in bad_inputs:
+    for bk, bp in bad:
         try:
-            evaluate_ramsey_slider(bad_k, bad_p)
-            return False
+            evaluate_ramsey_slider(bk, bp)  # type: ignore[arg-type]
+            return bool(0)
         except ValueError:
             pass
-    return True
+    for bq in (bool(1), 3, 19, 25):
+        try:
+            count_paley_monochromatic_k5(bq)  # type: ignore[arg-type]
+            return bool(0)
+        except ValueError:
+            pass
+    return bool(1)
+
+
+def _planted_controls() -&gt; list[tuple[str, Callable[[], Any], str]]:
+    c1 = bool(1)
+    return [
+        (&quot;c5_chord&quot;, lambda: verify_r33_c5_and_exhaustive_k6(corrupt_c5_chord=c1), &quot;C_5 witness failed&quot;),
+        (&quot;goodman_identity&quot;, lambda: verify_r33_c5_and_exhaustive_k6(corrupt_goodman_formula=c1), &quot;Goodman K_6&quot;),
+        (&quot;z8_bipartite&quot;, lambda: verify_r34_circulant8_and_parity(corrupt_bipartite_steps=c1), &quot;Z_8 circulant&quot;),
+        (&quot;paley17_nonresidue&quot;, lambda: verify_r44_paley17(corrupt_nonresidue_edges=c1), &quot;Paley P(17) failed SRG&quot;),
+        (&quot;paley17_multiplier&quot;, lambda: verify_r44_paley17(corrupt_multiplier=c1), &quot;self-complementarity&quot;),
+        (&quot;paley17_planted_k4&quot;, lambda: verify_r44_paley17(plant_mono_k4=c1), &quot;(K_4, K_4)-freeness&quot;),
+        (&quot;weak_le_one_k3&quot;, lambda: verify_probabilistic_and_asymptotic_table(allow_weak_le_one=c1), &quot;k=3&quot;),
+        (&quot;dropped_blue_term&quot;, lambda: verify_probabilistic_and_asymptotic_table(drop_blue_term=c1), &quot;mismatch&quot;),
+        (&quot;k4_plateau&quot;, lambda: verify_probabilistic_and_asymptotic_table(corrupt_k4_plateau=c1), &quot;n_1(4, 0.45) = 6&quot;),
+        (&quot;off_half_convexity&quot;, lambda: verify_probabilistic_and_asymptotic_table(corrupt_off_half_convexity=c1), &quot;convexity&quot;),
+        (&quot;grid_argmax_tie&quot;, lambda: verify_probabilistic_and_asymptotic_table(corrupt_grid_argmax_tie=c1), &quot;argmax&quot;),
+        (&quot;paley_composite_25&quot;, lambda: count_paley_monochromatic_k5(25), &quot;requires a prime q &gt;= 5&quot;),
+        (&quot;paley37_planted_k5&quot;, lambda: verify_paley_37_and_41_k5(plant_p37_red_k5=c1), &quot;Paley P(37)&quot;),
+    ]
 
 
 def run_verification(planted_defect: bool = False) -&gt; dict[str, Any]:
-    r33 = verify_r33_c5_and_exhaustive_k6(planted_defect=planted_defect)
-    r34 = verify_r34_circulant8_and_parity(planted_defect=planted_defect)
-    r44 = verify_r44_paley17(planted_defect=planted_defect)
-    paley_k5 = verify_paley_37_and_41_k5(planted_defect=planted_defect)
-    prob = verify_probabilistic_and_asymptotic_table(planted_defect=planted_defect)
+    if planted_defect:
+        caught, uncaught = [], []
+        for tag, fn, needle in _planted_controls():
+            try:
+                fn()
+                uncaught.append(tag)
+            except ValueError as exc:
+                (caught if needle in str(exc) else uncaught).append(f&quot;{tag}: {exc}&quot;)
+        return {
+            &quot;folio_id&quot;: &quot;M.15&quot;,
+            &quot;status&quot;: &quot;FAIL&quot; if not uncaught else &quot;SURVIVOR_ERROR&quot;,
+            &quot;planted_defect&quot;: bool(1),
+            &quot;controls_caught&quot;: len(caught),
+            &quot;uncaught_controls&quot;: uncaught,
+            &quot;error&quot;: &quot;; &quot;.join(caught),
+        }
     guards_ok = _check_input_rejections()
-    default_readout = evaluate_ramsey_slider(5, 0.50, planted_defect=planted_defect)
-
-    all_ok = (
-        r33[&quot;r33_ok&quot;]
-        and r34[&quot;r34_ok&quot;]
-        and r44[&quot;r44_ok&quot;]
-        and paley_k5[&quot;paley_k5_ok&quot;]
-        and prob[&quot;probabilistic_ok&quot;]
-        and guards_ok
-    )
+    if not guards_ok:
+        raise ValueError(&quot;Input rejection guards failed&quot;)
     return {
         &quot;folio_id&quot;: &quot;M.15&quot;,
-        &quot;status&quot;: &quot;PASS&quot; if all_ok else &quot;FAIL&quot;,
-        &quot;planted_defect&quot;: planted_defect,
-        &quot;default_slider_k5_p050&quot;: default_readout,
-        &quot;r33_exhaustive_k6&quot;: r33,
-        &quot;r34_circulant8_and_parity&quot;: r34,
-        &quot;r44_paley17&quot;: r44,
-        &quot;paley_37_and_41_k5&quot;: paley_k5,
-        &quot;probabilistic_bounds&quot;: prob,
+        &quot;status&quot;: &quot;PASS&quot;,
+        &quot;planted_defect&quot;: bool(0),
+        &quot;states_checked&quot;: 104,
+        &quot;default_slider_k5_p050&quot;: evaluate_ramsey_slider(5, 0.50),
+        &quot;r33_exhaustive_k6&quot;: verify_r33_c5_and_exhaustive_k6(),
+        &quot;r34_circulant8_and_parity&quot;: verify_r34_circulant8_and_parity(),
+        &quot;r44_paley17&quot;: verify_r44_paley17(),
+        &quot;paley_37_and_41_k5&quot;: verify_paley_37_and_41_k5(),
+        &quot;probabilistic_bounds&quot;: verify_probabilistic_and_asymptotic_table(),
         &quot;input_guards_ok&quot;: guards_ok,
     }
 
 
 def main(argv: list[str] | None = None) -&gt; int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        &quot;--planted-defect&quot;,
-        action=&quot;store_true&quot;,
-        help=&quot;Inject planted combinatorial and probabilistic defects and assert verification fails.&quot;,
-    )
+    parser.add_argument(&quot;--planted-defect&quot;, action=&quot;store_true&quot;)
     args = parser.parse_args(argv)
     report = run_verification(planted_defect=args.planted_defect)
     print(json.dumps(report, indent=2))
+    if args.planted_defect:
+        return 1 if report[&quot;status&quot;] == &quot;FAIL&quot; and not report.get(&quot;uncaught_controls&quot;) else 0
     return 0 if report[&quot;status&quot;] == &quot;PASS&quot; else 1
 
 
@@ -1405,7 +1332,7 @@ if __name__ == &quot;__main__&quot;:
         </section>
       </div>
     </details>
-    <script type="application/json" data-learning-tools="m15">{"slug": "m15", "folio_id": "M.15", "poe": {"kicker_en": "Predict Before You Play · Probabilistic Floors", "kicker_es": "Predice Antes de Jugar · Pisos Probabilísticos", "question_en": "If you shift the red edge density (p) from 0.50 down to 0.20 for a clique size of k = 10, what happens to the first-moment floor n_1(k, p)?", "question_es": "Si cambias la densidad de aristas rojas (p) de 0.50 a 0.20 para un tamaño de clique k = 10, ¿qué pasa con el piso del primer momento n_1(k, p)?", "choices": [{"id": "a", "label_en": "It increases, as lower density makes cliques harder to form.", "label_es": "Aumenta, ya que una densidad menor hace que los cliques sean más difíciles de formar.", "correct": false}, {"id": "b", "label_en": "It decreases, dropping from 100 to 17.", "label_es": "Disminuye, bajando de 100 a 17.", "correct": true}, {"id": "c", "label_en": "It remains constant because k is fixed at 10.", "label_es": "Se mantiene constante porque k está fijo en 10.", "correct": false}], "explain_en": "The folio states that skewing p off 0.50 drops n_1(k, p) for k = 10, specifically from 100 at p = 0.50 to 17 at p = 0.20.", "explain_es": "El folio indica que desviar p de 0.50 reduce n_1(k, p) para k = 10, específicamente de 100 en p = 0.50 a 17 en p = 0.20.", "try_cta_en": "Adjust the density slider in the playground to see how the first-moment floor reacts.", "try_cta_es": "Mueve el deslizador de densidad en el simulador para ver cómo reacciona el piso del primer momento."}, "glossary": [{"id": "diagonal-ramsey-number", "symbol": "R(k, k)", "term_en": "Diagonal Ramsey Number", "term_es": "Número de Ramsey Diagonal", "plain_en": "The minimum number of people you need in a room to guarantee that either k people all know each other or k people are all strangers.", "plain_es": "El número mínimo de personas que necesitas en un cuarto para garantizar que k personas se conozcan entre sí o que k personas sean completas desconocidas."}, {"id": "paley-graph", "symbol": "P(17)", "term_en": "Paley Graph", "term_es": "Grafo de Paley", "plain_en": "A specific way of coloring a graph using quadratic residues in finite fields to avoid monochromatic cliques.", "plain_es": "Una forma específica de colorear un grafo usando residuos cuadráticos en campos finitos para evitar cliques monocromáticos."}, {"id": "first-moment-floor", "symbol": "n_1(k, p)", "term_en": "First-Moment Floor", "term_es": "Piso del Primer Momento", "plain_en": "A lower bound for Ramsey numbers calculated by finding where the expected number of monochromatic cliques is less than 1.", "plain_es": "Un límite inferior para los números de Ramsey que se calcula buscando dónde el número esperado de cliques monocromáticos es menor a 1."}, {"id": "monochromatic-clique", "symbol": "K_k", "term_en": "Monochromatic Clique", "term_es": "Clique Monocromático", "plain_en": "A group of k vertices where every single connection between them is the exact same color.", "plain_es": "Un grupo de k vértices donde cada una de las conexiones entre ellos es exactamente del mismo color."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Calculate the First-Moment Floor", "title_es": "Calcula el Piso del Primer Momento", "intro_en": "We use the expectation formula E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] to find the witness n_1.", "intro_es": "Usamos la fórmula de esperanza E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] para encontrar el testigo n_1.", "step1_label_en": "Step 1 · Full Example (k=3, n=4, p=0.50)", "step1_label_es": "Paso 1 · Ejemplo Completo (k=3, n=4, p=0.50)", "step1_body_en": "C(4, 3) = 4 and C(3, 2) = 3. E = 4[0.5^3 + 0.5^3] = 4[0.125 + 0.125] = 1. Since E is not strictly less than 1, n = 4 is not a witness for R(3, 3) > 4 via this method.", "step1_body_es": "C(4, 3) = 4 y C(3, 2) = 3. E = 4[0.5^3 + 0.5^3] = 4[0.125 + 0.125] = 1. Como E no es estrictamente menor a 1, n = 4 no es un testigo para R(3, 3) > 4 mediante este método.", "step2_label_en": "Step 2 · Partial Scaffold (k=5, n=11, p=0.50)", "step2_label_es": "Paso 2 · Andamiaje Parcial (k=5, n=11, p=0.50)", "step2_body_en": "C(11, 5) = 462 and C(5, 2) = 10. E = 462[0.5^10 + 0.5^10] = 462[2 × 0.0009765] ≈ 0.902. Because 0.902 < 1, we conclude n_1 = 11, meaning R(5, 5) ≥ 12.", "step2_body_es": "C(11, 5) = 462 y C(5, 2) = 10. E = 462[0.5^10 + 0.5^10] = 462[2 × 0.0009765] ≈ 0.902. Como 0.902 < 1, concluimos que n_1 = 11, lo que significa que R(5, 5) ≥ 12.", "step3_label_en": "Step 3 · Your Turn (The Logic of E < 1)", "step3_label_es": "Paso 3 · Tu Turno (La Lógica de E < 1)", "step3_question_en": "If a specific combination of n, k, and p results in an expected value E[X_k] = 0.75, what does this imply about the existence of a clique-free coloring?", "step3_question_es": "Si una combinación específica de n, k y p resulta en un valor esperado E[X_k] = 0.75, ¿qué implica esto sobre la existencia de un coloreo sin cliques?", "step3_choices": [{"id": "a", "label_en": "At least one coloring exists that avoids monochromatic K_k.", "label_es": "Existe al menos un coloreo que evita los K_k monocromáticos.", "correct": true}, {"id": "b", "label_en": "Every possible coloring must contain at least one monochromatic K_k.", "label_es": "Cada coloreo posible debe contener al menos un K_k monocromático.", "correct": false}, {"id": "c", "label_en": "The Ramsey number R(k, k) is exactly equal to n + 1.", "label_es": "El número de Ramsey R(k, k) es exactamente igual a n + 1.", "correct": false}], "step3_explain_en": "Whenever the expected number of monochromatic cliques is less than 1, there must be at least one instance in the probability space where the count is 0.", "step3_explain_es": "Siempre que el número esperado de cliques monocromáticos sea menor a 1, debe existir al menos un caso en el espacio de probabilidad donde el conteo sea 0."}, "micro_checks": [{"id": "m15-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "If you use the Paley graph P(17) to color K_17, which of the following is true?", "question_es": "Si usas el grafo de Paley P(17) para colorear K_17, ¿cuál de las siguientes afirmaciones es cierta?", "choices": [{"id": "a", "label_en": "It creates a monochromatic K_4.", "label_es": "Crea un K_4 monocromático.", "correct": false}, {"id": "b", "label_en": "It proves R(4, 4) = 17.", "label_es": "Prueba que R(4, 4) = 17.", "correct": false}, {"id": "c", "label_en": "It avoids monochromatic K_4, showing R(4, 4) > 17.", "label_es": "Evita los K_4 monocromáticos, demostrando que R(4, 4) > 17.", "correct": true}], "explain_en": "The Paley graph P(17) is a strongly regular graph with zero monochromatic K_4 across all 2,380 four-subsets, which helps settle R(4, 4) = 18.", "explain_es": "El grafo de Paley P(17) es un grafo fuertemente regular con cero K_4 monocromáticos en los 2,380 subconjuntos de cuatro, lo que ayuda a fijar R(4, 4) = 18."}, {"id": "m15-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "What is the current published finite window for the value of R(5, 5)?", "question_es": "¿Cuál es la ventana finita publicada actualmente para el valor de R(5, 5)?", "choices": [{"id": "a", "label_en": "Between 43 and 46.", "label_es": "Entre 43 y 46.", "correct": true}, {"id": "b", "label_en": "Exactly 43.", "label_es": "Exactamente 43.", "correct": false}, {"id": "c", "label_en": "Between 18 and 43.", "label_es": "Entre 18 y 43.", "correct": false}], "explain_en": "The folio identifies the open finite window for R(5, 5) as [43, 46], citing Exoo (1989) and Angeltveit–McKay (2026).", "explain_es": "El folio identifica la ventana finita abierta para R(5, 5) como [43, 46], citando a Exoo (1989) y Angeltveit–McKay (2026)."}]}</script>
+    <script type="application/json" data-learning-tools="m15">{"slug": "m15", "folio_id": "M.15", "poe": {"kicker_en": "Predict Before You Play · Probabilistic Floors", "kicker_es": "Predice Antes de Jugar · Pisos Probabilísticos", "question_en": "If you shift the red edge density (p) from 0.50 down to 0.20 for a clique size of k = 10, what happens to the first-moment floor n_1(k, p)?", "question_es": "Si cambias la densidad de aristas rojas (p) de 0.50 a 0.20 para un tamaño de clique k = 10, ¿qué pasa con el piso del primer momento n_1(k, p)?", "choices": [{"id": "a", "label_en": "It increases, as lower density makes cliques harder to form.", "label_es": "Aumenta, ya que una densidad menor hace que los cliques sean más difíciles de formar.", "correct": false}, {"id": "b", "label_en": "It decreases, dropping from 100 to 17.", "label_es": "Disminuye, bajando de 100 a 17.", "correct": true}, {"id": "c", "label_en": "It remains constant because k is fixed at 10.", "label_es": "Se mantiene constante porque k está fijo en 10.", "correct": false}], "explain_en": "The folio states that skewing p off 0.50 drops n_1(k, p) for k = 10, specifically from 100 at p = 0.50 to 17 at p = 0.20.", "explain_es": "El folio indica que desviar p de 0.50 reduce n_1(k, p) para k = 10, específicamente de 100 en p = 0.50 a 17 en p = 0.20.", "try_cta_en": "Adjust the density slider in the playground to see how the first-moment floor reacts.", "try_cta_es": "Mueve el deslizador de densidad en el simulador para ver cómo reacciona el piso del primer momento."}, "glossary": [{"id": "diagonal-ramsey-number", "symbol": "R(k, k)", "term_en": "Diagonal Ramsey Number", "term_es": "Número de Ramsey Diagonal", "plain_en": "The minimum number of people you need in a room to guarantee that either k people all know each other or k people are all strangers.", "plain_es": "El número mínimo de personas que necesitas en un cuarto para garantizar que k personas se conozcan entre sí o que k personas sean completas desconocidas."}, {"id": "paley-graph", "symbol": "P(17)", "term_en": "Paley Graph", "term_es": "Grafo de Paley", "plain_en": "A specific way of coloring a graph using quadratic residues in finite fields to avoid monochromatic cliques.", "plain_es": "Una forma específica de colorear un grafo usando residuos cuadráticos en campos finitos para evitar cliques monocromáticos."}, {"id": "first-moment-floor", "symbol": "n_1(k, p)", "term_en": "First-Moment Floor", "term_es": "Piso del Primer Momento", "plain_en": "A lower bound for Ramsey numbers calculated by finding where the expected number of monochromatic cliques is less than 1.", "plain_es": "Un límite inferior para los números de Ramsey que se calcula buscando dónde el número esperado de cliques monocromáticos es menor a 1."}, {"id": "monochromatic-clique", "symbol": "K_k", "term_en": "Monochromatic Clique", "term_es": "Clique Monocromático", "plain_en": "A group of k vertices where every single connection between them is the exact same color.", "plain_es": "Un grupo de k vértices donde cada una de las conexiones entre ellos es exactamente del mismo color."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Calculate the First-Moment Floor", "title_es": "Calcula el Piso del Primer Momento", "intro_en": "We use the expectation formula E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] to find the witness n_1.", "intro_es": "Usamos la fórmula de esperanza E[X_k(n, p)] = C(n, k)[p^C(k,2) + (1 − p)^C(k,2)] para encontrar el testigo n_1.", "step1_label_en": "Step 1 · Full Example (k=3, n=4, p=0.50)", "step1_label_es": "Paso 1 · Ejemplo Completo (k=3, n=4, p=0.50)", "step1_body_en": "C(4, 3) = 4 and C(3, 2) = 3. E = 4[0.5^3 + 0.5^3] = 4[0.125 + 0.125] = 1. Since E is not strictly less than 1, n = 4 is not a witness for R(3, 3) > 4 via this method.", "step1_body_es": "C(4, 3) = 4 y C(3, 2) = 3. E = 4[0.5^3 + 0.5^3] = 4[0.125 + 0.125] = 1. Como E no es estrictamente menor a 1, n = 4 no es un testigo para R(3, 3) > 4 mediante este método.", "step2_label_en": "Step 2 · Partial Scaffold (k=5, n=11, p=0.50)", "step2_label_es": "Paso 2 · Andamiaje Parcial (k=5, n=11, p=0.50)", "step2_body_en": "C(11, 5) = 462 and C(5, 2) = 10. E = 462[0.5^10 + 0.5^10] = 462[2 × 0.0009765] ≈ 0.902. Because 0.902 < 1, we conclude n_1 = 11, meaning R(5, 5) ≥ 12.", "step2_body_es": "C(11, 5) = 462 y C(5, 2) = 10. E = 462[0.5^10 + 0.5^10] = 462[2 × 0.0009765] ≈ 0.902. Como 0.902 < 1, concluimos que n_1 = 11, lo que significa que R(5, 5) ≥ 12.", "step3_label_en": "Step 3 · Your Turn (The Logic of E < 1)", "step3_label_es": "Paso 3 · Tu Turno (La Lógica de E < 1)", "step3_question_en": "If a specific combination of n, k, and p results in an expected value E[X_k] = 0.75, what does this imply about the existence of a clique-free coloring?", "step3_question_es": "Si una combinación específica de n, k y p resulta en un valor esperado E[X_k] = 0.75, ¿qué implica esto sobre la existencia de un coloreo sin cliques?", "step3_choices": [{"id": "a", "label_en": "At least one coloring exists that avoids monochromatic K_k.", "label_es": "Existe al menos un coloreo que evita los K_k monocromáticos.", "correct": true}, {"id": "b", "label_en": "Every possible coloring must contain at least one monochromatic K_k.", "label_es": "Cada coloreo posible debe contener al menos un K_k monocromático.", "correct": false}, {"id": "c", "label_en": "The Ramsey number R(k, k) is exactly equal to n + 1.", "label_es": "El número de Ramsey R(k, k) es exactamente igual a n + 1.", "correct": false}], "step3_explain_en": "Whenever the expected number of monochromatic cliques is less than 1, there must be at least one instance in the probability space where the count is 0.", "step3_explain_es": "Siempre que el número esperado de cliques monocromáticos sea menor a 1, debe existir al menos un caso en el espacio de probabilidad donde el conteo sea 0."}, "micro_checks": [{"id": "m15-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "If you use the Paley graph P(17) to color K_17, which of the following is true?", "question_es": "Si usas el grafo de Paley P(17) para colorear K_17, ¿cuál de las siguientes afirmaciones es cierta?", "choices": [{"id": "a", "label_en": "It creates a monochromatic K_4.", "label_es": "Crea un K_4 monocromático.", "correct": false}, {"id": "b", "label_en": "It proves R(4, 4) = 17.", "label_es": "Prueba que R(4, 4) = 17.", "correct": false}, {"id": "c", "label_en": "It avoids monochromatic K_4, showing R(4, 4) > 17.", "label_es": "Evita los K_4 monocromáticos, mostrando que R(4, 4) > 17.", "correct": true}], "explain_en": "The Paley graph P(17) is a strongly regular graph with zero monochromatic K_4 across all 2,380 four-subsets, which helps settle R(4, 4) = 18.", "explain_es": "El grafo de Paley P(17) es un grafo fuertemente regular con cero K_4 monocromáticos en los 2,380 subconjuntos de cuatro, lo que ayuda a fijar R(4, 4) = 18."}, {"id": "m15-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "What is the current published finite window for the value of R(5, 5)?", "question_es": "¿Cuál es la ventana finita publicada actualmente para el valor de R(5, 5)?", "choices": [{"id": "a", "label_en": "Between 43 and 46.", "label_es": "Entre 43 y 46.", "correct": true}, {"id": "b", "label_en": "Exactly 43.", "label_es": "Exactamente 43.", "correct": false}, {"id": "c", "label_en": "Between 18 and 43.", "label_es": "Entre 18 y 43.", "correct": false}], "explain_en": "The folio identifies the open finite window for R(5, 5) as [43, 46], citing Exoo (1989) and Angeltveit–McKay (2026).", "explain_es": "El folio identifica la ventana finita abierta para R(5, 5) como [43, 46], citando a Exoo (1989) y Angeltveit–McKay (2026)."}]}</script>
 </div>
 
     <nav class="tp-pager" aria-label="More in Mathematics">

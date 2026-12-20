@@ -7525,7 +7525,7 @@
           "rules": [
             "Require strict inequality E[X_k(n, p)] = C(n, k) * (p^C(k,2) + (1 - p)^C(k,2)) < 1 in rational arithmetic when computing the first-moment witness n_1(k, p), since E = 1 (as at k = 3, n = 4, p = 0.50) permits constant-1 random variables with zero clique-free colorings.",
             "Distinguish continuous expectation minimization at p = 0.50 from integer quantization plateaus of n_1(k, p) at k = 3 (n_1 = 3 across [0.20, 0.80]) and k = 4 (n_1 = 6 across [0.40, 0.60]).",
-            "Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.",
+            "Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity >= 2), and check lower witnesses R(3, 4) > 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) > 17 (self-complementary Paley P(17) over F_17), noting that matching upper bounds R(3, 4) <= 9 and R(4, 4) <= 18 are restated classical degree arguments rather than enumerated checks.",
             "Keep R(5, 5) explicitly labeled OPEN inside [43, 46] (Exoo 1989; Angeltveit & McKay 2026) and state the asymptotic root bracket as lim inf >= sqrt(2) and lim sup <= 4 - epsilon (Campos et al. 2026) without assuming the limit exists or inventing a numerical value for epsilon."
           ]
         },
@@ -7543,13 +7543,15 @@
         "word_count": "4,900 WORDS",
         "scite": {
           "doi": "10.1112/plms/s2-30.1.264",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 2255,
+          "fetched_on": "2026-12-20",
+          "citing_publications": 2586,
+          "total_smart_citations": 891,
           "supporting": 4,
-          "mentioning": 845,
+          "mentioning": 871,
           "contrasting": 0,
+          "unclassified": 16,
           "retracted": false,
-          "summary": "Scite Smart Citation Index entry for Ramsey 1930, \"On a Problem of Formal Logic\" (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264), fetched 2026-11-21: 2,255 citing publications (4 supporting, 845 mentioning, 0 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
+          "summary": "Scite Smart Citation Index entry for Ramsey 1930, \"On a Problem of Formal Logic\" (Proceedings of the London Mathematical Society, DOI 10.1112/plms/s2-30.1.264) [observed: Scite ML citation classification, accessed 2026-12-20]: 2,586 citing publications and 891 classified citation statements (4 supporting, 871 mentioning, 0 contrasting, 16 unclassified), with no retraction notice. These counts describe that paper, not this folio."
         },
         "headline": "Chaos has a size limit",
         "headline_es": "El desorden tiene un tamaño máximo"

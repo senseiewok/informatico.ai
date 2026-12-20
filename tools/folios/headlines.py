@@ -438,7 +438,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Chaos has a size limit",
         "headline_es": "El desorden tiene un tamaño máximo",
         "support_en": "Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear.",
-        "support_es": "El desorden tiene un tamaño máximo: si pintan de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido.",
+        "support_es": "El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido.",
     },
     "m16": {
         "headline_en": "How many numbers before an evenly spaced trio?",

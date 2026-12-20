@@ -2572,9 +2572,19 @@ export function initPlateSolvers(scope = document) {
         const kVal = Number.isFinite(kRaw) ? Math.max(3, Math.min(10, Math.round(kRaw))) : 5;
         const pStep = Number.isFinite(pRaw) ? Math.max(4, Math.min(16, Math.round(pRaw * 20.0))) : 10;
         const pVal = pStep / 20.0;
+        mathPrimeInput.value = String(kVal);
+        mathClauseInput.value = pVal.toFixed(2);
         if (pLabel) pLabel.textContent = `k = ${kVal}`;
         if (cLabel) cLabel.textContent = `p = ${pVal.toFixed(2)}`;
-        if (inlineP) inlineP.textContent = `k = ${kVal}`;
+        if (inlineP) {
+          const isEs = (document.documentElement?.getAttribute("lang") || "").toLowerCase().startsWith("es");
+          inlineP.textContent = `k = ${kVal}`;
+          inlineP.setAttribute("aria-valuenow", String(kVal));
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs ? `Tamaño objetivo de clique k = ${kVal}` : `Clique Target Size k = ${kVal}`,
+          );
+        }
 
         const pNum = BigInt(pStep);
         const qNum = 20n - pNum;
@@ -2623,7 +2633,7 @@ export function initPlateSolvers(scope = document) {
           } else if (kVal === 5) {
             ethOut.textContent = "43 ≤ R(5, 5) ≤ 46 (Exoo 1989; Angeltveit–McKay 2026)";
           } else {
-            ethOut.textContent = `${balFloor} ≤ R(${kVal}, ${kVal}) ≤ ${esBinom.toLocaleString("en-US")} · Book (4 − ε)^k`;
+            ethOut.textContent = `${balFloor} ≤ R(${kVal}, ${kVal}) ≤ ${esBinom.toLocaleString("en-US")} · asymp. Book (4 − ε)^k`;
           }
         }
         if (qedOut) {
