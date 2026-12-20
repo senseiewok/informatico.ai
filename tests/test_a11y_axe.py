@@ -56,6 +56,7 @@ MATHML_ROUTES = [
     "physics/p11/",
     "physics/p12/",
     "es-mx/math/m01/",
+    "es-mx/math/m12/",
     "es-mx/physics/p12/",
 ]
 VIEWPORTS = [
