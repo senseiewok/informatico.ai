@@ -192,7 +192,7 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_es": "Sección de muro marino a 50 años mostrando el avance de cloruros hacia el refuerzo de acero.",
     },
 
-    # ---------------- ARCHITECTURE (A.01 - A.17) ----------------
+    # ---------------- ARCHITECTURE (A.01 - A.18) ----------------
     "a01": {
         "archetype": "toy",
         "kicker_en": "Direct-Manipulation Toy · Stone Arch",
@@ -379,6 +379,17 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Acerca los bordes de apoyo para comprimir la retícula plana hacia arriba formando una bóveda elástica curva.",
         "aria_en": "Interactive Chebyshev scissor-grid timber mat bending from a flat square lattice into an elastic arch dome.",
         "aria_es": "Retícula de madera tipo tijera que se comprime desde el plano hasta formar un arco elástico.",
+    },
+    "a18": {
+        "archetype": "comparator",
+        "kicker_en": "Street Canyon Comparator · Shade, Bounce & Sky View",
+        "kicker_es": "Comparador Urbano · Sombra, Rebote y Cielo",
+        "title_en": "Why Shaded Courtyard Streets Stay Calm While Glass Avenues Bake",
+        "title_es": "Por Qué el Callejón Encalado Refresca y la Avenida de Cristal Quema",
+        "prompt_en": "Drag the sun or widen the street, flip Lime Courtyard vs. Glass Avenue to see mirror-bounced rays hit the shaded walkway, then switch to Night Sky to test heat escape.",
+        "prompt_es": "Mueve el sol o ensancha la calle, alterna Patio Encalado y Avenida de Cristal para ver el rebote espejo sobre la banqueta y pasa a Cielo Nocturno para medir la purga térmica.",
+        "aria_en": "Interactive urban street canyon section comparing shaded lime-washed courtyard walls against specular glass curtain-wall down-bounce and nocturnal sky-view cooling.",
+        "aria_es": "Corte interactivo de cañón urbano que compara muros encalados en sombra frente al rebote especular de fachadas de cristal y el enfriamiento radiativo nocturno.",
     },
 
     # ---------------- PHYSICS (P.01 - P.12) ----------------

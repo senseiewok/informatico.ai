@@ -2750,4 +2750,156 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                            'explain_en': 'The model uses a limit of 0.65 f_mk, which equals 20.80 MPa (given '
                                          'f_mk = 32.0 MPa).',
                            'explain_es': 'El modelo usa un límite de 0.65 f_mk, que equivale a 20.80 MPa '
-                                         '(dado que f_mk = 32.0 MPa).'}]}}
+                                         '(dado que f_mk = 32.0 MPa).'}]},
+ 'a18': {'slug': 'a18',
+         'folio_id': 'A.18',
+         'poe': {'kicker_en': 'Predict Before You Play · Shadow vs. Mirror Glass',
+                 'kicker_es': 'Predice Antes de Jugar · Sombra frente a Cristal Espejo',
+                 'question_en': 'At W = 8.0 m and sun altitude β_⊥ = 45°, the left 12 m building casts shadow across '
+                                '100% of the street floor. What happens to a walker in that shade if you replace matte '
+                                'lime-washed walls with specular reflective glass curtain walls and dark asphalt?',
+                 'question_es': 'Con W = 8.0 m y altura solar β_⊥ = 45°, el edificio izquierdo de 12 m proyecta sombra '
+                                'sobre el 100% del piso. ¿Qué pasa con quien camina en esa sombra si cambias los muros '
+                                'mates encalados por muros cortina de cristal especular y asfalto oscuro?',
+                 'choices': [{'id': 'a',
+                              'label_en': 'Walkway T_mrt drops because shiny glass reflects heat back to space.',
+                              'label_es': 'La T_mrt baja porque el vidrio brillante devuelve el calor al espacio.',
+                              'correct': False},
+                             {'id': 'b',
+                              'label_en': 'Walkway T_mrt jumps +6.81 °C (41.91 → 48.73 °C) because vertical mirror glass folds the 45° solar beam downward into the shadow.',
+                              'label_es': 'La T_mrt sube +6.81 °C (41.91 → 48.73 °C) porque el vidrio vertical dobla el haz solar de 45° hacia abajo dentro de la sombra.',
+                              'correct': True},
+                             {'id': 'c',
+                              'label_en': 'Nothing changes because 100% of the street floor is already in shadow.',
+                              'label_es': 'No cambia nada porque el 100% del piso ya estaba en sombra.',
+                              'correct': False}],
+                 'explain_en': 'A vertical specular facade reverses the horizontal ray component while keeping the '
+                               'downward vertical component (−sin β_⊥), folding upper-wall sunlight straight onto the '
+                               'shaded walkway and dark pavement.',
+                 'explain_es': 'Una fachada vertical especular invierte la componente horizontal del rayo pero conserva '
+                               'su caída vertical (−sin β_⊥), doblando el sol de los pisos altos directo hacia la '
+                               'banqueta sombreada y el pavimento.',
+                 'try_cta_en': 'Flip Lime Courtyard vs. Glass Avenue at 45° in the canyon comparator right below.',
+                 'try_cta_es': 'Alterna Patio Encalado y Avenida de Cristal a 45° en el comparador de abajo.'},
+         'glossary': [{'id': 'sky-view-factor',
+                       'symbol': 'ψ_sky',
+                       'term_en': 'Floor Sky-View Factor',
+                       'term_es': 'Factor de Visión de Cielo del Piso',
+                       'plain_en': 'The fraction of hemispherical radiative flux leaving the street floor that escapes '
+                                   'directly through the open top of the canyon: √(1 + [H/W]²) − H/W (0.3028 at H/W = 1.50).',
+                       'plain_es': 'La fracción del flujo radiativo hemisférico que sale del piso y escapa directo por '
+                                   'la abertura superior del cañón: √(1 + [H/W]²) − H/W (0.3028 con H/W = 1.50).'},
+                      {'id': 'crossed-strings',
+                       'symbol': 'F_{i→j}',
+                       'term_en': 'Hottel Crossed-String Factor',
+                       'term_es': 'Factor de Cuerdas Cruzadas de Hottel',
+                       'plain_en': 'Exact 2D view factor between any two unoccluded strips: crossed diagonal string '
+                                   'sum minus uncrossed side string sum, divided by twice the source strip length.',
+                       'plain_es': 'Factor de vista exacto en 2D entre dos franjas sin bloqueo: suma de diagonales '
+                                   'cruzadas menos suma de cuerdas laterales sin cruzar, dividida entre 2 L_i.'},
+                      {'id': 'specular-downbounce',
+                       'symbol': 'ρ_spec',
+                       'term_en': 'Specular Mirror Down-Bounce',
+                       'term_es': 'Rebote Especular Hacia Abajo',
+                       'plain_en': 'Mirror-like facade reflection that preserves the downward angle of sunlight, '
+                                   'redirecting upper-wall solar rays onto the shaded street floor below.',
+                       'plain_es': 'Reflexión tipo espejo en fachada que conserva el ángulo descendente del sol y '
+                                   'redirige rayos de los niveles altos hacia el piso en sombra.'},
+                      {'id': 'tmrt',
+                       'symbol': 'T_mrt',
+                       'term_en': 'Mean Radiant Temperature',
+                       'term_es': 'Temperatura Radiante Media',
+                       'plain_en': 'The uniform blackbody enclosure temperature that would deliver the same combined '
+                                   'shortwave and infrared radiant power absorbed by a standing pedestrian.',
+                       'plain_es': 'La temperatura uniforme de recinto negro que entregaría la misma potencia radiante '
+                                   'combinada de onda corta e infrarrojo absorbida por un peatón de pie.'}],
+         'worked_example': {'kicker_en': 'Faded Worked Example · Full → Partial → Your Turn',
+                            'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
+                            'title_en': 'Compute Floor Sky-View Factor ψ_sky From Canyon Aspect Ratio H/W',
+                            'title_es': 'Calcula Paso a Paso la Visión de Cielo ψ_sky desde H/W',
+                            'intro_en': 'Use Hottel\'s exact 2D floor formula ψ_sky = √(1 + [H/W]²) − H/W for fixed '
+                                        'wall height H = 12.0 m (educational model only, not for site design).',
+                            'intro_es': 'Usa la fórmula exacta 2D de Hottel ψ_sky = √(1 + [H/W]²) − H/W con altura '
+                                        'fija H = 12.0 m (modelo educativo, no apto para diseño real).',
+                            'step1_label_en': 'Step 1 · Full Example (Reference Courtyard W = 8.0 m)',
+                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Patio Base W = 8.0 m)',
+                            'step1_body_en': 'Compute H/W = 12.0 / 8.0 = 1.50. Square and add 1: 1 + 1.50² = 3.25. '
+                                             'Take the square root: √3.25 = 1.8028. Subtract H/W = 1.50 → ψ_sky = 0.3028.',
+                            'step1_body_es': 'Calcula H/W = 12.0 / 8.0 = 1.50. Eleva al cuadrado y suma 1: 1 + 1.50² = '
+                                             '3.25. Saca raíz cuadrada: √3.25 = 1.8028. Resta 1.50 → ψ_sky = 0.3028.',
+                            'step2_label_en': 'Step 2 · Partial Scaffold (Square Canyon W = 12.0 m)',
+                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cañón Cuadrado W = 12.0 m)',
+                            'step2_body_en': 'Now H/W = 12.0 / 12.0 = 1.00. Inside the root: 1 + 1.00² = 2.00, so '
+                                             '√2 = 1.4142. Subtract 1.00 → ψ_sky = 0.4142 (wider sky wedge, faster night cooling).',
+                            'step2_body_es': 'Ahora H/W = 12.0 / 12.0 = 1.00. Dentro de la raíz: 1 + 1.00² = 2.00, así '
+                                             'que √2 = 1.4142. Resta 1.00 → ψ_sky = 0.4142 (mayor apertura al cielo nocturno).',
+                            'step3_label_en': 'Step 3 · Your Turn (Narrow Alley W = 5.0 m at H = 12.0 m)',
+                            'step3_label_es': 'Paso 3 · Tu Turno (Callejón Estrecho W = 5.0 m con H = 12.0 m)',
+                            'step3_question_en': 'At W = 5.0 m, H/W = 12.0 / 5.0 = 2.40 (a 5-12-13 right triangle, so '
+                                                 '√[1 + 2.40²] = 2.60 exact!). What is ψ_sky?',
+                            'step3_question_es': 'Con W = 5.0 m, H/W = 12.0 / 5.0 = 2.40 (triángulo 5-12-13, por lo que '
+                                                 '√[1 + 2.40²] = 2.60 exacto). ¿Cuánto vale ψ_sky?',
+                            'step3_choices': [{'id': 'a',
+                                               'label_en': '0.2000 (2.60 − 2.40 = 0.20 exact)',
+                                               'label_es': '0.2000 (2.60 − 2.40 = 0.20 exacto)',
+                                               'correct': True},
+                                              {'id': 'b',
+                                               'label_en': '0.5000 (half the sky remains open)',
+                                               'label_es': '0.5000 (queda abierta la mitad del cielo)',
+                                               'correct': False},
+                                              {'id': 'c',
+                                               'label_en': '0.3846 (5 / 13 without subtracting H/W)',
+                                               'label_es': '0.3846 (5 / 13 sin restar H/W)',
+                                               'correct': False}],
+                            'step3_explain_en': 'Because 5² + 12² = 13², √(1 + 2.40²) = 13/5 = 2.60, and subtracting '
+                                                '12/5 = 2.40 gives ψ_sky = 1/5 = 0.2000 exact—triggering nocturnal heat trapping.',
+                            'step3_explain_es': 'Como 5² + 12² = 13², √(1 + 2.40²) = 13/5 = 2.60, y al restar 12/5 = '
+                                                '2.40 obtienes ψ_sky = 1/5 = 0.2000 exacto, entrando en encierro térmico nocturno.'},
+         'micro_checks': [{'id': 'a18-c1',
+                           'kicker_en': 'What Breaks If…? · Narrow-Alley Night Trap',
+                           'kicker_es': '¿Qué Se Rompe Si…? · Trampa Nocturna',
+                           'question_en': 'Why does squeezing the model canyon from W = 8.0 m down to W = 4.0 m fail '
+                                          'the two-sided window even though daytime T_mrt cools to 37.27 °C?',
+                           'question_es': '¿Por qué reducir el cañón del modelo de W = 8.0 m a W = 4.0 m incumple la '
+                                          'ventana bilateral aunque la T_mrt diurna baje a 37.27 °C?',
+                           'choices': [{'id': 'a',
+                                        'label_en': 'Floor sky view drops to ψ_sky = 0.1623, cutting nocturnal floor purge to 19.02 < 30.00 W/m².',
+                                        'label_es': 'La visión de cielo cae a ψ_sky = 0.1623 y hunde la purga nocturna a 19.02 < 30.00 W/m².',
+                                        'correct': True},
+                                       {'id': 'b',
+                                        'label_en': 'Narrow walls reflect more direct noon sunlight onto the floor.',
+                                        'label_es': 'Los muros angostos reflejan más sol directo del mediodía al piso.',
+                                        'correct': False},
+                                       {'id': 'c',
+                                        'label_en': 'Hottel crossed strings stop summing to 1 below W = 5.0 m.',
+                                        'label_es': 'Las cuerdas cruzadas de Hottel dejan de sumar 1 debajo de W = 5.0 m.',
+                                        'correct': False}],
+                           'explain_en': 'At W = 4.0 m (H/W = 3.00), warm opposing walls occupy 83.77% of the floor\'s '
+                                         'radiative view, holding nighttime floor temperature at 24.94 °C.',
+                           'explain_es': 'Con W = 4.0 m (H/W = 3.00), los muros tibios ocupan 83.77% de la vista '
+                                         'radiativa del piso y retienen su temperatura nocturna en 24.94 °C.'},
+                          {'id': 'a18-c2',
+                           'kicker_en': 'What Breaks If…? · Unshaded High-Albedo Reversal',
+                           'kicker_es': '¿Qué Se Rompe Si…? · Albedo Sin Sombra',
+                           'question_en': 'On a wide W = 20.0 m boulevard at β_⊥ = 60° (only 34.6% floor shade), why '
+                                          'does bright diffuse stone yield slightly higher walkway T_mrt (69.20 °C) '
+                                          'than dark asphalt (64.82 °C) even though asphalt is +10.41 °C hotter?',
+                           'question_es': 'En un bulevar ancho de W = 20.0 m a β_⊥ = 60° (solo 34.6% de sombra), ¿por '
+                                          'qué la piedra clara da una T_mrt peatonal mayor (69.20 °C) que el asfalto '
+                                          'oscuro (64.82 °C) aunque el asfalto esté +10.41 °C más caliente?',
+                           'choices': [{'id': 'a',
+                                        'label_en': 'Pale stone has zero infrared emissivity at high temperatures.',
+                                        'label_es': 'La piedra clara pierde su emisividad infrarroja al calentarse.',
+                                        'correct': False},
+                                       {'id': 'b',
+                                        'label_en': 'Without geometric shade, pale surfaces scatter extra upward shortwave radiation onto an already sun-exposed body.',
+                                        'label_es': 'Sin sombra geométrica, las superficies claras dispersan onda corta adicional hacia un cuerpo ya expuesto al sol.',
+                                        'correct': True},
+                                       {'id': 'c',
+                                        'label_en': 'Wide streets block convective air movement completely.',
+                                        'label_es': 'Las calles anchas bloquean por completo la convección del aire.',
+                                        'correct': False}],
+                           'explain_en': 'Reflective materials reduce absorbed heat best when paired with geometric '
+                                         'shade; in unshaded sun they bounce shortwave directly onto pedestrians.',
+                           'explain_es': 'Los acabados claros funcionan mejor junto con sombra geométrica; bajo sol '
+                                         'abierto rebotan radiación solar corta directo hacia el peatón.'}]}}

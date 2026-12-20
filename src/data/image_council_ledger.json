@@ -1,8 +1,8 @@
 {
   "schema_version": "1.2",
   "law": "Law 8 & Law 17 — Human-Scale Grounded Scientific Plate Generation & 4-Seat Image Selection Council",
-  "total_plates_replaced": 82,
-  "magazine_plates_count": 82,
+  "total_plates_replaced": 83,
+  "magazine_plates_count": 83,
   "genre_taxonomy": [
     "living-cellular",
     "microscopy",
@@ -1315,6 +1315,28 @@
         "selection": "Genre 5 active rotating geophysical fluid tank studio plate (2026-12-08); full-size visual inspection and check_plate_text.py verified zero text",
         "text_gate": "tools/check_plate_text.py p13: zero text read; full-size inspection found none",
         "note": "Volume VII Folio P.13 studio plate (2026-12-08)"
+      }
+    },
+    {
+      "plate_id": "a18",
+      "path": "src/plates/a18.jpg",
+      "pillar": "architecture",
+      "order": 18,
+      "genre": "architecture-nature",
+      "plate_kind": "conceptual_plate_v",
+      "governing_specification": "Eye-level perspective down a 12 m tall, 8 m wide lime-washed masonry courtyard street canyon (H/W = 1.50) with afternoon sun striking only the upper right facade in a crisp diagonal shadow edge, shaded travertine pavers, warm diffuse bounce on the left limestone arcade, olive planter, and narrow cerulean sky ribbon",
+      "caption": "Conceptual Vision Plate A.18-V (Imagining What It Would Look Like) · AI-generated illustration of a lime-washed masonry street canyon with a shaded limestone arcade, honed travertine pavers, and high afternoon sun striking only the upper right wall: a loose architectural picture of aspect-ratio shading and diffuse wall bounce. It is not a real street, microclimate survey, or design specification.",
+      "human_perceptual_grounding": "human_scale_architectural_daylight_lime_plaster_travertine_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 prepared)",
+      "resolution": "1280x720",
+      "bytes": 175649,
+      "zero_baked_text_verified": true,
+      "ocr_status": "NONE",
+      "sha256": "61f188a03f210e7b3d8c1c8c0abe4eeee1dd91ae160b314080533775af0641fd",
+      "generation": {
+        "selection": "Genre architecture-nature human-scale lime-washed courtyard street canyon plate (2026-12-20); full-size visual inspection + lintel plaque cleanup + check_plate_text.py verified zero text",
+        "text_gate": "tools/check_plate_text.py a18 (glm-ocr:q8_0): 0 with text read; full-size inspection found none",
+        "note": "Volume VII Folio A.18 studio plate (2026-12-20)"
       }
     }
   ]

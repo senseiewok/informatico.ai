@@ -1,6 +1,6 @@
 /**
  * @module playgrounds-architecture
- * Phenomenon-first interactive playgrounds for Architecture Folios A.01–A.17 (Law 24).
+ * Phenomenon-first interactive playgrounds for Architecture Folios A.01–A.18 (Law 24).
  * Pure HTML5 Canvas 2D + DOM button/range helpers via playground-host.mjs.
  * Zero HTML string injection, zero inline style mutations, strict CSP & Trusted Types safe.
  */
@@ -3982,6 +3982,702 @@ function a17(pg) {
   });
 }
 
+// ============================================================================
+// A.18 — SHADED COURTYARD STREET CANYON VS. SPECULAR GLASS AVENUE
+// ============================================================================
+function a18(pg) {
+  let widthM = 8.0;
+  let betaDeg = 60;
+  let skin = "courtyard";
+  let cycle = "day";
+  let dragTarget = null;
+
+  const H_WALL = 12.0;
+  const SIGMA_SB = 5.670374419e-8;
+  const I_BEAM = 880.0;
+  const I_DIFF = 110.0;
+  const EPS_LW = 0.92;
+  const R_PED = 0.14;
+  const H_PED = 1.70;
+  const Z_PED = 1.10;
+  const ALPHA_SW_P = 0.62;
+  const EPS_LW_P = 0.97;
+
+  const SKINS = {
+    courtyard: {
+      wSpec: 0.0,
+      wDiff: 0.50,
+      wAbs: 0.50,
+      wU: 5.5,
+      fDiff: 0.28,
+      fAbs: 0.72,
+      fU: 6.5,
+    },
+    glass: {
+      wSpec: 0.42,
+      wDiff: 0.06,
+      wAbs: 0.30,
+      wU: 1.8,
+      fDiff: 0.08,
+      fAbs: 0.92,
+      fU: 3.8,
+    },
+  };
+
+  function solveLinear36(mat, rhs) {
+    const n = rhs.length;
+    const a = mat.map((row, idx) => [...row, rhs[idx]]);
+    for (let col = 0; col < n; col++) {
+      let piv = col;
+      for (let r = col + 1; r < n; r++) {
+        if (Math.abs(a[r][col]) > Math.abs(a[piv][col])) piv = r;
+      }
+      if (piv !== col) {
+        const tmp = a[col];
+        a[col] = a[piv];
+        a[piv] = tmp;
+      }
+      const div = a[col][col] || 1e-12;
+      for (let c = col; c <= n; c++) a[col][c] /= div;
+      for (let r = 0; r < n; r++) {
+        if (r !== col && a[r][col] !== 0) {
+          const fac = a[r][col];
+          for (let c = col; c <= n; c++) a[r][c] -= fac * a[col][c];
+        }
+      }
+    }
+    return a.map((row) => row[n]);
+  }
+
+  function solveCanyonModel(wM, bDeg, skinKey) {
+    const prof = SKINS[skinKey];
+    const m = 12;
+    const strips = [];
+    const dz = H_WALL / m;
+    for (let k = 0; k < m; k++) {
+      const z1 = H_WALL - k * dz;
+      const z2 = H_WALL - (k + 1) * dz;
+      strips.push({ face: "L", p1: [0, z1], p2: [0, z2], len: dz, lo: z2, hi: z1 });
+    }
+    const dx = wM / m;
+    for (let k = 0; k < m; k++) {
+      const x1 = k * dx;
+      const x2 = (k + 1) * dx;
+      strips.push({ face: "F", p1: [x1, 0], p2: [x2, 0], len: dx, lo: x1, hi: x2 });
+    }
+    for (let k = 0; k < m; k++) {
+      const z1 = k * dz;
+      const z2 = (k + 1) * dz;
+      strips.push({ face: "R", p1: [wM, z1], p2: [wM, z2], len: dz, lo: z1, hi: z2 });
+    }
+    const n = strips.length;
+    const vf = Array.from({ length: n }, () => new Array(n).fill(0));
+    const vfSky = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      const si = strips[i];
+      const [p1, p2] = [si.p1, si.p2];
+      for (let j = 0; j < n; j++) {
+        const sj = strips[j];
+        if (si.face === sj.face) continue;
+        const [q1, q2] = [sj.p1, sj.p2];
+        const cr = Math.hypot(p1[0] - q1[0], p1[1] - q1[1]) + Math.hypot(p2[0] - q2[0], p2[1] - q2[1]);
+        const un = Math.hypot(p2[0] - q1[0], p2[1] - q1[1]) + Math.hypot(p1[0] - q2[0], p1[1] - q2[1]);
+        vf[i][j] = Math.max(0, (cr - un) / (2 * si.len));
+      }
+      const crS = Math.hypot(p1[0] - wM, p1[1] - H_WALL) + Math.hypot(p2[0], p2[1] - H_WALL);
+      const unS = Math.hypot(p2[0] - wM, p2[1] - H_WALL) + Math.hypot(p1[0], p1[1] - H_WALL);
+      vfSky[i] = Math.max(0, (crS - unS) / (2 * si.len));
+    }
+
+    const beta = (bDeg * Math.PI) / 180;
+    const sinB = Math.sin(beta);
+    const cosB = Math.cos(beta);
+    const tanB = Math.tan(beta);
+    const cotB = 1 / tanB;
+    const xSh = H_WALL * cotB;
+    const zSh = Math.max(0, H_WALL - wM * tanB);
+    const ov = (a0, a1, b0, b1) => Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
+
+    const eCol = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      const s = strips[i];
+      if (s.face === "F") eCol[i] += I_BEAM * sinB * (ov(s.lo, s.hi, xSh, wM) / s.len);
+      else if (s.face === "R") eCol[i] += I_BEAM * cosB * (ov(s.lo, s.hi, zSh, H_WALL) / s.len);
+    }
+
+    const specRibbons = [];
+    if (prof.wSpec > 0 && H_WALL > zSh) {
+      let curFace = "R";
+      let cLo = zSh;
+      let cHi = H_WALL;
+      let curI = I_BEAM * prof.wSpec;
+      const dzDrop = wM * tanB;
+      while (curI > 1e-12 && cHi > cLo + 1e-12) {
+        specRibbons.push({ face: curFace, lo: cLo, hi: cHi, beamI: curI });
+        const fHi = Math.min(cHi, dzDrop);
+        if (fHi > cLo) {
+          const xLo = curFace === "R" ? wM - fHi * cotB : cLo * cotB;
+          const xHi = curFace === "R" ? wM - cLo * cotB : fHi * cotB;
+          for (let i = m; i < 2 * m; i++) {
+            const o = ov(strips[i].lo, strips[i].hi, xLo, xHi);
+            if (o > 0) eCol[i] += curI * sinB * (o / strips[i].len);
+          }
+        }
+        const wLoSrc = Math.max(cLo, dzDrop);
+        if (cHi > wLoSrc) {
+          const opp = curFace === "R" ? "L" : "R";
+          const oLo = wLoSrc - dzDrop;
+          const oHi = cHi - dzDrop;
+          for (let i = 0; i < n; i++) {
+            if (strips[i].face === opp) {
+              const o = ov(strips[i].lo, strips[i].hi, oLo, oHi);
+              if (o > 0) eCol[i] += curI * cosB * (o / strips[i].len);
+            }
+          }
+          curFace = opp;
+          cLo = oLo;
+          cHi = oHi;
+          curI *= prof.wSpec;
+        } else {
+          break;
+        }
+      }
+    }
+
+    const matSw = Array.from({ length: n }, () => new Array(n).fill(0));
+    const rhsSw = new Array(n).fill(0);
+    for (let i = 0; i < n; i++) {
+      const isW = strips[i].face !== "F";
+      const rD = isW ? prof.wDiff : prof.fDiff;
+      const rH = rD + (isW ? prof.wSpec : 0);
+      rhsSw[i] = rD * eCol[i] + rH * I_DIFF * vfSky[i];
+      for (let j = 0; j < n; j++) matSw[i][j] = (i === j ? 1 : 0) - rH * vf[i][j];
+    }
+    const jSw = solveLinear36(matSw, rhsSw);
+    const qSwAbs = strips.map((s, i) => {
+      const aExt = s.face !== "F" ? prof.wAbs : prof.fAbs;
+      let gD = I_DIFF * vfSky[i];
+      for (let j = 0; j < n; j++) gD += vf[i][j] * jSw[j];
+      return aExt * (eCol[i] + gD);
+    });
+
+    const tAirK = 34.0 + 273.15;
+    const tCoreK = 27.0 + 273.15;
+    const jSkyDay = 0.78 * SIGMA_SB * Math.pow(tAirK, 4);
+    const tK = new Array(n).fill(tAirK + 4);
+    let jLw = new Array(n).fill(SIGMA_SB * Math.pow(tAirK, 4));
+    for (let it = 0; it < 40; it++) {
+      let maxChg = 0;
+      const jNext = new Array(n).fill(0);
+      for (let i = 0; i < n; i++) {
+        const uSub = strips[i].face !== "F" ? prof.wU : prof.fU;
+        let gLw = vfSky[i] * jSkyDay;
+        for (let j = 0; j < n; j++) gLw += vf[i][j] * jLw[j];
+        const ti = tK[i];
+        const fv = qSwAbs[i] + EPS_LW * (gLw - SIGMA_SB * Math.pow(ti, 4)) - 10.5 * (ti - tAirK) - uSub * (ti - tCoreK);
+        const df = -4 * EPS_LW * SIGMA_SB * Math.pow(ti, 3) - 10.5 - uSub;
+        const dt = -fv / df;
+        const tn = ti + dt;
+        tK[i] = tn;
+        jNext[i] = EPS_LW * SIGMA_SB * Math.pow(tn, 4) + (1 - EPS_LW) * gLw;
+        maxChg = Math.max(maxChg, Math.abs(dt), Math.abs(jNext[i] - jLw[i]));
+      }
+      jLw = jNext;
+      if (maxChg < 1e-10) break;
+    }
+
+    const aTot = 2 * Math.PI * R_PED * H_PED + Math.PI * R_PED * R_PED;
+    const fpBeam = (2 * R_PED * H_PED * cosB + Math.PI * R_PED * R_PED * sinB) / aTot;
+    let tmrtSum = 0;
+    for (let q = 0; q < 8; q++) {
+      const xp = (0.35 + 0.30 * ((q + 0.5) / 8)) * wM;
+      let swDiffP = 0;
+      let lwP = 0;
+      const angSpan = (ax, az, bx, bz) => {
+        let da = (Math.atan2(bz - Z_PED, bx - xp) - Math.atan2(az - Z_PED, ax - xp)) % (2 * Math.PI);
+        if (da < 0) da += 2 * Math.PI;
+        if (da > Math.PI) da = 2 * Math.PI - da;
+        return da / (2 * Math.PI);
+      };
+      const wSky = angSpan(wM, H_WALL, 0, H_WALL);
+      swDiffP += wSky * I_DIFF;
+      lwP += wSky * jSkyDay;
+      for (let i = 0; i < n; i++) {
+        const ws = angSpan(strips[i].p1[0], strips[i].p1[1], strips[i].p2[0], strips[i].p2[1]);
+        swDiffP += ws * jSw[i];
+        lwP += ws * jLw[i];
+      }
+      let swColP = Z_PED + xp * tanB > H_WALL ? fpBeam * I_BEAM : 0;
+      for (const rib of specRibbons) {
+        const zHit = rib.face === "R" ? Z_PED + (wM - xp) * tanB : Z_PED + xp * tanB;
+        if (zHit >= rib.lo && zHit <= rib.hi) swColP += fpBeam * rib.beamI;
+      }
+      const sRad = ALPHA_SW_P * (swColP + swDiffP) + EPS_LW_P * lwP;
+      tmrtSum += Math.pow(sRad / (EPS_LW_P * SIGMA_SB), 0.25) - 273.15;
+    }
+    const tmrtC = tmrtSum / 8;
+
+    const tAirNK = 23.0 + 273.15;
+    const tCoreNK = 29.5 + 273.15;
+    const jSkyNight = 0.72 * SIGMA_SB * Math.pow(tAirNK, 4);
+    const tnK = new Array(n).fill(0.5 * (tAirNK + tCoreNK));
+    let jN = new Array(n).fill(SIGMA_SB * Math.pow(tnK[0], 4));
+    for (let it = 0; it < 40; it++) {
+      let maxChg = 0;
+      const jNext = new Array(n).fill(0);
+      for (let i = 0; i < n; i++) {
+        const uSub = strips[i].face !== "F" ? prof.wU : prof.fU;
+        let gN = vfSky[i] * jSkyNight;
+        for (let j = 0; j < n; j++) gN += vf[i][j] * jN[j];
+        const ti = tnK[i];
+        const fv = EPS_LW * (gN - SIGMA_SB * Math.pow(ti, 4)) - 5.5 * (ti - tAirNK) - uSub * (ti - tCoreNK);
+        const df = -4 * EPS_LW * SIGMA_SB * Math.pow(ti, 3) - 5.5 - uSub;
+        const dt = -fv / df;
+        const tn = ti + dt;
+        tnK[i] = tn;
+        jNext[i] = EPS_LW * SIGMA_SB * Math.pow(tn, 4) + (1 - EPS_LW) * gN;
+        maxChg = Math.max(maxChg, Math.abs(dt), Math.abs(jNext[i] - jN[i]));
+      }
+      jN = jNext;
+      if (maxChg < 1e-10) break;
+    }
+
+    let tFloorDay = 0;
+    let tFloorNight = 0;
+    let qNightSum = 0;
+    for (let i = m; i < 2 * m; i++) {
+      tFloorDay += tK[i] - 273.15;
+      tFloorNight += tnK[i] - 273.15;
+      let gN = vfSky[i] * jSkyNight;
+      for (let j = 0; j < n; j++) gN += vf[i][j] * jN[j];
+      qNightSum += strips[i].len * EPS_LW * (SIGMA_SB * Math.pow(tnK[i], 4) - gN);
+    }
+
+    const svfFloor = Math.sqrt(1 + Math.pow(H_WALL / wM, 2)) - H_WALL / wM;
+    const shadePct = Math.min(100, (xSh / wM) * 100);
+    return {
+      tmrtC,
+      tFloorDay: tFloorDay / m,
+      tFloorNight: tFloorNight / m,
+      qNight: qNightSum / wM,
+      svfFloor,
+      shadePct,
+      xSh,
+      zSh,
+      specRibbons,
+    };
+  }
+
+  let skinToggle = null;
+  let cycleToggle = null;
+  let widthSlider = null;
+  let sunSlider = null;
+
+  function syncInsight() {
+    const res = solveCanyonModel(widthM, betaDeg, skin);
+    const courtRef = skin === "courtyard" ? res : solveCanyonModel(widthM, betaDeg, "courtyard");
+    if (cycle === "night") {
+      if (res.qNight < 30.0) {
+        pg.setInsight(
+          `Narrow alley (W = ${widthM.toFixed(1)} m, SVF = ${res.svfFloor.toFixed(2)}): warm opposing walls trap infrared heat, cutting floor purge to ${res.qNight.toFixed(1)} < 30.0 W/m².`,
+          `Callejón estrecho (W = ${widthM.toFixed(1)} m, SVF = ${res.svfFloor.toFixed(2)}): los muros tibios atrapan el infrarrojo y bajan la purga nocturna a ${res.qNight.toFixed(1)} < 30.0 W/m².`
+        );
+      } else {
+        pg.setInsight(
+          `Night sky view (SVF = ${res.svfFloor.toFixed(2)} at W = ${widthM.toFixed(1)} m): the floor radiates ${res.qNight.toFixed(1)} W/m² upward, cooling pavers to ${res.tFloorNight.toFixed(1)} °C.`,
+          `Cielo nocturno abierto (SVF = ${res.svfFloor.toFixed(2)} con W = ${widthM.toFixed(1)} m): el piso purga ${res.qNight.toFixed(1)} W/m² al cielo y baja a ${res.tFloorNight.toFixed(1)} °C.`
+        );
+      }
+      return;
+    }
+    if (skin === "glass") {
+      const diff = res.tmrtC - courtRef.tmrtC;
+      pg.setInsight(
+        `Specular glass facade + dark asphalt (W = ${widthM.toFixed(1)} m, β = ${betaDeg}°): mirror down-bounce and ${res.tFloorDay.toFixed(1)} °C asphalt bring walkway T_mrt to ${res.tmrtC.toFixed(1)} °C (${diff >= 0 ? "+" : ""}${diff.toFixed(1)} °C vs. courtyard).`,
+        `Fachada de cristal especular + asfalto oscuro (W = ${widthM.toFixed(1)} m, β = ${betaDeg}°): el rebote espejo y el asfalto a ${res.tFloorDay.toFixed(1)} °C llevan T_mrt a ${res.tmrtC.toFixed(1)} °C (${diff >= 0 ? "+" : ""}${diff.toFixed(1)} °C frente al patio).`
+      );
+    } else if (res.tmrtC <= 50.0 && res.qNight >= 30.0) {
+      pg.setInsight(
+        `Courtyard window (W = ${widthM.toFixed(1)} m, H/W = ${(H_WALL / widthM).toFixed(2)}): ${res.shadePct.toFixed(0)}% floor shade keeps walkway T_mrt at ${res.tmrtC.toFixed(1)} °C while preserving ${res.qNight.toFixed(1)} W/m² night purge.`,
+        `Ventana de patio (W = ${widthM.toFixed(1)} m, H/W = ${(H_WALL / widthM).toFixed(2)}): ${res.shadePct.toFixed(0)}% de sombra mantiene T_mrt en ${res.tmrtC.toFixed(1)} °C y conserva ${res.qNight.toFixed(1)} W/m² de purga nocturna.`
+      );
+    } else {
+      pg.setInsight(
+        `At W = ${widthM.toFixed(1)} m and β = ${betaDeg}°, floor shade is ${res.shadePct.toFixed(0)}%, walkway T_mrt reaches ${res.tmrtC.toFixed(1)} °C, and night floor purge is ${res.qNight.toFixed(1)} W/m².`,
+        `Con W = ${widthM.toFixed(1)} m y β = ${betaDeg}°, la sombra cubre ${res.shadePct.toFixed(0)}% del piso, T_mrt llega a ${res.tmrtC.toFixed(1)} °C y la purga nocturna es ${res.qNight.toFixed(1)} W/m².`
+      );
+    }
+  }
+
+  skinToggle = pg.addToggleGroup({
+    options: [
+      { id: "courtyard", labelEn: "Lime Courtyard", labelEs: "Patio Encalado" },
+      { id: "glass", labelEn: "Glass Avenue", labelEs: "Avenida de Cristal" },
+    ],
+    value: skin,
+    onChange: (v) => {
+      skin = v;
+      syncInsight();
+    },
+  });
+
+  cycleToggle = pg.addToggleGroup({
+    options: [
+      { id: "day", labelEn: "Midday Sun", labelEs: "Sol Diurno" },
+      { id: "night", labelEn: "Night Sky", labelEs: "Cielo Nocturno" },
+    ],
+    value: cycle,
+    onChange: (v) => {
+      cycle = v;
+      syncInsight();
+    },
+  });
+
+  widthSlider = pg.addRange({
+    labelEn: "Street Width",
+    labelEs: "Ancho de Calle",
+    min: 4.0,
+    max: 24.0,
+    step: 0.5,
+    value: widthM,
+    formatValue: (v) => `${v.toFixed(1)} m`,
+    onInput: (v) => {
+      widthM = v;
+      syncInsight();
+    },
+  });
+
+  sunSlider = pg.addRange({
+    labelEn: "Sun Altitude",
+    labelEs: "Altura Solar",
+    min: 25,
+    max: 80,
+    step: 1,
+    value: betaDeg,
+    formatValue: (v) => `${Math.round(v)}°`,
+    onInput: (v) => {
+      betaDeg = Math.round(v);
+      syncInsight();
+    },
+  });
+
+  syncInsight();
+
+  const STAGE_CX = 264;
+  const FLOOR_Y = 336;
+  const PX_PER_M = 13.5;
+
+  pg.onPointer({
+    down: (pt) => {
+      if (pt.x > 512) return;
+      if (pt.y < 130) {
+        dragTarget = "sun";
+        betaDeg = clamp(Math.round(80 - ((pt.y - 36) / 86) * 55), 25, 80);
+        sunSlider.setValue(betaDeg);
+        syncInsight();
+      } else {
+        dragTarget = "width";
+        const halfPx = Math.abs(pt.x - STAGE_CX);
+        const rawW = Math.round(((halfPx * 2) / PX_PER_M) * 2) / 2;
+        widthM = clamp(rawW, 4.0, 24.0);
+        widthSlider.setValue(widthM);
+        syncInsight();
+      }
+    },
+    move: (pt, active) => {
+      if (!active || !dragTarget) return;
+      if (dragTarget === "sun") {
+        betaDeg = clamp(Math.round(80 - ((pt.y - 36) / 86) * 55), 25, 80);
+        sunSlider.setValue(betaDeg);
+      } else {
+        const halfPx = Math.abs(pt.x - STAGE_CX);
+        const rawW = Math.round(((halfPx * 2) / PX_PER_M) * 2) / 2;
+        widthM = clamp(rawW, 4.0, 24.0);
+        widthSlider.setValue(widthM);
+      }
+      syncInsight();
+    },
+    up: () => {
+      dragTarget = null;
+    },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowLeft") {
+      widthM = clamp(widthM - 0.5, 4.0, 24.0);
+      widthSlider.setValue(widthM);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowRight") {
+      widthM = clamp(widthM + 0.5, 4.0, 24.0);
+      widthSlider.setValue(widthM);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowUp") {
+      betaDeg = clamp(betaDeg + 2, 25, 80);
+      sunSlider.setValue(betaDeg);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowDown") {
+      betaDeg = clamp(betaDeg - 2, 25, 80);
+      sunSlider.setValue(betaDeg);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "g" || ev.key === "G") {
+      skin = skin === "courtyard" ? "glass" : "courtyard";
+      skinToggle.setValue(skin);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "n" || ev.key === "N") {
+      cycle = cycle === "day" ? "night" : "day";
+      cycleToggle.setValue(cycle);
+      syncInsight();
+      return true;
+    }
+    return false;
+  });
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    const c2d = pg.c2d;
+    pg.clear();
+
+    const res = solveCanyonModel(widthM, betaDeg, skin);
+    const wallHpx = H_WALL * PX_PER_M;
+    const roofY = FLOOR_Y - wallHpx;
+    const canyonPx = widthM * PX_PER_M;
+    const leftX = STAGE_CX - canyonPx / 2;
+    const rightX = STAGE_CX + canyonPx / 2;
+    const bldgW = Math.max(32, Math.min(72, (486 - canyonPx) * 0.5));
+
+    pg.text(
+      pg.L(
+        "DRAG SUN VERTICAL FOR ALTITUDE · DRAG FACADES HORIZONTAL FOR STREET WIDTH",
+        "ARRASTRA EL SOL EN VERTICAL · ARRASTRA LAS FACHADAS PARA EL ANCHO DE CALLE"
+      ),
+      264,
+      20,
+      { align: "center", size: 11, color: pal.slate }
+    );
+
+    // Sky backdrop inside stage frame
+    c2d.save();
+    const skyGrad = c2d.createLinearGradient(0, 30, 0, FLOOR_Y);
+    if (cycle === "night") {
+      skyGrad.addColorStop(0, "#0b1528");
+      skyGrad.addColorStop(1, "#1c2d4a");
+    } else {
+      skyGrad.addColorStop(0, pal.dark ? "#13294b" : "#93c5fd");
+      skyGrad.addColorStop(1, pal.dark ? "#243b55" : "#fef3c7");
+    }
+    c2d.fillStyle = skyGrad;
+    c2d.fillRect(22, 30, 484, FLOOR_Y - 30);
+    c2d.restore();
+
+    if (cycle === "day") {
+      // Sun orb & cast shadow polygon from left roof cornice (leftX, roofY)
+      const sunY = 38 + ((80 - betaDeg) / 55) * 84;
+      const sunX = Math.max(46, leftX - 24);
+      pg.circle(sunX, sunY, 15, "#fde047", "#d97706", 2);
+
+      const xShPx = Math.min(canyonPx, res.xSh * PX_PER_M);
+      const zShPx = res.zSh * PX_PER_M;
+      const shPoly =
+        res.xSh < widthM
+          ? [
+              [leftX, roofY],
+              [leftX + xShPx, FLOOR_Y],
+              [leftX, FLOOR_Y],
+            ]
+          : [
+              [leftX, roofY],
+              [rightX, FLOOR_Y - zShPx],
+              [rightX, FLOOR_Y],
+              [leftX, FLOOR_Y],
+            ];
+      fillPoly(c2d, shPoly, "rgba(15, 23, 42, 0.34)", null, 0);
+
+      // Sunlit right wall highlight band
+      const litTopY = roofY;
+      const litBotY = FLOOR_Y - zShPx;
+      if (litBotY > litTopY + 1) {
+        pg.line(rightX - 2, litTopY, rightX - 2, litBotY, "#f59e0b", 4);
+      }
+
+      // Specular glass mirror down-bounce rays vs diffuse courtyard upward scatter
+      if (skin === "glass" && litBotY > litTopY + 4) {
+        const tanB = Math.tan((betaDeg * Math.PI) / 180);
+        for (let frac = 0.22; frac <= 0.88; frac += 0.32) {
+          const zSrc = res.zSh + frac * (H_WALL - res.zSh);
+          const ySrc = FLOOR_Y - zSrc * PX_PER_M;
+          const xHitM = widthM - zSrc / tanB;
+          if (xHitM >= 0) {
+            const xDst = leftX + xHitM * PX_PER_M;
+            pg.arrow(rightX - 3, ySrc, xDst, FLOOR_Y - 4, pal.minium, 2.2, 7);
+          } else {
+            const zOpp = zSrc - widthM * tanB;
+            pg.arrow(rightX - 3, ySrc, leftX + 3, FLOOR_Y - zOpp * PX_PER_M, pal.minium, 2.0, 7);
+          }
+        }
+      } else if (skin === "courtyard" && litBotY > litTopY + 4) {
+        const yMid = 0.5 * (litTopY + litBotY);
+        pg.arrow(rightX - 4, yMid, STAGE_CX - 10, roofY - 16, pal.verdigris, 1.9, 6);
+        pg.arrow(rightX - 4, yMid + 14, STAGE_CX + 18, roofY - 16, pal.verdigris, 1.9, 6);
+      }
+    } else {
+      // Nocturnal Sky-View Factor wedge from street floor midpoint up to roof cornices
+      fillPoly(
+        c2d,
+        [
+          [STAGE_CX, FLOOR_Y - 2],
+          [leftX, roofY],
+          [rightX, roofY],
+        ],
+        "rgba(99, 230, 190, 0.18)",
+        pal.verdigris,
+        1.4
+      );
+      pg.arrow(STAGE_CX, FLOOR_Y - 12, STAGE_CX, roofY - 22, "#63e6be", 2.4, 8);
+      if (res.qNight < 30.0) {
+        pg.arrow(leftX + 6, FLOOR_Y - 64, rightX - 6, FLOOR_Y - 52, "#ff9b8a", 2.0, 6);
+        pg.arrow(rightX - 6, FLOOR_Y - 96, leftX + 6, FLOOR_Y - 84, "#ff9b8a", 2.0, 6);
+      }
+    }
+
+    // Left and right building masses
+    const wallFill =
+      skin === "courtyard"
+        ? pal.dark ? "#d6cbb8" : "#efe7d6"
+        : pal.dark ? "#334155" : "#64748b";
+    pg.roundRect(leftX - bldgW, roofY, bldgW, wallHpx, 2, wallFill, pal.ink, 1.6);
+    pg.roundRect(rightX, roofY, bldgW, wallHpx, 2, wallFill, pal.ink, 1.6);
+
+    // Architectural window bays (recessed shutters vs curtain-wall mullions)
+    for (let fl = 0; fl < 3; fl++) {
+      const wy = roofY + 18 + fl * 50;
+      if (skin === "courtyard") {
+        pg.roundRect(leftX - bldgW * 0.62, wy, 12, 24, 2, pal.slate, pal.ink, 1);
+        pg.roundRect(rightX + bldgW * 0.34, wy, 12, 24, 2, pal.slate, pal.ink, 1);
+      } else {
+        pg.line(leftX - bldgW + 4, wy + 26, leftX - 2, wy + 26, "#cbd5e1", 1.2);
+        pg.line(rightX + 2, wy + 26, rightX + bldgW - 4, wy + 26, "#cbd5e1", 1.2);
+      }
+    }
+
+    // Street floor slab
+    const floorFill = skin === "courtyard" ? (pal.dark ? "#4a4236" : "#dfd3be") : "#1f2937";
+    pg.roundRect(22, FLOOR_Y, 484, 24, 2, floorFill, pal.ruleStrong, 1.5);
+
+    // Standing pedestrian in central walkway (z_p = 1.10 m)
+    const hotPed = cycle === "day" && res.tmrtC > 50.0;
+    const pedCol = cycle === "night" ? "#63e6be" : hotPed ? pal.minium : pal.verdigris;
+    pg.line(STAGE_CX, FLOOR_Y - 1, STAGE_CX, FLOOR_Y - 18, pedCol, 3.2);
+    pg.circle(STAGE_CX, FLOOR_Y - 23, 4.2, pedCol, pal.card, 1.1);
+
+    pg.text(
+      `H = 12.0 m · W = ${widthM.toFixed(1)} m (H/W = ${(H_WALL / widthM).toFixed(2)})`,
+      STAGE_CX,
+      FLOOR_Y + 16,
+      { align: "center", size: 11, font: "mono", color: skin === "glass" ? "#f8fafc" : pal.ink }
+    );
+
+    // Right telemetry panel
+    const rx = 520;
+    const ry = 34;
+    const rw = 218;
+    const rh = 330;
+    pg.roundRect(rx, ry, rw, rh, 10, pal.card, pal.ruleStrong, 1.5);
+    pg.text(
+      pg.L("RADIATIVE CANYON READOUT", "LECTURA RADIATIVA URBANA"),
+      rx + rw / 2,
+      ry + 24,
+      { align: "center", size: 11, color: pal.ink }
+    );
+    pg.line(rx + 16, ry + 36, rx + rw - 16, ry + 36, pal.rule, 1);
+
+    pg.text(
+      pg.L(`Floor Shade: ${res.shadePct.toFixed(1)}%`, `Sombra en Piso: ${res.shadePct.toFixed(1)}%`),
+      rx + 16,
+      ry + 62,
+      { size: 11, font: "mono", color: pal.ink }
+    );
+    pg.text(
+      `Floor SVF ψ_sky: ${res.svfFloor.toFixed(3)}`,
+      rx + 16,
+      ry + 88,
+      { size: 11, font: "mono", color: pal.prussian }
+    );
+    pg.text(
+      `Walkway T_mrt: ${res.tmrtC.toFixed(1)} °C`,
+      rx + 16,
+      ry + 118,
+      { size: 12, font: "mono", color: res.tmrtC > 50.0 ? pal.minium : pal.verdigris }
+    );
+    pg.text(
+      pg.L("Day Model Bound: ≤ 50.0 °C", "Tope Diurno Modelo: ≤ 50.0 °C"),
+      rx + 16,
+      ry + 138,
+      { size: 11, color: pal.slate }
+    );
+    pg.text(
+      pg.L(
+        `Floor Day: ${res.tFloorDay.toFixed(1)} °C`,
+        `Piso Día: ${res.tFloorDay.toFixed(1)} °C`
+      ),
+      rx + 16,
+      ry + 168,
+      { size: 11, font: "mono", color: pal.sienna }
+    );
+    pg.text(
+      pg.L(
+        `Night Purge: ${res.qNight.toFixed(1)} W/m²`,
+        `Purga Noche: ${res.qNight.toFixed(1)} W/m²`
+      ),
+      rx + 16,
+      ry + 198,
+      { size: 11, font: "mono", color: res.qNight < 30.0 ? pal.minium : pal.verdigris }
+    );
+    pg.text(
+      pg.L("Night Model Bound: ≥ 30.0 W/m²", "Piso Nocturno Modelo: ≥ 30.0 W/m²"),
+      rx + 16,
+      ry + 218,
+      { size: 11, color: pal.slate }
+    );
+    pg.text(
+      pg.L(
+        `Floor Night: ${res.tFloorNight.toFixed(1)} °C`,
+        `Piso Noche: ${res.tFloorNight.toFixed(1)} °C`
+      ),
+      rx + 16,
+      ry + 246,
+      { size: 11, font: "mono", color: pal.ink }
+    );
+
+    const dayOk = res.tmrtC <= 50.0;
+    const nightOk = res.qNight >= 30.0;
+    const statusLabel =
+      dayOk && nightOk
+        ? pg.L("SHADED & NIGHT-PURGED", "SOMBRA Y PURGA EN RANGO")
+        : !dayOk && !nightOk
+          ? pg.L("DAY OVERHEAT & NIGHT TRAP", "SOBRECALOR Y TRAMPA NOCTURNA")
+          : !dayOk
+            ? pg.L("DAYTIME RADIANT OVERHEAT", "SOBRECALOR RADIATIVO")
+            : pg.L("NIGHT SKY-VIEW TRAP", "TRAMPA NOCTURNA DE CIELO");
+
+    pg.pill(statusLabel, rx + rw / 2, ry + 292, {
+      align: "center",
+      fill: dayOk && nightOk ? pal.verdigris : pal.minium,
+      stroke: pal.ruleStrong,
+      color: pal.card,
+    });
+  });
+}
+
 export const PLAYGROUNDS = {
   a01,
   a02,
@@ -4000,4 +4696,5 @@ export const PLAYGROUNDS = {
   a15,
   a16,
   a17,
+  a18,
 };

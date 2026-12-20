@@ -255,6 +255,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "Thin wood strips bend into a smooth dome while sliding freely, then stiffen once wooden blocks clamp the stacked layers together.",
         "support_es": "Las tiras delgadas de madera se curvan en un domo suave mientras deslizan libremente y luego se rigidizan cuando los bloques de madera traban las capas apiladas.",
     },
+    "a18": {
+        "headline_en": "Matte walls shade noon, open sky cools night",
+        "headline_es": "Muros altos sombrean el día y el cielo purga la noche",
+        "support_en": "Tall matte walls block high noon sun and scatter gentle light upward, while a modest sky opening lets warm paving stones release stored heat after sunset.",
+        "support_es": "Los muros mates altos bloquean el sol del mediodía y dispersan luz suave hacia arriba, mientras una franja moderada de cielo deja que el pavimento libere calor al anochecer.",
+    },
     # ------------------------------------------------------------------ Physics
     "p01": {
         "headline_en": "A cell gate that runs like a tiny motor",
@@ -438,7 +444,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Chaos has a size limit",
         "headline_es": "El desorden tiene un tamaño máximo",
         "support_en": "Chaos has a size limit: paint every link between enough dots in red or blue, and a single-color cluster of your chosen size will appear.",
-        "support_es": "El desorden tiene un tamaño máximo: si pintan de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido.",
+        "support_es": "El desorden tiene un tamaño máximo: si pintas de rojo o azul cada enlace entre suficientes puntos, aparecerá un grupo de un solo color del tamaño elegido.",
     },
     "m16": {
         "headline_en": "How many numbers before an evenly spaced trio?",

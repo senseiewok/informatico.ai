@@ -14,7 +14,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m15/ (`M.15 Â
 ## Rules the essay derives
 1. Require strict inequality E[X_k(n, p)] = C(n, k) * (p^C(k,2) + (1 - p)^C(k,2)) < 1 in rational arithmetic when computing the first-moment witness n_1(k, p), since E = 1 (as at k = 3, n = 4, p = 0.50) permits constant-1 random variables with zero clique-free colorings.
 2. Distinguish continuous expectation minimization at p = 0.50 from integer quantization plateaus of n_1(k, p) at k = 3 (n_1 = 3 across [0.20, 0.80]) and k = 4 (n_1 = 6 across [0.40, 0.60]).
-3. Verify R(3, 3) = 6, R(3, 4) = 9, and R(4, 4) = 18 via explicit witnesses (C_5, Z_8 circulant {1, 4, 7}, and self-complementary Paley P(17) over F_17) paired with Goodman multiplicity and degree-sum parity.
+3. Check R(3, 3) = 6 via C_5 and all 32,768 K_6 colorings (Goodman multiplicity >= 2), and check lower witnesses R(3, 4) > 8 (Z_8 circulant {1, 4, 7}) and R(4, 4) > 17 (self-complementary Paley P(17) over F_17), noting that matching upper bounds R(3, 4) <= 9 and R(4, 4) <= 18 are restated classical degree arguments rather than enumerated checks.
 4. Keep R(5, 5) explicitly labeled OPEN inside [43, 46] (Exoo 1989; Angeltveit & McKay 2026) and state the asymptotic root bracket as lim inf >= sqrt(2) and lim sup <= 4 - epsilon (Campos et al. 2026) without assuming the limit exists or inventing a numerical value for epsilon.
 
 ## How it works, in four stages

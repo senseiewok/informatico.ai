@@ -2189,7 +2189,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                         'correct': False},
                                        {'id': 'c',
                                         'label_en': 'It avoids monochromatic K_4, showing R(4, 4) > 17.',
-                                        'label_es': 'Evita los K_4 monocromáticos, demostrando que R(4, 4) > '
+                                        'label_es': 'Evita los K_4 monocromáticos, mostrando que R(4, 4) > '
                                                     '17.',
                                         'correct': True}],
                            'explain_en': 'The Paley graph P(17) is a strongly regular graph with zero '
