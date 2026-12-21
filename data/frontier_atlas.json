@@ -129,8 +129,8 @@
       "territory": "foundations_logic",
       "tx": 238,
       "ty": 128,
-      "qx": 128,
-      "qy": 408
+      "qx": 124,
+      "qy": 384
     },
     {
       "id": "b06",
@@ -257,8 +257,8 @@
       "territory": "foundations_logic",
       "tx": 104,
       "ty": 182,
-      "qx": 276,
-      "qy": 444
+      "qx": 272,
+      "qy": 410
     },
     {
       "id": "m05",
@@ -513,8 +513,8 @@
       "territory": "combinatorics_structures",
       "tx": 412,
       "ty": 174,
-      "qx": 418,
-      "qy": 408
+      "qx": 412,
+      "qy": 384
     },
     {
       "id": "m14",
@@ -590,8 +590,8 @@
       "territory": "geometry_topology",
       "tx": 104,
       "ty": 412,
-      "qx": 132,
-      "qy": 524
+      "qx": 124,
+      "qy": 464
     },
     {
       "id": "m16",
@@ -1347,8 +1347,8 @@
       "territory": "combinatorics_structures",
       "tx": 548,
       "ty": 202,
-      "qx": 276,
-      "qy": 560
+      "qx": 272,
+      "qy": 490
     },
     {
       "id": "m15",
@@ -1770,7 +1770,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 724,
-      "ty": 414,
+      "ty": 408,
       "qx": 418,
       "qy": 258
     },
@@ -1833,9 +1833,9 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 724,
-      "ty": 584,
-      "qx": 418,
-      "qy": 524
+      "ty": 562,
+      "qx": 412,
+      "qy": 464
     },
     {
       "id": "t05",
@@ -1897,7 +1897,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 860,
-      "ty": 620,
+      "ty": 588,
       "qx": 858,
       "qy": 260
     },
@@ -1961,7 +1961,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 860,
-      "ty": 446,
+      "ty": 434,
       "qx": 718,
       "qy": 288
     },
@@ -2473,9 +2473,9 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 724,
-      "ty": 498,
-      "qx": 118,
-      "qy": 640
+      "ty": 486,
+      "qx": 124,
+      "qy": 544
     },
     {
       "id": "t02",
@@ -2537,9 +2537,9 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 860,
-      "ty": 534,
-      "qx": 420,
-      "qy": 626
+      "ty": 512,
+      "qx": 412,
+      "qy": 544
     },
     {
       "id": "m08",
@@ -2597,8 +2597,136 @@
       "territory": "geometry_topology",
       "tx": 98,
       "ty": 636,
-      "qx": 274,
-      "qy": 648
+      "qx": 272,
+      "qy": 650
+    },
+    {
+      "id": "t03",
+      "code": "T.03",
+      "domain": "physics",
+      "x": 768,
+      "y": 156,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "What Sets the Slope: Poisson and Equivalence",
+      "title_es": "Qué fija la pendiente: Poisson y equivalencia",
+      "short_en": "Equivalence",
+      "short_es": "Equivalencia",
+      "summary_en": "Links the weak equivalence principle and Newtonian Poisson equation to antimatter free-fall tests (ALPHA-g, Anderson et al. 2023) showing antihydrogen falls downward like matter.",
+      "summary_es": "Conecta el principio de equivalencia débil y la ecuación de Poisson con las pruebas de caída libre de antimateria (ALPHA-g, Anderson et al. 2023) que muestran que el antihidrógeno cae hacia abajo.",
+      "href": "timegravity/t03/",
+      "primary_doi": "10.1038/s41586-023-06527-1",
+      "source_ref": "Anderson et al. (2023) · Nature · ALPHA-g",
+      "checks": [
+        {
+          "type": "replicated_measurement",
+          "ref": "DOI 10.1038/s41586-023-06527-1 (ALPHA-g antimatter free fall)"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t03/verify_t03_poisson_equivalence.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 34,
+        "checker_coverage": 88,
+        "note_en": "Eötvös torsion balances constrain matter universality tightly, while ALPHA-g established downward antimatter acceleration with larger remaining precision bands.",
+        "note_es": "Las balanzas de torsión acotan con precisión la universalidad en materia; ALPHA-g estableció la caída hacia abajo de la antimateria con bandas más amplias."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Flip equivalence ratio for antimatter",
+        "title_es": "Invertir la razón de equivalencia para antimateria",
+        "shallow_claim_en": "Antimatter falls upward with g_bar = -g under gravitational repulsion.",
+        "shallow_claim_es": "La antimateria caería hacia arriba con g_bar = -g bajo repulsión gravitacional.",
+        "defect_kind": "equivalence-sign violation",
+        "verifier_catches_en": "Flipping the sign contradicts ALPHA-g downward escape measurements and fails the verifier bound check.",
+        "verifier_catches_es": "Invertir el signo contradice las mediciones de caída de ALPHA-g y falla la cota del verificador.",
+        "cli_command": "python skills/timegravity/t03/verify_t03_poisson_equivalence.py --planted-defect"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Antimatter precision band remains wide",
+          "label_es": "La banda de precisión en antimateria sigue amplia",
+          "detail_en": "ALPHA-g ruled out upward repulsion and measured downward fall near g, but percent-level differences between matter and antimatter remain open to tighter tests.",
+          "detail_es": "ALPHA-g descartó la repulsión hacia arriba, pero diferencias finas entre materia y antimateria siguen abiertas a pruebas más precisas."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 724,
+      "ty": 636,
+      "qx": 272,
+      "qy": 570
+    },
+    {
+      "id": "t04",
+      "code": "T.04",
+      "domain": "physics",
+      "x": 100,
+      "y": 656,
+      "origin": "open_quest",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "A Clock in Two Places: the Clock Interferometer",
+      "title_es": "Un reloj en dos lugares: el interferómetro de relojes",
+      "short_en": "Clock Interf.",
+      "short_es": "Interf. Reloj",
+      "summary_en": "Formulates Zych et al.'s (2011) proposed gravitational visibility drop when a superposed quantum clock samples two proper-time paths across a gravitational height difference.",
+      "summary_es": "Formula la caída de visibilidad gravitacional propuesta por Zych et al. (2011) cuando un reloj cuántico en superposición recorre dos tiempos propios a distinta altura.",
+      "href": "timegravity/t04/",
+      "primary_doi": "10.1038/ncomms1498",
+      "source_ref": "Zych et al. (2011) · Nature Communications",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/ncomms1498"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t04/verify_t04_clock_visibility.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 48,
+        "checker_coverage": 52,
+        "note_en": "The visibility formula V = |cos(Delta tau * Omega / 2)| checks cleanly in Python, while a genuine GR-regime clock interferometer remains experimentally unbuilt.",
+        "note_es": "La fórmula de visibilidad V = |cos(Delta tau * Omega / 2)| se verifica en Python, pero el experimento en régimen relativista sigue sin realizarse."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop which-path proper-time phase",
+        "title_es": "Omitir la fase de tiempo propio por trayectoria",
+        "shallow_claim_en": "Superposed internal clock states stay fully coherent regardless of differential proper time.",
+        "shallow_claim_es": "Los estados internos del reloj siguen totalmente coherentes sin importar el desfase de tiempo propio.",
+        "defect_kind": "missing proper-time decoherence",
+        "verifier_catches_en": "Setting Delta tau = 0 keeps visibility V = 1.0 even when path height separation predicts exact revivals and dips.",
+        "verifier_catches_es": "Poner Delta tau = 0 mantiene V = 1.0 aunque la diferencia de altura predice caídas y reapariciones exactas.",
+        "cli_command": "python skills/timegravity/t04/verify_t04_clock_visibility.py --planted-defect"
+      },
+      "barrier_en": "No laboratory interferometer has yet placed a clock with sufficient transition frequency and height separation to observe genuine GR proper-time visibility loss.",
+      "barrier_es": "Ningún interferómetro de laboratorio ha colocado aún un reloj con frecuencia y separación vertical suficientes para medir pérdida de visibilidad por tiempo propio.",
+      "failures": [
+        {
+          "label_en": "Analog simulations do not test curved spacetime",
+          "label_es": "Las simulaciones análogas no prueban espacio-tiempo curvo",
+          "detail_en": "Synthetic magnetic-field gradients imitate the visibility curve without testing general-relativistic proper time itself.",
+          "detail_es": "Gradientes magnéticos sintéticos imitan la curva de visibilidad sin poner a prueba el tiempo propio relativista."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 860,
+      "ty": 662,
+      "qx": 124,
+      "qy": 624
     }
   ],
   "edges": [
@@ -2916,6 +3044,24 @@
       "citation_ref": "DOI 10.1002/andp.19203682202",
       "note_en": "Metric-distance geometry contrasts flat planar Euclidean distances against curved perceptual color line elements.",
       "note_es": "La geometría de distancias contrasta planos euclídeos con elementos de línea curvos de percepción del color."
+    },
+    {
+      "id": "e36",
+      "from": "t01",
+      "to": "t03",
+      "edge_type": "FORMALIZES",
+      "citation_ref": "DOI 10.1038/s41586-023-06527-1",
+      "note_en": "Connects the measured weak-field time-rate slope to Poisson's mass source and universality of free fall.",
+      "note_es": "Conecta la pendiente medida del tiempo con la fuente de Poisson y la universalidad de caída libre."
+    },
+    {
+      "id": "e37",
+      "from": "t01",
+      "to": "t04",
+      "edge_type": "REDUCES_TO",
+      "citation_ref": "DOI 10.1038/ncomms1498",
+      "note_en": "Superposing a clock across two heights of the gravitational time slope tests proper-time visibility modulation.",
+      "note_es": "Superponer un reloj en dos alturas de la pendiente gravitacional prueba la modulación de visibilidad por tiempo propio."
     }
   ],
   "quests": [
