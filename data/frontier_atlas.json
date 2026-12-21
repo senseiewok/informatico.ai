@@ -10,7 +10,7 @@
       "id": "m01",
       "code": "M.01",
       "domain": "math",
-      "x": 115,
+      "x": 98,
       "y": 78,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "PROVED_MEASURED",
@@ -73,7 +73,7 @@
       "id": "m12",
       "code": "M.12",
       "domain": "math",
-      "x": 230,
+      "x": 162,
       "y": 156,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "PROVED_MEASURED",
@@ -136,7 +136,7 @@
       "id": "b06",
       "code": "B.06",
       "domain": "math",
-      "x": 345,
+      "x": 246,
       "y": 78,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "PROVED_MEASURED",
@@ -200,7 +200,7 @@
       "id": "m04",
       "code": "M.04",
       "domain": "math",
-      "x": 465,
+      "x": 362,
       "y": 156,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "PROVED_MEASURED",
@@ -264,7 +264,7 @@
       "id": "m05",
       "code": "M.05",
       "domain": "math",
-      "x": 575,
+      "x": 396,
       "y": 78,
       "origin": "ai_verifier_frontier",
       "epistemic_state": "PROVED_MEASURED",
@@ -328,7 +328,7 @@
       "id": "m19",
       "code": "M.19",
       "domain": "math",
-      "x": 705,
+      "x": 562,
       "y": 156,
       "origin": "human_landmark",
       "epistemic_state": "PROVED_MEASURED",
@@ -392,7 +392,7 @@
       "id": "p01",
       "code": "P.01",
       "domain": "physics",
-      "x": 825,
+      "x": 546,
       "y": 78,
       "origin": "human_landmark",
       "epistemic_state": "PROVED_MEASURED",
@@ -794,7 +794,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 526,
+      "ty": 514,
       "qx": 558,
       "qy": 492
     },
@@ -1769,10 +1769,10 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 726,
-      "ty": 424,
+      "tx": 724,
+      "ty": 414,
       "qx": 418,
-      "qy": 260
+      "qy": 258
     },
     {
       "id": "t07",
@@ -1832,8 +1832,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 726,
-      "ty": 548,
+      "tx": 724,
+      "ty": 584,
       "qx": 418,
       "qy": 524
     },
@@ -1896,8 +1896,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 858,
-      "ty": 592,
+      "tx": 860,
+      "ty": 620,
       "qx": 858,
       "qy": 260
     },
@@ -1960,8 +1960,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 858,
-      "ty": 466,
+      "tx": 860,
+      "ty": 446,
       "qx": 718,
       "qy": 288
     },
@@ -2089,7 +2089,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 102,
-      "ty": 496,
+      "ty": 486,
       "qx": 276,
       "qy": 288
     },
@@ -2153,7 +2153,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 102,
-      "ty": 580,
+      "ty": 562,
       "qx": 558,
       "qy": 576
     },
@@ -2217,7 +2217,7 @@
       ],
       "territory": "geometry_topology",
       "tx": 234,
-      "ty": 608,
+      "ty": 586,
       "qx": 706,
       "qy": 576
     },
@@ -2408,10 +2408,197 @@
         }
       ],
       "territory": "geometry_topology",
-      "tx": 168,
-      "ty": 660,
+      "tx": 238,
+      "ty": 662,
       "qx": 858,
       "qy": 650
+    },
+    {
+      "id": "t01",
+      "code": "T.01",
+      "domain": "physics",
+      "x": 706,
+      "y": 78,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Gravity as a Slope in the Rate of Time",
+      "title_es": "La gravedad como pendiente en el ritmo del tiempo",
+      "short_en": "Time Slope",
+      "short_es": "Pendiente t",
+      "summary_en": "Relates millimeter-scale optical lattice clock redshift measurements (Bothwell et al. 2022) to the weak-field metric slope where proper time varies with height.",
+      "summary_es": "Relaciona mediciones milimétricas de corrimiento gravitacional en relojes ópticos (Bothwell et al. 2022) con la pendiente métrica donde el tiempo propio cambia con la altura.",
+      "href": "timegravity/t01/",
+      "primary_doi": "10.1038/s41586-021-04349-7",
+      "source_ref": "Bothwell et al. (2022) · Nature",
+      "checks": [
+        {
+          "type": "replicated_measurement",
+          "ref": "DOI 10.1038/s41586-021-04349-7 (optical clock redshift)"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t01/verify_t01_time_slope_geodesic.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 38,
+        "checker_coverage": 92,
+        "note_en": "Weak-field redshift scaling agrees across Pound-Rebka, atomic clocks, and the independent Python verifier; strong-field horizons sit outside this approximation.",
+        "note_es": "El escalado de corrimiento en campo débil coincide entre relojes atómicos y el verificador en Python; los horizontes fuertes quedan fuera."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Flip sign of metric height term",
+        "title_es": "Invertir el signo del término de altura",
+        "shallow_claim_en": "Higher clocks tick slower if proper-time factor uses 1 - gz/c^2 instead of 1 + gz/c^2.",
+        "shallow_claim_es": "Los relojes altos irían más lentos si el factor usara 1 - gz/c^2 en vez de 1 + gz/c^2.",
+        "defect_kind": "geodesic sign inversion",
+        "verifier_catches_en": "The geodesic verifier flags inverted acceleration a = +g instead of downward free fall a = -g immediately.",
+        "verifier_catches_es": "El verificador geodésico detecta aceleración invertida a = +g en lugar de caída a = -g al instante.",
+        "cli_command": "python skills/timegravity/t01/verify_t01_time_slope_geodesic.py --planted-defect"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Weak-field linear limit only",
+          "label_es": "Solo límite lineal de campo débil",
+          "detail_en": "Linear A(z) = 1 + 2gz/c^2 holds accurately near Earth; full Schwarzschild curvature replaces it near compact objects.",
+          "detail_es": "La forma lineal A(z) = 1 + 2gz/c^2 vale cerca de la Tierra; cerca de objetos compactos se requiere curvatura completa."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 724,
+      "ty": 498,
+      "qx": 118,
+      "qy": 640
+    },
+    {
+      "id": "t02",
+      "code": "T.02",
+      "domain": "physics",
+      "x": 860,
+      "y": 78,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Everyone Moves at One Rate: Clocks, GPS and c",
+      "title_es": "Todos avanzan al mismo ritmo: relojes, GPS y c",
+      "short_en": "GPS & c",
+      "short_es": "GPS y c",
+      "summary_en": "Balances special-relativistic speed dilation (-7 us/day) against gravitational redshift (+45 us/day) on GPS orbits (+38 us/day net), anchored to relativistic ion-clock tests.",
+      "summary_es": "Equilibra la dilatación por velocidad (-7 us/día) con el corrimiento gravitacional (+45 us/día) en órbitas GPS (+38 us/día neto), anclado a pruebas con relojes de iones.",
+      "href": "timegravity/t02/",
+      "primary_doi": "10.1103/PhysRevLett.113.120405",
+      "source_ref": "Botermann et al. (2014) · PRL",
+      "checks": [
+        {
+          "type": "replicated_measurement",
+          "ref": "DOI 10.1103/PhysRevLett.113.120405 (Li+ time dilation)"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t02/verify_t02_gps_one_rate.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 36,
+        "checker_coverage": 94,
+        "note_en": "Combined special- and general-relativistic clock offsets match GPS engineering budgets and ion-storage tests within stated precision.",
+        "note_es": "Los desfases combinados de relatividad especial y general coinciden con el presupuesto GPS y las pruebas con iones."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop gravitational offset in GPS budget",
+        "title_es": "Omitir el término gravitacional en GPS",
+        "shallow_claim_en": "Velocity dilation alone accounts for satellite clock drift.",
+        "shallow_claim_es": "Solo la dilatación por velocidad explica la deriva de los relojes satelitales.",
+        "defect_kind": "missing GR redshift term",
+        "verifier_catches_en": "Omitting +45 us/day flips the net rate offset wrong-sign relative to the +38 us/day orbital budget.",
+        "verifier_catches_es": "Omitir +45 us/día invierte el signo neto frente al presupuesto orbital de +38 us/día.",
+        "cli_command": "python skills/timegravity/t02/verify_t02_gps_one_rate.py --planted-defect"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Idealized circular orbit baseline",
+          "label_es": "Base de órbita circular idealizada",
+          "detail_en": "Real navigation receivers also apply eccentricity, Earth oblateness (J_2), and Sagnac corrections beyond the baseline sketch.",
+          "detail_es": "Los receptores reales añaden correcciones de excentricidad, achatamiento (J_2) y efecto Sagnac más allá del modelo base."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 860,
+      "ty": 534,
+      "qx": 420,
+      "qy": 626
+    },
+    {
+      "id": "m08",
+      "code": "M.08",
+      "domain": "math",
+      "x": 858,
+      "y": 656,
+      "origin": "human_landmark",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV"
+      ],
+      "title_en": "The Riemannian Geometry of Color Perception",
+      "title_es": "Geometría riemanniana de la percepción del color",
+      "short_en": "Color Metric",
+      "short_es": "Métrica Color",
+      "summary_en": "Explores Schrödinger's 1920 Riemannian line element on cone-response space alongside Cohen-Kappauf metamer nullspaces and Bujack et al. (2022) non-Riemannian large-step limits.",
+      "summary_es": "Explora el elemento de línea riemanniano de Schrödinger (1920) en el espacio de conos junto con espacios nulos de metámeros y límites no riemannianos de Bujack et al. (2022).",
+      "href": "math/m08/",
+      "primary_doi": "10.1002/andp.19203682202",
+      "source_ref": "Schrödinger (1920) · Annalen der Physik",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1002/andp.19203682202"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 34,
+        "checker_coverage": 22,
+        "note_en": "No executable solver script lives in the repo yet; published perceptual color metrics depart from strict Riemannian additivity at large intervals.",
+        "note_es": "Aún no existe un script verificador ejecutable en el repositorio; las métricas perceptuales se apartan de la aditividad riemanniana en pasos grandes."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Assume flat Euclidean RGB chord equals hue path",
+        "title_es": "Suponer que la cuerda euclídea conserva el tono",
+        "shallow_claim_en": "Linear interpolation in raw tristimulus space tracks constant perceived hue without curvature distortion.",
+        "shallow_claim_es": "La interpolación lineal en espacio triestímulo conserva el tono percibido sin distorsión por curvatura.",
+        "defect_kind": "metric-curvature mismatch",
+        "verifier_catches_en": "Large-interval perceptual tests violate Riemannian shortest-path additivity, leaving exact global color geometry open.",
+        "verifier_catches_es": "Las pruebas en intervalos amplios violan la aditividad riemanniana, dejando abierta la geometría global exacta.",
+        "cli_command": "python tools/check_frontier_atlas.py"
+      },
+      "barrier_en": "Perceptual diminishing returns at large color differences break strict Riemannian metric additivity across the full gamut.",
+      "barrier_es": "Los rendimientos decrecientes en diferencias amplias de color rompen la aditividad métrica riemanniana estricta en todo el gamut.",
+      "failures": [
+        {
+          "label_en": "Illustrative figures, no repo solver",
+          "label_es": "Cifras ilustrativas, sin script en repo",
+          "detail_en": "Reference values in M.08 are fixed illustrative teaching figures without an independent executable verification harness yet.",
+          "detail_es": "Los valores de referencia en M.08 son cifras didácticas ilustrativas sin un verificador ejecutable independiente todavía."
+        }
+      ],
+      "territory": "geometry_topology",
+      "tx": 98,
+      "ty": 636,
+      "qx": 274,
+      "qy": 648
     }
   ],
   "edges": [
@@ -2702,6 +2889,33 @@
       "citation_ref": "DOI 10.1073/pnas.1517384113",
       "note_en": "Conservation drift in neural weather rollouts motivates sparse equation discovery (PySR/SINDy) to recover interpretable PDE terms.",
       "note_es": "La deriva de conservación en pronósticos neuronales motiva el descubrimiento disperso de ecuaciones (PySR/SINDy) para recuperar términos EDP interpretables."
+    },
+    {
+      "id": "e33",
+      "from": "t00",
+      "to": "t01",
+      "edge_type": "FORMALIZES",
+      "citation_ref": "DOI 10.1038/s41586-021-04349-7",
+      "note_en": "Quantifies the weak-field metric slope where optical lattice clocks resolve gravitational redshift across millimeters.",
+      "note_es": "Cuantifica la pendiente métrica de campo débil donde los relojes ópticos miden el corrimiento en milímetros."
+    },
+    {
+      "id": "e34",
+      "from": "t00",
+      "to": "t02",
+      "edge_type": "FORMALIZES",
+      "citation_ref": "DOI 10.1103/PhysRevLett.113.120405",
+      "note_en": "Combines relativistic velocity dilation and gravitational redshift into the operational GPS clock-rate budget.",
+      "note_es": "Combina dilatación por velocidad y corrimiento gravitacional en el presupuesto operativo de relojes GPS."
+    },
+    {
+      "id": "e35",
+      "from": "m18",
+      "to": "m08",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1002/andp.19203682202",
+      "note_en": "Metric-distance geometry contrasts flat planar Euclidean distances against curved perceptual color line elements.",
+      "note_es": "La geometría de distancias contrasta planos euclídeos con elementos de línea curvos de percepción del color."
     }
   ],
   "quests": [
