@@ -2213,6 +2213,361 @@ function initCycleAffinity(root) {
   render();
 }
 
+// Exact BigInt rational arithmetic & 3D triangle-mesh predicates mirroring
+// tools/folios/essays/e13_embedding_steric_sieve.py (no hardcoded counts).
+function qGcd(a, b) {
+  let x = a < 0n ? -a : a;
+  let y = b < 0n ? -b : b;
+  while (y !== 0n) {
+    const t = x % y;
+    x = y;
+    y = t;
+  }
+  return x === 0n ? 1n : x;
+}
+
+function qNorm(n, d = 1n) {
+  if (d === 0n) throw new Error("Division by zero in rational predicate");
+  if (n === 0n) return [0n, 1n];
+  let nn = n;
+  let dd = d;
+  if (dd < 0n) {
+    nn = -nn;
+    dd = -dd;
+  }
+  const g = qGcd(nn, dd);
+  return [nn / g, dd / g];
+}
+
+function qFrom(val) {
+  if (Array.isArray(val)) return val;
+  if (typeof val === "bigint") return [val, 1n];
+  if (Number.isInteger(val)) return [BigInt(val), 1n];
+  const s = String(val);
+  const dot = s.indexOf(".");
+  if (dot === -1) return [BigInt(s), 1n];
+  const fracLen = s.length - dot - 1;
+  const den = 10n ** BigInt(fracLen);
+  const num = BigInt(s.replace(".", ""));
+  return qNorm(num, den);
+}
+
+const Q0 = [0n, 1n];
+const Q2 = [2n, 1n];
+const qAdd = (a, b) => qNorm(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+const qSub = (a, b) => qNorm(a[0] * b[1] - b[0] * a[1], a[1] * b[1]);
+const qMul = (a, b) => qNorm(a[0] * b[0], a[1] * b[1]);
+const qDiv = (a, b) => qNorm(a[0] * b[1], a[1] * b[0]);
+const qAbs = (a) => [a[0] < 0n ? -a[0] : a[0], a[1]];
+const qCmp = (a, b) => {
+  const diff = a[0] * b[1] - b[0] * a[1];
+  return diff < 0n ? -1 : (diff > 0n ? 1 : 0);
+};
+const qIsZero = (a) => a[0] === 0n;
+const qToNum = (a) => Number(a[0]) / Number(a[1]);
+
+const vSub3 = (a, b) => [qSub(a[0], b[0]), qSub(a[1], b[1]), qSub(a[2], b[2])];
+const vCross3 = (a, b) => [
+  qSub(qMul(a[1], b[2]), qMul(a[2], b[1])),
+  qSub(qMul(a[2], b[0]), qMul(a[0], b[2])),
+  qSub(qMul(a[0], b[1]), qMul(a[1], b[0])),
+];
+const vDot3 = (a, b) => qAdd(qAdd(qMul(a[0], b[0]), qMul(a[1], b[1])), qMul(a[2], b[2]));
+const vIsZero3 = (v) => qIsZero(v[0]) && qIsZero(v[1]) && qIsZero(v[2]);
+
+function orient2dExactQ(a, b, c) {
+  return qSub(qMul(qSub(b[0], a[0]), qSub(c[1], a[1])), qMul(qSub(b[1], a[1]), qSub(c[0], a[0])));
+}
+
+function proj2dQ(p, dropAxis) {
+  if (dropAxis === 0) return [p[1], p[2]];
+  if (dropAxis === 1) return [p[0], p[2]];
+  return [p[0], p[1]];
+}
+
+function dominantAxisQ(n) {
+  const ax = qAbs(n[0]);
+  const ay = qAbs(n[1]);
+  const az = qAbs(n[2]);
+  if (qCmp(ax, ay) >= 0 && qCmp(ax, az) >= 0) return 0;
+  if (qCmp(ay, az) >= 0) return 1;
+  return 2;
+}
+
+function pointInTri2dQ(p, a, b, c) {
+  const s1 = orient2dExactQ(a, b, p)[0];
+  const s2 = orient2dExactQ(b, c, p)[0];
+  const s3 = orient2dExactQ(c, a, p)[0];
+  const hasNeg = s1 < 0n || s2 < 0n || s3 < 0n;
+  const hasPos = s1 > 0n || s2 > 0n || s3 > 0n;
+  return !(hasNeg && hasPos);
+}
+
+function onSeg2dQ(a, b, p) {
+  const minX = qCmp(a[0], b[0]) <= 0 ? a[0] : b[0];
+  const maxX = qCmp(a[0], b[0]) >= 0 ? a[0] : b[0];
+  const minY = qCmp(a[1], b[1]) <= 0 ? a[1] : b[1];
+  const maxY = qCmp(a[1], b[1]) >= 0 ? a[1] : b[1];
+  return qCmp(minX, p[0]) <= 0 && qCmp(p[0], maxX) <= 0 && qCmp(minY, p[1]) <= 0 && qCmp(p[1], maxY) <= 0;
+}
+
+function segIntersect2dQ(p1, q1, p2, q2) {
+  const o1 = orient2dExactQ(p1, q1, p2)[0];
+  const o2 = orient2dExactQ(p1, q1, q2)[0];
+  const o3 = orient2dExactQ(p2, q2, p1)[0];
+  const o4 = orient2dExactQ(p2, q2, q1)[0];
+  if (((o1 > 0n && o2 < 0n) || (o1 < 0n && o2 > 0n)) && ((o3 > 0n && o4 < 0n) || (o3 < 0n && o4 > 0n))) {
+    return true;
+  }
+  if (o1 === 0n && onSeg2dQ(p1, q1, p2)) return true;
+  if (o2 === 0n && onSeg2dQ(p1, q1, q2)) return true;
+  if (o3 === 0n && onSeg2dQ(p2, q2, p1)) return true;
+  if (o4 === 0n && onSeg2dQ(p2, q2, q1)) return true;
+  return false;
+}
+
+function triOverlap2dQ(t1, t2) {
+  for (const p of t1) {
+    if (pointInTri2dQ(p, t2[0], t2[1], t2[2])) return true;
+  }
+  for (const q of t2) {
+    if (pointInTri2dQ(q, t1[0], t1[1], t1[2])) return true;
+  }
+  const e1 = [[t1[0], t1[1]], [t1[1], t1[2]], [t1[2], t1[0]]];
+  const e2 = [[t2[0], t2[1]], [t2[1], t2[2]], [t2[2], t2[0]]];
+  for (const a of e1) {
+    for (const b of e2) {
+      if (segIntersect2dQ(a[0], a[1], b[0], b[1])) return true;
+    }
+  }
+  return false;
+}
+
+function segHitsTri3dQ(p, q, a, b, c, n) {
+  const dp = vDot3(n, vSub3(p, a));
+  const dq = vDot3(n, vSub3(q, a));
+  if ((dp[0] > 0n && dq[0] > 0n) || (dp[0] < 0n && dq[0] < 0n)) return false;
+  const axis = dominantAxisQ(n);
+  const a2 = proj2dQ(a, axis);
+  const b2 = proj2dQ(b, axis);
+  const c2 = proj2dQ(c, axis);
+  if (dp[0] === 0n && dq[0] === 0n) {
+    const p2 = proj2dQ(p, axis);
+    const q2 = proj2dQ(q, axis);
+    if (pointInTri2dQ(p2, a2, b2, c2) || pointInTri2dQ(q2, a2, b2, c2)) return true;
+    for (const [e0, e1] of [[a2, b2], [b2, c2], [c2, a2]]) {
+      if (segIntersect2dQ(p2, q2, e0, e1)) return true;
+    }
+    return false;
+  }
+  const tHit = qDiv(dp, qSub(dp, dq));
+  const hit = [
+    qAdd(p[0], qMul(tHit, qSub(q[0], p[0]))),
+    qAdd(p[1], qMul(tHit, qSub(q[1], p[1]))),
+    qAdd(p[2], qMul(tHit, qSub(q[2], p[2]))),
+  ];
+  return pointInTri2dQ(proj2dQ(hit, axis), a2, b2, c2);
+}
+
+export function closedTrianglesIntersectExact(t1, t2) {
+  for (let k = 0; k < 3; k += 1) {
+    let min1 = t1[0][k];
+    let max1 = t1[0][k];
+    let min2 = t2[0][k];
+    let max2 = t2[0][k];
+    for (let i = 1; i < 3; i += 1) {
+      if (qCmp(t1[i][k], min1) < 0) min1 = t1[i][k];
+      if (qCmp(t1[i][k], max1) > 0) max1 = t1[i][k];
+      if (qCmp(t2[i][k], min2) < 0) min2 = t2[i][k];
+      if (qCmp(t2[i][k], max2) > 0) max2 = t2[i][k];
+    }
+    if (qCmp(max1, min2) < 0 || qCmp(max2, min1) < 0) return false;
+  }
+  const n1 = vCross3(vSub3(t1[1], t1[0]), vSub3(t1[2], t1[0]));
+  const n2 = vCross3(vSub3(t2[1], t2[0]), vSub3(t2[2], t2[0]));
+  if (vIsZero3(n1) || vIsZero3(n2)) return false;
+  const d2 = t2.map((q) => vDot3(n1, vSub3(q, t1[0]))[0]);
+  if (d2.every((x) => x > 0n) || d2.every((x) => x < 0n)) return false;
+  const d1 = t1.map((p) => vDot3(n2, vSub3(p, t2[0]))[0]);
+  if (d1.every((x) => x > 0n) || d1.every((x) => x < 0n)) return false;
+  if (d2[0] === 0n && d2[1] === 0n && d2[2] === 0n) {
+    const axis = dominantAxisQ(n1);
+    return triOverlap2dQ(
+      t1.map((p) => proj2dQ(p, axis)),
+      t2.map((q) => proj2dQ(q, axis)),
+    );
+  }
+  for (const [p, q] of [[t1[0], t1[1]], [t1[1], t1[2]], [t1[2], t1[0]]]) {
+    if (segHitsTri3dQ(p, q, t2[0], t2[1], t2[2], n2)) return true;
+  }
+  for (const [p, q] of [[t2[0], t2[1]], [t2[1], t2[2]], [t2[2], t2[0]]]) {
+    if (segHitsTri3dQ(p, q, t1[0], t1[1], t1[2], n1)) return true;
+  }
+  return false;
+}
+
+export function buildUChannelPolyhedron(wIn = 24, { wOut = 40, depth = 30, height = 36, tFloor = 10 } = {}) {
+  const fwOut = qFrom(wOut);
+  const fDepth = qFrom(depth);
+  const fHeight = qFrom(height);
+  const fwIn = qFrom(wIn);
+  const ftFloor = qFrom(tFloor);
+  const xs = [Q0, qDiv(qSub(fwOut, fwIn), Q2), qDiv(qAdd(fwOut, fwIn), Q2), fwOut];
+  const halfDepth = qDiv(fDepth, Q2);
+  const ys = [[-halfDepth[0], halfDepth[1]], halfDepth];
+  const zs = [Q0, ftFloor, fHeight];
+  const verts = [];
+  for (let ix = 0; ix < 4; ix += 1) {
+    for (let iy = 0; iy < 2; iy += 1) {
+      for (let iz = 0; iz < 3; iz += 1) {
+        verts.push([xs[ix], ys[iy], zs[iz]]);
+      }
+    }
+  }
+  const vid = (ix, iy, iz) => ix * 6 + iy * 3 + iz;
+  const cells = [[0, 0, 0], [1, 0, 0], [2, 0, 0], [0, 0, 1], [2, 0, 1]];
+  const quadMap = new Map();
+  for (const [cx, , cz] of cells) {
+    const cellQuads = [
+      [vid(cx, 0, cz), vid(cx, 0, cz + 1), vid(cx, 1, cz + 1), vid(cx, 1, cz)],
+      [vid(cx + 1, 0, cz), vid(cx + 1, 1, cz), vid(cx + 1, 1, cz + 1), vid(cx + 1, 0, cz + 1)],
+      [vid(cx, 0, cz), vid(cx + 1, 0, cz), vid(cx + 1, 0, cz + 1), vid(cx, 0, cz + 1)],
+      [vid(cx, 1, cz), vid(cx, 1, cz + 1), vid(cx + 1, 1, cz + 1), vid(cx + 1, 1, cz)],
+      [vid(cx, 0, cz), vid(cx, 1, cz), vid(cx + 1, 1, cz), vid(cx + 1, 0, cz)],
+      [vid(cx, 0, cz + 1), vid(cx + 1, 0, cz + 1), vid(cx + 1, 1, cz + 1), vid(cx, 1, cz + 1)],
+    ];
+    for (const q of cellQuads) {
+      const key = [...q].sort((a, b) => a - b).join(",");
+      if (quadMap.has(key)) quadMap.delete(key);
+      else quadMap.set(key, q);
+    }
+  }
+  const faces = [];
+  for (const key of Array.from(quadMap.keys()).sort()) {
+    const q = quadMap.get(key);
+    const minV = Math.min(...q);
+    const idx = q.indexOf(minV);
+    const r = [...q.slice(idx), ...q.slice(0, idx)];
+    faces.push([r[0], r[1], r[2]]);
+    faces.push([r[0], r[2], r[3]]);
+  }
+  return { verts, faces };
+}
+
+export function auditTriangleMesh(vertsRaw, faces) {
+  const verts = vertsRaw.map((v) => v.map(qFrom));
+  const vertsF = verts.map((v) => [qToNum(v[0]), qToNum(v[1]), qToNum(v[2])]);
+  let vol6 = Q0;
+  let zeroAreaFaces = 0;
+  for (const [i0, i1, i2] of faces) {
+    const a = verts[i0];
+    const b = verts[i1];
+    const c = verts[i2];
+    if (vIsZero3(vCross3(vSub3(b, a), vSub3(c, a)))) zeroAreaFaces += 1;
+    vol6 = qAdd(vol6, vDot3(a, vCross3(b, c)));
+  }
+  const signedVolumeMm3 = qToNum(qDiv(vol6, [6n, 1n]));
+
+  let disjointIntersections = 0;
+  for (let idxA = 0; idxA < faces.length; idxA += 1) {
+    const fa = faces[idxA];
+    const ta = [verts[fa[0]], verts[fa[1]], verts[fa[2]]];
+    for (let idxB = idxA + 1; idxB < faces.length; idxB += 1) {
+      const fb = faces[idxB];
+      if (
+        fa[0] === fb[0] || fa[0] === fb[1] || fa[0] === fb[2] ||
+        fa[1] === fb[0] || fa[1] === fb[1] || fa[1] === fb[2] ||
+        fa[2] === fb[0] || fa[2] === fb[1] || fa[2] === fb[2]
+      ) {
+        continue;
+      }
+      const tb = [verts[fb[0]], verts[fb[1]], verts[fb[2]]];
+      if (closedTrianglesIntersectExact(ta, tb)) disjointIntersections += 1;
+    }
+  }
+
+  const normalsF = [];
+  const centroidsF = [];
+  for (const [i0, i1, i2] of faces) {
+    const a = vertsF[i0];
+    const b = vertsF[i1];
+    const c = vertsF[i2];
+    centroidsF.push([(a[0] + b[0] + c[0]) / 3.0, (a[1] + b[1] + c[1]) / 3.0, (a[2] + b[2] + c[2]) / 3.0]);
+    const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+    const e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const nx = e1[1] * e2[2] - e1[2] * e2[1];
+    const ny = e1[2] * e2[0] - e1[0] * e2[2];
+    const nz = e1[0] * e2[1] - e1[1] * e2[0];
+    const ln = Math.hypot(nx, ny, nz);
+    normalsF.push(ln > 1.0e-12 ? [nx / ln, ny / ln, nz / ln] : [0.0, 0.0, 0.0]);
+  }
+
+  const matchedDists = [];
+  const anyPosDists = [];
+  let unmatchedInwardRays = 0;
+  for (let fi = 0; fi < faces.length; fi += 1) {
+    const nf = normalsF[fi];
+    if (nf[0] === 0.0 && nf[1] === 0.0 && nf[2] === 0.0) {
+      unmatchedInwardRays += 1;
+      continue;
+    }
+    const rd = [-nf[0], -nf[1], -nf[2]];
+    const orig = centroidsF[fi];
+    let bestT = null;
+    let bestFj = null;
+    for (let fj = 0; fj < faces.length; fj += 1) {
+      if (fi === fj) continue;
+      const nj = normalsF[fj];
+      if (nj[0] === 0.0 && nj[1] === 0.0 && nj[2] === 0.0) continue;
+      const [j0, j1, j2] = faces[fj];
+      const a = vertsF[j0];
+      const b = vertsF[j1];
+      const c = vertsF[j2];
+      const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+      const e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const hvec = [rd[1] * e2[2] - rd[2] * e2[1], rd[2] * e2[0] - rd[0] * e2[2], rd[0] * e2[1] - rd[1] * e2[0]];
+      const det = e1[0] * hvec[0] + e1[1] * hvec[1] + e1[2] * hvec[2];
+      if (Math.abs(det) < 1.0e-12) continue;
+      const invDet = 1.0 / det;
+      const svec = [orig[0] - a[0], orig[1] - a[1], orig[2] - a[2]];
+      const uBary = invDet * (svec[0] * hvec[0] + svec[1] * hvec[1] + svec[2] * hvec[2]);
+      if (uBary < -1.0e-9 || uBary > 1.0 + 1.0e-9) continue;
+      const qvec = [svec[1] * e1[2] - svec[2] * e1[1], svec[2] * e1[0] - svec[0] * e1[2], svec[0] * e1[1] - svec[1] * e1[0]];
+      const vBary = invDet * (rd[0] * qvec[0] + rd[1] * qvec[1] + rd[2] * qvec[2]);
+      if (vBary < -1.0e-9 || uBary + vBary > 1.0 + 1.0e-9) continue;
+      const tVal = invDet * (e2[0] * qvec[0] + e2[1] * qvec[1] + e2[2] * qvec[2]);
+      if (tVal > 1.0e-7 && (bestT === null || tVal < bestT)) {
+        bestT = tVal;
+        bestFj = fj;
+      }
+    }
+    if (bestT !== null && bestFj !== null) {
+      anyPosDists.push(bestT);
+      const nj = normalsF[bestFj];
+      if (nf[0] * nj[0] + nf[1] * nj[1] + nf[2] * nj[2] < -1.0e-6) matchedDists.push(bestT);
+      else unmatchedInwardRays += 1;
+    } else {
+      unmatchedInwardRays += 1;
+    }
+  }
+
+  return {
+    vertices: verts.length,
+    faces: faces.length,
+    zeroAreaFaces,
+    signedVolumeMm3,
+    disjointIntersections,
+    unmatchedInwardRays,
+    naiveHitMinMm: anyPosDists.length ? Math.min(...anyPosDists) : 0.0,
+    completeRayMinMm: unmatchedInwardRays === 0 && matchedDists.length ? Math.min(...matchedDists) : null,
+  };
+}
+
+export function auditUChannelMesh(wIn = 24, opts = {}) {
+  const { verts, faces } = buildUChannelPolyhedron(wIn, opts);
+  return auditTriangleMesh(verts, faces);
+}
+
 function initEmbeddingSieve(root) {
   const winInput = root.querySelector('[data-cs-input="win"]');
   const xiInput = root.querySelector('[data-cs-input="xi"]');
@@ -2261,21 +2616,26 @@ function initEmbeddingSieve(root) {
     const isEs = lang() === "es";
 
     const tWall = 0.5 * (W_OUT - wIn);
-    const vSigned = DEPTH * (W_OUT * HEIGHT - wIn * (HEIGHT - T_FLOOR));
+    const meshAudit = auditUChannelMesh(wIn, { wOut: W_OUT, depth: DEPTH, height: HEIGHT, tFloor: T_FLOOR });
+    const vSigned = meshAudit.signedVolumeMm3;
     const isPinch = wIn === W_OUT;
     const isSelfInt = wIn > W_OUT;
-    const disjointHits = isPinch ? 58 : (isSelfInt ? 52 : 0);
-    const unmatchedRays = isPinch ? 30 : (isSelfInt ? 28 : 0);
-    const tMinComplete = (isPinch || isSelfInt) ? null : Math.min(tWall, T_FLOOR);
-    const tMinNaive = (isPinch || isSelfInt) ? T_FLOOR : Math.min(tWall, T_FLOOR);
+    const disjointHits = meshAudit.disjointIntersections;
+    const unmatchedRays = meshAudit.unmatchedInwardRays;
+    const zeroAreaFaces = meshAudit.zeroAreaFaces;
+    const tMinComplete = (disjointHits > 0 || unmatchedRays > 0 || zeroAreaFaces > 0) ? null : meshAudit.completeRayMinMm;
+    const tMinNaive = meshAudit.naiveHitMinMm;
 
     const meshPass = knockout
       ? (vSigned > 0 && tMinNaive >= T_REQ)
-      : (!isPinch && !isSelfInt && tMinComplete !== null && tMinComplete >= T_REQ);
+      : (disjointHits === 0 && unmatchedRays === 0 && zeroAreaFaces === 0 && tMinComplete !== null && tMinComplete >= T_REQ);
 
     const cPore = xi - D_P_NM;
     const dRatio = ogstonRatio(xi);
     const porePass = knockout ? (dRatio > 0.05) : (cPore > 0.0);
+    const xiLo = xi * 0.75;
+    const xiHi = xi * 1.25;
+    const poreFlips25 = (xiLo - D_P_NM <= 0.0) !== (xiHi - D_P_NM <= 0.0);
 
     // Update live 2D U-channel cross-section walls (outer frame x = 66..210, width = 144 -> 3.6 px/mm)
     const scale = 3.6;
@@ -2325,22 +2685,22 @@ function initEmbeddingSieve(root) {
       reads.vol.textContent = `V = ${sign}${vSigned.toLocaleString("en-US")} mm³ (${wTag})`;
     }
     if (reads.wall) {
-      if (knockout && (isSelfInt || isPinch)) {
+      if (knockout && (disjointHits > 0 || unmatchedRays > 0 || zeroAreaFaces > 0)) {
         reads.wall.textContent = isEs
           ? `t_ray = ${tMinNaive.toFixed(1)} mm (omite ${unmatchedRays} sin par)`
           : `t_ray = ${tMinNaive.toFixed(1)} mm (ignores ${unmatchedRays} unmatched)`;
-      } else if (isPinch) {
+      } else if (zeroAreaFaces > 0) {
         reads.wall.textContent = isEs
-          ? "24 área nula · 58 cruces · 30 sin par"
-          : "24 zero-area · 58 hits · 30 unmatched";
-      } else if (isSelfInt) {
+          ? `${zeroAreaFaces} área nula · ${disjointHits} cruces · ${unmatchedRays} sin par`
+          : `${zeroAreaFaces} zero-area · ${disjointHits} hits · ${unmatchedRays} unmatched`;
+      } else if (disjointHits > 0 || unmatchedRays > 0) {
         reads.wall.textContent = isEs
-          ? "52 cruces · 28 rayos sin par (FALLA)"
-          : "52 hits · 28 unmatched rays (FAIL)";
+          ? `${disjointHits} cruces · ${unmatchedRays} rayos sin par (FALLA)`
+          : `${disjointHits} hits · ${unmatchedRays} unmatched rays (FAIL)`;
       } else {
         reads.wall.textContent = isEs
-          ? `t_min = ${tMinComplete.toFixed(1)} mm · 0 cruces`
-          : `t_min = ${tMinComplete.toFixed(1)} mm · 0 hits`;
+          ? `t_min = ${tMinComplete.toFixed(1)} mm · ${disjointHits} cruces`
+          : `t_min = ${tMinComplete.toFixed(1)} mm · ${disjointHits} hits`;
       }
     }
     if (reads.gel) {
@@ -2367,18 +2727,20 @@ function initEmbeddingSieve(root) {
     }
     if (reads.pgate) {
       const cSign = cPore >= 0 ? "+" : "";
+      const sensNoteEs = poreFlips25 ? " · ±25% invierte" : "";
+      const sensNoteEn = poreFlips25 ? " · ±25% flips" : "";
       if (knockout && cPore <= 0) {
         reads.pgate.textContent = isEs
           ? `D/D₀ = ${dRatio.toFixed(3)} (FALSO PASE)`
           : `D/D₀ = ${dRatio.toFixed(3)} (FALSE-PASS)`;
       } else if (cPore <= 0) {
         reads.pgate.textContent = isEs
-          ? `${cSign}${cPore.toFixed(0)} nm ≤ 0 (ATRAPADO)`
-          : `${cSign}${cPore.toFixed(0)} nm ≤ 0 (CAGED)`;
+          ? `${cSign}${cPore.toFixed(0)} nm ≤ 0 (ATRAPADO${sensNoteEs})`
+          : `${cSign}${cPore.toFixed(0)} nm ≤ 0 (CAGED${sensNoteEn})`;
       } else {
         reads.pgate.textContent = isEs
-          ? `${cSign}${cPore.toFixed(0)} nm > 0 (PASA)`
-          : `${cSign}${cPore.toFixed(0)} nm > 0 (PASS)`;
+          ? `${cSign}${cPore.toFixed(0)} nm > 0 (PASA${sensNoteEs})`
+          : `${cSign}${cPore.toFixed(0)} nm > 0 (PASS${sensNoteEn})`;
       }
     }
 
@@ -2407,10 +2769,10 @@ function initEmbeddingSieve(root) {
           ? "Defecto plantado activo: acepta V_signed > 0 junto con el mínimo positivo parcial de rayos (10.0 mm) y D/D₀ > 0 sin revisar autointersecciones ni holgura rígida c_pore."
           : "Planted defect active: trusts V_signed > 0 plus partial positive-hit rays (10.0 mm) and smooth D/D₀ > 0 without checking disjoint triangle intersections or rigid slack c_pore.";
         statusEl.setAttribute("data-state", "defect");
-      } else if (isSelfInt || isPinch) {
+      } else if (disjointHits > 0 || unmatchedRays > 0 || zeroAreaFaces > 0) {
         statusEl.textContent = isEs
-          ? `Autointersección o pellizco detectado: V_signed = +${vSigned.toLocaleString("en-US")} mm³ sigue positivo, pero aparecen ${disjointHits} cruces triangulares y ${unmatchedRays} rayos interiores sin par opuesto.`
-          : `Self-intersection or pinch detected: V_signed = +${vSigned.toLocaleString("en-US")} mm³ stays positive, yet rational predicates catch ${disjointHits} disjoint triangle hits and ${unmatchedRays} unmatched inward rays.`;
+          ? `Autointersección o pellizco calculado en vivo sobre la malla de 44 caras: V_signed = +${vSigned.toLocaleString("en-US")} mm³ sigue positivo, pero los predicados racionales hallan ${disjointHits} cruces triangulares y ${unmatchedRays} rayos interiores sin par opuesto.`
+          : `Live rational predicates on the 44-face mesh catch self-intersection or pinch: V_signed = +${vSigned.toLocaleString("en-US")} mm³ stays positive, yet exact evaluation finds ${disjointHits} disjoint triangle hits and ${unmatchedRays} unmatched inward rays.`;
         statusEl.setAttribute("data-state", "defect");
       } else if (!meshPass || !porePass) {
         statusEl.textContent = isEs
@@ -3166,4 +3528,6 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="damping_resonance_sieve"]', initDampingResonanceSieve);
 }
 
-initCrossScaleEssays(document);
+if (typeof document !== "undefined") {
+  initCrossScaleEssays(document);
+}

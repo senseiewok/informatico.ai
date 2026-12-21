@@ -678,13 +678,53 @@ def audit_uchannel_embedding(
 # 3. Cross-Scale Steric Hydrogel Sieve & Lean 4 Prelude Companion Harness
 # ---------------------------------------------------------------------------
 
+STERIC_SIEVE_PARAMETERS: dict[str, dict[str, object]] = {
+    "d_p_nm": {
+        "value": 65.0,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative spherical probe diameter (chosen model geometry; "
+            "not read from Amsden 1999 or Button et al. 2012)"
+        ),
+        "reason": "Illustrative rigid-sphere diameter chosen to contrast smooth obstruction with a hard throat cutoff.",
+    },
+    "xi_nm": {
+        "value": 200.0,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative nominal mesh spacing (Button et al. 2012 DOI 10.1126/science.1223012 "
+            "cited for periciliary brush context only; no measured mesh value copied under catalog terms)"
+        ),
+        "reason": "Assumed nominal hydrogel mesh spacing evaluated at 200, 120, and 55 nm plus +/-25% sensitivity bounds.",
+    },
+    "r_f_nm": {
+        "value": 3.5,
+        "unit": "nm",
+        "provenance_tier": "assumed",
+        "source_location": (
+            "ES.13 illustrative polymer fiber radius (chosen model geometry matching Essay ES.01; "
+            "not read from Amsden 1999 or Button et al. 2012)"
+        ),
+        "reason": "Illustrative polymer strand radius kept consistent with the Essay ES.01 obstruction-scaling example.",
+    },
+}
+
+
 def evaluate_steric_hydrogel_sieve(
     d_p_nm: float = 65.0,
     xi_nm: float = 200.0,
     r_f_nm: float = 3.5,
     planted_defect: bool = False,
 ) -> dict[str, object]:
-    """Evaluate geometric pore slack and obstruction-scaling steric hindrance."""
+    """Evaluate assumed geometric pore slack and Amsden obstruction-scaling steric hindrance.
+
+    Two distinct modeling components are tracked separately:
+    1. Obstruction-scaling exponential D_eff / D_0 (Amsden 1999, DOI 10.1021/ma980922a).
+    2. Rigid-throat cutoff c_pore_nm = xi_nm - d_p_nm > 0 (separate ES.13 modeling choice, not in Amsden 1999).
+    All three geometric inputs carry explicit `provenance_tier` and `source_location` metadata (`assumed`).
+    """
     if d_p_nm <= 0.0 or xi_nm <= 0.0 or r_f_nm < 0.0:
         raise ValueError("Particle diameter and mesh spacing must be positive")
     r_p_nm = 0.5 * d_p_nm
@@ -692,6 +732,11 @@ def evaluate_steric_hydrogel_sieve(
     ratio = (r_p_nm + r_f_nm) / (xi_nm + 2.0 * r_f_nm)
     d_over_d0 = math.exp(-math.pi * (ratio * ratio))
     rigid_pore_pass = (d_over_d0 > 0.05) if planted_defect else (c_pore_nm > 0.0)
+    params = {
+        "d_p_nm": {**STERIC_SIEVE_PARAMETERS["d_p_nm"], "value": float(d_p_nm)},
+        "xi_nm": {**STERIC_SIEVE_PARAMETERS["xi_nm"], "value": float(xi_nm)},
+        "r_f_nm": {**STERIC_SIEVE_PARAMETERS["r_f_nm"], "value": float(r_f_nm)},
+    }
     return {
         "d_p_nm": d_p_nm,
         "r_p_nm": r_p_nm,
@@ -700,6 +745,92 @@ def evaluate_steric_hydrogel_sieve(
         "c_pore_nm": c_pore_nm,
         "d_over_d0": d_over_d0,
         "rigid_pore_pass": rigid_pore_pass,
+        "parameters": params,
+        "model_components": {
+            "obstruction_exponential": {
+                "formula": "exp(-pi * ((r_p_nm + r_f_nm) / (xi_nm + 2 * r_f_nm))^2)",
+                "citation": "Amsden 1999 (DOI 10.1021/ma980922a)",
+                "role": "smooth hydrodynamic/steric hindrance factor D_eff / D_0",
+            },
+            "rigid_throat_cutoff": {
+                "formula": "c_pore_nm = xi_nm - d_p_nm > 0",
+                "citation": "ES.13 separate modeling choice (not from Amsden 1999 or Button et al. 2012)",
+                "role": "hard rigid-sphere throat admissibility gate",
+                "active": not planted_defect,
+            },
+            "periciliary_brush_context": {
+                "citation": "Button et al. 2012 (DOI 10.1126/science.1223012)",
+                "role": "physical motivation for periciliary polymer brush; xi_nm remains assumed",
+            },
+        },
+    }
+
+
+def evaluate_steric_sensitivity_sweep(
+    d_p_nm: float = 65.0,
+    xi_nm: float = 55.0,
+    r_f_nm: float = 3.5,
+    delta_frac: float = 0.25,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Compute a live +/-delta_frac sensitivity sweep over xi_nm and r_f_nm."""
+    if not (0.0 < delta_frac < 1.0):
+        raise ValueError("delta_frac must lie strictly between 0 and 1")
+    factors = (1.0 - delta_frac, 1.0, 1.0 + delta_frac)
+    xi_vals = tuple(xi_nm * f for f in factors)
+    rf_vals = tuple(r_f_nm * f for f in factors)
+
+    xi_sweep = [
+        evaluate_steric_hydrogel_sieve(
+            d_p_nm=d_p_nm,
+            xi_nm=xv,
+            r_f_nm=r_f_nm,
+            planted_defect=planted_defect,
+        )
+        for xv in xi_vals
+    ]
+    rf_sweep = [
+        evaluate_steric_hydrogel_sieve(
+            d_p_nm=d_p_nm,
+            xi_nm=xi_nm,
+            r_f_nm=rv,
+            planted_defect=planted_defect,
+        )
+        for rv in rf_vals
+    ]
+    grid = [
+        evaluate_steric_hydrogel_sieve(
+            d_p_nm=d_p_nm,
+            xi_nm=xv,
+            r_f_nm=rv,
+            planted_defect=planted_defect,
+        )
+        for xv in xi_vals
+        for rv in rf_vals
+    ]
+    xi_verdicts = [bool(r["rigid_pore_pass"]) for r in xi_sweep]
+    rf_verdicts = [bool(r["rigid_pore_pass"]) for r in rf_sweep]
+    grid_verdicts = [bool(r["rigid_pore_pass"]) for r in grid]
+    return {
+        "d_p_nm": d_p_nm,
+        "xi_baseline_nm": xi_nm,
+        "r_f_baseline_nm": r_f_nm,
+        "delta_frac": delta_frac,
+        "planted_defect": planted_defect,
+        "xi_values_nm": list(xi_vals),
+        "r_f_values_nm": list(rf_vals),
+        "xi_sweep": xi_sweep,
+        "r_f_sweep": rf_sweep,
+        "grid": grid,
+        "xi_verdicts": xi_verdicts,
+        "r_f_verdicts": rf_verdicts,
+        "verdict_flips_on_xi": len(set(xi_verdicts)) > 1,
+        "verdict_flips_on_r_f": len(set(rf_verdicts)) > 1,
+        "verdict_flips_any": len(set(grid_verdicts)) > 1,
+        "xi_flip_baseline_range_nm": (d_p_nm / (1.0 + delta_frac), d_p_nm / (1.0 - delta_frac)),
+        "parameters": evaluate_steric_hydrogel_sieve(
+            d_p_nm=d_p_nm, xi_nm=xi_nm, r_f_nm=r_f_nm, planted_defect=planted_defect
+        )["parameters"],
     }
 
 
@@ -863,8 +994,8 @@ ESSAY: dict = {
             "and signed divergence volume?"
         ),
         "question_es": (
-            "Tome una malla de canal en U abierto de 40 × 30 × 36 mm (24 vértices, 66 aristas, 44 caras, piso de 10 mm) y "
-            "ensanche la ranura interior más allá de las paredes externas hasta w_in = 46 mm con conectividad fija. ¿Qué pasa "
+            "Toma una malla de canal en U abierto de 40 × 30 × 36 mm (24 vértices, 66 aristas, 44 caras, piso de 10 mm) y "
+            "ensancha la ranura interior más allá de las paredes externas hasta w_in = 46 mm con conectividad fija. ¿Qué pasa "
             "con la cuenta de Euler y el volumen con signo?"
         ),
         "choices": [
@@ -916,7 +1047,7 @@ ESSAY: dict = {
                         "manufacturing design method and not clinical guidance; none of its numbers may be used on a real part or structure."
                     ),
                     "es": (
-                        "Imagine un soporte paramétrico exportado a medianoche desde un guion que ensancha una ranura central seis "
+                        "Imagina un soporte paramétrico exportado a medianoche desde un guion que ensancha una ranura central seis "
                         "milímetros de más. Un filtro puramente combinatorio ejecuta tres pruebas: cada arista dirigida tiene su "
                         "gemela opuesta, el triple de caras iguala el doble de aristas (3 × 44 = 2 × 66 = 132), la cuenta de Euler "
                         "da 24 − 66 + 44 = 2 y la integral de divergencia sobre las 44 caras arroja +7,320.0 mm³. Las tres pasan, "
@@ -938,7 +1069,7 @@ ESSAY: dict = {
                             "Even the signed volume integral reports the net sum of positive and negative chambers, so a wide "
                             "uninverted base masks smaller inverted lobes.",
                             "La hermeticidad combinatoria revisa la tabla entera de índices de vértices, aristas y caras. "
-                            "Si mueve las coordenadas 3D hasta que dos paredes opuestas se atraviesen, ningún índice cambia. "
+                            "Si mueves las coordenadas 3D hasta que dos paredes opuestas se atraviesen, ningún índice cambia. "
                             "Incluso la integral de volumen con signo entrega la suma neta de cámaras positivas y negativas, de "
                             "modo que una base amplia sin invertir oculta lóbulos invertidos menores.",
                         ),
@@ -1026,7 +1157,7 @@ ESSAY: dict = {
                             "overlaps the tray base, +1 and −1 cancel to 0; above the base, the inverted flap wraps −1. "
                             "The analogy stops at rigid paper: real sheet metal buckles on contact rather than passing ghost-like "
                             "through itself.",
-                            "Deslice dos pestañas laterales hacia afuera hasta cruzar el borde exterior de la base de una bandeja. "
+                            "Desliza dos pestañas laterales hacia afuera hasta cruzar el borde exterior de la base de una bandeja. "
                             "Dentro del piso central, las caras orientadas envuelven una vez en positivo (+1). Donde la pestaña "
                             "invertida se superpone con la base, +1 y −1 se cancelan a 0; arriba de la base, la pestaña marca −1. "
                             "La analogía termina en el papel: una lámina física pandea al contacto en vez de atravesarse.",
@@ -1147,7 +1278,7 @@ ESSAY: dict = {
                     ),
                     "es": (
                         "Frente a un umbral geométrico ilustrativo supuesto de espesor mínimo t_req = 4.0 mm (un valor pedagógico "
-                        "de modelo, no una norma de ingeniería), ensanche la ranura de 24.0 mm a w_in = 34.0 mm. Todas las pruebas "
+                        "de modelo, no una norma de ingeniería), ensancha la ranura de 24.0 mm a w_in = 34.0 mm. Todas las pruebas "
                         "topológicas y de inmersión pasan: V = 24, E = 66, F = 44, V_signed = +16,680.0 mm³, 0 cruces triangulares "
                         "disjuntos o impropios y w(p) ∈ {0, +1}. Sin embargo, la pared lateral cae a t_wall = (40.0 − 34.0) / 2 = "
                         "3.0 mm < 4.0 mm, detectado tanto por geometría racional como por rayos normales interiores (t_min = 3.0 mm)."
@@ -1164,7 +1295,7 @@ ESSAY: dict = {
                         "requiring ray completeness (0 unmatched inward rays hitting opposing normals n_f · n_hit < 0) rejects it."
                     ),
                     "es": (
-                        "El trazado de rayos encierra además una trampa de completitud. Suponga que un programa lanza un rayo "
+                        "El trazado de rayos encierra además una trampa de completitud. Supón que un programa lanza un rayo "
                         "interior −n_f desde cada uno de los 44 centroides triangulares y toma la distancia mínima positiva entre "
                         "los rayos que impactan otra cara. En w_in = 46.0 mm, las paredes laterales invertidas apuntan −n_f hacia el "
                         "vacío exterior o láminas no opuestas, dejando 28 de 44 rayos sin impacto opuesto mientras el piso central "
@@ -1236,40 +1367,45 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "At the nanometer scale, obstruction-scaling models of diffusion in homogeneous hydrogels (Amsden, 1999, "
-                        "DOI 10.1021/ma980922a) and studies of how the airway periciliary brush separates the mucus layer from "
-                        "airway epithelia in cystic fibrosis research (Button et al., 2012, DOI 10.1126/science.1223012) highlight "
-                        "how polymer mesh spacing governs particle passage. Using the same obstruction-scaling exponent form as "
-                        "Essay ES.01 with assumed illustrative model inputs—a spherical probe of diameter d_p = 65.0 nm (radius "
-                        "R = 32.5 nm, versus ES.01's 100.0 nm example) and fiber radius r_f = 3.5 nm—reducing assumed spacing from "
-                        "ξ = 200.0 nm (c_pore = +135.0 nm, D_eff / D_0 = 0.9094) through ξ = 120.0 nm (c_pore = +55.0 nm, "
-                        "D_eff / D_0 = 0.7769) to ξ = 55.0 nm flips rigid pore slack negative (c_pore = −10.0 nm < 0)."
+                        "At the nanometer scale, Amsden (1999, DOI 10.1021/ma980922a) supplies the smooth obstruction-scaling "
+                        "exponential D_eff / D_0 for diffusion in homogeneous hydrogels, while Button et al. (2012, "
+                        "DOI 10.1126/science.1223012) motivates the periciliary brush separation context in cystic fibrosis "
+                        "research. The rigid-throat cutoff c_pore = ξ − d_p > 0 is a separate modeling choice introduced here, "
+                        "not an Amsden equation, and all three inputs—d_p = 65.0 nm (radius R = 32.5 nm, versus ES.01's 100.0 nm "
+                        "example), r_f = 3.5 nm, and nominal spacing ξ—are assumed geometry rather than measurements read from "
+                        "Button et al. Sweeping assumed ξ from 200.0 nm (c_pore = +135.0 nm, D_eff / D_0 = 0.9094) through "
+                        "120.0 nm (c_pore = +55.0 nm, D_eff / D_0 = 0.7769) to 55.0 nm flips rigid pore slack to −10.0 nm."
                     ),
                     "es": (
-                        "A escala nanométrica, los modelos de obstrucción para difusión en hidrogeles homogéneos (Amsden, 1999, "
-                        "DOI 10.1021/ma980922a) y el estudio de cómo el cepillo periciliar separa la capa de moco del epitelio "
-                        "respiratorio en la investigación de fibrosis quística (Button et al., 2012, DOI 10.1126/science.1223012) "
-                        "ilustran el papel del tamaño de malla. Con la misma forma exponencial de ES.01 y entradas ilustrativas "
-                        "supuestas —diámetro d_p = 65.0 nm (radio R = 32.5 nm, frente al ejemplo de 100.0 nm en ES.01) y radio de "
-                        "fibra r_f = 3.5 nm—, bajar ξ de 200.0 nm (c_pore = +135.0 nm, D_eff / D_0 = 0.9094) y 120.0 nm "
-                        "(c_pore = +55.0 nm, D_eff / D_0 = 0.7769) a 55.0 nm invierte c_pore = −10.0 nm < 0."
+                        "A escala nanométrica, Amsden (1999, DOI 10.1021/ma980922a) aporta la exponencial suave de obstrucción "
+                        "D_eff / D_0 para difusión en hidrogeles homogéneos, mientras Button et al. (2012, "
+                        "DOI 10.1126/science.1223012) da el contexto físico del cepillo periciliar en la investigación de fibrosis "
+                        "quística. El corte de garganta rígida c_pore = ξ − d_p > 0 es una elección de modelo aparte, no una "
+                        "ecuación de Amsden, y las tres entradas —d_p = 65.0 nm (radio R = 32.5 nm, frente al ejemplo de 100.0 nm "
+                        "en ES.01), r_f = 3.5 nm y el espaciado nominal ξ— son geometría supuesta, no mediciones leídas de Button "
+                        "et al. Bajar ξ supuesto de 200.0 nm (c_pore = +135.0 nm, D_eff / D_0 = 0.9094) y 120.0 nm "
+                        "(c_pore = +55.0 nm, D_eff / D_0 = 0.7769) a 55.0 nm invierte c_pore a −10.0 nm."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
-                        "Just as reading V_signed > 0 without an intersection check mistakes a self-intersecting U-trough for a "
-                        "solid bracket, reading the smooth hindrance value D_eff / D_0 = 0.3467 on its own when ξ < d_p misses "
-                        "rigid steric caging unless thermal strand fluctuations or particle compliance open transient throats. "
-                        "Across six orders of magnitude—from a 40.0 mm CAD trough to a 65.0 nm model sphere—admissibility pairs "
-                        "global integrals with local non-intersection and minimum-throat inequalities."
+                        "Because the geometry is assumed, a ±25% sensitivity sweep over ξ and r_f exposes where the rigid-throat "
+                        "verdict actually flips instead of quoting a single pass or fail. At d_p = 65.0 nm, perturbing ξ by ±25% "
+                        "flips the verdict for every baseline ξ between 52.0 nm and 86.7 nm: around ξ = 55.0 nm, the 41.25–68.75 nm "
+                        "band crosses c_pore = 0 at 65.0 nm, whereas ξ = 200.0 nm (150.0–250.0 nm) stays pass and a ±25% shift in "
+                        "r_f (2.625–4.375 nm) moves D_eff / D_0 (0.3467 at baseline) without shifting the 65.0 nm cutoff. Across "
+                        "six orders of magnitude—from a 40.0 mm CAD trough to a 65.0 nm model sphere—admissibility pairs global "
+                        "integrals with local non-intersection and minimum-throat inequalities."
                     ),
                     "es": (
-                        "Así como leer V_signed > 0 sin revisar intersecciones confunde un canal en U autointersectado con un "
-                        "soporte sólido, leer el valor suave D_eff / D_0 = 0.3467 por separado cuando ξ < d_p omite el atrapamiento "
-                        "estérico rígido salvo que fluctuaciones térmicas o deformación abran pasos transitorios. En seis órdenes "
-                        "de magnitud —de un canal CAD de 40.0 mm a una esfera modelo de 65.0 nm—, la admisibilidad acopla integrales "
-                        "globales con desigualdades locales de no intersección y garganta mínima."
+                        "Como la geometría es supuesta, un barrido de sensibilidad de ±25% en ξ y r_f muestra dónde cambia "
+                        "realmente el veredicto rígido en vez de reportar un solo pase o falla. Con d_p = 65.0 nm, perturbar ξ "
+                        "en ±25% invierte el veredicto para cualquier base ξ entre 52.0 nm y 86.7 nm: alrededor de ξ = 55.0 nm, "
+                        "la banda 41.25–68.75 nm cruza c_pore = 0 en 65.0 nm, mientras ξ = 200.0 nm (150.0–250.0 nm) permanece "
+                        "aprobado y variar r_f en ±25% (2.625–4.375 nm) mueve D_eff / D_0 (0.3467 en base) sin mover el corte en "
+                        "65.0 nm. En seis órdenes de magnitud —de un canal CAD de 40.0 mm a una esfera modelo de 65.0 nm—, la "
+                        "admisibilidad acopla integrales globales con desigualdades locales de no intersección y garganta mínima."
                     ),
                 },
             ],
