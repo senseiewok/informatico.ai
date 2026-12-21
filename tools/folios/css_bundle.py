@@ -6837,6 +6837,10 @@ def update_informatico_css() -> None:
 
   .tp-shell code,
   .tp-prose code,
+  .tp-prose p,
+  .tp-prose li,
+  .tp-transfer-chapter p,
+  .tp-sidenote,
   .tp-es-body code,
   .tp-colophon-val,
   .tp-kicker,
