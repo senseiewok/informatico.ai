@@ -55,9 +55,9 @@ FOLIO = {
         'T_mrt = (S_rad / [ε_p σ])^(1/4)'
     ),
     'governing_law_latex': (
-        r"F_{i\to j} = \frac{|\mathbf{p}_1-\mathbf{q}_1|+|\mathbf{p}_2-\mathbf{q}_2|-|\mathbf{p}_2-\mathbf{q}_1|-|\mathbf{p}_1-\mathbf{q}_2|}{2 L_i}, \\ "
+        r"\begin{array}{l} F_{i\to j} = \frac{1}{2 L_i}\bigl(|\mathbf{p}_1-\mathbf{q}_1|+|\mathbf{p}_2-\mathbf{q}_2| \\ \qquad -|\mathbf{p}_2-\mathbf{q}_1|-|\mathbf{p}_1-\mathbf{q}_2|\bigr), \end{array} \\ "
         r"\psi_{\mathrm{sky}} = \sqrt{1 + \left(\frac{H}{W}\right)^2} - \frac{H}{W}, \\ "
-        r"q_{\mathrm{sw},i} + \varepsilon(G_{\mathrm{lw},i} - \sigma T_i^4) = h_c(T_i - T_{\mathrm{air}}) + u_{\mathrm{sub}}(T_i - T_{\mathrm{core}}), \\ "
+        r"\begin{array}{l} q_{\mathrm{sw},i} + \varepsilon(G_{\mathrm{lw},i} - \sigma T_i^4) \\ = h_c(T_i - T_{\mathrm{air}}) + u_{\mathrm{sub}}(T_i - T_{\mathrm{core}}), \end{array} \\ "
         r"T_{\mathrm{mrt}} = \left(\frac{S_{\mathrm{rad}}}{\varepsilon_p \sigma}\right)^{1/4}"
     ),
     'colophon': {
