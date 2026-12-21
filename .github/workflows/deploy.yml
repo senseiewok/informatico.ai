@@ -1,0 +1,193 @@
+# Deploy informatico.ai once a day, and by hand when needed.
+#
+#   daily at 11:17 UTC (05:17 in Monterrey)  -> skip if main has not changed since the last scheduled deploy,
+#                                              otherwise run the grounding checks, then upload src/ (the tip of main)
+#   manual run (Actions tab or gh)           -> grounding checks, then a dry run unless dry_run is unticked
+#
+# Merging to main deploys nothing at once: the next daily run picks it up. deploy/deploy.ps1 stays as the local
+# way to deploy from the lab computer. Setup (secrets, variables, the production environment): deploy/CI.md.
+# This repository is public, so GitHub Actions minutes are free here.
+name: Deploy
+
+on:
+  schedule:
+    - cron: "17 11 * * *" # daily, 11:17 UTC = 05:17 America/Monterrey; off the hour, when GitHub's queue is shorter
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: connect and list what would change, upload nothing"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: "https://informatico.ai/"
+
+jobs:
+  # A scheduled run on an unchanged main would only repeat yesterday's work, so it stops here after a few seconds.
+  # A manual run always goes ahead.
+  gate:
+    name: Anything new to deploy?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Compare main with the last successful scheduled deploy
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          last=$(gh api "repos/$REPO/actions/workflows/deploy.yml/runs?event=schedule&status=success&branch=main&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // ""') || last=""
+          if [ -n "$last" ] && [ "$last" = "$SHA" ]; then
+            echo "::notice::main ($SHA) is unchanged since the last scheduled deploy: nothing to do today."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  grounding:
+    name: Grounding
+    needs: gate
+    if: ${{ needs.gate.outputs.run == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/grounding.yml
+
+  deploy:
+    name: Deploy to production
+    needs: [gate, grounding]
+    # Only the daily schedule (always on main) or a manual run started from main.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ env.SITE_URL }}
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the settings
+        id: settings
+        env:
+          DIR: ${{ vars.DEPLOY_DIR }}
+          PORT: ${{ vars.DEPLOY_PORT || '21' }}
+          PROTOCOL: ${{ vars.DEPLOY_PROTOCOL || 'ftps' }}
+        run: |
+          case "$PROTOCOL" in
+            ftps|ftps-legacy) ;;
+            *) echo "::error::DEPLOY_PROTOCOL must be ftps or ftps-legacy; an unencrypted connection is never used"; exit 1 ;;
+          esac
+          printf '%s' "$PORT" | grep -Eq '^[0-9]{1,5}$' || { echo "::error::DEPLOY_PORT must be a number"; exit 1; }
+          if [ -z "$DIR" ]; then echo "::error::Set the repository variable DEPLOY_DIR (informatico.ai/ when the FTPS login lands in the cPanel home, ./ when it lands in the site's document root)"; exit 1; fi
+          case "$DIR" in
+            */) ;;
+            *) echo "::error::DEPLOY_DIR must end with /"; exit 1 ;;
+          esac
+          case "$DIR" in
+            /*|*..*) echo "::error::DEPLOY_DIR must be relative to the login folder and must not contain .."; exit 1 ;;
+          esac
+          {
+            echo "dir=$DIR"
+            echo "port=$PORT"
+            echo "protocol=$PROTOCOL"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+
+      - name: Only web files are in src/
+        run: python -X utf8 deploy/check_upload.py src
+
+      # The server certificate covers the host's own domain, not informatico.ai. Like deploy/deploy.ps1 (curl --resolve),
+      # this points the certificate name (DEPLOY_HOST) at the address of DEPLOY_CONNECT_TO with one /etc/hosts line on
+      # this throwaway runner. The upload keeps security: strict, so the certificate is still verified against DEPLOY_HOST.
+      - name: Map the certificate name to the server
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_CONNECT_TO: ${{ vars.DEPLOY_CONNECT_TO }}
+        run: bash deploy/map-cert-name.sh
+
+      # Third-party action, pinned to the full commit of its v4.4.0 release (the same pin as senseiewok/.ai).
+      # It uploads only files that changed since its last run, using a sync-state file it keeps in the server folder;
+      # deploy/htaccess.txt (sections 4 and 4a) hides that file from visitors, and the last step fails if it is served.
+      - name: Upload src/
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          password: ${{ secrets.DEPLOY_PASSWORD }}
+          port: ${{ steps.settings.outputs.port }}
+          protocol: ${{ steps.settings.outputs.protocol }}
+          security: strict
+          local-dir: ./src/
+          server-dir: ${{ steps.settings.outputs.dir }}
+          state-name: .ftp-deploy-sync-state.json
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          dangerous-clean-slate: false
+          log-level: standard
+          timeout: 60000
+          # Same rule as deploy/deploy.ps1: hidden files (including .htaccess) are placed by hand, scripts never go up.
+          exclude: |
+            **/.*
+            **/.*/**
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/__pycache__/**
+            **/*.map
+            **/*.py
+            **/*.pyc
+            **/*.ps1
+            **/*.sh
+            **/*.cmd
+            **/*.log
+            **/*.bak
+            **/*.backup
+            **/*.orig
+            **/*.tmp
+            **/*.swp
+            **/*.local.json
+            **/*~
+
+      - name: The home page answers
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        timeout-minutes: 2
+        run: |
+          sleep 10
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 "$SITE_URL")
+          echo "status for the home page: $code"
+          [ "$code" = "200" ] || { echo "::error::$SITE_URL answered $code"; exit 1; }
+
+      # always(): runs even when the home-page check failed. Not for a dry run.
+      - name: The sync-state file is not served
+        if: ${{ always() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        timeout-minutes: 2
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "${SITE_URL}.ftp-deploy-sync-state.json")
+          echo "status for the sync-state file: $code"
+          if [ "$code" = "200" ]; then
+            echo "::error::The sync-state file is publicly readable. Add the deploy/htaccess.txt rules on the server (sections 4 and 4a)."
+            exit 1
+          fi
