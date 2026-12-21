@@ -1,6 +1,6 @@
 # Deploy informatico.ai once a day, and by hand when needed.
 #
-#   daily at 11:17 UTC (05:17 in Monterrey)  -> skip if main has not changed since the last scheduled deploy,
+#   daily at 23:07 UTC (5:07 PM in Monterrey) -> skip if main has not changed since the last scheduled deploy,
 #                                              otherwise run the grounding checks, then upload src/ (the tip of main)
 #   manual run (Actions tab or gh)           -> grounding checks, then a dry run unless dry_run is unticked
 #
@@ -11,7 +11,7 @@ name: Deploy
 
 on:
   schedule:
-    - cron: "17 11 * * *" # daily, 11:17 UTC = 05:17 America/Monterrey; off the hour, when GitHub's queue is shorter
+    - cron: "7 23 * * *" # daily, 23:07 UTC = 5:07 PM America/Monterrey (UTC-6); off the hour, when GitHub's queue is shorter
   workflow_dispatch:
     inputs:
       dry_run:

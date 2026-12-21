@@ -1,6 +1,6 @@
 # Daily deployment with GitHub Actions
 
-`.github/workflows/deploy.yml` deploys the site once a day at 11:17 UTC (05:17 in Monterrey). It first asks whether `main` changed since the last successful scheduled deploy; if not, the run stops after a few seconds. Otherwise it runs the grounding checks (`grounding.yml`, called as a reusable workflow) and uploads `src/` over FTPS. It can also be started by hand from the Actions tab; a manual run is a dry run unless `dry_run` is unticked.
+`.github/workflows/deploy.yml` deploys the site once a day at 23:07 UTC (5:07 PM in Monterrey). It first asks whether `main` changed since the last successful scheduled deploy; if not, the run stops after a few seconds. Otherwise it runs the grounding checks (`grounding.yml`, called as a reusable workflow) and uploads `src/` over FTPS. It can also be started by hand from the Actions tab; a manual run is a dry run unless `dry_run` is unticked.
 
 Merging to `main` deploys nothing at once: the next daily run picks it up. `deploy/deploy.ps1` stays as the local way to deploy from the lab computer.
 
