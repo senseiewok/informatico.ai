@@ -191,8 +191,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 724,
-      "ty": 174,
+      "tx": 708,
+      "ty": 160,
       "qx": 858,
       "qy": 82
     },
@@ -319,8 +319,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 724,
-      "ty": 90,
+      "tx": 715,
+      "ty": 232,
       "qx": 716,
       "qy": 112
     },
@@ -383,8 +383,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 862,
-      "ty": 118,
+      "tx": 700,
+      "ty": 88,
       "qx": 568,
       "qy": 402
     },
@@ -1140,8 +1140,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 860,
-      "ty": 282,
+      "tx": 863,
+      "ty": 88,
       "qx": 854,
       "qy": 402
     },
@@ -1204,8 +1204,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 726,
-      "ty": 258,
+      "tx": 870,
+      "ty": 232,
       "qx": 718,
       "qy": 204
     },
@@ -1705,8 +1705,8 @@
         }
       ],
       "territory": "quantum_crypto_ai",
-      "tx": 860,
-      "ty": 202,
+      "tx": 863,
+      "ty": 160,
       "qx": 572,
       "qy": 260
     },
@@ -1769,8 +1769,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 724,
-      "ty": 408,
+      "tx": 728,
+      "ty": 350,
       "qx": 418,
       "qy": 258
     },
@@ -1832,8 +1832,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 724,
-      "ty": 562,
+      "tx": 728,
+      "ty": 494,
       "qx": 412,
       "qy": 464
     },
@@ -1896,8 +1896,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 860,
-      "ty": 588,
+      "tx": 858,
+      "ty": 518,
       "qx": 858,
       "qy": 260
     },
@@ -1960,8 +1960,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 860,
-      "ty": 434,
+      "tx": 858,
+      "ty": 374,
       "qx": 718,
       "qy": 288
     },
@@ -2472,8 +2472,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 724,
-      "ty": 486,
+      "tx": 728,
+      "ty": 422,
       "qx": 124,
       "qy": 544
     },
@@ -2536,8 +2536,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 860,
-      "ty": 512,
+      "tx": 858,
+      "ty": 446,
       "qx": 412,
       "qy": 544
     },
@@ -2659,8 +2659,8 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 724,
-      "ty": 636,
+      "tx": 728,
+      "ty": 566,
       "qx": 272,
       "qy": 570
     },
@@ -2723,10 +2723,138 @@
         }
       ],
       "territory": "spacetime_gravity",
-      "tx": 860,
-      "ty": 662,
+      "tx": 858,
+      "ty": 590,
       "qx": 124,
       "qy": 624
+    },
+    {
+      "id": "t06",
+      "code": "T.06",
+      "domain": "physics",
+      "x": 150,
+      "y": 236,
+      "origin": "open_quest",
+      "epistemic_state": "BOUND_CONSTRUCTED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "Does Gravity Collapse the Wave?",
+      "title_es": "¿La gravedad colapsa la onda?",
+      "short_en": "DP Collapse",
+      "short_es": "Colapso DP",
+      "summary_en": "Compares the Diósi–Penrose gravitational wave-function collapse hypothesis against underground spontaneous-radiation exclusion bounds (Gran Sasso).",
+      "summary_es": "Compara la hipótesis de colapso gravitacional Diósi–Penrose frente a las cotas subterráneas de exclusión de radiación espontánea.",
+      "href": "timegravity/t06/",
+      "primary_doi": "10.1007/BF02105068",
+      "source_ref": "Diósi (1989) · Phys. Rev. A / Penrose (1996) · Gen. Relativ. Gravit.",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/BF02105068"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t06/verify_t06_collapse_bound.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 54,
+        "checker_coverage": 72,
+        "note_en": "Underground detectors tightly constrain small smearing radii R0, leaving larger R0 windows unexcluded.",
+        "note_es": "Los detectores subterráneos acotan con fuerza radios R0 pequeños, dejando sin excluir ventanas mayores."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Shrink smearing radius R0 below bound",
+        "title_es": "Reducir el radio R0 bajo la cota",
+        "shallow_claim_en": "Zero-free-parameter DP collapse agrees with quiet underground detectors.",
+        "shallow_claim_es": "El colapso DP sin parámetros coincide con detectores subterráneos silenciosos.",
+        "defect_kind": "excluded parameter window",
+        "verifier_catches_en": "Predicted heating rate exceeds the underground exclusion upper bound.",
+        "verifier_catches_es": "La tasa de calentamiento predicha supera la cota superior de exclusión.",
+        "cli_command": "python skills/timegravity/t06/verify_t06_collapse_bound.py --planted-defect"
+      },
+      "barrier_en": "Direct detection of spontaneous collapse heating remains out of reach below current underground noise floors.",
+      "barrier_es": "La detección directa del calentamiento por colapso sigue fuera de alcance bajo el piso de ruido actual.",
+      "failures": [
+        {
+          "label_en": "Parameter-free version constrained",
+          "label_es": "Versión sin parámetros acotada",
+          "detail_en": "Small nuclear-scale smearing radii conflict with quiet radiation bounds.",
+          "detail_es": "Los radios de suavizado a escala nuclear chocan con las cotas de radiación."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 728,
+      "ty": 638,
+      "qx": 488,
+      "qy": 112
+    },
+    {
+      "id": "t08",
+      "code": "T.08",
+      "domain": "physics",
+      "x": 132,
+      "y": 456,
+      "origin": "human_landmark",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "A Horizon Has a Temperature",
+      "title_es": "Un horizonte tiene temperatura",
+      "short_en": "Hawking Temp",
+      "short_es": "Temp. Hawking",
+      "summary_en": "Derives the inverse-mass Hawking temperature law (T ∝ 1/M) and compares astrophysical black holes against analog sonic-horizon laboratory experiments.",
+      "summary_es": "Deriva la ley inversa de temperatura de Hawking (T ∝ 1/M) y compara agujeros negros astrofísicos con experimentos análogos sónicos.",
+      "href": "timegravity/t08/",
+      "primary_doi": "10.1007/BF02345020",
+      "source_ref": "Hawking (1975) · Commun. Math. Phys.",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/BF02345020"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t08/verify_t08_horizon_thermodynamics.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 40,
+        "checker_coverage": 82,
+        "note_en": "Formula holds cleanly in code; direct astrophysical Hawking radiation lies far below the cosmic microwave background.",
+        "note_es": "La fórmula se verifica en código; la radiación astrofísica queda muy por debajo del fondo cósmico."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Make temperature grow with mass",
+        "title_es": "Hacer crecer la temperatura con la masa",
+        "shallow_claim_en": "Larger black holes radiate hotter than smaller ones.",
+        "shallow_claim_es": "Los agujeros negros más grandes irradian más calor.",
+        "defect_kind": "inverted 1/M scaling",
+        "verifier_catches_en": "Reversing the mass exponent violates surface gravity κ = 1/(4M).",
+        "verifier_catches_es": "Invertir el exponente viola la gravedad superficial κ = 1/(4M).",
+        "cli_command": "python skills/timegravity/t08/verify_t08_horizon_thermodynamics.py --planted-defect"
+      },
+      "barrier_en": "Stellar-mass Hawking temperatures (~60 nK) are drowned out by the 2.7 K cosmic microwave background.",
+      "barrier_es": "Las temperaturas estelares (~60 nK) quedan cubiertas por el fondo cósmico de 2.7 K.",
+      "failures": [
+        {
+          "label_en": "Analogs do not verify Einstein dynamics",
+          "label_es": "Los análogos no verifican la dinámica de Einstein",
+          "detail_en": "Sonic horizons test kinematics rather than dynamical quantum gravity.",
+          "detail_es": "Los horizontes sónicos prueban cinemática y no gravedad cuántica dinámica."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 858,
+      "ty": 662,
+      "qx": 200,
+      "qy": 144
     }
   ],
   "edges": [
@@ -3062,6 +3190,24 @@
       "citation_ref": "DOI 10.1038/ncomms1498",
       "note_en": "Superposing a clock across two heights of the gravitational time slope tests proper-time visibility modulation.",
       "note_es": "Superponer un reloj en dos alturas de la pendiente gravitacional prueba la modulación de visibilidad por tiempo propio."
+    },
+    {
+      "id": "e38",
+      "from": "t04",
+      "to": "t06",
+      "edge_type": "BOUNDS",
+      "citation_ref": "DOI 10.1007/BF02105068",
+      "note_en": "Tests whether gravitationally induced collapse limits superposition visibility.",
+      "note_es": "Evalúa si el colapso gravitacional limita la visibilidad de superposición."
+    },
+    {
+      "id": "e39",
+      "from": "t01",
+      "to": "t08",
+      "edge_type": "FORMALIZES",
+      "citation_ref": "DOI 10.1007/BF02345020",
+      "note_en": "Extends redshift/clock-rate gradients to event-horizon surface gravity and temperature.",
+      "note_es": "Extiende los gradientes de tiempo a la gravedad superficial y temperatura del horizonte."
     }
   ],
   "quests": [
@@ -3209,7 +3355,7 @@
       "x": 642,
       "y": 18,
       "w": 302,
-      "h": 308,
+      "h": 256,
       "tone": "quantum",
       "glyph": "fa-glyph-quantum"
     },
@@ -3243,9 +3389,9 @@
       "title_en": "Spacetime, Clocks & Gravity",
       "title_es": "Espacio-tiempo, relojes y gravedad",
       "x": 642,
-      "y": 336,
+      "y": 282,
       "w": 302,
-      "h": 370,
+      "h": 424,
       "tone": "gravity",
       "glyph": "fa-glyph-gravity"
     }
