@@ -4628,6 +4628,34 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     es_plain_html = f"<p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> {esc(plain_es_c)}</p>" if plain_es_c else ""
     es_deep_html = f"<p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> {esc(deep_es_c)}</p>" if deep_es_c else ""
 
+    is_lt_b = slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META
+    if is_lt_b:
+        _lt_b_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_b_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
+        lt_b_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_b_json}</script>'
+        lt_b_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
+        lt_b_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
+        lt_b_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
+        lt_b_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
+        lt_b_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
+        lt_b_es_attr = ' data-no-auto-open="true"'
+        lt_b_proof_open, lt_b_proof_close = f'{lt_b_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+    else:
+        lt_b_depth = lt_b_json = lt_b_poe = lt_b_gloss = lt_b_checks = lt_b_worked = lt_b_es_attr = lt_b_proof_open = lt_b_proof_close = ""
+
+    bounty_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="bounties" data-playground-archetype="{esc(BOUNTY_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>"""
+
     return f"""{head}
 <body class="tp-body tp-page-folio">
 {render_masthead(rel_res, "bounties", lang)}
@@ -4707,8 +4735,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     </nav>
 
     <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(rt_en.upper())}" data-audio-src="{rel_res}/audio/{esc(slug)}-en.mp3" data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"></tp-article-audio>
-
-    <details class="tp-es-dossier" lang="es-MX">
+{lt_b_depth}
+    <details class="tp-es-dossier" lang="es-MX"{lt_b_es_attr}>
       <summary class="tp-es-summary">
         <span><strong>Sinopsis Ejecutiva en Español · Reto {esc(fid)} ({esc(bid)})</strong></span>
       </summary>
@@ -4759,10 +4787,15 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         {analogy_box_html}
         {toy_model_html}
         {distill_svg_html}
+        {lt_b_poe}
+        {bounty_pg_html if is_lt_b else ""}
+        {lt_b_gloss}
+        {lt_b_checks}
         {act2_intuition_html}
         {act2_deepening_html}
         <p data-en="{esc(bounty['why_en'])}" data-es="{esc(bounty['why_es'])}">{linkify_citations(esc(bounty['why_en']))}</p>
 
+        {lt_b_proof_open}
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Proof and Governing Derivation">
           <article class="tp-proof-chapter" id="ch-ii-1-{esc(slug)}">
             <h3 data-en="&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator" data-es="&sect; II.1 &middot; Enunciado Formal, Variedad de Espacio de Estados y Operador Gobernante">&sect; II.1 &middot; Formal Problem Statement, State-Space Manifold &amp; Governing Operator</h3>
@@ -4815,6 +4848,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             </div>
           </article>
         </section>
+        {lt_b_proof_close}
 
         <h2 id="act3-heading-{esc(slug)}" data-en="Act III — Interactive Bounty Proof Workbench &amp; Worked Numerical Verification" data-es="Acto III — Laboratorio Interactivo del Reto y Verificación Numérica">Act III — Interactive Bounty Proof Workbench &amp; Worked Numerical Verification</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -4824,18 +4858,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           </ol>
         </div>
 
-        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="bounties" data-playground-archetype="{esc(BOUNTY_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
-          <header class="tp-pg-head">
-            <span class="tp-pg-kicker" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['kicker_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
-            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['title_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['title_en'])}</h3>
-            <div class="tp-pg-prompt" data-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(BOUNTY_PLAYGROUNDS_META[slug]['prompt_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
-          </header>
-          <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'] if es else BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(BOUNTY_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
-          </div>
-          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
-          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
-        </section>
+        {"" if is_lt_b else bounty_pg_html}
 
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
           <summary class="tp-deep-lab-summary">
@@ -4875,6 +4898,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
             </section>
           </div>
         </details>
+
+        {lt_b_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -4984,7 +5009,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · <span data-en="{esc(bounty.get('pass_pill_en', 'T0/T1 PASS'))}" data-es="{esc(bounty.get('pass_pill_es', 'T0/T1 PASS'))}">{esc(bounty['pass_pill_en'])}</span></p>
         </div>
       </aside>
-    </section>
+    </section>{lt_b_json}
 </div>
     <nav class="tp-pager" aria-label="More in Grand-Challenge Folios">
       {_b_pager_card(prev_b, "prev")}
@@ -5932,6 +5957,34 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         + (f' data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"' if has_es_audio else "")
     )
 
+    is_lt_t = slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META
+    if is_lt_t:
+        _lt_t_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_t_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
+        lt_t_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_t_json}</script>'
+        lt_t_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
+        lt_t_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
+        lt_t_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
+        lt_t_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
+        lt_t_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
+        lt_t_es_attr = ' data-no-auto-open="true"'
+        lt_t_proof_open, lt_t_proof_close = f'{lt_t_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
+    else:
+        lt_t_depth = lt_t_json = lt_t_poe = lt_t_gloss = lt_t_checks = lt_t_worked = lt_t_es_attr = lt_t_proof_open = lt_t_proof_close = ""
+
+    tc_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
+          <header class="tp-pg-head">
+            <span class="tp-pg-kicker" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
+            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}</h3>
+            <div class="tp-pg-prompt" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
+          </header>
+          <div class="tp-pg-stage-wrap">
+            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
+          </div>
+          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
+          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
+        </section>"""
+
     return f"""{head}
 <body class="tp-body tp-page-folio">
 {render_masthead(rel_res, "toolchain", lang)}
@@ -6014,8 +6067,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     </nav>
 
     <tp-article-audio class="tp-article-audio" data-folio="{esc(fid)}" data-reading-time="{esc(rt_en.upper())}"{tc_audio_attrs}></tp-article-audio>
-
-    <details class="tp-es-summary" lang="es-MX">
+{lt_t_depth}
+    <details class="tp-es-summary" lang="es-MX"{lt_t_es_attr}>
       <summary class="tp-es-toggle">
         <span class="tp-es-badge">ES-MX</span>
         <span class="tp-es-label">Resumen en español · {esc(fid)}: {esc(tool['title_es'])}</span>
@@ -6067,9 +6120,14 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <h2 id="act2-heading-{esc(slug)}" data-en="Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})" data-es="Acto II — Síntesis Geométrica en 4 Etapas y Verificación a Nivel de Bytes ({esc(fid)})">Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})</h2>
         {analogy_box_html}
         {distill_svg_html}
+        {lt_t_poe}
+        {tc_pg_html if is_lt_t else ""}
+        {lt_t_gloss}
+        {lt_t_checks}
         <p>{linkify_citations(esc(act2_intuition_c))}</p>
         {act2_deepening_html}
 
+        {lt_t_proof_open}
         <section class="tp-proof-spine" aria-label="Multi-Chapter Formal Geometry and Verification Derivation">
           <article class="tp-proof-chapter" id="ch-ii-1-{esc(slug)}">
             <h3 data-en="&sect; II.1 &middot; Governing Geometric Law, Manifold Topology &amp; Provenance Contract" data-es="&sect; II.1 &middot; Ley Geométrica Gobernante, Topología de Variedad y Contrato de Procedencia">&sect; II.1 &middot; Governing Geometric Law, Manifold Topology &amp; Provenance Contract</h3>
@@ -6118,6 +6176,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </div>
           </article>
         </section>
+        {lt_t_proof_close}
 
         <h2 id="act3-heading-{esc(slug)}" data-en="Act III — Live WebGL2 3D Inspector, Downloadable CAD Files &amp; Interactive Workbench" data-es="Acto III — Visor 3D WebGL2 en Vivo, Archivos CAD Descargables y Banco Interactivo">Act III — Live WebGL2 3D Inspector, Downloadable CAD Files &amp; Interactive Workbench</h2>
         <div class="tp-walkthrough-box" role="region" aria-label="Guided experiments">
@@ -6127,18 +6186,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </ol>
         </div>
 
-        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
-          <header class="tp-pg-head">
-            <span class="tp-pg-kicker" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
-            <h3 id="tp-pg-title-{esc(slug)}" class="tp-pg-title" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['title_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['title_en'])}</h3>
-            <div class="tp-pg-prompt" data-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}" data-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'])}">{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['prompt_en'])}</div>
-          </header>
-          <div class="tp-pg-stage-wrap">
-            <canvas class="tp-pg-canvas" width="760" height="400" aria-label="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'] if es else TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-en="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_en'])}" data-aria-es="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['aria_es'])}"></canvas>
-          </div>
-          <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
-          <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
-        </section>
+        {"" if is_lt_t else tc_pg_html}
 
         <section class="tp-glb-viewer" data-glb-viewer="{esc(slug)}" data-glb-b64="{glb_b64}" aria-label="Interactive WebGL2 3D GLB Inspector for {esc(fid)}">
           <div class="tp-glb-toolbar">
@@ -6200,6 +6248,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </section>
           </div>
         </details>
+
+        {lt_t_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
@@ -6314,7 +6364,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · <span data-en="{esc(tool['pass_pill_en'])}" data-es="{esc(tool['pass_pill_es'])}">{esc(tool['pass_pill_en'])}</span></p>
         </div>
       </aside>
-    </section>
+    </section>{lt_t_json}
 </div>
     <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
       {_t_pager_card(prev_t, "prev")}
