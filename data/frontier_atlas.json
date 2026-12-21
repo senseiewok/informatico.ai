@@ -2693,6 +2693,15 @@
       "citation_ref": "DOI 10.1016/j.cad.2015.01.006",
       "note_en": "Reciprocal equilibrium vaults connect stone compression shells to 3D graphic statics and passive sky-cooling envelopes.",
       "note_es": "Las bóvedas en equilibrio recíproco enlazan cáscaras de piedra con estática gráfica 3D y envolventes de enfriamiento celeste."
+    },
+    {
+      "id": "e32",
+      "from": "p13",
+      "to": "b05",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1073/pnas.1517384113",
+      "note_en": "Conservation drift in neural weather rollouts motivates sparse equation discovery (PySR/SINDy) to recover interpretable PDE terms.",
+      "note_es": "La deriva de conservación en pronósticos neuronales motiva el descubrimiento disperso de ecuaciones (PySR/SINDy) para recuperar términos EDP interpretables."
     }
   ],
   "quests": [
@@ -2778,6 +2787,28 @@
         "e24",
         "e25",
         "e26"
+      ]
+    },
+    {
+      "id": "physics-ai-carbon",
+      "title_en": "Quest V · Physics-Guarded AI & Low-Carbon Structures",
+      "title_es": "Ruta V · IA con guardas físicas y estructuras de bajo carbono",
+      "summary_en": "Follows how thermodynamic bounds guide neural weather surrogates, sparse PDE discovery, optimal transport, and educational SIMP floor-slab carbon balances.",
+      "summary_es": "Recorre cómo las cotas termodinámicas guían a sustitutos neuronales del clima, descubrimiento disperso de EDPs, transporte óptimo y balances educativos de carbono en losas SIMP.",
+      "node_ids": [
+        "p01",
+        "p12",
+        "p13",
+        "b05",
+        "m09",
+        "b03"
+      ],
+      "edge_ids": [
+        "e17",
+        "e29",
+        "e32",
+        "e19",
+        "e30"
       ]
     }
   ],
