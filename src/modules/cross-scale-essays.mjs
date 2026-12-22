@@ -3792,6 +3792,88 @@ function initImpedanceBraggSieve(root) {
   render();
 }
 
+function initTrustProvenanceDag(root) {
+  const diaInput = root.querySelector('[data-cs-input="dia"]');
+  const defectBtns = [...root.querySelectorAll("[data-cs-defect]")];
+  const activeDefects = new Set();
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const dia = Number(diaInput?.value || 120);
+    const xi = 110;
+    const cpore = xi - dia;
+    const renkin = cpore > 0 ? Math.pow((xi - dia) / xi, 2) : 0;
+    const amsden = Math.exp(-Math.PI * Math.pow((dia / 2 + 3.5) / (xi + 7.0), 2));
+
+    const setText = (key, txt) => {
+      const el = root.querySelector(`[data-cs-read="${key}"]`);
+      if (el) el.textContent = txt;
+    };
+    setText("dia", `${dia} nm`);
+    setText("renkin", `Renkin: ${renkin.toFixed(4)}`);
+    setText("amsden", `Amsden: ${amsden.toFixed(4)}`);
+    setText("cpore", `${cpore > 0 ? "+" : ""}${cpore} nm (${cpore > 0 ? (isEs ? "PASA" : "CLEARS") : (isEs ? "DETENIDO" : "STALLED")})`);
+
+    const bRk = root.querySelector('[data-cs-bar="renkin"]');
+    const bAm = root.querySelector('[data-cs-bar="amsden"]');
+    if (bRk) bRk.setAttribute("width", (renkin * 260).toFixed(1));
+    if (bAm) bAm.setAttribute("width", (amsden * 260).toFixed(1));
+
+    const map = [
+      ["grounding", "g1", "untagged_mesh"],
+      ["negation", "g2", "dropped_negation"],
+      ["coda", "g3", "omitted_coda_item"],
+      ["chaina", "g4", "bovine_pka_leak"],
+    ];
+    let passCount = 0;
+    for (const [gKey, rKey, defId] of map) {
+      const ok = !activeDefects.has(defId);
+      if (ok) passCount += 1;
+      const box = root.querySelector(`[data-cs-gate="${gKey}"]`);
+      const txt = root.querySelector(`[data-cs-read="${rKey}"]`);
+      const color = ok ? "var(--tp-verdigris)" : "var(--tp-minium)";
+      if (box) box.setAttribute("stroke", color);
+      if (txt) {
+        txt.setAttribute("fill", color);
+        txt.textContent = ok ? "PASS" : "VETO";
+      }
+    }
+
+    const allPass = passCount === 4;
+    setText(
+      "receipt",
+      allPass
+        ? (isEs ? "RECIBO COMPUESTO: PASS (4/4 compuertas)" : "COMPOSITE RECEIPT: PASS (4/4 gates)")
+        : (isEs ? `RECIBO COMPUESTO: FAIL (${passCount}/4 compuertas — veto activo)` : `COMPOSITE RECEIPT: FAIL (${passCount}/4 gates — veto active)`)
+    );
+    const statusEl = root.querySelector("[data-cs-status]");
+    if (statusEl) {
+      statusEl.setAttribute("data-state", allPass ? "pass" : "defect");
+      statusEl.textContent = allPass
+        ? (isEs
+          ? `4/4 compuertas limpias. Para d = ${dia} nm en ξ = 110 nm, Renkin = ${renkin.toFixed(4)} y Amsden = ${amsden.toFixed(4)} (c_poro = ${cpore} nm).`
+          : `4/4 gates clean. At d = ${dia} nm in ξ = 110 nm, Renkin = ${renkin.toFixed(4)} vs. Amsden = ${amsden.toFixed(4)} (c_pore = ${cpore} nm).`)
+        : (isEs
+          ? `Veto determinista activo (${[...activeDefects].join(", ")}): el teorema provenance_gate_veto_monotone obliga a rechazar el cuadro hasta corregir cada falla.`
+          : `Deterministic veto active (${[...activeDefects].join(", ")}): theorem provenance_gate_veto_monotone forces composite receipt failure until every fault is fixed.`);
+    }
+  }
+
+  if (diaInput) diaInput.addEventListener("input", render);
+  defectBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const d = btn.getAttribute("data-cs-defect");
+      if (activeDefects.has(d)) activeDefects.delete(d);
+      else activeDefects.add(d);
+      btn.setAttribute("aria-pressed", String(activeDefects.has(d)));
+      render();
+    });
+  });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -3814,6 +3896,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="diffusive_lag_sieve"]', initDiffusiveLagSieve);
   once('[data-cs-instrument="damping_resonance_sieve"]', initDampingResonanceSieve);
   once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
+  once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
 }
 
 if (typeof document !== "undefined") {

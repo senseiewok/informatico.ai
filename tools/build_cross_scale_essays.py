@@ -1430,6 +1430,58 @@ def generate_essay_plates() -> dict[str, str]:
     p17_bytes = _encode_png(w, h, b17)
     (PLATES_DIR / "essay17.png").write_bytes(p17_bytes)
     hashes["essay17"] = hashlib.sha256(p17_bytes).hexdigest()[:8]
+
+    # Plate 18: essay18.png (How to Trust This — 5-color studio palette triptych, zero baked text)
+    c_navy = (16, 25, 38)
+    c_alab = (230, 233, 238)
+    c_ice = (175, 198, 217)
+    c_amber = (232, 168, 85)
+    c_copper = (198, 123, 92)
+    b18 = _make_canvas(w, h, c_navy)
+    for px0, px1 in ((44, 388), (424, 776), (812, 1156)):
+        _fill_rect(b18, w, h, px0, 56, px1, 574, (24, 36, 54), 1.0)
+        _draw_line(b18, w, h, px0, 56, px1, 56, 2.0, c_ice, 0.45)
+        _draw_line(b18, w, h, px0, 574, px1, 574, 2.0, c_ice, 0.45)
+    dag_pts = [(116, 150), (316, 150), (116, 360), (316, 360), (216, 496)]
+    for u_i, v_i in ((0, 1), (0, 2), (1, 3), (2, 4), (3, 4)):
+        _draw_line(b18, w, h, dag_pts[u_i][0], dag_pts[u_i][1], dag_pts[v_i][0], dag_pts[v_i][1], 3.2, c_ice, 0.72)
+    for idx_n, (nx, ny) in enumerate(dag_pts):
+        col_n = c_alab if idx_n in (0, 4) else (c_amber if idx_n == 1 else c_copper)
+        _draw_disc(b18, w, h, nx, ny, 22.0, c_navy)
+        _draw_ring(b18, w, h, nx, ny, 22.0, 4.0, col_n)
+        _draw_disc(b18, w, h, nx, ny, 8.0, col_n)
+    cx0, cx1, cy0, cy1 = 468.0, 742.0, 116.0, 514.0
+    _draw_line(b18, w, h, cx0, cy1, cx1, cy1, 2.4, c_alab, 0.85)
+    _draw_line(b18, w, h, cx0, cy0, cx0, cy1, 2.4, c_alab, 0.85)
+    x_cut = cx0 + ((110.0 - 30.0) / 170.0) * (cx1 - cx0)
+    for yi in range(int(cy0), int(cy1), 16):
+        _draw_line(b18, w, h, x_cut, float(yi), x_cut, float(min(cy1, yi + 9)), 2.2, c_amber, 0.85)
+    prev_rk, prev_am = None, None
+    for si in range(90):
+        dp_v = 30.0 + (si / 89.0) * 170.0
+        px = cx0 + (si / 89.0) * (cx1 - cx0)
+        rk = ((110.0 - dp_v) / 110.0) ** 2 if dp_v < 110.0 else 0.0
+        am = math.exp(-math.pi * (((dp_v / 2.0 + 3.5) / 117.0) ** 2))
+        py_rk = cy1 - rk * (cy1 - cy0)
+        py_am = cy1 - am * (cy1 - cy0)
+        if prev_rk is not None:
+            _draw_line(b18, w, h, prev_rk[0], prev_rk[1], px, py_rk, 4.2, c_alab, 0.95)
+            _draw_line(b18, w, h, prev_am[0], prev_am[1], px, py_am, 3.6, c_copper, 0.92)
+        prev_rk, prev_am = (px, py_rk), (px, py_am)
+    for mx in range(862, 1110, 34):
+        _draw_line(b18, w, h, float(mx), 96.0, float(mx - 8), 462.0, 2.0, c_ice, 0.35)
+    for my in range(136, 444, 42):
+        _draw_line(b18, w, h, 844.0, float(my), 1124.0, float(my + 8), 1.8, c_ice, 0.32)
+    _draw_line(b18, w, h, 840.0, 486.0, 1128.0, 486.0, 3.0, c_ice, 0.78)
+    _draw_disc(b18, w, h, 1086.0, 204.0, 14.0, c_copper)
+    _draw_ring(b18, w, h, 1086.0, 204.0, 14.0, 2.5, c_alab)
+    _draw_disc(b18, w, h, 948.0, 332.0, 30.0, c_copper)
+    _draw_ring(b18, w, h, 948.0, 332.0, 30.0, 3.0, c_alab)
+    _draw_line(b18, w, h, 986.0, 286.0, 986.0, 378.0, 3.2, c_amber, 0.95)
+    _draw_disc(b18, w, h, 1112.0, 112.0, 10.0, c_amber)
+    p18_bytes = _encode_png(w, h, b18)
+    (PLATES_DIR / "essay18.png").write_bytes(p18_bytes)
+    hashes["essay18"] = hashlib.sha256(p18_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2776,6 +2828,63 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
+    if kind == "trust_provenance_dag":
+        svg_aria = (
+            "Grafo interactivo de procedencia de cuatro compuertas y comparación Renkin frente a Amsden"
+            if is_es
+            else "Interactive four-gate provenance DAG and Renkin versus Amsden steric comparison"
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="trust_provenance_dag" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Provenance DAG &amp; Planted-Defect Sandbox · ES.18" data-es="Grafo de Procedencia y Simulador de Defectos Sembrados · ES.18">Interactive Provenance DAG &amp; Planted-Defect Sandbox · ES.18</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Four Deterministic Gates &amp; Renkin vs. Amsden Reconciliation" data-es="Cuatro Compuertas Deterministas y Conciliación Renkin frente a Amsden">Four Deterministic Gates &amp; Renkin vs. Amsden Reconciliation</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 250" role="img" aria-label="{svg_aria}">
+          <rect x="8" y="8" width="544" height="234" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <line x1="92" y1="68" x2="218" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <line x1="218" y1="68" x2="344" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <line x1="344" y1="68" x2="468" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <rect data-cs-gate="grounding" x="30" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="87" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">1 · grounding</text>
+          <text data-cs-read="g1" x="87" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="negation" x="160" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="217" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">2 · word_gate</text>
+          <text data-cs-read="g2" x="217" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="coda" x="290" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="347" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">3 · coda_map</text>
+          <text data-cs-read="g3" x="347" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="chaina" x="420" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="477" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">4 · 9DW9 Ch.A</text>
+          <text data-cs-read="g4" x="477" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+
+          <text x="24" y="132" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Renkin Rigid Cutoff (1 - d/ξ)² vs. Amsden Smooth Tail (ξ = 110 nm)" data-es="Corte Rígido Renkin (1 - d/ξ)² frente a Cola Suave Amsden (ξ = 110 nm)">Renkin Rigid Cutoff (1 - d/ξ)² vs. Amsden Smooth Tail (ξ = 110 nm)</text>
+          <rect x="24" y="146" width="260" height="18" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="renkin" x="24" y="146" width="0" height="18" rx="4" fill="var(--tp-prussian)"/>
+          <text data-cs-read="renkin" x="298" y="160" fill="var(--tp-ink)" font-family="monospace" font-size="12">Renkin: 0.0000</text>
+          <rect x="24" y="182" width="260" height="18" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="amsden" x="24" y="182" width="103.1" height="18" rx="4" fill="var(--tp-minium)"/>
+          <text data-cs-read="amsden" x="298" y="196" fill="var(--tp-ink)" font-family="monospace" font-size="12">Amsden: 0.3964</text>
+          <text data-cs-read="receipt" x="24" y="226" fill="var(--tp-ink)" font-family="monospace" font-size="12">COMPOSITE RECEIPT: PASS (4/4 gates)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Comparison bead diameter d (nm, pore ξ = 110 nm)" data-es="Diámetro de esfera d (nm, poro ξ = 110 nm)">Comparison bead diameter d (nm, pore ξ = 110 nm)</span>
+            <strong data-cs-read="dia">120 nm</strong>
+            <input type="range" min="30" max="200" step="10" value="120" data-cs-input="dia">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Rigid throat (ξ − d):" data-es="Garganta rígida (ξ − d):">Rigid throat (ξ − d):</span> <strong data-cs-read="cpore">-10 nm (STALLED)</strong></div>
+            <div><span data-en="Lean 4 kernel axioms:" data-es="Axiomas Lean 4:">Lean 4 kernel axioms:</span> <strong>Quot.sound, propext</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-defect="untagged_mesh" aria-pressed="false" data-en="Plant Defect 1: Untagged Mesh" data-es="Sembrar Defecto 1: Malla Sin Etiqueta">Plant Defect 1: Untagged Mesh</button>
+          <button type="button" class="tp-cta" data-cs-defect="dropped_negation" aria-pressed="false" data-en="Plant Defect 2: Drop 'cannot'" data-es="Sembrar Defecto 2: Perder 'cannot'">Plant Defect 2: Drop 'cannot'</button>
+          <button type="button" class="tp-cta" data-cs-defect="omitted_coda_item" aria-pressed="false" data-en="Plant Defect 3: Omit Coda Layer" data-es="Sembrar Defecto 3: Omitir Capa Coda">Plant Defect 3: Omit Coda Layer</button>
+          <button type="button" class="tp-cta" data-cs-defect="bovine_pka_leak" aria-pressed="false" data-en="Plant Defect 4: Leak Bovine PKA-C" data-es="Sembrar Defecto 4: Filtrar PKA-C Bovina">Plant Defect 4: Leak Bovine PKA-C</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
 
 
 # ---------------------------------------------------------------------------
@@ -3158,8 +3267,8 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m6_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack6}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Periodic Bandgaps · ES.16–ES.17" data-es="Movimiento VI · Paradojas de Amortiguamiento, Impedancia y Bandas de Bragg · ES.16–ES.17">Movement VI · Damping Paradoxes, Impedance Matching &amp; Periodic Bandgaps · ES.16–ES.17</p>
-        <h2 class="tp-h2" data-en="Damping Crossovers, Quarter-Wave Matching, and Periodic Bragg Bandgaps" data-es="Cruces de Amortiguamiento, Cuarto de Onda y Bandas Prohibidas de Bragg">Damping Crossovers, Quarter-Wave Matching, and Periodic Bragg Bandgaps</h2>
+        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18" data-es="Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18">Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18</p>
+        <h2 class="tp-h2" data-en="Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema" data-es="Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable">Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m6}
@@ -3178,7 +3287,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 17 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 17 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 17 Standalone Essays · Six Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 18 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 18 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 18 Standalone Essays · Six Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
       <p class="tp-standfirst" data-en="Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecisiete ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, y el ajuste de cuarto de onda con bandas prohibidas de Bragg— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
@@ -3186,6 +3295,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
         <a class="tp-cta" href="impedance-quarter-wave-bragg-sieve/" data-en="Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →" data-es="Leer Movimiento VI · ES.17 Cuarto de Onda y Bragg →">Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →</a>
+        <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
