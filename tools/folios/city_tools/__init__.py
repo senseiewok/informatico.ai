@@ -79,8 +79,10 @@ _REQUIRED = (
     "limits_en", "limits_es", "next_en", "next_es", "sources",
 )
 
-# No city tool has been published yet. Each one is added here by the City Tools sentinel, one per pull request.
-CITY_TOOLS: list[dict] = []
+from .c01_rooftop_solar_yield import C01_ROOFTOP_SOLAR_YIELD
+
+# Each city tool is added here by the City Tools sentinel, one per pull request.
+CITY_TOOLS: list[dict] = [C01_ROOFTOP_SOLAR_YIELD]
 CITY_TOOLS_BY_SLUG: dict[str, dict] = {t["slug"]: t for t in CITY_TOOLS}
 
 

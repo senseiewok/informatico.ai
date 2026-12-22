@@ -130,6 +130,10 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Lean 4 Proof Observatory & Formal Math](https://informatico.ai/toolchain/proof-observatory/): How Lean 4 kernel checking works and how to audit public repositories on Fermat's Last Theorem, zeta zeros, 3SUM-APSP, and k-CNF counting.
 - [The AI Loop · Local Models & Verifiers](https://informatico.ai/toolchain/ai-loop/): Architecture for pairing open-weight local models on Ollama with frontier orchestration, tool-free diff review, and planted-defect Python verifiers.
 
+### City tools
+
+- [C.01 Rooftop Solar Annual Electricity Estimate (C.01)](https://informatico.ai/toolchain/c01/): First-estimate calculator for annual grid-connected rooftop solar electricity yield (kWh/yr), with primary sources, clear limits, and open code.
+
 ## Time & Gravity · Fourteen Pages on an Open Problem (T.00–T.13)
 
 - [Time & Gravity](https://informatico.ai/timegravity/): A reading track from the measured slope in the rate of time to the open problem of time in quantum gravity, with instruments, verifiers and a ledger.
