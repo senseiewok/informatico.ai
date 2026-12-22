@@ -1720,8 +1720,12 @@ export function initPlateSolvers(scope = document) {
       }
       if (slug === "a13") {
         // Folio A.13 idealized spherical-cap model: R = (L^2 + 4 f^2)/(8 f), Zoelly p_cl, illustrative gamma_kd.
-        const tMm = v0;
-        const eGpa = v1;
+        const rawT = parseFloat(archSpanInput.value);
+        const rawE = parseFloat(archLoadInput.value);
+        const tMm = Number.isFinite(rawT) ? Math.min(140.0, Math.max(40.0, Math.round(rawT / 5.0) * 5.0)) : 90.0;
+        const eGpa = Number.isFinite(rawE) ? Math.min(45.0, Math.max(15.0, Math.round(rawE))) : 30.0;
+        archSpanInput.value = tMm.toFixed(1);
+        archLoadInput.value = eGpa.toFixed(1);
         const tM = tMm / 1000.0;
         const spanM = 31.6;
         const riseCapM = 4.2;
@@ -1735,26 +1739,57 @@ export function initPlateSolvers(scope = document) {
         const gamma = 0.14 + 0.32 * Math.exp(-0.1 * Math.sqrt(radiusM / tM));
         const pAct = gamma * pCl;
         const lam = pAct / qTot;
-        if (riseLabel) riseLabel.textContent = `${tMm.toFixed(1)} mm`;
-        if (loadLabel) loadLabel.textContent = `${eGpa.toFixed(1)} GPa`;
-        if (inlineRise) inlineRise.textContent = `Shell Crown Thickness = ${tMm.toFixed(1)} mm`;
-        if (thrustOut) thrustOut.textContent = `${sigmaMem.toFixed(3)} MPa (Crown, Model Service Load)`;
-        if (kernOut) kernOut.textContent = `${pCl.toFixed(1)} kN/m² (Idealized Linear Elastic)`;
-        if (outR2) outR2.textContent = `γ_kd = ${gamma.toFixed(3)} ⇒ p_cr = ${pAct.toFixed(1)} kN/m² (Model)`;
-        if (statusOut) statusOut.textContent = `${lam.toFixed(1)} (Model Value · Not a Structural Check)`;
-        if (statusBox) statusBox.setAttribute("data-alert", lam >= 3.0 ? "false" : "true");
-        const actBar = document.getElementById("tp-a13-act-bar");
-        const pclLbl = document.getElementById("tp-a13-pcl-lbl");
-        const pactLbl = document.getElementById("tp-a13-pact-lbl");
-        const qLbl = document.getElementById("tp-a13-q-lbl");
-        if (actBar) {
-          const barH = Math.max(6, Math.min(122, Math.round((pAct / Math.max(1.0, pCl)) * 122 * 3.0)));
-          actBar.setAttribute("y", String(168 - barH));
-          actBar.setAttribute("height", String(barH));
+        const tTxt = tMm.toFixed(1);
+        const eTxt = eGpa.toFixed(1);
+        const r0Txt = `${sigmaMem.toFixed(3)} MPa (Crown, Model Service Load)`;
+        const r1Txt = `${pCl.toFixed(1)} kN/m² (Idealized Linear Elastic)`;
+        const r2Txt = `γ_kd = ${gamma.toFixed(3)} ⇒ p_cr = ${pAct.toFixed(1)} kN/m² (Model)`;
+        const r3Txt = `${lam.toFixed(1)} (Model Value · Not a Structural Check)`;
+        const docLang = (document.documentElement?.getAttribute("lang") || "en").toLowerCase();
+        const isEs = docLang.startsWith("es");
+        if (riseLabel) riseLabel.textContent = `${tTxt} mm`;
+        if (loadLabel) loadLabel.textContent = `${eTxt} GPa`;
+        if (inlineRise) {
+          inlineRise.textContent = isEs
+            ? `Espesor de la Corona del Cascarón = ${tTxt} mm`
+            : `Shell Crown Thickness = ${tTxt} mm`;
+          inlineRise.setAttribute("aria-valuenow", tTxt);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Espesor de la corona del cascarón igual a ${tTxt} milímetros`
+              : `Shell crown thickness equals ${tTxt} millimeters`
+          );
         }
-        if (pclLbl) pclLbl.textContent = `${pCl.toFixed(1)} kPa`;
-        if (pactLbl) pactLbl.textContent = `${pAct.toFixed(1)} kPa`;
-        if (qLbl) qLbl.textContent = `${qTot.toFixed(2)} kPa`;
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", lam >= 3.0 ? "false" : "true");
+        syncSvgStageTelemetry("a13", `${r2Txt} · λ_b = ${lam.toFixed(1)}`);
+
+        const shellCurve = document.getElementById("tp-a13-shell-curve");
+        if (shellCurve) {
+          shellCurve.setAttribute("stroke-width", (2.0 + (tMm / 90.0) * 2.5).toFixed(2));
+        }
+        const barScalePx = (pKpa) => 116.0 * Math.sqrt(Math.min(1.0, Math.max(0.0, pKpa) / 1050.0));
+        const setBarAndLabel = (barId, lblId, pKpa, lblTxt) => {
+          const h = barScalePx(pKpa);
+          const barY = 168.0 - h;
+          const barEl = document.getElementById(barId);
+          const lblEl = document.getElementById(lblId);
+          if (barEl) {
+            barEl.setAttribute("y", barY.toFixed(2));
+            barEl.setAttribute("height", h.toFixed(2));
+          }
+          if (lblEl) {
+            lblEl.setAttribute("y", (barY - 6.0).toFixed(2));
+            lblEl.textContent = lblTxt;
+          }
+        };
+        setBarAndLabel("tp-a13-pcl-bar", "tp-a13-pcl-lbl", pCl, `${pCl.toFixed(1)} kPa`);
+        setBarAndLabel("tp-a13-act-bar", "tp-a13-pact-lbl", pAct, `${pAct.toFixed(1)} kPa`);
+        setBarAndLabel("tp-a13-q-bar", "tp-a13-q-lbl", qTot, `${qTot.toFixed(2)} kPa`);
         return;
       }
       if (slug === "a17") {
@@ -2505,6 +2540,11 @@ export function initPlateSolvers(scope = document) {
     };
     archSpanInput.addEventListener("input", updateArch);
     archLoadInput.addEventListener("input", updateArch);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("tp-lang-change", () => {
+        if ((getActiveSlug() || "a01") === "a13") updateArch();
+      });
+    }
     const initArchSlug = getActiveSlug() || "a01";
     if (
       initArchSlug === "a01" ||
@@ -2513,6 +2553,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a06" ||
       initArchSlug === "a08" ||
       initArchSlug === "a10" ||
+      initArchSlug === "a13" ||
       initArchSlug === "a17" ||
       initArchSlug === "a18"
     ) {

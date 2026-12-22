@@ -228,8 +228,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "a13": {
         "headline_en": "Why a thin dome can snap like a soda can",
         "headline_es": "Por qué un techo muy esbelto puede pandearse de golpe",
-        "support_en": "A thin concrete dome rarely crushes under its own weight; instead, like an aluminum soda can pressed from the top, a tiny inward dent can make the whole dome suddenly snap inward long before the concrete itself is stressed.",
-        "support_es": "al hacer un techo tan esbelto como el cascarón de un huevo a gran escala, el riesgo principal no es que el concreto se aplaste bajo su propio peso, sino que una pequeña hendidura hacia adentro provoque un pandeo repentino mucho antes de agotar la resistencia del material.",
+        "support_en": "Like an aluminum soda can pressed from above, a small inward dent can make a thin dome snap inward early.",
+        "support_es": "Como una lata de aluminio presionada desde arriba, una pequeña abolladura puede hacer que un techo esbelto se pandee de golpe.",
     },
     "a14": {
         "headline_en": "Curved concrete roofs from ordinary flat lumber",
