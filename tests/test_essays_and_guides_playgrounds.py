@@ -42,7 +42,7 @@ class _StrictCspHandler(_QuietHandler):
 class EssaysAndGuidesStaticTests(unittest.TestCase):
     def test_all_16_essays_and_2_guides_have_metadata_and_js(self) -> None:
         slugs = [e["slug"] for e in ESSAYS]
-        self.assertEqual(len(slugs), 16)
+        self.assertEqual(len(slugs), 17)
         self.assertEqual(set(ESSAYS_PLAYGROUNDS_META.keys()), set(slugs))
         e_js = (MODULES / "playgrounds-essays.mjs").read_text(encoding="utf-8")
         for s in slugs:

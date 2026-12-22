@@ -8242,16 +8242,17 @@
     "year": 1948
   },
   "scite:10.1515/crll.1989.399.1": {
-    "citing_publications": 230,
+    "citing_publications": 324,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-22",
     "found": true,
     "journal": "Journal Für Die Reine Und Angewandte Mathematik (Crelles Journal)",
-    "mentioning": 12,
+    "mentioning": 15,
     "retracted": false,
     "supporting": 1,
     "title": "More than two fifths of the zeros of the Riemann zeta function are on the critical line.",
-    "total_smart_citations": 13,
+    "total_smart_citations": 16,
     "unclassified": 0,
     "year": 1989
   },

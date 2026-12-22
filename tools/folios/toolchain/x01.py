@@ -438,6 +438,6 @@ FOLIO = {
  },
  'sidenote_2_es': {
      'kicker': 'NOTA X.01-B · FALSIFICACIÓN MEDIANTE DEFECTOS PLANTADOS',
-     'body': 'Un verificador que solo imprime PASS aporta poca información. Cada script verify_x*.py verifica primero los archivos confirmados, luego invierte el Triángulo 0 e inyecta XML de 3MF malformado en memoria para asegurar que las rutas de falla permanezcan activas.',
+     'body': 'Un verificador que solo imprime PASS aporta poca información. Cada script verify_x*.py verifica primero los archivos versionados, luego invierte el Triángulo 0 e inyecta XML de 3MF malformado en memoria para asegurar que las rutas de falla permanezcan activas.',
  },
 }

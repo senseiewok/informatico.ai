@@ -2818,7 +2818,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)" data-es="Ensayos Destacados entre Escalas · 16 Síntesis Independientes (ES.01–ES.16)">Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 17 Standalone Syntheses (ES.01–ES.17)" data-es="Ensayos Destacados entre Escalas · 17 Síntesis Independientes (ES.01–ES.17)">Cross-Scale Featured Essays · 17 Standalone Syntheses (ES.01–ES.17)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -3020,7 +3020,7 @@ def _png_sha8(name: str) -> str:
 _NUMBER_WORDS: dict[int, tuple[str, str]] = {
     6: ("six", "seis"), 7: ("seven", "siete"), 8: ("eight", "ocho"), 9: ("nine", "nueve"), 10: ("ten", "diez"),
     11: ("eleven", "once"), 12: ("twelve", "doce"), 13: ("thirteen", "trece"), 14: ("fourteen", "catorce"),
-    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"),
+    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"), 17: ("seventeen", "diecisiete"),
 }
 
 
@@ -5803,7 +5803,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
               <strong>Clausura de invariantes a nivel de bytes:</strong> En la Etapa {idx_s} de la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>), el generador <code>{esc(gen_rel)}</code> y el verificador stdlib <code>{esc(verifier_rel)}</code> imponen la ley geométrica gobernante <code>{esc(tool['governing_law'])}</code> junto con el invariante complementario: <em>{linkify_citations(esc(matched_rule))}</em>
             </p>
             <p>
-              <strong>Verificación para pequeños estudios con software libre:</strong> Cuando una diseñadora, arquitecto o ingeniero independiente inspecciona la Etapa {idx_s} en Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer o QCAD / LibreCAD —o ejecuta <code>python {esc(verifier_rel)}</code> desde la terminal— esta etapa garantiza que ningún desvío de coordenadas, normal invertida, arista no múltiple o bloque binario truncado se propague silenciosamente hacia flujos de visualización o fabricación digital. Cada archivo de salida en <code>src/toolchain/{esc(slug)}/files/</code> queda sellado con un hash SHA-256 determinista en <code>manifest.json</code> sin requerir licencias CAD propietarias.
+              <strong>Verificación para pequeños estudios con software libre:</strong> Cuando una diseñadora, arquitecto o ingeniero independiente inspecciona la Etapa {idx_s} en Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer o QCAD / LibreCAD —o ejecuta <code>python {esc(verifier_rel)}</code> desde la terminal— esta etapa comprueba que ningún desvío de coordenadas, normal invertida, arista no múltiple o bloque binario truncado se propague silenciosamente hacia flujos de visualización o fabricación digital. Cada archivo de salida en <code>src/toolchain/{esc(slug)}/files/</code> queda sellado con un hash SHA-256 determinista en <code>manifest.json</code> sin requerir licencias CAD propietarias.
             </p>
           </div>"""
             )
@@ -6306,7 +6306,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             {comp_pills_html}
           </div>
           <p>
-            {(f"Todos los componentes activos de la Herramienta <strong>{esc(fid)}</strong> están auditados en <code>skills/toolchain/licenses.json</code> para garantizar licencias permisivas (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) sin contaminación copyleft en los scripts ni en los artefactos 3D neutrales." if es else f"All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.")}
+            {(f"Todos los componentes activos de la Herramienta <strong>{esc(fid)}</strong> están auditados en <code>skills/toolchain/licenses.json</code> para verificar licencias permisivas (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) sin contaminación copyleft en los scripts ni en los artefactos 3D neutrales." if es else f"All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.")}
           </p>
         </section>
 
@@ -7821,7 +7821,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.16)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.17)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:

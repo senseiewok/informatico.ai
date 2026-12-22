@@ -2006,27 +2006,27 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
                             'title_en': 'Calculate Buckling Pressure',
                             'title_es': 'Calcula la Presión de Pandeo',
-                            'intro_en': 'This example uses the Zoelly formula to show how shell thickness '
-                                        'affects stability.',
-                            'intro_es': 'Este ejemplo usa la fórmula de Zoelly para mostrar cómo el espesor '
-                                        'de la cáscara afecta la estabilidad.',
-                            'step1_label_en': 'Step 1 · Full Example (Baseline)',
-                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Base)',
-                            'step1_body_en': 'For a shell with E = 30.0 GPa, ν = 0.20, t = 90.0 mm, and R = '
-                                             '31.82 m, the classical buckling pressure is p_cr^cl = (2 × '
-                                             '30.0 × 10⁹ / √(3(1 − 0.2²))) × (0.09 / 31.82)² = 282.9 kN/m².',
-                            'step1_body_es': 'Para una cáscara con E = 30.0 GPa, ν = 0.20, t = 90.0 mm y R = '
-                                             '31.82 m, la presión de pandeo clásica es p_cr^cl = (2 × 30.0 × '
-                                             '10⁹ / √(3(1 − 0.2²))) × (0.09 / 31.82)² = 282.9 kN/m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Thickness Increase)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Aumento de Espesor)',
-                            'step2_body_en': 'If we double the thickness to t = 180.0 mm while keeping other '
-                                             'values constant, the (t/R)² term increases by a factor of 2² = '
-                                             '4. Therefore, the new p_cr^cl = 282.9 × 4 = 1131.6 kN/m².',
-                            'step2_body_es': 'Si duplicamos el espesor a t = 180.0 mm manteniendo los demás '
-                                             'valores constantes, el término (t/R)² aumenta por un factor de '
-                                             '2² = 4. Por lo tanto, la nueva p_cr^cl = 282.9 × 4 = 1131.6 '
-                                             'kN/m².',
+                            'intro_en': 'This educational example uses the Zoelly sphere formula with E = 30.0 GPa '
+                                        '= 30.0 × 10⁶ kN/m² and unrounded R = 3,341 / 105 ≈ 31.819 m (not a design '
+                                        'check).',
+                            'intro_es': 'Este ejemplo educativo usa la fórmula de esfera de Zoelly con E = 30.0 GPa '
+                                        '= 30.0 × 10⁶ kN/m² y R = 3,341 / 105 ≈ 31.819 m sin truncar (no es diseño).',
+                            'step1_label_en': 'Step 1 · Full Example (Baseline t = 90.0 mm)',
+                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Base t = 90.0 mm)',
+                            'step1_body_en': 'For E = 30.0 × 10⁶ kN/m², ν = 0.20, t = 0.090 m, and R = 31.819 m, '
+                                             'classical buckling pressure is p_cr^cl = (2 × 30.0 × 10⁶ / '
+                                             '√(3(1 − 0.20²))) × (0.090 / 31.819)² = 282.9 kN/m².',
+                            'step1_body_es': 'Para E = 30.0 × 10⁶ kN/m², ν = 0.20, t = 0.090 m y R = 31.819 m, '
+                                             'la presión de pandeo clásica es p_cr^cl = (2 × 30.0 × 10⁶ / '
+                                             '√(3(1 − 0.20²))) × (0.090 / 31.819)² = 282.9 kN/m².',
+                            'step2_label_en': 'Step 2 · Partial Scaffold (Doubling 60.0 mm → 120.0 mm)',
+                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Duplicar 60.0 mm → 120.0 mm)',
+                            'step2_body_en': 'At t = 60.0 mm, unrounded p_cr^cl = 125.714 kN/m² (125.7 kN/m²). '
+                                             'Doubling thickness to t = 120.0 mm multiplies (t/R)² by 2² = 4, '
+                                             'giving p_cr^cl = 4 × 125.714 = 502.9 kN/m² on the slider.',
+                            'step2_body_es': 'Con t = 60.0 mm, p_cr^cl sin redondear vale 125.714 kN/m² (125.7 '
+                                             'kN/m²). Al duplicar el espesor a t = 120.0 mm, (t/R)² sube por 2² = 4 '
+                                             'y da p_cr^cl = 4 × 125.714 = 502.9 kN/m² en el deslizador.',
                             'step3_label_en': 'Step 3 · Your Turn (Thickness Decrease)',
                             'step3_label_es': 'Paso 3 · Tu Turno (Reducción de Espesor)',
                             'step3_question_en': 'If the thickness is reduced to t = 45.0 mm (half of the '

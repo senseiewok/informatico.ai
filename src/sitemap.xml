@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://informatico.ai/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -634,7 +634,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/toolchain/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/toolchain/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/toolchain/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/toolchain/"/>
@@ -682,7 +682,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/toolchain/x06/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/toolchain/x06/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/toolchain/x06/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/toolchain/x06/"/>
@@ -834,7 +834,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/essays/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -969,6 +969,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/damping-paradox-resonance-sieve/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/engineering/golf-gti/</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/golf-gti/"/>
@@ -1002,7 +1010,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/about/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>
@@ -1010,7 +1018,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -1642,7 +1650,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/toolchain/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/toolchain/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/toolchain/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/toolchain/"/>
@@ -1690,7 +1698,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/toolchain/x06/</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/toolchain/x06/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/toolchain/x06/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/toolchain/x06/"/>
@@ -1842,7 +1850,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/essays/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -1977,6 +1985,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/damping-paradox-resonance-sieve/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/es-mx/essays/impedance-quarter-wave-bragg-sieve/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/impedance-quarter-wave-bragg-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/es-mx/engineering/golf-gti/</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/golf-gti/"/>
@@ -2010,7 +2026,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/about/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>

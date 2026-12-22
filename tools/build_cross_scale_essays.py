@@ -1289,6 +1289,147 @@ def generate_essay_plates() -> dict[str, str]:
     p16_bytes = _encode_png(w, h, b16)
     (PLATES_DIR / "essay16.png").write_bytes(p16_bytes)
     hashes["essay16"] = hashlib.sha256(p16_bytes).hexdigest()[:8]
+
+    # Plate 17: essay17.png (Impedance Mismatch, Quarter-Wave Matching & Periodic Bragg Bandgaps: zero text, Okabe-Ito triptych)
+    b17 = _make_canvas(w, h, stone)
+    _fill_rect(b17, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b17, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b17, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+
+    # Left panel: Lossless slab T(delta) between Z1=1, Z2=9 over delta/pi in [0, 1]
+    ix0, ix1, iy0, iy1 = 92.0, 544.0, 96.0, 534.0
+    for gx in range(168, 540, 75):
+        _draw_line(b17, w, h, float(gx), iy0, float(gx), iy1, 1.0, rule, 0.55)
+    for gy in range(150, 530, 76):
+        _draw_line(b17, w, h, ix0, float(gy), ix1, float(gy), 1.0, rule, 0.55)
+    _draw_line(b17, w, h, ix0, iy1, ix1, iy1, 2.6, ink, 0.9)
+    _draw_line(b17, w, h, ix0, iy0, ix0, iy1, 2.6, ink, 0.9)
+
+    def _ipx(u: float) -> float:
+        return ix0 + u * (ix1 - ix0)
+
+    def _ipy(tv: float) -> float:
+        return iy1 - max(0.0, min(1.0, tv)) * (iy1 - iy0)
+
+    # Bare interface reference T0 = 0.36 and quarter-wave vertical guide delta/pi = 0.5
+    y_bare = _ipy(0.36)
+    x_qw = _ipx(0.5)
+    for dx_i in range(int(ix0), int(ix1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_bare, float(min(ix1, dx_i + 9)), y_bare, 2.2, ink, 0.50)
+    for dy_i in range(int(iy0), int(iy1), 16):
+        _draw_line(b17, w, h, x_qw, float(dy_i), x_qw, float(min(iy1, dy_i + 9)), 2.0, ink, 0.45)
+
+    for zm_v, col_z, lw_z in ((3.0, oi_green, 4.8), (5.0, oi_blue, 4.2), (10.0, oi_vermillion, 4.0)):
+        prev_pt = None
+        for step_i in range(140):
+            u = step_i / 139.0
+            dl = u * math.pi
+            c2 = math.cos(dl) ** 2
+            s2 = math.sin(dl) ** 2
+            den = 100.0 * c2 + ((zm_v + 9.0 / zm_v) ** 2) * s2
+            tv = 36.0 / den
+            pt = (_ipx(u), _ipy(tv))
+            if prev_pt is not None:
+                _draw_line(b17, w, h, prev_pt[0], prev_pt[1], pt[0], pt[1], lw_z, col_z, 0.94)
+            prev_pt = pt
+
+    # Highlight quarter-wave markers (Zm=3, 5, 10) and half-wave reunion at (1.0, 0.36)
+    for mx, my, col_m in (
+        (x_qw, _ipy(1.0), oi_green),
+        (x_qw, _ipy(225.0 / 289.0), oi_blue),
+        (x_qw, _ipy(3600.0 / 11881.0), oi_vermillion),
+        (_ipx(1.0), y_bare, ink),
+    ):
+        _draw_disc(b17, w, h, mx, my, 11.0, vellum)
+        _draw_ring(b17, w, h, mx, my, 11.0, 3.6, col_m)
+        _draw_disc(b17, w, h, mx, my, 4.6, col_m)
+
+    # Right-top panel: Floquet half-trace tau(delta) for ZA=1, ZB=2 over delta/pi in [0, 1]
+    bx0, bx1, by_top, by_mid = 668.0, 1126.0, 82.0, 294.0
+    _fill_rect(b17, w, h, int(bx0), int(by_top), int(bx1), int(by_mid), stone, 0.45)
+    hw_u = math.asin(1.0 / 3.0) / math.pi
+    sb_x0 = bx0 + (0.5 - hw_u) * (bx1 - bx0)
+    sb_x1 = bx0 + (0.5 + hw_u) * (bx1 - bx0)
+    _fill_rect(b17, w, h, int(sb_x0), int(by_top), int(sb_x1), int(by_mid), oi_vermillion, 0.16)
+    _draw_line(b17, w, h, bx0, by_mid, bx1, by_mid, 2.2, ink, 0.85)
+    _draw_line(b17, w, h, bx0, by_top, bx0, by_mid, 2.2, ink, 0.85)
+
+    def _tau_y(tv: float) -> float:
+        return by_top + ((1.15 - tv) / 2.60) * (by_mid - by_top)
+
+    y_m1 = _tau_y(-1.0)
+    for dx_i in range(int(bx0), int(bx1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_m1, float(min(bx1, dx_i + 9)), y_m1, 2.2, oi_vermillion, 0.85)
+    prev_t = None
+    for step_i in range(120):
+        u = step_i / 119.0
+        dl = u * math.pi
+        tv = 1.0 - 2.25 * (math.sin(dl) ** 2)
+        px = bx0 + u * (bx1 - bx0)
+        py = _tau_y(tv)
+        if prev_t is not None:
+            _draw_line(b17, w, h, prev_t[0], prev_t[1], px, py, 4.4, oi_blue, 0.95)
+        prev_t = (px, py)
+    for u_m, tv_m, col_m in ((0.5 - hw_u, -1.0, oi_vermillion), (0.5, -1.25, oi_vermillion), (0.5 + hw_u, -1.0, oi_vermillion)):
+        px_m = bx0 + u_m * (bx1 - bx0)
+        py_m = _tau_y(tv_m)
+        _draw_disc(b17, w, h, px_m, py_m, 9.0, vellum)
+        _draw_ring(b17, w, h, px_m, py_m, 9.0, 3.0, col_m)
+        _draw_disc(b17, w, h, px_m, py_m, 3.8, col_m)
+
+    # Right-bottom panel: Bragg N=1,2,4 coherent spectra T_N(delta) vs. incoherent Stokes T=0.50
+    sy0, sy1 = 352.0, 548.0
+    _fill_rect(b17, w, h, int(sb_x0), int(sy0), int(sb_x1), int(sy1), oi_vermillion, 0.12)
+    _draw_line(b17, w, h, bx0, sy1, bx1, sy1, 2.4, ink, 0.9)
+    _draw_line(b17, w, h, bx0, sy0, bx0, sy1, 2.4, ink, 0.9)
+    y_stokes = sy1 - 0.50 * (sy1 - sy0)
+    for dx_i in range(int(bx0), int(bx1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_stokes, float(min(bx1, dx_i + 9)), y_stokes, 2.2, oi_amber, 0.90)
+
+    def _bragg_t_curve(nb: int, dl: float, za_v: float = 1.0, zb_v: float = 2.0, z0_v: float = 1.0) -> float:
+        c = math.cos(dl)
+        s = math.sin(dl)
+        m00 = complex(c * c - (za_v / zb_v) * s * s, 0.0)
+        m01 = complex(0.0, (za_v + zb_v) * c * s)
+        m10 = complex(0.0, (1.0 / za_v + 1.0 / zb_v) * c * s)
+        m11 = complex(c * c - (zb_v / za_v) * s * s, 0.0)
+        tau = 0.5 * (m00 + m11).real
+        u_prev, u_curr = 0.0, 1.0
+        if nb == 1:
+            u_n1, u_n2 = 1.0, 0.0
+        else:
+            for _ in range(nb - 1):
+                u_prev, u_curr = u_curr, 2.0 * tau * u_curr - u_prev
+            u_n1, u_n2 = u_curr, u_prev
+        a00 = u_n1 * m00 - u_n2
+        a01 = u_n1 * m01
+        a10 = u_n1 * m10
+        a11 = u_n1 * m11 - u_n2
+        den = a00 + a01 / z0_v + a10 * z0_v + a11
+        return 4.0 / (abs(den) ** 2)
+
+    for nb_v, col_b, lw_b in ((1, oi_amber, 3.0), (2, oi_blue, 3.6), (4, oi_vermillion, 4.6)):
+        prev_b = None
+        for step_i in range(130):
+            u = step_i / 129.0
+            tv = _bragg_t_curve(nb_v, u * math.pi)
+            px = bx0 + u * (bx1 - bx0)
+            py = sy1 - max(0.0, min(1.0, tv)) * (sy1 - sy0)
+            if prev_b is not None:
+                _draw_line(b17, w, h, prev_b[0], prev_b[1], px, py, lw_b, col_b, 0.94)
+            prev_b = (px, py)
+    # Mark N=4 Bragg center (1024/66049 ~ 0.0155) and Stokes 0.50
+    x_mid_b = bx0 + 0.5 * (bx1 - bx0)
+    y_t4 = sy1 - (1024.0 / 66049.0) * (sy1 - sy0)
+    _draw_line(b17, w, h, x_mid_b, y_stokes, x_mid_b, y_t4, 4.6, oi_amber, 0.95)
+    for my_b, col_b in ((y_stokes, oi_amber), (y_t4, oi_vermillion)):
+        _draw_disc(b17, w, h, x_mid_b, my_b, 9.5, vellum)
+        _draw_ring(b17, w, h, x_mid_b, my_b, 9.5, 3.2, col_b)
+        _draw_disc(b17, w, h, x_mid_b, my_b, 4.2, col_b)
+
+    p17_bytes = _encode_png(w, h, b17)
+    (PLATES_DIR / "essay17.png").write_bytes(p17_bytes)
+    hashes["essay17"] = hashlib.sha256(p17_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2461,6 +2602,133 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "impedance_bragg_sieve":
+        svg_aria_en = (
+            "Three-zone impedance matching and Bragg bandgap observatory: lossless slab transmittance T(delta) between "
+            "Z1 equals 1 and Z2 equals 9, Floquet half-trace tau(delta) stop-band dip, and periodic N-bilayer Bragg spectrum"
+        )
+        svg_aria_es = (
+            "Observatorio de tres zonas de impedancia y banda prohibida de Bragg: transmisión de lámina T(delta) entre "
+            "Z1 igual a 1 y Z2 igual a 9, semitraza de Floquet tau(delta) y espectro periódico de N bicapas de Bragg"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: static reference curves for geometric mean Zm=3 (verdigris) and live Zm=5 (prussian) over delta/pi in [0, 1]
+        qw_geom_pts, qw_live_pts = [], []
+        for idx_q in range(61):
+            u = idx_q / 60.0
+            dl = u * math.pi
+            c2 = math.cos(dl) ** 2
+            s2 = math.sin(dl) ** 2
+            qx = 32.0 + u * 228.0
+            tg = 36.0 / (100.0 * c2 + 36.0 * s2)
+            tl = 36.0 / (100.0 * c2 + ((5.0 + 9.0 / 5.0) ** 2) * s2)
+            qw_geom_pts.append(f"{qx:.1f},{250.0 - tg * 202.0:.1f}")
+            qw_live_pts.append(f"{qx:.1f},{250.0 - tl * 202.0:.1f}")
+        qw_geom_poly = " ".join(qw_geom_pts)
+        qw_live_poly = " ".join(qw_live_pts)
+
+        # Zone 2: Floquet half-trace tau(delta) for ZA=1, ZB=2 over delta/pi in [0, 1]
+        tau_pts = []
+        for idx_t in range(49):
+            u = idx_t / 48.0
+            tv = 1.0 - 2.25 * (math.sin(u * math.pi) ** 2)
+            tx = 304.0 + u * 232.0
+            ty = 42.0 + ((1.2 - max(-2.2, tv)) / 3.4) * 86.0
+            tau_pts.append(f"{tx:.1f},{ty:.1f}")
+        tau_poly = " ".join(tau_pts)
+
+        # Zone 3: Bragg spectrum T_N(delta) for default N=4, ZA=1, ZB=2, Z0=1
+        bragg_pts = []
+        for idx_b in range(61):
+            u = idx_b / 60.0
+            dl = u * math.pi
+            c = math.cos(dl)
+            s = math.sin(dl)
+            m00 = complex(c * c - 0.5 * s * s, 0.0)
+            m01 = complex(0.0, 3.0 * c * s)
+            m10 = complex(0.0, 1.5 * c * s)
+            m11 = complex(c * c - 2.0 * s * s, 0.0)
+            tau = 0.5 * (m00 + m11).real
+            u_p, u_c = 0.0, 1.0
+            for _ in range(3):
+                u_p, u_c = u_c, 2.0 * tau * u_c - u_p
+            a00 = u_c * m00 - u_p
+            a01 = u_c * m01
+            a10 = u_c * m10
+            a11 = u_c * m11 - u_p
+            den = a00 + a01 + a10 + a11
+            tb = 4.0 / (abs(den) ** 2)
+            bx = 304.0 + u * 232.0
+            by = 276.0 - min(1.0, max(0.0, tb)) * 88.0
+            bragg_pts.append(f"{bx:.1f},{by:.1f}")
+        bragg_poly = " ".join(bragg_pts)
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="impedance_bragg_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Quarter-Wave Matching &amp; Periodic Bragg Observatory · ES.17" data-es="Observatorio Interactivo de Cuarto de Onda y Banda de Bragg · ES.17">Interactive Quarter-Wave Matching &amp; Periodic Bragg Observatory · ES.17</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Quarter-Wave Geometric Mean (Z_m = √(Z₁Z₂)), Floquet Half-Trace &amp; N-Bilayer Bragg Stop Band" data-es="Media Geométrica de Cuarto de Onda (Z_m = √(Z₁Z₂)), Semitraza de Floquet y Banda de Bragg">Quarter-Wave Geometric Mean (Z_m = √(Z₁Z₂)), Floquet Half-Trace &amp; N-Bilayer Bragg Stop Band</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Lossless Slab T(δ) (Z₁ = 1, Z₂ = 9)" data-es="1 · Lámina T(δ) (Z₁ = 1, Z₂ = 9)">1 · Lossless Slab T(δ) (Z₁ = 1, Z₂ = 9)</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="146.0" y1="48" x2="146.0" y2="250" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="32" y1="177.3" x2="260" y2="177.3" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="32" y1="68.2" x2="260" y2="68.2" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{qw_geom_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline data-ib-qw-curve points="{qw_live_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-ib-qw-dot cx="146.0" cy="92.7" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="qw_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="T = 0.7785 · R = 0.2215 (Z_m = 5.0)" data-es="T = 0.7785 · R = 0.2215 (Z_m = 5.0)">T = 0.7785 · R = 0.2215 (Z_m = 5.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Floquet Half-Trace τ(δ) &amp; Stop Band" data-es="2 · Semitraza τ(δ) y Banda Prohibida">2 · Floquet Half-Trace τ(δ) &amp; Stop Band</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-ib-sb-band x="394.9" y="42" width="50.2" height="86" fill="var(--tp-minium-soft)"/>
+          <line x1="304" y1="97.6" x2="536" y2="97.6" stroke="var(--tp-minium)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <polyline data-ib-tau-curve points="{tau_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <circle data-ib-tau-dot cx="420.0" cy="104.0" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="tau_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="τ = -1.250 (STOP BAND · Z_B/Z_A = 2)" data-es="τ = -1.250 (BANDA PROH. · Z_B/Z_A = 2)">τ = -1.250 (STOP BAND · Z_B/Z_A = 2)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Bragg T_N(δ) vs. Incoherent Stokes" data-es="3 · Bragg T_N(δ) vs. Stokes Incoherente">3 · Bragg T_N(δ) vs. Incoherent Stokes</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-ib-stokes-line x1="304" y1="232.0" x2="536" y2="232.0" stroke="var(--tp-sienna)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <polyline data-ib-bragg-curve points="{bragg_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-ib-bragg-dot cx="420.0" cy="274.6" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="bragg_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="T_4 = 0.0155 · Stokes = 0.500 (32.25×)" data-es="T_4 = 0.0155 · Stokes = 0.500 (32.25×)">T_4 = 0.0155 · Stokes = 0.500 (32.25×)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Matching layer impedance Z_m (between Z₁ = 1 and Z₂ = 9)" data-es="Impedancia de capa Z_m (entre Z₁ = 1 y Z₂ = 9)">Matching layer impedance Z_m (between Z₁ = 1 and Z₂ = 9)</span>
+            <strong data-cs-read="slab_zm" data-en="5.0 (arith. mean)" data-es="5.0 (media aritm.)">5.0 (arith. mean)</strong>
+            <input type="range" min="0.5" max="10.0" step="0.5" value="5.0" data-cs-input="slab_zm">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Phase thickness δ / π (0.50 = quarter-wave, 1.00 = half-wave)" data-es="Espesor de fase δ / π (0.50 = cuarto de onda, 1.00 = media onda)">Phase thickness δ / π (0.50 = quarter-wave, 1.00 = half-wave)</span>
+            <strong data-cs-read="phase_frac">0.50 π (λ/4)</strong>
+            <input type="range" min="0.00" max="1.00" step="0.05" value="0.50" data-cs-input="phase_frac">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Bragg bilayer count N (Z_A = 1, ambient Z₀ = 1)" data-es="Número de bicapas Bragg N (Z_A = 1, ambiente Z₀ = 1)">Bragg bilayer count N (Z_A = 1, ambient Z₀ = 1)</span>
+            <strong data-cs-read="bragg_n" data-en="4 (8 active faces)" data-es="4 (8 caras activas)">4 (8 active faces)</strong>
+            <input type="range" min="1" max="8" step="1" value="4" data-cs-input="bragg_n">
+          </label>
+          <button type="button" class="tp-cta" data-cs-zbmode="2" aria-pressed="false" data-en="Bragg Contrast: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cycle" data-es="Contraste Bragg: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cambiar">Bragg Contrast: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cycle</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Quarter-Wave Gate (T ≥ 0.90):" data-es="Compuerta Cuarto de Onda (T ≥ 0.90):">Quarter-Wave Gate (T ≥ 0.90):</span> <strong data-cs-read="qw_gate" data-en="T = 0.7785 &lt; 0.90 (FAIL · R = 22.15%)" data-es="T = 0.7785 &lt; 0.90 (FALLA · R = 22.15%)">T = 0.7785 &lt; 0.90 (FAIL · R = 22.15%)</strong></div>
+            <div><span data-en="Floquet Bandgap (|τ| &gt; 1):" data-es="Banda de Floquet (|τ| &gt; 1):">Floquet Bandgap (|τ| &gt; 1):</span> <strong data-cs-read="tau_gate" data-en="τ = -1.250 &lt; -1 (IN STOP BAND)" data-es="τ = -1.250 &lt; -1 (EN BANDA PROHIBIDA)">τ = -1.250 &lt; -1 (IN STOP BAND)</strong></div>
+            <div><span data-en="Bragg Mirror Gate (T_N ≤ 0.05):" data-es="Compuerta Espejo Bragg (T_N ≤ 0.05):">Bragg Mirror Gate (T_N ≤ 0.05):</span> <strong data-cs-read="bragg_gate" data-en="T_4 = 0.0155 ≤ 0.05 (PASS · 32.25× vs Stokes)" data-es="T_4 = 0.0155 ≤ 0.05 (PASA · 32.25× frente a Stokes)">T_4 = 0.0155 ≤ 0.05 (PASS · 32.25× vs Stokes)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Arithmetic-Mean / Incoherent-Stokes Defect" data-es="Alternar Defecto Media Aritmética / Stokes Incoherente">Toggle Arithmetic-Mean / Incoherent-Stokes Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2890,8 +3158,8 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m6_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack6}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16" data-es="Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia · ES.16">Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16</p>
-        <h2 class="tp-h2" data-en="High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points" data-es="Cruce de Alta Frecuencia, Acoplamiento Crítico y Puntos Fijos del Absorbedor">High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points</h2>
+        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Periodic Bandgaps · ES.16–ES.17" data-es="Movimiento VI · Paradojas de Amortiguamiento, Impedancia y Bandas de Bragg · ES.16–ES.17">Movement VI · Damping Paradoxes, Impedance Matching &amp; Periodic Bandgaps · ES.16–ES.17</p>
+        <h2 class="tp-h2" data-en="Damping Crossovers, Quarter-Wave Matching, and Periodic Bragg Bandgaps" data-es="Cruces de Amortiguamiento, Cuarto de Onda y Bandas Prohibidas de Bragg">Damping Crossovers, Quarter-Wave Matching, and Periodic Bragg Bandgaps</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m6}
@@ -2910,14 +3178,14 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 16 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 17 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 17 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 17 Standalone Essays · Six Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes." data-es="Dieciséis ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, y el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas y membranas biológicas a nanoescala.">Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecisiete ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, y el ajuste de cuarto de onda con bandas prohibidas de Bragg— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="damping-paradox-resonance-sieve/" data-en="Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →" data-es="Leer Movimiento VI · ES.16 Paradojas de Amortiguamiento →">Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →</a>
+        <a class="tp-cta" href="impedance-quarter-wave-bragg-sieve/" data-en="Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →" data-es="Leer Movimiento VI · ES.17 Cuarto de Onda y Bragg →">Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>

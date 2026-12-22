@@ -377,6 +377,67 @@ function eTensegrity(pg) {
   });
 }
 
+function eImpedanceBragg(pg) {
+  makeBarPlay(pg, {
+    init: 5.0, min: 0.5, max: 10.0, step: 0.5, labelEn: "Layer Z_m (Z₁=1, Z₂=9)", labelEs: "Capa Z_m (Z₁=1, Z₂=9)", fmt: (v) => v.toFixed(1),
+    insight: (zm) => {
+      const z2 = zm * zm;
+      const trans = (36 * z2) / ((z2 + 9) * (z2 + 9));
+      const refl = 1 - trans;
+      const pctT = (trans * 100).toFixed(1);
+      const pctR = (refl * 100).toFixed(1);
+      if (Math.abs(zm - 3.0) < 0.05) {
+        return [
+          `At geometric mean Z_m = 3.0, both boundary echoes cancel: 100.0% transmitted, 0.0% reflected (up from 36.0% bare)!`,
+          `En la media geométrica Z_m = 3.0, ambos ecos se cancelan: 100.0% transmitido y 0.0% reflejado (desde 36.0%).`,
+        ];
+      }
+      if (Math.abs(zm - 1.0) < 0.05 || Math.abs(zm - 9.0) < 0.05) {
+        return [
+          `At endpoint Z_m = ${zm.toFixed(1)}, transmission stays 36.0% (64.0% reflected) — identical to the bare boundary; improvement requires 1 < Z_m < 9.`,
+          `En el borde Z_m = ${zm.toFixed(1)}, la transmisión queda en 36.0% (64.0% reflejado), igual que sin capa; mejorar exige 1 < Z_m < 9.`,
+        ];
+      }
+      if (zm < 1.0 || zm > 9.0) {
+        return [
+          `Outside (1, 9), Z_m = ${zm.toFixed(1)} drops transmission to ${pctT}% (${pctR}% reflected) — worse than the 36.0% bare boundary!`,
+          `Fuera de (1, 9), Z_m = ${zm.toFixed(1)} baja la transmisión a ${pctT}% (${pctR}% reflejado), peor que el 36.0% sin capa.`,
+        ];
+      }
+      return [
+        `At Z_m = ${zm.toFixed(1)} (quarter-wave), transmission reaches ${pctT}% with ${pctR}% still reflected — slide to 3.0 for full match.`,
+        `Con Z_m = ${zm.toFixed(1)} en cuarto de onda pasan ${pctT}% y rebotan ${pctR}% — desliza hacia 3.0 para ajuste total.`,
+      ];
+    },
+    draw: (p, zm, pal) => {
+      const z2 = zm * zm;
+      const trans = (36 * z2) / ((z2 + 9) * (z2 + 9));
+      const refl = 1 - trans;
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.roundRect(70, 96, 104, 206, 6, pal.surface, pal.rule, 1);
+      p.roundRect(174, 96, 128, 206, 6, Math.abs(zm - 3.0) < 0.05 ? pal.verdigris : (zm < 1.0 || zm > 9.0 ? pal.minium : pal.prussian), pal.ink, 1.5);
+      p.roundRect(302, 96, 124, 206, 6, pal.surface, pal.rule, 1);
+      p.text("Z₁=1", 122, 120, { align: "center", size: 12, font: "mono", color: pal.ink });
+      p.text(`Z_m=${zm.toFixed(1)}`, 238, 120, { align: "center", size: 12, font: "mono", color: pal.card });
+      p.text("Z₂=9", 364, 120, { align: "center", size: 12, font: "mono", color: pal.ink });
+      p.roundRect(80, 178, Math.max(8, refl * 84), 24, 4, pal.minium);
+      p.roundRect(312, 178, Math.max(8, trans * 104), 24, 4, pal.verdigris);
+      p.text(`R ${(refl * 100).toFixed(0)}%`, 122, 226, { align: "center", size: 11, font: "mono", color: pal.minium });
+      p.text(`T ${(trans * 100).toFixed(0)}%`, 364, 226, { align: "center", size: 11, font: "mono", color: pal.verdigris });
+      drawPanel(p, 476, 56, 238, 286, p.L("TRANSMITTED", "TRANSMITIDO"));
+      const sameAsBare = Math.abs(trans - 0.36) < 1e-9;
+      const col = trans >= 0.99 ? pal.verdigris : (trans < 0.36 - 1e-9 ? pal.minium : (sameAsBare ? pal.prussian : pal.sienna));
+      p.text(`${(trans * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+      const tag = trans >= 0.99
+        ? p.L("ZERO REFLECTION", "REFLEJO NULO")
+        : (trans < 0.36 - 1e-9
+          ? p.L("WORSE THAN BARE", "PEOR QUE SIN CAPA")
+          : (sameAsBare ? p.L("SAME AS BARE", "IGUAL SIN CAPA") : p.L("PARTIAL MATCH", "AJUSTE PARCIAL")));
+      p.pill(tag, 595, 272, { align: "center", fill: col, stroke: col, color: pal.card });
+    },
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
   "coupled-constraints-formal-proof": eCoupled,
@@ -386,6 +447,7 @@ export const PLAYGROUNDS = {
   "diffusive-lag-penetration-sieve": eLag,
   "embedding-winding-steric-sieve": eEmbedding,
   "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
+  "impedance-quarter-wave-bragg-sieve": eImpedanceBragg,
   "islands-blinders-conditional-survival": eIslands,
   "loophole-free-parallel-horizon": eParallel,
   "mesoscopic-floor": eMesoscopic,

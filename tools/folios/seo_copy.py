@@ -193,9 +193,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a13": (
         "Heinz Isler's Thin-Shell Domes and Buckling",
-        "How inverted hanging cloth shapes compression-only concrete shells, and why inward dimples govern elastic buckling below Zoelly's classical limit.",
+        "How inverted hanging cloth shapes compression concrete shells, and why inward dimples govern buckling. An explanation, not a design method.",
         "Domos Delgados de Heinz Isler y Pandeo Elástico",
-        "Cómo una tela colgada invertida da forma a cáscaras de concreto en compresión, y por qué las abolladuras reducen el pandeo frente al límite clásico.",
+        "Cómo una tela colgada invertida da forma a cáscaras en compresión, y por qué las abolladuras reducen el pandeo. Explicación, no método de diseño.",
     ),
     "a14": (
         "Felix Candela's Hypar Shells and Membrane Shear",
@@ -476,9 +476,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "essays": (
         "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
-        "Sixteen long-form essays where quantum decoherence, formal verification, damping and transport laws connect falling clocks, stone and living systems.",
+        "Seventeen long-form essays where quantum decoherence, formal verification, waves and transport connect falling clocks, stone and living systems.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Dieciséis ensayos donde decoherencia cuántica, verificación formal, amortiguamiento y transporte conectan relojes ópticos, piedra y sistemas vivos.",
+        "Diecisiete ensayos donde decoherencia cuántica, verificación formal, ondas y transporte conectan relojes ópticos, piedra y sistemas vivos.",
     ),
 }
 
