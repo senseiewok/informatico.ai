@@ -575,7 +575,7 @@ ADO15_DETAILS = {
         ("Wheelbase 2,036 mm inside 3,054 mm overall length (66.7% of total length).", "Distancia entre ejes de 2,036 mm dentro de 3,054 mm totales (66.7 % del largo)."),
         ("1961 Mini Cooper: 1,000 Group 2 homologation units, 997 cc, twin SU carburetors, front discs.", "Mini Cooper 1961: 1,000 unidades de homologación Grupo 2, 997 cc, doble SU y discos delanteros."),
         ("1963 Cooper S: nitrided steel crankshaft in 1,071 cc (4,030 built), 970 cc (963 built) and 1,275 cc.", "Cooper S 1963: cigüeñal nitrurado en 1,071 cc (4,030 uds.), 970 cc (963 uds.) y 1,275 cc."),
-        ("International rally breakthroughs: 1962 Tulip Rally (Pat Moss / Ann Wisdom) and overall Monte Carlo victories in 1964 (Paddy Hopkirk), 1965 (Timo Mäkinen) and 1967 (Rauno Aaltonen).", "Hitos internacionales en rally: Tulip Rally 1962 (Pat Moss / Ann Wisdom) y victorias absolutas en Montecarlo en 1964 (Paddy Hopkirk), 1965 (Timo Mäkinen) y 1967 (Rauno Aaltonen)."),
+        ("International rally milestones: 1962 Tulip Rally (Pat Moss / Ann Wisdom) and overall Monte Carlo victories in 1964 (Paddy Hopkirk), 1965 (Timo Mäkinen) and 1967 (Rauno Aaltonen).", "Hitos internacionales en rally: Tulip Rally 1962 (Pat Moss / Ann Wisdom) y victorias absolutas en Montecarlo en 1964 (Paddy Hopkirk), 1965 (Timo Mäkinen) y 1967 (Rauno Aaltonen)."),
     ],
     "photo": "photo-1964-33ejb",
     "src": ["wiki-mini", "miniusa-jcw"],

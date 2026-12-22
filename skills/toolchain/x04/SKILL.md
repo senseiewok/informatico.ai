@@ -15,15 +15,15 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Canonical URL**: https://informatico.ai/toolchain/x04/ (Spanish: https://informatico.ai/es-mx/toolchain/x04/)
 - **Track Badge**: TOOLBOX X.04 · MIURA-ORI DEPLOYABLE SCREEN: 3D GLB/3MF + 2D LASER-CUTTER DXF
 - **Reference Standard / Repository**: [LibreCAD / QCAD Open DXF Ecosystem](https://librecad.org/)
-- **Governing Equation**: `∑_{i=1}^4 (−1)^i α_i = 78° − 102° + 102° − 78° = 0° · |M − V| = 2 · V = A_xy · h = 144,000 mm³`
+- **Governing Equation**: `∑_{i=1}^4 (−1)^{i−1} α_i = 78° − 102° + 102° − 78° = 0° · |M − V| = 2 · V = A_xy · h = 144,000 mm³`
 - **Deterministic Generator**: `python skills/toolchain/x04/make_x04.py`
 - **Byte-Level Stdlib Verifier**: `python skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py`
 - **Planted-Defect Knockout Check**: `python skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py --planted-defect` (must exit non-zero)
 - **Primary Scite Anchor DOI**: https://doi.org/10.1073/pnas.1217998110 (Scite Report: https://scite.ai/reports/10.1073/pnas.1217998110)
 
 ## 2. Small-Studio & Independent-Practitioner Open-Tool Workflow
-- **EN**: Digital Fabrication & Laser-Cutter Kit (Inkscape / QCAD / LibreCAD / LaserWeb + Blender): Open x04_artifact.dxf directly in any 2D CAD or laser-cutter tool—layer CUT ( perimeter profile), layer MOUNTAIN (dashed score lines), and layer VALLEY (dash-dot score lines)—and preview the folded 3D state in x04_artifact.glb or print a snapped study tile from x04_artifact.3mf.
-- **ES-MX**: Kit de Fabricación Digital y Corte Láser (Inkscape / QCAD / LibreCAD / LaserWeb + Blender): Abre x04_artifact.dxf directamente en cualquier software CAD 2D o de corte láser—capa CUT (perímetro de corte), capa MOUNTAIN (grabado de pliegue montaña) y capa VALLEY (grabado de pliegue valle)—e inspecciona el estado plegado 3D en x04_artifact.glb o imprime el módulo en 3D con x04_artifact.3mf.
+- **EN**: Open-Tool Inspection Kit (Inkscape / QCAD / LibreCAD + Blender): Open x04_artifact.dxf in any 2D CAD viewer to inspect layers CUT (CONTINUOUS), MOUNTAIN (DASHED), and VALLEY (DASHDOT), view the Z-offset 3D shell in x04_artifact.glb, or inspect the millimeter mesh in x04_artifact.3mf.
+- **ES-MX**: Kit de Inspección Abierto (Inkscape / QCAD / LibreCAD + Blender): Abre x04_artifact.dxf en un visor CAD 2D para revisar las capas CUT (CONTINUOUS), MOUNTAIN (DASHED) y VALLEY (DASHDOT), inspecciona la carcasa 3D con desplazamiento en Z en x04_artifact.glb o abre la malla en milímetros en x04_artifact.3mf.
 
 ## 3. Tool-Neutral Agent Packet & Security Boundary (`security-runtime`)
 1. **Generate Deterministic 3D Artifacts Locally**: Run `python skills/toolchain/x04/make_x04.py` inside the repository working directory to emit `src/toolchain/x04/files/x04_artifact.*` and `manifest.json`.
@@ -31,15 +31,16 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 3. **Security Boundary (`security-runtime`)**: Never grant an AI agent or CAD MCP server shell execution, home-directory access, or outbound network scope when inspecting 3D binaries. Restrict file operations strictly to the project workspace directory.
 
 ## 4. Deterministic Verification & Falsification Rules
-1. Kawasaki–Justin Alternating Angle Invariant: At every interior degree-4 vertex with consecutive sector angles (α_1, α_2, α_3, α_4), flat-foldability requires α_1 − α_2 + α_3 − α_4 = 0° (α_1 + α_3 = α_2 + α_4 = 180°).
-2. Maekawa Mountain–Valley Parity Invariant: At every flat-foldable interior vertex, the difference between Mountain (M) and Valley (V) creases must satisfy |M − V| = 2.
-3. Cavalieri Thickened-Shell Volume Identity: The 3D divergence-theorem volume of the z-offset corrugated manifold must equal A_xy · h = 144,000.0 mm³ with Euler characteristic χ = 2.
+1. Educational Non-Design Boundary: This folio is an explanation, not a design method, and none of its numbers or files may be used on a real structure.
+2. Kawasaki–Justin Alternating Angle Invariant: At the interior degree-4 DXF vertex with cyclic sector angles (α_1, α_2, α_3, α_4), flat-foldability requires α_1 − α_2 + α_3 − α_4 = 0°.
+3. Maekawa Mountain–Valley Parity Invariant: At the interior degree-4 DXF vertex, Mountain (M) and Valley (V) creases must satisfy |M − V| = 2.
+4. Cavalieri Z-Offset Volume Identity: For the vertical +Z offset 3D tile, signed mesh volume in GLB and 3MF must match A_xy · h = 24,000.0 × 6.0 = 144,000.0 mm³ with χ = 2.
 
 ## 5. 4-Stage Geometry & Verification Pipeline
-- Stage 1: Degree-4 Crease Kinematics & Kawasaki–Maekawa Synthesis — Assign parallelogram sector angles (γ = 78°, π − γ = 102°) and 3 Mountain + 1 Valley creases at each interior vertex so ∑(−1)^i α_i = 0° and |M − V| = 2.
-- Stage 2: Cavalieri Z-Offset Thickened Shell Construction — Offset the 3×3 folded lattice by h = 6.0 mm and stitch the 8 perimeter segments into a closed 18-vertex, 32-triangle watertight 2-manifold.
-- Stage 3: Layered ASCII DXF Toolpath Serialization — Write x04_artifact.dxf with explicit AC1015 header units (mm) and separate CUT (continuous), MOUNTAIN (dashed), and VALLEY (dash-dot) LINE entities.
-- Stage 4: Isometric Volume & Flat-Foldability Verification — Assert V_mesh = A_xy · h = 144,000.0 mm³, verify DXF layer completeness, and check that the planted-defect knockout rejects corrupted crease topology.
+- Stage 1: Flat DXF Crease Synthesis — Emit 12 R2000 LINE entities (AC1015, $INSUNITS = 4 mm) on CUT (8), MOUNTAIN (3), and VALLEY (1) layers with 78°/102° sector angles at the interior degree-4 vertex so ∑(−1)^{i−1} α_i = 0° and |M − V| = 2.
+- Stage 2: Cavalieri Z-Offset 3D Tile — Offset the 3×3 corrugated grid (dx = 80 mm, dy = 75 mm, zigzag_x = 18 mm, fold_z = 22 mm) vertically by h = 6.0 mm and stitch the perimeter into an 18-vertex, 48-edge, 32-triangle closed 2-manifold (χ = 2).
+- Stage 3: Multi-Format Serialization — Write x04_artifact.glb, x04_artifact.3mf (mm), x04_artifact.dxf, and manifest.json with SHA-256 digests and educational boundary metadata.
+- Stage 4: Byte-Level & Planted-Defect Verification — Check SHA-256 hashes, GLB and 3MF manifoldness and volume (144,000.0 mm³), parsed DXF Kawasaki/Maekawa checks, plus in-memory Triangle-0 flip, malformed 3MF XML, and +6° Kawasaki knockouts.
 
 ## 6. Verified Reference Telemetry (T0/T1)
 - **Kawasaki Alternating Sum**: `78° − 102° + 102° − 78° = 0°`
@@ -49,10 +50,10 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ## 7. Exact T0–T3 Truth Boundary
 ### Verified Geometry in Repository Today (T0/T1)
-- Deterministic generator (skills/toolchain/x04/make_x04.py) emitting synchronized 3D (x04_artifact.glb, x04_artifact.3mf) and 2D (x04_artifact.dxf) files.
-- Stdlib verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py) checking Kawasaki–Justin angle sum, Maekawa parity, Cavalieri volume (144,000.0 mm³), DXF layer structure, and planted-defect knockout.
-- Small-studio fabrication SKILL.md companion with laser-cutter/CNC layer conventions and boundary rules.
+- Deterministic generator (skills/toolchain/x04/make_x04.py) emitting x04_artifact.glb, x04_artifact.3mf, x04_artifact.dxf, and manifest.json.
+- Stdlib verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py) checking SHA-256 hashes, GLB/3MF watertightness and 144,000.0 mm³ volume, parsed DXF layers/Kawasaki sum/Maekawa parity, and planted-defect knockouts.
+- Companion SKILL.md listing file commands, verification rules, and the non-design boundary.
 
 ### Educational Boundary & Edition 2 Horizon (T2/T3)
 - Educational Geometry Boundary: Every file on this page is an educational artifact; nothing is certified as load-bearing, printable, safe, or fit for any purpose.
-- Future Edition 2 Extensions: Curved-crease origami ruling synthesis and thick-panel Bennett linkage offset hinges.
+- Future Edition 2 Extensions: Synchronizing the 3D zigzag angle with the 2D DXF sector angle and modeling thick-panel offset hinges.
