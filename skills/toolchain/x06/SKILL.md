@@ -11,7 +11,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 > **Frontera Educativa Fija (`ES-MX`):** Cada archivo en esta página es un artefacto educativo generado por el script que lo acompaña. Nada aquí está certificado como estructural, imprimible, seguro ni apto para ningún propósito. El verificador comprueba la geometría, no la aptitud.
 
 ## 1. Governing Law, Open Standard & Canonical URL
-- **Toolbox Folio**: `X.06` (`TOOL-PHYS-MATH-1` · `REV 1.0`, Redated `2026-11-08`)
+- **Toolbox Folio**: `X.06` (`TOOL-PHYS-MATH-1` · `REV 1.1`, Redated `2026-12-22`)
 - **Canonical URL**: https://informatico.ai/toolchain/x06/ (Spanish: https://informatico.ai/es-mx/toolchain/x06/)
 - **Track Badge**: TOOLBOX X.06 · GENUS-1 METAMATERIAL UNIT CELL (χ = 0 · β₁ = 2 · GLB · 3MF · STEP)
 - **Reference Standard / Repository**: [GUDHI Library (MIT/GPL Topological Data Analysis)](https://gudhi.inria.fr/)
@@ -31,9 +31,9 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 3. **Security Boundary (`security-runtime`)**: Never grant an AI agent or CAD MCP server shell execution, home-directory access, or outbound network scope when inspecting 3D binaries. Restrict file operations strictly to the project workspace directory.
 
 ## 4. Deterministic Verification & Falsification Rules
-1. Toroidal Euler–Poincaré Invariant: For a single connected closed orientable 2-manifold of genus g = 1, the vertex, edge, and face counts must satisfy χ = V − E + F = 2 − 2g = 0 and 3F = 2E.
-2. Divergence Void-Subtraction Identity: Reversing the winding of the inner channel walls so normals point into the void must yield exact signed volume V = (L_o² − L_i²) H = 349,440.0 mm³.
-3. Planted-Defect Topological Sensitivity: Flipping any single triangle on the annular terrace or inner channel wall must immediately break half-edge closure and fail verify_x06.
+1. Toroidal Euler–Poincaré Invariant: For a single connected closed orientable 2-manifold of genus g = 1, the vertex, edge, and face counts satisfy χ = V − E + F = 2 − 2g = 0 and 3F = 2E.
+2. Divergence Void-Subtraction Identity: Orienting the inner channel walls so normals point into the void yields signed volume V = (L_o² − L_i²) H = 349,440.0 mm³.
+3. Planted-Defect Orientation Check: Flipping triangle 0 breaks half-edge orientation consistency and signed volume, causing verify_x06 to fail.
 
 ## 5. 4-Stage Geometry & Verification Pipeline
 - Stage 1: Outer Block & Pierced Channel Ring Construction — Place 8 outer vertices (±40, ±40, ±30 mm) and 8 inner channel vertices (±12, ±12, ±30 mm).
