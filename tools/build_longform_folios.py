@@ -5444,7 +5444,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-city-tool">
 {render_masthead(rel_res, "toolchain", lang)}
-{render_contents_dialog(rel_res, catalog, slug)}
+{render_contents_dialog(rel_res, catalog, slug, "toolchain")}
   <main id="main" class="tp-shell" tabindex="-1">
   <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
     <ol class="tp-breadcrumb-list">

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "tool": "c01",
+  "slug": "rooftop-solar-yield",
+  "output_unit": "kWh/yr",
+  "coefficients": {
+    "stc_irradiance_kw_per_m2": {
+      "value": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "unit": "kW/m²",
+      "source_label": "European Commission JRC, PVGIS 5 User Manual (PVGIS 5.3), Section 4.1",
+      "source_url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "conditions": "Standard Test Conditions (STC): constant 1,000 W/m² (1.0 kW/m²) solar irradiation in the plane of the array at 25 °C array temperature (peak power in kWp = module area in m² * conversion efficiency in % / 100)."
+    },
+    "thermal_irradiance_loss_low": {
+      "value": 0.08,
+      "min": 0.08,
+      "max": 0.154,
+      "unit": "fraction",
+      "source_label": "European Commission JRC, PVGIS 5 User Manual Section 4.1 and Alyami et al. (2025), PLOS ONE 20(3):e0318786, Abstract and Section 4.5",
+      "source_url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "conditions": "8% generic temperature power loss for temperate climates in PVGIS 5.3 Section 4.1, matching the 8% lower end of simulated rooftop PV temperature and low-irradiance losses (8% to 15.4%, reported separately from 2.47%–2.71% angular and 0.84%–1.36% spectral losses) across five Saudi Arabian cities in four warm-to-extremely-hot ASHRAE climate zones (0B–3B) in Alyami et al. (2025)."
+    },
+    "thermal_irradiance_loss_high": {
+      "value": 0.154,
+      "min": 0.08,
+      "max": 0.154,
+      "unit": "fraction",
+      "source_label": "Alyami et al. (2025), PLOS ONE 20(3):e0318786 (DOI 10.1371/journal.pone.0318786, PMC11906090), Abstract and Section 4.5",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906090/fullTextXML",
+      "conditions": "15.4% upper end of simulated rooftop PV temperature and low-irradiance losses (8% to 15.4%, reported separately from 2.47%–2.71% angular and 0.84%–1.36% spectral losses) for 19.5% monocrystalline silicon rooftop modules tilted at site latitude (17°–30°) facing south across five Saudi Arabian cities in four cooling-dominated ASHRAE climate zones (0B–3B)."
+    }
+  },
+  "inputs": {
+    "roof_area_m2": {
+      "label_en": "Total roof area",
+      "label_es": "Área total del techo",
+      "unit": "m²",
+      "min": 10.0,
+      "max": 50000.0,
+      "step": 1.0,
+      "default": null,
+      "bounds_note": "Calculator input guard for a single building roof (10 m² holds 1 kWp at the 10% thin-film baseline in Joshi et al. 2021; larger campuses should sum individual roofs after checking each structure).",
+      "guard_en": "Total roof area must stay between 10 and 50,000 m² so the estimate represents one building roof rather than a sub-panel patch or a district aggregate.",
+      "guard_es": "El área total del techo debe estar entre 10 y 50,000 m² para representar el techo de un edificio y no una fracción menor a un kilovatio pico ni un distrito completo."
+    },
+    "usable_roof_pct": {
+      "label_en": "Share of roof area that can hold unshaded panels",
+      "label_es": "Porcentaje del techo donde caben paneles sin sombra",
+      "unit": "%",
+      "min": 5.0,
+      "max": 95.0,
+      "step": 1.0,
+      "default": null,
+      "bounds_note": "User-supplied site value (no global building-specific default exists, per Joshi et al. 2021 Limitations; calculator accepts 5% to 95% to exclude zero-area roofs and allow perimeter/clamp clearance).",
+      "guard_en": "Share of roof area that can hold unshaded panels must stay between 5% and 95% because every roof needs perimeter, access, and mounting-clamp clearance and cannot exceed physical roof area.",
+      "guard_es": "El porcentaje del techo donde caben paneles sin sombra debe estar entre 5 % y 95 % porque todo techo requiere separación perimetral, pasos de mantenimiento y herrajes de montaje."
+    },
+    "in_plane_irradiation_kwh_m2_yr": {
+      "label_en": "Annual solar irradiation on the panel plane",
+      "label_es": "Irradiación solar anual en el plano de los paneles",
+      "unit": "kWh/(m²·yr)",
+      "min": 600.0,
+      "max": 2600.0,
+      "step": 10.0,
+      "default": null,
+      "bounds_note": "User-supplied local climate value from a multi-year solar radiation database such as PVGIS-SARAH3, PVGIS-NSRDB, or PVGIS-ERA5; calculator accepts 600 to 2,600 kWh/(m²·yr) across inhabited terrestrial climates.",
+      "guard_en": "Annual solar irradiation on the panel plane must stay between 600 and 2,600 kWh/(m²·yr), matching inhabited terrestrial annual tilted irradiation totals.",
+      "guard_es": "La irradiación solar anual en el plano de los paneles debe estar entre 600 y 2,600 kWh/(m²·año), dentro de los totales terrestres anuales sobre planos inclinados."
+    },
+    "module_efficiency_pct": {
+      "label_en": "Panel conversion efficiency at Standard Test Conditions",
+      "label_es": "Eficiencia de conversión del panel en condiciones estándar (STC)",
+      "unit": "%",
+      "min": 10.0,
+      "max": 24.0,
+      "step": 0.1,
+      "default": 19.5,
+      "source_label": "Alyami et al. (2025), PLOS ONE 20(3):e0318786 (DOI 10.1371/journal.pone.0318786, PMC11906090), Table 2 (19.5% mono-Si); STC defined in JRC PVGIS 5.3 Sec. 4.1; lower bound 10.0% from Joshi et al. (2021) Methods",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906090/fullTextXML",
+      "conditions": "19.5% rated conversion efficiency of a 144-cell (430 W) commercial monocrystalline silicon rooftop module (Alyami et al. 2025, Table 2; Standard Test Conditions of 1,000 W/m² and 25 °C defined in JRC PVGIS 5.3 Section 4.1); replace with your module datasheet efficiency (10% thin-film baseline to 24% commercial crystalline modules).",
+      "guard_en": "Panel conversion efficiency at Standard Test Conditions must stay between 10.0% and 24.0% (from the 10% thin-film baseline in Joshi et al. 2021 to commercial single-junction rooftop modules).",
+      "guard_es": "La eficiencia de conversión del panel en condiciones estándar debe estar entre 10.0 % y 24.0 % (desde la base de película delgada de 10 % en Joshi et al. 2021 hasta módulos comerciales para techo)."
+    },
+    "system_loss_pct": {
+      "label_en": "Non-temperature balance-of-system losses (inverter, cables, dirt, aging)",
+      "label_es": "Pérdidas del sistema no térmicas (inversor, cables, suciedad, envejecimiento)",
+      "unit": "%",
+      "min": 5.0,
+      "max": 35.0,
+      "step": 0.5,
+      "default": 14.0,
+      "source_label": "European Commission JRC, PVGIS 5 User Manual (PVGIS 5.3), Section 4.1 (System loss)",
+      "source_url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "conditions": "14% default overall grid-connected system losses in PVGIS 5.3 Section 4.1 covering cables, power inverters, dirt, occasional snow, and gradual multi-year module power loss (separate from temperature and low-irradiance losses).",
+      "guard_en": "Non-temperature balance-of-system losses must stay between 5.0% and 35.0% for grid-connected inverters, wiring, soiling, and multi-year degradation.",
+      "guard_es": "Las pérdidas del sistema no térmicas deben estar entre 5.0 % y 35.0 % para inversores conectados a la red, cableado, suciedad y degradación acumulada."
+    }
+  }
+}
