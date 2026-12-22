@@ -190,4 +190,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive quarter-wave layer impedance comparator showing transmittance peak at the geometric mean.",
         "aria_es": "Comparador interactivo de impedancia de cuarto de onda mostrando el pico de transmisión en la media geométrica.",
     },
+    "how-to-trust-this": {
+        "archetype": "stepper",
+        "kicker_en": "Provenance DAG · Planted-Defect Cinema & Proof Gates",
+        "kicker_es": "Grafo de Procedencia · Compuertas con Defectos Sembrados",
+        "title_en": "Trip Any Single Gate — Watch the Receipt Fail Closed",
+        "title_es": "Dispara Cualquier Compuerta — Mira Fallar el Recibo",
+        "prompt_en": "Slide particle diameter across the 110 nm pore cutoff and toggle planted cinema/proof defects to inspect which deterministic gate vetoes the frame.",
+        "prompt_es": "Desliza el diámetro sobre el corte de 110 nm y activa defectos sembrados de cine o prueba para ver qué compuerta determinista veta el cuadro.",
+        "aria_en": "Interactive four-gate provenance DAG and planted-defect sandbox separating Lean 4 proofs from transport sweeps.",
+        "aria_es": "Grafo interactivo de procedencia de cuatro compuertas y simulador de defectos sembrados separando Lean 4 de barridos de transporte.",
+    },
 }
