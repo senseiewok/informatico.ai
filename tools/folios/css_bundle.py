@@ -946,9 +946,15 @@ REVAMP_CSS = r"""
   }
 
   @media (max-width: 860px) {
-    .tp-body .tp-act-jump-bar {
-      mask-image: linear-gradient(to right, var(--tp-ink) 85%, transparent);
-      padding-right: 2rem;
+    .tp-body .tp-act-jump-bar::after {
+      content: "";
+      position: sticky;
+      right: 0;
+      flex: 0 0 2.5rem;
+      margin-left: -2.5rem;
+      align-self: stretch;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, var(--tp-stone) 85%);
     }
   }
 
