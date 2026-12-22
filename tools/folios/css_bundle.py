@@ -125,7 +125,7 @@ REVAMP_CSS = r"""
     transform: translateY(-50%);
   }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1279px) {
     .tp-masthead-slim .tp-nav {
       display: none;
     }
@@ -243,12 +243,12 @@ REVAMP_CSS = r"""
     outline: none;
   }
 
-  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1180px and below). */
+  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1279px and below). */
   .tp-contents-sections {
     display: none;
   }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1279px) {
     .tp-contents-sections:not([hidden]) {
       display: block;
       margin-bottom: 1.25rem;

@@ -665,11 +665,11 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                     self.assertEqual(errors, [], f"Console/Page errors on atlas/ {vp_name}: {errors}")
                     context.close()
 
-                # Verify paired masthead breakpoint (1180px) on EN and ES-MX:
-                # 985px & 1180px hide inline nav, keep Dark button inside viewport, and reveal sections in Contents dialog.
+                # Verify paired masthead breakpoint (1279px) on EN and ES-MX:
+                # 985px, 1240px & 1279px hide inline nav, keep Dark button inside viewport, and reveal sections in Contents dialog.
                 # 1280px displays inline nav cleanly with Dark button inside viewport.
                 for route in ("atlas/", "es-mx/atlas/"):
-                    for w in (985, 1180, 1280):
+                    for w in (985, 1240, 1279, 1280):
                         context = browser.new_context(viewport={"width": w, "height": 800}, device_scale_factor=2)
                         page = context.new_page()
                         page.goto(self.base_url + route, wait_until="networkidle")
@@ -678,7 +678,7 @@ class FrontierAtlasBrowserTests(unittest.TestCase):
                         dark_btn = page.locator("#tp-blueprint-toggle").bounding_box()
                         self.assertIsNotNone(dark_btn, f"{route} {w}px missing Dark button")
                         self.assertLessEqual(dark_btn["x"] + dark_btn["width"], w, f"{route} {w}px Dark button clips viewport: {dark_btn}")
-                        if w <= 1180:
+                        if w <= 1279:
                             self.assertFalse(nav_visible, f"{route} {w}px expected inline nav hidden")
                             page.click(".tp-contents-btn")
                             page.wait_for_selector(".tp-contents[open]")
