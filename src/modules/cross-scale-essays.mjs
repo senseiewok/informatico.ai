@@ -3505,6 +3505,293 @@ function initDampingResonanceSieve(root) {
   render();
 }
 
+function initImpedanceBraggSieve(root) {
+  const zmInput = root.querySelector('[data-cs-input="slab_zm"]');
+  const phInput = root.querySelector('[data-cs-input="phase_frac"]');
+  const nInput = root.querySelector('[data-cs-input="bragg_n"]');
+  const zbBtn = root.querySelector("[data-cs-zbmode]");
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const svgEl = root.querySelector(".tp-essay-svg");
+  const statusEl = root.querySelector("[data-cs-status]");
+
+  const qwCurve = root.querySelector("[data-ib-qw-curve]");
+  const qwDot = root.querySelector("[data-ib-qw-dot]");
+  const sbBand = root.querySelector("[data-ib-sb-band]");
+  const tauCurve = root.querySelector("[data-ib-tau-curve]");
+  const tauDot = root.querySelector("[data-ib-tau-dot]");
+  const stokesLine = root.querySelector("[data-ib-stokes-line]");
+  const braggCurve = root.querySelector("[data-ib-bragg-curve]");
+  const braggDot = root.querySelector("[data-ib-bragg-dot]");
+
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  const Z1 = 1.0;
+  const Z2 = 9.0;
+  const ZA = 1.0;
+  const Z0 = 1.0;
+  const T_FLOOR = 0.90;
+  const T_CEIL = 0.05;
+  const ZB_MODES = [
+    { zb: 2.0, frac: "1/9" },
+    { zb: 3.0, frac: "1/4" },
+    { zb: 4.0, frac: "9/25" },
+  ];
+  let zbIdx = 0;
+  let knockout = false;
+
+  const clampNum = (raw, lo, hi, fb) => {
+    if (raw === null || raw === undefined || String(raw).trim() === "") return fb;
+    const v = Number(raw);
+    if (!Number.isFinite(v)) return fb;
+    return Math.min(hi, Math.max(lo, v));
+  };
+
+  const slabTrans = (zm, delta) => {
+    const c = Math.cos(delta);
+    const s = Math.sin(delta);
+    const den = ((Z1 + Z2) * (Z1 + Z2)) * (c * c) + ((zm + (Z1 * Z2) / zm) ** 2) * (s * s);
+    return (4.0 * Z1 * Z2) / den;
+  };
+
+  const floquetTau = (zb, delta) => {
+    const s = Math.sin(delta);
+    return 1.0 - (((ZA + zb) * (ZA + zb)) / (2.0 * ZA * zb)) * (s * s);
+  };
+
+  const braggTrans = (zb, nb, delta) => {
+    const c = Math.cos(delta);
+    const s = Math.sin(delta);
+    const m00 = c * c - (ZA / zb) * (s * s);
+    const m01i = (ZA + zb) * c * s;
+    const m10i = (1.0 / ZA + 1.0 / zb) * c * s;
+    const m11 = c * c - (zb / ZA) * (s * s);
+    const tau = 0.5 * (m00 + m11);
+    let uPrev = 0.0;
+    let uCurr = 1.0;
+    if (nb > 1) {
+      for (let k = 1; k < nb; k += 1) {
+        const uNext = 2.0 * tau * uCurr - uPrev;
+        uPrev = uCurr;
+        uCurr = uNext;
+      }
+    }
+    const uN1 = nb === 1 ? 1.0 : uCurr;
+    const uN2 = nb === 1 ? 0.0 : uPrev;
+    const a00 = uN1 * m00 - uN2;
+    const a11 = uN1 * m11 - uN2;
+    const a01i = uN1 * m01i;
+    const a10i = uN1 * m10i;
+    const re = a00 + a11;
+    const im = a01i / Z0 + a10i * Z0;
+    return 4.0 / (re * re + im * im);
+  };
+
+  const stokesTrans = (zb, nb) => {
+    const rS = ((zb - ZA) * (zb - ZA)) / ((ZA + zb) * (ZA + zb));
+    return (1.0 - rS) / (1.0 + (2 * nb - 1) * rS);
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    if (svgEl) {
+      const aria = svgEl.getAttribute(isEs ? "data-aria-es" : "data-aria-en");
+      if (aria) svgEl.setAttribute("aria-label", aria);
+    }
+    const zm = clampNum(zmInput ? zmInput.value : 5.0, 0.5, 10.0, 5.0);
+    const uPhase = clampNum(phInput ? phInput.value : 0.5, 0.0, 1.0, 0.5);
+    const nb = Math.round(clampNum(nInput ? nInput.value : 4, 1, 8, 4));
+    const zbCfg = ZB_MODES[zbIdx];
+    const zb = zbCfg.zb;
+    const delta = uPhase * Math.PI;
+
+    // Zone 1: lossless slab T(delta)
+    const tSlab = slabTrans(zm, delta);
+    const rSlab = 1.0 - tSlab;
+    const isArithQw = Math.abs(zm - 5.0) < 0.01 && Math.abs(uPhase - 0.5) < 0.01;
+    const tShown = (knockout && isArithQw) ? 1.0 : tSlab;
+    const qwPass = tSlab >= T_FLOOR;
+
+    const qwPts = [];
+    for (let i = 0; i <= 60; i += 1) {
+      const u = i / 60.0;
+      const qx = 32.0 + u * 228.0;
+      const qy = 250.0 - slabTrans(zm, u * Math.PI) * 202.0;
+      qwPts.push(`${qx.toFixed(1)},${qy.toFixed(1)}`);
+    }
+    if (qwCurve) {
+      qwCurve.setAttribute("points", qwPts.join(" "));
+      qwCurve.setAttribute("stroke", qwPass ? "var(--tp-verdigris)" : "var(--tp-prussian)");
+    }
+    if (qwDot) {
+      qwDot.setAttribute("cx", (32.0 + uPhase * 228.0).toFixed(1));
+      qwDot.setAttribute("cy", (250.0 - tShown * 202.0).toFixed(1));
+      qwDot.setAttribute("fill", ((knockout && isArithQw) || !qwPass) ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    // Zone 2: Floquet half-trace tau(delta)
+    const tauVal = floquetTau(zb, delta);
+    const inStop = tauVal < -1.0;
+    const hwU = Math.asin((zb - ZA) / (ZA + zb)) / Math.PI;
+    if (sbBand) {
+      sbBand.setAttribute("x", (304.0 + (0.5 - hwU) * 232.0).toFixed(1));
+      sbBand.setAttribute("width", (2.0 * hwU * 232.0).toFixed(1));
+    }
+    const tauPts = [];
+    for (let i = 0; i <= 48; i += 1) {
+      const u = i / 48.0;
+      const tv = Math.max(-2.2, floquetTau(zb, u * Math.PI));
+      const tx = 304.0 + u * 232.0;
+      const ty = 42.0 + ((1.2 - tv) / 3.4) * 86.0;
+      tauPts.push(`${tx.toFixed(1)},${ty.toFixed(1)}`);
+    }
+    if (tauCurve) tauCurve.setAttribute("points", tauPts.join(" "));
+    if (tauDot) {
+      tauDot.setAttribute("cx", (304.0 + uPhase * 232.0).toFixed(1));
+      tauDot.setAttribute("cy", (42.0 + ((1.2 - Math.max(-2.2, tauVal)) / 3.4) * 86.0).toFixed(1));
+      tauDot.setAttribute("fill", inStop ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    // Zone 3: Bragg spectrum T_N(delta) vs incoherent Stokes
+    const tBragg = braggTrans(zb, nb, delta);
+    const tStokes = stokesTrans(zb, nb);
+    const ratioSC = tBragg > 1e-12 ? (tStokes / tBragg) : 0.0;
+    const braggPass = tBragg <= T_CEIL;
+
+    const braggPts = [];
+    for (let i = 0; i <= 60; i += 1) {
+      const u = i / 60.0;
+      const bx = 304.0 + u * 232.0;
+      const by = 276.0 - Math.min(1.0, Math.max(0.0, braggTrans(zb, nb, u * Math.PI))) * 88.0;
+      braggPts.push(`${bx.toFixed(1)},${by.toFixed(1)}`);
+    }
+    if (braggCurve) braggCurve.setAttribute("points", braggPts.join(" "));
+    const ySt = 276.0 - tStokes * 88.0;
+    if (stokesLine) {
+      stokesLine.setAttribute("y1", ySt.toFixed(1));
+      stokesLine.setAttribute("y2", ySt.toFixed(1));
+    }
+    if (braggDot) {
+      const yDot = 276.0 - (knockout ? tStokes : tBragg) * 88.0;
+      braggDot.setAttribute("cx", (304.0 + uPhase * 232.0).toFixed(1));
+      braggDot.setAttribute("cy", yDot.toFixed(1));
+      braggDot.setAttribute("fill", (knockout || !braggPass) ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (zbBtn) {
+      zbBtn.setAttribute("data-cs-zbmode", String(zb));
+      zbBtn.setAttribute("aria-pressed", String(zb > 2));
+      zbBtn.textContent = isEs
+        ? `Contraste Bragg: Z_B / Z_A = ${zb} (R_single = ${zbCfg.frac}) ⇄ Cambiar`
+        : `Bragg Contrast: Z_B / Z_A = ${zb} (R_single = ${zbCfg.frac}) ⇄ Cycle`;
+    }
+
+    if (reads.slab_zm) {
+      const tag = Math.abs(zm - 3.0) < 0.05
+        ? (isEs ? " (media geom.)" : " (geom. mean)")
+        : (Math.abs(zm - 5.0) < 0.05 ? (isEs ? " (media aritm.)" : " (arith. mean)") : "");
+      reads.slab_zm.textContent = `${zm.toFixed(1)}${tag}`;
+    }
+    if (reads.phase_frac) {
+      const pTag = Math.abs(uPhase - 0.5) < 0.01 ? " (λ/4)" : (Math.abs(uPhase - 1.0) < 0.01 ? " (λ/2)" : "");
+      reads.phase_frac.textContent = `${uPhase.toFixed(2)} π${pTag}`;
+    }
+    if (reads.bragg_n) {
+      reads.bragg_n.textContent = isEs ? `${nb} (${2 * nb} caras activas)` : `${nb} (${2 * nb} active faces)`;
+    }
+
+    if (reads.qw_svg) {
+      reads.qw_svg.textContent = (knockout && isArithQw)
+        ? (isEs ? `DEFECTO: asume T = 1.0000 (oculta ${tSlab.toFixed(4)})` : `DEFECT: assumes T = 1.0000 (hides ${tSlab.toFixed(4)})`)
+        : `T = ${tSlab.toFixed(4)} · R = ${rSlab.toFixed(4)} (Z_m = ${zm.toFixed(1)})`;
+    }
+    if (reads.tau_svg) {
+      const bTag = inStop ? (isEs ? "BANDA PROH." : "STOP BAND") : (isEs ? "BANDA PASO" : "PASS BAND");
+      reads.tau_svg.textContent = `τ = ${tauVal.toFixed(3)} (${bTag} · Z_B/Z_A = ${zb})`;
+    }
+    if (reads.bragg_svg) {
+      reads.bragg_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: Stokes = ${tStokes.toFixed(3)} (oculta ${tBragg.toFixed(4)})` : `DEFECT: Stokes = ${tStokes.toFixed(3)} (hides ${tBragg.toFixed(4)})`)
+        : `T_${nb} = ${tBragg.toFixed(4)} · Stokes = ${tStokes.toFixed(3)} (${ratioSC.toFixed(2)}×)`;
+    }
+
+    if (reads.qw_gate) {
+      if (knockout && isArithQw) {
+        reads.qw_gate.textContent = isEs
+          ? `T = 1.0000 ≥ 0.90 (FALSO PASE · real ${tSlab.toFixed(4)})`
+          : `T = 1.0000 ≥ 0.90 (FALSE-PASS · true ${tSlab.toFixed(4)})`;
+      } else {
+        const pf = qwPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+        reads.qw_gate.textContent = `T = ${tSlab.toFixed(4)} ${qwPass ? "≥" : "<"} 0.90 (${pf} · R = ${(rSlab * 100).toFixed(2)}%)`;
+      }
+    }
+    if (reads.tau_gate) {
+      reads.tau_gate.textContent = inStop
+        ? (isEs ? `τ = ${tauVal.toFixed(3)} < -1 (EN BANDA PROHIBIDA)` : `τ = ${tauVal.toFixed(3)} < -1 (IN STOP BAND)`)
+        : (isEs ? `τ = ${tauVal.toFixed(3)} ≥ -1 (EN BANDA DE PASO)` : `τ = ${tauVal.toFixed(3)} ≥ -1 (IN PASS BAND)`);
+    }
+    if (reads.bragg_gate) {
+      if (knockout) {
+        reads.bragg_gate.textContent = isEs
+          ? `Stokes = ${tStokes.toFixed(4)} (oculta coherente ${tBragg.toFixed(4)})`
+          : `Stokes = ${tStokes.toFixed(4)} (hides coherent ${tBragg.toFixed(4)})`;
+      } else {
+        const pf = braggPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+        reads.bragg_gate.textContent = isEs
+          ? `T_${nb} = ${tBragg.toFixed(4)} ${braggPass ? "≤" : ">"} 0.05 (${pf} · ${ratioSC.toFixed(2)}× frente a Stokes)`
+          : `T_${nb} = ${tBragg.toFixed(4)} ${braggPass ? "≤" : ">"} 0.05 (${pf} · ${ratioSC.toFixed(2)}× vs Stokes)`;
+      }
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        if (isArithQw) {
+          statusEl.textContent = isEs
+            ? `Defecto plantado activo: la media aritmética Z_m = 5 finge ajuste perfecto en lugar de T = ${tSlab.toFixed(4)}, y el proxy incoherente de Stokes (${tStokes.toFixed(4)}) oculta la banda coherente T_${nb} = ${tBragg.toFixed(4)}.`
+            : `Planted defect active: arithmetic-mean Z_m = 5 fakes zero reflection instead of T = ${tSlab.toFixed(4)}, and the incoherent Stokes proxy (${tStokes.toFixed(4)}) hides coherent Bragg T_${nb} = ${tBragg.toFixed(4)}.`;
+        } else {
+          statusEl.textContent = isEs
+            ? `Defecto plantado activo (Compuerta 3): la lámina muestra su valor real T = ${tSlab.toFixed(4)} en Z_m = ${zm.toFixed(1)}, mientras el proxy incoherente de Stokes (${tStokes.toFixed(4)}) oculta la banda coherente T_${nb} = ${tBragg.toFixed(4)}.`
+            : `Planted defect active (Gate 3): slab shows true T = ${tSlab.toFixed(4)} at Z_m = ${zm.toFixed(1)}, while the incoherent Stokes proxy (${tStokes.toFixed(4)}) hides coherent Bragg T_${nb} = ${tBragg.toFixed(4)}.`;
+        }
+        statusEl.setAttribute("data-state", "defect");
+      } else if (!qwPass || !braggPass) {
+        statusEl.textContent = isEs
+          ? `Estado actual: lámina Z_m = ${zm.toFixed(1)} en ${uPhase.toFixed(2)}π da T = ${tSlab.toFixed(4)} (desnuda 0.3600); pila Bragg N = ${nb} (Z_B/Z_A = ${zb}) da T_${nb} = ${tBragg.toFixed(4)} frente a Stokes ${tStokes.toFixed(4)}.`
+          : `Live readout: slab Z_m = ${zm.toFixed(1)} at ${uPhase.toFixed(2)}π yields T = ${tSlab.toFixed(4)} (bare 0.3600); Bragg stack N = ${nb} (Z_B/Z_A = ${zb}) yields T_${nb} = ${tBragg.toFixed(4)} vs. Stokes ${tStokes.toFixed(4)}.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Ambas compuertas en régimen objetivo: lámina en T = ${tSlab.toFixed(4)} ≥ 0.90 y espejo Bragg en banda prohibida T_${nb} = ${tBragg.toFixed(4)} ≤ 0.05 (${ratioSC.toFixed(2)}× por debajo de Stokes).`
+          : `Both gates in target regime: slab at T = ${tSlab.toFixed(4)} ≥ 0.90 and Bragg mirror in stop band T_${nb} = ${tBragg.toFixed(4)} ≤ 0.05 (${ratioSC.toFixed(2)}× below Stokes).`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [zmInput, phInput, nInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (zbBtn) {
+    zbBtn.addEventListener("click", () => {
+      zbIdx = (zbIdx + 1) % ZB_MODES.length;
+      render();
+    });
+  }
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -3526,6 +3813,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="conductance_sieve"]', initConductanceSieve);
   once('[data-cs-instrument="diffusive_lag_sieve"]', initDiffusiveLagSieve);
   once('[data-cs-instrument="damping_resonance_sieve"]', initDampingResonanceSieve);
+  once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
 }
 
 if (typeof document !== "undefined") {

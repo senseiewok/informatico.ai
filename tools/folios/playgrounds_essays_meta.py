@@ -179,4 +179,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive frame rigidity toy counting floppy zero modes versus constraints.",
         "aria_es": "Juguete interactivo de rigidez contando modos libres frente a restricciones.",
     },
+    "impedance-quarter-wave-bragg-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Wave Interference · Quarter-Wave Matching",
+        "kicker_es": "Interferencia · Ajuste de Cuarto de Onda",
+        "title_en": "Hit the Geometric Mean to Erase the Reflection",
+        "title_es": "Alcanza la Media Geométrica Para Borrar el Reflejo",
+        "prompt_en": "Slide the middle layer impedance between 1 and 9 at quarter-wave thickness and watch reflection vanish at 3, not at 5.",
+        "prompt_es": "Ajusta la impedancia de la capa intermedia entre 1 y 9 en cuarto de onda y mira anularse el reflejo en 3, no en 5.",
+        "aria_en": "Interactive quarter-wave layer impedance comparator showing transmittance peak at the geometric mean.",
+        "aria_es": "Comparador interactivo de impedancia de cuarto de onda mostrando el pico de transmisión en la media geométrica.",
+    },
 }

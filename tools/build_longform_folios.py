@@ -2818,7 +2818,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)" data-es="Ensayos Destacados entre Escalas · 16 Síntesis Independientes (ES.01–ES.16)">Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 17 Standalone Syntheses (ES.01–ES.17)" data-es="Ensayos Destacados entre Escalas · 17 Síntesis Independientes (ES.01–ES.17)">Cross-Scale Featured Essays · 17 Standalone Syntheses (ES.01–ES.17)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -3020,7 +3020,7 @@ def _png_sha8(name: str) -> str:
 _NUMBER_WORDS: dict[int, tuple[str, str]] = {
     6: ("six", "seis"), 7: ("seven", "siete"), 8: ("eight", "ocho"), 9: ("nine", "nueve"), 10: ("ten", "diez"),
     11: ("eleven", "once"), 12: ("twelve", "doce"), 13: ("thirteen", "trece"), 14: ("fourteen", "catorce"),
-    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"),
+    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"), 17: ("seventeen", "diecisiete"),
 }
 
 
@@ -7821,7 +7821,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.16)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.17)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
