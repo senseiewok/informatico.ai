@@ -33,6 +33,7 @@ from folios.timegravity import (  # noqa: E402
 )
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_timegravity_meta import TIMEGRAVITY_PLAYGROUNDS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from timegravity_kernel import (  # noqa: E402
     A_GPS, G0, G_NEWTON, GM_EARTH, R_EARTH, fall_two_bodies, gps_position_error_per_day_m, gps_schwarzschild_net, gps_terms,
     gps_uncertainty_budget, integrate, light_clock_dilation, poisson_radial,
@@ -3940,9 +3941,18 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         instrument = holonomy_soft_instrument(page)
     else:
         instrument = slope_instrument(page, rel_res)
+    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
+        _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
+        lt_poe = f'    <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
+        lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        lt_checks = f'    <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
+        lt_worked = f'    <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
-        instrument = f"""    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        instrument = f"""{lt_depth}{lt_poe}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(pg['title_en'])}" data-es="{a(pg['title_es'])}">{t(pg['title_es'] if es else pg['title_en'])}</h3>
@@ -3954,7 +3964,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
       <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
-    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}">
+{lt_gloss}{lt_checks}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
       <summary class="tp-deep-lab-summary">
         <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">{'Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas' if es else 'Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness'}</span>
         <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">{'Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría' if es else 'For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry'}</span>
@@ -3962,7 +3972,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-deep-lab-body">
 {instrument}
       </div>
-    </details>"""
+    </details>
+{lt_worked}{lt_json}"""
     ai_line = bi("p", page["ai_line_en"], page["ai_line_es"], "tg-ai-line") if page.get("ai_line_en") else ""
     order = bi("span", page["order_label_en"], page["order_label_es"])
     rt = bi("span", page["reading_time_en"], page["reading_time_es"])
