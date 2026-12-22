@@ -4320,8 +4320,10 @@ export function initPlateSolvers(scope = document) {
     physAtpInput.dataset.bound = "true";
     const updatePhys = () => {
       const slug = getActiveSlug() || "p01";
-      const v0 = parseFloat(physAtpInput.value) || 18.4;
-      const v1 = parseFloat(physVmInput.value) || -30.0;
+      const raw0 = parseFloat(physAtpInput.value);
+      const raw1 = parseFloat(physVmInput.value);
+      const v0 = Number.isFinite(raw0) ? raw0 : 18.4;
+      const v1 = Number.isFinite(raw1) ? raw1 : -30.0;
 
       const atpOut = document.getElementById("out-atp");
       const vmOut = document.getElementById("out-vm");
@@ -4388,8 +4390,8 @@ export function initPlateSolvers(scope = document) {
       if (slug === "p08") {
         // Folio P.08 law: 2 d sqrt(n_f^2 - sin^2 θ_i) = m λ, read in second order (m = 2).
         // The first slider is the viewing angle θ_i, the second the film thickness d.
-        const thetaDeg = v0;
-        const dNm = v1;
+        const thetaDeg = Math.min(75.0, Math.max(0.0, v0));
+        const dNm = Math.min(360.0, Math.max(140.0, v1));
         if (atpOut) atpOut.textContent = `θ_i = ${thetaDeg.toFixed(0)}°`;
         if (vmOut) vmOut.textContent = `d_film = ${dNm.toFixed(0)} nm`;
         if (inlineAtp) inlineAtp.textContent = `θ_i = ${thetaDeg.toFixed(0)}°`;
@@ -4399,10 +4401,22 @@ export function initPlateSolvers(scope = document) {
         const lam0 = (2.0 * dNm * nFilm) / order;
         const lamTheta = (2.0 * dNm * Math.sqrt(nFilm * nFilm - sinTheta * sinTheta)) / order;
         const dLam = lamTheta - lam0;
+        const dLamStr = Math.abs(dLam) < 0.05 ? "0.0" : dLam.toFixed(1).replace("-", "−");
         const visible = lam0 >= 380.0 && lam0 <= 780.0;
         if (effOut) effOut.textContent = `λ_peak = ${lam0.toFixed(0)} nm at 0° (m = 2)`;
-        if (ratioOut) ratioOut.textContent = `Δλ = ${dLam.toFixed(1).replace("-", "−")} nm (at θ_i = ${thetaDeg.toFixed(0)}°)`;
+        if (ratioOut) ratioOut.textContent = `Δλ = ${dLamStr} nm (at θ_i = ${thetaDeg.toFixed(0)}°)`;
         if (statusOut) statusOut.textContent = visible ? "PEAK IN VISIBLE BAND (MODEL)" : "PEAK OUTSIDE VISIBLE BAND (MODEL)";
+        const svgText = document.getElementById("tp-p08-lambda-text");
+        if (svgText) {
+          svgText.textContent = `Constructive Peak λ_peak = ${lam0.toFixed(0)} nm (m = 2) · Flop Shift Δλ = ${dLamStr} nm at ${thetaDeg.toFixed(0)}°`;
+        }
+        const rayIn = document.getElementById("tp-p08-ray-in");
+        const rayRef1 = document.getElementById("tp-p08-ray-ref1");
+        const rayRef2 = document.getElementById("tp-p08-ray-ref2");
+        const dx = 18.0 + 78.0 * sinTheta;
+        if (rayIn) rayIn.setAttribute("x1", (155.0 - dx).toFixed(1));
+        if (rayRef1) rayRef1.setAttribute("x2", (155.0 + dx).toFixed(1));
+        if (rayRef2) rayRef2.setAttribute("x2", (221.0 + dx).toFixed(1));
         return;
       }
       if (slug === "p09") {
@@ -4569,7 +4583,7 @@ export function initPlateSolvers(scope = document) {
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

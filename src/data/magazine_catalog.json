@@ -5156,7 +5156,7 @@
             "date": "2026-11-14",
             "edition": "REV 1.1",
             "opus": "Review: numbers recomputed by hand from the stated law by an independent reviewer.",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The numbers printed in REV 1.0 did not follow from the folio law: 245 nm gives 600 nm, not 588 nm, and the shift at 28° is −10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the colour descriptions match the computed wavelengths, and the page says that the law neglects the half-wave phase shift on reflection. The interactive lab had its two sliders swapped and is fixed."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The numbers printed in REV 1.0 did not follow from the folio law: 245 nm gives 600 nm, not 588 nm, and the shift at 28° is −10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the color descriptions match the computed wavelengths, and the page says that the law neglects the half-wave phase shift on reflection. The interactive lab had its two sliders swapped and is fixed."
           },
           {
             "date": "2026-11-02",
@@ -5225,7 +5225,7 @@
           "Stage 3 (Gonioapparent Automotive Blue-Shift Color Flop): Sweeping viewing angle θ_i from 0° to 65° along a curved car fender shrinks √(n_f² − sin²θ_i), shifting λ_peak blueward by about −42 nm for the 240 nm film.",
           "Stage 4 (Cook–Torrance Specular vs. Barragán Lambertian Limit): Low microfacet roughness (α_r = 0.04) concentrates metallic car highlights, while Barragán's calcite stucco (α_r = 0.88) scatters hue uniformly."
         ],
-        "subtitle": "How transverse electromagnetic waves (λ ∈ [380, 780] nm) produce angle-dependent color flop in TiO₂-mica automotive pearlescent finishes via Bragg interference vs. angle-invariant serenity in Luis Barragán's mineral lime walls.",
+        "subtitle": "How transverse electromagnetic waves across visible wavelengths from 380 to 780 nanometers produce angle-dependent color flop in titanium dioxide and mica automotive pearlescent finishes via Bragg interference, contrasted with angle-invariant serenity in Luis Barragán's mineral lime walls.",
         "title": "Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics",
         "volume": 4,
         "volume_code": "VOL. 04",
