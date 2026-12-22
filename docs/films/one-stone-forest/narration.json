@@ -1,0 +1,43 @@
+{
+  "N01": {
+    "text": "Hang a brass chain by both ends and gravity solves an equation no hand needs to guess.",
+    "status": "sourced",
+    "source": "Huerta 2006, doi:10.3763/asre.2006.4943",
+    "emotion": "curious, crisp"
+  },
+  "N02": {
+    "text": "That hanging curve is a catenary, not a parabola, shaped by uniform weight along every link.",
+    "status": "sourced",
+    "source": "Huerta 2006, doi:10.3763/asre.2006.4943",
+    "emotion": "clear, exact"
+  },
+  "N03": {
+    "text": "Flip the hanging chain upside down and pure tension turns into pure compression in stone.",
+    "status": "sourced",
+    "source": "Heyman 1966, doi:10.1016/0020-7683(66)90018-7",
+    "emotion": "awed, steady"
+  },
+  "N04": {
+    "text": "Where columns branch upward into vaults, straight amber lines sweep curved doubly-ruled hyperboloids without curved wooden molds.",
+    "status": "sourced",
+    "source": "Burry 1996, doi:10.1017/s1359135500003092",
+    "emotion": "warm, focused"
+  },
+  "N05": {
+    "text": "Across decades of evolving timber, plaster, and precast molds, builders carried that ruled geometric language into the rising stone forest.",
+    "status": "sourced",
+    "source": "Gomez-Serrano et al. 2009, doi:10.1080/15583050802226470; Burry 1996, doi:10.1017/s1359135500003092",
+    "emotion": "reflective"
+  },
+  "N06": {
+    "text": "One honest note as the color fades: the colors, glows and sounds, our little light, the camera motion, the illustrative span, and the schematic stone skyline were imagined to show the geometry clearly.",
+    "status": "describes-film",
+    "emotion": "candid, warm"
+  },
+  "N07": {
+    "text": "Only the catenary and doubly-ruled hyperboloid equations come directly from published structural scholarship.",
+    "status": "sourced",
+    "source": "Huerta 2006, doi:10.3763/asre.2006.4943; Burry 1996, doi:10.1017/s1359135500003092",
+    "emotion": "clear, plain"
+  }
+}

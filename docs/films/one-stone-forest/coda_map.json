@@ -1,0 +1,25 @@
+{
+  "named": {
+    "the colors, glows and sounds": [
+      "studio backdrop haze",
+      "catenary hanging chains",
+      "inverted compression stone arch",
+      "hyperboloid ruling rods"
+    ],
+    "our little light": [
+      "guide light"
+    ],
+    "the camera motion": [
+      "camera orbit and gravity flip"
+    ],
+    "the illustrative span": [
+      "model nave span framing"
+    ],
+    "the schematic stone skyline": [
+      "branching columns and vault ribs",
+      "schematic eighteen-spire skyline"
+    ]
+  },
+  "real": {},
+  "removed": []
+}

@@ -1,0 +1,30 @@
+{
+  "N01": {
+    "text": "Send steady fluid past a smooth circular cylinder at low speed and the wake forms a pair of symmetric eddies.",
+    "status": "sourced",
+    "source": "Williamson 1996, doi:10.1146/annurev.fl.28.010196.002401",
+    "emotion": "calm, steady"
+  },
+  "N02": {
+    "text": "Push the flow faster past a critical Reynolds threshold and that quiet symmetry breaks into periodic shedding.",
+    "status": "sourced",
+    "source": "Williamson 1996, doi:10.1146/annurev.fl.28.010196.002401",
+    "emotion": "building, crisp"
+  },
+  "N03": {
+    "text": "Swirling eddies peel off one side and then the other, spinning in opposite directions down the wake.",
+    "status": "sourced",
+    "source": "Williamson 1996, doi:10.1146/annurev.fl.28.010196.002401",
+    "emotion": "rhythmic, clear"
+  },
+  "N04": {
+    "text": "Around our brass cylinder, indigo marks clockwise spin and warm ochre marks counter-clockwise spin, beating at a steady shedding frequency.",
+    "status": "describes-film",
+    "emotion": "precise"
+  },
+  "N05": {
+    "text": "One honest note as the dye drains away: the colors, brass gleam, caustics, sound pulse, our little light, and camera travel were imagined, and the motion comes from a two-dimensional numerical fluid simulation rather than a laboratory photograph.",
+    "status": "describes-film",
+    "emotion": "candid, warm"
+  }
+}
