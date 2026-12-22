@@ -2900,18 +2900,46 @@ export function initPlateSolvers(scope = document) {
       }
 
       if (slug === "m02") {
-        // Folio M.02: total zero-density exponent c(σ)(1 − σ): Ingham 3(1 − σ)/(2 − σ) below σ = 3/4,
-        // Huxley 12(1 − σ)/5 from σ = 3/4 (they agree at 3/4). The other readouts are stated values.
-        const sigma = v0;
-        if (pLabel) pLabel.textContent = `σ = ${sigma.toFixed(2)}`;
-        if (cLabel) cLabel.textContent = `log T = ${v1.toFixed(1)}`;
-        if (inlineP) inlineP.textContent = `σ = ${sigma.toFixed(2)}`;
-        const ingham = (3.0 * (1.0 - sigma)) / (2.0 - sigma);
-        const huxley = (12.0 * (1.0 - sigma)) / 5.0;
-        const at = Math.abs(sigma - 0.75) < 1e-9;
-        const total = sigma < 0.75 ? ingham : huxley;
-        const who = at ? "Ingham and Huxley agree" : sigma < 0.75 ? "Ingham" : "Huxley";
-        if (barrierOut) barrierOut.textContent = `${total.toFixed(3)} (at σ = ${sigma.toFixed(2)}, ${who})`;
+        // Folio M.02: Ingham 3(1 − σ)/(2 − σ) & Huxley 12(1 − σ)/5 envelope beside Guth–Maynard 30(1 − σ)/13,
+        // plus main-term log-bound E_IH(σ)·ln T across σ ∈ [0.52, 0.98], ln T ∈ [4.0, 20.0].
+        const sRaw = parseFloat(mathPrimeInput.value);
+        const tRaw = parseFloat(mathClauseInput.value);
+        const sCent = Number.isFinite(sRaw) ? Math.max(52, Math.min(98, Math.round(sRaw * 100))) : 75;
+        const tHalf = Number.isFinite(tRaw) ? Math.max(8, Math.min(40, Math.round(tRaw * 2))) : 20;
+        const sigma = sCent / 100.0;
+        const lnT = tHalf / 2.0;
+        const sText = sigma.toFixed(2);
+        const tText = lnT.toFixed(1);
+        mathPrimeInput.value = sText;
+        mathClauseInput.value = tText;
+        if (pLabel) pLabel.textContent = `σ = ${sText}`;
+        if (cLabel) cLabel.textContent = `ln T = ${tText}`;
+        if (inlineP) {
+          inlineP.textContent = `σ = ${sText}`;
+          inlineP.setAttribute("aria-valuenow", sText);
+          const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+          inlineP.setAttribute(
+            "aria-valuetext",
+            docLang.startsWith("es")
+              ? `Umbral de parte real sigma igual a ${sText}`
+              : `Real part threshold sigma equals ${sText}`
+          );
+        }
+        const eIng = (3.0 * (100 - sCent)) / (200 - sCent);
+        const eHux = (12.0 * (100 - sCent)) / 500.0;
+        const eGm = (30.0 * (100 - sCent)) / 1300.0;
+        const eIH = sCent < 75 ? eIng : eHux;
+        const who = sCent === 75 ? "Ingham = Huxley" : sCent < 75 ? "Ingham < Huxley" : "Huxley < Ingham";
+        const r0 = `${eIH.toFixed(4)} (σ = ${sText}, ${who}; GM ${eGm.toFixed(4)})`;
+        const eLog = (eIH * lnT).toFixed(3);
+        const gmLog = (eGm * lnT).toFixed(3);
+        const r1 = `E_IH·ln T = ${eLog} (GM ${gmLog} at ln T = ${tText}, main term)`;
+        if (barrierOut) barrierOut.textContent = r0;
+        if (fluxOut) fluxOut.textContent = r1;
+        if (ethOut) ethOut.textContent = "Fixed Text · Stated by anthropics/formal-math README (not built here)";
+        if (qedOut) qedOut.textContent = "Fixed Text · h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical; analogy only)";
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+        syncSvgStageTelemetry("m02", `${r0} · E_IH·ln T = ${eLog}`);
         return;
       }
 
@@ -3491,7 +3519,7 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)
