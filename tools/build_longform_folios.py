@@ -2604,7 +2604,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
     # Time & Gravity is a series inside Physics (2026-11-09 council): it is reached from /physics/, the Contents
     # dialog's Physics column, the home chip and the footer, not from a masthead item of its own.
     for p_key in MASTHEAD_SECTIONS:
-        en, es = PILLAR_NAV_LABELS[p_key]
+        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<a class="tp-nav-link" data-tp-nav="{p_key}" href="{_href(rel_res, p_key + "/")}"'
@@ -2639,7 +2639,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
   </header>"""
 
 
-MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "about")
+MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
 
 
 def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
@@ -2648,7 +2648,7 @@ def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
     Below 861px the masthead hides its own links, so on a phone this list is the way to a whole section."""
     links = []
     for p_key in MASTHEAD_SECTIONS:
-        en, es = PILLAR_NAV_LABELS[p_key]
+        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<li><a href="{_href(rel_res, p_key + "/")}" data-contents-section="{p_key}"'
@@ -3193,11 +3193,26 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
 
 def render_frontier_atlas_callout(rel_res: str) -> str:
     atlas_href = _href(rel_res, "atlas/")
+    try:
+        _ad = json.loads((ROOT / "data" / "frontier_atlas.json").read_text(encoding="utf-8"))
+        _n_nodes = len(_ad.get("nodes", []))
+        _n_edges = len(_ad.get("edges", []))
+        _n_quests = len(_ad.get("quests", []))
+    except (OSError, json.JSONDecodeError):
+        _n_nodes, _n_edges, _n_quests = 43, 39, 5
+    dek_en = (
+        f"Switch across Field Territories, Discovery × Applications, and Epistemic Elevation to trace "
+        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} grounded Math & Physics landmarks."
+    )
+    dek_es = (
+        f"Alterna entre Territorios temáticos, Descubrimiento × Aplicaciones y Elevación epistémica para explorar "
+        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos de matemáticas y física."
+    )
     return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
       <div class="fa-hub-callout-copy">
         <p class="fa-hub-callout-kicker" data-en="Interactive Expedition Map · Math &amp; Physics" data-es="Mapa de Expedición · Matemáticas y Física">Interactive Expedition Map &middot; Math &amp; Physics</p>
         <h2 id="fa-hub-callout-title" class="fa-hub-callout-title" data-en="The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay" data-es="Atlas de Fronteras: Dónde Avanza la Búsqueda y Qué Barreras Siguen">The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay</h2>
-        <p class="fa-hub-callout-dek" data-en="Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks." data-es="Alterna entre Territorios temáticos, Descubrimiento &times; Aplicaciones y Elevación epistémica para explorar dependencias tipadas, barras de acotación y pruebas de frontera en 31 hitos de matemáticas y física.">Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks.</p>
+        <p class="fa-hub-callout-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</p>
       </div>
       <a class="fa-primary-link" href="{atlas_href}" data-en="Open Frontier Atlas &rarr;" data-es="Abrir Atlas de Fronteras &rarr;">Open Frontier Atlas &rarr;</a>
     </aside>"""
@@ -7196,7 +7211,9 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
         },
         ensure_ascii=False,
     ).replace("</", "<" + "\\/")
-    head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang)
+    import build_frontier_atlas  # noqa: E402
+    _fa_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
+    head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang, extra_css=_fa_css)
 
     # "Start reading" opens this week's essay: the first of the rotation here, the current one once
     # featured-spotlight.mjs has picked the week's slot.
@@ -7241,6 +7258,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
       </div>
 {hero_media}
     </section>
+{render_frontier_atlas_callout(".")}
 {render_cover_rotating_spotlight_and_schedule(".")}
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
 {render_cover_more_row()}
