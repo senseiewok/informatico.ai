@@ -550,8 +550,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "x06": {
         "headline_en": "The tunnel that turns a block into a resonator",
         "headline_es": "El túnel que convierte un bloque en un resonador",
-        "support_en": "When you pierce a solid block with a hollow central tunnel, you transform a simple solid block into a toroidal acoustic resonator capable of silencing harsh engine hums or guiding ultrasound waves.",
-        "support_es": "Al perforar un bloque sólido con un túnel central continuo, transformamos una caja simple en un resonador toroidal capaz de disipar zumbidos molestos o enfocar señales de ultrasonido.",
+        "support_en": "piercing a solid block with one straight tunnel turns its surface from a sphere into a torus for resonator cells.",
+        "support_es": "perforar un bloque macizo con un túnel recto convierte su superficie de una esfera en un toro para celdas de resonador.",
     },
     "x07": {
         "headline_en": "Wrapping a basketball in flat paper triangles",

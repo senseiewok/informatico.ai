@@ -32,6 +32,7 @@ from toolchain_x01_checks import run_x01_cross_format_checks
 from toolchain_x03_checks import run_x03_vault_checks
 from toolchain_x04_checks import run_x04_origami_checks
 from toolchain_x05_checks import run_x05_strut_checks
+from toolchain_x06_checks import run_x06_topology_checks
 from toolchain_x08_checks import (
     audit_static_support_stability,
     build_parametric_cantilever_mesh,
@@ -1746,6 +1747,7 @@ def verify_folio_assets(
     x03_format_checks = run_x03_vault_checks(files_dir, manifest) if slug == "x03" else None
     x04_origami_checks = run_x04_origami_checks(files_dir, manifest, vertices, triangles) if slug == "x04" else None
     x05_strut_checks = run_x05_strut_checks(files_dir, manifest) if slug == "x05" else None
+    x06_topology_checks = run_x06_topology_checks(files_dir, manifest) if slug == "x06" else None
     x08_mass_stability_checks = run_x08_mass_stability_checks(files_dir, manifest) if slug == "x08" else None
 
     # 4. If X.01, verify all 4 malformed fuzz GLB fixtures are rejected
@@ -2032,7 +2034,11 @@ def verify_folio_assets(
                                 else (
                                     "; for X.08 also rejects tip-over m_tip = -4.00 mm <= 0 and I_1 + I_2 < I_3"
                                     if slug == "x08"
-                                    else ""
+                                    else (
+                                        "; for X.06 also rejects non-orientable (16,48,32) Klein bottle chi = 0, pinched S^2 v S^1 v S^1 chi = 0, and genus-0 box chi = 2"
+                                        if slug == "x06"
+                                        else ""
+                                    )
                                 )
                             )
                         )
@@ -2099,6 +2105,8 @@ def verify_folio_assets(
         out_payload["x04_origami_checks"] = x04_origami_checks
     if x05_strut_checks is not None:
         out_payload["x05_strut_checks"] = x05_strut_checks
+    if x06_topology_checks is not None:
+        out_payload["x06_topology_checks"] = x06_topology_checks
     if x08_mass_stability_checks is not None:
         out_payload["x08_mass_stability_checks"] = x08_mass_stability_checks
     return out_payload

@@ -264,6 +264,13 @@ export function buildParametricMesh(parsed, scaleVec = [1.0, 1.0, 1.0], slug = "
     Number.isFinite(Number(p0)) &&
     Number.isFinite(Number(p1)) &&
     Number(p0) > 0;
+  const isX06 =
+    String(slug || "").toLowerCase() === "x06" &&
+    vCount === 16 &&
+    Number.isFinite(Number(p0)) &&
+    Number.isFinite(Number(p1)) &&
+    Number(p0) > 0 &&
+    Number(p1) > 0;
   const isX08 =
     String(slug || "").toLowerCase() === "x08" &&
     vCount === 16 &&
@@ -350,6 +357,62 @@ export function buildParametricMesh(parsed, scaleVec = [1.0, 1.0, 1.0], slug = "
       [16.0, 16.0],
       [32.0, hw2],
       [48.0, hw3],
+    ];
+    let vi = 0;
+    for (let r = 0; r < 4; r += 1) {
+      const [z, hw] = rings[r];
+      const quad = [
+        [-hw, -hw, z],
+        [hw, -hw, z],
+        [hw, hw, z],
+        [-hw, hw, z],
+      ];
+      for (let k = 0; k < 4; k += 1) {
+        const [x, y, zv] = quad[k];
+        positions[vi * 3] = x;
+        positions[vi * 3 + 1] = y;
+        positions[vi * 3 + 2] = zv;
+        if (x < bmin[0]) bmin[0] = x;
+        if (y < bmin[1]) bmin[1] = y;
+        if (zv < bmin[2]) bmin[2] = zv;
+        if (x > bmax[0]) bmax[0] = x;
+        if (y > bmax[1]) bmax[1] = y;
+        if (zv > bmax[2]) bmax[2] = zv;
+        vi += 1;
+      }
+    }
+    const acc = new Float64Array(vCount * 3);
+    for (let t = 0; t < idx.length; t += 3) {
+      const a = idx[t], b = idx[t + 1], c = idx[t + 2];
+      const x0 = positions[a * 3], y0 = positions[a * 3 + 1], z0 = positions[a * 3 + 2];
+      const ux = positions[b * 3] - x0, uy = positions[b * 3 + 1] - y0, uz = positions[b * 3 + 2] - z0;
+      const vx = positions[c * 3] - x0, vy = positions[c * 3 + 1] - y0, vz = positions[c * 3 + 2] - z0;
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      for (const vert of [a, b, c]) {
+        acc[vert * 3] += nx;
+        acc[vert * 3 + 1] += ny;
+        acc[vert * 3 + 2] += nz;
+      }
+    }
+    for (let i = 0; i < vCount; i += 1) {
+      const nx = acc[i * 3], ny = acc[i * 3 + 1], nz = acc[i * 3 + 2];
+      const nLen = Math.hypot(nx, ny, nz) || 1.0;
+      normals[i * 3] = nx / nLen;
+      normals[i * 3 + 1] = ny / nLen;
+      normals[i * 3 + 2] = nz / nLen;
+    }
+  } else if (isX06) {
+    const ho = 40.0;
+    const li = Math.min(78.0, Math.max(2.0, Number(p0)));
+    const hi = 0.5 * li;
+    const hz = Math.max(1.0, 0.5 * Number(p1));
+    const rings = [
+      [-hz, ho],
+      [hz, ho],
+      [-hz, hi],
+      [hz, hi],
     ];
     let vi = 0;
     for (let r = 0; r < 4; r += 1) {
@@ -713,6 +776,43 @@ export function encodeCustomDxfString(parsed, scaleVec, slug, p0, p1) {
     }
     x03Lines.push("0", "ENDSEC", "0", "EOF");
     return x03Lines.join("\n") + "\n";
+  }
+  if (safeSlug.toLowerCase() === "x06" && parsed.vertexCount === 16) {
+    const ho = 40.0;
+    const li = Math.min(78.0, Math.max(2.0, sp0 > 0 ? sp0 : 24.0));
+    const hi = 0.5 * li;
+    const hCell = Math.max(2.0, sp1 > 0 ? sp1 : 60.0);
+    const x06Lines = [
+      "999", `Informatico.ai X.06 Custom Plan (L_i=${li.toFixed(1)} mm, H=${hCell.toFixed(1)} mm) - Educational Artifact (CC0-1.0)`,
+      "0", "SECTION", "2", "HEADER",
+      "9", "$ACADVER", "1", "AC1015",
+      "9", "$INSUNITS", "70", "4",
+      "0", "ENDSEC",
+      "0", "SECTION", "2", "TABLES",
+      "0", "TABLE", "2", "LAYER", "70", "3",
+      "0", "LAYER", "2", "CUT", "70", "0", "62", "7", "6", "CONTINUOUS",
+      "0", "LAYER", "2", "MOUNTAIN", "70", "0", "62", "1", "6", "DASHED",
+      "0", "LAYER", "2", "VALLEY", "70", "0", "62", "5", "6", "DASHDOT",
+      "0", "ENDTAB", "0", "ENDSEC",
+      "0", "SECTION", "2", "ENTITIES",
+    ];
+    const addPlanSeg = (layer, ax, ay, bx, by) => {
+      x06Lines.push(
+        "0", "LINE", "8", layer,
+        "10", ax.toFixed(5), "20", ay.toFixed(5), "30", "0.00000",
+        "11", bx.toFixed(5), "21", by.toFixed(5), "31", "0.00000"
+      );
+    };
+    const outerQ = [[-ho, -ho], [ho, -ho], [ho, ho], [-ho, ho]];
+    const innerQ = [[-hi, -hi], [hi, -hi], [hi, hi], [-hi, hi]];
+    for (let k = 0; k < 4; k += 1) {
+      const k1 = (k + 1) % 4;
+      addPlanSeg("CUT", outerQ[k][0], outerQ[k][1], outerQ[k1][0], outerQ[k1][1]);
+      addPlanSeg("CUT", innerQ[k][0], innerQ[k][1], innerQ[k1][0], innerQ[k1][1]);
+      addPlanSeg("MOUNTAIN", outerQ[k][0], outerQ[k][1], innerQ[k][0], innerQ[k][1]);
+    }
+    x06Lines.push("0", "ENDSEC", "0", "EOF");
+    return x06Lines.join("\n") + "\n";
   }
   const mesh = buildParametricMesh(parsed, scaleVec, safeSlug, sp0, sp1);
   const lines = [
@@ -1186,6 +1286,7 @@ function computeParametricScaleVec(slug, p0, p1) {
     return [cNow / cBase, 1.0, p1 / 6.0];
   }
   if (slug === "x05") return [p0 / 24.0, (p0 + p1) / 28.0, 1.0];
+  if (slug === "x06") return [1.0, 1.0, 1.0];
   if (slug === "x07") return [p0 / 30.0, 1.0, p1 / 18.0];
   if (slug === "x08") return [1.0, 1.0, 1.0];
   return [p0 / 24.0, p0 / 24.0, p1 / 60.0];
@@ -1346,13 +1447,16 @@ export function initGlbViewers(scope = document) {
           pass ? "PASS · STANDS IN BASE HULL" : (!stands ? "ALERT · TIPS OVER (m_tip ≤ 0)" : "PLANTED DEFECT TRIGGERED"),
         ];
       } else {
-        const vol = (6400.0 - p0 * p0) * p1;
-        const phi = ((p0 * p0) / 6400.0) * 100.0;
-        pass = !knockoutActive && p0 < 72;
+        const li = Math.min(78.0, Math.max(2.0, p0));
+        const hCell = Math.max(2.0, p1);
+        const vol = (6400.0 - li * li) * hCell;
+        const phi = ((li * li) / 6400.0) * 100.0;
+        pass = !knockoutActive && p0 >= 2.0 && p0 <= 78.0 && p1 >= 2.0;
+        const volFmt = Math.round(vol).toLocaleString("en-US");
         out = [
           knockoutActive ? "V=16, E=48, F=32 · DEFECT" : "V=16, E=48, F=32 · χ=0 (g=1)",
           "β₀ = 1 · β₁ = 2 · β₂ = 1",
-          `${vol.toFixed(0)} mm³ · φ = ${phi.toFixed(2)}%`,
+          `${volFmt} mm³ · φ = ${phi.toFixed(2)}%`,
           pass ? "PASS · DEFECT REJECTED" : "PLANTED DEFECT TRIGGERED",
         ];
       }
