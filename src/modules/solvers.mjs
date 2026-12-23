@@ -1527,19 +1527,54 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a05") {
-        const alpha = v0;
-        const pQrd = Math.round(v1);
+        // Folio A.05 Eyring decay (assumed V = 2400 m³, S = 1075 m²) + illustrative linear T_60 surrogates for STI and C_50.
+        const rawAlpha = parseFloat(archSpanInput.value);
+        const rawP = parseFloat(archLoadInput.value);
+        const alpha =
+          Number.isFinite(rawAlpha) && rawAlpha > 0.0 && rawAlpha < 1.0
+            ? Math.min(0.72, Math.max(0.12, rawAlpha))
+            : 0.44;
+        const pQrd =
+          Number.isFinite(rawP) && rawP >= 5.0 && rawP <= 23.0
+            ? 5 + 2 * Math.floor((rawP - 5.0) / 2.0 + 0.5)
+            : 13;
         if (riseLabel) riseLabel.textContent = `α_bar = ${alpha.toFixed(2)}`;
         if (loadLabel) loadLabel.textContent = `p = ${pQrd}`;
         if (inlineRise) inlineRise.textContent = `α_bar = ${alpha.toFixed(2)}`;
-        const t60 = 0.62 * (-Math.log(1.0 - 0.44)) / Math.max(0.05, -Math.log(1.0 - alpha));
+        const t60 = (0.161 * 2400.0) / (-1075.0 * Math.log(1.0 - alpha));
         const sti = Math.min(0.88, Math.max(0.42, 0.74 - 0.22 * (t60 - 0.62)));
-        const c50 = (4.8 - 6.5 * (t60 - 0.62)).toFixed(1);
-        if (thrustOut) thrustOut.textContent = `${t60.toFixed(2)} s (vs 1.85 s illustrative untreated)`;
-        if (kernOut) kernOut.textContent = `${sti.toFixed(2)} (${sti >= 0.68 ? "folio target ≥ 0.68" : "below folio target 0.68"})`;
-        if (outR2) outR2.textContent = `${Number(c50) >= 0 ? "+" : ""}${c50} dB`;
-        if (statusOut) statusOut.textContent = "ILLUSTRATIVE VALUES VS FOLIO TARGETS (NOT MEASURED)";
-        if (statusBox) statusBox.setAttribute("data-alert", sti >= 0.68 ? "false" : "true");
+        const c50Val = 4.8 - 6.5 * (t60 - 0.62);
+        const t60Str = t60.toFixed(2);
+        const stiStr = sti.toFixed(2);
+        const c50Str = c50Val.toFixed(1);
+        const meetsSti = Number(stiStr) >= 0.68;
+        const r0Txt = `${t60Str} s (vs 1.85 s illustrative untreated)`;
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) {
+          kernOut.textContent = `${stiStr} (${meetsSti ? "folio target ≥ 0.68" : "below folio target 0.68"})`;
+        }
+        if (outR2) outR2.textContent = `${Number(c50Str) >= 0 ? "+" : ""}${c50Str} dB`;
+        if (statusOut) statusOut.textContent = "FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)";
+        if (statusBox) statusBox.setAttribute("data-alert", meetsSti ? "false" : "true");
+        const eyringCurve = document.getElementById("tp-svg-stage-1");
+        const eyringLbl = document.getElementById("tp-a05-eyring-label");
+        if (eyringCurve) {
+          const tRef0 = (0.161 * 2400.0) / (-1075.0 * Math.log(1.0 - 0.44));
+          let dx;
+          if (t60 <= tRef0) {
+            dx = 305.0 * (t60 / tRef0);
+          } else if (t60 <= 1.85) {
+            dx = 305.0 + 195.0 * ((t60 - tRef0) / (1.85 - tRef0));
+          } else {
+            dx = 500.0 + 56.0 * Math.min(1.0, (t60 - 1.85) / (2.82 - 1.85));
+          }
+          const xEnd = 60 + Math.min(556, Math.max(90, Math.floor(dx + 0.5)));
+          eyringCurve.setAttribute("d", `M 60 36 L ${xEnd} 182`);
+        }
+        if (eyringLbl) {
+          eyringLbl.textContent = `Eyring: ${t60Str} s · STI ${stiStr} (illus.)`;
+        }
+        syncSvgStageTelemetry("a05", r0Txt);
         return;
       }
       if (slug === "a06") {
@@ -2550,6 +2585,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a01" ||
       initArchSlug === "a02" ||
       initArchSlug === "a04" ||
+      initArchSlug === "a05" ||
       initArchSlug === "a06" ||
       initArchSlug === "a08" ||
       initArchSlug === "a10" ||

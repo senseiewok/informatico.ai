@@ -623,7 +623,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("VAULT", "Curved ceiling whose early reflections reach listeners within the first 50 ms in the folio's model; coffer depths follow Schroeder's sequence", "Act III"),
             ("DECIBEL", "Logarithmic unit; reverberation time T_60 is the time for sound to decay by 60 dB", "Act II"),
             ("PRIME", "Number p in the well-depth formula of Schroeder's quadratic-residue coffers", "Act III"),
-            ("HALL", "Room whose reverberation the folio models; its 0.62 s Eyring value is a design-study figure, not a measurement", "Act III"),
+            ("HALL", "Room whose reverberation the folio models; its 0.62 s Eyring value is an illustrative model estimate, not a measurement", "Act III"),
         ],
         "es": [
             ("SABINE", "Apellido de Wallace, físico de Harvard cuya relación de reverberación T_60 = 0.161 V / A el folio compara con la de Eyring", "Acto I"),
@@ -631,7 +631,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PRIMO", "Número entero p que determina la secuencia de profundidades de los pozos de Schroeder", "Acto III"),
             ("SALA", "Recinto cuya reverberación modela el folio; sus cifras son valores ilustrativos, no mediciones", "Acto III"),
             ("ECO", "Reflexión del sonido; los casetones del folio reparten las reflexiones en muchas direcciones en lugar de un solo rebote", "Acto III"),
-            ("VOZ", "Habla; el folio usa un índice de transmisión del habla ilustrativo de 0.74, con meta de diseño de al menos 0.68", "Acto III"),
+            ("VOZ", "Habla; el folio usa un sustituto lineal ilustrativo de 0.74, comparado con un umbral ilustrativo de al menos 0.68", "Acto III"),
         ],
     },
     "a06": {
