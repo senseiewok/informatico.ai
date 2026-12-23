@@ -232,14 +232,14 @@ PAGE: dict = {
         {"type": "h2", "id": "open", "en": "III · What this page does not say", "es": "III · Lo que esta página no dice", "short_en": "III · Not said", "short_es": "III · No dicho"},
         P(
             C("PROPOSED", [APOL, BLIND],
-              "Two 2025 and 2026 preprints take opposite sides on what the island calculation means: one argues for islands as the mechanism "
+              "A 2025 paper and a 2026 preprint take opposite sides on what the island calculation means: one argues for islands as the mechanism "
               "behind the curve, the other argues that islands only redistribute information when a detector has a blind spot and that the "
               "asymptotic algebra is already complete.",
-              "Dos prepublicaciones de 2025 y 2026 toman lados opuestos sobre lo que significa el cálculo de islas: una argumenta a favor de las islas como el "
-              "mecanismo detrás de la curva, la otra sostiene que las islas solo redistribuyen información cuando un detector tiene un punto ciego y "
+              "Un artículo de 2025 y una prepublicación de 2026 toman lados opuestos sobre lo que significa el cálculo de islas: el primero argumenta a favor de las islas como el "
+              "mecanismo detrás de la curva, la segunda sostiene que las islas solo redistribuyen información cuando un detector tiene un punto ciego y "
               "que el álgebra asintótica ya está completa."),
-            T(" Both are preprints and neither can rise above PROPOSED here. Unitarity is near consensus; the mechanism is not.",
-              " Ambas son prepublicaciones y ninguna puede subir de PROPUESTO aquí. La unitariedad es casi consenso; el mecanismo no."),
+            T(" The first has been peer-reviewed; the second has not, so the claim about their dispute stays PROPOSED here. Unitarity is near consensus; the mechanism is not.",
+              " El primero ya pasó la revisión por pares; la segunda no, así que la afirmación sobre su disputa se queda aquí en PROPUESTO. La unitariedad es casi consenso; el mecanismo no."),
         ),
         P(
             C("OPEN", [PAGEB, PEN],
@@ -260,8 +260,8 @@ PAGE: dict = {
          "items": [
              ("A second independent analysis reproducing the GW250114 area result would raise that row from SINGLE RESULT to MEASURED alongside the GW150914 test.",
               "Un segundo análisis independiente que reprodujera el resultado de área de GW250114 subiría esa fila de RESULTADO ÚNICO a MEDIDO junto a la prueba de GW150914."),
-             ("Peer-reviewed publication of either 2025 or 2026 preprint would move its row from PROPOSED to DERIVED, and the dispute would be stated as a reviewed one.",
-              "La publicación revisada por pares de cualquiera de las prepublicaciones de 2025 o 2026 movería su fila de PROPUESTO a DERIVADO, y la disputa se enunciaría como revisada."),
+             ("Peer-reviewed publication of the 2026 preprint would move its row from PROPOSED to DERIVED, as journal publication already did for the 2025 paper, and the dispute would be stated as a reviewed one.",
+              "La publicación revisada por pares de la prepublicación de 2026 movería su fila de PROPUESTO a DERIVADO, como ya ocurrió con el artículo de 2025 al publicarse en revista, y la disputa se enunciaría como revisada."),
              ("If the toy's averaged entropies ever missed Page's formula by more than 0.03 nats at any cut, the verifier fails and the page does not build.",
               "Si las entropías promediadas del juguete llegaran a fallar la fórmula de Page por más de 0.03 nats en algún corte, el verificador falla y la página no se construye."),
          ]},
@@ -300,7 +300,7 @@ PAGE: dict = {
         ("Page, D. N. (1993). Information in black hole radiation. Physical Review Letters, 71(23), 3743–3746.", "10.1103/PhysRevLett.71.3743"),
         ("Penington, G. (2020). Entanglement wedge reconstruction and the information paradox. Journal of High Energy Physics, 2020(9), 2.", "10.1007/JHEP09(2020)002"),
         ("Almheiri, A., Engelhardt, N., Marolf, D., & Maxfield, H. (2019). The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole. Journal of High Energy Physics, 2019(12), 63.", "10.1007/JHEP12(2019)063"),
-        ("Antonini, S., Chen, Y., Maxfield, H., & Penington, G. (2025). An apologia for islands. arXiv preprint (not peer reviewed).", "10.48550/arXiv.2506.04311"),
+        ("Antonini, S., Chen, C.-H., Maxfield, H., & Penington, G. (2025). An apologia for islands. Journal of High Energy Physics, 2025(10), 34.", "10.1007/JHEP10(2025)034"),
         ("Geng, H., Karch, A., Perez-Pardavila, C., Raju, S., Randall, L., & Riojas, M. (2026). Seeing Page curves and islands with blinders on. arXiv preprint (not peer reviewed).", "10.48550/arXiv.2602.06543"),
     ],
 }

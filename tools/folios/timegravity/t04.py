@@ -175,13 +175,13 @@ PAGE: dict = {
         ),
         P(
             C("PROPOSED", [PACZOS, SORCI],
-              "Two recent proposals aim at the gravitational version with the clocks that now exist: trapped-atom interferometers in which "
+              "Two recent proposals would use the clocks that now exist: for the gravitational version, trapped-atom interferometers in which "
               "the clock's internal energy witnesses mass–energy equivalence through a visibility modulation and a resonance shift (2025), and "
-              "'proper time interferometry' in optical ion clocks, where time dilation entangles the ion's motion with its clock state (2026).",
-              "Dos propuestas recientes apuntan a la versión gravitatoria con los relojes que ya existen: interferómetros de átomos atrapados en "
+              "'proper time interferometry' in optical ion clocks, where the time dilation comes from the ion's own motion, not from gravity, and entangles that motion with its clock state (2026).",
+              "Dos propuestas recientes usarían los relojes que ya existen: para la versión gravitatoria, interferómetros de átomos atrapados en "
               "los que la energía interna del reloj atestigua la equivalencia masa-energía mediante una modulación de visibilidad y un corrimiento "
-              "de resonancia (2025), e 'interferometría de tiempo propio' en relojes ópticos de iones, donde la dilatación del tiempo entrelaza el "
-              "movimiento del ion con su estado de reloj (2026)."),
+              "de resonancia (2025), e 'interferometría de tiempo propio' en relojes ópticos de iones, donde la dilatación del tiempo viene del "
+              "propio movimiento del ion, no de la gravedad, y entrelaza ese movimiento con su estado de reloj (2026)."),
             T(" Both are peer-reviewed proposals and neither has been realised; both rows are PROPOSED and both carry a review date inside the replication window.",
               " Ambas son propuestas revisadas por pares y ninguna se ha realizado; ambas filas son PROPUESTO y ambas llevan fecha de revisión dentro de la ventana de replicación."),
         ),
@@ -203,8 +203,8 @@ PAGE: dict = {
               "Un interferómetro de reloj gravitatorio que midiera el desvanecimiento de la visibilidad convertiría las afirmaciones DERIVADAS de la página en medidas y la etiqueta de página de PROPUESTO a RESULTADO ÚNICO, y luego MEDIDO tras una segunda colaboración."),
              ("A measured visibility that did not follow |cos(ω Δτ/2)| would mean the clock, the proper-time difference or quantum mechanics behaves differently from this page; the page would be rewritten, not relabelled.",
               "Una visibilidad medida que no siguiera |cos(ω Δτ/2)| significaría que el reloj, la diferencia de tiempo propio o la mecánica cuántica se comportan distinto de esta página; la página se reescribiría, no se reetiquetaría."),
-             ("Either 2025 or 2026 proposal being realised would move its row from PROPOSED to SINGLE RESULT.",
-              "Que se realizara cualquiera de las propuestas de 2025 o 2026 movería su fila de PROPUESTO a RESULTADO ÚNICO."),
+             ("Either 2025 or 2026 proposal being realised would move its row from PROPOSED to SINGLE RESULT; only the 2025 one would test the gravitational effect.",
+              "Que se realizara cualquiera de las propuestas de 2025 o 2026 movería su fila de PROPUESTO a RESULTADO ÚNICO; solo la de 2025 probaría el efecto gravitatorio."),
          ]},
         {"type": "ledger_table"},
     ],

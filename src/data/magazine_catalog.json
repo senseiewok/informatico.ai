@@ -5522,7 +5522,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space exceeds every classical supercomputer on Earth.",
+          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.",
           "Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.",
           "Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.",
           "Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol)."
@@ -5640,7 +5640,7 @@
         ],
         "steps": [
           "Stage 1 (Level 1 — Mesoscopic Markovian TUR & Newtonian Hard Spheres): On non-equilibrium steady-state Markovian jump cycles (Barato & Seifert 2015, DOI 10.1103/PhysRevLett.114.158101), current precision obeys Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 while N hard spheres evolve under Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.",
-          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which the authors' 2024 preprint reports gives convergence to the Boltzmann equation over long times; the 2025 preprint builds on it to reach the fluid equations.",
+          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which the authors' first paper, accepted by the Annals of Mathematics in 2025, shows gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.",
           "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
           "Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result."
         ],
@@ -7096,7 +7096,7 @@
         "colophon": {
           "identifier": "M.11 · 3D Kakeya (arXiv:2502.17655) & Guth–Maynard 30/13 (arXiv:2405.20552)",
           "kernels": "Wang–Zahl volume estimates for tube unions · Guth–Maynard Dirichlet-polynomial estimates",
-          "benchmarks": "dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
+          "benchmarks": "dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
           "bridge": "Continues M.02/P.08 · 3D needle tubes ↔ wave packets (analogy)"
         },
         "sliders": [
@@ -7527,7 +7527,7 @@
             "Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry eigenvalue (-1)^k.",
             "Check primal non-positivity f(x) <= 0 for |x| >= r_cut algebraically in exact rational arithmetic by checking that every coefficient of the shifted polynomial P(u_cut + w) is <= 0.",
             "Distinguish settled kissing numbers from open packing densities: Musin (2008) settled tau_4 = 24 in dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.",
-            "Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.",
+            "Report the asymptotic lower bounds separately from fixed-dimension finite checks: Klartag (2026, DOI 10.1007/s00222-026-01412-w) is peer-reviewed; Campos et al. (arXiv:2312.10026) is a preprint.",
             "An admissible function bounds every packing, so its bound can never fall below the density of a known packing (pi^2/16 in d = 4); a computed bound below that means a bug, not a discovery."
           ]
         },

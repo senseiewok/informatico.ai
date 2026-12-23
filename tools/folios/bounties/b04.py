@@ -61,7 +61,7 @@ FOLIO = {'slug': 'b04',
                        'a08',
                        'Folio A.08',
                        'Daytime Radiative Sky-Cooling Roofs & Phase-Change Walls')],
- 'external_links': [('Holcim Foundation Awards (8th Cycle Concluded Nov 2025, Commissioned Projects)',
+ 'external_links': [('Holcim Foundation Awards (Eighth and Final Cycle, Concluded Nov 2025, Commissioned Projects)',
                      'https://www.holcimfoundation.org/'),
                     ('Global Cooling Prize ($3M, Closed 2021 Archive)', 'https://globalcoolingprize.org/'),
                     ('compas-dev/compas (ETH Zürich BRG)', 'https://github.com/compas-dev/compas'),
@@ -178,7 +178,7 @@ FOLIO = {'slug': 'b04',
                      '16 supporting, 2,657 mentioning, 1 contrasting; cache fetched 2026-12-01) and Heyman (1995, DOI '
                      '10.1017/cbo9781107050310, 501 citing publications; statement tallies: 7 supporting, 284 mentioning, '
                      '0 contrasting; cache fetched 2026-11-30) show zero retraction notices in cache.'],
- 't2_t3_open_horizon': ['Holcim Foundation Awards (8th cycle closed February 2025, winners named Venice '
+ 't2_t3_open_horizon': ['Holcim Foundation Awards (eighth and final cycle closed February 2025, winners named Venice '
                         'November 2025, commissioned buildings only) & Global Cooling Prize ($3M, closed 2021): '
                         'any real engineering validation would require a commissioned building or instrumented '
                         'outdoor prototype testing multi-year soiling, wind, buckling, and humidity condensation.'],
@@ -212,8 +212,8 @@ FOLIO = {'slug': 'b04',
                 'at their supports (Heyman 1995, DOI 10.1017/cbo9781107050310). Sizing three-dimensional '
                 'compression networks once relied on hanging-chain models or hand graphic statics before '
                 'polyhedral formulations automated dual force cells (Akbarzadeh et al. 2015, DOI '
-                '10.1016/j.cad.2015.01.006). The Holcim Awards for Sustainable Construction (8th cycle closed '
-                'February 2025, winners named November 2025) recognize commissioned built projects, and the '
+                '10.1016/j.cad.2015.01.006). The Holcim Awards for Sustainable Construction (eighth and final cycle closed '
+                'February 2025, winners named November 2025) recognized commissioned built projects, and the '
                 'three-million-dollar Global Cooling Prize (2018–2021) evaluated room air-conditioning '
                 'prototypes. Neither accepts speculative submissions or sets the thresholds used here: pairing '
                 'zero-rebar compression statics with sub-ambient daytime radiative sky cooling is this folio\'s '
@@ -471,8 +471,8 @@ FOLIO = {'slug': 'b04',
                    'representan partes importantes del presupuesto energético y material de un edificio. Las '
                    'losas planas a flexión requieren acero en tensión, mientras que las bóvedas curvas de '
                    'piedra y tabique han cubierto salones trabajando a compresión cuando cuentan con estribos '
-                   'adecuados (Heyman 1995, DOI 10.1017/cbo9781107050310). Los premios Holcim (8.ª edición '
-                   'cerrada en febrero de 2025, ganadores nombrados en noviembre de 2025) reconocen obras '
+                   'adecuados (Heyman 1995, DOI 10.1017/cbo9781107050310). Los premios Holcim (octava y última edición, '
+                   'cerrada en febrero de 2025, ganadores nombrados en noviembre de 2025) reconocieron obras '
                    'comisionadas construidas, y el Global Cooling Prize ($3M, 2018–2021) evaluó prototipos de '
                    'aire acondicionado. Ninguno acepta entregas especulativas ni fija los criterios usados '
                    'aquí: combinar estática sin acero con enfriamiento radiativo diurno es el objetivo '
@@ -571,7 +571,7 @@ FOLIO = {'slug': 'b04',
                         'Raman et al. (2014, DOI 10.1038/nature13883, 3,848 publicaciones citantes; conteo de enunciados: '
                         '16 de apoyo, 2,657 de mención, 1 de contraste; caché 2026-12-01) y Heyman (1995, DOI 10.1017/cbo9781107050310, '
                         '501 publicaciones citantes; conteo de enunciados: 7 de apoyo, 284 de mención, 0 de contraste; caché 2026-11-30) sin avisos de retractación.'],
- 't2_t3_open_horizon_es': ['Premios Holcim (8.ª edición cerrada en febrero de 2025, ganadores en noviembre de '
+ 't2_t3_open_horizon_es': ['Premios Holcim (octava y última edición, cerrada en febrero de 2025, ganadores en noviembre de '
                            '2025, solo obras comisionadas) y Global Cooling Prize ($3M, cerrado en 2021): '
                            'cualquier validación real exigiría una obra comisionada o prototipo exterior '
                            'instrumentado frente a ensuciamiento, viento, pandeo y condensación higrométrica.']}

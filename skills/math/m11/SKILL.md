@@ -33,7 +33,7 @@ The reference values above are stated in the essay. No script in this repository
 
 ## Primary source
 - https://doi.org/10.4007/annals.2015.182.1.9 (Scite report: https://scite.ai/reports/10.4007/annals.2015.182.1.9)
-- What the essay compares against: dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))
+- What the essay compares against: dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))
 
 ## Recent research context
 - **Wang–Zahl on the 3D Kakeya Conjecture & Guth–Maynard on Zero Density**: A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) lower the zero-density estimate to 30/13 below Huxley's 12/5 (DOI 10.1007/BF01418933) and Ingham's 1940 bound (DOI 10.1093/qmath/os-11.1.201).
