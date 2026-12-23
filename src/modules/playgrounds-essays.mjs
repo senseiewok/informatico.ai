@@ -438,6 +438,96 @@ function eImpedanceBragg(pg) {
   });
 }
 
+function eHowToTrustThis(pg) {
+  let diamNm = 85; // 50..180 nm vs 110 nm pore cutoff
+  let defect = "clean"; // "clean" | "sorry" | "text"
+
+  const dSlider = pg.addRange({
+    labelEn: "Diameter (nm)",
+    labelEs: "Diámetro (nm)",
+    min: 50,
+    max: 180,
+    step: 5,
+    value: diamNm,
+    formatValue: (v) => `${v} nm`,
+    onInput: (v) => { diamNm = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "clean", labelEn: "All Clean", labelEs: "Todo Limpio" },
+      { id: "sorry", labelEn: "Plant sorryAx", labelEs: "Sembrar sorryAx" },
+      { id: "text", labelEn: "Plant Text Leak", labelEs: "Sembrar Texto" },
+    ],
+    value: defect,
+    onChange: (v) => { defect = v; sync(); },
+  });
+
+  function gates() {
+    const poreOk = diamNm <= 110;
+    const proofOk = defect !== "sorry";
+    const textOk = defect !== "text";
+    const hashOk = true;
+    const allOk = poreOk && proofOk && textOk && hashOk;
+    return { poreOk, proofOk, textOk, hashOk, allOk };
+  }
+
+  function sync() {
+    const g = gates();
+    if (g.allOk) {
+      pg.setInsight(
+        `Receipt PASS: ${diamNm} nm clears the 110 nm pore cutoff, zero sorryAx stubs, zero baked-in text leaks, and hash lock holds.`,
+        `Recibo PASA: ${diamNm} nm cruza el corte de 110 nm, cero sorryAx, cero texto intruso y hash bloqueado.`
+      );
+    } else if (!g.proofOk) {
+      pg.setInsight(
+        "FAIL CLOSED · Lean 4 Gate vetoed: planted sorryAx gap detected! No receipt can pass until every obligation closes.",
+        "FALLO CERRADO · Compuerta Lean 4 vetó: ¡hueco sorryAx detectado! Ningún recibo pasa con obligaciones abiertas."
+      );
+    } else if (!g.textOk) {
+      pg.setInsight(
+        "FAIL CLOSED · Zero-Text Gate vetoed: planted text leak caught in the cinema frame before delivery.",
+        "FALLO CERRADO · Compuerta Cero-Texto vetó: texto sembrado detectado en el cuadro fílmico."
+      );
+    } else {
+      pg.setInsight(
+        `FAIL CLOSED · Transport Gate vetoed: ${diamNm} nm exceeds the 110 nm pore cutoff.`,
+        `FALLO CERRADO · Compuerta de Transporte vetó: ${diamNm} nm rebasa el corte de 110 nm.`
+      );
+    }
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { diamNm = clamp(diamNm + 5, 50, 180); dSlider.setValue(diamNm); sync(); return true; }
+    if (ev.key === "ArrowLeft") { diamNm = clamp(diamNm - 5, 50, 180); dSlider.setValue(diamNm); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    const g = gates();
+    const rows = [
+      { label: pg.L("01 · Pore Gate (≤ 110 nm)", "01 · Poro (≤ 110 nm)"), ok: g.poreOk, detail: `${diamNm} nm` },
+      { label: pg.L("02 · Lean 4 Kernel", "02 · Núcleo Lean 4"), ok: g.proofOk, detail: g.proofOk ? "0 sorryAx" : "sorryAx" },
+      { label: pg.L("03 · Zero-Text Vision", "03 · Visión Cero-Texto"), ok: g.textOk, detail: g.textOk ? "CLEAN" : "LEAK" },
+      { label: pg.L("04 · SHA-256 Receipt", "04 · Recibo SHA-256"), ok: g.hashOk, detail: "MATCH" },
+    ];
+    rows.forEach((rw, i) => {
+      const y = 78 + i * 64;
+      pg.roundRect(48, y, 402, 48, 8, pal.card, rw.ok ? pal.verdigris : pal.minium, 1.8);
+      pg.text(rw.label, 66, y + 24, { baseline: "middle", size: 12, color: pal.ink });
+      pg.text(`${rw.ok ? "PASS" : "VETO"} · ${rw.detail}`, 432, y + 24, { align: "right", baseline: "middle", size: 11, font: "mono", color: rw.ok ? pal.verdigris : pal.minium });
+    });
+    drawPanel(pg, 476, 56, 238, 286, pg.L("RECEIPT GATE", "DICTAMEN"));
+    pg.text(g.allOk ? "PASS" : "VETO", 595, 146, { align: "center", size: 36, font: "mono", color: g.allOk ? pal.verdigris : pal.minium });
+    pg.text(g.allOk ? pg.L("All 4 gates closed clean", "4/4 compuertas limpias") : pg.L("Fail-closed triggered", "Fallo cerrado activo"), 595, 182, { align: "center", size: 11, color: pal.slate });
+    pg.pill(g.allOk ? pg.L("RECEIPT ISSUED", "RECIBO EMITIDO") : pg.L("BLOCKED (AND=0)", "BLOQUEADO (AND=0)"), 595, 272, { align: "center", fill: g.allOk ? pal.verdigris : pal.minium, stroke: g.allOk ? pal.verdigris : pal.minium, color: pal.card });
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
   "coupled-constraints-formal-proof": eCoupled,
@@ -447,6 +537,7 @@ export const PLAYGROUNDS = {
   "diffusive-lag-penetration-sieve": eLag,
   "embedding-winding-steric-sieve": eEmbedding,
   "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
+  "how-to-trust-this": eHowToTrustThis,
   "impedance-quarter-wave-bragg-sieve": eImpedanceBragg,
   "islands-blinders-conditional-survival": eIslands,
   "loophole-free-parallel-horizon": eParallel,
