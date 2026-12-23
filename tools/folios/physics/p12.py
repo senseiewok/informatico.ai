@@ -51,7 +51,7 @@ FOLIO = {'folio_id': 'P.12',
            'Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.',
            'Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): '
            'Cutting cumulant recollision loops via layered Feynman interaction trees suppresses '
-           'pathological memory correlations, which the authors\' first paper, accepted by the Annals of Mathematics in 2025, shows gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.',
+           'pathological memory correlations, which, as the authors\' first paper (accepted by the Annals of Mathematics in 2025) shows, gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.',
            'Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): '
            'As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly '
            'non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).',
