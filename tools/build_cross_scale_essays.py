@@ -1482,6 +1482,145 @@ def generate_essay_plates() -> dict[str, str]:
     p18_bytes = _encode_png(w, h, b18)
     (PLATES_DIR / "essay18.png").write_bytes(p18_bytes)
     hashes["essay18"] = hashlib.sha256(p18_bytes).hexdigest()[:8]
+
+    # Plate 19: essay19.png (Buckling, Imperfection Knockdown & Snap-Through Sieves: zero text, Okabe-Ito triptych)
+    b19 = _make_canvas(w, h, stone)
+    _fill_rect(b19, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b19, w, h, 610, 36, 1164, 304, vellum)
+    _fill_rect(b19, w, h, 610, 326, 1164, 594, vellum)
+    for rx0, ry0, rx1, ry1 in ((36, 36, 582, 594), (610, 36, 1164, 304), (610, 326, 1164, 594)):
+        _draw_line(b19, w, h, rx0, ry0, rx1, ry0, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx0, ry1, rx1, ry1, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx0, ry0, rx0, ry1, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx1, ry0, rx1, ry1, 2.0, rule, 0.9)
+
+    # Left panel: Euler P_E = 1/(K*r_L)^2 (dashed) and empirical Rankine-Gordon P_RG (solid) over r_L in [0.5, 2.2]
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 82.0, 548.0
+    _draw_line(b19, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b19, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Yield ceiling P_y = 1.0 (at y corresponding to P = 1.0 on [0, 1.15] scale)
+    y_py = ly1 - (1.0 / 1.15) * (ly1 - ly0)
+    y_floor19 = ly1 - (0.60 / 1.15) * (ly1 - ly0)
+    for xi_d in range(int(lx0), int(lx1), 18):
+        _draw_line(b19, w, h, float(xi_d), y_py, float(min(lx1, xi_d + 10)), y_py, 2.0, rule, 0.85)
+        _draw_line(b19, w, h, float(xi_d), y_floor19, float(min(lx1, xi_d + 9)), y_floor19, 1.8, oi_amber, 0.72)
+    for kv, col_k, lw_k in ((0.5, oi_green, 4.2), (1.0, oi_blue, 4.4), (2.0, oi_vermillion, 4.2)):
+        prev_rg = None
+        prev_pe = None
+        for si in range(110):
+            rl = 0.5 + (si / 109.0) * 1.7
+            pe = 1.0 / ((kv * rl) ** 2)
+            prg = pe / (1.0 + pe)
+            px = lx0 + ((rl - 0.5) / 1.7) * (lx1 - lx0)
+            py = ly1 - (prg / 1.15) * (ly1 - ly0)
+            if pe <= 1.15:
+                py_pe = ly1 - (pe / 1.15) * (ly1 - ly0)
+                if prev_pe is not None and (si % 3 != 0):
+                    _draw_line(b19, w, h, prev_pe[0], prev_pe[1], px, py_pe, 2.2, col_k, 0.48)
+                prev_pe = (px, py_pe)
+            else:
+                prev_pe = None
+            if prev_rg is not None:
+                _draw_line(b19, w, h, prev_rg[0], prev_rg[1], px, py, lw_k, col_k, 0.94)
+            prev_rg = (px, py)
+    # Highlight 2x crossover gap at r_L = 1.0 (K = 1): naive min = 1.0 vs P_RG = 0.50
+    x_rl1 = lx0 + ((1.0 - 0.5) / 1.7) * (lx1 - lx0)
+    y_rg1 = ly1 - (0.5 / 1.15) * (ly1 - ly0)
+    y_rg_c = ly1 - (0.8 / 1.15) * (ly1 - ly0)
+    y_rg_cant = ly1 - (0.2 / 1.15) * (ly1 - ly0)
+    _draw_line(b19, w, h, x_rl1, y_py, x_rl1, y_rg1, 4.2, oi_amber, 0.92)
+    for my_p, col_p in ((y_rg_c, oi_green), (y_rg1, oi_blue), (y_rg_cant, oi_vermillion), (y_py, oi_amber)):
+        _draw_disc(b19, w, h, x_rl1, my_p, 10.0, vellum)
+        _draw_ring(b19, w, h, x_rl1, my_p, 10.0, 3.2, col_p)
+        _draw_disc(b19, w, h, x_rl1, my_p, 4.4, col_p)
+
+    # Right top panel: Koiter knockdowns over xi in [0, 0.25] (linear vs symmetric 2/3 vs asymmetric 1/2)
+    kx0, kx1, ky0, ky1 = 646.0, 1132.0, 62.0, 276.0
+    _draw_line(b19, w, h, kx0, ky1, kx1, ky1, 2.2, ink, 0.82)
+    _draw_line(b19, w, h, kx0, ky0, kx0, ky1, 2.2, ink, 0.82)
+    # Naive linear 1 - xi (amber dashed)
+    for si in range(0, 60, 2):
+        u0, u1 = si / 60.0, min(1.0, (si + 1.1) / 60.0)
+        x0_l, x1_l = kx0 + u0 * (kx1 - kx0), kx0 + u1 * (kx1 - kx0)
+        y0_l = ky1 - (1.0 - 0.25 * u0) * (ky1 - ky0)
+        y1_l = ky1 - (1.0 - 0.25 * u1) * (ky1 - ky0)
+        _draw_line(b19, w, h, x0_l, y0_l, x1_l, y1_l, 2.4, oi_amber, 0.85)
+    prev_sym, prev_asym = None, None
+    for si in range(110):
+        xi_v = (si / 109.0) * 0.25
+        px = kx0 + (xi_v / 0.25) * (kx1 - kx0)
+        # Symmetric 4*(1-lam)^3 = 27*(lam*xi)^2 via bisection on [0, 1]
+        if xi_v == 0.0:
+            lsym, lasym = 1.0, 1.0
+        else:
+            lo, hi = 0.0, 1.0
+            for _ in range(36):
+                mid = 0.5 * (lo + hi)
+                if 4.0 * (1.0 - mid) ** 3 > 27.0 * (mid * xi_v) ** 2:
+                    lo = mid
+                else:
+                    hi = mid
+            lsym = 0.5 * (lo + hi)
+            bb = 1.0 + 2.0 * xi_v
+            lasym = bb - math.sqrt(bb * bb - 1.0)
+        py_s = ky1 - lsym * (ky1 - ky0)
+        py_a = ky1 - lasym * (ky1 - ky0)
+        if prev_sym is not None:
+            _draw_line(b19, w, h, prev_sym[0], prev_sym[1], px, py_s, 4.0, oi_blue, 0.94)
+            _draw_line(b19, w, h, prev_asym[0], prev_asym[1], px, py_a, 4.2, oi_vermillion, 0.95)
+        prev_sym, prev_asym = (px, py_s), (px, py_a)
+    for xi_m, lam_m, col_m in ((1.0 / 26.0, 13.0 / 16.0, oi_blue), (1.0 / 80.0, 0.8, oi_vermillion), (0.125, 0.5, oi_vermillion)):
+        mx = kx0 + (xi_m / 0.25) * (kx1 - kx0)
+        my = ky1 - lam_m * (ky1 - ky0)
+        _draw_disc(b19, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b19, w, h, mx, my, 8.5, 2.8, col_m)
+        _draw_disc(b19, w, h, mx, my, 3.8, col_m)
+
+    # Right bottom panel: Shallow two-bar von Mises truss q(u) = u(u-1)(u-2) over u in [0, 2.25]
+    ax0, ax1, ay0, ay1 = 646.0, 1132.0, 354.0, 566.0
+    q_min, q_max_p = -0.50, 0.78
+    def _ay(qv: float) -> float:
+        return ay1 - ((qv - q_min) / (q_max_p - q_min)) * (ay1 - ay0)
+    def _ax(uv: float) -> float:
+        return ax0 + (uv / 2.25) * (ax1 - ax0)
+    y_zero19 = _ay(0.0)
+    _draw_line(b19, w, h, ax0, y_zero19, ax1, y_zero19, 2.0, ink, 0.72)
+    _draw_line(b19, w, h, ax0, ay0, ax0, ay1, 2.2, ink, 0.82)
+    u_st19 = 1.0 - 1.0 / math.sqrt(3.0)
+    u_ld19 = 1.0 + 2.0 / math.sqrt(3.0)
+    q_sn19 = 2.0 / (3.0 * math.sqrt(3.0))
+    # Shade kinetic energy release lobe DeltaPi = 3/4 between u_* and u_land
+    for si in range(96):
+        uv = u_st19 + (si / 95.0) * (u_ld19 - u_st19)
+        qv = uv * (uv - 1.0) * (uv - 2.0)
+        px = _ax(uv)
+        _draw_line(b19, w, h, px, _ay(q_sn19), px, _ay(qv), 3.6, oi_amber, 0.24)
+    # Horizontal dead-load snap jump line at q = q_snap
+    _draw_line(b19, w, h, _ax(u_st19), _ay(q_sn19), _ax(u_ld19), _ay(q_sn19), 3.2, oi_amber, 0.94)
+    # Finite-angle theta0 = 0.40 curve (verdigris) and shallow cubic (blue)
+    s0_04 = math.hypot(1.0, 0.40)
+    prev_sh, prev_fa = None, None
+    for si in range(120):
+        uv = (si / 119.0) * 2.25
+        q_sh = uv * (uv - 1.0) * (uv - 2.0)
+        su_04 = math.hypot(1.0, 0.40 * (1.0 - uv))
+        q_fa = (2.0 * q_sh) / (su_04 * s0_04 * (s0_04 + su_04))
+        px = _ax(uv)
+        py_sh = max(ay0, min(ay1, _ay(q_sh)))
+        py_fa = max(ay0, min(ay1, _ay(q_fa)))
+        if prev_sh is not None:
+            _draw_line(b19, w, h, prev_fa[0], prev_fa[1], px, py_fa, 3.0, oi_green, 0.85)
+            _draw_line(b19, w, h, prev_sh[0], prev_sh[1], px, py_sh, 4.2, oi_blue, 0.96)
+        prev_sh, prev_fa = (px, py_sh), (px, py_fa)
+    for uv_m, col_m in ((u_st19, oi_vermillion), (u_ld19, oi_amber)):
+        mx, my = _ax(uv_m), _ay(q_sn19)
+        _draw_disc(b19, w, h, mx, my, 9.0, vellum)
+        _draw_ring(b19, w, h, mx, my, 9.0, 3.0, col_m)
+        _draw_disc(b19, w, h, mx, my, 4.0, col_m)
+
+    p19_bytes = _encode_png(w, h, b19)
+    (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
+    hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2781,6 +2920,130 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "buckling_snap_sieve":
+        svg_aria_en = (
+            "Three-zone elastic stability observatory: Euler and empirical Rankine-Gordon column curves, "
+            "Koiter symmetric and asymmetric imperfection knockdowns, and shallow two-bar arch snap-through S-curve"
+        )
+        svg_aria_es = (
+            "Observatorio de tres zonas de estabilidad elástica: curvas de Euler y Rankine-Gordon empírica, "
+            "abatimientos por imperfección de Koiter simétrico y asimétrico, y curva S de chasquido en arco somero"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Rankine-Gordon P_RG(r_L) for K=1 (live prussian) and K=1/2 reference (verdigris dashed) over r_L in [0.5, 2.2]
+        rg_cl_pts, rg_live_pts = [], []
+        for idx_r in range(55):
+            rl = 0.5 + (idx_r / 54.0) * 1.7
+            rx = 32.0 + ((rl - 0.5) / 1.7) * 228.0
+            pe_c = 1.0 / ((0.5 * rl) ** 2)
+            pe_p = 1.0 / (rl * rl)
+            prg_c = pe_c / (1.0 + pe_c)
+            prg_p = pe_p / (1.0 + pe_p)
+            rg_cl_pts.append(f"{rx:.1f},{250.0 - (prg_c / 1.1) * 202.0:.1f}")
+            rg_live_pts.append(f"{rx:.1f},{250.0 - (prg_p / 1.1) * 202.0:.1f}")
+        rg_cl_poly = " ".join(rg_cl_pts)
+        rg_live_poly = " ".join(rg_live_pts)
+
+        # Zone 2: Koiter symmetric 2/3 (prussian) and asymmetric 1/2 (minium) over xi in [0, 0.20]
+        ks_pts, ka_pts = [], []
+        for idx_k in range(51):
+            xi_v = (idx_k / 50.0) * 0.20
+            kx = 304.0 + (xi_v / 0.20) * 232.0
+            if xi_v == 0.0:
+                ls, la = 1.0, 1.0
+            else:
+                lo, hi = 0.0, 1.0
+                for _ in range(34):
+                    mid = 0.5 * (lo + hi)
+                    if 4.0 * (1.0 - mid) ** 3 > 27.0 * (mid * xi_v) ** 2:
+                        lo = mid
+                    else:
+                        hi = mid
+                ls = 0.5 * (lo + hi)
+                bb = 1.0 + 2.0 * xi_v
+                la = bb - math.sqrt(bb * bb - 1.0)
+            ks_pts.append(f"{kx:.1f},{128.0 - ls * 86.0:.1f}")
+            ka_pts.append(f"{kx:.1f},{128.0 - la * 86.0:.1f}")
+        ks_poly = " ".join(ks_pts)
+        ka_poly = " ".join(ka_pts)
+
+        # Zone 3: Shallow two-bar arch q(u) = u(u-1)(u-2) over u in [0, 2.20], q in [-0.45, 0.55] (zero clip)
+        arch_pts = []
+        for idx_a in range(61):
+            uv = (idx_a / 60.0) * 2.20
+            qv = uv * (uv - 1.0) * (uv - 2.0)
+            ax = 304.0 + (uv / 2.20) * 232.0
+            ay = 276.0 - ((max(-0.45, min(0.55, qv)) + 0.45) / 1.0) * 88.0
+            arch_pts.append(f"{ax:.1f},{ay:.1f}")
+        arch_poly = " ".join(arch_pts)
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="buckling_snap_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Elastic Stability, Koiter Knockdown &amp; Snap-Through Observatory · ES.19" data-es="Observatorio Interactivo de Pandeo, Koiter y Chasquido Súbito · ES.19">Interactive Elastic Stability, Koiter Knockdown &amp; Snap-Through Observatory · ES.19</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Euler 16× Support Span, Koiter Knockdown Laws &amp; Shallow-Arch Snap-Through (ΔΠ = 3/4)" data-es="Rango 16× de Euler, Leyes de Koiter y Chasquido de Arco Somero (ΔΠ = 3/4)">Euler 16× Support Span, Koiter Knockdown Laws &amp; Shallow-Arch Snap-Through (ΔΠ = 3/4)</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Euler &amp; Rankine–Gordon P_RG(r_L)" data-es="1 · Euler y Rankine–Gordon P_RG(r_L)">1 · Euler &amp; Rankine–Gordon P_RG(r_L)</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="66.4" x2="260" y2="66.4" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="32" y1="139.8" x2="260" y2="139.8" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{rg_cl_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline data-bs-rg-curve points="{rg_live_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-bs-rg-dot cx="99.1" cy="158.2" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="col_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)" data-es="P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)">P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Koiter Knockdown λ_c(ξ)" data-es="2 · Abatimiento de Koiter λ_c(ξ)">2 · Koiter Knockdown λ_c(ξ)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="304" y1="50.6" x2="536" y2="50.6" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{ks_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
+          <polyline points="{ka_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.4" stroke-dasharray="4 2"/>
+          <circle data-bs-koiter-dot cx="350.4" cy="58.5" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="koiter_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="λ_c = 0.8082 (Sym 2/3 · ξ = 0.0400)" data-es="λ_c = 0.8082 (Sim 2/3 · ξ = 0.0400)">λ_c = 0.8082 (Sym 2/3 · ξ = 0.0400)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Arch Snap-Through q(u; θ₀)" data-es="3 · Chasquido de Arco q(u; θ₀)">3 · Arch Snap-Through q(u; θ₀)</text>
+          <line x1="304" y1="236.4" x2="536" y2="236.4" stroke="var(--tp-ink)" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-bs-jump-line x1="348.6" y1="202.5" x2="531.2" y2="202.5" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <polyline data-bs-arch-curve points="{arch_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-bs-arch-dot cx="348.6" cy="202.5" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="arch_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)" data-es="q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)">q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Column length ratio r_L = L / L₀ (P_y = P_{{E,0}} = 1)" data-es="Razón de largo r_L = L / L₀ (P_y = P_{{E,0}} = 1)">Column length ratio r_L = L / L₀ (P_y = P_{{E,0}} = 1)</span>
+            <strong data-cs-read="col_rl" data-en="1.00 (crossover)" data-es="1.00 (cruce)">1.00 (crossover)</strong>
+            <input type="range" min="0.50" max="2.20" step="0.10" value="1.00" data-cs-input="col_rl">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Koiter geometric imperfection ξ (0.000 to 0.200)" data-es="Imperfección geométrica de Koiter ξ (0.000 a 0.200)">Koiter geometric imperfection ξ (0.000 to 0.200)</span>
+            <strong data-cs-read="koiter_xi">0.0400 (4.00%)</strong>
+            <input type="range" min="0.000" max="0.200" step="0.0025" value="0.0400" data-cs-input="koiter_xi">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Two-bar truss initial rise slope θ₀ = h / L" data-es="Pendiente inicial de la armadura θ₀ = h / L">Two-bar truss initial rise slope θ₀ = h / L</span>
+            <strong data-cs-read="arch_theta" data-en="0.00 (shallow limit)" data-es="0.00 (límite somero)">0.00 (shallow limit)</strong>
+            <input type="range" min="0.00" max="0.40" step="0.05" value="0.00" data-cs-input="arch_theta">
+          </label>
+          <button type="button" class="tp-cta" data-cs-kmode="1" aria-pressed="false" data-en="Support: Pinned–Pinned (K = 1) ⇄ Cycle K" data-es="Apoyo: Articulada (K = 1) ⇄ Cambiar K">Support: Pinned–Pinned (K = 1) ⇄ Cycle K</button>
+          <button type="button" class="tp-cta" data-cs-koitermode="sym" aria-pressed="false" data-en="Koiter Mode: Symmetric 2/3-Power ⇄ Asymmetric 1/2" data-es="Modo Koiter: Simétrico 2/3 ⇄ Asimétrico 1/2">Koiter Mode: Symmetric 2/3-Power ⇄ Asymmetric 1/2</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (P_RG ≥ 0.60):" data-es="Compuerta 1 (P_RG ≥ 0.60):">Gate 1 (P_RG ≥ 0.60):</span> <strong data-cs-read="col_gate" data-en="P_RG = 0.500 &lt; 0.60 (FAIL · P_E = 1.000)" data-es="P_RG = 0.500 &lt; 0.60 (FALLA · P_E = 1.000)">P_RG = 0.500 &lt; 0.60 (FAIL · P_E = 1.000)</strong></div>
+            <div><span data-en="Gate 2 (λ_c ≥ 0.90):" data-es="Compuerta 2 (λ_c ≥ 0.90):">Gate 2 (λ_c ≥ 0.90):</span> <strong data-cs-read="koiter_gate" data-en="λ_c = 0.8082 &lt; 0.90 (FAIL · linear 0.9600)" data-es="λ_c = 0.8082 &lt; 0.90 (FALLA · lineal 0.9600)">λ_c = 0.8082 &lt; 0.90 (FAIL · linear 0.9600)</strong></div>
+            <div><span data-en="Gate 3 (q_max vs. q = 0.40):" data-es="Compuerta 3 (q_max vs. q = 0.40):">Gate 3 (q_max vs. q = 0.40):</span> <strong data-cs-read="arch_gate" data-en="q_max = 0.3849 &lt; 0.40 (SNAPS · u_land = 2.155)" data-es="q_max = 0.3849 &lt; 0.40 (SALTA · u_land = 2.155)">q_max = 0.3849 &lt; 0.40 (SNAPS · u_land = 2.155)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Linear / Min-Cap Planted Defect" data-es="Alternar Defecto Lineal / Tope Mínimo Ingenuo">Toggle Naive Linear / Min-Cap Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -3202,6 +3465,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
     cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
     cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
+    cards_m7 = render_essay_cards(essays[18:21], rel_res, is_es=is_es)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
@@ -3209,6 +3473,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
     aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
     aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
+    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Imperfecciones y Chasquido Súbito" if is_es else "Movement VII · Nonlinear Stability, Imperfection Knockdowns & Snap-Through"
 
     m2_section = ""
     if essays[3:6]:
@@ -3275,6 +3540,19 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </div>
     </section>"""
 
+    m7_section = ""
+    if essays[18:21]:
+        m7_section = f"""
+    <section class="tp-issue-rack" aria-label="{aria_rack7}">
+      <div class="tp-section-head">
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19" data-es="Movimiento VII · Estabilidad No Lineal, Abatimientos de Koiter y Chasquido · ES.19">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19</p>
+        <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
+      </div>
+      <div class="tp-rack-grid">
+{cards_m7}
+      </div>
+    </section>"""
+
     return f"""{head}
 <body class="tp-body tp-page-hub">
 {B.render_masthead(rel_res, "physics", lang)}
@@ -3287,15 +3565,15 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 18 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 18 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 18 Standalone Essays · Six Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 19 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecisiete ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, y el ajuste de cuarto de onda con bandas prohibidas de Bragg— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Seventeen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, and quarter-wave impedance matching / Floquet–Bragg stop-band sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecinueve ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="impedance-quarter-wave-bragg-sieve/" data-en="Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →" data-es="Leer Movimiento VI · ES.17 Cuarto de Onda y Bragg →">Read Movement VI · ES.17 Quarter-Wave &amp; Bragg Sieves →</a>
         <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
+        <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
@@ -3307,7 +3585,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       <div class="tp-rack-grid">
 {cards_m1}
       </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}
+    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}{m7_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
