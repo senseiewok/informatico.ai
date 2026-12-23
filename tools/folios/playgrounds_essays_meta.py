@@ -201,4 +201,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive four-gate provenance DAG and planted-defect sandbox separating Lean 4 proofs from transport sweeps.",
         "aria_es": "Grafo interactivo de procedencia de cuatro compuertas y simulador de defectos sembrados separando Lean 4 de barridos de transporte.",
     },
+    "buckling-imperfection-snap-through-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Elastic Stability · Koiter Knockdowns & Snap-Through",
+        "kicker_es": "Estabilidad Elástica · Abatimientos de Koiter y Chasquido",
+        "title_en": "Add a Tiny Dent — Watch Shell Capacity Plunge Before Yield",
+        "title_es": "Agrega Una Abolladura Mínima — Mira Desplomarse la Carga",
+        "prompt_en": "Slide geometric imperfection ξ or apex drop u and switch between symmetric Koiter, asymmetric dimple knockdown, and shallow-arch snap-through.",
+        "prompt_es": "Desliza la imperfección geométrica ξ o el descenso u y alterna entre Koiter simétrico, abatimiento asimétrico y chasquido de arco somero.",
+        "aria_en": "Interactive elastic stability comparator contrasting Koiter imperfection knockdowns and shallow-arch snap-through against linear scaling.",
+        "aria_es": "Comparador interactivo de estabilidad elástica entre abatimientos de Koiter, chasquido de arco somero y escala lineal.",
+    },
 }

@@ -2,7 +2,7 @@
 
 > 67 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (116 SKILL.md companions, 66 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (117 SKILL.md companions, 68 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -151,9 +151,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.18)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Seventeen long-form essays where quantum decoherence, formal verification, waves and transport connect falling clocks, stone and living systems.
+- [Cross-Scale Essays](https://informatico.ai/essays/): Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -172,6 +172,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.16 Damping Paradoxes, Critical Coupling & Absorbers](https://informatico.ai/essays/damping-paradox-resonance-sieve/): Why extra damping raises high-frequency shake past the square-root-of-two crossover, turns absorbers reflective, and requires matched absorber friction.
 - [ES.17 Impedance Mismatch, Quarter-Wave & Bragg Sieves](https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/): Why adding a quarter-wave layer erases wave reflection at the geometric mean while periodic transparent bilayers open a Bragg stop band.
 - [ES.18 How to Trust This: Math, Physics, Cryo-EM & Film](https://informatico.ai/essays/how-to-trust-this/): How formal Lean proofs, mucus transport equations, cryo-EM coordinates, and planted-defect cinema gates separate measured data from drawn layers.
+- [ES.19 Buckling, Imperfection Knockdown & Snap-Through](https://informatico.ai/essays/buckling-imperfection-snap-through-sieve/): Why doubling length cuts Euler buckling to 1/4, tiny flaws knock down subcritical shells, and shallow arches snap with 3/4 energy release.
 
 ## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
 

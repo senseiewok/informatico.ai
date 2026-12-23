@@ -6138,16 +6138,16 @@
     "unclassified": 0
   },
   "scite:10.1038/s41586-023-06747-5": {
-    "citing_publications": 378,
+    "citing_publications": 1143,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-23",
     "found": true,
     "journal": "Nature",
-    "mentioning": 90,
+    "mentioning": 156,
     "retracted": false,
     "supporting": 0,
     "title": "Solving olympiad geometry without human demonstrations",
-    "total_smart_citations": 90,
+    "total_smart_citations": 156,
     "unclassified": 0,
     "year": 2024
   },
