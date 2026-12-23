@@ -1340,6 +1340,7 @@ def render_multi_chapter_monograph_sections(
     steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
     rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
+    live_solver_ver = "" if folio.get("reference_only_verifier") else py_ver_rel
     for idx, raw_step in enumerate(steps, 1):
         step_c = linkify_citations(esc(decf(raw_step)))
         rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
@@ -1350,7 +1351,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
             <p>
-              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1360,7 +1361,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
             <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1392,7 +1393,7 @@ def render_multi_chapter_monograph_sections(
     )
 
     if es:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
@@ -1429,10 +1430,10 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
-            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
     else:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
@@ -1469,7 +1470,7 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
-            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
