@@ -381,7 +381,7 @@
       "collaboration": "MAJORANA Collaboration (Sanford Underground Research Facility)",
       "kind": "peer-reviewed",
       "review_by": "2028-12-22",
-      "note": "Germanium, 19-100 keV, 37.5 kg yr, no excess: cut-off above (2.54 +/- 0.03) x 10^-10 m at 95 % CL in its own normalisation, as corrected by the erratum Phys. Rev. Lett. 130, 239902 (2023). Divide by (8 pi)^(1/3) = 2.93 for the convention of T06-XENONNT2026: about 0.87 x 10^-10 m, as in arXiv:2610.35608. Its rate (Eq. 7) is printed in the same form as Donadi et al. Eq. 4; whether the Gran Sasso 0.54 x 10^-10 m needs the same conversion is unresolved here."
+      "note": "Germanium, 19-100 keV, 37.5 kg yr, no excess: cut-off above (2.54 +/- 0.03) x 10^-10 m at 95 % CL in its own normalisation, as corrected by the erratum Phys. Rev. Lett. 130, 239902 (2023). Divide by (8 pi)^(1/3) = 2.93 for the convention of T06-XENONNT2026: about 0.87 x 10^-10 m, as in arXiv:2610.35608. Its rate (Eq. 7) is printed in the same form as Donadi et al. Eq. 4; the Gran Sasso authors state in arXiv:2301.09920 (after Eq. 7) that their 2021 result used Penrose's convention, a factor 8 pi in the rate, so 0.54 becomes about 0.18 x 10^-10 m on the XENONnT scale."
     },
     {
       "id": "T06-XENONNT2026",

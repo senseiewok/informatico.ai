@@ -201,9 +201,9 @@ PAGE: dict = {
               "En 2022 un segundo experimento de germanio, el MAJORANA Demonstrator, no encontró esa radiación entre 19 y 100 keV en 37.5 "
               "kilogramos-año de exposición y, según la corrección de su fe de erratas de 2023, fijó su longitud de corte por encima de 2.54 × 10⁻¹⁰ m al 95 % de confianza."),
             T(" That number cannot be set beside XENONnT's as printed: the two use conventions whose emission rates differ by 8π, and dividing by "
-              "(8π)^(1/3) ≈ 2.93 puts MAJORANA's limit near 0.87 × 10⁻¹⁰ m on XENONnT's scale. Whether the Gran Sasso figure needs the same conversion is not settled here.",
+              "(8π)^(1/3) ≈ 2.93 puts MAJORANA's limit near 0.87 × 10⁻¹⁰ m on XENONnT's scale. The Gran Sasso authors later wrote that their 2021 result used Penrose's scaling too (arXiv:2301.09920), so its 0.54 becomes about 0.18 × 10⁻¹⁰ m, still above the excluded 0.05.",
               " Ese número no se puede poner junto al de XENONnT tal como está impreso: los dos usan convenciones cuyas tasas de emisión difieren en 8π, y dividir "
-              "entre (8π)^(1/3) ≈ 2.93 pone el límite de MAJORANA cerca de 0.87 × 10⁻¹⁰ m en la escala de XENONnT. Aquí no queda resuelto si la cifra de Gran Sasso necesita la misma conversión."),
+              "entre (8π)^(1/3) ≈ 2.93 pone el límite de MAJORANA cerca de 0.87 × 10⁻¹⁰ m en la escala de XENONnT. Los autores de Gran Sasso escribieron después que su resultado de 2021 también usó la escala de Penrose (arXiv:2301.09920), así que su 0.54 pasa a cerca de 0.18 × 10⁻¹⁰ m, todavía por encima del 0.05 excluido."),
         ),
         P(
             C("SINGLE RESULT", [XENON],
