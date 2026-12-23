@@ -1,27 +1,44 @@
 #!/usr/bin/env python3
-"""Folio M.05 (MATH): Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Allosteric Pocket Triangulation."""
+"""Folio M.05 (MATH): Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Cayley–Menger Distance Geometry."""
 from __future__ import annotations
 
 SLUG = 'm05'
 
 PILLAR = 'math'
 
+_SCITE = {'doi': '10.1038/s41586-023-06747-5',
+          'fetched_on': '2026-12-23',
+          'citing_publications': 1143,
+          'total_smart_citations': 156,
+          'supporting': 0,
+          'mentioning': 156,
+          'contrasting': 0,
+          'unclassified': 0,
+          'retracted': False,
+          'summary': 'Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), '
+                     'checked 2026-12-23 [observed: Scite ML citation classification, accessed '
+                     '2026-12-23]: 1,143 citing publications and 156 classified citation statements '
+                     '(0 supporting, 156 mentioning, 0 contrasting, 0 unclassified), no retraction '
+                     'notice, and an Author Correction notice (DOI 10.1038/s41586-024-07115-7). '
+                     'These counts describe that one paper, not this folio.'}
+
 FOLIO = {'folio_id': 'M.05',
  'slug': 'm05',
  'pillar': 'math',
  'category_code': 'M',
  'title': 'Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and '
-          'Allosteric Pocket Triangulation',
- 'subtitle': 'How AlphaGeometry couples a symbolic Deductive Database + Algebraic Rules (DD+AR) '
-             'engine with a neural model that proposes auxiliary points, as reported in Nature '
-             'and in a follow-up report on AlphaGeometry2. The comparison with fixing a shape by '
-             "adding a support point is this folio's own picture, and any link to protein "
-             'structure is an analogy.',
+          'Cayley–Menger Distance Geometry',
+ 'subtitle': 'How AlphaGeometry pairs a symbolic Deductive Database and Algebraic Rules (DD+AR) '
+             'engine with a neural model that suggests auxiliary points, as reported in Nature '
+             'and in AlphaGeometry2. Fixing a frame by adding one support point is this '
+             "folio's own picture, and any comparison to protein structure is an analogy.",
  'date_published': '2026-11-01',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.2',
  'status_badge': 'REDATED REV 1.2',
- 'primary_kernel': 'tools/discovery/frontier_ai_math_catalog.py',
+ 'primary_kernel': 'tools/folios/math/m05.py',
+ 'kernel_verdict': 'Not independently verified',
+ 'kernel_verdict_es': 'Sin verificación independiente',
  'colophon': {'identifier': 'M.05 · Synthetic & Distance Geometry',
               'kernels': 'DD+AR Closure · Cayley-Menger det(B_5)=0',
               'benchmarks': 'AlphaGeometry 25 of 30 (Nature) · AlphaGeometry2 84% of IMO 2000-2024 geometry (arXiv)',
@@ -41,16 +58,16 @@ FOLIO = {'folio_id': 'M.05',
  'steps': ['Stage 1 (Premise Graph Encoding): Translates geometric incidences (collinearity, '
            'concyclicity, distance ratios) into a symbolic hypergraph G_0.',
            'Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and '
-           'algebraic angle/ratio/area chasing until saturation.',
-           'Stage 3 (Neural Auxiliary Construction X_aux): Proposes the missing auxiliary '
-           'point/circle that bridges disconnected deductive components.',
-           'Stage 4 (Cayley-Menger Check): Five points in three-dimensional space must satisfy '
+           'algebraic angle, ratio, and distance chasing until saturation.',
+           'Stage 3 (Neural Auxiliary Construction X_aux): Proposes an auxiliary '
+           'point or circle that connects separated deductive components.',
+           'Stage 4 (Cayley-Menger Check): Five points in three-dimensional space satisfy '
            'det(B_5) = 0 for their squared distances. The page uses this only to illustrate a '
-           'rigidity condition; it is not a protein calculation.'],
- 'readouts': [{'label': 'Deductive Closure Gain', 'value': '14 → 47 Invariants (fixed illustrative values)'},
-              {'label': 'IMO Geometry Solve Rate', 'value': '84% of IMO 2000-2024 geometry problems (AlphaGeometry2 report)'},
-              {'label': 'Cayley-Menger Condition', 'value': 'det(B_5) = 0 for five points in R^3'},
-              {'label': 'Symbolic Kernel Run', 'value': 'not run here (reported by the papers)'}],
+           'classical rigidity condition; it is not a protein calculation.'],
+ 'readouts': [{'label': 'Deductive Closure Gain (Fixed Text)', 'value': 'Fixed Text · 14 → 47 invariants (illustrative values)'},
+              {'label': 'IMO Geometry Solve Rate (Fixed Text)', 'value': 'Fixed Text · 84% of IMO 2000-2024 geometry (AlphaGeometry2 report)'},
+              {'label': 'Cayley-Menger Condition (Fixed Text)', 'value': 'Fixed Text · det(B_5) = 0 for five points in R^3'},
+              {'label': 'Symbolic Kernel Run (Fixed Text)', 'value': 'Fixed Text · not run here (reported by the papers)'}],
  'sidenote_1': {'kicker': 'SIDENOTE M.05-A · NATURE DOI 10.1038/s41586-023-06747-5',
                 'body': 'The Nature paper reports training on about 100 million synthetic '
                         'theorems and proofs, with no human demonstrations, and that '
@@ -65,10 +82,10 @@ FOLIO = {'folio_id': 'M.05',
            'name': 'neuro-symbolic-geometry',
            'description': 'AI-agnostic skill for neuro-symbolic DD+AR deductive closure, auxiliary '
                           'construction search, and Cayley-Menger 3D distance geometry.',
-           'rules': ['Saturate forward symbolic deduction (DD) and linear algebraic ratio/angle '
-                     'chasing (AR) before invoking neural auxiliary proposals.',
-                     'Verify 3D Euclidean distance matrices via the Cayley-Menger determinant '
-                     'det(B_{n+1}) = 0 and alternating sign minors.',
+           'rules': ['Saturate forward symbolic deduction (DD) and linear algebraic angle, ratio, '
+                     'and distance chasing (AR) before invoking neural auxiliary proposals.',
+                     'Check 3D Euclidean squared-distance matrices with the five-point Cayley-Menger '
+                     'determinant det(B_5) = 0 and alternating-sign k-point minors (k = 2, 3, 4).',
                      'Say plainly when a geometric picture is only an analogy for a biological '
                      'structure, and make no claim about how any drug works.']},
  'revisions': [{'edition': 'REV 1.2',
@@ -112,50 +129,28 @@ FOLIO = {'folio_id': 'M.05',
  'governing_law_latex': r"\mathrm{DD}+\mathrm{AR}\;\text{Closure}, \\ \det(B_5) = 0 \;(\text{Cayley–Menger})",
  'volume': 3,
  'volume_code': 'VOL. 03',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1038/s41586-023-06747-5',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 378,
-           'supporting': 0,
-           'mentioning': 90,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), '
-                      'checked 2026-11-08: 378 citing publications (0 supporting, 90 mentioning, 0 '
-                      'contrasting). The entry also lists a correction notice (DOI '
-                      '10.1038/s41586-024-07115-7). These counts describe that one paper, not '
-                      'this folio.'}}
+ 'reading_time': '19 MIN READ',
+ 'word_count': '3,800 WORDS',
+ 'scite': dict(_SCITE)}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1038/s41586-023-06747-5',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 378,
-           'supporting': 0,
-           'mentioning': 90,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), '
-                      'checked 2026-11-08: 378 citing publications (0 supporting, 90 mentioning, 0 '
-                      'contrasting). The entry also lists a correction notice (DOI '
-                      '10.1038/s41586-024-07115-7). These counts describe that one paper, not '
-                      'this folio.'},
- 'act1_title': "Act I — From Euclid's Hidden Auxiliary Lines to AlphaGeometry's Neuro-Symbolic "
-               'Search',
- 'act1_dropcap': "Euclid's Elements, written around 300 BCE, shows in Book I, Proposition 47 that in a right-angled triangle the square on the hypotenuse equals the sum of the squares on the other two sides. The standard proof adds auxiliary lines to the figure, joining vertices of the squares to opposite corners, which creates pairs of triangles of equal area. Knowing which extra line to draw is the creative step, and it is the step that automated geometry provers found hardest.",
- 'act1_plain_bridge': 'In plain words, solving a challenging geometry problem can feel like finding your way through a dark house. You have a ring of familiar rules about angles, parallel lines and circles, but none of them seem to open the next door. Sometimes the way forward is to add a helper line or point to the drawing, after which the rules you already have apply again. A program that only applies rules to what is already drawn cannot do this. AlphaGeometry pairs such a rule-applying engine with a neural model that suggests helper points. This folio makes no claim that the method is used outside geometry problems.',
- 'act1_body': "In January 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He and Thang Luong reported AlphaGeometry in Nature (DOI 10.1038/s41586-023-06747-5). A neural language model, trained from scratch on about 100 million synthetic theorems and proofs, guides a symbolic deduction engine. The engine combines a Deductive Database with Algebraic Rules, working through the consequences of the premises; when it stalls, the neural model proposes an auxiliary construction and the engine resumes. On a test set of 30 olympiad-level problems the paper reports 25 solved, against 10 for the previous best method, which its authors describe as approaching an average International Mathematical Olympiad gold medallist. A follow-up report on AlphaGeometry2 (Chervonyi et al., arXiv:2502.03544) states that it raised the solving rate on IMO geometry problems from 2000 to 2024 from 54% to 84%.",
- 'act1_stakes': 'Computer proofs in geometry have followed two main routes. Algebraic methods, such as the one developed by Wu Wen-Tsun and described in the book by Chou, Gao and Zhang (1994), translate a problem into polynomial equations. Synthetic methods apply deduction rules that resemble the steps of a human proof. AlphaGeometry combines a rule-based symbolic engine with a neural model that proposes auxiliary constructions. Because the symbolic engine carries out each deduction, a proof it outputs can be checked step by step, and the Nature paper reports that the proofs are human-readable. The folio does not claim that the method extends to other fields.',
+LONGFORM_DATA = {'reading_time': '19 MIN READ',
+ 'word_count': '3,800 WORDS',
+ 'scite': dict(_SCITE),
+ 'why_it_matters': 'A loose four-bar wooden frame sways out of square until one diagonal slat braces opposite corners into two rigid triangles—an everyday picture for how an added helper line can unlock a stalled geometry argument.',
+ 'act1_title': "Act I — From Euclid's Auxiliary Lines to AlphaGeometry's Neuro-Symbolic Search",
+ 'act1_dropcap': "In Book I, Proposition 47 of Euclid's Elements, the square on a right triangle's hypotenuse equals the sum of the squares on the other two sides. The classical argument draws extra lines from vertices of the squares to opposite corners, forming pairs of triangles with equal area. Choosing which extra line to draw is the inventive step that automated geometry programs struggled to find.",
+ 'act1_plain_bridge': 'In plain words, tackling a hard geometry problem can feel like walking through a dark house. Familiar rules for angles, parallel lines, and circles may not open the next door. Sometimes the way forward is to add a helper line or point to the drawing, after which the rules you already have apply again. A program limited to what is already drawn cannot add that point. AlphaGeometry pairs a rule-applying engine with a neural model that suggests helper points. This folio makes no claim beyond plane geometry problems.',
+ 'act1_body': 'In January 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He, and Thang Luong reported AlphaGeometry in Nature (DOI 10.1038/s41586-023-06747-5). A neural language model, trained from scratch on about 100 million synthetic theorems and deductions, guides a symbolic engine. The engine combines a Deductive Database with Algebraic Rules (DD+AR) to derive consequences from the premises; when it stalls, the neural model proposes an auxiliary construction and deduction resumes. On 30 olympiad-level test problems, the paper reports 25 solved against 10 for the previous best method, approaching an average International Mathematical Olympiad gold medalist. In 2025, Chervonyi et al. reported AlphaGeometry2 (arXiv:2502.03544), raising the solve rate on IMO 2000–2024 geometry problems from 54% to 84%.',
+ 'act1_stakes': 'Automated geometry deduction has followed two main routes. Algebraic methods, developed by Wu Wen-Tsun and detailed by Chou, Gao, and Zhang (1994), turn geometric statements into polynomial equations. Synthetic methods apply step-by-step rules closer to human arguments. AlphaGeometry keeps deductions inside a symbolic engine while delegating auxiliary point proposals to a neural model, producing human-readable steps that can be checked line by line.',
  'pullquote': 'Symbolic deduction can only use objects that are already in the diagram; a neural '
               'model proposes an auxiliary point, and the symbolic engine then checks whether it '
               'helps.',
  'chronology': [('300 BCE',
-                 "Euclid's Elements uses auxiliary constructions in proofs such as Book I, Prop. "
-                 "47 ('Bride's Chair')."),
+                 "Euclid's Elements uses auxiliary constructions in Book I, Proposition 47 "
+                 "('Bride's Chair')."),
                 ('1841 and 1928',
-                 'Arthur Cayley (1841) and Karl Menger (1928) give determinant criteria for when '
-                 'a set of distances can be realized by points in Euclidean space.'),
+                 'Arthur Cayley (1841) and Karl Menger (1928) give determinant criteria for '
+                 'realizing pairwise distances in Euclidean space.'),
                 ('Late 1970s',
                  'Wu Wen-Tsun develops algebraic methods for automated geometry deductions via '
                  'characteristic sets.'),
@@ -165,23 +160,30 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                 ('2025',
                  'Chervonyi et al. report AlphaGeometry2 solving 84% of IMO geometry problems from '
                  '2000 to 2024, against 54% for the first version (arXiv:2502.03544).')],
- 'act2_title': 'Act II — How It Actually Works: DD+AR Closure + Cayley–Menger Distance Rigidity',
- 'act2_analogy': 'Everyday analogy: Imagine assembling a wobbly four-bar picture frame from wooden slats pinned loosely at the four corners. If you nudge the top rail, the entire square distorts into a leaning rhombus because the corner joints can swivel freely. However, if you nail a single diagonal wooden slat across two opposite corners, the wobbly square instantly locks into two rigid triangles that cannot flex or sway no matter how hard you push.',
- 'act2_plain_primer': 'To see how geometric locking works in practice, you can explore two intuitive control knobs. The first knob controls the auxiliary construction depth, determining how many helper pins or diagonal braces the computer is allowed to introduce into the diagram. With zero helper pins, a loose diagram wanders aimlessly with excess degrees of freedom. But as you dial in one or two auxiliary anchors, the system triangulates loose hinges, drastically shrinking ambiguity. The second knob sets constraint density, measuring how many geometric rules—such as parallel lines, equal angles, and circular tangents—crush into the workspace. When rules are sparse, shapes drift like loose scaffolding. But as constraint crowding approaches the critical threshold, adding a single diagonal cross-brace causes the entire system to snap into an unshakeable, rigid structure. Together, these two knobs are a picture of how a single well-placed point can turn a wobbly frame into a rigid one; they are not data from AlphaGeometry.',
- 'distill_diagram': {'analogy_title': 'Diagonal Cross-Braced Truss', 'analogy_sub': 'Single diagonal slat locks wobbly frame into rigid triangles', 'force_a_title': 'Auxiliary Anchor Depth (k_aux)', 'force_a_sub': 'Number of neural helper points proposed to bridge stalled logic', 'force_b_title': 'Constraint Graph Density (alpha)', 'force_b_sub': 'Ratio of geometric incidences to vertices in deductive closure', 'threshold_title': 'Cayley-Menger Rigidity Barrier', 'threshold_pass': 'Deductive closure grows from 14 to 47 invariants (fixed illustrative values)', 'threshold_fail': 'Under-constrained linkages stay flexible without an added point'},
- 'act2_intuition': 'In the symbolic part of AlphaGeometry, the engine (DD+AR) tracks collinearities, concyclic points and ratio relations using forward-chaining rules. When the premises do not give enough relations, the symbolic propagation stalls at an incomplete fixed point. This is where the neural model intervenes: it proposes an auxiliary construction X_aux, such as a new point or circle, after which the symbolic engine resumes. Adding one such point acts like inserting a diagonal member into a planar truss, which is the folio\'s picture. Separately, the Cayley–Menger determinant gives a condition on squared distances: five points in Euclidean three-space satisfy det(B_5) = 0. The numbers 14 and 47 on this page are fixed illustrative values for the size of a deductive closure before and after adding a point; they are not results from Trinh et al.',
- 'act2_deepening': 'In the symbolic phase, the Deductive Database keeps relations among angles and ratios, while Algebraic Rules apply vector and area formulas such as the law of sines. When this closure saturates without proving the theorem, an auxiliary point can add new relations. The Cayley–Menger determinant is a classical condition on a matrix of squared distances: for five points in R^3 it must vanish. The two sliders on this page, auxiliary depth and constraint density, drive an illustration and are not AlphaGeometry parameters; the page does not claim a phase boundary or a rigidity proof.',
- 'walkthrough': ['Experiment 1 (Auxiliary Anchor Injection): Inspect how adding 1 auxiliary '
-                 'point X_aux changes an illustrative deductive closure from 14 base incidences to '
-                 '47 invariants (fixed illustrative values).',
-                 'Experiment 2 (Depth & Density Sliders): Adjust the interactive sliders to '
-                 'see the illustration change; they are not measurements of AlphaGeometry.',
-                 'Experiment 3 (Cayley–Menger Condition): Follow Steps 1 to 4 to see the '
-                 'condition det(B_5) = 0 for five points in three-dimensional space.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
-               'Bridge',
- 'act4_human_ai': 'A proof assistant such as Lean can check geometric arguments step by step. The HepLean paper (DOI 10.1016/j.cpc.2024.109457; the project is now hosted as leanprover-community/physlib) and Mathlib (DOI 10.1145/3372885.3373824) are libraries a reader could look at. This folio ran no such checks, and it makes no claim about structural biology or engineering.',
- 'act4_deepening': 'One can imagine feeding the symbolic traces of a geometry prover into a proof assistant such as Lean 4 so that each deduction is checked. That is a possibility, not something this folio did or has seen reported. Open questions in this area, such as extending auxiliary-construction search beyond Euclidean plane geometry, are not addressed here.',
+ 'act2_title': 'Act II — How It Works: DD+AR Closure and Cayley–Menger Distance Geometry',
+ 'act2_analogy': 'A four-bar wooden picture frame pinned loosely at its corners tilts into a leaning rhombus when you nudge the top rail. Nail one diagonal slat across opposite corners, and the frame locks into two rigid triangles. Where the analogy stops: a wooden slat blocks physical motion in a frame, whereas an auxiliary point in plane geometry only adds incidences for deduction rules to test.',
+ 'act2_plain_primer': 'On this page, Slider 1 (Auxiliary Construction Depth, 1 to 8, default k_aux = 3) and Slider 2 (Constraint Graph Density, 2.5 to 6.0, default α = 4.26) adjust the live parameter labels and the illustrative 3D view in Act III. The four readout cards stay fixed reference text from the cited papers and illustrative counts (14 to 47 invariants). Neither slider runs AlphaGeometry or crosses a calculated phase threshold.',
+ 'distill_diagram': {'analogy_title': 'Diagonal Cross-Braced Frame',
+                     'analogy_sub': 'One diagonal slat locks a loose four-bar frame into rigid triangles',
+                     'force_a_title': 'Neural Auxiliary Proposal (X_aux)',
+                     'force_a_sub': 'Adds a point or circle so stalled DD+AR forward chaining can resume',
+                     'force_b_title': 'Premise-Only Saturation',
+                     'force_b_sub': 'Rules restricted to initial points stall at an incomplete fixed point',
+                     'threshold_title': 'Symbolic Closure Contrast (Illustrative)',
+                     'threshold_pass': 'Closure grows from 14 to 47 invariants after X_aux (fixed illustrative values)',
+                     'threshold_fail': 'Premise-only graph stalls before reaching the target relation'},
+ 'act2_intuition': 'Inside AlphaGeometry, the symbolic engine tracks collinearities, concyclic points, and angle or ratio relations by forward chaining. When premise rules saturate at an incomplete fixed point, the neural model proposes an auxiliary construction X_aux—such as a point or circle—and symbolic deduction resumes. The counts 14 and 47 shown here are fixed illustrative values for a closure before and after adding one point, not figures from Trinh et al.',
+ 'act2_deepening': 'Within DD+AR, the Deductive Database applies incidence rules while Algebraic Rules handle linear angle, ratio, and distance relations. Separately, classical distance geometry uses the Cayley–Menger determinant (Cayley 1841; Menger 1928): five points in three-dimensional Euclidean space satisfy det(B_5) = 0 for their pairwise squared distances. Here det(B_5) = 0 serves only as a textbook rigidity illustration, not an AlphaGeometry calculation.',
+ 'walkthrough': ['Experiment 1 (Fixed Reference Readouts): Read how adding one auxiliary '
+                 'point X_aux is illustrated by fixed closure counts (14 base incidences to '
+                 '47 invariants; fixed text).',
+                 'Experiment 2 (Depth & Density Sliders): Move Slider 1 (k_aux) and Slider 2 (α) '
+                 'to update the parameter labels and 3D view while the four readout cards stay fixed text.',
+                 'Experiment 3 (Cayley–Menger Condition): Step through Stages 1 to 4 to compare '
+                 'DD+AR plane deduction with the 3D distance relation det(B_5) = 0.'],
+ 'act4_title': 'Act IV — Formal Theorem Libraries & Analogy Limits',
+ 'act4_human_ai': 'Step-by-step geometric arguments can also be formalized in interactive theorem provers such as Lean. Readers interested in machine-checked mathematics and physics libraries could look at Mathlib (DOI 10.1145/3372885.3373824) and PhysLib, introduced as HepLean (DOI 10.1016/j.cpc.2024.109457; hosted at leanprover-community/physlib). This folio ran no Lean formalization and makes no claim about structural biology or civil engineering.',
+ 'act4_deepening': "Translating synthetic geometry traces from a neuro-symbolic search engine into Lean 4 terms remains a separate engineering task not performed or reported on this page. Open problems—such as extending auxiliary-construction search beyond Euclidean plane geometry—lie outside this folio's scope.",
  'cf_bridge': 'This bridge is an analogy the folio draws and nothing more. Fiedorczuk & Chen '
               '(2022, DOI 10.1126/science.ade2216; PDB 8EIQ) report cryo-electron microscopy '
               'structures of Δ508 CFTR with modulators. The folio borrows only the picture of an '
@@ -207,7 +209,7 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
              '10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Neuro-symbolic '
-        'auxiliary construction X_aux fixing a triangle (illustration)">\n'
+        'auxiliary construction X_aux fixing a triangle (illustration, not data)">\n'
         '            <circle cx="220" cy="112" r="78" fill="none" stroke="currentColor" '
         'stroke-opacity="0.35" stroke-width="1.5"/>\n'
         '            <polygon points="155,152 285,152 220,42" fill="var(--tp-prussian)" '
@@ -219,27 +221,23 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         'stroke-width="2" stroke-dasharray="4,3"/>\n'
         '            <line x1="220" y1="42" x2="220" y2="112" stroke="var(--tp-minium)" '
         'stroke-width="2" stroke-dasharray="4,3"/>\n'
-        '            <text x="120" y="172" font-size="11" fill="currentColor">Point A</text>\n'
-        '            <text x="255" y="172" font-size="11" fill="currentColor">Point B'
-        '</text>\n'
-        '            <text x="195" y="30" font-size="11" fill="currentColor">Point C</text>\n'
-        '            <text x="232" y="114" font-size="11" fill="var(--tp-minium)">X_aux (auxiliary '
-        'point)</text>\n'
-        '            <rect x="375" y="45" width="265" height="130" fill="none" '
+        '            <text x="132" y="162" text-anchor="end" font-size="12" fill="currentColor">Point A</text>\n'
+        '            <text x="308" y="162" font-size="12" fill="currentColor">Point B</text>\n'
+        '            <text x="220" y="24" text-anchor="middle" font-size="12" fill="currentColor">Point C</text>\n'
+        '            <text x="220" y="142" text-anchor="middle" font-size="12" fill="var(--tp-minium)">X_aux</text>\n'
+        '            <rect x="375" y="45" width="285" height="130" fill="none" '
         'stroke="var(--tp-verdigris)" stroke-width="1.8"/>\n'
-        '            <text x="390" y="72" font-size="11" fill="var(--tp-verdigris)">DD+AR + '
+        '            <text x="390" y="72" font-size="12" fill="var(--tp-verdigris)">DD+AR + '
         'Cayley-Menger Closure</text>\n'
-        '            <text x="390" y="98" font-size="11" fill="currentColor">Base Incidences: 14 → '
-        'Closure: 47 (illustrative)</text>\n'
-        '            <text x="390" y="122" font-size="11" fill="currentColor">det(B_5) = 0 for '
+        '            <text x="390" y="98" font-size="12" fill="currentColor">Incidences: 14 → '
+        '47 (illustrative)</text>\n'
+        '            <text x="390" y="122" font-size="12" fill="currentColor">det(B_5) = 0 for '
         '5 points in R^3</text>\n'
-        '            <text x="390" y="146" font-size="11" fill="var(--tp-prussian)">Illustration '
-        'only, not a measurement</text>\n'
+        '            <text x="390" y="146" font-size="12" fill="var(--tp-prussian)">Fixed illustration, '
+        'not a measurement</text>\n'
         '          </svg>'}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what Euclidean compass-and-straightedge constructions '
-        'locking a 3D polyhedral truss via an auxiliary point would look like (artistic '
-        'impression, not a measured structure)',
+PLATE_CAPTION = {'alt': 'Clear glass disc on a white plinth etched with a circle and inscribed triangle crossed by one fine amber line.',
  'caption': 'Conceptual Vision Plate M.05-V (Imagining What It Would Look Like) · Artistic '
             'geometric visualization imagining brass compass-and-straightedge circles and a '
             'crimson auxiliary point locking a 3D triangulated truss.'}
@@ -254,63 +252,62 @@ DISPATCH = {'kicker': 'REPORTED RESULTS · DEEPMIND ALPHAGEOMETRY AND ALPHAGEOME
          '(arXiv:2502.03544) states an 84% solving rate on IMO geometry problems from 2000 to '
          '2024. This site reports these results and did not reproduce them.'}
 
-META_3D = ('AlphaGeometry 2 Polyhedral Tropical Roof',
- 'X/Z: Tropical Valuation Plane · Y: Piecewise-Linear Tropical Polynomial & Auxiliary Cone')
+META_3D = ('Auxiliary Construction Polyhedral Surface (illustration, not data)',
+ 'X/Z: Illustrative Parameter Grid · Y: Piecewise-Linear Cone Surface (illustration, not data)')
 
 ES_TRANSLATION = {'title_es': 'Búsqueda Deductiva Neuro-Simbólica (AlphaGeometry 2): Construcciones Auxiliares y '
-             'Triangulación de Bolsillos Alostéricos',
- 'subtitle_es': 'Cómo AlphaGeometry acopla un motor simbólico de Base de Datos Deductiva + Reglas '
-                'Algebraicas (DD+AR) con un modelo neuronal que propone puntos auxiliares, según '
-                'lo reportado en Nature y en un informe posterior sobre AlphaGeometry2. La '
-                'comparación con fijar una forma añadiendo un punto de apoyo es una imagen de '
-                'este folio, y cualquier vínculo con la estructura de proteínas es una analogía.',
- 'why_es': 'Un marco cuadrado de cuatro barras se deforma fácilmente hasta que añades una sola '
-           'barra diagonal (una construcción auxiliar), la cual bloquea toda la estructura en '
-           'triángulos rígidos.',
+             'Geometría de Distancias de Cayley–Menger',
+ 'subtitle_es': 'Cómo AlphaGeometry une un motor simbólico de Base de Datos Deductiva y Reglas '
+                'Algebraicas (DD+AR) con un modelo neuronal que sugiere puntos auxiliares, según '
+                'Nature y el informe de AlphaGeometry2. Fijar un marco con un punto de apoyo es '
+                'una imagen propia de este folio, y cualquier paralelo con proteínas es solo analogía.',
+ 'why_es': 'Un marco suelto de cuatro barras se inclina fuera de escuadra hasta que un listón '
+           'diagonal une dos esquinas opuestas en triángulos rígidos: una imagen cotidiana de '
+           'cómo un trazo auxiliar puede destrabar un argumento geométrico.',
  'bridge_es': 'Es solo una analogía de este folio: Fiedorczuk y Chen (2022, DOI '
               '10.1126/science.ade2216; PDB 8EIQ) reportan estructuras de crio-microscopía '
               'electrónica de la CFTR Δ508 con moduladores. El folio toma prestada únicamente la '
               'imagen de un punto añadido que fija una forma. No afirma nada sobre cómo actúa '
-              'ningún medicamento, y nada de esto es consejo médico.',
- 'plain_es': 'En palabras sencillas, resolver un problema difícil de geometría puede sentirse como andar por una casa a oscuras. Tenemos un manojo de reglas conocidas sobre ángulos, paralelas y círculos, pero ninguna parece abrir la siguiente puerta. A veces el camino es añadir una línea o un punto auxiliar al dibujo, y entonces las reglas que ya teníamos vuelven a servir. Un programa que solo aplica reglas a lo que ya está dibujado no puede hacer eso. AlphaGeometry combina un motor que aplica reglas con un modelo neuronal que sugiere puntos auxiliares. Este folio no afirma que el método se use fuera de los problemas de geometría.',
- 'deep_es': 'Para entender este tema, conviene observar que, en la parte simbólica, el motor DD+AR sigue relaciones de colinealidad, puntos concíclicos y razones; cuando se queda sin relaciones nuevas, el modelo neuronal propone una construcción auxiliar y el motor continúa. Un solo punto añadido actúa como una diagonal en una armadura plana, que es la imagen de este folio. El determinante de Cayley–Menger es una condición clásica sobre las distancias al cuadrado: cinco puntos en el espacio euclidiano tridimensional cumplen det(B_5) = 0. Los números 14 y 47 de esta página son valores ilustrativos fijos, y los dos deslizadores impulsan una ilustración; no son mediciones de AlphaGeometry. El artículo de Nature reporta 25 de 30 problemas resueltos, y un informe posterior sobre AlphaGeometry2 reporta 84 % de los problemas de geometría de la IMO de 2000 a 2024; este sitio reporta esos resultados y no los reprodujo.',
- 'act1_dropcap_es': 'Los Elementos de Euclides, escritos alrededor del 300 a. C., muestran en el Libro I, Proposición 47 que, en un triángulo rectángulo, el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los otros dos lados. La demostración estándar añade líneas auxiliares a la figura, uniendo los vértices de los cuadrados con las esquinas opuestas, lo que crea pares de triángulos con la misma área. Saber qué línea extra trazar es el paso creativo, y es el paso que más se les dificultó a los demostradores automáticos de geometría.',
- 'act1_body_es': 'En enero de 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He y Thang Luong informaron sobre AlphaGeometry en Nature (DOI 10.1038/s41586-023-06747-5). Un modelo de lenguaje neuronal, entrenado desde cero con unos 100 millones de teoremas y demostraciones sintéticas, guía a un motor de deducción simbólica. El motor combina una Base de Datos Deductiva con Reglas Algebraicas, analizando las consecuencias de las premisas; cuando se detiene, el modelo neuronal propone una construcción auxiliar y el motor se reanuda. En un conjunto de prueba de 30 problemas de nivel de olimpiada, el artículo reporta 25 resueltos, frente a 10 del mejor método anterior, lo cual sus autores describen como un nivel cercano al de un medallista de oro promedio de la Olimpiada Internacional de Matemática. Un informe posterior sobre AlphaGeometry2 (Chervonyi et al., arXiv:2502.03544) indica que aumentó la tasa de resolución de problemas de geometría de la IMO entre 2000 y 2024 del 54% al 84%.',
- 'act1_stakes_es': 'Las demostraciones computacionales en geometría han seguido dos rutas principales. Los métodos algebraicos, como el desarrollado por Wu Wen-Tsun y descrito en el libro de Chou, Gao y Zhang (1994), traducen un problema a ecuaciones polinómicas. Los métodos sintéticos aplican reglas de deducción que se parecen a los pasos de una demostración humana. AlphaGeometry combina un motor simbólico basado en reglas con un modelo neuronal que propone construcciones auxiliares. Debido a que el motor simbólico realiza cada deducción, una demostración que genera puede revisarse paso a paso, y el artículo de Nature reporta que las demostraciones son legibles para los humanos. El documento no afirma que el método se extienda a otros campos.',
+              'ningún medicamento, y nada de esto es asesoría médica.',
+ 'plain_es': 'En palabras sencillas, abordar un problema difícil de geometría se parece a recorrer una casa a oscuras. Las reglas conocidas sobre ángulos, rectas paralelas y círculos pueden no abrir la siguiente puerta. A veces el camino es añadir una línea o un punto auxiliar al dibujo, y entonces las reglas que ya teníamos vuelven a servir. Un programa limitado a lo ya trazado no puede agregar ese punto. AlphaGeometry combina un motor de reglas con un modelo neuronal que sugiere puntos auxiliares. Este folio no afirma usos fuera de la geometría plana.',
+ 'deep_es': '',
+ 'act1_dropcap_es': 'En el Libro I, Proposición 47 de los Elementos de Euclides, el cuadrado sobre la hipotenusa de un triángulo rectángulo equivale a la suma de los cuadrados sobre los otros dos lados. El argumento clásico traza líneas adicionales desde los vértices de los cuadrados hacia las esquinas opuestas, formando pares de triángulos de igual área. Elegir qué línea auxiliar trazar es el paso creativo que más costó automatizar en geometría.',
+ 'act1_body_es': 'En enero de 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He y Thang Luong presentaron AlphaGeometry en Nature (DOI 10.1038/s41586-023-06747-5). Un modelo neuronal de lenguaje, entrenado desde cero con unos 100 millones de teoremas y deducciones sintéticas, guía a un motor simbólico. El motor combina una Base de Datos Deductiva con Reglas Algebraicas (DD+AR); cuando se estanca, el modelo neuronal propone una construcción auxiliar y la deducción continúa. En 30 problemas de nivel olímpico, el artículo reporta 25 resueltos frente a 10 del mejor método previo, acercándose al desempeño promedio de una medalla de oro en la Olimpiada Internacional de Matemática. En 2025, Chervonyi et al. reportaron AlphaGeometry2 (arXiv:2502.03544), elevando la tasa de resolución en geometría de la IMO (2000–2024) del 54% al 84%.',
+ 'act1_stakes_es': 'La deducción automática en geometría ha seguido dos vías principales. Los métodos algebraicos, desarrollados por Wu Wen-Tsun y expuestos por Chou, Gao y Zhang (1994), traducen enunciados geométricos a ecuaciones polinómicas. Los métodos sintéticos aplican reglas paso a paso cercanas a un argumento humano. AlphaGeometry mantiene cada deducción en el motor simbólico y delega al modelo neuronal las propuestas auxiliares, generando pasos legibles y verificables línea por línea.',
  'pullquote_es': 'La deducción simbólica solo puede usar objetos que ya estén en el diagrama; un modelo neuronal propone un punto auxiliar y luego el motor simbólico verifica si este ayuda.',
- 'act2_analogy_es': 'Imagina que armas un marco de fotos de cuatro barras que se tambalea, hecho con listones de madera unidos ligeramente en las cuatro esquinas. Si empujas el riel superior, todo el cuadrado se distorsiona en un rombo inclinado porque las uniones de las esquinas pueden girar libremente. Sin embargo, si clavas un solo listón de madera diagonal entre dos esquinas opuestas, el cuadrado inestable se bloquea instantáneamente en dos triángulos rígidos que no pueden flexionarse ni balancearse, sin importar qué tan fuerte empujes.',
- 'act2_plain_primer_es': 'Para ver cómo funciona el bloqueo geométrico en la práctica, puedes explorar dos perillas de control intuitivas. La primera perilla controla la profundidad de construcción auxiliar, determinando cuántos pernos de apoyo o soportes diagonales se le permite introducir a la computadora en el diagrama. Con cero pernos de apoyo, un diagrama suelto se mueve sin rumbo debido al exceso de grados de libertad. Pero a medida que ajustas uno o dos anclajes auxiliares, el sistema triangula las bisagras sueltas, reduciendo drásticamente la ambigüedad. La segunda perilla establece la densidad de restricciones, midiendo cuántas reglas geométricas —como líneas paralelas, ángulos iguales y tangentes circulares— se concentran en el espacio de trabajo. Cuando las reglas son escasas, las formas se desplazan como andamios sueltos. Pero a medida que la saturación de restricciones se acerca al umbral crítico, añadir un solo soporte diagonal hace que todo el sistema se convierta en una estructura rígida e inamovible. Juntas, estas dos perillas son una representación de cómo un solo punto bien colocado puede convertir un marco inestable en uno rígido; no son datos de AlphaGeometry.',
- 'act2_intuition_es': 'En la parte simbólica de AlphaGeometry, el motor (DD+AR) rastrea colinealidades, puntos concíclicos y relaciones de razón usando reglas de encadenamiento hacia adelante. Cuando las premisas no proporcionan suficientes relaciones, la propagación simbólica se detiene en un punto fijo incompleto. Aquí es donde interviene el modelo neuronal: propone una construcción auxiliar X_aux, como un nuevo punto o círculo, tras lo cual el motor simbólico se reanuda. Agregar un punto así es como insertar un elemento diagonal en una armadura plana, que es la imagen del folio. Por separado, el determinante de Cayley–Menger da una condición sobre las distancias al cuadrado: cinco puntos en el espacio euclidiano tridimensional satisfacen det(B_5) = 0. Los números 14 y 47 en esta página son valores ilustrativos fijos para el tamaño de un cierre deductivo antes y después de agregar un punto; no son resultados de Trinh et al.',
- 'act2_deepening_es': 'En la fase simbólica, la Base de Datos Deductiva mantiene las relaciones entre ángulos y razones, mientras que las Reglas Algebraicas aplican fórmulas de vectores y áreas, como la ley de los senos. Cuando este cierre se satura sin probar el teorema, un punto auxiliar puede añadir nuevas relaciones. El determinante de Cayley–Menger es una condición clásica sobre una matriz de distancias al cuadrado: para cinco puntos en R^3 debe anularse. Los dos deslizadores de esta página, profundidad auxiliar y densidad de restricciones, controlan una ilustración y no son parámetros de AlphaGeometry; la página no afirma un límite de fase ni una prueba de rigidez.',
- 'act4_human_ai_es': 'Un asistente de pruebas como Lean puede verificar argumentos geométricos paso a paso. El artículo de HepLean (DOI 10.1016/j.cpc.2024.109457; el proyecto ahora está alojado como leanprover-community/physlib) y Mathlib (DOI 10.1145/3372885.3373824) son bibliotecas que puedes consultar. Este folio no realizó tales verificaciones y no hace ninguna afirmación sobre biología estructural o ingeniería.',
- 'act4_deepening_es': 'Puedes imaginar alimentar las trazas simbólicas de un probador de geometría en un asistente de pruebas como Lean 4 para que se verifique cada deducción. Esa es una posibilidad, no algo que este folio haya hecho o que se haya reportado. Aquí no se abordan preguntas abiertas en esta área, como extender la búsqueda de construcciones auxiliares más allá de la geometría plana euclidiana.',
+ 'act2_analogy_es': 'Un marco de madera de cuatro barras articuladas en las esquinas se inclina como un rombo en cuanto empujas el travesaño superior. Si fijas un listón diagonal entre dos esquinas opuestas, el marco queda bloqueado en dos triángulos rígidos. Donde termina la analogía: un listón bloquea el movimiento físico de un marco, mientras que un punto auxiliar en geometría plana solo aporta nuevas incidencias para que las reglas deductivas las evalúen.',
+ 'act2_plain_primer_es': 'En esta página, el Deslizador 1 (profundidad de construcción auxiliar, de 1 a 8, valor inicial k_aux = 3) y el Deslizador 2 (densidad del grafo de restricciones, de 2.5 a 6.0, valor inicial α = 4.26) ajustan las etiquetas en vivo y la vista 3D ilustrativa del Acto III. Las cuatro tarjetas de lectura permanecen como texto fijo de referencia; ningún deslizador ejecuta AlphaGeometry ni calcula un umbral crítico.',
+ 'act2_intuition_es': 'Dentro de AlphaGeometry, el motor simbólico registra colinealidades, puntos concíclicos y relaciones de ángulos o razones mediante encadenamiento hacia adelante. Cuando las reglas sobre las premisas se saturan en un punto fijo incompleto, el modelo neuronal propone una construcción auxiliar X_aux —como un punto o círculo— y la deducción simbólica continúa. Las cifras 14 y 47 de esta página son valores ilustrativos fijos antes y después de añadir un punto, no datos de Trinh et al.',
+ 'act2_deepening_es': 'En DD+AR, la Base de Datos Deductiva aplica reglas de incidencia mientras que las Reglas Algebraicas manejan relaciones lineales de ángulos, razones y distancias. Aparte, la geometría de distancias usa el determinante de Cayley–Menger (Cayley 1841; Menger 1928): cinco puntos en el espacio euclidiano tridimensional cumplen det(B_5) = 0 para sus distancias al cuadrado. Aquí det(B_5) = 0 ilustra una condición clásica de rigidez y no un cálculo de AlphaGeometry.',
+ 'act4_human_ai_es': 'Los argumentos geométricos paso a paso también pueden formalizarse en asistentes como Lean. Quienes deseen explorar bibliotecas verificadas por computadora en matemáticas y física pueden consultar Mathlib (DOI 10.1145/3372885.3373824) y PhysLib, presentada como HepLean (DOI 10.1016/j.cpc.2024.109457; alojada en leanprover-community/physlib). Este folio no ejecutó formalizaciones en Lean ni formula afirmaciones sobre biología estructural o ingeniería civil.',
+ 'act4_deepening_es': 'Traducir trazas sintéticas de un buscador neuro-simbólico a términos de Lean 4 sigue siendo una tarea de ingeniería aparte, no realizada ni reportada en esta página. Problemas abiertos, como llevar la búsqueda de construcciones auxiliares más allá de la geometría plana euclidiana, quedan fuera del alcance de este folio.',
  'disc_body_es': 'Publicado en Nature por Trinh, Wu, Le, He & Luong (DOI 10.1038/s41586-023-06747-5), AlphaGeometry combina un motor de deducción simbólica con un modelo neuronal, entrenado con unos 100 millones de teoremas sintéticos, que propone construcciones auxiliares, y reporta la resolución de 25 de 30 problemas de prueba de nivel de olimpiada. Un informe posterior sobre AlphaGeometry2 (arXiv:2502.03544) indica una tasa de resolución del 84% en problemas de geometría de la IMO de 2000 a 2024. Este sitio reporta estos resultados y no los reprodujo.',
  'steps_es': [
      'Etapa 1 (Codificación del grafo de premisas): Traduce incidencias geométricas (colinealidad, conciclicidad, razones de distancia) en un hipergrafo simbólico G_0.',
-     'Etapa 2 (Cierre de punto fijo simbólico DD+AR): Ejecuta reglas de la base de datos deductiva y rastreo algebraico de ángulos/razones/áreas hasta la saturación.',
-     'Etapa 3 (Construcción auxiliar neuronal X_aux): Propone el punto o círculo auxiliar faltante que conecta componentes deductivos desconectados.',
-     'Etapa 4 (Verificación de Cayley-Menger): Cinco puntos en el espacio tridimensional deben satisfacer det(B_5) = 0 para sus distancias al cuadrado. La página usa esto solo para ilustrar una condición de rigidez; no es un cálculo de proteínas.',
+     'Etapa 2 (Cierre de punto fijo simbólico DD+AR): Ejecuta reglas de la base de datos deductiva y rastreo algebraico de ángulos, razones y distancias hasta la saturación.',
+     'Etapa 3 (Construcción auxiliar neuronal X_aux): Propone un punto o círculo auxiliar que conecta componentes deductivos separados.',
+     'Etapa 4 (Condición de Cayley-Menger): Cinco puntos en el espacio tridimensional cumplen det(B_5) = 0 para sus distancias al cuadrado. La página usa esto solo para ilustrar una condición clásica de rigidez; no es un cálculo de proteínas.',
  ],
  'rules_es': [
-     'Satura la deducción simbólica hacia adelante (DD) y el rastreo lineal algebraico de razones/ángulos (AR) antes de invocar las propuestas auxiliares neuronales.',
-     'Verifica las matrices de distancia euclidiana 3D mediante el determinante de Cayley-Menger det(B_{n+1}) = 0 y los menores de signo alternante.',
+     'Satura la deducción simbólica hacia adelante (DD) y el rastreo lineal algebraico de ángulos, razones y distancias (AR) antes de invocar propuestas auxiliares neuronales.',
+     'Revisa las matrices 3D de distancias euclidianas al cuadrado mediante el determinante de Cayley-Menger de cinco puntos det(B_5) = 0 y los menores de k puntos con signo alternante (k = 2, 3, 4).',
      'Di claramente cuando una imagen geométrica es solo una analogía de una estructura biológica, y no hagas ninguna afirmación sobre cómo funciona cualquier fármaco.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Inyección de anclaje auxiliar): Inspecciona cómo agregar 1 punto auxiliar X_aux cambia un cierre deductivo ilustrativo de 14 incidencias base a 47 invariantes (valores ilustrativos fijos).',
-     'Experimento 2 (Deslizadores de profundidad y densidad): Ajusta los deslizadores interactivos para ver cómo cambia la ilustración; no son mediciones de AlphaGeometry.',
-     'Experimento 3 (Condición de Cayley–Menger): Sigue los pasos 1 al 4 para ver la condición det(B_5) = 0 para cinco puntos en el espacio tridimensional.',
+     'Experimento 1 (Lecturas fijas de referencia): Revisa cómo añadir un punto auxiliar X_aux se ilustra con el conteo fijo de 14 incidencias base a 47 invariantes (texto fijo).',
+     'Experimento 2 (Deslizadores de profundidad y densidad): Mueve el Deslizador 1 (k_aux) y el Deslizador 2 (α) para actualizar las etiquetas y la vista 3D mientras las cuatro tarjetas siguen en texto fijo.',
+     'Experimento 3 (Condición de Cayley–Menger): Recorre las Etapas 1 a 4 para comparar la deducción plana DD+AR con la relación 3D det(B_5) = 0.',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Armadura con arriostramiento diagonal',
-     'analogy_sub': 'Un solo listón diagonal fija un marco inestable en triángulos rígidos',
-     'force_a_title': 'Profundidad del anclaje auxiliar (k_aux)',
-     'force_a_sub': 'Número de puntos auxiliares neuronales propuestos para conectar la lógica detenida',
-     'force_b_title': 'Densidad del grafo de restricciones (alpha)',
-     'force_b_sub': 'Razón entre incidencias geométricas y vértices en el cierre deductivo',
-     'threshold_title': 'Barrera de rigidez de Cayley-Menger',
-     'threshold_pass': 'El cierre deductivo crece de 14 a 47 invariantes (valores ilustrativos fijos)',
-     'threshold_fail': 'Los vínculos insuficientemente restringidos permanecen flexibles sin un punto adicional',
+     'analogy_title': 'Marco arriostrado con diagonal',
+     'analogy_sub': 'Un listón diagonal fija un marco suelto de cuatro barras en triángulos rígidos',
+     'force_a_title': 'Propuesta auxiliar neuronal (X_aux)',
+     'force_a_sub': 'Añade un punto o círculo para reanudar el encadenamiento DD+AR detenido',
+     'force_b_title': 'Saturación solo con premisas',
+     'force_b_sub': 'Las reglas limitadas a los puntos iniciales se estancan en un punto fijo incompleto',
+     'threshold_title': 'Contraste de cierre simbólico (ilustrativo)',
+     'threshold_pass': 'El cierre pasa de 14 a 47 invariantes tras X_aux (valores ilustrativos fijos)',
+     'threshold_fail': 'El grafo inicial se satura antes de alcanzar la relación buscada',
  },
  'sidenote_1_es': {
      'kicker': 'NOTA LATERAL M.05-A · NATURE DOI 10.1038/s41586-023-06747-5',
