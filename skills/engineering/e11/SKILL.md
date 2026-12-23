@@ -13,12 +13,12 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e11/ (
 
 ## Rules the essay derives
 1. Explanation, not a design method: none of these assumed numbers (V/V_0 = 0.35, c/c_0 approx 2.9x, -65%, r_min = 45 mm, r approx 13.0 mm, r_fly = 45 mm, P = 20 mm, b approx 200 * m_fly, mu_b = 0.18) may be used on a real structure.
-2. Separate SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) and Sigmund (2001, DOI 10.1007/s001580050176) cone sensitivity filtering (radius r_min) from Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) PDE density filtering -r^2 * laplacian(rho_tilde) + rho_tilde = rho with r = r_min / (2*sqrt(3)).
+2. Separate SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) and Sigmund (2001, DOI 10.1007/s001580050176) cone sensitivity filtering (radius r_min) from Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) PDE density filtering -r^2 * laplacian(rho_tilde) + rho_tilde = rho, where r = r_min / (2*sqrt(3)) matches equal per-axis variance with a 1D cone weight (2D disc cone: r/r_min approx 0.2739; paper derivation criterion not stated here).
 3. Separate slider heuristics (1 / max(0.05, V/V_0) and -(1 - V/V_0)) from fixed-text readouts (thin-ring b = m_fly * (2*pi*r/P)^2 = 199.86 * m_fly vs solid disk approx 100 * m_fly; mu_b updates its label and schematic overlay, driving zero numerical readouts).
 
 ## How it works, in four stages
 - Stage 1 (Stress Trajectories): A continuum finite-element model (FEniCS/dolfinx is one open-source option; none was run here) maps principal stress paths σ_1, σ_2.
-- Stage 2 (SIMP & Filtering): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) with assumed p = 3 (Bendsøe 1989; Sigmund 2001 cone filter radius r_min) pairs with the Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) Helmholtz PDE density filter −r² ∇²ρ̃ + ρ̃ = ρ (with PDE length r = r_min / (2√3)).
+- Stage 2 (SIMP & Filtering): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) with assumed p = 3 (Bendsøe 1989; Sigmund 2001 cone filter radius r_min) pairs with the Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) Helmholtz PDE density filter −r² ∇²ρ̃ + ρ̃ = ρ (using r = r_min / (2√3), which matches equal per-axis variance with a 1D cone weight; a 2D disc cone gives r/r_min ≈ 0.2739; paper derivation criterion not stated here).
 - Stage 3 (Slider Heuristic): Idealized point-load layouts recall Michell (1904) nets. At V/V_0 = 0.35, Readout 1 computes 1 / max(0.05, V/V_0) ≈ 2.9× and Readout 2 computes −65% slab-zone volume; not for real structures.
 - Stage 4 (Flywheel Inerter): Smith's F = b(ü_2 − ü_1) with an assumed thin rim (I = m_fly r²) gives b = m_fly (2π r / P)² = 199.86 m_fly ≈ 200× at r = 45 mm, P = 20 mm (solid disk ≈ 100×); Lazar, Neild & Wagg (2014) studied inerters for building vibration. Readouts 3–4 remain fixed text.
 
@@ -28,8 +28,13 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e11/ (
 - **Inerter Apparent Mass Gain**: `≈ 200× thin-ring mass (r = 45 mm, P = 20 mm; fixed text)`
 - **Model Filter & Boundary Status**: `EXPLANATORY MODEL · NOT A DESIGN METHOD (fixed text)`
 
-## What is and is not checked
-The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
+## Check it yourself
+This skill ships a verifier that recomputes its values. Its planted-defect mode must fail:
+
+```
+python skills/engineering/e11/verify_e11_numbers.py
+python skills/engineering/e11/verify_e11_numbers.py --planted-defect
+```
 
 ## Primary source
 - https://doi.org/10.1007/s001580050176 (Scite report: https://scite.ai/reports/10.1007/s001580050176)

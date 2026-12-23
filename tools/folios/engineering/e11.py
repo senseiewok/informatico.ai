@@ -7,6 +7,7 @@ SLUG = 'e11'
 PILLAR = 'engineering'
 
 FOLIO = {'folio_id': 'E.11',
+ 'reference_only_verifier': True,
  'slug': 'e11',
  'pillar': 'engineering',
  'category_code': 'E',
@@ -49,7 +50,8 @@ FOLIO = {'folio_id': 'E.11',
            'Stage 2 (SIMP & Filtering): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) with assumed p = 3 '
            '(Bendsøe 1989; Sigmund 2001 cone filter radius r_min) pairs with the Lazarov & '
            'Sigmund (2011, DOI 10.1002/nme.3072) Helmholtz PDE density filter −r² ∇²ρ̃ + ρ̃ = ρ '
-           '(with PDE length r = r_min / (2√3)).',
+           '(using r = r_min / (2√3), which matches equal per-axis variance with a 1D cone weight; '
+           'a 2D disc cone gives r/r_min ≈ 0.2739; paper derivation criterion not stated here).',
            'Stage 3 (Slider Heuristic): Idealized point-load layouts recall Michell (1904) nets. '
            'At V/V_0 = 0.35, Readout 1 computes 1 / max(0.05, V/V_0) ≈ 2.9× and Readout 2 '
            'computes −65% slab-zone volume; not for real structures.',
@@ -69,7 +71,8 @@ FOLIO = {'folio_id': 'E.11',
                 'title': 'Topology-Optimized Ribbed Floor Slabs & Flywheel Inerters (Explanatory)',
                 'body': 'Explanatory sketch, not a structural design method: ribbed slab concept '
                         'combining SIMP (assumed p = 3) and Helmholtz PDE filtering (assumed '
-                        'cone radius r_min = 45 mm, PDE length r = r_min / (2√3) ≈ 13.0 mm) with '
+                        'cone radius r_min = 45 mm, PDE length r = r_min / (2√3) ≈ 13.0 mm by '
+                        'equal per-axis variance with a 1D cone weight) with '
                         'flywheel inerters. None of these untested numbers may be used on a real '
                         'structure or for code compliance.',
                 'meta': 'SIMP: Bendsøe (1989) & Sigmund (2001) · PDE Filter: Lazarov & Sigmund '
@@ -97,7 +100,9 @@ FOLIO = {'folio_id': 'E.11',
                      'Separate SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) and Sigmund '
                      '(2001, DOI 10.1007/s001580050176) cone sensitivity filtering (radius r_min) '
                      'from Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) PDE density filtering '
-                     '-r^2 * laplacian(rho_tilde) + rho_tilde = rho with r = r_min / (2*sqrt(3)).',
+                     '-r^2 * laplacian(rho_tilde) + rho_tilde = rho, where r = r_min / (2*sqrt(3)) '
+                     'matches equal per-axis variance with a 1D cone weight (2D disc cone: '
+                     'r/r_min approx 0.2739; paper derivation criterion not stated here).',
                      'Separate slider heuristics (1 / max(0.05, V/V_0) and -(1 - V/V_0)) from '
                      'fixed-text readouts (thin-ring b = m_fly * (2*pi*r/P)^2 = 199.86 * m_fly '
                      'vs solid disk approx 100 * m_fly; mu_b updates its label and schematic '
@@ -255,7 +260,9 @@ LONGFORM_DATA = {'reading_time': '24 MIN READ',
                    'E_min) with assumed p = 3. Sigmund (2001) used a cone sensitivity filter of '
                    'radius r_min, whereas Lazarov and Sigmund (2011, DOI 10.1002/nme.3072) '
                    'introduced the Helmholtz PDE density filter -r^2 laplacian(rho_tilde) + '
-                   'rho_tilde = rho with PDE length r = r_min / (2 sqrt(3)). On slider input '
+                   'rho_tilde = rho. Setting r = r_min / (2 sqrt(3)) matches equal per-axis '
+                   'variance with a 1D cone weight (a 2D disc cone gives r/r_min ≈ 0.2739; '
+                   'whether the paper uses that criterion is not stated here). On slider input '
                    'after page load, Readout 1 evaluates the rough heuristic c/c_0 = 1 / '
                    'max(0.05, V/V_0), giving 1 / 0.35 = 2.857 (≈ 2.9×) without solving K(rho) U '
                    '= F. A two-terminal inerter exerts F = b (a_2 - a_1); assuming a thin rim '
@@ -407,7 +414,8 @@ ES_TRANSLATION = {'title_es': 'Optimización Topológica Continua SIMP y Amortig
  'deep_es': 'Este análisis conceptual contrapone menor masa y control ante viento. En SIMP '
             '(Bendsøe 1989; filtro cónico de sensibilidad r_min de Sigmund 2001), p = 3 penaliza '
             'densidades intermedias, y el filtro PDE de Helmholtz de Lazarov y Sigmund (2011) '
-            'usa −r² ∇²ρ̃ + ρ̃ = ρ con r = r_min / (2√3). En el deslizador, V/V_0 actualiza la '
+            'usa −r² ∇²ρ̃ + ρ̃ = ρ; tomar r = r_min / (2√3) iguala la varianza por eje con un '
+            'peso cónico 1D (en disco 2D da r/r_min ≈ 0.2739; criterio del artículo no declarado aquí). En el deslizador, V/V_0 actualiza la '
             'razón heurística 1/(V/V_0) (≈ 2.9× en 0.35) y el −65% de volumen sin elementos '
             'finitos; los recuadros tercero y cuarto son texto fijo (b ≈ 200× para aro delgado '
             'I = m_fly r_fly²) y μ_b cambia su etiqueta y el esquema visual sin actualizar '
@@ -420,20 +428,20 @@ ES_TRANSLATION = {'title_es': 'Optimización Topológica Continua SIMP y Amortig
  'pullquote_es': '"La naturaleza no construye un fémur sólido, y un modelo explicativo te permite explorar la retención del 35% de una zona de la losa, mientras que un inerter de volante de inercia de anillo delgado aporta inercia aparente por encima de su masa estática."',
  'act2_analogy_es': 'Un fémur humano no es una varilla de piedra sólida; es un tubo hueco reforzado internamente por puntales esponjosos a lo largo de las trayectorias de carga, mientras que un volante de inercia giratorio resiste la aceleración de empuje y tracción mediante inercia rotacional. La analogía termina en la reparación y el amortiguamiento: el hueso vivo cura las microfisuras, mientras que el concreto no puede, y un inerter actúa entre dos puntos de fijación.',
  'act2_plain_primer_es': 'Nuestro banco de trabajo ofrece dos deslizadores con un rango limitado. La Fracción de Volumen de Material Objetivo (Target Material Volume Fraction) define qué parte de la zona modelada de la losa permanece; si lo arrastras del ochenta al treinta y cinco por ciento, se actualiza la Lectura 1 mediante una estimación ilustrativa de cumplimiento inverso (aproximadamente 2.9 veces) y la Lectura 2 al menos sesenta y cinco por ciento. La Relación de Masa Aparente del Inerter (Inerter Apparent-Mass Ratio) representa la inertancia sobre la masa modal; en el script del navegador, este actualiza su etiqueta y su onda esquemática mientras mantiene las lecturas numéricas en cero, dejando las Lecturas 3 y 4 como texto fijo.',
- 'act2_intuition_es': 'En la optimización topológica SIMP, un dominio discretizado minimiza c(rho) = U^T K(rho) U bajo V(rho) <= V_target usando E_e(rho_e) = E_min + rho_e^p (E_0 - E_min) asumiendo p = 3. Sigmund (2001) utilizó un filtro de sensibilidad de cono de radio r_min, mientras que Lazarov y Sigmund (2011, DOI 10.1002/nme.3072) introdujeron el filtro de densidad PDE de Helmholtz -r^2 laplacian(rho_tilde) + rho_tilde = rho con una longitud de PDE r = r_min / (2 sqrt(3)). Al ingresar datos en el deslizador después de cargar la página, la Lectura 1 evalúa la heurística aproximada c/c_0 = 1 / max(0.05, V/V_0), dando 1 / 0.35 = 2.857 (≈ 2.9×) sin resolver K(rho) U = F. Un inerter de dos terminales ejerce F = b (a_2 - a_1); asumiendo un aro delgado (I = m_fly r_fly^2) en un tornillo de paso P, se obtiene b = m_fly (2 pi r_fly / P)^2 = 199.86 m_fly ≈ 200× con un r_fly asumido de 45 mm y P = 20 mm, mientras que un disco sólido (I = 0.5 m_fly r_fly^2) da aproximadamente 100×.',
+ 'act2_intuition_es': 'En la optimización topológica SIMP, un dominio discretizado minimiza c(rho) = U^T K(rho) U bajo V(rho) <= V_target usando E_e(rho_e) = E_min + rho_e^p (E_0 - E_min) asumiendo p = 3. Sigmund (2001) utilizó un filtro de sensibilidad de cono de radio r_min, mientras que Lazarov y Sigmund (2011, DOI 10.1002/nme.3072) introdujeron el filtro de densidad PDE de Helmholtz -r^2 laplacian(rho_tilde) + rho_tilde = rho. Fijar r = r_min / (2 sqrt(3)) iguala la varianza por eje con un peso cónico 1D (un cono en disco 2D da r/r_min ≈ 0.2739; si el artículo usa ese criterio no se declara aquí). Al ingresar datos en el deslizador después de cargar la página, la Lectura 1 evalúa la heurística aproximada c/c_0 = 1 / max(0.05, V/V_0), dando 1 / 0.35 = 2.857 (≈ 2.9×) sin resolver K(rho) U = F. Un inerter de dos terminales ejerce F = b (a_2 - a_1); asumiendo un aro delgado (I = m_fly r_fly^2) en un tornillo de paso P, se obtiene b = m_fly (2 pi r_fly / P)^2 = 199.86 m_fly ≈ 200× con un r_fly asumido de 45 mm y P = 20 mm, mientras que un disco sólido (I = 0.5 m_fly r_fly^2) da aproximadamente 100×.',
  'act2_deepening_es': 'Para marcos de carga puntual idealizados, las configuraciones de cumplimiento mínimo recuerdan a las redes ortogonales de Anthony Michell de 1904, haciendo eco de la propuesta de adaptación ósea de Julius Wolff de 1892 como analogía. Los pisos de edificios reales enfrentan envolventes de carga múltiple, aberturas, cortante por punzonamiento, resistencia al fuego y fluencia (creep) que el cumplimiento escalar omite. Asimismo, los inerters de husillo de bolas requieren amortiguamiento suplementario, límites de juego (backlash) y verificaciones de rigidez de los soportes (Lazar, Neild & Wagg 2014) que no se modelaron en este bosquejo ilustrativo.',
  'act4_human_ai_es': 'Combinar librerías de elementos finitos de código abierto como FEniCS/dolfinx (artículo del método: Scroggs et al. 2022, DOI 10.1145/3524456) con modelos sustitutos como las redes neuronales informadas por la física (Raissi et al. 2019, DOI 10.1016/j.jcp.2018.10.045) podría permitir que los investigadores exploren configuraciones aproximadas de costillas antes de realizar verificaciones no lineales completas. Esta propuesta no probada no afirma ninguna cifra de velocidad o carbono.',
  'act4_deepening_es': 'Los problemas de investigación abiertos incluyen agregar pandeo no lineal, cortante por punzonamiento y restricciones de carga múltiple a la optimización filtrada por PDE, probar losas nervadas impresas hasta la falla y medir el desgaste del tornillo y el juego (backlash) en marcos de inerter-amortiguador. Ninguno de esos pasos aparece aquí; esta página sigue siendo una explicación conceptual no probada en lugar de un método estructural.',
  'disc_body_es': 'Este folio explica cómo la optimización SIMP de Bendsøe–Sigmund (Sigmund 2001, DOI 10.1007/s001580050176), el filtrado PDE de Helmholtz de Lazarov–Sigmund (2011, DOI 10.1002/nme.3072), la reología del concreto imprimible (Roussel 2018, DOI 10.1016/j.cemconres.2018.04.005) y el inerter de Smith (DOI 10.1109/TAC.2002.803532) enmarcan la masa de la losa frente al balanceo por viento. Todos los números son ilustrativos y no deben usarse en estructuras reales.',
  'steps_es': [
      'Etapa 1 (Trayectorias de Esfuerzo): Un modelo de elementos finitos de continuo (FEniCS/dolfinx es una opción de código abierto; no se ejecutó ninguno aquí) mapea las trayectorias de esfuerzo principal σ_1, σ_2.',
-     'Etapa 2 (SIMP y Filtrado): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) con p = 3 asumido (Bendsøe 1989; radio del filtro de cono de Sigmund 2001 r_min) se combina con el filtro de densidad PDE de Helmholtz de Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) −r² ∇²ρ̃ + ρ̃ = ρ (con longitud de PDE r = r_min / (2√3)).',
+     'Etapa 2 (SIMP y Filtrado): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) con p = 3 asumido (Bendsøe 1989; radio del filtro de cono de Sigmund 2001 r_min) se combina con el filtro de densidad PDE de Helmholtz de Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) −r² ∇²ρ̃ + ρ̃ = ρ (usando r = r_min / (2√3), que iguala la varianza por eje con un peso cónico 1D; en disco 2D da r/r_min ≈ 0.2739; criterio del artículo no declarado aquí).',
      'Etapa 3 (Heurística del Deslizador): Las configuraciones de carga puntual idealizadas recuerdan a las redes de Michell (1904). En V/V_0 = 0.35, la Lectura 1 calcula 1 / max(0.05, V/V_0) ≈ 2.9× y la Lectura 2 calcula un volumen de zona de losa de −65%; no apto para estructuras reales.',
      'Etapa 4 (Inerter de Volante): El F = b(ü_2 − ü_1) de Smith con un aro delgado asumido (I = m_fly r²) da b = m_fly (2π r / P)² = 199.86 m_fly ≈ 200× con r = 45 mm, P = 20 mm (disco sólido ≈ 100×); Lazar, Neild & Wagg (2014) estudiaron los inerters para la vibración de edificios. Las Lecturas 3–4 permanecen como texto fijo.',
  ],
  'rules_es': [
      'Explicación, no un método de diseño: ninguno de estos números asumidos (V/V_0 = 0.35, c/c_0 aprox 2.9x, -65%, r_min = 45 mm, r aprox 13.0 mm, r_fly = 45 mm, P = 20 mm, b aprox 200 * m_fly, mu_b = 0.18) puede usarse en una estructura real.',
-     'Separa el SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) y el filtrado de sensibilidad de cono de Sigmund (2001, DOI 10.1007/s001580050176) (radio r_min) del filtrado de densidad PDE de Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) -r^2 * laplacian(rho_tilde) + rho_tilde = rho con r = r_min / (2*sqrt(3)).',
+     'Separa el SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) y el filtrado de sensibilidad de cono de Sigmund (2001, DOI 10.1007/s001580050176) (radio r_min) del filtrado de densidad PDE de Helmholtz de Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) -r^2 * laplacian(rho_tilde) + rho_tilde = rho, donde r = r_min / (2*sqrt(3)) iguala la varianza por eje con un peso cónico 1D (disco 2D: r/r_min aprox 0.2739; criterio del artículo no declarado aquí).',
      'Separa las heurísticas del deslizador (1 / max(0.05, V/V_0) y -(1 - V/V_0)) de las lecturas de texto fijo (aro delgado b = m_fly * (2*pi*r/P)^2 = 199.86 * m_fly frente a disco sólido aprox 100 * m_fly; mu_b actualiza su etiqueta y la superposición esquemática, sin generar lecturas numéricas).',
  ],
  'walkthrough_es': [

@@ -569,8 +569,8 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
         es_gdir.mkdir(parents=True, exist_ok=True)
         en_file = en_dir / "index.html"
         es_file = es_gdir / "index.html"
-        en_file.write_text(render_guide_page(slug, catalog, "en"), encoding="utf-8")
-        es_file.write_text(B.to_spanish_static(render_guide_page(slug, catalog, "es")), encoding="utf-8")
+        en_file.write_text(render_guide_page(slug, catalog, "en"), encoding="utf-8", newline="\n")
+        es_file.write_text(B.to_spanish_static(render_guide_page(slug, catalog, "es")), encoding="utf-8", newline="\n")
         written.extend([en_file, es_file])
     return written
 
@@ -578,8 +578,8 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
 def main() -> int:
     catalog = B.update_catalogs()
     written = write_pages(catalog)
-    (B.ROOT / "src" / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8")
-    (B.ROOT / "src" / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8")
+    (B.ROOT / "src" / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8", newline="\n")
+    (B.ROOT / "src" / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8", newline="\n")
     print(f"PASS: Built {len(written)} toolchain guide pages (EN + ES-MX) and refreshed sitemap.xml + llms.txt.")
     return 0
 
