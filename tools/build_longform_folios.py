@@ -476,7 +476,7 @@ def update_catalogs() -> dict:
                 item["lineage_mode"] = lf["lineage_mode"]
 
     catalog["total_folios"] = total
-    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # A build never writes outside this repository unless asked to. The sibling mirrors (for example
     # ../math/folios/catalog.json) used to be rewritten on every build from the main checkout; whenever a mirror
@@ -498,7 +498,7 @@ def update_catalogs() -> dict:
                 "total_folios": len(catalog["pillars"][pillar]),
                 "folios": catalog["pillars"][pillar],
             }
-            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return catalog
 
 
@@ -1864,7 +1864,7 @@ def write_pillar_skills(catalog: dict) -> None:
             sdir = skills_dir / pillar / slug
             sdir.mkdir(parents=True, exist_ok=True)
             skill_md, _py_src, _py_name = _build_pillar_skill_and_verifier(pillar, f)
-            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # a verifier on disk is hand-written: left alone
+            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # a verifier on disk is hand-written: left alone
 
 
 def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en") -> str:
@@ -3940,7 +3940,7 @@ def write_bounty_skills() -> None:
         bdir = skills_dir / "bounties" / slug
         bdir.mkdir(parents=True, exist_ok=True)
         skill_md, _py_src, _py_name = _build_bounty_skill_and_verifier(b)
-        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # the proof harness lives under bounties/
+        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # the proof harness lives under bounties/
 
 
 @picturized
@@ -8043,65 +8043,65 @@ def main() -> None:
     res_dir = ROOT / "src"
     es_dir = res_dir / ES_PREFIX.strip("/")
     hub_html = render_hub_index(catalog)
-    (res_dir / "index.html").write_text(hub_html, encoding="utf-8")
+    (res_dir / "index.html").write_text(hub_html, encoding="utf-8", newline="\n")
     es_dir.mkdir(parents=True, exist_ok=True)
-    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8")
+    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8", newline="\n")
 
     count = 0
     for pillar, folios in catalog["pillars"].items():
         pdir = res_dir / pillar
         pdir.mkdir(parents=True, exist_ok=True)
         p_html = render_pillar_or_folio_page(pillar, folios, folios[0], is_standalone=False, catalog=catalog)
-        (pdir / "index.html").write_text(p_html, encoding="utf-8")
+        (pdir / "index.html").write_text(p_html, encoding="utf-8", newline="\n")
         (es_dir / pillar).mkdir(parents=True, exist_ok=True)
-        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8")
+        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8", newline="\n")
 
         for f in folios:
             fdir = pdir / f["slug"]
             fdir.mkdir(parents=True, exist_ok=True)
             f_html = render_pillar_or_folio_page(pillar, folios, f, is_standalone=True, catalog=catalog)
-            (fdir / "index.html").write_text(f_html, encoding="utf-8")
+            (fdir / "index.html").write_text(f_html, encoding="utf-8", newline="\n")
             es_fdir = es_dir / pillar / f["slug"]
             es_fdir.mkdir(parents=True, exist_ok=True)
-            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8")
+            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8", newline="\n")
             count += 1
 
     # Render Bounties Hub (/bounties/ and /es-mx/bounties/) and 6 Standalone Bounty Folios (/bounties/b01..b06/)
     bdir = res_dir / "bounties"
     bdir.mkdir(parents=True, exist_ok=True)
-    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8")
+    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_bdir = es_dir / "bounties"
     es_bdir.mkdir(parents=True, exist_ok=True)
-    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8")
+    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     b_count = 0
     for b in BOUNTY_FOLIOS:
         bslug = b["slug"]
         bfdir = bdir / bslug
         bfdir.mkdir(parents=True, exist_ok=True)
-        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8")
+        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8", newline="\n")
         es_bfdir = es_bdir / bslug
         es_bfdir.mkdir(parents=True, exist_ok=True)
-        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8")
+        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8", newline="\n")
         b_count += 1
 
     # Render Tech & Tools Hub (/toolchain/ and /es-mx/toolchain/) and 6 Standalone Toolbox Folios (/toolchain/x01..x06/)
     tdir = res_dir / "toolchain"
     tdir.mkdir(parents=True, exist_ok=True)
-    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8")
+    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_tdir = es_dir / "toolchain"
     es_tdir.mkdir(parents=True, exist_ok=True)
-    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8")
+    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     t_count = 0
     for t in TOOLCHAIN_FOLIOS:
         tslug = t["slug"]
         tfdir = tdir / tslug
         tfdir.mkdir(parents=True, exist_ok=True)
-        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8")
+        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8", newline="\n")
         es_tfdir = es_tdir / tslug
         es_tfdir.mkdir(parents=True, exist_ok=True)
-        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8")
+        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8", newline="\n")
         t_count += 1
 
     # City tools (/toolchain/c01/ ...): their own renderer and assets, never the CAD Toolbox builders.
@@ -8109,10 +8109,10 @@ def main() -> None:
         write_city_tool_assets(c)
         cfdir = tdir / c["slug"]
         cfdir.mkdir(parents=True, exist_ok=True)
-        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8")
+        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8", newline="\n")
         es_cfdir = es_tdir / c["slug"]
         es_cfdir.mkdir(parents=True, exist_ok=True)
-        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8")
+        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8", newline="\n")
 
     # Render Tech & Tools Methodology Guides (/toolchain/proof-observatory/ and /toolchain/ai-loop/)
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
@@ -8126,18 +8126,18 @@ def main() -> None:
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
     adir.mkdir(parents=True, exist_ok=True)
-    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8")
+    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8", newline="\n")
     es_adir = es_dir / "about"
     es_adir.mkdir(parents=True, exist_ok=True)
-    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8")
+    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8", newline="\n")
 
-    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8")
+    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8", newline="\n")
     (res_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: https://informatico.ai/sitemap.xml\n",
         encoding="utf-8",
-    )
-    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8")
-    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8")
+     newline="\n")
+    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8", newline="\n")
+    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8", newline="\n")
 
     # Time & Gravity track pages (/timegravity/ and /es-mx/timegravity/), built from tools/folios/timegravity/.
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])

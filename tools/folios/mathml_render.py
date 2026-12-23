@@ -391,7 +391,7 @@ def regenerate_extra_cache(cache_path: Path = EXTRA_CACHE_PATH) -> dict[str, dic
             "mathml": joined,
             "generator": "latex2mathml",
         }
-    cache_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    cache_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return out
 
 
@@ -442,7 +442,7 @@ def regenerate_cache(cache_path: Path = CACHE_PATH) -> dict[str, dict[str, objec
             "mathml": joined,
             "generator": "latex2mathml",
         }
-    cache_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    cache_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return out
 
 
