@@ -3609,8 +3609,8 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     es_hub = RESEARCH / B.ES_PREFIX.strip("/") / "essays"
     en_hub.mkdir(parents=True, exist_ok=True)
     es_hub.mkdir(parents=True, exist_ok=True)
-    (en_hub / "index.html").write_text(render_essays_hub(essays, catalog, "en"), encoding="utf-8")
-    (es_hub / "index.html").write_text(B.to_spanish_static(render_essays_hub(essays, catalog, "es")), encoding="utf-8")
+    (en_hub / "index.html").write_text(render_essays_hub(essays, catalog, "en"), encoding="utf-8", newline="\n")
+    (es_hub / "index.html").write_text(B.to_spanish_static(render_essays_hub(essays, catalog, "es")), encoding="utf-8", newline="\n")
     written += [en_hub / "index.html", es_hub / "index.html"]
 
     for es_doc in essays:
@@ -3619,8 +3619,8 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
         es_dir = es_hub / slug
         en_dir.mkdir(parents=True, exist_ok=True)
         es_dir.mkdir(parents=True, exist_ok=True)
-        (en_dir / "index.html").write_text(render_essay_page(es_doc, essays, catalog, "en"), encoding="utf-8")
-        (es_dir / "index.html").write_text(B.to_spanish_static(render_essay_page(es_doc, essays, catalog, "es")), encoding="utf-8")
+        (en_dir / "index.html").write_text(render_essay_page(es_doc, essays, catalog, "en"), encoding="utf-8", newline="\n")
+        (es_dir / "index.html").write_text(B.to_spanish_static(render_essay_page(es_doc, essays, catalog, "es")), encoding="utf-8", newline="\n")
         written += [en_dir / "index.html", es_dir / "index.html"]
     return written
 
@@ -3628,10 +3628,10 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
 def main() -> int:
     catalog = B.update_catalogs()
     written = write_essay_pages(catalog)
-    (RESEARCH / "index.html").write_text(B.render_hub_index(catalog), encoding="utf-8")
-    (RESEARCH / B.ES_PREFIX.strip("/") / "index.html").write_text(B.to_spanish_static(B.render_hub_index(catalog, "es")), encoding="utf-8")
-    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8")
-    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8")
+    (RESEARCH / "index.html").write_text(B.render_hub_index(catalog), encoding="utf-8", newline="\n")
+    (RESEARCH / B.ES_PREFIX.strip("/") / "index.html").write_text(B.to_spanish_static(B.render_hub_index(catalog, "es")), encoding="utf-8", newline="\n")
+    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8", newline="\n")
+    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8", newline="\n")
     print(f"PASS: Built {len(written)} Cross-Scale Essay pages (hub + {len(load_essays())} essays × EN/ES-MX) + {len(load_essays())} PNG plates + cover, sitemap.xml and llms.txt.")
     return 0
 

@@ -7388,5 +7388,5 @@ def update_informatico_css() -> None:
     if css.endswith("}"):
         css = css[:-1].rstrip() + "\n\n" + addition
     css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS
-    css_path.write_text(css, encoding="utf-8")
+    css_path.write_text(css, encoding="utf-8", newline="\n")
 

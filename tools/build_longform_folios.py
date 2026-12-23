@@ -476,7 +476,7 @@ def update_catalogs() -> dict:
                 item["lineage_mode"] = lf["lineage_mode"]
 
     catalog["total_folios"] = total
-    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # A build never writes outside this repository unless asked to. The sibling mirrors (for example
     # ../math/folios/catalog.json) used to be rewritten on every build from the main checkout; whenever a mirror
@@ -498,7 +498,7 @@ def update_catalogs() -> dict:
                 "total_folios": len(catalog["pillars"][pillar]),
                 "folios": catalog["pillars"][pillar],
             }
-            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return catalog
 
 
@@ -1340,6 +1340,7 @@ def render_multi_chapter_monograph_sections(
     steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
     rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
+    live_solver_ver = "" if folio.get("reference_only_verifier") else py_ver_rel
     for idx, raw_step in enumerate(steps, 1):
         step_c = linkify_citations(esc(decf(raw_step)))
         rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
@@ -1350,7 +1351,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
             <p>
-              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1360,7 +1361,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
             <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1392,7 +1393,7 @@ def render_multi_chapter_monograph_sections(
     )
 
     if es:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
@@ -1429,10 +1430,10 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
-            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
     else:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
@@ -1469,7 +1470,7 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
-            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
@@ -1864,7 +1865,7 @@ def write_pillar_skills(catalog: dict) -> None:
             sdir = skills_dir / pillar / slug
             sdir.mkdir(parents=True, exist_ok=True)
             skill_md, _py_src, _py_name = _build_pillar_skill_and_verifier(pillar, f)
-            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # a verifier on disk is hand-written: left alone
+            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # a verifier on disk is hand-written: left alone
 
 
 def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en") -> str:
@@ -3940,7 +3941,7 @@ def write_bounty_skills() -> None:
         bdir = skills_dir / "bounties" / slug
         bdir.mkdir(parents=True, exist_ok=True)
         skill_md, _py_src, _py_name = _build_bounty_skill_and_verifier(b)
-        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # the proof harness lives under bounties/
+        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # the proof harness lives under bounties/
 
 
 @picturized
@@ -8043,65 +8044,65 @@ def main() -> None:
     res_dir = ROOT / "src"
     es_dir = res_dir / ES_PREFIX.strip("/")
     hub_html = render_hub_index(catalog)
-    (res_dir / "index.html").write_text(hub_html, encoding="utf-8")
+    (res_dir / "index.html").write_text(hub_html, encoding="utf-8", newline="\n")
     es_dir.mkdir(parents=True, exist_ok=True)
-    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8")
+    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8", newline="\n")
 
     count = 0
     for pillar, folios in catalog["pillars"].items():
         pdir = res_dir / pillar
         pdir.mkdir(parents=True, exist_ok=True)
         p_html = render_pillar_or_folio_page(pillar, folios, folios[0], is_standalone=False, catalog=catalog)
-        (pdir / "index.html").write_text(p_html, encoding="utf-8")
+        (pdir / "index.html").write_text(p_html, encoding="utf-8", newline="\n")
         (es_dir / pillar).mkdir(parents=True, exist_ok=True)
-        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8")
+        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8", newline="\n")
 
         for f in folios:
             fdir = pdir / f["slug"]
             fdir.mkdir(parents=True, exist_ok=True)
             f_html = render_pillar_or_folio_page(pillar, folios, f, is_standalone=True, catalog=catalog)
-            (fdir / "index.html").write_text(f_html, encoding="utf-8")
+            (fdir / "index.html").write_text(f_html, encoding="utf-8", newline="\n")
             es_fdir = es_dir / pillar / f["slug"]
             es_fdir.mkdir(parents=True, exist_ok=True)
-            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8")
+            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8", newline="\n")
             count += 1
 
     # Render Bounties Hub (/bounties/ and /es-mx/bounties/) and 6 Standalone Bounty Folios (/bounties/b01..b06/)
     bdir = res_dir / "bounties"
     bdir.mkdir(parents=True, exist_ok=True)
-    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8")
+    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_bdir = es_dir / "bounties"
     es_bdir.mkdir(parents=True, exist_ok=True)
-    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8")
+    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     b_count = 0
     for b in BOUNTY_FOLIOS:
         bslug = b["slug"]
         bfdir = bdir / bslug
         bfdir.mkdir(parents=True, exist_ok=True)
-        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8")
+        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8", newline="\n")
         es_bfdir = es_bdir / bslug
         es_bfdir.mkdir(parents=True, exist_ok=True)
-        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8")
+        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8", newline="\n")
         b_count += 1
 
     # Render Tech & Tools Hub (/toolchain/ and /es-mx/toolchain/) and 6 Standalone Toolbox Folios (/toolchain/x01..x06/)
     tdir = res_dir / "toolchain"
     tdir.mkdir(parents=True, exist_ok=True)
-    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8")
+    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_tdir = es_dir / "toolchain"
     es_tdir.mkdir(parents=True, exist_ok=True)
-    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8")
+    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     t_count = 0
     for t in TOOLCHAIN_FOLIOS:
         tslug = t["slug"]
         tfdir = tdir / tslug
         tfdir.mkdir(parents=True, exist_ok=True)
-        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8")
+        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8", newline="\n")
         es_tfdir = es_tdir / tslug
         es_tfdir.mkdir(parents=True, exist_ok=True)
-        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8")
+        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8", newline="\n")
         t_count += 1
 
     # City tools (/toolchain/c01/ ...): their own renderer and assets, never the CAD Toolbox builders.
@@ -8109,10 +8110,10 @@ def main() -> None:
         write_city_tool_assets(c)
         cfdir = tdir / c["slug"]
         cfdir.mkdir(parents=True, exist_ok=True)
-        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8")
+        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8", newline="\n")
         es_cfdir = es_tdir / c["slug"]
         es_cfdir.mkdir(parents=True, exist_ok=True)
-        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8")
+        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8", newline="\n")
 
     # Render Tech & Tools Methodology Guides (/toolchain/proof-observatory/ and /toolchain/ai-loop/)
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
@@ -8126,18 +8127,18 @@ def main() -> None:
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
     adir.mkdir(parents=True, exist_ok=True)
-    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8")
+    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8", newline="\n")
     es_adir = es_dir / "about"
     es_adir.mkdir(parents=True, exist_ok=True)
-    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8")
+    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8", newline="\n")
 
-    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8")
+    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8", newline="\n")
     (res_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: https://informatico.ai/sitemap.xml\n",
         encoding="utf-8",
-    )
-    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8")
-    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8")
+     newline="\n")
+    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8", newline="\n")
+    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8", newline="\n")
 
     # Time & Gravity track pages (/timegravity/ and /es-mx/timegravity/), built from tools/folios/timegravity/.
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])

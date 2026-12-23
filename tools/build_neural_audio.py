@@ -801,7 +801,7 @@ async def generate_all(force: bool = False, informatico_only: bool = False) -> i
     }
     inf_man_path = SRC / "audio" / "manifest.json"
     inf_man_path.parent.mkdir(parents=True, exist_ok=True)
-    inf_man_path.write_text(json.dumps(inf_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    inf_man_path.write_text(json.dumps(inf_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     if cf_items:
         cf_manifest = {
@@ -814,7 +814,7 @@ async def generate_all(force: bool = False, informatico_only: bool = False) -> i
         }
         cf_man_path = SRC / "cf" / "audio" / "manifest.json"
         cf_man_path.parent.mkdir(parents=True, exist_ok=True)
-        cf_man_path.write_text(json.dumps(cf_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        cf_man_path.write_text(json.dumps(cf_manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print("Wrote audio manifest:", inf_man_path.relative_to(ROOT))
     return 0
 
@@ -870,7 +870,7 @@ def dump_scripts(out_dir: Path) -> int:
     items = build_informatico_scripts() + build_cf_scripts()
     for item in items:
         for lang in ("en", "es"):
-            (out_dir / f"{item['slug']}-{lang}.txt").write_text(script_text(item, lang).replace(SEGMENT_JOIN, "\n\n") + "\n", encoding="utf-8")
+            (out_dir / f"{item['slug']}-{lang}.txt").write_text(script_text(item, lang).replace(SEGMENT_JOIN, "\n\n") + "\n", encoding="utf-8", newline="\n")
     print(f"Wrote {2 * len(items)} narration scripts to {out_dir}")
     return 0
 
