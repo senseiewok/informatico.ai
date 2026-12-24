@@ -266,9 +266,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "p05": (
         "Quantum Tunneling: WKB Barrier Penetration",
-        "How Gamow's WKB tunneling integral, Marcus reorganization energy and kinetic isotope effects bear on the chemistry of adenine base editing.",
+        "How Gamow's WKB barrier integral, Bell's parabolic tunneling factor, and Marcus reorganization frame hydrogen and deuterium transfer.",
         "Tunelamiento Cuántico: Barreras WKB",
-        "Cómo la integral WKB de Gamow, la energía de reorganización de Marcus y los efectos isotópicos cinéticos se relacionan con la edición de bases de adenina.",
+        "Cómo la integral WKB de Gamow, el factor parabólico de Bell y la reorganización de Marcus enmarcan la transferencia de hidrógeno y deuterio.",
     ),
     "p06": (
         "de Gennes Polymer Reptation in Entangled Gels",

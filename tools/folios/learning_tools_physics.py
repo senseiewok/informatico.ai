@@ -632,183 +632,165 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
          'folio_id': 'P.05',
          'poe': {'kicker_en': 'Predict Before You Play · Quantum Leakage',
                  'kicker_es': 'Predice Antes de Jugar · Fuga Cuántica',
-                 'question_en': 'If the protein breathing modes fail to compress the hydrogen-bond bridge '
-                                'from 2.90 Å to 2.58 Å, what happens to the tunneling probability?',
-                 'question_es': 'Si los modos de respiración de la proteína no logran comprimir el puente de '
-                                'enlace de hidrógeno de 2.90 Å a 2.58 Å, ¿qué pasa con la probabilidad de '
-                                'tunelización?',
+                 'question_en': 'In the 1D parabolic barrier model at ΔV = 8.0 kcal/mol, if the barrier width '
+                                'widens by 0.15 Å from 0.95 Å back to 1.10 Å, what happens to ground-level '
+                                'protium WKB transmission T_WKB(H)?',
+                 'question_es': 'En el modelo parabólico 1D con ΔV = 8.0 kcal/mol, si el ancho de la barrera '
+                                'se abre 0.15 Å de 0.95 Å a 1.10 Å, ¿qué pasa con la transmisión basal WKB '
+                                'del protio T_WKB(H)?',
                  'choices': [{'id': 'a',
-                              'label_en': 'It increases because the barrier is wider',
-                              'label_es': 'Aumenta porque la barrera es más ancha',
+                              'label_en': 'It rises because a wider parabola has gentler curvature',
+                              'label_es': 'Aumenta porque una parábola más ancha tiene menor curvatura',
                               'correct': False},
                              {'id': 'b',
-                              'label_en': 'It drops exponentially due to the increased barrier width Δx',
-                              'label_es': 'Cae exponencialmente debido al incremento en el ancho de la '
-                                          'barrera Δx',
+                              'label_en': 'It drops about 21-fold because T_WKB decays exponentially with Δx',
+                              'label_es': 'Cae unas 21 veces porque T_WKB decae exponencialmente con Δx',
                               'correct': True},
                              {'id': 'c',
-                              'label_en': 'It remains constant as long as the energy E is the same',
-                              'label_es': 'Se mantiene constante siempre que la energía E sea la misma',
+                              'label_en': 'It stays unchanged as long as ΔV remains 8.0 kcal/mol',
+                              'label_es': 'Se mantiene igual mientras ΔV siga en 8.0 kcal/mol',
                               'correct': False}],
-                 'explain_en': 'The WKB transmission probability T is an exponential function of the barrier '
-                               'width. Increasing the distance from 2.58 Å back to 2.90 Å increases the '
-                               'action integral, making penetration significantly less likely.',
-                 'explain_es': 'La probabilidad de transmisión T de WKB es una función exponencial del ancho '
-                               'de la barrera. Aumentar la distancia de 2.58 Å a 2.90 Å incrementa la '
-                               'integral de acción, haciendo que la penetración sea mucho menos probable.',
-                 'try_cta_en': 'Test how barrier width affects the wavepacket in the playground below.',
-                 'try_cta_es': 'Prueba cómo el ancho de la barrera afecta el paquete de ondas en el '
-                               'simulador de abajo.'},
+                 'explain_en': 'Because 2 S_E / ℏ = (π Δx / (2ℏ)) √(2m ΔV) is proportional to Δx, widening '
+                               'Δx from 0.95 Å to 1.10 Å increases 2 S_E / ℏ from 19.30 to 22.35 and drops '
+                               'T_WKB(H) 21.1-fold, from 4.15 × 10⁻⁹ to 1.97 × 10⁻¹⁰.',
+                 'explain_es': 'Como 2 S_E / ℏ = (π Δx / (2ℏ)) √(2m ΔV) es proporcional a Δx, abrir Δx de '
+                               '0.95 Å a 1.10 Å sube 2 S_E / ℏ de 19.30 a 22.35 y reduce T_WKB(H) 21.1 veces, '
+                               'de 4.15 × 10⁻⁹ a 1.97 × 10⁻¹⁰.',
+                 'try_cta_en': 'Test how barrier width affects the transmitted wave tail in the playground below.',
+                 'try_cta_es': 'Prueba cómo el ancho de la barrera cambia la onda transmitida en el simulador de abajo.'},
          'glossary': [{'id': 'wkb-approximation',
                        'symbol': 'T_WKB',
                        'term_en': 'WKB Approximation',
                        'term_es': 'Aproximación WKB',
-                       'plain_en': 'A semiclassical method used to calculate the probability of a particle '
-                                   'tunneling through a potential barrier it classically cannot cross.',
-                       'plain_es': 'Un método semiclasico para calcular la probabilidad de que una partícula '
-                                   'atraviese una barrera de potencial que, según la física clásica, no '
-                                   'podría cruzar.'},
+                       'plain_en': 'A semiclassical integral giving the exponential decay of wave transmission '
+                                   'across a potential barrier higher than the particle energy.',
+                       'plain_es': 'Una integral semiclásica que da el decaimiento exponencial de la transmisión '
+                                   'ondulatoria a través de una barrera mayor que la energía de la partícula.'},
                       {'id': 'kinetic-isotope-effect',
                        'symbol': 'k_H/k_D',
                        'term_en': 'Kinetic Isotope Effect (KIE)',
                        'term_es': 'Efecto Isotópico Cinético (KIE)',
-                       'plain_en': 'The change in reaction rate when an atom is replaced by its isotope; a '
-                                   'high ratio (like 6.84) suggests quantum tunneling is happening.',
-                       'plain_es': 'El cambio en la velocidad de una reacción cuando un átomo es reemplazado '
-                                   'por su isótopo; una razón alta (como 6.84) sugiere que hay tunelización '
-                                   'cuántica.'},
+                       'plain_en': 'The ratio of hydrogen to deuterium reaction rates; semiclassical zero-point '
+                                   'energy loss by itself gives roughly 6.5–7 near 300–310 K before any tunneling multiplier.',
+                       'plain_es': 'La razón de velocidades de reacción entre hidrógeno y deuterio; la sola pérdida '
+                                   'semiclásica de punto cero ya da cerca de 6.5–7 a 300–310 K antes del factor de túnel.'},
                       {'id': 'marcus-reorganization',
                        'symbol': 'λ',
                        'term_en': 'Marcus Reorganization Energy',
                        'term_es': 'Energía de Reorganización de Marcus',
-                       'plain_en': 'The energy required to rearrange the surrounding environment (like '
-                                   'solvent or protein) so that electron or proton transfer can occur.',
-                       'plain_es': 'La energía necesaria para reorganizar el entorno (como el solvente o la '
-                                   'proteína) para que pueda ocurrir la transferencia de electrones o '
-                                   'protones.'},
+                       'plain_en': 'The free-energy cost of rearranging surrounding solvent and protein dipoles '
+                                   'so donor and acceptor wells reach transient degeneracy.',
+                       'plain_es': 'El costo de energía libre de reacomodar los dipolos del solvente y de la '
+                                   'proteína para que los pozos del donador y del aceptor se alineen.'},
                       {'id': 'bell-correction',
                        'symbol': 'κ_tun',
-                       'term_en': 'Bell Correction',
-                       'term_es': 'Corrección de Bell',
-                       'plain_en': 'A mathematical factor that adjusts classical reaction rates to account '
-                                   'for quantum tunneling at specific temperatures.',
-                       'plain_es': 'Un factor matemático que ajusta las velocidades de reacción clásicas '
-                                   'para tomar en cuenta la tunelización cuántica a temperaturas '
-                                   'específicas.'}],
+                       'term_en': 'Bell Parabolic Factor',
+                       'term_es': 'Factor Parabólico de Bell',
+                       'plain_en': 'Ronald Bell’s thermal multiplier (u_b/2)/sin(u_b/2) for tunneling near an '
+                                   'untruncated parabolic barrier crest when 0 < u_b < 2π.',
+                       'plain_es': 'El multiplicador térmico de Ronald Bell (u_b/2)/sin(u_b/2) para el cruce '
+                                   'cerca de una cresta parabólica no truncada cuando 0 < u_b < 2π.'}],
          'worked_example': {'kicker_en': 'Faded Worked Example · Full → Partial → Your Turn',
                             'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
-                            'title_en': 'Analyze the Tunneling Boost',
-                            'title_es': 'Analiza el Impulso de Tunelización',
-                            'intro_en': 'This example uses the WKB relation to show how physical compression '
-                                        'enables base-editing catalysis.',
-                            'intro_es': 'Este ejemplo usa la relación WKB para mostrar cómo la compresión '
-                                        'física permite la catálisis de edición de bases.',
-                            'step1_label_en': 'Step 1 · Full Example (Barrier Compression)',
-                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Compresión de Barrera)',
-                            'step1_body_en': 'The protein breathing mode compresses the bridge from 2.90 Å '
-                                             'to 2.58 Å. This results in a barrier width Δx = 0.52 Å, which '
-                                             'provides a 42× boost in tunneling efficiency compared to the '
-                                             'uncompressed state.',
-                            'step1_body_es': 'El modo de respiración de la proteína comprime el puente de '
-                                             '2.90 Å a 2.58 Å. Esto resulta en un ancho de barrera Δx = 0.52 '
-                                             'Å, lo que da un impulso de 42× en la eficiencia de '
-                                             'tunelización comparado con el estado sin comprimir.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Isotope Verification)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Verificación Isotópica)',
-                            'step2_body_en': 'To confirm tunneling, we check the KIE. For this system, the '
-                                             'ratio k_H/k_D is 6.84. Because this value is significantly '
-                                             'higher than classical limits, it confirms the proton is '
-                                             'tunneling through the 16.4 kcal/mol barrier.',
-                            'step2_body_es': 'Para confirmar la tunelización, revisamos el KIE. Para este '
-                                             'sistema, la razón k_H/k_D es 6.84. Como este valor es '
-                                             'significativamente más alto que los límites clásicos, confirma '
-                                             'que el protón está tunelizando a través de la barrera de 16.4 '
-                                             'kcal/mol.',
-                            'step3_label_en': 'Step 3 · Your Turn (Predicting the Shift)',
-                            'step3_label_es': 'Paso 3 · Tu Turno (Predice el Cambio)',
-                            'step3_question_en': 'If you replace the proton (H) with a heavier deuteron (D), '
-                                                 'how does the reaction rate change based on the KIE of '
-                                                 '6.84?',
-                            'step3_question_es': 'Si reemplazas el protón (H) con un deuterón (D) más '
-                                                 'pesado, ¿cómo cambia la velocidad de reacción basándote en '
-                                                 'el KIE de 6.84?',
+                            'title_en': 'Compare WKB Transmission and Bell’s Isotope Ratio',
+                            'title_es': 'Compara la Transmisión WKB y la Razón Isotópica de Bell',
+                            'intro_en': 'Use the 1D parabolic barrier equations at T = 310 K (assumed) and '
+                                        'ΔV = 8.0 kcal/mol to separate ground-level WKB transmission from Bell’s thermal ratio.',
+                            'intro_es': 'Usa las ecuaciones de barrera parabólica 1D a T = 310 K (asumida) y '
+                                        'ΔV = 8.0 kcal/mol para separar la transmisión basal WKB de la razón térmica de Bell.',
+                            'step1_label_en': 'Step 1 · Full Example (0.15 Å Barrier Narrowing)',
+                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Estrechamiento de 0.15 Å)',
+                            'step1_body_en': 'At ΔV = 8.0 kcal/mol, narrowing Δx from 1.10 Å to 0.95 Å lowers '
+                                             'the protium WKB exponent 2 S_E / ℏ from 22.35 to 19.30, raising '
+                                             'T_WKB(H) 21.1× from 1.97 × 10⁻¹⁰ to 4.15 × 10⁻⁹.',
+                            'step1_body_es': 'Con ΔV = 8.0 kcal/mol, estrechar Δx de 1.10 Å a 0.95 Å reduce '
+                                             'el exponente WKB del protio 2 S_E / ℏ de 22.35 a 19.30, subiendo '
+                                             'T_WKB(H) 21.1× de 1.97 × 10⁻¹⁰ a 4.15 × 10⁻⁹.',
+                            'step2_label_en': 'Step 2 · Partial Scaffold (Bell Curvature at 310 K)',
+                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Curvatura de Bell a 310 K)',
+                            'step2_body_en': 'At Δx = 0.95 Å and ΔV = 8.0 kcal/mol, protium has ν̃_b = 910.9 cm⁻¹ '
+                                             'and u_b(H) = 4.23 (< 2π), giving κ_tun(H) = 2.47, while heavier '
+                                             'deuterium has u_b(D) = 2.99 and κ_tun(D) = 1.50.',
+                            'step2_body_es': 'En Δx = 0.95 Å y ΔV = 8.0 kcal/mol, el protio tiene ν̃_b = 910.9 cm⁻¹ '
+                                             'y u_b(H) = 4.23 (< 2π), dando κ_tun(H) = 2.47, mientras que el '
+                                             'deuterio más pesado tiene u_b(D) = 2.99 y κ_tun(D) = 1.50.',
+                            'step3_label_en': 'Step 3 · Your Turn (Bell Tunneling Ratio vs. ZPE)',
+                            'step3_label_es': 'Paso 3 · Tu Turno (Razón de Bell vs. Punto Cero)',
+                            'step3_question_en': 'Dividing κ_tun(H) = 2.47 by κ_tun(D) = 1.50 at the default point '
+                                                 'gives what pure Bell tunneling ratio κ_H / κ_D (before multiplying '
+                                                 'by any semiclassical zero-point-energy factor)?',
+                            'step3_question_es': 'Al dividir κ_tun(H) = 2.47 entre κ_tun(D) = 1.50 en el punto '
+                                                 'inicial, ¿qué razón pura de tunelamiento de Bell κ_H / κ_D '
+                                                 'obtienes (antes de multiplicar por la energía de punto cero)?',
                             'step3_choices': [{'id': 'a',
-                                               'label_en': 'The rate decreases by a factor of approximately '
-                                                           '6.84',
-                                               'label_es': 'La velocidad disminuye por un factor de '
-                                                           'aproximadamente 6.84',
+                                               'label_en': 'κ_H / κ_D = 1.65 (2.47 / 1.50, ZPE excluded)',
+                                               'label_es': 'κ_H / κ_D = 1.65 (2.47 / 1.50, sin punto cero)',
                                                'correct': True},
                                               {'id': 'b',
-                                               'label_en': 'The rate increases because D is more stable',
-                                               'label_es': 'La velocidad aumenta porque el D es más estable',
+                                               'label_en': 'κ_H / κ_D = 1.00 because barrier height ΔV is identical',
+                                               'label_es': 'κ_H / κ_D = 1.00 porque la altura ΔV es idéntica',
                                                'correct': False},
                                               {'id': 'c',
-                                               'label_en': 'The rate stays the same because the barrier '
-                                                           'height is 16.4 kcal/mol',
-                                               'label_es': 'La velocidad se mantiene igual porque la altura '
-                                                           'de la barrera es 16.4 kcal/mol',
+                                               'label_en': 'κ_H / κ_D = 2,934, equal to the ground-level T_WKB ratio',
+                                               'label_es': 'κ_H / κ_D = 2,934, igual a la razón basal T_WKB',
                                                'correct': False}],
-                            'step3_explain_en': 'The KIE ratio k_H/k_D = 6.84 means the hydrogen reaction is '
-                                                '6.84 times faster than the deuterium reaction due to the '
-                                                'mass difference affecting the WKB tunneling probability.',
-                            'step3_explain_es': 'La razón KIE k_H/k_D = 6.84 significa que la reacción del '
-                                                'hidrógeno es 6.84 veces más rápida que la del deuterio, ya '
-                                                'que la diferencia de masa afecta la probabilidad de '
-                                                'tunelización WKB.'},
+                            'step3_explain_en': 'Thermally averaged crossing near the parabolic top yields '
+                                                'κ_H / κ_D = 2.469 / 1.500 = 1.65, far gentler than the '
+                                                'fixed-energy ground-level ratio T_WKB(H)/T_WKB(D) = 2,934.',
+                            'step3_explain_es': 'El promedio térmico cerca de la cima parabólica da '
+                                                'κ_H / κ_D = 2.469 / 1.500 = 1.65, mucho más moderado que la '
+                                                'razón basal a energía fija T_WKB(H)/T_WKB(D) = 2,934.'},
          'micro_checks': [{'id': 'p05-c1',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 1',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 1',
-                           'question_en': 'What happens to the catalytic cycle if the Marcus environmental '
-                                          'reorganization (Stage 1) fails to align the dipoles?',
-                           'question_es': '¿Qué pasa con el ciclo catalítico si la reorganización ambiental '
-                                          'de Marcus (Etapa 1) no logra alinear los dipolos?',
+                           'question_en': 'Why must Bell’s untruncated parabolic formula κ_tun = (u_b/2)/sin(u_b/2) '
+                                          'be restricted to u_b < 2π?',
+                           'question_es': '¿Por qué la fórmula parabólica no truncada de Bell κ_tun = (u_b/2)/sin(u_b/2) '
+                                          'debe restringirse a u_b < 2π?',
                            'choices': [{'id': 'a',
-                                        'label_en': 'Tunneling increases to compensate',
-                                        'label_es': 'La tunelización aumenta para compensar',
-                                        'correct': False},
+                                        'label_en': 'Because sin(u_b/2) vanishes at u_b = 2π and the infinite-parabola thermal integral diverges',
+                                        'label_es': 'Porque sin(u_b/2) se anula en u_b = 2π y diverge la integral térmica de parábola infinita',
+                                        'correct': True},
                                        {'id': 'b',
-                                        'label_en': 'The barrier width Δx automatically shrinks',
-                                        'label_es': 'El ancho de la barrera Δx se encoge automáticamente',
+                                        'label_en': 'Because deuterium becomes lighter than protium above 2π',
+                                        'label_es': 'Porque el deuterio se vuelve más ligero que el protio arriba de 2π',
                                         'correct': False},
                                        {'id': 'c',
-                                        'label_en': 'Donor and acceptor orbitals fail to reach degeneracy, '
-                                                    'blocking the process',
-                                        'label_es': 'Los orbitales donador y aceptor no alcanzan la '
-                                                    'degeneración, bloqueando el proceso',
-                                        'correct': True}],
-                           'explain_en': 'Stage 1 is the prerequisite; without thermal fluctuations aligning '
-                                         'the solvent and zinc dipoles, the orbitals cannot reach the '
-                                         'degeneracy required for the subsequent tunneling steps.',
-                           'explain_es': 'La Etapa 1 es el prerrequisito; sin las fluctuaciones térmicas que '
-                                         'alineen los dipolos del solvente y el zinc, los orbitales no '
-                                         'pueden alcanzar la degeneración necesaria para los pasos de '
-                                         'tunelización siguientes.'},
+                                        'label_en': 'Because WKB action stops depending on Planck’s constant ℏ',
+                                        'label_es': 'Porque la acción WKB deja de depender de la constante de Planck ℏ',
+                                        'correct': False}],
+                           'explain_en': 'At u_b = 2π (the crossover temperature T_c = ℏω_b / (2π k_B)), '
+                                         'sin(u_b/2) = sin(π) = 0; below T_c a finite-barrier or instanton '
+                                         'treatment is required instead of the untruncated parabola.',
+                           'explain_es': 'En u_b = 2π (la temperatura de cruce T_c = ℏω_b / (2π k_B)), '
+                                         'sin(u_b/2) = sin(π) = 0; debajo de T_c hace falta tratar la barrera '
+                                         'finita o usar instantones en vez de la parábola infinita.'},
                           {'id': 'p05-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',
-                           'question_en': 'Which value from the folio specifically identifies that the '
-                                          'proton is tunneling rather than jumping over the barrier '
-                                          'classically?',
-                           'question_es': '¿Qué valor del folio identifica específicamente que el protón '
-                                          'está tunelizando en lugar de saltar la barrera de forma clásica?',
+                           'question_en': 'Why does observing a primary H/D kinetic isotope effect near 6.8 at '
+                                          '310 K not by itself indicate quantum barrier tunneling?',
+                           'question_es': '¿Por qué observar un efecto isotópico cinético primario H/D cercano '
+                                          'a 6.8 a 310 K no basta por sí mismo para indicar efecto túnel?',
                            'choices': [{'id': 'a',
-                                        'label_en': 'The KIE ratio k_H/k_D = 6.84',
-                                        'label_es': 'La razón KIE k_H/k_D = 6.84',
+                                        'label_en': 'Semiclassical zero-point vibrational energy loss by itself already reaches roughly 6.5–7 near 300–310 K',
+                                        'label_es': 'La pérdida semiclásica de energía vibracional de punto cero ya alcanza por sí misma cerca de 6.5–7 a 300–310 K',
                                         'correct': True},
                                        {'id': 'b',
-                                        'label_en': 'The barrier height of 16.4 kcal/mol',
-                                        'label_es': 'La altura de la barrera de 16.4 kcal/mol',
+                                        'label_en': 'Classical Arrhenius rates do not depend on bond strength',
+                                        'label_es': 'Las velocidades clásicas de Arrhenius no dependen de la fuerza de enlace',
                                         'correct': False},
                                        {'id': 'c',
-                                        'label_en': 'The final bridge distance of 2.58 Å',
-                                        'label_es': 'La distancia final del puente de 2.58 Å',
+                                        'label_en': 'Deuterium tunnels faster than protium at 310 K',
+                                        'label_es': 'El deuterio cruza por efecto túnel más rápido que el protio a 310 K',
                                         'correct': False}],
-                           'explain_en': 'A primary kinetic isotope effect of 6.84 is a hallmark of quantum '
-                                         'tunneling, as classical over-the-barrier activation typically '
-                                         'yields much lower ratios.',
-                           'explain_es': 'Un efecto isotópico cinético primario de 6.84 es una marca '
-                                         'característica de la tunelización cuántica, ya que la activación '
-                                         'clásica sobre la barrera suele dar razones mucho más bajas.'}]},
+                           'explain_en': 'Breaking a C–H stretch loses more zero-point vibrational energy '
+                                         'than C–D, yielding a semiclassical ratio near 6.5–7 near 300–310 K even when '
+                                         'κ_tun = 1; enzymologists look for ratios well above that range or '
+                                         'weak temperature dependence.',
+                           'explain_es': 'Estirar un enlace C–H pierde más energía vibracional de punto cero '
+                                         'que C–D, dando una razón semiclásica cercana a 6.5–7 a 300–310 K incluso con '
+                                         'κ_tun = 1; por eso se buscan valores bastante mayores o poca dependencia térmica.'}]},
  'p06': {'slug': 'p06',
          'folio_id': 'P.06',
          'poe': {'kicker_en': 'Predict Before You Play · Scaling Laws',

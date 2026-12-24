@@ -305,13 +305,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         ),
     },
     "p05": {
-        "headline_en": "How a proton ghosts through a thinned wall",
-        "headline_es": "El protón que cruza como onda una pared delgada",
-        "support_en": "Squeezing the bridge thins the wall, allowing the proton to ghost directly through the barrier to perform the edit in a millisecond.",
-        "support_es": (
-            "Pero a nivel subatómico, un protón es tan ligero que actúa como una onda de sonido.",
-            "Si la pared es delgada, la onda pasa directamente al otro lado sin tener que trepar.",
-        ),
+        "headline_en": "How a proton leaks through a thinned barrier",
+        "headline_es": "El protón que cruza como onda una barrera delgada",
+        "support_en": "Across a thin energy barrier, part of that matter wave leaks through to the far side without climbing over.",
+        "support_es": "Frente a una barrera de energía delgada, una fracción de esa onda cruza al otro lado.",
     },
     "p06": {
         "headline_en": "The garden hose that glides through bamboo",
