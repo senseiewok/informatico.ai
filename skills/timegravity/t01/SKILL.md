@@ -32,6 +32,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T01-GPA1980` | MEASURED | Vessot et al. 1980, Gravity Probe A | https://doi.org/10.1103/PhysRevLett.45.2081 |
 | `T01-CHOU2010` | MEASURED | Chou et al. 2010, 33 cm optical clocks | https://doi.org/10.1126/science.1192720 |
 | `T01-BOTH2022` | SINGLE RESULT | Bothwell et al. 2022, 1 mm redshift | https://doi.org/10.1038/s41586-021-04349-7 |
+| `T01-ZHENG2023` | SINGLE RESULT | Zheng et al. 2023, redshift gradient over 2.5 mm to 1 cm | https://doi.org/10.1038/s41467-023-40629-8 |
 | `T01-EIN1911` | DERIVED | Einstein 1911, redshift prediction | https://doi.org/10.1002/andp.19113401005 |
 | `T01-WILL2014` | OPEN | Will 2014, Living Reviews survey | https://doi.org/10.12942/lrr-2014-4 |
 

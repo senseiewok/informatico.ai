@@ -17,7 +17,7 @@ A plain-text companion to the essay at https://informatico.ai/physics/p11/ (`P.1
 3. Estimate physical qubit footprint N_phys = 2 * d^2 * N_logical including magic-state distillation factories for FeMoCo [Fe7MoS9C] chemical accuracy (<= 1.0 kcal/mol).
 
 ## How it works, in four stages
-- Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space exceeds every classical supercomputer on Earth.
+- Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.
 - Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.
 - Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.
 - Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol).

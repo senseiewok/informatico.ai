@@ -609,8 +609,8 @@
       "title_es": "Progresiones Aritméticas de Tres Términos (Behrend a Kelley–Meka)",
       "short_en": "3-AP Bounds",
       "short_es": "Cotas 3-AP",
-      "summary_en": "Behrend's sphere construction gives the lower floor (exponent 1/2) while Kelley–Meka pushed upper bounds to exp(-c log^(1/9) N).",
-      "summary_es": "La esfera de Behrend da el piso inferior (exponente 1/2) y Kelley–Meka llevó la cota superior a exp(-c log^(1/9) N).",
+      "summary_en": "Behrend's sphere construction gives the lower floor (exponent 1/2) while Kelley–Meka's method, sharpened by Bloom and Sisask, pushed upper bounds to exp(-c log^(1/9) N).",
+      "summary_es": "La esfera de Behrend da el piso inferior (exponente 1/2) y el método de Kelley–Meka, afinado por Bloom y Sisask, llevó la cota superior a exp(-c log^(1/9) N).",
       "href": "math/m16/",
       "primary_doi": "10.1112/jlms/s1-28.1.104",
       "source_ref": "Roth (1953) · Behrend · Kelley–Meka",
@@ -632,8 +632,8 @@
       },
       "squeeze": {
         "floor_value": 0.1111,
-        "floor_label_en": "Kelley–Meka density ceiling (β = 1/9)",
-        "floor_label_es": "Cota superior Kelley–Meka (β = 1/9)",
+        "floor_label_en": "Bloom–Sisask density ceiling (β = 1/9)",
+        "floor_label_es": "Cota superior Bloom–Sisask (β = 1/9)",
         "ceiling_value": 0.5,
         "ceiling_label_en": "Behrend construction (β = 1/2)",
         "ceiling_label_es": "Construcción de Behrend (β = 1/2)",
@@ -641,8 +641,8 @@
         "scale_min": 0.0,
         "scale_max": 0.6,
         "closed": false,
-        "note_en": "Here β is the decay exponent in exp(-c·log^β N): smaller β means denser sets, so Kelley–Meka's density upper bound sets the lower bracket on β (1/9) while Behrend's constructive set sets the upper bracket (1/2).",
-        "note_es": "Aquí β es el exponente de decaimiento en exp(-c·log^β N): menor β significa mayor densidad, así que la cota superior de Kelley–Meka fija el extremo inferior de β (1/9) y la construcción de Behrend el extremo superior (1/2)."
+        "note_en": "Here β is the decay exponent in exp(-c·log^β N): smaller β means denser sets, so Bloom and Sisask's sharpening of the Kelley–Meka bound sets the lower bracket on β (1/9) while Behrend's constructive set sets the upper bracket (1/2).",
+        "note_es": "Aquí β es el exponente de decaimiento en exp(-c·log^β N): menor β significa mayor densidad, así que la cota de Kelley–Meka afinada por Bloom y Sisask fija el extremo inferior de β (1/9) y la construcción de Behrend el extremo superior (1/2)."
       },
       "boundary_poke": {
         "title_en": "Extrapolate finite r_3(N) trends as asymptotic proof",
@@ -974,8 +974,8 @@
         "scale_min": 2.0,
         "scale_max": 3.0,
         "closed": false,
-        "note_en": "512 points in F_3^8 gives 512^(1/8) = 2.1810 per coordinate; Tyrrell's construction reaches ~2.2202, still well below 2.756.",
-        "note_es": "512 puntos en F_3^8 dan 512^(1/8) = 2.1810 por dimensión; aún muy por debajo de la cota polinomial 2.756."
+        "note_en": "512 points in F_3^8 gives 512^(1/8) = 2.1810 per coordinate; FunSearch's larger construction reaches ~2.2202, still well below 2.756.",
+        "note_es": "512 puntos en F_3^8 dan 512^(1/8) = 2.1810 por dimensión; la construcción mayor de FunSearch llega a ~2.2202, aún muy por debajo de la cota polinomial 2.756."
       },
       "boundary_poke": {
         "title_en": "Label FunSearch's 512 cap set 'proved optimal'",
@@ -1546,15 +1546,15 @@
         "floor_value": 20,
         "floor_label_en": "Mian–Chowla greedy (N=500)",
         "floor_label_es": "Voraz Mian–Chowla (N=500)",
-        "ceiling_value": 28.0933,
+        "ceiling_value": 28.0894,
         "ceiling_label_en": "Erdős–Turán √N + N^(1/4) + 1",
         "ceiling_label_es": "Cota Erdős–Turán",
         "unit": "elements |A(500)|",
         "scale_min": 15,
         "scale_max": 32,
         "closed": false,
-        "note_en": "At N = 500, greedy Mian–Chowla builds 20 elements (210 unique pairwise sums) under the Erdős–Turán ceiling 28.0933.",
-        "note_es": "En N = 500, Mian–Chowla logra 20 elementos (210 sumas únicas) bajo el techo Erdős–Turán 28.0933."
+        "note_en": "At N = 500, greedy Mian–Chowla builds 20 elements (210 unique pairwise sums) under the Erdős–Turán ceiling 28.0894.",
+        "note_es": "En N = 500, Mian–Chowla logra 20 elementos (210 sumas únicas) bajo el techo Erdős–Turán 28.0894."
       },
       "boundary_poke": {
         "title_en": "Insert a duplicate pairwise sum a+b = c+d",

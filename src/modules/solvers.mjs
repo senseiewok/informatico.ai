@@ -901,6 +901,8 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
 
         liveGroup.appendChild(artPossibleGroup);
 
+        // A chart with real axes can opt out: decorative curves over plotted data read as data.
+        if (svg.getAttribute("data-plain-chart") === "1") liveGroup.setAttribute("visibility", "hidden");
         svg.appendChild(liveGroup);
       }
     }
@@ -4314,6 +4316,94 @@ export function initPlateSolvers(scope = document) {
         if (kappaOut) syncSvgStageTelemetry("e17", kappaOut.textContent);
         return;
       }
+      if (slug === "e18") {
+        // Folio E.18: home heat pump, its Carnot floor, and three losses removed in all six orders.
+        // Assumed values match skills/engineering/e18/verify_e18_heat_pump_floor.py.
+        const waterC = Number.isFinite(p0) ? Math.max(25, Math.min(60, p0)) : 45;
+        const outdoorC = Number.isFinite(p1) ? Math.max(-15, Math.min(15, p1)) : 5;
+        const degC = (t) => `${t < 0 ? "−" : ""}${Math.abs(t).toFixed(0)} °C`;
+        if (phiLabel) phiLabel.textContent = degC(waterC);
+        if (radLabel) radLabel.textContent = degC(outdoorC);
+        if (inlinePhi) inlinePhi.textContent = degC(waterC);
+
+        const KINDS = ["water", "machine", "gaps"];
+        const electricity = (tw, on) => {
+          const hot = (on.includes("water") ? tw : 20) + (on.includes("gaps") ? 2 : 0);
+          const cold = outdoorC - (on.includes("gaps") ? 6 : 0);
+          return ((10 * (hot - cold)) / (hot + 273.15)) / (on.includes("machine") ? 0.5 : 1);
+        };
+        const drawn = electricity(waterC, KINDS);
+        const floor = electricity(waterC, []);
+        const ideal = electricity(waterC, ["water"]);
+        const first = {};
+        const last = {};
+        for (const k of KINDS) {
+          first[k] = drawn - electricity(waterC, KINDS.filter((x) => x !== k));
+          last[k] = electricity(waterC, [k]) - floor;
+        }
+        const wins = { water: 0, machine: 0, gaps: 0 };
+        for (const a of KINDS) {
+          for (const b of KINDS) {
+            if (b === a) continue;
+            const c = KINDS.find((x) => x !== a && x !== b);
+            const saved = {
+              [a]: first[a],
+              [b]: electricity(waterC, [b, c]) - electricity(waterC, [c]),
+              [c]: last[c],
+            };
+            wins[KINDS.reduce((m, k) => (saved[k] > saved[m] ? k : m), "water")] += 1;
+          }
+        }
+        const sole = KINDS.find((k) => wins[k] === 6);
+        const f2 = (x) => x.toFixed(2);
+        if (kappaOut) kappaOut.textContent = `W = ${f2(drawn)} · Floor ${f2(floor)} (${(drawn / floor).toFixed(1)}× the floor, model)`;
+        if (deffOut) deffOut.textContent = `COP = ${f2(10 / drawn)} · Perfect machine at this water ${f2(10 / ideal)} (model)`;
+        if (outR2) {
+          outR2.textContent = `Water ${f2(first.water)} · Machine ${f2(first.machine)} · Gaps ${f2(first.gaps)} (sum ${f2(first.water + first.machine + first.gaps)}, real gap ${f2(drawn - floor)})`;
+        }
+        if (percOut) {
+          percOut.textContent = sole
+            ? `${sole.toUpperCase()} RANKS FIRST IN ALL 6 ORDERS`
+            : `DEPENDS ON ORDER · WATER ${wins.water}, MACHINE ${wins.machine}, GAPS ${wins.gaps} OF 6`;
+        }
+        if (percBox) percBox.setAttribute("data-alert", sole ? "false" : "true");
+
+        const mapX = (tw) => 48 + ((tw - 25) / 35) * 304;
+        const mapY = (w) => 180 - (w / 5.5) * 150;
+        const curve = (on) => {
+          const pts = [];
+          for (let tw = 25; tw <= 60; tw += 5) {
+            pts.push(`${tw === 25 ? "M" : "L"} ${mapX(tw).toFixed(1)} ${mapY(electricity(tw, on)).toFixed(1)}`);
+          }
+          return pts.join(" ");
+        };
+        const setAttrs = (id, attrs) => {
+          const el = document.getElementById(id);
+          if (el) Object.entries(attrs).forEach(([k, val]) => el.setAttribute(k, String(val)));
+        };
+        setAttrs("tp-e18-real-curve", { d: curve(KINDS) });
+        setAttrs("tp-e18-ideal-curve", { d: curve(["water"]) });
+        setAttrs("tp-e18-floor-line", { y1: mapY(floor).toFixed(1), y2: mapY(floor).toFixed(1) });
+        if (engPoint) {
+          engPoint.setAttribute("cx", mapX(waterC).toFixed(1));
+          engPoint.setAttribute("cy", mapY(drawn).toFixed(1));
+        }
+        for (const k of KINDS) {
+          const hFirst = Math.max(1, Math.round((first[k] / 2.6) * 130));
+          const hLast = Math.max(1, Math.round((last[k] / 2.6) * 130));
+          setAttrs(`tp-e18-${k}-first`, { y: 176 - hFirst, height: hFirst });
+          setAttrs(`tp-e18-${k}-last`, { y: 176 - hLast, height: hLast });
+          setAttrs(`tp-e18-${k}-lbl`, { y: 170 - hFirst });
+          const lbl = document.getElementById(`tp-e18-${k}-lbl`);
+          if (lbl) lbl.textContent = `${f2(first[k])} / ${f2(last[k])}`;
+        }
+        const e18Status = document.getElementById("tp-e18-status-lbl");
+        if (e18Status) {
+          e18Status.textContent = `Water ${degC(waterC)} · Outdoors ${degC(outdoorC)} · ${f2(drawn)} units used, floor ${f2(floor)} · Not a design method`;
+        }
+        if (kappaOut) syncSvgStageTelemetry("e18", kappaOut.textContent);
+        return;
+      }
 
       const phi = v0;
       const radiusNm = v1;
@@ -4346,7 +4436,7 @@ export function initPlateSolvers(scope = document) {
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e07") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e07") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)

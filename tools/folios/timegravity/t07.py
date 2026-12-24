@@ -19,6 +19,7 @@ HAHN = "T07-HAHN1950"
 DEWITT = "T07-DEWITT1967"
 PW = "T07-PW1983"
 MOREVA = "T07-MOREVA2014"
+PABON = "T07-PABON2019"
 GIAC = "T07-GIAC2019"
 STOICA = "T07-STOICA2026"
 
@@ -60,7 +61,7 @@ PAGE: dict = {
     "skill_filename": "timegravity-t07-page-wootters.SKILL.md",
     "open_question_en": "Whose clock?",
     "open_question_es": "¿El reloj de quién?",
-    "ledger_ids": [RABI, RAMSEY, HAHN, DEWITT, PW, MOREVA, GIAC, STOICA],
+    "ledger_ids": [RABI, RAMSEY, HAHN, DEWITT, PW, MOREVA, PABON, GIAC, STOICA],
     "ai_line_en": (
         "AI contribution to the cited results: none. No AI system contributed to any measurement or derivation cited on this page. "
         "The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer against the primary sources listed below."
@@ -194,8 +195,21 @@ PAGE: dict = {
               "and the second photon's conditional state showed evolution while the pair as a whole was stationary.",
               "En 2014 Moreva y colegas ilustraron la construcción con fotones: la polarización de un fotón sirvió de reloj, y el estado "
               "condicional del segundo fotón mostró evolución mientras el par como un todo era estacionario."),
-            T(" This page knows of no later independent realisation, so the row is SINGLE RESULT; it is an illustration of the mathematics, not a test of quantum gravity.",
-              " Esta página no conoce una realización independiente posterior, así que la fila es RESULTADO ÚNICO; es una ilustración de la matemática, no una prueba de gravedad cuántica."),
+            T(" It is an illustration of the mathematics, not a test of quantum gravity.",
+              " Es una ilustración de la matemática, no una prueba de gravedad cuántica."),
+        ),
+        P(
+            C("SINGLE RESULT", [PABON],
+              "In 2019 a group in Buenos Aires and La Plata wrote discrete history states into a light beam, with the position across the beam as "
+              "the clock and the polarisation as the system, and measured the polarisation at each of up to eight clock steps.",
+              "En 2019 un grupo de Buenos Aires y La Plata escribió estados historia discretos en un haz de luz, con la posición a lo ancho del haz "
+              "como reloj y la polarización como sistema, y midió la polarización en cada uno de hasta ocho pasos del reloj."),
+            T(" This page does not count it as a second realisation. The authors call it a simulation, the source was a laser, and they note that "
+              "a correlation between two properties of one beam is not, strictly speaking, entanglement between two particles. So the 2014 row "
+              "stays SINGLE RESULT.",
+              " Esta página no lo cuenta como una segunda realización. Los autores lo llaman simulación, la fuente fue un láser, y señalan que una "
+              "correlación entre dos propiedades de un mismo haz no es, en sentido estricto, entrelazamiento entre dos partículas. Por eso la fila de "
+              "2014 sigue como RESULTADO ÚNICO."),
         ),
         {"type": "spine"},
         {"type": "h2", "id": "open", "en": "III · What this page does not say", "es": "III · Lo que esta página no dice", "short_en": "III · Not said", "short_es": "III · No dicho"},
@@ -221,8 +235,8 @@ PAGE: dict = {
         ),
         {"type": "change_box",
          "items": [
-             ("A second independent realisation of a Page–Wootters clock would raise the 2014 row from SINGLE RESULT to MEASURED.",
-              "Una segunda realización independiente de un reloj de Page y Wootters subiría la fila de 2014 de RESULTADO ÚNICO a MEDIDO."),
+             ("A second independent realisation of a Page–Wootters clock, with entangled particles and a check that the pair as a whole stays stationary, would raise the 2014 row from SINGLE RESULT to MEASURED once it is peer-reviewed and two years old. The 2019 optical simulation does not meet that test.",
+              "Una segunda realización independiente de un reloj de Page y Wootters, con partículas entrelazadas y una comprobación de que el par como un todo permanece estacionario, subiría la fila de 2014 de RESULTADO ÚNICO a MEDIDO cuando esté revisada por pares y tenga dos años. La simulación óptica de 2019 no cumple esa prueba."),
              ("Peer-reviewed publication of the 2026 preferred-time argument would move its row to peer-reviewed and let the OPEN claim name it as a reviewed objection.",
               "La publicación revisada por pares del argumento de 2026 sobre el tiempo preferido movería su fila a revisada por pares y permitiría que la afirmación ABIERTA la nombre como objeción revisada."),
              ("If the toy's conditional probabilities ever differed from cos²(εt/2) by more than 1e-10 after a code change, the verifier fails and the page does not build.",
@@ -259,6 +273,7 @@ PAGE: dict = {
         ("DeWitt, B. S. (1967). Quantum theory of gravity. I. The canonical theory. Physical Review, 160(5), 1113–1148.", "10.1103/PhysRev.160.1113"),
         ("Page, D. N., & Wootters, W. K. (1983). Evolution without evolution: Dynamics described by stationary observables. Physical Review D, 27(12), 2885–2892.", "10.1103/PhysRevD.27.2885"),
         ("Moreva, E., Brida, G., Gramegna, M., Giovannetti, V., Maccone, L., & Genovese, M. (2014). Time from quantum entanglement: An experimental illustration. Physical Review A, 89(5), 052122.", "10.1103/PhysRevA.89.052122"),
+        ("Pabón, D., Rebón, L., Bordakevich, S., Gigena, N., Boette, A., Iemmi, C., Rossignoli, R., & Ledesma, S. (2019). Parallel-in-time optical simulation of history states. Physical Review A, 99, 062333.", "10.1103/PhysRevA.99.062333"),
         ("Giacomini, F., Castro-Ruiz, E., & Brukner, Č. (2019). Quantum mechanics and the covariance of physical laws in quantum reference frames. Nature Communications, 10, 494.", "10.1038/s41467-018-08155-0"),
         ("Stoica, O. C. (2026). The preferred-time problem in the conditional interpretation of time. arXiv preprint (not peer reviewed).", "10.48550/arXiv.2608.16732"),
     ],

@@ -1616,6 +1616,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("ATAJO", "Sustitución instantánea D(t) Δt que omite el ingreso temprano cuando m es positivo", "Acto II"),
         ],
     },
+    "e18": {
+        "title_en": "Folio E.18 · Heat Pump Floor & Repair Order Crossword",
+        "title_es": "Folio E.18 · Crucigrama del Piso de la Bomba de Calor",
+        "en": [
+            ("RADIATOR", "Make it larger and its water can run cooler for the same heat", "Act I"),
+            ("ENTROPY", "Quantity made by every loss; times outdoor temperature it gives the wasted work", "Act II"),
+            ("CARNOT", "French engineer whose 1824 rule sets the floor on this page", "Act I"),
+            ("FLOOR", "Least electricity physics allows for this room on this day", "Act I"),
+            ("ORDER", "Change this in the repair list and the biggest saving can change too", "Act II"),
+            ("LIFT", "Temperature climb from outdoor air to radiator water that the machine must pay for", "Act II"),
+        ],
+        "es": [
+            ("RADIADOR", "Si es más grande, su agua puede ir más fresca y entregar el mismo calor", "Acto I"),
+            ("ENTROPIA", "Crece con cada pérdida; por la temperatura exterior da el trabajo desperdiciado", "Acto II"),
+            ("CARNOT", "Ingeniero francés cuya regla de 1824 fija el piso de esta página", "Acto I"),
+            ("PISO", "Mínimo de electricidad que permite la física para este cuarto y este día", "Acto I"),
+            ("ORDEN", "Si lo cambias en la lista de arreglos, puede cambiar el mayor ahorro", "Acto II"),
+            ("SUBIDA", "Diferencia de temperatura entre el aire de afuera y el agua que la máquina debe pagar", "Acto II"),
+        ],
+    },
     "m18": {
         "title_en": "Folio M.18 · Planar Distinct Distances & 3D Line Lifts Crossword",
         "title_es": "Folio M.18 · Crucigrama de Distancias Distintas y Rectas en 3D",

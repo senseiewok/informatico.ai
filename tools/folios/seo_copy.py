@@ -118,6 +118,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Difusión de Cloruros en Concreto Marino",
         "Cómo la difusión fickiana integrada en el tiempo modela el ingreso de sal hacia el acero del concreto; una explicación, no un método de diseño.",
     ),
+    "e18": (
+        "Heat Pump Efficiency and the Carnot Floor",
+        "How close a home heat pump comes to the least electricity physics allows, and why its biggest loss depends on which one you fix first.",
+        "Bombas de Calor y el Piso de Carnot",
+        "Qué tan cerca está una bomba de calor del mínimo de electricidad que permite la física, y por qué su mayor pérdida depende del orden de arreglo.",
+    ),
     # ---- Pillar II: Architecture
     "a01": (
         "Funicular Thrust Surfaces in Stone and Timber Shells",

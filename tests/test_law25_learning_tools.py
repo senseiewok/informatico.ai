@@ -73,7 +73,7 @@ def check_csp_js(src: str) -> list[str]:
 
 class Law25LearningToolsTests(unittest.TestCase):
     def test_pilot_metadata_schema_and_mexico_city_tu_form(self) -> None:
-        self.assertEqual(len(LAW25_PILOT_SLUGS), 115)
+        self.assertEqual(len(LAW25_PILOT_SLUGS), 116)
         self.assertTrue({"e01", "e06", "e17", "a01", "a07", "a17", "a18", "p01", "p13", "m01", "m12", "m19", "b01", "b06", "x01", "x08"}.issubset(LAW25_PILOT_SLUGS))
         for slug in sorted(LAW25_PILOT_SLUGS):
             entry = LEARNING_TOOLS_META[slug]

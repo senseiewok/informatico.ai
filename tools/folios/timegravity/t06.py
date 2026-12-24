@@ -19,6 +19,8 @@ PENROSE = "T06-PENROSE1996"
 DONADI = "T06-DONADI2021"
 XENON = "T06-XENONNT2026"
 FEIN = "T06-FEIN2019"
+PEDALINO = "T06-PEDALINO2026"
+MAJORANA = "T06-MAJORANA2022"
 HELOU = "T06-HELOU2017"
 HAMEROFF = "T06-HAMEROFF2014"
 OPPENHEIM = "T06-OPPENHEIM2023"
@@ -35,20 +37,20 @@ PAGE: dict = {
     "date": "2026-11-09",
     "order_label_en": "Step 7 of 14",
     "order_label_es": "Paso 7 de 14",
-    "kicker_en": "Time & Gravity · T.06 · A proposal and the two experiments that bound it",
-    "kicker_es": "Tiempo y Gravedad · T.06 · Una propuesta y los dos experimentos que la acotan",
+    "kicker_en": "Time & Gravity · T.06 · A proposal and the three detectors that bound it",
+    "kicker_es": "Tiempo y Gravedad · T.06 · Una propuesta y los tres detectores que la acotan",
     "title_en": "Does Gravity Collapse the Wave?",
     "title_es": "¿La Gravedad Colapsa la Onda?",
     "standfirst_en": (
         "One proposal says gravity itself ends a superposition: a mass in two places pays an energy E_G for the difference "
         "between its two gravitational fields, and the superposition decays in about ħ/E_G. The same proposal predicts that "
-        "charged matter should emit a faint spontaneous radiation with no external cause. Two underground detectors looked for that glow and did not see it. "
+        "charged matter should emit a faint spontaneous radiation with no external cause. Three underground detectors looked for that glow and did not see it. "
         "This page computes the model, recomputes the bound from the raw counts, and draws the line on the side the data put it."
     ),
     "standfirst_es": (
         "Una propuesta dice que la gravedad misma termina una superposición: una masa en dos lugares paga una energía E_G por la "
         "diferencia entre sus dos campos gravitatorios, y la superposición decae en unos ħ/E_G. La misma propuesta predice que la "
-        "materia cargada debería emitir una radiación espontánea débil sin causa externa. Dos detectores subterráneos buscaron ese brillo y no lo vieron. "
+        "materia cargada debería emitir una radiación espontánea débil sin causa externa. Tres detectores subterráneos buscaron ese brillo y no lo vieron. "
         "Esta página calcula el modelo, recalcula la cota desde los conteos crudos, y dibuja la línea del lado en que los datos la pusieron."
     ),
     "seo": (
@@ -67,7 +69,7 @@ PAGE: dict = {
     "skill_filename": "timegravity-t06-collapse-bound.SKILL.md",
     "open_question_en": "If gravity neither collapses nor is shown to entangle, what is a superposition of slopes?",
     "open_question_es": "Si la gravedad ni colapsa ni se muestra que entrelaza, ¿qué es una superposición de pendientes?",
-    "ledger_ids": [DIOSI, PENROSE, DONADI, XENON, FEIN, HELOU, HAMEROFF, OPPENHEIM, PICCIONE, TILLOY, TRILLO, LEE, LEE21, GERACI],
+    "ledger_ids": [DIOSI, PENROSE, DONADI, MAJORANA, XENON, FEIN, PEDALINO, HELOU, HAMEROFF, OPPENHEIM, PICCIONE, TILLOY, TRILLO, LEE, LEE21, GERACI],
     "ai_line_en": (
         "AI contribution to the cited results: none. No AI system contributed to any proposal, measurement or bound cited on this page. "
         "The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer against the primary sources listed below."
@@ -144,10 +146,10 @@ PAGE: dict = {
                  "más rápido cuanto más pesada la cosa. Nadie ha atrapado una superposición colapsando así. Pero la misma propuesta tiene un "
                  "efecto secundario: el temblor que colapsa la posición de una partícula haría que las partículas cargadas radiaran, siempre, un "
                  "poco. Esa es una predicción que puedes probar en un cuarto silencioso con un detector y paciencia.")),
-             P(T("Two groups did, deep underground where cosmic rays cannot reach. They counted the photons they expected from ordinary "
+             P(T("Three groups did, deep underground where cosmic rays cannot reach. They counted the photons they expected from ordinary "
                  "radioactivity, and almost nothing more. The model in its simplest form would have produced thousands of times that. So that "
                  "form is out, and the page says what is left.",
-                 "Dos grupos lo hicieron, bajo tierra, donde los rayos cósmicos no llegan. Contaron los fotones que esperaban de la radiactividad "
+                 "Tres grupos lo hicieron, bajo tierra, donde los rayos cósmicos no llegan. Contaron los fotones que esperaban de la radiactividad "
                  "ordinaria, y casi nada más. El modelo en su forma más simple habría producido miles de veces eso. Así que esa forma queda fuera, "
                  "y la página dice qué queda.")),
          ]},
@@ -193,6 +195,17 @@ PAGE: dict = {
               "parámetros la misma fórmula da unos 1.4 × 10⁵ fotones, tres órdenes de magnitud por encima de lo visto."),
         ),
         P(
+            C("BOUND", [MAJORANA],
+              "In 2022 a second germanium experiment, the MAJORANA Demonstrator, found no such radiation between 19 and 100 keV in 37.5 "
+              "kilogram-years of exposure and, as corrected by its 2023 erratum, set its cut-off length above 2.54 × 10⁻¹⁰ m at 95 % confidence.",
+              "En 2022 un segundo experimento de germanio, el MAJORANA Demonstrator, no encontró esa radiación entre 19 y 100 keV en 37.5 "
+              "kilogramos-año de exposición y, según la corrección de su fe de erratas de 2023, fijó su longitud de corte por encima de 2.54 × 10⁻¹⁰ m al 95 % de confianza."),
+            T(" That number cannot be set beside XENONnT's as printed: the two use conventions whose emission rates differ by 8π, and dividing by "
+              "(8π)^(1/3) ≈ 2.93 puts MAJORANA's limit near 0.87 × 10⁻¹⁰ m on XENONnT's scale. The Gran Sasso authors later wrote that their 2021 result used Penrose's scaling too (arXiv:2301.09920), so its 0.54 becomes about 0.18 × 10⁻¹⁰ m, still above the excluded 0.05.",
+              " Ese número no se puede poner junto al de XENONnT tal como está impreso: los dos usan convenciones cuyas tasas de emisión difieren en 8π, y dividir "
+              "entre (8π)^(1/3) ≈ 2.93 pone el límite de MAJORANA cerca de 0.87 × 10⁻¹⁰ m en la escala de XENONnT. Los autores de Gran Sasso escribieron después que su resultado de 2021 también usó la escala de Penrose (arXiv:2301.09920), así que su 0.54 pasa a cerca de 0.18 × 10⁻¹⁰ m, todavía por encima del 0.05 excluido."),
+        ),
+        P(
             C("SINGLE RESULT", [XENON],
               "In 2026 the XENONnT collaboration searched its first science run, 1.16 tonne-years of liquid xenon exposure in the 1 to 140 keV "
               "electronic-recoil range, for the same spontaneous radiation and set R0 > 4.9 × 10⁻¹⁰ m at 90 % confidence (4.5 × 10⁻¹⁰ m at 95 %), "
@@ -200,21 +213,25 @@ PAGE: dict = {
               "En 2026 la colaboración XENONnT buscó en su primera corrida científica, 1.16 toneladas-año de exposición de xenón líquido en el "
               "rango de retroceso electrónico de 1 a 140 keV, la misma radiación espontánea y fijó R0 > 4.9 × 10⁻¹⁰ m al 90 % de confianza "
               "(4.5 × 10⁻¹⁰ m al 95 %), alrededor de un factor cinco más allá del límite mundial previo."),
-            T(" It is the strongest bound and, inside the ledger's replication window, a SINGLE RESULT; the row will read BOUND once it is two "
+            T(" That previous limit is MAJORANA's, once both are on one scale. XENONnT's is the strongest bound and, inside the ledger's replication window, a SINGLE RESULT; the row will read BOUND once it is two "
               "years old or another detector reaches it. The same paper constrains an unrelated collapse model, CSL, by two orders of magnitude; "
               "CSL is not a gravity model and is outside this page.",
-              " Es la cota más fuerte y, dentro de la ventana de replicación del libro de registro, un RESULTADO ÚNICO; la fila dirá COTA cuando "
+              " Ese límite previo es el de MAJORANA, una vez que ambos están en la misma escala. La de XENONnT es la cota más fuerte y, dentro de la ventana de replicación del libro de registro, un RESULTADO ÚNICO; la fila dirá COTA cuando "
               "cumpla dos años u otro detector la alcance. El mismo artículo acota un modelo de colapso no relacionado, CSL, por dos órdenes de "
               "magnitud; CSL no es un modelo de gravedad y queda fuera de esta página."),
         ),
         P(
-            C("SINGLE RESULT", [FEIN],
-              "Matter-wave interference has been observed for molecules beyond 25,000 atomic mass units, the heaviest superpositions built so far.",
-              "Se ha observado interferencia de ondas de materia para moléculas de más de 25,000 unidades de masa atómica, las superposiciones más pesadas construidas hasta ahora."),
-            T(" In the model, such a molecule treated as a nanometre-sized sphere would take tens of thousands of years to collapse, so "
+            C("SINGLE RESULT", [FEIN, PEDALINO],
+              "Matter-wave interference was observed in 2019 for molecules beyond 25,000 atomic mass units, and in 2026, by the same Vienna laboratory, for "
+              "sodium clusters of more than 7,000 atoms, above 170,000 atomic mass units.",
+              "En 2019 se observó interferencia de ondas de materia para moléculas de más de 25,000 unidades de masa atómica y, en 2026, en el mismo laboratorio de Viena, para "
+              "cúmulos de sodio de más de 7,000 átomos, por encima de 170,000 unidades de masa atómica."),
+            T(" In the model, the 2019 molecule treated as a nanometre-sized sphere would take tens of thousands of years to collapse, and the 2026 "
+              "cluster, treated as a sphere of solid sodium, still about two thousand, so "
               "interferometry does not yet test the proposal directly; the radiation does, and that is why the bound comes from an underground "
               "detector rather than a beam.",
-              " En el modelo, tal molécula tratada como esfera de un nanómetro tardaría decenas de miles de años en colapsar, así que la "
+              " En el modelo, la molécula de 2019 tratada como esfera de un nanómetro tardaría decenas de miles de años en colapsar, y el cúmulo de "
+              "2026, tratado como esfera de sodio sólido, todavía unos dos mil, así que la "
               "interferometría todavía no prueba la propuesta directamente; la radiación sí, y por eso la cota viene de un detector subterráneo y no de un haz."),
         ),
         {"type": "spine"},
@@ -241,14 +258,14 @@ PAGE: dict = {
         P(
             C("BOUND", [HELOU, DONADI, XENON],
               "The model has one free length, the width σ over which each mass is smeared, and the radiation it predicts has bounded that "
-              "length from below three times: analysis of LISA Pathfinder data put it above 40 fm in 2017, the Gran Sasso germanium "
+              "length from below again and again: analysis of LISA Pathfinder data put it above 40 fm in 2017, the Gran Sasso germanium "
               "detector above 0.54 Å in 2021, and XENONnT above 4.9 Å in 2026.",
               "El modelo tiene una longitud libre, el ancho σ sobre el que se suaviza cada masa, y la radiación que predice ha acotado esa "
-              "longitud por abajo tres veces: el análisis de los datos de LISA Pathfinder la puso por encima de 40 fm en 2017, el "
+              "longitud por abajo una y otra vez: el análisis de los datos de LISA Pathfinder la puso por encima de 40 fm en 2017, el "
               "detector de germanio de Gran Sasso por encima de 0.54 Å en 2021, y XENONnT por encima de 4.9 Å en 2026."),
-            T(" The ladder draws them as the left edge of the allowed region. Everything else on it is a use of the same parameter, and the "
+            T(" The ladder draws these three, and leaves MAJORANA's out because its published number uses another convention, as the left edge of the allowed region. Everything else on it is a use of the same parameter, and the "
               "uses disagree.",
-              " La escalera las dibuja como el borde izquierdo de la región permitida. Todo lo demás en ella es un uso del mismo parámetro, y "
+              " La escalera dibuja estas tres, y deja fuera la de MAJORANA porque su número publicado usa otra convención, como el borde izquierdo de la región permitida. Todo lo demás en ella es un uso del mismo parámetro, y "
               "los usos no coinciden."),
         ),
         P(
@@ -274,19 +291,19 @@ PAGE: dict = {
             C("DERIVED", [TRILLO, LEE, LEE21, PICCIONE],
               "At the top of the ladder sits the 2025 letter's 50 to 250 µm, the range in which the model entangles two masses in a "
               "laboratory; well below it, at 33 µm, sits T.05's recast of the experiment's published 95 % limits onto the model's softened pull. On that "
-              "recast the inverse-square tests leave room only below that line, and the entanglement letter needs the range above it. A 2025 preprint on the smearing profiles of these models notes that for "
+              "recast the inverse-square tests leave room only below that line, and the entanglement letter needs the range above it. A 2026 paper on the smearing profiles of these models notes that for "
               "this parameter 'upper bounds can be put by observing no deviations from Newton's law of gravitation'; it works none out and names no "
-              "experiment. The 33 µm rung is this site's own recast of the published limits on T.05, not the preprint's and not a refit of the data; it superseded an earlier 44 µm edge match. Below the rung the balance loses reach quickly: at σ = 25 µm the smeared pull mimics a Yukawa of "
+              "experiment. The 33 µm rung is this site's own recast of the published limits on T.05, not that paper's and not a refit of the data; it superseded an earlier 44 µm edge match. Below the rung the balance loses reach quickly: at σ = 25 µm the smeared pull mimics a Yukawa of "
               "11 µm range about seven times too weak for the published limit there, at 18 µm a 7 µm range about 140 times too weak, and at 13.6 µm the "
               "mimic falls to the shortest tabulated range, 5 µm, some five thousand times too weak; the room below 33 µm is there because no "
               "experiment reaches near-gravitational strength at ranges of 5 to 10 µm, not because of a gap in the data. T.05 adds a rung of another kind: if gravity is quantum and pure collapse exists besides, a positive witness at the 2017 geometry would put σ above 130 µm within this pure-collapse model. The ladder also carries a window of another kind, 13.6 to 33 µm: on this site's estimate the letter's model could still entangle one published geometry there, the 2024 side-by-side proposal, without contradicting the 2020 inverse-square data; it is a window for that one model and that one geometry, not a bound on σ, and it moves or closes if the 2020 data are refit.",
               "En lo alto de la escalera están los 50 a 250 µm de la carta de 2025, el rango en que el modelo entrelaza dos masas en un "
               "laboratorio; bastante más abajo, a 33 µm, está el recast que T.05 hace de los límites publicados del experimento al 95 % sobre la atracción "
               "suavizada del modelo. En ese recast las pruebas del inverso del cuadrado dejan sitio solo por debajo de esa línea, y la carta de "
-              "entrelazamiento necesita el rango por encima. Una prepublicación de 2025 sobre los "
+              "entrelazamiento necesita el rango por encima. Un artículo de 2026 sobre los "
               "perfiles de suavizado de estos modelos anota que para este parámetro 'se pueden poner cotas superiores observando que no hay desviaciones "
               "de la ley de gravitación de Newton'; no calcula ninguna ni nombra experimento alguno. El peldaño de 33 µm es el recast propio de este sitio "
-              "de los límites publicados en T.05, no el de la prepublicación ni un reajuste de los datos; sustituyó a un ajuste de borde anterior de 44 µm. Por debajo del peldaño la balanza pierde alcance deprisa: a σ = 25 µm la atracción "
+              "de los límites publicados en T.05, no el de ese artículo ni un reajuste de los datos; sustituyó a un ajuste de borde anterior de 44 µm. Por debajo del peldaño la balanza pierde alcance deprisa: a σ = 25 µm la atracción "
               "suavizada imita un Yukawa de 11 µm de alcance unas siete veces más débil que el límite publicado allí, a 18 µm uno de 7 µm unas 140 veces "
               "más débil, y a 13.6 µm la imitación cae al alcance tabulado más corto, 5 µm, unas cinco mil veces más débil; el sitio por debajo de "
               "33 µm existe porque ningún experimento alcanza intensidad casi gravitatoria a alcances de 5 a 10 µm, no por un hueco en los datos. T.05 añade un peldaño de otra clase: si la gravedad es "
@@ -314,12 +331,12 @@ PAGE: dict = {
               "acotaron esa difusión con mediciones tipo Cavendish y de atractor giratorio en D₂ ≤ 10⁻⁴¹ kg² s m⁻³, y nombraron al núcleo de "
               "Diósi–Penrose como miembro de la clase."),
             T(" At the laboratory rungs the model is quiet: its own decoherence falls as σ⁻³ for separations well inside the smearing, by the "
-              "letter's expansion, and the radiation the three detectors bounded scales as 1/R0³, which is why their bounds run from below and sit "
+              "letter's expansion, and the radiation these detectors bounded scales as 1/R0³, which is why their bounds run from below and sit "
               "a hundred thousand times or more under the entangling range. The handles built on the model's noise or coherence go slack as σ "
               "grows; the deficit in the mean pull grows instead, which is why the inverse-square tests are where this site's T.05 estimate is set "
               "against the model.",
               " En los peldaños de laboratorio el modelo es silencioso: su propia decoherencia cae como σ⁻³ para separaciones bien dentro del "
-              "suavizado, por la expansión de la carta, y la radiación que acotaron los tres detectores escala como 1/R0³, por lo que sus cotas "
+              "suavizado, por la expansión de la carta, y la radiación que acotaron estos detectores escala como 1/R0³, por lo que sus cotas "
               "corren desde abajo y quedan cien mil veces o más por debajo del rango que entrelaza. Las asas construidas sobre el ruido o la "
               "coherencia del modelo se aflojan al crecer σ; el déficit en la atracción media crece en cambio, y por eso las pruebas del inverso "
               "del cuadrado son donde la estimación T.05 de este sitio se confronta con el modelo."),
@@ -394,15 +411,17 @@ PAGE: dict = {
         ("Diósi, L. (1987). A universal master equation for the gravitational violation of quantum mechanics. Physics Letters A, 120(8), 377–381.", "10.1016/0375-9601(87)90681-5"),
         ("Penrose, R. (1996). On gravity's role in quantum state reduction. General Relativity and Gravitation, 28(5), 581–600.", "10.1007/BF02105068"),
         ("Donadi, S., Piscicchia, K., Curceanu, C., Diósi, L., Laubenstein, M., & Bassi, A. (2021). Underground test of gravity-related wave function collapse. Nature Physics, 17, 74–78.", "10.1038/s41567-020-1008-4"),
+        ("Arnquist, I. J., et al. (MAJORANA Collaboration) (2022). Search for spontaneous radiation from wave function collapse in the MAJORANA Demonstrator. Physical Review Letters, 129, 080401. Limit as corrected by the erratum, Physical Review Letters, 130, 239902 (2023).", "10.1103/PhysRevLett.129.080401"),
         ("Aprile, E., et al. (XENONnT Collaboration) (2026). Challenging spontaneous quantum collapse with XENONnT. Physical Review Letters, 136, 120201.", "10.1103/2jm3-4976"),
         ("Fein, Y. Y., Geyer, P., Zwick, P., Kiałka, F., Pedalino, S., Mayor, M., Gerlich, S., & Arndt, M. (2019). Quantum superposition of molecules beyond 25 kDa. Nature Physics, 15, 1242–1245.", "10.1038/s41567-019-0663-9"),
+        ("Pedalino, S., Ramírez-Galindo, B. E., Ferstl, R., Hornberger, K., Arndt, M., & Gerlich, S. (2026). Probing quantum mechanics with nanoparticle matter-wave interferometry. Nature, 649, 866–870.", "10.1038/s41586-025-09917-9"),
         ("Helou, B., Slagmolen, B. J. J., McClelland, D. E., & Chen, Y. (2017). LISA pathfinder appreciably constrains collapse models. Physical Review D, 95, 084054.", "10.1103/PhysRevD.95.084054"),
         ("Hameroff, S., & Penrose, R. (2014). Consciousness in the universe: A review of the 'Orch OR' theory. Physics of Life Reviews, 11(1), 39–78.", "10.1016/j.plrev.2013.08.002"),
         ("Oppenheim, J., Sparaciari, C., Šoda, B., & Weller-Davies, Z. (2023). Gravitationally induced decoherence vs space-time diffusion: testing the quantum nature of gravity. Nature Communications, 14, 7910.", "10.1038/s41467-023-43348-2"),
         ("Tilloy, A., & Diósi, L. (2016). Sourcing semiclassical gravity from spontaneously localized quantum matter. Physical Review D, 93, 024026.", "10.1103/PhysRevD.93.024026"),
         ("Trillo, D., & Navascués, M. (2025). The Diósi-Penrose model of classical gravity predicts gravitationally induced entanglement. Physical Review D, 111, L121101.", "10.1103/PhysRevD.111.L121101"),
         ("Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 µm. Physical Review Letters, 124, 101101.", "10.1103/PhysRevLett.124.101101"),
-        ("Piccione, N. (2025). Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models. arXiv:2511.00644.", "10.48550/arXiv.2511.00644"),
+        ("Piccione, N. (2026). Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models. Physical Review A, 113, 062211.", "10.1103/h74z-zvfv"),
         ("Lee, J. G., Adelberger, E. G., Marcoline, F. V., Terrano, W. A., & Heckel, B. R. (2021). The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions. Classical and Quantum Gravity, 38, 085020.", "10.1088/1361-6382/abebf2"),
     ],
 }

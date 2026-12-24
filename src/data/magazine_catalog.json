@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 67-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 67,
+  "title": "Informatico.ai — 7-Volume, 68-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 68,
   "pillars": {
     "engineering": [
       {
@@ -2079,6 +2079,124 @@
         },
         "headline": "Sea salt creeps faster when concrete is young",
         "headline_es": "La sal marina entra más rápido en concreto joven"
+      },
+      {
+        "folio_id": "E.18",
+        "slug": "e18",
+        "pillar": "engineering",
+        "category_code": "E",
+        "parent_folios": [
+          "E.04",
+          "P.01"
+        ],
+        "lineage_mode": "CONTINUATION · Continues E.04 Heat Exchangers & P.01 Entropy Production",
+        "title": "How Much Room Is Left? Heat Pumps, the Carnot Floor & the Loss You Fix First",
+        "subtitle": "By the simple sums on this page, a home heat pump uses about six times the least electricity physics allows on a cool day. Three losses fill the space in between, and which one looks biggest depends on the order in which you fix them.",
+        "date_published": "2026-12-23",
+        "date_redated": "2026-12-23",
+        "current_edition": "REV 1.0",
+        "status_badge": "HEAT PUMP FLOOR · REV 1.0",
+        "primary_kernel": "skills/engineering/e18/verify_e18_heat_pump_floor.py",
+        "governing_law": "W = Q (T_h − T_c) / (η T_h) · T_h = T_w + 2 K, T_c = T_o − 6 K · W_min = Q (T_r − T_o) / T_r · W − W_min = T_o S_gen",
+        "governing_law_latex": "W = \\frac{Q\\,(T_h - T_c)}{\\eta\\,T_h}, \\\\ W_{\\mathrm{min}} = \\frac{Q\\,(T_r - T_o)}{T_r}, \\\\ W - W_{\\mathrm{min}} = T_o\\,S_{\\mathrm{gen}}",
+        "colophon": {
+          "identifier": "E.18 · Home Heat Pump Floor & Repair Order · REV 1.0",
+          "kernels": "Carnot Limit with Heat-Exchanger Gaps · Entropy Ledger T_o S_gen · All Six Repair Orders",
+          "benchmarks": "Model values (assumed Q = 10 units, room 20 °C, gaps 2 K and 6 K, η = 0.5) at water 45 °C and outdoors 5 °C: W = 2.999 · W_min = 0.512 · average saving over six orders: water 1.097, machine 1.010, gaps 0.380 · entropy ledger: water 0.746, machine 1.532, gaps 0.209",
+          "bridge": "Continues E.04 and P.01 · An explanation of a simplified model, not a design method"
+        },
+        "sliders": [
+          {
+            "label": "Radiator Water Temperature",
+            "min": 25,
+            "max": 60,
+            "step": 1,
+            "value": 45,
+            "unit": " °C"
+          },
+          {
+            "label": "Outdoor Temperature",
+            "min": -15,
+            "max": 15,
+            "step": 1,
+            "value": 5,
+            "unit": " °C"
+          }
+        ],
+        "steps": [
+          "Stage 1 (The Floor): Take Q = 10 units of heat (kilowatt-hours, say) delivered to a room at T_r = 20 °C while outdoor air sits at T_o. The first law says the electricity W and the heat drawn from outdoors add up to Q. The second law says entropy cannot fall, so Q / T_r must be at least (Q − W) / T_o, with temperatures in kelvins. Rearranged, W ≥ W_min = Q (T_r − T_o) / T_r. At 5 °C outdoors W_min = 0.512 units, and at −7 °C it is 0.921. No heat pump drawing on that outdoor air can use less.",
+          "Stage 2 (Three Losses on Top): Real machines sit above the floor for three reasons in this model. Water: radiators run at T_w, hotter than the room. Gaps: heat only crosses a heat exchanger downhill, so the working fluid is assumed 2 K hotter than the water and 6 K colder than the air. Machine: compressor, motor, valve, and fan losses are lumped into one assumed factor η = 0.5, half of ideal. Together, W = Q (T_h − T_c) / (η T_h) with T_h = T_w + 2 K and T_c = T_o − 6 K. At 45 °C water and 5 °C outdoors W = 2.999 units.",
+          "Stage 3 (Six Orders, One Total): Remove the losses one at a time. There are six orders, and in each the three savings add to the same W − W_min = 2.487. The single savings do not stay put. Cooling the water to 20 °C saves 1.440 if done first and 0.746 if done last. Perfecting the machine saves 1.499 first and 0.512 last. In three orders water ranks first; in the other three the machine does. The verifier repeats this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them.",
+          "Stage 4 (An Independent Ledger and What Would Show It Is Wrong): Entropy gives a second route. Multiply T_o by the entropy made in each part and the pieces are water 0.746, machine 1.532, and gaps 0.209, which also add to 2.487. Hypothesis (Tier T1–T2): in a steady machine with these three losses, the size of each saving depends on repair order, and at many settings so does which loss ranks first. It fails if (1) the orders or the ledger do not close, (2) a measured machine departs from a constant η over this range, which real compressors do to some degree, or (3) defrosting, pumps, or on-off cycling take a large share, since none is modeled."
+        ],
+        "readouts": [
+          {
+            "label": "Electricity for 10 Units of Heat",
+            "value": "W = 3.00 · Floor 0.51 (5.9× the floor, model)"
+          },
+          {
+            "label": "Heat per Unit of Electricity",
+            "value": "COP = 3.33 · Perfect machine at this water 7.95 (model)"
+          },
+          {
+            "label": "Savings If Fixed First",
+            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)"
+          },
+          {
+            "label": "Which Loss Ranks First?",
+            "value": "DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6"
+          }
+        ],
+        "spec_plate": {
+          "division": "HEATING SYSTEMS / ILLUSTRATIVE MODEL (FILING LABEL · NOT A DESIGN METHOD)",
+          "title": "Steady Air-to-Water Heat Pump with Fixed Heat-Exchanger Gaps and a Constant Share of Ideal",
+          "body": "An explanation of a simplified model, not a sizing or design method: ten units of heat, one room at 20 °C, steady outdoor air, assumed heat-exchanger gaps of 2 K and 6 K, and a machine assumed to reach half of the ideal. Water temperature here means the temperature leaving the machine. Defrosting, circulation pumps, humidity, minimum compressor speed, on-off cycling, sound limits, and hot tap water, which is stored hotter for safety, all fall outside this two-slider model. An installer should size real equipment from the building and the maker's data.",
+          "meta": "Sources: Staffell et al. 2012 (DOI 10.1039/c2ee22653g) · Lämmle et al. 2023 (DOI 10.1002/ente.202300379) · Jurkschat et al. 2023 (DOI 10.3390/en16217352) · Voloshchuk et al. 2021 (DOI 10.3390/app112311535) · Güngör Çelik 2024 (DOI 10.17798/bitlisfen.1308933) · Assumed model values, not measurements of one machine"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE E.18-A · KNOCK OUT THE HOT WATER",
+          "body": "Suppose radiators were endless, so water at 20 °C could heat a 20 °C room. The water loss vanishes, yet the model still asks for 1.559 units at 5 °C outdoors, three times the floor of 0.512. The gaps and the machine remain. Radiator size also has falling returns. Holding the heat steady and starting at 45 °C, the usual radiator rule (output grows as the 1.3 power of the temperature difference) gives 34.7 °C water for twice the surface, 28.6 °C for four times, and 25.0 °C for eight times. The electricity falls from 2.999 to 2.432, 2.081, and 1.869 units."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE E.18-B · KNOCK OUT THE MACHINE LOSS",
+          "body": "Now suppose the machine were perfect inside (η = 1) while water stays at 45 °C and the gaps stay open. Electricity halves to 1.499 units, still nearly three times the floor. The water upgrade is then worth half as much too: ideal 20 °C water would save 0.720 units instead of 1.440, because a perfect machine wastes nothing extra on each degree of lift. That is the whole reason the ranking moves. The machine loss multiplies the lift, so no fixed slice belongs to one part alone."
+        },
+        "skill": {
+          "filename": "heat-pump-floor-repair-order-SKILL.md",
+          "name": "heat-pump-floor-repair-order",
+          "description": "AI-agnostic engineering skill for comparing a home heat pump with its Carnot floor, splitting the waste three ways, and checking whether a claim about the biggest loss survives a change in repair order. An explanation of a simplified model, not a design method.",
+          "rules": [
+            "This is an explanation of a simplified steady model with assumed gaps (2 K, 6 K) and an assumed half-of-ideal machine; do not size, buy, or adjust real equipment from its numbers.",
+            "Always state the floor with its conditions: Q (T_r - T_o) / T_r in kelvins, for this room and this outdoor air. A warmer source or a cooler delivery temperature changes the floor.",
+            "Before calling any loss the biggest, compute the saving from removing it first, last, and on average over all orders, and say which of these the claim uses.",
+            "Check that every repair order adds up to W - W_min, and that T_o times the entropy made in each part adds up to the same number by a separate calculation.",
+            "Do not turn a saving at one steady condition into a yearly bill: weather, defrosting, pumps, cycling, and hot tap water are not modeled."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-23",
+            "summary": "REV 1.0 (Published 2026-12-23): Volume VII engineering folio continuing E.04 and P.01 with the least electricity a home heat pump could use, three losses above it, all six repair orders, and an independent entropy ledger.",
+            "opus": "Independent verification: all fourteen cited DOIs resolved on Crossref and Scite on 2026-12-23 with zero retraction notices. The text says how far the heat pump papers were read. The physics papers in Act IV are cited for their published abstracts and our own arithmetic. Every model number is recomputed offline by skills/engineering/e18/verify_e18_heat_pump_floor.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,300 WORDS",
+        "scite": {
+          "doi": "10.1039/c2ee22653g",
+          "fetched_on": "2026-12-23",
+          "citing_publications": 459,
+          "supporting": 0,
+          "mentioning": 188,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite Smart Citation Index entry for Staffell, Brett, Brandon & Hawkes 2012, \"A review of domestic heat pumps\" (Energy & Environmental Science, DOI 10.1039/c2ee22653g), fetched 2026-12-23 [observed: Scite ML citation classification, accessed 2026-12-23]: 459 citing publications, with 0 supporting, 188 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that paper rather than this folio."
+        },
+        "headline": "A heat pump is a fridge turned around",
+        "headline_es": "Una bomba de calor es un refrigerador al revés"
       }
     ],
     "architecture": [
@@ -5525,7 +5643,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space exceeds every classical supercomputer on Earth.",
+          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.",
           "Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.",
           "Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.",
           "Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol)."
@@ -5643,7 +5761,7 @@
         ],
         "steps": [
           "Stage 1 (Level 1 — Mesoscopic Markovian TUR & Newtonian Hard Spheres): On non-equilibrium steady-state Markovian jump cycles (Barato & Seifert 2015, DOI 10.1103/PhysRevLett.114.158101), current precision obeys Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 while N hard spheres evolve under Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.",
-          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which the authors' 2024 preprint reports gives convergence to the Boltzmann equation over long times; the 2025 preprint builds on it to reach the fluid equations.",
+          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which, as the authors' first paper (accepted by the Annals of Mathematics in 2025) shows, gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.",
           "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
           "Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result."
         ],
@@ -7103,7 +7221,7 @@
         "colophon": {
           "identifier": "M.11 · 3D Kakeya (arXiv:2502.17655) & Guth–Maynard 30/13 (arXiv:2405.20552)",
           "kernels": "Wang–Zahl volume estimates for tube unions · Guth–Maynard Dirichlet-polynomial estimates",
-          "benchmarks": "dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
+          "benchmarks": "dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
           "bridge": "Continues M.02/P.08 · 3D needle tubes ↔ wave packets (analogy)"
         },
         "sliders": [
@@ -7534,7 +7652,7 @@
             "Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry eigenvalue (-1)^k.",
             "Check primal non-positivity f(x) <= 0 for |x| >= r_cut algebraically in exact rational arithmetic by checking that every coefficient of the shifted polynomial P(u_cut + w) is <= 0.",
             "Distinguish settled kissing numbers from open packing densities: Musin (2008) settled tau_4 = 24 in dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.",
-            "Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.",
+            "Report the asymptotic lower bounds separately from fixed-dimension finite checks: Klartag (2026, DOI 10.1007/s00222-026-01412-w) is peer-reviewed; Campos et al. (arXiv:2312.10026) is a preprint.",
             "An admissible function bounds every packing, so its bound can never fall below the density of a known packing (pi^2/16 in d = 4); a computed bound below that means a bug, not a discovery."
           ]
         },
@@ -8280,9 +8398,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 19 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, HEAT PUMP FLOORS, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 20 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Heat Pump Floors, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Engineering Folio E.18 (The least electricity a home heat pump could use, three losses above it, and why the biggest one depends on repair order), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -8290,6 +8408,7 @@
         "e15",
         "e16",
         "e17",
+        "e18",
         "a13",
         "a14",
         "a15",

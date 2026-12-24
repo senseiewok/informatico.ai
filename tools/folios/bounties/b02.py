@@ -70,12 +70,14 @@ FOLIO = {'slug': 'b02',
                      'https://unitaryhack.dev/'),
                     ('quantumlib/Stim (Stabilizer QEC)', 'https://github.com/quantumlib/Stim'),
                     ('pyscf/pyscf (Electronic Structure)', 'https://github.com/pyscf/pyscf')],
- 'act1_dropcap': "Why can't even the world's largest classical supercomputer calculate the "
-                 'ground-state reaction pathway of the nitrogenase iron-molybdenum cofactor FeMoCo '
-                 '([Fe₇MoS₉C]) directly? Its open d-shell iron and molybdenum atoms share 54 '
+ 'act1_dropcap': "Why is the nitrogenase iron-molybdenum cofactor FeMoCo ([Fe₇MoS₉C]) so hard for even the "
+                 "world's largest classical supercomputers? Its"
+                 ' open d-shell iron and molybdenum atoms share 54 '
                  'strongly correlated electrons across 54 spatial orbitals (108 spin-orbitals), '
                  'embedded in a 108-qubit Fock space of dimension 2¹⁰⁸ ≈ 3.2 × 10³² where single-reference '
-                 'density functional theory and coupled-cluster approximations break down.',
+                 'density functional theory and coupled-cluster approximations break down. In 2026 a classical calculation did estimate the '
+                 'ground-state energy of a widely studied FeMoCo model to chemical accuracy (Zhai et al., '
+                 'DOI 10.1126/sciadv.aeg7106); the reaction pathway remains a harder question.',
  'act1_body': "Quantum Phase Estimation (QPE) and qubitized block-encoding can resolve FeMoCo's "
               'active-space energy to chemical accuracy (1.6 mHa = 1 kcal/mol) in polynomial time, '
               'but only if every logical gate survives billions of syndrome-extraction cycles '
@@ -185,7 +187,9 @@ FOLIO = {'slug': 'b02',
                         'reproducible benchmarks directly at metriq.info, or contribute open '
                         'issues/PRs to quantumlib/Stim and pyscf/pyscf (annual unitaryHACK 2026 '
                         'ran 3–17 June 2026).'],
- 'sources': ['Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
+ 'sources': ['Zhai, H., et al. (2026). Classical quantum chemical solution of the FeMo-cofactor model to chemical '
+             'accuracy and its implications. Science Advances, 12(43), eaeg7106. DOI: 10.1126/sciadv.aeg7106.',
+             'Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
              'codes: Towards practical large-scale quantum computation. Physical Review A, 86(3), '
              '032324. DOI 10.1103/PhysRevA.86.032324',
              'Reiher, M., Wiebe, N., Svore, K. M., Wecker, D., & Troyer, M. (2017). Elucidating '
@@ -203,7 +207,7 @@ FOLIO = {'slug': 'b02',
                       'living quietly in ordinary garden soil carry out nitrogen fixation at room '
                       'temperature and ambient pressure using an enzyme cofactor called FeMoCo. Why '
                       "can't human scientists simply copy the bacteria? Because the electrons inside "
-                      'FeMoCo are strongly entangled, pushing direct classical simulation far beyond '
+                      'FeMoCo are strongly entangled, pushing an exact classical simulation far beyond '
                       'current supercomputers. Fault-tolerant quantum computers could model that '
                       'chemistry natively, but only if error correction holds up across deep circuits. '
                       'This folio walks through a simplified resource-scaling model to illustrate how '
@@ -356,8 +360,8 @@ FOLIO = {'slug': 'b02',
              'de las emisiones globales de dióxido de carbono. En contraste, bacterias del suelo '
              'fijan nitrógeno a temperatura y presión ambiente usando un cofactor enzimático '
              'llamado FeMoCo. Los científicos no han podido imitar a la bacteria porque sus '
-             'electrones están tan entrelazados que ni la supercomputadora más veloz del mundo '
-             'puede calcular cómo funciona. Las computadoras cuánticas tolerantes a fallos '
+             'electrones están tan entrelazados que una simulación clásica exacta rebasa por mucho a '
+             'las supercomputadoras actuales. Las computadoras cuánticas tolerantes a fallos '
              'podrían modelar esta química de forma nativa, pero el ruido ambiental degrada los '
              'qubits en microsegundos. El código de superficie agrupa qubits físicos en teselas '
              'lógicas que suprimen el error exponencialmente por debajo del umbral del 1%. Este '
@@ -506,9 +510,8 @@ FOLIO = {'slug': 'b02',
                  '7, necesita (7 + 1) / 2 = 4 fallos: 0.03 × (0.10)⁴ = 3 × 10⁻⁶. En nuestro ejemplo '
                  'con d = 27, exige (27 + 1) / 2 = 14 pasos, reduciendo el error a 0.03 '
                  '× 10⁻¹⁴ = 3.00 × 10⁻¹⁶ por ciclo usando 2 × 294 × 27² = 428,652 qubits físicos.',
- 'act1_dropcap_es': '¿Por qué ni siquiera la supercomputadora clásica más grande del mundo puede '
-                    'calcular directamente la ruta de reacción en el estado fundamental del cofactor de '
-                    'hierro y molibdeno de la nitrogenasa, FeMoCo ([Fe₇MoS₉C])? Sus átomos '
+ 'act1_dropcap_es': '¿Por qué el cofactor de hierro y molibdeno de la nitrogenasa, FeMoCo ([Fe₇MoS₉C]), es tan '
+                    'difícil incluso para las supercomputadoras clásicas más grandes del mundo? Sus átomos '
                     'de hierro y molibdeno de capa d abierta comparten 54 electrones fuertemente '
                     'correlacionados en 54 orbitales espaciales (108 espín-orbitales), '
                     'inmersos en un espacio de Fock de 108 qubits de dimensión 2¹⁰⁸ ≈ 3.2 × 10³² donde la teoría '

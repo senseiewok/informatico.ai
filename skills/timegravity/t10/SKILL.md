@@ -31,7 +31,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T10-HAWKING1975` | DERIVED | particle creation by black holes | https://doi.org/10.1007/BF02345020 |
 | `T10-PAGE1993A` / `T10-PAGE1993B` | DERIVED | average entropy of a subsystem; information in black hole radiation | https://doi.org/10.1103/PhysRevLett.71.1291 · https://doi.org/10.1103/PhysRevLett.71.3743 |
 | `T10-PENINGTON2020` / `T10-ALMHEIRI2019` | DERIVED | quantum extremal surfaces, islands | https://doi.org/10.1007/JHEP09(2020)002 · https://doi.org/10.1007/JHEP12(2019)063 |
-| `T10-APOLOGIA2025` / `T10-BLINDERS2026` | PROPOSED (preprints) | the island dispute | https://doi.org/10.48550/arXiv.2506.04311 · https://doi.org/10.48550/arXiv.2602.06543 |
+| `T10-APOLOGIA2025` | DERIVED (peer-reviewed) | the island dispute, for the island mechanism | https://doi.org/10.1007/JHEP10(2025)034 |
+| `T10-BLINDERS2026` | PROPOSED (preprint) | the island dispute, against it | https://doi.org/10.48550/arXiv.2602.06543 |
 
 ## 3. Tool-neutral agent packet and security boundary (`security-runtime`)
 1. **Rebuild locally**: `python skills/timegravity/t10/make_t10.py`; standard library only; fixed seed; writes only under `src/timegravity/t10/files/`.
@@ -55,4 +56,4 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ### Not on this page (T2/T3)
 - The GW250114 area figure is quoted as the paper's own claim and never recomputed from medians.
-- Islands are a derivation inside semiclassical gravity, labelled DERIVED; the mechanism dispute is PROPOSED (preprints); where the information goes in our universe is OPEN.
+- Islands are a derivation inside semiclassical gravity, labelled DERIVED; the mechanism dispute is PROPOSED (one side is still a preprint); where the information goes in our universe is OPEN.

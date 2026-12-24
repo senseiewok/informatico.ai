@@ -64,6 +64,16 @@
       "note": "Gravitational redshift resolved across one millimetre within a single strontium atom cloud; one collaboration at that scale."
     },
     {
+      "id": "T01-ZHENG2023",
+      "label": "SINGLE RESULT",
+      "doi": "10.1038/s41467-023-40629-8",
+      "year": 2023,
+      "collaboration": "Zheng et al. (University of Wisconsin-Madison)",
+      "kind": "peer-reviewed",
+      "review_by": "2028-12-22",
+      "note": "Five Sr-87 ensembles 2.5 mm apart over 1 cm, blinded: gradient [-12.4 +/- 0.7 stat +/- 2.5 sys] x 10^-19 per cm against -10.9 expected. Different institution from T01-BOTH2022, same atom and clock method; a smallest step of 2.5 mm, so not a replication inside one millimetre."
+    },
+    {
       "id": "T01-EIN1911",
       "label": "DERIVED",
       "doi": "10.1002/andp.19113401005",
@@ -184,6 +194,16 @@
       "note": "Antihydrogen falls down: a = (0.75 +/- 0.13 +/- 0.16) g; one collaboration, no independent replication."
     },
     {
+      "id": "T03-DOBKOWSKI2026",
+      "label": "SINGLE RESULT",
+      "doi": "10.1126/sciadv.aec8045",
+      "year": 2026,
+      "collaboration": "Dobkowski et al. (Ben-Gurion University)",
+      "kind": "peer-reviewed",
+      "review_by": "2027-12-22",
+      "note": "Rubidium-87 interferometer, one packet static and one in free fall; the measured phase agrees with the predicted free-fall phase. Assumes equal inertial and gravitational mass, so not a composition test. Abstract of the journal version and text of arXiv:2502.14535v4 read. Young row."
+    },
+    {
       "id": "T03-WILL2014",
       "label": "OPEN",
       "doi": "10.12942/lrr-2014-4",
@@ -251,7 +271,17 @@
       "collaboration": "Moreva et al. (INRIM Turin)",
       "kind": "peer-reviewed",
       "review_by": "2028-11-08",
-      "note": "Photonic illustration of Page-Wootters time from entanglement; the only realisation to date."
+      "note": "Photonic illustration of Page-Wootters time from entanglement. The same group's 2017 follow-up (10.1103/PhysRevD.96.102005) is not independent; no independent realisation with entangled particles was found as of 2026-12-22."
+    },
+    {
+      "id": "T07-PABON2019",
+      "label": "SINGLE RESULT",
+      "doi": "10.1103/PhysRevA.99.062333",
+      "year": 2019,
+      "collaboration": "Pabon et al. (Buenos Aires and La Plata)",
+      "kind": "peer-reviewed",
+      "review_by": "2028-12-22",
+      "note": "Optical simulation of discrete history states: beam position as clock, polarisation as system, laser source. The authors say the correlation is not, strictly speaking, nonlocal entanglement; no test of a stationary global state was found in the paper. Not counted as a second realisation of T07-MOREVA2014."
     },
     {
       "id": "T07-GIAC2019",
@@ -311,7 +341,7 @@
       "collaboration": "Sorci, Foo, Leibfried, Sanner & Pikovski (PRL)",
       "kind": "peer-reviewed",
       "review_by": "2027-11-08",
-      "note": "Quantum signatures of proper time in optical ion clocks ('proper time interferometry'); a proposal, not a measurement."
+      "note": "Quantum signatures of proper time in optical ion clocks ('proper time interferometry'); a proposal, not a measurement. The model neglects gravity: the time dilation comes from the ion's motion."
     },
     {
       "id": "T06-DIOSI1987",
@@ -344,6 +374,16 @@
       "note": "Underground germanium detector: no spontaneous-radiation excess; lower bound on R0 about three orders of magnitude above previous bounds; parameter-free Diosi-Penrose ruled out."
     },
     {
+      "id": "T06-MAJORANA2022",
+      "label": "BOUND",
+      "doi": "10.1103/PhysRevLett.129.080401",
+      "year": 2022,
+      "collaboration": "MAJORANA Collaboration (Sanford Underground Research Facility)",
+      "kind": "peer-reviewed",
+      "review_by": "2028-12-22",
+      "note": "Germanium, 19-100 keV, 37.5 kg yr, no excess: cut-off above (2.54 +/- 0.03) x 10^-10 m at 95 % CL in its own normalisation, as corrected by the erratum Phys. Rev. Lett. 130, 239902 (2023). Divide by (8 pi)^(1/3) = 2.93 for the convention of T06-XENONNT2026: about 0.87 x 10^-10 m, as in arXiv:2610.35608. Its rate (Eq. 7) is printed in the same form as Donadi et al. Eq. 4; the Gran Sasso authors state in arXiv:2301.09920 (after Eq. 7) that their 2021 result used Penrose's convention, a factor 8 pi in the rate, so 0.54 becomes about 0.18 x 10^-10 m on the XENONnT scale."
+    },
+    {
       "id": "T06-XENONNT2026",
       "label": "BOUND",
       "doi": "10.1103/2jm3-4976",
@@ -361,7 +401,18 @@
       "collaboration": "Fein et al. (Vienna, Arndt group)",
       "kind": "peer-reviewed",
       "review_by": "2028-11-09",
-      "note": "Quantum superposition of molecules beyond 25 kDa: the heaviest matter-wave interference to date; the scale where DP predictions start to bite."
+      "note": "Quantum superposition of molecules beyond 25 kDa: the heaviest matter-wave interference until 2026 (see T06-PEDALINO2026)."
+    },
+    {
+      "id": "T06-PEDALINO2026",
+      "label": "SINGLE RESULT",
+      "doi": "10.1038/s41586-025-09917-9",
+      "year": 2026,
+      "collaboration": "Pedalino et al. (Vienna, Arndt group)",
+      "kind": "peer-reviewed",
+      "review_by": "2027-12-22",
+      "note": "Interference of sodium clusters of more than 7,000 atoms, above 170,000 Da. Same laboratory as T06-FEIN2019, so not an independent collaboration. Young row.",
+      "contrasting_audit": "Read 2026-12-22: the one statement classed as contrasting (arXiv:2611.27634) says a proposed levitated-nanoparticle design could exceed this record; it does not dispute the result."
     },
     {
       "id": "T10-HAWKING1971",
@@ -441,7 +492,7 @@
       "collaboration": "LIGO-Virgo-KAGRA Collaboration",
       "kind": "peer-reviewed",
       "review_by": "2027-11-09",
-      "note": "GW250114: network SNR 80; remnant area larger than the sum of the initial areas to high credibility; mode frequencies within 30 percent of Kerr. Young row."
+      "note": "GW250114: network SNR 80; remnant area larger than the sum of the initial areas to high credibility; mode frequencies within 30 percent of Kerr; the overtone's damping deviation 'remains uninformative within its prior' (arXiv:2509.08054). Young row."
     },
     {
       "id": "T10-PENINGTON2020",
@@ -465,13 +516,13 @@
     },
     {
       "id": "T10-APOLOGIA2025",
-      "label": "PROPOSED",
-      "doi": "10.48550/arXiv.2506.04311",
+      "label": "DERIVED",
+      "doi": "10.1007/JHEP10(2025)034",
       "year": 2025,
-      "collaboration": "Antonini, Chen, Maxfield & Penington (arXiv preprint)",
-      "kind": "preprint",
+      "collaboration": "Antonini, Chen, Maxfield & Penington (JHEP)",
+      "kind": "peer-reviewed",
       "review_by": "2027-11-09",
-      "note": "An apologia for islands: defends the island mechanism; preprint, PROPOSED at most."
+      "note": "An apologia for islands: defends the island mechanism. Published 3 October 2025 (JHEP 10 (2025) 034; preprint arXiv:2506.04311). Young row; the dispute claim stays PROPOSED while the other side is a preprint."
     },
     {
       "id": "T10-BLINDERS2026",
@@ -718,12 +769,12 @@
     {
       "id": "T06-PICCIONE2025",
       "label": "PROPOSED",
-      "doi": "10.48550/arXiv.2511.00644",
-      "year": 2025,
-      "collaboration": "Piccione (arXiv)",
-      "kind": "preprint",
+      "doi": "10.1103/h74z-zvfv",
+      "year": 2026,
+      "collaboration": "Piccione (PRA)",
+      "kind": "peer-reviewed",
       "review_by": "2027-11-09",
-      "note": "Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models (GRW, CSL, DP, Tilloy-Diosi): notes that for the smearing length 'upper bounds can be put by observing no deviations from Newton's law of gravitation' without working one out. Preprint; young row."
+      "note": "Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models (GRW, CSL, DP, Tilloy-Diosi): notes that for the smearing length 'upper bounds can be put by observing no deviations from Newton's law of gravitation' without working one out. Published 9 June 2026 (Phys. Rev. A 113, 062211; preprint arXiv:2511.00644). Theory; young row."
     },
     {
       "id": "T05-MURATA2026",
@@ -748,12 +799,12 @@
     {
       "id": "T05-FENG2025",
       "label": "PROPOSED",
-      "doi": "10.48550/arXiv.2503.19774",
-      "year": 2025,
-      "collaboration": "Feng, Vedral & Marletto (arXiv)",
-      "kind": "preprint",
+      "doi": "10.1103/83rl-nygv",
+      "year": 2026,
+      "collaboration": "Feng, Vedral & Marletto (PRD)",
+      "kind": "peer-reviewed",
       "review_by": "2027-11-09",
-      "note": "Collapse-based models for gravity do not violate the entanglement-based witness of non-classicality: argues the Diosi-Penrose-type models that entangle 'have nonlocal features'; replies to Trillo and Navascues ('Here we disprove their claims'). Preprint; young row."
+      "note": "Collapse-based models for gravity do not violate the entanglement-based witness of non-classicality: argues the Diosi-Penrose-type models that entangle 'have nonlocal features'; replies to Trillo and Navascues ('Here we disprove their claims'). Published 26 May 2026 (Phys. Rev. D 113, 104055; preprint arXiv:2503.19774, the version quoted here). Young row."
     },
     {
       "id": "T05-CHEVALIER2020",

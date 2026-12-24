@@ -94,7 +94,7 @@ def run(cmd: list[str], timeout: int = 60) -> subprocess.CompletedProcess:
 class TimeGravityTrackTests(unittest.TestCase):
     def test_folio_count_is_still_48_and_the_track_sits_beside_it(self) -> None:
         count = sum(1 for p in ("math", "physics", "engineering", "architecture") for d in (RESEARCH / p).iterdir() if d.is_dir() and d.name not in SPECIAL_FEATURES)
-        self.assertEqual(count, 67)  # +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
+        self.assertEqual(count, 68)  # +E.18 (2026-12-23); +A.18 (2026-12-20); +P.13 (2026-12-08); +A.17, +M.19, +M.18 (2026-12-01); +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +M.16 (2026-11-24); +M.15, +E.16, +A.14, +M.13, +M.14 (2026-11-21)
         self.assertFalse((RESEARCH / "physics" / "t01").exists(), "T pages must not live inside a pillar")
         self.assertTrue((TG / "index.html").is_file())
         self.assertTrue((TG / "t01" / "index.html").is_file())
@@ -312,7 +312,7 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn("(https://informatico.ai/timegravity/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t01/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t13/)", llms)
-        self.assertIn("117 SKILL.md companions", llms)  # +ES.19 (2026-12-23); +ES.18 (2026-12-22); +ES.17 (2026-12-22); +A.18 (2026-12-20); +ES.16 (2026-12-19); +ES.15 (2026-12-18); +P.13 (2026-12-08); +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
+        self.assertIn("118 SKILL.md companions", llms)  # +E.18 (2026-12-23); +ES.19 (2026-12-23); +ES.18 (2026-12-22); +ES.17 (2026-12-22); +A.18 (2026-12-20); +ES.16 (2026-12-19); +ES.15 (2026-12-18); +P.13 (2026-12-08); +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
         self.assertLess(llms.index("timegravity/t02/"), llms.index("timegravity/t01/"))
         self.assertIn("## Time & Gravity", llms)
 
@@ -589,7 +589,7 @@ class TimeGravityBatch4Tests(unittest.TestCase):
         t06 = (TG / "t06" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("MEASURED", labels_of(TG / "t06" / "index.html"), "a bound page measures nothing")
         for s in ("576", "506", "0.54 × 10⁻¹⁰ m", "0.05 × 10⁻¹⁰ m", "4.9 × 10⁻¹⁰ m", "CSL is not a gravity model", "Where the smearing may live", 'data-tg-figure="sigma-ladder"',
-                  "above 40 fm", "6.5 × 10⁸ s", "10¹⁹ ages of the universe", "a micro-cantilever about 25 µm from its source mass", "460,000 against 730,000", "Neither table reaches the room below the rung", "loses reach quickly", "some five thousand times too weak", "upper bounds can be put by observing no deviations", "not the preprint's", "the model is quiet", "a hundred thousand times or more", "a rung of another kind", "a window of another kind", "(PROPOSED, model-specific)", "not a bound on σ", "the deficit in the mean pull grows instead", "thirteen to sixteen orders lower", "not a bound: the step from a torque residual", "twenty-nine orders of magnitude", "does not assess Orch-OR", "D₂ ≤ 10⁻⁴¹", "draws no conclusion beyond it"):
+                  "above 40 fm", "6.5 × 10⁸ s", "10¹⁹ ages of the universe", "a micro-cantilever about 25 µm from its source mass", "460,000 against 730,000", "Neither table reaches the room below the rung", "loses reach quickly", "some five thousand times too weak", "upper bounds can be put by observing no deviations", "not that paper's", "the model is quiet", "a hundred thousand times or more", "a rung of another kind", "a window of another kind", "(PROPOSED, model-specific)", "not a bound on σ", "the deficit in the mean pull grows instead", "thirteen to sixteen orders lower", "not a bound: the step from a torque residual", "twenty-nine orders of magnitude", "does not assess Orch-OR", "D₂ ≤ 10⁻⁴¹", "draws no conclusion beyond it"):
             self.assertIn(s, t06, f"T.06 lacks {s!r}")
         t10 = (TG / "t10" / "index.html").read_text(encoding="utf-8")
         for s in ("signal-to-noise ratio of 80", "to high credibility", "does not recompute it", "Where does the information go, in our universe?"):
