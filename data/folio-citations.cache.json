@@ -255,6 +255,14 @@
     "title": "Einige Bemerkungen zur Berechnung von vorgespannten Seilnetzkonstruktionen",
     "year": 1971
   },
+  "doi:10.1007/bf01343196": {
+    "fetched": "2026-12-24",
+    "first_author": "Gamow",
+    "found": true,
+    "journal": "Zeitschrift für Physik",
+    "title": "Zur Quantentheorie des Atomkernes",
+    "year": 1928
+  },
   "doi:10.1007/bf01418933": {
     "fetched": "2026-11-04",
     "first_author": "Huxley",
@@ -1703,6 +1711,14 @@
     "title": "Dynamics of concentrated polymer systems. Part 3.—The constitutive equation",
     "year": 1978
   },
+  "doi:10.1039/tf9595500001": {
+    "fetched": "2026-12-24",
+    "first_author": "Bell",
+    "found": true,
+    "journal": "Transactions of the Faraday Society",
+    "title": "The tunnel effect correction for parabolic potential barriers",
+    "year": 1959
+  },
   "doi:10.1051/0004-6361/201833910": {
     "fetched": "2026-11-10",
     "first_author": "Planck Collaboration",
@@ -1910,6 +1926,14 @@
     "journal": "Review of Scientific Instruments",
     "title": "Modified Spin-Echo Method for Measuring Nuclear Relaxation Times",
     "year": 1958
+  },
+  "doi:10.1063/1.1742723": {
+    "fetched": "2026-12-24",
+    "first_author": "Marcus",
+    "found": true,
+    "journal": "The Journal of Chemical Physics",
+    "title": "On the Theory of Oxidation-Reduction Reactions Involving Electron Transfer. I",
+    "year": 1956
   },
   "doi:10.1063/1.329270": {
     "fetched": "2026-11-21",
@@ -3863,6 +3887,14 @@
     "title": "Modeling the interaction of light between diffuse surfaces",
     "year": 1984
   },
+  "doi:10.1146/annurev-biochem-051710-133623": {
+    "fetched": "2026-12-24",
+    "first_author": "Klinman",
+    "found": true,
+    "journal": "Annual Review of Biochemistry",
+    "title": "Hydrogen Tunneling Links Protein Dynamics to Enzyme Catalysis",
+    "year": 2013
+  },
   "doi:10.1146/annurev-fluid-010719-060144": {
     "fetched": "2026-11-04",
     "first_author": "",
@@ -5386,6 +5418,20 @@
     "total_smart_citations": 370,
     "unclassified": 0
   },
+  "scite:10.1007/bf01343196": {
+    "citing_publications": 2906,
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Zeitschrift für Physik",
+    "mentioning": 1474,
+    "retracted": false,
+    "supporting": 18,
+    "title": "Zur Quantentheorie des Atomkernes",
+    "total_smart_citations": 1531,
+    "unclassified": 39,
+    "year": 1928
+  },
   "scite:10.1007/bf01645742": {
     "citing_publications": 4730,
     "classification_provenance": "Scite ML citation classification",
@@ -6643,6 +6689,20 @@
     "unclassified": 1,
     "year": 1978
   },
+  "scite:10.1039/tf9595500001": {
+    "citing_publications": 287,
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Transactions of the Faraday Society",
+    "mentioning": 159,
+    "retracted": false,
+    "supporting": 3,
+    "title": "The tunnel effect correction for parabolic potential barriers",
+    "total_smart_citations": 162,
+    "unclassified": 0,
+    "year": 1959
+  },
   "scite:10.1051/0004-6361/201833910": {
     "citing_publications": 17212,
     "classification_provenance": "Scite ML citation classification",
@@ -6780,6 +6840,20 @@
     "total_smart_citations": 162,
     "unclassified": 2,
     "year": 1971
+  },
+  "scite:10.1063/1.1742723": {
+    "citing_publications": 6999,
+    "contrasting": 7,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "The Journal of Chemical Physics",
+    "mentioning": 4391,
+    "retracted": false,
+    "supporting": 59,
+    "title": "On the Theory of Oxidation-Reduction Reactions Involving Electron Transfer. I",
+    "total_smart_citations": 4485,
+    "unclassified": 28,
+    "year": 1956
   },
   "scite:10.1063/1.329270": {
     "citing_publications": 592,
@@ -8016,16 +8090,16 @@
     "unclassified": 33
   },
   "scite:10.1103/revmodphys.35.724": {
-    "citing_publications": 694,
+    "citing_publications": 742,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-24",
     "found": true,
     "journal": "Reviews of Modern Physics",
-    "mentioning": 464,
+    "mentioning": 466,
     "retracted": false,
     "supporting": 5,
     "title": "Proton Tunneling in DNA and its Biological Implications",
-    "total_smart_citations": 478,
+    "total_smart_citations": 480,
     "unclassified": 9,
     "year": 1963
   },
@@ -8525,6 +8599,20 @@
     "total_smart_citations": 413,
     "unclassified": 4,
     "year": 1982
+  },
+  "scite:10.1146/annurev-biochem-051710-133623": {
+    "citing_publications": 492,
+    "contrasting": 1,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Annual Review of Biochemistry",
+    "mentioning": 620,
+    "retracted": false,
+    "supporting": 9,
+    "title": "Hydrogen Tunneling Links Protein Dynamics to Enzyme Catalysis",
+    "total_smart_citations": 637,
+    "unclassified": 7,
+    "year": 2013
   },
   "scite:10.1146/annurev-matsci-070616-124032": {
     "citing_publications": 674,

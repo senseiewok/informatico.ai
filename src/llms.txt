@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (119 SKILL.md companions, 70 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (119 SKILL.md companions, 71 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -75,7 +75,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [P.02 Active Matter: Ciliary Metachronal Waves](https://informatico.ai/physics/p02/): How low-Reynolds-number hydrodynamics and Kuramoto phase-lag synchronization make carpets of airway cilia beat in waves that move fluid together.
 - [P.03 Mucin Hydrogel Rheology and Anomalous Subdiffusion](https://informatico.ai/physics/p03/): How Carreau–Yasuda shear-thinning, reptation and anomalous subdiffusion describe the way gene-delivery nanoparticles move through the airway mucus mesh.
 - [P.04 Electrokinetics of Airway Surface Hydration](https://informatico.ai/physics/p04/): How Nernst–Planck electrodiffusion, Donnan swelling pressure and liquid flux across the epithelium enter a model of airway surface hydration.
-- [P.05 Quantum Tunneling: WKB Barrier Penetration](https://informatico.ai/physics/p05/): How Gamow's WKB tunneling integral, Marcus reorganization energy and kinetic isotope effects bear on the chemistry of adenine base editing.
+- [P.05 Quantum Tunneling: WKB Barrier Penetration](https://informatico.ai/physics/p05/): How Gamow's WKB barrier integral, Bell's parabolic tunneling factor, and Marcus reorganization frame hydrogen and deuterium transfer.
 - [P.06 de Gennes Polymer Reptation in Entangled Gels](https://informatico.ai/physics/p06/): How Pierre-Gilles de Gennes's tube model and Doi–Edwards relaxation describe the way long chains, such as a 4.5 kb mRNA, slither through entangled gels.
 - [P.07 Formula 1 Ground-Effect Venturi Aerodynamics](https://informatico.ai/physics/p07/): How underfloor Venturi tunnels, edge vortices and the 2026 FIA active aerodynamics rules balance downforce against porpoising in Formula 1 cars.
 - [P.08 The Wave Physics of Color](https://informatico.ai/physics/p08/): How light waves between 380 and 780 nm make pearlescent car paint shift color with angle, while Luis Barragán's lime walls keep a calm, steady hue.

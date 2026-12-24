@@ -4668,12 +4668,87 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p05") {
-        const v0Bar = v0;
-        const dvMv = v1;
-        if (atpOut) atpOut.textContent = `${v0Bar.toFixed(1)} k_B T`;
-        if (vmOut) vmOut.textContent = `${dvMv.toFixed(0)} mV`;
-        if (inlineAtp) inlineAtp.textContent = `drive = ${v0Bar.toFixed(1)} k_B T`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+        // Folio P.05 1D truncated parabolic WKB & Bell (1959) tunneling model at assumed T = 310 K
+        // using CODATA-2022 SI constants and stated free-atom masses m_H = 1.007825032 u, m_D = 2.014101778 u.
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const dxAng = Number.isFinite(raw0) ? Math.min(1.40, Math.max(0.85, raw0)) : 0.95;
+        const dvKcal = Number.isFinite(raw1) ? Math.min(10.0, Math.max(4.0, raw1)) : 8.0;
+        if (atpOut) atpOut.textContent = `Δx = ${dxAng.toFixed(2)} Å`;
+        if (vmOut) vmOut.textContent = `ΔV = ${dvKcal.toFixed(1)} kcal/mol`;
+        if (inlineAtp) inlineAtp.textContent = `Δx = ${dxAng.toFixed(2)} Å`;
+        const hbar = 1.054571817e-34;
+        const kb = 1.380649e-23;
+        const kcalMolJ = 4184.0 / 6.02214076e23;
+        const amuKg = 1.66053906892e-27;
+        const mH = 1.007825032 * amuKg;
+        const mD = 2.014101778 * amuKg;
+        const tempK = 310.0;
+        const dxM = dxAng * 1.0e-10;
+        const dvJ = dvKcal * kcalMolJ;
+        const actH = (Math.PI * dxM * Math.sqrt(2.0 * mH * dvJ)) / (2.0 * hbar);
+        const tWkbH = Math.exp(-actH);
+        const omH = (2.0 * Math.sqrt((2.0 * dvJ) / mH)) / dxM;
+        const omD = (2.0 * Math.sqrt((2.0 * dvJ) / mD)) / dxM;
+        const ubH = (hbar * omH) / (kb * tempK);
+        const ubD = (hbar * omD) / (kb * tempK);
+        const kapH = ubH < 1.0e-12 ? 1.0 : (0.5 * ubH) / Math.sin(0.5 * ubH);
+        const kapD = ubD < 1.0e-12 ? 1.0 : (0.5 * ubD) / Math.sin(0.5 * ubD);
+        const kapRatio = kapH / kapD;
+        const sup = (s) => s.replace(/[-0-9]/g, (c) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
+        const [mant, ex] = tWkbH.toExponential(2).split("e");
+        const sciStr = `${mant} × 10${sup(String(Number(ex)))}`;
+        const modWord = isEs ? "modelo" : "model";
+        const atWord = isEs ? "a" : "at";
+        const zpeWord = isEs ? "sin ZPE" : "ZPE excluded";
+        if (effOut) effOut.textContent = `${sciStr} (Δx = ${dxAng.toFixed(2)} Å, ${modWord})`;
+        if (ratioOut) ratioOut.textContent = `${kapH.toFixed(2)} (u_b = ${ubH.toFixed(2)} ${atWord} 310 K, ${modWord})`;
+        if (outR2) outR2.textContent = `${kapRatio.toFixed(2)} (κ_D = ${kapD.toFixed(2)}; ${zpeWord}, ${modWord})`;
+        if (statusOut) {
+          statusOut.textContent = isEs
+            ? (ubH >= 4.0 ? "CORRECCIÓN DE TÚNEL MODERADA (u_b ≥ 4.0 MODELO)" : "CORRECCIÓN DE TÚNEL DÉBIL (u_b < 4.0 MODELO)")
+            : (ubH >= 4.0 ? "MODERATE TUNNELING CORRECTION (u_b ≥ 4.0 MODEL)" : "WEAK TUNNELING CORRECTION (u_b < 4.0 MODEL)");
+        }
+        const crestText = findEl("tp-p05-crest-text");
+        if (crestText) {
+          crestText.textContent = isEs
+            ? `Cresta Parabólica ΔV = ${dvKcal.toFixed(1)} kcal/mol · T = 310 K (asumida)`
+            : `Parabolic Barrier Crest ΔV = ${dvKcal.toFixed(1)} kcal/mol · T = 310 K (assumed)`;
+        }
+        const telemText = findEl("tp-p05-telemetry-text");
+        if (telemText) {
+          telemText.textContent = `Δx = ${dxAng.toFixed(2)} Å · T_WKB(H) = ${sciStr} · κ_tun(H) = ${kapH.toFixed(2)} · κ_H/κ_D = ${kapRatio.toFixed(2)}`;
+        }
+        const halfSpan = 42.0 + (dxAng - 0.85) * 90.0;
+        const lx = 290.0 - halfSpan;
+        const rx = 290.0 + halfSpan;
+        const turnY = 148.0;
+        const apexY = 98.0 - ((dvKcal - 4.0) / 6.0) * 45.0;
+        const ctrlY = 2.0 * apexY - turnY;
+        const barrierPath = findEl("tp-p05-barrier-path");
+        if (barrierPath) {
+          barrierPath.setAttribute(
+            "d",
+            `M 80 175 L ${lx.toFixed(1)} ${turnY.toFixed(0)} Q 290 ${ctrlY.toFixed(1)} ${rx.toFixed(1)} ${turnY.toFixed(0)} L 560 175`
+          );
+        }
+        const wavePath = findEl("tp-p05-wave-path");
+        if (wavePath) {
+          const amp = Math.max(4.0, Math.min(16.0, 26.0 - 0.85 * actH));
+          const hi = (turnY - amp).toFixed(1);
+          const lo = (turnY + amp).toFixed(1);
+          wavePath.setAttribute(
+            "d",
+            `M ${(lx - 140).toFixed(1)} 148 Q ${(lx - 122.5).toFixed(1)} 128 ${(lx - 105).toFixed(1)} 148 ` +
+            `Q ${(lx - 87.5).toFixed(1)} 168 ${(lx - 70).toFixed(1)} 148 Q ${(lx - 52.5).toFixed(1)} 128 ${(lx - 35).toFixed(1)} 148 ` +
+            `Q ${(lx - 17.5).toFixed(1)} 168 ${lx.toFixed(1)} 148 L ${rx.toFixed(1)} 148 ` +
+            `Q ${(rx + 17.5).toFixed(1)} ${hi} ${(rx + 35).toFixed(1)} 148 Q ${(rx + 52.5).toFixed(1)} ${lo} ${(rx + 70).toFixed(1)} 148 ` +
+            `Q ${(rx + 87.5).toFixed(1)} ${hi} ${(rx + 105).toFixed(1)} 148 Q ${(rx + 122.5).toFixed(1)} ${lo} ${(rx + 140).toFixed(1)} 148`
+          );
+        }
+        if (effOut) syncSvgStageTelemetry("p05", effOut.textContent);
         return;
       }
       if (slug === "p06") {
@@ -4890,7 +4965,7 @@ export function initPlateSolvers(scope = document) {
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

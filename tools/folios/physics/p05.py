@@ -1,421 +1,483 @@
 #!/usr/bin/env python3
-"""Folio P.05 (PHYSICS): Quantum WKB Barrier Penetration, Proton-Coupled Electron Transfer, and Deaminase Base-Editing Catalysis."""
+"""Folio P.05 (PHYSICS): Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects."""
 from __future__ import annotations
 
 SLUG = 'p05'
 
 PILLAR = 'physics'
 
-FOLIO = {'category_code': 'P',
- 'colophon': {'benchmarks': 'Gamow 1928 · Marcus 1956 · DOI 10.1103/RevModPhys.35.724',
-              'bridge': 'WKB Proton Tunneling ↔ CFTR 1717-1G>A Base Editing',
-              'identifier': 'P.05 · Quantum & Chemical Physics',
-              'kernels': 'WKB T ~ exp(−2∫√(2m(V−E))dx/ℏ) · KIE = 6.84'},
- 'current_edition': 'REV 1.1',
- 'date_published': '2026-11-01',
- 'date_redated': '2026-11-02',
- 'folio_id': 'P.05',
- 'governing_law': 'T_WKB ~ exp(−2/ℏ ∫√(2m(V−E))dx) · k_H/k_D = 6.84',
- 'governing_law_latex': r"T_{\mathrm{WKB}} \sim \exp\left(-\frac{2}{\hbar}\int \sqrt{2m(V(x)-E)}\,dx\right), \\ \kappa_{\mathrm{tun}} = \frac{u_b / 2}{\sin(u_b / 2)}",
- 'kernel_verdict': 'Not independently verified',
- 'kernel_verdict_es': 'Sin verificación independiente',
- 'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'reading_time': '22 MIN READ',
- 'readouts': [{'label': 'Tunneling Coupling Efficiency', 'value': '0.88 (WT-Coupled)'},
-              {'label': 'Kinetic Isotope Ratio k_H/k_D', 'value': '6.84 (WKB model value)'},
-              {'label': 'Barrier Width Δx', 'value': '0.52 Å (42× Boost)'},
-              {'label': 'Catalytic Regime', 'value': 'STABLE_COUPLED_CYCLE'}],
- 'revisions': [{'date': '2026-11-02',
-                'edition': 'REV 1.1',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Bell '
-                        'tunneling factor convergence kappa_tun = 6.84 at 310 K, Marcus '
-                        'reorganization lambda = 22.4 kcal/mol, and CSI 11 53 53 / 13 21 00 laser '
-                        'kinetic cleanroom criteria.',
-                'summary': 'REV 1.1 (Redated 2026-11-02): Verified WKB semiclassical tunneling '
-                           'action integral, Bell parabolic correction kappa_tun, and Marcus '
-                           'reorganization energy for engineered TadA-8e adenine base editors '
-                           'rescuing CFTR 1717-1G>A.'},
-               {'date': '2026-11-01',
-                'edition': 'REV 1.0',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified WKB '
-                        'mass-scaling exponent sqrt(2m) and Bell tunneling factor convergence.',
-                'summary': 'REV 1.0 (Published 2026-11-01): Initial 5-Act monograph on WKB proton '
-                           'tunneling, Marcus reorganization, and TadA base-editing catalysis for '
-                           'Class I CFTR mutations.'}],
- 'scite': {'doi': '10.1103/RevModPhys.35.724',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 694,
-           'supporting': 5,
-           'mentioning': 464,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 694 citing '
-                      'publications (5 supporting, 464 mentioning, 0 contrasting) on '
-                      'quantum proton tunneling in DNA base pairs.'},
- 'sidenote_1': {'body': 'Because protium has half the mass of deuterium, its imaginary barrier '
-                        'frequency u_b = ℏω_b / (k_B T) is √2 larger, producing a 6.8-fold quantum '
-                        'rate acceleration at 310 K.',
-                'kicker': 'SIDENOTE P.05-A · BELL PARABOLIC TUNNELING FACTOR'},
- 'sidenote_2': {'body': 'Engineered TadA adenine base editors delivered as optimized mRNA + sgRNA '
-                        'functionally rescue Cl- transport in patient-derived 1717-1G>A intestinal '
-                        'organoids and airway epithelia.',
-                'kicker': 'SIDENOTE P.05-B · CFTR 1717-1G>A BASE EDITING'},
- 'skill': {'description': 'AI-agnostic physics skill for WKB quantum barrier penetration, Bell '
-                          'parabolic tunneling corrections, Marcus reorganization energy, and '
-                          'enzymatic Kinetic Isotope Effects (KIE).',
-           'filename': 'wkb-quantum-tunneling-catalysis-SKILL.md',
-           'name': 'wkb-quantum-tunneling-catalysis',
-           'rules': ['Compute WKB barrier transmission as T(E) = exp(-2/hbar * integral sqrt(2 m '
-                     '(V(x) - E)) dx) between classical turning points x_1 and x_2.',
-                     'Apply the Bell tunneling factor kappa_tun = (u_b / 2) / sin(u_b / 2) with '
-                     'u_b = hbar * omega_b / (k_B T) to Eyring-Kramers transition-state rates.',
-                     'Evaluate primary H/D Kinetic Isotope Effects (k_H / k_D) to distinguish '
-                     'quantum proton tunneling from classical over-the-barrier activation.']},
- 'sliders': [{'label': 'Catalytic Chemical Drive / Barrier Compression',
-              'max': 25.0,
-              'min': 1.0,
-              'step': 0.2,
-              'unit': ' k_B T',
-              'value': 18.4},
-             {'label': 'Active-Site Electrostatic Potential V_m',
-              'max': 20.0,
-              'min': -80.0,
-              'step': 1.0,
-              'unit': ' mV',
-              'value': -30.0}],
- 'slug': 'p05',
- 'spec_plate': {'body': 'Gamow WKB tunneling action integral and Marcus reorganization chamber '
-                        'validating quantum proton-transfer efficiency and TadA-8e base editing '
-                        'for CFTR 1717-1G>A.',
-                'division': 'CSI MASTERFORMAT 11 53 53 / 13 21 00',
-                'meta': 'Gamow 1928 · Marcus 1956 · DOI 10.1103/RevModPhys.35.724 · ISO 14644-1 '
-                        'Class 5',
-                'title': 'Quantum Deaminase Catalysis & Laser Kinetic Isotope Cleanroom'},
- 'status_badge': 'REDATED REV 1.1',
- 'steps': ['Stage 1 (Marcus Environmental Reorganization λ): Thermal fluctuations align solvent '
-           'and catalytic zinc dipoles to bring donor and acceptor orbitals into degeneracy.',
-           'Stage 2 (Promoting Vibration Donor-Acceptor Compression): Picosecond protein breathing '
-           'modes compress the hydrogen-bond bridge from 2.90 Å to 2.58 Å (Δx = 0.52 Å).',
-           'Stage 3 (WKB Semiclassical Wave Penetration): Proton wavefunction tunnels through the '
-           '16.4 kcal/mol barrier with Bell correction κ_tun = (u_b/2)/sin(u_b/2) and KIE k_H/k_D '
-           '= 6.84.',
-           'Stage 4 (TadA-8e Adenine Deamination Lock): Converts target adenosine to inosine (read '
-           'as guanosine), restoring canonical CFTR splicing at 1717-1G>A.'],
- 'subtitle': "How George Gamow's WKB tunneling action integral, Rudolph Marcus's reorganization "
-             'energy, and kinetic isotope effects (k_H/k_D = 6.8) govern base-editor deamination '
-             'of CFTR nonsense and splice mutations.',
- 'title': 'Quantum WKB Barrier Penetration, Proton-Coupled Electron Transfer, and Deaminase '
-          'Base-Editing Catalysis',
- 'volume': 3,
- 'volume_code': 'VOL. 03',
- 'word_count': '4,650 WORDS'}
+_SCITE = {
+    'doi': '10.1103/RevModPhys.35.724',
+    'fetched_on': '2026-12-24',
+    'citing_publications': 742,
+    'supporting': 5,
+    'mentioning': 466,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite index entry for Löwdin 1963 (DOI 10.1103/RevModPhys.35.724), checked '
+        '2026-12-24 [observed: Scite ML citation classification]: 742 citing '
+        'publications (5 supporting, 466 mentioning, 0 contrasting), 0 retractions.'
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1103/RevModPhys.35.724',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 694,
-           'supporting': 5,
-           'mentioning': 464,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 694 citing '
-                      'publications (5 supporting, 464 mentioning, 0 contrasting) on '
-                      'quantum proton tunneling in DNA base pairs.'},
- 'act1_title': "Act I — Gamow's Alpha Decay, WKB Wavefunction Tunneling, and Proton Transfer in "
-               'Deaminase Enzymes',
- 'act1_dropcap': 'In the summer of 1928 at the University of Göttingen, the young Ukrainian '
-                 'theoretical physicist George Gamow cracked a foundational paradox of nuclear '
-                 "physics that had completely baffled Ernest Rutherford's laboratory. Experiments "
-                 'showed that alpha particles emitted from radioactive uranium possessed barely '
-                 'four million electron volts of kinetic energy, yet the repulsive electric '
-                 'barrier surrounding the nucleus was calculated at over twenty-five million '
-                 'electron volts. Under classical mechanics, an escaping particle climbing that '
-                 'mountain was an absolute physical impossibility, like a wooden ball rolling '
-                 'uphill over a mountain peak without being pushed. Drawing upon the new wave '
-                 'mechanics of Erwin Schrödinger and the semiclassical approximations of Wentzel, '
-                 'Kramers, and Brillouin, Gamow demonstrated that matter behaves as a wave packet '
-                 'that can bleed directly through a forbidden energy barrier. Inside enzyme active '
-                 'sites, identical quantum tunneling allows lightweight subatomic particles to '
-                 'pass directly through reaction barriers at body temperature.',
- 'act1_plain_bridge': 'To understand how quantum physics edits human genetic code, picture '
-                      'throwing a tennis ball against a brick wall. In everyday life, the ball '
-                      'bounces straight back every single time unless you throw it hard enough to '
-                      'clear the roof. In classical chemistry, molecules must absorb heat energy '
-                      'to climb over a steep activation hill to react. But in the subatomic world, '
-                      'a proton is so incredibly light that it acts more like a sound wave than a '
-                      'solid ball. If the brick wall is sufficiently thin, the sound wave simply '
-                      'passes right through the barrier to the other side. High-precision '
-                      'gene-editing enzymes take advantage of this quantum trick. Instead of '
-                      'relying on heat to push atoms over the hill, the enzyme physically squeezes '
-                      'the chemical bridge tighter. Squeezing the bridge thins the wall, allowing '
-                      'the proton to ghost directly through the barrier to perform the edit in a '
-                      'millisecond.',
- 'act1_body': 'Because the semiclassical WKB wave penetration probability depends inversely on the '
-              'square root of particle mass, a lightweight proton with a de Broglie wavelength of '
-              'roughly half an Angstrom can quantum-mechanically tunnel through a narrow '
-              'hydrogen-bond potential barrier at physiological temperatures. In 1956, Rudolph '
-              'Marcus unified solvent reorganization energy with non-adiabatic donor-acceptor '
-              'orbital coupling, and Judith Klinman and others later measured large primary kinetic isotope effects in enzymes, evidence for hydrogen tunneling that is often interpreted through protein motions compressing donor-acceptor distances. In '
-              '1963, Per-Olov Löwdin proposed in Reviews of Modern Physics (DOI '
-              '10.1103/RevModPhys.35.724) that quantum proton transfer across Watson–Crick '
-              'hydrogen bonds could generate rare tautomeric base-pair conformations that fool DNA '
-              'polymerases. Modern path-integral simulations and open-quantum-system studies '
-              'indicate that environmental decoherence and zero-point vibrational energy shape '
-              'barrier transmission, and hydrogen tunneling is reported to contribute to some '
-              'enzyme-catalyzed reactions. How much it speeds catalysis is still debated, and this '
-              'folio does not settle it.',
- 'act1_stakes': 'For over a century, classical chemical kinetics operated under the Arrhenius '
-                'framework and Eyring transition state theory, which assume that reacting atoms '
-                'behave as point-like classical billiard balls that must gather thermal kinetic '
-                'energy to climb over an activation barrier. If a reaction barrier is sixteen '
-                'kilocalories per mole, classical physics predicts a reaction rate of mere seconds '
-                'or minutes at body temperature. However, when bioengineers developed base-editing '
-                'enzymes to correct single-letter genetic typos, classical transition-state '
-                'calculations failed to explain their observed catalysis rates. If one ignores '
-                'quantum tunneling and models proton transfer purely as an over-the-barrier '
-                'thermal climb, predicted catalytic rates are nearly an order of magnitude too '
-                'slow, and the model completely misses the massive kinetic isotope effect observed '
-                'when replacing hydrogen with deuterium. In engineered deaminase enzymes, '
-                'picosecond protein breathing vibrations compress the active site, reducing '
-                'barrier width to the point where quantum wave penetration completely dominates, '
-                'converting an intractable thermal barrier into rapid enzymatic correction.',
- 'pullquote': '"When an enzyme compresses a hydrogen-bond bridge from 2.9 Å to 2.6 Å, the WKB '
-              'tunneling probability jumps by two orders of magnitude — turning an impossible '
-              'thermal climb into a sub-millisecond quantum hop."',
- 'chronology': [('1926',
-                 'Gregor Wentzel, Hendrik Kramers & Léon Brillouin formulate the WKB semiclassical '
-                 'wave approximation.'),
-                ('1928',
-                 'George Gamow solves nuclear alpha decay via quantum barrier penetration.'),
-                ('1956',
-                 'Rudolph A. Marcus derives the reorganization free-energy theory of electron and '
-                 'proton transfer (1992 Nobel Prize).'),
-                ('1963',
-                 'Per-Olov Löwdin formulates quantum-mechanical proton tunneling across '
-                 'hydrogen-bonded double-well potentials (1963, DOI 10.1103/RevModPhys.35.724).')],
- 'act2_title': 'Act II — How It Actually Works: WKB Action Integral + Bell Tunneling Correction',
- 'act2_analogy': 'Imagine trying to hear someone speaking in the adjacent apartment. If the wall '
-                 'between you is a foot of solid concrete, their voice is completely blocked; the '
-                 'only way to hear them is if they climb out their window and shout over the roof '
-                 '(classical thermal activation). But if you replace that thick concrete slab with '
-                 'a paper-thin drywall partition, their voice easily passes straight through the '
-                 'wall as an acoustic wave (quantum barrier tunneling) without anyone having to '
-                 'climb over anything.',
- 'act2_plain_primer': 'To see how an enzyme switches between classical climbing and quantum '
-                      'tunneling, explore the two interactive sliders on this plate. The first '
-                      'slider controls the Catalytic Chemical Drive and Barrier Compression. Think '
-                      'of this slider as physically pushing the two apartment walls closer '
-                      'together. When you compress the distance from 0.75 Angstroms down to 0.52 '
-                      'Angstroms, the barrier becomes so exceptionally thin that the proton wave '
-                      'packet slips straight through, multiplying the reaction speed forty-two '
-                      'times over. The second slider sets the Active-Site Electrostatic Potential, '
-                      'which acts like an electric voltage tuning the energy alignment between the '
-                      'starting and ending states. When the catalytic zinc atom and surrounding '
-                      'amino acids create the optimal negative electrostatic field, the energy '
-                      'levels on both sides of the wall align in perfect resonance, maximizing '
-                      'wave transmission and allowing the editor to fix the target genetic letter '
-                      'with pinpoint accuracy.',
- 'distill_diagram': {'analogy_title': 'Acoustic Drywall Wave Penetration',
-                     'analogy_sub': 'Thinning the barrier lets wavepackets ghost through',
-                     'force_a_title': 'Catalytic Compression (Δx)',
-                     'force_a_sub': 'Picosecond active-site compression thinning barriers',
-                     'force_b_title': 'Active-Site Potential (V_m)',
-                     'force_b_sub': 'Zinc electrostatic field aligning resonant states',
-                     'threshold_title': 'Tunneling Width Horizon (Δx ≤ 0.55 Å)',
-                     'threshold_pass': 'Quantum tunneling regime: rapid deamination catalysis',
-                     'threshold_fail': 'Classical thermal stall: slow activation over barrier'},
- 'act2_intuition': 'Near the crest of a narrow parabolic potential barrier with imaginary '
-                   'curvature frequency omega_b, Ronald Bell showed that quantum mechanical '
-                   'tunneling multiplies the classical Eyring–Kramers transition-state rate by the '
-                   'correction factor kappa_tun = (u_b / 2) / sin(u_b / 2), where u_b = hbar * '
-                   'omega_b / (k_B T). Because the semiclassical Euclidean action integral S_E = '
-                   'integral sqrt(2 m [V(x) - E]) dx scales directly with the square root of '
-                   'particle mass m, substituting deuterium (m_D = 2 u) for protium (m_H = 1 u) '
-                   'increases the barrier action by the square root of two and depresses the '
-                   'ground-state zero-point vibrational energy. This mass difference generates a '
-                   'decisive primary Kinetic Isotope Effect (KIE = k_H / k_D ~ 6.8 at '
-                   'physiological 310 K) that unequivocally distinguishes quantum mechanical '
-                   'tunneling from classical Arrhenius over-the-barrier hopping. In engineered '
-                   'TadA adenine base editors, active-site zinc coordination and picosecond '
-                   'donor-acceptor compression narrow the barrier width Delta x to 0.52 Angstroms, '
-                   'boosting WKB transmission by forty-two-fold and enabling rapid hydrolytic '
-                   'deamination of target adenosine to inosine without requiring high-energy '
-                   'thermal excitation.',
- 'act2_deepening': 'At the fundamental physical limit, biological proton tunneling is coupled to '
-                   'environmental reorganization described by Marcus rate theory. Before a proton '
-                   'can tunnel, thermal fluctuations in the surrounding water dipole shell and '
-                   'catalytic protein scaffolding must momentarily reorganize to bring the '
-                   'electronic energy levels of the reactant and product wells into transient '
-                   'degeneracy. This solvent reorganization energy lambda sets the activation '
-                   'barrier for reaching the tunneling-ready configuration. Once this degeneracy '
-                   'is achieved, picosecond promoting vibrations along the enzyme backbone '
-                   'compress the donor-acceptor distance, momentarily narrowing the barrier width '
-                   'V(x) - E. The Bell parabolic correction factor quantifies how much of the '
-                   'total reactive flux bypasses the classical barrier apex through quantum '
-                   'penetration. As you adjust the active-site potential slider, you alter the '
-                   'reaction free energy Delta G^0, shifting the system toward the Marcus optimal '
-                   'regime where the activation barrier vanishes. Under these tuned electrostatic '
-                   'conditions, quantum tunneling efficiency reaches eighty-eight percent, '
-                   'allowing the enzyme to catalyze deamination with exceptional speed.',
- 'walkthrough': ['Experiment 1 (WKB Barrier Width Sensitivity): Observe how compressing '
-                 'donor-acceptor distance Delta x from 0.75 Å to 0.52 Å boosts WKB transmission '
-                 'T_WKB by 42x.',
-                 'Experiment 2 (Kinetic Isotope Effect k_H / k_D): Compare protium (m = 1 u) '
-                 'versus deuterium (m = 2 u) barrier penetration, yielding KIE = 6.84 at 310 K.',
-                 'Experiment 3 (Deaminase Transition State): Trace how engineered TadA-8e active '
-                 'sites position the zinc-hydroxide nucleophile for rapid adenine-to-inosine '
-                 'deamination.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
-               'Bridge',
- 'act4_human_ai': 'Quantum-mechanical / molecular-mechanical (QM/MM) neural potentials coupled '
-                  'with WKB instanton path integrals screen deaminase active-site variants for '
-                  'high on-target catalytic rate k_cat and minimal bystander editing. Variational '
-                  'neural quantum states in netket/netket (https://github.com/netket/netket, DOI '
-                  '10.21468/SciPostPhysCodeb.7), Lindblad open-system master equations in '
-                  'qutip/qutip, and ab-initio coupled-cluster potential surfaces in pyscf/pyscf '
-                  'enable precision engineering of deuterated small molecules and tautomeric '
-                  'base-pair analogues with the folio\'s references checked in the Scite citation index (DOI '
-                  '10.1162/qss_a_00146).',
- 'act4_deepening': 'The design of modern precision base editors increasingly relies on hybrid '
-                   'quantum-mechanical and molecular-mechanical (QM/MM) simulation suites coupled '
-                   'with machine learning potential energy surfaces. High-level ab initio density '
-                   'functional theory and coupled-cluster calculations compute the precise '
-                   'multidimensional potential energy surface for proton transfer, but evaluating '
-                   'thousands of enzyme mutant trajectories previously exceeded supercomputer '
-                   'budgets. Today, equivariant neural network potentials predict barrier widths '
-                   'and zero-point energies with sub-chemical accuracy in milliseconds, enabling '
-                   'automated screening of deaminase variants for enhanced catalytic turnover and '
-                   'minimal bystander editing. A central open frontier is designing custom '
-                   'deaminase pockets that dynamically optimize promoting vibration frequencies to '
-                   'maximize quantum tunneling exclusively at the target nucleotide coordinate. By '
-                   'integrating path-integral molecular dynamics with automated protein sequence '
-                   'generators, researchers can rationally engineer catalytic residues that '
-                   'stabilize the transition-state zinc complex, harnessing quantum tunneling '
-                   'mechanics to repair previously uncorrectable genetic nonsense and canonical '
-                   'splice mutations.',
- 'cf_bridge': 'Adenine base editors (ABEs) are designed to revert the G>A and C>T transitions behind many Class I nonsense and canonical splice mutations in CFTR — candidate targets include the 1717-1G>A splice mutation and W1282X / R553X stop '
-              'codons — via zinc-assisted proton-coupled deamination.',
- 'sources': ['Gamow, G. (1928). Zur Quantentheorie des Atomkernes. Zeitschrift für Physik, 51, '
-             '204–212.',
-             'Marcus, R. A. (1956). On the theory of oxidation-reduction reactions involving '
-             'electron transfer. I. Journal of Chemical Physics, 24(5), 966–978.',
-             'Klinman, J. P., & Kohen, A. (2013). Hydrogen tunneling links protein dynamics to '
-             'enzyme catalysis. Annual Review of Biochemistry, 82, 471–496.',
-             'Löwdin, P.-O. (1963). Proton Tunneling in DNA and its Biological Implications. '
-             'Reviews of Modern Physics, 35(3), 724–732. DOI: 10.1103/RevModPhys.35.724.',
-             'Vicentini, F., et al. (2022). NetKet 3: Machine learning toolbox for many-body '
-             'quantum systems (netket/netket, https://github.com/netket/netket). SciPost Physics '
-             'Codebases, 7. DOI: 10.21468/SciPostPhysCodeb.7.',
-             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
-             'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="WKB proton '
-        'tunneling wave penetration across enzyme deamination barrier">\n'
+FOLIO = {
+    'category_code': 'P',
+    'colophon': {
+        'benchmarks': 'Gamow 1928 · Bell 1959 · DOI 10.1103/RevModPhys.35.724',
+        'bridge': '1D Parabolic WKB Tunneling ↔ Enzymatic Isotope Context',
+        'identifier': 'P.05 · Quantum & Chemical Physics',
+        'kernels': 'T_WKB = exp(−πΔx√(2mΔV)/(2ℏ)) · κ_tun = (u_b/2)/sin(u_b/2)',
+    },
+    'current_edition': 'REV 1.1',
+    'date_published': '2026-11-01',
+    'date_redated': '2026-11-02',
+    'folio_id': 'P.05',
+    'governing_law': 'T_WKB ~ exp(−2/ℏ ∫√(2m(V−E))dx) · κ_tun = (u_b/2)/sin(u_b/2)',
+    'governing_law_latex': r"T_{\mathrm{WKB}} \sim \exp\left(-\frac{2}{\hbar}\int \sqrt{2m(V(x)-E)}\,dx\right), \\ \kappa_{\mathrm{tun}} = \frac{u_b / 2}{\sin(u_b / 2)}",
+    'kernel_verdict': 'Checked against stdlib parabolic WKB & Bell script',
+    'kernel_verdict_es': 'Comprobado con el script stdlib parabólico WKB y Bell',
+    'pillar': 'physics',
+    'primary_kernel': 'skills/physics/p05/verify_p05_wkb_bell_tunneling.py',
+    'reading_time': '18 MIN READ',
+    'readouts': [
+        {'label': 'WKB Parabolic Transmission T_WKB(H)', 'value': '4.15 × 10⁻⁹ (Δx = 0.95 Å, model)'},
+        {'label': 'Bell Tunneling Factor κ_tun(H)', 'value': '2.47 (u_b = 4.23 at 310 K, model)'},
+        {'label': 'Bell H/D Tunneling Ratio κ_H / κ_D', 'value': '1.65 (κ_D = 1.50; ZPE excluded, model)'},
+        {'label': 'Bell Parabolic Regime', 'value': 'MODERATE TUNNELING CORRECTION (u_b ≥ 4.0 MODEL)'},
+    ],
+    'revisions': [
+        {
+            'date': '2026-11-02',
+            'edition': 'REV 1.1',
+            'opus': 'Grounding update (2026-12-24): CODATA-2022 parabolic WKB & Bell (1959) checks; uncomputed claims withdrawn.',
+            'summary': 'REV 1.1 (2026-11-02): Parabolic WKB action, Bell factor kappa_tun, and Marcus reorganization context.',
+        },
+        {
+            'date': '2026-11-01',
+            'edition': 'REV 1.0',
+            'opus': 'Initial WKB mass scaling and Bell parabolic factor.',
+            'summary': 'REV 1.0 (2026-11-01): Initial monograph on WKB barrier penetration.',
+        },
+    ],
+    'scite': _SCITE,
+    'sidenote_1': {
+        'body': (
+            'Under stated assumptions (Bell parabola 0 < u_b < 2π, masses 1.0078 u and '
+            '2.0141 u, T = 310 K), Δx = 0.95 Å and ΔV = 8.0 kcal/mol give u_b(H) = 4.23, '
+            'κ_tun(H) = 2.47, κ_tun(D) = 1.50, and κ_H / κ_D = 1.65.'
+        ),
+        'kicker': 'SIDENOTE P.05-A · BELL FACTOR & CROSSOVER',
+    },
+    'sidenote_2': {
+        'body': (
+            'C–H stretch zero-point energy loss by itself yields an estimated H/D ratio of '
+            'approximately 6.5–7 near 300–310 K; larger ratios suggest tunneling '
+            '(Klinman & Kohen 2013, DOI 10.1146/annurev-biochem-051710-133623).'
+        ),
+        'kicker': 'SIDENOTE P.05-B · ZPE LIMIT VS. TUNNELING',
+    },
+    'skill': {
+        'description': (
+            'AI-agnostic physics skill for 1D parabolic WKB penetration, Bell '
+            'parabolic tunneling factors, and H/D isotope ratio decomposition.'
+        ),
+        'filename': 'wkb-quantum-tunneling-catalysis-SKILL.md',
+        'name': 'wkb-quantum-tunneling-catalysis',
+        'rules': [
+            'For 1D parabola V(x)-E = Delta V*(1-(2x/Delta x)^2), compute 2*S_E/hbar = pi*Delta x*sqrt(2*m*Delta V)/(2*hbar) and T_WKB = exp(-2*S_E/hbar) in CODATA-2022 SI units.',
+            'Evaluate Bell (1959) kappa_tun = (u_b/2)/sin(u_b/2) with u_b = hbar*omega_b/(k_B*T) and omega_b = 2*sqrt(2*Delta V/m)/Delta x for 0 <= u_b < 2*pi, rejecting u_b >= 2*pi.',
+            'Separate T_WKB(H)/T_WKB(D), Bell kappa_H/kappa_D, and full H/D ratios, as C-H zero-point energy loss by itself gives roughly 6.5-7 at 300-310 K.',
+        ],
+    },
+    'sliders': [
+        {
+            'label': 'Parabolic Barrier Width (Δx)',
+            'max': 1.40,
+            'min': 0.85,
+            'step': 0.01,
+            'unit': ' Å',
+            'value': 0.95,
+        },
+        {
+            'label': 'Effective Barrier Height (ΔV)',
+            'max': 10.0,
+            'min': 4.0,
+            'step': 0.2,
+            'unit': ' kcal/mol',
+            'value': 8.0,
+        },
+    ],
+    'slug': 'p05',
+    'status_badge': 'REDATED REV 1.1',
+    'steps': [
+        'Stage 1 (Marcus λ): Solvent fluctuations align donor and acceptor levels (DOI 10.1063/1.1742723).',
+        'Stage 2 (Width Δx): Narrowing Δx from 1.10 to 0.95 Å at 8.0 kcal/mol raises T_WKB(H) 21.1× to 4.15 × 10⁻⁹.',
+        'Stage 3 (Bell κ_tun): At ν̃_b = 910.9 cm⁻¹ and 310 K, u_b(H) = 4.23 gives κ_tun(H) = 2.47 (DOI 10.1039/TF9595500001).',
+        'Stage 4 (Isotope Mass): Deuterium gives u_b(D) = 2.99 and κ_tun(D) = 1.50, so κ_H / κ_D = 1.65.',
+    ],
+    'subtitle': (
+        "How George Gamow's semiclassical barrier integral, Ronald Bell's parabolic "
+        "tunneling factor, and Rudolph Marcus's reorganization picture frame hydrogen "
+        "and deuterium transfer across narrow energy barriers."
+    ),
+    'title': 'Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects',
+    'volume': 3,
+    'volume_code': 'VOL. 03',
+    'word_count': '3,900 WORDS',
+}
+
+LONGFORM_DATA = {
+    'reading_time': '18 MIN READ',
+    'word_count': '3,900 WORDS',
+    'scite': _SCITE,
+    'act1_title': "Act I — Gamow's Alpha Decay, WKB Wave Penetration, and Hydrogen Transfer",
+    'act1_dropcap': (
+        "At the University of Göttingen in 1928, the young theoretical physicist George Gamow "
+        "examined an observation from Ernest Rutherford's nuclear laboratory that classical "
+        "mechanics could not explain. Alpha particles escaping from radioactive uranium carried "
+        "barely four million electron volts of kinetic energy, yet the repulsive electric hill "
+        "around the nucleus towered past twenty-five million. Classically, a particle crossing "
+        "that hill seemed as impossible as a wooden ball rolling over a mountain pass unpushed. "
+        "Building on Erwin Schrödinger's wave mechanics, Gregor Wentzel, Hendrik Kramers, and "
+        "Léon Brillouin gave Gamow a tool. He showed that a matter wave bleeds straight through "
+        "a narrow energy barrier. Three decades later, physical chemists asked whether light "
+        "hydrogen nuclei might also cross chemical barriers at body temperature rather than "
+        "climbing over the top. Today that wave picture guides quantitative tests of proton and "
+        "hydride transfer in solution and inside enzymes."
+    ),
+    'act1_plain_bridge': (
+        "Toss a tennis ball at a brick wall and it bounces back. To cross classically, reacting "
+        "atoms must gather enough heat to climb over an energy hill before bonds rearrange. A "
+        "proton is different. Its light mass lets wave behavior matter across short atomic "
+        "distances. Across a thin energy barrier, part of that matter wave leaks through to the "
+        "far side without climbing over. Shave off a fraction of an angstrom, and that "
+        "transmitted wave tail grows steeply. Swap ordinary hydrogen for heavier deuterium, and "
+        "heavier mass damps the wave much faster. Chemists compare those reaction speeds to "
+        "estimate when wave leakage adds to ordinary heat-driven crossing. How much this effect "
+        "speeds enzymes remains debated, and our simplified model makes no claim about gene "
+        "editing or care. Treat these curves as an educational physics toy, not medical advice."
+    ),
+    'act1_body': (
+        "Wentzel–Kramers–Brillouin (WKB) action scales with the square root of mass, so a "
+        "proton—with a thermal wavelength of about one angstrom at 310 K—crosses a narrow "
+        "barrier faster than heavier nuclei (Gamow 1928, DOI 10.1007/BF01343196). Rudolph "
+        "Marcus formulated solvent reorganization in 1956 (DOI 10.1063/1.1742723), and Ronald "
+        "Bell derived a parabolic crest multiplier in 1959 (DOI 10.1039/TF9595500001). Per-Olov "
+        "Löwdin suggested DNA proton tautomerism (DOI 10.1103/RevModPhys.35.724), while Judith "
+        "Klinman and Amnon Kohen reviewed enzyme isotope data consistent with donor–acceptor "
+        "compression (DOI 10.1146/annurev-biochem-051710-133623; 9 supporting, 1 contrasting)."
+    ),
+    'act1_stakes': (
+        "Three distinctions prevent overclaiming. First, carbon–hydrogen stretch zero-point "
+        "energy loss yields a semiclassical H/D ratio of approximately six to seven near 310 K "
+        "without tunneling. Second, ground-level WKB ratios span orders of magnitude, whereas "
+        "thermal crossing clusters near the crest. Third, Bell's untruncated formula holds "
+        "below two pi, a caveat enforced here."
+    ),
+    'pullquote': (
+        '"In the 1D parabolic model at 8.0 kcal/mol, narrowing width by 0.15 Å—from 1.10 Å to '
+        '0.95 Å—raises ground-level protium WKB transmission twenty-one-fold."'
+    ),
+    'chronology': [
+        ('1928', 'George Gamow models nuclear alpha decay via semiclassical barrier penetration (DOI 10.1007/BF01343196).'),
+        ('1956', 'Rudolph A. Marcus formulates solvent reorganization free energy for charge transfer (DOI 10.1063/1.1742723).'),
+        ('1959', 'Ronald P. Bell derives the parabolic barrier tunneling multiplier κ_tun (DOI 10.1039/TF9595500001).'),
+        ('1963–2013', 'Per-Olov Löwdin examines DNA base-pair protons (DOI 10.1103/RevModPhys.35.724); Klinman & Kohen review enzyme isotope effects (DOI 10.1146/annurev-biochem-051710-133623).'),
+    ],
+    'act2_title': 'Act II — 1D Parabolic WKB Action and Bell Curvature Factor',
+    'act2_analogy': (
+        "Stand beside a wall between two quiet rooms while a low hum plays next door. Thick "
+        "masonry blocks the sound. Replace it with thin drywall and part of the sound wave "
+        "passes straight into your room, rising fast as the panel thins. The analogy stops at "
+        "quantum probability: drywall carries classical air vibrations, whereas a Schrödinger "
+        "wave sets the chance of finding one indivisible proton across a barrier."
+    ),
+    'act2_plain_primer': (
+        "Open the Deep Lab drawer below. Two sliders run the one-dimensional parabolic "
+        "calculator at an assumed temperature of 310 Kelvin. Parabolic Barrier Width spans 0.85 "
+        "to 1.40 angstroms, and Effective Barrier Height spans 4.0 to 10.0 kilocalories per "
+        "mole. Narrowing Parabolic Barrier Width from 1.10 to 0.95 angstroms at about 8.0 "
+        "kilocalories per mole lifts ground-level protium transmission twenty-one-fold. Raising "
+        "Effective Barrier Height damps base leakage yet sharpens crest curvature, lifting "
+        "Bell's thermal multiplier."
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Thin Partition Wave Leakage',
+        'analogy_sub': 'Narrowing the barrier boosts transmitted wave amplitude exponentially',
+        'force_a_title': 'Parabolic Barrier Width (Δx)',
+        'force_a_sub': 'Base turning-point span (0.85–1.40 Å) setting WKB action length',
+        'force_b_title': 'Effective Barrier Height (ΔV)',
+        'force_b_sub': 'Crest height (4.0–10.0 kcal/mol) setting momentum decay & curvature',
+        'threshold_title': 'Bell Curvature Window (0 < u_b < 2π at 310 K)',
+        'threshold_pass': 'u_b ≥ 4.0: moderate parabolic tunneling boost (κ_tun ≥ 2.20, model)',
+        'threshold_fail': 'Wide / shallow barrier (u_b < 4.0): near-classical thermal crossing',
+    },
+    'act2_intuition': (
+        "Under the stated assumptions, we model V(x) − E = ΔV [1 − (2x / Δx)²] on [−Δx/2, +Δx/2] "
+        "with CODATA-2022 constants and free-atom masses m_H = 1.007825 u and m_D = 2.014102 u. "
+        "The WKB integral 2 S_E / ℏ = (π Δx / (2ℏ)) √(2m ΔV) gives T_WKB(m) = exp(−2 S_E / ℏ). "
+        "At Δx = 0.95 Å and ΔV = 8.0 kcal/mol, 2 S_E / ℏ is 19.30 (H) and 27.28 (D), giving "
+        "T_WKB(H) = 4.15 × 10⁻⁹ and T_WKB(D) = 1.41 × 10⁻¹². Across the simulated box, "
+        "2 S_E / ℏ > 12.2 matches 1 / (1 + exp(2 S_E / ℏ)) within five parts per million."
+    ),
+    'act2_deepening': (
+        "At assumed T = 310 K, Boltzmann weighting favors the crest, where ω_b = 2 √(2 ΔV / m) / Δx "
+        "(ν̃_b = 910.9 cm⁻¹ for H at defaults). Bell (1959, DOI 10.1039/TF9595500001) derived "
+        "κ_tun = (u_b / 2) / sin(u_b / 2) for u_b = ℏ ω_b / (k_B T) < 2π. At 0.95 Å and 8.0 "
+        "kcal/mol, u_b(H) = 4.23 gives κ_tun(H) = 2.47 and u_b(D) = 2.99 gives κ_tun(D) = 1.50 "
+        "(κ_H / κ_D = 1.65; finite-barrier truncation lowers κ_tun by about four percent at "
+        "u_b = 5.28). Marcus reorganization λ may align wells beforehand (DOI 10.1063/1.1742723)."
+    ),
+    'walkthrough': [
+        'Experiment 1 (Width Compression): Drag Δx from 1.10 Å to 0.95 Å at ΔV = 8.0 kcal/mol; T_WKB(H) rises 21.1× (1.97 × 10⁻¹⁰ to 4.15 × 10⁻⁹) and κ_tun(H) moves from 1.89 to 2.47.',
+        'Experiment 2 (Sharp Crest Corner): Set ΔV = 10.0 kcal/mol at Δx = 0.85 Å (u_b(H) = 5.28 < 2π) to reach κ_tun(H) = 5.51 and κ_H / κ_D = 2.82.',
+        'Experiment 3 (Wide Shallow Limit): Set Δx = 1.40 Å and ΔV = 4.0 kcal/mol (u_b(H) = 2.03) to watch κ_tun(H) drop to 1.19 and κ_H / κ_D approach 1.09.',
+    ],
+    'act4_title': 'Act IV — Open Quantum Software & Cross-Disciplinary Context',
+    'act4_human_ai': (
+        "Beyond 1D parabolas, physicists simulate multidimensional paths using NetKet 3 "
+        "(netket/netket, https://github.com/netket/netket, Vicentini et al. 2022, DOI "
+        "10.21468/SciPostPhysCodeb.7), QuTiP, and PySCF. None ran here; our stdlib script "
+        "recomputes 1D WKB and Bell terms with Scite-checked sources (DOI 10.1162/qss_a_00146)."
+    ),
+    'act4_deepening': (
+        "Protein fluctuations modulating donor–acceptor distances remain studied (Klinman & "
+        "Kohen 2013, DOI 10.1146/annurev-biochem-051710-133623), comparing compressed geometries "
+        "against zero-point energy and preorganization."
+    ),
+    'cf_bridge': (
+        "Cross-disciplinary context (not modeled here): prime editing corrected CFTR variants "
+        "in organoids and airway cells (Bulcaen et al. 2024, DOI 10.1016/j.xcrm.2024.101544). "
+        "Any tunneling role in editors is untested outside this 1D model; not medical advice."
+    ),
+    'sources': [
+        'Gamow, G. (1928). Zur Quantentheorie des Atomkernes. Zeitschrift für Physik, 51, 204–212. DOI: 10.1007/BF01343196.',
+        'Marcus, R. A. (1956). On the Theory of Oxidation-Reduction Reactions Involving Electron Transfer. I. The Journal of Chemical Physics, 24(5), 966–978. DOI: 10.1063/1.1742723.',
+        'Bell, R. P. (1959). The tunnel effect correction for parabolic potential barriers. Transactions of the Faraday Society, 55, 1–4. DOI: 10.1039/TF9595500001.',
+        'Löwdin, P.-O. (1963). Proton Tunneling in DNA and its Biological Implications. Reviews of Modern Physics, 35(3), 724–732. DOI: 10.1103/RevModPhys.35.724.',
+        'Klinman, J. P., & Kohen, A. (2013). Hydrogen Tunneling Links Protein Dynamics to Enzyme Catalysis. Annual Review of Biochemistry, 82, 471–496. DOI: 10.1146/annurev-biochem-051710-133623.',
+        'Vicentini, F., et al. (2022). NetKet 3: Machine Learning Toolbox for Many-Body Quantum Systems (netket/netket, https://github.com/netket/netket). SciPost Physics Codebases, 7. DOI: 10.21468/SciPostPhysCodeb.7.',
+        'Bulcaen, M., et al. (2024). Prime editing functionally corrects cystic fibrosis-causing CFTR mutations in human organoids and airway epithelial cells. Cell Reports Medicine, 5(5), 101544. DOI: 10.1016/j.xcrm.2024.101544.',
+        'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="1D parabolic WKB '
+        'barrier penetration and Bell curvature factor schematic (model illustration)">\n'
         '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" '
         'stroke-opacity="0.4"/>\n'
-        '            <path d="M 80 175 Q 220 175 290 35 Q 360 175 560 180" '
+        '            <path id="tp-p05-barrier-path" d="M 80 175 L 239.0 148 Q 290 -12.0 341.0 148 L 560 175" '
         'fill="var(--tp-prussian)" fill-opacity="0.12" stroke="var(--tp-prussian)" '
         'stroke-width="2.5"/>\n'
-        '            <path d="M 95 118 C 125 95 145 140 175 118 C 205 95 225 140 248 118 L 332 118 '
-        'C 360 102 385 134 415 118 C 445 102 470 134 500 118" fill="none" '
+        '            <path id="tp-p05-wave-path" d="M 99.0 148 Q 116.5 128 134.0 148 Q 151.5 168 169.0 148 '
+        'Q 186.5 128 204.0 148 Q 221.5 168 239.0 148 L 341.0 148 Q 358.5 138.4 376.0 148 Q 393.5 157.6 411.0 148 '
+        'Q 428.5 138.4 446.0 148 Q 463.5 157.6 481.0 148" fill="none" '
         'stroke="var(--tp-minium)" stroke-width="2.8"/>\n'
-        '            <text x="215" y="25" font-size="11" fill="var(--tp-prussian)">Classical '
-        'Activation Peak ΔG‡ = 16.4 kcal/mol</text>\n'
-        '            <text x="235" y="108" font-size="11" fill="var(--tp-minium)">WKB Quantum '
-        'Tunneling (Δx = 0.52 Å · KIE k_H/k_D = 6.84)</text>\n'
-        '            <text x="165" y="204" font-size="11" fill="currentColor">Proton-Transfer '
-        'Reaction Coordinate q (Å) · TadA Base-Editor Catalysis</text>\n'
-        '          </svg>'}
+        '            <text id="tp-p05-crest-text" x="180" y="21" font-size="11" fill="var(--tp-prussian)">Parabolic '
+        'Barrier Crest ΔV = 8.0 kcal/mol · T = 310 K (assumed)</text>\n'
+        '            <text id="tp-p05-telemetry-text" x="155" y="38" font-size="11" fill="var(--tp-minium)">Δx = 0.95 Å · '
+        'T_WKB(H) = 4.15 × 10⁻⁹ · κ_tun(H) = 2.47 · κ_H/κ_D = 1.65</text>\n'
+        '            <text x="175" y="204" font-size="11" fill="currentColor">1D Proton-Transfer '
+        'Coordinate x (Å) · Truncated Parabolic Model</text>\n'
+        '          </svg>'
+    ),
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what proton wavepacket quantum tunneling inside a TadA '
-        'adenine base-editor active site would look like (artistic impression, not an atomic '
-        'structure)',
- 'caption': 'Conceptual Vision Plate P.05-V (Imagining What It Would Look Like) · Artistic '
-            'quantum-biology visualization imagining a proton wavepacket bridging the catalytic '
-            'zinc-coordinated pocket of a TadA adenine base editor (schematic artistic impression, '
-            'not an atomic structure).'}
+PLATE_CAPTION = {
+    'alt': 'Translucent teal glass bead in a brushed steel hollow beside a steep ridge, with a second bead beyond the ridge.',
+    'caption': (
+        'Conceptual Vision Plate P.05-V (Imagining What It Would Look Like) · AI-generated '
+        'illustration of a teal glass sphere in a steel hollow with a fainter sphere beyond '
+        'a ridge: a loose picture of barrier leakage, not a quantum experiment.'
+    ),
+}
 
-DISPATCH = {'kicker': 'FRONTIER QUANTUM BIOLOGY DISPATCH · WKB PROTON TUNNELING IN BASE EDITORS',
- 'headline': 'Quantum Mechanical Proton Tunneling & Kinetic Isotope Effects Guide High-Fidelity '
-             'Adenine Base Editing',
- 'body': "Coupling Gamow–WKB quantum tunneling with Löwdin's proton-transfer tautomeric model "
-         '(Rev. Mod. Phys. DOI 10.1103/RevModPhys.35.724), this folio asks whether tunneling matters in deaminase base editing, a hypothesis and not a published result; separately, prime editing has functionally corrected CF-causing CFTR mutations in human organoids and airway epithelial cells (Cell Reports Medicine, DOI 10.1016/j.xcrm.2024.101544).'}
+DISPATCH = {
+    'kicker': 'QUANTUM & CHEMICAL PHYSICS · GAMOW WKB ACTION & BELL PARABOLIC FACTOR',
+    'headline': 'Semiclassical Parabolic Barrier Penetration and Bell Isotope Multipliers',
+    'body': (
+        "Pairing Gamow's WKB integral (DOI 10.1007/BF01343196) with Bell's parabolic factor "
+        "(DOI 10.1039/TF9595500001) and Löwdin's hydrogen-bond paper (DOI "
+        "10.1103/RevModPhys.35.724), this folio computes 1D parabolic transmission while keeping "
+        "gene editing (Bulcaen et al. 2024, DOI 10.1016/j.xcrm.2024.101544) separate as "
+        "unmodeled context."
+    ),
+}
 
-META_3D = ('WKB Quantum Proton-Tunneling Barrier & Wave Packet',
- 'X: Proton Transfer Coordinate · Z: Deaminase Pocket · Y: Barrier Height V(x) & Tunneling Tail')
+META_3D = (
+    '1D Parabolic WKB Barrier Ridge & Evanescent Wave Packet (model)',
+    'X: Coordinate x (Å) · Z: Width Δx · Y: Potential V(x) − E',
+)
 
-ES_TRANSLATION = {'title_es': 'Penetración Cuántica de Barrera WKB, Transferencia Electrón-Protón Acoplada y '
-             'Catálisis de Edición de Bases',
- 'subtitle_es': 'Cómo la integral de acción de tunelamiento WKB de George Gamow, la energía de '
-                'reorganización de Rudolph Marcus y el efecto isotópico cinético (k_H/k_D = 6.8) '
-                'gobiernan la edición genética de mutaciones sin sentido en CFTR.',
- 'why_es': 'La activación térmica clásica equivale a lanzar una pelota por encima de un muro alto; '
-           'el tunelamiento cuántico WKB permite que el protón atraviese directamente una barrera '
-           'delgada cuando el sitio activo acerca los átomos.',
- 'plain_es': 'En 1928, el físico George Gamow resolvió el enigma de la desintegración radiactiva mostrando que las partículas atómicas se comportan como ondas capaces de atravesar barreras de energía prohibidas por la física clásica. En la biología moderna, este asombroso efecto cuántico es la clave detrás de los editores genéticos más avanzados. Para entenderlo de manera sencilla, imagina lanzar una pelota contra una pared de ladrillos. En la vida cotidiana, la pelota rebota siempre a menos que la lances por encima del techo. Pero a nivel subatómico, un protón es tan ligero que actúa como una onda de sonido. Si la pared es delgada, la onda pasa directamente al otro lado sin tener que trepar. Las enzimas de edición genética aprovechan este truco cuántico: en lugar de esperar a que el calor empuje los átomos sobre una colina de energía, la enzima comprime físicamente el sitio activo, adelgazando la barrera para que el protón se teletransporte cuánticamente en un milisegundo, permitiendo corregir letras genéticas defectuosas con enorme precisión.',
- 'deep_es': 'La física cuántica de penetración de barreras mediante la aproximación WKB y la '
-            'teoría de transferencia de carga de Rudolph Marcus explican la catálisis enzimática '
-            'en editores de bases de adenina. La velocidad catalítica depende de dos variables '
-            'físicas acopladas: la compresión del sitio activo por vibraciones promotoras y el '
-            'potencial electrostático coordinado por el ion de zinc catalítico. Debido a que la '
-            'masa del deuterio duplica la del protio, la acción de barrera se incrementa por raíz '
-            'de dos, generando un marcado efecto isotópico cinético de seis punto ocho que prueba '
-            'experimentalmente el tunelamiento cuántico a trescientos diez Kelvin. Si la '
-            'compresión reduce la anchura de la barrera por debajo de cero punto cincuenta y cinco '
-            'ángstroms, la transmisión WKB se dispara cuarenta y dos veces, superando el régimen '
-            'térmico clásico de Arrhenius. Hoy en día, la simulación híbrida cuántica-clásica '
-            'asistida por redes neuronales permite optimizar estos sitios catalíticos para reparar '
-            'mutaciones sin sentido en el ADN sin romper la doble hélice.',
- 'bridge_es': 'Modela la precisión catalítica de los editores de bases de adenina (ABE) diseñados '
-              'para reparar mutaciones de paro prematuro (Clase I, como W1282X y G542X) en el gen '
-              'CFTR sin cortar la doble hélice de ADN.',
- 'act1_dropcap_es': 'En el verano de 1928, en la Universidad de Göttingen, el joven físico teórico ucraniano George Gamow resolvió una paradoja fundamental de la física nuclear que había desconcertado por completo al laboratorio de Ernest Rutherford. Los experimentos demostraron que las partículas alfa emitidas por el uranio radiactivo poseían apenas cuatro millones de electrón-voltios de energía cinética; sin embargo, la barrera eléctrica repulsiva que rodea el núcleo se calculaba en más de veinticinco millones de electrón-voltios. Bajo la mecánica clásica, que una partícula escapara escalando esa montaña era una imposibilidad física absoluta, como si una bola de madera rodara cuesta arriba sobre la cima de una montaña sin que nadie la empujara. Basándose en la nueva mecánica ondulatoria de Erwin Schrödinger y en las aproximaciones semiclásicas de Wentzel, Kramers y Brillouin, Gamow demostró que la materia se comporta como un paquete de ondas que puede filtrarse directamente a través de una barrera de energía prohibida. En los sitios activos de las enzimas, el túnel cuántico idéntico permite que partículas subatómicas ligeras atraviesen directamente las barreras de reacción a temperatura corporal.',
- 'act1_body_es': 'Debido a que la probabilidad semiclásica de penetración de onda WKB depende inversamente de la raíz cuadrada de la masa de la partícula, un protón ligero con una longitud de onda de de Broglie de aproximadamente medio Angstrom puede atravesar mediante efecto túnel cuántico una barrera de potencial estrecha de enlace de hidrógeno a temperaturas fisiológicas. En 1956, Rudolph Marcus unificó la energía de reorganización del solvente con el acoplamiento orbital no adiabático donador-aceptor, y Judith Klinman, entre otros, midieron posteriormente efectos isotópicos cinéticos primarios considerables en enzimas, evidencia del túnel de hidrógeno que a menudo se interpreta a través de movimientos proteicos que comprimen las distancias donador-aceptor. En 1963, Per-Olov Löwdin propuso en Reviews of Modern Physics (DOI 10.1103/RevModPhys.35.724) que la transferencia cuántica de protones a través de los enlaces de hidrógeno de Watson–Crick podría generar conformaciones tautoméricas raras de pares de bases que engañan a las ADN polimerasas. Las simulaciones modernas de integrales de trayectoria y los estudios de sistemas cuánticos abiertos indican que la decoherencia ambiental y la energía vibracional de punto cero moldean la transmisión de la barrera, y se reporta que el túnel de hidrógeno contribuye a algunas reacciones catalizadas por enzimas. El grado en que esto acelera la catálisis sigue siendo objeto de debate, y este folleto no pretende resolverlo.',
- 'act1_stakes_es': 'Durante más de un siglo, la cinética química clásica operó bajo el marco de Arrhenius y la teoría del estado de transición de Eyring, que asumen que los átomos reactivos se comportan como bolas de billar clásicas puntuales que deben reunir energía cinética térmica para superar una barrera de activación. Si una barrera de reacción es de dieciséis kilocalorías por mol, la física clásica predice una velocidad de reacción de apenas segundos o minutos a temperatura corporal. Sin embargo, cuando los bioingenieros desarrollaron enzimas de edición de bases para corregir errores genéticos de una sola letra, los cálculos clásicos del estado de transición no lograron explicar las velocidades de catálisis observadas. Si se ignora el túnel cuántico y se modela la transferencia de protones puramente como un ascenso térmico sobre la barrera, las velocidades catalíticas predichas son casi un orden de magnitud más lentas, y el modelo omite completamente el masivo efecto isotópico cinético observado al reemplazar el hidrógeno con deuterio. En las enzimas desaminasas diseñadas, las vibraciones de respiración proteica de picosegundos comprimen el sitio activo, reduciendo el ancho de la barrera hasta el punto en que la penetración de la onda cuántica domina por completo, convirtiendo una barrera térmica intratable en una corrección enzimática rápida.',
- 'pullquote_es': '"Cuando una enzima comprime un puente de enlace de hidrógeno de 2.9 Å a 2.6 Å, la probabilidad de túnel WKB aumenta en dos órdenes de magnitud, convirtiendo un ascenso térmico imposible en un salto cuántico de submilisegundos."',
- 'act2_analogy_es': 'Imagina que intentas escuchar a alguien que habla en el departamento contiguo. Si la pared que los separa es de un pie de concreto sólido, su voz queda completamente bloqueada; la única forma de escucharlo es que salga por su ventana y grite sobre el techo (activación térmica clásica). Pero si reemplazas esa gruesa losa de concreto con una división de tablaroca delgada, su voz pasa fácilmente a través de la pared como una onda acústica (túnel de barrera cuántica) sin que nadie tenga que escalar nada.',
- 'act2_plain_primer_es': 'Para observar cómo una enzima alterna entre el ascenso clásico y el túnel cuántico, explora los dos deslizadores interactivos en esta placa. El primer deslizador controla el Impulso Químico Catalítico y la Compresión de la Barrera. Piensa en este deslizador como si estuvieras empujando físicamente las dos paredes del departamento para acercarlas. Cuando comprimes la distancia de 0.75 Angstroms a 0.52 Angstroms, la barrera se vuelve tan excepcionalmente delgada que el paquete de ondas del protón se desliza directamente, multiplicando la velocidad de la reacción cuarenta y dos veces. El segundo deslizador ajusta el Potencial Electrostático del Sitio Activo, que actúa como un voltaje eléctrico que sintoniza la alineación de energía entre los estados inicial y final. Cuando el átomo de zinc catalítico y los aminoácidos circundantes crean el campo electrostático negativo óptimo, los niveles de energía en ambos lados de la pared se alinean en resonancia perfecta, maximizando la transmisión de la onda y permitiendo que el editor corrija la letra genética objetivo con precisión exacta.',
- 'act2_intuition_es': 'Cerca de la cresta de una barrera de potencial parabólica estrecha con una frecuencia de curvatura imaginaria omega_b, Ronald Bell demostró que el tunelamiento mecánico cuántico multiplica la velocidad de estado de transición clásica de Eyring–Kramers por el factor de corrección kappa_tun = (u_b / 2) / sin(u_b / 2), donde u_b = hbar * omega_b / (k_B T). Debido a que la integral de acción euclidiana semiclásica S_E = integral sqrt(2 m [V(x) - E]) dx escala directamente con la raíz cuadrada de la masa de la partícula m, la sustitución de deuterio (m_D = 2 u) por protio (m_H = 1 u) aumenta la acción de la barrera por un factor de raíz cuadrada de dos y reduce la energía vibracional de punto cero del estado fundamental. Esta diferencia de masa genera un efecto isotópico cinético primario decisivo (KIE = k_H / k_D ~ 6.8 a 310 K fisiológicos) que distingue inequívocamente el tunelamiento mecánico cuántico del salto clásico sobre la barrera de Arrhenius. En los editores de bases de adenina TadA diseñados, la coordinación de zinc en el sitio activo y la compresión donador-aceptor de picosegundos estrechan el ancho de la barrera Delta x a 0.52 Angstroms, aumentando la transmisión WKB en cuarenta y dos veces y permitiendo la desaminación hidrolítica rápida de la adenosina objetivo a inosina sin requerir una excitación térmica de alta energía.',
- 'act2_deepening_es': 'En el límite físico fundamental, el tunelamiento de protones biológico está acoplado a la reorganización ambiental descrita por la teoría de velocidades de Marcus. Antes de que un protón pueda tunelar, las fluctuaciones térmicas en la capa de dipolos de agua circundante y el andamiaje proteico catalítico deben reorganizarse momentáneamente para llevar los niveles de energía electrónica de los pozos del reactivo y el producto a una degeneración transitoria. Esta energía de reorganización del solvente lambda establece la barrera de activación para alcanzar la configuración lista para el tunelamiento. Una vez lograda esta degeneración, las vibraciones promotoras de picosegundos a lo largo del esqueleto enzimático comprimen la distancia donador-aceptor, estrechando momentáneamente el ancho de la barrera V(x) - E. El factor de corrección parabólica de Bell cuantifica qué parte del flujo reactivo total evita el ápice de la barrera clásica mediante la penetración cuántica. Al ajustar el deslizador del potencial del sitio activo, se altera la energía libre de reacción Delta G^0, desplazando el sistema hacia el régimen óptimo de Marcus donde la barrera de activación desaparece. Bajo estas condiciones electrostáticas ajustadas, la eficiencia del tunelamiento cuántico alcanza el ochenta y ocho por ciento, permitiendo que la enzima catalice la desaminación con una velocidad excepcional.',
- 'act4_human_ai_es': 'Los potenciales neuronales de mecánica cuántica / mecánica molecular (QM/MM) acoplados con integrales de trayectoria de instantones WKB filtran las variantes del sitio activo de la desaminasa para obtener una velocidad catalítica en el sitio objetivo k_cat alta y una edición colateral mínima. Los estados cuánticos neuronales variacionales en netket/netket (https://github.com/netket/netket, DOI 10.21468/SciPostPhysCodeb.7), las ecuaciones maestras de sistemas abiertos de Lindblad en qutip/qutip y las superficies de potencial de cluster acoplado ab initio en pyscf/pyscf permiten la ingeniería de precisión de moléculas pequeñas deuteradas y análogos de pares de bases tautoméricos, con las referencias del folio verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'El diseño de los editores de bases de precisión modernos depende cada vez más de suites de simulación híbridas de mecánica cuántica y mecánica molecular (QM/MM) acopladas con superficies de energía potencial de aprendizaje automático. Los cálculos de teoría del funcional de la densidad ab initio de alto nivel y de cluster acoplado computan la superficie de energía potencial multidimensional precisa para la transferencia de protones, pero la evaluación de miles de trayectorias de mutantes enzimáticos superaba anteriormente los presupuestos de las supercomputadoras. Actualmente, los potenciales de redes neuronales equivariantes predicen los anchos de barrera y las energías de punto cero con precisión subquímica en milisegundos, lo que permite el cribado automatizado de variantes de desaminasa para mejorar el recambio catalítico y minimizar la edición colateral. Una frontera abierta central es el diseño de bolsillos de desaminasa personalizados que optimicen dinámicamente las frecuencias de vibración promotora para maximizar el tunelamiento cuántico exclusivamente en la coordenada del nucleótido objetivo. Al integrar la dinámica molecular de integrales de trayectoria con generadores automatizados de secuencias proteicas, los investigadores pueden diseñar racionalmente residuos catalíticos que estabilicen el complejo de zinc del estado de transición, aprovechando la mecánica del tunelamiento cuántico para reparar mutaciones sin sentido genéticas y mutaciones de empalme canónicas que anteriormente eran incorregibles.',
- 'disc_body_es': 'Al acoplar el tunelamiento cuántico de Gamow–WKB con el modelo tautomérico de transferencia de protones de Löwdin (Rev. Mod. Phys. DOI 10.1103/RevModPhys.35.724), este folio plantea si el tunelamiento es relevante en la edición de bases por desaminasa, lo cual es una hipótesis y no un resultado publicado; por separado, el prime editing ha corregido funcionalmente mutaciones de CFTR causantes de fibrosis quística en organoides humanos y células epiteliales de las vías respiratorias (Cell Reports Medicine, DOI 10.1016/j.xcrm.2024.101544).',
- 'steps_es': [
-     'Etapa 1 (Reorganización Ambiental de Marcus λ): Las fluctuaciones térmicas alinean los dipolos del solvente y del zinc catalítico para llevar los orbitales donador y aceptor a la degeneración.',
-     'Etapa 2 (Compresión Donador-Aceptor por Vibración Promotora): Los modos de respiración proteica de picosegundos comprimen el puente de enlace de hidrógeno de 2.90 Å a 2.58 Å (Δx = 0.52 Å).',
-     'Etapa 3 (Penetración de Onda Semiclásica WKB): La función de onda del protón tunela a través de la barrera de 16.4 kcal/mol con la corrección de Bell κ_tun = (u_b/2)/sin(u_b/2) y un KIE k_H/k_D = 6.84.',
-     'Etapa 4 (Bloqueo de Desaminación de Adenina TadA-8e): Convierte la adenosina objetivo en inosina (leída como guanosina), restaurando el empalme canónico de CFTR en 1717-1G>A.',
- ],
- 'rules_es': [
-     'Calcular la transmisión de la barrera WKB como T(E) = exp(-2/hbar * integral sqrt(2 m (V(x) - E)) dx) entre los puntos de retorno clásicos x_1 y x_2.',
-     'Aplicar el factor de tunelamiento de Bell kappa_tun = (u_b / 2) / sin(u_b / 2) con u_b = hbar * omega_b / (k_B T) a las velocidades de estado de transición de Eyring-Kramers.',
-     'Evaluar los efectos isotópicos cinéticos primarios H/D (k_H / k_D) para distinguir el tunelamiento de protones cuántico de la activación clásica sobre la barrera.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Sensibilidad al Ancho de la Barrera WKB): Observar cómo la compresión de la distancia donador-aceptor Delta x de 0.75 Å a 0.52 Å aumenta la transmisión WKB T_WKB en 42 veces.',
-     'Experimento 2 (Efecto Isotópico Cinético k_H / k_D): Comparar la penetración de la barrera del protio (m = 1 u) frente al deuterio (m = 2 u), resultando en un KIE = 6.84 a 310 K.',
-     'Experimento 3 (Estado de Transición de la Desaminasa): Rastrear cómo los sitios activos de TadA-8e diseñados posicionan el nucleófilo de hidróxido de zinc para una desaminación rápida de adenina a inosina.',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Penetración de Ondas en Muros Secos Acústicos',
-     'analogy_sub': 'Adelgazar la barrera permite que los paquetes de ondas la atraviesen',
-     'force_a_title': 'Compresión Catalítica (Δx)',
-     'force_a_sub': 'Compresión del sitio activo en picosegundos que adelgaza las barreras',
-     'force_b_title': 'Potencial del Sitio Activo (V_m)',
-     'force_b_sub': 'Campo electrostático de zinc alineando estados resonantes',
-     'threshold_title': 'Horizonte de Ancho de Tunelamiento (Δx ≤ 0.55 Å)',
-     'threshold_pass': 'Régimen de tunelamiento cuántico: catálisis de desaminación rápida',
-     'threshold_fail': 'Estancamiento térmico clásico: activación lenta sobre la barrera',
- },
- 'sidenote_1_es': {
-     'body': 'Debido a que el protio tiene la mitad de la masa del deuterio, su frecuencia de barrera imaginaria u_b = ℏω_b / (k_B T) es √2 mayor, produciendo una aceleración de la velocidad cuántica de 6.8 veces a 310 K.',
-     'kicker': 'NOTA LATERAL P.05-A · FACTOR DE TUNELAMIENTO PARABÓLICO DE BELL',
- },
- 'sidenote_2_es': {
-     'body': 'Los editores de bases de adenina TadA diseñados, suministrados como mRNA + sgRNA optimizados, rescatan funcionalmente el transporte de Cl- en organoides intestinales y epitelios de las vías respiratorias derivados de pacientes con 1717-1G>A.',
-     'kicker': 'NOTA LATERAL P.05-B · EDICIÓN DE BASES CFTR 1717-1G>A',
- },
+ES_TRANSLATION = {
+    'title_es': 'Penetración Cuántica de Barrera WKB, Corrección Parabólica de Bell y Efectos Isotópicos de Hidrógeno',
+    'subtitle_es': (
+        'Cómo la integral semiclásica de barrera de George Gamow, el factor parabólico de '
+        'tunelamiento de Ronald Bell y la reorganización de Rudolph Marcus enmarcan la '
+        'transferencia de hidrógeno y deuterio a través de barreras estrechas.'
+    ),
+    'why_es': (
+        'La activación térmica clásica equivale a lanzar una pelota sobre una barda; el modelo '
+        'WKB estima cómo la cola de onda de un protón cruza una barrera estrecha.'
+    ),
+    'plain_es': (
+        'Lanza una pelota de tenis contra una barda de ladrillo y rebotará. En la química '
+        'clásica, los átomos necesitan reunir calor suficiente para subir una colina de energía '
+        'y reaccionar. Un protón es distinto. Su masa tan ligera vuelve visible su carácter '
+        'ondulatorio en distancias atómicas cortas. Frente a una barrera de energía delgada, '
+        'una fracción de esa onda cruza al otro lado. Si la barrera se adelgaza una fracción '
+        'de ángstrom, la cola transmitida crece de golpe. Al cambiar hidrógeno común por '
+        'deuterio más pesado, la mayor masa amortigua la onda con rapidez. En química se '
+        'comparan ambas velocidades para estimar cuándo ese cruce ondulatorio suma al térmico. '
+        'Cuánto acelera a las enzimas sigue en debate, y este modelo educativo no afirma nada '
+        'sobre edición genética ni atención clínica.'
+    ),
+    'deep_es': (
+        'El modelo 1D de parábola truncada combina la acción WKB de Gamow con el factor térmico '
+        'de Bell (1959, DOI 10.1039/TF9595500001) a T = 310 K asumida. En Δx = 0.95 Å y '
+        'ΔV = 8.0 kcal/mol, T_WKB(H) = 4.15 × 10⁻⁹ (21.1× sobre 1.97 × 10⁻¹⁰ en 1.10 Å), '
+        'mientras u_b(H) = 4.23 da κ_tun(H) = 2.47, κ_tun(D) = 1.50 y κ_H / κ_D = 1.65 sin ZPE.'
+    ),
+    'bridge_es': (
+        'Contexto interdisciplinario (no modelado aquí): el prime editing ha corregido variantes '
+        'de CFTR en organoides humanos y epitelio respiratorio (Bulcaen et al. 2024, DOI '
+        '10.1016/j.xcrm.2024.101544). Si el efecto túnel participa en enzimas editoras es una '
+        'pregunta no probada fuera de este modelo 1D, y nada aquí es asesoría médica.'
+    ),
+    'act1_dropcap_es': (
+        'En la Universidad de Göttingen en 1928, el joven físico teórico George Gamow examinó '
+        'una observación experimental del laboratorio nuclear de Ernest Rutherford que la '
+        'mecánica clásica no lograba explicar. Las partículas alfa que escapaban del uranio '
+        'radiactivo portaban apenas cuatro millones de electronvoltios de energía cinética, '
+        'aunque la colina eléctrica repulsiva alrededor del núcleo superaba los veinticinco '
+        'millones. Clásicamente, cruzar esa colina parecía tan imposible como ver una esfera de '
+        'madera subir sin impulso un puerto de montaña. Apoyándose en la mecánica ondulatoria '
+        'de Erwin Schrödinger, Gregor Wentzel, Hendrik Kramers y Léon Brillouin ofrecieron a '
+        'Gamow una herramienta nueva. Mostró así que una onda de materia atraviesa una barrera '
+        'estrecha de energía. Tres décadas después, la fisicoquímica preguntó si núcleos ligeros '
+        'de hidrógeno también cruzan barreras químicas a temperatura corporal en vez de remontar '
+        'la cima. Hoy ese modelo ondulatorio guía pruebas cuantitativas de transferencia de '
+        'protones y de hidruro en solución y en enzimas.'
+    ),
+    'act1_body_es': (
+        'Como la acción de Wentzel–Kramers–Brillouin (WKB) escala con la raíz cuadrada de la '
+        'masa, un protón —con longitud de onda térmica cercana a un ángstrom a 310 K— penetra '
+        'una barrera estrecha con menor atenuación que núcleos pesados (Gamow 1928, DOI '
+        '10.1007/BF01343196). En 1956 Rudolph Marcus formuló la reorganización del solvente '
+        '(DOI 10.1063/1.1742723), y en 1959 Ronald Bell derivó el factor parabólico de cresta '
+        '(DOI 10.1039/TF9595500001). En 1963 Per-Olov Löwdin sugirió tautómeros en ADN (DOI '
+        '10.1103/RevModPhys.35.724), y Klinman con Kohen revisaron efectos isotópicos en '
+        'enzimas (DOI 10.1146/annurev-biochem-051710-133623; 9 citas de apoyo y 1 contrastante).'
+    ),
+    'act1_stakes_es': (
+        'Distinguir penetración de barrera y activación térmica exige separar tres cantidades. '
+        'Primero, la pérdida de energía vibracional de punto cero en un enlace carbono–hidrógeno '
+        'ya produce una razón hidrógeno/deuterio cercana a seis o siete a temperatura corporal '
+        'sin efecto túnel. Segundo, la transmisión WKB basal cambia varios órdenes de magnitud '
+        'entre isótopos, mientras a 310 K el cruce térmico ocurre cerca de la cima parabólica. '
+        'Tercero, la fórmula no truncada de Bell vale solo mientras su curvatura adimensional '
+        'permanezca debajo de dos pi.'
+    ),
+    'pullquote_es': (
+        '"En el modelo parabólico 1D a 8.0 kcal/mol, estrechar 0.15 Å —de 1.10 Å a 0.95 Å— '
+        'eleva 21.1 veces la transmisión basal WKB del protio."'
+    ),
+    'act2_analogy_es': (
+        'Párate junto al muro entre dos cuartos silenciosos mientras suena un tono grave al '
+        'lado. La mampostería gruesa bloquea el sonido. Si la cambias por un panel delgado de '
+        'tablaroca, parte de la onda acústica pasa directo a tu cuarto y crece conforme se '
+        'adelgaza. La analogía termina en la probabilidad cuántica: la tablaroca transmite '
+        'vibraciones clásicas de aire, mientras la onda de Schrödinger fija la probabilidad de '
+        'hallar un protón indivisible al otro lado.'
+    ),
+    'act2_plain_primer_es': (
+        'Abre el cajón Deep Lab de abajo. Dos controles manejan la calculadora parabólica 1D a '
+        '310 Kelvin asumidos. El Ancho Parabólico de Barrera va de 0.85 a 1.40 ángstroms y la '
+        'Altura Efectiva de Barrera va de 4.0 a 10.0 kilocalorías por mol. Reducir el Ancho '
+        'Parabólico de Barrera de 1.10 a 0.95 ángstroms con 8.0 kilocalorías por mol multiplica '
+        'veintiún veces la transmisión basal del protio. Subir la Altura Efectiva de Barrera '
+        'frena el cruce basal pero agudiza la cima y eleva el factor de Bell.'
+    ),
+    'act2_intuition_es': (
+        'Modelamos la barrera entre ±Δx/2 como V(x) − E = ΔV [1 − (2x / Δx)²] con constantes '
+        'CODATA-2022 y masas de átomo libre m_H = 1.007825 u y m_D = 2.014102 u. Integrar '
+        '2 S_E / ℏ = (2/ℏ) ∫ √(2m [V(x) − E]) dx entrega (π Δx / (2ℏ)) √(2m ΔV) y '
+        'T_WKB(m) = exp(−2 S_E / ℏ). En Δx = 0.95 Å y ΔV = 8.0 kcal/mol, 2 S_E / ℏ vale 19.30 '
+        'para protio y 27.28 para deuterio, dando T_WKB(H) = 4.15 × 10⁻⁹ y T_WKB(D) = 1.41 × '
+        '10⁻¹², a menos de cinco partes por millón de la expresión de Kemble–Hill–Wheeler.'
+    ),
+    'act2_deepening_es': (
+        'A T = 310 K asumida, el peso de Boltzmann favorece energías cercanas a la cresta, con '
+        'ω_b = 2 √(2 ΔV / m) / Δx (ν̃_b = 910.9 cm⁻¹ para protio en el valor inicial). Ronald '
+        'Bell (1959, DOI 10.1039/TF9595500001) mostró que para una parábola no truncada con '
+        'u_b = ℏ ω_b / (k_B T) < 2π el factor térmico es κ_tun = (u_b / 2) / sin(u_b / 2). En '
+        '0.95 Å y 8.0 kcal/mol, u_b(H) = 4.23 da κ_tun(H) = 2.47 y u_b(D) = 2.99 da '
+        'κ_tun(D) = 1.50 (κ_H / κ_D = 1.65; el truncamiento finito reduce κ_tun cerca de cuatro '
+        'por ciento en u_b = 5.28). La reorganización de Marcus λ alinea antes los pozos '
+        '(DOI 10.1063/1.1742723).'
+    ),
+    'act4_human_ai_es': (
+        'Más allá de parábolas 1D, la fisicoquímica simula rutas multidimensionales con '
+        'integrales de trayectoria y paquetes abiertos como NetKet 3 (netket/netket, '
+        'https://github.com/netket/netket, Vicentini et al. 2022, DOI '
+        '10.21468/SciPostPhysCodeb.7), QuTiP y PySCF. Ninguno se ejecutó aquí; el verificador '
+        'stdlib recalcula las fórmulas 1D WKB y Bell con citas revisadas en Scite '
+        '(DOI 10.1162/qss_a_00146).'
+    ),
+    'act4_deepening_es': (
+        'Cómo modulan las vibraciones proteicas la distancia donador–aceptor en enzimas sigue '
+        'en estudio (Klinman & Kohen 2013, DOI 10.1146/annurev-biochem-051710-133623). Los '
+        'cálculos de instantones comparan geometrías comprimidas frente a energía de punto cero '
+        'y preorganización electrostática.'
+    ),
+    'disc_body_es': (
+        'Combinando la integral WKB de Gamow (DOI 10.1007/BF01343196) con el factor parabólico '
+        'de Bell (DOI 10.1039/TF9595500001) y el estudio de Löwdin (DOI '
+        '10.1103/RevModPhys.35.724), este folio calcula transmisión 1D manteniendo la edición '
+        'genética (Bulcaen et al. 2024, DOI 10.1016/j.xcrm.2024.101544) como contexto externo.'
+    ),
+    'steps_es': [
+        'Etapa 1 (Reorganización de Marcus λ): Fluctuaciones del solvente alinean niveles donador y aceptor (Marcus 1956, DOI 10.1063/1.1742723).',
+        'Etapa 2 (Estrechamiento Δx): Reducir Δx de 1.10 Å a 0.95 Å con ΔV = 8.0 kcal/mol sube T_WKB(H) 21.1×, de 1.97 × 10⁻¹⁰ a 4.15 × 10⁻⁹.',
+        'Etapa 3 (Factor de Bell κ_tun): Con ν̃_b = 910.9 cm⁻¹ y T = 310 K asumida, u_b(H) = 4.23 da κ_tun(H) = 2.47 (DOI 10.1039/TF9595500001).',
+        'Etapa 4 (Escalamiento Isotópico): El deuterio (2.0141 u) baja u_b(D) a 2.99 y κ_tun(D) a 1.50, dando κ_H / κ_D = 1.65 sin punto cero.',
+    ],
+    'rules_es': [
+        'Para la parábola truncada 1D V(x)-E = Delta V*(1-(2x/Delta x)^2), evalúa 2*S_E/hbar = pi*Delta x*sqrt(2*m*Delta V)/(2*hbar) y T_WKB = exp(-2*S_E/hbar) en unidades SI CODATA-2022.',
+        'Aplica Bell (1959) kappa_tun = (u_b/2)/sin(u_b/2) con u_b = hbar*omega_b/(k_B*T) y omega_b = 2*sqrt(2*Delta V/m)/Delta x en 0 <= u_b < 2*pi, rechazando u_b >= 2*pi.',
+        'Separa T_WKB(H)/T_WKB(D) basal, kappa_H/kappa_D térmica de Bell y el efecto isotópico total, pues la pérdida de punto cero C-H por sí misma da cerca de 6.5-7 a 300-310 K.',
+    ],
+    'walkthrough_es': [
+        'Experimento 1 (Compresión Δx): Mueve Δx de 1.10 Å a 0.95 Å en ΔV = 8.0 kcal/mol; T_WKB(H) sube 21.1× y κ_tun(H) pasa de 1.89 a 2.47.',
+        'Experimento 2 (Cresta Aguda): Sube ΔV a 10.0 kcal/mol en Δx = 0.85 Å (u_b(H) = 5.28 < 2π) para alcanzar κ_tun(H) = 5.51 y κ_H / κ_D = 2.82.',
+        'Experimento 3 (Barrera Ancha): Ajusta Δx a 1.40 Å y ΔV a 4.0 kcal/mol (u_b(H) = 2.03) para ver κ_tun(H) bajar a 1.19 y κ_H / κ_D a 1.09.',
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Filtración Ondulatoria en un Panel Delgado',
+        'analogy_sub': 'Estrechar la barrera eleva exponencialmente la amplitud transmitida',
+        'force_a_title': 'Ancho Parabólico de Barrera (Δx)',
+        'force_a_sub': 'Tramo entre puntos de retorno (0.85–1.40 Å) en la acción WKB',
+        'force_b_title': 'Altura Efectiva de Barrera (ΔV)',
+        'force_b_sub': 'Cresta (4.0–10.0 kcal/mol) que fija atenuación y curvatura',
+        'threshold_title': 'Ventana de Curvatura de Bell (0 < u_b < 2π a 310 K)',
+        'threshold_pass': 'u_b ≥ 4.0: corrección parabólica moderada (κ_tun ≥ 2.20, modelo)',
+        'threshold_fail': 'Barrera ancha o baja (u_b < 4.0): cruce térmico casi clásico',
+    },
+    'sidenote_1_es': {
+        'body': (
+            'Bajo los supuestos declarados (parábola de Bell 0 < u_b < 2π, masas libres 1.0078 u '
+            'y 2.0141 u, T = 310 K), Δx = 0.95 Å y ΔV = 8.0 kcal/mol dan u_b(H) = 4.23 '
+            '(κ_tun = 2.47), u_b(D) = 2.99 (κ_tun = 1.50) y κ_H / κ_D = 1.65.'
+        ),
+        'kicker': 'NOTA LATERAL P.05-A · FACTOR PARABÓLICO DE BELL Y CRUCE',
+    },
+    'sidenote_2_es': {
+        'body': (
+            'La pérdida semiclásica de energía vibracional de punto cero en un enlace C–H '
+            'produce por sí misma una razón H/D cercana a 6.5–7 a 300–310 K sin efecto túnel; '
+            'valores bastante mayores sugieren tunelamiento (Klinman & Kohen 2013, DOI '
+            '10.1146/annurev-biochem-051710-133623).'
+        ),
+        'kicker': 'NOTA LATERAL P.05-B · PUNTO CERO VS. EFECTO TÚNEL',
+    },
 }

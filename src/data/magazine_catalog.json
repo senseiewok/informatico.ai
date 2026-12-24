@@ -5010,121 +5010,115 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "Gamow 1928 · Marcus 1956 · DOI 10.1103/RevModPhys.35.724",
-          "bridge": "WKB Proton Tunneling ↔ CFTR 1717-1G>A Base Editing",
+          "benchmarks": "Gamow 1928 · Bell 1959 · DOI 10.1103/RevModPhys.35.724",
+          "bridge": "1D Parabolic WKB Tunneling ↔ Enzymatic Isotope Context",
           "identifier": "P.05 · Quantum & Chemical Physics",
-          "kernels": "WKB T ~ exp(−2∫√(2m(V−E))dx/ℏ) · KIE = 6.84"
+          "kernels": "T_WKB = exp(−πΔx√(2mΔV)/(2ℏ)) · κ_tun = (u_b/2)/sin(u_b/2)"
         },
         "current_edition": "REV 1.1",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-02",
         "folio_id": "P.05",
-        "governing_law": "T_WKB ~ exp(−2/ℏ ∫√(2m(V−E))dx) · k_H/k_D = 6.84",
+        "governing_law": "T_WKB ~ exp(−2/ℏ ∫√(2m(V−E))dx) · κ_tun = (u_b/2)/sin(u_b/2)",
         "governing_law_latex": "T_{\\mathrm{WKB}} \\sim \\exp\\left(-\\frac{2}{\\hbar}\\int \\sqrt{2m(V(x)-E)}\\,dx\\right), \\\\ \\kappa_{\\mathrm{tun}} = \\frac{u_b / 2}{\\sin(u_b / 2)}",
-        "kernel_verdict": "Not independently verified",
-        "kernel_verdict_es": "Sin verificación independiente",
+        "kernel_verdict": "Checked against stdlib parabolic WKB & Bell script",
+        "kernel_verdict_es": "Comprobado con el script stdlib parabólico WKB y Bell",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
-        "reading_time": "22 MIN READ",
+        "primary_kernel": "skills/physics/p05/verify_p05_wkb_bell_tunneling.py",
+        "reading_time": "18 MIN READ",
         "readouts": [
           {
-            "label": "Tunneling Coupling Efficiency",
-            "value": "0.88 (WT-Coupled)"
+            "label": "WKB Parabolic Transmission T_WKB(H)",
+            "value": "4.15 × 10⁻⁹ (Δx = 0.95 Å, model)"
           },
           {
-            "label": "Kinetic Isotope Ratio k_H/k_D",
-            "value": "6.84 (WKB model value)"
+            "label": "Bell Tunneling Factor κ_tun(H)",
+            "value": "2.47 (u_b = 4.23 at 310 K, model)"
           },
           {
-            "label": "Barrier Width Δx",
-            "value": "0.52 Å (42× Boost)"
+            "label": "Bell H/D Tunneling Ratio κ_H / κ_D",
+            "value": "1.65 (κ_D = 1.50; ZPE excluded, model)"
           },
           {
-            "label": "Catalytic Regime",
-            "value": "STABLE_COUPLED_CYCLE"
+            "label": "Bell Parabolic Regime",
+            "value": "MODERATE TUNNELING CORRECTION (u_b ≥ 4.0 MODEL)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Bell tunneling factor convergence kappa_tun = 6.84 at 310 K, Marcus reorganization lambda = 22.4 kcal/mol, and CSI 11 53 53 / 13 21 00 laser kinetic cleanroom criteria.",
-            "summary": "REV 1.1 (Redated 2026-11-02): Verified WKB semiclassical tunneling action integral, Bell parabolic correction kappa_tun, and Marcus reorganization energy for engineered TadA-8e adenine base editors rescuing CFTR 1717-1G>A."
+            "opus": "Grounding update (2026-12-24): CODATA-2022 parabolic WKB & Bell (1959) checks; uncomputed claims withdrawn.",
+            "summary": "REV 1.1 (2026-11-02): Parabolic WKB action, Bell factor kappa_tun, and Marcus reorganization context."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified WKB mass-scaling exponent sqrt(2m) and Bell tunneling factor convergence.",
-            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph on WKB proton tunneling, Marcus reorganization, and TadA base-editing catalysis for Class I CFTR mutations."
+            "opus": "Initial WKB mass scaling and Bell parabolic factor.",
+            "summary": "REV 1.0 (2026-11-01): Initial monograph on WKB barrier penetration."
           }
         ],
         "scite": {
           "doi": "10.1103/RevModPhys.35.724",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 694,
+          "fetched_on": "2026-12-24",
+          "citing_publications": 742,
           "supporting": 5,
-          "mentioning": 464,
+          "mentioning": 466,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 694 citing publications (5 supporting, 464 mentioning, 0 contrasting) on quantum proton tunneling in DNA base pairs."
+          "summary": "Scite index entry for Löwdin 1963 (DOI 10.1103/RevModPhys.35.724), checked 2026-12-24 [observed: Scite ML citation classification]: 742 citing publications (5 supporting, 466 mentioning, 0 contrasting), 0 retractions."
         },
         "sidenote_1": {
-          "body": "Because protium has half the mass of deuterium, its imaginary barrier frequency u_b = ℏω_b / (k_B T) is √2 larger, producing a 6.8-fold quantum rate acceleration at 310 K.",
-          "kicker": "SIDENOTE P.05-A · BELL PARABOLIC TUNNELING FACTOR"
+          "body": "Under stated assumptions (Bell parabola 0 < u_b < 2π, masses 1.0078 u and 2.0141 u, T = 310 K), Δx = 0.95 Å and ΔV = 8.0 kcal/mol give u_b(H) = 4.23, κ_tun(H) = 2.47, κ_tun(D) = 1.50, and κ_H / κ_D = 1.65.",
+          "kicker": "SIDENOTE P.05-A · BELL FACTOR & CROSSOVER"
         },
         "sidenote_2": {
-          "body": "Engineered TadA adenine base editors delivered as optimized mRNA + sgRNA functionally rescue Cl- transport in patient-derived 1717-1G>A intestinal organoids and airway epithelia.",
-          "kicker": "SIDENOTE P.05-B · CFTR 1717-1G>A BASE EDITING"
+          "body": "C–H stretch zero-point energy loss by itself yields an estimated H/D ratio of approximately 6.5–7 near 300–310 K; larger ratios suggest tunneling (Klinman & Kohen 2013, DOI 10.1146/annurev-biochem-051710-133623).",
+          "kicker": "SIDENOTE P.05-B · ZPE LIMIT VS. TUNNELING"
         },
         "skill": {
-          "description": "AI-agnostic physics skill for WKB quantum barrier penetration, Bell parabolic tunneling corrections, Marcus reorganization energy, and enzymatic Kinetic Isotope Effects (KIE).",
+          "description": "AI-agnostic physics skill for 1D parabolic WKB penetration, Bell parabolic tunneling factors, and H/D isotope ratio decomposition.",
           "filename": "wkb-quantum-tunneling-catalysis-SKILL.md",
           "name": "wkb-quantum-tunneling-catalysis",
           "rules": [
-            "Compute WKB barrier transmission as T(E) = exp(-2/hbar * integral sqrt(2 m (V(x) - E)) dx) between classical turning points x_1 and x_2.",
-            "Apply the Bell tunneling factor kappa_tun = (u_b / 2) / sin(u_b / 2) with u_b = hbar * omega_b / (k_B T) to Eyring-Kramers transition-state rates.",
-            "Evaluate primary H/D Kinetic Isotope Effects (k_H / k_D) to distinguish quantum proton tunneling from classical over-the-barrier activation."
+            "For 1D parabola V(x)-E = Delta V*(1-(2x/Delta x)^2), compute 2*S_E/hbar = pi*Delta x*sqrt(2*m*Delta V)/(2*hbar) and T_WKB = exp(-2*S_E/hbar) in CODATA-2022 SI units.",
+            "Evaluate Bell (1959) kappa_tun = (u_b/2)/sin(u_b/2) with u_b = hbar*omega_b/(k_B*T) and omega_b = 2*sqrt(2*Delta V/m)/Delta x for 0 <= u_b < 2*pi, rejecting u_b >= 2*pi.",
+            "Separate T_WKB(H)/T_WKB(D), Bell kappa_H/kappa_D, and full H/D ratios, as C-H zero-point energy loss by itself gives roughly 6.5-7 at 300-310 K."
           ]
         },
         "sliders": [
           {
-            "label": "Catalytic Chemical Drive / Barrier Compression",
-            "max": 25.0,
-            "min": 1.0,
-            "step": 0.2,
-            "unit": " k_B T",
-            "value": 18.4
+            "label": "Parabolic Barrier Width (Δx)",
+            "max": 1.4,
+            "min": 0.85,
+            "step": 0.01,
+            "unit": " Å",
+            "value": 0.95
           },
           {
-            "label": "Active-Site Electrostatic Potential V_m",
-            "max": 20.0,
-            "min": -80.0,
-            "step": 1.0,
-            "unit": " mV",
-            "value": -30.0
+            "label": "Effective Barrier Height (ΔV)",
+            "max": 10.0,
+            "min": 4.0,
+            "step": 0.2,
+            "unit": " kcal/mol",
+            "value": 8.0
           }
         ],
         "slug": "p05",
-        "spec_plate": {
-          "body": "Gamow WKB tunneling action integral and Marcus reorganization chamber validating quantum proton-transfer efficiency and TadA-8e base editing for CFTR 1717-1G>A.",
-          "division": "CSI MASTERFORMAT 11 53 53 / 13 21 00",
-          "meta": "Gamow 1928 · Marcus 1956 · DOI 10.1103/RevModPhys.35.724 · ISO 14644-1 Class 5",
-          "title": "Quantum Deaminase Catalysis & Laser Kinetic Isotope Cleanroom"
-        },
         "status_badge": "REDATED REV 1.1",
         "steps": [
-          "Stage 1 (Marcus Environmental Reorganization λ): Thermal fluctuations align solvent and catalytic zinc dipoles to bring donor and acceptor orbitals into degeneracy.",
-          "Stage 2 (Promoting Vibration Donor-Acceptor Compression): Picosecond protein breathing modes compress the hydrogen-bond bridge from 2.90 Å to 2.58 Å (Δx = 0.52 Å).",
-          "Stage 3 (WKB Semiclassical Wave Penetration): Proton wavefunction tunnels through the 16.4 kcal/mol barrier with Bell correction κ_tun = (u_b/2)/sin(u_b/2) and KIE k_H/k_D = 6.84.",
-          "Stage 4 (TadA-8e Adenine Deamination Lock): Converts target adenosine to inosine (read as guanosine), restoring canonical CFTR splicing at 1717-1G>A."
+          "Stage 1 (Marcus λ): Solvent fluctuations align donor and acceptor levels (DOI 10.1063/1.1742723).",
+          "Stage 2 (Width Δx): Narrowing Δx from 1.10 to 0.95 Å at 8.0 kcal/mol raises T_WKB(H) 21.1× to 4.15 × 10⁻⁹.",
+          "Stage 3 (Bell κ_tun): At ν̃_b = 910.9 cm⁻¹ and 310 K, u_b(H) = 4.23 gives κ_tun(H) = 2.47 (DOI 10.1039/TF9595500001).",
+          "Stage 4 (Isotope Mass): Deuterium gives u_b(D) = 2.99 and κ_tun(D) = 1.50, so κ_H / κ_D = 1.65."
         ],
-        "subtitle": "How George Gamow's WKB tunneling action integral, Rudolph Marcus's reorganization energy, and kinetic isotope effects (k_H/k_D = 6.8) govern base-editor deamination of CFTR nonsense and splice mutations.",
-        "title": "Quantum WKB Barrier Penetration, Proton-Coupled Electron Transfer, and Deaminase Base-Editing Catalysis",
+        "subtitle": "How George Gamow's semiclassical barrier integral, Ronald Bell's parabolic tunneling factor, and Rudolph Marcus's reorganization picture frame hydrogen and deuterium transfer across narrow energy barriers.",
+        "title": "Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "word_count": "4,650 WORDS",
-        "headline": "How a proton ghosts through a thinned wall",
-        "headline_es": "El protón que cruza como onda una pared delgada"
+        "word_count": "3,900 WORDS",
+        "headline": "How a proton leaks through a thinned barrier",
+        "headline_es": "El protón que cruza como onda una barrera delgada"
       },
       {
         "category_code": "P",
