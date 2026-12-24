@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 68 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (118 SKILL.md companions, 69 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (119 SKILL.md companions, 70 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -47,7 +47,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Architecture
 
-- [Architecture](https://informatico.ai/architecture/): Seventeen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.
+- [Architecture](https://informatico.ai/architecture/): Nineteen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.
 - [A.01 Funicular Thrust Surfaces in Stone and Timber Shells](https://informatico.ai/architecture/a01/): How a compression-only stone vault stands when its thrust line stays inside the masonry, with a middle-third check and a modeled springer node.
 - [A.02 Reciprocal Timber Gridshells (Nexorades)](https://informatico.ai/architecture/a02/): How bolt-free reciprocal timber frames, where each beam rests on its neighbor, turn shell thrust into local bending and span large roofs with short pieces.
 - [A.03 Double-Skin Facades and Buoyancy Stack Ventilation](https://informatico.ai/architecture/a03/): How the thermosiphon stack effect and solar shading inside multi-story ventilated glass cavities could reduce cooling loads, in a stack-draft model.
@@ -66,6 +66,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.16 Dynamic Relaxation for Cable Nets](https://informatico.ai/architecture/a16/): How a cable net's shape is found by letting it settle, with kinetic damping and a time-step limit, worked on a model net. An explanation, not a design method.
 - [A.17 Elastic Timber Gridshells and Interlayer Slip](https://informatico.ai/architecture/a17/): How thin timber laths bend onto a curved dome while sliding freely and stiffen after shear blocks clamp the layers; an explanation, not a design method.
 - [A.18 Shaded Courtyard Streets vs. Glass Avenues](https://informatico.ai/architecture/a18/): How street-canyon aspect ratio, matte walls, mirror down-bounce and night sky view shape pedestrian radiant heat; an explanation, not a design method.
+- [A.19 Woven Bamboo and Timber Wind Joints and Ductile Fuses](https://informatico.ai/architecture/a19/): How woven lashings and slender pins flex in wind gusts before hollow bamboo culms split, in a simplified frame model; explanation, not a design method.
 
 ## Physics
 

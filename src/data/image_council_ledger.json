@@ -1360,6 +1360,28 @@
         "text_gate": "tools/check_plate_text.py a18 (glm-ocr:q8_0): 0 with text read; full-size inspection found none",
         "note": "Volume VII Folio A.18 studio plate (2026-12-20)"
       }
+    },
+    {
+      "plate_id": "a19",
+      "path": "src/plates/a19.jpg",
+      "pillar": "architecture",
+      "order": 19,
+      "genre": "experimental-test-rig",
+      "plate_kind": "conceptual_plate_v",
+      "governing_specification": "Three-quarter architectural view inside an open-sided coastal timber wind-testing pavilion at blue-hour dusk showing a full-scale golden Guadua bamboo post and sawn teak timber beam lashed with a diamond rattan cross-weave, tapered hardwood dowel pin, and diagonal bamboo knee brace with silver-teal wind-tunnel mist streamlines",
+      "caption": "Conceptual Vision Plate A.19-V (Imagining What It Would Look Like) · AI-generated illustration of a full-scale golden bamboo post and sawn teak beam bound with a diamond rattan cross-weave, hardwood pin, and diagonal bamboo knee brace inside a dusk wind-testing bay with mist streamlines: a loose architectural picture of flexible woven joinery. It is not a built shelter, wind-tunnel test, or structural design specification.",
+      "human_perceptual_grounding": "active_wind_test_bay_bamboo_rattan_teak_blue_hour_zero_text",
+      "winning_engine": "antigravity-image-generator-pro (1344x756 -> 1280x720 JPEG markers stripped)",
+      "resolution": "1280x720",
+      "bytes": 175807,
+      "zero_baked_text_verified": true,
+      "ocr_status": "NONE",
+      "sha256": "013d90fbbb5559eb46ad5c683cf673acb0fb1d2ea6dc94cd66f2db5c34f43d5f",
+      "generation": {
+        "selection": "Genre 5 experimental-test-rig full-scale coastal wind-testing bay (2026-12-24, anti-pedestal diversity vs A.18 architecture-nature); visual inspection + EXIF/APP1-15 strip + check_plate_text.py verified zero text",
+        "text_gate": "tools/check_plate_text.py a19 (glm-ocr:q8_0): 0 with text read; full-size inspection found none",
+        "note": "Volume VII Folio A.19 studio plate (2026-12-24)"
+      }
     }
   ]
 }

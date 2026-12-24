@@ -3106,28 +3106,53 @@ function e14(pg) {
   let weather = "damp"; // "dry" | "damp" | "monsoon"
   let slideOffset = 0;
 
+  // Closed-form E.14 model presets matching verify_e14_unsaturated_suction.py (z = 2.0 m):
+  // dry: clean sand (psi = 40.0 kPa, beta = 36.0 deg, alpha_vG = 0.145, n = 2.68, gamma = 18.0, c' = 0.0, phi' = 32.0 deg) -> S_e = 0.052, sigma^s = -2.08 kPa, FS = 0.936
+  // damp: silty loam (psi = 24.0 kPa, beta = 34.0 deg, alpha_vG = 0.02, n = 1.60, gamma = 19.0, c' = 2.0, phi' = 28.0 deg) -> S_e = 0.904, sigma^s = -21.69 kPa, FS = 1.557
+  // monsoon: silty loam storm wetting (psi = 2.0 kPa, beta = 34.0 deg, same silty-loam parameters) -> S_e = 0.998, sigma^s = -2.00 kPa, FS = 0.962
+  function evalPreset(cfg) {
+    const m = 1.0 - 1.0 / cfg.n;
+    const se = cfg.psi <= 0.0 ? 1.0 : Math.pow(1.0 + Math.pow(cfg.alpha * cfg.psi, cfg.n), -m);
+    const sigmaS = cfg.psi <= 0.0 ? 0.0 : -se * cfg.psi;
+    const bRad = (cfg.beta * Math.PI) / 180.0;
+    const pRad = (cfg.phi * Math.PI) / 180.0;
+    const denom = cfg.gamma * 2.0 * Math.sin(bRad) * Math.cos(bRad);
+    const fs = Math.tan(pRad) / Math.tan(bRad) + (cfg.c - sigmaS * Math.tan(pRad)) / denom;
+    return {
+      ...cfg,
+      se,
+      sigmaS,
+      sigmaText: Math.abs(sigmaS) < 0.005 ? "0.00" : sigmaS.toFixed(2).replace("-", "−"),
+      fs,
+    };
+  }
+
+  const PRESETS = {
+    dry: evalPreset({ psi: 40.0, beta: 36.0, alpha: 0.145, n: 2.68, gamma: 18.0, c: 0.0, phi: 32.0, labelEn: "DRY RAVELING", labelEs: "DESGRANADO" }),
+    damp: evalPreset({ psi: 24.0, beta: 34.0, alpha: 0.02, n: 1.60, gamma: 19.0, c: 2.0, phi: 28.0, labelEn: "CAPILLARY HOLD", labelEs: "SUCCIÓN CAPILAR" }),
+    monsoon: evalPreset({ psi: 2.0, beta: 34.0, alpha: 0.02, n: 1.60, gamma: 19.0, c: 2.0, phi: 28.0, labelEn: "SLOPE SLIP", labelEs: "DESLIZAMIENTO" }),
+  };
+
   function stats() {
-    if (weather === "dry") return { fs: 0.88, suction: 0, sat: 0.05, labelEn: "RAVELING", labelEs: "DESGRANADO" };
-    if (weather === "damp") return { fs: 1.48, suction: 16.5, sat: 0.42, labelEn: "CAPILLARY GLUE", labelEs: "SUCCIÓN CAPILAR" };
-    return { fs: 0.78, suction: 0, sat: 0.98, labelEn: "LANDSLIDE!", labelEs: "¡DESLIZAMIENTO!" };
+    return PRESETS[weather];
   }
 
   function syncInsight() {
     const st = stats();
     if (weather === "dry") {
       pg.setInsight(
-        `Dry sand has zero water-bridge suction (FS = ${st.fs.toFixed(2)}): steep grains roll downhill without capillary glue.`,
-        `La arena seca no tiene puentes de agua (FS = ${st.fs.toFixed(2)}): los granos sueltos ruedan ladera abajo sin succión capilar.`
+        `Dry clean sand (ψ = ${st.psi.toFixed(1)} kPa at 36°): water bridges snap (S_e = ${st.se.toFixed(3)}, σ^s = ${st.sigmaText} kPa), leaving model FS = ${st.fs.toFixed(3)} (< 1.0).`,
+        `Arena limpia seca (ψ = ${st.psi.toFixed(1)} kPa a 36°): los puentes se rompen (S_e = ${st.se.toFixed(3)}, σ^s = ${st.sigmaText} kPa) y el FS del modelo cae a ${st.fs.toFixed(3)} (< 1.0).`
       );
     } else if (weather === "damp") {
       pg.setInsight(
-        `Gentle dampness forms concave water menisci between sand grains (${st.suction} kPa suction, FS = ${st.fs.toFixed(2)}) — pulling the slope tightly together like glue!`,
-        `La humedad suave forma meniscos de agua entre granos (${st.suction} kPa de succión, FS = ${st.fs.toFixed(2)}): actúan como pegamento capilar.`
+        `Damp silty loam (ψ = ${st.psi.toFixed(1)} kPa at 34°): concave menisci hold S_e = ${st.se.toFixed(3)} and σ^s = ${st.sigmaText} kPa, giving model FS = ${st.fs.toFixed(3)} (explanatory, not for design).`,
+        `Franco limoso húmedo (ψ = ${st.psi.toFixed(1)} kPa a 34°): los meniscos sostienen S_e = ${st.se.toFixed(3)} y σ^s = ${st.sigmaText} kPa, con FS = ${st.fs.toFixed(3)} (modelo explicativo).`
       );
     } else {
       pg.setInsight(
-        `Monsoon rain fills every air pore, destroying capillary glue (FS = ${st.fs.toFixed(2)}) — the saturated hillside slides down along the slip arc!`,
-        `La lluvia monzónica llena cada poro y borra el pegamento capilar (FS = ${st.fs.toFixed(2)}): la ladera saturada se desliza por el arco de falla.`
+        `Storm wetting in silty loam (ψ = ${st.psi.toFixed(1)} kPa at 34°): σ^s weakens to ${st.sigmaText} kPa and model FS drops to ${st.fs.toFixed(3)} (< 1.0) while pores remain unsaturated.`,
+        `Humedecimiento por lluvia en franco limoso (ψ = ${st.psi.toFixed(1)} kPa a 34°): σ^s baja a ${st.sigmaText} kPa y el FS cae a ${st.fs.toFixed(3)} (< 1.0) aún sin saturarse.`
       );
     }
   }
@@ -3265,17 +3290,17 @@ function e14(pg) {
     }
 
     // Right bottom: Stability FS panel (y: 226..370)
-    drawPanel(pg, 512, 226, 214, 144, pg.L("SLOPE STABILITY", "ESTABILIDAD"));
-    pg.text(`FS = ${st.fs.toFixed(2)}`, 619, 286, {
+    drawPanel(pg, 512, 226, 214, 144, pg.L("SLOPE STABILITY (MODEL)", "ESTABILIDAD (MODELO)"));
+    pg.text(`FS = ${st.fs.toFixed(3)}`, 619, 286, {
       align: "center",
       size: 24,
       weight: "700",
       font: "mono",
       color: st.fs >= 1 ? pal.verdigris : pal.minium,
     });
-    pg.text(pg.L(`Suction: ${st.suction} kPa`, `Succión: ${st.suction} kPa`), 619, 308, {
+    pg.text(pg.L(`ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`, `ψ = ${st.psi.toFixed(0)} kPa · σ^s = ${st.sigmaText} kPa`), 619, 308, {
       align: "center",
-      size: 11,
+      size: 10.5,
       font: "mono",
       color: pal.slate,
     });

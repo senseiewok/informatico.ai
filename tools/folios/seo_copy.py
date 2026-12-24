@@ -233,6 +233,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Calles de Patio Encaladas vs. Avenidas Vítreas",
         "Cómo la proporción del cañón urbano, los muros mates, el rebote espejo y la visión de cielo rigen el calor radiante; explicación, no método de diseño.",
     ),
+    "a19": (
+        "Woven Bamboo and Timber Wind Joints and Ductile Fuses",
+        "How woven lashings and slender pins flex in wind gusts before hollow bamboo culms split, in a simplified frame model; explanation, not a design method.",
+        "Juntas Tejidas de Bambú y Madera ante el Viento",
+        "Cómo los amarres tejidos y pasadores esbeltos ceden ante ráfagas antes de rajar el bambú hueco, en un modelo de marco; explicación, no método de diseño.",
+    ),
     # ---- Pillar III: Physics
     "p01": (
         "Fluctuation–Dissipation and Allosteric Gating Energy",
@@ -439,9 +445,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "architecture": (
         "Architecture Essays: Vaults, Color & Facades | Informatico.ai",
-        "Seventeen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
+        "Nineteen interactive essays on architecture: stone vaults, timber gridshells, thin concrete shells, Barragán's color and radiative sky-cooling roofs.",
         "Ensayos de Arquitectura: Bóvedas, Color y Fachadas | Informatico.ai",
-        "Diecisiete ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
+        "Diecinueve ensayos interactivos de arquitectura: bóvedas de piedra, retículas, cascarones delgados, color de Barragán y techos de enfriamiento pasivo.",
     ),
     "physics": (
         "Physics Essays: F1 Aero, Color & Waves | Informatico.ai",

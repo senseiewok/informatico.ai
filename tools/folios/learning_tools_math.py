@@ -1906,7 +1906,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                               'correct': True},
                              {'id': 'c',
                               'label_en': 'Yes, but only if the kissing number is 24',
-                              'label_es': 'Sí, pero solo si el número de beso es 24',
+                              'label_es': 'Sí, pero solo si el número de contacto es 24',
                               'correct': False}],
                  'explain_en': 'The degree-5 bound in dimension 4 is 0.672477, while the D_4 lattice density '
                                'is approximately 0.616850. This leaves a gap of about 9.02%.',
@@ -1927,7 +1927,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                       {'id': 'kissing-number',
                        'symbol': 'τ',
                        'term_en': 'Kissing Number',
-                       'term_es': 'Número de Beso',
+                       'term_es': 'Número de Contacto (o de Beso)',
                        'plain_en': 'The maximum number of spheres that can touch a single central sphere at '
                                    'the same time.',
                        'plain_es': 'El número máximo de esferas que pueden tocar a una esfera central al '
@@ -1994,7 +1994,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                                'correct': False},
                                               {'id': 'c',
                                                'label_en': 'Yes, because the kissing number is 24',
-                                               'label_es': 'Sí, porque el número de beso es 24',
+                                               'label_es': 'Sí, porque el número de contacto es 24',
                                                'correct': False}],
                             'step3_explain_en': 'A bound only proves optimality if it matches the lattice '
                                                 'density exactly. Since 0.672477 > 0.616850, there is still '
@@ -2034,7 +2034,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',
                            'question_en': 'Which of these dimensions has a settled kissing number but an '
                                           'open packing density optimality?',
-                           'question_es': '¿Cuál de estas dimensiones tiene un número de beso ya resuelto '
+                           'question_es': '¿Cuál de estas dimensiones tiene un número de contacto ya resuelto '
                                           'pero una optimalidad de densidad de empaquetamiento abierta?',
                            'choices': [{'id': 'a',
                                         'label_en': 'Dimension 4',
@@ -2051,7 +2051,7 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                            'explain_en': 'Musin (2008) settled the kissing number for dimension 4 at τ_4 = '
                                          '24, but whether the D_4 lattice is the densest packing remains '
                                          'open.',
-                           'explain_es': 'Musin (2008) resolvió el número de beso para la dimensión 4 en τ_4 '
+                           'explain_es': 'Musin (2008) resolvió el número de contacto para la dimensión 4 en τ_4 '
                                          '= 24, pero sigue siendo una pregunta abierta si la red D_4 es el '
                                          'empaquetamiento más denso.'}]},
  'm15': {'slug': 'm15',

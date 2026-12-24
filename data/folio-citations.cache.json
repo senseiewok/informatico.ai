@@ -967,6 +967,14 @@
     "title": "Structural evaluation of Félix Candela’s 8-sided hyperbolic paraboloidal umbrellas",
     "year": 2020
   },
+  "doi:10.1016/j.engstruct.2021.112496": {
+    "fetched": "2026-12-24",
+    "first_author": "Yurrita",
+    "found": true,
+    "journal": "Engineering Structures",
+    "title": "On the need of distinguishing ductile and brittle failure modes in timber connections with dowel-type fasteners",
+    "year": 2021
+  },
   "doi:10.1016/j.engstruct.2022.114577": {
     "fetched": "2026-11-21",
     "first_author": "Wang",
@@ -2350,6 +2358,14 @@
     "journal": "The Quarterly Journal of Mathematics",
     "title": "ON THE ESTIMATION OF <i>N</i>(σ, <i>T</i>)",
     "year": 1940
+  },
+  "doi:10.1098/rsif.2021.0913": {
+    "fetched": "2026-12-24",
+    "first_author": "Mouka",
+    "found": true,
+    "journal": "Journal of The Royal Society Interface",
+    "title": "Insight into the behaviour of bamboo culms subjected to bending",
+    "year": 2022
   },
   "doi:10.1098/rsos.192210": {
     "fetched": "2026-12-01",
@@ -4359,6 +4375,14 @@
     "title": "Innovations in dynamic architecture",
     "year": 2015
   },
+  "doi:10.32604/jrm.2019.07647": {
+    "fetched": "2026-12-24",
+    "first_author": "Hong",
+    "found": true,
+    "journal": "Journal of Renewable Materials",
+    "title": "Review on Connections for Original Bamboo Structures",
+    "year": 2019
+  },
   "doi:10.3390/app112311535": {
     "fetched": "2026-12-23",
     "first_author": "Voloshchuk",
@@ -4366,6 +4390,14 @@
     "journal": "Applied Sciences",
     "title": "Simulation and Exergy Analysis of a Refrigeration System Using an Open-Source Web-Based Interactive Tool—Comparison of the Conventional Approach and a Novel One for Avoidable Exergy Destruction Estimation",
     "year": 2021
+  },
+  "doi:10.3390/buildings12020240": {
+    "fetched": "2026-12-24",
+    "first_author": "Rebouças",
+    "found": true,
+    "journal": "Buildings",
+    "title": "Ductile Moment-Resisting Timber Connections: A Review",
+    "year": 2022
   },
   "doi:10.3390/buildings13071794": {
     "fetched": "2026-11-14",
@@ -4382,6 +4414,14 @@
     "journal": "Buildings",
     "title": "Multi-Level Numerical Modelling and Analysis of Tile Vaults",
     "year": 2023
+  },
+  "doi:10.3390/buildings14041126": {
+    "fetched": "2026-12-24",
+    "first_author": "Aniñon",
+    "found": true,
+    "journal": "Buildings",
+    "title": "Advances in Connection Techniques for Raw Bamboo Structures—A Review",
+    "year": 2024
   },
   "doi:10.3390/en16217352": {
     "fetched": "2026-12-23",
@@ -5898,6 +5938,21 @@
     "unclassified": 2,
     "year": 2006
   },
+  "scite:10.1016/j.engstruct.2021.112496": {
+    "citing_publications": 34,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Engineering Structures",
+    "mentioning": 19,
+    "retracted": false,
+    "supporting": 0,
+    "title": "On the need of distinguishing ductile and brittle failure modes in timber connections with dowel-type fasteners",
+    "total_smart_citations": 19,
+    "unclassified": 0,
+    "year": 2021
+  },
   "scite:10.1016/j.ijmecsci.2009.05.003": {
     "citing_publications": 118,
     "contrasting": 0,
@@ -6100,6 +6155,66 @@
     "total_smart_citations": 140,
     "unclassified": 1,
     "year": 2004
+  },
+  "scite:10.1029/2000wr900090": {
+    "citing_publications": 2423,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 2,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Water Resources Research",
+    "mentioning": 1449,
+    "retracted": false,
+    "supporting": 32,
+    "title": "Landslide triggering by rain infiltration",
+    "total_smart_citations": 1537,
+    "unclassified": 54,
+    "year": 2000
+  },
+  "scite:10.1029/2008wr006976": {
+    "citing_publications": 533,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Water Resources Research",
+    "mentioning": 275,
+    "retracted": false,
+    "supporting": 3,
+    "title": "Infinite slope stability under steady unsaturated seepage conditions",
+    "total_smart_citations": 280,
+    "unclassified": 2,
+    "year": 2008
+  },
+  "scite:10.1029/2009wr008646": {
+    "citing_publications": 900,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 3,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Water Resources Research",
+    "mentioning": 595,
+    "retracted": false,
+    "supporting": 10,
+    "title": "A closed‐form equation for effective stress in unsaturated soil",
+    "total_smart_citations": 612,
+    "unclassified": 4,
+    "year": 2010
+  },
+  "scite:10.1029/wr012i003p00513": {
+    "citing_publications": 9108,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 6,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Water Resources Research",
+    "mentioning": 5193,
+    "retracted": false,
+    "supporting": 29,
+    "title": "A new model for predicting the hydraulic conductivity of unsaturated porous media",
+    "total_smart_citations": 5506,
+    "unclassified": 278,
+    "year": 1976
   },
   "scite:10.1038/nature02276": {
     "citing_publications": 388,
@@ -7022,6 +7137,21 @@
     "total_smart_citations": 47,
     "unclassified": 0,
     "year": 1940
+  },
+  "scite:10.1098/rsif.2021.0913": {
+    "citing_publications": 24,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Journal of The Royal Society Interface",
+    "mentioning": 32,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Insight into the behaviour of bamboo culms subjected to bending",
+    "total_smart_citations": 32,
+    "unclassified": 0,
+    "year": 2022
   },
   "scite:10.1098/rspa.1964.0151": {
     "citing_publications": 3324,
@@ -8283,6 +8413,21 @@
     "unclassified": 0,
     "year": 2018
   },
+  "scite:10.1139/t78-029": {
+    "citing_publications": 1873,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Canadian Geotechnical Journal",
+    "mentioning": 734,
+    "retracted": false,
+    "supporting": 11,
+    "title": "The shear strength of unsaturated soils",
+    "total_smart_citations": 829,
+    "unclassified": 83,
+    "year": 1978
+  },
   "scite:10.1145/1568318.1568324": {
     "citing_publications": 2512,
     "contrasting": 0,
@@ -8596,6 +8741,21 @@
     "unclassified": 0,
     "year": 2020
   },
+  "scite:10.2136/sssaj1980.03615995004400050002x": {
+    "citing_publications": 29192,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 4,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Soil Science Society of America Journal",
+    "mentioning": 12825,
+    "retracted": false,
+    "supporting": 106,
+    "title": "A Closed‐form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils",
+    "total_smart_citations": 13476,
+    "unclassified": 541,
+    "year": 1980
+  },
   "scite:10.21468/scipostphyscodeb.4": {
     "citing_publications": 1506,
     "contrasting": 0,
@@ -8663,6 +8823,51 @@
     "total_smart_citations": 1353,
     "unclassified": 39,
     "year": 1995
+  },
+  "scite:10.32604/jrm.2019.07647": {
+    "citing_publications": 118,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Journal of Renewable Materials",
+    "mentioning": 61,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Review on Connections for Original Bamboo Structures",
+    "total_smart_citations": 63,
+    "unclassified": 2,
+    "year": 2019
+  },
+  "scite:10.3390/buildings12020240": {
+    "citing_publications": 44,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Buildings",
+    "mentioning": 8,
+    "retracted": false,
+    "supporting": 1,
+    "title": "Ductile Moment-Resisting Timber Connections: A Review",
+    "total_smart_citations": 9,
+    "unclassified": 0,
+    "year": 2022
+  },
+  "scite:10.3390/buildings14041126": {
+    "citing_publications": 33,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "journal": "Buildings",
+    "mentioning": 12,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Advances in Connection Techniques for Raw Bamboo Structures—A Review",
+    "total_smart_citations": 12,
+    "unclassified": 0,
+    "year": 2024
   },
   "scite:10.3390/en18205433": {
     "citing_publications": 13,
