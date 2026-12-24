@@ -519,7 +519,7 @@ LONGFORM_DATA = {
         'Line)</text>\n'
         '            <text x="278" y="205" font-size="11" fill="var(--tp-minium)">σ = 0.75 '
         '(Crossover E_IH=0.60)</text>\n'
-        '            <text x="565" y="205" font-size="11" fill="currentColor">σ = 1.00 (Prime '
+        '            <text x="668" text-anchor="end" y="205" font-size="11" fill="currentColor">σ = 1.00 (Prime '
         'Number Thm)</text>\n'
         '            <text x="110" y="62" font-size="11" fill="var(--tp-prussian)">Ingham: '
         '3(1-σ)/(2-σ)</text>\n'

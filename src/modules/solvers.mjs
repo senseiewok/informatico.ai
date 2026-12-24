@@ -314,6 +314,7 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
     const folioCat = folioId ? folioId.charAt(0).toUpperCase() : "M";
     const isMathPlate = folioId.charAt(0).toUpperCase() === "M";
 
+    const isPlainChart = Boolean(svg && svg.getAttribute("data-plain-chart") === "1");
     const isTwoPanelCf = Boolean(
       svg && svg.querySelector("#tp-c01-rescue-curve, #tp-c02-pcl-rect, #tp-c03-lnp-1, #tp-c04-surge-curve, #tp-c05-edit-curve, #tp-c06-cosh-curve")
     );
@@ -333,7 +334,8 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       });
 
       // Capture primary schematic curves on folios without custom [data-*] curve handlers so sliders visibly morph them
-      if (!isTwoPanelCf) {
+      // (never on a plain chart: moving a plotted curve off its axes would misstate it).
+      if (!isTwoPanelCf && !isPlainChart) {
         primaryDynamicCurves = Array.from(svg.querySelectorAll("path, polyline")).filter((el) => {
           if (el.getAttribute("data-custom-curve") === "1") return false;
           const stroke = el.getAttribute("stroke") || "";
@@ -901,8 +903,23 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
 
         liveGroup.appendChild(artPossibleGroup);
 
-        // A chart with real axes can opt out: decorative curves over plotted data read as data.
-        if (svg.getAttribute("data-plain-chart") === "1") liveGroup.setAttribute("visibility", "hidden");
+        // A plate that plots quantities keeps only what it plots: always-on decoration over it reads as data.
+        // The lenses a reader switches on (loupe, attractor, quantum) still work.
+        if (isPlainChart) {
+          [harmonicPath, vectorGroup, particleGroup, beaconGroup, hudGroup, choreoGroup].forEach((node) => {
+            node.setAttribute("visibility", "hidden");
+          });
+          const box = svg.viewBox.baseVal;
+          svg.appendChild(createSvgNode("text", {
+            class: "tp-svg-model-label",
+            x: String(box.x + box.width - 26),
+            y: String(box.y + box.height - 3),
+            "text-anchor": "end",
+            "font-size": "7.5",
+            "font-weight": "700",
+            fill: "var(--tp-verdigris)",
+          }, "MODEL DIAGRAM"));
+        }
         svg.appendChild(liveGroup);
       }
     }
@@ -1360,7 +1377,8 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       // their values are not computed from any math folio's mathematics.
       if (!isMathPlate) {
         stepper.appendChild(qWefBtn);
-        stepper.appendChild(knockoutBtn);
+        // On a plain chart the knockout would only relabel hidden decoration, so it is left off.
+        if (!isPlainChart) stepper.appendChild(knockoutBtn);
       }
       stepper.appendChild(resetBtn);
     }
