@@ -8,16 +8,19 @@ PILLAR = 'architecture'
 
 _SCITE_RECORD = {
     'doi': '10.1121/1.1915175',
-    'fetched_on': '2026-11-21',
-    'citing_publications': 217,
+    'fetched_on': '2026-12-23',
+    'citing_publications': 254,
     'supporting': 4,
     'mentioning': 84,
     'contrasting': 0,
     'retracted': False,
     'summary': (
-        'Scite index entry for Eyring, Reverberation Time in "Dead" Rooms (DOI 10.1121/1.1915175), '
-        'checked 2026-11-21: 217 citing publications (4 supporting, 84 mentioning, 0 contrasting) '
-        "and no retraction notice. Does not check this folio's numbers."
+        'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-23; '
+        'Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Eyring, Reverberation Time in "Dead" '
+        'Rooms (DOI 10.1121/1.1915175): 254 citing publications (distinct from 88 classified '
+        'citation statements — 4 supporting, 84 mentioning, 0 contrasting — out of 98 total smart '
+        "citations including 10 unclassified) and no retraction notice. Does not verify this folio's "
+        'untested estimates.'
     ),
 }
 
@@ -28,19 +31,21 @@ FOLIO = {
     'category_code': 'A',
     'title': 'Acoustic Sabin–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
     'subtitle': (
-        "How Wallace Sabine's reverberation law, Carl Eyring's logarithmic absorption, and Manfred Schroeder's "
-        'prime-sequence coffers can be used to design rooms where speech is easier to understand.'
+        'An architectural-acoustics explanation, not a design method: how Sabine decay, Eyring '
+        'logarithmic absorption, and Schroeder prime-sequence coffers model room reverberation.'
     ),
     'date_published': '2026-11-01',
     'date_redated': '2026-11-14',
     'current_edition': 'REV 1.2',
     'status_badge': 'REDATED REV 1.2',
-    'primary_kernel': 'tools/tectonic_verify.py',
+    'primary_kernel': 'tools/folios/architecture/a05.py',
+    'kernel_verdict': 'Not independently verified',
+    'kernel_verdict_es': 'Sin verificación independiente',
     'colophon': {
-        'identifier': 'A.05 · Architectural Acoustics · CSI 09 84 00',
-        'kernels': 'T_60,Eyring = 0.62 s (model) · STI = 0.74 (illustrative)',
-        'benchmarks': 'Model values: V = 2,400 m³, S ≈ 1,075 m², α_bar = 0.44 → Eyring 0.62 s, Sabine 0.82 s',
-        'bridge': 'Quieter, Clearer Rooms',
+        'identifier': 'A.05 · Architectural Acoustics · Teaching Model',
+        'kernels': 'T_60,Eyring = 0.62 s (model) · Linear Surrogates: STI = 0.74, C_50 = +4.8 dB',
+        'benchmarks': 'Assumed V = 2,400 m³, S = 1,075 m², α_bar = 0.44 → Eyring 0.62 s, Sabine 0.82 s',
+        'bridge': 'Reverberation Decay & Phase-Grating Scattering',
     },
     'sliders': [
         {
@@ -61,48 +66,52 @@ FOLIO = {
         },
     ],
     'steps': [
-        'Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Early sound, within about 50 ms, aids speech; '
-        'C_50 = +4.8 dB is an illustrative estimate.',
-        'Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and design wavelength λ_0 = c/f_0, '
-        'well depths d_n = (n² mod p)·λ_0/(2p) scatter reflections.',
-        'Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated panel absorbers; this untested sketch backs 0.8 mm oak veneer with wool (assumed α_bar = 0.44).',
-        'Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): For V = 2,400 m³ and S ≈ 1,075 m², Eyring gives 0.62 s '
-        '(Sabine 0.82 s); STI = 0.74 is a linear estimate, not an MTF value (DOI 10.1121/1.384464).',
+        'Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections within about 50 ms '
+        'aid speech; C_50 = +4.8 dB is an illustrative linear T_60 estimate.',
+        'Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and λ_0 = c/f_0, well depths '
+        'd_n = (n² mod p)·λ_0/(2p) scatter reflections.',
+        'Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated '
+        'panels; this untested sketch assumes α_bar = 0.44.',
+        'Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): Assuming V = 2,400 m³ and S = 1,075 m², Eyring '
+        'estimates 0.62 s (Sabine 0.82 s); STI = 0.74 is a linear estimate, not MTF (DOI 10.1121/1.384464).',
     ],
     'readouts': [
         {'label': 'Eyring Reverberation T_60 (Model)', 'value': '0.62 s (vs 1.85 s illustrative untreated)'},
-        {'label': 'Speech Transmission Index (Illustrative)', 'value': '0.74 (folio target ≥ 0.68)'},
-        {'label': 'Early Clarity Index C_50 (Illustrative)', 'value': '+4.8 dB'},
-        {'label': 'Folio Design Targets (Model)', 'value': 'ILLUSTRATIVE VALUES VS FOLIO TARGETS (NOT MEASURED)'},
+        {'label': 'Speech Transmission Index (Linear Surrogate)', 'value': '0.74 (folio target ≥ 0.68)'},
+        {'label': 'Early Clarity Index C_50 (Linear Surrogate)', 'value': '+4.8 dB'},
+        {'label': 'Folio Targets Note (Fixed Text)', 'value': 'FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)'},
     ],
     'sidenote_1': {
         'kicker': 'SIDENOTE A.05-A · EYRING VS SABINE',
         'body': (
             "In absorptive rooms Sabine's formula predicts longer decay than Eyring's "
-            '-S·ln(1 - α_bar) estimate (Eyring 1930, DOI 10.1121/1.1915175) under a diffuse-field assumption.'
+            '-S·ln(1 - α_bar) estimate (Eyring 1930, DOI 10.1121/1.1915175) in a diffuse field.'
         ),
     },
     'sidenote_2': {
-        'kicker': 'SIDENOTE A.05-B · SPECIFICATION PLATE · CSI 09 84 00',
+        'kicker': 'SIDENOTE A.05-B · CSI 09 84 00 CONCEPT NOTE (NOT A SPEC)',
         'body': (
-            'Untested design proposal: 0.8 mm perforated oak coffers at 4 mm pitch over mineral wool '
-            '(cf. Maa 1998, DOI 10.1121/1.423870), targeting about NRC = 0.85; EN 13501-1 fire rating not yet tested.'
+            'Untested concept sketch, not a spec or real design: 0.8 mm perforated oak coffers over '
+            'mineral wool (cf. Maa 1998, DOI 10.1121/1.423870); acoustic and fire ratings are not yet tested.'
         ),
     },
     'skill': {
         'filename': 'tectonic-acoustics-sabine-eyring-SKILL.md',
         'name': 'tectonic-acoustics-sabine-eyring',
         'description': (
-            'AI-agnostic architectural acoustics skill for Sabine/Eyring reverberation, Schroeder QRD '
-            'coffered vaults, and the IEC 60268-16 Speech Transmission Index (STI).'
+            'Explanatory architectural-acoustics companion for Sabine and Eyring decay, Schroeder QRD '
+            'diffusers, and linear clarity surrogates. Explanation only, not a design method.'
         ),
         'rules': [
-            'Estimate SI-unit Sabine T_60 = 0.161 V / A and Eyring logarithmic decay '
-            'T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (after Eyring 1930, DOI 10.1121/1.1915175) for volume V and area S.',
-            'Size Schroeder diffuser wells for prime p via d_n = (n^2 mod p) * c / (2 p f_0) '
-            'under curved vaults (Schroeder 1979, DOI 10.1121/1.382601).',
-            "Apply the folio's own targets of STI >= 0.68 and noise <= NC-28 as model caveats, "
-            'not requirements of IEC 60268-16 or ISO 3382-1.',
+            'Scope caveat (untested, not verified) — explanation only, not an architectural or '
+            'room-acoustics design method; none of its numbers may be used on a real room or structure.',
+            'Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, '
+            'alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) '
+            'estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are linear '
+            'T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.',
+            'Schroeder wells and fixed readout — prime-p depths d_n = (n^2 mod p) * c / (2 p f_0) follow '
+            'DOI 10.1121/1.382601; Slider 2 (odd 5..23, composite 9, 15, 21) updates its p label and '
+            'schematic 3D wave/lens amplitude without changing T_60, while Readout 4 is fixed text.',
         ],
     },
     'revisions': [
@@ -146,47 +155,58 @@ FOLIO = {
     'governing_law_latex': r"T_{60} = \frac{0.161\,V}{-S\ln(1 - \alpha)}, \\ \mathrm{STI} = 0.74",
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,650 WORDS',
-    'scite': _SCITE_RECORD,
+    'reading_time': '19 MIN READ',
+    'word_count': '3,850 WORDS',
+    'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,650 WORDS',
-    'scite': _SCITE_RECORD,
-    'act1_title': "Act I — Wallace Sabine's Cushions at Harvard and the Physics of Clear Speech",
+    'reading_time': '19 MIN READ',
+    'word_count': '3,850 WORDS',
+    'scite': dict(_SCITE_RECORD),
+    'why_it_matters': (
+        'Listening in an echoey room feels like reading through fogged glasses: early reflections may '
+        'support each syllable while late echoes blur consonants, though background noise also limits speech.'
+    ),
+    'act1_title': "Act I — Wallace Sabine's Cushions at Harvard and Reverberant Speech",
     'act1_dropcap': (
-        'Harvard University opened its Fogg Art Museum in 1895 with a lecture room in which speech was hard to follow, and asked Wallace Clement Sabine, a young physics instructor, to find a remedy. As his Collected Papers on Acoustics (1922) recount, Sabine sounded an organ pipe, shut off the wind, and timed how long the tone stayed audible, then repeated the measurement as seat cushions from Sanders Theatre were brought into the room. More cushions meant a shorter decay. '
-        "Sabine's cushion experiments linked room volume, surface absorption, and "
-        'decay time, a foundation later gathered in his 1922 Collected Papers on Acoustics.'
+        'Harvard University opened its Fogg Art Museum in 1895 with a semicircular lecture room where '
+        'spoken lectures echoed and blurred. The university asked Wallace Clement Sabine, a young physics '
+        'instructor, to learn why listeners struggled to follow a speaker. As his 1922 Collected Papers on '
+        'Acoustics recount, Sabine sounded an organ pipe, shut off the wind, and timed how long the tone '
+        'lingered. He repeated that timing at night while helpers carried upholstered seat cushions into '
+        'the room from a neighboring hall. Adding cushions shortened the audible ring step by step, '
+        'linking room volume and soft surface absorption to sound decay. Later acousticians asked how '
+        'stepped ceilings could scatter sound rather than focus sharp echoes. This folio is an acoustic '
+        'explanation, not an architectural or room-acoustics design method, and none of its numbers may be '
+        'used on a real room or structure.'
     ),
     'act1_plain_bridge': (
-        'Anyone who has tried to talk inside a tiled bathroom or a crowded cafeteria knows how tiring lingering '
-        "sound can be. Hard walls, ceilings, and floors bounce a speaker's voice back and forth across the room. "
-        'Strong vowels keep ringing in the air and may cover up the quiet consonants of the next word. In busy '
-        'hospital wards, classrooms, and civic halls, both lingering echo and steady background noise could make '
-        'ordinary conversation hard to follow. Architects calm a room in two ways at once. Porous linings soak up '
-        'excess sound energy so echoes die out sooner, while stepped wooden ceiling recesses scatter reflections '
-        'instead of focusing sharp echoes. This essay estimates reverberation decay from average absorption and '
-        'maps that decay to illustrative clarity estimates. It evaluates model formulas only and does not measure '
-        'how well any person hears speech in a built room.'
+        'Anyone who has tried to talk inside a tiled bathroom or a crowded cafeteria knows how tiring '
+        'lingering sound can be. Hard walls, ceilings, and floors bounce a voice back and forth across the '
+        'room. Loud vowels keep ringing in the air and may cover up the quiet consonants of the next word. '
+        'In busy wards, classrooms, and public halls, both lingering echo and background noise could make '
+        'ordinary conversation hard to follow. Room acoustics softens that blur in two distinct ways. '
+        'Porous wall and ceiling linings soak up sound energy so echoes fade sooner. Stepped wooden '
+        'recesses scatter reflections across wide angles instead of focusing harsh bounce. This untested '
+        'teaching page estimates decay from average absorption and plots illustrative clarity surrogates. '
+        'It is an explanation, not a design method, and none of its numbers may be used on a real room or structure.'
     ),
     'act1_body': (
-        'Sabine showed that reverberation grows with volume and falls with absorption. In 1930 Carl F. Eyring '
-        'refined that estimate for absorptive rooms via discrete energy-loss reflections (DOI 10.1121/1.1915175). '
-        'Manfred Schroeder proposed maximum-length-sequence diffusers in 1975 (DOI 10.1121/1.380425) and prime '
-        'quadratic-residue wells in 1979 (DOI 10.1121/1.382601). Herman Steeneken and Tammo Houtgast defined the '
-        'Speech Transmission Index in 1980 (DOI 10.1121/1.384464), standardized in IEC 60268-16; ISO 3382-1 covers room-acoustic measurement. '
-        'A reader could simulate room waves with FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI '
-        '10.1145/3524456) or check residues in leanprover-community/mathlib4 (DOI 10.1145/3372885.3373824); '
-        'neither simulation was run here.'
+        'Sabine linked decay time to volume and absorption. In 1930 Carl F. Eyring derived a logarithmic '
+        'estimate for absorptive rooms (DOI 10.1121/1.1915175; Scite index, Nicholson et al. 2021, DOI '
+        '10.1162/qss_a_00146). Manfred Schroeder proposed maximum-length diffusers in 1975 (DOI '
+        '10.1121/1.380425) and prime quadratic-residue wells in 1979 (DOI 10.1121/1.382601). Steeneken and '
+        'Houtgast defined STI in 1980 (DOI 10.1121/1.384464, IEC 60268-16); ISO 3382-1 covers measurements. '
+        'A reader could simulate waves in FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI '
+        '10.1145/3524456) or check residues in mathlib4 (DOI 10.1145/3372885.3373824); neither simulation ran here.'
     ),
     'act1_stakes': (
-        'Hard plaster, glass, and terrazzo leave rooms reflective, while elevated ward noise measured at Johns '
-        'Hopkins Hospital by Busch-Vishniac et al. (2005, DOI 10.1121/1.2118327) may add masking. Bradley (1986, '
-        'DOI 10.1121/1.393907; DOI 10.1121/1.393908) found that room speech scores track measures that combine early-to-late sound ratios with signal-to-noise ratio. Heavy foam everywhere might deaden speech, whereas bare '
-        'vaults focus echoes; pairing absorption with scattering aims to balance decay and early support.'
+        'Hard plaster, glass, and terrazzo keep rooms reflective, while ward noise measured at Johns '
+        'Hopkins Hospital by Busch-Vishniac et al. (2005, DOI 10.1121/1.2118327) may add masking. Bradley '
+        '(1986, DOI 10.1121/1.393907; DOI 10.1121/1.393908) found that room speech scores track early-to-late '
+        'ratios combined with signal-to-noise ratio. Heavy foam might deaden speech, whereas bare vaults '
+        'focus echoes.'
     ),
     'pullquote': (
         'Reverberation is not only an aesthetic matter: when sound lingers, one syllable can mask the next '
@@ -214,62 +234,64 @@ LONGFORM_DATA = {
             '(DOI 10.1121/1.393907).',
         ),
     ],
-    'act2_title': 'Act II — How It Actually Works: Eyring Decay + Early-to-Late Energy Ratio C_50',
+    'act2_title': 'Act II — Eyring Decay & Linear Clarity Surrogates',
     'act2_analogy': (
-        'Everyday analogy: Listening in an echoey hall feels like reading fine print through a smudged magnifying '
-        'glass. Early reflections arriving right after the direct voice sharpen each syllable like a clean lens. '
-        'Late echoes smear consonants together. Coffered diffusers and porous linings may clear part of that blur. '
-        'The lens comparison stops where room acoustics begins, because sound unfolds over time and background '
-        'noise might still mask speech after echoes fade.'
+        'Listening in an echoey hall feels like reading fine print through a smudged lens. Early '
+        'reflections sharpen each syllable, whereas late echoes smear consonants. Diffusers and porous '
+        'linings may clear part of that blur. Where the analogy stops: sound unfolds over time, and '
+        'background noise might still mask speech after echoes fade.'
     ),
     'act2_plain_primer': (
-        'Two controls drive the interactive model below. Mean Acoustic Absorption Coefficient sets the average '
-        'fraction of sound energy absorbed per bounce. At low values, sound lingers off hard walls. Raising '
-        'absorption shortens estimated decay time and shifts two linear clarity estimates (with the speech index clamped at its low end), which are not verified room scores. Schroeder QRD Prime Modulus steps across odd '
-        'values from five to twenty-three around prime choices such as thirteen. Moving this second slider updates the modulus label and the height of the animated ripple in the three-dimensional view; the stepped wells there keep a fixed seven-well pattern, and decay time does not change.'
+        'Mean Acoustic Absorption Coefficient runs from 0.12 to 0.72 in steps of 0.02 around 0.44. '
+        'Raising it shortens estimated Eyring decay time, deepens the schematic 3D wells, and lifts '
+        'two linear clarity estimates (bounded from 0.42 to 0.88, crossing 0.68 between 0.32 and 0.34). '
+        'Schroeder QRD Prime Modulus steps through odd integers 5 to 23, including composite 9, 15, and 21. '
+        'Moving it updates its label and schematic 3D wave amplitude without altering decay time, while '
+        'Readout 4 stays fixed text.'
     ),
     'distill_diagram': {
-        'analogy_title': 'Early Acoustic Clarity vs Echo Blur',
-        'analogy_sub': 'Early reflections sharpen speech; late reverberation smears words',
+        'analogy_title': 'Smudged Lens vs Clear Early Sound',
+        'analogy_sub': 'Early reflections support speech; late reverberation blurs consonants',
         'force_a_title': 'Mean Absorption (α_bar)',
-        'force_a_sub': 'Lined timber cavities soak up late decay energy, lowering T_60',
-        'force_b_title': 'Schroeder Prime Modulus (p)',
-        'force_b_sub': 'Number-theoretic wells scatter sound waves across wide angles',
-        'threshold_title': 'Speech Transmission Index (STI >= 0.68, folio target)',
-        'threshold_pass': 'Folio targets: STI >= 0.68 and NC-28; consonants easier to follow',
-        'threshold_fail': 'Echoes mask consonants; speech smeared',
+        'force_a_sub': 'Sweeps 0.12 to 0.72; lowers Eyring T_60 and shifts linear surrogates',
+        'force_b_title': 'Odd Modulus Slider (p)',
+        'force_b_sub': 'Steps 5 to 23; scales schematic 3D wave/lens amplitude only (T_60 unchanged)',
+        'threshold_title': 'Illustrative Model Surrogate (Not for Design)',
+        'threshold_pass': 'Model surrogate ≥ 0.68 from α_bar = 0.34 upward (0.69 vs 0.67 at 0.32)',
+        'threshold_fail': 'Model surrogate < 0.68 for α_bar ≤ 0.32; noise unmodeled',
     },
     'act2_intuition': (
-        'Bradley (1986, DOI 10.1121/1.393907; DOI 10.1121/1.393908) compared predictors of speech intelligibility in rooms that combine early-to-late sound ratios with signal-to-noise ratio; the C_50 shown here is a simpler stand-in chosen by this folio. At high absorption, Eyring estimates shorter decay '
-        'than Sabine via T_60 = 0.161 * V / [-S * ln(1 - alpha_bar)] (DOI 10.1121/1.1915175). For prime p, '
-        'Schroeder depths d_n = (c / [2 f_0 p]) * (n^2 mod p) give a flat discrete Fourier power spectrum in the '
-        'design band (DOI 10.1121/1.382601). Under stated assumptions (V = 2,400 m³, about S ≈ 1,075 m², '
-        'alpha_bar = 0.44), Eyring gives 0.62 s and Sabine 0.82 s. In the widget, STI (0.74) and C_50 (+4.8 dB) '
-        'are linear T_60 estimates, not Steeneken–Houtgast MTF values (DOI 10.1121/1.384464).'
+        'Under stated assumptions (V = 2,400 m³, about S = 1,075 m², alpha_bar = 0.44), Eyring '
+        'T_60 = 0.161 · V / [−S · ln(1 − alpha_bar)] (DOI 10.1121/1.1915175) estimates 0.6199 s (0.62 s), '
+        'below Sabine 0.8169 s (0.82 s). For prime p, Schroeder depths d_n = (c / [2 f_0 p]) · (n² mod p) '
+        'give a flat discrete Fourier power spectrum (DOI 10.1121/1.382601). Widget STI = clamp(0.74 − '
+        '0.22 · [T_60 − 0.62], 0.42, 0.88) and C_50 = 4.8 − 6.5 · (T_60 − 0.62) are linear T_60 estimates, '
+        'not Steeneken–Houtgast MTF (DOI 10.1121/1.384464) or Bradley predictors (DOI 10.1121/1.393907).'
     ),
     'act2_deepening': (
-        "As alpha_bar nears one in Eyring's denominator, estimated decay drops toward zero (DOI 10.1121/1.1915175). "
-        'A Schroeder diffuser instead acts as a phase grating over [f_0, (p - 1) f_0] for prime p, spreading '
-        'reflections across angles (DOI 10.1121/1.382601). Dah-You Maa (1998, DOI 10.1121/1.423870) analyzed micro-perforated panel absorbers backed by a shallow cavity; this untested sketch pairs 0.8 mm perforated veneer '
-        'with mineral wool at approximately alpha_bar = 0.44.'
+        'As alpha_bar nears one in Eyring, estimated decay approaches zero (DOI 10.1121/1.1915175). Prime-p '
+        'Schroeder wells act as a phase grating over [f_0, (p − 1) f_0] (DOI 10.1121/1.382601); composite '
+        'odd stops (9, 15, 21) do not. Maa (1998, DOI 10.1121/1.423870) analyzed micro-perforated absorbers; '
+        'this untested sketch assumes approximately alpha_bar = 0.44.'
     ),
     'walkthrough': [
-        'Experiment 1 (Sabine vs. Eyring): At alpha_bar = 0.44 (V = 2,400 m³, about S ≈ 1,075 m²), compare '
-        'Eyring T_60 = 0.62 s with Sabine T_60 = 0.82 s.',
-        'Experiment 2 (Absorption vs. Modulus): Move alpha_bar to update Eyring T_60 and linear STI/C_50 '
-        'estimates; move p_QRD (odd steps 5–23, prime choices 5, 7, 11, 13, 17, 19, 23) to change the label and the ripple height in the 3D view without altering T_60.',
-        "Experiment 3 (Folio Caveat): Compare the STI estimate with the folio's 0.68 target; real rooms also "
-        'depend on noise (Bradley 1986, DOI 10.1121/1.393908).',
+        'Experiment 1 (Sabine vs. Eyring): At alpha_bar = 0.44 (V = 2,400 m³, S = 1,075 m²), compare '
+        'Eyring 0.62 s (0.6199 s) with Sabine 0.82 s (0.8169 s).',
+        'Experiment 2 (0.32 vs. 0.34 Step & Slider 2): Step alpha_bar from 0.32 (0.93 s, STI 0.67, alert) '
+        'to 0.34 (0.87 s, STI 0.69); move p (5–23) to scale schematic 3D wave amplitude without changing T_60.',
+        'Experiment 3 (Fixed Readout 4 & Noise): Observe that Readout 4 stays fixed text; real rooms also depend '
+        'on noise (Bradley 1986, DOI 10.1121/1.393908).',
     ],
-    'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification Bridge',
+    'act4_title': 'Act IV — Wave Solvers, Metasurface Diffusers & Model Limits',
     'act4_human_ai': (
         'A designer could simulate room waves in FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI '
-        '10.1145/3524456) and check residue sequences in leanprover-community/mathlib4 (DOI '
-        '10.1145/3372885.3373824) before ISO 3382-1 field testing. Neither simulation was run here.'
+        '10.1145/3524456) and check residues in leanprover-community/mathlib4 (DOI 10.1145/3372885.3373824) '
+        'before ISO 3382-1 testing. Neither simulation was run here.'
     ),
     'act4_deepening': (
-        'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reported an ultrathin planar metasurface Schroeder diffuser, about an order of magnitude thinner than a conventional one. An untested question asks whether motorized coffers could '
-        'shift a room between about 0.5 s for speech and 1.8 s for music, which is not verified here.'
+        'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reported an ultrathin metasurface Schroeder '
+        'diffuser about an order of magnitude thinner than conventional wells. Whether tunable coffers could '
+        'shift a room between about 0.5 s and 1.8 s is an untested question not verified here.'
     ),
     'sources': [
         'Sabine, W. C. (1922). Collected Papers on Acoustics. Harvard University Press.',
@@ -291,61 +313,57 @@ LONGFORM_DATA = {
         '118(6), 3629–3645. DOI: 10.1121/1.2118327.',
         'Zhu, Y., Fan, X., Liang, B., Cheng, J., & Jing, Y. (2017). Ultrathin acoustic metasurface-based '
         'Schroeder diffuser. Phys. Rev. X, 7(2), 021034. DOI: 10.1103/PhysRevX.7.021034.',
-        'ISO 3382-1:2009 & IEC 60268-16; FGI Hospital Guidelines named as context only (STI >= 0.68 and NC-28 '
-        'are folio targets).',
+        'ISO 3382-1:2009 & IEC 60268-16; named as context only (STI >= 0.68 and NC-28 are folio caveats).',
         'The mathlib Community (2020). The Lean mathematical library. Proc. CPP, 367–381. '
         'DOI: 10.1145/3372885.3373824.',
         'Scroggs, M. W., Dokken, J. S., Richardson, C. N., & Wells, G. N. (2022). DOF maps on polyhedral meshes '
         '(FEniCS/dolfinx, https://github.com/FEniCS/dolfinx). ACM Trans. Math. Softw., 48(2), 18:1–18:23. '
         'DOI: 10.1145/3524456.',
+        'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations '
+        'and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, '
+        '2(3), 882–898. DOI: 10.1162/qss_a_00146.',
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Sabine vs Eyring reverberation decay '
-        'and Schroeder coffered vault STI=0.74">\n'
-        '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" stroke-opacity="0.4"/>\n'
-        '            <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" stroke-opacity="0.4"/>\n'
-        '            <path d="M 60 35 L 560 182" fill="none" stroke="var(--tp-minium)" stroke-width="2" '
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-labelledby="tp-a05-svg-title">\n'
+        '            <title id="tp-a05-svg-title">Eyring decay schematic (illustration, not measured)</title>\n'
+        '            <line x1="60" y1="184" x2="620" y2="184" stroke="currentColor" stroke-opacity="0.4"/>\n'
+        '            <line x1="60" y1="24" x2="60" y2="184" stroke="currentColor" stroke-opacity="0.4"/>\n'
+        '            <path data-custom-curve="1" d="M 60 36 L 560 182" fill="none" stroke="var(--tp-minium)" stroke-width="2" '
         'stroke-dasharray="5,4"/>\n'
-        '            <path d="M 60 35 L 365 182" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>\n'
-        '            <rect x="60" y="35" width="95" height="150" fill="var(--tp-prussian)" fill-opacity="0.12"/>\n'
-        '            <text x="68" y="55" font-size="11" fill="var(--tp-prussian)">Early (0–50 ms)</text>\n'
-        '            <text x="68" y="72" font-size="11" fill="var(--tp-prussian)">C_50 = +4.8 dB (illus.)</text>\n'
-        '            <text x="330" y="135" font-size="11" fill="var(--tp-verdigris)">Model Vault: T_60 = '
-        '0.62 s · STI 0.74 (illus.)</text>\n'
-        '            <text x="415" y="102" font-size="11" fill="var(--tp-minium)">Illustrative Plaster Hall: T_60 = 1.85 '
-        's</text>\n'
-        '            <text x="235" y="204" font-size="11" fill="currentColor">Impulse Decay Time t (ms) · -60 dB '
-        'Threshold (CSI 09 84 00)</text>\n'
+        '            <path id="tp-svg-stage-1" data-custom-curve="1" d="M 60 36 L 365 182" fill="none" stroke="var(--tp-verdigris)" stroke-width="3"/>\n'
+        '            <rect x="60" y="36" width="110" height="148" fill="var(--tp-prussian)" fill-opacity="0.12"/>\n'
+        '            <text x="68" y="56" font-size="12" fill="var(--tp-prussian)">Early (0–50 ms)</text>\n'
+        '            <text x="68" y="76" font-size="12" fill="var(--tp-prussian)">C_50 +4.8 dB (illus.)</text>\n'
+        '            <text x="395" y="96" font-size="12" fill="var(--tp-minium)">Untreated ref: 1.85 s</text>\n'
+        '            <text id="tp-a05-eyring-label" x="305" y="142" font-size="12" fill="var(--tp-verdigris)">Eyring: 0.62 s · STI 0.74 (illus.)</text>\n'
+        '            <text x="175" y="206" font-size="12" fill="currentColor">Schematic Decay (ms) · Model Only (Not Measured)</text>\n'
         '          </svg>'
     ),
 }
 
 PLATE_CAPTION = {
-    'alt': (
-        'Conceptual visualization imagining what a timber and limestone coffered vault sculpted with Manfred Schroeder '
-        'prime-sequence acoustic diffuser wells would look like (artistic impression, not a measured structure)'
-    ),
+    'alt': 'White acoustic diffuser panel of square wells in stepped depths with cool teal shading in the deep recesses.',
     'caption': (
-        'Conceptual Vision Plate A.05-V (Imagining What It Would Look Like) · Artistic interior visualization '
-        "imagining a limestone and oak coffered ceiling sculpted to Manfred Schroeder's prime-sequence quadratic "
-        'residue depths.'
+        'Conceptual Vision Plate A.05-V (Imagining What It Would Look Like) · AI-generated illustration of a '
+        'white stepped square-well acoustic diffuser panel: a loose, futuristic picture of prime-sequence '
+        'sound scattering. It is not an acoustic chamber measurement.'
     ),
 }
 
 DISPATCH = {
-    'kicker': 'FRONTIER ACOUSTICS DISPATCH · NUMBER-THEORETIC SCHROEDER DIFFUSERS & ROOM-ACOUSTIC MODELING',
-    'headline': 'Prime-Sequence Quadratic Residue Coffered Vaults: A Reverberation Model for Clearer Speech',
+    'kicker': 'ACOUSTIC TEACHING DISPATCH · EYRING DECAY & SCHROEDER DIFFUSERS',
+    'headline': 'Eyring Decay & Schroeder Diffuser Geometry: An Explanatory Room Model',
     'body': (
-        "Pairing Eyring's reverberation formula (DOI 10.1121/1.1915175) with Schroeder diffuser geometry "
-        '(DOI 10.1121/1.382601), this folio models a 2,400 m³ vault with estimated T_60 = 0.62 s and a clamped '
-        'linear STI estimate of 0.74, beside frontier metasurface diffusers (Zhu et al. 2017, DOI '
-        '10.1103/PhysRevX.7.021034). It measured no room and makes no health claim.'
+        "Pairing Eyring's formula (DOI 10.1121/1.1915175) with Schroeder diffuser geometry "
+        '(DOI 10.1121/1.382601), this folio models an assumed 2,400 m³ room (T_60 = 0.62 s, clamped linear '
+        'STI estimate 0.74) beside metasurface diffusers (Zhu et al. 2017, DOI 10.1103/PhysRevX.7.021034). '
+        'Explanation only, not a design method; no room was measured.'
     ),
 }
 
 META_3D = (
-    'Schroeder Quadratic-Residue (Default p=13) Acoustic Diffuser',
-    'X: Quadratic Residue Well Index n · Z: Concert Vault Span · Y: Phase-Grating Well Depth d_n',
+    'Schematic Period-7 Diffuser Vault (Illustration, Not Solved from d_n)',
+    'X / Z: 11 Stepped Strips (mod 7) · Y: Uncalibrated Depth (α_bar) & Wave Ripple (p)',
 )
 
 ES_TRANSLATION = {
@@ -354,76 +372,147 @@ ES_TRANSLATION = {
         '(STI ≥ 0.68)'
     ),
     'subtitle_es': (
-        'Cómo la ley de reverberación de Wallace Sabine, la absorción logarítmica de Carl Eyring y los '
-        'casetones de números primos de Manfred Schroeder sirven para diseñar salas donde la voz se entiende '
-        'mejor.'
+        'Explicación de acústica arquitectónica, no un método de diseño: cómo la ley de Sabine, la '
+        'absorción logarítmica de Eyring y los casetones primos de Schroeder modelan la reverberación.'
     ),
     'why_es': (
-        'Escuchar en una sala con eco es como leer con lentes empañados: los reflejos tempranos enfocan cada '
+        'Escuchar en una sala con eco es como leer con lentes empañados: los reflejos tempranos apoyan cada '
         'sílaba y los tardíos la vuelven borrosa, aunque el ruido de fondo también limita el habla.'
     ),
     'plain_es': (
         'Conversar en un baño con azulejos o en una cafetería llena cansa pronto cuando el sonido tarda en '
-        'apagarse. Los muros, pisos y techos duros hacen rebotar la voz por todo el salón. Las vocales fuertes '
-        'siguen sonando y tapan las consonantes suaves que siguen. En hospitales, aulas y salas públicas, el eco '
-        'largo y el ruido de fondo dificultan seguir una plática sencilla. La arquitectura acústica serena un '
-        'recinto por dos vías. Los revestimientos porosos absorben energía para acortar el eco, mientras los '
-        'casetones de madera dispersan los reflejos. Este ensayo calcula la caída según la absorción media y '
-        'muestra estimaciones ilustrativas de claridad. Solo evalúa fórmulas y no mide cuánto entiende nadie en '
-        'una sala real.'
+        'apagarse. Los muros, pisos y techos duros hacen rebotar la voz de un lado a otro. Las vocales '
+        'fuertes siguen sonando y pueden tapar las consonantes suaves que vienen después. En hospitales, '
+        'aulas y salas públicas, tanto el eco largo como el ruido de fondo dificultan seguir una plática '
+        'cotidiana. La acústica arquitectónica atiende ese problema por dos vías complementarias. Los forros '
+        'porosos absorben energía sonora para que el eco caiga antes, mientras los casetones escalonados de '
+        'madera dispersan los rebotes. Esta página didáctica estima el decaimiento a partir de la absorción '
+        'media y traza sustitutos lineales ilustrativos de claridad. Es una explicación, no un método de '
+        'diseño arquitectónico ni acústico, y ninguna de sus cifras puede usarse en una sala ni estructura real.'
     ),
-    'deep_es': (
-        'En la sala modelo (2,400 m³, unos 1,075 m² y absorción media de 0.44), Eyring (DOI 10.1121/1.1915175) da '
-        '0.62 s frente a 0.82 s de Sabine, junto a difusores de Schroeder (DOI 10.1121/1.382601). El primer '
-        'control recalcula T_60 y estimaciones lineales ilustrativas de STI y C_50, distintas de Steeneken y '
-        'Houtgast (DOI 10.1121/1.384464) y Bradley (DOI 10.1121/1.393907). El segundo control cambia la etiqueta '
-        'del módulo impar (5 a 23, inicial 13) y la altura de la ondulación en la vista 3D sin alterar T_60. Un proyectista podría simular '
-        'ondas en computadora y medir según ISO 3382-1; la meta 0.68 es propia de la ficha.'
+    'deep_es': '',
+    'act1_dropcap_es': (
+        'La Universidad de Harvard inauguró su Museo de Arte Fogg en 1895 con un aula semicircular donde '
+        'las conferencias resonaban y se confundían. La universidad pidió a Wallace Clement Sabine, joven '
+        'instructor de física, averiguar por qué costaba seguir la voz. Según sus Collected Papers on '
+        'Acoustics de 1922, Sabine hizo sonar un tubo de órgano, cortó el aire y cronometró cuánto tardaba '
+        'en apagarse el tono. Repitió esa medición de noche mientras traían cojines de un auditorio vecino. '
+        'Añadir cojines acortó el decaimiento paso a paso, vinculando volumen y absorción con la caída del '
+        'sonido. Más tarde se estudió cómo dispersar reflejos en techos curvos. Este folio es una '
+        'explicación acústica, no un método de diseño arquitectónico ni acústico, y ninguna de sus cifras '
+        'puede usarse en una sala ni estructura real.'
     ),
- 'act1_dropcap_es': 'La Universidad de Harvard inauguró su Museo de Arte Fogg en 1895 con un salón de conferencias donde era difícil seguir el habla, y le pidió a Wallace Clement Sabine, un joven instructor de física, que encontrara una solución. Como relatan sus Collected Papers on Acoustics (1922), Sabine hizo sonar un tubo de órgano, cortó el aire y midió cuánto tiempo permaneció audible el tono; luego repitió la medición mientras traían al salón los cojines de los asientos del Teatro Sanders. A más cojines, menor era el tiempo de decaimiento. Los experimentos de Sabine con los cojines vincularon el volumen de la sala, la absorción de las superficies y el tiempo de decaimiento, una base que posteriormente se recopiló en sus Collected Papers on Acoustics de 1922.',
- 'act1_body_es': 'Sabine demostró que la reverberación aumenta con el volumen y disminuye con la absorción. En 1930, Carl F. Eyring refinó esa estimación para salas absorbentes a través de reflexiones discretas de pérdida de energía (DOI 10.1121/1.1915175). Manfred Schroeder propuso difusores de secuencia de longitud máxima en 1975 (DOI 10.1121/1.380425) y pozos de residuo cuadrático primo en 1979 (DOI 10.1121/1.382601). Herman Steeneken y Tammo Houtgast definieron el Índice de Transmisión del Habla en 1980 (DOI 10.1121/1.384464), estandarizado en IEC 60268-16; la norma ISO 3382-1 cubre la medición acústica de salas. Puedes simular las ondas de una sala con FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI 10.1145/3524456) o revisar los residuos en leanprover-community/mathlib4 (DOI 10.1145/3372885.3373824); ninguna de las dos simulaciones se ejecutó aquí.',
- 'act1_stakes_es': 'El yeso duro, el vidrio y el terrazo hacen que las salas sean reflectantes, mientras que el ruido elevado en las salas de hospital medido en el Johns Hopkins Hospital por Busch-Vishniac et al. (2005, DOI 10.1121/1.2118327) puede generar enmascaramiento. Bradley (1986, DOI 10.1121/1.393907; DOI 10.1121/1.393908) encontró que las puntuaciones de inteligibilidad del habla en una sala siguen medidas que combinan las proporciones de sonido temprano frente a tardío con la relación señal-ruido. Poner espuma densa en todas partes podría apagar el habla, mientras que las bóvedas desnudas concentran los ecos; combinar la absorción con la dispersión busca equilibrar el decaimiento y el soporte temprano.',
- 'pullquote_es': 'La reverberación no es solo una cuestión estética: cuando el sonido persiste, una sílaba puede enmascarar a la siguiente y el habla se vuelve más difícil de seguir.',
- 'act2_analogy_es': 'Escuchar en un salón con eco es como leer letra pequeña a través de una lupa manchada. Las reflexiones tempranas que llegan justo después de la voz directa definen cada sílaba, como lo hace un lente limpio. Los ecos tardíos mezclan las consonantes. Los difusores artesonados y los revestimientos porosos pueden eliminar parte de esa borrosidad. La comparación con el lente termina donde comienza la acústica de salas, porque el sonido se despliega en el tiempo y el ruido de fondo podría seguir enmascarando el habla después de que los ecos desaparezcan.',
- 'act2_plain_primer_es': 'Dos controles manejan el modelo interactivo de abajo. El Coeficiente de Absorción Acústica Promedio establece la fracción promedio de energía sonora absorbida por rebote. Con valores bajos, el sonido persiste al rebotar en paredes duras. Si aumentas la absorción, acortas el tiempo de decaimiento estimado y desplazas dos estimaciones lineales de claridad (con el índice de habla limitado en su extremo inferior), las cuales no son puntuaciones de sala verificadas. El Módulo Primo QRD de Schroeder avanza en valores impares del cinco al veintitrés, basándose en opciones primas como el trece. Si mueves este segundo deslizador, actualizas la etiqueta del módulo y la altura de la ondulación animada en la vista tridimensional; los pozos escalonados mantienen un patrón fijo de siete pozos y el tiempo de decaimiento no cambia.',
- 'act2_intuition_es': 'Bradley (1986, DOI 10.1121/1.393907; DOI 10.1121/1.393908) comparó los predictores de la inteligibilidad del habla en salas que combinan las proporciones de sonido temprano frente a tardío con la relación señal-ruido; el C_50 que se muestra aquí es un sustituto más sencillo elegido para este folio. Con una absorción alta, Eyring estima un decaimiento más corto que Sabine mediante T_60 = 0.161 * V / [-S * ln(1 - alpha_bar)] (DOI 10.1121/1.1915175). Para un número primo p, las profundidades de Schroeder d_n = (c / [2 f_0 p]) * (n^2 mod p) generan un espectro de potencia de Fourier discreto y plano en la banda de diseño (DOI 10.1121/1.382601). Bajo los supuestos establecidos (V = 2,400 m³, aproximadamente S ≈ 1,075 m², alpha_bar = 0.44), Eyring da 0.62 s y Sabine 0.82 s. En el widget, el STI (0.74) y el C_50 (+4.8 dB) son estimaciones lineales de T_60, no valores de MTF de Steeneken–Houtgast (DOI 10.1121/1.384464).',
- 'act2_deepening_es': 'A medida que alpha_bar se acerca a uno en el denominador de Eyring, el decaimiento estimado cae hacia cero (DOI 10.1121/1.1915175). En cambio, un difusor de Schroeder actúa como una rejilla de fase sobre [f_0, (p - 1) f_0] para un primo p, distribuyendo las reflexiones en diversos ángulos (DOI 10.1121/1.382601). Dah-You Maa (1998, DOI 10.1121/1.423870) analizó absorbedores de paneles microperforados respaldados por una cavidad poco profunda; este boceto no probado combina una chapa perforada de 0.8 mm con lana mineral a aproximadamente alpha_bar = 0.44.',
- 'act4_human_ai_es': 'Un diseñador podría simular las ondas de la sala en FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI 10.1145/3524456) y revisar las secuencias de residuos en leanprover-community/mathlib4 (DOI 10.1145/3372885.3373824) antes de realizar pruebas de campo bajo la norma ISO 3382-1. Ninguna de estas simulaciones se ejecutó aquí.',
- 'act4_deepening_es': 'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reportaron un difusor de Schroeder de metasuperficie planar ultradelgada, aproximadamente un orden de magnitud más delgado que uno convencional. Una pregunta no probada es si los casetones motorizados podrían cambiar una sala entre unos 0.5 s para el habla y 1.8 s para la música, lo cual no se verifica aquí.',
- 'disc_body_es': 'Al combinar la fórmula de reverberación de Eyring (DOI 10.1121/1.1915175) con la geometría del difusor de Schroeder (DOI 10.1121/1.382601), este folio modela una bóveda de 2,400 m³ con un T_60 estimado de 0.62 s y una estimación lineal de STI restringida de 0.74, junto con difusores de metasuperficie de frontera (Zhu et al. 2017, DOI 10.1103/PhysRevX.7.021034). No se midió ninguna sala y no se hace ninguna afirmación de salud.',
- 'steps_es': [
-     'Etapa 1 (Ventana temprana, cf. Bradley 1986, DOI 10.1121/1.393908): El sonido temprano, dentro de unos 50 ms, ayuda a la inteligibilidad del habla; C_50 = +4.8 dB es una estimación ilustrativa.',
-     'Etapa 2 (Difusión de Schroeder, DOI 10.1121/1.382601): Para un primo p y una longitud de onda de diseño λ_0 = c/f_0, las profundidades de los pozos d_n = (n² mod p)·λ_0/(2p) dispersan las reflexiones.',
-     'Etapa 3 (Chapa perforada, cf. Maa 1998, DOI 10.1121/1.423870): Maa modela absorbedores de paneles microperforados; este boceto no probado combina una chapa de roble de 0.8 mm con lana (supuesto α_bar = 0.44).',
-     'Etapa 4 (Decaimiento de Eyring, DOI 10.1121/1.1915175): Para V = 2,400 m³ y S ≈ 1,075 m², Eyring da 0.62 s (Sabine 0.82 s); STI = 0.74 es una estimación lineal, no un valor de MTF (DOI 10.1121/1.384464).',
- ],
- 'rules_es': [
-     'Estima el T_60 de Sabine en unidades SI T_60 = 0.161 V / A y el decaimiento logarítmico de Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (según Eyring 1930, DOI 10.1121/1.1915175) para el volumen V y el área S.',
-     'Dimensiona los pozos del difusor de Schroeder para un primo p mediante d_n = (n^2 mod p) * c / (2 p f_0) bajo bóvedas curvas (Schroeder 1979, DOI 10.1121/1.382601).',
-     'Aplica los objetivos propios del folio de STI >= 0.68 y ruido <= NC-28 como salvedades del modelo, no como requisitos de IEC 60268-16 o ISO 3382-1.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Sabine vs. Eyring): Con alpha_bar = 0.44 (V = 2,400 m³, aproximadamente S ≈ 1,075 m²), compara el T_60 de Eyring = 0.62 s con el T_60 de Sabine = 0.82 s.',
-     'Experimento 2 (Absorción vs. Módulo): Mueve alpha_bar para actualizar el T_60 de Eyring y las estimaciones lineales de STI/C_50; mueve p_QRD (pasos impares 5–23, opciones de primos 5, 7, 11, 13, 17, 19, 23) para cambiar la etiqueta y la altura de la ondulación en la vista 3D sin alterar el T_60.',
-     'Experimento 3 (Salvedad del folio): Compara la estimación de STI con el objetivo de 0.68 del folio; las salas reales también dependen del ruido (Bradley 1986, DOI 10.1121/1.393908).',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Claridad acústica temprana vs. desenfoque por eco',
-     'analogy_sub': 'Las reflexiones tempranas definen el habla; la reverberación tardía emborrona las palabras',
-     'force_a_title': 'Absorción media (α_bar)',
-     'force_a_sub': 'Las cavidades de madera revestidas absorben la energía del decaimiento tardío, bajando el T_60',
-     'force_b_title': 'Módulo primo de Schroeder (p)',
-     'force_b_sub': 'Los pozos basados en teoría de números dispersan las ondas sonoras en ángulos amplios',
-     'threshold_title': 'Índice de Transmisión del Habla (STI >= 0.68, objetivo del folio)',
-     'threshold_pass': 'Objetivos del folio: STI >= 0.68 y NC-28; las consonantes son más fáciles de seguir',
-     'threshold_fail': 'Los ecos enmascaran las consonantes; el habla se emborrona',
- },
- 'sidenote_1_es': {
-     'kicker': 'NOTA A.05-A · EYRING VS SABINE',
-     'body': 'En salas absorbentes, la fórmula de Sabine predice un decaimiento más largo que la estimación -S·ln(1 - α_bar) de Eyring (Eyring 1930, DOI 10.1121/1.1915175) bajo un supuesto de campo difuso.',
- },
- 'sidenote_2_es': {
-     'kicker': 'NOTA A.05-B · PLACA DE ESPECIFICACIONES · CSI 09 84 00',
-     'body': 'Propuesta de diseño no probada: casetones de roble perforados de 0.8 mm con un paso de 4 mm sobre lana mineral (cf. Maa 1998, DOI 10.1121/1.423870), con un objetivo de NRC ≈ 0.85; la clasificación contra incendios EN 13501-1 aún no ha sido probada.',
- },
+    'act1_body_es': (
+        'Sabine vinculó reverberación con volumen y absorción. En 1930 Carl F. Eyring formuló una estimación '
+        'logarítmica (DOI 10.1121/1.1915175; Scite, Nicholson et al. 2021, DOI 10.1162/qss_a_00146). '
+        'Manfred Schroeder propuso difusores en 1975 (DOI 10.1121/1.380425) y pozos primos en 1979 (DOI '
+        '10.1121/1.382601). Steeneken y Houtgast definieron el STI en 1980 (DOI 10.1121/1.384464, IEC '
+        '60268-16); ISO 3382-1 cubre mediciones. FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI '
+        '10.1145/3524456) o mathlib4 (DOI 10.1145/3372885.3373824) podrían simular ondas o residuos; '
+        'ninguna simulación corrió aquí.'
+    ),
+    'act1_stakes_es': (
+        'El yeso, el vidrio y el terrazo dejan salas reflectantes, mientras el ruido hospitalario medido en '
+        'Johns Hopkins por Busch-Vishniac et al. (2005, DOI 10.1121/1.2118327) puede añadir enmascaramiento. '
+        'Bradley (1986, DOI 10.1121/1.393907; DOI 10.1121/1.393908) relacionó claridad con energía '
+        'temprana-tardía y señal-ruido. Demasiada espuma apaga la voz y una bóveda desnuda concentra ecos.'
+    ),
+    'pullquote_es': (
+        'La reverberación no es solo una cuestión estética: cuando el sonido persiste, una sílaba puede '
+        'enmascarar a la siguiente y el habla se vuelve más difícil de seguir.'
+    ),
+    'act2_analogy_es': (
+        'Escuchar en un salón con eco se parece a leer letra pequeña con una lupa manchada. Los reflejos '
+        'tempranos apoyan cada sílaba, mientras los ecos tardíos mezclan consonantes. Difusores y forros '
+        'porosos reducen parte de esa borrosidad. Donde termina la analogía: el sonido transcurre en el '
+        'tiempo y el ruido de fondo puede seguir tapando la voz.'
+    ),
+    'act2_plain_primer_es': (
+        'El Coeficiente de Absorción Acústica Promedio va de 0.12 a 0.72 en pasos de 0.02 desde 0.44. '
+        'Subirlo acorta el tiempo de caída de Eyring, profundiza los pozos 3D esquemáticos y mueve dos '
+        'sustitutos lineales de claridad (acotados de 0.42 a 0.88, cruzando 0.68 entre 0.32 y 0.34). '
+        'El Módulo Primo QRD de Schroeder recorre impares de 5 a 23, incluidos los compuestos 9, 15 y 21. '
+        'Moverlo cambia su etiqueta y la onda esquemática 3D sin alterar el decaimiento, mientras la '
+        'Lectura 4 muestra texto fijo.'
+    ),
+    'act2_intuition_es': (
+        'Con V = 2,400 m³, S = 1,075 m² y alpha_bar = 0.44 supuestos, Eyring T_60 = 0.161 · V / [−S · '
+        'ln(1 − alpha_bar)] (DOI 10.1121/1.1915175) da 0.6199 s (0.62 s), menor que Sabine 0.8169 s '
+        '(0.82 s). Para p primo, d_n = (c / [2 f_0 p]) · (n² mod p) da espectro plano (DOI 10.1121/1.382601). '
+        'STI = clamp(0.74 − 0.22 · [T_60 − 0.62], 0.42, 0.88) y C_50 = 4.8 − 6.5 · (T_60 − 0.62) son '
+        'sustitutos lineales, no valores MTF (DOI 10.1121/1.384464) ni de Bradley (DOI 10.1121/1.393907).'
+    ),
+    'act2_deepening_es': (
+        'Al acercarse alpha_bar a uno en Eyring, el decaimiento tiende a cero (DOI 10.1121/1.1915175). '
+        'Para p primo, el difusor actúa sobre [f_0, (p − 1) f_0] (DOI 10.1121/1.382601); los impares '
+        'compuestos (9, 15, 21) no. Maa (1998, DOI 10.1121/1.423870) analizó paneles microperforados; '
+        'este bosquejo no probado supone alpha_bar = 0.44.'
+    ),
+    'act4_human_ai_es': (
+        'Podrían simularse ondas en FEniCS/dolfinx (https://github.com/FEniCS/dolfinx, DOI 10.1145/3524456) '
+        'y revisarse residuos en mathlib4 (DOI 10.1145/3372885.3373824) antes de medir según ISO 3382-1. '
+        'Ninguna simulación se ejecutó aquí.'
+    ),
+    'act4_deepening_es': (
+        'Zhu et al. (2017, DOI 10.1103/PhysRevX.7.021034) reportaron un difusor planar ultradelgado de '
+        'metasuperficie. Si casetones ajustables podrían mover una sala entre 0.5 s y 1.8 s sigue abierto.'
+    ),
+    'disc_body_es': (
+        'Combinando Eyring (DOI 10.1121/1.1915175) con difusores de Schroeder (DOI 10.1121/1.382601), este '
+        'folio modela un salón supuesto de 2,400 m³ (T_60 = 0.62 s, STI lineal 0.74) junto a metasuperficies '
+        '(Zhu et al. 2017, DOI 10.1103/PhysRevX.7.021034). Explicación, no diseño; nada fue medido.'
+    ),
+    'steps_es': [
+        'Etapa 1 (Ventana temprana, cf. Bradley 1986, DOI 10.1121/1.393908): Reflejos en ~50 ms apoyan la '
+        'voz; C_50 = +4.8 dB es un sustituto lineal.',
+        'Etapa 2 (Difusión de Schroeder, DOI 10.1121/1.382601): Para primo p y λ_0 = c/f_0, pozos '
+        'd_n = (n² mod p)·λ_0/(2p) dispersan sonido.',
+        'Etapa 3 (Chapa perforada, cf. Maa 1998, DOI 10.1121/1.423870): Maa modela paneles microperforados; '
+        'este bosquejo no probado supone α_bar = 0.44.',
+        'Etapa 4 (Decaimiento de Eyring, DOI 10.1121/1.1915175): Con V = 2,400 m³ y S = 1,075 m² supuestos, '
+        'Eyring da 0.62 s (Sabine 0.82 s); STI = 0.74 es sustituto lineal, no MTF (DOI 10.1121/1.384464).',
+    ],
+    'rules_es': [
+        'Alcance explicativo (no probado) — explicación didáctica, no método de diseño arquitectónico ni '
+        'acústico; ninguna cifra puede usarse en una sala ni estructura real.',
+        'Eyring y sustitutos lineales — con V = 2,400 m³, S = 1,075 m² y alpha_bar = 0.44 supuestos, '
+        'Eyring (DOI 10.1121/1.1915175) da 0.62 s (Sabine 0.82 s); STI (0.67 en 0.32 vs 0.69 en 0.34) y '
+        'C_50 son sustitutos lineales, no valores IEC 60268-16 ni ISO 3382-1.',
+        'Pozos de Schroeder y lectura fija — para p primo, d_n sigue DOI 10.1121/1.382601; el Deslizador 2 '
+        '(impares 5..23, compuestos 9, 15, 21) cambia su etiqueta p y la amplitud esquemática 3D/lentes sin '
+        'alterar T_60, y la Lectura 4 es fija.',
+    ],
+    'walkthrough_es': [
+        'Experimento 1 (Sabine vs. Eyring): En alpha_bar = 0.44 (V = 2,400 m³, S = 1,075 m²), compara '
+        'Eyring 0.62 s (0.6199 s) frente a Sabine 0.82 s (0.8169 s).',
+        'Experimento 2 (Paso 0.32 a 0.34 y p): Pasa alpha_bar de 0.32 (0.93 s, STI 0.67, alerta) a 0.34 '
+        '(0.87 s, STI 0.69); mueve p (5–23) para escalar la onda esquemática 3D sin cambiar T_60.',
+        'Experimento 3 (Lectura 4 fija y ruido): La Lectura 4 permanece fija; las salas reales dependen '
+        'también del ruido (Bradley 1986, DOI 10.1121/1.393908).',
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Lupa manchada vs sonido temprano claro',
+        'analogy_sub': 'Las reflexiones tempranas apoyan la voz; el eco tardío mezcla consonantes',
+        'force_a_title': 'Absorción media (α_bar)',
+        'force_a_sub': 'Rango 0.12 a 0.72; reduce T_60 de Eyring y mueve sustitutos lineales',
+        'force_b_title': 'Deslizador impar (p)',
+        'force_b_sub': 'Pasos 5 a 23; escala amplitud esquemática 3D/lentes sin cambiar T_60',
+        'threshold_title': 'Sustituto del modelo (No para diseño)',
+        'threshold_pass': 'Sustituto ≥ 0.68 desde α_bar = 0.34 (0.69 frente a 0.67 en 0.32)',
+        'threshold_fail': 'Sustituto < 0.68 para α_bar ≤ 0.32; ruido no modelado',
+    },
+    'sidenote_1_es': {
+        'kicker': 'NOTA A.05-A · EYRING VS SABINE',
+        'body': (
+            'En salas absorbentes, Sabine predice un decaimiento más largo que la estimación '
+            '-S·ln(1 - α_bar) de Eyring (Eyring 1930, DOI 10.1121/1.1915175) en campo difuso.'
+        ),
+    },
+    'sidenote_2_es': {
+        'kicker': 'NOTA A.05-B · NOTA CONCEPTUAL CSI 09 84 00 (NO ES ESPECIFICACIÓN)',
+        'body': (
+            'Bosquejo conceptual no probado, no especificación ni diseño real: casetones de roble '
+            'perforado de 0.8 mm sobre lana mineral (cf. Maa 1998, DOI 10.1121/1.423870), sin ensayo aún.'
+        ),
+    },
 }

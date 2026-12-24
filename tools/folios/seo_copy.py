@@ -151,9 +151,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a05": (
         "Room Acoustics: Sabine–Eyring Reverberation",
-        "How Sabine's reverberation law, Eyring's absorption formula and Manfred Schroeder's prime-sequence coffers can help design rooms where speech is clearer.",
+        "An explanatory model of Sabine and Eyring reverberation decay and Manfred Schroeder prime-sequence coffers; explanation only, not a design method.",
         "Acústica de Salas: Reverberación de Sabine–Eyring",
-        "Cómo la ley de Sabine, la absorción de Eyring y los casetones de números primos de Manfred Schroeder ayudan a diseñar salas donde la voz se entienda mejor.",
+        "Modelo explicativo de reverberación de Sabine y Eyring con casetones de números primos de Manfred Schroeder; explicación, no método de diseño.",
     ),
     "a06": (
         "Net-Zero Water and Greywater Constructed Wetlands",
