@@ -3874,6 +3874,266 @@ function initTrustProvenanceDag(root) {
   render();
 }
 
+function initBucklingSnapSieve(root) {
+  const rlInput = root.querySelector('[data-cs-input="col_rl"]');
+  const xiInput = root.querySelector('[data-cs-input="koiter_xi"]');
+  const thInput = root.querySelector('[data-cs-input="arch_theta"]');
+  const kBtn = root.querySelector("[data-cs-kmode]");
+  const kmBtn = root.querySelector("[data-cs-koitermode]");
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const rgCurve = root.querySelector("[data-bs-rg-curve]");
+  const rgDot = root.querySelector("[data-bs-rg-dot]");
+  const kDot = root.querySelector("[data-bs-koiter-dot]");
+  const archCurve = root.querySelector("[data-bs-arch-curve]");
+  const archDot = root.querySelector("[data-bs-arch-dot]");
+  const jumpLine = root.querySelector("[data-bs-jump-line]");
+
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  const K_MODES = [
+    { val: 0.5, labelEn: "Clamped–Clamped (K = 1/2)", labelEs: "Empotrada–Empotrada (K = 1/2)" },
+    { val: 1.0, labelEn: "Pinned–Pinned (K = 1)", labelEs: "Articulada (K = 1)" },
+    { val: 2.0, labelEn: "Free Cantilever (K = 2)", labelEs: "Voladizo Libre (K = 2)" },
+  ];
+  let kIdx = 1;
+  let asymMode = false;
+  let knockout = false;
+
+  function clampNum(raw, lo, hi, fallback) {
+    const s = raw == null ? "" : String(raw).trim();
+    if (!s) return fallback;
+    const v = Number(s);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
+  }
+
+  function solveKoiter(xi, isAsym) {
+    if (xi <= 0) return 1.0;
+    if (isAsym) {
+      const b = 1.0 + 2.0 * xi;
+      return b - Math.sqrt(b * b - 1.0);
+    }
+    let lo = 0.0;
+    let hi = 1.0;
+    for (let i = 0; i < 48; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (4.0 * Math.pow(1.0 - mid, 3) > 27.0 * Math.pow(mid * xi, 2)) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function finiteArchLoad(u, th) {
+    const qSh = u * (u - 1.0) * (u - 2.0);
+    if (th <= 1e-6) return qSh;
+    const s0 = Math.hypot(1.0, th);
+    const su = Math.hypot(1.0, th * (1.0 - u));
+    return (2.0 * qSh) / (su * s0 * (s0 + su));
+  }
+
+  function finiteArchPeak(th) {
+    if (th <= 1e-6) {
+      const uStar = 1.0 - 1.0 / Math.sqrt(3.0);
+      return { uStar, qMax: 2.0 / (3.0 * Math.sqrt(3.0)), uLand: 1.0 + 2.0 / Math.sqrt(3.0) };
+    }
+    const logS0 = 0.5 * Math.log1p(th * th);
+    const termPos = Math.expm1((2.0 / 3.0) * logS0);
+    const termNeg = -Math.expm1(-(2.0 / 3.0) * logS0);
+    const uStar = 1.0 - Math.sqrt(termPos) / th;
+    const qMax = (2.0 / (th * th * th)) * Math.pow(termNeg, 1.5);
+    let lo = 2.0;
+    let hi = 2.5;
+    for (let i = 0; i < 45; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (finiteArchLoad(mid, th) < qMax) lo = mid;
+      else hi = mid;
+    }
+    return { uStar, qMax, uLand: 0.5 * (lo + hi) };
+  }
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const rl = clampNum(rlInput?.value, 0.5, 2.2, 1.0);
+    const xi = clampNum(xiInput?.value, 0.0, 0.2, 0.04);
+    const th = clampNum(thInput?.value, 0.0, 0.4, 0.0);
+    const kObj = K_MODES[kIdx];
+    const kv = kObj.val;
+
+    const pe = 1.0 / Math.pow(kv * rl, 2);
+    const prg = pe / (1.0 + pe);
+    const pNaiveMin = Math.min(1.0, 1.0 / (kv * rl));
+    const pColShown = knockout ? pNaiveMin : prg;
+    const colPass = pColShown >= 0.6;
+
+    const lamExact = solveKoiter(xi, asymMode);
+    const lamLin = Math.max(0.0, 1.0 - xi);
+    const lamShown = knockout ? lamLin : lamExact;
+    const koiterPass = lamShown >= 0.9;
+
+    const pk = finiteArchPeak(th);
+    const archSnaps = knockout ? false : (pk.qMax < 0.4);
+
+    if (kBtn) {
+      kBtn.textContent = isEs ? `Apoyo: ${kObj.labelEs} ⇄ Cambiar K` : `Support: ${kObj.labelEn} ⇄ Cycle K`;
+      kBtn.setAttribute("data-cs-kmode", String(kv));
+      kBtn.setAttribute("aria-pressed", String(kIdx !== 1));
+    }
+    if (kmBtn) {
+      kmBtn.textContent = asymMode
+        ? (isEs ? "Modo Koiter: Asimétrico 1/2 ⇄ Simétrico 2/3" : "Koiter Mode: Asymmetric 1/2-Power ⇄ Symmetric 2/3")
+        : (isEs ? "Modo Koiter: Simétrico 2/3 ⇄ Asimétrico 1/2" : "Koiter Mode: Symmetric 2/3-Power ⇄ Asymmetric 1/2");
+      kmBtn.setAttribute("data-cs-koitermode", asymMode ? "asym" : "sym");
+      kmBtn.setAttribute("aria-pressed", String(asymMode));
+    }
+
+    // Update Zone 1 SVG curve & dot
+    if (rgCurve) {
+      const pts = [];
+      for (let i = 0; i <= 54; i += 1) {
+        const rv = 0.5 + (i / 54.0) * 1.7;
+        const peV = 1.0 / Math.pow(kv * rv, 2);
+        const yVal = knockout ? Math.min(1.0, 1.0 / (kv * rv)) : (peV / (1.0 + peV));
+        const rx = 32.0 + ((rv - 0.5) / 1.7) * 228.0;
+        const ry = 250.0 - (Math.min(1.1, yVal) / 1.1) * 202.0;
+        pts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+      }
+      rgCurve.setAttribute("points", pts.join(" "));
+    }
+    if (rgDot) {
+      const dx = 32.0 + ((rl - 0.5) / 1.7) * 228.0;
+      const dy = 250.0 - (Math.min(1.1, pColShown) / 1.1) * 202.0;
+      rgDot.setAttribute("cx", dx.toFixed(1));
+      rgDot.setAttribute("cy", dy.toFixed(1));
+      rgDot.setAttribute("fill", colPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Update Zone 2 Koiter dot
+    if (kDot) {
+      const kx = 304.0 + (xi / 0.2) * 232.0;
+      const ky = 128.0 - lamShown * 86.0;
+      kDot.setAttribute("cx", kx.toFixed(1));
+      kDot.setAttribute("cy", ky.toFixed(1));
+      kDot.setAttribute("fill", koiterPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Update Zone 3 Arch curve, jump line & peak dot (u in [0, 2.20] avoids flat-top clamping)
+    const qToY = (qv) => 276.0 - ((Math.max(-0.45, Math.min(0.55, qv)) + 0.45) / 1.0) * 88.0;
+    const uToX = (uv) => 304.0 + (Math.min(2.2, Math.max(0.0, uv)) / 2.2) * 232.0;
+    if (archCurve) {
+      const pts = [];
+      for (let i = 0; i <= 60; i += 1) {
+        const uv = (i / 60.0) * 2.2;
+        const qv = finiteArchLoad(uv, th);
+        pts.push(`${uToX(uv).toFixed(1)},${qToY(qv).toFixed(1)}`);
+      }
+      archCurve.setAttribute("points", pts.join(" "));
+    }
+    if (jumpLine) {
+      const jy = qToY(pk.qMax).toFixed(1);
+      jumpLine.setAttribute("x1", uToX(pk.uStar).toFixed(1));
+      jumpLine.setAttribute("x2", uToX(pk.uLand).toFixed(1));
+      jumpLine.setAttribute("y1", jy);
+      jumpLine.setAttribute("y2", jy);
+    }
+    if (archDot) {
+      archDot.setAttribute("cx", uToX(pk.uStar).toFixed(1));
+      archDot.setAttribute("cy", qToY(pk.qMax).toFixed(1));
+      archDot.setAttribute("fill", archSnaps ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (reads.col_rl) {
+      const tag = Math.abs(rl - 1.0) < 0.01 ? (isEs ? " (cruce)" : " (crossover)") : (Math.abs(rl - 2.0) < 0.01 ? (isEs ? " (2L → 1/4)" : " (2L → 1/4)") : "");
+      reads.col_rl.textContent = `${rl.toFixed(2)}${tag}`;
+    }
+    if (reads.koiter_xi) {
+      reads.koiter_xi.textContent = `${xi.toFixed(4)} (${(xi * 100).toFixed(2)}%)`;
+    }
+    if (reads.arch_theta) {
+      reads.arch_theta.textContent = th <= 1e-6
+        ? (isEs ? "0.00 (límite somero)" : "0.00 (shallow limit)")
+        : `${th.toFixed(2)} (${(Math.atan(th) * 180 / Math.PI).toFixed(1)}°)`;
+    }
+
+    if (reads.col_svg) {
+      reads.col_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: lineal = ${pNaiveMin.toFixed(3)} (oculta ${prg.toFixed(3)})` : `DEFECT: naive = ${pNaiveMin.toFixed(3)} (hides ${prg.toFixed(3)})`)
+        : `P_E = ${pe.toFixed(3)} · P_RG = ${prg.toFixed(3)} (K = ${kv}, r_L = ${rl.toFixed(1)})`;
+    }
+    if (reads.koiter_svg) {
+      const mTag = asymMode ? (isEs ? "Asim 1/2" : "Asym 1/2") : (isEs ? "Sim 2/3" : "Sym 2/3");
+      reads.koiter_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: 1 − ξ = ${lamLin.toFixed(4)} (oculta ${lamExact.toFixed(4)})` : `DEFECT: 1 − ξ = ${lamLin.toFixed(4)} (hides ${lamExact.toFixed(4)})`)
+        : `λ_c = ${lamExact.toFixed(4)} (${mTag} · ξ = ${xi.toFixed(4)})`;
+    }
+    if (reads.arch_svg) {
+      reads.arch_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: q_lin(1) = 2.000 (oculta ${pk.qMax.toFixed(4)})` : `DEFECT: q_lin(1) = 2.000 (hides ${pk.qMax.toFixed(4)})`)
+        : `q_max = ${pk.qMax.toFixed(4)} · u_* = ${pk.uStar.toFixed(3)} (θ₀ = ${th.toFixed(2)})`;
+    }
+
+    if (reads.col_gate) {
+      const pf = colPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.col_gate.textContent = knockout
+        ? (isEs ? `Ingenuo = ${pNaiveMin.toFixed(3)} (${pf} · P_RG real ${prg.toFixed(3)})` : `Naive = ${pNaiveMin.toFixed(3)} (${pf} · true P_RG ${prg.toFixed(3)})`)
+        : `P_RG = ${prg.toFixed(3)} ${colPass ? "≥" : "<"} 0.60 (${pf} · P_E = ${pe.toFixed(3)})`;
+    }
+    if (reads.koiter_gate) {
+      const pf = koiterPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.koiter_gate.textContent = knockout
+        ? (isEs ? `Lineal = ${lamLin.toFixed(4)} (${pf} · Koiter real ${lamExact.toFixed(4)})` : `Linear = ${lamLin.toFixed(4)} (${pf} · true Koiter ${lamExact.toFixed(4)})`)
+        : `λ_c = ${lamExact.toFixed(4)} ${koiterPass ? "≥" : "<"} 0.90 (${pf} · ${isEs ? "lineal" : "linear"} ${lamLin.toFixed(4)})`;
+    }
+    if (reads.arch_gate) {
+      reads.arch_gate.textContent = knockout
+        ? (isEs ? `q_lin(1) = 2.000 > 0.40 (FALSO SEGURO · real ${pk.qMax.toFixed(4)})` : `q_lin(1) = 2.000 > 0.40 (FALSE SAFE · true ${pk.qMax.toFixed(4)})`)
+        : (isEs ? `q_max = ${pk.qMax.toFixed(4)} < 0.40 (SALTA · u_land = ${pk.uLand.toFixed(3)})` : `q_max = ${pk.qMax.toFixed(4)} < 0.40 (SNAPS · u_land = ${pk.uLand.toFixed(3)})`);
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto lineal activo: las reglas ingenuas ocultan P_RG = ${prg.toFixed(3)}, Koiter λ_c = ${lamExact.toFixed(4)} y el precipicio real q_max = ${pk.qMax.toFixed(4)} < 0.40.`
+          : `Planted linear defect active: naive rules hide true P_RG = ${prg.toFixed(3)}, Koiter λ_c = ${lamExact.toFixed(4)}, and the snap cliff q_max = ${pk.qMax.toFixed(4)} < 0.40.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: columna K = ${kv}, r_L = ${rl.toFixed(2)} da P_RG = ${prg.toFixed(3)}; Koiter en ξ = ${(xi * 100).toFixed(2)}% da λ_c = ${lamExact.toFixed(4)}; arco en θ₀ = ${th.toFixed(2)} salta en q_max = ${pk.qMax.toFixed(4)}.`
+          : `Live readout: column K = ${kv}, r_L = ${rl.toFixed(2)} yields P_RG = ${prg.toFixed(3)}; Koiter at ξ = ${(xi * 100).toFixed(2)}% yields λ_c = ${lamExact.toFixed(4)}; arch at θ₀ = ${th.toFixed(2)} snaps at q_max = ${pk.qMax.toFixed(4)}.`;
+        statusEl.setAttribute("data-state", (colPass && koiterPass) ? "pass" : "defect");
+      }
+    }
+  }
+
+  [rlInput, xiInput, thInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (kBtn) {
+    kBtn.addEventListener("click", () => {
+      kIdx = (kIdx + 1) % K_MODES.length;
+      render();
+    });
+  }
+  if (kmBtn) {
+    kmBtn.addEventListener("click", () => {
+      asymMode = !asymMode;
+      render();
+    });
+  }
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -3897,6 +4157,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="damping_resonance_sieve"]', initDampingResonanceSieve);
   once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
   once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
+  once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
 }
 
 if (typeof document !== "undefined") {

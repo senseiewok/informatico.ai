@@ -6360,13 +6360,15 @@
         "slug": "m05",
         "pillar": "math",
         "category_code": "M",
-        "title": "Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Allosteric Pocket Triangulation",
-        "subtitle": "How AlphaGeometry couples a symbolic Deductive Database + Algebraic Rules (DD+AR) engine with a neural model that proposes auxiliary points, as reported in Nature and in a follow-up report on AlphaGeometry2. The comparison with fixing a shape by adding a support point is this folio's own picture, and any link to protein structure is an analogy.",
+        "title": "Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Cayley–Menger Distance Geometry",
+        "subtitle": "How AlphaGeometry pairs a symbolic Deductive Database and Algebraic Rules (DD+AR) engine with a neural model that suggests auxiliary points, as reported in Nature and in AlphaGeometry2. Fixing a frame by adding one support point is this folio's own picture, and any comparison to protein structure is an analogy.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "tools/folios/math/m05.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.05 · Synthetic & Distance Geometry",
           "kernels": "DD+AR Closure · Cayley-Menger det(B_5)=0",
@@ -6393,26 +6395,26 @@
         ],
         "steps": [
           "Stage 1 (Premise Graph Encoding): Translates geometric incidences (collinearity, concyclicity, distance ratios) into a symbolic hypergraph G_0.",
-          "Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle/ratio/area chasing until saturation.",
-          "Stage 3 (Neural Auxiliary Construction X_aux): Proposes the missing auxiliary point/circle that bridges disconnected deductive components.",
-          "Stage 4 (Cayley-Menger Check): Five points in three-dimensional space must satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a rigidity condition; it is not a protein calculation."
+          "Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle, ratio, and distance chasing until saturation.",
+          "Stage 3 (Neural Auxiliary Construction X_aux): Proposes an auxiliary point or circle that connects separated deductive components.",
+          "Stage 4 (Cayley-Menger Check): Five points in three-dimensional space satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a classical rigidity condition; it is not a protein calculation."
         ],
         "readouts": [
           {
-            "label": "Deductive Closure Gain",
-            "value": "14 → 47 Invariants (fixed illustrative values)"
+            "label": "Deductive Closure Gain (Fixed Text)",
+            "value": "Fixed Text · 14 → 47 invariants (illustrative values)"
           },
           {
-            "label": "IMO Geometry Solve Rate",
-            "value": "84% of IMO 2000-2024 geometry problems (AlphaGeometry2 report)"
+            "label": "IMO Geometry Solve Rate (Fixed Text)",
+            "value": "Fixed Text · 84% of IMO 2000-2024 geometry (AlphaGeometry2 report)"
           },
           {
-            "label": "Cayley-Menger Condition",
-            "value": "det(B_5) = 0 for five points in R^3"
+            "label": "Cayley-Menger Condition (Fixed Text)",
+            "value": "Fixed Text · det(B_5) = 0 for five points in R^3"
           },
           {
-            "label": "Symbolic Kernel Run",
-            "value": "not run here (reported by the papers)"
+            "label": "Symbolic Kernel Run (Fixed Text)",
+            "value": "Fixed Text · not run here (reported by the papers)"
           }
         ],
         "sidenote_1": {
@@ -6428,8 +6430,8 @@
           "name": "neuro-symbolic-geometry",
           "description": "AI-agnostic skill for neuro-symbolic DD+AR deductive closure, auxiliary construction search, and Cayley-Menger 3D distance geometry.",
           "rules": [
-            "Saturate forward symbolic deduction (DD) and linear algebraic ratio/angle chasing (AR) before invoking neural auxiliary proposals.",
-            "Verify 3D Euclidean distance matrices via the Cayley-Menger determinant det(B_{n+1}) = 0 and alternating sign minors.",
+            "Saturate forward symbolic deduction (DD) and linear algebraic angle, ratio, and distance chasing (AR) before invoking neural auxiliary proposals.",
+            "Check 3D Euclidean squared-distance matrices with the five-point Cayley-Menger determinant det(B_5) = 0 and alternating-sign k-point minors (k = 2, 3, 4).",
             "Say plainly when a geometric picture is only an analogy for a biological structure, and make no claim about how any drug works."
           ]
         },
@@ -6457,17 +6459,19 @@
         "governing_law_latex": "\\mathrm{DD}+\\mathrm{AR}\\;\\text{Closure}, \\\\ \\det(B_5) = 0 \\;(\\text{Cayley–Menger})",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "3,800 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06747-5",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 378,
+          "fetched_on": "2026-12-23",
+          "citing_publications": 1143,
+          "total_smart_citations": 156,
           "supporting": 0,
-          "mentioning": 90,
+          "mentioning": 156,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), checked 2026-11-08: 378 citing publications (0 supporting, 90 mentioning, 0 contrasting). The entry also lists a correction notice (DOI 10.1038/s41586-024-07115-7). These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), checked 2026-12-23 [observed: Scite ML citation classification, accessed 2026-12-23]: 1,143 citing publications and 156 classified citation statements (0 supporting, 156 mentioning, 0 contrasting, 0 unclassified), no retraction notice, and an Author Correction notice (DOI 10.1038/s41586-024-07115-7). These counts describe that one paper, not this folio."
         },
         "headline": "A helper line, and the rules apply again",
         "headline_es": "Una línea auxiliar y las reglas vuelven a servir"

@@ -476,9 +476,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "essays": (
         "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
-        "Seventeen long-form essays where quantum decoherence, formal verification, waves and transport connect falling clocks, stone and living systems.",
+        "Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Diecisiete ensayos donde decoherencia cuántica, verificación formal, ondas y transporte conectan relojes ópticos, piedra y sistemas vivos.",
+        "Diecinueve ensayos donde decoherencia cuántica, verificación formal, pandeo, ondas y transporte conectan relojes, piedra y materia viva.",
     ),
 }
 

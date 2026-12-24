@@ -312,7 +312,7 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn("(https://informatico.ai/timegravity/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t01/)", llms)
         self.assertIn("(https://informatico.ai/timegravity/t13/)", llms)
-        self.assertIn("115 SKILL.md companions", llms)  # +ES.17 (2026-12-22); +A.18 (2026-12-20); +ES.16 (2026-12-19); +ES.15 (2026-12-18); +P.13 (2026-12-08); +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
+        self.assertIn("117 SKILL.md companions", llms)  # +ES.19 (2026-12-23); +ES.18 (2026-12-22); +ES.17 (2026-12-22); +A.18 (2026-12-20); +ES.16 (2026-12-19); +ES.15 (2026-12-18); +P.13 (2026-12-08); +FrontierAtlas, +A.17, +M.19, +ES.14, +M.18 (2026-12-01); +ES.13, +E.17 (2026-11-30); +M.17, +A.16 (2026-11-29); +A.15 (2026-11-28); +X.08, +M.16 (2026-11-24)
         self.assertLess(llms.index("timegravity/t02/"), llms.index("timegravity/t01/"))
         self.assertIn("## Time & Gravity", llms)
 

@@ -528,8 +528,195 @@ function eHowToTrustThis(pg) {
   });
 }
 
+function eBucklingSnap(pg) {
+  let pct = 4.0; // 0.00..20.00 (grid-aligned step 0.25: % imperfection xi, or scaled apex drop u = pct / 10 in arch mode)
+  let mode = "sym"; // "sym" | "asym" | "arch"
+
+  const slider = pg.addRange({
+    labelEn: "Imperfection ξ (%) / Drop u (×0.1)",
+    labelEs: "Imperfección ξ (%) / Descenso u (×0.1)",
+    min: 0.0,
+    max: 20.0,
+    step: 0.25,
+    value: pct,
+    formatValue: (v) => (mode === "arch" ? `u = ${(v / 10).toFixed(2)}` : `ξ = ${v.toFixed(2)}%`),
+    onInput: (v) => { pct = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "sym", labelEn: "Koiter Sym (2/3)", labelEs: "Koiter Sim (2/3)" },
+      { id: "asym", labelEn: "Dimple Asym (1/2)", labelEs: "Abolladura Asim (1/2)" },
+      { id: "arch", labelEn: "Arch Snap", labelEs: "Arco Chasquido" },
+    ],
+    value: mode,
+    onChange: (v) => { mode = v; slider.setValue(pct); sync(); },
+  });
+
+  function solveSym(xi) {
+    if (xi <= 0) return 1.0;
+    let lo = 0.0;
+    let hi = 1.0;
+    for (let i = 0; i < 42; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (4.0 * Math.pow(1.0 - mid, 3) > 27.0 * Math.pow(mid * xi, 2)) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function solveAsym(xi) {
+    if (xi <= 0) return 1.0;
+    const b = 1.0 + 2.0 * xi;
+    return b - Math.sqrt(b * b - 1.0);
+  }
+
+  function sync() {
+    if (mode === "arch") {
+      const u = pct / 10.0;
+      const q = u * (u - 1.0) * (u - 2.0);
+      const dq = 3.0 * (u - 1.0) * (u - 1.0) - 1.0;
+      const uStar = 1.0 - 1.0 / Math.sqrt(3.0);
+      if (u >= uStar && u <= 1.0 + 1.0 / Math.sqrt(3.0)) {
+        pg.setInsight(
+          `At apex drop u = ${u.toFixed(2)}, stiffness q'(u) = ${dq.toFixed(2)} < 0: past u_* = 0.423, dead load q_snap = 0.385 snaps the arch across with ΔΠ = 3/4!`,
+          `En descenso u = ${u.toFixed(2)}, la rigidez q'(u) = ${dq.toFixed(2)} < 0: tras u_* = 0.423, q_snap = 0.385 hace saltar el arco liberando ΔΠ = 3/4.`
+        );
+      } else {
+        pg.setInsight(
+          `At u = ${u.toFixed(2)}, dimensionless load q = ${q.toFixed(3)} with positive stiffness q' = ${dq.toFixed(2)} (snap peak sits at u_* = 0.423, q_snap = 0.385).`,
+          `En u = ${u.toFixed(2)}, la carga adimensional es q = ${q.toFixed(3)} con rigidez positiva q' = ${dq.toFixed(2)} (el pico está en u_* = 0.423, q_snap = 0.385).`
+        );
+      }
+      return;
+    }
+    const xi = pct / 100.0;
+    const lam = mode === "asym" ? solveAsym(xi) : solveSym(xi);
+    const dropPct = (1.0 - lam) * 100.0;
+    const mult = xi > 1e-6 ? ((1.0 - lam) / xi) : 1.0;
+    if (xi <= 1e-6) {
+      pg.setInsight(
+        "At zero imperfection (ξ = 0%), ideal load reaches 100% — drag right even 1.25% to watch subcritical capacity plunge.",
+        "Con imperfección nula (ξ = 0%), la carga ideal llega a 100% — desliza apenas 1.25% a la derecha para ver la caída subcrítica."
+      );
+    } else {
+      pg.setInsight(
+        `A ${pct.toFixed(2)}% flaw knocks capacity down to ${(lam * 100).toFixed(1)}% (a ${dropPct.toFixed(1)}% drop — ${mult.toFixed(1)}× steeper than linear 1 − ξ).`,
+        `Una falla de ${pct.toFixed(2)}% abate la capacidad a ${(lam * 100).toFixed(1)}% (caída de ${dropPct.toFixed(1)}%, ${mult.toFixed(1)}× más brusca que 1 − ξ).`
+      );
+    }
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { pct = clamp(pct + 0.5, 0.0, 20.0); slider.setValue(pct); sync(); return true; }
+    if (ev.key === "ArrowLeft") { pct = clamp(pct - 0.5, 0.0, 20.0); slider.setValue(pct); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    pg.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+
+    if (mode === "arch") {
+      const u = pct / 10.0;
+      const q = u * (u - 1.0) * (u - 2.0);
+      const dq = 3.0 * (u - 1.0) * (u - 1.0) - 1.0;
+      const uStar = 1.0 - 1.0 / Math.sqrt(3.0);
+      const qSnap = 2.0 / (3.0 * Math.sqrt(3.0));
+      const x0 = 76;
+      const x1 = 420;
+      const apexY = 96 + u * 64;
+      const barCol = dq < 0 ? pal.minium : pal.prussian;
+      pg.line(110, 160, 248, apexY, barCol, 4);
+      pg.line(386, 160, 248, apexY, barCol, 4);
+      pg.circle(110, 160, 5, pal.ink);
+      pg.circle(386, 160, 5, pal.ink);
+      pg.circle(248, apexY, 6, dq < 0 ? pal.minium : pal.verdigris, pal.card, 1.5);
+      pg.line(x0, 296, x1, 296, pal.rule, 1.2);
+      const c2d = pg.c2d;
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 80; i += 1) {
+        const uv = (i / 80.0) * 2.2;
+        const qv = uv * (uv - 1.0) * (uv - 2.0);
+        const px = x0 + (uv / 2.2) * (x1 - x0);
+        const py = 296 - qv * 110;
+        if (i === 0) c2d.moveTo(px, py);
+        else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.prussian;
+      c2d.lineWidth = 2.6;
+      c2d.stroke();
+      c2d.restore();
+      const ux = x0 + (Math.min(2.2, u) / 2.2) * (x1 - x0);
+      const uy = 296 - q * 110;
+      pg.circle(x0 + (uStar / 2.2) * (x1 - x0), 296 - qSnap * 110, 4.5, pal.sienna);
+      pg.circle(ux, uy, 6, dq < 0 ? pal.minium : pal.verdigris, pal.card, 1.5);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("ARCH SNAP-THROUGH", "CHASQUIDO DE ARCO"));
+      pg.text(q.toFixed(3), 595, 146, { align: "center", size: 34, font: "mono", color: dq < 0 ? pal.minium : pal.verdigris });
+      pg.text(`q'(u) = ${dq.toFixed(2)} · q_snap = 0.385`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.pill(dq < 0 ? pg.L("UNSTABLE SNAP", "SALTO INESTABLE") : pg.L("STABLE BRANCH", "RAMA ESTABLE"), 595, 272, {
+        align: "center",
+        fill: dq < 0 ? pal.minium : pal.verdigris,
+        stroke: dq < 0 ? pal.minium : pal.verdigris,
+        color: pal.card,
+      });
+      return;
+    }
+
+    const xi = pct / 100.0;
+    const lam = mode === "asym" ? solveAsym(xi) : solveSym(xi);
+    const lamLin = Math.max(0.0, 1.0 - xi);
+    const x0 = 84;
+    const x1 = 424;
+    const y0 = 92;
+    const y1 = 304;
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x1, y1 - 0.8 * (y1 - y0), pal.sienna, 2.0, [5, 4]);
+    const c2d = pg.c2d;
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i <= 70; i += 1) {
+      const xv = (i / 70.0) * 0.20;
+      const lv = mode === "asym" ? solveAsym(xv) : solveSym(xv);
+      const px = x0 + (xv / 0.20) * (x1 - x0);
+      const py = y1 - lv * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py);
+      else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = mode === "asym" ? pal.minium : pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+
+    const mx = x0 + (xi / 0.20) * (x1 - x0);
+    const my = y1 - lam * (y1 - y0);
+    const myLin = y1 - lamLin * (y1 - y0);
+    pg.line(mx, myLin, mx, my, pal.minium, 2.2);
+    pg.circle(mx, myLin, 4.5, pal.sienna);
+    pg.circle(mx, my, 6.5, lam >= 0.9 ? pal.verdigris : pal.minium, pal.card, 1.6);
+
+    drawPanel(pg, 476, 56, 238, 286, pg.L("KNOCKDOWN LOAD λ_c", "CARGA ABATIDA λ_c"));
+    const col = lam >= 0.9 ? pal.verdigris : (lam >= 0.7 ? pal.sienna : pal.minium);
+    pg.text(`${(lam * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+    pg.text(`${pg.L("Linear", "Lineal")}: ${(lamLin * 100).toFixed(1)}%`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+    pg.pill(
+      lam >= 0.9 ? pg.L("ABOVE 90% FLOOR", "ARRIBA DEL PISO 90%") : pg.L("STEEP KNOCKDOWN", "ABATIMIENTO BRUSCO"),
+      595,
+      272,
+      { align: "center", fill: col, stroke: col, color: pal.card }
+    );
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
+  "buckling-imperfection-snap-through-sieve": eBucklingSnap,
   "coupled-constraints-formal-proof": eCoupled,
   "cycle-affinity-tur-gates": eCycle,
   "damping-paradox-resonance-sieve": eDamping,
