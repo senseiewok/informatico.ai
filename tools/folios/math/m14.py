@@ -34,9 +34,8 @@ FOLIO = {
     'lineage_mode': 'SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport',
     'title': 'Sphere Packing in Dimensions 3, 4, 8 & 24: Cohn–Elkies Bounds, Modular Functions & Open Gaps',
     'subtitle': (
-        'Synthesizing Folio M.03 discrete geometry and Folio M.09 energy transport: how Henry Cohn and Noam Elkies '
-        'turned sphere packing into Fourier linear programming, how Maryna Viazovska and collaborators closed '
-        'dimensions 8 and 24 via modular forms, and why dimension 4 and asymptotic space remain open.'
+        'Building on Folios M.03 and M.09: how Cohn and Elkies turned sphere packing into Fourier linear programming, '
+        'how Viazovska and collaborators settled dimensions 8 and 24, and why dimension 4 remains open.'
     ),
     'date_published': '2026-11-21',
     'date_redated': '2026-11-21',
@@ -135,11 +134,11 @@ FOLIO = {
     'sidenote_2': {
         'kicker': 'SIDENOTE M.14-B · FROM THE 24-BIT GOLAY CODE G_24 TO 196,560 LEECH SPHERES',
         'body': (
-            'The Leech lattice Λ_24 achieves density π¹²/12! ≈ 0.001930 without a single root vector of squared norm 2. '
-            'Its 196,560 minimal vectors of squared norm 4 (unscaled norm² = 32 in (1/√8) ℤ²⁴ coordinates) decompose '
-            'cleanly via the 4,096 codewords of the extended binary Golay code G_24: 1,104 Type A vectors of shape '
-            '((±4)², 0²²), 97,152 octad vectors from 759 weight-8 codewords (759 × 2⁷), and 98,304 parity vectors of '
-            'shape ((±1)²³, ∓3) (24 × 2¹²), verified by direct codeword enumeration in verify_m14_sphere_packing.py.'
+            'The Leech lattice Λ_24 reaches density π¹²/12! ≈ 0.001930 with no vectors of squared norm 2. '
+            'Its 196,560 minimal vectors of squared norm 4 (unscaled norm² = 32 in √8 Λ_24 ⊂ ℤ²⁴) split via the '
+            '4,096 codewords of the extended binary Golay code G_24. Direct G_24 codeword enumeration in '
+            'verify_m14_sphere_packing.py finds 759 weight-8 octads, yielding 1,104 Type A vectors ((±4)², 0²²), '
+            '97,152 octad vectors (759 × 2⁷), and 98,304 parity vectors ((±1)²³, ∓3) (24 × 2¹²).'
         ),
     },
     'skill': {
@@ -183,10 +182,9 @@ FOLIO = {
                 'asymptotic packing gaps.'
             ),
             'opus': (
-                'Verification note: all seven primary DOIs were checked against Crossref and Scite on 2026-11-21 with '
-                'zero retraction notices; exact rational Laguerre–Gaussian bounds, Golay G_24 weight enumerator '
-                'counts, and root-lattice kissing numbers are recomputed offline by '
-                'skills/math/m14/verify_m14_sphere_packing.py.'
+                'Verification note: primary DOIs were checked in Crossref and Scite with zero retraction notices; '
+                'rational Laguerre–Gaussian bounds, Golay G_24 weight counts, and root-lattice kissing numbers are '
+                'recomputed offline by skills/math/m14/verify_m14_sphere_packing.py.'
             ),
         }
     ],
@@ -227,13 +225,12 @@ LONGFORM_DATA = {
         'four-dimensional race wide open.'
     ),
     'act1_body': (
-        'The analytical turn began in 2003, when Henry Cohn and Noam Elkies published a Fourier linear programming '
-        'bound in Annals of Mathematics (DOI 10.4007/annals.2003.157.689). Instead of tracking sphere coordinates, '
-        'they sought one smooth radial wave whose frequency transform stays non-negative everywhere while the wave '
-        'stays non-positive past a cutoff radius; one such function bounds every packing from above. Thomas Hales and '
-        'the Flyspeck team (2017, Forum of Mathematics, Pi, DOI 10.1017/fmp.2017.1) published a machine-checked proof '
-        'of the Kepler conjecture in HOL Light and Isabelle, while Oleg Musin (2008, Annals of Mathematics, '
-        'DOI 10.4007/annals.2008.168.1) showed the four-dimensional kissing number is twenty-four.'
+        'In 2003, Henry Cohn and Noam Elkies introduced a Fourier linear programming bound in Annals of Mathematics '
+        '(DOI 10.4007/annals.2003.157.689). A radial Schwartz function f with f̂(0) > 0, non-negative Fourier transform, '
+        'and non-positive values past a cutoff radius bounds every packing from above. Oleg Musin (2008, '
+        'DOI 10.4007/annals.2008.168.1) showed the four-dimensional kissing number is twenty-four. Thomas Hales and '
+        'the Flyspeck team (2017, DOI 10.1017/fmp.2017.1) published a machine-checked proof of the Kepler conjecture '
+        'in HOL Light and Isabelle.'
     ),
     'act1_stakes': (
         'In dimension 8, Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.7) showed no unit-ball '
@@ -338,9 +335,9 @@ LONGFORM_DATA = {
             'the D_4 density π²/16 = 0.616850, and the status readout flags dimension 4 as open.'
         ),
         (
-            'Experiment 3 (Golay G_24 & Dimension 24 Leech Jump): Slide Dimension d up to 24 and compare M = 3 (0.087466, '
-            '45.3× Leech) against M = 5 with roots near the first two Leech shells (0.008955, 4.64× Leech), alongside '
-            'the 4-Lens Observatory tabs (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar).'
+            'Experiment 3 (Golay G_24 & Dimension 24 Leech Jump): Slide Dimension d to 24 and compare M = 3 (0.087466, '
+            '45.3× Leech) with M = 5 (0.008955, 4.64× Leech). Inspect how the cutoff radius r_cut, LP-to-lattice ratio, '
+            'and 2D density bars update.'
         ),
     ],
     'act4_title': 'Act IV — Imagining Humanity’s Future: Error-Correcting Codes, Post-Quantum Lattices & Open High-Dimensional Frontiers',
@@ -351,10 +348,10 @@ LONGFORM_DATA = {
         'verifiers re-run every number on this page and tell settled dimensions from open ones.'
     ),
     'act4_deepening': (
-        'Better test functions could lower this page’s bounds, but never below a known packing’s density. In dimension 4 '
-        'they cannot reach π²/16: Rupert Li (2024, DOI 10.1016/j.aim.2024.110043) proved that the Cohn–Elkies bound cannot '
-        'settle dimensions 3, 4 or 5. The high-dimensional lower bounds of Campos, Jenssen, Michelen and Sahasrabudhe '
-        '(arXiv:2312.10026, a preprint) and of Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) are reported here and not checked.'
+        'Better test functions could lower this page’s bounds, though not below a known packing’s density. In dimension 4 '
+        'they cannot reach π²/16: Rupert Li (2025, DOI 10.1016/j.aim.2024.110043) showed that the Cohn–Elkies bound cannot '
+        'settle dimensions 3, 4 or 5. High-dimensional lower bounds by Campos, Jenssen, Michelen and Sahasrabudhe '
+        '(arXiv:2312.10026, preprint) and Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) are reported here and not checked.'
     ),
     'cf_bridge': 'Synthesizes M.03/M.09',
     'sources': [
@@ -398,7 +395,7 @@ LONGFORM_DATA = {
             'Inventiones Mathematicae, 244, 1251–1279. https://doi.org/10.1007/s00222-026-01412-w'
         ),
         (
-            'Li, R. (2024). Dual linear programming bounds for sphere packing via discrete reductions. '
+            'Li, R. (2025). Dual linear programming bounds for sphere packing via discrete reductions. '
             'Advances in Mathematics, 460, 110043. https://doi.org/10.1016/j.aim.2024.110043'
         ),
         (
@@ -461,9 +458,8 @@ META_3D = (
 ES_TRANSLATION = {
     'title_es': 'Empaquetamiento de Esferas en Dimensiones 3, 4, 8 y 24: Cotas de Cohn–Elkies, Formas Modulares y Brechas Abiertas',
     'subtitle_es': (
-        'Síntesis de los Folios M.03 y M.09: cómo Henry Cohn y Noam Elkies convirtieron el empaquetamiento de esferas '
-        'en programación lineal de Fourier, cómo Maryna Viazovska y colaboradores cerraron las dimensiones 8 y 24, y '
-        'por qué la dimensión 4 y el régimen asintótico siguen abiertos.'
+        'A partir de los Folios M.03 y M.09: cómo Cohn y Elkies llevaron el empaque de esferas a la programación lineal '
+        'de Fourier, cómo Viazovska y colaboradores cerraron las dimensiones 8 y 24, y por qué la dimensión 4 sigue abierta.'
     ),
     'why_es': (
         'Así como las naranjas se acomodan en pirámides dentro de una caja y las monedas en un panal sobre la mesa, '
@@ -494,7 +490,7 @@ ES_TRANSLATION = {
         'el cierre modular en d = 8 y d = 24 de la brecha abierta en d = 4.'
     ),
  'act1_dropcap_es': 'Entra a una frutería y fíjate cómo se acomodan las naranjas en un huacal: las filas alternadas encajan tan bien que un niño puede apilarlas sin regla. La conjetura de Kepler dice que ningún arreglo de esferas idénticas en tres dimensiones supera ese apilamiento, que llena cerca del setenta y cuatro por ciento del espacio; en dos mil diecisiete apareció una prueba verificada por computadora. Conforme subes de dimensión, los mejores empaques conocidos llenan mucho menos: cerca del veinticinco por ciento en ocho dimensiones y cerca de una quinta parte del uno por ciento en veinticuatro. Aun así, ambas dimensiones albergan redes cristalinas de simetría excepcional, la red de Gosset y la red de Leech, mostradas como las más densas allí en dos artículos de dos mil diecisiete en Annals of Mathematics por Maryna Viazovska y un equipo de cinco autores con ella.',
- 'act1_body_es': 'El giro analítico comenzó en 2003, cuando Henry Cohn y Noam Elkies publicaron una cota de programación lineal de Fourier en Annals of Mathematics (DOI 10.4007/annals.2003.157.689). En vez de seguir coordenadas de esferas, buscaron una onda radial suave cuyo espectro de frecuencias sea no negativo en todo punto y cuya altura espacial sea no positiva más allá de un radio de corte; una sola función así acota desde arriba cualquier empaque. Thomas Hales y el equipo Flyspeck (2017, Forum of Mathematics, Pi, DOI 10.1017/fmp.2017.1) publicaron una prueba formal de la conjetura de Kepler en HOL Light e Isabelle, y Oleg Musin (2008, Annals of Mathematics, DOI 10.4007/annals.2008.168.1) mostró que el número de contacto en cuatro dimensiones es veinticuatro.',
+ 'act1_body_es': 'En 2003, Henry Cohn y Noam Elkies introdujeron una cota de programación lineal de Fourier en Annals of Mathematics (DOI 10.4007/annals.2003.157.689). Una función radial de Schwartz f con f̂(0) > 0, transformada de Fourier no negativa y valores no positivos tras un radio de corte acota desde arriba cualquier empaque. Oleg Musin (2008, DOI 10.4007/annals.2008.168.1) mostró que el número de contacto (o de beso) en cuatro dimensiones es veinticuatro. Thomas Hales y el equipo Flyspeck (2017, DOI 10.1017/fmp.2017.1) publicaron una demostración verificada por máquina de la conjetura de Kepler en HOL Light e Isabelle.',
  'act1_stakes_es': 'En dimensión 8, Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.7) mostró que ningún empaque de bolas unitarias supera la red de Gosset de ocho dimensiones (alrededor de 0.253670, con 240 vecinas en contacto). Cohn, Kumar, Miller, Radchenko y Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.8) mostraron lo mismo en dimensión 24 para la red de Leech (alrededor de 0.001930, con 196,560 vecinas). En 2022 los mismos cinco autores (Annals of Mathematics, DOI 10.4007/annals.2022.196.3.3) mostraron que ambas redes minimizan la energía para todo potencial completamente monotónico de la distancia al cuadrado.',
  'pullquote_es': '"Cohn y Elkies reemplazaron una jungla incontable de configuraciones de esferas con una condición de signo de Fourier; la función adecuada cierra las dimensiones 8 y 24, mientras que la dimensión 4 sigue abierta".',
  'act2_analogy_es': 'Piensa en una campana escuchada de dos maneras: como vibración en el espacio y como espectro de tonos. La cota de Cohn–Elkies busca una onda radial cuyo espectro no sea negativo y cuya altura espacial no sea positiva más allá de cierto radio; acortar ese radio baja el techo de densidad. Dónde termina la analogía: una campana real disipa energía en el aire, mientras que esta onda radial es estática en cualquier dimensión, tocando la mejor red en ocho y veinticuatro dimensiones y dejando hueco con polinomios simples.',
@@ -502,8 +498,8 @@ ES_TRANSLATION = {
  'act2_intuition_es': 'Fija la convención de la transformada de Fourier f̂(t) = ∫ f(x) exp(−2πi x·t) dx en ℝ^d. Con la coordenada radial u = 2π|x|², las funciones de Laguerre-Gaussian generalizadas ψ_k(x) = L_k^(d/2−1)(u) exp(−u/2) son autofunciones radiales de la transformada de Fourier d-dimensional con el autovalor (−1)^k. Un polinomio dual P̂(u) = (u + α)∏(u − s_j)² con α > 0 y raíces dobles reales s_j > 0 es ≥ 0 para u ≥ 0, ya que cada factor lo es, por lo que f̂(t) ≥ 0 en todas partes. Al expandir P̂(u) en la base de Laguerre y cambiar el signo de cada coeficiente de índice impar, obtienes P(u). Dado que el grado M = 2m + 1 es impar, P(u) tiene como término principal −u^(2m+1) y se mantiene negativo más allá de un punto de corte u_cut.',
  'act2_deepening_es': 'Debido a que u_cut = 2π r_cut² es racional, cada π se cancela en el factor de volumen de la bola para dimensiones pares d: Vol(B_d(r_cut/2)) = (u_cut/8)^(d/2) / (d/2)!. Nuestro verificador fuera de línea revisa P(0) > 0 y P̂(u) ≥ 0, y expande el polinomio desplazado P(u_cut + w) en fracciones racionales para comprobar que cada coeficiente sea ≤ 0 (con término principal < 0). Un polinomio en w ≥ 0 sin coeficientes positivos no toma valores positivos, lo que muestra que f(x) ≤ 0 para todo |x| ≥ r_cut sin huecos de punto flotante. En d = 4, pasar de grado 3 a grado 5 baja la cota de 0.700415 a 0.672477, un 9.02% arriba de D_4 (π²/16 ≈ 0.616850).',
  'act4_human_ai_es': 'Un empaquetamiento también es un código: los centros de las esferas son puntos mantenidos a una distancia de al menos un diámetro. La nota lateral M.14-B contabiliza cómo los 196,560 vectores más cortos de la red de Leech provienen del código de Golay binario extendido G_24. Escribir el límite de Cohn–Elkies en aritmética racional exacta permite que estudiantes, matemáticos y verificadores automatizados vuelvan a ejecutar cada número de esta página y distingan las dimensiones resueltas de las abiertas.',
- 'act4_deepening_es': 'Mejores funciones de prueba podrían reducir los límites de esta página, pero nunca por debajo de la densidad de un empaquetamiento conocido. En la dimensión 4 no pueden alcanzar π²/16: Rupert Li (2024, DOI 10.1016/j.aim.2024.110043) demostró que el límite de Cohn–Elkies no puede resolver las dimensiones 3, 4 ni 5. Los límites inferiores de alta dimensión de Campos, Jenssen, Michelen y Sahasrabudhe (arXiv:2312.10026, un preprint) y de Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) se reportan aquí y no se verificaron.',
- 'disc_body_es': 'Se ha demostrado que E_8 y la red de Leech son los empaquetamientos de esferas más densos en las dimensiones 8 y 24 (DOI 10.4007/annals.2017.185.3.7, DOI 10.4007/annals.2017.185.3.8), mientras que la dimensión 4 sigue abierta. Este folio calcula los límites de Cohn–Elkies (DOI 10.4007/annals.2003.157.689) en aritmética exacta; en la dimensión 4, su límite de grado 5 se sitúa un 9.02% por encima de la red D_4.',
+ 'act4_deepening_es': 'Mejores funciones de prueba podrían reducir las cotas de esta página, aunque no por debajo de la densidad de un empaque conocido. En dimensión 4 no alcanzan π²/16: Rupert Li (2025, DOI 10.1016/j.aim.2024.110043) mostró que la cota de Cohn–Elkies no resuelve las dimensiones 3, 4 ni 5. Las cotas inferiores en dimensión alta de Campos, Jenssen, Michelen y Sahasrabudhe (arXiv:2312.10026, preprint) y de Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) se reportan aquí y no se verificaron.',
+ 'disc_body_es': 'Se ha mostrado que E_8 y la red de Leech son los empaques de esferas más densos en dimensiones 8 y 24 (DOI 10.4007/annals.2017.185.3.7, DOI 10.4007/annals.2017.185.3.8), mientras la dimensión 4 sigue abierta. Este folio calcula cotas de Cohn–Elkies (DOI 10.4007/annals.2003.157.689) con fracciones racionales; en dimensión 4 su cota de grado 5 queda un 9.02% sobre la red D_4.',
  'steps_es': [
      'Etapa 1 (Geometría de redes y números de contacto, d = 2..24): Empaquetar esferas iguales pregunta qué fracción del volumen llenan bolas disjuntas. En d = 2, A_2 llena π/√12 ≈ 0.906900 (6 vecinas); en d = 3, Hales et al. (2017, DOI 10.1017/fmp.2017.1) verificaron Kepler con Flyspeck en π/(3√2) ≈ 0.740480 (12 vecinas). En d = 4, D_4 alcanza π²/16 ≈ 0.616850 y Musin (2008, DOI 10.4007/annals.2008.168.1) fijó τ_4 = 24, pero la densidad óptima sigue abierta.',
      'Etapa 2 (Cota de programación lineal de Cohn–Elkies): Cohn y Elkies (2003, DOI 10.4007/annals.2003.157.689) mostraron que una función radial f con f̂(0) > 0, f̂(t) ≥ 0 y f(x) ≤ 0 para |x| ≥ r_cut da Δ_d ≤ Vol(B_d(r_cut/2)) · f(0)/f̂(0). Como ψ_k(x) = L_k^(d/2−1)(2π|x|²) exp(−π|x|²) tiene autovalor (−1)^k, nuestro verificador construye f con polinomios racionales.',
@@ -513,14 +509,14 @@ ES_TRANSLATION = {
  'rules_es': [
      'Fija la normalización de Fourier f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx para que las autofunciones radiales L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) tengan el autovalor (-1)^k.',
      'Verifica la no positividad primal f(x) <= 0 para |x| >= r_cut algebraicamente en aritmética racional exacta, comprobando que cada coeficiente del polinomio desplazado P(u_cut + w) sea <= 0.',
-     'Distingue los números de beso resueltos de las densidades de empaquetamiento abiertas: Musin (2008) resolvió tau_4 = 24 en la dimensión 4, mientras que la densidad de empaquetamiento de esferas óptima Delta_4 >= pi^2/16 sigue abierta.',
+     'Distingue los números de contacto resueltos de las densidades abiertas: Musin (2008) resolvió tau_4 = 24 en dimensión 4, mientras la densidad óptima Delta_4 >= pi^2/16 sigue abierta.',
      'Reporta los límites inferiores asintóticos por separado de las verificaciones finitas de dimensión fija: Klartag (2026, DOI 10.1007/s00222-026-01412-w) está revisado por pares; Campos et al. (arXiv:2312.10026) es un preprint.',
      'Una función admisible limita cualquier empaquetamiento, por lo que su límite nunca puede caer por debajo de la densidad de un empaquetamiento conocido (pi^2/16 en d = 4); un límite calculado por debajo de eso indica un error, no un descubrimiento.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Ajuste de grado 3 vs. grado 5 en la dimensión 8): Empieza en d = 8 y alterna el grado de Laguerre M entre 3 y 5. Observa cómo el límite superior de Cohn–Elkies se ajusta de 0.346486 (1.3659× E_8) a 0.303541 (1.1966× E_8). La densidad de E_8, π⁴/384 = 0.253670, es el valor que Viazovska demostró como óptimo.',
-     'Experimento 2 (Inspección de la brecha abierta en la dimensión 4): Desplaza la dimensión euclidiana d hasta 4. Musin (2008) resolvió el número de beso τ_4 = 24, pero nuestro límite de polinomio de grado 5, 0.672477, se sitúa un 9.02% por encima de la densidad de D_4, π²/16 = 0.616850, y la lectura de estado marca la dimensión 4 como abierta.',
-     'Experimento 3 (Código de Golay G_24 y salto de Leech en la dimensión 24): Desplaza la dimensión d hasta 24 y compara M = 3 (0.087466, 45.3× Leech) frente a M = 5 con raíces cerca de las dos primeras capas de Leech (0.008955, 4.64× Leech), junto con las pestañas del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar).',
+     'Experimento 1 (Ajuste de grado 3 vs. grado 5 en la dimensión 8): Empieza en d = 8 y alterna el grado de Laguerre M entre 3 y 5. Observa cómo el límite superior de Cohn–Elkies se ajusta de 0.346486 (1.3659× E_8) a 0.303541 (1.1966× E_8). La densidad de E_8, π⁴/384 = 0.253670, es el valor que Viazovska mostró como óptimo.',
+     'Experimento 2 (Inspección de la brecha abierta en la dimensión 4): Desplaza la dimensión euclidiana d hasta 4. Musin (2008) resolvió el número de contacto τ_4 = 24, pero nuestro límite de polinomio de grado 5, 0.672477, se sitúa un 9.02% por encima de la densidad de D_4, π²/16 = 0.616850, y la lectura de estado marca la dimensión 4 como abierta.',
+     'Experimento 3 (Código de Golay G_24 y salto de Leech en dimensión 24): Desplaza la dimensión d hasta 24 y compara M = 3 (0.087466, 45.3× Leech) con M = 5 (0.008955, 4.64× Leech). Revisa cómo se actualizan el radio de corte r_cut, la razón LP-red y las barras de densidad 2D.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Punto de corte radial primal vs. espectro dual no negativo',
@@ -539,6 +535,6 @@ ES_TRANSLATION = {
  },
  'sidenote_2_es': {
      'kicker': 'NOTA LATERAL M.14-B · DEL CÓDIGO DE GOLAY DE 24 BITS G_24 A LAS 196,560 ESFERAS DE LEECH',
-     'body': 'La red de Leech Λ_24 alcanza una densidad de π¹²/12! ≈ 0.001930 sin un solo vector raíz de norma al cuadrado 2. Sus 196,560 vectores mínimos de norma al cuadrado 4 (norma² no escalada = 32 en coordenadas (1/√8) ℤ²⁴) se descomponen limpiamente a través de las 4,096 palabras del código de Golay binario extendido G_24: 1,104 vectores Tipo A de forma ((±4)², 0²²), 97,152 vectores de octava provenientes de 759 palabras de peso 8 (759 × 2⁷), y 98,304 vectores de paridad de forma ((±1)²³, ∓3) (24 × 2¹²), verificado mediante la enumeración directa de palabras en verify_m14_sphere_packing.py.',
+     'body': 'La red de Leech Λ_24 alcanza densidad π¹²/12! ≈ 0.001930 sin vectores de norma cuadrada 2. Sus 196,560 vectores mínimos de norma cuadrada 4 (norma² sin escalar = 32 en √8 Λ_24 ⊂ ℤ²⁴) se separan mediante las 4,096 palabras del código de Golay binario extendido G_24. La enumeración directa de palabras de G_24 en verify_m14_sphere_packing.py halla 759 octadas de peso 8, dando 1,104 vectores Tipo A ((±4)², 0²²), 97,152 vectores de octada (759 × 2⁷) y 98,304 vectores de paridad ((±1)²³, ∓3) (24 × 2¹²).',
  },
 }

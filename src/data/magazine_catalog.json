@@ -7574,7 +7574,7 @@
         ],
         "lineage_mode": "SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport",
         "title": "Sphere Packing in Dimensions 3, 4, 8 & 24: Cohn–Elkies Bounds, Modular Functions & Open Gaps",
-        "subtitle": "Synthesizing Folio M.03 discrete geometry and Folio M.09 energy transport: how Henry Cohn and Noam Elkies turned sphere packing into Fourier linear programming, how Maryna Viazovska and collaborators closed dimensions 8 and 24 via modular forms, and why dimension 4 and asymptotic space remain open.",
+        "subtitle": "Building on Folios M.03 and M.09: how Cohn and Elkies turned sphere packing into Fourier linear programming, how Viazovska and collaborators settled dimensions 8 and 24, and why dimension 4 remains open.",
         "date_published": "2026-11-21",
         "date_redated": "2026-11-21",
         "current_edition": "REV 1.0",
@@ -7642,7 +7642,7 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.14-B · FROM THE 24-BIT GOLAY CODE G_24 TO 196,560 LEECH SPHERES",
-          "body": "The Leech lattice Λ_24 achieves density π¹²/12! ≈ 0.001930 without a single root vector of squared norm 2. Its 196,560 minimal vectors of squared norm 4 (unscaled norm² = 32 in (1/√8) ℤ²⁴ coordinates) decompose cleanly via the 4,096 codewords of the extended binary Golay code G_24: 1,104 Type A vectors of shape ((±4)², 0²²), 97,152 octad vectors from 759 weight-8 codewords (759 × 2⁷), and 98,304 parity vectors of shape ((±1)²³, ∓3) (24 × 2¹²), verified by direct codeword enumeration in verify_m14_sphere_packing.py."
+          "body": "The Leech lattice Λ_24 reaches density π¹²/12! ≈ 0.001930 with no vectors of squared norm 2. Its 196,560 minimal vectors of squared norm 4 (unscaled norm² = 32 in √8 Λ_24 ⊂ ℤ²⁴) split via the 4,096 codewords of the extended binary Golay code G_24. Direct G_24 codeword enumeration in verify_m14_sphere_packing.py finds 759 weight-8 octads, yielding 1,104 Type A vectors ((±4)², 0²²), 97,152 octad vectors (759 × 2⁷), and 98,304 parity vectors ((±1)²³, ∓3) (24 × 2¹²)."
         },
         "skill": {
           "filename": "sphere-packing-cohn-elkies-SKILL.md",
@@ -7661,7 +7661,7 @@
             "edition": "REV 1.0",
             "date": "2026-11-21",
             "summary": "REV 1.0 (Published 2026-11-21): Volume VII Mathematics monograph covering Rogers (1958), Cohn–Elkies Fourier linear programming (2003), Musin 4D kissing number (2008), Viazovska E_8 (2017), CKMRV Leech lattice & universal optimality (2017, 2022), Hales et al. Flyspeck (2017), and open dimension-4 and asymptotic packing gaps.",
-            "opus": "Verification note: all seven primary DOIs were checked against Crossref and Scite on 2026-11-21 with zero retraction notices; exact rational Laguerre–Gaussian bounds, Golay G_24 weight enumerator counts, and root-lattice kissing numbers are recomputed offline by skills/math/m14/verify_m14_sphere_packing.py."
+            "opus": "Verification note: primary DOIs were checked in Crossref and Scite with zero retraction notices; rational Laguerre–Gaussian bounds, Golay G_24 weight counts, and root-lattice kissing numbers are recomputed offline by skills/math/m14/verify_m14_sphere_packing.py."
           }
         ],
         "volume": 7,
