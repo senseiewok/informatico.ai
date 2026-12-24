@@ -377,8 +377,346 @@ function eTensegrity(pg) {
   });
 }
 
+function eImpedanceBragg(pg) {
+  makeBarPlay(pg, {
+    init: 5.0, min: 0.5, max: 10.0, step: 0.5, labelEn: "Layer Z_m (Z₁=1, Z₂=9)", labelEs: "Capa Z_m (Z₁=1, Z₂=9)", fmt: (v) => v.toFixed(1),
+    insight: (zm) => {
+      const z2 = zm * zm;
+      const trans = (36 * z2) / ((z2 + 9) * (z2 + 9));
+      const refl = 1 - trans;
+      const pctT = (trans * 100).toFixed(1);
+      const pctR = (refl * 100).toFixed(1);
+      if (Math.abs(zm - 3.0) < 0.05) {
+        return [
+          `At geometric mean Z_m = 3.0, both boundary echoes cancel: 100.0% transmitted, 0.0% reflected (up from 36.0% bare)!`,
+          `En la media geométrica Z_m = 3.0, ambos ecos se cancelan: 100.0% transmitido y 0.0% reflejado (desde 36.0%).`,
+        ];
+      }
+      if (Math.abs(zm - 1.0) < 0.05 || Math.abs(zm - 9.0) < 0.05) {
+        return [
+          `At endpoint Z_m = ${zm.toFixed(1)}, transmission stays 36.0% (64.0% reflected) — identical to the bare boundary; improvement requires 1 < Z_m < 9.`,
+          `En el borde Z_m = ${zm.toFixed(1)}, la transmisión queda en 36.0% (64.0% reflejado), igual que sin capa; mejorar exige 1 < Z_m < 9.`,
+        ];
+      }
+      if (zm < 1.0 || zm > 9.0) {
+        return [
+          `Outside (1, 9), Z_m = ${zm.toFixed(1)} drops transmission to ${pctT}% (${pctR}% reflected) — worse than the 36.0% bare boundary!`,
+          `Fuera de (1, 9), Z_m = ${zm.toFixed(1)} baja la transmisión a ${pctT}% (${pctR}% reflejado), peor que el 36.0% sin capa.`,
+        ];
+      }
+      return [
+        `At Z_m = ${zm.toFixed(1)} (quarter-wave), transmission reaches ${pctT}% with ${pctR}% still reflected — slide to 3.0 for full match.`,
+        `Con Z_m = ${zm.toFixed(1)} en cuarto de onda pasan ${pctT}% y rebotan ${pctR}% — desliza hacia 3.0 para ajuste total.`,
+      ];
+    },
+    draw: (p, zm, pal) => {
+      const z2 = zm * zm;
+      const trans = (36 * z2) / ((z2 + 9) * (z2 + 9));
+      const refl = 1 - trans;
+      p.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+      p.roundRect(70, 96, 104, 206, 6, pal.surface, pal.rule, 1);
+      p.roundRect(174, 96, 128, 206, 6, Math.abs(zm - 3.0) < 0.05 ? pal.verdigris : (zm < 1.0 || zm > 9.0 ? pal.minium : pal.prussian), pal.ink, 1.5);
+      p.roundRect(302, 96, 124, 206, 6, pal.surface, pal.rule, 1);
+      p.text("Z₁=1", 122, 120, { align: "center", size: 12, font: "mono", color: pal.ink });
+      p.text(`Z_m=${zm.toFixed(1)}`, 238, 120, { align: "center", size: 12, font: "mono", color: pal.card });
+      p.text("Z₂=9", 364, 120, { align: "center", size: 12, font: "mono", color: pal.ink });
+      p.roundRect(80, 178, Math.max(8, refl * 84), 24, 4, pal.minium);
+      p.roundRect(312, 178, Math.max(8, trans * 104), 24, 4, pal.verdigris);
+      p.text(`R ${(refl * 100).toFixed(0)}%`, 122, 226, { align: "center", size: 11, font: "mono", color: pal.minium });
+      p.text(`T ${(trans * 100).toFixed(0)}%`, 364, 226, { align: "center", size: 11, font: "mono", color: pal.verdigris });
+      drawPanel(p, 476, 56, 238, 286, p.L("TRANSMITTED", "TRANSMITIDO"));
+      const sameAsBare = Math.abs(trans - 0.36) < 1e-9;
+      const col = trans >= 0.99 ? pal.verdigris : (trans < 0.36 - 1e-9 ? pal.minium : (sameAsBare ? pal.prussian : pal.sienna));
+      p.text(`${(trans * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+      const tag = trans >= 0.99
+        ? p.L("ZERO REFLECTION", "REFLEJO NULO")
+        : (trans < 0.36 - 1e-9
+          ? p.L("WORSE THAN BARE", "PEOR QUE SIN CAPA")
+          : (sameAsBare ? p.L("SAME AS BARE", "IGUAL SIN CAPA") : p.L("PARTIAL MATCH", "AJUSTE PARCIAL")));
+      p.pill(tag, 595, 272, { align: "center", fill: col, stroke: col, color: pal.card });
+    },
+  });
+}
+
+function eHowToTrustThis(pg) {
+  let diamNm = 85; // 50..180 nm vs 110 nm pore cutoff
+  let defect = "clean"; // "clean" | "sorry" | "text"
+
+  const dSlider = pg.addRange({
+    labelEn: "Diameter (nm)",
+    labelEs: "Diámetro (nm)",
+    min: 50,
+    max: 180,
+    step: 5,
+    value: diamNm,
+    formatValue: (v) => `${v} nm`,
+    onInput: (v) => { diamNm = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "clean", labelEn: "All Clean", labelEs: "Todo Limpio" },
+      { id: "sorry", labelEn: "Plant sorryAx", labelEs: "Sembrar sorryAx" },
+      { id: "text", labelEn: "Plant Text Leak", labelEs: "Sembrar Texto" },
+    ],
+    value: defect,
+    onChange: (v) => { defect = v; sync(); },
+  });
+
+  function gates() {
+    const poreOk = diamNm <= 110;
+    const proofOk = defect !== "sorry";
+    const textOk = defect !== "text";
+    const hashOk = true;
+    const allOk = poreOk && proofOk && textOk && hashOk;
+    return { poreOk, proofOk, textOk, hashOk, allOk };
+  }
+
+  function sync() {
+    const g = gates();
+    if (g.allOk) {
+      pg.setInsight(
+        `Receipt PASS: ${diamNm} nm clears the 110 nm pore cutoff, zero sorryAx stubs, zero baked-in text leaks, and hash lock holds.`,
+        `Recibo PASA: ${diamNm} nm cruza el corte de 110 nm, cero sorryAx, cero texto intruso y hash bloqueado.`
+      );
+    } else if (!g.proofOk) {
+      pg.setInsight(
+        "FAIL CLOSED · Lean 4 Gate vetoed: planted sorryAx gap detected! No receipt can pass until every obligation closes.",
+        "FALLO CERRADO · Compuerta Lean 4 vetó: ¡hueco sorryAx detectado! Ningún recibo pasa con obligaciones abiertas."
+      );
+    } else if (!g.textOk) {
+      pg.setInsight(
+        "FAIL CLOSED · Zero-Text Gate vetoed: planted text leak caught in the cinema frame before delivery.",
+        "FALLO CERRADO · Compuerta Cero-Texto vetó: texto sembrado detectado en el cuadro fílmico."
+      );
+    } else {
+      pg.setInsight(
+        `FAIL CLOSED · Transport Gate vetoed: ${diamNm} nm exceeds the 110 nm pore cutoff.`,
+        `FALLO CERRADO · Compuerta de Transporte vetó: ${diamNm} nm rebasa el corte de 110 nm.`
+      );
+    }
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { diamNm = clamp(diamNm + 5, 50, 180); dSlider.setValue(diamNm); sync(); return true; }
+    if (ev.key === "ArrowLeft") { diamNm = clamp(diamNm - 5, 50, 180); dSlider.setValue(diamNm); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    const g = gates();
+    const rows = [
+      { label: pg.L("01 · Pore Gate (≤ 110 nm)", "01 · Poro (≤ 110 nm)"), ok: g.poreOk, detail: `${diamNm} nm` },
+      { label: pg.L("02 · Lean 4 Kernel", "02 · Núcleo Lean 4"), ok: g.proofOk, detail: g.proofOk ? "0 sorryAx" : "sorryAx" },
+      { label: pg.L("03 · Zero-Text Vision", "03 · Visión Cero-Texto"), ok: g.textOk, detail: g.textOk ? "CLEAN" : "LEAK" },
+      { label: pg.L("04 · SHA-256 Receipt", "04 · Recibo SHA-256"), ok: g.hashOk, detail: "MATCH" },
+    ];
+    rows.forEach((rw, i) => {
+      const y = 78 + i * 64;
+      pg.roundRect(48, y, 402, 48, 8, pal.card, rw.ok ? pal.verdigris : pal.minium, 1.8);
+      pg.text(rw.label, 66, y + 24, { baseline: "middle", size: 12, color: pal.ink });
+      pg.text(`${rw.ok ? "PASS" : "VETO"} · ${rw.detail}`, 432, y + 24, { align: "right", baseline: "middle", size: 11, font: "mono", color: rw.ok ? pal.verdigris : pal.minium });
+    });
+    drawPanel(pg, 476, 56, 238, 286, pg.L("RECEIPT GATE", "DICTAMEN"));
+    pg.text(g.allOk ? "PASS" : "VETO", 595, 146, { align: "center", size: 36, font: "mono", color: g.allOk ? pal.verdigris : pal.minium });
+    pg.text(g.allOk ? pg.L("All 4 gates closed clean", "4/4 compuertas limpias") : pg.L("Fail-closed triggered", "Fallo cerrado activo"), 595, 182, { align: "center", size: 11, color: pal.slate });
+    pg.pill(g.allOk ? pg.L("RECEIPT ISSUED", "RECIBO EMITIDO") : pg.L("BLOCKED (AND=0)", "BLOQUEADO (AND=0)"), 595, 272, { align: "center", fill: g.allOk ? pal.verdigris : pal.minium, stroke: g.allOk ? pal.verdigris : pal.minium, color: pal.card });
+  });
+}
+
+function eBucklingSnap(pg) {
+  let pct = 4.0; // 0.00..20.00 (grid-aligned step 0.25: % imperfection xi, or scaled apex drop u = pct / 10 in arch mode)
+  let mode = "sym"; // "sym" | "asym" | "arch"
+
+  const slider = pg.addRange({
+    labelEn: "Imperfection ξ (%) / Drop u (×0.1)",
+    labelEs: "Imperfección ξ (%) / Descenso u (×0.1)",
+    min: 0.0,
+    max: 20.0,
+    step: 0.25,
+    value: pct,
+    formatValue: (v) => (mode === "arch" ? `u = ${(v / 10).toFixed(2)}` : `ξ = ${v.toFixed(2)}%`),
+    onInput: (v) => { pct = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "sym", labelEn: "Koiter Sym (2/3)", labelEs: "Koiter Sim (2/3)" },
+      { id: "asym", labelEn: "Dimple Asym (1/2)", labelEs: "Abolladura Asim (1/2)" },
+      { id: "arch", labelEn: "Arch Snap", labelEs: "Arco Chasquido" },
+    ],
+    value: mode,
+    onChange: (v) => { mode = v; slider.setValue(pct); sync(); },
+  });
+
+  function solveSym(xi) {
+    if (xi <= 0) return 1.0;
+    let lo = 0.0;
+    let hi = 1.0;
+    for (let i = 0; i < 42; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (4.0 * Math.pow(1.0 - mid, 3) > 27.0 * Math.pow(mid * xi, 2)) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function solveAsym(xi) {
+    if (xi <= 0) return 1.0;
+    const b = 1.0 + 2.0 * xi;
+    return b - Math.sqrt(b * b - 1.0);
+  }
+
+  function sync() {
+    if (mode === "arch") {
+      const u = pct / 10.0;
+      const q = u * (u - 1.0) * (u - 2.0);
+      const dq = 3.0 * (u - 1.0) * (u - 1.0) - 1.0;
+      const uStar = 1.0 - 1.0 / Math.sqrt(3.0);
+      if (u >= uStar && u <= 1.0 + 1.0 / Math.sqrt(3.0)) {
+        pg.setInsight(
+          `At apex drop u = ${u.toFixed(2)}, stiffness q'(u) = ${dq.toFixed(2)} < 0: past u_* = 0.423, dead load q_snap = 0.385 snaps the arch across with ΔΠ = 3/4!`,
+          `En descenso u = ${u.toFixed(2)}, la rigidez q'(u) = ${dq.toFixed(2)} < 0: tras u_* = 0.423, q_snap = 0.385 hace saltar el arco liberando ΔΠ = 3/4.`
+        );
+      } else {
+        pg.setInsight(
+          `At u = ${u.toFixed(2)}, dimensionless load q = ${q.toFixed(3)} with positive stiffness q' = ${dq.toFixed(2)} (snap peak sits at u_* = 0.423, q_snap = 0.385).`,
+          `En u = ${u.toFixed(2)}, la carga adimensional es q = ${q.toFixed(3)} con rigidez positiva q' = ${dq.toFixed(2)} (el pico está en u_* = 0.423, q_snap = 0.385).`
+        );
+      }
+      return;
+    }
+    const xi = pct / 100.0;
+    const lam = mode === "asym" ? solveAsym(xi) : solveSym(xi);
+    const dropPct = (1.0 - lam) * 100.0;
+    const mult = xi > 1e-6 ? ((1.0 - lam) / xi) : 1.0;
+    if (xi <= 1e-6) {
+      pg.setInsight(
+        "At zero imperfection (ξ = 0%), ideal load reaches 100% — drag right even 1.25% to watch subcritical capacity plunge.",
+        "Con imperfección nula (ξ = 0%), la carga ideal llega a 100% — desliza apenas 1.25% a la derecha para ver la caída subcrítica."
+      );
+    } else {
+      pg.setInsight(
+        `A ${pct.toFixed(2)}% flaw knocks capacity down to ${(lam * 100).toFixed(1)}% (a ${dropPct.toFixed(1)}% drop — ${mult.toFixed(1)}× steeper than linear 1 − ξ).`,
+        `Una falla de ${pct.toFixed(2)}% abate la capacidad a ${(lam * 100).toFixed(1)}% (caída de ${dropPct.toFixed(1)}%, ${mult.toFixed(1)}× más brusca que 1 − ξ).`
+      );
+    }
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { pct = clamp(pct + 0.5, 0.0, 20.0); slider.setValue(pct); sync(); return true; }
+    if (ev.key === "ArrowLeft") { pct = clamp(pct - 0.5, 0.0, 20.0); slider.setValue(pct); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    pg.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+
+    if (mode === "arch") {
+      const u = pct / 10.0;
+      const q = u * (u - 1.0) * (u - 2.0);
+      const dq = 3.0 * (u - 1.0) * (u - 1.0) - 1.0;
+      const uStar = 1.0 - 1.0 / Math.sqrt(3.0);
+      const qSnap = 2.0 / (3.0 * Math.sqrt(3.0));
+      const x0 = 76;
+      const x1 = 420;
+      const apexY = 96 + u * 64;
+      const barCol = dq < 0 ? pal.minium : pal.prussian;
+      pg.line(110, 160, 248, apexY, barCol, 4);
+      pg.line(386, 160, 248, apexY, barCol, 4);
+      pg.circle(110, 160, 5, pal.ink);
+      pg.circle(386, 160, 5, pal.ink);
+      pg.circle(248, apexY, 6, dq < 0 ? pal.minium : pal.verdigris, pal.card, 1.5);
+      pg.line(x0, 296, x1, 296, pal.rule, 1.2);
+      const c2d = pg.c2d;
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 80; i += 1) {
+        const uv = (i / 80.0) * 2.2;
+        const qv = uv * (uv - 1.0) * (uv - 2.0);
+        const px = x0 + (uv / 2.2) * (x1 - x0);
+        const py = 296 - qv * 110;
+        if (i === 0) c2d.moveTo(px, py);
+        else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.prussian;
+      c2d.lineWidth = 2.6;
+      c2d.stroke();
+      c2d.restore();
+      const ux = x0 + (Math.min(2.2, u) / 2.2) * (x1 - x0);
+      const uy = 296 - q * 110;
+      pg.circle(x0 + (uStar / 2.2) * (x1 - x0), 296 - qSnap * 110, 4.5, pal.sienna);
+      pg.circle(ux, uy, 6, dq < 0 ? pal.minium : pal.verdigris, pal.card, 1.5);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("ARCH SNAP-THROUGH", "CHASQUIDO DE ARCO"));
+      pg.text(q.toFixed(3), 595, 146, { align: "center", size: 34, font: "mono", color: dq < 0 ? pal.minium : pal.verdigris });
+      pg.text(`q'(u) = ${dq.toFixed(2)} · q_snap = 0.385`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.pill(dq < 0 ? pg.L("UNSTABLE SNAP", "SALTO INESTABLE") : pg.L("STABLE BRANCH", "RAMA ESTABLE"), 595, 272, {
+        align: "center",
+        fill: dq < 0 ? pal.minium : pal.verdigris,
+        stroke: dq < 0 ? pal.minium : pal.verdigris,
+        color: pal.card,
+      });
+      return;
+    }
+
+    const xi = pct / 100.0;
+    const lam = mode === "asym" ? solveAsym(xi) : solveSym(xi);
+    const lamLin = Math.max(0.0, 1.0 - xi);
+    const x0 = 84;
+    const x1 = 424;
+    const y0 = 92;
+    const y1 = 304;
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x1, y1 - 0.8 * (y1 - y0), pal.sienna, 2.0, [5, 4]);
+    const c2d = pg.c2d;
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i <= 70; i += 1) {
+      const xv = (i / 70.0) * 0.20;
+      const lv = mode === "asym" ? solveAsym(xv) : solveSym(xv);
+      const px = x0 + (xv / 0.20) * (x1 - x0);
+      const py = y1 - lv * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py);
+      else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = mode === "asym" ? pal.minium : pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+
+    const mx = x0 + (xi / 0.20) * (x1 - x0);
+    const my = y1 - lam * (y1 - y0);
+    const myLin = y1 - lamLin * (y1 - y0);
+    pg.line(mx, myLin, mx, my, pal.minium, 2.2);
+    pg.circle(mx, myLin, 4.5, pal.sienna);
+    pg.circle(mx, my, 6.5, lam >= 0.9 ? pal.verdigris : pal.minium, pal.card, 1.6);
+
+    drawPanel(pg, 476, 56, 238, 286, pg.L("KNOCKDOWN LOAD λ_c", "CARGA ABATIDA λ_c"));
+    const col = lam >= 0.9 ? pal.verdigris : (lam >= 0.7 ? pal.sienna : pal.minium);
+    pg.text(`${(lam * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+    pg.text(`${pg.L("Linear", "Lineal")}: ${(lamLin * 100).toFixed(1)}%`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+    pg.pill(
+      lam >= 0.9 ? pg.L("ABOVE 90% FLOOR", "ARRIBA DEL PISO 90%") : pg.L("STEEP KNOCKDOWN", "ABATIMIENTO BRUSCO"),
+      595,
+      272,
+      { align: "center", fill: col, stroke: col, color: pal.card }
+    );
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
+  "buckling-imperfection-snap-through-sieve": eBucklingSnap,
   "coupled-constraints-formal-proof": eCoupled,
   "cycle-affinity-tur-gates": eCycle,
   "damping-paradox-resonance-sieve": eDamping,
@@ -386,6 +724,8 @@ export const PLAYGROUNDS = {
   "diffusive-lag-penetration-sieve": eLag,
   "embedding-winding-steric-sieve": eEmbedding,
   "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
+  "how-to-trust-this": eHowToTrustThis,
+  "impedance-quarter-wave-bragg-sieve": eImpedanceBragg,
   "islands-blinders-conditional-survival": eIslands,
   "loophole-free-parallel-horizon": eParallel,
   "mesoscopic-floor": eMesoscopic,

@@ -1,8 +1,8 @@
 # Informatico.ai
 
-> 67 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
+> 68 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (114 SKILL.md companions, 64 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (118 SKILL.md companions, 69 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -43,6 +43,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [E.15 Quasi-Brittle Concrete Size Effect Scaling](https://informatico.ai/engineering/e15/): How Hillerborg's process zone and Bazant's Size Effect Law explain why deep concrete girders carry less nominal stress than small test beams.
 - [E.16 Bridge Pier Local Scour and Flood Time Lag](https://informatico.ai/engineering/e16/): How Shields sediment threshold, Sheppard-Melville equilibrium scour and Melville-Chiew flood time lag model craters around river bridge piers.
 - [E.17 Marine Concrete Chloride Diffusion & Aging](https://informatico.ai/engineering/e17/): How time-integrated Fickian diffusion and aging exponents model salt ingress toward concrete steel bars; an explanation, not a design method.
+- [E.18 Heat Pump Efficiency and the Carnot Floor](https://informatico.ai/engineering/e18/): How close a home heat pump comes to the least electricity physics allows, and why its biggest loss depends on which one you fix first.
 
 ## Architecture
 
@@ -51,7 +52,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.02 Reciprocal Timber Gridshells (Nexorades)](https://informatico.ai/architecture/a02/): How bolt-free reciprocal timber frames, where each beam rests on its neighbor, turn shell thrust into local bending and span large roofs with short pieces.
 - [A.03 Double-Skin Facades and Buoyancy Stack Ventilation](https://informatico.ai/architecture/a03/): How the thermosiphon stack effect and solar shading inside multi-story ventilated glass cavities could reduce cooling loads, in a stack-draft model.
 - [A.04 Archigram Plug-In Frames & Gerberette Lever Statics](https://informatico.ai/architecture/a04/): An explanatory model from Archigram's 1964 plug-in drawings to Centre Pompidou cast-steel gerberette levers and shearing layers; not a design method.
-- [A.05 Room Acoustics: Sabine–Eyring Reverberation](https://informatico.ai/architecture/a05/): How Sabine's reverberation law, Eyring's absorption formula and Manfred Schroeder's prime-sequence coffers can help design rooms where speech is clearer.
+- [A.05 Room Acoustics: Sabine–Eyring Reverberation](https://informatico.ai/architecture/a05/): An explanatory model of Sabine and Eyring reverberation decay and Manfred Schroeder prime-sequence coffers; explanation only, not a design method.
 - [A.06 Net-Zero Water and Greywater Constructed Wetlands](https://informatico.ai/architecture/a06/): An explanatory model of reed-bed greywater filtration paired with indoor 60 °C recirculation and UV-C; explanation only, not a design method.
 - [A.07 Luis Barragán's Chromatic Tectonics](https://informatico.ai/architecture/a07/): How Luis Barragán, with Chucho Reyes Ferreira, worked with saturated color and Mexican sunlight, and how Josef Albers taught color relativity.
 - [A.08 Radiative Sky-Cooling Roofs and Phase-Change Walls](https://informatico.ai/architecture/a08/): Explanatory building-physics model of daytime 8–13 μm radiative sky-cooling roofs and phase-change envelopes; not a roof or HVAC design method.
@@ -59,7 +60,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [A.10 Miura-Ori Origami Deployable Facades](https://informatico.ai/architecture/a10/): An explanatory model of Koryo Miura's fold, Schenk and Guest's negative Poisson ratio, and adaptive solar screens; not a facade design method.
 - [A.11 3D Polyhedral Graphic Statics and Stone Vaults](https://informatico.ai/architecture/a11/): An explanatory model of 2D Airy stress surfaces, 3D reciprocal force polyhedra, and exterior sky cooling; not a structural design method.
 - [A.12 Tensegrity Cable Domes and Sky-Cooling Canopies](https://informatico.ai/architecture/a12/): An explanatory model pairing floating-compression tensegrity frameworks with an untested radiative sky-cooling roof calculation; not a design method.
-- [A.13 Heinz Isler's Thin-Shell Domes and Buckling](https://informatico.ai/architecture/a13/): How inverted hanging cloth shapes compression-only concrete shells, and why inward dimples govern elastic buckling below Zoelly's classical limit.
+- [A.13 Heinz Isler's Thin-Shell Domes and Buckling](https://informatico.ai/architecture/a13/): How inverted hanging cloth shapes compression concrete shells, and why inward dimples govern buckling. An explanation, not a design method.
 - [A.14 Felix Candela's Hypar Shells and Membrane Shear](https://informatico.ai/architecture/a14/): How straight timber boards form doubly curved hyperbolic paraboloid concrete umbrellas, and where Pucher's pure-shear model reaches its edge limits.
 - [A.15 Cable Nets and the Force Density Method](https://informatico.ai/architecture/a15/): How fixing each cable's force per meter turns a tension net's hanging shape into linear equations, worked on a model net. An explanation, not a design method.
 - [A.16 Dynamic Relaxation for Cable Nets](https://informatico.ai/architecture/a16/): How a cable net's shape is found by letting it settle, with kinetic damping and a time-step limit, worked on a model net. An explanation, not a design method.
@@ -130,6 +131,10 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Lean 4 Proof Observatory & Formal Math](https://informatico.ai/toolchain/proof-observatory/): How Lean 4 kernel checking works and how to audit public repositories on Fermat's Last Theorem, zeta zeros, 3SUM-APSP, and k-CNF counting.
 - [The AI Loop · Local Models & Verifiers](https://informatico.ai/toolchain/ai-loop/): Architecture for pairing open-weight local models on Ollama with frontier orchestration, tool-free diff review, and planted-defect Python verifiers.
 
+### City tools
+
+- [C.01 Rooftop Solar Annual Electricity Estimate (C.01)](https://informatico.ai/toolchain/c01/): First-estimate calculator for annual grid-connected rooftop solar electricity yield (kWh/yr), with primary sources, clear limits, and open code.
+
 ## Time & Gravity · Fourteen Pages on an Open Problem (T.00–T.13)
 
 - [Time & Gravity](https://informatico.ai/timegravity/): A reading track from the measured slope in the rate of time to the open problem of time in quantum gravity, with instruments, verifiers and a ledger.
@@ -147,9 +152,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.16)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Sixteen long-form essays where quantum decoherence, formal verification, damping and transport laws connect falling clocks, stone and living systems.
+- [Cross-Scale Essays](https://informatico.ai/essays/): Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -166,6 +171,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.14 Porosity, Bottleneck Throats and Flow Bounds](https://informatico.ai/essays/porosity-throat-conductance-sieve/): Rational series-parallel bounds and Kirchhoff pore networks show why average porosity hides narrow throats, isolated sinks, and parallel bypass leaks.
 - [ES.15 Diffusive Lag, Laminates & Reaction Sieves](https://informatico.ai/essays/diffusive-lag-penetration-sieve/): Why doubling a slab quadruples diffusive lag, reversing two layers flips stored mass nine-to-one, and reaction screening blocks open pores.
 - [ES.16 Damping Paradoxes, Critical Coupling & Absorbers](https://informatico.ai/essays/damping-paradox-resonance-sieve/): Why extra damping raises high-frequency shake past the square-root-of-two crossover, turns absorbers reflective, and requires matched absorber friction.
+- [ES.17 Impedance Mismatch, Quarter-Wave & Bragg Sieves](https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/): Why adding a quarter-wave layer erases wave reflection at the geometric mean while periodic transparent bilayers open a Bragg stop band.
+- [ES.18 How to Trust This: Math, Physics, Cryo-EM & Film](https://informatico.ai/essays/how-to-trust-this/): How formal Lean proofs, mucus transport equations, cryo-EM coordinates, and planted-defect cinema gates separate measured data from drawn layers.
+- [ES.19 Buckling, Imperfection Knockdown & Snap-Through](https://informatico.ai/essays/buckling-imperfection-snap-through-sieve/): Why doubling length cuts Euler buckling to 1/4, tiny flaws knock down subcritical shells, and shallow arches snap with 3/4 energy release.
 
 ## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
 

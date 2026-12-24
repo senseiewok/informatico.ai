@@ -163,8 +163,8 @@ FOLIO = {
                 'dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.'
             ),
             (
-                'Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as '
-                'preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.'
+                'Report the asymptotic lower bounds separately from fixed-dimension finite checks: Klartag (2026, '
+                'DOI 10.1007/s00222-026-01412-w) is peer-reviewed; Campos et al. (arXiv:2312.10026) is a preprint.'
             ),
             (
                 'An admissible function bounds every packing, so its bound can never fall below the density of a known '
@@ -277,10 +277,10 @@ LONGFORM_DATA = {
             '(DOI 10.4007/annals.2017.185.3.8).'
         ),
         (
-            '2022–2025',
+            '2022–2026',
             'The same five authors establish energy optimality in dimensions 8 and 24 for completely monotonic '
-            'potentials (DOI 10.4007/annals.2022.196.3.3); preprints report high-dimensional lower-bound improvements '
-            '(arXiv:2312.10026; arXiv:2504.05042).'
+            'potentials (DOI 10.4007/annals.2022.196.3.3); high-dimensional lower-bound improvements follow '
+            '(arXiv:2312.10026, a preprint; Klartag, DOI 10.1007/s00222-026-01412-w, published in 2026).'
         ),
     ],
     'act2_title': 'Act II — Cross-Field Intuition: Weighted Acoustic Chimes, Fourier Eigenvalues & The Dimension-4 Gap',
@@ -351,10 +351,10 @@ LONGFORM_DATA = {
         'verifiers re-run every number on this page and tell settled dimensions from open ones.'
     ),
     'act4_deepening': (
-        'Better test functions could lower this page’s bounds, but never below a known packing’s density. Whether the '
-        'Cohn–Elkies bound can reach π²/16 in dimension 4 is not addressed here. The high-dimensional lower bounds of '
-        'Campos, Jenssen, Michelen and Sahasrabudhe (arXiv:2312.10026) and of Bo’az Klartag (arXiv:2504.05042) are '
-        'preprints, reported here and not checked.'
+        'Better test functions could lower this page’s bounds, but never below a known packing’s density. In dimension 4 '
+        'they cannot reach π²/16: Rupert Li (2024, DOI 10.1016/j.aim.2024.110043) proved that the Cohn–Elkies bound cannot '
+        'settle dimensions 3, 4 or 5. The high-dimensional lower bounds of Campos, Jenssen, Michelen and Sahasrabudhe '
+        '(arXiv:2312.10026, a preprint) and of Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) are reported here and not checked.'
     ),
     'cf_bridge': 'Synthesizes M.03/M.09',
     'sources': [
@@ -394,8 +394,12 @@ LONGFORM_DATA = {
             'Preprint arXiv:2312.10026.'
         ),
         (
-            'Klartag, B. (2025). Lattice packing of spheres in high dimensions using a stochastically evolving ellipsoid. '
-            'Preprint arXiv:2504.05042.'
+            'Klartag, B. (2026). Lattice packing of spheres in high dimensions using a stochastically evolving ellipsoid. '
+            'Inventiones Mathematicae, 244, 1251–1279. https://doi.org/10.1007/s00222-026-01412-w'
+        ),
+        (
+            'Li, R. (2024). Dual linear programming bounds for sphere packing via discrete reductions. '
+            'Advances in Mathematics, 460, 110043. https://doi.org/10.1016/j.aim.2024.110043'
         ),
         (
             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and '
@@ -498,7 +502,7 @@ ES_TRANSLATION = {
  'act2_intuition_es': 'Fija la convención de la transformada de Fourier f̂(t) = ∫ f(x) exp(−2πi x·t) dx en ℝ^d. Con la coordenada radial u = 2π|x|², las funciones de Laguerre-Gaussian generalizadas ψ_k(x) = L_k^(d/2−1)(u) exp(−u/2) son autofunciones radiales de la transformada de Fourier d-dimensional con el autovalor (−1)^k. Un polinomio dual P̂(u) = (u + α)∏(u − s_j)² con α > 0 y raíces dobles reales s_j > 0 es ≥ 0 para u ≥ 0, ya que cada factor lo es, por lo que f̂(t) ≥ 0 en todas partes. Al expandir P̂(u) en la base de Laguerre y cambiar el signo de cada coeficiente de índice impar, obtienes P(u). Dado que el grado M = 2m + 1 es impar, P(u) tiene como término principal −u^(2m+1) y se mantiene negativo más allá de un punto de corte u_cut.',
  'act2_deepening_es': 'Debido a que u_cut = 2π r_cut² es racional, cada π se cancela en el factor de volumen de la bola para dimensiones pares d: Vol(B_d(r_cut/2)) = (u_cut/8)^(d/2) / (d/2)!. Nuestro verificador fuera de línea revisa P(0) > 0 y P̂(u) ≥ 0, y expande el polinomio desplazado P(u_cut + w) en fracciones racionales para comprobar que cada coeficiente sea ≤ 0 (con término principal < 0). Un polinomio en w ≥ 0 sin coeficientes positivos no toma valores positivos, lo que muestra que f(x) ≤ 0 para todo |x| ≥ r_cut sin huecos de punto flotante. En d = 4, pasar de grado 3 a grado 5 baja la cota de 0.700415 a 0.672477, un 9.02% arriba de D_4 (π²/16 ≈ 0.616850).',
  'act4_human_ai_es': 'Un empaquetamiento también es un código: los centros de las esferas son puntos mantenidos a una distancia de al menos un diámetro. La nota lateral M.14-B contabiliza cómo los 196,560 vectores más cortos de la red de Leech provienen del código de Golay binario extendido G_24. Escribir el límite de Cohn–Elkies en aritmética racional exacta permite que estudiantes, matemáticos y verificadores automatizados vuelvan a ejecutar cada número de esta página y distingan las dimensiones resueltas de las abiertas.',
- 'act4_deepening_es': 'Mejores funciones de prueba podrían reducir los límites de esta página, pero nunca por debajo de la densidad de un empaquetamiento conocido. Aquí no se aborda si el límite de Cohn–Elkies puede alcanzar π²/16 en la dimensión 4. Los límites inferiores de alta dimensión de Campos, Jenssen, Michelen y Sahasrabudhe (arXiv:2312.10026) y de Bo’az Klartag (arXiv:2504.05042) son preprints, reportados aquí y no verificados.',
+ 'act4_deepening_es': 'Mejores funciones de prueba podrían reducir los límites de esta página, pero nunca por debajo de la densidad de un empaquetamiento conocido. En la dimensión 4 no pueden alcanzar π²/16: Rupert Li (2024, DOI 10.1016/j.aim.2024.110043) demostró que el límite de Cohn–Elkies no puede resolver las dimensiones 3, 4 ni 5. Los límites inferiores de alta dimensión de Campos, Jenssen, Michelen y Sahasrabudhe (arXiv:2312.10026, un preprint) y de Bo’az Klartag (DOI 10.1007/s00222-026-01412-w) se reportan aquí y no se verificaron.',
  'disc_body_es': 'Se ha demostrado que E_8 y la red de Leech son los empaquetamientos de esferas más densos en las dimensiones 8 y 24 (DOI 10.4007/annals.2017.185.3.7, DOI 10.4007/annals.2017.185.3.8), mientras que la dimensión 4 sigue abierta. Este folio calcula los límites de Cohn–Elkies (DOI 10.4007/annals.2003.157.689) en aritmética exacta; en la dimensión 4, su límite de grado 5 se sitúa un 9.02% por encima de la red D_4.',
  'steps_es': [
      'Etapa 1 (Geometría de redes y números de contacto, d = 2..24): Empaquetar esferas iguales pregunta qué fracción del volumen llenan bolas disjuntas. En d = 2, A_2 llena π/√12 ≈ 0.906900 (6 vecinas); en d = 3, Hales et al. (2017, DOI 10.1017/fmp.2017.1) verificaron Kepler con Flyspeck en π/(3√2) ≈ 0.740480 (12 vecinas). En d = 4, D_4 alcanza π²/16 ≈ 0.616850 y Musin (2008, DOI 10.4007/annals.2008.168.1) fijó τ_4 = 24, pero la densidad óptima sigue abierta.',
@@ -510,7 +514,7 @@ ES_TRANSLATION = {
      'Fija la normalización de Fourier f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx para que las autofunciones radiales L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) tengan el autovalor (-1)^k.',
      'Verifica la no positividad primal f(x) <= 0 para |x| >= r_cut algebraicamente en aritmética racional exacta, comprobando que cada coeficiente del polinomio desplazado P(u_cut + w) sea <= 0.',
      'Distingue los números de beso resueltos de las densidades de empaquetamiento abiertas: Musin (2008) resolvió tau_4 = 24 en la dimensión 4, mientras que la densidad de empaquetamiento de esferas óptima Delta_4 >= pi^2/16 sigue abierta.',
-     'Reporta los preprints de límites inferiores asintóticos (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) como preprints (sin referencia de revista en sus páginas de arXiv al momento de la revisión), separados de las verificaciones finitas de dimensión fija.',
+     'Reporta los límites inferiores asintóticos por separado de las verificaciones finitas de dimensión fija: Klartag (2026, DOI 10.1007/s00222-026-01412-w) está revisado por pares; Campos et al. (arXiv:2312.10026) es un preprint.',
      'Una función admisible limita cualquier empaquetamiento, por lo que su límite nunca puede caer por debajo de la densidad de un empaquetamiento conocido (pi^2/16 en d = 4); un límite calculado por debajo de eso indica un error, no un descubrimiento.',
  ],
  'walkthrough_es': [

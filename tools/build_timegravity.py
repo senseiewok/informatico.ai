@@ -33,6 +33,7 @@ from folios.timegravity import (  # noqa: E402
 )
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_timegravity_meta import TIMEGRAVITY_PLAYGROUNDS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from timegravity_kernel import (  # noqa: E402
     A_GPS, G0, G_NEWTON, GM_EARTH, R_EARTH, fall_two_bodies, gps_position_error_per_day_m, gps_schwarzschild_net, gps_terms,
     gps_uncertainty_budget, integrate, light_clock_dilation, poisson_radial,
@@ -2196,10 +2197,10 @@ def sigma_ladder(page: dict) -> str:
             name = {-15: "1 fm", -12: "1 pm", -10: "1 Å", -9: "1 nm", -6: "1 µm", -3: "1 mm"}[dec]
             parts.append(f'<text x="{x:.1f}" y="{axis_y + 22}" text-anchor="middle" font-size="9.2" fill="var(--tp-graphite)">{name}</text>')
     parts.append(f'<text x="{(x0 + x1) / 2:.1f}" y="{axis_y + 40}" text-anchor="middle" font-size="9.6" font-weight="700" fill="var(--tp-ink)" data-en="smearing width σ of the Diósi–Penrose model (log scale)" data-es="ancho de suavizado σ del modelo de Diósi–Penrose (escala log)">smearing width σ of the Diósi–Penrose model (log scale)</text>')
-    # allowed region from the strongest mature bound (Gran Sasso) rightwards, lighter from XENONnT (single result)
+    # allowed region from the Gran Sasso bound rightwards, lighter from XENONnT (single result)
     gs = xs(0.54e-10); xe = xs(4.9e-10)
     parts.append(f'<rect x="{gs:.1f}" y="{axis_y - 6}" width="{x1 + 30 - gs:.1f}" height="6" fill="var(--tp-verdigris)" opacity="0.2"/>')
-    parts.append(f'<text x="{xe + 6:.1f}" y="{axis_y - 9}" font-size="7.8" fill="var(--tp-verdigris)" data-en="allowed by the mature bound →" data-es="permitido por la cota madura →">allowed by the mature bound →</text>')
+    parts.append(f'<text x="{xe + 6:.1f}" y="{axis_y - 9}" font-size="7.8" fill="var(--tp-verdigris)" data-en="allowed by the Gran Sasso bound →" data-es="permitido por la cota de Gran Sasso →">allowed by the Gran Sasso bound →</text>')
     # the letter's range and the site's estimate
     xa, xb, xe2 = xs(50e-6), xs(250e-6), xs(33.1e-6)  # the recast limit (timegravity_kernel_recast / EW_MATCH_SIGMA_M)
     parts.append(f'<rect x="{xa:.1f}" y="{axis_y - 30}" width="{xb - xa:.1f}" height="10" rx="2" fill="var(--tp-prussian)" opacity="0.85"/>')
@@ -2251,7 +2252,7 @@ def sigma_ladder(page: dict) -> str:
             {body}
           </svg>
           <figcaption class="tp-distill-caption">
-            {bi("span", "Plate T.06-L · The σ ladder: three bounds from experimental data hold the smearing from below (green, allowed to the right); its authors' natural cut-off and the 2025 letter's entangling range are proposals (blue); the dashed red line is T.05's recast of the experiment's published 95 % limits onto the smeared pull, σ above 33 µm excluded (DERIVED, not a refit). The lighter dashed bar, 13.6 to 33 µm, is T.05's window where the letter's model could still entangle one published geometry, the 2024 side-by-side proposal; it is specific to that model and that geometry, not a bound on σ generally, and it moves or closes if the 2020 data are refit. The bottom row applies the model's formula to a single tubulin, the object the Orch-OR proposal refers to; the page does not assess that proposal. Each rung is a ledger row; the page draws no conclusion beyond the picture.", "Lámina T.06-L · La escalera σ: tres cotas desde datos experimentales sostienen el suavizado por abajo (verde, permitido a la derecha); el corte natural de sus autores y el rango de entrelazamiento de la carta de 2025 son propuestas (azul); la línea roja punteada es el recast que T.05 hace de los límites publicados del experimento al 95 % sobre la atracción suavizada, σ por encima de 33 µm excluida (DERIVADO, no un reajuste). La barra discontinua más clara, de 13.6 a 33 µm, es la ventana de T.05 donde el modelo de la carta aún podría entrelazar una geometría publicada, la propuesta lado a lado de 2024; es específica de ese modelo y esa geometría, no una cota de σ en general, y se mueve o se cierra si los datos de 2020 se reajustan. La fila inferior aplica la fórmula del modelo a una sola tubulina, el objeto al que se refiere la propuesta Orch-OR; la página no evalúa esa propuesta. Cada peldaño es una fila del libro de registro; la página no concluye nada más allá de la imagen.")}
+            {bi("span", "Plate T.06-L · The σ ladder: three of the bounds from experimental data hold the smearing from below (green, allowed to the right); its authors' natural cut-off and the 2025 letter's entangling range are proposals (blue); the dashed red line is T.05's recast of the experiment's published 95 % limits onto the smeared pull, σ above 33 µm excluded (DERIVED, not a refit). The lighter dashed bar, 13.6 to 33 µm, is T.05's window where the letter's model could still entangle one published geometry, the 2024 side-by-side proposal; it is specific to that model and that geometry, not a bound on σ generally, and it moves or closes if the 2020 data are refit. The bottom row applies the model's formula to a single tubulin, the object the Orch-OR proposal refers to; the page does not assess that proposal. Each rung is a ledger row; the page draws no conclusion beyond the picture.", "Lámina T.06-L · La escalera σ: tres de las cotas desde datos experimentales sostienen el suavizado por abajo (verde, permitido a la derecha); el corte natural de sus autores y el rango de entrelazamiento de la carta de 2025 son propuestas (azul); la línea roja punteada es el recast que T.05 hace de los límites publicados del experimento al 95 % sobre la atracción suavizada, σ por encima de 33 µm excluida (DERIVADO, no un reajuste). La barra discontinua más clara, de 13.6 a 33 µm, es la ventana de T.05 donde el modelo de la carta aún podría entrelazar una geometría publicada, la propuesta lado a lado de 2024; es específica de ese modelo y esa geometría, no una cota de σ en general, y se mueve o se cierra si los datos de 2020 se reajustan. La fila inferior aplica la fórmula del modelo a una sola tubulina, el objeto al que se refiere la propuesta Orch-OR; la página no evalúa esa propuesta. Cada peldaño es una fila del libro de registro; la página no concluye nada más allá de la imagen.")}
           </figcaption>
         </figure>"""
 
@@ -3224,8 +3225,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "names_es": "Elena Aprile y XENONnT · Yaakov Fein y Markus Arndt · Jonathan Oppenheim et al.",
                 "place_en": "XENONnT Liquid Xenon TPC, Vienna Macromolecule Interferometer & UCL",
                 "place_es": "Cámara de xenón líquido XENONnT, interferómetro macromolecular de Viena y UCL",
-                "story_en": "In 2026 the XENONnT Collaboration analyzed 1.16 tonne-years of liquid-xenon exposure to push the radiation limit to R0 > 4.9 × 10⁻¹⁰ m (90 %). Meanwhile Yaakov Fein, Markus Arndt and co-workers observed matter-wave interference for molecules beyond 25,000 atomic mass units in Vienna (2019), and Jonathan Oppenheim and colleagues bounded the classical-gravity diffusion trade-off (2023).",
-                "story_es": "En 2026 la colaboración XENONnT analizó 1.16 toneladas-año de exposición de xenón líquido para llevar el límite de radiación a R0 > 4.9 × 10⁻¹⁰ m (90 %). Entretanto, Yaakov Fein, Markus Arndt y colaboradores observaron interferencia de ondas de materia en moléculas de más de 25,000 unidades de masa atómica en Viena (2019), y Jonathan Oppenheim y colegas acotaron la difusión gravitatoria (2023).",
+                "story_en": "In 2026 the XENONnT Collaboration analyzed 1.16 tonne-years of liquid-xenon exposure to push the radiation limit to R0 > 4.9 × 10⁻¹⁰ m (90 %). Meanwhile Yaakov Fein, Markus Arndt and co-workers observed matter-wave interference for molecules beyond 25,000 atomic mass units in Vienna (2019), a mark the same laboratory raised past 170,000 in 2026, and Jonathan Oppenheim and colleagues bounded the classical-gravity diffusion trade-off (2023).",
+                "story_es": "En 2026 la colaboración XENONnT analizó 1.16 toneladas-año de exposición de xenón líquido para llevar el límite de radiación a R0 > 4.9 × 10⁻¹⁰ m (90 %). Entretanto, Yaakov Fein, Markus Arndt y colaboradores observaron interferencia de ondas de materia en moléculas de más de 25,000 unidades de masa atómica en Viena (2019), marca que el mismo laboratorio llevó a más de 170,000 en 2026, y Jonathan Oppenheim y colegas acotaron la difusión gravitatoria (2023).",
                 "spec_en": "XENONnT 1.16 t·yr (R0 > 4.9 Å) & 25,000 amu molecules",
                 "spec_es": "XENONnT 1.16 t·año (R0 > 4.9 Å) y moléculas de 25,000 uma",
                 "doi": "10.1103/2jm3-4976",
@@ -3448,8 +3449,8 @@ HUMANS_DATA: dict[str, dict] = {
                 "place_es": "Superficies extremales cuánticas, cuñas de entrelazamiento y álgebras asintóticas",
                 "story_en": "In 2019–2020 Penington and Almheiri, Engelhardt, Marolf, and Maxfield showed that the quantum extremal surface prescription reproduces Page's curve in semiclassical gravity via interior islands. In 2025–2026 Antonini, Chen, Maxfield, and Penington and Geng, Karch, Perez-Pardavila, Raju, Randall, and Riojas debated what islands mean when detectors have blind spots.",
                 "story_es": "En 2019–2020 Penington y Almheiri, Engelhardt, Marolf y Maxfield mostraron que la prescripción de superficie extremal cuántica reproduce la curva de Page en gravedad semiclásica mediante islas interiores. En 2025–2026 Antonini, Chen, Maxfield y Penington y Geng, Karch, Perez-Pardavila, Raju, Randall y Riojas debatieron qué significan las islas.",
-                "spec_en": "Quantum extremal surfaces & the 2025–2026 preprint debate",
-                "spec_es": "Superficies extremales cuánticas y el debate de prepublicaciones 2025–2026",
+                "spec_en": "Quantum extremal surfaces & the 2025–2026 island debate",
+                "spec_es": "Superficies extremales cuánticas y el debate de 2025–2026 sobre las islas",
                 "doi": "10.1007/JHEP09(2020)002",
             },
         ],
@@ -3940,9 +3941,18 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         instrument = holonomy_soft_instrument(page)
     else:
         instrument = slope_instrument(page, rel_res)
+    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
+        _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
+        lt_poe = f'    <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
+        lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        lt_checks = f'    <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
+        lt_worked = f'    <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
-        instrument = f"""    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        instrument = f"""{lt_depth}{lt_poe}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(pg['title_en'])}" data-es="{a(pg['title_es'])}">{t(pg['title_es'] if es else pg['title_en'])}</h3>
@@ -3954,7 +3964,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
       <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
-    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}">
+{lt_gloss}{lt_checks}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
       <summary class="tp-deep-lab-summary">
         <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">{'Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas' if es else 'Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness'}</span>
         <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">{'Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría' if es else 'For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry'}</span>
@@ -3962,7 +3972,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-deep-lab-body">
 {instrument}
       </div>
-    </details>"""
+    </details>
+{lt_worked}{lt_json}"""
     ai_line = bi("p", page["ai_line_en"], page["ai_line_es"], "tg-ai-line") if page.get("ai_line_en") else ""
     order = bi("span", page["order_label_en"], page["order_label_es"])
     rt = bi("span", page["reading_time_en"], page["reading_time_es"])

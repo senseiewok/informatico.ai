@@ -18,6 +18,7 @@ MICRO = "T03-MICRO2022"
 EOT = "T03-EOTWASH2008"
 LLR = "T03-LLR2004"
 ALPHA = "T03-ALPHAG2023"
+DOBK = "T03-DOBKOWSKI2026"
 WILL = "T03-WILL2014"
 PR = "T01-PR1960"
 
@@ -56,7 +57,7 @@ PAGE: dict = {
     "skill_filename": "timegravity-t03-poisson-equivalence.SKILL.md",
     "open_question_en": "What if the mass is in two places?",
     "open_question_es": "¿Y si la masa está en dos lugares?",
-    "ledger_ids": [MICRO, EOT, LLR, ALPHA, EIN16, PR, WILL],
+    "ledger_ids": [MICRO, EOT, LLR, ALPHA, DOBK, EIN16, PR, WILL],
     "ai_line_en": (
         "AI contribution to the cited results: none. No AI system contributed to any measurement or derivation cited on this page. "
         "The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer against the primary sources listed below."
@@ -115,10 +116,10 @@ PAGE: dict = {
               "downward acceleration of (0.75 ± 0.13 statistical and systematic ± 0.16 simulation) g.",
               "La antimateria cae hacia abajo: en 2023 la colaboración ALPHA soltó átomos de antihidrógeno en una trampa vertical en el CERN y "
               "midió una aceleración hacia abajo de (0.75 ± 0.13 estadística y sistemática ± 0.16 de simulación) g."),
-            T(" One collaboration, one apparatus, a result consistent with g at about one sigma: the row is SINGLE RESULT, and a reported "
-              "internal repeat in 2024 does not change that, because an internal repeat is not an independent replication.",
+            T(" One collaboration, one apparatus, a result consistent with g at about one sigma: the row is SINGLE RESULT, and a repeat "
+              "by the same collaboration would not change that, because an internal repeat is not an independent replication.",
               " Una colaboración, un aparato, un resultado consistente con g a cerca de una sigma: la fila es RESULTADO ÚNICO, y una repetición "
-              "interna reportada en 2024 no cambia eso, porque una repetición interna no es una replicación independiente."),
+              "de la misma colaboración no cambiaría eso, porque una repetición interna no es una replicación independiente."),
         ),
         {"type": "bridge",
          "kicker_en": "In Plain Words · Extra-Easy Explanation",
@@ -195,8 +196,15 @@ PAGE: dict = {
               "questions the measurements answer; the field's standard survey lists them among the open tests, and every proposed violation remains a proposal.",
               "Qué fija el valor de G, y si el principio de equivalencia se cumple exactamente o solo hasta el 10⁻¹⁵ alcanzado hasta ahora, no "
               "son preguntas que las mediciones respondan; el panorama estándar del campo las lista entre las pruebas abiertas, y toda violación propuesta sigue siendo una propuesta."),
-            T(" A 2026 result on the equivalence principle for quantum phases is not in the ledger because no DOI for it resolved when this page was built; the ledger admits rows, not headlines.",
-              " Un resultado de 2026 sobre el principio de equivalencia para fases cuánticas no está en el libro de registro porque ningún DOI suyo resolvió cuando se construyó esta página; el libro admite filas, no titulares."),
+        ),
+        P(
+            C("SINGLE RESULT", [DOBK],
+              "In 2026 Dobkowski and colleagues held one rubidium wave packet still while its partner fell, and the phase between the two matched the one "
+              "the equivalence principle predicts for a freely falling quantum object.",
+              "En 2026 Dobkowski y colegas sostuvieron quieto un paquete de onda de rubidio mientras su pareja caía, y la fase entre los dos coincidió con la que "
+              "el principio de equivalencia predice para un objeto cuántico en caída libre."),
+            T(" It is one collaboration and a young paper. It also takes inertial and gravitational mass as equal from the start, so it does not test whether different materials fall alike.",
+              " Es una sola colaboración y un artículo joven. Además toma como iguales la masa inercial y la gravitatoria desde el inicio, así que no prueba si materiales distintos caen igual."),
         ),
         P(
             T("The page also does not say what happens when the source itself is in a quantum superposition, in two places at once. Poisson's "
@@ -210,8 +218,8 @@ PAGE: dict = {
               "Una caída dependiente de la composición replicada por dos colaboraciones independientes haría falsa la primera afirmación MEDIDA y retiraría ambas afirmaciones DERIVADAS; la página se reescribiría, no se reetiquetaría."),
              ("An independent replication of the antihydrogen fall would raise the 2023 row from SINGLE RESULT to MEASURED.",
               "Una replicación independiente de la caída del antihidrógeno subiría la fila de 2023 de RESULTADO ÚNICO a MEDIDO."),
-             ("A resolving DOI for the 2026 quantum-phase equivalence result would admit it to the ledger as SINGLE RESULT, inside the replication window.",
-              "Un DOI que resuelva para el resultado de 2026 sobre equivalencia de fases cuánticas lo admitiría al libro de registro como RESULTADO ÚNICO, dentro de la ventana de replicación."),
+             ("A second group measuring the quantum phase of free fall would raise the 2026 row from SINGLE RESULT to MEASURED once both papers are two years old.",
+              "Un segundo grupo que midiera la fase cuántica de la caída libre subiría la fila de 2026 de RESULTADO ÚNICO a MEDIDO cuando ambos artículos tengan dos años."),
          ]},
         {"type": "ledger_table"},
     ],
@@ -242,6 +250,7 @@ PAGE: dict = {
         ("Schlamminger, S., Choi, K.-Y., Wagner, T. A., Gundlach, J. H., & Adelberger, E. G. (2008). Test of the equivalence principle using a rotating torsion balance. Physical Review Letters, 100(4), 041101.", "10.1103/PhysRevLett.100.041101"),
         ("Williams, J. G., Turyshev, S. G., & Boggs, D. H. (2004). Progress in lunar laser ranging tests of relativistic gravity. Physical Review Letters, 93(26), 261101.", "10.1103/PhysRevLett.93.261101"),
         ("Anderson, E. K., et al. (ALPHA Collaboration) (2023). Observation of the effect of gravity on the motion of antimatter. Nature, 621, 716–722.", "10.1038/s41586-023-06527-1"),
+        ("Dobkowski, O., et al. (2026). Observation of the quantum phase of free fall and the consistency with the equivalence principle. Science Advances, 12(36), eaec8045.", "10.1126/sciadv.aec8045"),
         ("Einstein, A. (1916). Die Grundlage der allgemeinen Relativitätstheorie. Annalen der Physik, 354(7), 769–822.", "10.1002/andp.19163540702"),
         ("Pound, R. V., & Rebka, G. A. (1960). Apparent weight of photons. Physical Review Letters, 4(7), 337–341.", "10.1103/PhysRevLett.4.337"),
         ("Will, C. M. (2014). The confrontation between general relativity and experiment. Living Reviews in Relativity, 17, 4.", "10.12942/lrr-2014-4"),

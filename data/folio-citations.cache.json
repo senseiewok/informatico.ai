@@ -95,6 +95,14 @@
     "title": "Polar factorization and monotone rearrangement of vector‐valued functions",
     "year": 1991
   },
+  "doi:10.1002/ente.202300379": {
+    "fetched": "2026-12-23",
+    "first_author": "Lämmle",
+    "found": true,
+    "journal": "Energy Technology",
+    "title": "Heat Pump Systems in Existing Multifamily Buildings: A Meta‐Analysis of Field Measurement Data Focusing on the Relationship of Temperature and Performance of Heat Pump Systems",
+    "year": 2023
+  },
   "doi:10.1002/eqe.2390": {
     "fetched": "2026-11-24",
     "first_author": "Lazar",
@@ -383,6 +391,14 @@
     "title": "Entanglement wedge reconstruction and the information paradox",
     "year": 2020
   },
+  "doi:10.1007/jhep10(2025)034": {
+    "fetched": "2026-12-22",
+    "first_author": "Antonini",
+    "found": true,
+    "journal": "Journal of High Energy Physics",
+    "title": "An apologia for islands",
+    "year": 2025
+  },
   "doi:10.1007/jhep12(2019)063": {
     "fetched": "2026-11-09",
     "first_author": "Almheiri",
@@ -454,6 +470,14 @@
     "journal": "Inventiones mathematicae",
     "title": "The Navier–Stokes limit of the Boltzmann equation for bounded collision kernels",
     "year": 2003
+  },
+  "doi:10.1007/s00222-026-01412-w": {
+    "fetched": "2026-12-22",
+    "first_author": "Klartag",
+    "found": true,
+    "journal": "Inventiones mathematicae",
+    "title": "Lattice packing of spheres in high dimensions using a stochastically evolving ellipsoid",
+    "year": 2026
   },
   "doi:10.1007/s00407-023-00304-2": {
     "fetched": "2026-11-21",
@@ -678,6 +702,14 @@
     "journal": "Advanced Drug Delivery Reviews",
     "title": "Mucus-penetrating nanoparticles for drug and gene delivery to mucosal tissues",
     "year": 2009
+  },
+  "doi:10.1016/j.aim.2024.110043": {
+    "fetched": "2026-12-22",
+    "first_author": "Li",
+    "found": true,
+    "journal": "Advances in Mathematics",
+    "title": "Dual linear programming bounds for sphere packing via discrete reductions",
+    "year": 2025
   },
   "doi:10.1016/j.apenergy.2020.115980": {
     "fetched": "2026-11-21",
@@ -1303,6 +1335,14 @@
     "title": "Observation of unidirectional backscattering-immune topological electromagnetic states",
     "year": 2009
   },
+  "doi:10.1038/nature10872": {
+    "fetched": "2026-12-23",
+    "first_author": "Bérut",
+    "found": true,
+    "journal": "Nature",
+    "title": "Experimental verification of Landauer’s principle linking information and thermodynamics",
+    "year": 2012
+  },
   "doi:10.1038/nature13883": {
     "fetched": "2026-11-21",
     "first_author": "Raman",
@@ -1390,6 +1430,14 @@
     "journal": "Nature Communications",
     "title": "Durable radiative cooling against environmental aging",
     "year": 2022
+  },
+  "doi:10.1038/s41467-023-40629-8": {
+    "fetched": "2026-12-22",
+    "first_author": "Zheng",
+    "found": true,
+    "journal": "Nature Communications",
+    "title": "A lab-based test of the gravitational redshift with a miniature clock network",
+    "year": 2023
   },
   "doi:10.1038/s41467-023-43348-2": {
     "fetched": "2026-11-09",
@@ -1567,6 +1615,14 @@
     "title": "Classical theories of gravity produce entanglement",
     "year": 2025
   },
+  "doi:10.1038/s41586-025-09917-9": {
+    "fetched": "2026-12-22",
+    "first_author": "Pedalino",
+    "found": true,
+    "journal": "Nature",
+    "title": "Probing quantum mechanics with nanoparticle matter-wave interferometry",
+    "year": 2026
+  },
   "doi:10.1038/s41591-024-03412-0": {
     "fetched": "2026-11-04",
     "first_author": "",
@@ -1614,6 +1670,14 @@
     "journal": "Scientific Reports",
     "title": "Perfect and broadband acoustic absorption by critically coupled sub-wavelength resonators",
     "year": 2016
+  },
+  "doi:10.1039/c2ee22653g": {
+    "fetched": "2026-12-23",
+    "first_author": "Staffell",
+    "found": true,
+    "journal": "Energy & Environmental Science",
+    "title": "A review of domestic heat pumps",
+    "year": 2012
   },
   "doi:10.1039/f29787401789": {
     "fetched": "2026-11-04",
@@ -2039,6 +2103,14 @@
     "title": "LVIII. <i>The limits of economy of material in frame-structures</i>",
     "year": 1904
   },
+  "doi:10.1080/14786445408647437": {
+    "fetched": "2026-12-23",
+    "first_author": "Thomson",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "XX. On the œconomy of the heating or cooling of buildings by means of currents of air",
+    "year": 1854
+  },
   "doi:10.1080/14786446408643663": {
     "fetched": "2026-11-14",
     "first_author": "Maxwell",
@@ -2319,6 +2391,22 @@
     "title": "Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector",
     "year": 2026
   },
+  "doi:10.1103/83rl-nygv": {
+    "fetched": "2026-12-22",
+    "first_author": "Feng",
+    "found": true,
+    "journal": "Physical Review D",
+    "title": "Collapse-based models for gravity do not violate the entanglement-based witness of nonclassicality",
+    "year": 2026
+  },
+  "doi:10.1103/h74z-zvfv": {
+    "fetched": "2026-12-22",
+    "first_author": "Piccione",
+    "found": true,
+    "journal": "Physical Review A",
+    "title": "Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models",
+    "year": 2026
+  },
   "doi:10.1103/kw5g-d732": {
     "fetched": "2026-11-09",
     "first_author": "Abac",
@@ -2366,6 +2454,14 @@
     "journal": "Physical Review",
     "title": "Axial-Vector Vertex in Spinor Electrodynamics",
     "year": 1969
+  },
+  "doi:10.1103/physrev.36.1791": {
+    "fetched": "2026-12-23",
+    "first_author": "Tolman",
+    "found": true,
+    "journal": "Physical Review",
+    "title": "Temperature Equilibrium in a Static Gravitational Field",
+    "year": 1930
   },
   "doi:10.1103/physrev.37.405": {
     "fetched": "2026-11-04",
@@ -2438,6 +2534,14 @@
     "journal": "Physical Review A",
     "title": "Time from quantum entanglement: An experimental illustration",
     "year": 2014
+  },
+  "doi:10.1103/physreva.99.062333": {
+    "fetched": "2026-12-22",
+    "first_author": "Pabón",
+    "found": true,
+    "journal": "Physical Review A",
+    "title": "Parallel-in-time optical simulation of history states",
+    "year": 2019
   },
   "doi:10.1103/physrevd.101.023011": {
     "fetched": "2026-11-10",
@@ -2710,6 +2814,14 @@
     "journal": "Physical Review Letters",
     "title": "Testing the Black-Hole Area Law with GW150914",
     "year": 2021
+  },
+  "doi:10.1103/physrevlett.129.080401": {
+    "fetched": "2026-12-22",
+    "first_author": "Arnquist",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Search for Spontaneous Radiation from Wave Function Collapse in the Majorana Demonstrator",
+    "year": 2022
   },
   "doi:10.1103/physrevlett.129.111102": {
     "fetched": "2026-11-10",
@@ -3159,6 +3271,14 @@
     "title": "On Certain Sets of Integers",
     "year": 1953
   },
+  "doi:10.1112/mtk.70138": {
+    "fetched": "2026-12-22",
+    "first_author": "Guth",
+    "found": true,
+    "journal": "Mathematika",
+    "title": "A streamlined proof of the Kakeya set conjecture in R3",
+    "year": 2026
+  },
   "doi:10.1112/plms/s2-30.1.264": {
     "fetched": "2026-11-21",
     "first_author": "Ramsey",
@@ -3272,7 +3392,7 @@
     "year": 2009
   },
   "doi:10.1121/1.380425": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-12-23",
     "first_author": "Schroeder",
     "found": true,
     "journal": "The Journal of the Acoustical Society of America",
@@ -3351,6 +3471,22 @@
     "title": "Measuring gravity with milligram levitated masses",
     "year": 2024
   },
+  "doi:10.1126/sciadv.aec8045": {
+    "fetched": "2026-12-22",
+    "first_author": "Dobkowski",
+    "found": true,
+    "journal": "Science Advances",
+    "title": "Observation of the quantum phase of free fall and the consistency with the equivalence principle",
+    "year": 2026
+  },
+  "doi:10.1126/sciadv.aeg7106": {
+    "fetched": "2026-12-22",
+    "first_author": "Zhai",
+    "found": true,
+    "journal": "Science Advances",
+    "title": "Classical quantum chemical solution of the FeMo-cofactor model to chemical accuracy and its implications",
+    "year": 2026
+  },
   "doi:10.1126/science.1067262": {
     "fetched": "2026-11-14",
     "first_author": "Berson",
@@ -3366,6 +3502,14 @@
     "journal": "Science",
     "title": "Optical Clocks and Relativity",
     "year": 2010
+  },
+  "doi:10.1126/science.1200488": {
+    "fetched": "2026-12-23",
+    "first_author": "Elimelech",
+    "found": true,
+    "journal": "Science",
+    "title": "The Future of Seawater Desalination: Energy, Technology, and the Environment",
+    "year": 2011
   },
   "doi:10.1126/science.1223012": {
     "fetched": "2026-11-24",
@@ -3648,7 +3792,7 @@
     "year": 1985
   },
   "doi:10.1145/3372885.3373824": {
-    "fetched": "2026-11-07",
+    "fetched": "2026-12-23",
     "first_author": "The mathlib Community",
     "found": true,
     "journal": "Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs",
@@ -4055,6 +4199,14 @@
     "title": "THE ALLOWABLE SETTLEMENTS OF BUILDINGS.",
     "year": 1956
   },
+  "doi:10.17798/bitlisfen.1308933": {
+    "fetched": "2026-12-23",
+    "first_author": "Güngör Çelik",
+    "found": true,
+    "journal": "Bitlis Eren Üniversitesi Fen Bilimleri Dergisi",
+    "title": "Advanced Exergy Assessment of an Air Source Heat Pump Unit",
+    "year": 2024
+  },
   "doi:10.21105/joss.02104": {
     "fetched": "2026-11-07",
     "first_author": "de Silva",
@@ -4207,6 +4359,14 @@
     "title": "Innovations in dynamic architecture",
     "year": 2015
   },
+  "doi:10.3390/app112311535": {
+    "fetched": "2026-12-23",
+    "first_author": "Voloshchuk",
+    "found": true,
+    "journal": "Applied Sciences",
+    "title": "Simulation and Exergy Analysis of a Refrigeration System Using an Open-Source Web-Based Interactive Tool—Comparison of the Conventional Approach and a Novel One for Avoidable Exergy Destruction Estimation",
+    "year": 2021
+  },
   "doi:10.3390/buildings13071794": {
     "fetched": "2026-11-14",
     "first_author": "Baskova",
@@ -4221,6 +4381,14 @@
     "found": true,
     "journal": "Buildings",
     "title": "Multi-Level Numerical Modelling and Analysis of Tile Vaults",
+    "year": 2023
+  },
+  "doi:10.3390/en16217352": {
+    "fetched": "2026-12-23",
+    "first_author": "Jurkschat",
+    "found": true,
+    "journal": "Energies",
+    "title": "Measurement Data-Based Estimation of the Suitability of Existing Properties for the Operation of x to Water Heat Pumps Using a Seed of 100 Multi-Family Houses and Different Power Shifting Approaches",
     "year": 2023
   },
   "doi:10.3390/en18205433": {
@@ -5258,6 +5426,18 @@
     "total_smart_citations": 1366,
     "unclassified": 0
   },
+  "scite:10.1007/jhep10(2025)034": {
+    "citing_publications": 25,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 9,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 9,
+    "unclassified": 0
+  },
   "scite:10.1007/jhep12(2019)063": {
     "citing_publications": 1217,
     "classification_provenance": "Scite ML citation classification",
@@ -5311,6 +5491,18 @@
     "total_smart_citations": 311,
     "unclassified": 1,
     "year": 2003
+  },
+  "scite:10.1007/s00222-026-01412-w": {
+    "citing_publications": 27,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
   },
   "scite:10.1007/s00454-002-2885-2": {
     "citing_publications": 2459,
@@ -5458,6 +5650,18 @@
     "total_smart_citations": 1511,
     "unclassified": 23,
     "year": 2009
+  },
+  "scite:10.1016/j.aim.2024.110043": {
+    "citing_publications": 9,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 1,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 1,
+    "unclassified": 0
   },
   "scite:10.1016/j.apenergy.2020.115980": {
     "citing_publications": 56,
@@ -6001,6 +6205,18 @@
     "unclassified": 0,
     "year": 2022
   },
+  "scite:10.1038/s41467-023-40629-8": {
+    "citing_publications": 82,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 40,
+    "retracted": false,
+    "supporting": 2,
+    "total_smart_citations": 42,
+    "unclassified": 0
+  },
   "scite:10.1038/s41467-023-43348-2": {
     "citing_publications": 77,
     "classification_provenance": "Scite ML citation classification",
@@ -6138,16 +6354,16 @@
     "unclassified": 0
   },
   "scite:10.1038/s41586-023-06747-5": {
-    "citing_publications": 378,
+    "citing_publications": 1143,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-23",
     "found": true,
     "journal": "Nature",
-    "mentioning": 90,
+    "mentioning": 156,
     "retracted": false,
     "supporting": 0,
     "title": "Solving olympiad geometry without human demonstrations",
-    "total_smart_citations": 90,
+    "total_smart_citations": 156,
     "unclassified": 0,
     "year": 2024
   },
@@ -6203,6 +6419,18 @@
     "total_smart_citations": 45,
     "unclassified": 0
   },
+  "scite:10.1038/s41586-025-09917-9": {
+    "citing_publications": 144,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 48,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 49,
+    "unclassified": 0
+  },
   "scite:10.1038/s42005-026-02514-w": {
     "citing_publications": 10,
     "classification_provenance": "Scite ML citation classification",
@@ -6255,6 +6483,18 @@
     "total_smart_citations": 209,
     "unclassified": 1,
     "year": 2016
+  },
+  "scite:10.1039/c2ee22653g": {
+    "citing_publications": 459,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-23",
+    "found": true,
+    "mentioning": 188,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 202,
+    "unclassified": 14
   },
   "scite:10.1039/f29787401818": {
     "citing_publications": 815,
@@ -6821,6 +7061,30 @@
     "total_smart_citations": 1,
     "unclassified": 0
   },
+  "scite:10.1103/83rl-nygv": {
+    "citing_publications": 4,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 2,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 2,
+    "unclassified": 0
+  },
+  "scite:10.1103/h74z-zvfv": {
+    "citing_publications": 6,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 14,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 14,
+    "unclassified": 0
+  },
   "scite:10.1103/kw5g-d732": {
     "citing_publications": 296,
     "classification_provenance": "Scite ML citation classification",
@@ -6978,6 +7242,18 @@
     "supporting": 6,
     "total_smart_citations": 157,
     "unclassified": 1
+  },
+  "scite:10.1103/physreva.99.062333": {
+    "citing_publications": 14,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 9,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 9,
+    "unclassified": 0
   },
   "scite:10.1103/physrevd.101.023011": {
     "citing_publications": 147,
@@ -7283,6 +7559,18 @@
     "retracted": false,
     "supporting": 5,
     "total_smart_citations": 93,
+    "unclassified": 0
+  },
+  "scite:10.1103/physrevlett.129.080401": {
+    "citing_publications": 99,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 41,
+    "retracted": false,
+    "supporting": 1,
+    "total_smart_citations": 42,
     "unclassified": 0
   },
   "scite:10.1103/physrevlett.129.111102": {
@@ -7644,6 +7932,18 @@
     "total_smart_citations": 202,
     "unclassified": 3
   },
+  "scite:10.1112/mtk.70138": {
+    "citing_publications": 10,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
+  },
   "scite:10.1112/plms/s2-30.1.264": {
     "citing_publications": 2586,
     "contrasting": 0,
@@ -7715,10 +8015,10 @@
     "year": 1930
   },
   "scite:10.1121/1.1915175": {
-    "citing_publications": 217,
+    "citing_publications": 254,
     "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-23",
     "found": true,
     "journal": "The Journal of the Acoustical Society of America",
     "mentioning": 84,
@@ -7767,6 +8067,18 @@
     "retracted": false,
     "supporting": 1,
     "total_smart_citations": 40,
+    "unclassified": 0
+  },
+  "scite:10.1126/sciadv.aec8045": {
+    "citing_publications": 22,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
     "unclassified": 0
   },
   "scite:10.1126/science.1192720": {
@@ -8242,16 +8554,17 @@
     "year": 1948
   },
   "scite:10.1515/crll.1989.399.1": {
-    "citing_publications": 230,
+    "citing_publications": 324,
+    "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-22",
     "found": true,
     "journal": "Journal Für Die Reine Und Angewandte Mathematik (Crelles Journal)",
-    "mentioning": 12,
+    "mentioning": 15,
     "retracted": false,
     "supporting": 1,
     "title": "More than two fifths of the zeros of the Riemann zeta function are on the critical line.",
-    "total_smart_citations": 13,
+    "total_smart_citations": 16,
     "unclassified": 0,
     "year": 1989
   },

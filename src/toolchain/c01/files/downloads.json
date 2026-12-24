@@ -1,0 +1,25 @@
+{
+  "tool": "c01",
+  "files": [
+    {
+      "file": "model.json",
+      "bytes": 7575,
+      "sha256": "a1e5e4fc29763752d592a8057d5b9974894c47852f14f7137a215ac34da07fd6"
+    },
+    {
+      "file": "worked-example.csv",
+      "bytes": 826,
+      "sha256": "11662c27987679c12cddcd79c15d60694f224c0a900a8d483a3ad98113a3c242"
+    },
+    {
+      "file": "rooftop_solar_yield.py.txt",
+      "bytes": 8073,
+      "sha256": "d52bb2f3f30316b8a028de5e9f8160fc9587446d98b1e003f0a9009f9fa20f92"
+    },
+    {
+      "file": "rooftop-solar-yield.mjs",
+      "bytes": 5371,
+      "sha256": "1bd97bb8c68a0a0d58005284c78866120ec944c155c0b31a74a8d4798e284287"
+    }
+  ]
+}

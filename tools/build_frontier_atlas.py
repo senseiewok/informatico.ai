@@ -236,8 +236,8 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
     es_adir.mkdir(parents=True, exist_ok=True)
     en_file = en_dir / "index.html"
     es_file = es_adir / "index.html"
-    en_file.write_text(render_atlas_page(catalog, data, data_sha256, "en"), encoding="utf-8")
-    es_file.write_text(B.to_spanish_static(render_atlas_page(catalog, data, data_sha256, "es")), encoding="utf-8")
+    en_file.write_text(render_atlas_page(catalog, data, data_sha256, "en"), encoding="utf-8", newline="\n")
+    es_file.write_text(B.to_spanish_static(render_atlas_page(catalog, data, data_sha256, "es")), encoding="utf-8", newline="\n")
     return [en_file, es_file]
 
 

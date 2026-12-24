@@ -314,7 +314,7 @@ class E12SolverAndSafetyBoundaryTests(unittest.TestCase):
         self.assertIn('getElementById("tp-e12-nadir-text")', js_src)
         self.assertIn('getElementById("tp-e12-status-text")', js_src)
         self.assertIn('syncSvgStageTelemetry("e12", "Grid Frequency Nadir (f_min): " + kappaOut.textContent)', js_src)
-        self.assertRegex(js_src, r'\["e01",\s*"e10",\s*"e12",\s*"e16",\s*"e17"\]\.includes')
+        self.assertRegex(js_src, r'\["e01",\s*"e10",\s*"e12",\s*"e16",\s*"e17",\s*"e18"\]\.includes')
 
     def test_analytical_piecewise_ode_convergence_and_worked_states(self) -> None:
         self.assertAlmostEqual((F0_HZ * DELTA_P_GW) / (2.0 * S_BASE_GW), K_HZ, places=12)
@@ -468,14 +468,14 @@ class E12SolverAndSafetyBoundaryTests(unittest.TestCase):
             self.assertGreaterEqual(p_words, 4200, f"{page.name} fell below 4,200 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 5500, f"improve mode must shorten EN <p> words (< 5500, got {p_words})")
-                self.assertLess(len(raw_bytes), 220000, f"improve mode must shorten EN bytes (< 220000, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground
+                self.assertLess(len(raw_bytes), 222100, f"improve mode must shorten EN bytes (< 222100, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01 contents
                 self.assertIn("not a power-grid, inverter, or protection-relay design method", txt.lower())
                 self.assertIn("none of its assumed model numbers may be used on a real power system or structure", txt.lower())
                 self.assertIn("3,626 citing publications", txt.lower())
                 self.assertIn("1,043 citing publications", txt.lower())
             else:
                 self.assertLess(p_words, 5494, f"improve mode must shorten ES-MX <p> words (< 5494, got {p_words})")
-                self.assertLess(len(raw_bytes), 227000, f"improve mode must shorten ES-MX bytes (< 227000, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground
+                self.assertLess(len(raw_bytes), 228800, f"improve mode must shorten ES-MX bytes (< 228800, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01 contents
                 self.assertIn("no un método de diseño eléctrico, de inversores ni de relevadores", txt.lower())
                 self.assertIn("ninguno de sus números puede usarse en una red o estructura real", txt.lower())
 

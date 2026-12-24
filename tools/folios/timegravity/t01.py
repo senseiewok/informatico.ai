@@ -20,6 +20,7 @@ HKO = "T01-HK1972O"
 GPA = "T01-GPA1980"
 CHOU = "T01-CHOU2010"
 BOTH = "T01-BOTH2022"
+ZHENG = "T01-ZHENG2023"
 EIN = "T01-EIN1911"
 WILL = "T01-WILL2014"
 
@@ -65,7 +66,7 @@ PAGE: dict = {
     "prev_code": "T.00",
     "prev_title_en": "The hub",
     "prev_title_es": "El punto de partida",
-    "ledger_ids": [PR, HKP, HKO, GPA, CHOU, BOTH, EIN, WILL],
+    "ledger_ids": [PR, HKP, HKO, GPA, CHOU, BOTH, ZHENG, EIN, WILL],
     "ai_line_en": (
         "AI contribution to the cited results: none. No AI system contributed to any measurement or derivation cited on "
         "this page. The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer "
@@ -165,12 +166,21 @@ PAGE: dict = {
               "cloud of strontium atoms, consistent with general relativity at the 10⁻¹⁹ level.",
               "En 2022 Bothwell y colegas en JILA resolvieron el corrimiento gravitatorio al rojo a lo largo de un solo milímetro "
               "dentro de una misma nube de átomos de estroncio, consistente con la relatividad general al nivel de 10⁻¹⁹."),
-            T(" That row is labelled SINGLE RESULT, not MEASURED: it is one experiment from a single collaboration at that millimetre "
-              "scale, and the label will rise only when a second collaboration resolves the same gradient. The label is "
+            T(" That row is labelled SINGLE RESULT, not MEASURED: it is one experiment from a single collaboration inside one "
+              "millimetre, and the label will rise only when a second collaboration does the same. The label is "
               "a statement about the evidence, not a doubt about the team.",
-              " Esa fila lleva la etiqueta RESULTADO ÚNICO, no MEDIDO: es un solo experimento de una sola colaboración a esa escala "
-              "milimétrica, y la etiqueta subirá solo cuando una segunda colaboración resuelva el mismo "
-              "gradiente. La etiqueta habla de la evidencia, no duda del equipo."),
+              " Esa fila lleva la etiqueta RESULTADO ÚNICO, no MEDIDO: es un solo experimento de una sola colaboración dentro de un "
+              "milímetro, y la etiqueta subirá solo cuando una segunda colaboración haga lo mismo. "
+              "La etiqueta habla de la evidencia, no duda del equipo."),
+        ),
+        P(
+            C("SINGLE RESULT", [ZHENG],
+              "In 2023 a second group, led from the University of Wisconsin–Madison, compared five strontium clouds stacked 2.5 millimetres apart over one centimetre, in a "
+              "blinded test, and found a gradient of (−12.4 ± 0.7 statistical ± 2.5 systematic) × 10⁻¹⁹ per centimetre, where general relativity expects −10.9 × 10⁻¹⁹.",
+              "En 2023 un segundo grupo, encabezado desde la Universidad de Wisconsin–Madison, comparó cinco nubes de estroncio apiladas cada 2.5 milímetros a lo largo de un centímetro, en una "
+              "prueba ciega, y encontró un gradiente de (−12.4 ± 0.7 estadística ± 2.5 sistemática) × 10⁻¹⁹ por centímetro, donde la relatividad general espera −10.9 × 10⁻¹⁹."),
+            T(" The two gradients agree within their errors. The second one steps between clouds and not inside one, so this page keeps them as two single results.",
+              " Los dos gradientes concuerdan dentro de sus errores. El segundo avanza de nube en nube y no dentro de una sola, así que esta página los mantiene como dos resultados únicos."),
         ),
         {"type": "bridge",
          "kicker_en": "In Plain Words · Extra-Easy Explanation",
@@ -271,8 +281,8 @@ PAGE: dict = {
         ),
         {"type": "change_box",
          "items": [
-             ("A second collaboration resolving the redshift across a millimetre would raise the 2022 row from SINGLE RESULT to MEASURED.",
-              "Una segunda colaboración que resuelva el corrimiento al rojo a lo largo de un milímetro subiría la fila de 2022 de RESULTADO ÚNICO a MEDIDO."),
+             ("A second collaboration resolving the redshift inside a single millimetre, closer than the 2.5-millimetre steps of the 2023 test, would raise the 2022 row from SINGLE RESULT to MEASURED.",
+              "Una segunda colaboración que resuelva el corrimiento al rojo dentro de un solo milímetro, más cerca que los pasos de 2.5 milímetros de la prueba de 2023, subiría la fila de 2022 de RESULTADO ÚNICO a MEDIDO."),
              ("A measured clock-rate gradient that did not match gh/c² at any height would make the first MEASURED claim false and the page would be withdrawn, not relabelled.",
               "Un gradiente medido en el ritmo de los relojes que no coincidiera con gh/c² a alguna altura haría falsa la primera afirmación MEDIDA y la página se retiraría, no se reetiquetaría."),
              ("A ledger row passing its review date fails the build until a maintainer rereads the source and renews it.",
@@ -309,6 +319,7 @@ PAGE: dict = {
         ("Vessot, R. F. C., et al. (1980). Test of relativistic gravitation with a space-borne hydrogen maser. Physical Review Letters, 45(26), 2081–2084.", "10.1103/PhysRevLett.45.2081"),
         ("Chou, C. W., Hume, D. B., Rosenband, T., & Wineland, D. J. (2010). Optical clocks and relativity. Science, 329(5999), 1630–1633.", "10.1126/science.1192720"),
         ("Bothwell, T., et al. (2022). Resolving the gravitational redshift across a millimetre-scale atomic sample. Nature, 602, 420–424.", "10.1038/s41586-021-04349-7"),
+        ("Zheng, X., Dolde, J., Cambria, M. C., Lim, H. M., & Kolkowitz, S. (2023). A lab-based test of the gravitational redshift with a miniature clock network. Nature Communications, 14, 4886.", "10.1038/s41467-023-40629-8"),
         ("Einstein, A. (1911). Über den Einfluß der Schwerkraft auf die Ausbreitung des Lichtes. Annalen der Physik, 340(10), 898–908.", "10.1002/andp.19113401005"),
         ("Will, C. M. (2014). The confrontation between general relativity and experiment. Living Reviews in Relativity, 17, 4.", "10.12942/lrr-2014-4"),
     ],

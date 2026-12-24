@@ -4,7 +4,7 @@ description: AI-agnostic skill for neuro-symbolic DD+AR deductive closure, auxil
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
-# Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Allosteric Pocket Triangulation (Folio M.05)
+# Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Cayley–Menger Distance Geometry (Folio M.05)
 
 A plain-text companion to the essay at https://informatico.ai/math/m05/ (`M.05 · Synthetic & Distance Geometry`, `REV 1.2`, redated `2026-11-14`).
 
@@ -12,21 +12,21 @@ A plain-text companion to the essay at https://informatico.ai/math/m05/ (`M.05 �
 `DD+AR Closure · Cayley-Menger det(B_5) = 0`
 
 ## Rules the essay derives
-1. Saturate forward symbolic deduction (DD) and linear algebraic ratio/angle chasing (AR) before invoking neural auxiliary proposals.
-2. Verify 3D Euclidean distance matrices via the Cayley-Menger determinant det(B_{n+1}) = 0 and alternating sign minors.
+1. Saturate forward symbolic deduction (DD) and linear algebraic angle, ratio, and distance chasing (AR) before invoking neural auxiliary proposals.
+2. Check 3D Euclidean squared-distance matrices with the five-point Cayley-Menger determinant det(B_5) = 0 and alternating-sign k-point minors (k = 2, 3, 4).
 3. Say plainly when a geometric picture is only an analogy for a biological structure, and make no claim about how any drug works.
 
 ## How it works, in four stages
 - Stage 1 (Premise Graph Encoding): Translates geometric incidences (collinearity, concyclicity, distance ratios) into a symbolic hypergraph G_0.
-- Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle/ratio/area chasing until saturation.
-- Stage 3 (Neural Auxiliary Construction X_aux): Proposes the missing auxiliary point/circle that bridges disconnected deductive components.
-- Stage 4 (Cayley-Menger Check): Five points in three-dimensional space must satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a rigidity condition; it is not a protein calculation.
+- Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle, ratio, and distance chasing until saturation.
+- Stage 3 (Neural Auxiliary Construction X_aux): Proposes an auxiliary point or circle that connects separated deductive components.
+- Stage 4 (Cayley-Menger Check): Five points in three-dimensional space satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a classical rigidity condition; it is not a protein calculation.
 
 ## Reference values stated in the essay
-- **Deductive Closure Gain**: `14 → 47 Invariants (fixed illustrative values)`
-- **IMO Geometry Solve Rate**: `84% of IMO 2000-2024 geometry problems (AlphaGeometry2 report)`
-- **Cayley-Menger Condition**: `det(B_5) = 0 for five points in R^3`
-- **Symbolic Kernel Run**: `not run here (reported by the papers)`
+- **Deductive Closure Gain (Fixed Text)**: `Fixed Text · 14 → 47 invariants (illustrative values)`
+- **IMO Geometry Solve Rate (Fixed Text)**: `Fixed Text · 84% of IMO 2000-2024 geometry (AlphaGeometry2 report)`
+- **Cayley-Menger Condition (Fixed Text)**: `Fixed Text · det(B_5) = 0 for five points in R^3`
+- **Symbolic Kernel Run (Fixed Text)**: `Fixed Text · not run here (reported by the papers)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.

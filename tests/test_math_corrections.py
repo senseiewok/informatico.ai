@@ -1,4 +1,4 @@
-"""Folios M.01, M.02, M.06 and M.12: guard strings for the 2026-11-29 corrections.
+"""Folios M.01, M.02, M.05, M.06, M.12 and M.19: guard strings for math grounding corrections.
 
 Each corrected wrong statement is a forbidden string; each correction is a required string. The revision
 logs are left out of the forbidden scan because they quote withdrawn claims on purpose. Planted-defect
@@ -13,11 +13,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.folios.math import m01, m02, m06, m12, m19  # noqa: E402
+from tools.folios.math import m01, m02, m05, m06, m12, m19  # noqa: E402
 
-MODULES = {"m01": m01, "m02": m02, "m06": m06, "m12": m12, "m19": m19}
+MODULES = {"m01": m01, "m02": m02, "m05": m05, "m06": m06, "m12": m12, "m19": m19}
 
-MISSING_KERNELS = ("tools/discovery/formal_proof_thermodynamic_landscape.py", "tools/formal_verifier.py")
+MISSING_KERNELS = (
+    "tools/discovery/formal_proof_thermodynamic_landscape.py",
+    "tools/discovery/frontier_ai_math_catalog.py",
+    "tools/formal_verifier.py",
+)
 
 FORBIDDEN = {
     "m01": (
@@ -37,6 +41,23 @@ FORBIDDEN = {
     "m02": (
         "7/8 for every Dirichlet",
         "Re s > 7/8",
+    ),
+    "m05": (
+        "Allosteric Pocket Triangulation",
+        "Triangulación de Bolsillos Alostéricos",
+        "With zero helper pins",
+        "Con cero pernos de apoyo",
+        "Everyday analogy: Imagine",
+        "Imagine ",
+        "Imagina ",
+        "Structural & Civil Engineering Specification Bridge",
+        "angle/ratio/area",
+        "angle, ratio, and area",
+        "ángulos/razones/áreas",
+        "ángulos, razones y áreas",
+        "det(B_{n+1})",
+        "Cayley-Menger Rigidity Barrier",
+        "Valuation Plane",
     ),
     "m06": (
         "14.8",
@@ -71,6 +92,16 @@ REQUIRED = {
         "Re(s) > 11/12 zero-free region for the Riemann zeta function",
         "names 5/12 as the previous record",
     ),
+    "m05": (
+        "Where the analogy stops:",
+        "Donde termina la analogía:",
+        "Fixed Text · 14 → 47 invariants (illustrative values)",
+        "Neither slider runs AlphaGeometry or crosses a calculated phase threshold.",
+        "[observed: Scite ML citation classification, accessed 2026-12-23]",
+        "1,143 citing publications and 156 classified citation statements",
+        "det(B_5) = 0 and alternating-sign k-point minors (k = 2, 3, 4)",
+        "angle, ratio, and distance",
+    ),
     "m06": (
         "Chan, Itakura, Ma and Yu (arXiv:2610.42012)",
         "O(n^2.9995)",
@@ -90,6 +121,7 @@ REQUIRED = {
 PAGE_MARKERS = {
     "m01": "Ribet&#x27;s theorem is conditional",
     "m02": "Proof discovered autonomously by Claude (Anthropic)",
+    "m05": "Where the analogy stops:",
     "m06": "Chan, Itakura, Ma and Yu",
     "m12": "VP ≠ VNP",
     "m19": "q = 3329",
@@ -145,11 +177,97 @@ class MathCorrectionsTest(unittest.TestCase):
         eta = m19.FOLIO["sliders"][1]
         self.assertEqual((eta["min"], eta["max"], eta["step"]), (2, 3, 1))
 
+    def test_m05_fixed_readouts_scite_cache_and_headlines_parity(self):
+        import json
+        from html.parser import HTMLParser
+        from tools.folios.headlines import HEADLINES
+        from tools.folios.plate_alts import PLATE_ALTS
+
+        class _PWords(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self._in_p = 0
+                self._skip = 0
+                self._buf: list[str] = []
+                self.paragraphs: list[str] = []
+
+            def handle_starttag(self, tag, attrs):
+                if tag in ("script", "style"):
+                    self._skip += 1
+                elif tag == "p" and not self._skip:
+                    self._in_p += 1
+                    if self._in_p == 1:
+                        self._buf = []
+
+            def handle_endtag(self, tag):
+                if tag in ("script", "style") and self._skip:
+                    self._skip -= 1
+                elif tag == "p" and self._in_p:
+                    self._in_p -= 1
+                    if self._in_p == 0:
+                        txt = " ".join("".join(self._buf).split())
+                        if txt:
+                            self.paragraphs.append(txt)
+
+            def handle_data(self, data):
+                if self._in_p and not self._skip:
+                    self._buf.append(data)
+
+        def count_p_words(path: Path) -> int:
+            hp = _PWords()
+            hp.feed(path.read_text(encoding="utf-8"))
+            return sum(len(p.split()) for p in hp.paragraphs)
+
+        js = (ROOT / "src" / "modules" / "solvers.mjs").read_text(encoding="utf-8")
+        self.assertIn('m05: ["k_aux = ", "α = "]', js)
+        for ro in m05.FOLIO["readouts"]:
+            self.assertIn("(Fixed Text)", ro["label"])
+            self.assertTrue(ro["value"].startswith("Fixed Text · "), ro["value"])
+        self.assertEqual(m05.FOLIO["sliders"][0]["min"], 1)
+        self.assertEqual(m05.PLATE_CAPTION["alt"], PLATE_ALTS["m05"])
+        self.assertIn(HEADLINES["m05"]["support_en"], m05.LONGFORM_DATA["act1_plain_bridge"])
+        self.assertIn(HEADLINES["m05"]["support_es"], m05.ES_TRANSLATION["plain_es"])
+        cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
+        sc_cache = cache["scite:10.1038/s41586-023-06747-5"]
+        sc_folio = m05.FOLIO["scite"]
+        self.assertEqual(sc_folio, m05.LONGFORM_DATA["scite"])
+        self.assertEqual(sc_folio["fetched_on"], sc_cache["fetched"])
+        self.assertEqual(sc_folio["citing_publications"], sc_cache["citing_publications"])
+        self.assertEqual(sc_folio["total_smart_citations"], sc_cache["total_smart_citations"])
+        self.assertEqual(
+            sc_folio["supporting"] + sc_folio["mentioning"] + sc_folio["contrasting"] + sc_folio["unclassified"],
+            sc_folio["total_smart_citations"],
+        )
+        self.assertEqual(sc_folio["retracted"], sc_cache["retracted"])
+        self.assertEqual(m05.FOLIO["current_edition"], "REV 1.2")
+        self.assertEqual(m05.FOLIO["date_redated"], "2026-11-14")
+
+        en_page = ROOT / "src" / "math" / "m05" / "index.html"
+        es_page = ROOT / "src" / "es-mx" / "math" / "m05" / "index.html"
+        skill_md = (ROOT / "skills" / "math" / "m05" / "SKILL.md").read_text(encoding="utf-8")
+        readme_md = (ROOT / "README.md").read_text(encoding="utf-8")
+        es_html = es_page.read_text(encoding="utf-8")
+        self.assertIn(m05.ES_TRANSLATION["act2_plain_primer_es"], es_html)
+        self.assertIn("Donde termina la analogía:", es_html)
+        self.assertIn(f'data-en="{m05.LONGFORM_DATA["why_it_matters"]}"', es_html)
+        for bad in FORBIDDEN["m05"]:
+            self.assertNotIn(bad, skill_md)
+            self.assertNotIn(bad, readme_md)
+        self.assertIn("det(B_5) = 0", skill_md)
+        self.assertIn("angle, ratio, and distance", skill_md)
+
+        en_words = count_p_words(en_page)
+        es_words = count_p_words(es_page)
+        declared_wc = int(m05.FOLIO["word_count"].split()[0].replace(",", ""))
+        self.assertLessEqual(abs(en_words - declared_wc), 60, f"declared {declared_wc} vs {en_words}")
+        self.assertLess(en_words, 4191, f"EN must be shorter than baseline 4191 ({en_words})")
+        self.assertLess(es_words, 4452, f"ES-MX must be shorter than baseline 4452 ({es_words})")
+
     def test_math_plates_drop_generic_quantum_and_counterfactual_lens(self):
         js = (ROOT / "src" / "modules" / "solvers.mjs").read_text(encoding="utf-8")
         self.assertIn('const isMathPlate = folioId.charAt(0).toUpperCase() === "M";', js)
         self.assertIn("const effectiveKnockout = !isMathPlate && (knockoutActive || isAutoP2Knockout);", js)
-        self.assertRegex(js, r"if \(!isMathPlate\) \{\s*stepper\.appendChild\(qWefBtn\);\s*stepper\.appendChild\(knockoutBtn\);\s*\}")
+        self.assertRegex(js, r"if \(!isMathPlate\) \{\s*stepper\.appendChild\(qWefBtn\);\s*(?://[^\n]*\n\s*)?if \(!isPlainChart\) stepper\.appendChild\(knockoutBtn\);\s*\}")
 
     def test_builder_m01_svg_labels_model_values(self):
         builder = (ROOT / "tools" / "build_longform_folios.py").read_text(encoding="utf-8")
@@ -219,6 +337,7 @@ class PlantedDefectTest(unittest.TestCase):
             "m01": "Stage 2 (Ribet Level-Lowering): Establishes that the mod-p Galois representation "
             "ρ_{E,p} is modular of level N = 2, creating a high-energy deductive bottleneck.",
             "m02": "zero-free in Re s > 7/8 for every Dirichlet L-function",
+            "m05": "With zero helper pins, a loose diagram wanders aimlessly with excess degrees of freedom.",
             "m06": "a later preprint by Chan (arXiv:2610.42012) refers to this result",
             "m12": "FIPS 203",
             "m19": "Watch the model hardness curve rise; it is illustrative, not a security estimate.",

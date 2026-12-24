@@ -11,7 +11,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 > **Frontera Educativa Fija (`ES-MX`):** Cada archivo en esta página es un artefacto educativo generado por el script que lo acompaña. Nada aquí está certificado como estructural, imprimible, seguro ni apto para ningún propósito. El verificador comprueba la geometría, no la aptitud.
 
 ## 1. Governing Law, Open Standard & Canonical URL
-- **Toolbox Folio**: `X.06` (`TOOL-PHYS-MATH-1` · `REV 1.0`, Redated `2026-11-08`)
+- **Toolbox Folio**: `X.06` (`TOOL-PHYS-MATH-1` · `REV 1.1`, Redated `2026-12-22`)
 - **Canonical URL**: https://informatico.ai/toolchain/x06/ (Spanish: https://informatico.ai/es-mx/toolchain/x06/)
 - **Track Badge**: TOOLBOX X.06 · GENUS-1 METAMATERIAL UNIT CELL (χ = 0 · β₁ = 2 · GLB · 3MF · STEP)
 - **Reference Standard / Repository**: [GUDHI Library (MIT/GPL Topological Data Analysis)](https://gudhi.inria.fr/)
@@ -22,8 +22,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Primary Scite Anchor DOI**: https://doi.org/10.1007/s00454-002-2885-2 (Scite Report: https://scite.ai/reports/10.1007/s00454-002-2885-2)
 
 ## 2. Small-Studio & Independent-Practitioner Open-Tool Workflow
-- **EN**: Independent Physicist, Acoustic Designer & Math Educator Kit (Python 3 stdlib + Blender + FreeCAD + Ripser/GUDHI): Generate a genus-1 pierced metamaterial unit cell (x06_artifact.glb, x06_artifact.3mf, x06_artifact.step), inspect the inward-facing acoustic neck normals vs. outward cell walls in WebGL2, and verify χ = V − E + F = 0 with verify_x06.
-- **ES-MX**: Kit para Físicos Independientes, Diseñadores Acústicos y Educadores Matemáticos (Python 3 stdlib + Blender + FreeCAD + Ripser/GUDHI): Genera una celda unitaria de metamaterial de género 1 (x06_artifact.glb, x06_artifact.3mf, x06_artifact.step), inspecciona las normales del canal acústico interior frente a las paredes exteriores en WebGL2 y verifica χ = V − E + F = 0 con verify_x06.
+- **EN**: Physics & Math Mesh Kit (Python 3 stdlib + Blender + FreeCAD): Generate the genus-1 pierced cell (x06_artifact.glb, .3mf, .step), inspect inward channel normals vs. outward walls in WebGL2, and run verify_x06.
+- **ES-MX**: Kit de Malla Física y Matemática (Python 3 stdlib + Blender + FreeCAD): Genera la celda perforada de género 1 (x06_artifact.glb, .3mf, .step), revisa las normales interiores frente a las exteriores en WebGL2 y ejecuta verify_x06.
 
 ## 3. Tool-Neutral Agent Packet & Security Boundary (`security-runtime`)
 1. **Generate Deterministic 3D Artifacts Locally**: Run `python skills/toolchain/x06/make_x06.py` inside the repository working directory to emit `src/toolchain/x06/files/x06_artifact.*` and `manifest.json`.
@@ -31,15 +31,15 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 3. **Security Boundary (`security-runtime`)**: Never grant an AI agent or CAD MCP server shell execution, home-directory access, or outbound network scope when inspecting 3D binaries. Restrict file operations strictly to the project workspace directory.
 
 ## 4. Deterministic Verification & Falsification Rules
-1. Toroidal Euler–Poincaré Invariant: For a single connected closed orientable 2-manifold of genus g = 1, the vertex, edge, and face counts must satisfy χ = V − E + F = 2 − 2g = 0 and 3F = 2E.
-2. Divergence Void-Subtraction Identity: Reversing the winding of the inner channel walls so normals point into the void must yield exact signed volume V = (L_o² − L_i²) H = 349,440.0 mm³.
-3. Planted-Defect Topological Sensitivity: Flipping any single triangle on the annular terrace or inner channel wall must immediately break half-edge closure and fail verify_x06.
+1. Single-Shell Orientable Torus Invariant: Single-umbrella vertex links, integer 2-cycle closure ∂₂^ℤ([M]) = 0, and F₂ ranks (15, 31) fix g = 1 and β = (1, 2, 1).
+2. Divergence Void-Subtraction Identity: Inward channel normals and outward outer-wall normals yield signed volume V = (L_o² − L_i²) H = 349,440.0 mm³ across GLB, 3MF, and STEP.
+3. Planted-Defect & Negative Controls: verify_x06 rejects a flipped triangle, a (16, 48, 32) Klein bottle, a pinched sphere, and malformed 3MF XML.
 
 ## 5. 4-Stage Geometry & Verification Pipeline
-- Stage 1: Outer Block & Pierced Channel Ring Construction — Place 8 outer vertices (±40, ±40, ±30 mm) and 8 inner channel vertices (±12, ±12, ±30 mm).
-- Stage 2: Annular Terrace Stitching & Opposite-Winding Channel Walls — Orient outer walls away from the origin, inner channel walls toward the channel axis, and stitch top/bottom annular terraces into a 32-triangle closed 2-torus.
-- Stage 3: Euler–Poincaré & Betti-Number Audit — Verify 3F = 2E (96 = 96), χ = V − E + F = 16 − 48 + 32 = 0, genus g = (2 − χ)/2 = 1, and first Betti number β₁ = 2g = 2.
-- Stage 4: Signed Void Subtraction & Multi-Format Export — Check V_mesh = (80² − 24²) × 60 = 349,440.0 mm³ and φ = 0.0900 across x06_artifact.glb, x06_artifact.3mf, and x06_artifact.step, and run the planted-defect knockout.
+- Stage 1: Coaxial Outer & Inner Rings — Place 8 outer vertices (±40, ±40, ±30 mm) and 8 inner channel vertices (±12, ±12, ±30 mm).
+- Stage 2: Annular Terraces & Opposite Wall Winding — Point outer normals outward, inner channel normals into the tunnel, and stitch top and bottom annular terraces.
+- Stage 3: Manifold, Betti & Orientability Audit — Check single-umbrella vertex links, rank_F2(∂₁) = 15, rank_F2(∂₂) = 31, β = (1, 2, 1), and integer 2-cycle closure.
+- Stage 4: Void Subtraction & Cross-Format Parity — Check V = 349,440.0 mm³ and φ = 0.0900 across GLB, 3MF, and STEP, and reject planted defects.
 
 ## 6. Verified Reference Telemetry (T0/T1)
 - **Euler–Poincaré & Genus**: `V=16, E=48, F=32 · χ=0 (g=1)`
@@ -50,8 +50,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 7. Exact T0–T3 Truth Boundary
 ### Verified Geometry in Repository Today (T0/T1)
 - Deterministic generator (skills/toolchain/x06/make_x06.py) emitting genus-1 toroidal unit-cell artifacts in .glb, .3mf, and .step formats.
-- Stdlib topological verifier (verify_x06_toolchain_x06_topological_metamaterial_cell.py) testing χ = V − E + F = 0, genus g = 1, β₁ = 2, signed volume 349,440.0 mm³, and planted-defect rejection.
-- Cross-pillar bridge connecting Engineering (E.03), Physics (P.10), and Mathematics (M.10).
+- Stdlib verifier (verify_x06_toolchain_x06_topological_metamaterial_cell.py) checking single-umbrella links, F₂ Betti numbers (1, 2, 1), Z-orientability, wall normals, and GLB/3MF/STEP volume 349,440.0 mm³.
+- Cross-pillar geometric link connecting Engineering (E.03), Physics (P.10), and Mathematics (M.10).
 
 ### Educational Boundary & Edition 2 Horizon (T2/T3)
 - Educational Geometry Boundary: Every file on this page is an educational artifact; nothing is certified as load-bearing, printable, safe, or fit for any purpose.

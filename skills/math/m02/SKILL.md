@@ -23,10 +23,10 @@ A plain-text companion to the essay at https://informatico.ai/math/m02/ (`M.02 �
 - Stage 4 (The Resulting Bound): Zero-density estimates of the form N(σ, T) ≪ T^(c(1-σ)+ε) limit how many zeros can lie off the critical line. Ingham gives c = 3/(2-σ) and Huxley gives c = 12/5; at σ = 3/4 both give c = 12/5 and the total exponent c(1-σ) = 3/5. Comparing this with a spectral gap is the folio's own analogy.
 
 ## Reference values stated in the essay
-- **Total Zero-Density Exponent c(σ)(1-σ)**: `0.600 (at σ = 0.75, Ingham and Huxley agree)`
-- **Spectral Gap Ratio (λ_2 / λ_max)**: `0.418 (fixed illustrative value)`
-- **Zeta23 Statement in formal-math**: `stated by its README (not built or checked here)`
-- **Cheeger Inequality Bound**: `h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical)`
+- **Total Zero-Density Exponent E_IH(σ)**: `0.6000 (σ = 0.75, Ingham = Huxley; GM 0.5769)`
+- **Main-Term Log-Bound E_IH(σ)·ln T**: `E_IH·ln T = 6.000 (GM 5.769 at ln T = 10.0, main term)`
+- **Zeta23 Statement in formal-math (Fixed Text)**: `Fixed Text · Stated by anthropics/formal-math README (not built here)`
+- **Cheeger Inequality Bound (Fixed Text)**: `Fixed Text · h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical; analogy only)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.

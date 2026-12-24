@@ -15,7 +15,7 @@ A plain-text companion to the essay at https://informatico.ai/math/m14/ (`M.14 Â
 1. Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry eigenvalue (-1)^k.
 2. Check primal non-positivity f(x) <= 0 for |x| >= r_cut algebraically in exact rational arithmetic by checking that every coefficient of the shifted polynomial P(u_cut + w) is <= 0.
 3. Distinguish settled kissing numbers from open packing densities: Musin (2008) settled tau_4 = 24 in dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.
-4. Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.
+4. Report the asymptotic lower bounds separately from fixed-dimension finite checks: Klartag (2026, DOI 10.1007/s00222-026-01412-w) is peer-reviewed; Campos et al. (arXiv:2312.10026) is a preprint.
 5. An admissible function bounds every packing, so its bound can never fall below the density of a known packing (pi^2/16 in d = 4); a computed bound below that means a bug, not a discovery.
 
 ## How it works, in four stages

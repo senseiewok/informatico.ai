@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 PLAYGROUNDS_META: dict[str, dict[str, str]] = {
-    # ---------------- ENGINEERING (E.01 - E.17) ----------------
+    # ---------------- ENGINEERING (E.01 - E.18) ----------------
     "e01": {
         "archetype": "sandbox",
         "kicker_en": "Interactive Sandbox · Click & Flood",
@@ -191,6 +191,17 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive 50-year seawall cross-section showing salt chloride diffusion depth toward steel reinforcement.",
         "aria_es": "Sección de muro marino a 50 años mostrando el avance de cloruros hacia el refuerzo de acero.",
     },
+    "e18": {
+        "archetype": "toy",
+        "kicker_en": "Direct-Manipulation Toy · Home Heating",
+        "kicker_es": "Modelo Táctil · Calefacción en Casa",
+        "title_en": "Stretch the Radiator and Watch the Electricity Fall",
+        "title_es": "Agranda el Radiador y Mira Bajar la Electricidad",
+        "prompt_en": "Drag Radiator Size from 1 to 8 times. The water cools, the electricity falls, and the room stays at 20 °C. Then try a perfect machine and see what the same radiator is worth.",
+        "prompt_es": "Desliza el Tamaño del Radiador de 1 a 8 veces. El agua se enfría, la electricidad baja y el cuarto sigue a 20 °C. Luego prueba una máquina perfecta y mira cuánto vale el mismo radiador.",
+        "aria_en": "Interactive drawing of a heat pump and a room: a larger radiator lets the water run cooler and lowers the electricity toward a fixed floor.",
+        "aria_es": "Dibujo interactivo de una bomba de calor y un cuarto: un radiador más grande permite agua más fresca y baja la electricidad hacia un piso fijo.",
+    },
 
     # ---------------- ARCHITECTURE (A.01 - A.18) ----------------
     "a01": {
@@ -243,10 +254,10 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "kicker_es": "Laboratorio Sonoro · Aplauso en Sala",
         "title_en": "Clap Inside Three Rooms: Concrete, Wood Diffusers & Velvet",
         "title_es": "Aplaude en Tres Salas: Concreto, Madera y Terciopelo",
-        "prompt_en": "Press Clap in Room to hear a real echo (muted until clicked) and watch sound rays bounce across bare stone, carved wood coffers, or soft velvet.",
-        "prompt_es": "Pulsa Aplaudir en Sala para oír el eco (en silencio por defecto) y ver cómo rebotan los rayos de sonido según el acabado.",
-        "aria_en": "Interactive concert hall acoustics simulator with optional Web Audio clap echo and bouncing sound rays.",
-        "aria_es": "Simulador acústico de sala con aplauso opcional y trazado de rayos sonoros.",
+        "prompt_en": "Press Clap in Room to hear a synthesized echo (muted until clicked) and watch sound rays bounce across bare concrete, carved wood coffers, or heavy velvet.",
+        "prompt_es": "Pulsa Aplaudir en Sala para oír un eco sintetizado (en silencio por defecto) y ver cómo rebotan los rayos de sonido en concreto desnudo, madera o terciopelo.",
+        "aria_en": "Interactive room-acoustics toy with optional synthesized Web Audio clap decay and bouncing sound rays.",
+        "aria_es": "Juguete interactivo de acústica de salas con aplauso sintetizado opcional y trazado de rayos sonoros.",
     },
     "a06": {
         "archetype": "sandbox",

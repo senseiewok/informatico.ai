@@ -118,6 +118,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
         "Difusión de Cloruros en Concreto Marino",
         "Cómo la difusión fickiana integrada en el tiempo modela el ingreso de sal hacia el acero del concreto; una explicación, no un método de diseño.",
     ),
+    "e18": (
+        "Heat Pump Efficiency and the Carnot Floor",
+        "How close a home heat pump comes to the least electricity physics allows, and why its biggest loss depends on which one you fix first.",
+        "Bombas de Calor y el Piso de Carnot",
+        "Qué tan cerca está una bomba de calor del mínimo de electricidad que permite la física, y por qué su mayor pérdida depende del orden de arreglo.",
+    ),
     # ---- Pillar II: Architecture
     "a01": (
         "Funicular Thrust Surfaces in Stone and Timber Shells",
@@ -145,9 +151,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a05": (
         "Room Acoustics: Sabine–Eyring Reverberation",
-        "How Sabine's reverberation law, Eyring's absorption formula and Manfred Schroeder's prime-sequence coffers can help design rooms where speech is clearer.",
+        "An explanatory model of Sabine and Eyring reverberation decay and Manfred Schroeder prime-sequence coffers; explanation only, not a design method.",
         "Acústica de Salas: Reverberación de Sabine–Eyring",
-        "Cómo la ley de Sabine, la absorción de Eyring y los casetones de números primos de Manfred Schroeder ayudan a diseñar salas donde la voz se entienda mejor.",
+        "Modelo explicativo de reverberación de Sabine y Eyring con casetones de números primos de Manfred Schroeder; explicación, no método de diseño.",
     ),
     "a06": (
         "Net-Zero Water and Greywater Constructed Wetlands",
@@ -193,9 +199,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "a13": (
         "Heinz Isler's Thin-Shell Domes and Buckling",
-        "How inverted hanging cloth shapes compression-only concrete shells, and why inward dimples govern elastic buckling below Zoelly's classical limit.",
+        "How inverted hanging cloth shapes compression concrete shells, and why inward dimples govern buckling. An explanation, not a design method.",
         "Domos Delgados de Heinz Isler y Pandeo Elástico",
-        "Cómo una tela colgada invertida da forma a cáscaras de concreto en compresión, y por qué las abolladuras reducen el pandeo frente al límite clásico.",
+        "Cómo una tela colgada invertida da forma a cáscaras en compresión, y por qué las abolladuras reducen el pandeo. Explicación, no método de diseño.",
     ),
     "a14": (
         "Felix Candela's Hypar Shells and Membrane Shear",
@@ -476,9 +482,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "essays": (
         "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
-        "Sixteen long-form essays where quantum decoherence, formal verification, damping and transport laws connect falling clocks, stone and living systems.",
+        "Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Dieciséis ensayos donde decoherencia cuántica, verificación formal, amortiguamiento y transporte conectan relojes ópticos, piedra y sistemas vivos.",
+        "Diecinueve ensayos donde decoherencia cuántica, verificación formal, pandeo, ondas y transporte conectan relojes, piedra y materia viva.",
     ),
 }
 

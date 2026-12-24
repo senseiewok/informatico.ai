@@ -248,14 +248,14 @@ PAGE: dict = {
               "interaction can transmit quantum information and generate entanglement through physically local processes when matter is treated by quantum "
               "field theory, and a 2025 letter finds that the Diósi–Penrose dynamics with classical gravity entangles two separate particles, so that "
               "'GIE detection is not enough to validate quantum gravity'; two preprints and a 2026 paper reply that classical gravity cannot mediate "
-              "entanglement by local means and that the perturbative result is precluded by an exact derivation, and a 2025 preprint by the witness's own "
+              "entanglement by local means and that the perturbative result is precluded by an exact derivation, and a 2026 paper by the witness's own "
               "proposers argues that the collapse-based models which entangle do so through nonlocal features and do not escape the witness.",
               "Si toda descripción clásica de la gravedad cae en ese segundo canal está en disputa: un artículo de 2025 sostiene que una interacción "
               "gravitatoria clásica puede transmitir información cuántica y generar entrelazamiento mediante procesos físicamente locales cuando la "
               "materia se trata con teoría cuántica de campos, y una carta de 2025 encuentra que la dinámica de Diósi-Penrose con gravedad clásica "
               "entrelaza dos partículas separadas, de modo que 'detectar GIE no basta para validar la gravedad cuántica'; dos prepublicaciones y un "
               "artículo de 2026 responden que la gravedad clásica no puede mediar entrelazamiento por medios locales y que el resultado perturbativo "
-              "queda excluido por una derivación exacta, y una prepublicación de 2025 de los propios proponentes del testigo sostiene que los modelos basados "
+              "queda excluido por una derivación exacta, y un artículo de 2026 de los propios proponentes del testigo sostiene que los modelos basados "
               "en colapso que entrelazan lo hacen mediante rasgos no locales y no escapan al testigo."),
             T(" This is the third channel. The kernel gives it no curve of its own, only the interval between the two published answers, no entanglement at all and "
               "as much as the quantum channel gives, drawn as a hatched band with neither edge marked as the expected one; the page does not pick a side, and the row labels say why: the papers are young, two are "
@@ -836,7 +836,7 @@ PAGE: dict = {
     "sources": [
         ("Murata, J., Fujiie, T., & Suzuki, S. (2026). Short-range tests of the gravitational inverse-square law. arXiv:2605.18212.", "10.48550/arXiv.2605.18212"),
         ("Rijavec, S., Carlesso, M., Bassi, A., Vedral, V., & Marletto, C. (2021). Decoherence effects in non-classicality tests of gravity. New Journal of Physics, 23, 043040.", "10.1088/1367-2630/abf3eb"),
-        ("Feng, T., Vedral, V., & Marletto, C. (2025). Collapse-based models for gravity do not violate the entanglement-based witness of non-classicality. arXiv:2503.19774.", "10.48550/arXiv.2503.19774"),
+        ("Feng, T., Vedral, V., & Marletto, C. (2026). Collapse-based models for gravity do not violate the entanglement-based witness of nonclassicality. Physical Review D, 113, 104055.", "10.1103/83rl-nygv"),
         ("Chevalier, H., Paige, A. J., & Kim, M. S. (2020). Witnessing the nonclassical nature of gravity in the presence of unknown interactions. Physical Review A, 102(2), 022428.", "10.1103/PhysRevA.102.022428"),
         ("Schut, M., Geraci, A., Bose, S., & Mazumdar, A. (2024). Micrometer-size spatial superpositions for the QGEM protocol via screening and trapping. Physical Review Research, 6(1), 013199.", "10.1103/PhysRevResearch.6.013199"),
         ("Bose, S., Mazumdar, A., Morley, G. W., Ulbricht, H., Toroš, M., Paternostro, M., Geraci, A. A., Barker, P. F., Kim, M. S., & Milburn, G. (2017). Spin entanglement witness for quantum gravity. Physical Review Letters, 119(24), 240401.", "10.1103/PhysRevLett.119.240401"),

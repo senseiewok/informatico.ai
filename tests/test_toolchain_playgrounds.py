@@ -42,7 +42,7 @@ class ToolchainPlaygroundStaticContractTests(unittest.TestCase):
     def test_all_8_toolchain_folios_have_metadata_and_js_entries(self) -> None:
         all_slugs = [f["slug"] for f in TOOLCHAIN_FOLIOS]
         self.assertEqual(len(all_slugs), 8)
-        self.assertEqual(set(TOOLCHAIN_PLAYGROUNDS_META.keys()), set(all_slugs))
+        self.assertEqual(set(TOOLCHAIN_PLAYGROUNDS_META.keys()), set(all_slugs) | {"proof-observatory", "ai-loop"})  # +2 companion guides
         valid_archetypes = {"challenge", "toy", "sensory", "comparator", "sandbox", "stepper"}
         for slug, meta in TOOLCHAIN_PLAYGROUNDS_META.items():
             self.assertIn(meta["archetype"], valid_archetypes, f"Invalid archetype for {slug}")

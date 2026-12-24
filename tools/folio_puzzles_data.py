@@ -623,7 +623,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("VAULT", "Curved ceiling whose early reflections reach listeners within the first 50 ms in the folio's model; coffer depths follow Schroeder's sequence", "Act III"),
             ("DECIBEL", "Logarithmic unit; reverberation time T_60 is the time for sound to decay by 60 dB", "Act II"),
             ("PRIME", "Number p in the well-depth formula of Schroeder's quadratic-residue coffers", "Act III"),
-            ("HALL", "Room whose reverberation the folio models; its 0.62 s Eyring value is a design-study figure, not a measurement", "Act III"),
+            ("HALL", "Room whose reverberation the folio models; its 0.62 s Eyring value is an illustrative model estimate, not a measurement", "Act III"),
         ],
         "es": [
             ("SABINE", "Apellido de Wallace, físico de Harvard cuya relación de reverberación T_60 = 0.161 V / A el folio compara con la de Eyring", "Acto I"),
@@ -631,7 +631,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PRIMO", "Número entero p que determina la secuencia de profundidades de los pozos de Schroeder", "Acto III"),
             ("SALA", "Recinto cuya reverberación modela el folio; sus cifras son valores ilustrativos, no mediciones", "Acto III"),
             ("ECO", "Reflexión del sonido; los casetones del folio reparten las reflexiones en muchas direcciones en lugar de un solo rebote", "Acto III"),
-            ("VOZ", "Habla; el folio usa un índice de transmisión del habla ilustrativo de 0.74, con meta de diseño de al menos 0.68", "Acto III"),
+            ("VOZ", "Habla; el folio usa un sustituto lineal ilustrativo de 0.74, comparado con un umbral ilustrativo de al menos 0.68", "Acto III"),
         ],
     },
     "a06": {
@@ -1614,6 +1614,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("POROS", "Conductos capilares de la pasta de cemento que se estrechan al avanzar la hidratación", "Acto I"),
             ("VARILLA", "Barra de acero embebida a 50 mm supuestos de profundidad bajo la cara húmeda", "Acto I"),
             ("ATAJO", "Sustitución instantánea D(t) Δt que omite el ingreso temprano cuando m es positivo", "Acto II"),
+        ],
+    },
+    "e18": {
+        "title_en": "Folio E.18 · Heat Pump Floor & Repair Order Crossword",
+        "title_es": "Folio E.18 · Crucigrama del Piso de la Bomba de Calor",
+        "en": [
+            ("RADIATOR", "Make it larger and its water can run cooler for the same heat", "Act I"),
+            ("ENTROPY", "Quantity made by every loss; times outdoor temperature it gives the wasted work", "Act II"),
+            ("CARNOT", "French engineer whose 1824 rule sets the floor on this page", "Act I"),
+            ("FLOOR", "Least electricity physics allows for this room on this day", "Act I"),
+            ("ORDER", "Change this in the repair list and the biggest saving can change too", "Act II"),
+            ("LIFT", "Temperature climb from outdoor air to radiator water that the machine must pay for", "Act II"),
+        ],
+        "es": [
+            ("RADIADOR", "Si es más grande, su agua puede ir más fresca y entregar el mismo calor", "Acto I"),
+            ("ENTROPIA", "Crece con cada pérdida; por la temperatura exterior da el trabajo desperdiciado", "Acto II"),
+            ("CARNOT", "Ingeniero francés cuya regla de 1824 fija el piso de esta página", "Acto I"),
+            ("PISO", "Mínimo de electricidad que permite la física para este cuarto y este día", "Acto I"),
+            ("ORDEN", "Si lo cambias en la lista de arreglos, puede cambiar el mayor ahorro", "Acto II"),
+            ("SUBIDA", "Diferencia de temperatura entre el aire de afuera y el agua que la máquina debe pagar", "Acto II"),
         ],
     },
     "m18": {

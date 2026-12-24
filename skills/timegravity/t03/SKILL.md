@@ -28,6 +28,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T03-EOTWASH2008` | MEASURED | Eöt-Wash 2008, η(Be,Ti) = (0.3 ± 1.8)e-13 | https://doi.org/10.1103/PhysRevLett.100.041101 |
 | `T03-LLR2004` | MEASURED | Lunar laser ranging 2004 | https://doi.org/10.1103/PhysRevLett.93.261101 |
 | `T03-ALPHAG2023` | SINGLE RESULT | ALPHA-g 2023, antihydrogen falls down | https://doi.org/10.1038/s41586-023-06527-1 |
+| `T03-DOBKOWSKI2026` | SINGLE RESULT | Dobkowski et al. 2026, quantum phase of free fall | https://doi.org/10.1126/sciadv.aec8045 |
 | `T03-EIN1916` | DERIVED | Einstein 1916, the field equation | https://doi.org/10.1002/andp.19163540702 |
 | `T01-PR1960` | MEASURED | Pound & Rebka 1960 (parent for the g₀₀ dependence) | https://doi.org/10.1103/PhysRevLett.4.337 |
 | `T03-WILL2014` | OPEN | Will 2014, Living Reviews survey | https://doi.org/10.12942/lrr-2014-4 |
@@ -55,5 +56,5 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 
 ### Not on this page (T2/T3)
 - What fixes the value of G and whether the equivalence principle is exact are labelled OPEN.
-- A 2026 result on the equivalence principle for quantum phases is not in the ledger because no DOI for it resolved at build time.
+- The 2026 quantum-phase result is SINGLE RESULT and is not a composition test: it takes inertial and gravitational mass as equal.
 - What happens when the source is in a superposition of places is T.04's question.

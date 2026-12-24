@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verified LaTeX mappings for display equations in Cross-Scale Essays (40) and Time & Gravity (16).
+"""Verified LaTeX mappings for display equations in Cross-Scale Essays (43) and Time & Gravity (16).
 
 Each key matches the exact raw formula string stored in tools/folios/essays/ or
 tools/folios/timegravity/ (plus the shared T.01 geodesic spine equation in build_timegravity.py).
@@ -9,7 +9,7 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
-    # ---------------- CROSS-SCALE ESSAYS (40 equations across 16 essays) ----------------
+    # ---------------- CROSS-SCALE ESSAYS (43 equations across 17 essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
     ),
@@ -129,6 +129,24 @@ EXTRA_EQUATIONS: dict[str, str] = {
     ),
     "r_{P,Q}² = [1 / (1 + μ)] (1 ∓ √[μ / (2 + μ)])   ⟹   H₁²(r_P) = H₁²(r_Q) = 1 + 2/μ   (∀ ζ₂ ≥ 0)": (
         r"r_{P,Q}^2 = \frac{1}{1 + \mu}\left(1 \mp \sqrt{\frac{\mu}{2 + \mu}}\right), \\ \Longrightarrow\; H_1^2(r_P) = H_1^2(r_Q) = 1 + \frac{2}{\mu}\;(\forall\,\zeta_2 \ge 0)"
+    ),
+    "R(Z₁, Z₂) = [(Z₂ − Z₁) / (Z₂ + Z₁)]²   |   T(Z₁, Z₂) = 4 Z₁ Z₂ / (Z₁ + Z₂)²   |   R + T = 1": (
+        r"R(Z_1, Z_2) = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2, \\ T(Z_1, Z_2) = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2}, \quad R + T = 1"
+    ),
+    "T_slab(δ) = 4 Z₁ Z₂ / [(Z₁ + Z₂)² cos²δ + (Z_m + Z₁ Z₂ / Z_m)² sin²δ]   |   Z_m² (Z₁ + Z₂)² − (Z_m² + Z₁ Z₂)² = (Z_m² − Z₁²)(Z₂² − Z_m²)": (
+        r"T_{\mathrm{slab}}(\delta) = \frac{4 Z_1 Z_2}{(Z_1 + Z_2)^2\cos^2\delta + \left(Z_m + \frac{Z_1 Z_2}{Z_m}\right)^2\sin^2\delta}, \\ Z_m^2(Z_1 + Z_2)^2 - (Z_m^2 + Z_1 Z_2)^2 = (Z_m^2 - Z_1^2)(Z_2^2 - Z_m^2)"
+    ),
+    "τ(δ) < −1   ⟺   cos²δ < [(Z_A − Z_B) / (Z_A + Z_B)]² = R_single(Z_A, Z_B)   |   T_N(π/2) = 4 (Z_A Z_B)^(2N) / (Z_A^(2N) + Z_B^(2N))²": (
+        r"\tau(\delta) < -1 \;\Longleftrightarrow\; \cos^2\delta < \left(\frac{Z_A - Z_B}{Z_A + Z_B}\right)^2 = R_{\mathrm{single}}(Z_A, Z_B), \\ T_N\left(\frac{\pi}{2}\right) = \frac{4 (Z_A Z_B)^{2N}}{\left(Z_A^{2N} + Z_B^{2N}\right)^2}"
+    ),
+    "P_E / P_{E,0} = 1 / (K r_L)²   |   1 / P_RG = 1 / P_y + 1 / P_E   ⟺   P_RG = P_y P_E / (P_y + P_E)": (
+        r"\frac{P_E}{P_{E,0}} = \frac{1}{(K r_L)^2}, \\ \frac{1}{P_{\mathrm{RG}}} = \frac{1}{P_y} + \frac{1}{P_E} \;\Longleftrightarrow\; P_{\mathrm{RG}} = \frac{P_y P_E}{P_y + P_E}"
+    ),
+    "4 (1 − λ_c)³ = 27 a (λ_c ξ)²   |   (1 − λ_c)² = 4 c₃ (λ_c ξ)  (ξ > 0)": (
+        r"4(1 - \lambda_c)^3 = 27 a (\lambda_c \xi)^2, \\ (1 - \lambda_c)^2 = 4 c_3 (\lambda_c \xi) \quad (\xi > 0)"
+    ),
+    "q(u) = u(u − 1)(u − 2),   q_snap = 2 / (3√3)  (q_snap² = 4/27),   ΔΠ_snap = 2/3 + 1/12 = 3/4   |   q_exact(u; θ₀) = 2 u(u − 1)(u − 2) / [s_u s₀ (s₀ + s_u)]": (
+        r"q(u) = u(u - 1)(u - 2), \quad q_{\mathrm{snap}} = \frac{2}{3\sqrt{3}}\;\left(q_{\mathrm{snap}}^2 = \frac{4}{27}\right), \quad \Delta\Pi_{\mathrm{snap}} = \frac{2}{3} + \frac{1}{12} = \frac{3}{4}, \\ q_{\mathrm{exact}}(u;\theta_0) = \frac{2 u(u - 1)(u - 2)}{s_u s_0 (s_0 + s_u)}"
     ),
 
     # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------

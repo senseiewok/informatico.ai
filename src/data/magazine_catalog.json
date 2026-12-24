@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 67-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 67,
+  "title": "Informatico.ai — 7-Volume, 68-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 68,
   "pillars": {
     "engineering": [
       {
@@ -775,19 +775,21 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Long-Span Suspension Bridge Aeroelastic Flutter, Scanlan Derivatives & Physics-Informed Neural Network (PINN) Digital Twins",
-        "subtitle": "How Robert Scanlan's motion-dependent flutter derivatives describe the stability of a twin-box bridge girder in strong wind, paired with a design study of Physics-Informed Neural Network virtual sensing from sparse accelerometers.",
+        "subtitle": "An explanation, not a bridge or wind design method: how Robert Scanlan's flutter derivatives frame twin-box deck stability with an untested sparse-sensing proposal.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "CIVIL & BRIDGE WIND · REV 1.1",
-        "primary_kernel": "tools/continuum_verify.py",
-        "governing_law": "ζ_net = ζ_s − (ρ B⁴ / 2 I_α) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00",
+        "primary_kernel": "tools/folios/engineering/e07.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
+        "governing_law": "ζ_net = ζ_s − (ρ B⁴ / [2 I_α]) A_2*(K) · L_total = L_data + λ_pde ‖R_pde‖² · CSI 05 12 00",
         "governing_law_latex": "\\zeta_{\\mathrm{net}} = \\zeta_s - \\frac{\\rho B^4}{2 I_\\alpha} A_2^*(K), \\\\ L_{\\mathrm{total}} = L_{\\mathrm{data}} + \\lambda_{\\mathrm{pde}}\\|R_{\\mathrm{pde}}\\|^2, \\quad \\mathrm{CSI\\;05\\;12\\;00}",
         "colophon": {
-          "identifier": "E.07 · Bridge Aeroelastic Flutter & PINN SHM · CSI 05 12 00",
-          "kernels": "Scanlan Flutter Derivatives A_2*(K), H_1*(K) · Euler–Bernoulli PINN Loss",
-          "benchmarks": "Illustrative model values: U_crit = 76.4 m/s · PINN stress error 1.42% (8 sensors; no network trained)",
-          "bridge": "Sparse Bridge Accelerometer PINNs"
+          "identifier": "E.07 · Bridge Aeroelastic Flutter & Proposed PINN Monitoring · CSI 05 12 00",
+          "kernels": "Scanlan Derivatives A_2*(K), H_1*(K) · Proposed Beam PINN Loss",
+          "benchmarks": "Model estimates: U/(f_α B) = 6.15, K = 1.02 · untested fixed refs 76.4 m/s, +2.84%, 1.42%",
+          "bridge": "Sparse Bridge Accelerometer PINNs (untested)"
         },
         "sliders": [
           {
@@ -800,18 +802,18 @@
           },
           {
             "label": "PINN Physics Loss Weight (λ_pde)",
-            "min": 0.1,
-            "max": 2.0,
-            "step": 0.05,
-            "value": 1.0,
+            "min": "0.10",
+            "max": "2.00",
+            "step": "0.05",
+            "value": "1.00",
             "unit": "λ = "
           }
         ],
         "steps": [
-          "Stage 1 (Modal Kinematics): Model 2,100 m span (B = 36 m) with heave h(x,t) (f_h = 0.095 Hz) and torsion α(x,t) (f_α = 0.235 Hz); illustrative values, not a surveyed bridge.",
-          "Stage 2 (Scanlan Derivatives): Under 1971 2B² moment scaling with per-span I_α, A_2*(K) < 0 keeps the vented twin-box model stable up to an illustrative U_crit = 76.4 m/s.",
-          "Stage 3 (Proposed PINN Residual): Penalizing non-dimensionalized beam and Saint-Venant PDE residuals R_pde could aid 8-sensor stress estimation; untested, no network trained.",
-          "Stage 4 (Proposed Weld Fatigue Check): Estimated rib-to-deck weld stress ranges could be compared against AASHTO LRFD fatigue provisions; no code check is run."
+          "Stage 1 (Modal Kinematics): Assumed deck B = 36.0 m with heave f_h = 0.095 Hz and torsion f_α = 0.235 Hz; illustrative estimates, not a surveyed bridge.",
+          "Stage 2 (Scanlan Scaling): Under 1971 2B² moment scaling with per-span I_α, A_2*(K) < 0 may resist twist; U is compared against assumed U_crit = 76.4 m/s.",
+          "Stage 3 (Proposed PINN Loss): Penalizing beam and torsion residuals R_pde in L_total = L_data + λ_pde ‖R_pde‖² could aid untested 8-sensor stress estimation; no network trained.",
+          "Stage 4 (Weld Fatigue Scope): Rib-to-deck weld stress estimates (Ya et al. 2011) might be compared with Load and Resistance Factor Design (LRFD) provisions; no check runs here."
         ],
         "readouts": [
           {
@@ -831,58 +833,52 @@
             "value": "STABLE IN MODEL (U < 76.4 m/s threshold)"
           }
         ],
-        "spec_plate": {
-          "division": "CSI MASTERFORMAT 05 12 00 / AASHTO LRFD",
-          "title": "Streamlined Twin-Box Orthotropic Steel Bridge Girder & Fiber-Bragg PINN Digital Twin",
-          "body": "Design study: vented twin-box steel girder with a 6.0 m central slot, fairings, and an 8-station accelerometer and fiber-Bragg-grating array paired with a proposed PINN monitor.",
-          "meta": "Design study · U_crit = 76.4 m/s is a model value, not a wind-tunnel result · no code compliance is claimed"
-        },
         "sidenote_1": {
-          "kicker": "SIDENOTE E.07-A · WHY TACOMA NARROWS WAS FLUTTER, NOT SIMPLE VORTEX RESONANCE",
-          "body": "Vortex shedding occurs near f_s = St · U / D (about 1 Hz at 19 m/s), whereas Tacoma Narrows twisted near 0.2 Hz. Billah & Scanlan (1991, DOI 10.1119/1.16590) attribute the collapse to self-excited torsional flutter (A_2*(K) > 0)."
+          "kicker": "SIDENOTE E.07-A · TACOMA NARROWS FLUTTER VS. VORTEX RESONANCE",
+          "body": "Strouhal shedding f_s = St · U / D gave about 1 Hz at U = 19 m/s (for girder depth D ≈ 2.4 m and St ≈ 0.11 in Billah & Scanlan 1991, DOI 10.1119/1.16590), whereas Tacoma Narrows twisted at about 0.2 Hz under self-excited flutter (A_2*(K) > 0)."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE E.07-B · SPECIFICATION PLATE · CSI 05 12 00 / PINN VIRTUAL SENSING",
-          "body": "Penalizing bending E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero(x,t) and torsion I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae(x,t) might curb unphysical curvature spikes between sparse sensors if wind loads are estimated."
+          "kicker": "SIDENOTE E.07-B · UNMEASURED WIND CAVEAT IN SPARSE RESIDUALS",
+          "body": "Penalizing bending E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero and torsion I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae might curb curvature spikes if wind loads are estimated; without wind data, sparse inversion is ill-posed."
         },
         "skill": {
           "filename": "bridge-flutter-pinn-twin-SKILL.md",
           "name": "bridge-flutter-pinn-twin",
-          "description": "AI-agnostic structural and wind civil engineering skill for Scanlan bridge aeroelastic flutter derivatives, critical wind speed U_crit, and Physics-Informed Neural Network (PINN) virtual stress sensing.",
+          "description": "Explanatory structural and wind companion on Scanlan bridge flutter derivatives, reduced velocity U/(f_alpha B), and proposed PINN sensing (not a design method).",
           "rules": [
-            "Compute U_red = U / (f_alpha * B) and K = B * omega / U = 2 * pi / U_red.",
-            "Under Scanlan 1971 2B^2 moment scaling (per-span I_alpha in kg*m^2/m), evaluate zeta_net = zeta_s - (rho * B^4 / (2 * I_alpha)) * A_2*^(1971)(K) = zeta_s - (rho * B^4 / (4 * I_alpha)) * A_2*^(1996)(K) with A_2*^(1996) = 2 * A_2*^(1971); flutter starts at zeta_net <= 0.",
-            "Weight non-dimensionalized bending (E I ∂⁴h/∂x⁴ − H_w ∂²h/∂x² + m ∂²h/∂t² − L_aero) and torsion (I_α ∂²α/∂t² − G J ∂²α/∂x² − M_ae) residuals in L_total = L_data + λ_pde ‖R_pde‖²; unmeasured wind makes sparse inversion ill-posed.",
-            "State that these are explanatory single-mode relations with illustrative constants: not a design or assessment method, and no value here applies to a real bridge."
+            "Explanation, not a bridge, structural, or wind design method: none of these assumed model numbers (B = 36.0 m, f_alpha = 0.235 Hz, U_crit = 76.4 m/s, +2.84%, 1.42%) may be used on a real bridge or structure.",
+            "Compute U_red = U / (f_alpha * B) and K = 2 * pi / U_red (about 6.15 and 1.02 at U = 52.0 m/s, B = 36.0 m, f_alpha = 0.235 Hz).",
+            "Keep 1971 2B^2 moment scaling separate from 1994-1996 B^2 scaling: zeta_net = zeta_s - (rho * B^4 / (2 * I_alpha)) * A_2*^(1971)(K) with A_2*^(1996) = 2 * A_2*^(1971).",
+            "Separate computed U_red and the 76.4 m/s switch from untested fixed-text readouts (+2.84% damping, 1.42% PINN error); unmeasured wind makes sparse stress estimation ill-posed."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. U_crit = 76.4 m/s, net damping +2.84% and the 1.42% PINN error are now labeled as illustrative model values: no wind-tunnel test was run and no network was trained, and the claims of wind-tunnel verification and AASHTO LRFD compliance are withdrawn. The Tacoma Narrows account is cut back to the documented record and cites Scanlan & Tomko 1971 (DOI 10.1061/JMCEA3.0001526) and Billah & Scanlan 1991 (DOI 10.1119/1.16590). Statements that such digital twins are deployed are now written as proposals. A grounding pass on 2026-11-21 added six references (Sarkar et al. 1994, Jain et al. 1996, Chan et al. 2006, Ya et al. 2011, Yang et al. 2015, Al-Adly & Kripakaran 2024), stated the two moment-scaling conventions, and said which readouts are fixed.",
-            "opus": "Review: DOIs checked in Crossref and Scite (2026-11-14; expanded 2026-11-21), with Scanlan 2B² moment scaling and slider readouts stated."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. U_crit = 76.4 m/s, +2.84% damping, and 1.42% PINN error are labeled fixed illustrative estimates (no wind-tunnel test or trained network; compliance claims withdrawn), citing Scanlan & Tomko 1971, Billah & Scanlan 1991, Sarkar et al. 1994, Jain et al. 1996, Chan et al. 2006, Ya et al. 2011, Yang et al. 2015, and Al-Adly & Kripakaran 2024.",
+            "opus": "Review: primary DOIs checked in Crossref and Scite with zero retractions, Scanlan 2B² moment scaling noted, and fixed-text readouts labeled."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-02",
-            "summary": "REV 1.0 (Published 2026-11-02): Inaugural Volume IV civil structural & wind engineering monograph uniting Scanlan aeroelastic flutter derivatives with Raissi-Perdikaris-Karniadakis PINN bridge digital twins (DOI 10.1016/j.jcp.2018.10.045).",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified U_crit = 76.4 m/s twin-box flutter boundary and 1.42% PINN virtual sensing error at lambda_pde = 1.00. The word \"Verified\" is withdrawn in REV 1.1: both figures are illustrative model values."
+            "summary": "REV 1.0 (Published 2026-11-02): Volume IV monograph pairing Scanlan flutter derivatives with Raissi, Perdikaris & Karniadakis PINNs (DOI 10.1016/j.jcp.2018.10.045).",
+            "opus": "Initial check: U_crit = 76.4 m/s and 1.42% figures reviewed; \"Verified\" withdrawn in REV 1.1 as untested model estimates."
           }
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "22 MIN READ",
-        "word_count": "5,250 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,320 WORDS",
         "scite": {
-          "doi": "10.1016/j.jcp.2018.10.045",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 25907,
-          "supporting": 65,
-          "mentioning": 13014,
-          "contrasting": 4,
+          "doi": "10.1061/JMCEA3.0001526",
+          "fetched_on": "2026-12-19",
+          "citing_publications": 1027,
+          "supporting": 0,
+          "mentioning": 160,
+          "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Raissi, Perdikaris & Karniadakis 2019 (DOI 10.1016/j.jcp.2018.10.045), fetched 2026-11-21: 25,907 citing publications (65 supporting, 13,014 mentioning, 4 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index (2026-12-19; Nicholson et al. 2021, DOI 10.1162/qss_a_00146) for Scanlan & Tomko 1971 (DOI 10.1061/JMCEA3.0001526): 1,027 citing publications (statement tallies: 0 supporting, 160 mentioning, 0 contrasting) and no retraction notice. Counts describe that paper, not this untested model."
         },
         "headline": "Why do bridges twist in the wind?",
         "headline_es": "¿Por qué el viento puede torcer un puente?"
@@ -1253,6 +1249,7 @@
       },
       {
         "folio_id": "E.11",
+        "reference_only_verifier": true,
         "slug": "e11",
         "pillar": "engineering",
         "category_code": "E",
@@ -1296,7 +1293,7 @@
         ],
         "steps": [
           "Stage 1 (Stress Trajectories): A continuum finite-element model (FEniCS/dolfinx is one open-source option; none was run here) maps principal stress paths σ_1, σ_2.",
-          "Stage 2 (SIMP & Filtering): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) with assumed p = 3 (Bendsøe 1989; Sigmund 2001 cone filter radius r_min) pairs with the Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) Helmholtz PDE density filter −r² ∇²ρ̃ + ρ̃ = ρ (with PDE length r = r_min / (2√3)).",
+          "Stage 2 (SIMP & Filtering): E_e(ρ_e) = E_min + ρ_e^p (E_0 − E_min) with assumed p = 3 (Bendsøe 1989; Sigmund 2001 cone filter radius r_min) pairs with the Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) Helmholtz PDE density filter −r² ∇²ρ̃ + ρ̃ = ρ (using r = r_min / (2√3), which matches equal per-axis variance with a 1D cone weight; a 2D disc cone gives r/r_min ≈ 0.2739; paper derivation criterion not stated here).",
           "Stage 3 (Slider Heuristic): Idealized point-load layouts recall Michell (1904) nets. At V/V_0 = 0.35, Readout 1 computes 1 / max(0.05, V/V_0) ≈ 2.9× and Readout 2 computes −65% slab-zone volume; not for real structures.",
           "Stage 4 (Flywheel Inerter): Smith's F = b(ü_2 − ü_1) with an assumed thin rim (I = m_fly r²) gives b = m_fly (2π r / P)² = 199.86 m_fly ≈ 200× at r = 45 mm, P = 20 mm (solid disk ≈ 100×); Lazar, Neild & Wagg (2014) studied inerters for building vibration. Readouts 3–4 remain fixed text."
         ],
@@ -1321,7 +1318,7 @@
         "spec_plate": {
           "division": "CSI MASTERFORMAT 03 41 00 (filing label)",
           "title": "Topology-Optimized Ribbed Floor Slabs & Flywheel Inerters (Explanatory)",
-          "body": "Explanatory sketch, not a structural design method: ribbed slab concept combining SIMP (assumed p = 3) and Helmholtz PDE filtering (assumed cone radius r_min = 45 mm, PDE length r = r_min / (2√3) ≈ 13.0 mm) with flywheel inerters. None of these untested numbers may be used on a real structure or for code compliance.",
+          "body": "Explanatory sketch, not a structural design method: ribbed slab concept combining SIMP (assumed p = 3) and Helmholtz PDE filtering (assumed cone radius r_min = 45 mm, PDE length r = r_min / (2√3) ≈ 13.0 mm by equal per-axis variance with a 1D cone weight) with flywheel inerters. None of these untested numbers may be used on a real structure or for code compliance.",
           "meta": "SIMP: Bendsøe (1989) & Sigmund (2001) · PDE Filter: Lazarov & Sigmund (2011) DOI 10.1002/nme.3072 · Inerter: Smith (2002)"
         },
         "sidenote_1": {
@@ -1338,7 +1335,7 @@
           "description": "Explanatory companion on Bendsøe-Sigmund SIMP optimization, Sigmund (2001) sensitivity filtering, Lazarov-Sigmund (2011) Helmholtz PDE density filtering, Michell trusses, and Smith (2002) inerters. Explanation, not a design method; none of its numbers apply to real structures.",
           "rules": [
             "Explanation, not a design method: none of these assumed numbers (V/V_0 = 0.35, c/c_0 approx 2.9x, -65%, r_min = 45 mm, r approx 13.0 mm, r_fly = 45 mm, P = 20 mm, b approx 200 * m_fly, mu_b = 0.18) may be used on a real structure.",
-            "Separate SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) and Sigmund (2001, DOI 10.1007/s001580050176) cone sensitivity filtering (radius r_min) from Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) PDE density filtering -r^2 * laplacian(rho_tilde) + rho_tilde = rho with r = r_min / (2*sqrt(3)).",
+            "Separate SIMP E_e(rho_e) = E_min + rho_e^p * (E_0 - E_min) and Sigmund (2001, DOI 10.1007/s001580050176) cone sensitivity filtering (radius r_min) from Lazarov & Sigmund (2011, DOI 10.1002/nme.3072) PDE density filtering -r^2 * laplacian(rho_tilde) + rho_tilde = rho, where r = r_min / (2*sqrt(3)) matches equal per-axis variance with a 1D cone weight (2D disc cone: r/r_min approx 0.2739; paper derivation criterion not stated here).",
             "Separate slider heuristics (1 / max(0.05, V/V_0) and -(1 - V/V_0)) from fixed-text readouts (thin-ring b = m_fly * (2*pi*r/P)^2 = 199.86 * m_fly vs solid disk approx 100 * m_fly; mu_b updates its label and schematic overlay, driving zero numerical readouts)."
           ]
         },
@@ -2082,6 +2079,124 @@
         },
         "headline": "Sea salt creeps faster when concrete is young",
         "headline_es": "La sal marina entra más rápido en concreto joven"
+      },
+      {
+        "folio_id": "E.18",
+        "slug": "e18",
+        "pillar": "engineering",
+        "category_code": "E",
+        "parent_folios": [
+          "E.04",
+          "P.01"
+        ],
+        "lineage_mode": "CONTINUATION · Continues E.04 Heat Exchangers & P.01 Entropy Production",
+        "title": "How Much Room Is Left? Heat Pumps, the Carnot Floor & the Loss You Fix First",
+        "subtitle": "By the simple sums on this page, a home heat pump uses about six times the least electricity physics allows on a cool day. Three losses fill the space in between, and which one looks biggest depends on the order in which you fix them.",
+        "date_published": "2026-12-23",
+        "date_redated": "2026-12-23",
+        "current_edition": "REV 1.0",
+        "status_badge": "HEAT PUMP FLOOR · REV 1.0",
+        "primary_kernel": "skills/engineering/e18/verify_e18_heat_pump_floor.py",
+        "governing_law": "W = Q (T_h − T_c) / (η T_h) · T_h = T_w + 2 K, T_c = T_o − 6 K · W_min = Q (T_r − T_o) / T_r · W − W_min = T_o S_gen",
+        "governing_law_latex": "W = \\frac{Q\\,(T_h - T_c)}{\\eta\\,T_h}, \\\\ W_{\\mathrm{min}} = \\frac{Q\\,(T_r - T_o)}{T_r}, \\\\ W - W_{\\mathrm{min}} = T_o\\,S_{\\mathrm{gen}}",
+        "colophon": {
+          "identifier": "E.18 · Home Heat Pump Floor & Repair Order · REV 1.0",
+          "kernels": "Carnot Limit with Heat-Exchanger Gaps · Entropy Ledger T_o S_gen · All Six Repair Orders",
+          "benchmarks": "Model values (assumed Q = 10 units, room 20 °C, gaps 2 K and 6 K, η = 0.5) at water 45 °C and outdoors 5 °C: W = 2.999 · W_min = 0.512 · average saving over six orders: water 1.097, machine 1.010, gaps 0.380 · entropy ledger: water 0.746, machine 1.532, gaps 0.209",
+          "bridge": "Continues E.04 and P.01 · An explanation of a simplified model, not a design method"
+        },
+        "sliders": [
+          {
+            "label": "Radiator Water Temperature",
+            "min": 25,
+            "max": 60,
+            "step": 1,
+            "value": 45,
+            "unit": " °C"
+          },
+          {
+            "label": "Outdoor Temperature",
+            "min": -15,
+            "max": 15,
+            "step": 1,
+            "value": 5,
+            "unit": " °C"
+          }
+        ],
+        "steps": [
+          "Stage 1 (The Floor): Take Q = 10 units of heat (kilowatt-hours, say) delivered to a room at T_r = 20 °C while outdoor air sits at T_o. The first law says the electricity W and the heat drawn from outdoors add up to Q. The second law says entropy cannot fall, so Q / T_r must be at least (Q − W) / T_o, with temperatures in kelvins. Rearranged, W ≥ W_min = Q (T_r − T_o) / T_r. At 5 °C outdoors W_min = 0.512 units, and at −7 °C it is 0.921. No heat pump drawing on that outdoor air can use less.",
+          "Stage 2 (Three Losses on Top): Real machines sit above the floor for three reasons in this model. Water: radiators run at T_w, hotter than the room. Gaps: heat only crosses a heat exchanger downhill, so the working fluid is assumed 2 K hotter than the water and 6 K colder than the air. Machine: compressor, motor, valve, and fan losses are lumped into one assumed factor η = 0.5, half of ideal. Together, W = Q (T_h − T_c) / (η T_h) with T_h = T_w + 2 K and T_c = T_o − 6 K. At 45 °C water and 5 °C outdoors W = 2.999 units.",
+          "Stage 3 (Six Orders, One Total): Remove the losses one at a time. There are six orders, and in each the three savings add to the same W − W_min = 2.487. The single savings do not stay put. Cooling the water to 20 °C saves 1.440 if done first and 0.746 if done last. Perfecting the machine saves 1.499 first and 0.512 last. In three orders water ranks first; in the other three the machine does. The verifier repeats this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them.",
+          "Stage 4 (An Independent Ledger and What Would Show It Is Wrong): Entropy gives a second route. Multiply T_o by the entropy made in each part and the pieces are water 0.746, machine 1.532, and gaps 0.209, which also add to 2.487. Hypothesis (Tier T1–T2): in a steady machine with these three losses, the size of each saving depends on repair order, and at many settings so does which loss ranks first. It fails if (1) the orders or the ledger do not close, (2) a measured machine departs from a constant η over this range, which real compressors do to some degree, or (3) defrosting, pumps, or on-off cycling take a large share, since none is modeled."
+        ],
+        "readouts": [
+          {
+            "label": "Electricity for 10 Units of Heat",
+            "value": "W = 3.00 · Floor 0.51 (5.9× the floor, model)"
+          },
+          {
+            "label": "Heat per Unit of Electricity",
+            "value": "COP = 3.33 · Perfect machine at this water 7.95 (model)"
+          },
+          {
+            "label": "Savings If Fixed First",
+            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)"
+          },
+          {
+            "label": "Which Loss Ranks First?",
+            "value": "DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6"
+          }
+        ],
+        "spec_plate": {
+          "division": "HEATING SYSTEMS / ILLUSTRATIVE MODEL (FILING LABEL · NOT A DESIGN METHOD)",
+          "title": "Steady Air-to-Water Heat Pump with Fixed Heat-Exchanger Gaps and a Constant Share of Ideal",
+          "body": "An explanation of a simplified model, not a sizing or design method: ten units of heat, one room at 20 °C, steady outdoor air, assumed heat-exchanger gaps of 2 K and 6 K, and a machine assumed to reach half of the ideal. Water temperature here means the temperature leaving the machine. Defrosting, circulation pumps, humidity, minimum compressor speed, on-off cycling, sound limits, and hot tap water, which is stored hotter for safety, all fall outside this two-slider model. An installer should size real equipment from the building and the maker's data.",
+          "meta": "Sources: Staffell et al. 2012 (DOI 10.1039/c2ee22653g) · Lämmle et al. 2023 (DOI 10.1002/ente.202300379) · Jurkschat et al. 2023 (DOI 10.3390/en16217352) · Voloshchuk et al. 2021 (DOI 10.3390/app112311535) · Güngör Çelik 2024 (DOI 10.17798/bitlisfen.1308933) · Assumed model values, not measurements of one machine"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE E.18-A · KNOCK OUT THE HOT WATER",
+          "body": "Suppose radiators were endless, so water at 20 °C could heat a 20 °C room. The water loss vanishes, yet the model still asks for 1.559 units at 5 °C outdoors, three times the floor of 0.512. The gaps and the machine remain. Radiator size also has falling returns. Holding the heat steady and starting at 45 °C, the usual radiator rule (output grows as the 1.3 power of the temperature difference) gives 34.7 °C water for twice the surface, 28.6 °C for four times, and 25.0 °C for eight times. The electricity falls from 2.999 to 2.432, 2.081, and 1.869 units."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE E.18-B · KNOCK OUT THE MACHINE LOSS",
+          "body": "Now suppose the machine were perfect inside (η = 1) while water stays at 45 °C and the gaps stay open. Electricity halves to 1.499 units, still nearly three times the floor. The water upgrade is then worth half as much too: ideal 20 °C water would save 0.720 units instead of 1.440, because a perfect machine wastes nothing extra on each degree of lift. That is the whole reason the ranking moves. The machine loss multiplies the lift, so no fixed slice belongs to one part alone."
+        },
+        "skill": {
+          "filename": "heat-pump-floor-repair-order-SKILL.md",
+          "name": "heat-pump-floor-repair-order",
+          "description": "AI-agnostic engineering skill for comparing a home heat pump with its Carnot floor, splitting the waste three ways, and checking whether a claim about the biggest loss survives a change in repair order. An explanation of a simplified model, not a design method.",
+          "rules": [
+            "This is an explanation of a simplified steady model with assumed gaps (2 K, 6 K) and an assumed half-of-ideal machine; do not size, buy, or adjust real equipment from its numbers.",
+            "Always state the floor with its conditions: Q (T_r - T_o) / T_r in kelvins, for this room and this outdoor air. A warmer source or a cooler delivery temperature changes the floor.",
+            "Before calling any loss the biggest, compute the saving from removing it first, last, and on average over all orders, and say which of these the claim uses.",
+            "Check that every repair order adds up to W - W_min, and that T_o times the entropy made in each part adds up to the same number by a separate calculation.",
+            "Do not turn a saving at one steady condition into a yearly bill: weather, defrosting, pumps, cycling, and hot tap water are not modeled."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-23",
+            "summary": "REV 1.0 (Published 2026-12-23): Volume VII engineering folio continuing E.04 and P.01 with the least electricity a home heat pump could use, three losses above it, all six repair orders, and an independent entropy ledger.",
+            "opus": "Independent verification: all fourteen cited DOIs resolved on Crossref and Scite on 2026-12-23 with zero retraction notices. The text says how far the heat pump papers were read. The physics papers in Act IV are cited for their published abstracts and our own arithmetic. Every model number is recomputed offline by skills/engineering/e18/verify_e18_heat_pump_floor.py (with --planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,300 WORDS",
+        "scite": {
+          "doi": "10.1039/c2ee22653g",
+          "fetched_on": "2026-12-23",
+          "citing_publications": 459,
+          "supporting": 0,
+          "mentioning": 188,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite Smart Citation Index entry for Staffell, Brett, Brandon & Hawkes 2012, \"A review of domestic heat pumps\" (Energy & Environmental Science, DOI 10.1039/c2ee22653g), fetched 2026-12-23 [observed: Scite ML citation classification, accessed 2026-12-23]: 459 citing publications, with 0 supporting, 188 mentioning, and 0 contrasting classified citation statements, and no retraction notice. Citing publications and classified citation statements are distinct counts, and describe that paper rather than this folio."
+        },
+        "headline": "A heat pump is a fridge turned around",
+        "headline_es": "Una bomba de calor es un refrigerador al revés"
       }
     ],
     "architecture": [
@@ -2601,17 +2716,19 @@
         "pillar": "architecture",
         "category_code": "A",
         "title": "Acoustic Sabin–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)",
-        "subtitle": "How Wallace Sabine's reverberation law, Carl Eyring's logarithmic absorption, and Manfred Schroeder's prime-sequence coffers can be used to design rooms where speech is easier to understand.",
+        "subtitle": "An architectural-acoustics explanation, not a design method: how Sabine decay, Eyring logarithmic absorption, and Schroeder prime-sequence coffers model room reverberation.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "tools/folios/architecture/a05.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
-          "identifier": "A.05 · Architectural Acoustics · CSI 09 84 00",
-          "kernels": "T_60,Eyring = 0.62 s (model) · STI = 0.74 (illustrative)",
-          "benchmarks": "Model values: V = 2,400 m³, S ≈ 1,075 m², α_bar = 0.44 → Eyring 0.62 s, Sabine 0.82 s",
-          "bridge": "Quieter, Clearer Rooms"
+          "identifier": "A.05 · Architectural Acoustics · Teaching Model",
+          "kernels": "T_60,Eyring = 0.62 s (model) · Linear Surrogates: STI = 0.74, C_50 = +4.8 dB",
+          "benchmarks": "Assumed V = 2,400 m³, S = 1,075 m², α_bar = 0.44 → Eyring 0.62 s, Sabine 0.82 s",
+          "bridge": "Reverberation Decay & Phase-Grating Scattering"
         },
         "sliders": [
           {
@@ -2632,10 +2749,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Early sound, within about 50 ms, aids speech; C_50 = +4.8 dB is an illustrative estimate.",
-          "Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and design wavelength λ_0 = c/f_0, well depths d_n = (n² mod p)·λ_0/(2p) scatter reflections.",
-          "Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated panel absorbers; this untested sketch backs 0.8 mm oak veneer with wool (assumed α_bar = 0.44).",
-          "Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): For V = 2,400 m³ and S ≈ 1,075 m², Eyring gives 0.62 s (Sabine 0.82 s); STI = 0.74 is a linear estimate, not an MTF value (DOI 10.1121/1.384464)."
+          "Stage 1 (Early Window, cf. Bradley 1986, DOI 10.1121/1.393908): Reflections within about 50 ms aid speech; C_50 = +4.8 dB is an illustrative linear T_60 estimate.",
+          "Stage 2 (Schroeder Diffusion, DOI 10.1121/1.382601): For prime p and λ_0 = c/f_0, well depths d_n = (n² mod p)·λ_0/(2p) scatter reflections.",
+          "Stage 3 (Perforated Veneer, cf. Maa 1998, DOI 10.1121/1.423870): Maa models micro-perforated panels; this untested sketch assumes α_bar = 0.44.",
+          "Stage 4 (Eyring Decay, DOI 10.1121/1.1915175): Assuming V = 2,400 m³ and S = 1,075 m², Eyring estimates 0.62 s (Sabine 0.82 s); STI = 0.74 is a linear estimate, not MTF (DOI 10.1121/1.384464)."
         ],
         "readouts": [
           {
@@ -2643,34 +2760,34 @@
             "value": "0.62 s (vs 1.85 s illustrative untreated)"
           },
           {
-            "label": "Speech Transmission Index (Illustrative)",
+            "label": "Speech Transmission Index (Linear Surrogate)",
             "value": "0.74 (folio target ≥ 0.68)"
           },
           {
-            "label": "Early Clarity Index C_50 (Illustrative)",
+            "label": "Early Clarity Index C_50 (Linear Surrogate)",
             "value": "+4.8 dB"
           },
           {
-            "label": "Folio Design Targets (Model)",
-            "value": "ILLUSTRATIVE VALUES VS FOLIO TARGETS (NOT MEASURED)"
+            "label": "Folio Targets Note (Fixed Text)",
+            "value": "FIXED TEXT · ILLUSTRATIVE MODEL ESTIMATES (NOT MEASURED)"
           }
         ],
         "sidenote_1": {
           "kicker": "SIDENOTE A.05-A · EYRING VS SABINE",
-          "body": "In absorptive rooms Sabine's formula predicts longer decay than Eyring's -S·ln(1 - α_bar) estimate (Eyring 1930, DOI 10.1121/1.1915175) under a diffuse-field assumption."
+          "body": "In absorptive rooms Sabine's formula predicts longer decay than Eyring's -S·ln(1 - α_bar) estimate (Eyring 1930, DOI 10.1121/1.1915175) in a diffuse field."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.05-B · SPECIFICATION PLATE · CSI 09 84 00",
-          "body": "Untested design proposal: 0.8 mm perforated oak coffers at 4 mm pitch over mineral wool (cf. Maa 1998, DOI 10.1121/1.423870), targeting about NRC = 0.85; EN 13501-1 fire rating not yet tested."
+          "kicker": "SIDENOTE A.05-B · CSI 09 84 00 CONCEPT NOTE (NOT A SPEC)",
+          "body": "Untested concept sketch, not a spec or real design: 0.8 mm perforated oak coffers over mineral wool (cf. Maa 1998, DOI 10.1121/1.423870); acoustic and fire ratings are not yet tested."
         },
         "skill": {
           "filename": "tectonic-acoustics-sabine-eyring-SKILL.md",
           "name": "tectonic-acoustics-sabine-eyring",
-          "description": "AI-agnostic architectural acoustics skill for Sabine/Eyring reverberation, Schroeder QRD coffered vaults, and the IEC 60268-16 Speech Transmission Index (STI).",
+          "description": "Explanatory architectural-acoustics companion for Sabine and Eyring decay, Schroeder QRD diffusers, and linear clarity surrogates. Explanation only, not a design method.",
           "rules": [
-            "Estimate SI-unit Sabine T_60 = 0.161 V / A and Eyring logarithmic decay T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (after Eyring 1930, DOI 10.1121/1.1915175) for volume V and area S.",
-            "Size Schroeder diffuser wells for prime p via d_n = (n^2 mod p) * c / (2 p f_0) under curved vaults (Schroeder 1979, DOI 10.1121/1.382601).",
-            "Apply the folio's own targets of STI >= 0.68 and noise <= NC-28 as model caveats, not requirements of IEC 60268-16 or ISO 3382-1."
+            "Scope caveat (untested, not verified) — explanation only, not an architectural or room-acoustics design method; none of its numbers may be used on a real room or structure.",
+            "Eyring decay and linear surrogates — under stated assumptions (V = 2,400 m^3, S = 1,075 m^2, alpha_bar = 0.44), Eyring T_60 = 0.161 V / (-S ln(1 - alpha_bar)) (DOI 10.1121/1.1915175) estimates 0.62 s (Sabine 0.82 s); STI (0.67 at 0.32 vs 0.69 at 0.34) and C_50 are linear T_60 caveats, not IEC 60268-16 or ISO 3382-1 values.",
+            "Schroeder wells and fixed readout — prime-p depths d_n = (n^2 mod p) * c / (2 p f_0) follow DOI 10.1121/1.382601; Slider 2 (odd 5..23, composite 9, 15, 21) updates its p label and schematic 3D wave/lens amplitude without changing T_60, while Readout 4 is fixed text."
           ]
         },
         "revisions": [
@@ -2697,17 +2814,17 @@
         "governing_law_latex": "T_{60} = \\frac{0.161\\,V}{-S\\ln(1 - \\alpha)}, \\\\ \\mathrm{STI} = 0.74",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "3,850 WORDS",
         "scite": {
           "doi": "10.1121/1.1915175",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 217,
+          "fetched_on": "2026-12-23",
+          "citing_publications": 254,
           "supporting": 4,
           "mentioning": 84,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite index entry for Eyring, Reverberation Time in \"Dead\" Rooms (DOI 10.1121/1.1915175), checked 2026-11-21: 217 citing publications (4 supporting, 84 mentioning, 0 contrasting) and no retraction notice. Does not check this folio's numbers."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-23; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Eyring, Reverberation Time in \"Dead\" Rooms (DOI 10.1121/1.1915175): 254 citing publications (distinct from 88 classified citation statements — 4 supporting, 84 mentioning, 0 contrasting — out of 98 total smart citations including 10 unclassified) and no retraction notice. Does not verify this folio's untested estimates."
         },
         "headline": "Why talking in a tiled bathroom is tiring",
         "headline_es": "Por qué cansa platicar en un baño con azulejos"
@@ -3573,7 +3690,7 @@
         ],
         "lineage_mode": "CONTINUATION · Continues A.01 Funicular Thrust Surfaces & A.11 3D Polyhedral Graphic Statics",
         "title": "Heinz Isler's Funicular Thin-Shell Domes: Inverted-Hanging Form-Finding, Zoelly Buckling & Imperfection Knockdowns",
-        "subtitle": "Continuing Folio A.01's 2D catenary thrust lines and A.11's 3D polyhedral force diagrams: a structural design study of Heinz Isler's physical form-finding—inverted hanging cloth, pneumatic membranes, and sculpted hills—coupled to an idealized spherical-cap model (31.6 m span, 4.2 m rise, 90 mm thickness) comparing Zoelly classical buckling against an illustrative imperfection-sensitivity knockdown curve.",
+        "subtitle": "Continuing Folio A.01's 2D catenary thrust lines and A.11's 3D polyhedral force diagrams: an explanatory model of Heinz Isler's physical form-finding—inverted hanging cloth, pneumatic membranes, and molded hills—paired with an idealized spherical cap (31.6 m span, 4.2 m rise, 90.0 mm thickness) comparing Zoelly classical buckling against an illustrative imperfection-sensitivity knockdown curve; not a structural design method.",
         "date_published": "2026-11-20",
         "date_redated": "2026-11-20",
         "current_edition": "REV 1.0",
@@ -3585,7 +3702,7 @@
           "identifier": "A.13 · Heinz Isler Funicular Thin-Shell Domes & Imperfection Knockdowns · REV 1.0",
           "kernels": "Inverted-Hanging Membrane Analogy · Zoelly Classical Shell Buckling · Imperfection Knockdown Curve",
           "benchmarks": "Idealized spherical-cap model: L = 31.6 m · f = 4.2 m · R = 31.82 m · t = 90.0 mm · σ_mem = 0.587 MPa · p_cr^cl = 282.9 kN/m² · γ_kd = 0.189 · p_cr^act = 53.4 kN/m² · λ_b = 16.1",
-          "bridge": "Continues A.01/A.11 · Idealized spherical-cap stability model vs. free-edge shell form-finding"
+          "bridge": "Continues A.01/A.11 · Explanatory spherical-cap stability model, not a design method"
         },
         "sliders": [
           {
@@ -3606,10 +3723,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 IASS Madrid lecture (published 1961), Swiss engineer Heinz Isler grouped thin concrete shell form-finding into three physical experiments: freely shaped hills, inflated pneumatic membranes, and hanging textiles stiffened with plaster or frozen in winter air and inverted. Because a hanging sheet carries gravity load in pure membrane tension, its inverted rigid geometry channels uniform dead load along compression-only trajectories with minimal bending.",
-          "Stage 2 (Idealized Spherical-Cap Geometry & Uniform-Projection Membrane Stress): As a tractable analytical reference—distinct from Deitingen Süd's three-point free-edge wing shells, which share only the 90 mm double-rebar-cover thickness—the model evaluates a spherical cap of span L = 31.6 m and rise f = 4.2 m (curvature radius R = 31.82 m, rim half-angle φ_0 = 29.8°). At t = 90.0 mm (ρ = 2,400 kg/m³) plus 1.20 kN/m² superimposed load, uniform plan-projected gravity load is q = 3.318 kN/m² (neglecting the sec φ_0 = 1.152 slope factor at the rim and boundary haunches), giving crown compressive stress σ_mem = 0.587 MPa.",
-          "Stage 3 (Zoelly Classical Elastic Buckling & Post-Buckling Sensitivity): Because σ_mem = 0.587 MPa is under 2% of an assumed 35 MPa concrete compressive strength, crushing does not govern this model. Instead, thin doubly curved shells face elastic snap-through buckling. R. Zoelly's 1915 linear-elastic formula for an ideal uniform sphere under normal pressure gives p_cr^cl = 282.9 kN/m² at E = 30.0 GPa and ν = 0.20—an idealized upper bound that omits concrete creep, cracking (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M), asymmetric snow, and edge bending.",
-          "Stage 4 (Illustrative Knockdown Curve & Tier T2 Hypothesis): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) analyzed why tiny inward dimples sharply cut spherical shell buckling capacity below Zoelly's line. Applying an illustrative empirical-style knockdown function γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (NASA SP-8007 and Dulácska inspired, not a design code formula) at R/t = 353.5 yields γ_kd = 0.189, p_cr^act = 53.4 kN/m², and buckling ratio λ_b = 16.1. Hypothesis (Tier T2 model): elastic snap-through under inward dimples governs reserve rather than crushing; falsified for a physical shell if creep, cracking, asymmetric snow, or deeper inward dimples (δ_0 / t > 0.5) push collapse below λ_b = 3.0 or induce edge bending."
+          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International Association for Shell Structures (published 1961; surveyed in Tang 2015, DOI 10.1260/0266-3511.30.1.1), Swiss engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging cloth stiffened and inverted so gravity tension paths become compression paths.",
+          "Stage 2 (Idealized Spherical-Cap Geometry & Uniform-Projection Membrane Stress): As an analytical explanation—distinct from Deitingen Süd's three-point free-edge wing shells—the model assumes a spherical cap of span L = 31.6 m and assumed rise f = 4.2 m (R = 31.82 m, rim half-angle φ_0 = 29.8°). At t = 90.0 mm, assumed density ρ = 2,400 kg/m³, standard gravity g = 9.80665 m/s², and assumed superimposed load 1.20 kN/m², uniform plan-projected load is q = 3.318 kN/m² (omitting rim slope sec φ_0 = 1.152 and edge bending), giving Laplace–Young crown compression σ_mem = q R / (2 t) = 0.587 MPa.",
+          "Stage 3 (Zoelly Classical Elastic Buckling & Mixed-Model Disclosure): Because σ_mem = 0.587 MPa is under 2% of an assumed 35 MPa reference concrete strength, crushing does not govern this idealized model. Pairing plan-projected cap stress with R. Zoelly's 1915 closed-sphere linear-elastic radial-pressure formula at E_c = 30.0 GPa and assumed ν = 0.20 gives p_cr^cl = 282.9 kN/m²—an upper bound omitting creep, cracking (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M), asymmetric snow, and edge bending.",
+          "Stage 4 (Illustrative Knockdown Curve & Tier T2 Hypothesis): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) study why inward dimples reduce spherical shell buckling loads below Zoelly's classical value. Evaluating this folio's own assumed empirical-style function γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (not a code rule) at R/t = 353.5 gives γ_kd = 0.189, p_cr^act = 53.4 kN/m², and ratio λ_b = 16.1 against an assumed illustrative floor λ_b = 3.0. Hypothesis (Tier T2 model): inward-dimple elastic snap-through governs model reserve rather than crushing; falsified on a physical shell if creep, cracking, uneven snow, or deeper dimples push collapse below λ_b = 3.0. None of these numbers may be used on a real structure."
         ],
         "readouts": [
           {
@@ -3630,50 +3747,53 @@
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 03 31 00 / 03 38 00 / ACI 334R CONCRETE SHELL DESIGN STUDY",
+          "division": "MODEL PLATE · IDEALIZED SPHERICAL-CAP BUCKLING EXPLANATION (NOT A DESIGN SPEC)",
           "title": "Idealized Funicular Spherical-Cap Shell Model (90 mm Crown Reference)",
-          "body": "Analytical design study of an idealized spherical cap (L = 31.6 m, f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an illustrative imperfection knockdown curve. Inspired by Heinz Isler's 90 mm double-rebar-cover Deitingen Süd shells, whose three-point free-edge geometry is more complex than a spherical cap. Model values only; not an engineered structural drawing or construction specification.",
+          "body": "Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by Heinz Isler's 90 mm Deitingen Süd shells, whose three-point free-edge wing geometry is not a spherical cap. This is an explanation, not a design method, and none of its numbers may be used on a real structure.",
           "meta": "References: Ramm & Mehlhorn 1991 (DOI 10.1016/0141-0296(91)90050-M) · Hutchinson 1967 (DOI 10.1115/1.3607667) · Abbasi et al. 2023 (DOI 10.1115/1.4056801) · Tang 2015 (DOI 10.1260/0266-3511.30.1.1) · Model values, not measurements"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE A.13-A · DEITINGEN SÜD (1968) & THE 90 MM COVER DETAIL",
-          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular wing shells supported on three points without edge beams (Tang 2015, DOI 10.1260/0266-3511.30.1.1). Their 90 mm thickness was set largely by construction durability—providing 20 mm concrete cover around double-layer reinforcement—rather than compressive crushing limits. Unlike our simplified spherical-cap benchmark, those free-edge wings rely on three-dimensional hanging-cloth curvature and upturned edge stiffening."
+          "kicker": "SIDENOTE A.13-A · DEITINGEN SÜD (1968) VS. SPHERICAL-CAP IDEALIZATION",
+          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point concrete wings (Tang 2015, DOI 10.1260/0266-3511.30.1.1). This folio borrows only the 31.6 m span scale and 90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces that a uniform spherical-cap formula does not model."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE A.13-B · INWARD DIMPLES VS. OUTWARD BUMPS (ABBASI ET AL. 2023)",
-          "body": "Flat plates hold post-buckling reserve after initial wrinkling, whereas doubly curved compression shells can snap inward suddenly when localized defects seed a dimple. Hutchinson (1967, DOI 10.1115/1.3607667) quantified this steep imperfection sensitivity, Gerasimidis et al. (2018, DOI 10.1115/1.4040455) examined localized dimples versus lateral probes, and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) showed that inward dimples cut spherical buckling strength more sharply than outward bumps of matching size."
+          "body": "Doubly curved compression shells lose load capacity abruptly when localized geometric defects seed an inward buckle. Hutchinson (1967, DOI 10.1115/1.3607667) analyzed spherical-shell imperfection sensitivity, Gerasimidis et al. (2018, DOI 10.1115/1.4040455) studied buckling knockdowns for imperfection-sensitive shells, and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) compared spherical shells with dimpled versus bumpy defects."
         },
         "skill": {
           "filename": "isler-thin-shell-buckling-SKILL.md",
           "name": "isler-thin-shell-buckling",
-          "description": "AI-agnostic architectural engineering skill for idealized thin spherical-cap membrane stress, Zoelly (1915) classical elastic buckling, and illustrative imperfection-sensitivity knockdown bounds.",
+          "description": "Explanatory companion for idealized thin spherical-cap membrane stress, Zoelly (1915) classical elastic buckling, and an illustrative imperfection knockdown curve. An explanation, not a design method; no number here may be used on a real structure.",
           "rules": [
-            "Compute spherical-cap curvature radius R = (L^2 + 4 * f^2) / (8 * f) and uniform-projection crown membrane stress sigma_mem = (q * R) / (2 * t); record the rim slope factor sec(phi_0) omitted by uniform plan projection.",
-            "Compute Zoelly (1915) classical elastic buckling pressure p_cr^cl = (2 * E / sqrt(3 * (1 - nu^2))) * (t / R)^2 and verify quadratic (t/R)^2 scaling when thickness doubles.",
-            "Apply an explicit empirical-style knockdown function gamma_kd(R/t) = 0.14 + 0.32 * exp(-0.1 * sqrt(R / t)) as an illustrative bound (not a code rule) and check that thin 15 mm caps drop below lambda_b = 3.0."
+            "This is an explanation of thin-shell buckling mechanics, not a design method; none of its numbers may be used on a real structure.",
+            "Compute spherical-cap radius R = (L^2 + 4 * f^2) / (8 * f) and uniform-projection crown stress sigma_mem = (q * R) / (2 * t) with g = 9.80665 m/s^2, noting omitted rim slope sec(phi_0).",
+            "Pair plan-projected stress with Zoelly (1915) closed-sphere classical pressure p_cr^cl = (2 * E / sqrt(3 * (1 - nu^2))) * (t / R)^2 and verify quadratic (t/R)^2 scaling when thickness doubles.",
+            "Evaluate the assumed illustrative knockdown curve gamma_kd(R/t) = 0.14 + 0.32 * exp(-0.1 * sqrt(R / t)) (not a code rule) and check that a 15 mm negative-control cap drops below assumed lambda_b = 3.0."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.0",
             "date": "2026-11-20",
-            "summary": "REV 1.0 (Published 2026-11-20): Volume VII Architecture monograph continuing Folios A.01 & A.11 via Heinz Isler's physical form-finding, Zoelly (1915) classical spherical shell buckling, Hutchinson (1967) imperfection sensitivity, Ramm & Mehlhorn (1991) nonlinear concrete shell analysis, and Abbasi et al. (2023) inward-dimple vs. outward-bump knockdown mechanics.",
-            "opus": "Independent verification: all 6 new DOIs checked via Crossref API, anchor paper checked via Scite tallies API (51 citing publications, 0 retractions), and spherical-cap equations recomputed offline by skills/architecture/a13/verify_a13_isler_buckling.py (with --planted-defect)."
+            "summary": "REV 1.0 (Published 2026-11-20): Volume VII Architecture monograph continuing Folios A.01 & A.11 via Heinz Isler's physical form-finding, Zoelly (1915) classical spherical shell buckling, Hutchinson (1967) imperfection sensitivity, Ramm & Mehlhorn (1991) nonlinear concrete shell analysis, and Abbasi et al. (2023) dimpled-versus-bumpy spherical defect mechanics.",
+            "opus": "Independent verification: cited DOIs matched against Crossref metadata and Scite tallies (51 citing publications and 12 classified citation statements for Ramm & Mehlhorn 1991, 0 retractions), and spherical-cap equations recomputed offline by skills/architecture/a13/verify_a13_isler_buckling.py (with --planted-defect)."
           }
         ],
         "volume": 7,
         "volume_code": "VOL. 07",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,780 WORDS",
+        "reading_time": "21 MIN READ",
+        "word_count": "4,550 WORDS",
         "scite": {
           "doi": "10.1016/0141-0296(91)90050-M",
           "fetched_on": "2026-11-20",
           "citing_publications": 51,
+          "total_smart_citations": 12,
           "supporting": 0,
           "mentioning": 12,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation index entry for Ramm & Mehlhorn, On shape finding methods and ultimate load analyses of reinforced concrete shells (Engineering Structures, 1991, DOI 10.1016/0141-0296(91)90050-M), checked 2026-11-20: 51 citing publications (0 supporting, 12 mentioning, 0 contrasting) and no retraction notice. The counts describe that paper, not this folio's idealized spherical-cap model."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-11-20] for Ramm & Mehlhorn, On shape finding methods and ultimate load analyses of reinforced concrete shells (Engineering Structures, 1991, DOI 10.1016/0141-0296(91)90050-M): 51 citing publications; 12 classified citation statements in the index (0 supporting, 12 mentioning, 0 contrasting) and no retraction notice. Counts describe that paper, not this folio's model."
         },
         "headline": "Why a thin dome can snap like a soda can",
         "headline_es": "Por qué un techo muy esbelto puede pandearse de golpe"
@@ -5157,7 +5277,7 @@
             "date": "2026-11-14",
             "edition": "REV 1.1",
             "opus": "Review: numbers recomputed by hand from the stated law by an independent reviewer.",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The numbers printed in REV 1.0 did not follow from the folio law: 245 nm gives 600 nm, not 588 nm, and the shift at 28° is −10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the colour descriptions match the computed wavelengths, and the page says that the law neglects the half-wave phase shift on reflection. The interactive lab had its two sliders swapped and is fixed."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The numbers printed in REV 1.0 did not follow from the folio law: 245 nm gives 600 nm, not 588 nm, and the shift at 28° is −10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the color descriptions match the computed wavelengths, and the page says that the law neglects the half-wave phase shift on reflection. The interactive lab had its two sliders swapped and is fixed."
           },
           {
             "date": "2026-11-02",
@@ -5226,7 +5346,7 @@
           "Stage 3 (Gonioapparent Automotive Blue-Shift Color Flop): Sweeping viewing angle θ_i from 0° to 65° along a curved car fender shrinks √(n_f² − sin²θ_i), shifting λ_peak blueward by about −42 nm for the 240 nm film.",
           "Stage 4 (Cook–Torrance Specular vs. Barragán Lambertian Limit): Low microfacet roughness (α_r = 0.04) concentrates metallic car highlights, while Barragán's calcite stucco (α_r = 0.88) scatters hue uniformly."
         ],
-        "subtitle": "How transverse electromagnetic waves (λ ∈ [380, 780] nm) produce angle-dependent color flop in TiO₂-mica automotive pearlescent finishes via Bragg interference vs. angle-invariant serenity in Luis Barragán's mineral lime walls.",
+        "subtitle": "How transverse electromagnetic waves across visible wavelengths from 380 to 780 nanometers produce angle-dependent color flop in titanium dioxide and mica automotive pearlescent finishes via Bragg interference, contrasted with angle-invariant serenity in Luis Barragán's mineral lime walls.",
         "title": "Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent Automotive Pearlescence & Barragán Stucco Optics",
         "volume": 4,
         "volume_code": "VOL. 04",
@@ -5523,7 +5643,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space exceeds every classical supercomputer on Earth.",
+          "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.",
           "Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.",
           "Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.",
           "Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol)."
@@ -5641,7 +5761,7 @@
         ],
         "steps": [
           "Stage 1 (Level 1 — Mesoscopic Markovian TUR & Newtonian Hard Spheres): On non-equilibrium steady-state Markovian jump cycles (Barato & Seifert 2015, DOI 10.1103/PhysRevLett.114.158101), current precision obeys Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 while N hard spheres evolve under Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.",
-          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which the authors' 2024 preprint reports gives convergence to the Boltzmann equation over long times; the 2025 preprint builds on it to reach the fluid equations.",
+          "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which, as the authors' first paper (accepted by the Annals of Mathematics in 2025) shows, gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.",
           "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
           "Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result."
         ],
@@ -5996,7 +6116,7 @@
         },
         "sliders": [
           {
-            "label": "Real Part Threshold σ in Critical Strip (1/2 ≤ σ ≤ 1)",
+            "label": "Real Part Threshold in Critical Strip",
             "min": 0.52,
             "max": 0.98,
             "step": 0.01,
@@ -6004,12 +6124,12 @@
             "unit": "σ = "
           },
           {
-            "label": "Dirichlet Polynomial Length Parameter (log T)",
+            "label": "Dirichlet Window Scale (Logarithmic Height)",
             "min": 4.0,
             "max": 20.0,
             "step": 0.5,
             "value": 10.0,
-            "unit": "log T = "
+            "unit": "ln T = "
           }
         ],
         "steps": [
@@ -6020,20 +6140,20 @@
         ],
         "readouts": [
           {
-            "label": "Total Zero-Density Exponent c(σ)(1-σ)",
-            "value": "0.600 (at σ = 0.75, Ingham and Huxley agree)"
+            "label": "Total Zero-Density Exponent E_IH(σ)",
+            "value": "0.6000 (σ = 0.75, Ingham = Huxley; GM 0.5769)"
           },
           {
-            "label": "Spectral Gap Ratio (λ_2 / λ_max)",
-            "value": "0.418 (fixed illustrative value)"
+            "label": "Main-Term Log-Bound E_IH(σ)·ln T",
+            "value": "E_IH·ln T = 6.000 (GM 5.769 at ln T = 10.0, main term)"
           },
           {
-            "label": "Zeta23 Statement in formal-math",
-            "value": "stated by its README (not built or checked here)"
+            "label": "Zeta23 Statement in formal-math (Fixed Text)",
+            "value": "Fixed Text · Stated by anthropics/formal-math README (not built here)"
           },
           {
-            "label": "Cheeger Inequality Bound",
-            "value": "h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical)"
+            "label": "Cheeger Inequality Bound (Fixed Text)",
+            "value": "Fixed Text · h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical; analogy only)"
           }
         ],
         "sidenote_1": {
@@ -6058,7 +6178,7 @@
           {
             "edition": "REV 1.4",
             "date": "2026-11-14",
-            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. Earlier editions said in the site's own voice that a Lean 4 file Challenge/XiPrime.lean had 'zero sorryAx', and attributed zero-density estimates to the Zeta23 project. That file (zeta23/Challenge/XiPrime.lean) concerns the zeros of ξ′, not zero-density estimates, and its sorry status was not checked here; the README describes Zeta23 as a statement about zeros that are simple and on the critical line (Alpöge–Furman, arXiv:2608.13637), which this site reports without checking. The Ingham reference now has its correct DOI and pages, the unrelated DOIs attached to the Montgomery-Odlyzko sentence and to the Cheeger-Fiedler comparison are removed, and the Cystic Fibrosis section is shortened to a labelled analogy. The opening scene and the encryption claims are replaced by a plain account of Riemann (1859).",
+            "summary": "REV 1.4 (Redated 2026-11-14): Grounding revision. Earlier editions said in the site's own voice that a Lean 4 file Challenge/XiPrime.lean had 'zero sorryAx', and attributed zero-density estimates to the Zeta23 project. That file (zeta23/Challenge/XiPrime.lean) concerns the zeros of ξ′, not zero-density estimates, and its sorry status was not checked here; the README describes Zeta23 as a statement about zeros that are simple and on the critical line (Alpöge–Furman, arXiv:2608.13637), which this site reports without checking. The Ingham reference now has its correct DOI and pages, the unrelated DOIs attached to the Montgomery-Odlyzko sentence and to the Cheeger-Fiedler comparison are removed, and the Cystic Fibrosis section is shortened to a labeled analogy. The opening scene and the encryption claims are replaced by a plain account of Riemann (1859).",
             "opus": "Review: DOIs checked in Crossref and the Scite index on 2026-11-14 (Huxley, Conrey, Guth-Maynard, mathlib); the Guth-Maynard 30/13 exponent, the Huxley exponent and Ingham's exponent were checked with Scite check_claim. Guth-Maynard (DOI 10.4007/annals.2026.203.2.6) and the correct Ingham DOI were added to the source list."
           },
           {
@@ -6090,17 +6210,19 @@
         "governing_law_latex": "N(\\sigma, T) \\ll T^{c(1-\\sigma)+\\varepsilon}, \\\\ c_{\\mathrm{Huxley}} = \\frac{12}{5}, \\quad c_{\\mathrm{GM}} = \\frac{30}{13}",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "21 MIN READ",
+        "word_count": "4,550 WORDS",
         "scite": {
           "doi": "10.1515/crll.1989.399.1",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 230,
+          "fetched_on": "2026-12-22",
+          "citing_publications": 324,
+          "total_smart_citations": 16,
           "supporting": 1,
-          "mentioning": 12,
+          "mentioning": 15,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite index entry for Conrey 1989 (DOI 10.1515/crll.1989.399.1), checked 2026-11-08: 230 citing publications (1 supporting, 12 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Conrey 1989 (DOI 10.1515/crll.1989.399.1), checked 2026-12-22 [observed: Scite ML citation classification, accessed 2026-12-22]: 324 citing publications and 16 classified citation statements (1 supporting, 15 mentioning, 0 contrasting) and no retraction notice. These counts describe that one paper, not this folio."
         },
         "headline": "How are the primes spread along the number line?",
         "headline_es": "¿Cómo se reparten los primos en la recta numérica?"
@@ -6358,13 +6480,15 @@
         "slug": "m05",
         "pillar": "math",
         "category_code": "M",
-        "title": "Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Allosteric Pocket Triangulation",
-        "subtitle": "How AlphaGeometry couples a symbolic Deductive Database + Algebraic Rules (DD+AR) engine with a neural model that proposes auxiliary points, as reported in Nature and in a follow-up report on AlphaGeometry2. The comparison with fixing a shape by adding a support point is this folio's own picture, and any link to protein structure is an analogy.",
+        "title": "Neuro-Symbolic Deductive Search (AlphaGeometry 2): Auxiliary Constructions and Cayley–Menger Distance Geometry",
+        "subtitle": "How AlphaGeometry pairs a symbolic Deductive Database and Algebraic Rules (DD+AR) engine with a neural model that suggests auxiliary points, as reported in Nature and in AlphaGeometry2. Fixing a frame by adding one support point is this folio's own picture, and any comparison to protein structure is an analogy.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "REDATED REV 1.2",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "tools/folios/math/m05.py",
+        "kernel_verdict": "Not independently verified",
+        "kernel_verdict_es": "Sin verificación independiente",
         "colophon": {
           "identifier": "M.05 · Synthetic & Distance Geometry",
           "kernels": "DD+AR Closure · Cayley-Menger det(B_5)=0",
@@ -6391,26 +6515,26 @@
         ],
         "steps": [
           "Stage 1 (Premise Graph Encoding): Translates geometric incidences (collinearity, concyclicity, distance ratios) into a symbolic hypergraph G_0.",
-          "Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle/ratio/area chasing until saturation.",
-          "Stage 3 (Neural Auxiliary Construction X_aux): Proposes the missing auxiliary point/circle that bridges disconnected deductive components.",
-          "Stage 4 (Cayley-Menger Check): Five points in three-dimensional space must satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a rigidity condition; it is not a protein calculation."
+          "Stage 2 (Symbolic DD+AR Fixed-Point Closure): Runs deductive database rules and algebraic angle, ratio, and distance chasing until saturation.",
+          "Stage 3 (Neural Auxiliary Construction X_aux): Proposes an auxiliary point or circle that connects separated deductive components.",
+          "Stage 4 (Cayley-Menger Check): Five points in three-dimensional space satisfy det(B_5) = 0 for their squared distances. The page uses this only to illustrate a classical rigidity condition; it is not a protein calculation."
         ],
         "readouts": [
           {
-            "label": "Deductive Closure Gain",
-            "value": "14 → 47 Invariants (fixed illustrative values)"
+            "label": "Deductive Closure Gain (Fixed Text)",
+            "value": "Fixed Text · 14 → 47 invariants (illustrative values)"
           },
           {
-            "label": "IMO Geometry Solve Rate",
-            "value": "84% of IMO 2000-2024 geometry problems (AlphaGeometry2 report)"
+            "label": "IMO Geometry Solve Rate (Fixed Text)",
+            "value": "Fixed Text · 84% of IMO 2000-2024 geometry (AlphaGeometry2 report)"
           },
           {
-            "label": "Cayley-Menger Condition",
-            "value": "det(B_5) = 0 for five points in R^3"
+            "label": "Cayley-Menger Condition (Fixed Text)",
+            "value": "Fixed Text · det(B_5) = 0 for five points in R^3"
           },
           {
-            "label": "Symbolic Kernel Run",
-            "value": "not run here (reported by the papers)"
+            "label": "Symbolic Kernel Run (Fixed Text)",
+            "value": "Fixed Text · not run here (reported by the papers)"
           }
         ],
         "sidenote_1": {
@@ -6426,8 +6550,8 @@
           "name": "neuro-symbolic-geometry",
           "description": "AI-agnostic skill for neuro-symbolic DD+AR deductive closure, auxiliary construction search, and Cayley-Menger 3D distance geometry.",
           "rules": [
-            "Saturate forward symbolic deduction (DD) and linear algebraic ratio/angle chasing (AR) before invoking neural auxiliary proposals.",
-            "Verify 3D Euclidean distance matrices via the Cayley-Menger determinant det(B_{n+1}) = 0 and alternating sign minors.",
+            "Saturate forward symbolic deduction (DD) and linear algebraic angle, ratio, and distance chasing (AR) before invoking neural auxiliary proposals.",
+            "Check 3D Euclidean squared-distance matrices with the five-point Cayley-Menger determinant det(B_5) = 0 and alternating-sign k-point minors (k = 2, 3, 4).",
             "Say plainly when a geometric picture is only an analogy for a biological structure, and make no claim about how any drug works."
           ]
         },
@@ -6455,17 +6579,19 @@
         "governing_law_latex": "\\mathrm{DD}+\\mathrm{AR}\\;\\text{Closure}, \\\\ \\det(B_5) = 0 \\;(\\text{Cayley–Menger})",
         "volume": 3,
         "volume_code": "VOL. 03",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "3,800 WORDS",
         "scite": {
           "doi": "10.1038/s41586-023-06747-5",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 378,
+          "fetched_on": "2026-12-23",
+          "citing_publications": 1143,
+          "total_smart_citations": 156,
           "supporting": 0,
-          "mentioning": 90,
+          "mentioning": 156,
           "contrasting": 0,
+          "unclassified": 0,
           "retracted": false,
-          "summary": "Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), checked 2026-11-08: 378 citing publications (0 supporting, 90 mentioning, 0 contrasting). The entry also lists a correction notice (DOI 10.1038/s41586-024-07115-7). These counts describe that one paper, not this folio."
+          "summary": "Scite index entry for Trinh et al. 2024 (DOI 10.1038/s41586-023-06747-5), checked 2026-12-23 [observed: Scite ML citation classification, accessed 2026-12-23]: 1,143 citing publications and 156 classified citation statements (0 supporting, 156 mentioning, 0 contrasting, 0 unclassified), no retraction notice, and an Author Correction notice (DOI 10.1038/s41586-024-07115-7). These counts describe that one paper, not this folio."
         },
         "headline": "A helper line, and the rules apply again",
         "headline_es": "Una línea auxiliar y las reglas vuelven a servir"
@@ -7095,7 +7221,7 @@
         "colophon": {
           "identifier": "M.11 · 3D Kakeya (arXiv:2502.17655) & Guth–Maynard 30/13 (arXiv:2405.20552)",
           "kernels": "Wang–Zahl volume estimates for tube unions · Guth–Maynard Dirichlet-polynomial estimates",
-          "benchmarks": "dim_H(K) = 3 (preprint, not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
+          "benchmarks": "dim_H(K) = 3 (preprint; refereed proof 2026; not verified here) · zero-density estimate 30/13 ≈ 2.3077 < 12/5 = 2.400 · short intervals x^(17/30+o(1))",
           "bridge": "Continues M.02/P.08 · 3D needle tubes ↔ wave packets (analogy)"
         },
         "sliders": [
@@ -7526,7 +7652,7 @@
             "Fix the Fourier normalization f_hat(t) = integral f(x) exp(-2*pi*i x.t) dx so the radial eigenfunctions L_k^(d/2 - 1)(2*pi*|x|^2) exp(-pi*|x|^2) carry eigenvalue (-1)^k.",
             "Check primal non-positivity f(x) <= 0 for |x| >= r_cut algebraically in exact rational arithmetic by checking that every coefficient of the shifted polynomial P(u_cut + w) is <= 0.",
             "Distinguish settled kissing numbers from open packing densities: Musin (2008) settled tau_4 = 24 in dimension 4, while optimal sphere packing density Delta_4 >= pi^2/16 remains open.",
-            "Report asymptotic lower-bound preprints (Campos et al. arXiv:2312.10026; Klartag arXiv:2504.05042) as preprints (no journal reference on their arXiv pages when checked), separate from fixed-dimension finite checks.",
+            "Report the asymptotic lower bounds separately from fixed-dimension finite checks: Klartag (2026, DOI 10.1007/s00222-026-01412-w) is peer-reviewed; Campos et al. (arXiv:2312.10026) is a preprint.",
             "An admissible function bounds every packing, so its bound can never fall below the density of a known packing (pi^2/16 in d = 4); a computed bound below that means a bug, not a discovery."
           ]
         },
@@ -8272,9 +8398,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 19 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, HEAT PUMP FLOORS, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 20 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Heat Pump Floors, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Engineering Folio E.18 (The least electricity a home heat pump could use, three losses above it, and why the biggest one depends on repair order), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -8282,6 +8408,7 @@
         "e15",
         "e16",
         "e17",
+        "e18",
         "a13",
         "a14",
         "a15",

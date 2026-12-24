@@ -355,11 +355,11 @@ VOLUMES_SPEC = [
         "volume": 7,
         "code": "VOL. 07",
         "roman": "Volume VII",
-        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 19 FOLIOS",
-        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+        "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, HEAT PUMP FLOORS, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 20 FOLIOS",
+        "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Heat Pump Floors, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+        "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Engineering Folio E.18 (The least electricity a home heat pump could use, three losses above it, and why the biggest one depends on repair order), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
         "cadence": "Verifier-gated Living Edition release",
-        "folios": ["e13", "e14", "e15", "e16", "e17", "a13", "a14", "a15", "a16", "a17", "a18", "p13", "m13", "m14", "m15", "m16", "m17", "m18", "m19"],
+        "folios": ["e13", "e14", "e15", "e16", "e17", "e18", "a13", "a14", "a15", "a16", "a17", "a18", "p13", "m13", "m14", "m15", "m16", "m17", "m18", "m19"],
     },
 ]
 
@@ -476,7 +476,7 @@ def update_catalogs() -> dict:
                 item["lineage_mode"] = lf["lineage_mode"]
 
     catalog["total_folios"] = total
-    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    cat_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
     # A build never writes outside this repository unless asked to. The sibling mirrors (for example
     # ../math/folios/catalog.json) used to be rewritten on every build from the main checkout; whenever a mirror
@@ -498,7 +498,7 @@ def update_catalogs() -> dict:
                 "total_folios": len(catalog["pillars"][pillar]),
                 "folios": catalog["pillars"][pillar],
             }
-            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            spath.write_text(json.dumps(sub_cat, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return catalog
 
 
@@ -515,6 +515,11 @@ def extract_stage_short_label(st: str) -> str:
         elif ch == ":" and st[idx + 1] == " " and depth == 0:
             return re.sub(r"^(?:Stage|Etapa|Paso)\s+", "", st[:idx])
     return re.sub(r"^(?:Stage|Etapa|Paso)\s+", "", st.split(":", 1)[0])
+
+
+# Plate A drawings that plot no quantity. Every other plate is a chart: it gets data-plain-chart, so
+# solvers.mjs draws no always-on decoration over it and never shifts its plotted curves.
+DRAWING_PLATES = frozenset({"a01", "a03", "a04", "a11", "a12", "e11", "m05", "m12", "m19", "p02", "p06"})
 
 
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
@@ -594,6 +599,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </svg>"""
     else:
         svg_html = lf.get("svg", "")
+    if slug not in DRAWING_PLATES and "data-plain-chart" not in svg_html:
+        svg_html = svg_html.replace('class="tp-svg-stage"', 'class="tp-svg-stage" data-plain-chart="1"', 1)
 
     def _fmt_sl(sl: dict) -> str:
         u = str(sl.get("unit", ""))
@@ -1340,6 +1347,7 @@ def render_multi_chapter_monograph_sections(
     steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
     rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
+    live_solver_ver = "" if folio.get("reference_only_verifier") else py_ver_rel
     for idx, raw_step in enumerate(steps, 1):
         step_c = linkify_citations(esc(decf(raw_step)))
         rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
@@ -1350,7 +1358,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
             <p>
-              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1360,7 +1368,7 @@ def render_multi_chapter_monograph_sections(
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
             <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
             <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(py_ver_rel, fid, lang)}
+              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
             </p>
           </div>"""
             )
@@ -1392,7 +1400,7 @@ def render_multi_chapter_monograph_sections(
     )
 
     if es:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
@@ -1429,10 +1437,10 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
-            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
     else:
-        if py_ver_rel:
+        if live_solver_ver:
             ii1_lead_html = (
                 f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
                 f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
@@ -1469,7 +1477,7 @@ def render_multi_chapter_monograph_sections(
         )
         ii4_nec_html = (
             f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
-            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(py_ver_rel, lang)}"
+            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
@@ -1864,7 +1872,7 @@ def write_pillar_skills(catalog: dict) -> None:
             sdir = skills_dir / pillar / slug
             sdir.mkdir(parents=True, exist_ok=True)
             skill_md, _py_src, _py_name = _build_pillar_skill_and_verifier(pillar, f)
-            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # a verifier on disk is hand-written: left alone
+            (sdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # a verifier on disk is hand-written: left alone
 
 
 def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: str = "en") -> str:
@@ -2012,15 +2020,15 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
           <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f'<p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
+          {f'<p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>' if act2_plain_primer_c else ""}
         </div>"""
         if act2_analogy_c
         else ""
     )
     distill_lf = {**lf, "distill_diagram_es": es_meta.get("distill_diagram_es") or lf.get("distill_diagram_es")} if es else lf
     distill_svg_html = render_inline_distillation_svg(fid, slug, folio, distill_lf, lang=lang)
-    act2_deepening_html = f"<p>{linkify_citations(esc(act2_deepening_c))}</p>" if act2_deepening_c else ""
-    act4_deepening_html = f"<p>{linkify_citations(esc(act4_deepening_c))}</p>" if act4_deepening_c else ""
+    act2_deepening_html = prose_paragraphs(act2_deepening_c)
+    act4_deepening_html = prose_paragraphs(act4_deepening_c)
     es_plain_html = f"<p><strong>En Palabras Sencillas (Explicaci&oacute;n Accesible):</strong> {esc(plain_es_c)}</p>" if plain_es_c else ""
     es_deep_html = f"<p><strong>Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:</strong> {esc(deep_es_c)}</p>" if deep_es_c else ""
     disc_html = (
@@ -2232,7 +2240,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <h2 id="act1-heading-{esc(slug)}" data-en="{esc(decf_act_title(act1_title))}" data-es="Acto I — Historia humana y punto de inflexi&oacute;n ({esc(fid)})">{esc(decf_act_title(act1_title))}</h2>
         <p class="tp-dropcap">{esc(act1_dropcap_c)}</p>
         {plain_bridge_html}
-        <p>{linkify_citations(esc(act1_body_c))}</p>
+        {prose_paragraphs(act1_body_c)}
         {act1_stakes_html}
         {pullquote_html if is_law25 else ""}
         {act1_deep_open}
@@ -2474,6 +2482,12 @@ def decf(text: str) -> str:
     return " ".join(kept).strip()
 
 
+def prose_paragraphs(text: str) -> str:
+    """One <p> per blank-line-separated block of a long prose field; "" when the field is empty."""
+    blocks = [b.strip() for b in str(text or "").split("\n\n")]
+    return "\n        ".join(f"<p>{linkify_citations(esc(b))}</p>" for b in blocks if b)
+
+
 def decf_act_title(text: str) -> str:
     """Act headings: drop any ' & ' or ', ' segment that carries CF framing."""
     out = decf_title(text)
@@ -2604,7 +2618,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
     # Time & Gravity is a series inside Physics (2026-11-09 council): it is reached from /physics/, the Contents
     # dialog's Physics column, the home chip and the footer, not from a masthead item of its own.
     for p_key in MASTHEAD_SECTIONS:
-        en, es = PILLAR_NAV_LABELS[p_key]
+        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<a class="tp-nav-link" data-tp-nav="{p_key}" href="{_href(rel_res, p_key + "/")}"'
@@ -2639,7 +2653,7 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
   </header>"""
 
 
-MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "about")
+MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
 
 
 def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
@@ -2648,7 +2662,7 @@ def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
     Below 861px the masthead hides its own links, so on a phone this list is the way to a whole section."""
     links = []
     for p_key in MASTHEAD_SECTIONS:
-        en, es = PILLAR_NAV_LABELS[p_key]
+        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<li><a href="{_href(rel_res, p_key + "/")}" data-contents-section="{p_key}"'
@@ -2818,7 +2832,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)" data-es="Ensayos Destacados entre Escalas · 16 Síntesis Independientes (ES.01–ES.16)">Cross-Scale Featured Essays · 16 Standalone Syntheses (ES.01–ES.16)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 19 Standalone Syntheses (ES.01–ES.19)" data-es="Ensayos Destacados entre Escalas · 19 Síntesis Independientes (ES.01–ES.19)">Cross-Scale Featured Essays · 19 Standalone Syntheses (ES.01–ES.19)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -3020,7 +3034,7 @@ def _png_sha8(name: str) -> str:
 _NUMBER_WORDS: dict[int, tuple[str, str]] = {
     6: ("six", "seis"), 7: ("seven", "siete"), 8: ("eight", "ocho"), 9: ("nine", "nueve"), 10: ("ten", "diez"),
     11: ("eleven", "once"), 12: ("twelve", "doce"), 13: ("thirteen", "trece"), 14: ("fourteen", "catorce"),
-    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"),
+    15: ("fifteen", "quince"), 16: ("sixteen", "dieciséis"), 17: ("seventeen", "diecisiete"),
 }
 
 
@@ -3178,8 +3192,8 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     n = len(cards)
     # The same sentence the section used to open and close with, without the list of methods in between
     # (each essay's own card names its method).
-    stand_en = f"{n} essays in six parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
-    stand_es = f"{n} ensayos en seis partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
+    stand_en = f"{n} essays in seven parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
+    stand_es = f"{n} ensayos en siete partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
     return f"""
     <section class="tp-cross-scale-showcase" id="cross-scale-essays" aria-labelledby="cross-scale-essays-heading">
       <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
@@ -3193,11 +3207,26 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
 
 def render_frontier_atlas_callout(rel_res: str) -> str:
     atlas_href = _href(rel_res, "atlas/")
+    try:
+        _ad = json.loads((ROOT / "data" / "frontier_atlas.json").read_text(encoding="utf-8"))
+        _n_nodes = len(_ad.get("nodes", []))
+        _n_edges = len(_ad.get("edges", []))
+        _n_quests = len(_ad.get("quests", []))
+    except (OSError, json.JSONDecodeError):
+        _n_nodes, _n_edges, _n_quests = 43, 39, 5
+    dek_en = (
+        f"Switch across Field Territories, Discovery × Applications, and Epistemic Elevation to trace "
+        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} grounded Math & Physics landmarks."
+    )
+    dek_es = (
+        f"Alterna entre Territorios temáticos, Descubrimiento × Aplicaciones y Elevación epistémica para explorar "
+        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos de matemáticas y física."
+    )
     return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
       <div class="fa-hub-callout-copy">
         <p class="fa-hub-callout-kicker" data-en="Interactive Expedition Map · Math &amp; Physics" data-es="Mapa de Expedición · Matemáticas y Física">Interactive Expedition Map &middot; Math &amp; Physics</p>
         <h2 id="fa-hub-callout-title" class="fa-hub-callout-title" data-en="The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay" data-es="Atlas de Fronteras: Dónde Avanza la Búsqueda y Qué Barreras Siguen">The Frontier Atlas: Where Search Makes Headway &amp; Where Barriers Stay</h2>
-        <p class="fa-hub-callout-dek" data-en="Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks." data-es="Alterna entre Territorios temáticos, Descubrimiento &times; Aplicaciones y Elevación epistémica para explorar dependencias tipadas, barras de acotación y pruebas de frontera en 31 hitos de matemáticas y física.">Switch across Field Territories, Discovery &times; Applications, and Epistemic Elevation to trace typed dependencies, Squeeze Bars, and 1-click planted-defect checks across 31 grounded Math &amp; Physics landmarks.</p>
+        <p class="fa-hub-callout-dek" data-en="{esc(dek_en)}" data-es="{esc(dek_es)}">{esc(dek_en)}</p>
       </div>
       <a class="fa-primary-link" href="{atlas_href}" data-en="Open Frontier Atlas &rarr;" data-es="Abrir Atlas de Fronteras &rarr;">Open Frontier Atlas &rarr;</a>
     </aside>"""
@@ -3925,7 +3954,7 @@ def write_bounty_skills() -> None:
         bdir = skills_dir / "bounties" / slug
         bdir.mkdir(parents=True, exist_ok=True)
         skill_md, _py_src, _py_name = _build_bounty_skill_and_verifier(b)
-        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8")   # the proof harness lives under bounties/
+        (bdir / "SKILL.md").write_text(skill_md, encoding="utf-8", newline="\n")   # the proof harness lives under bounties/
 
 
 @picturized
@@ -5429,7 +5458,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-city-tool">
 {render_masthead(rel_res, "toolchain", lang)}
-{render_contents_dialog(rel_res, catalog, slug)}
+{render_contents_dialog(rel_res, catalog, slug, "toolchain")}
   <main id="main" class="tp-shell" tabindex="-1">
   <nav class="tp-breadcrumb-bar" aria-label="Breadcrumb">
     <ol class="tp-breadcrumb-list">
@@ -5803,7 +5832,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
               <strong>Clausura de invariantes a nivel de bytes:</strong> En la Etapa {idx_s} de la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>), el generador <code>{esc(gen_rel)}</code> y el verificador stdlib <code>{esc(verifier_rel)}</code> imponen la ley geométrica gobernante <code>{esc(tool['governing_law'])}</code> junto con el invariante complementario: <em>{linkify_citations(esc(matched_rule))}</em>
             </p>
             <p>
-              <strong>Verificación para pequeños estudios con software libre:</strong> Cuando una diseñadora, arquitecto o ingeniero independiente inspecciona la Etapa {idx_s} en Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer o QCAD / LibreCAD —o ejecuta <code>python {esc(verifier_rel)}</code> desde la terminal— esta etapa garantiza que ningún desvío de coordenadas, normal invertida, arista no múltiple o bloque binario truncado se propague silenciosamente hacia flujos de visualización o fabricación digital. Cada archivo de salida en <code>src/toolchain/{esc(slug)}/files/</code> queda sellado con un hash SHA-256 determinista en <code>manifest.json</code> sin requerir licencias CAD propietarias.
+              <strong>Verificación para pequeños estudios con software libre:</strong> Cuando una diseñadora, arquitecto o ingeniero independiente inspecciona la Etapa {idx_s} en Blender 4.2+, FreeCAD 1.0, OrcaSlicer / PrusaSlicer o QCAD / LibreCAD —o ejecuta <code>python {esc(verifier_rel)}</code> desde la terminal— esta etapa comprueba que ningún desvío de coordenadas, normal invertida, arista no múltiple o bloque binario truncado se propague silenciosamente hacia flujos de visualización o fabricación digital. Cada archivo de salida en <code>src/toolchain/{esc(slug)}/files/</code> queda sellado con un hash SHA-256 determinista en <code>manifest.json</code> sin requerir licencias CAD propietarias.
             </p>
           </div>"""
             )
@@ -5938,7 +5967,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
           <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f'<p><strong data-en="How the Two Sliders &amp; Knockout Work in Plain Words:" data-es="C&oacute;mo funcionan los deslizadores y el defecto plantado en palabras simples:">How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
+          {f'<p><strong data-en="How the Two Sliders &amp; Knockout Work in Plain Words:" data-es="C&oacute;mo funcionan los deslizadores y el defecto plantado en palabras simples:">How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>' if act2_plain_primer_c else ""}
         </div>"""
         if act2_analogy_c
         else ""
@@ -6306,7 +6335,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             {comp_pills_html}
           </div>
           <p>
-            {(f"Todos los componentes activos de la Herramienta <strong>{esc(fid)}</strong> están auditados en <code>skills/toolchain/licenses.json</code> para garantizar licencias permisivas (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) sin contaminación copyleft en los scripts ni en los artefactos 3D neutrales." if es else f"All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.")}
+            {(f"Todos los componentes activos de la Herramienta <strong>{esc(fid)}</strong> están auditados en <code>skills/toolchain/licenses.json</code> para verificar licencias permisivas (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) sin contaminación copyleft en los scripts ni en los artefactos 3D neutrales." if es else f"All active runtime components for Toolbox <strong>{esc(fid)}</strong> are audited in <code>skills/toolchain/licenses.json</code> to ensure permissive licensing (<code>MIT</code>, <code>Apache-2.0</code>, <code>MPL-2.0</code>, <code>LGPL-2.1</code>) with zero copyleft contamination in the committed scripts or neutral 3D artifacts.")}
           </p>
         </section>
 
@@ -7196,7 +7225,9 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
         },
         ensure_ascii=False,
     ).replace("</", "<" + "\\/")
-    head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang)
+    import build_frontier_atlas  # noqa: E402
+    _fa_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
+    head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang, extra_css=_fa_css)
 
     # "Start reading" opens this week's essay: the first of the rotation here, the current one once
     # featured-spotlight.mjs has picked the week's slot.
@@ -7241,6 +7272,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
       </div>
 {hero_media}
     </section>
+{render_frontier_atlas_callout(".")}
 {render_cover_rotating_spotlight_and_schedule(".")}
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
 {render_cover_more_row()}
@@ -7821,7 +7853,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.16)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
@@ -8025,65 +8057,65 @@ def main() -> None:
     res_dir = ROOT / "src"
     es_dir = res_dir / ES_PREFIX.strip("/")
     hub_html = render_hub_index(catalog)
-    (res_dir / "index.html").write_text(hub_html, encoding="utf-8")
+    (res_dir / "index.html").write_text(hub_html, encoding="utf-8", newline="\n")
     es_dir.mkdir(parents=True, exist_ok=True)
-    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8")
+    (es_dir / "index.html").write_text(to_spanish_static(render_hub_index(catalog, "es")), encoding="utf-8", newline="\n")
 
     count = 0
     for pillar, folios in catalog["pillars"].items():
         pdir = res_dir / pillar
         pdir.mkdir(parents=True, exist_ok=True)
         p_html = render_pillar_or_folio_page(pillar, folios, folios[0], is_standalone=False, catalog=catalog)
-        (pdir / "index.html").write_text(p_html, encoding="utf-8")
+        (pdir / "index.html").write_text(p_html, encoding="utf-8", newline="\n")
         (es_dir / pillar).mkdir(parents=True, exist_ok=True)
-        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8")
+        (es_dir / pillar / "index.html").write_text(to_spanish_static(render_pillar_hub(pillar, folios, catalog, "es")), encoding="utf-8", newline="\n")
 
         for f in folios:
             fdir = pdir / f["slug"]
             fdir.mkdir(parents=True, exist_ok=True)
             f_html = render_pillar_or_folio_page(pillar, folios, f, is_standalone=True, catalog=catalog)
-            (fdir / "index.html").write_text(f_html, encoding="utf-8")
+            (fdir / "index.html").write_text(f_html, encoding="utf-8", newline="\n")
             es_fdir = es_dir / pillar / f["slug"]
             es_fdir.mkdir(parents=True, exist_ok=True)
-            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8")
+            (es_fdir / "index.html").write_text(to_spanish_static(render_folio_page(pillar, folios, f, catalog, "es")), encoding="utf-8", newline="\n")
             count += 1
 
     # Render Bounties Hub (/bounties/ and /es-mx/bounties/) and 6 Standalone Bounty Folios (/bounties/b01..b06/)
     bdir = res_dir / "bounties"
     bdir.mkdir(parents=True, exist_ok=True)
-    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8")
+    (bdir / "index.html").write_text(render_bounties_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_bdir = es_dir / "bounties"
     es_bdir.mkdir(parents=True, exist_ok=True)
-    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8")
+    (es_bdir / "index.html").write_text(to_spanish_static(render_bounties_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     b_count = 0
     for b in BOUNTY_FOLIOS:
         bslug = b["slug"]
         bfdir = bdir / bslug
         bfdir.mkdir(parents=True, exist_ok=True)
-        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8")
+        (bfdir / "index.html").write_text(render_bounty_folio_page(b, catalog, "en"), encoding="utf-8", newline="\n")
         es_bfdir = es_bdir / bslug
         es_bfdir.mkdir(parents=True, exist_ok=True)
-        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8")
+        (es_bfdir / "index.html").write_text(to_spanish_static(render_bounty_folio_page(b, catalog, "es")), encoding="utf-8", newline="\n")
         b_count += 1
 
     # Render Tech & Tools Hub (/toolchain/ and /es-mx/toolchain/) and 6 Standalone Toolbox Folios (/toolchain/x01..x06/)
     tdir = res_dir / "toolchain"
     tdir.mkdir(parents=True, exist_ok=True)
-    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8")
+    (tdir / "index.html").write_text(render_toolchain_hub(catalog, "en"), encoding="utf-8", newline="\n")
     es_tdir = es_dir / "toolchain"
     es_tdir.mkdir(parents=True, exist_ok=True)
-    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8")
+    (es_tdir / "index.html").write_text(to_spanish_static(render_toolchain_hub(catalog, "es")), encoding="utf-8", newline="\n")
 
     t_count = 0
     for t in TOOLCHAIN_FOLIOS:
         tslug = t["slug"]
         tfdir = tdir / tslug
         tfdir.mkdir(parents=True, exist_ok=True)
-        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8")
+        (tfdir / "index.html").write_text(render_toolchain_folio_page(t, catalog, "en"), encoding="utf-8", newline="\n")
         es_tfdir = es_tdir / tslug
         es_tfdir.mkdir(parents=True, exist_ok=True)
-        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8")
+        (es_tfdir / "index.html").write_text(to_spanish_static(render_toolchain_folio_page(t, catalog, "es")), encoding="utf-8", newline="\n")
         t_count += 1
 
     # City tools (/toolchain/c01/ ...): their own renderer and assets, never the CAD Toolbox builders.
@@ -8091,10 +8123,10 @@ def main() -> None:
         write_city_tool_assets(c)
         cfdir = tdir / c["slug"]
         cfdir.mkdir(parents=True, exist_ok=True)
-        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8")
+        (cfdir / "index.html").write_text(render_city_tool_page(c, catalog, "en"), encoding="utf-8", newline="\n")
         es_cfdir = es_tdir / c["slug"]
         es_cfdir.mkdir(parents=True, exist_ok=True)
-        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8")
+        (es_cfdir / "index.html").write_text(to_spanish_static(render_city_tool_page(c, catalog, "es")), encoding="utf-8", newline="\n")
 
     # Render Tech & Tools Methodology Guides (/toolchain/proof-observatory/ and /toolchain/ai-loop/)
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
@@ -8108,18 +8140,18 @@ def main() -> None:
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
     adir.mkdir(parents=True, exist_ok=True)
-    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8")
+    (adir / "index.html").write_text(render_about_page(catalog, "en"), encoding="utf-8", newline="\n")
     es_adir = es_dir / "about"
     es_adir.mkdir(parents=True, exist_ok=True)
-    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8")
+    (es_adir / "index.html").write_text(to_spanish_static(render_about_page(catalog, "es")), encoding="utf-8", newline="\n")
 
-    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8")
+    (res_dir / "sitemap.xml").write_text(render_research_sitemap(catalog), encoding="utf-8", newline="\n")
     (res_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: https://informatico.ai/sitemap.xml\n",
         encoding="utf-8",
-    )
-    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8")
-    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8")
+     newline="\n")
+    (res_dir / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8", newline="\n")
+    (res_dir / "404.html").write_text(render_not_found(), encoding="utf-8", newline="\n")
 
     # Time & Gravity track pages (/timegravity/ and /es-mx/timegravity/), built from tools/folios/timegravity/.
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])

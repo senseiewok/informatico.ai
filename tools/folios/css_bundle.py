@@ -125,7 +125,7 @@ REVAMP_CSS = r"""
     transform: translateY(-50%);
   }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1279px) {
     .tp-masthead-slim .tp-nav {
       display: none;
     }
@@ -243,12 +243,12 @@ REVAMP_CSS = r"""
     outline: none;
   }
 
-  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1180px and below). */
+  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1279px and below). */
   .tp-contents-sections {
     display: none;
   }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1279px) {
     .tp-contents-sections:not([hidden]) {
       display: block;
       margin-bottom: 1.25rem;
@@ -946,9 +946,15 @@ REVAMP_CSS = r"""
   }
 
   @media (max-width: 860px) {
-    .tp-body .tp-act-jump-bar {
-      mask-image: linear-gradient(to right, var(--tp-ink) 85%, transparent);
-      padding-right: 2rem;
+    .tp-body .tp-act-jump-bar::after {
+      content: "";
+      position: sticky;
+      right: 0;
+      flex: 0 0 2.5rem;
+      margin-left: -2.5rem;
+      align-self: stretch;
+      pointer-events: none;
+      background: linear-gradient(to right, transparent, var(--tp-stone) 85%);
     }
   }
 
@@ -7382,5 +7388,5 @@ def update_informatico_css() -> None:
     if css.endswith("}"):
         css = css[:-1].rstrip() + "\n\n" + addition
     css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS
-    css_path.write_text(css, encoding="utf-8")
+    css_path.write_text(css, encoding="utf-8", newline="\n")
 

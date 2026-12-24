@@ -1,0 +1,13 @@
+kind,label,value,unit
+input,Total roof area,400,m²
+input,Share of roof area that can hold unshaded panels,30,%
+input,Annual solar irradiation on the panel plane,1600,kWh/(m²·yr)
+input,Panel conversion efficiency at Standard Test Conditions,19.5,%
+input,"Non-temperature balance-of-system losses (inverter, cables, dirt, aging)",14.0,%
+step,Usable unshaded panel area on roof,120.0,m²
+step,Installed peak DC capacity at Standard Test Conditions,23.400000000000002,kWp
+step,Ideal annual STC energy before thermal and system losses,37440.0,kWh/yr
+step,Effective performance ratio (hotter roof / higher thermal-irradiance loss end),72.756,%
+step,Effective performance ratio (temperate roof / lower thermal loss end),79.12,%
+result_low,low end of range,27239.8464,kWh/yr
+result_high,high end of range,29622.528000000002,kWh/yr

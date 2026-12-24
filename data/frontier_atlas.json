@@ -609,8 +609,8 @@
       "title_es": "Progresiones Aritméticas de Tres Términos (Behrend a Kelley–Meka)",
       "short_en": "3-AP Bounds",
       "short_es": "Cotas 3-AP",
-      "summary_en": "Behrend's sphere construction gives the lower floor (exponent 1/2) while Kelley–Meka pushed upper bounds to exp(-c log^(1/9) N).",
-      "summary_es": "La esfera de Behrend da el piso inferior (exponente 1/2) y Kelley–Meka llevó la cota superior a exp(-c log^(1/9) N).",
+      "summary_en": "Behrend's sphere construction gives the lower floor (exponent 1/2) while Kelley–Meka's method, sharpened by Bloom and Sisask, pushed upper bounds to exp(-c log^(1/9) N).",
+      "summary_es": "La esfera de Behrend da el piso inferior (exponente 1/2) y el método de Kelley–Meka, afinado por Bloom y Sisask, llevó la cota superior a exp(-c log^(1/9) N).",
       "href": "math/m16/",
       "primary_doi": "10.1112/jlms/s1-28.1.104",
       "source_ref": "Roth (1953) · Behrend · Kelley–Meka",
@@ -632,8 +632,8 @@
       },
       "squeeze": {
         "floor_value": 0.1111,
-        "floor_label_en": "Kelley–Meka density ceiling (β = 1/9)",
-        "floor_label_es": "Cota superior Kelley–Meka (β = 1/9)",
+        "floor_label_en": "Bloom–Sisask density ceiling (β = 1/9)",
+        "floor_label_es": "Cota superior Bloom–Sisask (β = 1/9)",
         "ceiling_value": 0.5,
         "ceiling_label_en": "Behrend construction (β = 1/2)",
         "ceiling_label_es": "Construcción de Behrend (β = 1/2)",
@@ -641,8 +641,8 @@
         "scale_min": 0.0,
         "scale_max": 0.6,
         "closed": false,
-        "note_en": "Here β is the decay exponent in exp(-c·log^β N): smaller β means denser sets, so Kelley–Meka's density upper bound sets the lower bracket on β (1/9) while Behrend's constructive set sets the upper bracket (1/2).",
-        "note_es": "Aquí β es el exponente de decaimiento en exp(-c·log^β N): menor β significa mayor densidad, así que la cota superior de Kelley–Meka fija el extremo inferior de β (1/9) y la construcción de Behrend el extremo superior (1/2)."
+        "note_en": "Here β is the decay exponent in exp(-c·log^β N): smaller β means denser sets, so Bloom and Sisask's sharpening of the Kelley–Meka bound sets the lower bracket on β (1/9) while Behrend's constructive set sets the upper bracket (1/2).",
+        "note_es": "Aquí β es el exponente de decaimiento en exp(-c·log^β N): menor β significa mayor densidad, así que la cota de Kelley–Meka afinada por Bloom y Sisask fija el extremo inferior de β (1/9) y la construcción de Behrend el extremo superior (1/2)."
       },
       "boundary_poke": {
         "title_en": "Extrapolate finite r_3(N) trends as asymptotic proof",
@@ -974,8 +974,8 @@
         "scale_min": 2.0,
         "scale_max": 3.0,
         "closed": false,
-        "note_en": "512 points in F_3^8 gives 512^(1/8) = 2.1810 per coordinate; Tyrrell's construction reaches ~2.2202, still well below 2.756.",
-        "note_es": "512 puntos en F_3^8 dan 512^(1/8) = 2.1810 por dimensión; aún muy por debajo de la cota polinomial 2.756."
+        "note_en": "512 points in F_3^8 gives 512^(1/8) = 2.1810 per coordinate; FunSearch's larger construction reaches ~2.2202, still well below 2.756.",
+        "note_es": "512 puntos en F_3^8 dan 512^(1/8) = 2.1810 por dimensión; la construcción mayor de FunSearch llega a ~2.2202, aún muy por debajo de la cota polinomial 2.756."
       },
       "boundary_poke": {
         "title_en": "Label FunSearch's 512 cap set 'proved optimal'",
@@ -1546,15 +1546,15 @@
         "floor_value": 20,
         "floor_label_en": "Mian–Chowla greedy (N=500)",
         "floor_label_es": "Voraz Mian–Chowla (N=500)",
-        "ceiling_value": 28.0933,
+        "ceiling_value": 28.0894,
         "ceiling_label_en": "Erdős–Turán √N + N^(1/4) + 1",
         "ceiling_label_es": "Cota Erdős–Turán",
         "unit": "elements |A(500)|",
         "scale_min": 15,
         "scale_max": 32,
         "closed": false,
-        "note_en": "At N = 500, greedy Mian–Chowla builds 20 elements (210 unique pairwise sums) under the Erdős–Turán ceiling 28.0933.",
-        "note_es": "En N = 500, Mian–Chowla logra 20 elementos (210 sumas únicas) bajo el techo Erdős–Turán 28.0933."
+        "note_en": "At N = 500, greedy Mian–Chowla builds 20 elements (210 unique pairwise sums) under the Erdős–Turán ceiling 28.0894.",
+        "note_es": "En N = 500, Mian–Chowla logra 20 elementos (210 sumas únicas) bajo el techo Erdős–Turán 28.0894."
       },
       "boundary_poke": {
         "title_en": "Insert a duplicate pairwise sum a+b = c+d",
@@ -1770,7 +1770,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 728,
-      "ty": 350,
+      "ty": 352,
       "qx": 418,
       "qy": 258
     },
@@ -1833,7 +1833,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 728,
-      "ty": 494,
+      "ty": 496,
       "qx": 412,
       "qy": 464
     },
@@ -1897,7 +1897,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 858,
-      "ty": 518,
+      "ty": 520,
       "qx": 858,
       "qy": 260
     },
@@ -1961,7 +1961,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 858,
-      "ty": 374,
+      "ty": 376,
       "qx": 718,
       "qy": 288
     },
@@ -2473,7 +2473,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 728,
-      "ty": 422,
+      "ty": 424,
       "qx": 124,
       "qy": 544
     },
@@ -2537,7 +2537,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 858,
-      "ty": 446,
+      "ty": 448,
       "qx": 412,
       "qy": 544
     },
@@ -2660,7 +2660,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 728,
-      "ty": 566,
+      "ty": 568,
       "qx": 272,
       "qy": 570
     },
@@ -2724,7 +2724,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 858,
-      "ty": 590,
+      "ty": 592,
       "qx": 124,
       "qy": 624
     },
@@ -2788,7 +2788,7 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 728,
-      "ty": 638,
+      "ty": 640,
       "qx": 488,
       "qy": 112
     },
@@ -2852,9 +2852,265 @@
       ],
       "territory": "spacetime_gravity",
       "tx": 858,
-      "ty": 662,
+      "ty": 664,
       "qx": 200,
       "qy": 144
+    },
+    {
+      "id": "t09",
+      "code": "T.09",
+      "domain": "physics",
+      "x": 146,
+      "y": 104,
+      "origin": "human_landmark",
+      "epistemic_state": "PROVED_MEASURED",
+      "representations": [
+        "P-MEAS",
+        "P-DERIV"
+      ],
+      "title_en": "A Horizon Rings Like a Bell",
+      "title_es": "Un horizonte suena como campana",
+      "short_en": "Ringdown",
+      "short_es": "Eco Kerr",
+      "summary_en": "Models Kerr black-hole quasinormal ringdown modes tied to gravitational-wave merger observations (GW150914, Abbott et al. 2016).",
+      "summary_es": "Modela los modos cuasinormales de un agujero negro de Kerr ligados a observaciones de ondas gravitacionales (GW150914).",
+      "href": "timegravity/t09/",
+      "primary_doi": "10.1103/PhysRevLett.116.061102",
+      "source_ref": "Abbott et al. (2016) · PRL · GW150914",
+      "checks": [
+        {
+          "type": "replicated_measurement",
+          "ref": "DOI 10.1103/PhysRevLett.116.061102"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t09/verify_t09_kerr_ringdown.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 36,
+        "checker_coverage": 86,
+        "note_en": "Fundamental mode frequencies match LIGO/Virgo observations; overtone spectroscopy precision remains active.",
+        "note_es": "Las frecuencias fundamentales coinciden con LIGO/Virgo; la espectroscopía de sobretonos sigue activa."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Drop damping term from ringdown",
+        "title_es": "Omitir el amortiguamiento del eco",
+        "shallow_claim_en": "A perturbed horizon rings forever without losing energy.",
+        "shallow_claim_es": "Un horizonte perturbado vibra para siempre sin perder energía.",
+        "defect_kind": "zero imaginary frequency",
+        "verifier_catches_en": "Zero damping breaks outgoing-wave boundary conditions and energy decay.",
+        "verifier_catches_es": "Amortiguamiento cero rompe la disipación de energía saliente.",
+        "cli_command": "python skills/timegravity/t09/verify_t09_kerr_ringdown.py --planted-defect"
+      },
+      "barrier_en": "",
+      "barrier_es": "",
+      "failures": [
+        {
+          "label_en": "Overtone tests need higher SNR",
+          "label_es": "Las pruebas de sobretonos requieren mayor señal/ruido",
+          "detail_en": "Separating subtle overtones demands next-generation detectors.",
+          "detail_es": "Separar sobretonos sutiles exige detectores de próxima generación."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 728,
+      "ty": 712,
+      "qx": 348,
+      "qy": 136
+    },
+    {
+      "id": "t10",
+      "code": "T.10",
+      "domain": "physics",
+      "x": 322,
+      "y": 456,
+      "origin": "human_landmark",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Page's Counting Argument",
+      "title_es": "El argumento de conteo de Page",
+      "short_en": "Page Curve",
+      "short_es": "Curva Page",
+      "summary_en": "Plots Don Page's unitary entanglement entropy turnover at halfway evaporation against Hawking's monotonically rising naive curve.",
+      "summary_es": "Grafica el giro unitario de entropía de Page a mitad de la evaporación frente a la curva creciente ingenua de Hawking.",
+      "href": "timegravity/t10/",
+      "primary_doi": "10.1007/JHEP09(2020)002",
+      "source_ref": "Penington (2020) · JHEP / Page (1993) · PRL",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1007/JHEP09(2020)002"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t10/verify_t10_page_curve.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 50,
+        "checker_coverage": 78,
+        "note_en": "Exact random-state average checks in Python; microscopic bulk-to-boundary decoding in 4D remains open.",
+        "note_es": "El promedio exacto se verifica en código; la decodificación microscópica en 4D sigue abierta."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Ignore subsystem Hilbert dimension cap",
+        "title_es": "Omitir el tope de dimensión del subsistema",
+        "shallow_claim_en": "Entanglement entropy keeps rising past half evaporation in a pure system.",
+        "shallow_claim_es": "La entropía sigue subiendo tras la mitad en un sistema puro.",
+        "defect_kind": "unitarity bound violation",
+        "verifier_catches_en": "Exceeding log(min(dA, dB)) fails the Page counting inequality.",
+        "verifier_catches_es": "Superar log(min(dA, dB)) falla la desigualdad de Page.",
+        "cli_command": "python skills/timegravity/t10/verify_t10_page_curve.py --planted-defect"
+      },
+      "barrier_en": "Full microscopic Lorentzian resolution of the black hole information paradox in 4D remains unresolved.",
+      "barrier_es": "La resolución microscópica completa en 4D sigue abierta.",
+      "failures": [
+        {
+          "label_en": "Toy models assume tractable saddles",
+          "label_es": "Los modelos simplificados asumen sillas tratables",
+          "detail_en": "Extending island formulas beyond lower-dimensional setups faces technical barriers.",
+          "detail_es": "Extender las fórmulas de islas más allá de baja dimensión enfrenta barreras técnicas."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 858,
+      "ty": 736,
+      "qx": 796,
+      "qy": 136
+    },
+    {
+      "id": "t11",
+      "code": "T.11",
+      "domain": "physics",
+      "x": 520,
+      "y": 456,
+      "origin": "human_landmark",
+      "epistemic_state": "CONJECTURE_PROPOSED",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "What Selects the World a Clock Sees?",
+      "title_es": "¿Qué selecciona el mundo que ve un reloj?",
+      "short_en": "Einselection",
+      "short_es": "Einselección",
+      "summary_en": "Examines environmental decoherence and pointer-state selection fading off-diagonal quantum interference terms.",
+      "summary_es": "Examina la decoherencia ambiental y la selección de estados clásicos que apagan la interferencia fuera de la diagonal.",
+      "href": "timegravity/t11/",
+      "primary_doi": "10.1038/nature02276",
+      "source_ref": "Zurek (2003) · RMP / Hornberger et al. · Nature",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1038/nature02276"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t11/verify_t11_einselection.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 42,
+        "checker_coverage": 76,
+        "note_en": "Decoherence suppresses interference smoothly; it does not by itself select a single classical outcome.",
+        "note_es": "La decoherencia suprime interferencia, pero no selecciona por sí sola un único resultado."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Zero out environmental coupling",
+        "title_es": "Anular el acoplamiento ambiental",
+        "shallow_claim_en": "An isolated density matrix spontaneously diagonalizes in position basis.",
+        "shallow_claim_es": "Una matriz de densidad aislada se diagonaliza sola en posición.",
+        "defect_kind": "unjustified pointer decay",
+        "verifier_catches_en": "Unitary evolution preserves purity Tr(rho^2) = 1 with zero off-diagonal decay.",
+        "verifier_catches_es": "La evolución unitaria conserva la pureza Tr(rho^2) = 1.",
+        "cli_command": "python skills/timegravity/t11/verify_t11_einselection.py --planted-defect"
+      },
+      "barrier_en": "Decoherence explains basis selection, not the single-outcome measurement problem.",
+      "barrier_es": "La decoherencia explica la base preferida, no el resultado único.",
+      "failures": [
+        {
+          "label_en": "Improper vs proper mixtures",
+          "label_es": "Mezclas impropias frente a propias",
+          "detail_en": "Tracing out an environment yields an apparent mixture rather than a physical collapse.",
+          "detail_es": "Trazar el entorno produce una mezcla aparente, no un colapso físico."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 728,
+      "ty": 784,
+      "qx": 488,
+      "qy": 216
+    },
+    {
+      "id": "t12",
+      "code": "T.12",
+      "domain": "physics",
+      "x": 696,
+      "y": 456,
+      "origin": "open_quest",
+      "epistemic_state": "OPEN_FRONTIER",
+      "representations": [
+        "P-DERIV",
+        "P-SIM"
+      ],
+      "title_en": "Two Clocks That Only Meet in Gravity",
+      "title_es": "Dos relojes que solo se encuentran en gravedad",
+      "short_en": "Dark Clock",
+      "short_es": "Reloj Oscuro",
+      "summary_en": "Explores how a passing dark-matter or gravitational pulse could leave a correlated drift across two otherwise uncoupled clocks.",
+      "summary_es": "Explora cómo un pulso gravitacional o de materia oscura dejaría una deriva correlacionada en dos relojes sin acoplamiento directo.",
+      "href": "timegravity/t12/",
+      "primary_doi": "10.1051/0004-6361/201833910",
+      "source_ref": "Planck Collaboration (2020) · A&A",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "DOI 10.1051/0004-6361/201833910"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/timegravity/t12/verify_t12_dark_clock.py"
+        }
+      ],
+      "verifier_gap": {
+        "search_signal": 62,
+        "checker_coverage": 58,
+        "note_en": "Correlation templates are clear; no confirmed non-gravitational dark-matter clock coupling has been observed.",
+        "note_es": "Las plantillas de correlación son claras; no se ha observado acoplamiento no gravitacional."
+      },
+      "squeeze": null,
+      "boundary_poke": {
+        "title_en": "Assume correlated drift from uncorrelated noise",
+        "title_es": "Suponer deriva correlacionada desde ruido independiente",
+        "shallow_claim_en": "Two independent random walks show persistent zero-lag cross-correlation.",
+        "shallow_claim_es": "Dos caminatas aleatorias independientes muestran correlación persistente.",
+        "defect_kind": "spurious correlation",
+        "verifier_catches_en": "Independent noise baselines average cross-correlation toward zero.",
+        "verifier_catches_es": "Las bases independientes promedian la correlación cruzada a cero.",
+        "cli_command": "python skills/timegravity/t12/verify_t12_dark_clock.py --planted-defect"
+      },
+      "barrier_en": "No direct dark-matter signal has been detected in atomic clock networks to date.",
+      "barrier_es": "No se ha detectado ninguna señal directa de materia oscura en redes de relojes.",
+      "failures": [
+        {
+          "label_en": "Null searches constrain coupling only",
+          "label_es": "Las búsquedas nulas solo acotan acoplamientos",
+          "detail_en": "Absence of blips tightens exclusion bounds without identifying particle properties.",
+          "detail_es": "La ausencia de pulsos estrecha cotas sin identificar la partícula."
+        }
+      ],
+      "territory": "spacetime_gravity",
+      "tx": 858,
+      "ty": 808,
+      "qx": 208,
+      "qy": 236
     }
   ],
   "edges": [
@@ -3208,6 +3464,42 @@
       "citation_ref": "DOI 10.1007/BF02345020",
       "note_en": "Extends redshift/clock-rate gradients to event-horizon surface gravity and temperature.",
       "note_es": "Extiende los gradientes de tiempo a la gravedad superficial y temperatura del horizonte."
+    },
+    {
+      "id": "e40",
+      "from": "t08",
+      "to": "t09",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1103/PhysRevLett.116.061102",
+      "note_en": "Links stationary horizon properties to perturbed Kerr ringdown observations.",
+      "note_es": "Conecta las propiedades del horizonte con los ecos cuasinormales observados."
+    },
+    {
+      "id": "e41",
+      "from": "t08",
+      "to": "t10",
+      "edge_type": "BOUNDS",
+      "citation_ref": "DOI 10.1007/JHEP09(2020)002",
+      "note_en": "Bounds Hawking radiation entropy growth by Page's unitary counting turnover.",
+      "note_es": "Acota la entropía de radiación de Hawking mediante el giro unitario de Page."
+    },
+    {
+      "id": "e42",
+      "from": "t07",
+      "to": "t11",
+      "edge_type": "REDUCES_TO",
+      "citation_ref": "DOI 10.1038/nature02276",
+      "note_en": "Links internal conditional clocks to environmental selection of classical pointer states.",
+      "note_es": "Conecta los relojes internos con la selección ambiental de estados clásicos."
+    },
+    {
+      "id": "e43",
+      "from": "t01",
+      "to": "t12",
+      "edge_type": "TRANSFERS_METHOD",
+      "citation_ref": "DOI 10.1051/0004-6361/201833910",
+      "note_en": "Applies shared gravitational potential sensing to networks of independent clocks.",
+      "note_es": "Aplica la detección del potencial gravitacional compartido a redes de relojes."
     }
   ],
   "quests": [
@@ -3367,7 +3659,7 @@
       "x": 16,
       "y": 336,
       "w": 302,
-      "h": 370,
+      "h": 530,
       "tone": "geometry",
       "glyph": "fa-glyph-geometry"
     },
@@ -3379,7 +3671,7 @@
       "x": 326,
       "y": 336,
       "w": 308,
-      "h": 370,
+      "h": 530,
       "tone": "analysis",
       "glyph": "fa-glyph-analysis"
     },
@@ -3391,7 +3683,7 @@
       "x": 642,
       "y": 282,
       "w": 302,
-      "h": 424,
+      "h": 584,
       "tone": "gravity",
       "glyph": "fa-glyph-gravity"
     }

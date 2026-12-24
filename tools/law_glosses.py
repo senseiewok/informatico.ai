@@ -78,6 +78,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "integrating decaying pore diffusivity over concrete age maps time-dependent chloride ingress onto a complementary error-function profile without dropping early-age transport",
         "es": "integrar la difusividad decreciente a lo largo de la edad del concreto lleva el ingreso de cloruros a un perfil de función error complementaria sin omitir el transporte temprano",
     },
+    "e18": {
+        "en": "the electricity a heat pump needs grows with the temperature lift, and everything above the Carnot floor equals outdoor temperature times the entropy made",
+        "es": "la electricidad de una bomba de calor crece con la subida de temperatura, y todo lo que excede el piso de Carnot es la temperatura exterior por la entropía creada",
+    },
     # Architecture (A.01 - A.14)
     "a01": {
         "en": "horizontal arch thrust grows with load and span squared over rise, and masonry stays in pure compression when the thrust line stays within the middle third",

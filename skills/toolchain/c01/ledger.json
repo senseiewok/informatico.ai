@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "work": "City Tool C.01 (rooftop-solar-yield): first-estimate calculator for annual alternating-current electricity output from grid-connected rooftop photovoltaic panels.",
+  "done_file": "done.md",
+  "done_sha256": "7692e34ec3f7f0d1ac9237b26f8ef880e9b55268bb53f85b5c1b99c3feceffab",
+  "sources_read": {
+    "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en": "entire PVGIS 5 User Manual web page (Sections 1 through 10.2, describing default version PVGIS 5.3), read on 2026-12-22; linked external pages and Huld et al. (2010) were not opened",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8492708/fullTextXML": "entire article JATS XML body (Abstract, Introduction, Results, Table 1, Discussion, Methods, Limitations) of Joshi et al. (2021), Nature Communications 12:5738 (CC BY 4.0), read on 2026-12-22; Supplementary Information PDF and Supplementary Tables 1-10 were not opened",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8760320/fullTextXML": "entire article JATS XML body (Abstract, Introduction, Materials and methods, Tables 1-4, Results and discussion, Conclusions) of Ozden (2022), Scientific Reports 12:746 (DOI 10.1038/s41598-021-04551-7, CC BY 4.0), read on 2026-12-22; Supplementary Tables A1-A2 were not opened",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906090/fullTextXML": "entire article JATS XML body and Tables 1-4 (Abstract, Sections 1-5) of Alyami et al. (2025), PLOS ONE 20(3):e0318786 (DOI 10.1371/journal.pone.0318786, CC BY 4.0), read on 2026-12-22; Supporting Information XLSX was not opened",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11623462/fullTextXML": "entire article JATS XML body and Tables 1-4 (Abstract, Sections 1-4) of Saputri, Robert & Akbar (2024), PLOS ONE 19(12):e0314922 (DOI 10.1371/journal.pone.0314922, CC BY 4.0), read on 2026-12-22; Supporting Information files were not opened"
+  },
+  "claims": [
+    {
+      "id": "pvgis-stc-and-peak-power",
+      "statement": "Under Standard Test Conditions (STC) — a constant 1000 W/m² (1.0 kW/m²) of solar irradiation in the plane of the array at an array temperature of 25 °C — declared peak power in kilowatt-peak is calculated from module area in m² and declared conversion efficiency in percent as power = area * efficiency / 100.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "European Commission Joint Research Centre, PVGIS 5 User Manual (Section 4.1, Installed peak power)",
+      "source": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "pvgis-losses-and-offgrid",
+      "statement": "For grid-connected PV systems, PVGIS gives a default value of 14% for overall system losses (cables, power inverters, dirt, occasional snow, and gradual multi-year power loss) separately from temperature and irradiance losses, assumes an 8% generic temperature power loss in temperate climates when technology-specific coefficients are not used, notes that restricted airflow behind building-integrated modules can raise module temperature by up to 15 °C at 1000 W/m², uses 2% of original system cost per year for maintenance in its LCOE option, and uses a conservative whole-system performance ratio of 0.67 for off-grid battery systems.",
+      "kind": "model_value",
+      "origin": "external",
+      "attributed_to": "European Commission Joint Research Centre, PVGIS 5 User Manual (Section 4.1 and Section 6 / 5.2 note vi)",
+      "source": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-user-manual_en"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "joshi-scaling-seasonality-cost",
+      "statement": "Joshi et al. (2021) state that 10 m² of rooftop area is required for 1 kWp at 10% thin-film panel efficiency, cite regional rooftop scaling factors of 0.30 for EU-27 (comparing 7,596.4 km² with Bódis et al.'s 7,935 km²) and 0.32 for the continental USA (comparing 8,827 km² with Gagnon et al.'s 8,130 km²) while noting no authoritative global country-wise rooftop scaling dataset exists, report ±40% monthly generation variability around the 183 TWh monthly mean in Western Europe (94 TWh to 255 TWh, lowest in winter), and report 2019 residential CAPEX of 840 to 3,874 $/kW (LCOE 40 to 280 $/MWh over 25 years) with upfront capital and lack of credit limiting uptake in lower-income countries.",
+      "kind": "model_value",
+      "origin": "external",
+      "attributed_to": "Siddharth Joshi, Shivika Mittal, Paul Holloway, Priyadarshi Ramprasad Shukla, Brian Ó Gallachóir, and James Glynn (2021), Nature Communications 12:5738",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8492708/fullTextXML",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8492708/fullTextXML"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "ozden-measured-plants",
+      "statement": "Across 5 years (2016–2020) of electricity-meter and irradiation records from 27 grid-connected PV power plants (<= 1 MWe) in seven Köppen-Geiger climate zones of Turkey, Ozden (2022) reports monthly average outdoor system efficiencies of 12% to 17% (30°/10° tilt), 12% to 16% (25° tilt), and 13% to 15% (20° tilt), full-year plant specific yields from 1,296.09 kWh/kWp (Kütahya-1, 2020, Csb climate, 1,395 kWh/m² horizontal irradiation) to 1,718.51 kWh/kWp (Sivas-2, 2020, Dsb climate, seasonal 30°/10° tilt; 1,600 kWh/m² horizontal irradiation in Nevşehir and 1,748.74 kWh/m² measured tilted in Nevşehir-3 Table 1), notes inverter clipping when DC rating exceeds AC rating by up to 20%, and cites prior field studies reporting an 84% global grid-connected performance ratio in a four-year desert-maritime plant evaluated under IEC 61724, 74.73% in semiarid tropical India, and 76.5% clear-day performance ratio in hot Saharan Algeria, with soiling losses from 0.03% after rain to 14.23% in dry dusty periods.",
+      "kind": "measured",
+      "origin": "external",
+      "attributed_to": "Talat Ozden (2022), Scientific Reports 12:746",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8760320/fullTextXML",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8760320/fullTextXML"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "alyami-module-and-thermal-losses",
+      "statement": "Simulating a code-compliant two-story residential building rooftop PV array with 19.5% efficient (430 W, 144-cell, -0.35%/°C power temperature coefficient in Table 2) monocrystalline silicon modules tilted at latitude (17° to 30°) facing south across five Saudi Arabian cities spanning four ASHRAE climate zones (0B to 3B, with both Najran and Riyadh in Zone 1B), Alyami et al. (2025) report simulated temperature and low-irradiance losses ranging from 8% to 15.4% separately from angular losses (2.47% to 2.71%) and spectral losses (0.84% to 1.36%), with annual generation between 49,810.29 kWh and 60,204.29 kWh.",
+      "kind": "model_value",
+      "origin": "external",
+      "attributed_to": "Saleh H. Alyami, Noman Ashraf, Fahad M. Alyami, and Ali Alhamami (2025), PLOS ONE 20(3):e0318786",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906090/fullTextXML",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11906090/fullTextXML"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "saputri-shading-and-roof-layout",
+      "statement": "In a PVSyst simulation feasibility study of Universitas Multimedia Nusantara Building C (an unconventional curved-facade tower) in Tangerang, Indonesia, Saputri, Robert & Akbar (2024) simulate 480 polycrystalline 290 Wp modules (139.2 kWp, four 30 kW inverters) across 798 m² of an approximately 1,000 m² unshaded tower roof (simulating 202 MWh/yr, or 3.98 kWh/kWp/day, payback 8.2 years without storage, valued only at daytime off-peak tariff because peak grid hours fall at 18:00–22:00) versus 180 modules across 299 m² of an ~400 m² ground-level parking roof shaded by nearby trees and buildings (simulating 64.5 MWh/yr, or 3.38 kWh/kWp/day, a 15% specific-yield drop from near shading).",
+      "kind": "model_value",
+      "origin": "external",
+      "attributed_to": "Fahmy Rinanda Saputri, Nicholas Robert, and Agie Maliki Akbar (2024), PLOS ONE 19(12):e0314922",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11623462/fullTextXML",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "source_quote",
+          "ref": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11623462/fullTextXML"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    },
+    {
+      "id": "lab-worked-example-arithmetic",
+      "statement": "For the worked example inputs (400 m² total roof area, 30% usable roof share, 1,600 kWh/(m²·yr) annual in-plane solar irradiation, 19.5% STC module efficiency, and 14.0% grid-connected balance-of-system loss), usable panel area is 400 * 0.30 = 120 m², installed peak power at 1.0 kW/m² STC is 120 * 0.195 = 23.4 kWp, ideal STC annual energy is 23.4 * 1,600 = 37,440 kWh/yr, effective performance ratio spans (1 - 0.154) * (1 - 0.14) = 0.72756 (72.756%, printed 72.8%) at the 15.4% hot-climate thermal/low-irradiance loss end to (1 - 0.08) * (1 - 0.14) = 0.7912 (79.12%, printed 79.1%) at the 8.0% temperate thermal loss end, and annual AC output spans 27,239.8464 kWh/yr (printed 27,240) to 29,622.528 kWh/yr (printed 29,623).",
+      "kind": "constructed",
+      "origin": "lab",
+      "standing": "open",
+      "checks": [
+        {
+          "type": "own_script",
+          "ref": "rooftop_solar_yield.py"
+        },
+        {
+          "type": "own_script",
+          "ref": "check_c01_rooftop_solar_yield.py"
+        }
+      ],
+      "headline": false,
+      "checked_on": "2026-12-22"
+    }
+  ]
+}

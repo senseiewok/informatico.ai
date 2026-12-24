@@ -1,0 +1,77 @@
+{
+  "scene": "stage0-vortex-street-preview",
+  "note": "Stage 0 grounding schema preview using strictly sourced(...) and invented(...) tags. Numerical vorticity export SHA-256 will be asserted before Stage 3 look-dev.",
+  "rows": [
+    {
+      "element": "studio fluid tank backdrop",
+      "shape": "invented(dark studio fluid plane with caustic floor)",
+      "color": "invented(neutral dark water glass)",
+      "size_or_scale": "invented(framing stage)",
+      "motion": "invented(subtle refractive caustic shimmer)"
+    },
+    {
+      "element": "guide light",
+      "shape": "invented(plain cyan-white light point, no face or vehicle)",
+      "color": "invented(#D6F6FF cyan-white, one job: guide light only)",
+      "size_or_scale": "invented(constant screen size)",
+      "motion": "invented(tracks stagnation point into wake)"
+    },
+    {
+      "element": "macro shallow-DOF camera",
+      "shape": "invented(macro lens framing with shallow depth of field)",
+      "color": "invented(no color)",
+      "size_or_scale": "invented(macro framing)",
+      "motion": "invented(slow drift downstream along shedding street)"
+    },
+    {
+      "element": "polished brass cylinder",
+      "shape": "invented(ideal circular cylinder boundary matching 2D solver geometry)",
+      "color": "invented(burnished polished brass, one job: cylinder obstacle only)",
+      "size_or_scale": "invented(dimensionless unit diameter D)",
+      "motion": "invented(stationary obstacle)"
+    },
+    {
+      "element": "clockwise indigo vorticity field",
+      "shape": "invented(Stage 0 preview placeholder; replaced in Stage 3 by hash-asserted 2D Chorin Navier-Stokes export vortex_street_field.zip)",
+      "color": "invented(deep indigo dye, one job: clockwise vorticity only)",
+      "size_or_scale": "invented(normalized vorticity contour mapping)",
+      "motion": "invented(Stage 0 preview placeholder; replaced in Stage 3 by hash-asserted solver frames in vortex_street_field.zip)"
+    },
+    {
+      "element": "counter-clockwise ochre vorticity field",
+      "shape": "invented(Stage 0 preview placeholder; replaced in Stage 3 by hash-asserted 2D Chorin Navier-Stokes export vortex_street_field.zip)",
+      "color": "invented(warm ochre-amber dye, one job: counter-clockwise vorticity only)",
+      "size_or_scale": "invented(normalized vorticity contour mapping)",
+      "motion": "invented(Stage 0 preview placeholder; replaced in Stage 3 by hash-asserted solver frames in vortex_street_field.zip)"
+    }
+  ],
+  "frames": {
+    "shot1_laminar": {
+      "elements": [
+        "studio fluid tank backdrop",
+        "guide light",
+        "macro shallow-DOF camera",
+        "polished brass cylinder",
+        "clockwise indigo vorticity field",
+        "counter-clockwise ochre vorticity field"
+      ]
+    },
+    "shot2_shedding": {
+      "elements": [
+        "studio fluid tank backdrop",
+        "guide light",
+        "macro shallow-DOF camera",
+        "polished brass cylinder",
+        "clockwise indigo vorticity field",
+        "counter-clockwise ochre vorticity field"
+      ]
+    },
+    "shot3_coda": {
+      "elements": [
+        "studio fluid tank backdrop",
+        "macro shallow-DOF camera",
+        "polished brass cylinder"
+      ]
+    }
+  }
+}

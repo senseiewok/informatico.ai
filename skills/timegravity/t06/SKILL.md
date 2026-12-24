@@ -28,8 +28,10 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T06-DIOSI1987` | PROPOSED | Diósi 1987, universal master equation | https://doi.org/10.1016/0375-9601(87)90681-5 |
 | `T06-PENROSE1996` | PROPOSED | Penrose 1996, gravity's role in state reduction | https://doi.org/10.1007/BF02105068 |
 | `T06-DONADI2021` | BOUND | Donadi et al. 2021, Gran Sasso underground test | https://doi.org/10.1038/s41567-020-1008-4 |
+| `T06-MAJORANA2022` | BOUND | MAJORANA Demonstrator 2022 with 2023 erratum; 2.54 Å in its own convention, about 0.87 Å in this page's | https://doi.org/10.1103/PhysRevLett.129.080401 |
 | `T06-XENONNT2026` | BOUND (young: SINGLE RESULT at most) | XENONnT 2026, PRL 136, 120201 | https://doi.org/10.1103/2jm3-4976 |
 | `T06-FEIN2019` | SINGLE RESULT | Fein et al. 2019, superposition beyond 25 kDa | https://doi.org/10.1038/s41567-019-0663-9 |
+| `T06-PEDALINO2026` | SINGLE RESULT | Pedalino et al. 2026, sodium clusters beyond 170 kDa | https://doi.org/10.1038/s41586-025-09917-9 |
 
 ## 3. Tool-neutral agent packet and security boundary (`security-runtime`)
 1. **Rebuild locally**: `python skills/timegravity/t06/make_t06.py`; standard library only; writes only under `src/timegravity/t06/files/`.

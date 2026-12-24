@@ -238,5 +238,71 @@ class CityToolPage(unittest.TestCase):
             builder.render_city_tool_page(t, {}, "en")
 
 
+class CityToolC01RooftopSolarYield(unittest.TestCase):
+    """Tests for City Tool C.01 (rooftop-solar-yield) per Section 4.6."""
+
+    def test_verifier_passes_and_fails_under_planted_defect(self) -> None:
+        import subprocess
+
+        verifier = ROOT / "skills" / "toolchain" / "c01" / "check_c01_rooftop_solar_yield.py"
+        ok = subprocess.run([sys.executable, str(verifier)], cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(ok.returncode, 0, ok.stderr or ok.stdout)
+
+        bad = subprocess.run(
+            [sys.executable, str(verifier), "--planted-defect"], cwd=str(ROOT), capture_output=True, text=True
+        )
+        self.assertNotEqual(bad.returncode, 0, "Verifier must fail under --planted-defect")
+        self.assertIn("FAIL:", bad.stderr)
+
+    def test_page_figures_equal_python_twin_and_show_a_range(self) -> None:
+        import re
+
+        tool = city_tools.CITY_TOOLS_BY_SLUG["c01"]
+        twin = builder._city_tool_twin(tool)
+        model = builder._city_tool_model(tool)
+        res = twin.estimate(dict(tool["worked_example"]), model)
+
+        low_txt = builder._fmt_num(res["low"])
+        high_txt = builder._fmt_num(res["high"])
+        self.assertNotEqual(low_txt, high_txt)
+        expected_range = f"{low_txt} – {high_txt} {res['unit']}"
+
+        for rel, boundary in (
+            ("toolchain/c01/index.html", BOUNDARY_EN),
+            ("es-mx/toolchain/c01/index.html", BOUNDARY_ES),
+        ):
+            html = (SRC / rel).read_text(encoding="utf-8")
+            self.assertIn(boundary, html, rel)
+            self.assertIn(expected_range, html, rel)
+            for st in res["steps"]:
+                self.assertIn(f"{builder._fmt_num(st['value'])} {st['unit']}", html, rel)
+            m = re.search(r"<output[^>]*\bdata-city-result\b[^>]*>(.*?)</output>", html, re.S)
+            self.assertIsNotNone(m, rel)
+            self.assertIn("–", m.group(1), rel)
+
+    def test_model_json_has_source_and_valid_range_for_every_coefficient(self) -> None:
+        model = json.loads((SRC / "toolchain" / "c01" / "files" / "model.json").read_text(encoding="utf-8"))
+        coeffs = model.get("coefficients", {})
+        self.assertGreaterEqual(len(coeffs), 1)
+        for cid, entry in coeffs.items():
+            self.assertTrue(str(entry.get("source_url", "")).startswith("https://"), cid)
+            self.assertTrue(bool(entry.get("source_label")), cid)
+            self.assertTrue(bool(entry.get("conditions")), cid)
+            self.assertIn("min", entry, cid)
+            self.assertIn("max", entry, cid)
+            self.assertLessEqual(entry["min"], entry["value"], cid)
+            self.assertLessEqual(entry["value"], entry["max"], cid)
+
+    def test_browser_module_has_no_extra_fetch_or_storage(self) -> None:
+        import re
+
+        mjs = (SRC / "toolchain" / "c01" / "files" / "rooftop-solar-yield.mjs").read_text(encoding="utf-8")
+        fetches = re.findall(r"\bfetch\s*\(([^)]*)\)", mjs)
+        self.assertEqual(fetches, ["modelUrl"])
+        self.assertIn('new URL("./model.json", import.meta.url)', mjs)
+        for forbidden in ("localStorage", "sessionStorage", "document.cookie", "innerHTML", "outerHTML"):
+            self.assertNotIn(forbidden, mjs)
+
+
 if __name__ == "__main__":
     unittest.main()

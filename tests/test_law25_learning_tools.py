@@ -14,12 +14,14 @@ sys.path.insert(0, str(ROOT / "tools"))
 from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
 
-def _slug_to_rel(slug: str) -> str:
-    prefix_map = {"e": "engineering", "a": "architecture", "p": "physics", "m": "math", "b": "bounties", "x": "toolchain"}
-    return f"{prefix_map[slug[0]]}/{slug}"
+def _slug_to_rel(slug: str) -> str | None:
+    if len(slug) == 3 and slug[0] in ("e", "a", "p", "m", "b", "x") and slug[1:].isdigit():
+        prefix_map = {"e": "engineering", "a": "architecture", "p": "physics", "m": "math", "b": "bounties", "x": "toolchain"}
+        return f"{prefix_map[slug[0]]}/{slug}"
+    return None
 
 
-PILOT_PAGES = [(s, _slug_to_rel(s)) for s in sorted(LAW25_PILOT_SLUGS)]
+PILOT_PAGES = [(s, r) for s in sorted(LAW25_PILOT_SLUGS) if (r := _slug_to_rel(s)) is not None]
 
 USTED_RE = re.compile(
     r"\b(usted|ustedes|vosotros|vuestro|vuestra|ordenador|fichero|grifo)\b",
@@ -71,7 +73,7 @@ def check_csp_js(src: str) -> list[str]:
 
 class Law25LearningToolsTests(unittest.TestCase):
     def test_pilot_metadata_schema_and_mexico_city_tu_form(self) -> None:
-        self.assertEqual(len(LAW25_PILOT_SLUGS), 81)
+        self.assertEqual(len(LAW25_PILOT_SLUGS), 116)
         self.assertTrue({"e01", "e06", "e17", "a01", "a07", "a17", "a18", "p01", "p13", "m01", "m12", "m19", "b01", "b06", "x01", "x08"}.issubset(LAW25_PILOT_SLUGS))
         for slug in sorted(LAW25_PILOT_SLUGS):
             entry = LEARNING_TOOLS_META[slug]

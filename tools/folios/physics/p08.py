@@ -33,7 +33,7 @@ FOLIO = {'category_code': 'P',
                 'opus': 'Review: numbers recomputed by hand from the stated law by an independent reviewer.',
                 'summary': 'REV 1.1 (Redated 2026-11-14): Grounding revision. The numbers printed in REV 1.0 did '
                            'not follow from the folio law: 245 nm gives 600 nm, not 588 nm, and the shift at 28° is '
-                           '−10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the colour '
+                           '−10.9 nm, not −24.2 nm. The film is now 240 nm read in second order, the color '
                            'descriptions match the computed wavelengths, and the page says that the law neglects '
                            'the half-wave phase shift on reflection. The interactive lab had its two sliders '
                            'swapped and is fixed.'},
@@ -110,9 +110,9 @@ FOLIO = {'category_code': 'P',
            'Stage 4 (Cook–Torrance Specular vs. Barragán Lambertian Limit): Low microfacet '
            "roughness (α_r = 0.04) concentrates metallic car highlights, while Barragán's calcite "
            'stucco (α_r = 0.88) scatters hue uniformly.'],
- 'subtitle': 'How transverse electromagnetic waves (λ ∈ [380, 780] nm) produce angle-dependent '
-             'color flop in TiO₂-mica automotive pearlescent finishes via Bragg interference vs. '
-             "angle-invariant serenity in Luis Barragán's mineral lime walls.",
+ 'subtitle': 'How transverse electromagnetic waves across visible wavelengths from 380 to 780 '
+             'nanometers produce angle-dependent color flop in titanium dioxide and mica automotive '
+             "pearlescent finishes via Bragg interference, contrasted with angle-invariant serenity in Luis Barragán's mineral lime walls.",
  'title': 'Electromagnetic Color Wave Physics: Bragg Thin-Film Interference, Gonioapparent '
           'Automotive Pearlescence & Barragán Stucco Optics',
  'volume': 4,
@@ -134,28 +134,34 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                       'wavelength-dependent Fresnel and interference color shifts.'},
  'act1_title': 'Act I — Color Is an Electromagnetic Wave: From Thomas Young & Bragg Interference '
                'to Automotive Pearlescent Lacquers & Barragán Stucco',
- 'act1_dropcap': 'In the first years of the nineteenth century the English physician and polymath Thomas Young argued before the Royal Society of London that light is a wave. Isaac Newton had favored tiny corpuscles; Young proposed that color is a periodic vibration, and he used interference, including measurements of the colored rings seen in thin films, to estimate the wavelengths of visible light. Violet was a rapid flutter scarcely four hundred nanometers from '
-                 'crest to crest, while deep red stretched out toward seven hundred nanometers. '
-                 'Six decades later, James Clerk Maxwell showed that these luminous undulations '
-                 'were oscillating electric and magnetic fields traveling across space, setting '
-                 'the stage for how modern coatings manipulate light.',
+ 'act1_dropcap': 'In the first years of the nineteenth century, the English physician and polymath '
+                 'Thomas Young argued before the Royal Society of London that light travels as a wave. '
+                 'Isaac Newton had favored streams of tiny corpuscles. Young proposed instead that '
+                 'color is a periodic vibration. Using measurements of the bright interference rings '
+                 'seen in thin films and narrow air gaps, he estimated the wavelengths of visible '
+                 'light. Violet was a rapid flutter scarcely four hundred nanometers from crest to '
+                 'crest, while deep red stretched toward seven hundred nanometers. Six decades later, '
+                 'James Clerk Maxwell showed that these luminous ripples are oscillating electric and '
+                 'magnetic fields moving through space. That insight turned thin transparent layers '
+                 'into optical instruments: alter the film thickness or tilt your gaze, and the '
+                 'reflected color shifts without a drop of dye.',
  'act1_body': 'Consider two iconic masterpieces of human color craft that sit at opposite poles of '
               'electromagnetic wave physics: an Italian pearlescent race-car silhouette and a '
               'sun-drenched Rosa Mexicano lime-stucco wall by Luis Barragán (Folio A.07). In a '
               'modern multi-layer automotive pearlescent coat, synthetic mica platelets coated '
-              'with a nanometric layer of high-index titanium dioxide (TiO2, refractive index n_f '
-              '= 2.45, thickness d_film ~ 180–320 nm) are suspended parallel to the curved '
-              "carbon-fiber bodywork. By the thin-film interference condition (Young, Fresnel),"
-              ' the optical path difference between waves reflecting '
-              'from the top and bottom of the TiO2 nanolayer is Delta_OPD = 2 d_film sqrt(n_f^2 - '
-              'sin^2(theta_i)). As a viewer walks past a curved car fender or watches an F1 car '
-              'corner, the incidence angle theta_i sweeps from 0 deg (normal) to 70 deg (grazing), '
-              'shifting the constructive interference peak lambda_peak toward shorter wavelengths '
-              "('blue-shift color flop') and coupling with Cook & Torrance's microfacet "
-              'Bidirectional Reflectance Distribution Function (BRDF, DOI 10.1145/357290.357293). '
-              "Conversely, Barragán's coarse volcanic-lime plaster intentionally destroys specular "
-              'coherence via random Mie/Kubelka–Munk cavity scattering, holding dominant hue '
-              'invariant across every viewing angle.',
+              'with a nanometric layer of high-index titanium dioxide (refractive index 2.45, '
+              'film thickness roughly 180 to 320 nanometers) lie suspended parallel to the curved '
+              'carbon-fiber bodywork. Under the thin-film interference condition worked out by '
+              'Young and Fresnel, the optical path difference between waves reflecting from the '
+              'top and bottom of that titanium dioxide nanolayer shrinks whenever the viewing '
+              'angle tilts away from straight-on toward grazing. As a viewer walks past a curved '
+              'car fender or watches a Formula 1 car corner, the incidence angle sweeps from zero '
+              'degrees to seventy degrees, shifting the constructive interference peak toward '
+              "shorter wavelengths ('blue-shift color flop') and coupling with Cook & Torrance's "
+              'microfacet Bidirectional Reflectance Distribution Function (BRDF, DOI '
+              "10.1145/357290.357293). Conversely, Barragán's coarse volcanic-lime plaster "
+              'intentionally destroys specular coherence via random Mie and Kubelka–Munk cavity '
+              'scattering, holding dominant hue invariant across every viewing angle.',
  'pullquote': '"Walk around a pearlescent sports car and its curved bodywork shifts from yellow-gold toward green because oblique viewing shrinks the Bragg optical path '
               'difference; walk past a Luis Barragán stucco wall and its hue stands still like a '
               'monument."',
@@ -186,7 +192,9 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
                  'light waves bouncing off the front and back of an ultra-thin transparent skin. '
                  'When the two reflections overlap with their wave crests in lockstep, they '
                  'amplify one vivid color while canceling out all others—shifting hue whenever you '
-                 'tilt your head.',
+                 'tilt your head. The analogy stops at the refractive index and backing: a soap '
+                 'bubble is water suspended in air, whereas automotive pearlescent paint bonds '
+                 'high-index titanium dioxide onto opaque mica flakes beneath a clearcoat.',
  'walkthrough': ['Experiment 1 (Automotive Gonioapparent Color Flop): Sweep Viewing Angle theta_i '
                  'from 0 deg (face-on normal view) to 68 deg (grazing fender horizon). Watch the '
                  'Bragg constructive interference wavelength lambda_peak shift blueward while '
@@ -269,30 +277,29 @@ LONGFORM_DATA = {'reading_time': '22 MIN READ',
         '            <text x="535" y="54" font-size="9.5" fill="var(--tp-verdigris)">Cook–Torrance '
         'Metallic Lobe</text>\n'
         '          </svg>',
- 'act1_plain_bridge': 'In plain words, think of light not as a steady beam, but as millions of '
-                      'tiny ripples moving across a pond. When white sunlight hits an object, '
-                      'waves of every color strike its surface together. Most objects have dyes or '
-                      'pigments that soak up certain colors and bounce back the rest. But nature '
-                      'and human craft have a far cleverer trick: structural color without any '
-                      'chemical dye. If you coat a microscopic mineral flake with an ultra-thin '
-                      'transparent glass-like film, light waves bounce off both the front face and '
-                      'the back face. When those two reflected ripples line up crest-to-crest, '
-                      'they boost each other into a dazzling pure color. Because the distance '
-                      'through that thin film changes depending on the angle you look from, the '
-                      'color shifts as you walk past. That is why a sports car fender ripples from gold toward green under the sun.',
- 'act1_stakes': "From Newton's colorful glass rings to modern dielectric mirrors, understanding "
-                'thin-film interference transformed our mastery of optics. Early classical optics '
-                'treated surfaces as flat geometric planes that simply reflected light according '
-                'to ray tracing. But when surface features shrink down to the scale of visible '
-                'wavelengths, ray optics fails completely. If a microscopic flake has non-uniform '
-                'thickness or excessive roughness, phase coherence across the wave packet '
-                'collapses into a dull gray haze. Modern automotive paints and architectural '
-                'coatings must navigate the knife-edge boundary between specular wave coherence '
-                'and diffuse scattering. If dielectric layer thickness drifts by fifteen nanometers, the model\'s second-order peak moves by about 37 nanometers, from gold toward yellow-green. Classical reflection models '
-                'cannot capture these subtle chromatic shifts without tracking phase addition '
-                'across multi-layer dielectric stacks. Mastering nanometer film tolerances and '
-                'microfacet angle distributions is therefore essential for both photorealistic '
-                'computer rendering and advanced optical manufacturing.',
+ 'act1_plain_bridge': 'Think of sunlight not as a rigid beam, but as ripples crossing a pond. White '
+                      'daylight carries ripples of every visible color at once. Most everyday surfaces '
+                      'rely on chemical dyes or pigments that soak up some colors and bounce back the '
+                      'rest. Structural color works differently. It needs no dye at all. Coat a '
+                      'microscopic mineral flake with an ultra-thin transparent film, and incoming '
+                      'light waves bounce off both the front face and the back face. When those two '
+                      'reflected ripples line up crest to crest, they reinforce one vivid hue while '
+                      'canceling the others. Because the wave path inside the film depends on your '
+                      'viewing angle, tilting your head changes which color survives. Walk past a '
+                      'curved pearlescent sports-car fender in bright sunlight, and that shifting path '
+                      'moves the sheen from warm gold toward green.',
+ 'act1_stakes': "From Newton's colorful glass rings to modern dielectric mirrors, thin-film "
+                'interference transformed optics. Classical optics treated surfaces as flat mirrors. '
+                'At visible wavelengths, ray tracing fails. If a microscopic flake carries uneven '
+                'thickness or rough facets, phase coherence across the wave packet collapses into a '
+                'dull gray haze. Modern automotive paints and architectural coatings therefore '
+                'navigate a razor-thin boundary between specular wave coherence and diffuse '
+                'scattering. Drift the dielectric thickness by fifteen nanometers, and the '
+                "model's second-order peak shifts by about 37 nanometers—moving from gold toward "
+                'yellow-green. No ray-based reflection model can capture these chromatic shifts '
+                'without tracking phase addition across stacked dielectric boundaries. Controlling '
+                'nanometer film tolerances and microfacet angle distributions thus anchors both '
+                'physically based computer rendering and precision optical manufacturing.',
  'act2_plain_primer': 'Let us examine how our two adjustment knobs shape this shimmering wave '
                       'behavior. The first knob is the Incident Viewing Angle. When you look at '
                       'the coated surface straight on, light passes deeply through the film before '
@@ -366,25 +373,25 @@ META_3D = ('Bragg Thin-Film Interference & Pearlescent Goniochromism',
 
 ES_TRANSLATION = {'title_es': 'Física de Ondas Electromagnéticas del Color: Interferencia de Bragg en Película '
              'Delgada, Perlado Automotriz y Óptica de Estuco de Barragán',
- 'subtitle_es': 'Cómo las ondas electromagnéticas transversales (λ ∈ [380, 780] nm) producen '
-                'cambio de color angular en pinturas automotrices de mica-TiO₂ frente a la '
+ 'subtitle_es': 'Cómo las ondas electromagnéticas transversales en longitudes de onda visibles '
+                'de 380 a 780 nanómetros producen cambio de color angular en acabados automotrices '
+                'perlados de dióxido de titanio y mica mediante interferencia de Bragg, frente a la '
                 'serenidad invariante de los muros de cal de Luis Barragán.',
  'why_es': 'Una pompa de jabón o la pluma de un colibrí no contienen tintes: sus colores '
            'iridiscentes nacen cuando las ondas de luz rebotan en las caras superior e inferior de '
            'una nanolámina transparente y suman sus crestas.',
  'bridge_es': 'La misma física de interferencia en película delgada es la que usa la interferometría para estimar el espesor de capas transparentes delgadas, como la película lagrimal. Este folio no realiza ni cita mediciones de ese tipo.',
- 'plain_es': 'En palabras sencillas, la luz no viaja como un rayo rígido, sino como diminutas olas '
-             'que avanzan por un estanque. La luz blanca del sol contiene olas de todos los '
-             'colores vibrando al mismo tiempo. La mayoría de los objetos que vemos a diario '
-             'tienen tintes o pigmentos químicos que absorben ciertos colores y rebotan el resto '
-             'hacia nuestros ojos. Sin embargo, la física del color estructural utiliza un truco '
-             'mucho más elegante: no necesita una sola gota de tinte. Al recubrir pequeñas '
-             'laminillas minerales transparentes con una capa nanométrica de óxido de titanio, las '
-             'ondas de luz rebotan tanto en la cara frontal como en la cara trasera de la '
-             'película. Si ambas ondas reflejadas coinciden cresta con cresta, se suman y crean un '
-             'color puro y brillante. Como el trayecto a través de esa película cambia según el '
-             'ángulo desde donde mires, el tono se transforma mágicamente al caminar junto al '
-             'auto, pasando de un dorado cálido hacia el verde.',
+ 'plain_es': 'Piensa en la luz del sol no como un rayo rígido, sino como olas que cruzan un '
+             'estanque. La luz blanca del día lleva olas de todos los colores visibles a la vez. '
+             'La mayoría de las superficies cotidianas dependen de tintes o pigmentos químicos que '
+             'absorben unos colores y reflejan el resto. El color estructural funciona de otra '
+             'manera. No necesita ni una gota de tinte. Recubre una laminilla mineral microscópica '
+             'con una película transparente ultrafina, y las ondas de luz rebotan tanto en la cara '
+             'frontal como en la trasera. Cuando esas dos olas reflejadas coinciden cresta con '
+             'cresta, refuerzan un matiz vivo y anulan los demás. Como el trayecto dentro de la '
+             'película depende del ángulo desde donde miras, inclinar la cabeza cambia el color '
+             'que sobrevive. Camina junto a la salpicadera curva de un auto deportivo perlado bajo '
+             'el sol, y ese cambio de trayecto desplaza el brillo del dorado cálido hacia el verde.',
  'deep_es': 'La física profunda del color electromagnético se basa en el equilibrio entre dos '
             'fenómenos: la interferencia constructiva de ondas en películas delgadas de Bragg y la '
             'dispersión difusa en microfacetas rugosas. El primer control ajusta el ángulo de '
@@ -397,21 +404,21 @@ ES_TRANSLATION = {'title_es': 'Física de Ondas Electromagnéticas del Color: In
             'esmalte automotriz alinea las laminillas para concentrar el brillo en un ángulo '
             'exacto, la rugosidad mineral del muro destruye la fase de las ondas, manteniendo un '
             'color constante y sereno bajo el sol.',
- 'act1_dropcap_es': 'A principios del siglo XIX, el médico y polímata inglés Thomas Young sostuvo ante la Royal Society de Londres que la luz es una onda. Isaac Newton había abogado por la existencia de diminutos corpúsculos; Young propuso que el color es una vibración periódica y utilizó la interferencia, incluyendo mediciones de los anillos de colores observados en películas delgadas, para estimar las longitudes de onda de la luz visible. El violeta era una oscilación rápida de apenas cuatrocientos nanómetros de cresta a cresta, mientras que el rojo profundo se extendía hacia los setecientos nanómetros. Seis décadas más tarde, James Clerk Maxwell demostró que estas ondulaciones luminosas eran campos eléctricos y magnéticos oscilantes que viajaban a través del espacio, sentando las bases de cómo los recubrimientos modernos manipulan la luz.',
- 'act1_body_es': "Consideremos dos ejemplos emblemáticos del arte humano del color que se sitúan en polos opuestos de la física de ondas electromagnéticas: la silueta de un auto de carreras italiano perlado y un muro de estuco de cal en Rosa Mexicano iluminado por el sol, obra de Luis Barragán (Folio A.07). En un recubrimiento automotriz perlado multicapa moderno, plaquetas de mica sintética recubiertas con una capa nanométrica de dióxido de titanio de alto índice (TiO2, índice de refracción n_f = 2.45, espesor d_film ~ 180–320 nm) se encuentran suspendidas paralelamente a la carrocería curva de fibra de carbono. Según la condición de interferencia de película delgada (Young, Fresnel), la diferencia de camino óptico entre las ondas que se reflejan en la parte superior e inferior de la nanocapa de TiO2 es Delta_OPD = 2 d_film sqrt(n_f^2 - sin^2(theta_i)). A medida que un observador camina junto a la salpicadera curva de un auto o ve un auto de F1 tomar una curva, el ángulo de incidencia theta_i varía de 0 deg (normal) a 70 deg (rasante), desplazando el pico de interferencia constructiva lambda_peak hacia longitudes de onda más cortas ('blue-shift color flop') y acoplándose con la Función de Distribución de Reflectancia Bidireccional (BRDF) de microfacetas de Cook & Torrance (DOI 10.1145/357290.357293). Por el contrario, el estuco grueso de cal volcánica de Barragán destruye intencionalmente la coherencia especular mediante la dispersión aleatoria de cavidades de Mie/Kubelka–Munk, manteniendo el tono dominante invariante desde cualquier ángulo de visión.",
- 'act1_stakes_es': 'Desde los anillos de vidrio coloridos de Newton hasta los espejos dieléctricos modernos, la comprensión de la interferencia de película delgada transformó nuestro dominio de la óptica. La óptica clásica temprana trataba las superficies como planos geométricos planos que simplemente reflejaban la luz según el trazado de rayos. Sin embargo, cuando las características de la superficie se reducen a la escala de las longitudes de onda visibles, la óptica de rayos deja de ser válida. Si una escama microscópica tiene un espesor no uniforme o una rugosidad excesiva, la coherencia de fase a través del paquete de ondas colapsa en una bruma gris opaca. Las pinturas automotrices y los recubrimientos arquitectónicos modernos deben navegar el límite crítico entre la coherencia de onda especular y la dispersión difusa. Si el espesor de la capa dieléctrica varía en quince nanómetros, el pico de segundo orden del modelo se desplaza aproximadamente 37 nanómetros, del dorado hacia el amarillo verdoso. Los modelos de reflexión clásicos no pueden capturar estos sutiles cambios cromáticos sin rastrear la suma de fases a través de pilas dieléctricas multicapa. Por lo tanto, dominar las tolerancias de película nanométricas y las distribuciones de ángulos de microfacetas es esencial tanto para el renderizado computacional fotorrealista como para la fabricación óptica avanzada.',
- 'pullquote_es': '"Camine alrededor de un auto deportivo perlado y su carrocería curva cambiará de amarillo dorado a verde porque la visión oblicua reduce la diferencia de camino óptico de Bragg; pase frente a un muro de estuco de Luis Barragán y su tono permanecerá inmóvil como un monumento."',
- 'act2_analogy_es': 'Piensa en una burbuja de jabón irisada flotando al sol o en las plumas iridiscentes de la garganta de un colibrí. Ninguna de las dos contiene una sola gota de tinta colorida. Sus colores brillantes y cambiantes provienen puramente de ondas de luz que rebotan en la parte frontal y posterior de una piel transparente ultrafina. Cuando las dos reflexiones se superponen con sus crestas de onda en fase, amplifican un color vívido mientras anulan todos los demás, cambiando el tono cada vez que inclinas la cabeza.',
- 'act2_plain_primer_es': "Analicemos cómo nuestros dos controles de ajuste moldean este comportamiento ondulatorio centelleante. El primer control es el Ángulo de Visión Incidente. Cuando observa la superficie recubierta de frente, la luz penetra profundamente en la película antes de rebotar, produciendo un tono base cálido, como un dorado intenso o ámbar. A medida que inclina su perspectiva hacia un ángulo rasante pronunciado a lo largo de la salpicadera de un auto, el camino a través de la película se acorta geométricamente, desplazando el color amplificado hacia longitudes de onda más cortas y frías, del dorado hacia el verde. El segundo control es el Espesor de la Película de Nano-Óxido. Aumentar el espesor de la capa de óxido transparente incrementa la distancia física de ida y vuelta dentro de la película, moviendo el pico inicial desde el ultravioleta, a través de toda la banda visible, hasta el infrarrojo a lo largo del rango del control. Juntos, estos dos controles determinan si una superficie pintada brilla con un efecto 'metallic flop' dramático o si dispersa la luz uniformemente en un acabado mate suave.",
+ 'act1_dropcap_es': 'A principios del siglo XIX, el médico y polímata inglés Thomas Young sostuvo ante la Royal Society de Londres que la luz viaja como una onda. Isaac Newton había favorecido corrientes de diminutos corpúsculos. Young propuso en cambio que el color es una vibración periódica. A partir de mediciones de los anillos brillantes de interferencia observados en películas delgadas y finas brechas de aire, estimó las longitudes de onda de la luz visible. El violeta era una oscilación rápida de apenas cuatrocientos nanómetros de cresta a cresta, mientras que el rojo profundo se extendía hacia los setecientos nanómetros. Seis décadas más tarde, James Clerk Maxwell mostró que estas ondulaciones luminosas son campos eléctricos y magnéticos oscilantes que se propagan por el espacio. Esa idea convirtió a las capas delgadas transparentes en instrumentos ópticos: cambia el espesor de la película o inclina la mirada, y el color reflejado vira sin una sola gota de tinte.',
+ 'act1_body_es': "Consideremos dos ejemplos emblemáticos del arte humano del color que se sitúan en polos opuestos de la física de ondas electromagnéticas: la silueta de un auto de carreras italiano perlado y un muro de estuco de cal en Rosa Mexicano iluminado por el sol, obra de Luis Barragán (Folio A.07). En un recubrimiento automotriz perlado multicapa moderno, plaquetas de mica sintética recubiertas con una capa nanométrica de dióxido de titanio de alto índice (índice de refracción 2.45, espesor cercano a 180 a 320 nanómetros) reposan suspendidas paralelamente a la carrocería curva de fibra de carbono. Bajo la condición de interferencia en película delgada formulada por Young y Fresnel, la diferencia de camino óptico entre las ondas que se reflejan en la cara superior e inferior de esa nanocapa de dióxido de titanio se acorta cuando el ángulo de observación se inclina desde la normal hacia una vista rasante. A medida que caminas junto a la salpicadera curva de un auto o ves un auto de Fórmula 1 tomar una curva, el ángulo de incidencia barre desde cero hasta setenta grados, desplazando el pico de interferencia constructiva hacia longitudes de onda más cortas ('blue-shift color flop') y acoplándose con la Función de Distribución de Reflectancia Bidireccional (BRDF) de microfacetas de Cook & Torrance (DOI 10.1145/357290.357293). Por el contrario, el estuco grueso de cal volcánica de Barragán destruye intencionalmente la coherencia especular mediante la dispersión aleatoria de cavidades de Mie y Kubelka–Munk, manteniendo el tono dominante invariante desde cualquier ángulo de visión.",
+ 'act1_stakes_es': 'Desde los anillos de vidrio coloridos de Newton hasta los espejos dieléctricos modernos, la interferencia en película delgada transformó la óptica. La óptica clásica trataba las superficies como espejos planos. En la escala de las longitudes de onda visibles, el trazado de rayos falla. Si una laminilla microscópica presenta un espesor irregular o facetas rugosas, la coherencia de fase del paquete de ondas colapsa en una bruma gris opaca. Por ello, las pinturas automotrices y los recubrimientos arquitectónicos modernos recorren una frontera estrecha entre la coherencia especular y la dispersión difusa. Basta variar el espesor dieléctrico en quince nanómetros para que el pico de segundo orden del modelo se desplace unos 37 nanómetros, del dorado hacia el amarillo verdoso. Ningún modelo basado en rayos puede capturar estos desplazamientos cromáticos sin rastrear la suma de fases a través de fronteras dieléctricas apiladas. Controlar las tolerancias nanométricas de la película y la distribución angular de microfacetas sustenta tanto el renderizado físico por computadora como la fabricación óptica de precisión.',
+ 'pullquote_es': '"Camina alrededor de un auto deportivo perlado y su carrocería curva cambiará de amarillo dorado hacia verde porque la visión oblicua reduce la diferencia de camino óptico de Bragg; pasa frente a un muro de estuco de Luis Barragán y su tono permanecerá inmóvil como un monumento."',
+ 'act2_analogy_es': 'Piensa en una burbuja de jabón irisada flotando al sol o en las plumas iridiscentes de la garganta de un colibrí. Ninguna de las dos contiene una sola gota de tinta colorida. Sus colores brillantes y cambiantes provienen puramente de ondas de luz que rebotan en la parte frontal y posterior de una piel transparente ultrafina. Cuando las dos reflexiones se superponen con sus crestas de onda en fase, amplifican un color vívido mientras anulan todos los demás, cambiando el tono cada vez que inclinas la cabeza. La analogía termina en el índice de refracción y el soporte: una pompa de jabón es agua suspendida en el aire, mientras que la pintura automotriz perlada deposita óxido de titanio de alto índice sobre laminillas opacas de mica bajo un barniz transparente.',
+ 'act2_plain_primer_es': "Analicemos cómo nuestros dos controles de ajuste moldean este comportamiento ondulatorio centelleante. El primer control es el Ángulo de Visión Incidente. Cuando observas la superficie recubierta de frente, la luz penetra profundamente en la película antes de rebotar, produciendo un tono base cálido, como un dorado intenso o ámbar. A medida que inclinas tu perspectiva hacia un ángulo rasante pronunciado a lo largo de la salpicadera de un auto, el camino a través de la película se acorta geométricamente, desplazando el color amplificado hacia longitudes de onda más cortas y frías, del dorado hacia el verde. El segundo control es el Espesor de la Película de Nano-Óxido. Aumentar el espesor de la capa de óxido transparente incrementa la distancia física de ida y vuelta dentro de la película, moviendo el pico inicial desde el ultravioleta, a través de toda la banda visible, hasta el infrarrojo a lo largo del rango del control. Juntos, estos dos controles determinan si una superficie pintada brilla con un efecto 'metallic flop' dramático o si dispersa la luz uniformemente en un acabado mate suave.",
  'act2_intuition_es': "Para una escama de mica con recubrimiento dieléctrico de TiO2 de espesor d_film e índice de refracción n_f = 2.45 embebida en una capa transparente, este folio utiliza la condición simplificada lambda_peak(theta_i) = (2 / m) * d_film * sqrt(n_f^2 - sin^2(theta_i)), interpretada en segundo orden (m = 2). Se omite el desfase de media onda en la reflexión en el límite de alto índice; incluirlo reemplazaría m por m - 1/2 y desplazaría cada pico, por lo que las longitudes de onda aquí presentadas son valores de modelo y no una especificación del pigmento. Al aumentar el ángulo de visión theta_i de 0 deg a 65 deg, el cos(theta_t) disminuye, desplazando lambda_peak hacia el azul aproximadamente 42 nm para la película de 240 nm ('efecto flop gonioaparente'). Mientras tanto, la BRDF de Cook–Torrance f_r = k_d (rho / pi) + k_s (D_GGX * F_Fresnel * G_Smith) / (4 (n.l)(n.v)) separa el lóbulo de pigmento lambertiano invariante al ángulo (dominante en el estuco mineral de Barragán, rugosidad alpha_r = 0.88) del lóbulo especular nítido de microfacetas (dominante en las capas transparentes automotrices, alpha_r = 0.04). En el modelo de Cook–Torrance, la distribución de la pendiente de las microfacetas define la nitidez direccional de los brillos especulares y el término geométrico limita la reflectancia en ángulos rasantes. Los resolvedores espectrales abiertos como DedalusProject/dedalus (https://github.com/DedalusProject/dedalus, DOI 10.1103/PhysRevResearch.2.023068) son herramientas generales de PDE, y las referencias del folio fueron verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).",
- 'act2_deepening_es': 'Profundizando en las condiciones de contorno electromagnéticas, la reflexión de la luz a través de medios dieléctricos estratificados se rige por los coeficientes de Fresnel y el método de la matriz de transferencia. Cuando una onda electromagnética encuentra la interfaz entre la resina de la capa transparente (índice de refracción n = 1.50) y la plaqueta de dióxido de titanio (índice de refracción n = 2.45), la onda reflejada externamente experimenta un salto de fase de 180 grados. La onda reflejada internamente viaja dos veces a través de la nanocapa de alto índice, acumulando un retraso de fase de camino óptico. Un tratamiento completo suma ese salto al retraso del camino, lo que convierte la condición de número entero en una de semientero; el modelo interactivo del folio lo omite por simplicidad. Además, la función de distribución de microfacetas D_GGX de Cook–Torrance rige cuántas facetas especulares microscópicas están inclinadas hacia el semivector entre la luz solar incidente y el ojo del observador. Los factores de enmascaramiento geométrico por sombra evitan que las microfacetas se bloqueen entre sí en ángulos rasantes oblicuos. En un guardabarros automotriz de curvatura compuesta, la normal de la superficie se desplaza continuamente en el espacio, convirtiendo el término trigonométrico no lineal sqrt(n_f^2 - sin^2(theta_i)) en un gradiente dinámico y vivo de colores de interferencia.',
+ 'act2_deepening_es': 'Profundizando en las condiciones de contorno electromagnéticas, la reflexión de la luz a través de medios dieléctricos estratificados se rige por los coeficientes de Fresnel y el método de la matriz de transferencia. Cuando una onda electromagnética encuentra la interfaz entre la resina de la capa transparente (índice de refracción n = 1.50) y la plaqueta de dióxido de titanio (índice de refracción n = 2.45), la onda reflejada externamente experimenta un salto de fase de 180 grados. La onda reflejada internamente viaja dos veces a través de la nanocapa de alto índice, acumulando un retraso de fase de camino óptico. Un tratamiento completo suma ese salto al retraso del camino, lo que convierte la condición de número entero en una de semientero; el modelo interactivo del folio lo omite por simplicidad. Además, la función de distribución de microfacetas D_GGX de Cook–Torrance rige cuántas facetas especulares microscópicas están inclinadas hacia el semivector entre la luz solar incidente y el ojo del observador. Los factores de enmascaramiento geométrico por sombra evitan que las microfacetas se bloqueen entre sí en ángulos rasantes oblicuos. En una salpicadera automotriz de curvatura compuesta, la normal de la superficie se desplaza continuamente en el espacio, convirtiendo el término trigonométrico no lineal sqrt(n_f^2 - sin^2(theta_i)) en un gradiente dinámico y vivo de colores de interferencia.',
  'act4_human_ai_es': 'Los campos de radiancia neuronal y los sombreadores de óptica ondulatoria diferenciables ahora integran la interferencia exacta de la matriz de transferencia de Bragg y las BRDF de microfacetas de Cook–Torrance, permitiendo que los diseñadores automotrices y arquitectónicos inspeccionen muestras de pintura gonioaparente y fachadas minerales bajo domos de cielo reales antes de mezclar un solo gramo de pigmento.',
  'act4_deepening_es': 'En la visión computacional y la ciencia de materiales contemporáneas, los investigadores están combinando renderizadores de óptica ondulatoria diferenciables con campos de radiancia neuronal para resolver problemas de diseño óptico inverso. En lugar de adivinar las formulaciones de los pigmentos mediante un laborioso proceso de prueba y error, los algoritmos invierten la BRDF de Cook–Torrance y la matriz de transferencia de Bragg directamente a partir de capturas de cámara multiángulo. Las redes neuronales predicen la distribución exacta del espesor de las plaquetas y las estadísticas de orientación requeridas para coincidir con un objetivo de color iridiscente personalizado de un artista bajo una iluminación de cielo arbitraria. La pregunta fundamental en la óptica computacional es si se pueden diseñar películas de metamateriales multicapa sintéticas para producir un efecto flop de color multibanda no monotónico —cambiando de ámbar a violeta y regresando a esmeralda en ángulos específicos— sin depender de metales tóxicos pesados o la degradación del pigmento. Al integrar las ecuaciones de onda de Maxwell directamente en los canales de procesamiento gráfico, los diseñadores y arquitectos pueden optimizar acabados minerales sostenibles y recubrimientos automotrices reflectantes al sol antes de mezclar un solo gramo de material físico.',
  'disc_body_es': "El acoplamiento de la interferencia del camino óptico de película delgada de Bragg–Snell con la BRDF física de microfacetas de Cook & Torrance (ACM Trans. Graph. DOI 10.1145/357290.357293) explica por qué las nanoplaquetas de mica recubiertas de TiO2 en acabados de autos deportivos curvos desplazan el pico del modelo aproximadamente −42 nm entre 0° y 65° ('color flop'), mientras que los muros de cal y calcita porosos de Luis Barragán mantienen el matiz invariante en cualquier ángulo.",
  'steps_es': [
      'Etapa 1 (Paquete de onda electromagnética transversal de Maxwell): La luz blanca incidente del día transporta modos espectrales continuos λ ∈ [380, 780] nm a través del límite dieléctrico de la capa transparente.',
      'Etapa 2 (Suma de fase de película delgada de Bragg–Snell): Dentro de una nanocapa de TiO₂ de 240 nm (n_f = 2.45) sobre plaquetas de mica, la diferencia de camino óptico Δ_OPD = 2 d √(n_f² − sin²θ_i) = m λ selecciona, en segundo orden (m = 2) con incidencia normal, λ_peak = 588 nm.',
-     'Etapa 3 (Efecto flop de color desplazamiento al azul gonioaparente automotriz): El desplazamiento del ángulo de visión θ_i de 0° a 65° a lo largo de un guardabarros curvo reduce √(n_f² − sin²θ_i), desplazando λ_peak hacia el azul aproximadamente −42 nm para la película de 240 nm.',
+     'Etapa 3 (Efecto flop de color desplazamiento al azul gonioaparente automotriz): El desplazamiento del ángulo de visión θ_i de 0° a 65° a lo largo de una salpicadera curva reduce √(n_f² − sin²θ_i), desplazando λ_peak hacia el azul aproximadamente −42 nm para la película de 240 nm.',
      'Etapa 4 (Límite especular de Cook–Torrance vs. Lambertiano de Barragán): Una baja rugosidad de microfacetas (α_r = 0.04) concentra los brillos metálicos del auto, mientras que el estuco de calcita de Barragán (α_r = 0.88) dispersa el matiz uniformemente.',
  ],
  'rules_es': [
@@ -420,7 +427,7 @@ ES_TRANSLATION = {'title_es': 'Física de Ondas Electromagnéticas del Color: In
      'Descomponer la reflectancia de la superficie mediante la BRDF de Cook-Torrance f_r = k_d*(rho/pi) + k_s*(D_GGX * F_Schlick * G_Smith) / (4*(n.l)*(n.v)) para contrastar los recubrimientos metálicos especulares con el yeso mineral mate.',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Efecto flop gonioaparente automotriz): Desplaza el ángulo de visión theta_i de 0 deg (vista normal frontal) a 68 deg (horizonte rasante del guardabarros). Observa cómo la longitud de onda de interferencia constructiva de Bragg lambda_peak se desplaza hacia el azul mientras la reflectancia especular de Fresnel aumenta.',
+     'Experimento 1 (Efecto flop gonioaparente automotriz): Desplaza el ángulo de visión theta_i de 0 deg (vista normal frontal) a 68 deg (horizonte rasante de la salpicadera). Observa cómo la longitud de onda de interferencia constructiva de Bragg lambda_peak se desplaza hacia el azul mientras la reflectancia especular de Fresnel aumenta.',
      'Experimento 2 (Ajuste del espesor del nanorecubrimiento de TiO2): Arrastra el espesor del óxido dieléctrico d_film de 160 nm (pico del modelo cerca de 392 nm, violeta) a 310 nm (pico del modelo cerca de 760 nm, rojo profundo) e inspecciona el paquete de ondas electromagnéticas reflejadas.',
      'Experimento 3 (BRDF de perla automotriz vs. estuco de Barragán): Haz clic en las etapas 1 a 4 para comparar la suma de fase coherente de la película delgada de Bragg, los lóbulos especulares de microfacetas GGX de Cook–Torrance, la absorción de pigmento subsuperfacial de Mie y la dispersión lambertiana isotrópica de Barragán.',
  ],
@@ -436,7 +443,7 @@ ES_TRANSLATION = {'title_es': 'Física de Ondas Electromagnéticas del Color: In
      'threshold_fail': 'Cancelación de fase de microfacetas aleatorias que produce un acabado mate isotrópico',
  },
  'sidenote_1_es': {
-     'body': 'El guardabarros de curvatura compuesta de un auto deportivo desplaza las normales de la superficie n(x) a través de 90° en un solo vistazo, convirtiendo el término sin²θ_i de la condición de interferencia en una escultura viva de longitudes de onda cambiantes. Un muro plano de 12 metros de Luis Barragán tiene una normal de superficie constante, por lo que depende de los rebotes de cavidad difusa de Kubelka–Munk.',
+     'body': 'La salpicadera de curvatura compuesta de un auto deportivo desplaza las normales de la superficie n(x) a través de 90° en un solo vistazo, convirtiendo el término sin²θ_i de la condición de interferencia en una escultura viva de longitudes de onda cambiantes. Un muro plano de 12 metros de Luis Barragán tiene una normal de superficie constante, por lo que depende de los rebotes de cavidad difusa de Kubelka–Munk.',
      'kicker': 'NOTA LATERAL P.08-A · POR QUÉ LAS CARROCERÍAS CURVAS AMAN EL EFECTO FLOP GONIOAPARENTE MIENTRAS QUE LOS MUROS AMAN EL ACABADO MATE',
  },
  'sidenote_2_es': {

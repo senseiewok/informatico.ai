@@ -23,6 +23,7 @@ import build_longform_folios as B  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 
 RESEARCH = ROOT / "src"
 PLATES_DIR = RESEARCH / "plates"
@@ -1288,6 +1289,338 @@ def generate_essay_plates() -> dict[str, str]:
     p16_bytes = _encode_png(w, h, b16)
     (PLATES_DIR / "essay16.png").write_bytes(p16_bytes)
     hashes["essay16"] = hashlib.sha256(p16_bytes).hexdigest()[:8]
+
+    # Plate 17: essay17.png (Impedance Mismatch, Quarter-Wave Matching & Periodic Bragg Bandgaps: zero text, Okabe-Ito triptych)
+    b17 = _make_canvas(w, h, stone)
+    _fill_rect(b17, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b17, w, h, 618, 36, 1164, 594, vellum)
+    _draw_line(b17, w, h, 600, 54, 600, 576, 3.0, ink, 0.85)
+
+    # Left panel: Lossless slab T(delta) between Z1=1, Z2=9 over delta/pi in [0, 1]
+    ix0, ix1, iy0, iy1 = 92.0, 544.0, 96.0, 534.0
+    for gx in range(168, 540, 75):
+        _draw_line(b17, w, h, float(gx), iy0, float(gx), iy1, 1.0, rule, 0.55)
+    for gy in range(150, 530, 76):
+        _draw_line(b17, w, h, ix0, float(gy), ix1, float(gy), 1.0, rule, 0.55)
+    _draw_line(b17, w, h, ix0, iy1, ix1, iy1, 2.6, ink, 0.9)
+    _draw_line(b17, w, h, ix0, iy0, ix0, iy1, 2.6, ink, 0.9)
+
+    def _ipx(u: float) -> float:
+        return ix0 + u * (ix1 - ix0)
+
+    def _ipy(tv: float) -> float:
+        return iy1 - max(0.0, min(1.0, tv)) * (iy1 - iy0)
+
+    # Bare interface reference T0 = 0.36 and quarter-wave vertical guide delta/pi = 0.5
+    y_bare = _ipy(0.36)
+    x_qw = _ipx(0.5)
+    for dx_i in range(int(ix0), int(ix1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_bare, float(min(ix1, dx_i + 9)), y_bare, 2.2, ink, 0.50)
+    for dy_i in range(int(iy0), int(iy1), 16):
+        _draw_line(b17, w, h, x_qw, float(dy_i), x_qw, float(min(iy1, dy_i + 9)), 2.0, ink, 0.45)
+
+    for zm_v, col_z, lw_z in ((3.0, oi_green, 4.8), (5.0, oi_blue, 4.2), (10.0, oi_vermillion, 4.0)):
+        prev_pt = None
+        for step_i in range(140):
+            u = step_i / 139.0
+            dl = u * math.pi
+            c2 = math.cos(dl) ** 2
+            s2 = math.sin(dl) ** 2
+            den = 100.0 * c2 + ((zm_v + 9.0 / zm_v) ** 2) * s2
+            tv = 36.0 / den
+            pt = (_ipx(u), _ipy(tv))
+            if prev_pt is not None:
+                _draw_line(b17, w, h, prev_pt[0], prev_pt[1], pt[0], pt[1], lw_z, col_z, 0.94)
+            prev_pt = pt
+
+    # Highlight quarter-wave markers (Zm=3, 5, 10) and half-wave reunion at (1.0, 0.36)
+    for mx, my, col_m in (
+        (x_qw, _ipy(1.0), oi_green),
+        (x_qw, _ipy(225.0 / 289.0), oi_blue),
+        (x_qw, _ipy(3600.0 / 11881.0), oi_vermillion),
+        (_ipx(1.0), y_bare, ink),
+    ):
+        _draw_disc(b17, w, h, mx, my, 11.0, vellum)
+        _draw_ring(b17, w, h, mx, my, 11.0, 3.6, col_m)
+        _draw_disc(b17, w, h, mx, my, 4.6, col_m)
+
+    # Right-top panel: Floquet half-trace tau(delta) for ZA=1, ZB=2 over delta/pi in [0, 1]
+    bx0, bx1, by_top, by_mid = 668.0, 1126.0, 82.0, 294.0
+    _fill_rect(b17, w, h, int(bx0), int(by_top), int(bx1), int(by_mid), stone, 0.45)
+    hw_u = math.asin(1.0 / 3.0) / math.pi
+    sb_x0 = bx0 + (0.5 - hw_u) * (bx1 - bx0)
+    sb_x1 = bx0 + (0.5 + hw_u) * (bx1 - bx0)
+    _fill_rect(b17, w, h, int(sb_x0), int(by_top), int(sb_x1), int(by_mid), oi_vermillion, 0.16)
+    _draw_line(b17, w, h, bx0, by_mid, bx1, by_mid, 2.2, ink, 0.85)
+    _draw_line(b17, w, h, bx0, by_top, bx0, by_mid, 2.2, ink, 0.85)
+
+    def _tau_y(tv: float) -> float:
+        return by_top + ((1.15 - tv) / 2.60) * (by_mid - by_top)
+
+    y_m1 = _tau_y(-1.0)
+    for dx_i in range(int(bx0), int(bx1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_m1, float(min(bx1, dx_i + 9)), y_m1, 2.2, oi_vermillion, 0.85)
+    prev_t = None
+    for step_i in range(120):
+        u = step_i / 119.0
+        dl = u * math.pi
+        tv = 1.0 - 2.25 * (math.sin(dl) ** 2)
+        px = bx0 + u * (bx1 - bx0)
+        py = _tau_y(tv)
+        if prev_t is not None:
+            _draw_line(b17, w, h, prev_t[0], prev_t[1], px, py, 4.4, oi_blue, 0.95)
+        prev_t = (px, py)
+    for u_m, tv_m, col_m in ((0.5 - hw_u, -1.0, oi_vermillion), (0.5, -1.25, oi_vermillion), (0.5 + hw_u, -1.0, oi_vermillion)):
+        px_m = bx0 + u_m * (bx1 - bx0)
+        py_m = _tau_y(tv_m)
+        _draw_disc(b17, w, h, px_m, py_m, 9.0, vellum)
+        _draw_ring(b17, w, h, px_m, py_m, 9.0, 3.0, col_m)
+        _draw_disc(b17, w, h, px_m, py_m, 3.8, col_m)
+
+    # Right-bottom panel: Bragg N=1,2,4 coherent spectra T_N(delta) vs. incoherent Stokes T=0.50
+    sy0, sy1 = 352.0, 548.0
+    _fill_rect(b17, w, h, int(sb_x0), int(sy0), int(sb_x1), int(sy1), oi_vermillion, 0.12)
+    _draw_line(b17, w, h, bx0, sy1, bx1, sy1, 2.4, ink, 0.9)
+    _draw_line(b17, w, h, bx0, sy0, bx0, sy1, 2.4, ink, 0.9)
+    y_stokes = sy1 - 0.50 * (sy1 - sy0)
+    for dx_i in range(int(bx0), int(bx1), 16):
+        _draw_line(b17, w, h, float(dx_i), y_stokes, float(min(bx1, dx_i + 9)), y_stokes, 2.2, oi_amber, 0.90)
+
+    def _bragg_t_curve(nb: int, dl: float, za_v: float = 1.0, zb_v: float = 2.0, z0_v: float = 1.0) -> float:
+        c = math.cos(dl)
+        s = math.sin(dl)
+        m00 = complex(c * c - (za_v / zb_v) * s * s, 0.0)
+        m01 = complex(0.0, (za_v + zb_v) * c * s)
+        m10 = complex(0.0, (1.0 / za_v + 1.0 / zb_v) * c * s)
+        m11 = complex(c * c - (zb_v / za_v) * s * s, 0.0)
+        tau = 0.5 * (m00 + m11).real
+        u_prev, u_curr = 0.0, 1.0
+        if nb == 1:
+            u_n1, u_n2 = 1.0, 0.0
+        else:
+            for _ in range(nb - 1):
+                u_prev, u_curr = u_curr, 2.0 * tau * u_curr - u_prev
+            u_n1, u_n2 = u_curr, u_prev
+        a00 = u_n1 * m00 - u_n2
+        a01 = u_n1 * m01
+        a10 = u_n1 * m10
+        a11 = u_n1 * m11 - u_n2
+        den = a00 + a01 / z0_v + a10 * z0_v + a11
+        return 4.0 / (abs(den) ** 2)
+
+    for nb_v, col_b, lw_b in ((1, oi_amber, 3.0), (2, oi_blue, 3.6), (4, oi_vermillion, 4.6)):
+        prev_b = None
+        for step_i in range(130):
+            u = step_i / 129.0
+            tv = _bragg_t_curve(nb_v, u * math.pi)
+            px = bx0 + u * (bx1 - bx0)
+            py = sy1 - max(0.0, min(1.0, tv)) * (sy1 - sy0)
+            if prev_b is not None:
+                _draw_line(b17, w, h, prev_b[0], prev_b[1], px, py, lw_b, col_b, 0.94)
+            prev_b = (px, py)
+    # Mark N=4 Bragg center (1024/66049 ~ 0.0155) and Stokes 0.50
+    x_mid_b = bx0 + 0.5 * (bx1 - bx0)
+    y_t4 = sy1 - (1024.0 / 66049.0) * (sy1 - sy0)
+    _draw_line(b17, w, h, x_mid_b, y_stokes, x_mid_b, y_t4, 4.6, oi_amber, 0.95)
+    for my_b, col_b in ((y_stokes, oi_amber), (y_t4, oi_vermillion)):
+        _draw_disc(b17, w, h, x_mid_b, my_b, 9.5, vellum)
+        _draw_ring(b17, w, h, x_mid_b, my_b, 9.5, 3.2, col_b)
+        _draw_disc(b17, w, h, x_mid_b, my_b, 4.2, col_b)
+
+    p17_bytes = _encode_png(w, h, b17)
+    (PLATES_DIR / "essay17.png").write_bytes(p17_bytes)
+    hashes["essay17"] = hashlib.sha256(p17_bytes).hexdigest()[:8]
+
+    # Plate 18: essay18.png (How to Trust This — 5-color studio palette triptych, zero baked text)
+    c_navy = (16, 25, 38)
+    c_alab = (230, 233, 238)
+    c_ice = (175, 198, 217)
+    c_amber = (232, 168, 85)
+    c_copper = (198, 123, 92)
+    b18 = _make_canvas(w, h, c_navy)
+    for px0, px1 in ((44, 388), (424, 776), (812, 1156)):
+        _fill_rect(b18, w, h, px0, 56, px1, 574, (24, 36, 54), 1.0)
+        _draw_line(b18, w, h, px0, 56, px1, 56, 2.0, c_ice, 0.45)
+        _draw_line(b18, w, h, px0, 574, px1, 574, 2.0, c_ice, 0.45)
+    dag_pts = [(116, 150), (316, 150), (116, 360), (316, 360), (216, 496)]
+    for u_i, v_i in ((0, 1), (0, 2), (1, 3), (2, 4), (3, 4)):
+        _draw_line(b18, w, h, dag_pts[u_i][0], dag_pts[u_i][1], dag_pts[v_i][0], dag_pts[v_i][1], 3.2, c_ice, 0.72)
+    for idx_n, (nx, ny) in enumerate(dag_pts):
+        col_n = c_alab if idx_n in (0, 4) else (c_amber if idx_n == 1 else c_copper)
+        _draw_disc(b18, w, h, nx, ny, 22.0, c_navy)
+        _draw_ring(b18, w, h, nx, ny, 22.0, 4.0, col_n)
+        _draw_disc(b18, w, h, nx, ny, 8.0, col_n)
+    cx0, cx1, cy0, cy1 = 468.0, 742.0, 116.0, 514.0
+    _draw_line(b18, w, h, cx0, cy1, cx1, cy1, 2.4, c_alab, 0.85)
+    _draw_line(b18, w, h, cx0, cy0, cx0, cy1, 2.4, c_alab, 0.85)
+    x_cut = cx0 + ((110.0 - 30.0) / 170.0) * (cx1 - cx0)
+    for yi in range(int(cy0), int(cy1), 16):
+        _draw_line(b18, w, h, x_cut, float(yi), x_cut, float(min(cy1, yi + 9)), 2.2, c_amber, 0.85)
+    prev_rk, prev_am = None, None
+    for si in range(90):
+        dp_v = 30.0 + (si / 89.0) * 170.0
+        px = cx0 + (si / 89.0) * (cx1 - cx0)
+        rk = ((110.0 - dp_v) / 110.0) ** 2 if dp_v < 110.0 else 0.0
+        am = math.exp(-math.pi * (((dp_v / 2.0 + 3.5) / 117.0) ** 2))
+        py_rk = cy1 - rk * (cy1 - cy0)
+        py_am = cy1 - am * (cy1 - cy0)
+        if prev_rk is not None:
+            _draw_line(b18, w, h, prev_rk[0], prev_rk[1], px, py_rk, 4.2, c_alab, 0.95)
+            _draw_line(b18, w, h, prev_am[0], prev_am[1], px, py_am, 3.6, c_copper, 0.92)
+        prev_rk, prev_am = (px, py_rk), (px, py_am)
+    for mx in range(862, 1110, 34):
+        _draw_line(b18, w, h, float(mx), 96.0, float(mx - 8), 462.0, 2.0, c_ice, 0.35)
+    for my in range(136, 444, 42):
+        _draw_line(b18, w, h, 844.0, float(my), 1124.0, float(my + 8), 1.8, c_ice, 0.32)
+    _draw_line(b18, w, h, 840.0, 486.0, 1128.0, 486.0, 3.0, c_ice, 0.78)
+    _draw_disc(b18, w, h, 1086.0, 204.0, 14.0, c_copper)
+    _draw_ring(b18, w, h, 1086.0, 204.0, 14.0, 2.5, c_alab)
+    _draw_disc(b18, w, h, 948.0, 332.0, 30.0, c_copper)
+    _draw_ring(b18, w, h, 948.0, 332.0, 30.0, 3.0, c_alab)
+    _draw_line(b18, w, h, 986.0, 286.0, 986.0, 378.0, 3.2, c_amber, 0.95)
+    _draw_disc(b18, w, h, 1112.0, 112.0, 10.0, c_amber)
+    p18_bytes = _encode_png(w, h, b18)
+    (PLATES_DIR / "essay18.png").write_bytes(p18_bytes)
+    hashes["essay18"] = hashlib.sha256(p18_bytes).hexdigest()[:8]
+
+    # Plate 19: essay19.png (Buckling, Imperfection Knockdown & Snap-Through Sieves: zero text, Okabe-Ito triptych)
+    b19 = _make_canvas(w, h, stone)
+    _fill_rect(b19, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b19, w, h, 610, 36, 1164, 304, vellum)
+    _fill_rect(b19, w, h, 610, 326, 1164, 594, vellum)
+    for rx0, ry0, rx1, ry1 in ((36, 36, 582, 594), (610, 36, 1164, 304), (610, 326, 1164, 594)):
+        _draw_line(b19, w, h, rx0, ry0, rx1, ry0, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx0, ry1, rx1, ry1, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx0, ry0, rx0, ry1, 2.0, rule, 0.9)
+        _draw_line(b19, w, h, rx1, ry0, rx1, ry1, 2.0, rule, 0.9)
+
+    # Left panel: Euler P_E = 1/(K*r_L)^2 (dashed) and empirical Rankine-Gordon P_RG (solid) over r_L in [0.5, 2.2]
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 82.0, 548.0
+    _draw_line(b19, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b19, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Yield ceiling P_y = 1.0 (at y corresponding to P = 1.0 on [0, 1.15] scale)
+    y_py = ly1 - (1.0 / 1.15) * (ly1 - ly0)
+    y_floor19 = ly1 - (0.60 / 1.15) * (ly1 - ly0)
+    for xi_d in range(int(lx0), int(lx1), 18):
+        _draw_line(b19, w, h, float(xi_d), y_py, float(min(lx1, xi_d + 10)), y_py, 2.0, rule, 0.85)
+        _draw_line(b19, w, h, float(xi_d), y_floor19, float(min(lx1, xi_d + 9)), y_floor19, 1.8, oi_amber, 0.72)
+    for kv, col_k, lw_k in ((0.5, oi_green, 4.2), (1.0, oi_blue, 4.4), (2.0, oi_vermillion, 4.2)):
+        prev_rg = None
+        prev_pe = None
+        for si in range(110):
+            rl = 0.5 + (si / 109.0) * 1.7
+            pe = 1.0 / ((kv * rl) ** 2)
+            prg = pe / (1.0 + pe)
+            px = lx0 + ((rl - 0.5) / 1.7) * (lx1 - lx0)
+            py = ly1 - (prg / 1.15) * (ly1 - ly0)
+            if pe <= 1.15:
+                py_pe = ly1 - (pe / 1.15) * (ly1 - ly0)
+                if prev_pe is not None and (si % 3 != 0):
+                    _draw_line(b19, w, h, prev_pe[0], prev_pe[1], px, py_pe, 2.2, col_k, 0.48)
+                prev_pe = (px, py_pe)
+            else:
+                prev_pe = None
+            if prev_rg is not None:
+                _draw_line(b19, w, h, prev_rg[0], prev_rg[1], px, py, lw_k, col_k, 0.94)
+            prev_rg = (px, py)
+    # Highlight 2x crossover gap at r_L = 1.0 (K = 1): naive min = 1.0 vs P_RG = 0.50
+    x_rl1 = lx0 + ((1.0 - 0.5) / 1.7) * (lx1 - lx0)
+    y_rg1 = ly1 - (0.5 / 1.15) * (ly1 - ly0)
+    y_rg_c = ly1 - (0.8 / 1.15) * (ly1 - ly0)
+    y_rg_cant = ly1 - (0.2 / 1.15) * (ly1 - ly0)
+    _draw_line(b19, w, h, x_rl1, y_py, x_rl1, y_rg1, 4.2, oi_amber, 0.92)
+    for my_p, col_p in ((y_rg_c, oi_green), (y_rg1, oi_blue), (y_rg_cant, oi_vermillion), (y_py, oi_amber)):
+        _draw_disc(b19, w, h, x_rl1, my_p, 10.0, vellum)
+        _draw_ring(b19, w, h, x_rl1, my_p, 10.0, 3.2, col_p)
+        _draw_disc(b19, w, h, x_rl1, my_p, 4.4, col_p)
+
+    # Right top panel: Koiter knockdowns over xi in [0, 0.25] (linear vs symmetric 2/3 vs asymmetric 1/2)
+    kx0, kx1, ky0, ky1 = 646.0, 1132.0, 62.0, 276.0
+    _draw_line(b19, w, h, kx0, ky1, kx1, ky1, 2.2, ink, 0.82)
+    _draw_line(b19, w, h, kx0, ky0, kx0, ky1, 2.2, ink, 0.82)
+    # Naive linear 1 - xi (amber dashed)
+    for si in range(0, 60, 2):
+        u0, u1 = si / 60.0, min(1.0, (si + 1.1) / 60.0)
+        x0_l, x1_l = kx0 + u0 * (kx1 - kx0), kx0 + u1 * (kx1 - kx0)
+        y0_l = ky1 - (1.0 - 0.25 * u0) * (ky1 - ky0)
+        y1_l = ky1 - (1.0 - 0.25 * u1) * (ky1 - ky0)
+        _draw_line(b19, w, h, x0_l, y0_l, x1_l, y1_l, 2.4, oi_amber, 0.85)
+    prev_sym, prev_asym = None, None
+    for si in range(110):
+        xi_v = (si / 109.0) * 0.25
+        px = kx0 + (xi_v / 0.25) * (kx1 - kx0)
+        # Symmetric 4*(1-lam)^3 = 27*(lam*xi)^2 via bisection on [0, 1]
+        if xi_v == 0.0:
+            lsym, lasym = 1.0, 1.0
+        else:
+            lo, hi = 0.0, 1.0
+            for _ in range(36):
+                mid = 0.5 * (lo + hi)
+                if 4.0 * (1.0 - mid) ** 3 > 27.0 * (mid * xi_v) ** 2:
+                    lo = mid
+                else:
+                    hi = mid
+            lsym = 0.5 * (lo + hi)
+            bb = 1.0 + 2.0 * xi_v
+            lasym = bb - math.sqrt(bb * bb - 1.0)
+        py_s = ky1 - lsym * (ky1 - ky0)
+        py_a = ky1 - lasym * (ky1 - ky0)
+        if prev_sym is not None:
+            _draw_line(b19, w, h, prev_sym[0], prev_sym[1], px, py_s, 4.0, oi_blue, 0.94)
+            _draw_line(b19, w, h, prev_asym[0], prev_asym[1], px, py_a, 4.2, oi_vermillion, 0.95)
+        prev_sym, prev_asym = (px, py_s), (px, py_a)
+    for xi_m, lam_m, col_m in ((1.0 / 26.0, 13.0 / 16.0, oi_blue), (1.0 / 80.0, 0.8, oi_vermillion), (0.125, 0.5, oi_vermillion)):
+        mx = kx0 + (xi_m / 0.25) * (kx1 - kx0)
+        my = ky1 - lam_m * (ky1 - ky0)
+        _draw_disc(b19, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b19, w, h, mx, my, 8.5, 2.8, col_m)
+        _draw_disc(b19, w, h, mx, my, 3.8, col_m)
+
+    # Right bottom panel: Shallow two-bar von Mises truss q(u) = u(u-1)(u-2) over u in [0, 2.25]
+    ax0, ax1, ay0, ay1 = 646.0, 1132.0, 354.0, 566.0
+    q_min, q_max_p = -0.50, 0.78
+    def _ay(qv: float) -> float:
+        return ay1 - ((qv - q_min) / (q_max_p - q_min)) * (ay1 - ay0)
+    def _ax(uv: float) -> float:
+        return ax0 + (uv / 2.25) * (ax1 - ax0)
+    y_zero19 = _ay(0.0)
+    _draw_line(b19, w, h, ax0, y_zero19, ax1, y_zero19, 2.0, ink, 0.72)
+    _draw_line(b19, w, h, ax0, ay0, ax0, ay1, 2.2, ink, 0.82)
+    u_st19 = 1.0 - 1.0 / math.sqrt(3.0)
+    u_ld19 = 1.0 + 2.0 / math.sqrt(3.0)
+    q_sn19 = 2.0 / (3.0 * math.sqrt(3.0))
+    # Shade kinetic energy release lobe DeltaPi = 3/4 between u_* and u_land
+    for si in range(96):
+        uv = u_st19 + (si / 95.0) * (u_ld19 - u_st19)
+        qv = uv * (uv - 1.0) * (uv - 2.0)
+        px = _ax(uv)
+        _draw_line(b19, w, h, px, _ay(q_sn19), px, _ay(qv), 3.6, oi_amber, 0.24)
+    # Horizontal dead-load snap jump line at q = q_snap
+    _draw_line(b19, w, h, _ax(u_st19), _ay(q_sn19), _ax(u_ld19), _ay(q_sn19), 3.2, oi_amber, 0.94)
+    # Finite-angle theta0 = 0.40 curve (verdigris) and shallow cubic (blue)
+    s0_04 = math.hypot(1.0, 0.40)
+    prev_sh, prev_fa = None, None
+    for si in range(120):
+        uv = (si / 119.0) * 2.25
+        q_sh = uv * (uv - 1.0) * (uv - 2.0)
+        su_04 = math.hypot(1.0, 0.40 * (1.0 - uv))
+        q_fa = (2.0 * q_sh) / (su_04 * s0_04 * (s0_04 + su_04))
+        px = _ax(uv)
+        py_sh = max(ay0, min(ay1, _ay(q_sh)))
+        py_fa = max(ay0, min(ay1, _ay(q_fa)))
+        if prev_sh is not None:
+            _draw_line(b19, w, h, prev_fa[0], prev_fa[1], px, py_fa, 3.0, oi_green, 0.85)
+            _draw_line(b19, w, h, prev_sh[0], prev_sh[1], px, py_sh, 4.2, oi_blue, 0.96)
+        prev_sh, prev_fa = (px, py_sh), (px, py_fa)
+    for uv_m, col_m in ((u_st19, oi_vermillion), (u_ld19, oi_amber)):
+        mx, my = _ax(uv_m), _ay(q_sn19)
+        _draw_disc(b19, w, h, mx, my, 9.0, vellum)
+        _draw_ring(b19, w, h, mx, my, 9.0, 3.0, col_m)
+        _draw_disc(b19, w, h, mx, my, 4.0, col_m)
+
+    p19_bytes = _encode_png(w, h, b19)
+    (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
+    hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -2460,6 +2793,257 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "impedance_bragg_sieve":
+        svg_aria_en = (
+            "Three-zone impedance matching and Bragg bandgap observatory: lossless slab transmittance T(delta) between "
+            "Z1 equals 1 and Z2 equals 9, Floquet half-trace tau(delta) stop-band dip, and periodic N-bilayer Bragg spectrum"
+        )
+        svg_aria_es = (
+            "Observatorio de tres zonas de impedancia y banda prohibida de Bragg: transmisión de lámina T(delta) entre "
+            "Z1 igual a 1 y Z2 igual a 9, semitraza de Floquet tau(delta) y espectro periódico de N bicapas de Bragg"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: static reference curves for geometric mean Zm=3 (verdigris) and live Zm=5 (prussian) over delta/pi in [0, 1]
+        qw_geom_pts, qw_live_pts = [], []
+        for idx_q in range(61):
+            u = idx_q / 60.0
+            dl = u * math.pi
+            c2 = math.cos(dl) ** 2
+            s2 = math.sin(dl) ** 2
+            qx = 32.0 + u * 228.0
+            tg = 36.0 / (100.0 * c2 + 36.0 * s2)
+            tl = 36.0 / (100.0 * c2 + ((5.0 + 9.0 / 5.0) ** 2) * s2)
+            qw_geom_pts.append(f"{qx:.1f},{250.0 - tg * 202.0:.1f}")
+            qw_live_pts.append(f"{qx:.1f},{250.0 - tl * 202.0:.1f}")
+        qw_geom_poly = " ".join(qw_geom_pts)
+        qw_live_poly = " ".join(qw_live_pts)
+
+        # Zone 2: Floquet half-trace tau(delta) for ZA=1, ZB=2 over delta/pi in [0, 1]
+        tau_pts = []
+        for idx_t in range(49):
+            u = idx_t / 48.0
+            tv = 1.0 - 2.25 * (math.sin(u * math.pi) ** 2)
+            tx = 304.0 + u * 232.0
+            ty = 42.0 + ((1.2 - max(-2.2, tv)) / 3.4) * 86.0
+            tau_pts.append(f"{tx:.1f},{ty:.1f}")
+        tau_poly = " ".join(tau_pts)
+
+        # Zone 3: Bragg spectrum T_N(delta) for default N=4, ZA=1, ZB=2, Z0=1
+        bragg_pts = []
+        for idx_b in range(61):
+            u = idx_b / 60.0
+            dl = u * math.pi
+            c = math.cos(dl)
+            s = math.sin(dl)
+            m00 = complex(c * c - 0.5 * s * s, 0.0)
+            m01 = complex(0.0, 3.0 * c * s)
+            m10 = complex(0.0, 1.5 * c * s)
+            m11 = complex(c * c - 2.0 * s * s, 0.0)
+            tau = 0.5 * (m00 + m11).real
+            u_p, u_c = 0.0, 1.0
+            for _ in range(3):
+                u_p, u_c = u_c, 2.0 * tau * u_c - u_p
+            a00 = u_c * m00 - u_p
+            a01 = u_c * m01
+            a10 = u_c * m10
+            a11 = u_c * m11 - u_p
+            den = a00 + a01 + a10 + a11
+            tb = 4.0 / (abs(den) ** 2)
+            bx = 304.0 + u * 232.0
+            by = 276.0 - min(1.0, max(0.0, tb)) * 88.0
+            bragg_pts.append(f"{bx:.1f},{by:.1f}")
+        bragg_poly = " ".join(bragg_pts)
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="impedance_bragg_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Quarter-Wave Matching &amp; Periodic Bragg Observatory · ES.17" data-es="Observatorio Interactivo de Cuarto de Onda y Banda de Bragg · ES.17">Interactive Quarter-Wave Matching &amp; Periodic Bragg Observatory · ES.17</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Quarter-Wave Geometric Mean (Z_m = √(Z₁Z₂)), Floquet Half-Trace &amp; N-Bilayer Bragg Stop Band" data-es="Media Geométrica de Cuarto de Onda (Z_m = √(Z₁Z₂)), Semitraza de Floquet y Banda de Bragg">Quarter-Wave Geometric Mean (Z_m = √(Z₁Z₂)), Floquet Half-Trace &amp; N-Bilayer Bragg Stop Band</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Lossless Slab T(δ) (Z₁ = 1, Z₂ = 9)" data-es="1 · Lámina T(δ) (Z₁ = 1, Z₂ = 9)">1 · Lossless Slab T(δ) (Z₁ = 1, Z₂ = 9)</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="146.0" y1="48" x2="146.0" y2="250" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="32" y1="177.3" x2="260" y2="177.3" stroke="var(--tp-rule)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <line x1="32" y1="68.2" x2="260" y2="68.2" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{qw_geom_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline data-ib-qw-curve points="{qw_live_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-ib-qw-dot cx="146.0" cy="92.7" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="qw_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="T = 0.7785 · R = 0.2215 (Z_m = 5.0)" data-es="T = 0.7785 · R = 0.2215 (Z_m = 5.0)">T = 0.7785 · R = 0.2215 (Z_m = 5.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Floquet Half-Trace τ(δ) &amp; Stop Band" data-es="2 · Semitraza τ(δ) y Banda Prohibida">2 · Floquet Half-Trace τ(δ) &amp; Stop Band</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-ib-sb-band x="394.9" y="42" width="50.2" height="86" fill="var(--tp-minium-soft)"/>
+          <line x1="304" y1="97.6" x2="536" y2="97.6" stroke="var(--tp-minium)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <polyline data-ib-tau-curve points="{tau_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <circle data-ib-tau-dot cx="420.0" cy="104.0" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="tau_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="τ = -1.250 (STOP BAND · Z_B/Z_A = 2)" data-es="τ = -1.250 (BANDA PROH. · Z_B/Z_A = 2)">τ = -1.250 (STOP BAND · Z_B/Z_A = 2)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Bragg T_N(δ) vs. Incoherent Stokes" data-es="3 · Bragg T_N(δ) vs. Stokes Incoherente">3 · Bragg T_N(δ) vs. Incoherent Stokes</text>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-ib-stokes-line x1="304" y1="232.0" x2="536" y2="232.0" stroke="var(--tp-sienna)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <polyline data-ib-bragg-curve points="{bragg_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-ib-bragg-dot cx="420.0" cy="274.6" r="5.2" fill="var(--tp-verdigris)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="bragg_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="T_4 = 0.0155 · Stokes = 0.500 (32.25×)" data-es="T_4 = 0.0155 · Stokes = 0.500 (32.25×)">T_4 = 0.0155 · Stokes = 0.500 (32.25×)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Matching layer impedance Z_m (between Z₁ = 1 and Z₂ = 9)" data-es="Impedancia de capa Z_m (entre Z₁ = 1 y Z₂ = 9)">Matching layer impedance Z_m (between Z₁ = 1 and Z₂ = 9)</span>
+            <strong data-cs-read="slab_zm" data-en="5.0 (arith. mean)" data-es="5.0 (media aritm.)">5.0 (arith. mean)</strong>
+            <input type="range" min="0.5" max="10.0" step="0.5" value="5.0" data-cs-input="slab_zm">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Phase thickness δ / π (0.50 = quarter-wave, 1.00 = half-wave)" data-es="Espesor de fase δ / π (0.50 = cuarto de onda, 1.00 = media onda)">Phase thickness δ / π (0.50 = quarter-wave, 1.00 = half-wave)</span>
+            <strong data-cs-read="phase_frac">0.50 π (λ/4)</strong>
+            <input type="range" min="0.00" max="1.00" step="0.05" value="0.50" data-cs-input="phase_frac">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Bragg bilayer count N (Z_A = 1, ambient Z₀ = 1)" data-es="Número de bicapas Bragg N (Z_A = 1, ambiente Z₀ = 1)">Bragg bilayer count N (Z_A = 1, ambient Z₀ = 1)</span>
+            <strong data-cs-read="bragg_n" data-en="4 (8 active faces)" data-es="4 (8 caras activas)">4 (8 active faces)</strong>
+            <input type="range" min="1" max="8" step="1" value="4" data-cs-input="bragg_n">
+          </label>
+          <button type="button" class="tp-cta" data-cs-zbmode="2" aria-pressed="false" data-en="Bragg Contrast: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cycle" data-es="Contraste Bragg: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cambiar">Bragg Contrast: Z_B / Z_A = 2 (R_single = 1/9) ⇄ Cycle</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Quarter-Wave Gate (T ≥ 0.90):" data-es="Compuerta Cuarto de Onda (T ≥ 0.90):">Quarter-Wave Gate (T ≥ 0.90):</span> <strong data-cs-read="qw_gate" data-en="T = 0.7785 &lt; 0.90 (FAIL · R = 22.15%)" data-es="T = 0.7785 &lt; 0.90 (FALLA · R = 22.15%)">T = 0.7785 &lt; 0.90 (FAIL · R = 22.15%)</strong></div>
+            <div><span data-en="Floquet Bandgap (|τ| &gt; 1):" data-es="Banda de Floquet (|τ| &gt; 1):">Floquet Bandgap (|τ| &gt; 1):</span> <strong data-cs-read="tau_gate" data-en="τ = -1.250 &lt; -1 (IN STOP BAND)" data-es="τ = -1.250 &lt; -1 (EN BANDA PROHIBIDA)">τ = -1.250 &lt; -1 (IN STOP BAND)</strong></div>
+            <div><span data-en="Bragg Mirror Gate (T_N ≤ 0.05):" data-es="Compuerta Espejo Bragg (T_N ≤ 0.05):">Bragg Mirror Gate (T_N ≤ 0.05):</span> <strong data-cs-read="bragg_gate" data-en="T_4 = 0.0155 ≤ 0.05 (PASS · 32.25× vs Stokes)" data-es="T_4 = 0.0155 ≤ 0.05 (PASA · 32.25× frente a Stokes)">T_4 = 0.0155 ≤ 0.05 (PASS · 32.25× vs Stokes)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Arithmetic-Mean / Incoherent-Stokes Defect" data-es="Alternar Defecto Media Aritmética / Stokes Incoherente">Toggle Arithmetic-Mean / Incoherent-Stokes Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
+    if kind == "buckling_snap_sieve":
+        svg_aria_en = (
+            "Three-zone elastic stability observatory: Euler and empirical Rankine-Gordon column curves, "
+            "Koiter symmetric and asymmetric imperfection knockdowns, and shallow two-bar arch snap-through S-curve"
+        )
+        svg_aria_es = (
+            "Observatorio de tres zonas de estabilidad elástica: curvas de Euler y Rankine-Gordon empírica, "
+            "abatimientos por imperfección de Koiter simétrico y asimétrico, y curva S de chasquido en arco somero"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Rankine-Gordon P_RG(r_L) for K=1 (live prussian) and K=1/2 reference (verdigris dashed) over r_L in [0.5, 2.2]
+        rg_cl_pts, rg_live_pts = [], []
+        for idx_r in range(55):
+            rl = 0.5 + (idx_r / 54.0) * 1.7
+            rx = 32.0 + ((rl - 0.5) / 1.7) * 228.0
+            pe_c = 1.0 / ((0.5 * rl) ** 2)
+            pe_p = 1.0 / (rl * rl)
+            prg_c = pe_c / (1.0 + pe_c)
+            prg_p = pe_p / (1.0 + pe_p)
+            rg_cl_pts.append(f"{rx:.1f},{250.0 - (prg_c / 1.1) * 202.0:.1f}")
+            rg_live_pts.append(f"{rx:.1f},{250.0 - (prg_p / 1.1) * 202.0:.1f}")
+        rg_cl_poly = " ".join(rg_cl_pts)
+        rg_live_poly = " ".join(rg_live_pts)
+
+        # Zone 2: Koiter symmetric 2/3 (prussian) and asymmetric 1/2 (minium) over xi in [0, 0.20]
+        ks_pts, ka_pts = [], []
+        for idx_k in range(51):
+            xi_v = (idx_k / 50.0) * 0.20
+            kx = 304.0 + (xi_v / 0.20) * 232.0
+            if xi_v == 0.0:
+                ls, la = 1.0, 1.0
+            else:
+                lo, hi = 0.0, 1.0
+                for _ in range(34):
+                    mid = 0.5 * (lo + hi)
+                    if 4.0 * (1.0 - mid) ** 3 > 27.0 * (mid * xi_v) ** 2:
+                        lo = mid
+                    else:
+                        hi = mid
+                ls = 0.5 * (lo + hi)
+                bb = 1.0 + 2.0 * xi_v
+                la = bb - math.sqrt(bb * bb - 1.0)
+            ks_pts.append(f"{kx:.1f},{128.0 - ls * 86.0:.1f}")
+            ka_pts.append(f"{kx:.1f},{128.0 - la * 86.0:.1f}")
+        ks_poly = " ".join(ks_pts)
+        ka_poly = " ".join(ka_pts)
+
+        # Zone 3: Shallow two-bar arch q(u) = u(u-1)(u-2) over u in [0, 2.20], q in [-0.45, 0.55] (zero clip)
+        arch_pts = []
+        for idx_a in range(61):
+            uv = (idx_a / 60.0) * 2.20
+            qv = uv * (uv - 1.0) * (uv - 2.0)
+            ax = 304.0 + (uv / 2.20) * 232.0
+            ay = 276.0 - ((max(-0.45, min(0.55, qv)) + 0.45) / 1.0) * 88.0
+            arch_pts.append(f"{ax:.1f},{ay:.1f}")
+        arch_poly = " ".join(arch_pts)
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="buckling_snap_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Elastic Stability, Koiter Knockdown &amp; Snap-Through Observatory · ES.19" data-es="Observatorio Interactivo de Pandeo, Koiter y Chasquido Súbito · ES.19">Interactive Elastic Stability, Koiter Knockdown &amp; Snap-Through Observatory · ES.19</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Euler 16× Support Span, Koiter Knockdown Laws &amp; Shallow-Arch Snap-Through (ΔΠ = 3/4)" data-es="Rango 16× de Euler, Leyes de Koiter y Chasquido de Arco Somero (ΔΠ = 3/4)">Euler 16× Support Span, Koiter Knockdown Laws &amp; Shallow-Arch Snap-Through (ΔΠ = 3/4)</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Euler &amp; Rankine–Gordon P_RG(r_L)" data-es="1 · Euler y Rankine–Gordon P_RG(r_L)">1 · Euler &amp; Rankine–Gordon P_RG(r_L)</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="66.4" x2="260" y2="66.4" stroke="var(--tp-rule)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="32" y1="139.8" x2="260" y2="139.8" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{rg_cl_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.0" stroke-dasharray="5 3"/>
+          <polyline data-bs-rg-curve points="{rg_live_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-bs-rg-dot cx="99.1" cy="158.2" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="col_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)" data-es="P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)">P_E = 1.000 · P_RG = 0.500 (K = 1, r_L = 1.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Koiter Knockdown λ_c(ξ)" data-es="2 · Abatimiento de Koiter λ_c(ξ)">2 · Koiter Knockdown λ_c(ξ)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="304" y1="50.6" x2="536" y2="50.6" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline points="{ks_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>
+          <polyline points="{ka_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.4" stroke-dasharray="4 2"/>
+          <circle data-bs-koiter-dot cx="350.4" cy="58.5" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="koiter_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="λ_c = 0.8082 (Sym 2/3 · ξ = 0.0400)" data-es="λ_c = 0.8082 (Sim 2/3 · ξ = 0.0400)">λ_c = 0.8082 (Sym 2/3 · ξ = 0.0400)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Arch Snap-Through q(u; θ₀)" data-es="3 · Chasquido de Arco q(u; θ₀)">3 · Arch Snap-Through q(u; θ₀)</text>
+          <line x1="304" y1="236.4" x2="536" y2="236.4" stroke="var(--tp-ink)" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line data-bs-jump-line x1="348.6" y1="202.5" x2="531.2" y2="202.5" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 2"/>
+          <polyline data-bs-arch-curve points="{arch_poly}" fill="none" stroke="var(--tp-verdigris)" stroke-width="2.6"/>
+          <circle data-bs-arch-dot cx="348.6" cy="202.5" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="arch_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)" data-es="q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)">q_max = 0.3849 · u_* = 0.423 (θ₀ = 0.00)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Column length ratio r_L = L / L₀ (P_y = P_{{E,0}} = 1)" data-es="Razón de largo r_L = L / L₀ (P_y = P_{{E,0}} = 1)">Column length ratio r_L = L / L₀ (P_y = P_{{E,0}} = 1)</span>
+            <strong data-cs-read="col_rl" data-en="1.00 (crossover)" data-es="1.00 (cruce)">1.00 (crossover)</strong>
+            <input type="range" min="0.50" max="2.20" step="0.10" value="1.00" data-cs-input="col_rl">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Koiter geometric imperfection ξ (0.000 to 0.200)" data-es="Imperfección geométrica de Koiter ξ (0.000 a 0.200)">Koiter geometric imperfection ξ (0.000 to 0.200)</span>
+            <strong data-cs-read="koiter_xi">0.0400 (4.00%)</strong>
+            <input type="range" min="0.000" max="0.200" step="0.0025" value="0.0400" data-cs-input="koiter_xi">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Two-bar truss initial rise slope θ₀ = h / L" data-es="Pendiente inicial de la armadura θ₀ = h / L">Two-bar truss initial rise slope θ₀ = h / L</span>
+            <strong data-cs-read="arch_theta" data-en="0.00 (shallow limit)" data-es="0.00 (límite somero)">0.00 (shallow limit)</strong>
+            <input type="range" min="0.00" max="0.40" step="0.05" value="0.00" data-cs-input="arch_theta">
+          </label>
+          <button type="button" class="tp-cta" data-cs-kmode="1" aria-pressed="false" data-en="Support: Pinned–Pinned (K = 1) ⇄ Cycle K" data-es="Apoyo: Articulada (K = 1) ⇄ Cambiar K">Support: Pinned–Pinned (K = 1) ⇄ Cycle K</button>
+          <button type="button" class="tp-cta" data-cs-koitermode="sym" aria-pressed="false" data-en="Koiter Mode: Symmetric 2/3-Power ⇄ Asymmetric 1/2" data-es="Modo Koiter: Simétrico 2/3 ⇄ Asimétrico 1/2">Koiter Mode: Symmetric 2/3-Power ⇄ Asymmetric 1/2</button>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (P_RG ≥ 0.60):" data-es="Compuerta 1 (P_RG ≥ 0.60):">Gate 1 (P_RG ≥ 0.60):</span> <strong data-cs-read="col_gate" data-en="P_RG = 0.500 &lt; 0.60 (FAIL · P_E = 1.000)" data-es="P_RG = 0.500 &lt; 0.60 (FALLA · P_E = 1.000)">P_RG = 0.500 &lt; 0.60 (FAIL · P_E = 1.000)</strong></div>
+            <div><span data-en="Gate 2 (λ_c ≥ 0.90):" data-es="Compuerta 2 (λ_c ≥ 0.90):">Gate 2 (λ_c ≥ 0.90):</span> <strong data-cs-read="koiter_gate" data-en="λ_c = 0.8082 &lt; 0.90 (FAIL · linear 0.9600)" data-es="λ_c = 0.8082 &lt; 0.90 (FALLA · lineal 0.9600)">λ_c = 0.8082 &lt; 0.90 (FAIL · linear 0.9600)</strong></div>
+            <div><span data-en="Gate 3 (q_max vs. q = 0.40):" data-es="Compuerta 3 (q_max vs. q = 0.40):">Gate 3 (q_max vs. q = 0.40):</span> <strong data-cs-read="arch_gate" data-en="q_max = 0.3849 &lt; 0.40 (SNAPS · u_land = 2.155)" data-es="q_max = 0.3849 &lt; 0.40 (SALTA · u_land = 2.155)">q_max = 0.3849 &lt; 0.40 (SNAPS · u_land = 2.155)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Naive Linear / Min-Cap Planted Defect" data-es="Alternar Defecto Lineal / Tope Mínimo Ingenuo">Toggle Naive Linear / Min-Cap Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -2503,6 +3087,63 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
             <div><span data-en="Kramers flux multiplier:" data-es="Multiplicador de flujo Kramers:">Kramers flux multiplier:</span> <strong data-cs-read="boost">20.1×</strong></div>
           </div>
           <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Perpetuum-Mobile Defect" data-es="Alternar Defecto de Móvil Perpetuo">Toggle Perpetuum-Mobile Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+    if kind == "trust_provenance_dag":
+        svg_aria = (
+            "Grafo interactivo de procedencia de cuatro compuertas y comparación Renkin frente a Amsden"
+            if is_es
+            else "Interactive four-gate provenance DAG and Renkin versus Amsden steric comparison"
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="trust_provenance_dag" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Provenance DAG &amp; Planted-Defect Sandbox · ES.18" data-es="Grafo de Procedencia y Simulador de Defectos Sembrados · ES.18">Interactive Provenance DAG &amp; Planted-Defect Sandbox · ES.18</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Four Deterministic Gates &amp; Renkin vs. Amsden Reconciliation" data-es="Cuatro Compuertas Deterministas y Conciliación Renkin frente a Amsden">Four Deterministic Gates &amp; Renkin vs. Amsden Reconciliation</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 250" role="img" aria-label="{svg_aria}">
+          <rect x="8" y="8" width="544" height="234" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <line x1="92" y1="68" x2="218" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <line x1="218" y1="68" x2="344" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <line x1="344" y1="68" x2="468" y2="68" stroke="var(--tp-ink)" stroke-width="2" stroke-opacity="0.5"/>
+          <rect data-cs-gate="grounding" x="30" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="87" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">1 · grounding</text>
+          <text data-cs-read="g1" x="87" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="negation" x="160" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="217" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">2 · word_gate</text>
+          <text data-cs-read="g2" x="217" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="coda" x="290" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="347" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">3 · coda_map</text>
+          <text data-cs-read="g3" x="347" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+          <rect data-cs-gate="chaina" x="420" y="42" width="114" height="50" rx="8" fill="var(--tp-vellum)" stroke="var(--tp-verdigris)" stroke-width="2.5"/>
+          <text x="477" y="64" text-anchor="middle" fill="var(--tp-ink)" font-size="11" font-weight="700">4 · 9DW9 Ch.A</text>
+          <text data-cs-read="g4" x="477" y="80" text-anchor="middle" fill="var(--tp-verdigris)" font-family="monospace" font-size="11">PASS</text>
+
+          <text x="24" y="132" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Renkin Rigid Cutoff (1 - d/ξ)² vs. Amsden Smooth Tail (ξ = 110 nm)" data-es="Corte Rígido Renkin (1 - d/ξ)² frente a Cola Suave Amsden (ξ = 110 nm)">Renkin Rigid Cutoff (1 - d/ξ)² vs. Amsden Smooth Tail (ξ = 110 nm)</text>
+          <rect x="24" y="146" width="260" height="18" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="renkin" x="24" y="146" width="0" height="18" rx="4" fill="var(--tp-prussian)"/>
+          <text data-cs-read="renkin" x="298" y="160" fill="var(--tp-ink)" font-family="monospace" font-size="12">Renkin: 0.0000</text>
+          <rect x="24" y="182" width="260" height="18" rx="4" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <rect data-cs-bar="amsden" x="24" y="182" width="103.1" height="18" rx="4" fill="var(--tp-minium)"/>
+          <text data-cs-read="amsden" x="298" y="196" fill="var(--tp-ink)" font-family="monospace" font-size="12">Amsden: 0.3964</text>
+          <text data-cs-read="receipt" x="24" y="226" fill="var(--tp-ink)" font-family="monospace" font-size="12">COMPOSITE RECEIPT: PASS (4/4 gates)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Comparison bead diameter d (nm, pore ξ = 110 nm)" data-es="Diámetro de esfera d (nm, poro ξ = 110 nm)">Comparison bead diameter d (nm, pore ξ = 110 nm)</span>
+            <strong data-cs-read="dia">120 nm</strong>
+            <input type="range" min="30" max="200" step="10" value="120" data-cs-input="dia">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Rigid throat (ξ − d):" data-es="Garganta rígida (ξ − d):">Rigid throat (ξ − d):</span> <strong data-cs-read="cpore">-10 nm (STALLED)</strong></div>
+            <div><span data-en="Lean 4 kernel axioms:" data-es="Axiomas Lean 4:">Lean 4 kernel axioms:</span> <strong>Quot.sound, propext</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-defect="untagged_mesh" aria-pressed="false" data-en="Plant Defect 1: Untagged Mesh" data-es="Sembrar Defecto 1: Malla Sin Etiqueta">Plant Defect 1: Untagged Mesh</button>
+          <button type="button" class="tp-cta" data-cs-defect="dropped_negation" aria-pressed="false" data-en="Plant Defect 2: Drop 'cannot'" data-es="Sembrar Defecto 2: Perder 'cannot'">Plant Defect 2: Drop 'cannot'</button>
+          <button type="button" class="tp-cta" data-cs-defect="omitted_coda_item" aria-pressed="false" data-en="Plant Defect 3: Omit Coda Layer" data-es="Sembrar Defecto 3: Omitir Capa Coda">Plant Defect 3: Omit Coda Layer</button>
+          <button type="button" class="tp-cta" data-cs-defect="bovine_pka_leak" aria-pressed="false" data-en="Plant Defect 4: Leak Bovine PKA-C" data-es="Sembrar Defecto 4: Filtrar PKA-C Bovina">Plant Defect 4: Leak Bovine PKA-C</button>
         </div>
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
@@ -2707,6 +3348,15 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
     plate_alt = f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
 
+    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
+        _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
+        lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
+        lt_poe = f'      <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
+        lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        lt_checks = f'      <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
+        lt_worked = f'      <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
 {B.render_masthead(rel_res, "physics", lang)}
@@ -2736,7 +3386,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 {jump_html}
       </nav>
 {render_predict_box(essay, is_es=is_es)}
-      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+{lt_depth}{lt_poe}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
         <header class="tp-pg-head">
           <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
           <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>
@@ -2748,7 +3398,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if is_es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
         <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
-      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}">
+{lt_gloss}{lt_checks}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
         <summary class="tp-deep-lab-summary">
           <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
           <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
@@ -2757,6 +3407,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 {render_instrument(essay, is_es=is_es)}
         </div>
       </details>
+{lt_worked}{lt_json}
       <section class="tp-folio-layout" aria-label="{aria_essay}">
         <div class="tp-prose">
 {render_sections(essay)}
@@ -2814,6 +3465,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
     cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
     cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
+    cards_m7 = render_essay_cards(essays[18:21], rel_res, is_es=is_es)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
@@ -2821,6 +3473,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
     aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
     aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
+    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Imperfecciones y Chasquido Súbito" if is_es else "Movement VII · Nonlinear Stability, Imperfection Knockdowns & Snap-Through"
 
     m2_section = ""
     if essays[3:6]:
@@ -2879,11 +3532,24 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m6_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack6}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16" data-es="Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia · ES.16">Movement VI · Damping Paradoxes, Critical Coupling &amp; Coupled Resonance · ES.16</p>
-        <h2 class="tp-h2" data-en="High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points" data-es="Cruce de Alta Frecuencia, Acoplamiento Crítico y Puntos Fijos del Absorbedor">High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points</h2>
+        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18" data-es="Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18">Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18</p>
+        <h2 class="tp-h2" data-en="Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema" data-es="Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable">Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m6}
+      </div>
+    </section>"""
+
+    m7_section = ""
+    if essays[18:21]:
+        m7_section = f"""
+    <section class="tp-issue-rack" aria-label="{aria_rack7}">
+      <div class="tp-section-head">
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19" data-es="Movimiento VII · Estabilidad No Lineal, Abatimientos de Koiter y Chasquido · ES.19">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19</p>
+        <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
+      </div>
+      <div class="tp-rack-grid">
+{cards_m7}
       </div>
     </section>"""
 
@@ -2899,14 +3565,15 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 16 Ensayos Independientes · Seis Movimientos y Verificación Formal">Featured Synthesis · 16 Standalone Essays · Six Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 19 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes." data-es="Dieciséis ensayos independientes en seis movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, y el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas y membranas biológicas a nanoescala.">Sixteen standalone essays in six movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, and Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecinueve ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="damping-paradox-resonance-sieve/" data-en="Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →" data-es="Leer Movimiento VI · ES.16 Paradojas de Amortiguamiento →">Read Movement VI · ES.16 Damping Paradoxes &amp; Absorbers →</a>
+        <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
+        <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>
@@ -2918,7 +3585,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       <div class="tp-rack-grid">
 {cards_m1}
       </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}
+    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}{m7_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -2942,8 +3609,8 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     es_hub = RESEARCH / B.ES_PREFIX.strip("/") / "essays"
     en_hub.mkdir(parents=True, exist_ok=True)
     es_hub.mkdir(parents=True, exist_ok=True)
-    (en_hub / "index.html").write_text(render_essays_hub(essays, catalog, "en"), encoding="utf-8")
-    (es_hub / "index.html").write_text(B.to_spanish_static(render_essays_hub(essays, catalog, "es")), encoding="utf-8")
+    (en_hub / "index.html").write_text(render_essays_hub(essays, catalog, "en"), encoding="utf-8", newline="\n")
+    (es_hub / "index.html").write_text(B.to_spanish_static(render_essays_hub(essays, catalog, "es")), encoding="utf-8", newline="\n")
     written += [en_hub / "index.html", es_hub / "index.html"]
 
     for es_doc in essays:
@@ -2952,8 +3619,8 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
         es_dir = es_hub / slug
         en_dir.mkdir(parents=True, exist_ok=True)
         es_dir.mkdir(parents=True, exist_ok=True)
-        (en_dir / "index.html").write_text(render_essay_page(es_doc, essays, catalog, "en"), encoding="utf-8")
-        (es_dir / "index.html").write_text(B.to_spanish_static(render_essay_page(es_doc, essays, catalog, "es")), encoding="utf-8")
+        (en_dir / "index.html").write_text(render_essay_page(es_doc, essays, catalog, "en"), encoding="utf-8", newline="\n")
+        (es_dir / "index.html").write_text(B.to_spanish_static(render_essay_page(es_doc, essays, catalog, "es")), encoding="utf-8", newline="\n")
         written += [en_dir / "index.html", es_dir / "index.html"]
     return written
 
@@ -2961,10 +3628,10 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
 def main() -> int:
     catalog = B.update_catalogs()
     written = write_essay_pages(catalog)
-    (RESEARCH / "index.html").write_text(B.render_hub_index(catalog), encoding="utf-8")
-    (RESEARCH / B.ES_PREFIX.strip("/") / "index.html").write_text(B.to_spanish_static(B.render_hub_index(catalog, "es")), encoding="utf-8")
-    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8")
-    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8")
+    (RESEARCH / "index.html").write_text(B.render_hub_index(catalog), encoding="utf-8", newline="\n")
+    (RESEARCH / B.ES_PREFIX.strip("/") / "index.html").write_text(B.to_spanish_static(B.render_hub_index(catalog, "es")), encoding="utf-8", newline="\n")
+    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8", newline="\n")
+    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8", newline="\n")
     print(f"PASS: Built {len(written)} Cross-Scale Essay pages (hub + {len(load_essays())} essays × EN/ES-MX) + {len(load_essays())} PNG plates + cover, sitemap.xml and llms.txt.")
     return 0
 

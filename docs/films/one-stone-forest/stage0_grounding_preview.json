@@ -1,0 +1,97 @@
+{
+  "scene": "stage0-one-stone-forest-preview",
+  "note": "Stage 0 grounding schema preview using strictly sourced(...) and invented(...) tags. Uniform nave span and schematic skyline are explicitly tagged invented(...).",
+  "rows": [
+    {
+      "element": "studio backdrop haze",
+      "shape": "invented(neutral dark studio void with capped volume density <= 0.008)",
+      "color": "invented(deep charcoal backdrop)",
+      "size_or_scale": "invented(framing stage volume)",
+      "motion": "invented(static ambient light)"
+    },
+    {
+      "element": "guide light",
+      "shape": "invented(plain cyan-white light point, no face or vehicle)",
+      "color": "invented(#D6F6FF cyan-white, one job: guide light only)",
+      "size_or_scale": "invented(constant screen size across shots)",
+      "motion": "invented(guided path along chain, ruling rods, and skyline)"
+    },
+    {
+      "element": "camera orbit and gravity flip",
+      "shape": "invented(oblique three-quarter camera path avoiding straight-on oculus eye readings)",
+      "color": "invented(no color)",
+      "size_or_scale": "invented(camera framing)",
+      "motion": "invented(180-degree gravity flip and oblique orbit)"
+    },
+    {
+      "element": "model nave span framing",
+      "shape": "invented(illustrative uniform span L = 15.0 m; no cited paper states one uniform Basílica nave span)",
+      "color": "invented(no color)",
+      "size_or_scale": "invented(illustrative 15.0 m model span)",
+      "motion": "invented(static reference frame)"
+    },
+    {
+      "element": "catenary hanging chains",
+      "shape": "sourced(doi:10.3763/asre.2006.4943 exact catenary y = a*[cosh(L / (2a)) - cosh(x / a)])",
+      "color": "invented(warm burnished brass, one job: tension cables only)",
+      "size_or_scale": "invented(illustrative chain link thickness on model span)",
+      "motion": "invented(gravity flip transition into compression)"
+    },
+    {
+      "element": "inverted compression stone arch",
+      "shape": "sourced(doi:10.3763/asre.2006.4943 inverted catenary thrust curve)",
+      "color": "invented(pale limestone ivory, one job: compression stone only)",
+      "size_or_scale": "invented(illustrative masonry voussoir depth)",
+      "motion": "invented(emerges cleanly as brass chain inverts)"
+    },
+    {
+      "element": "hyperboloid ruling rods",
+      "shape": "sourced(doi:10.1017/s1359135500003092 doubly-ruled one-sheet hyperboloid straight generators)",
+      "color": "invented(sunlit amber ruling lines, one job: straight generators only)",
+      "size_or_scale": "invented(illustrative circular hyperboloid model dimensions)",
+      "motion": "invented(sequential rod sweep forming curved vault surface)"
+    },
+    {
+      "element": "branching columns and vault ribs",
+      "shape": "invented(schematic inclined stone piers guided by doi:10.3763/asre.2006.4943)",
+      "color": "invented(pale limestone ivory, compression stone job)",
+      "size_or_scale": "invented(illustrative architectural study scale)",
+      "motion": "invented(static masonry)"
+    },
+    {
+      "element": "schematic eighteen-spire skyline",
+      "shape": "invented(schematic silhouette study of multi-spire composition; not a photogrammetry scan)",
+      "color": "invented(monochrome neutral stone after coda color drain)",
+      "size_or_scale": "invented(schematic skyline proportion)",
+      "motion": "invented(slow pullback and saturation drain)"
+    }
+  ],
+  "frames": {
+    "shot1_gravity_flip": {
+      "elements": [
+        "studio backdrop haze",
+        "guide light",
+        "camera orbit and gravity flip",
+        "model nave span framing",
+        "catenary hanging chains",
+        "inverted compression stone arch"
+      ]
+    },
+    "shot2_oblique_hyperboloid": {
+      "elements": [
+        "studio backdrop haze",
+        "guide light",
+        "camera orbit and gravity flip",
+        "hyperboloid ruling rods",
+        "branching columns and vault ribs"
+      ]
+    },
+    "shot3_skyline_coda": {
+      "elements": [
+        "studio backdrop haze",
+        "camera orbit and gravity flip",
+        "schematic eighteen-spire skyline"
+      ]
+    }
+  }
+}

@@ -846,16 +846,16 @@ def write_pages(catalog: dict | None = None) -> list[Path]:
     es_dir = RESEARCH / B.ES_PREFIX.strip("/") / "engineering" / C.SLUG
     en_dir.mkdir(parents=True, exist_ok=True)
     es_dir.mkdir(parents=True, exist_ok=True)
-    (en_dir / "index.html").write_text(render_page(catalog, "en"), encoding="utf-8")
-    (es_dir / "index.html").write_text(B.to_spanish_static(render_page(catalog, "es")), encoding="utf-8")
+    (en_dir / "index.html").write_text(render_page(catalog, "en"), encoding="utf-8", newline="\n")
+    (es_dir / "index.html").write_text(B.to_spanish_static(render_page(catalog, "es")), encoding="utf-8", newline="\n")
     return [en_dir / "index.html", es_dir / "index.html"]
 
 
 def main() -> int:
     catalog = B.update_catalogs()
     written = write_pages(catalog)
-    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8")
-    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8")
+    (RESEARCH / "sitemap.xml").write_text(B.render_research_sitemap(catalog), encoding="utf-8", newline="\n")
+    (RESEARCH / "llms.txt").write_text(B.render_llms_txt(catalog), encoding="utf-8", newline="\n")
     digest = hashlib.sha256(PLATE.read_bytes()).hexdigest()[:12]
     print(f"PASS: Built {C.CODE} ({len(written)} pages, EN + ES-MX), plate cc03.png ({digest}), sitemap.xml and llms.txt.")
     return 0
