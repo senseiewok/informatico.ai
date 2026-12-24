@@ -4710,6 +4710,15 @@
     "title": "Seeing Page Curves and Islands with Blinders On",
     "year": 2026
   },
+  "doi:10.48550/arxiv.2603.26075": {
+    "fetched": "2026-12-24",
+    "first_author": "Fabiano",
+    "found": true,
+    "journal": "arXiv",
+    "registry": "DataCite (preprint)",
+    "title": "Minimal noise in non-quantized gravity",
+    "year": 2026
+  },
   "doi:10.48550/arxiv.2605.18212": {
     "fetched": "2026-11-09",
     "first_author": "Murata",
@@ -4735,6 +4744,15 @@
     "journal": "arXiv",
     "registry": "DataCite (preprint)",
     "title": "Testing Gravitationally-Induced-Entanglement with Massive Particles and Quantum Clocks",
+    "year": 2026
+  },
+  "doi:10.48550/arxiv.2611.38148": {
+    "fetched": "2026-12-24",
+    "first_author": "Braccini",
+    "found": true,
+    "journal": "arXiv",
+    "registry": "DataCite (preprint)",
+    "title": "Millimetre-scale experiments can test the quantum nature of spacetime",
     "year": 2026
   },
   "doi:10.4995/vlc.2014.1829": {
@@ -8985,6 +9003,18 @@
     "total_smart_citations": 6,
     "unclassified": 0
   },
+  "scite:10.48550/arxiv.2603.26075": {
+    "citing_publications": 11,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
+    "found": true,
+    "mentioning": 19,
+    "retracted": false,
+    "supporting": 3,
+    "total_smart_citations": 22,
+    "unclassified": 0
+  },
   "scite:10.48550/arxiv.2605.18212": {
     "citing_publications": 0,
     "classification_provenance": "Scite ML citation classification",
@@ -9014,6 +9044,18 @@
     "classification_provenance": "Scite ML citation classification",
     "contrasting": 0,
     "fetched": "2026-11-09",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
+  },
+  "scite:10.48550/arxiv.2611.38148": {
+    "citing_publications": 8,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-24",
     "found": true,
     "mentioning": 0,
     "retracted": false,

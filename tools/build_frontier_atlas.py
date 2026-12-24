@@ -20,6 +20,7 @@ import build_longform_folios as B  # noqa: E402
 from check_frontier_atlas import validate_atlas  # noqa: E402
 
 ATLAS_DATE = "2026-12-01"
+ATLAS_MODIFIED = "2026-12-24"
 CSS_FILE = "frontier-atlas.css"
 MODULE_FILE = "frontier-atlas.mjs"
 
@@ -37,6 +38,14 @@ STATE_LABELS = {
     "SINGLE_RESULT_LEAD": ("Single Result / Lead", "Resultado único / Indicio"),
     "CONJECTURE_PROPOSED": ("Conjecture / Proposed", "Conjetura / Propuesta"),
     "OPEN_FRONTIER": ("Open Frontier", "Frontera abierta"),
+}
+
+WAITS_LABELS = {
+    "PROOF": ("A proof, a formal check or a search", "Una demostración, una revisión formal o una búsqueda"),
+    "THEORY": ("A theory nobody has yet", "Una teoría que nadie tiene todavía"),
+    "MODEL": ("A fuller model", "Un modelo más completo"),
+    "EXPERIMENT": ("An experiment or a detection still to come", "Un experimento o una detección que falta"),
+    "BUILD": ("Full-scale hardware or a real-world test", "Equipo a escala completa o una prueba real"),
 }
 
 ORIGIN_LABELS = {
@@ -80,6 +89,7 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
     for n in data["nodes"]:
         st_en, st_es = STATE_LABELS[n["epistemic_state"]]
         orig_en, orig_es = ORIGIN_LABELS[n["origin"]]
+        w_en, w_es = WAITS_LABELS[n["waits_on"]] if n["waits_on"] else ("—", "—")
         title_en, title_es = n["title_en"], n["title_es"]
         href = B._href(rel_res, n["href"])
         reps = ", ".join(n["representations"])
@@ -99,6 +109,7 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
               <td><a href="{B.esc(href)}"><strong>{B.esc(n['code'])}</strong> · {_bi('span', title_en, title_es)}</a></td>
               <td>{_bi('span', st_en, st_es)}</td>
               <td>{_bi('span', orig_en, orig_es)}</td>
+              <td>{_bi('span', w_en, w_es)}</td>
               <td><code>{B.esc(reps)}</code></td>
               <td>{_bi('span', sq_en, sq_es)}</td>
               <td>{doi_cell}</td>
@@ -127,7 +138,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
         lang,
         image=image,
         date_published=ATLAS_DATE,
-        date_modified=ATLAS_DATE,
+        date_modified=ATLAS_MODIFIED,
         crumbs=crumbs,
     )
     css_ver = _asset_version(CSS_FILE)
@@ -203,6 +214,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
               <th>{_bi("span", "Node", "Nodo")}</th>
               <th>{_bi("span", "Standing", "Estado")}</th>
               <th>{_bi("span", "Origin", "Origen")}</th>
+              <th>{_bi("span", "Waits on", "Depende de")}</th>
               <th>{_bi("span", "Forms", "Formas")}</th>
               <th>{_bi("span", "Squeeze Bar", "Barra de acotación")}</th>
               <th>{_bi("span", "Primary Source", "Fuente primaria")}</th>

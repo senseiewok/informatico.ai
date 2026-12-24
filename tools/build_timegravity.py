@@ -2257,6 +2257,45 @@ def sigma_ladder(page: dict) -> str:
         </figure>"""
 
 
+def quiet_ladder(page: dict) -> str:
+    """Figure T.05-N · the force check beside the noise ladder (Braccini et al. 2026, Sec. V C). Text is HTML so it stays readable on a
+    phone; each rung's wave is decoration whose height falls down the ladder and carries no scale."""
+    def wave(amp: float) -> str:
+        pts = " ".join(f"{x},{20 + amp * math.sin(x * 0.55) * math.cos(x * 0.21 + 0.6):.1f}" for x in range(0, 121, 3))
+        return f'<svg class="tg-quiet-wave" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><polyline points="{pts}"/></svg>'
+
+    rungs = [
+        (17.0, True, "LISA Pathfinder's level", "El nivel de LISA Pathfinder", "Measured. Every other step is still to come.",
+         "Medido. Todos los demás pasos están por venir."),
+        (10.0, False, "Below one model's floor", "Por debajo del piso de un modelo", "That model no longer fits.", "Ese modelo ya no encaja."),
+        (5.0, False, "Below the lowest floor of the class", "Por debajo del piso más bajo de la clase",
+         "No classical model that acts continuously and keeps no memory fits any longer.",
+         "Ya no encaja ningún modelo clásico que actúe de forma continua y no guarde memoria."),
+        (1.5, False, "Quiet enough to entangle", "Silencio suficiente para entrelazar",
+         "The two-mass experiment needs its noise about a thousand times under its own classical floor. Then it can look for its signal.", "El experimento de dos masas necesita su ruido unas mil veces por debajo de su propio piso clásico. Entonces puede buscar su señal."),
+    ]
+    items = "\n".join(
+        f'            <li class="tg-quiet-rung{" is-measured" if done else ""}">{wave(amp)}<div>{bi("strong", he, hs)}{bi("span", be, bs)}</div></li>'
+        for amp, done, he, hs, be, bs in rungs)
+    return f"""        <figure class="tg-quiet-figure" data-tg-figure="quiet-ladder" aria-labelledby="tg-quiet-cap">
+          <div class="tg-quiet-gate">
+            {bi("p", "Check the force", "Revisar la fuerza", "tg-quiet-head")}
+            <ul>
+              <li class="is-measured">{bi("strong", "52 µm", "52 µm")}{bi("span", "Newton's law tested at gravity's own strength", "Ley de Newton probada a la intensidad de la gravedad")}</li>
+              <li>{bi("strong", "about 20 µm", "unos 20 µm")}{bi("span", "The preprint's distance for the entanglement test. The tests cited here do not reach it.", "La distancia de la prepublicación para la prueba de entrelazamiento. Las pruebas citadas aquí no llegan a ella.")}</li>
+            </ul>
+            {bi("p", "If Newton's law holds there, the preprint argues, smearing can no longer explain entanglement of two bodies split in line.", "Si la ley de Newton se cumple ahí, sostiene la prepublicación, el suavizado ya no puede explicar el entrelazamiento de dos cuerpos divididos en línea.", "tg-quiet-then")}
+          </div>
+          <div class="tg-quiet-steps">
+            {bi("p", "Lower the noise", "Bajar el ruido", "tg-quiet-head")}
+            <ol>
+{items}
+            </ol>
+          </div>
+          <figcaption id="tg-quiet-cap">{bi("span", "Figure T.05-N · A force check, and a noise level that has to fall in steps. Solid marks are measured; dashed marks are not. The order is the November 2026 preprint's own road map. What each step would rule out is that preprint's claim. The waves are drawings, not data. Each floor depends on the masses and their spacing, so the steps do not share one scale: by the preprint's estimate, the small masses of the last step need about a femtometre per second squared per root hertz, close to what LISA Pathfinder reached with its large ones.", "Figura T.05-N · Una revisión de la fuerza, y un nivel de ruido que tiene que bajar por pasos. Las marcas continuas están medidas; las punteadas, no. El orden es la hoja de ruta de la propia prepublicación de noviembre de 2026. Lo que cada paso descartaría es afirmación de esa prepublicación. Las ondas son dibujos, no datos. Cada piso depende de las masas y de su separación, así que los pasos no comparten una escala: según la estimación de la prepublicación, las masas pequeñas del último paso necesitan cerca de un femtómetro por segundo al cuadrado por raíz de hertz, cerca de lo que LISA Pathfinder alcanzó con sus masas grandes.")}</figcaption>
+        </figure>"""
+
+
 def threshold_map(page: dict) -> str:
     """Plate T.05-M · the geometry map: for any pair geometry, the σ above which the 2025 letter's hybrid dynamics entangles and the σ
     above which the quantum witness survives pure Diósi–Penrose collapse, both over the nearest approach d, against the split-to-gap
@@ -3669,6 +3708,10 @@ def render_sections(page: dict, rel_res: str, lang: str = "en") -> str:
         kind = block["type"]
         if kind == "h2":
             out.append(f'        <h2 id="{block["id"]}" class="tp-h2" data-en="{a(block["en"])}" data-es="{a(block["es"])}">{t(block["en"])}</h2>')
+        elif kind == "h3":
+            out.append(f'        <h3 id="{block["id"]}" data-en="{a(block["en"])}" data-es="{a(block["es"])}">{t(block["en"])}</h3>')
+        elif kind == "quiet_ladder":
+            out.append(quiet_ladder(page))
         elif kind == "p":
             out.append("        " + para(block, lang))
         elif kind == "bridge":

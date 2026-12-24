@@ -1,6 +1,7 @@
 """Verification suite for the Time & Gravity track (T.00 hub + T.01), beside the Folio count of 48."""
 from __future__ import annotations
 
+import html
 import json
 import math
 import re
@@ -708,6 +709,25 @@ class TimeGravityDisputeKernelTests(unittest.TestCase):
         ref = json.loads((TG / "t05" / "files" / "t05_reference.json").read_text(encoding="utf-8"))
         self.assertIn("dispute_kernel", ref)
         self.assertIsNone(ref["dispute_kernel"]["tn_fig3"]["50um"]["last_entangled_time_s"])
+
+    def test_order_of_tests_section_keeps_its_conditions(self) -> None:
+        """The force ratio is recomputed here, and the 2026 preprints keep their conditions in both languages."""
+        u = 0.8508 / 2
+        ratio = math.erf(u) - 2 * u / math.sqrt(math.pi) * math.exp(-u * u)
+        self.assertAlmostEqual(ratio, 0.052, places=3)
+        self.assertLess(ratio, 0.16, "the 2026 bound holds for the Gaussian model at its entangling edge")
+        v = 24 / 75 / 2
+        self.assertAlmostEqual(math.erf(v), 0.18, places=2)
+        self.assertAlmostEqual(math.erf(v) - 2 * v / math.sqrt(math.pi) * math.exp(-v * v), 0.003, places=4)
+        need = {TG: ("5.2 % of Newton", "16 % of", "keeps no memory", "not peer reviewed", "No, but it would test one place where they meet", "split side by side", "and the force at 0.3 %", "one source declares it"),
+                TG_ES: ("5.2 % de la de Newton", "16 % de la de Newton", "no guarda memoria", "sin revisión por pares", "No, pero pondría a prueba un lugar", "divididos lado a lado", "y la fuerza en el 0.3 %", "una fuente la declara")}
+        for base, phrases in need.items():
+            txt = html.unescape((base / "t05" / "index.html").read_text(encoding="utf-8"))
+            self.assertEqual(txt.count('data-tg-figure="quiet-ladder"'), 1)
+            self.assertEqual(txt.count('class="tg-quiet-rung'), 4)
+            for s in phrases:
+                self.assertIn(s, txt)
+            self.assertNotIn("AI contribution to the cited results: none", txt)
 
     def test_dispute_text_instrument_and_labels_pick_no_side(self) -> None:
         en, es = TG / "t05" / "index.html", TG_ES / "t05" / "index.html"

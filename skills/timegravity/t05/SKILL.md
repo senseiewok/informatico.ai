@@ -45,6 +45,8 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T05-SCHNEIDER2026` | PROPOSED (young) | Schneider, Huggett & Linnemann 2026, CQG | https://doi.org/10.1088/1361-6382/ae6f62 |
 | `T05-MARLETTO2025` | PROPOSED (preprint) | Marletto & Vedral 2025, rebuttal | https://doi.org/10.48550/arXiv.2510.19969 |
 | `T05-DIOSI2025` | PROPOSED (preprint) | Diósi 2025, rebuttal | https://doi.org/10.48550/arXiv.2511.00852 |
+| `T05-BRACCINI2026` | PROPOSED (preprint) | Braccini et al. 2026, no entanglement without smearing | https://doi.org/10.48550/arXiv.2611.38148 |
+| `T05-FABIANO2026` | PROPOSED (preprint) | Fabiano et al. 2026, minimum noise | https://doi.org/10.48550/arXiv.2603.26075 |
 | `T05-TOBAR2026` | PROPOSED (preprint) | Tobar, Aspelmeyer & Zych 2026, clock proposal | https://doi.org/10.48550/arXiv.2611.08313 |
 | `T05-TILLOY2016` | PROPOSED | Tilloy & Diósi 2016, hybrid construction | https://doi.org/10.1103/PhysRevD.93.024026 |
 | `T05-VANDEKAMP2020` | PROPOSED | Van De Kamp et al. 2020, the Fig. 3 geometry | https://doi.org/10.1103/PhysRevA.102.062807 |

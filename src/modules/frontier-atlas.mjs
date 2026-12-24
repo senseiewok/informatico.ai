@@ -18,6 +18,8 @@ export const VALID_STATES = Object.freeze([
   "OPEN_FRONTIER",
 ]);
 
+export const VALID_WAITS = Object.freeze(["PROOF", "THEORY", "MODEL", "EXPERIMENT", "BUILD"]);
+
 export const VALID_EDGE_TYPES = Object.freeze([
   "FORMALIZES",
   "REDUCES_TO",
@@ -66,6 +68,18 @@ const I18N = {
       CONJECTURE_PROPOSED: "Conjecture / Proposed",
       OPEN_FRONTIER: "Open Frontier",
     },
+    waitsLabel: "Waits on",
+    waitsAll: "All",
+    waits: {
+      PROOF: "A proof, a formal check or a search",
+      THEORY: "A theory nobody has yet",
+      MODEL: "A fuller model",
+      EXPERIMENT: "An experiment or a detection still to come",
+      BUILD: "Full-scale hardware or a real-world test",
+    },
+    waitsShort: { PROOF: "Proof or search", THEORY: "Theory", MODEL: "Model", EXPERIMENT: "Experiment or detection", BUILD: "Full-scale test" },
+    failuresTitleShort: "Dead Ends & Scope Limits",
+    waitsNote: "One main answer per entry, our own reading of its barrier. Many wait on more than one thing.",
     edgeTypes: {
       FORMALIZES: "FORMALIZES",
       REDUCES_TO: "REDUCES TO",
@@ -174,6 +188,18 @@ const I18N = {
       CONJECTURE_PROPOSED: "Conjetura / Propuesta",
       OPEN_FRONTIER: "Frontera abierta",
     },
+    waitsLabel: "Depende de",
+    waitsAll: "Todo",
+    waits: {
+      PROOF: "Una demostración, una revisión formal o una búsqueda",
+      THEORY: "Una teoría que nadie tiene todavía",
+      MODEL: "Un modelo más completo",
+      EXPERIMENT: "Un experimento o una detección que falta",
+      BUILD: "Equipo a escala completa o una prueba real",
+    },
+    waitsShort: { PROOF: "Demostración o búsqueda", THEORY: "Teoría", MODEL: "Modelo", EXPERIMENT: "Experimento o detección", BUILD: "Prueba a escala real" },
+    failuresTitleShort: "Callejones sin salida y límites",
+    waitsNote: "Una respuesta principal por entrada, nuestra propia lectura de su barrera. Muchas dependen de más de una cosa.",
     edgeTypes: {
       FORMALIZES: "FORMALIZA",
       REDUCES_TO: "SE REDUCE A",
@@ -272,11 +298,13 @@ export function parseAtlasUrlState(search, data) {
   const rawQuest = params.get("quest");
   const rawNode = params.get("node");
   const rawEdge = params.get("edge");
+  const rawWaits = params.get("waits");
   return {
     viewMode: rawView && validViews.has(rawView) ? rawView : "territories",
     activeQuest: rawQuest && questIds.has(rawQuest) ? rawQuest : "all",
     selectedId: rawNode && nodeIds.has(rawNode) ? rawNode : null,
     activeEdgeType: rawEdge && VALID_EDGE_TYPES.includes(rawEdge) ? rawEdge : null,
+    activeWaits: rawWaits && VALID_WAITS.includes(rawWaits) ? rawWaits : "all",
   };
 }
 
@@ -309,6 +337,7 @@ export function validateAtlasData(data) {
     if (!isPlainObject(n) || typeof n.id !== "string" || !n.id.trim() || nodeIds.has(n.id)) return false;
     nodeIds.add(n.id);
     if (!VALID_STATES.includes(n.epistemic_state)) return false;
+    if (n.waits_on !== null && !VALID_WAITS.includes(n.waits_on)) return false;
     if (typeof n.origin !== "string" || n.origin === "all" || !Object.hasOwn(I18N.en.origins, n.origin)) return false;
     if (typeof n.x !== "number" || !Number.isFinite(n.x) || typeof n.y !== "number" || !Number.isFinite(n.y)) return false;
     if (typeof n.territory !== "string" || !terrIds.has(n.territory) || typeof n.tx !== "number" || !Number.isFinite(n.tx) || typeof n.ty !== "number" || !Number.isFinite(n.ty)) return false;
@@ -341,12 +370,13 @@ export function validateAtlasData(data) {
   return true;
 }
 
-export function filterNodes(nodes, { origin = "all", state = "all", questNodeIds = null } = {}) {
+export function filterNodes(nodes, { origin = "all", state = "all", waits = "all", questNodeIds = null } = {}) {
   const questSet = questNodeIds ? new Set(questNodeIds) : null;
   const matched = new Set();
   for (const n of nodes) {
     if (origin !== "all" && n.origin !== origin) continue;
     if (state !== "all" && n.epistemic_state !== state) continue;
+    if (waits !== "all" && n.waits_on !== waits) continue;
     if (questSet && !questSet.has(n.id)) continue;
     matched.add(n.id);
   }
@@ -851,12 +881,17 @@ export async function initFrontierAtlas(scope = document) {
   let activeQuest = urlState.activeQuest;
   let activeOrigin = "all";
   let activeState = "all";
+  let activeWaits = urlState.activeWaits;
   let selectedId = urlState.selectedId || defaultId;
   let isPoked = false;
   let isPaused = false;
   let isFullWidth = false;
   let activeEdgeType = urlState.activeEdgeType;
   let hasMounted = false;
+  if (!urlState.selectedId && activeWaits !== "all") {
+    const first = [...filterNodes(data.nodes, { waits: activeWaits, questNodeIds: computeQuestState(data.quests, activeQuest).nodeIds })][0];
+    if (first) selectedId = first;
+  }
 
   const frozenTimeParam = urlParams ? urlParams.get("t") : null;
   const isFrozenTime = frozenTimeParam !== null && frozenTimeParam !== "" && Number.isFinite(Number(frozenTimeParam));
@@ -967,6 +1002,7 @@ export async function initFrontierAtlas(scope = document) {
     activeQuest = "all";
     activeOrigin = "all";
     activeState = "all";
+    activeWaits = "all";
     activeEdgeType = null;
     selectedId = defaultId;
     isPoked = false;
@@ -974,6 +1010,28 @@ export async function initFrontierAtlas(scope = document) {
   });
   filterRow.appendChild(resetBtn);
   controls.appendChild(filterRow);
+
+  const waitsRow = el("div", { class: "fa-control-row", role: "group", "aria-label": t.waitsLabel, "aria-describedby": "fa-waits-note" });
+  waitsRow.appendChild(el("span", { class: "fa-control-label" }, t.waitsLabel));
+  const waitsBtns = new Map();
+  for (const key of ["all", ...VALID_WAITS]) {
+    const count = data.nodes.filter((n) => n.waits_on === key).length;
+    const label = key === "all" ? t.waitsAll : `${t.waitsShort[key]} (${count})`;
+    const btn = el("button", { type: "button", class: "fa-btn", "data-waits": key, title: key === "all" ? t.waitsAll : t.waits[key], "aria-pressed": key === activeWaits ? "true" : "false" }, label);
+    btn.addEventListener("click", () => {
+      activeWaits = key;
+      const hits = filterNodes(data.nodes, { origin: activeOrigin, state: activeState, waits: activeWaits, questNodeIds: computeQuestState(data.quests, activeQuest).nodeIds });
+      if (hits.size && !hits.has(selectedId)) {
+        selectedId = [...hits][0];
+        isPoked = false;
+      }
+      render();
+    });
+    waitsBtns.set(key, btn);
+    waitsRow.appendChild(btn);
+  }
+  waitsRow.appendChild(el("p", { id: "fa-waits-note", class: "fa-waits-note" }, t.waitsNote));
+  controls.appendChild(waitsRow);
 
   const questSummaryEl = el("div", { class: "fa-quest-summary", hidden: "true" });
   const questTextEl = el("p", { class: "fa-quest-text" });
@@ -1533,6 +1591,13 @@ export async function initFrontierAtlas(scope = document) {
     }
     inspector.appendChild(linksRow);
 
+    if (node.waits_on) {
+      const waitBox = el("div", { class: "fa-box fa-waits-box" });
+      waitBox.appendChild(el("h4", { class: "fa-box-title" }, `${t.waitsLabel}: ${t.waits[node.waits_on]}`));
+      waitBox.appendChild(el("p", { class: "fa-box-note" }, isEs ? node.barrier_es : node.barrier_en));
+      inspector.appendChild(waitBox);
+    }
+
     // Verifier Gap Gauge
     const vgBox = el("div", { class: "fa-box" });
     vgBox.appendChild(el("h4", { class: "fa-box-title" }, t.verifierGapTitle));
@@ -1628,8 +1693,8 @@ export async function initFrontierAtlas(scope = document) {
 
     // Dead-End / Failure Drawer + Checks
     const failDetails = el("details", { class: "fa-failures-details" });
-    failDetails.appendChild(el("summary", {}, t.failuresTitle));
-    if (node.barrier_en || node.barrier_es) {
+    failDetails.appendChild(el("summary", {}, node.waits_on ? t.failuresTitleShort : t.failuresTitle));
+    if (!node.waits_on && (node.barrier_en || node.barrier_es)) {
       failDetails.appendChild(el("p", { class: "fa-box-note" }, isEs ? node.barrier_es : node.barrier_en));
     }
     const fList = el("ul", { class: "fa-failures-list" });
@@ -1666,6 +1731,8 @@ export async function initFrontierAtlas(scope = document) {
     else params.set("node", selectedId);
     if (!activeEdgeType) params.delete("edge");
     else params.set("edge", activeEdgeType);
+    if (activeWaits === "all") params.delete("waits");
+    else params.set("waits", activeWaits);
     const qs = params.toString();
     const target = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
     const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
@@ -1679,6 +1746,7 @@ export async function initFrontierAtlas(scope = document) {
     const matched = filterNodes(data.nodes, {
       origin: activeOrigin,
       state: activeState,
+      waits: activeWaits,
       questNodeIds: qState.nodeIds,
     });
 
@@ -1706,6 +1774,9 @@ export async function initFrontierAtlas(scope = document) {
     }
     for (const [key, btn] of stateBtns.entries()) {
       btn.setAttribute("aria-pressed", key === activeState ? "true" : "false");
+    }
+    for (const [key, btn] of waitsBtns.entries()) {
+      btn.setAttribute("aria-pressed", key === activeWaits ? "true" : "false");
     }
     for (const [eType, btn] of edgeKeyBtns.entries()) {
       btn.setAttribute("aria-pressed", eType === activeEdgeType ? "true" : "false");
