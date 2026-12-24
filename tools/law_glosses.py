@@ -155,6 +155,10 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "en": "crossed-string distances set how much sky and neighbor wall each street strip sees, balancing absorbed daylight, infrared radiation, air convection, and ground conduction to govern pedestrian radiant temperature by day and sky cooling at night",
         "es": "las distancias de cuerdas cruzadas fijan cuánto cielo y muro vecino ve cada franja de la calle, equilibrando luz absorbida, radiación infrarroja, convección y conducción al suelo para regir el calor radiante diurno y la purga nocturna",
     },
+    "a19": {
+        "en": "wind gust force grows with speed squared and splits across four braced corners where continuous posts share moment with a yielding joint fuse kept below the hollow bamboo splitting threshold to absorb cyclic loop energy",
+        "es": "el empuje de ráfaga crece con el cuadrado de la velocidad y se reparte en cuatro esquinas donde los postes comparten momento con un fusible dúctil debajo del umbral de rajadura del bambú hueco para disipar energía cíclica",
+    },
     # Physics (P.01 - P.12)
     "p01": {
         "en": "equilibrium fluctuation covariance tracks entropy curvature, while chemical affinity equals thermal energy times the log ratio of forward to reverse transition rates",

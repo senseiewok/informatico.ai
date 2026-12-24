@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://informatico.ai/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/architecture/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/"/>
@@ -311,6 +311,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a18/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a18/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/architecture/a18/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/architecture/a19/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/architecture/a19/"/>
   </url>
   <url>
     <loc>https://informatico.ai/physics/</loc>
@@ -1042,7 +1050,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>
@@ -1050,7 +1058,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -1210,7 +1218,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/architecture/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/"/>
@@ -1359,6 +1367,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a18/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a18/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/architecture/a18/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/architecture/a19/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a19/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/architecture/a19/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/physics/</loc>
@@ -2090,7 +2106,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/about/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>

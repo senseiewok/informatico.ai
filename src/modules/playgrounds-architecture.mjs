@@ -4678,6 +4678,443 @@ function a18(pg) {
   });
 }
 
+// =========================================================================
+// A.19: Woven & Dowel-Yielding Bamboo-Timber Wind Frame Comparator
+// =========================================================================
+function a19(pg) {
+  const H_EAVE = 2.6;
+  const A_EAVE = 2.6;
+  const RHO_AIR = 1.225;
+  const CP_NET = 1.15;
+  const KF_CORNER = 25.0;
+  const KJ_INIT = 120.0;
+  const ALPHA_H = 0.06;
+  const M_SPLIT = 1.6;
+  const M_RES = 0.4;
+  const THETA_LIM = 0.05;
+  const XI_BASE = 0.02;
+
+  let gustMps = 42;
+  let yieldKnm = 1.15;
+  let preset = "woven";
+  let dragActive = false;
+
+  function solveFrame(vg, my) {
+    const qPa = 0.5 * RHO_AIR * vg * vg;
+    const fKn = (CP_NET * qPa * A_EAVE) / 1000.0;
+    const mTot = fKn * H_EAVE;
+    const mCorner = mTot / 4.0;
+    const thetaY = my / KJ_INIT;
+    const thetaEl = mCorner / (KF_CORNER + KJ_INIT);
+    const mjEl = KJ_INIT * thetaEl;
+
+    let split = false;
+    let splitMode = "none";
+    let thSplitMrad = 0.0;
+    let yielded = false;
+    let theta = thetaEl;
+    let mj = mjEl;
+
+    if (my >= M_SPLIT && mjEl >= M_SPLIT) {
+      split = true;
+      splitMode = "pre_yield";
+      thSplitMrad = (M_SPLIT / KJ_INIT) * 1000.0;
+    } else if (mjEl > my) {
+      yielded = true;
+      const kPost = KF_CORNER + ALPHA_H * KJ_INIT;
+      const thetaDuct = (mCorner - my * (1.0 - ALPHA_H)) / kPost;
+      const mjDuct = my + ALPHA_H * KJ_INIT * (thetaDuct - thetaY);
+      if (mjDuct >= M_SPLIT) {
+        split = true;
+        splitMode = "post_yield";
+        thSplitMrad = (thetaY + (M_SPLIT - my) / (ALPHA_H * KJ_INIT)) * 1000.0;
+      } else {
+        theta = thetaDuct;
+        mj = mjDuct;
+      }
+    }
+
+    let edBayJ = 0.0;
+    let xiEq = XI_BASE;
+    if (split) {
+      mj = M_RES;
+      theta = Math.max(0.0, (mCorner - M_RES) / KF_CORNER);
+      yielded = false;
+    } else {
+      const plasticRot = Math.max(0.0, theta - thetaY);
+      edBayJ = 16.0 * my * (1.0 - ALPHA_H) * plasticRot * 1000.0;
+      const esBayJ = 0.5 * mTot * theta * 1000.0;
+      xiEq = XI_BASE + (esBayJ > 0.0 ? edBayJ / (4.0 * Math.PI * esBayJ) : 0.0);
+    }
+
+    return {
+      qPa,
+      fKn,
+      mTot,
+      mCorner,
+      theta,
+      thetaMrad: theta * 1000.0,
+      thetaY,
+      thetaYMrad: thetaY * 1000.0,
+      swayMm: theta * H_EAVE * 1000.0,
+      mj,
+      split,
+      splitMode,
+      thSplitMrad,
+      yielded,
+      edBayJ,
+      xiPct: xiEq * 100.0,
+      withinDrift: theta <= THETA_LIM,
+    };
+  }
+
+  let modeToggle = null;
+  let gustSlider = null;
+  let yieldSlider = null;
+
+  function syncInsight() {
+    const r = solveFrame(gustMps, yieldKnm);
+    if (r.split) {
+      pg.setInsight(
+        `Brittle culm split! At ${gustMps} m/s, fastener M_y = ${yieldKnm.toFixed(2)} kN·m drives M_j past the 1.60 kN·m hollow-culm wall limit, snapping to 0.40 kN·m residual (${r.thetaMrad.toFixed(1)} mrad sway).`,
+        `¡Rajadura frágil del culmo! A ${gustMps} m/s, M_y = ${yieldKnm.toFixed(2)} kN·m empuja M_j sobre el límite de 1.60 kN·m de la caña hueca y cae a 0.40 kN·m (${r.thetaMrad.toFixed(1)} mrad).`
+      );
+    } else if (!r.withinDrift) {
+      pg.setInsight(
+        `Unsplit, but too much sway: M_y = ${yieldKnm.toFixed(2)} kN·m yields too early, letting bay drift reach ${r.thetaMrad.toFixed(1)} mrad (> 50.0 mrad model ceiling).`,
+        `Sin rajadura, pero con deriva excesiva: M_y = ${yieldKnm.toFixed(2)} kN·m cede muy pronto y lleva el giro a ${r.thetaMrad.toFixed(1)} mrad (> 50.0 mrad del modelo).`
+      );
+    } else if (r.yielded) {
+      pg.setInsight(
+        `Ductile fuse active: joint yields at ${yieldKnm.toFixed(2)} kN·m (capping M_j = ${r.mj.toFixed(2)} ≤ 1.60 kN·m), holding drift to ${r.thetaMrad.toFixed(1)} mrad and dissipating ${r.edBayJ.toFixed(0)} J/cycle (ξ_eq = ${r.xiPct.toFixed(1)}%).`,
+        `Fusible dúctil activo: la junta fluye en ${yieldKnm.toFixed(2)} kN·m (topando M_j = ${r.mj.toFixed(2)} ≤ 1.60 kN·m), limita el giro a ${r.thetaMrad.toFixed(1)} mrad y disipa ${r.edBayJ.toFixed(0)} J/ciclo (ξ_eq = ${r.xiPct.toFixed(1)}%).`
+      );
+    } else {
+      pg.setInsight(
+        `Elastic range at ${gustMps} m/s: joint moment M_j = ${r.mj.toFixed(2)} kN·m stays below yield (${yieldKnm.toFixed(2)} kN·m) with ${r.thetaMrad.toFixed(1)} mrad sway.`,
+        `Rango elástico a ${gustMps} m/s: el momento M_j = ${r.mj.toFixed(2)} kN·m sigue debajo de la fluencia (${yieldKnm.toFixed(2)} kN·m) con ${r.thetaMrad.toFixed(1)} mrad de giro.`
+      );
+    }
+  }
+
+  function applyPreset(id) {
+    preset = id;
+    yieldKnm = id === "slack" ? 0.5 : id === "rigid" ? 2.2 : 1.15;
+    if (yieldSlider) yieldSlider.setValue(yieldKnm);
+    if (modeToggle) modeToggle.setValue(id);
+    syncInsight();
+  }
+
+  modeToggle = pg.addToggleGroup({
+    options: [
+      { id: "woven", labelEn: "Woven Fuse (1.15)", labelEs: "Fusible Tejido (1.15)" },
+      { id: "rigid", labelEn: "Rigid Bolt (2.20)", labelEs: "Perno Rígido (2.20)" },
+      { id: "slack", labelEn: "Slack Lashing (0.50)", labelEs: "Amarre Flojo (0.50)" },
+    ],
+    value: preset,
+    onChange: (id) => applyPreset(id),
+  });
+
+  gustSlider = pg.addRange({
+    labelEn: "Peak Wind Gust Speed",
+    labelEs: "Ráfaga Máxima de Viento",
+    min: 15,
+    max: 55,
+    step: 1,
+    value: gustMps,
+    formatValue: (v) => `${Math.round(v)} m/s`,
+    onInput: (v) => {
+      gustMps = Math.round(v);
+      syncInsight();
+    },
+  });
+
+  function syncPresetFromYield() {
+    preset =
+      Math.abs(yieldKnm - 1.15) < 0.01
+        ? "woven"
+        : Math.abs(yieldKnm - 2.2) < 0.01
+          ? "rigid"
+          : Math.abs(yieldKnm - 0.5) < 0.01
+            ? "slack"
+            : "custom";
+    if (modeToggle) modeToggle.setValue(preset);
+  }
+
+  yieldSlider = pg.addRange({
+    labelEn: "Joint Yield Moment",
+    labelEs: "Momento de Fluencia",
+    min: 0.5,
+    max: 2.4,
+    step: 0.05,
+    value: yieldKnm,
+    formatValue: (v) => `${v.toFixed(2)} kN·m`,
+    onInput: (v) => {
+      yieldKnm = Math.round(v * 20) / 20;
+      syncPresetFromYield();
+      syncInsight();
+    },
+  });
+
+  syncInsight();
+
+  pg.onPointer({
+    down: (pt) => {
+      if (pt.x > 390) return;
+      dragActive = true;
+      gustMps = clamp(Math.round(15 + ((pt.x - 40) / 300) * 40), 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+    },
+    move: (pt, active) => {
+      if (!active || !dragActive) return;
+      gustMps = clamp(Math.round(15 + ((pt.x - 40) / 300) * 40), 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+    },
+    up: () => {
+      dragActive = false;
+    },
+  });
+
+  pg.onKey((ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return false;
+    if (ev.key === "ArrowRight") {
+      gustMps = clamp(gustMps + 1, 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowLeft") {
+      gustMps = clamp(gustMps - 1, 15, 55);
+      gustSlider.setValue(gustMps);
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowUp") {
+      yieldKnm = clamp(Math.round((yieldKnm + 0.05) * 20) / 20, 0.5, 2.4);
+      yieldSlider.setValue(yieldKnm);
+      syncPresetFromYield();
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "ArrowDown") {
+      yieldKnm = clamp(Math.round((yieldKnm - 0.05) * 20) / 20, 0.5, 2.4);
+      yieldSlider.setValue(yieldKnm);
+      syncPresetFromYield();
+      syncInsight();
+      return true;
+    }
+    if (ev.key === "b" || ev.key === "B") {
+      const next = preset === "woven" ? "rigid" : preset === "rigid" ? "slack" : "woven";
+      applyPreset(next);
+      return true;
+    }
+    return false;
+  });
+
+  pg.startLoop((_dt, elapsed) => {
+    const pal = pg.pal;
+    const c2d = pg.c2d;
+    pg.clear();
+
+    const r = solveFrame(gustMps, yieldKnm);
+    const pulse = pg.reducedMotion() ? 1.0 : 0.86 + 0.14 * Math.sin(elapsed * 2.6);
+    const swayPx = Math.min(72, r.thetaMrad * 0.92 * pulse);
+
+    pg.text(
+      pg.L(
+        "DRAG HORIZONTALLY FOR WIND GUST · FLIP WOVEN FUSE VS. RIGID BOLT (MODEL ONLY)",
+        "ARRASTRA EN HORIZONTAL LA RÁFAGA · ALTERNA FUSIBLE TEJIDO Y PERNO RÍGIDO (MODELO)"
+      ),
+      pg.W / 2,
+      20,
+      { align: "center", size: 11, color: pal.slate }
+    );
+
+    // Wind-stream ribbons entering left
+    const windAlpha = 0.22 + ((gustMps - 15) / 40) * 0.45;
+    for (let w = 0; w < 4; w++) {
+      const wy = 92 + w * 54;
+      const shift = pg.reducedMotion() ? 0 : ((elapsed * (45 + gustMps * 1.5) + w * 28) % 52);
+      pg.arrow(24 + shift * 0.35, wy, 96 + swayPx * 0.35, wy, pal.prussian, 2.0 + windAlpha, 7);
+    }
+    pg.text(`${gustMps} m/s`, 56, 72, { align: "center", size: 11, font: "mono", color: pal.prussian });
+
+    // Closed 4-corner portal bay (sill beam + 2 posts + eave beam + 4 knee braces)
+    const baseLx = 112;
+    const baseRx = 312;
+    const baseY = 322;
+    const topY = 104;
+    const topLx = baseLx + swayPx;
+    const topRx = baseRx + swayPx;
+
+    // Ground datum & pinned sill shoes
+    pg.line(76, baseY + 12, 376, baseY + 12, pal.ruleStrong, 2);
+    pg.roundRect(baseLx - 10, baseY + 2, 20, 10, 2, pal.slate, pal.ink, 1.2);
+    pg.roundRect(baseRx - 10, baseY + 2, 20, 10, 2, pal.slate, pal.ink, 1.2);
+
+    // Sill beam, posts, and eave beam (bamboo-gold / timber-sienna)
+    const postCol = r.split ? pal.minium : pal.sienna;
+    pg.line(baseLx, baseY, baseRx, baseY, pal.sienna, 6);
+    pg.line(baseLx, baseY, topLx, topY, postCol, 7);
+    pg.line(baseRx, baseY, topRx, topY, postCol, 7);
+    pg.line(topLx, topY, topRx, topY, pal.sienna, 6.5);
+
+    // 4 Diagonal knee braces
+    const kb = 44;
+    const braces = [
+      [topLx + (baseLx - topLx) * 0.22, topY + 48, topLx + kb, topY],
+      [topRx + (baseRx - topRx) * 0.22, topY + 48, topRx - kb, topY],
+      [baseLx + (topLx - baseLx) * 0.22, baseY - 48, baseLx + kb, baseY],
+      [baseRx + (topRx - baseRx) * 0.22, baseY - 48, baseRx - kb, baseY],
+    ];
+    braces.forEach(([x1, y1, x2, y2]) => {
+      pg.line(x1, y1, x2, y2, r.split ? pal.minium : pal.verdigris, r.split ? 2.0 : 4.2, r.split ? [5, 4] : null);
+    });
+
+    // 4 Corner joint markers (shape + color coded for colorblind clarity)
+    const corners = [
+      [topLx, topY],
+      [topRx, topY],
+      [baseLx, baseY],
+      [baseRx, baseY],
+    ];
+    corners.forEach(([cx, cy]) => {
+      if (r.split) {
+        // Jagged crack bolt-split glyph
+        pg.circle(cx, cy, 11, pal.card, pal.minium, 2.4);
+        c2d.save();
+        c2d.strokeStyle = pal.minium;
+        c2d.lineWidth = 2.4;
+        c2d.beginPath();
+        c2d.moveTo(cx - 6, cy - 8);
+        c2d.lineTo(cx + 2, cy - 1);
+        c2d.lineTo(cx - 3, cy + 2);
+        c2d.lineTo(cx + 6, cy + 9);
+        c2d.stroke();
+        c2d.restore();
+      } else if (r.yielded) {
+        // Diamond woven lashing fuse collar (energy-absorbing state)
+        c2d.save();
+        c2d.translate(cx, cy);
+        c2d.rotate(Math.PI / 4);
+        c2d.fillStyle = r.withinDrift ? pal.verdigris : pal.sienna;
+        c2d.strokeStyle = pal.ink;
+        c2d.lineWidth = 1.5;
+        c2d.fillRect(-8, -8, 16, 16);
+        c2d.strokeRect(-8, -8, 16, 16);
+        c2d.restore();
+      } else {
+        pg.circle(cx, cy, 8, pal.prussian, pal.card, 1.5);
+      }
+    });
+
+    pg.text(
+      pg.L(
+        `Sway Δ = ${r.swayMm.toFixed(1)} mm (${r.thetaMrad.toFixed(1)} mrad)`,
+        `Deriva Δ = ${r.swayMm.toFixed(1)} mm (${r.thetaMrad.toFixed(1)} mrad)`
+      ),
+      218,
+      352,
+      { align: "center", size: 11, font: "mono", color: r.withinDrift && !r.split ? pal.ink : pal.minium }
+    );
+
+    // Right panel: (theta, M_j) Hysteresis Loop vs. Culm-Split Ceiling
+    const px = 406;
+    const py = 36;
+    const pw = 330;
+    const ph = 324;
+    pg.roundRect(px, py, pw, ph, 10, pal.card, pal.ruleStrong, 1.5);
+    pg.text(
+      pg.L("JOINT HYSTERESIS LOOP (θ vs. M_j)", "LAZO HISTERÉTICO DE JUNTA (θ vs. M_j)"),
+      px + pw / 2,
+      py + 22,
+      { align: "center", size: 11, color: pal.ink }
+    );
+
+    const gx0 = px + 44;
+    const gx1 = px + pw - 22;
+    const gyMid = py + 152;
+    const gxMid = 0.5 * (gx0 + gx1);
+    const halfW = 0.5 * (gx1 - gx0);
+    const halfH = 88;
+    const maxThScale = Math.max(70.0, Math.ceil(Math.max(r.thetaMrad, r.thSplitMrad || 0.0) / 10.0) * 10.0);
+    const mapX = (thMrad) => gxMid + clamp(thMrad / maxThScale, -1.0, 1.0) * halfW;
+    const mapY = (mVal) => gyMid - clamp(mVal / 2.0, -1.0, 1.0) * halfH;
+
+    // Axes & M_split = 1.60 kN*m dashed limit
+    pg.line(gx0, gyMid, gx1, gyMid, pal.rule, 1);
+    pg.line(gxMid, gyMid - halfH - 8, gxMid, gyMid + halfH + 8, pal.rule, 1);
+    const ySplitTop = mapY(M_SPLIT);
+    pg.line(gx0, ySplitTop, gx1, ySplitTop, pal.minium, 1.6, [5, 4]);
+    pg.text(pg.L("Culm Split 1.60 kN·m", "Rajadura 1.60 kN·m"), gx1 - 4, ySplitTop - 6, {
+      align: "end",
+      size: 10,
+      font: "mono",
+      color: pal.minium,
+    });
+    const xLimR = mapX(50.0);
+    pg.line(xLimR, gyMid - halfH, xLimR, gyMid + halfH, pal.sienna, 1.3, [3, 4]);
+    pg.text("50 mrad", xLimR - 3, gyMid + halfH + 13, { align: "end", size: 9.5, font: "mono", color: pal.sienna });
+
+    // Draw hysteresis loop or brittle fracture cliff
+    if (r.split) {
+      c2d.save();
+      c2d.strokeStyle = pal.minium;
+      c2d.lineWidth = 2.6;
+      c2d.beginPath();
+      c2d.moveTo(mapX(0), mapY(0));
+      if (r.splitMode === "post_yield") {
+        c2d.lineTo(mapX(r.thetaYMrad), mapY(yieldKnm));
+      }
+      c2d.lineTo(mapX(r.thSplitMrad), mapY(M_SPLIT));
+      c2d.lineTo(mapX(r.thSplitMrad), mapY(M_RES));
+      c2d.lineTo(mapX(r.thetaMrad), mapY(M_RES));
+      c2d.stroke();
+      c2d.restore();
+    } else if (r.yielded) {
+      const thM = r.thetaMrad;
+      const thY = r.thetaYMrad;
+      const mPeak = r.mj;
+      const mDrop = 2.0 * yieldKnm * (1.0 - ALPHA_H);
+      const pts = [
+        [mapX(thM), mapY(mPeak)],
+        [mapX(thM - 2.0 * thY * (1.0 - ALPHA_H)), mapY(mPeak - mDrop)],
+        [mapX(-thM), mapY(-mPeak)],
+        [mapX(-thM + 2.0 * thY * (1.0 - ALPHA_H)), mapY(-mPeak + mDrop)],
+      ];
+      fillPoly(c2d, pts, r.withinDrift ? "rgba(99, 230, 190, 0.24)" : "rgba(255, 180, 107, 0.24)", r.withinDrift ? pal.verdigris : pal.sienna, 2.3);
+    } else {
+      pg.line(mapX(-r.thetaMrad), mapY(-r.mj), mapX(r.thetaMrad), mapY(r.mj), pal.prussian, 2.4);
+    }
+
+    // Telemetry lines below chart
+    pg.text(
+      `M_j = ${r.mj.toFixed(2)} kN·m · E_D = ${r.edBayJ.toFixed(0)} J/cycle · ξ_eq = ${r.xiPct.toFixed(1)}%`,
+      px + pw / 2,
+      py + 274,
+      { align: "center", size: 11, font: "mono", color: pal.ink }
+    );
+
+    const ok = !r.split && r.withinDrift;
+    const pillTxt = r.split
+      ? pg.L("BRITTLE CULM SPLIT", "RAJADURA FRÁGIL DEL CULMO")
+      : !r.withinDrift
+        ? pg.L("EXCESSIVE BAY SWAY", "DERIVA EXCESIVA DEL MARCO")
+        : r.yielded
+          ? pg.L("DUCTILE FUSE ABSORBING GUST", "FUSIBLE DÚCTIL DISIPANDO")
+          : pg.L("ELASTIC · UNYIELDED", "ELÁSTICO · SIN FLUENCIA");
+
+    pg.pill(pillTxt, px + pw / 2, py + 302, {
+      align: "center",
+      fill: ok ? pal.verdigris : pal.minium,
+      stroke: pal.ruleStrong,
+      color: pal.card,
+    });
+  });
+}
+
 export const PLAYGROUNDS = {
   a01,
   a02,
@@ -4697,4 +5134,5 @@ export const PLAYGROUNDS = {
   a16,
   a17,
   a18,
+  a19,
 };

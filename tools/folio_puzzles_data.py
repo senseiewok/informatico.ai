@@ -1776,6 +1776,26 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("PIEDRA", "Pavimento claro del patio que se mantiene a 39.93 °C frente a 51.47 °C en asfalto oscuro", "Acto III"),
         ],
     },
+    "a19": {
+        "title_en": "Folio A.19 · Woven Bamboo–Timber Wind Joints & Ductile Fuses Crossword",
+        "title_es": "Folio A.19 · Crucigrama de Juntas Tejidas de Bambú y Fusibles Dúctiles",
+        "en": [
+            ("BAMBOO", "Hollow thin-walled grass culm strong along its fibers yet vulnerable to radial splitting", "Act I"),
+            ("LASHING", "Woven fiber binding that slips progressively as a rotational fuse during wind gusts", "Act I"),
+            ("DOWEL", "Slender tapered hardwood pin pairing with woven bindings to yield below culm fracture", "Act II"),
+            ("DUCTILE", "Capacity-hierarchy failure mode that bends and dissipates loop energy instead of snapping", "Act II"),
+            ("SPLIT", "Longitudinal crack along parallel culm fibers triggered at 1.60 kN·m in the rigid-bolt case", "Act III"),
+            ("GUST", "Lateral storm squall whose dynamic pressure q_g grows with the square of wind speed", "Act II"),
+        ],
+        "es": [
+            ("BAMBU", "Gramínea leñosa de tallo hueco fuerte a tracción axial pero sensible a rajarse a lo largo", "Acto I"),
+            ("AMARRE", "Atado tejido de fibra que desliza de forma controlada antes de agrietar la pared hueca", "Acto I"),
+            ("PASADOR", "Clavija esbelta de madera dura que se curva junto al tejido para acotar el momento", "Acto II"),
+            ("FUSIBLE", "Elemento calibrado para fluir en 1.15 kN·m debajo del tope de rajadura de 1.60 kN·m", "Acto II"),
+            ("RAFAGA", "Golpe súbito de viento cuya presión dinámica crece con el cuadrado de la velocidad", "Acto II"),
+            ("CULMO", "Tallo cilíndrico hueco y nudoso cuya pared pierde rigidez al abrirse por tracción transversal", "Acto I"),
+        ],
+    },
 }
 
 

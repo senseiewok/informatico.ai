@@ -267,6 +267,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "Tall matte walls block high noon sun and scatter gentle light upward, while a modest sky opening lets warm paving stones release stored heat after sunset.",
         "support_es": "Los muros mates altos bloquean el sol del mediodía y dispersan luz suave hacia arriba, mientras una franja moderada de cielo deja que el pavimento libere calor al anochecer.",
     },
+    "a19": {
+        "headline_en": "Woven joints that bend before the bamboo splits",
+        "headline_es": "Una junta tejida que cede antes de rajar el bambú",
+        "support_en": "When a fierce storm gust hits, the lashing gives slightly and the pin bends before the wall cracks.",
+        "support_es": "Cuando golpea una ráfaga fuerte, el amarre cede un poco y el pasador se dobla antes de rajar la pared.",
+    },
     # ------------------------------------------------------------------ Physics
     "p01": {
         "headline_en": "A cell gate that runs like a tiny motor",

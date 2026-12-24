@@ -1,7 +1,7 @@
 {
   "version": "7.0.0",
-  "title": "Informatico.ai — 7-Volume, 68-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
-  "total_folios": 68,
+  "title": "Informatico.ai — 7-Volume, 69-Folio Civil Engineering, Architecture, Physics & Mathematics Monograph Catalog",
+  "total_folios": 69,
   "pillars": {
     "engineering": [
       {
@@ -4389,6 +4389,125 @@
         },
         "headline": "Matte walls shade noon, open sky cools night",
         "headline_es": "Muros altos sombrean el día y el cielo purga la noche"
+      },
+      {
+        "folio_id": "A.19",
+        "slug": "a19",
+        "pillar": "architecture",
+        "category_code": "A",
+        "parent_folios": [
+          "A.02",
+          "A.17",
+          "E.06"
+        ],
+        "lineage_mode": "CONTINUATION · Continues A.02 Reciprocal Timber Joinery, A.17 Elastic Timber Gridshells & E.06 Hysteretic Energy Dissipation",
+        "title": "Woven & Dowel-Yielding Bamboo–Timber Wind Frames: Rotational Fuse Hierarchy, Hollow-Culm Split Guard & Cyclic Gust Hysteresis",
+        "subtitle": "Continuing A.02/A.17 timber joinery and E.06 hysteretic damping with an explanation of how woven lashings and slender pins yield below a hollow bamboo culm's splitting threshold during wind gusts, checked by two independent methods while 3D aeroelasticity, creep, and moisture stay open.",
+        "date_published": "2026-12-24",
+        "date_redated": "2026-12-24",
+        "current_edition": "REV 1.0",
+        "status_badge": "BAMBOO WIND JOINTS · REV 1.0",
+        "primary_kernel": "skills/architecture/a19/verify_a19_bamboo_timber_joints.py",
+        "governing_law": "F_w = ½ ρ_a C_p A_eave v_g² · 4(K_f θ + M_j(θ)) = F_w H · M_j(θ) = M_y + α_h K_j(θ − θ_y) < M_split · ξ_eq = ξ_0 + E_D,bay / (4π E_S,bay)",
+        "governing_law_latex": "F_w = \\frac{1}{2}\\rho_a C_p A_{\\mathrm{eave}} v_g^2, \\\\ 4\\bigl(K_f \\theta + M_j(\\theta)\\bigr) = F_w H, \\\\ M_j(\\theta) = M_y + \\alpha_h K_j(\\theta - \\theta_y) < M_{\\mathrm{split}}, \\\\ \\xi_{\\mathrm{eq}} = \\xi_0 + \\frac{E_{D,\\mathrm{bay}}}{4\\pi E_{S,\\mathrm{bay}}}",
+        "colophon": {
+          "identifier": "A.19 · Woven & Dowel-Yielding Bamboo–Timber Wind Frames · REV 1.0",
+          "kernels": "4-Corner Braced Portal Bilinear Equilibrium · Hollow-Culm Brittle Split Hierarchy · 4,000-Step Kinematic-Hardening Return-Mapping Loop Integral",
+          "benchmarks": "Assumed model values (not field tests): H = 2.60 m · s = 2.00 m (A_eave = 2.60 m²) · v_g = 42 m/s (q_g = 1080 Pa, F_w = 3.23 kN, M_corner = 2.10 kN·m) · Woven fuse M_y = 1.15 kN·m → M_j = 1.31 ≤ 1.60 kN·m, θ = 31.64 ≤ 50.00 mrad (82.3 mm), E_D,bay = 381.5 J/cycle, ξ_eq = 24.8% · Rigid bolt M_y = 2.20 splits at v_g = 40.30 m/s (68.00 mrad)",
+          "bridge": "Continues A.02/A.17/E.06 · An explanation of a simplified single-bay frame model, not a structural, shelter, or wind design method"
+        },
+        "sliders": [
+          {
+            "label": "Peak Wind Gust Speed",
+            "min": 15,
+            "max": 55,
+            "step": 1,
+            "value": 42,
+            "unit": " m/s"
+          },
+          {
+            "label": "Joint Yield Moment",
+            "min": 0.5,
+            "max": 2.4,
+            "step": 0.05,
+            "value": 1.15,
+            "unit": " kN·m"
+          }
+        ],
+        "steps": [
+          "Stage 1 (Closed 4-Corner Braced Portal Demand & Virtual-Work Share): Applying assumed dynamic wind pressure q_g = ½ ρ_a v_g² (ρ_a = 1.225 kg/m³, lumped net drag factor C_p = 1.15) across the upper wall tributary strip A_eave = ½ H s = 2.60 m² of an H = 2.60 m, s = 2.00 m eave-and-sill braced portal bay delivers horizontal eave force F_w = C_p q_g A_eave and overturning moment M_tot = F_w H. By virtual work across four identical knee-braced corners, each corner resists M_corner = M_tot / 4 = K_f θ + M_j(θ) with assumed post backbone K_f = 25.0 kN·m/rad and initial joint stiffness K_j = 120.0 kN·m/rad. At v_g = 42 m/s, q_g = 1080.45 Pa, F_w = 3.23 kN, and M_corner = 2.10 kN·m.",
+          "Stage 2 (Rotational Fuse Yielding Below Hollow-Culm Splitting): Hollow thin-walled bamboo culms lose stiffness when tension perpendicular to the fibers initiates longitudinal splitting (abstract read: Mouka, Dimitrakopoulos, and Lorenzo 2022, DOI 10.1098/rsif.2021.0913), while dowel-type connections must distinguish ductile yielding from brittle fracture (abstract read: Yurrita and Cabrero 2021, DOI 10.1016/j.engstruct.2021.112496). In our composite explanatory model with assumed splitting threshold M_split = 1.60 kN·m and hardening α_h = 0.06, a tuned woven/dowel fuse (M_y = 1.15 kN·m) yields at θ_y = M_y / K_j = 9.58 mrad, capping peak joint moment at M_j = 1.31 kN·m ≤ 1.60 kN·m at 42 m/s while holding bay drift to θ = 31.64 mrad (sway Δ = 82.3 mm ≤ 130.0 mm).",
+          "Stage 3 (Over-Stiff Rigid Bolt Reversal & Slack-Lashing Sway Floor): Replacing the yielding fuse with an over-strong unbanded rigid bolt (assumed M_y = 2.20 kN·m > M_split) prevents fastener slip, so elastic joint moment M_j = [K_j / (K_f + K_j)] M_corner hits M_split = 1.60 kN·m at v_g = 40.30 m/s before any ductile yield occurs. At 42 m/s, longitudinal splitting drops joint clamping to assumed residual friction M_res = 0.25 M_split = 0.40 kN·m (K_{j,split} = 0), jumping monotonic peak drift to θ = (M_corner − M_res) / K_f = 68.00 mrad (176.8 mm). Conversely, slack lashing (M_y = 0.50 kN·m) avoids splitting (M_j = 0.83 kN·m) but exceeds the 50.00 mrad sway bound at 50.62 mrad, bracketing the 42 m/s half-open model window M_y ∈ [0.5211, 1.5490) kN·m.",
+          "Stage 4 (Stabilized Hysteresis Loop & Jacobsen Equivalent Damping Peak): Combining quasi-static pushover amplitude θ with Jacobsen's cyclic damping ratio (composite model disclosure: ξ_eq is a separate cyclic metric and does not reduce the static pushover θ) gives full-cycle bay dissipation E_D,bay = 16 M_y (1 − α_h)(θ − θ_y) = 381.5 J/cycle across four unsplit joints at 42 m/s and M_y = 1.15 kN·m, cross-checked within 0.01 J by a 4,000-step kinematic-hardening return-mapping path integral over the stabilized closed loop +θ → −θ → +θ. Divided by 4π E_S,bay with E_S,bay = ½ M_tot θ = 132.9 J (including parallel post energy 2 K_f θ²), ξ_eq reaches 24.8% over bare-frame ξ_0 = 2.0%, peaking near v_g = 41 m/s before quadratic post energy dilutes it at higher drift."
+        ],
+        "readouts": [
+          {
+            "label": "Gust Demand & Corner Share",
+            "value": "F_w = 3.23 kN · M_corner = 2.10 kN·m (q_g = 1080 Pa, model)"
+          },
+          {
+            "label": "Joint Moment vs. Culm Split",
+            "value": "M_j = 1.31 kN·m ≤ 1.60 kN·m (Fuse Yielded · Unsplit, model)"
+          },
+          {
+            "label": "Bay Drift & Eave Sway",
+            "value": "31.64 mrad ≤ 50.00 mrad (Sway 82.3 mm, model)"
+          },
+          {
+            "label": "Cyclic Loop & Fuse Window",
+            "value": "381.5 J/cycle · ξ_eq = 24.8% · Within Split & Sway Bounds"
+          }
+        ],
+        "spec_plate": {
+          "division": "EXPLANATORY MODEL · DUCTILE BAMBOO–TIMBER JOINERY (NOT A DESIGN SPEC)",
+          "title": "Idealized 4-Corner Eave-and-Sill Braced Bamboo–Timber Portal Bay Under Gust Pushover (2.60 m Model)",
+          "body": "An explanation of a simplified 2D piecewise-bilinear mechanical model (not a structural, shelter, wind-engineering, or building-code design method; none of its assumed constants or numbers may be used on a real building, shelter, or structure) contrasting woven lashing and slender-pin rotational fuses against unbanded rigid bolts in hollow bamboo culms. Figures omit 3D turbulent vortex shedding, roof uplift suction, node-diaphragm spacing, lashing creep and moisture relaxation, cyclic pinching, P-Δ gravity buckling, and species-specific culm taper.",
+          "meta": "Read-abstract bibliography: Hong et al. 2019 (DOI 10.32604/jrm.2019.07647) · Yurrita & Cabrero 2021 (DOI 10.1016/j.engstruct.2021.112496) · Rebouças et al. 2022 (DOI 10.3390/buildings12020240) · Mouka, Dimitrakopoulos & Lorenzo 2022 (DOI 10.1098/rsif.2021.0913) · Aniñon & Garciano 2024 (DOI 10.3390/buildings14041126) · Assumed model values, not laboratory or code capacities"
+        },
+        "sidenote_1": {
+          "kicker": "SIDENOTE A.19-A · WHY BAY DAMPING PEAKS AND THEN DECLINES AS DRIFT GROWS",
+          "body": "Why does Jacobsen equivalent damping ξ_eq for M_y = 1.15 kN·m climb from 2.0% in the elastic regime to 24.86% near v_g = 41 m/s (θ = 28.57 mrad), then ease down to 24.85% at 42 m/s and 20.29% at 52 m/s? In an isolated rigid-plastic joint (K_f = 0, α_h = 0), ξ_eq rises monotonically toward 2/π. Inside a braced frame with continuous elastic posts (K_f = 25.0 kN·m/rad) and post-yield hardening (α_h = 0.06), hysteretic loop area E_D,bay = 16 M_y (1 − α_h)(θ − θ_y) grows linearly with θ, whereas total secant strain energy E_S,bay = ½ M_tot θ includes quadratic elastic post storage 2 K_f θ². Once drift passes roughly 3.1 θ_y, elastic energy stored in the continuous posts grows faster than frictional dissipation in the four corner fuses."
+        },
+        "sidenote_2": {
+          "kicker": "SIDENOTE A.19-B · INDEPENDENT 4,000-STEP RETURN-MAPPING PATH INTEGRAL (METHOD B)",
+          "body": "To check that closed-form parallelogram hysteresis E_D,bay = 16 M_y (1 − α_h)(θ − θ_y) introduces no factor-of-two or hardening-factor slip, skills/architecture/a19/verify_a19_bamboo_timber_joints.py models each joint from scratch as an elastic spring K_1 = (1 − α_h) K_j in series with a Coulomb plastic slider of threshold (1 − α_h) M_y, placed in parallel with hardening spring K_2 = α_h K_j and post stiffness K_f. Method B first loads 0 → +θ to initialize plastic slip θ_p, then integrates ∮ M_bay dθ across 4,000 trapezoidal increments around the stabilized closed loop +θ → −θ → +θ. At v_g = 42 m/s and M_y = 1.15 kN·m, Method B gives 381.52 J/cycle against Method A's 381.52 J/cycle, and rejects planted virgin-ramp, missing-(1 − α_h), and omitted-post-energy defects."
+        },
+        "skill": {
+          "filename": "ductile-bamboo-timber-wind-joints-SKILL.md",
+          "name": "ductile-bamboo-timber-wind-joints",
+          "description": "AI-agnostic architectural mechanics skill for explaining ductile vs. brittle capacity hierarchy in idealized single-bay bamboo-timber wind frames, coupling bilinear parallel corner equilibrium, hollow-culm longitudinal split thresholds, sway bounds, and stabilized return-mapping hysteresis. An explanation of a simplified model, not a structural or wind design method.",
+          "rules": [
+            "This is an explanation of an idealized 2D mathematical model with assumed constants, not a structural, shelter, or wind-engineering design method; none of its numbers may be used on a real building, shelter, or structure.",
+            "Enforce parallel corner equilibrium M_corner = F_w H / 4 = K_f theta + M_j(theta) across the closed 4-corner eave-and-sill braced portal bay, checking |4 (K_f theta + M_j) - F_w H| <= 1e-9 kN*m in elastic, ductile-yielding, and post-split monotonic states.",
+            "Keep the ductile fuse yield moment M_y strictly below the hollow-culm perpendicular-to-fiber splitting threshold M_split so M_j(theta) = M_y + alpha_h K_j (theta - theta_y) < M_split holds at target gust demand while bay drift satisfies theta <= theta_lim.",
+            "Include parallel post elastic storage 2 K_f theta^2 inside bay reference energy E_S,bay = 0.5 M_tot theta when reporting Jacobsen cyclic damping xi_eq = xi_0 + E_D,bay / (4 pi E_S,bay), and state explicitly that xi_eq is a cyclic damping metric that does not reduce static pushover theta.",
+            "Verify closed-form hysteresis energy E_D,bay = 16 M_y (1 - alpha_h) max(0, theta - theta_y) against an independent kinematic-hardening return-mapping path integral evaluated strictly over the stabilized closed cycle +theta -> -theta -> +theta after initial loading 0 -> +theta."
+          ]
+        },
+        "revisions": [
+          {
+            "edition": "REV 1.0",
+            "date": "2026-12-24",
+            "summary": "REV 1.0 (Published 2026-12-24): Volume VII architecture folio continuing A.02, A.17, and E.06 with an idealized 4-corner bamboo-timber wind frame model, two-sided ductile fuse window against hollow-culm splitting and excessive sway, and stabilized return-mapping hysteresis verification.",
+            "opus": "Independent verification: all six cited DOIs resolved on Crossref and Scite on 2026-12-24 with zero retraction notices. Every domain paper is cited strictly for its read published abstract, all model constants are labeled assumed explanatory parameters, and every printed figure is recomputed offline by skills/architecture/a19/verify_a19_bamboo_timber_joints.py (--planted-defect)."
+          }
+        ],
+        "volume": 7,
+        "volume_code": "VOL. 07",
+        "reading_time": "19 MIN READ",
+        "word_count": "3,950 WORDS",
+        "scite": {
+          "doi": "10.32604/jrm.2019.07647",
+          "fetched_on": "2026-12-24",
+          "citing_publications": 118,
+          "supporting": 0,
+          "mentioning": 61,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-24] for Hong, Li, Lorenzo, Wu, Corbi, Corbi, Xiong, Yang, and Zhang, \"Review on Connections for Original Bamboo Structures\" (Journal of Renewable Materials 7(8), 713–730, 2019, DOI 10.32604/jrm.2019.07647): 118 citing publications, with 0 supporting, 61 mentioning, and 0 contrasting classified citation statements (63 total smart citations including 2 unclassified), and zero retraction notices. Citing publications and classified citation statements are distinct counts, and describe Hong et al. 2019 rather than this folio's idealized single-bay portal model."
+        },
+        "headline": "Woven joints that bend before the bamboo splits",
+        "headline_es": "Una junta tejida que cede antes de rajar el bambú"
       }
     ],
     "physics": [
@@ -8398,9 +8517,9 @@
       "volume": 7,
       "code": "VOL. 07",
       "roman": "Volume VII",
-      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, HEAT PUMP FLOORS, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 20 FOLIOS",
-      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Heat Pump Floors, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
-      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Engineering Folio E.18 (The least electricity a home heat pump could use, three losses above it, and why the biggest one depends on repair order), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
+      "kicker": "VOLUME VII (VOL. 07) · POROELASTICITY, SUCTION, CONCRETE FRACTURE, BRIDGE SCOUR, CHLORIDE DIFFUSION, HEAT PUMP FLOORS, THIN SHELLS, CABLE NETS, DYNAMIC RELAXATION, TIMBER GRIDSHELLS, COURTYARD CANYONS, BAMBOO WIND JOINTS, NEURAL WEATHER SURROGATES, GRAPH CAPACITY, SPHERE PACKING, RAMSEY, 3-AP, PLANE CHROMATIC, DISTINCT DISTANCES & POST-QUANTUM LATTICES · 21 FOLIOS",
+      "title": "Poroelasticity, Suction Stress, Concrete Size Effect, Bridge Pier Scour, Chloride Diffusion, Heat Pump Floors, Isler and Candela Shells, Force Density Cable Nets, Dynamic Relaxation, Bending-Active Timber Gridshells, Courtyard Street Canyons, Woven Bamboo–Timber Wind Joints, Neural Weather Surrogates, Shannon Capacity, Sphere Packing, Ramsey, 3-AP, Plane Chromatic, Distinct Distances & Post-Quantum Lattices",
+      "subtitle": "Volume VII features Engineering Folio E.13 (Biot 3D effective stress, Rice–Cleary Skempton coupling B, and Mohr–Coulomb fault slip bounds in geologic CO2 storage), Engineering Folio E.14 (van Genuchten–Mualem retention, Lu–Godt–Wu closed-form suction stress, and rainfall-induced infinite-slope instability), Engineering Folio E.15 (Hillerborg fictitious crack process zones, Bažant Type II Size Effect Law, and Bažant–Kazemi fracture energy regression in concrete), Engineering Folio E.16 (Shields incipient sediment motion, Sheppard–Melville horseshoe-vortex pier scour, and Melville–Chiew flood-duration time-scale lag), Engineering Folio E.17 (Time-transformed Fickian chloride diffusion in marine concrete, the instantaneous aging-exponent plug-in gap, Rannacher–Crank–Nicolson PDE verification, and open test and threshold dispersion), Engineering Folio E.18 (The least electricity a home heat pump could use, three losses above it, and why the biggest one depends on repair order), Architecture Folio A.13 (Heinz Isler's inverted-hanging cloth form-finding, Zoelly classical elastic buckling, and spherical-shell imperfection knockdowns), Architecture Folio A.14 (Félix Candela's doubly-ruled hyperbolic paraboloid concrete umbrellas, Pucher flat-projection membrane shear, and cantilevered edge boundaries), Architecture Folio A.15 (the force density method that turns a tension cable net's hanging shape into a linear system, a worked 10 × 10 bay model net, and its continuous membrane limit), Architecture Folio A.16 (dynamic relaxation with kinetic damping on the same net, a closed-form time-step limit from the largest eigenvalue, and a comparison with tuned viscous damping), Architecture Folio A.17 (Bending-active elastic timber gridshells, Chebyshev compass-net scissor kinematics, grid-wide normal-plus-geodesic forming stress bounds, and post-locked interlayer-slip double-layer stiffening), Architecture Folio A.18 (Shaded courtyard street canyons vs. specular glass avenues, 36-strip Hottel crossed-string radiosity, curtain-wall mirror down-bounce, nonlinear Stefan–Boltzmann pedestrian T_mrt, and nocturnal sky-view purge), Architecture Folio A.19 (Woven and dowel-yielding bamboo–timber wind frames, semi-rigid rotational fuse hierarchy below hollow-culm longitudinal splitting, and stabilized return-mapping gust hysteresis), Physics Folio P.13 (Neural weather surrogates, autoregressive spectral blurring, dual energy–enstrophy conservation guards on a 1.5-layer quasigeostrophic channel, and the energy-only rescaling trap), Mathematics Folio M.13 (Shannon zero-error graph capacity, Lovász's orthonormal theta sandwich, Haemers's rank-7 Schläfli separation, and the open seven-cycle gap), Mathematics Folio M.14 (Sphere packing, Cohn–Elkies Fourier linear programming, Viazovska modular functions in dimensions 8 and 24, and the open dimension-4 gap), Mathematics Folio M.15 (Diagonal Ramsey numbers, Goodman K_6 multiplicity, Paley P(17) over F_17, Erdős random floors, the 2026 exponential book algorithm, and the open R(5, 5) ∈ [43, 46] window), Mathematics Folio M.16 (Three-term arithmetic progressions r_3(N), Behrend base-(2d − 1) spherical shells, Roth's circle method and finite Z_{2N+1} Fourier discretization, Kelley–Meka / Bloom–Sisask quasi-polynomial bounds, and the open β ∈ [1/9, 1/2] exponent window), Mathematics Folio M.17 (The chromatic number of the plane, Moser spindle and Golomb graph backtracking, the periodic 7-color hexagonal tiling window d ∈ (2/√7, 1), and the open χ(ℝ²) ∈ {5, 6, 7} Hadwiger–Nelson bracket), Mathematics Folio M.18 (Erdős distinct distances in the plane, integer norms on square grids and clipped Eisenstein hexagons, rational 3D rigid-motion line lifts, and the open √(log n) gap), and Mathematics Folio M.19 (Post-Quantum Lattice Cryptography: NIST FIPS 203 ML-KEM and Module-LWE over R_q = ℤ_3329[X]/(X²⁵⁶ + 1)).",
       "cadence": "Verifier-gated Living Edition release",
       "folios": [
         "e13",
@@ -8415,6 +8534,7 @@
         "a16",
         "a17",
         "a18",
+        "a19",
         "p13",
         "m13",
         "m14",

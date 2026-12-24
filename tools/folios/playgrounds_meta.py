@@ -402,6 +402,17 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive urban street canyon section comparing shaded lime-washed courtyard walls against specular glass curtain-wall down-bounce and nocturnal sky-view cooling.",
         "aria_es": "Corte interactivo de cañón urbano que compara muros encalados en sombra frente al rebote especular de fachadas de cristal y el enfriamiento radiativo nocturno.",
     },
+    "a19": {
+        "archetype": "comparator",
+        "kicker_en": "Wind-Gust Frame Comparator · Ductile Fuse vs. Culm Split",
+        "kicker_es": "Comparador de Viento · Fusible Dúctil frente a Rajadura",
+        "title_en": "Why Woven Bamboo-Timber Joints Flex Through a Storm While Rigid Bolts Snap the Culm",
+        "title_es": "Por Qué la Junta Tejida Cede en la Tormenta y el Perno Rígido Raja el Bambú",
+        "prompt_en": "Drag the wind gust or eave frame, then flip Woven Fuse vs. Rigid Bolt vs. Slack Lashing to see where yielding joints absorb energy before the hollow bamboo culm splits.",
+        "prompt_es": "Arrastra la ráfaga o el marco y alterna Fusible Tejido, Perno Rígido y Amarre Flojo para ver dónde la junta absorbe energía antes de rajar la caña hueca.",
+        "aria_en": "Interactive single-bay bamboo and timber portal frame under wind gusts comparing ductile woven-dowel hysteresis loops against brittle hollow-culm splitting.",
+        "aria_es": "Marco interactivo de bambú y madera bajo ráfagas de viento que compara lazos histeréticos de juntas tejidas dúctiles frente a la rajadura frágil del culmo.",
+    },
 
     # ---------------- PHYSICS (P.01 - P.12) ----------------
     "p01": {

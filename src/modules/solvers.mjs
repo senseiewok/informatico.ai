@@ -2372,6 +2372,167 @@ export function initPlateSolvers(scope = document) {
         }
         return;
       }
+      if (slug === "a19") {
+        // Folio A.19 single-bay 4-corner eave-and-sill braced bamboo-timber wind frame model.
+        // Constants match skills/architecture/a19/verify_a19_bamboo_timber_joints.py.
+        const A19_H_M = 2.60;
+        const A19_A_EAVE_M2 = 2.60;
+        const A19_RHO = 1.225;
+        const A19_CP = 1.15;
+        const A19_KF = 25.0;
+        const A19_KJ = 120.0;
+        const A19_ALPHA = 0.06;
+        const A19_M_SPLIT = 1.60;
+        const A19_M_RES = 0.40;
+        const A19_TH_LIM = 0.050;
+        const A19_XI0 = 0.020;
+
+        const fmtA19 = (val, dec) => {
+          if (val < 0.0) return "-" + fmtA19(-val, dec);
+          const scale = Math.pow(10, dec);
+          const scaled = Math.floor(val * scale + 0.5 + 1e-12);
+          if (dec === 0) return String(scaled);
+          const intPart = Math.floor(scaled / scale);
+          const fracPart = String(scaled % scale).padStart(dec, "0");
+          return `${intPart}.${fracPart}`;
+        };
+
+        const rawVg = parseFloat(archSpanInput.value);
+        const rawMy = parseFloat(archLoadInput.value);
+        const vg = !Number.isNaN(rawVg) ? Math.min(55.0, Math.max(15.0, rawVg)) : 42.0;
+        const my = !Number.isNaN(rawMy) ? Math.min(2.40, Math.max(0.50, rawMy)) : 1.15;
+
+        const qPa = 0.5 * A19_RHO * vg * vg;
+        const fKn = (A19_CP * qPa * A19_A_EAVE_M2) / 1000.0;
+        const mTot = fKn * A19_H_M;
+        const mCorner = mTot / 4.0;
+        const thetaY = my / A19_KJ;
+        const thetaEl = mCorner / (A19_KF + A19_KJ);
+        const mjEl = A19_KJ * thetaEl;
+
+        let split = false;
+        let yielded = false;
+        let theta = thetaEl;
+        let mj = mjEl;
+
+        if (my >= A19_M_SPLIT && mjEl >= A19_M_SPLIT) {
+          split = true;
+        } else if (mjEl > my) {
+          yielded = true;
+          const kPost = A19_KF + A19_ALPHA * A19_KJ;
+          const thetaDuct = (mCorner - my * (1.0 - A19_ALPHA)) / kPost;
+          const mjDuct = my + A19_ALPHA * A19_KJ * (thetaDuct - thetaY);
+          if (mjDuct >= A19_M_SPLIT) {
+            split = true;
+          } else {
+            theta = thetaDuct;
+            mj = mjDuct;
+          }
+        }
+
+        let edBayJ = 0.0;
+        let xiEq = A19_XI0;
+        if (split) {
+          mj = A19_M_RES;
+          theta = Math.max(0.0, (mCorner - A19_M_RES) / A19_KF);
+          yielded = false;
+        } else {
+          const plasticRot = Math.max(0.0, theta - thetaY);
+          edBayJ = 16.0 * my * (1.0 - A19_ALPHA) * plasticRot * 1000.0;
+          const esBayJ = 0.5 * mTot * theta * 1000.0;
+          xiEq = A19_XI0 + (esBayJ > 0.0 ? edBayJ / (4.0 * Math.PI * esBayJ) : 0.0);
+        }
+
+        const withinSplit = !split;
+        const withinDrift = theta <= A19_TH_LIM;
+        const okState = withinSplit && withinDrift;
+        const thetaMrad = theta * 1000.0;
+        const swayMm = theta * A19_H_M * 1000.0;
+        const xiPct = xiEq * 100.0;
+
+        const r0Txt = `F_w = ${fmtA19(fKn, 2)} kN · M_corner = ${fmtA19(mCorner, 2)} kN·m (q_g = ${fmtA19(qPa, 0)} Pa, model)`;
+        const r1Txt = split
+          ? `SPLIT AT 1.60 kN·m → Residual 0.40 kN·m (Brittle Culm Fracture, model)`
+          : `M_j = ${fmtA19(mj, 2)} kN·m ≤ 1.60 kN·m (${yielded ? "Fuse Yielded" : "Elastic"} · Unsplit, model)`;
+        const th2 = fmtA19(thetaMrad, 2);
+        const thStr = !withinDrift && th2 === "50.00" ? fmtA19(thetaMrad, 3) : th2;
+        const r2Txt = `${thStr} mrad ${withinDrift ? "≤" : ">"} 50.00 mrad (Sway ${fmtA19(swayMm, 1)} mm, model)`;
+        let r3Txt = "";
+        if (okState) {
+          r3Txt = `${fmtA19(edBayJ, 1)} J/cycle · ξ_eq = ${fmtA19(xiPct, 1)}% · Within Split & Sway Bounds`;
+        } else if (split) {
+          r3Txt = `0.0 J/cycle · ξ_eq = 2.0% · BRITTLE CULM SPLIT (M_j Hit 1.60 kN·m)`;
+        } else {
+          r3Txt = `${fmtA19(edBayJ, 1)} J/cycle · ξ_eq = ${fmtA19(xiPct, 1)}% · EXCESSIVE SHELTER SWAY (> 50.00 mrad)`;
+        }
+
+        const isEsDoc = (document.documentElement?.getAttribute?.("lang") || "").toLowerCase().startsWith("es");
+        if (riseLabel) riseLabel.textContent = `${fmtA19(vg, 0)} m/s`;
+        if (loadLabel) loadLabel.textContent = `${fmtA19(my, 2)} kN·m`;
+        if (inlineRise) {
+          const inlineText = isEsDoc
+            ? `Ráfaga Máxima de Viento = ${fmtA19(vg, 0)} m/s`
+            : `Peak Wind Gust Speed = ${fmtA19(vg, 0)} m/s`;
+          inlineRise.textContent = inlineText;
+          inlineRise.setAttribute("aria-valuenow", fmtA19(vg, 0));
+          inlineRise.setAttribute("aria-valuetext", inlineText);
+        }
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", okState ? "false" : "true");
+        syncSvgStageTelemetry("a19", r0Txt);
+
+        const postL = document.getElementById("tp-a19-post-l");
+        const postR = document.getElementById("tp-a19-post-r");
+        const eaveEl = document.getElementById("tp-a19-eave");
+        const nodeTl = document.getElementById("tp-a19-node-tl");
+        const nodeTr = document.getElementById("tp-a19-node-tr");
+        const frameLbl = document.getElementById("tp-a19-frame-lbl");
+        const mjBar = document.getElementById("tp-a19-mj-bar");
+        const driftBar = document.getElementById("tp-a19-drift-bar");
+        const xiBar = document.getElementById("tp-a19-xi-bar");
+        const mjLbl = document.getElementById("tp-a19-mj-lbl");
+        const driftLbl = document.getElementById("tp-a19-drift-lbl");
+        const xiLbl = document.getElementById("tp-a19-xi-lbl");
+        const statusLbl = document.getElementById("tp-a19-status-lbl");
+
+        const swaySvgPx = Math.min(48.0, thetaMrad * 0.65);
+        const topLx = fmtA19(88.0 + swaySvgPx, 1);
+        const topRx = fmtA19(256.0 + swaySvgPx, 1);
+        if (postL) postL.setAttribute("x2", topLx);
+        if (postR) postR.setAttribute("x2", topRx);
+        if (eaveEl) {
+          eaveEl.setAttribute("x1", topLx);
+          eaveEl.setAttribute("x2", topRx);
+        }
+        if (nodeTl) nodeTl.setAttribute("cx", topLx);
+        if (nodeTr) nodeTr.setAttribute("cx", topRx);
+        if (frameLbl) {
+          frameLbl.textContent = `v_g = ${fmtA19(vg, 0)} m/s · M_y = ${fmtA19(my, 2)} kN·m · Sway ${fmtA19(swayMm, 1)} mm`;
+        }
+
+        const mjPlot = split ? A19_M_SPLIT : mj;
+        const mjH = Math.max(8, Math.min(118, Math.round((mjPlot / 1.80) * 108.0)));
+        const driftH = Math.max(8, Math.min(118, Math.round((thetaMrad / 72.0) * 108.0)));
+        const xiH = Math.max(8, Math.min(118, Math.round((xiPct / 30.0) * 108.0)));
+        if (mjBar) { mjBar.setAttribute("y", String(176 - mjH)); mjBar.setAttribute("height", String(mjH)); }
+        if (driftBar) { driftBar.setAttribute("y", String(176 - driftH)); driftBar.setAttribute("height", String(driftH)); }
+        if (xiBar) { xiBar.setAttribute("y", String(176 - xiH)); xiBar.setAttribute("height", String(xiH)); }
+        if (mjLbl) { mjLbl.setAttribute("y", String(169 - mjH)); mjLbl.textContent = split ? "SPLIT" : `${fmtA19(mj, 2)} kN·m`; }
+        if (driftLbl) { driftLbl.setAttribute("y", String(169 - driftH)); driftLbl.textContent = `${thStr} mrad`; }
+        if (xiLbl) { xiLbl.setAttribute("y", String(169 - xiH)); xiLbl.textContent = `${fmtA19(xiPct, 1)}%`; }
+        if (statusLbl) {
+          statusLbl.textContent = okState
+            ? `Ductile Fuse Active (≤ 1.60 kN·m & ≤ 50.00 mrad) · Model Only (Not a Design Method)`
+            : split
+              ? `Brittle Hollow-Culm Split at 1.60 kN·m · Model Only (Not a Design Method)`
+              : `Outside 50.00 mrad Shelter Sway Window · Model Only (Not a Design Method)`;
+          statusLbl.setAttribute("fill", okState ? "var(--tp-verdigris)" : "var(--tp-minium)");
+        }
+        return;
+      }
       if (slug === "a16") {
         // Folio A.16 dynamic relaxation of the A.15 model net (30 m square, 10 x 10 bays, w = 0.30 kN/m2 fixed).
         // The undamped explicit update is stable below dt_max = 2 sqrt(m / lambda_max), with lambda_max = A16_LAMBDA_COEFF * q
@@ -2597,7 +2758,8 @@ export function initPlateSolvers(scope = document) {
     archLoadInput.addEventListener("input", updateArch);
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
-        if ((getActiveSlug() || "a01") === "a13") updateArch();
+        const active = getActiveSlug() || "a01";
+        if (active === "a13" || active === "a18" || active === "a19") updateArch();
       });
     }
     const initArchSlug = getActiveSlug() || "a01";
@@ -2611,7 +2773,8 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a10" ||
       initArchSlug === "a13" ||
       initArchSlug === "a17" ||
-      initArchSlug === "a18"
+      initArchSlug === "a18" ||
+      initArchSlug === "a19"
     ) {
       updateArch();
     }
