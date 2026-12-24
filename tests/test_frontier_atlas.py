@@ -74,6 +74,16 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
                 break
         self.assertTrue(any("squeeze" in e for e in validate_atlas(d5, root=ROOT, check_built_routes=False)))
 
+    def test_waits_on_is_required_for_open_entries_and_null_for_settled_ones(self) -> None:
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+        for nid, value in (("t05", None), ("t05", "LUCK"), ("m01", "PROOF"), ("about", "BUILD")):
+            d = copy.deepcopy(base)
+            next(n for n in d["nodes"] if n["id"] == nid)["waits_on"] = value
+            self.assertTrue(any("waits_on" in e for e in validate_atlas(d, root=ROOT, check_built_routes=False)), (nid, value))
+        gone = copy.deepcopy(base)
+        del gone["nodes"][0]["waits_on"]
+        self.assertTrue(any("waits_on" in e for e in validate_atlas(gone, root=ROOT, check_built_routes=False)))
+
     def test_loop1_hardened_validation_guards(self) -> None:
         base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
 
@@ -338,12 +348,12 @@ import {{
 const data = JSON.parse(fs.readFileSync(new URL({json.dumps(data_uri)}), "utf8"));
 assert.equal(validateAtlasData(data), true);
 assert.deepEqual(
-  parseAtlasUrlState("?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO", data),
-  {{ viewMode: "quadrant", activeQuest: "search-vs-proof", selectedId: "m13", activeEdgeType: "REDUCES_TO" }}
+  parseAtlasUrlState("?view=quadrant&quest=search-vs-proof&node=m13&edge=REDUCES_TO&waits=PROOF", data),
+  {{ viewMode: "quadrant", activeQuest: "search-vs-proof", selectedId: "m13", activeEdgeType: "REDUCES_TO", activeWaits: "PROOF" }}
 );
 assert.deepEqual(
-  parseAtlasUrlState("?view=evil&quest=nope&node=../../etc&edge=unlocks", data),
-  {{ viewMode: "territories", activeQuest: "all", selectedId: null, activeEdgeType: null }}
+  parseAtlasUrlState("?view=evil&quest=nope&node=../../etc&edge=unlocks&waits=evil", data),
+  {{ viewMode: "territories", activeQuest: "all", selectedId: null, activeEdgeType: null, activeWaits: "all" }}
 );
 const m03 = data.nodes.find((n) => n.id === "m03");
 assert.deepEqual(getNodePosition(m03, "territories"), {{ x: m03.tx, y: m03.ty }});
@@ -384,6 +394,13 @@ assert.equal(safeHref("..", "../../etc/passwd/"), "#");
 const aiNodes = filterNodes(data.nodes, {{ origin: "ai_verifier_frontier" }});
 assert.ok(aiNodes.has("m03"));
 assert.ok(!aiNodes.has("t00"));
+const lab = filterNodes(data.nodes, {{ waits: "EXPERIMENT" }});
+assert.deepEqual([...lab].sort(), ["t04", "t05", "t06", "t08", "t12"]);
+const byAnswer = ["PROOF", "THEORY", "MODEL", "EXPERIMENT", "BUILD"].map((w) => filterNodes(data.nodes, {{ waits: w }}).size);
+assert.equal(byAnswer.reduce((a, b) => a + b, 0), data.nodes.filter((n) => n.waits_on !== null).length);
+const badWaits = structuredClone(data);
+badWaits.nodes.find((n) => n.id === "t05").waits_on = "LUCK";
+assert.equal(validateAtlasData(badWaits), false);
 
 const qState = computeQuestState(data.quests, "search-vs-proof");
 assert.ok(qState.nodeIds.has("m03") && qState.nodeIds.has("b01"));

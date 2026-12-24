@@ -48,6 +48,8 @@ ROMERO = "T05-ROMEROISART2011"
 SELLNER = "T05-SELLNER2017"
 DANIA = "T05-DANIA2024"
 MAGRINI = "T05-MAGRINI2021"
+BRACCINI = "T05-BRACCINI2026"
+FABIANO = "T05-FABIANO2026"
 
 PAGE: dict = {
     "slug": SLUG,
@@ -87,14 +89,14 @@ PAGE: dict = {
     "skill_filename": "timegravity-t05-entanglement-channels.SKILL.md",
     "open_question_en": "If a classical slope can entangle, what would count as quantum gravity?",
     "open_question_es": "Si una pendiente clásica puede entrelazar, ¿qué contaría como gravedad cuántica?",
-    "ledger_ids": [BOSE, MV, WEST, FUCHS, AGAF, TROY, KTM, PERES, WOOT, AZIZ, TRILLO, SCHN, MV25, DIOSI25, TOBAR, TILLOY, VDK, LEE, TAN, LEE21, MURATA, DIOSI87, PENROSE96, DONADI21, RIJAVEC, FENG, CHEV, SCHUT, HORN, HACK, ROMERO, SELLNER, DANIA, MAGRINI],
+    "ledger_ids": [BOSE, MV, WEST, FUCHS, AGAF, TROY, KTM, PERES, WOOT, AZIZ, TRILLO, SCHN, MV25, DIOSI25, TOBAR, TILLOY, VDK, LEE, TAN, LEE21, MURATA, DIOSI87, PENROSE96, DONADI21, RIJAVEC, FENG, CHEV, SCHUT, HORN, HACK, ROMERO, SELLNER, DANIA, MAGRINI, BRACCINI, FABIANO],
     "ai_line_en": (
-        "AI contribution to the cited results: none. No AI system contributed to any proposal, measurement, derivation or rebuttal cited on this page. "
+        "AI contribution to the cited results: one source declares it. The authors of the November 2026 preprint (Braccini et al.) state that AI models were used in numerical evaluations, in checking the proofs, in some steps towards two bounds and in editing. This page knows of no AI contribution to the other cited results. "
         "The page text, instrument and verifier were drafted with AI assistance and checked by the site maintainer against the primary sources listed below."
     ),
     "ai_line_es": (
-        "Contribución de IA a los resultados citados: ninguna. Ningún sistema de IA contribuyó a alguna propuesta, medición, derivación o réplica citada en "
-        "esta página. El texto, el instrumento y el verificador se redactaron con asistencia de IA y los revisó quien mantiene el sitio contra las fuentes primarias listadas abajo."
+        "Contribución de IA a los resultados citados: una fuente la declara. Los autores de la prepublicación de noviembre de 2026 (Braccini et al.) dicen que usaron modelos de IA en evaluaciones numéricas, en la revisión de las demostraciones, en algunos pasos hacia dos cotas y en la edición. Esta página no conoce contribución de IA en los demás resultados citados. "
+        "El texto, el instrumento y el verificador se redactaron con asistencia de IA y los revisó quien mantiene el sitio contra las fuentes primarias listadas abajo."
     ),
     "instrument": {
         "kind": "bmv",
@@ -278,12 +280,12 @@ PAGE: dict = {
               "la carta: el modelo predice entrelazamiento solo cuando la separación más cercana de las masas queda por debajo de 0.8508σ (la carta: 0.8501σ en su texto, "
               "0.850872σ en su apéndice), el entrelazamiento es transitorio, y para la geometría de ejemplo de la carta (10⁻¹⁵ kg, división de 23 µm, a 24 µm) "
               "nada se entrelaza a σ = 50 µm mientras que a σ = 75, 100 y 250 µm la negatividad dura unas 5 horas, 16 horas y 20 días."),
-            T(" On the same model the smearing softens gravity itself below about 2σ: at σ = 75 µm it puts the pull between those two masses at 24 µm at "
-              "18 % of Newton's. For the 2017 geometry, with a split of 250 µm, the model entangles only for σ above 525 µm and shows less than one part in a "
+            T(" On the same model the smearing softens gravity itself below about 2σ: at σ = 75 µm it leaves the potential energy of those two masses at 24 µm at "
+              "18 % of Newton's, and the force at 0.3 %. For the 2017 geometry, with a split of 250 µm, the model entangles only for σ above 525 µm and shows less than one part in a "
               "thousand of negativity at 2.5 s, because its entanglement takes hours to build. The page's planted defect for this kernel drops the model's own "
               "decoherence and keeps its phases; the critical separation then disappears, and the verifier rejects it. All of this is one model's arithmetic; the label is PROPOSED.",
-              " En el mismo modelo el suavizado ablanda la gravedad misma por debajo de unas 2σ: a σ = 75 µm pone la atracción entre esas dos masas a 24 µm "
-              "en el 18 % de la de Newton. Para la geometría de 2017, con una división de 250 µm, el modelo entrelaza solo para σ por encima de 525 µm y "
+              " En el mismo modelo el suavizado ablanda la gravedad misma por debajo de unas 2σ: a σ = 75 µm deja la energía potencial de esas dos masas a 24 µm "
+              "en el 18 % de la de Newton, y la fuerza en el 0.3 %. Para la geometría de 2017, con una división de 250 µm, el modelo entrelaza solo para σ por encima de 525 µm y "
               "muestra menos de una parte en mil de negatividad a 2.5 s, porque su entrelazamiento tarda horas en formarse. El defecto plantado de la página para este núcleo quita la "
               "decoherencia propia del modelo y conserva sus fases; la separación crítica entonces desaparece, y el verificador lo rechaza. Todo esto es "
               "la aritmética de un modelo; la etiqueta es PROPUESTO."),
@@ -796,6 +798,76 @@ PAGE: dict = {
               " La página no dice que la gravedad sea cuántica, ni que no lo sea; no dice que el experimento se correrá, ni qué mostrará. Dice en qué "
               "afirmación publicada descansa cada canal, y que ningún canal tiene una medición detrás."),
         ),
+        {"type": "h3", "id": "order", "en": "Easier tests that could come first", "es": "Pruebas más fáciles que podrían venir antes"},
+        P(
+            C("PROPOSED", [BRACCINI],
+              "A November 2026 preprint argues that, for classical gravity that acts continuously and keeps no memory, two identical bodies, each "
+              "split in two along the line between them, cannot become entangled if a flat screen fits between them in every branch, unless the mass "
+              "that gravity responds to is smeared over a distance comparable to their separation.",
+              "Una prepublicación de noviembre de 2026 sostiene que, para una gravedad clásica que actúa de forma continua y no guarda memoria, dos "
+              "cuerpos idénticos, cada uno dividido en dos a lo largo de la línea que los une, no pueden entrelazarse si cabe una pantalla plana entre "
+              "ellos en cada rama, salvo que la masa a la que responde la gravedad esté suavizada sobre una distancia comparable a su separación."),
+            T(" The model of the 2025 letter is smeared in that way and, on the preprint's account, that is how it entangles in the map above. ",
+              " El modelo de la carta de 2025 está suavizado de esa manera y, según la prepublicación, por eso entrelaza en el mapa de arriba. "),
+            C("PROPOSED", [BRACCINI],
+              "The smearing would show in a force measurement made at that same separation: for spheres split along the line between them, and for any smearing that is the same in "
+              "every direction, the preprint puts the force at 16 % of Newton's or less wherever such a model can entangle.",
+              "El suavizado se notaría en una medición de fuerza hecha a esa misma separación: para esferas divididas a lo largo de la línea que las une, y para cualquier "
+              "suavizado igual en todas las direcciones, la prepublicación pone la fuerza en 16 % de la de Newton o menos dondequiera que un modelo así pueda entrelazar."),
+            T(" ", " "),
+            C("PROPOSED", [TRILLO, TILLOY],
+              "For the one smeared model this page computes, the force at its entangling edge, 0.8508σ, is 5.2 % of Newton's.",
+              "Para el único modelo suavizado que calcula esta página, la fuerza en su borde de entrelazamiento, 0.8508σ, es 5.2 % de la de Newton."),
+            T(" The 16 % bound is not shown for bodies split side by side, the layout of the 2024 proposal above.",
+              " La cota del 16 % no está mostrada para cuerpos divididos lado a lado, la disposición de la propuesta de 2024 de arriba."),
+        ),
+        P(
+            C("PROPOSED", [FABIANO, BRACCINI, KTM],
+              "The second test listens for noise, and builds on the same trade-off as the minimum decoherence of the 2014 channel. A 2026 preprint finds that if gravity is not "
+              "quantized, keeps no memory, looks the same to observers in steady motion, follows Newton's law on average and entangles nothing, it must shake matter by a "
+              "minimum amount: roughly 10⁻¹⁸ m/s² per root hertz for two masses 1 mm apart, about a thousand times below the level LISA Pathfinder reached. The November "
+              "preprint, which allows for smearing, works out the floor for LISA Pathfinder's own test masses: about five orders of magnitude below what that mission reached, "
+              "once existing force tests cap the smearing length at 1.7 mm.",
+              "La segunda prueba escucha el ruido, y parte del mismo compromiso que la decoherencia mínima del canal de 2014. Una prepublicación de 2026 encuentra que si la "
+              "gravedad no está cuantizada, no guarda memoria, se ve igual para observadores en movimiento uniforme, sigue la ley de Newton en promedio y no entrelaza nada, "
+              "tiene que sacudir la materia en una cantidad mínima: alrededor de 10⁻¹⁸ m/s² por raíz de hertz para dos masas a 1 mm, unas mil veces por debajo del nivel que "
+              "alcanzó LISA Pathfinder. La prepublicación de noviembre, que admite el suavizado, calcula el piso para las propias masas de prueba de LISA Pathfinder: unos cinco "
+              "órdenes de magnitud por debajo de lo que alcanzó esa misión, una vez que las pruebas de fuerza existentes limitan la longitud de suavizado a 1.7 mm."),
+            T(" On the preprint's argument, noise measured below that floor would leave no room for these models, before anyone saw entanglement; how low the floor sits "
+              "depends on how much smearing the force tests still allow.",
+              " Según el argumento de la prepublicación, un ruido medido por debajo de ese piso ya no dejaría lugar a estos modelos, antes de que nadie viera entrelazamiento; "
+              "qué tan bajo queda el piso depende de cuánto suavizado permiten todavía las pruebas de fuerza."),
+        ),
+        {"type": "quiet_ladder"},
+        P(T("The two papers this part rests on are preprints, not peer reviewed. The November result leaves out theories with memory, theories that act in jumps, "
+            "entropic gravity and the Schrödinger–Newton equation, which earlier work finds does not entangle; its authors expect it to extend to the first two but have "
+            "not shown it. They also state that AI models were used in numerical evaluations, in checking the proofs, in some steps towards the force and phase bounds, "
+            "and in editing, and that the ideas and proofs are their own. The 16 % above is that force bound.",
+            "Los dos artículos en que se apoya esta parte son prepublicaciones, sin revisión por pares. El resultado de noviembre deja fuera las teorías con memoria, las que "
+            "actúan a saltos, la gravedad entrópica y la ecuación de Schrödinger–Newton, que según trabajos anteriores no entrelaza; sus autores esperan que se extienda a las "
+            "dos primeras, pero no lo han demostrado. También declaran que usaron modelos de IA en evaluaciones numéricas, en la revisión de las demostraciones, en algunos "
+            "pasos hacia las cotas de fuerza y de fase y en la edición, y que las ideas y las demostraciones son suyas. El 16 % de arriba es esa cota de fuerza.")),
+        {"type": "bridge",
+         "kicker_en": "In Plain Words · Does this unite relativity and quantum theory?",
+         "kicker_es": "En Palabras Sencillas · ¿Esto une la relatividad y la teoría cuántica?",
+         "paras": [
+             P(T("No, but it would test one place where they meet. General relativity describes gravity as the shape of spacetime. Quantum theory lets matter be in "
+                 "two places at once. No experiment has yet shown what gravity does when the thing that causes it is in two places. The two-mass experiment asks one narrow part of "
+                 "that: can gravity link two objects in the way quantum theory calls entanglement? It uses only slow, weak, Newtonian gravity, so nothing in it "
+                 "tests Einstein's equations.",
+                 "No, pero pondría a prueba un lugar donde se encuentran. La relatividad general describe la gravedad como la forma del espacio-tiempo. La teoría "
+                 "cuántica permite que la materia esté en dos lugares a la vez. Ningún experimento ha mostrado todavía qué hace la gravedad cuando aquello que la causa está en dos lugares. "
+                 "El experimento de dos masas pregunta una parte pequeña de eso: ¿puede la gravedad enlazar dos objetos de la manera que la teoría cuántica llama entrelazamiento? "
+                 "Usa solo gravedad newtoniana, lenta y débil, así que nada en él pone a prueba las ecuaciones de Einstein.")),
+             P(T("If the answer is yes, and Newton's law also holds at the same distance, the November preprint argues that a large class of theories in which "
+                 "spacetime stays classical would no longer fit. That would still not join the two theories. It would not say which theory of quantum gravity is right, "
+                 "would not show a graviton, and would not reach the Planck scale, where the two are expected to clash. A clear no, where quantum gravity "
+                 "predicts a yes, would matter just as much.",
+                 "Si la respuesta es sí, y la ley de Newton también se cumple a la misma distancia, la prepublicación de noviembre sostiene que ya no encajaría una "
+                 "clase amplia de teorías en las que el espacio-tiempo sigue siendo clásico. Eso todavía no uniría las dos teorías. No diría cuál teoría de "
+                 "gravedad cuántica es la correcta, no mostraría un gravitón y no llegaría a la escala de Planck, donde se espera que las dos choquen. Un no claro, "
+                 "donde la gravedad cuántica predice un sí, importaría lo mismo.")),
+         ]},
         {"type": "change_box",
          "items": [
              ("A performed experiment that witnessed entanglement would move the quantum channel's row from PROPOSED to SINGLE RESULT, then MEASURED after a second collaboration; the page label would stay OPEN until the dispute over what it settles is resolved in the peer-reviewed record.",
@@ -806,6 +878,8 @@ PAGE: dict = {
               "Una prueba submilimétrica de la ley de Newton analizada por su propia colaboración para el potencial suavizado erf(r/2σ)/r convertiría la pregunta sobre σ de ABIERTO en una COTA sobre el modelo, en cualquier dirección; la estimación de un modo de la página no es ese análisis."),
              ("Until November 2026 this page estimated the smearing the inverse-square tests leave room for at 44 µm, by matching the gravitational-strength edge at one separation; the recast of the published 95 % limits onto the smeared pull superseded it at 33 µm, and a refit of the data by the experiment's authors would settle it as a BOUND in either direction.",
               "Hasta noviembre de 2026 esta página estimó en 44 µm el suavizado para el que dejan sitio las pruebas del inverso del cuadrado, igualando el borde de intensidad gravitatoria a una sola separación; el recast de los límites publicados al 95 % sobre la atracción suavizada lo sustituyó en 33 µm, y un reajuste de los datos por los autores del experimento lo zanjaría como COTA en cualquier dirección."),
+             ("Peer review of the November 2026 preprint would strengthen the order of tests above, and an error found in its argument would remove it.",
+              "La revisión por pares de la prepublicación de noviembre de 2026 reforzaría el orden de pruebas de arriba, y un error hallado en su argumento lo quitaría."),
              ("Peer-reviewed resolution of the 2025 dispute in either direction would collapse the hatched band onto one of its edges and relabel the third channel.",
               "Una resolución revisada por pares de la disputa de 2025 en cualquier dirección colapsaría la banda rayada sobre uno de sus bordes y reetiquetaría el tercer canal."),
          ]},
@@ -854,6 +928,8 @@ PAGE: dict = {
         ("Marletto, C., & Vedral, V. (2025). Classical gravity cannot mediate entanglement by local means. arXiv:2510.19969 (preprint).", "10.48550/arXiv.2510.19969"),
         ("Diósi, L. (2025). No, classical gravity does not entangle quantized matter fields. arXiv:2511.00852 (preprint).", "10.48550/arXiv.2511.00852"),
         ("Tobar, G., Aspelmeyer, M., & Zych, M. (2026). Testing gravitationally-induced-entanglement with massive particles and quantum clocks. arXiv:2611.08313 (preprint).", "10.48550/arXiv.2611.08313"),
+        ("Braccini, L., Panella, E., Serafini, A., Bose, S., & Oppenheim, J. (2026). Millimetre-scale experiments can test the quantum nature of spacetime. arXiv:2611.38148 (preprint).", "10.48550/arXiv.2611.38148"),
+        ("Fabiano, G., Fujita, T., Matsumura, A., & Carney, D. (2026). Minimal noise in non-quantized gravity. arXiv:2603.26075 (preprint).", "10.48550/arXiv.2603.26075"),
         ("Tilloy, A., & Diósi, L. (2016). Sourcing semiclassical gravity from spontaneously localized quantum matter. Physical Review D, 93, 024026.", "10.1103/PhysRevD.93.024026"),
         ("van de Kamp, T. W., Marshman, R. J., Bose, S., & Mazumdar, A. (2020). Quantum gravity witness via entanglement of masses: Casimir screening. Physical Review A, 102, 062807.", "10.1103/PhysRevA.102.062807"),
         ("Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 µm. Physical Review Letters, 124, 101101.", "10.1103/PhysRevLett.124.101101"),

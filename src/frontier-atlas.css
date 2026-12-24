@@ -1463,3 +1463,18 @@
     animation: none !important;
   }
 }
+
+/* "Waits on" filter and inspector box */
+.fa-waits-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--tp-slate);
+}
+
+.fa-waits-box .fa-box-title {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--tp-ink);
+}

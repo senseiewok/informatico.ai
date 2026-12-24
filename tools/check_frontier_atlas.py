@@ -34,6 +34,7 @@ STATES = frozenset(
     }
 )
 REPRESENTATIONS = frozenset({"R1", "R2", "R3", "R4", "R5", "R6", "P-MEAS", "P-DERIV", "P-SIM"})
+WAITS_ON = frozenset({"PROOF", "THEORY", "MODEL", "EXPERIMENT", "BUILD"})
 EDGE_TYPES = frozenset({"FORMALIZES", "REDUCES_TO", "BOUNDS", "TRANSFERS_METHOD"})
 CHECK_TYPES = frozenset(
     {
@@ -218,6 +219,16 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
         state = node.get("epistemic_state")
         if not isinstance(state, str) or state not in STATES:
             errors.append(f"{nid}: invalid epistemic_state {state!r}")
+
+        # One main answer to "what is this waiting on"; settled entries and the site-policy entry ("about") carry an explicit null.
+        waits = node.get("waits_on", "missing")
+        if state == "PROVED_MEASURED" or nid == "about":
+            if waits is not None:
+                errors.append(f"{nid}: waits_on must be null for a settled entry or the site-policy entry, got {waits!r}")
+        elif not isinstance(waits, str) or waits not in WAITS_ON:
+            errors.append(f"{nid}: waits_on must be one of {sorted(WAITS_ON)}, got {waits!r}")
+        elif not str(node.get("barrier_en") or "").strip() or not str(node.get("barrier_es") or "").strip():
+            errors.append(f"{nid}: waits_on needs a barrier sentence in both languages")
 
         reps = node.get("representations")
         if not isinstance(reps, list) or not reps or any(not isinstance(r, str) or r not in REPRESENTATIONS for r in reps):
