@@ -8,13 +8,13 @@ there was no way to go to a whole section such as Mathematics. What was measured
   answered with its keyboard (the view resized);
 - scrolling the dialog to either end went on to scroll the page behind it, so closing left the reader somewhere
   else on the page;
-- the masthead hides its seven section links at 860px and below, and the dialog did not list them;
+- the masthead hides its eight section links at 860px and below, and the dialog did not list them;
 - the masthead is position: sticky but scrolled away with the page, because html and body both had
   overflow-x: hidden (which makes body a scroll container), so Contents was reachable only from the top;
 - on Spanish pages the Close button and two names read by screen readers were in English;
 - once the masthead did stick, in-page jumps landed with their target under it (and under the jump bar).
 
-Part one reads the built pages with html.parser (no browser): every page with the dialog lists the seven sections,
+Part one reads the built pages with html.parser (no browser): every page with the dialog lists the eight sections,
 in English or Mexican Spanish, each link resolving to a built page, the current one marked as the masthead marks
 it. Part two drives Chromium with touch emulation under the Content-Security-Policy from deploy/htaccess.txt.
 
@@ -38,9 +38,9 @@ from tests.test_film_facade_browser import serve_with_headers
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-SECTION_KEYS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "about")
-SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Bounties", "Toolbox", "About")
-SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Retos", "Herramientas", "Acerca de")
+SECTION_KEYS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
+SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Bounties", "Toolbox", "Atlas", "About")
+SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Retos", "Herramientas", "Atlas", "Acerca de")
 PHONES = ((375, 812), (390, 844))
 # (name, route, the section the page belongs to, labels, list heading)
 PAGES = (
@@ -189,7 +189,7 @@ def _pages_with_contents() -> list[Path]:
 class ContentsSectionListMarkupTests(unittest.TestCase):
     """No browser: the section list is in the HTML of every page that has the Contents dialog."""
 
-    def test_every_page_lists_the_seven_sections_in_its_language(self) -> None:
+    def test_every_page_lists_the_eight_sections_in_its_language(self) -> None:
         pages = _pages_with_contents()
         self.assertGreater(len(pages), 200, "expected the whole site, English and Spanish")
         spanish = 0

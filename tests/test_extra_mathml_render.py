@@ -33,7 +33,11 @@ class ExtraMathMLRenderTests(unittest.TestCase):
                 page = prefix / "essays" / slug / "index.html"
                 self.assertTrue(page.is_file(), f"Missing essay page {page}")
                 raw = page.read_text(encoding="utf-8")
-                self.assertIn('<div class="tp-essay-eq-mathml"><math display="block">', raw, str(page))
+                # One essay (how-to-trust-this) has no equation block; every other essay must render one.
+                if slug == "how-to-trust-this":
+                    self.assertNotIn("tp-essay-eq-mathml", raw, str(page))
+                else:
+                    self.assertIn('<div class="tp-essay-eq-mathml"><math display="block">', raw, str(page))
                 self.assertNotIn('<code class="tp-essay-eq-code">', raw, str(page))
                 self.assertIsNone(re.search(r'(?<![a-z-])style="', raw), f"Unexpected inline style in {page}")
                 self.assertEqual(

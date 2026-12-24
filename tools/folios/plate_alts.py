@@ -32,6 +32,7 @@ PLATE_ALTS: dict[str, str] = {
     "e15": "Two concrete beams on rollers beneath a steel test press, with hairline cracks, in a bright hall.",
     "e16": "Smooth white cylindrical pier in a clear shallow river at blue hour with a gravel scour hollow around its base.",
     "e17": "Cutaway gray concrete cylinder on wet dark basalt by dusk water, thin teal rim band and two steel rods inside the core.",
+    "e18": "Long white radiator glowing amber in a dim room; through the window, a white heat pump unit stands in a frosty blue garden.",
     # Architecture
     "a01": "Stone voussoir arch on a white plinth with a single fine teal light line curving through the center of the stones.",
     "a02": "Woven toroidal ring of interlocking pale timber beams on a round white plinth, warm amber light along the joints.",
@@ -128,6 +129,7 @@ PLATE_CAPTION_OVERRIDES: dict[str, str] = {
     "e13": "Conceptual Vision Plate E.13-V (Imagining What It Would Look Like) · AI-generated illustration of a steel well piercing dark caprock into sandstone with a teal plume: a loose, futuristic picture of subsurface fluid injection under a seal. It is not a reservoir simulation or a site survey.",
     "e16": "Conceptual Vision Plate E.16-V (Imagining What It Would Look Like) · AI-generated illustration of a white bridge pier standing in clear shallow water over a circular gravel scour hollow: a loose, futuristic picture of local pier scour. It is not a hydraulic flume test or a flood forecast.",
     "e17": "Conceptual Vision Plate E.17-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway concrete cylinder beside dusk water with a teal ingress band reaching two steel rods: a loose, futuristic picture of marine chloride diffusion. It is not a concrete core assay or a service-life measurement.",
+    "e18": "Conceptual Vision Plate E.18-V (Imagining What It Would Look Like) · AI-generated illustration of a long white radiator in a dim room with a heat pump unit standing in a frosty garden outside: a loose picture of heat lifted from cold air into a warm room. The amber glow is artistic, since real radiators do not shine. It is not a real home, product, or installation.",
     "a01": "Conceptual Vision Plate A.01-V (Imagining What It Would Look Like) · AI-generated illustration of a stone voussoir arch on a white plinth with a teal thrust line passing inside the stones: a loose, futuristic picture of Heyman's safe equilibrium condition. It is not a real masonry vault or a structural test.",
     "a02": "Conceptual Vision Plate A.02-V (Imagining What It Would Look Like) · AI-generated illustration of interlocking pale timber beams forming a self-supporting ring on a white plinth: a loose, futuristic picture of a reciprocal gridshell. It is not a structural prototype or a load measurement.",
     "a03": "Conceptual Vision Plate A.03-V (Imagining What It Would Look Like) · AI-generated illustration of a cutaway double-skin glass cavity with angled louvers and a warm air plume: a loose, futuristic picture of buoyancy stack ventilation. It is not a thermal test or a building simulation.",

@@ -228,7 +228,7 @@ class E07SolverAndSafetyBoundaryTests(unittest.TestCase):
         self.assertIn('getElementById("tp-e07-pinn-text")', js_src)
         self.assertIn('syncSvgStageTelemetry("e07", "Reduced Wind Velocity U/(f_α B): " + kappaOut.textContent)', js_src)
         self.assertIn('initEngSlug === "e07"', js_src)
-        self.assertRegex(js_src, r'\["e01",\s*"e10",\s*"e12",\s*"e16",\s*"e17"\]\.includes')
+        self.assertRegex(js_src, r'\["e01",\s*"e10",\s*"e12",\s*"e16",\s*"e17",\s*"e18"\]\.includes')
 
     def test_scanlan_scaling_identity_and_worked_states(self) -> None:
         self.assertAlmostEqual(F_ALPHA_HZ * B_DECK_M, 8.46, places=12)

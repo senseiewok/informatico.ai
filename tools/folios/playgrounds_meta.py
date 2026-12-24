@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 PLAYGROUNDS_META: dict[str, dict[str, str]] = {
-    # ---------------- ENGINEERING (E.01 - E.17) ----------------
+    # ---------------- ENGINEERING (E.01 - E.18) ----------------
     "e01": {
         "archetype": "sandbox",
         "kicker_en": "Interactive Sandbox · Click & Flood",
@@ -190,6 +190,17 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "prompt_es": "Desliza el tiempo del Año 0 al Año 50 y alterna concreto estándar y denso para ver cuándo llega la sal al acero.",
         "aria_en": "Interactive 50-year seawall cross-section showing salt chloride diffusion depth toward steel reinforcement.",
         "aria_es": "Sección de muro marino a 50 años mostrando el avance de cloruros hacia el refuerzo de acero.",
+    },
+    "e18": {
+        "archetype": "toy",
+        "kicker_en": "Direct-Manipulation Toy · Home Heating",
+        "kicker_es": "Modelo Táctil · Calefacción en Casa",
+        "title_en": "Stretch the Radiator and Watch the Electricity Fall",
+        "title_es": "Agranda el Radiador y Mira Bajar la Electricidad",
+        "prompt_en": "Drag Radiator Size from 1 to 8 times. The water cools, the electricity falls, and the room stays at 20 °C. Then try a perfect machine and see what the same radiator is worth.",
+        "prompt_es": "Desliza el Tamaño del Radiador de 1 a 8 veces. El agua se enfría, la electricidad baja y el cuarto sigue a 20 °C. Luego prueba una máquina perfecta y mira cuánto vale el mismo radiador.",
+        "aria_en": "Interactive drawing of a heat pump and a room: a larger radiator lets the water run cooler and lowers the electricity toward a fixed floor.",
+        "aria_es": "Dibujo interactivo de una bomba de calor y un cuarto: un radiador más grande permite agua más fresca y baja la electricidad hacia un piso fijo.",
     },
 
     # ---------------- ARCHITECTURE (A.01 - A.18) ----------------
