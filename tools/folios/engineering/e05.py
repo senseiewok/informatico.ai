@@ -457,7 +457,8 @@ LONGFORM_DATA = {
         '            <text id="tp-e05-svg-label" x="455" y="108" font-size="10.5" '
         'fill="var(--tp-minium)">U_avg = 63.2% · Q_ult = 3,865 kN</text>\n'
         '            <text x="415" y="212" font-size="10" fill="currentColor">Excess Pore Pressure '
-        'Δu (kPa) · Drainage Boundaries z = 0, 2H_dr</text>\n'
+        'Δu (kPa)</text>\n'
+        '            <text x="455" y="124" font-size="10" fill="currentColor">Drainage boundaries z = 0, 2H_dr</text>\n'
         '          </svg>'
     ),
 }

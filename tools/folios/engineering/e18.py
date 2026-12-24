@@ -465,7 +465,7 @@ LONGFORM_DATA = {
         ),
     ],
     'svg': (
-        '<svg class="tp-svg-stage" data-plain-chart="1" viewBox="0 0 680 220" role="img" aria-label="Electricity needed for ten units of '
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Electricity needed for ten units of '
         'heat against radiator water temperature, above a dashed floor, beside what each of three fixes saves when '
         'done first or last">\n'
         '            <line x1="48" y1="180" x2="352" y2="180" stroke="currentColor" stroke-opacity="0.35"/>\n'
@@ -527,7 +527,6 @@ META_3D = (
 
 ES_TRANSLATION = {
     # Show the plain slider guide in Spanish too, not the technical digest (see build_longform_folios.py).
-    'show_plain_primer_es': True,
     'title_es': '¿Cuánto margen queda? Bombas de calor, el piso de Carnot y la pérdida que arreglas primero',
     'subtitle_es': (
         'Según las cuentas sencillas de esta página, una bomba de calor doméstica usa unas seis veces la electricidad '

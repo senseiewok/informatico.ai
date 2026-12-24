@@ -517,6 +517,11 @@ def extract_stage_short_label(st: str) -> str:
     return re.sub(r"^(?:Stage|Etapa|Paso)\s+", "", st.split(":", 1)[0])
 
 
+# Plate A drawings that plot no quantity. Every other plate is a chart: it gets data-plain-chart, so
+# solvers.mjs draws no always-on decoration over it and never shifts its plotted curves.
+DRAWING_PLATES = frozenset({"a01", "a03", "a04", "a11", "a12", "e11", "m05", "m12", "m19", "p02", "p06"})
+
+
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
@@ -594,6 +599,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </svg>"""
     else:
         svg_html = lf.get("svg", "")
+    if slug not in DRAWING_PLATES and "data-plain-chart" not in svg_html:
+        svg_html = svg_html.replace('class="tp-svg-stage"', 'class="tp-svg-stage" data-plain-chart="1"', 1)
 
     def _fmt_sl(sl: dict) -> str:
         u = str(sl.get("unit", ""))
@@ -2013,7 +2020,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
           <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f'<p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c and not es_meta.get("show_plain_primer_es")) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
+          {f'<p><strong data-en="How the Two Sliders Work in Plain Words:" data-es="C&oacute;mo funcionan los dos deslizadores en palabras simples:">How the Two Sliders Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>' if act2_plain_primer_c else ""}
         </div>"""
         if act2_analogy_c
         else ""
@@ -5960,7 +5967,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         f"""<div class="tp-analogy-box" role="region" aria-label="Everyday intuition and slider primer" data-aria-en="Everyday intuition and slider primer" data-aria-es="Intuición cotidiana y guía de deslizadores">
           <span class="tp-plain-bridge-kicker" data-en="Everyday Analogy &amp; Interactive Controls Primer" data-es="Analog&iacute;a Cotidiana y Gu&iacute;a de Controles">Everyday Analogy &amp; Interactive Controls Primer</span>
           <p><strong data-en="Everyday Analogy:" data-es="Analog&iacute;a cotidiana:">Everyday Analogy:</strong> {linkify_citations(esc(act2_analogy_c))}</p>
-          {f'<p><strong data-en="How the Two Sliders &amp; Knockout Work in Plain Words:" data-es="C&oacute;mo funcionan los deslizadores y el defecto plantado en palabras simples:">How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(deep_es_c if (es and deep_es_c) else act2_plain_primer_c))}</p>' if (act2_plain_primer_c or (es and deep_es_c)) else ""}
+          {f'<p><strong data-en="How the Two Sliders &amp; Knockout Work in Plain Words:" data-es="C&oacute;mo funcionan los deslizadores y el defecto plantado en palabras simples:">How the Two Sliders &amp; Knockout Work in Plain Words:</strong> {linkify_citations(esc(act2_plain_primer_c))}</p>' if act2_plain_primer_c else ""}
         </div>"""
         if act2_analogy_c
         else ""

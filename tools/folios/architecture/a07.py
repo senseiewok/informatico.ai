@@ -345,7 +345,7 @@ LONGFORM_DATA = {'reading_time': '20 MIN READ',
         '(model)</text>\n'
         '            <line x1="420" y1="24" x2="420" y2="195" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
-        '            <text x="435" y="34" font-size="11" font-weight="600" '
+        '            <text x="432" y="34" font-size="9.5" font-weight="600" '
         'fill="currentColor">Spectral Reflectance R(λ) · 380–780 nm Waves</text>\n'
         '            <path d="M 435 165 Q 485 62 535 152 Q 585 168 635 72" fill="none" '
         'stroke="var(--tp-prussian)" stroke-width="2.2" stroke-dasharray="4,3"/>\n'

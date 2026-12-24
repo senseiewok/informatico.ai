@@ -344,7 +344,7 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
         '69 526 88 L 526 132 Q 526 151 480 170" fill="var(--tp-minium-soft)" '
         'stroke="var(--tp-minium)" stroke-width="2.5"/>\n'
         '            </g>\n'
-        '            <text x="485" y="198" font-size="10" fill="var(--tp-minium)">Velocity '
+        '            <text x="668" text-anchor="end" y="198" font-size="10" fill="var(--tp-minium)">Velocity '
         'Profile: Flat Plug + Sheared Annulus</text>\n'
         '          </svg>'}
 

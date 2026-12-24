@@ -364,7 +364,7 @@ LONGFORM_DATA = {
             '2.4 to 0.5 s⁻¹ (+932 MW requested, nadir 59.71 Hz).'
         ),
         (
-            'Experiment 3 (Scope & 3D Caveat): Toggle [⚛ Quantum · WEF] and [⚡ Counterfactual]; '
+            'Experiment 3 (Scope & 3D Caveat): Toggle [⚛ Quantum · WEF]; '
             'Plate B is an uncalibrated 3D heightfield, relay silicon proof is unbuilt, and no '
             'number here sizes real protection equipment.'
         ),
@@ -576,7 +576,7 @@ ES_TRANSLATION = {
  'walkthrough_es': [
      'Experimento 1 (Inercia virtual y corte de RoCoF de 4.032 s): Arrastra H_virt desde 1.2 s (nadir 59.28 Hz, RoCoF 1.68 Hz/s) pasando por 4.0 s (0.504 Hz/s, arriba del límite) y 4.2 s (0.48 Hz/s) hasta 4.8 s (59.82 Hz, 0.42 Hz/s).',
      'Experimento 2 (Intervención del filtro CBF): Pon H_virt = 1.0 s para que el filtro se vuelva ACTIVO (+154 MW en el solucionador de 240 pasos, nadir 59.24 Hz), luego baja α_CBF de 2.4 a 0.5 s⁻¹ (+932 MW solicitados, nadir 59.71 Hz).',
-     'Experimento 3 (Alcance y advertencia 3D): Cambia [⚛ Quantum · WEF] y [⚡ Counterfactual]; la Placa B es un campo de altura 3D no calibrado, la prueba del silicio del relevador no ha sido construida y ningún número aquí dimensiona equipo de protección real.',
+     'Experimento 3 (Alcance y advertencia 3D): Cambia [⚛ Quantum · WEF]; la Placa B es un campo de altura 3D no calibrado, la prueba del silicio del relevador no ha sido construida y ningún número aquí dimensiona equipo de protección real.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Luciérnagas a la orilla del río y barrera de seguridad de carril (Analogía)',

@@ -267,7 +267,7 @@ class MathCorrectionsTest(unittest.TestCase):
         js = (ROOT / "src" / "modules" / "solvers.mjs").read_text(encoding="utf-8")
         self.assertIn('const isMathPlate = folioId.charAt(0).toUpperCase() === "M";', js)
         self.assertIn("const effectiveKnockout = !isMathPlate && (knockoutActive || isAutoP2Knockout);", js)
-        self.assertRegex(js, r"if \(!isMathPlate\) \{\s*stepper\.appendChild\(qWefBtn\);\s*stepper\.appendChild\(knockoutBtn\);\s*\}")
+        self.assertRegex(js, r"if \(!isMathPlate\) \{\s*stepper\.appendChild\(qWefBtn\);\s*(?://[^\n]*\n\s*)?if \(!isPlainChart\) stepper\.appendChild\(knockoutBtn\);\s*\}")
 
     def test_builder_m01_svg_labels_model_values(self):
         builder = (ROOT / "tools" / "build_longform_folios.py").read_text(encoding="utf-8")
