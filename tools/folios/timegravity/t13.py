@@ -232,9 +232,9 @@ PAGE: dict = {
             T(" ", " "),
             C("SINGLE RESULT", [LVK25],
               "A decade later, in GW250114, the LIGO–Virgo–KAGRA collaboration recorded a binary black hole merger at network signal-to-noise ratio 80 "
-              "near D_L ≈ 400 Mpc, resolving two Kerr ringdown modes within 30% of the remnant frequency and damping predictions.",
+              "near D_L ≈ 400 Mpc, resolving two Kerr ringdown modes with frequencies within 30% of the Kerr prediction; the overtone's damping was not constrained.",
               "Una década después, en GW250114, la colaboración LIGO–Virgo–KAGRA registró una fusión binaria de agujeros negros con relación señal a "
-              "ruido de red de 80 cerca de D_L ≈ 400 Mpc, resolviendo dos modos de relajación de Kerr dentro del 30% de las predicciones del remanente.",
+              "ruido de red de 80 cerca de D_L ≈ 400 Mpc, resolviendo dos modos de relajación de Kerr con frecuencias dentro del 30% de la predicción de Kerr; el amortiguamiento del sobretono no quedó acotado.",
               scope=EMP_SCOPE),
         ),
         P(

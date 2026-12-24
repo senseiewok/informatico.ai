@@ -30,6 +30,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | `T07-DEWITT1967` | DERIVED | DeWitt 1967, the canonical constraint | https://doi.org/10.1103/PhysRev.160.1113 |
 | `T07-PW1983` | DERIVED | Page & Wootters 1983, evolution without evolution | https://doi.org/10.1103/PhysRevD.27.2885 |
 | `T07-MOREVA2014` | SINGLE RESULT | Moreva et al. 2014, photonic illustration | https://doi.org/10.1103/PhysRevA.89.052122 |
+| `T07-PABON2019` | SINGLE RESULT | Pabón et al. 2019, optical simulation of history states; not counted as a second realisation | https://doi.org/10.1103/PhysRevA.99.062333 |
 | `T07-GIAC2019` | DERIVED | Giacomini, Castro-Ruiz & Brukner 2019, quantum reference frames | https://doi.org/10.1038/s41467-018-08155-0 |
 | `T07-STOICA2026` | PROPOSED (preprint) | Stoica 2026, the preferred-time problem (arXiv) | https://doi.org/10.48550/arXiv.2608.16732 |
 

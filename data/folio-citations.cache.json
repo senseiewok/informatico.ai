@@ -383,6 +383,14 @@
     "title": "Entanglement wedge reconstruction and the information paradox",
     "year": 2020
   },
+  "doi:10.1007/jhep10(2025)034": {
+    "fetched": "2026-12-22",
+    "first_author": "Antonini",
+    "found": true,
+    "journal": "Journal of High Energy Physics",
+    "title": "An apologia for islands",
+    "year": 2025
+  },
   "doi:10.1007/jhep12(2019)063": {
     "fetched": "2026-11-09",
     "first_author": "Almheiri",
@@ -454,6 +462,14 @@
     "journal": "Inventiones mathematicae",
     "title": "The Navier–Stokes limit of the Boltzmann equation for bounded collision kernels",
     "year": 2003
+  },
+  "doi:10.1007/s00222-026-01412-w": {
+    "fetched": "2026-12-22",
+    "first_author": "Klartag",
+    "found": true,
+    "journal": "Inventiones mathematicae",
+    "title": "Lattice packing of spheres in high dimensions using a stochastically evolving ellipsoid",
+    "year": 2026
   },
   "doi:10.1007/s00407-023-00304-2": {
     "fetched": "2026-11-21",
@@ -678,6 +694,14 @@
     "journal": "Advanced Drug Delivery Reviews",
     "title": "Mucus-penetrating nanoparticles for drug and gene delivery to mucosal tissues",
     "year": 2009
+  },
+  "doi:10.1016/j.aim.2024.110043": {
+    "fetched": "2026-12-22",
+    "first_author": "Li",
+    "found": true,
+    "journal": "Advances in Mathematics",
+    "title": "Dual linear programming bounds for sphere packing via discrete reductions",
+    "year": 2025
   },
   "doi:10.1016/j.apenergy.2020.115980": {
     "fetched": "2026-11-21",
@@ -1391,6 +1415,14 @@
     "title": "Durable radiative cooling against environmental aging",
     "year": 2022
   },
+  "doi:10.1038/s41467-023-40629-8": {
+    "fetched": "2026-12-22",
+    "first_author": "Zheng",
+    "found": true,
+    "journal": "Nature Communications",
+    "title": "A lab-based test of the gravitational redshift with a miniature clock network",
+    "year": 2023
+  },
   "doi:10.1038/s41467-023-43348-2": {
     "fetched": "2026-11-09",
     "first_author": "Oppenheim",
@@ -1566,6 +1598,14 @@
     "journal": "Nature",
     "title": "Classical theories of gravity produce entanglement",
     "year": 2025
+  },
+  "doi:10.1038/s41586-025-09917-9": {
+    "fetched": "2026-12-22",
+    "first_author": "Pedalino",
+    "found": true,
+    "journal": "Nature",
+    "title": "Probing quantum mechanics with nanoparticle matter-wave interferometry",
+    "year": 2026
   },
   "doi:10.1038/s41591-024-03412-0": {
     "fetched": "2026-11-04",
@@ -2319,6 +2359,22 @@
     "title": "Challenging Spontaneous Quantum Collapse with the XENONnT Dark Matter Detector",
     "year": 2026
   },
+  "doi:10.1103/83rl-nygv": {
+    "fetched": "2026-12-22",
+    "first_author": "Feng",
+    "found": true,
+    "journal": "Physical Review D",
+    "title": "Collapse-based models for gravity do not violate the entanglement-based witness of nonclassicality",
+    "year": 2026
+  },
+  "doi:10.1103/h74z-zvfv": {
+    "fetched": "2026-12-22",
+    "first_author": "Piccione",
+    "found": true,
+    "journal": "Physical Review A",
+    "title": "Diffusion minimization via optimal smearing in collapse and hybrid classical-quantum gravitational models",
+    "year": 2026
+  },
   "doi:10.1103/kw5g-d732": {
     "fetched": "2026-11-09",
     "first_author": "Abac",
@@ -2438,6 +2494,14 @@
     "journal": "Physical Review A",
     "title": "Time from quantum entanglement: An experimental illustration",
     "year": 2014
+  },
+  "doi:10.1103/physreva.99.062333": {
+    "fetched": "2026-12-22",
+    "first_author": "Pabón",
+    "found": true,
+    "journal": "Physical Review A",
+    "title": "Parallel-in-time optical simulation of history states",
+    "year": 2019
   },
   "doi:10.1103/physrevd.101.023011": {
     "fetched": "2026-11-10",
@@ -2710,6 +2774,14 @@
     "journal": "Physical Review Letters",
     "title": "Testing the Black-Hole Area Law with GW150914",
     "year": 2021
+  },
+  "doi:10.1103/physrevlett.129.080401": {
+    "fetched": "2026-12-22",
+    "first_author": "Arnquist",
+    "found": true,
+    "journal": "Physical Review Letters",
+    "title": "Search for Spontaneous Radiation from Wave Function Collapse in the Majorana Demonstrator",
+    "year": 2022
   },
   "doi:10.1103/physrevlett.129.111102": {
     "fetched": "2026-11-10",
@@ -3159,6 +3231,14 @@
     "title": "On Certain Sets of Integers",
     "year": 1953
   },
+  "doi:10.1112/mtk.70138": {
+    "fetched": "2026-12-22",
+    "first_author": "Guth",
+    "found": true,
+    "journal": "Mathematika",
+    "title": "A streamlined proof of the Kakeya set conjecture in R3",
+    "year": 2026
+  },
   "doi:10.1112/plms/s2-30.1.264": {
     "fetched": "2026-11-21",
     "first_author": "Ramsey",
@@ -3350,6 +3430,22 @@
     "journal": "Science Advances",
     "title": "Measuring gravity with milligram levitated masses",
     "year": 2024
+  },
+  "doi:10.1126/sciadv.aec8045": {
+    "fetched": "2026-12-22",
+    "first_author": "Dobkowski",
+    "found": true,
+    "journal": "Science Advances",
+    "title": "Observation of the quantum phase of free fall and the consistency with the equivalence principle",
+    "year": 2026
+  },
+  "doi:10.1126/sciadv.aeg7106": {
+    "fetched": "2026-12-22",
+    "first_author": "Zhai",
+    "found": true,
+    "journal": "Science Advances",
+    "title": "Classical quantum chemical solution of the FeMo-cofactor model to chemical accuracy and its implications",
+    "year": 2026
   },
   "doi:10.1126/science.1067262": {
     "fetched": "2026-11-14",
@@ -5258,6 +5354,18 @@
     "total_smart_citations": 1366,
     "unclassified": 0
   },
+  "scite:10.1007/jhep10(2025)034": {
+    "citing_publications": 25,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 9,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 9,
+    "unclassified": 0
+  },
   "scite:10.1007/jhep12(2019)063": {
     "citing_publications": 1217,
     "classification_provenance": "Scite ML citation classification",
@@ -5311,6 +5419,18 @@
     "total_smart_citations": 311,
     "unclassified": 1,
     "year": 2003
+  },
+  "scite:10.1007/s00222-026-01412-w": {
+    "citing_publications": 27,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
   },
   "scite:10.1007/s00454-002-2885-2": {
     "citing_publications": 2459,
@@ -5458,6 +5578,18 @@
     "total_smart_citations": 1511,
     "unclassified": 23,
     "year": 2009
+  },
+  "scite:10.1016/j.aim.2024.110043": {
+    "citing_publications": 9,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 1,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 1,
+    "unclassified": 0
   },
   "scite:10.1016/j.apenergy.2020.115980": {
     "citing_publications": 56,
@@ -6001,6 +6133,18 @@
     "unclassified": 0,
     "year": 2022
   },
+  "scite:10.1038/s41467-023-40629-8": {
+    "citing_publications": 82,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 40,
+    "retracted": false,
+    "supporting": 2,
+    "total_smart_citations": 42,
+    "unclassified": 0
+  },
   "scite:10.1038/s41467-023-43348-2": {
     "citing_publications": 77,
     "classification_provenance": "Scite ML citation classification",
@@ -6201,6 +6345,18 @@
     "retracted": false,
     "supporting": 1,
     "total_smart_citations": 45,
+    "unclassified": 0
+  },
+  "scite:10.1038/s41586-025-09917-9": {
+    "citing_publications": 144,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 1,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 48,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 49,
     "unclassified": 0
   },
   "scite:10.1038/s42005-026-02514-w": {
@@ -6821,6 +6977,30 @@
     "total_smart_citations": 1,
     "unclassified": 0
   },
+  "scite:10.1103/83rl-nygv": {
+    "citing_publications": 4,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 2,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 2,
+    "unclassified": 0
+  },
+  "scite:10.1103/h74z-zvfv": {
+    "citing_publications": 6,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 14,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 14,
+    "unclassified": 0
+  },
   "scite:10.1103/kw5g-d732": {
     "citing_publications": 296,
     "classification_provenance": "Scite ML citation classification",
@@ -6978,6 +7158,18 @@
     "supporting": 6,
     "total_smart_citations": 157,
     "unclassified": 1
+  },
+  "scite:10.1103/physreva.99.062333": {
+    "citing_publications": 14,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 9,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 9,
+    "unclassified": 0
   },
   "scite:10.1103/physrevd.101.023011": {
     "citing_publications": 147,
@@ -7283,6 +7475,18 @@
     "retracted": false,
     "supporting": 5,
     "total_smart_citations": 93,
+    "unclassified": 0
+  },
+  "scite:10.1103/physrevlett.129.080401": {
+    "citing_publications": 99,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 41,
+    "retracted": false,
+    "supporting": 1,
+    "total_smart_citations": 42,
     "unclassified": 0
   },
   "scite:10.1103/physrevlett.129.111102": {
@@ -7644,6 +7848,18 @@
     "total_smart_citations": 202,
     "unclassified": 3
   },
+  "scite:10.1112/mtk.70138": {
+    "citing_publications": 10,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
+    "unclassified": 0
+  },
   "scite:10.1112/plms/s2-30.1.264": {
     "citing_publications": 2586,
     "contrasting": 0,
@@ -7767,6 +7983,18 @@
     "retracted": false,
     "supporting": 1,
     "total_smart_citations": 40,
+    "unclassified": 0
+  },
+  "scite:10.1126/sciadv.aec8045": {
+    "citing_publications": 22,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-22",
+    "found": true,
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 0,
     "unclassified": 0
   },
   "scite:10.1126/science.1192720": {
