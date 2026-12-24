@@ -13,7 +13,7 @@ A plain-text companion to the essay at https://informatico.ai/physics/p12/ (`P.1
 
 ## Rules the essay derives
 1. Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 = A * coth(A / 2) >= 2 within its time-homogeneous NESS Markovian jump network scope (rejecting sub-TUR Q_TUR < 2).
-2. Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and exact elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).
+2. Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and conserved elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).
 3. Require positive Chapman-Enskog viscous entropy production sigma_visc = (2 * mu / T) * S_ij * S_ij >= 0 with mu > 0 as Kn -> 0 across all continuum and neural operator rollouts.
 
 ## How it works, in four stages
@@ -23,9 +23,9 @@ A plain-text companion to the essay at https://informatico.ai/physics/p12/ (`P.1
 - Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result.
 
 ## Reference values stated in the essay
-- **Markovian TUR Product Q_TUR**: `2.3617 ≥ 2.0 (A = 1.5 PASS)`
+- **Markovian TUR Product Q_TUR**: `2.3617 ≥ 2.0 (A = 1.5, fixed formula)`
 - **Hydrodynamic Convergence Error**: `O(Kn) = 1.0 × 10⁻⁴ (MODEL SCALING)`
-- **Chapman–Enskog Viscous σ_visc**: `6.20 × 10⁻⁴ W/(m³·K) > 0`
+- **Chapman–Enskog Viscous σ_visc**: `6.20 × 10⁻⁴ W/(m³·K) > 0 (fixed text, not computed)`
 - **Hilbert's 6th + TUR Verdict**: `KERNEL CHECKS PASS (NOT A PROOF)`
 
 ## What is and is not checked

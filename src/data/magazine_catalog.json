@@ -5851,7 +5851,9 @@
         "date_redated": "2026-11-10",
         "current_edition": "REV 1.4",
         "status_badge": "HILBERT 6TH + TUR · REV 1.4",
-        "primary_kernel": "tools/physics_kernel.py",
+        "primary_kernel": "src/modules/solvers.mjs",
+        "kernel_verdict": "Partial: 1 of 4 readouts recomputed",
+        "kernel_verdict_es": "Parcial: 1 de 4 lecturas recalculadas",
         "governing_law": "Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 · ∂_t f + v·∇_x f = (1/Kn) Q(f,f) ⇒ σ_visc = (2μ/T) S_ij S_ij ≥ 0",
         "governing_law_latex": "Q_{\\mathrm{TUR}} = \\frac{\\Delta S}{k_B}\\frac{\\mathrm{Var}(J)}{\\langle J \\rangle^2} \\ge 2, \\\\ \\partial_t f + v \\cdot \\nabla_x f = \\frac{1}{\\mathrm{Kn}} Q(f,f) \\;\\Longrightarrow \\\\ \\sigma_{\\mathrm{visc}} = \\frac{2\\mu}{T} S_{ij} S_{ij} \\ge 0",
         "colophon": {
@@ -5887,7 +5889,7 @@
         "readouts": [
           {
             "label": "Markovian TUR Product Q_TUR",
-            "value": "2.3617 ≥ 2.0 (A = 1.5 PASS)"
+            "value": "2.3617 ≥ 2.0 (A = 1.5, fixed formula)"
           },
           {
             "label": "Hydrodynamic Convergence Error",
@@ -5895,7 +5897,7 @@
           },
           {
             "label": "Chapman–Enskog Viscous σ_visc",
-            "value": "6.20 × 10⁻⁴ W/(m³·K) > 0"
+            "value": "6.20 × 10⁻⁴ W/(m³·K) > 0 (fixed text, not computed)"
           },
           {
             "label": "Hilbert's 6th + TUR Verdict",
@@ -5909,8 +5911,8 @@
           "meta": "Barato–Seifert TUR DOI 10.1103/PhysRevLett.114.158101, Golse–Saint-Raymond DOI 10.1007/s00222-003-0316-5 & arXiv:2503.01800 (preprint) cited"
         },
         "sidenote_1": {
-          "kicker": "SIDENOTE P.12-A · CROSS-FIELD ANALOGY · GEORGES SEURAT'S POINTILLISM & STADIUM CROWD WAVES",
-          "body": "Stand 5 cm from Georges Seurat's 'A Sunday on La Grande Jatte' and you see only discrete paint dots (Newton's atoms). Step back 5 meters and your eye integrates them into shimmering water (Navier–Stokes). Deng, Hani, and Ma's preprint proposes the rigorous mathematical zoom lens between the two."
+          "kicker": "SIDENOTE P.12-A · ANALOGY · GEORGES SEURAT'S POINTILLISM",
+          "body": "Stand 5 cm from Georges Seurat's 'A Sunday on La Grande Jatte' and you see only discrete paint dots (Newton's atoms). Step back 5 meters and your eye integrates them into shimmering water (Navier–Stokes). Deng, Hani, and Ma's preprint proposes the mathematical bridge between scales."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE P.12-B · BARATO–SEIFERT TUR SCOPE & CONTINUUM VISCOUS BRIDGE",
@@ -5922,7 +5924,7 @@
           "description": "AI-agnostic mathematical physics skill for Hilbert's Sixth Problem and Thermodynamic Uncertainty Relations (TUR): NESS Markovian jump bound Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2, Boltzmann-Grad scaling (N * eps^(d-1) = 1/Kn), Deng-Hani-Ma cumulant pruning, and Chapman-Enskog Navier-Stokes viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.",
           "rules": [
             "Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 = A * coth(A / 2) >= 2 within its time-homogeneous NESS Markovian jump network scope (rejecting sub-TUR Q_TUR < 2).",
-            "Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and exact elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).",
+            "Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and conserved elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).",
             "Require positive Chapman-Enskog viscous entropy production sigma_visc = (2 * mu / T) * S_ij * S_ij >= 0 with mu > 0 as Kn -> 0 across all continuum and neural operator rollouts."
           ]
         },
