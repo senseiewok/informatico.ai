@@ -149,6 +149,12 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "fresh concrete lets dissolved sea salt move inward relatively quickly through open water-filled pores during early years.",
         "support_es": "el concreto joven deja pasar la sal marina disuelta con relativa rapidez por sus poros llenos de agua en los primeros años.",
     },
+    "e18": {
+        "headline_en": "A heat pump is a fridge turned around",
+        "headline_es": "Una bomba de calor es un refrigerador al revés",
+        "support_en": "a heat pump is a fridge turned around. It gathers warmth from cold outdoor air and passes it, hotter, to the water in your radiators.",
+        "support_es": "una bomba de calor es un refrigerador puesto al revés. Junta calor del aire frío de afuera y lo entrega, más caliente, al agua de tus radiadores.",
+    },
     # ------------------------------------------------------------------ Architecture
     "a01": {
         "headline_en": "Why a stone arch stays up",
@@ -316,8 +322,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p08": {
         "headline_en": "The color that changes as you walk past",
         "headline_es": "El color que cambia según el ángulo desde donde mires",
-        "support_en": "Because the distance through that thin film changes depending on the angle you look from, the color shifts as you walk past.",
-        "support_es": "Como el trayecto a través de esa película cambia según el ángulo desde donde mires, el tono se transforma",
+        "support_en": "Because the wave path inside the film depends on your viewing angle, tilting your head changes which color survives.",
+        "support_es": "Como el trayecto dentro de la película depende del ángulo desde donde miras, inclinar la cabeza cambia el color que sobrevive.",
     },
     "p09": {
         "headline_en": "A fine thread that breaks into even drops",
@@ -431,7 +437,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_en": "When you want zero mistakes, you must skip neighbors and pick letters that do not overlap at the receiver.",
         "support_es": (
             "imagina un canal ruidoso donde cada letra enviada puede confundirse con sus letras vecinas.",
-            "Si deseas transmitir sin un solo error, debes evitar vecinos contiguos.",
+            "Si desean transmitir sin un solo error, deben evitar vecinos contiguos.",
         ),
     },
     "m14": {
@@ -484,7 +490,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
             "humble bacteria living quietly in ordinary garden soil",
             "Why can't human scientists simply copy the bacteria?",
         ),
-        "support_es": "Los científicos no han podido imitar a la bacteria porque sus electrones están tan entrelazados que ni la supercomputadora más veloz del mundo puede calcular cómo funciona.",
+        "support_es": "Los científicos no han podido imitar a la bacteria porque sus electrones están tan entrelazados que una simulación clásica exacta rebasa por mucho a las supercomputadoras actuales.",
     },
     "b03": {
         "headline_en": "The middle of a slab carries little stress",
@@ -538,8 +544,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "x04": {
         "headline_en": "How simple creases turn a sheet into a facade",
         "headline_es": "Pliegues que convierten una hoja en una celosía rígida",
-        "support_en": "Folding a flat sheet of paper into a three-dimensional accordion screen reveals how simple geometric creases can transform a flexible surface into a rigid, self-supporting facade.",
-        "support_es": "Doblar una hoja de papel en pliegues tipo acordeón revela cómo trazos geométricos precisos transforman una lámina flexible en una celosía rígida y autoportante.",
+        "support_en": "folding a flat sheet along zigzag creases turns a limp surface into a stiff corrugated shell.",
+        "support_es": "doblar una hoja plana en pliegues en zigzag convierte una superficie flexible en una carcasa corrugada rígida.",
     },
     "x05": {
         "headline_en": "Why a 3D print needs every seam closed",

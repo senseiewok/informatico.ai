@@ -95,6 +95,14 @@
     "title": "Polar factorization and monotone rearrangement of vector‐valued functions",
     "year": 1991
   },
+  "doi:10.1002/ente.202300379": {
+    "fetched": "2026-12-23",
+    "first_author": "Lämmle",
+    "found": true,
+    "journal": "Energy Technology",
+    "title": "Heat Pump Systems in Existing Multifamily Buildings: A Meta‐Analysis of Field Measurement Data Focusing on the Relationship of Temperature and Performance of Heat Pump Systems",
+    "year": 2023
+  },
   "doi:10.1002/eqe.2390": {
     "fetched": "2026-11-24",
     "first_author": "Lazar",
@@ -1327,6 +1335,14 @@
     "title": "Observation of unidirectional backscattering-immune topological electromagnetic states",
     "year": 2009
   },
+  "doi:10.1038/nature10872": {
+    "fetched": "2026-12-23",
+    "first_author": "Bérut",
+    "found": true,
+    "journal": "Nature",
+    "title": "Experimental verification of Landauer’s principle linking information and thermodynamics",
+    "year": 2012
+  },
   "doi:10.1038/nature13883": {
     "fetched": "2026-11-21",
     "first_author": "Raman",
@@ -1654,6 +1670,14 @@
     "journal": "Scientific Reports",
     "title": "Perfect and broadband acoustic absorption by critically coupled sub-wavelength resonators",
     "year": 2016
+  },
+  "doi:10.1039/c2ee22653g": {
+    "fetched": "2026-12-23",
+    "first_author": "Staffell",
+    "found": true,
+    "journal": "Energy & Environmental Science",
+    "title": "A review of domestic heat pumps",
+    "year": 2012
   },
   "doi:10.1039/f29787401789": {
     "fetched": "2026-11-04",
@@ -2079,6 +2103,14 @@
     "title": "LVIII. <i>The limits of economy of material in frame-structures</i>",
     "year": 1904
   },
+  "doi:10.1080/14786445408647437": {
+    "fetched": "2026-12-23",
+    "first_author": "Thomson",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "XX. On the œconomy of the heating or cooling of buildings by means of currents of air",
+    "year": 1854
+  },
   "doi:10.1080/14786446408643663": {
     "fetched": "2026-11-14",
     "first_author": "Maxwell",
@@ -2422,6 +2454,14 @@
     "journal": "Physical Review",
     "title": "Axial-Vector Vertex in Spinor Electrodynamics",
     "year": 1969
+  },
+  "doi:10.1103/physrev.36.1791": {
+    "fetched": "2026-12-23",
+    "first_author": "Tolman",
+    "found": true,
+    "journal": "Physical Review",
+    "title": "Temperature Equilibrium in a Static Gravitational Field",
+    "year": 1930
   },
   "doi:10.1103/physrev.37.405": {
     "fetched": "2026-11-04",
@@ -3463,6 +3503,14 @@
     "title": "Optical Clocks and Relativity",
     "year": 2010
   },
+  "doi:10.1126/science.1200488": {
+    "fetched": "2026-12-23",
+    "first_author": "Elimelech",
+    "found": true,
+    "journal": "Science",
+    "title": "The Future of Seawater Desalination: Energy, Technology, and the Environment",
+    "year": 2011
+  },
   "doi:10.1126/science.1223012": {
     "fetched": "2026-11-24",
     "first_author": "Button",
@@ -4151,6 +4199,14 @@
     "title": "THE ALLOWABLE SETTLEMENTS OF BUILDINGS.",
     "year": 1956
   },
+  "doi:10.17798/bitlisfen.1308933": {
+    "fetched": "2026-12-23",
+    "first_author": "Güngör Çelik",
+    "found": true,
+    "journal": "Bitlis Eren Üniversitesi Fen Bilimleri Dergisi",
+    "title": "Advanced Exergy Assessment of an Air Source Heat Pump Unit",
+    "year": 2024
+  },
   "doi:10.21105/joss.02104": {
     "fetched": "2026-11-07",
     "first_author": "de Silva",
@@ -4303,6 +4359,14 @@
     "title": "Innovations in dynamic architecture",
     "year": 2015
   },
+  "doi:10.3390/app112311535": {
+    "fetched": "2026-12-23",
+    "first_author": "Voloshchuk",
+    "found": true,
+    "journal": "Applied Sciences",
+    "title": "Simulation and Exergy Analysis of a Refrigeration System Using an Open-Source Web-Based Interactive Tool—Comparison of the Conventional Approach and a Novel One for Avoidable Exergy Destruction Estimation",
+    "year": 2021
+  },
   "doi:10.3390/buildings13071794": {
     "fetched": "2026-11-14",
     "first_author": "Baskova",
@@ -4317,6 +4381,14 @@
     "found": true,
     "journal": "Buildings",
     "title": "Multi-Level Numerical Modelling and Analysis of Tile Vaults",
+    "year": 2023
+  },
+  "doi:10.3390/en16217352": {
+    "fetched": "2026-12-23",
+    "first_author": "Jurkschat",
+    "found": true,
+    "journal": "Energies",
+    "title": "Measurement Data-Based Estimation of the Suitability of Existing Properties for the Operation of x to Water Heat Pumps Using a Seed of 100 Multi-Family Houses and Different Power Shifting Approaches",
     "year": 2023
   },
   "doi:10.3390/en18205433": {
@@ -6411,6 +6483,18 @@
     "total_smart_citations": 209,
     "unclassified": 1,
     "year": 2016
+  },
+  "scite:10.1039/c2ee22653g": {
+    "citing_publications": 459,
+    "classification_provenance": "Scite ML citation classification",
+    "contrasting": 0,
+    "fetched": "2026-12-23",
+    "found": true,
+    "mentioning": 188,
+    "retracted": false,
+    "supporting": 0,
+    "total_smart_citations": 202,
+    "unclassified": 14
   },
   "scite:10.1039/f29787401818": {
     "citing_publications": 815,

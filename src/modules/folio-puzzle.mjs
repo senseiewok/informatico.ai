@@ -15,7 +15,7 @@
 
 const PASSPORT_STORAGE_KEY = "informatico.passport.v1";
 const PUZZLE_KEY_PREFIX = "informatico.puzzle.v1.";
-const TOTAL_PUZZLE_TARGETS = 70; // Matches len(FOLIO_PUZZLES) (140 bilingual puzzles total)
+const TOTAL_PUZZLE_TARGETS = 71; // Matches len(FOLIO_PUZZLES) (142 bilingual puzzles total)
 
 const memoryFallbackStore = new Map();
 

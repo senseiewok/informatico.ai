@@ -1163,6 +1163,28 @@
       }
     },
     {
+      "plate_id": "e18",
+      "path": "src/plates/e18.jpg",
+      "pillar": "engineering",
+      "order": 18,
+      "genre": "architecture-nature",
+      "plate_kind": "conceptual_plate_v",
+      "governing_specification": "Long low white panel radiator with an amber glow in a dim room at blue hour; one unbranded white heat pump unit with a round fan grille in a frosty garden outside the window",
+      "caption": "Conceptual Vision Plate E.18-V (Imagining What It Would Look Like) · AI-generated illustration of a long white radiator in a dim room with a heat pump unit standing in a frosty garden outside: a loose picture of heat lifted from cold air into a warm room. The amber glow is artistic, since real radiators do not shine. It is not a real home, product, or installation.",
+      "human_perceptual_grounding": "human_scale_domestic_interior_warm_inside_cold_outside_zero_text",
+      "winning_engine": "FLUX.2 klein 4B, local ComfyUI (1280x720)",
+      "resolution": "1280x720",
+      "bytes": 262417,
+      "zero_baked_text_verified": true,
+      "ocr_status": "NONE",
+      "sha256": "ffcf0162935849c8fb5f3b2e5e5c2ee3c4880dfbf325b77abad9d359d3247c76",
+      "generation": {
+        "selection": "Picked by one reviewer from 8 local candidates (2 prompts, 4 seeds; seed 7103) on 2026-12-23; no council vote on the image. Two small invented marks on the unit were replaced with panel surface cloned from beside them",
+        "text_gate": "tools/check_plate_text.py e18 (glm-ocr:q8_0): 0 with text read; full-size inspection found none",
+        "note": "Volume VII Folio E.18 studio plate (2026-12-23)"
+      }
+    },
+    {
       "plate_id": "a15",
       "path": "src/plates/a15.jpg",
       "governing_specification": "Brushed-titanium saddle cable net between two crossed white composite arches on a matte-graphite table grazed by a fine amber beam at dusk",

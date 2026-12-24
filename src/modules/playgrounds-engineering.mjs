@@ -1,6 +1,6 @@
 /**
  * @module playgrounds-engineering
- * Phenomenon-first interactive playgrounds for Engineering Folios E.01–E.17 (Law 24).
+ * Phenomenon-first interactive playgrounds for Engineering Folios E.01–E.18 (Law 24).
  * Pure HTML5 Canvas 2D + DOM button/range helpers via playground-host.mjs.
  * Zero innerHTML, zero inline styles, strict CSP & Trusted Types safe.
  */
@@ -3897,7 +3897,150 @@ function e17(pg) {
   });
 }
 
+// =========================================================================
+// E.18: Stretch the radiator; the water cools and the electricity falls toward a fixed floor
+// =========================================================================
+function e18(pg) {
+  const OUTDOOR = 5;
+  const ROOM = 20;
+  let size = 1;
+  let machine = "typical"; // "typical" | "perfect"
+
+  // Same steady heat from a radiator `s` times larger, starting from 45 °C water (1.3-power radiator rule).
+  const waterAt = (s) => ROOM + 25 * Math.pow(s, -1 / 1.3);
+  const unitsAt = (s, kind = machine) => {
+    const tw = waterAt(s);
+    return (10 * (tw - OUTDOOR + 8)) / (tw + 275.15) / (kind === "typical" ? 0.5 : 1);
+  };
+  const FLOOR = (10 * (ROOM - OUTDOOR)) / (ROOM + 273.15);
+
+  function syncInsight() {
+    const w = unitsAt(size);
+    const saved = unitsAt(1) - w;
+    if (size === 1) {
+      pg.setInsight(
+        `This radiator needs 45 °C water, and the pump uses ${w.toFixed(2)} units of electricity for 10 units of heat. Now make the radiator bigger.`,
+        `Este radiador necesita agua a 45 °C y la bomba usa ${w.toFixed(2)} unidades de electricidad por 10 de calor. Ahora agranda el radiador.`
+      );
+    } else if (machine === "typical") {
+      pg.setInsight(
+        `At ${size}× the size, ${waterAt(size).toFixed(0)} °C water gives the same heat and saves ${saved.toFixed(2)} units. The floor has not moved. Would this radiator save as much on a perfect machine?`,
+        `Con ${size}× el tamaño, agua a ${waterAt(size).toFixed(0)} °C da el mismo calor y ahorra ${saved.toFixed(2)} unidades. El piso no se movió. ¿Ahorraría lo mismo con una máquina perfecta?`
+      );
+    } else {
+      pg.setInsight(
+        `On a perfect machine the same radiator saves only ${saved.toFixed(2)} units, half of the ${(2 * saved).toFixed(2)} it saves on a typical one. What a fix is worth depends on what you fixed before.`,
+        `Con una máquina perfecta el mismo radiador ahorra solo ${saved.toFixed(2)} unidades, la mitad de las ${(2 * saved).toFixed(2)} que ahorra con una típica. Lo que vale un arreglo depende de lo que arreglaste antes.`
+      );
+    }
+  }
+
+  pg.addToggleGroup({
+    value: machine,
+    options: [
+      { id: "typical", labelEn: "Typical Machine", labelEs: "Máquina Típica" },
+      { id: "perfect", labelEn: "Perfect Machine (Imaginary)", labelEs: "Máquina Perfecta (Imaginaria)" },
+    ],
+    onChange: (v) => {
+      machine = v;
+      syncInsight();
+    },
+  });
+  pg.addRange({
+    labelEn: "Radiator Size",
+    labelEs: "Tamaño del Radiador",
+    min: 1,
+    max: 8,
+    step: 0.5,
+    value: size,
+    formatValue: (v) => `${v}×`,
+    onInput: (v) => {
+      size = Number(v);
+      syncInsight();
+    },
+  });
+  syncInsight();
+
+  let shownSize = size;
+  let shownUnits = unitsAt(size);
+  pg.startLoop((dt, elapsed) => {
+    const pal = pg.pal;
+    const c2d = pg.c2d;
+    const still = pg.reducedMotion();
+    const ease = still ? 1 : clamp((dt || 0.016) * 9, 0, 1);
+    shownSize = lerp(shownSize, size, ease);
+    shownUnits = lerp(shownUnits, unitsAt(size), ease);
+    const water = waterAt(shownSize);
+    const warmth = clamp((water - ROOM) / 25, 0, 1);
+    pg.clear();
+
+    // Outdoors: the machine and the air it draws on
+    pg.text(pg.L("OUTDOORS 5 °C", "AFUERA 5 °C"), 98, 44, { align: "center", size: 12, weight: "700", color: pal.prussian });
+    pg.roundRect(48, 150, 100, 92, 8, pal.card, pal.ruleStrong, 1.8);
+    pg.circle(98, 196, 33, pal.deep, pal.slate, 1.4);
+    const spin = still ? 0.4 : elapsed * (1.2 + shownUnits);
+    for (let i = 0; i < 3; i += 1) {
+      const a = spin + (i * Math.PI * 2) / 3;
+      pg.line(98, 196, 98 + Math.cos(a) * 27, 196 + Math.sin(a) * 27, pal.slate, 5);
+    }
+    pg.text(pg.L("HEAT PUMP", "BOMBA DE CALOR"), 98, 262, { align: "center", size: 10.5, weight: "700", color: pal.slate });
+
+    // The room
+    pg.roundRect(188, 62, 348, 258, 6, pal.deep, pal.ruleStrong, 2);
+    pg.text(pg.L("ROOM STAYS AT 20 °C", "EL CUARTO SIGUE A 20 °C"), 362, 44, { align: "center", size: 12, weight: "700", color: pal.ink });
+
+    // Pipe carrying warm water, with moving dots
+    pg.line(148, 228, 204, 228, pal.ruleStrong, 9);
+    pg.line(148, 228, 204, 228, pal.prussian, 5);
+    withAlpha(c2d, 0.25 + 0.75 * warmth, () => pg.line(148, 228, 204, 228, pal.minium, 5));
+
+    // Radiator grows with size
+    const rw = 38 + ((shownSize - 1) / 7) * 278;
+    const rx = 204;
+    const ry = 216;
+    const rh = 84;
+    pg.roundRect(rx, ry, rw, rh, 5, pal.card, pal.ruleStrong, 1.6);
+    withAlpha(c2d, 0.16 + 0.7 * warmth, () => pg.roundRect(rx, ry, rw, rh, 5, pal.minium));
+    for (let x = rx + 9; x < rx + rw - 4; x += 10) pg.line(x, ry + 7, x, ry + rh - 7, pal.card, 2);
+
+    // Warm air: the same total heat, spread thinner over a wider radiator
+    const plumes = Math.max(2, Math.round(rw / 26));
+    withAlpha(c2d, 0.22 + 0.5 * warmth, () => {
+      for (let i = 0; i < plumes; i += 1) {
+        const x0 = rx + ((i + 0.5) / plumes) * rw;
+        c2d.strokeStyle = pal.sienna;
+        c2d.lineWidth = 2;
+        c2d.beginPath();
+        for (let k = 0; k <= 12; k += 1) {
+          const y = ry - 10 - k * 6;
+          const x = x0 + Math.sin(k * 0.8 - (still ? 0 : elapsed * 2.2) + i) * 4;
+          if (k === 0) c2d.moveTo(x, y);
+          else c2d.lineTo(x, y);
+        }
+        c2d.stroke();
+      }
+    });
+    pg.text(pg.L(`Water ${water.toFixed(0)} °C`, `Agua a ${water.toFixed(0)} °C`), 362, 100, {
+      align: "center", size: 21, weight: "700", font: "mono", color: pal.ink,
+    });
+    pg.text(pg.L("same heat every time: 10 units", "siempre el mismo calor: 10 unidades"), 362, 346, { align: "center", size: 11.5, color: pal.slate });
+
+    // Electricity meter
+    drawPanel(pg, 560, 54, 168, 304, pg.L("ELECTRICITY USED", "ELECTRICIDAD USADA"));
+    const base = 340;
+    const scale = 62;
+    const barH = shownUnits * scale;
+    pg.roundRect(590, base - 3.1 * scale, 44, 3.1 * scale, 4, pal.deep, pal.rule, 1);
+    pg.roundRect(590, base - barH, 44, barH, 4, pal.prussian);
+    const yFloor = base - FLOOR * scale;
+    pg.line(578, yFloor, 718, yFloor, pal.verdigris, 2.4, [4, 4]);
+    pg.text(pg.L("floor 0.51", "piso 0.51"), 644, yFloor - 8, { size: 11, weight: "700", color: pal.verdigris });
+    pg.text(shownUnits.toFixed(2), 612, 118, { align: "center", size: 24, weight: "700", font: "mono", color: pal.ink });
+    pg.text(pg.L("units", "unidades"), 646, 117, { size: 11.5, color: pal.slate });
+  });
+}
+
 export const PLAYGROUNDS = {
   e01, e02, e03, e04, e05, e06, e07, e08, e09, e10,
-  e11, e12, e13, e14, e15, e16, e17,
+  e11, e12, e13, e14, e15, e16, e17, e18,
 };
