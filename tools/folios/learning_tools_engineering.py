@@ -1960,10 +1960,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                  'explain_es': 'A ψ = 24.0 kPa, el esfuerzo de succión σ^s = −21.69 kPa aporta estabilidad. '
                                'Cuando la lluvia reduce la succión a ψ = 2.0 kPa, el FS cae de 1.557 a '
                                '0.962, quedando por debajo del umbral de falla de 1.0.',
-                 'try_cta_en': 'Adjust the suction slider to 2.0 kPa in the playground to see the collapse '
-                               'happen.',
-                 'try_cta_es': 'Mueve el deslizador de succión a 2.0 kPa en el simulador para ver cómo '
-                               'ocurre el colapso.'},
+                 'try_cta_en': 'Pick Monsoon Rain (ψ = 2.0 kPa) below—or set 2.0 kPa in Deep Lab—to watch collapse.',
+                 'try_cta_es': 'Elige Lluvia Monzónica (ψ = 2.0 kPa) abajo —o fija 2.0 kPa en Laboratorio Profundo— para ver el colapso.'},
          'glossary': [{'id': 'matric-suction',
                        'symbol': 'ψ',
                        'term_en': 'Matric Suction',

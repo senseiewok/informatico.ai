@@ -6,22 +6,6 @@ SLUG = 'e14'
 
 PILLAR = 'engineering'
 
-_SCITE = {
-    'doi': '10.2136/sssaj1980.03615995004400050002x',
-    'fetched_on': '2026-11-21',
-    'citing_publications': 27857,
-    'supporting': 105,
-    'mentioning': 12669,
-    'contrasting': 4,
-    'retracted': False,
-    'summary': (
-        'Scite Smart Citation Index entry for van Genuchten 1980, "A Closed-form Equation for Predicting the Hydraulic '
-        'Conductivity of Unsaturated Soils" (Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x), '
-        'fetched 2026-11-21: 27,857 citing records (105 supporting, 12,669 mentioning, 4 contrasting) and no retraction notice. '
-        'These counts describe that foundational paper, not this folio.'
-    ),
-}
-
 FOLIO = {
     'folio_id': 'E.14',
     'slug': 'e14',
@@ -31,15 +15,17 @@ FOLIO = {
     'lineage_mode': 'CONTINUATION · Continues E.05 Terzaghi Effective Stress & E.13 Biot Poroelasticity',
     'title': 'Unsaturated Soil Suction Stress, van Genuchten–Mualem Water Retention & Rainfall-Induced Infinite-Slope Instability',
     'subtitle': (
-        "Continuing Folio E.05's saturated Terzaghi effective stress and E.13's poroelastic fault margin: an illustrative "
-        'geotechnical screening study coupling van Genuchten–Mualem retention S_e(ψ) and K_r(S_e), Lu–Godt–Wu closed-form '
-        'suction stress σ^s = −S_e ψ, and infinite-slope limit equilibrium FS across wetting hillslopes and dry sands.'
+        'Continuing Folios E.05 and E.13: an explanatory geotechnical model—not a slope or structural design method—'
+        'coupling unsaturated water retention, closed-form capillary suction stress, and infinite-slope equilibrium '
+        'across wetting hillslopes and dry sands.'
     ),
     'date_published': '2026-11-21',
     'date_redated': '2026-11-21',
     'current_edition': 'REV 1.0',
     'status_badge': 'VADOSE GEOMECHANICS · REV 1.0',
     'primary_kernel': 'skills/engineering/e14/verify_e14_unsaturated_suction.py',
+    'kernel_verdict': 'Silty-loam readouts 1–4 recomputed; clean sand fixed reference',
+    'kernel_verdict_es': 'Lecturas 1–4 recalculadas en franco limoso; arena limpia fija',
     'governing_law': "S_e = [1 + (α_vG ψ)^n]^(−m) · σ^s = −S_e ψ · FS = tan φ' / tan β + (c' − σ^s tan φ') / (γ z sin β cos β)",
     'governing_law_latex': r"S_e = \left[1 + (\alpha_{\mathrm{vG}}\psi)^n\right]^{-m}, \quad \sigma^s = -S_e \psi, \\ \mathrm{FS} = \frac{\tan\varphi'}{\tan\beta} + \frac{c' - \sigma^s \tan\varphi'}{\gamma z \sin\beta \cos\beta}",
     'colophon': {
@@ -53,7 +39,7 @@ FOLIO = {
     },
     'sliders': [
         {
-            'label': 'Matric Suction at Slip Plane (ψ = u_a − u_w)',
+            'label': 'Matric Suction at Slip Plane',
             'min': 0.0,
             'max': 120.0,
             'step': 2.0,
@@ -61,7 +47,7 @@ FOLIO = {
             'unit': ' kPa',
         },
         {
-            'label': 'Slope Inclination (β)',
+            'label': 'Slope Inclination',
             'min': 20.0,
             'max': 45.0,
             'step': 0.5,
@@ -72,33 +58,30 @@ FOLIO = {
     'steps': [
         (
             'Stage 1 (van Genuchten–Mualem Water Retention, Continuing E.05): Above the water table (ψ = u_a − u_w ≥ 0 kPa), '
-            'soil pores hold both air and capillary water. van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) '
-            'parameterizes effective saturation as S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with m = 1 − 1/n (requiring n > 1), '
-            'and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. '
-            'In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, S_e = 0.904 and K_r = 0.1662.'
+            'van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) sets S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with '
+            'm = 1 − 1/n (n > 1), and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) '
+            '[1 − (1 − S_e^(1/m))^m]^2. In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, '
+            'S_e = 0.904 and K_r = 0.1662.'
         ),
         (
-            'Stage 2 (Lu–Godt–Wu Suction Stress σ^s and Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) '
-            'unify Bishop effective stress σ\' = (σ − u_a) − σ^s via closed-form suction stress σ^s(ψ) = −S_e(ψ) ψ ≤ 0 '
-            '(compression-positive convention, so negative σ^s pulls grains together). For silty loam (1 < n ≤ 2), |σ^s| rises '
-            'monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand (n = 2.68 > 2, '
-            'α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and declines to −2.08 kPa by ψ = 40.0 kPa.'
+            'Stage 2 (Lu–Godt–Wu Suction Stress σ^s & Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) '
+            'write σ\' = (σ − u_a) − σ^s with closed-form σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compression-positive). For silty loam '
+            '(1 < n ≤ 2), |σ^s| grows monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand '
+            '(n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and drops to −2.08 kPa at '
+            'ψ = 40.0 kPa (fixed offline reference).'
         ),
         (
-            'Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Following Lu & Godt (2008, '
+            'Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Under Lu & Godt (2008, '
             'DOI 10.1029/2008WR006976) with steady uniform suction at z = 2.0 m, γ = 19.0 kN/m^3, c\' = 2.0 kPa, and '
-            'φ\' = 28.0°, a steep silty-loam slope at β = 34.0° (> φ\') stands at FS = 1.557 when ψ = 24.0 kPa. '
-            'Rain wetting to ψ = 2.0 kPa drops FS to 0.962 (< 1.0) even before pore-water pressure turns positive, '
-            'and saturation (ψ = 0 kPa, K_r = 1.0) drops FS to 0.902.'
+            'φ\' = 28.0°, a silty-loam slope at β = 34.0° (> φ\') gives FS = 1.557 at ψ = 24.0 kPa, drops below 1.0 near '
+            'ψ = 3.27 kPa, reaches FS = 0.962 at ψ = 2.0 kPa, and hits FS = 0.902 at ψ = 0 kPa (not for real slopes).'
         ),
         (
-            'Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in shallow '
-            'unsaturated hillslopes steeper than their drained friction angle (β > φ\'), storm-triggered collapse below '
-            'FS = 1.0 tracks the loss of S_e ψ during wetting rather than waiting for positive u_w, whereas setting Bishop '
-            'χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c\' = 0, φ\' = 32°, β = 36°) falsely inflates FS '
-            'from 0.936 to 2.320. This 1D steady-suction hypothesis is falsified where 3D topographic flow convergence, '
-            'macropore bypass (Iverson 2000, DOI 10.1029/2000WR900090), wetting-branch hysteresis, or root cohesion '
-            'governs field failure.'
+            'Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow '
+            'unsaturated hillslopes with β > φ\', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before '
+            'u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c\' = 0, '
+            'φ\' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores (Iverson 2000, '
+            'DOI 10.1029/2000WR900090), hysteresis, or root cohesion governs field failure.'
         ),
     ],
     'readouts': [
@@ -108,15 +91,14 @@ FOLIO = {
         {'label': 'Mohr–Coulomb Suction Regime', 'value': 'ABOVE LIMIT EQUILIBRIUM (FS >= 1.2, model)'},
     ],
     'spec_plate': {
-        'division': 'VADOSE GEOTECHNICS / CSI 31 32 00 (FILING LABEL · DESIGN STUDY)',
-        'title': 'Unsaturated Silty-Loam & Clean-Sand Hillslope Suction-Stress Screening Envelope',
+        'division': 'VADOSE GEOTECHNICS / CSI 31 32 00 (FILING LABEL · NOT A DESIGN METHOD)',
+        'title': 'Unsaturated Silty-Loam & Clean-Sand Hillslope Suction-Stress Explanatory Model',
         'body': (
-            'Illustrative closed-form screening study, not a site geotechnical investigation or slope-stability design: '
-            'prescribes steady uniform matric suction ψ ≥ 0 kPa at slip-plane depth z = 2.0 m with constant unit weight '
-            'γ = 19.0 kN/m^3 (silty loam) or 18.0 kN/m^3 (clean sand), α_vG expressed in kPa^−1 (1 kPa ≈ 10.194 cm H2O), '
-            'and atmospheric pore-air pressure u_a = 0. Below the water table (u_w > u_a, ψ < 0), behavior transitions '
-            'to saturated Terzaghi effective stress. Transient Richards infiltration, wetting-drying hysteresis, and '
-            'field tensiometry are required for any real slope assessment.'
+            'Explanatory closed-form model, not a site geotechnical investigation or slope-stability design method '
+            '(none of these numbers may be used on a real slope or structure): prescribes steady uniform matric suction '
+            'ψ ≥ 0 kPa at slip-plane depth z = 2.0 m with constant unit weight γ = 19.0 kN/m^3 (silty loam, live sliders) '
+            'or 18.0 kN/m^3 (clean sand, fixed reference), α_vG in kPa^−1 (1 kPa ≈ 10.197 cm H2O), and u_a = 0. Below the '
+            'water table (u_w > u_a, ψ < 0), behavior transitions to saturated Terzaghi effective stress.'
         ),
         'meta': (
             'Primary anchors: van Genuchten 1980 (DOI 10.2136/sssaj1980.03615995004400050002x) · '
@@ -128,48 +110,48 @@ FOLIO = {
         'kicker': 'SIDENOTE E.14-A · FINE SILTY LOAM (n ≤ 2) VS. CLEAN SAND (n > 2) SUCTION PEAK',
         'body': (
             'Differentiating |σ^s(ψ)| = ψ [1 + (α_vG ψ)^n]^(−(n−1)/n) shows that d|σ^s|/dψ flips sign only when n > 2. '
-            'In fine silty loam (n = 1.60 ≤ 2), adsorptive films and broad pore-size distributions sustain a monotonically '
-            'growing tensile suction stress across the modeled suction range. In uniform clean sand (n = 2.68 > 2, '
-            'α_vG = 0.145 kPa^−1), pendular capillary bridges break down past ψ_peak = 7.964 kPa (|σ^s| = 4.52 kPa), '
-            'reducing |σ^s| to 2.08 kPa at ψ = 40.0 kPa and leaving dry sand at FS = 0.936 when β = 36° > φ\' = 32°.'
+            'In fine silty loam (n = 1.60 ≤ 2), adsorptive films and broad pore sizes keep tensile suction stress growing '
+            'monotonically across the modeled range. In clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), pendular bridges '
+            'break past ψ_peak = 7.964 kPa (|σ^s| = 4.52 kPa), dropping |σ^s| to 2.08 kPa at ψ = 40.0 kPa (FS = 0.936 at '
+            'β = 36° > φ\' = 32°).'
         ),
     },
     'sidenote_2': {
         'kicker': 'SIDENOTE E.14-B · STEADY PRESCRIBED ψ, CONSTANT γ & α_vG UNIT CONVENTION',
         'body': (
-            'This reduced 2-slider model prescribes steady uniform ψ at z = 2.0 m and constant γ rather than integrating '
-            'coupled transient Richards diffusion (Iverson 2000, DOI 10.1029/2000WR900090) or moisture-dependent unit '
-            'weight γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). Also check parameter units carefully: α_vG here '
-            'uses kPa^−1 (matching ψ in kPa), whereas Carsel & Parrish soil tables report α in cm^−1 of water head '
-            '(1 kPa ≈ 10.194 cm H2O). Below the water table (ψ < 0), saturated Terzaghi pore pressure applies.'
+            'This reduced two-slider model omits transient Richards infiltration (Iverson 2000, DOI 10.1029/2000WR900090) '
+            'and moisture-dependent unit weight γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). Note parameter units: '
+            'α_vG here uses kPa^−1 to match ψ in kPa, whereas water-head retention tables express α in cm^−1 '
+            '(1 kPa ≈ 10.197 cm H2O).'
         ),
     },
     'skill': {
         'filename': 'unsaturated-suction-slope-SKILL.md',
         'name': 'unsaturated-suction-slope',
         'description': (
-            'AI-agnostic civil geotechnical skill for van Genuchten-Mualem unsaturated soil water retention, '
-            'Lu-Godt-Wu closed-form suction stress sigma_s = -S_e * psi, and rainfall-induced infinite-slope Factor of Safety.'
+            'Explanatory civil geotechnical companion (not a slope or structural design method; none of its numbers '
+            'apply to real slopes or structures) for van Genuchten-Mualem water retention, Lu-Godt-Wu closed-form '
+            'suction stress, and infinite-slope limit equilibrium.'
         ),
         'rules': [
             (
-                'Enforce the physical domain psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1, and n > 1.0 (m = 1 - 1/n in (0, 1)) '
+                'Explanation, not a design method: none of these steady-suction, constant-gamma model numbers (silty-loam '
+                'browser sliders or fixed clean-sand offline reference) may be used on a real structure or slope.'
+            ),
+            (
+                'Enforce psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1, and n > 1.0 (m = 1 - 1/n in (0, 1)) '
                 'for van Genuchten effective saturation S_e(psi) = [1 + (alpha_vg * psi)^n]^(-m) and Mualem relative '
                 'hydraulic conductivity K_r(S_e).'
             ),
             (
-                'Compute Lu-Godt-Wu closed-form suction stress as sigma_s(psi) = -S_e(psi) * psi <= 0 (with sigma_s = 0 at '
+                'Compute Lu-Godt-Wu closed-form suction stress as sigma_s(psi) = -S_e(psi) * psi <= 0 (sigma_s = 0 at '
                 'psi = 0), keeping effective weighting chi = S_e rather than extrapolating Terzaghi chi = 1.0 into '
                 'unsaturated soil.'
             ),
             (
-                'Distinguish fine-grained monotonic retention (1 < n <= 2, silty loam where |sigma_s| grows monotonically '
-                'with suction) from coarse-grained non-monotonic retention (n > 2, clean sand where |sigma_s| peaks near '
-                'air-entry and declines toward zero upon drying).'
-            ),
-            (
-                'Frame infinite-slope stability as a steady-suction, constant-gamma Tier T1-T2 screening hypothesis that '
-                'requires 3D seepage, wetting-drying hysteresis, and field tensiometry before any site-level slope evaluation.'
+                'Distinguish monotonic fine-grained retention (1 < n <= 2, silty loam) from non-monotonic coarse-grained '
+                'retention (n > 2, clean sand peaking at psi_peak = [alpha_vg * (n - 2)^(1/n)]^(-1)), and note that 3D '
+                'seepage, hysteresis, and root cohesion remain unmodeled.'
             ),
         ],
     },
@@ -187,7 +169,7 @@ FOLIO = {
                 'Verification note: all six primary DOIs in this folio were checked against Crossref on 2026-11-21 with '
                 'zero retraction notices; all numerical outputs are recomputed offline by '
                 'skills/engineering/e14/verify_e14_unsaturated_suction.py and represent illustrative closed-form '
-                'steady-suction model outputs rather than field measurements.'
+                'steady-suction model outputs rather than field measurements or design calculations.'
             ),
         }
     ],
@@ -195,7 +177,24 @@ FOLIO = {
     'volume_code': 'VOL. 07',
     'reading_time': '22 MIN READ',
     'word_count': '4,700 WORDS',
-    'scite': dict(_SCITE),
+    'scite': {
+        'doi': '10.2136/sssaj1980.03615995004400050002x',
+        'fetched_on': '2026-12-24',
+        'citing_publications': 29192,
+        'supporting': 106,
+        'mentioning': 12825,
+        'contrasting': 4,
+        'unclassified': 541,
+        'total_smart_citations': 13476,
+        'retracted': False,
+        'summary': (
+            'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-24] for van Genuchten 1980, '
+            '"A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils" '
+            '(Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x): '
+            '29,192 citing publications and 13,476 classified citation statements (106 supporting, 12,825 mentioning, '
+            '4 contrasting, 541 unclassified) with no retraction notice. These counts describe that paper, not this folio.'
+        ),
+    },
 }
 
 LONGFORM_DATA = {
@@ -203,49 +202,67 @@ LONGFORM_DATA = {
     'word_count': '4,700 WORDS',
     'parent_folios': ['E.05', 'E.13'],
     'lineage_mode': 'CONTINUATION · Continues E.05 Terzaghi Effective Stress & E.13 Biot Poroelasticity',
-    'scite': dict(_SCITE),
+    'scite': {
+        'doi': '10.2136/sssaj1980.03615995004400050002x',
+        'fetched_on': '2026-12-24',
+        'citing_publications': 29192,
+        'supporting': 106,
+        'mentioning': 12825,
+        'contrasting': 4,
+        'unclassified': 541,
+        'total_smart_citations': 13476,
+        'retracted': False,
+        'summary': (
+            'Scite index entry [observed: Scite ML citation classification, accessed 2026-12-24] for van Genuchten 1980, '
+            '"A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils" '
+            '(Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x): '
+            '29,192 citing publications and 13,476 classified citation statements (106 supporting, 12,825 mentioning, '
+            '4 contrasting, 541 unclassified) with no retraction notice. These counts describe that paper, not this folio.'
+        ),
+    },
     'act1_title': 'Act I — Cool Fact & Human Story: Why Damp Sand Castles Stand and Steep Hills Slip Before Flooding',
     'act1_dropcap': (
-        'Anyone who has built a sand castle at low tide has watched an apparent geotechnical paradox up close: dry sand '
-        'pours out into a flat cone near 32°, completely submerged sand slumps flat under water, yet damp sand stands in '
-        'vertical walls. The hidden clamp holding those grains together is capillary water under tension—negative gauge '
-        'pore pressure above the water table, called matric suction ψ = u_a − u_w. In 1976, Yechezkel Mualem linked '
-        'pore-size distribution to unsaturated hydraulic conductivity (Water Resources Research, DOI 10.1029/WR012i003p00513), '
-        'and in 1980 Martinus van Genuchten turned that integral into a smooth closed-form Soil–Water Characteristic Curve '
-        '(Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x). Meanwhile, Fredlund, '
-        'Morgenstern, and Widger (1978, Canadian Geotechnical Journal, DOI 10.1139/t78-029) formalized shear strength in '
-        'unsaturated soils using net normal stress and matric suction as two independent stress-state variables. Today, '
-        'understanding when capillary suction holds a hillside above its friction angle—and how rapidly storm rainfall erases '
-        'that suction—sits at the center of rainfall-induced landslide forecasting.'
+        'Anyone who shapes a damp sand castle at low tide sees an everyday puzzle of soil mechanics right on the beach. '
+        'Dry beach sand pours out into a flat cone near 32 degrees, and completely submerged sand slumps flat under water, '
+        'yet damp sand stands in vertical walls. Capillary water held under tension between neighboring grains pulls them '
+        'inward above the groundwater table. In 1976, Yechezkel Mualem linked pore-size distribution to unsaturated water '
+        'flow, and in 1980 Martinus van Genuchten turned that integral into a smooth closed-form retention curve. '
+        'Meanwhile, Delwyn Fredlund, Norbert Morgenstern, and R. A. Widger formalized shear strength in unsaturated soils '
+        'in 1978 using net normal load and pore-water tension. Those three papers frame how capillary suction holds steep '
+        'ground together and why storm rain erases it. This folio is an explanation, not a design method, and none of its '
+        'numbers may be used on a real structure or slope.'
     ),
     'act1_plain_bridge': (
-        'In plain words, soil above the groundwater table is neither bone-dry nor completely flooded. Tiny curved water bridges '
-        'cling between soil grains and pull them inward, acting like millions of microscopic rubber bands. As long as the '
-        'soil stays damp but not saturated, those capillary bridges supply extra clamping force—called suction stress—that '
-        'can hold a hillside steeper than loose sand or silt could otherwise stand. During heavy rain, water soaking down '
-        'from the surface fills the air spaces, relaxes those curved menisci, and drops the clamping force even before free '
-        'groundwater pressure rises above zero. If the slope is steeper than its drained friction angle, losing that suction '
-        'can trigger a sudden shallow slide.'
+        'In plain words, soil above the groundwater table is neither bone-dry nor completely flooded. Tiny curved water '
+        'bridges cling between soil grains and pull them inward, acting like millions of microscopic rubber bands. As '
+        'long as the soil stays damp but not saturated, those capillary bridges supply extra clamping force—called '
+        'suction stress—that can hold a hillside steeper than loose sand or silt could otherwise stand. During heavy '
+        'rain, water soaking down from the surface fills the open air spaces and relaxes those curved films. That '
+        'clamping force drops even before free groundwater pressure rises above zero. Once a slope steeper than its '
+        'drained friction angle loses that suction, a shallow slide can start while pore water remains in tension. Very '
+        'dry coarse sand loses its water bridges from the opposite side as films snap apart. Every figure here is an '
+        'explanatory model, not a design method for real slopes or structures.'
     ),
     'act1_body': (
-        'In 2000, Richard M. Iverson coupled transient infiltration physics with infinite-slope stability to show how storm '
-        'intensity, hydraulic diffusivity, and antecedent moisture control the timing of shallow landslides (Water Resources '
-        'Research, DOI 10.1029/2000WR900090). Eight years later, Ning Lu and Jonathan W. Godt (2008, DOI 10.1029/2008WR006976) '
-        'and Lu, Godt, and Wu (2010, DOI 10.1029/2009WR008646) bridged Bishop\'s empirical effective-stress weighting χ with '
-        'van Genuchten\'s retention parameters via a single closed-form suction stress: σ^s(ψ) = −S_e(ψ) ψ. In a silty-loam '
-        'colluvium (α_vG = 0.02 kPa^−1, n = 1.60, γ = 19.0 kN/m^3, c\' = 2.0 kPa, φ\' = 28.0°, slip-plane depth z = 2.0 m) '
-        'on a 34.0° slope, a moderate matric suction of ψ = 24.0 kPa maintains effective saturation S_e = 0.904, suction '
-        'stress σ^s = −21.69 kPa, and an infinite-slope Factor of Safety FS = 1.557. Wetting the soil down to ψ = 2.0 kPa—still '
-        'under negative pore-water pressure—drops σ^s to −2.00 kPa and sends FS down to 0.962, below limit equilibrium.'
+        'Building on Mualem (1976, DOI 10.1029/WR012i003p00513), Fredlund, Morgenstern, and Widger (1978, DOI '
+        '10.1139/t78-029), and van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x), in 2000 Richard M. '
+        'Iverson coupled transient infiltration with infinite-slope stability (DOI 10.1029/2000WR900090). Eight years '
+        'later, Ning Lu and Jonathan W. Godt (2008, DOI 10.1029/2008WR006976) and Lu, Godt, and Wu (2010, DOI '
+        '10.1029/2009WR008646) linked Bishop\'s effective-stress weighting to van Genuchten retention via closed-form '
+        'suction stress, multiplying effective saturation by matric suction. For silty loam (inverse scale 0.02 per kPa, '
+        'pore exponent 1.60, unit weight 19.0 kN per cubic meter, cohesion 2.0 kPa, friction angle 28.0°, slip-plane '
+        'depth 2.0 m) on a 34.0° slope, 24.0 kPa of matric suction gives effective saturation 0.904, suction stress '
+        '−21.69 kPa, and FS 1.557; wetting to 2.0 kPa under negative pore-water pressure drops suction '
+        'stress to −2.00 kPa and FS to 0.962 below equilibrium.'
     ),
     'act1_stakes': (
-        'Distinguishing true effective suction stress −S_e ψ from naive linear Terzaghi extrapolation −ψ matters directly for '
-        'hazard screening on roads, levees, and mountain catchments. In coarse clean sand (α_vG = 0.145 kPa^−1, n = 2.68, '
-        'γ = 18.0 kN/m^3, c\' = 0 kPa, φ\' = 32.0°, β = 36.0°), capillary menisci break apart once suction exceeds the '
-        'air-entry peak at ψ_peak = 7.964 kPa (σ^s = −4.52 kPa, FS = 1.025). By ψ = 40.0 kPa, effective saturation drops '
-        'to S_e = 0.052, suction stress shrinks to −2.08 kPa, and real FS falls to 0.936 (< 1.0). Multiplying full ψ by '
-        'χ = 1.0 instead of S_e would predict −40.0 kPa of fictitious clamping and FS = 2.320, masking why dry or overly '
-        'coarse slopes fail above their friction angle.'
+        'Separating saturation-weighted suction stress from naive linear Terzaghi extrapolation clarifies why unsaturated '
+        'slopes fail at both wet and dry extremes, though this explanation is not a design method and none of its numbers '
+        'may be used on a real slope or structure. In coarse clean sand (inverse scale 0.145 per kPa, pore exponent 2.68, '
+        'unit weight 18.0 kN per cubic meter, cohesion 0 kPa, friction angle 32.0°, inclination 36.0°), capillary menisci '
+        'break past the air-entry peak at 7.964 kPa (−4.52 kPa, FS 1.025). By 40.0 kPa of suction, effective saturation '
+        'drops to 0.052, suction stress shrinks to −2.08 kPa, and modeled FS falls to 0.936 (below 1.0), whereas unit '
+        'Bishop weighting 1.0 predicts −40.0 kPa and FS 2.320 on dry sand.'
     ),
     'pullquote': (
         '"Damp soil does not wait for positive floodwater pressure to fail: once rainwater softens effective saturation S_e, '
@@ -255,16 +272,16 @@ LONGFORM_DATA = {
         (
             '1976',
             'Yechezkel Mualem derives a predictive integral relation connecting the soil-water retention curve to unsaturated '
-            'relative hydraulic conductivity K_r(S_e) (Water Resources Research, DOI 10.1029/WR012i003p00513).'
+            'relative hydraulic conductivity (Water Resources Research, DOI 10.1029/WR012i003p00513).'
         ),
         (
             '1978',
             'Delwyn G. Fredlund, Norbert R. Morgenstern, and R. A. Widger formulate unsaturated soil shear strength in terms '
-            'of net normal stress (σ − u_a) and matric suction (u_a − u_w) (Canadian Geotechnical Journal, DOI 10.1139/t78-029).'
+            'of net normal stress and matric suction (Canadian Geotechnical Journal, DOI 10.1139/t78-029).'
         ),
         (
             '1980',
-            'Martinus Th. van Genuchten introduces the closed-form S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) retention curve that pairs '
+            'Martinus Th. van Genuchten introduces a smooth closed-form water retention curve that pairs '
             'analytically with Mualem\'s conductivity model (Soil Sci. Soc. Am. J., DOI 10.2136/sssaj1980.03615995004400050002x).'
         ),
         (
@@ -279,25 +296,24 @@ LONGFORM_DATA = {
         ),
         (
             '2010',
-            'Lu, Godt, and D. T. Wu derive the closed-form suction stress characteristic equation σ^s = −S_e ψ and map its '
-            'monotonic (1 < n ≤ 2) versus non-monotonic (n > 2) soil regimes (Water Resources Research, DOI 10.1029/2009WR008646).'
+            'Lu, Godt, and D. T. Wu derive the closed-form suction stress characteristic equation and map its '
+            'monotonic fine-grained versus non-monotonic coarse-grained soil regimes (Water Resources Research, DOI 10.1029/2009WR008646).'
         ),
     ],
     'act2_title': 'Act II — Cross-Field Intuition: Sand-Castle Bridges, Exponent n & Suction Collapse',
     'act2_analogy': (
-        'Everyday analogy: Imagine stacking damp glass marbles on a tilted wooden tray. When just enough water coats each '
-        'contact point, surface-tension necks pull adjacent marbles together so the pile resists sliding even tilted past '
-        'its dry repose angle. Flood the tray with a hose, and the water necks merge into bulk water with zero inward pull, '
-        'letting the marbles slide; bake the marbles bone-dry, and the water necks snap so they roll away again. Only in the '
-        'intermediate unsaturated window—controlled by pore-size uniformity n—do the water bridges stay active.'
+        'Damp glass marbles stacked on a tilted wooden tray show capillary clamping directly. When a thin water film coats '
+        'each contact point, surface-tension necks pull adjacent marbles together so the pile resists sliding past its dry '
+        'repose angle. Flood the tray with a hose, and those necks merge into bulk water without inward pull; bake the '
+        'marbles dry, and the water necks snap apart. Where the analogy stops: natural hillside soils combine broad pore '
+        'sizes, clay mineral films, layered seepage, and root networks that uniform glass marbles lack.'
     ),
     'act2_plain_primer': (
-        'Our interactive geotechnical laboratory exposes two primary parameters from the closed-form screening model. The '
-        'first slider is Matric Suction at the Slip Plane (ψ = u_a − u_w, from 0.0 to 120.0 kPa), representing capillary '
-        'tension at depth z = 2.0 m inside the silty-loam slope. Dragging ψ toward 0.0 kPa simulates storm wetting: relative '
-        'permeability K_r surges from 0.1662 toward 1.0000 while suction stress |σ^s| collapses toward 0.00 kPa and FS crosses '
-        'below 1.0 near ψ = 3.27 kPa. The second slider is Slope Inclination (β, from 20.0° to 45.0°), showing how slopes '
-        'gentler than φ\' = 28.0° remain above limit equilibrium even saturated, whereas steeper slopes rely on suction.'
+        'Two sliders drive the silty-loam browser solver while clean sand stays a fixed reference curve. Matric Suction at '
+        'Slip Plane (from 0.0 to 120.0 kPa) sets capillary tension at depth 2.0 m: dragging it toward 0.0 kPa raises '
+        'relative conductivity from 0.1662 toward 1.0000 while suction stress drops toward 0.00 kPa and Factor of Safety '
+        'crosses below 1.0 near 3.27 kPa. Slope Inclination (from 20.0 to 45.0 degrees) shows angles gentler than 28.0 '
+        'degrees staying above equilibrium even saturated, whereas steeper angles depend on capillary tension.'
     ),
     'distill_diagram': {
         'analogy_title': 'Capillary Menisci Between Unsaturated Grains',
@@ -307,26 +323,25 @@ LONGFORM_DATA = {
         'force_b_title': 'Slope Inclination (β vs. φ\')',
         'force_b_sub': 'Slopes steeper than φ\' = 28° require c\' and −σ^s tan φ\' to hold FS ≥ 1.0',
         'threshold_title': 'Infinite-Slope Limit Equilibrium',
-        'threshold_pass': 'Model above threshold: FS ≥ 1.0 under steady uniform ψ (not transient flow)',
+        'threshold_pass': 'Model above threshold: FS ≥ 1.0 under steady uniform ψ (not for real slopes)',
         'threshold_fail': 'Below equilibrium: FS < 1.0 before positive u_w (β > φ\' and ψ < 3.27 kPa at 34°)',
     },
     'act2_intuition': (
         'In van Genuchten (1980) with Mualem constraint m = 1 − 1/n (n > 1), effective saturation S_e(ψ) = '
-        '[1 + (α_vG ψ)^n]^(−m) drops smoothly from 1 at ψ = 0 toward 0 at high suction. Multiplying S_e by ψ yields the '
-        'Lu–Godt–Wu suction stress σ^s(ψ) = −S_e(ψ) ψ ≤ 0, so effective normal stress on a plane at depth z becomes '
-        'σ\'_n = γ z cos²β − σ^s = γ z cos²β + S_e ψ. Differentiating |σ^s(ψ)| yields a critical exponent split at n = 2: '
-        'for 1 < n ≤ 2 (silty loam, n = 1.60), d|σ^s|/dψ remains positive for all ψ ≥ 0; for n > 2 (clean sand, n = 2.68), '
-        'd|σ^s|/dψ flips negative past ψ_peak = [α_vG (n − 2)^(1/n)]^(−1) = 7.964 kPa. Notice the modeling boundaries: α_vG is '
-        'in kPa^−1, γ is held constant rather than varying as γ(θ), and ψ is prescribed uniformly at z = 2.0 m.'
+        '[1 + (α_vG ψ)^n]^(−m) falls from 1 at ψ = 0 toward 0 at high suction. Multiplying S_e by ψ gives Lu–Godt–Wu '
+        'suction stress σ^s(ψ) = −S_e(ψ) ψ ≤ 0, so effective normal stress at depth z is σ\'_n = γ z cos²β − σ^s = '
+        'γ z cos²β + S_e ψ. Differentiating |σ^s(ψ)| sets a regime split at n = 2: for 1 < n ≤ 2 (silty loam, n = 1.60), '
+        'd|σ^s|/dψ stays positive for all ψ ≥ 0; for n > 2 (clean sand, n = 2.68), d|σ^s|/dψ turns negative past '
+        'ψ_peak = [α_vG (n − 2)^(1/n)]^(−1) = 7.964 kPa.'
     ),
     'act2_deepening': (
-        'Keeping Bishop\'s effective-stress weighting equal to S_e rather than 1.0 resolves both ends of unsaturated failure. '
-        'In saturated soil (ψ = 0), S_e = 1 and σ^s = 0 recover Terzaghi\'s equation directly; below the water table (ψ < 0, '
-        'u_w > u_a), positive pore-water pressure reduces σ\'_n = σ_n − u_w. Conversely, applying χ = 1.0 across dry sand at '
-        'ψ = 40.0 kPa ignores that only 5.2% of the effective pore space still holds water (S_e = 0.052), fabricating 40.0 kPa '
-        'of tensile strength instead of 2.08 kPa and turning an unstable 36° sand slope (FS = 0.936) into a misleading '
-        'FS = 2.320. Note also that Mualem\'s K_r(S_e) exhibits a steep slope dK_r/dψ → −∞ near ψ → 0+ when 1 < n < 2, '
-        'requiring careful numerical clamping near saturation.'
+        'Setting Bishop\'s weighting to S_e rather than 1.0 across silty loam (α_vG = 0.02 kPa^−1, γ = 19.0 kN/m^3) and '
+        'clean sand (α_vG = 0.145 kPa^−1, γ = 18.0 kN/m^3) captures both limits of unsaturated failure. At saturation '
+        '(ψ = 0), S_e = 1 and σ^s = 0 recover Terzaghi\'s equation; below the water table (ψ < 0, u_w > u_a), positive '
+        'pore pressure lowers σ\'_n = σ_n − u_w. Conversely, applying χ = 1.0 to dry sand at ψ = 40.0 kPa ignores that '
+        'only 5.2% of effective pore space holds water (S_e = 0.052), turning an unstable 36° sand slope (FS = 0.936) '
+        'into a misleading FS = 2.320. Note also that Mualem\'s K_r(S_e) has a steep derivative dK_r/dψ → −∞ as ψ → 0+ '
+        'when 1 < n < 2, requiring numerical clamping near saturation.'
     ),
     'walkthrough': [
         (
@@ -335,32 +350,30 @@ LONGFORM_DATA = {
             '−21.69 kPa to −2.00 kPa and FS drops from 1.557 to 0.962 (< 1.0) while pore water is still in tension.'
         ),
         (
-            'Experiment 2 (Full Saturation Limit ψ = 0 kPa & Drained Angle β ≤ 28°): Set ψ = 0.0 kPa to verify the saturated '
-            'limit (S_e = 1.000, K_r = 1.0000, σ^s = 0.00 kPa, FS = 0.902 at β = 34°). Now drag β down below φ\' = 28.0° '
-            'toward 24.0° and watch FS stay above 1.2 even at zero suction.'
+            'Experiment 2 (Full Saturation Limit ψ = 0 kPa & Drained Angle β ≤ 28°): Set ψ = 0.0 kPa to inspect the saturated '
+            'limit (S_e = 1.000, K_r = 1.0000, σ^s = 0.00 kPa, FS = 0.902 at β = 34°). Drag β below φ\' = 28.0° to 24.0° '
+            'and observe FS = 1.336 (> 1.2) even at zero suction.'
         ),
         (
-            'Experiment 3 (Exponent n > 2 Non-Monotonic Sand & 4-Lens Observatory): Compare silty loam (n = 1.60, monotonic '
-            '|σ^s|) with the clean-sand benchmark (n = 2.68, peak |σ^s| = 4.52 kPa at ψ = 7.964 kPa, dropping to 2.08 kPa at '
-            'ψ = 40.0 kPa), and inspect the 4-Lens Observatory tabs (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar).'
+            'Experiment 3 (Fixed Clean-Sand Reference n > 2 & 4-Lens Observatory): Compare live silty loam (n = 1.60, '
+            'monotonic |σ^s|) against the static clean-sand reference curve on Plate E.14-A (n = 2.68, peak |σ^s| = 4.52 kPa '
+            'at ψ = 7.964 kPa, dropping to 2.08 kPa at ψ = 40.0 kPa), then explore the 4-Lens Observatory tabs.'
         ),
     ],
-    'act4_title': 'Act IV — Imagining Humanity\'s Future: Falsifiable Hillslope Warning & Open Geotechnics',
+    'act4_title': 'Act IV — Imagining Humanity\'s Future: Falsifiable Hillslope Mechanics & Open Geotechnics',
     'act4_human_ai': (
-        'Shallow landslides triggered by intense storms threaten hillside neighborhoods, mountain highways, and earthen '
-        'embankments worldwide. Making vadose-zone suction math inspectable—separating pore-retention shape (S_e), '
-        'hydraulic conductivity amplification during wetting (K_r), and capillary clamping (σ^s = −S_e ψ)—lets civil engineers, '
-        'hydrologists, and automated verification scripts test boundary assumptions openly rather than treating hillslopes '
-        'as black boxes. This folio states an explicit Tier T1–T2 screening hypothesis with clear physical limits.'
+        'Shallow rainfall-induced landslides damage hillside roads, embankments, and mountain catchments. Making '
+        'vadose-zone suction equations inspectable—separating retention shape (S_e), wetting permeability gain (K_r), '
+        'and capillary clamping (σ^s = −S_e ψ)—lets engineers, hydrologists, and open verifiers check model limits line '
+        'by line. This folio frames a bounded Tier T1–T2 explanatory hypothesis, not a site design tool.'
     ),
     'act4_deepening': (
-        'Under the Tier T1–T2 hypothesis framed here, shallow unsaturated hillslopes with β > φ\' depend on S_e ψ to remain '
-        'above FS = 1.0 and lose equilibrium as wetting raises S_e toward the air-entry zone before positive pore pressure '
-        'develops, whereas clean sands (n > 2) lose capillary strength on drying as well. This 1D steady-suction hypothesis '
-        'is explicitly falsified in any catchment where 3D topographic convergence, preferential macropore or root-pipe flow '
-        '(Iverson 2000, DOI 10.1029/2000WR900090), wetting-versus-drying SWCC hysteresis, bedrock artesian exfiltration, or '
-        'woody-root mechanical cohesion controls slip timing. Pairing deterministic Python verifiers with a χ = 1.0 planted '
-        'defect keeps dry-soil stability illusions from passing automated checks.'
+        'Under this Tier T1–T2 hypothesis, shallow unsaturated slopes with β > φ\' rely on S_e ψ to stay above FS = 1.0 '
+        'and lose equilibrium during wetting before positive pore pressure forms, while clean sands (n > 2) also lose '
+        'capillary strength upon drying. This 1D steady-suction model is falsified where 3D topographic convergence, '
+        'preferential macropore flow (Iverson 2000, DOI 10.1029/2000WR900090), wetting-drying hysteresis, bedrock '
+        'exfiltration, or root cohesion governs slip timing. Pairing the Python verifier with its χ = 1.0 planted defect '
+        'rejects dry-sand stability illusions automatically.'
     ),
     'cf_bridge': 'Continues E.05/E.13',
     'sources': [
@@ -413,7 +426,7 @@ LONGFORM_DATA = {
         '            <rect x="388" y="114" width="256" height="56" rx="6" fill="var(--tp-verdigris)" fill-opacity="0.12" stroke="var(--tp-verdigris)" stroke-width="1.4"/>\n'
         '            <text x="400" y="136" font-size="9.5" font-weight="600" fill="var(--tp-prussian)">Sand ψ = 40 kPa → S_e = 0.052, FS = 0.936</text>\n'
         '            <text x="400" y="156" font-size="9" fill="var(--tp-minium)">Defect χ = 1.0 inflates FS to 2.320</text>\n'
-        '            <text x="48" y="206" font-size="10" fill="var(--tp-verdigris)">Steady-suction infinite-slope model · Recomputed by verify_e14_unsaturated_suction.py</text>\n'
+        '            <text x="48" y="206" font-size="10" fill="var(--tp-verdigris)">Steady-suction explanatory model · Recomputed by verify_e14_unsaturated_suction.py</text>\n'
         '          </svg>'
     ),
 }
@@ -439,7 +452,7 @@ DISPATCH = {
         'Why do steep unsaturated hillslopes fail before pore water turns positive, while dry clean sands lose capillary '
         'cohesion? Coupling van Genuchten–Mualem retention (1976, 1980) with Lu, Godt & Wu suction stress (2010, '
         'DOI 10.1029/2009WR008646) separates monotonic silty loam (n = 1.60; FS drops from 1.557 at ψ = 24 kPa to 0.962 '
-        'at ψ = 2 kPa) from non-monotonic clean sand (n = 2.68; FS = 0.936 at ψ = 40 kPa).'
+        'at ψ = 2 kPa) from non-monotonic clean sand (n = 2.68; FS = 0.936 at ψ = 40 kPa). Explanatory model, not for design.'
     ),
 }
 
@@ -451,80 +464,217 @@ META_3D = (
 ES_TRANSLATION = {
     'title_es': 'Esfuerzo de Succión en Suelos No Saturados, Retención de van Genuchten–Mualem e Inestabilidad de Laderas',
     'subtitle_es': (
-        'Continuación de los Folios E.05 y E.13: estudio geotécnico ilustrativo que acopla la retención de van Genuchten–Mualem '
-        'S_e(ψ) y K_r(S_e), el esfuerzo de succión cerrado de Lu–Godt–Wu σ^s = −S_e ψ y el factor de seguridad FS en ladera infinita.'
+        'Continuación de los Folios E.05 y E.13: modelo geotécnico explicativo —no un método de diseño de taludes ni de '
+        'estructuras— que acopla retención de agua no saturada, esfuerzo de succión capilar cerrado y equilibrio límite '
+        'en ladera infinita; ninguna cifra puede usarse en una obra real.'
     ),
     'why_es': (
         'Como los puentes de agua que sostienen un castillo de arena húmeda, la succión mátrica sujeta las partículas del suelo '
         'por encima del nivel freático; cuando la lluvia satura los poros, ese agarre capilar cae incluso antes de haber presión positiva.'
     ),
     'plain_es': (
-        'En palabras sencillas, el suelo sobre el manto freático no está seco ni inundado: conserva diminutos meniscos de agua '
-        'entre los granos que tiran hacia adentro como ligas microscópicas. Ese tirón capilar aporta resistencia adicional que '
-        'puede sostener una ladera más empinada que su ángulo de fricción drenado. Al infiltrarse agua de lluvia intensa, los '
-        'poros se llenan, los meniscos pierden curvatura y el factor de seguridad cae por debajo de 1.0 incluso cuando el agua '
-        'de poro sigue en tensión.'
+        'En palabras sencillas, el suelo sobre el manto freático no está seco del todo ni inundado. Diminutos meniscos '
+        'curvos de agua entre los granos vecinos tiran hacia adentro como ligas microscópicas. Ese tirón capilar aporta '
+        'resistencia adicional que puede sostener una ladera más empinada que su ángulo de fricción drenado. Durante una '
+        'tormenta intensa, el agua que se infiltra desde la superficie llena los huecos de aire y aplana esas películas '
+        'curvas. La sujeción capilar cae incluso antes de que la presión del agua subterránea se vuelva positiva. Al '
+        'perder ese agarre, una ladera pronunciada puede deslizarse cuando el agua de poro todavía sigue en tensión. En '
+        'arena gruesa muy seca ocurre el extremo opuesto, porque los puentes de agua se rompen al secarse. Esta página es '
+        'una explicación conceptual, no un método de diseño, y ninguna cifra puede usarse en un talud o estructura real.'
     ),
     'deep_es': (
-        'En el modelo de van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) y Mualem (1976, '
-        'DOI 10.1029/WR012i003p00513), la saturación efectiva es S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) con m = 1 − 1/n (n > 1). '
-        'Lu, Godt y Wu (2010, DOI 10.1029/2009WR008646) definen el esfuerzo de succión σ^s = −S_e ψ ≤ 0: en suelo franco limoso '
-        '(n = 1.60 ≤ 2, α_vG = 0.02 kPa^−1, γ = 19.0 kN/m^3, c\' = 2.0 kPa, φ\' = 28.0°, z = 2.0 m, β = 34.0°), ψ = 24.0 kPa '
-        'da S_e = 0.904, K_r = 0.1662, σ^s = −21.69 kPa y FS = 1.557, bajando a FS = 0.962 en ψ = 2.0 kPa (Lu y Godt 2008, '
-        'DOI 10.1029/2008WR006976). En arena limpia (n = 2.68 > 2, α_vG = 0.145 kPa^−1, γ = 18.0 kN/m^3), |σ^s| alcanza un pico '
-        'de 4.52 kPa en ψ = 7.964 kPa y cae a 2.08 kPa en ψ = 40.0 kPa (FS = 0.936 a β = 36°, frente a 2.320 con el defecto χ = 1.0). '
-        'El modelo fija ψ uniforme y γ constante en el plano de falla. Esta hipótesis de nivel T1–T2 queda falsada donde el flujo '
-        'topográfico 3D, macroporos (Iverson 2000, DOI 10.1029/2000WR900090), histéresis o cohesión de raíces controlen el deslizamiento.'
+        'En van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) y Mualem (1976, DOI 10.1029/WR012i003p00513), '
+        'S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) con m = 1 − 1/n (n > 1). Lu, Godt y Wu (2010, DOI 10.1029/2009WR008646) definen '
+        'σ^s = −S_e ψ ≤ 0: en franco limoso (n = 1.60, α_vG = 0.02 kPa^−1, γ = 19.0 kN/m^3, c\' = 2.0 kPa, φ\' = 28.0°, '
+        'z = 2.0 m, β = 34.0°), ψ = 24.0 kPa da S_e = 0.904, K_r = 0.1662, σ^s = −21.69 kPa y FS = 1.557, bajando a '
+        'FS = 0.962 en ψ = 2.0 kPa (Lu y Godt 2008, DOI 10.1029/2008WR006976). En arena limpia fija (n = 2.68, '
+        'α_vG = 0.145 kPa^−1, γ = 18.0 kN/m^3), |σ^s| alcanza 4.52 kPa en ψ = 7.964 kPa y cae a 2.08 kPa en ψ = 40.0 kPa '
+        '(FS = 0.936 a β = 36°, frente a 2.320 con χ = 1.0). Hipótesis T1–T2 explicativa (no de diseño), falsada donde '
+        'flujo 3D, macroporos (Iverson 2000, DOI 10.1029/2000WR900090), histéresis o raíces gobiernen la falla.'
     ),
     'bridge_es': (
         'Ponderar la succión mátrica con S_e (σ^s = −S_e ψ) separa la falla por humedecimiento en limos de la pérdida de puentes '
-        'capilares al secarse una arena limpia (modelo ilustrativo de succión estacionaria).'
+        'capilares al secarse una arena limpia (modelo explicativo de succión estacionaria, no apto para diseño).'
     ),
- 'act1_dropcap_es': 'Cualquiera que haya construido un castillo de arena durante la marea baja ha observado de cerca una paradoja geotécnica: la arena seca cae formando un cono plano a unos 32°, la arena completamente sumergida se desploma y queda plana bajo el agua, pero la arena húmeda se mantiene en paredes verticales. La sujeción oculta que mantiene unidos esos granos es el agua capilar bajo tensión —presión de poros manométrica negativa por encima del nivel freático, llamada succión mátrica ψ = u_a − u_w—. En 1976, Yechezkel Mualem vinculó la distribución del tamaño de los poros con la conductividad hidráulica no saturada (Water Resources Research, DOI 10.1029/WR012i003p00513), y en 1980 Martinus van Genuchten convirtió esa integral en una curva característica suelo-agua de forma cerrada y suavizada (Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x). Mientras tanto, Fredlund, Morgenstern y Widger (1978, Canadian Geotechnical Journal, DOI 10.1139/t78-029) formalizaron la resistencia al corte en suelos no saturados utilizando el esfuerzo normal neto y la succión mátrica como dos variables independientes del estado de esfuerzo. Hoy en día, comprender cuándo la succión capilar sostiene una ladera por encima de su ángulo de fricción —y con qué rapidez la lluvia de una tormenta elimina esa succión— es fundamental para el pronóstico de deslizamientos de tierra inducidos por lluvias.',
- 'act1_body_es': "En el año 2000, Richard M. Iverson acopló la física de infiltración transitoria con la estabilidad de taludes infinitos para mostrar cómo la intensidad de la tormenta, la difusividad hidráulica y la humedad antecedente controlan el momento en que ocurren los deslizamientos superficiales (Water Resources Research, DOI 10.1029/2000WR900090). Ocho años después, Ning Lu y Jonathan W. Godt (2008, DOI 10.1029/2008WR006976) y Lu, Godt y Wu (2010, DOI 10.1029/2009WR008646) conectaron la ponderación empírica del esfuerzo efectivo χ de Bishop con los parámetros de retención de van Genuchten mediante un único esfuerzo de succión de forma cerrada: σ^s(ψ) = −S_e(ψ) ψ. En un coluvión franco-limoso (α_vG = 0.02 kPa^−1, n = 1.60, γ = 19.0 kN/m^3, c' = 2.0 kPa, φ' = 28.0°, profundidad del plano de deslizamiento z = 2.0 m) en un talud de 34.0°, una succión mátrica moderada de ψ = 24.0 kPa mantiene una saturación efectiva S_e = 0.904, un esfuerzo de succión σ^s = −21.69 kPa y un Factor de Seguridad de talud infinito FS = 1.557. Al humedecer el suelo hasta ψ = 2.0 kPa —estando aún bajo presión de agua de poros negativa— el σ^s cae a −2.00 kPa y el FS baja a 0.962, situándose por debajo del equilibrio límite.",
- 'act1_stakes_es': "Distinguir el esfuerzo de succión efectivo real −S_e ψ de la extrapolación lineal ingenua de Terzaghi −ψ es crucial para la detección de riesgos en carreteras, diques y cuencas montañosas. En arena limpia gruesa (α_vG = 0.145 kPa^−1, n = 2.68, γ = 18.0 kN/m^3, c' = 0 kPa, φ' = 32.0°, β = 36.0°), los meniscos capilares se rompen una vez que la succión supera el pico de entrada de aire en ψ_peak = 7.964 kPa (σ^s = −4.52 kPa, FS = 1.025). Para ψ = 40.0 kPa, la saturación efectiva cae a S_e = 0.052, el esfuerzo de succión se reduce a −2.08 kPa y el FS real cae a 0.936 (< 1.0). Multiplicar la ψ total por χ = 1.0 en lugar de S_e predeciría −40.0 kPa de sujeción ficticia y un FS = 2.320, ocultando la razón por la cual los taludes secos o excesivamente gruesos fallan por encima de su ángulo de fricción.",
- 'pullquote_es': '"El suelo húmedo no espera a que haya una presión positiva de inundación para fallar: una vez que el agua de lluvia suaviza la saturación efectiva S_e, el término de sujeción capilar σ^s = −S_e ψ se desvanece y un talud pronunciado puede deslizarse aun estando no saturado."',
- 'act2_analogy_es': 'Imagina que apilas canicas de vidrio húmedas en una bandeja de madera inclinada. Cuando hay la cantidad justa de agua cubriendo cada punto de contacto, los cuellos de tensión superficial atraen a las canicas adyacentes, de modo que la pila resiste el deslizamiento incluso si se inclina más allá de su ángulo de reposo seco. Inunda la bandeja con una manguera y los cuellos de agua se fusionarán en agua volumétrica sin atracción interna, permitiendo que las canicas se deslicen; seca las canicas por completo y los cuellos de agua se romperán, haciendo que rueden nuevamente. Solo en la ventana intermedia no saturada —controlada por la uniformidad del tamaño de los poros n— permanecen activos los puentes de agua.',
- 'act2_plain_primer_es': "Este banco geotécnico interactivo muestra dos parámetros principales del modelo de detección de forma cerrada. El primer deslizador es la Succión Mátrica en el Plano de Deslizamiento (ψ = u_a − u_w, de 0.0 a 120.0 kPa), que representa la tensión capilar a una profundidad z = 2.0 m dentro del talud franco-limoso. Si arrastras ψ hacia 0.0 kPa, simulas el humedecimiento por tormenta: la permeabilidad relativa K_r aumenta bruscamente de 0.1662 hacia 1.0000, mientras que el esfuerzo de succión |σ^s| colapsa hacia 0.00 kPa y el FS cae por debajo de 1.0 cerca de ψ = 3.27 kPa. El segundo deslizador es la Inclinación del Talud (β, de 20.0° a 45.0°), que muestra cómo los taludes con una pendiente menor a φ' = 28.0° se mantienen por encima del equilibrio límite incluso saturados, mientras que los taludes más pronunciados dependen de la succión.",
- 'act2_intuition_es': "En van Genuchten (1980), con la restricción de Mualem m = 1 − 1/n (n > 1), la saturación efectiva S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) disminuye gradualmente desde 1 en ψ = 0 hacia 0 ante una succión elevada. Multiplicar S_e por ψ produce el esfuerzo de succión de Lu–Godt–Wu σ^s(ψ) = −S_e(ψ) ψ ≤ 0, por lo que el esfuerzo normal efectivo en un plano a profundidad z se convierte en σ'_n = γ z cos²β − σ^s = γ z cos²β + S_e ψ. Al diferenciar |σ^s(ψ)|, se observa una división del exponente crítico en n = 2: para 1 < n ≤ 2 (franco limoso, n = 1.60), d|σ^s|/dψ se mantiene positivo para todo ψ ≥ 0; para n > 2 (arena limpia, n = 2.68), d|σ^s|/dψ cambia a negativo después de ψ_peak = [α_vG (n − 2)^(1/n)]^(−1) = 7.964 kPa. Fíjate en los límites del modelo: α_vG está en kPa^−1, γ se mantiene constante en lugar de variar como γ(θ), y ψ se prescribe de manera uniforme en z = 2.0 m.",
- 'act2_deepening_es': "Mantener la ponderación del esfuerzo efectivo de Bishop igual a S_e en lugar de 1.0 resuelve ambos extremos de la falla no saturada. En suelo saturado (ψ = 0), S_e = 1 y σ^s = 0 recuperan directamente la ecuación de Terzaghi; por debajo del nivel freático (ψ < 0, u_w > u_a), la presión positiva del agua en los poros reduce σ'_n = σ_n − u_w. Por el contrario, aplicar χ = 1.0 en arena seca a ψ = 40.0 kPa ignora que solo el 5.2% del espacio poroso efectivo aún retiene agua (S_e = 0.052), creando artificialmente 40.0 kPa de resistencia a la tensión en lugar de 2.08 kPa y convirtiendo una pendiente de arena inestable de 36° (FS = 0.936) en un FS = 2.320 engañoso. Nota también que la K_r(S_e) de Mualem presenta una pendiente pronunciada dK_r/dψ → −∞ cuando ψ → 0+ si 1 < n < 2, lo que requiere un ajuste numérico cuidadoso cerca de la saturación.",
- 'act4_human_ai_es': 'Los deslizamientos superficiales provocados por tormentas intensas amenazan vecindarios en laderas, carreteras de montaña y terraplenes en todo el mundo. Hacer que las matemáticas de la succión en la zona vadosa sean auditables —separando la forma de retención de poros (S_e), la amplificación de la conductividad hidráulica durante el humedecimiento (K_r) y el anclaje capilar (σ^s = −S_e ψ)— permite que ingenieros civiles, hidrólogos y scripts de verificación automatizada prueben los supuestos de frontera abiertamente, en lugar de tratar las laderas como cajas negras. Este folio establece una hipótesis de cribado explícita de Nivel T1–T2 con límites físicos claros.',
- 'act4_deepening_es': "Bajo la hipótesis de Nivel T1–T2 planteada aquí, las laderas superficiales no saturadas con β > φ' dependen de S_e ψ para mantenerse por encima de FS = 1.0 y pierden el equilibrio a medida que el humedecimiento eleva S_e hacia la zona de entrada de aire antes de que se desarrolle una presión de poros positiva, mientras que las arenas limpias (n > 2) también pierden resistencia capilar al secarse. Esta hipótesis de succión constante en 1D queda explícitamente refutada en cualquier cuenca donde la convergencia topográfica 3D, el flujo preferencial por macroporos o raíces (Iverson 2000, DOI 10.1029/2000WR900090), la histéresis de la SWCC entre humedecimiento y secado, la exfiltración artesiana del lecho rocoso o la cohesión mecánica de raíces leñosas controlen el tiempo del deslizamiento. Vincular verificadores deterministas de Python con un defecto inducido de χ = 1.0 evita que las ilusiones de estabilidad en suelo seco pasen las revisiones automatizadas.",
- 'disc_body_es': '¿Por qué fallan las laderas empinadas no saturadas antes de que el agua en los poros se vuelva positiva, mientras que las arenas limpias y secas pierden cohesión capilar? Vincular la retención de van Genuchten–Mualem (1976, 1980) con el esfuerzo de succión de Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) permite diferenciar el franco limoso monotónico (n = 1.60; el FS cae de 1.557 en ψ = 24 kPa a 0.962 en ψ = 2 kPa) de la arena limpia no monotónica (n = 2.68; FS = 0.936 en ψ = 40 kPa).',
- 'steps_es': [
-     'Etapa 1 (Retención de Agua de van Genuchten–Mualem, continuación de E.05): Por encima del nivel freático (ψ = u_a − u_w ≥ 0 kPa), los poros del suelo contienen tanto aire como agua capilar. van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) parametriza la saturación efectiva como S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) con m = 1 − 1/n (requiriendo n > 1), y Mualem (1976, DOI 10.1029/WR012i003p00513) define K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. En un franco limoso (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) a ψ = 24.0 kPa, S_e = 0.904 y K_r = 0.1662.',
-     "Etapa 2 (Esfuerzo de Succión σ^s de Lu–Godt–Wu y División del Exponente de Poros): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) unifican el esfuerzo efectivo de Bishop σ' = (σ − u_a) − σ^s mediante el esfuerzo de succión de forma cerrada σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (convención de compresión positiva, por lo que un σ^s negativo atrae los granos). Para el franco limoso (1 < n ≤ 2), |σ^s| aumenta monotónicamente (−21.69 kPa en ψ = 24.0 kPa; −65.34 kPa en ψ = 120.0 kPa). Para la arena limpia (n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| alcanza su punto máximo en ψ_peak = 7.964 kPa (−4.52 kPa) y disminuye hasta −2.08 kPa en ψ = 40.0 kPa.",
-     "Etapa 3 (Colapso por Humedecimiento en Pendiente Infinita mientras sigue No Saturada): Siguiendo a Lu & Godt (2008, DOI 10.1029/2008WR006976) con succión uniforme constante en z = 2.0 m, γ = 19.0 kN/m^3, c' = 2.0 kPa y φ' = 28.0°, una pendiente empinada de franco limoso a β = 34.0° (> φ') se mantiene en FS = 1.557 cuando ψ = 24.0 kPa. El humedecimiento por lluvia hasta ψ = 2.0 kPa reduce el FS a 0.962 (< 1.0) incluso antes de que la presión del agua en los poros se vuelva positiva, y la saturación (ψ = 0 kPa, K_r = 1.0) reduce el FS a 0.902.",
-     "Etapa 4 (Hipótesis Abierta, Nivel T1–T2 y Condición de Refutación): Hipótesis (Nivel T1–T2): en laderas superficiales no saturadas más empinadas que su ángulo de fricción drenada (β > φ'), el colapso provocado por tormentas por debajo de FS = 1.0 sigue la pérdida de S_e ψ durante el humedecimiento en lugar de esperar a una u_w positiva, mientras que establecer Bishop χ = 1.0 en arena limpia seca (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) infla falsamente el FS de 0.936 a 2.320. Esta hipótesis de succión constante en 1D queda refutada donde la convergencia del flujo topográfico 3D, el bypass por macroporos (Iverson 2000, DOI 10.1029/2000WR900090), la histéresis de la rama de humedecimiento o la cohesión de las raíces gobiernen la falla en campo.",
- ],
- 'rules_es': [
-     'Aplica el dominio físico psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1 y n > 1.0 (m = 1 - 1/n en (0, 1)) para la saturación efectiva de van Genuchten S_e(psi) = [1 + (alpha_vg * psi)^n]^(-m) y la conductividad hidráulica relativa de Mualem K_r(S_e).',
-     'Calcula el esfuerzo de succión de forma cerrada de Lu-Godt-Wu como sigma_s(psi) = -S_e(psi) * psi <= 0 (con sigma_s = 0 en psi = 0), manteniendo la ponderación efectiva chi = S_e en lugar de extrapolar la chi = 1.0 de Terzaghi al suelo no saturado.',
-     'Diferencia la retención monotónica de grano fino (1 < n <= 2, franco limoso donde |sigma_s| crece monotónicamente con la succión) de la retención no monotónica de grano grueso (n > 2, arena limpia donde |sigma_s| alcanza un pico cerca de la entrada de aire y disminuye hacia cero al secarse).',
-     'Plantea la estabilidad de pendiente infinita como una hipótesis de cribado de Nivel T1-T2 de succión constante y gamma constante, que requiere filtración 3D, histéresis de humedecimiento-secado y tensiometría de campo antes de cualquier evaluación de pendiente a nivel de sitio.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Colapso por Humedecimiento de Tormenta mientras sigue No Saturada): Mantén la Inclinación de la Pendiente β = 34.0° y arrastra la Succión Matricial ψ hacia abajo desde 24.0 kPa hacia 2.0 kPa. Observa cómo K_r sube de 0.1662 a 0.7308 mientras σ^s se debilita de −21.69 kPa a −2.00 kPa y el FS cae de 1.557 a 0.962 (< 1.0) mientras el agua en los poros aún está en tensión.',
-     "Experimento 2 (Límite de Saturación Total ψ = 0 kPa y Ángulo Drenado β ≤ 28°): Pon ψ = 0.0 kPa para verificar el límite saturado (S_e = 1.000, K_r = 1.0000, σ^s = 0.00 kPa, FS = 0.902 en β = 34°). Ahora arrastra β por debajo de φ' = 28.0° hacia 24.0° y observa cómo el FS se mantiene por encima de 1.2 incluso con succión cero.",
-     'Experimento 3 (Exponente n > 2 Arena No Monotónica y Observatorio de 4 Lentes): Compara el franco limoso (n = 1.60, |σ^s| monotónico) con la referencia de arena limpia (n = 2.68, pico de |σ^s| = 4.52 kPa en ψ = 7.964 kPa, bajando a 2.08 kPa en ψ = 40.0 kPa), y revisa las pestañas del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar).',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Meniscos Capilares entre Granos No Saturados',
-     'analogy_sub': 'Los cuellos de agua atraen los granos mediante σ^s = −S_e ψ mientras los poros abiertos aún drenan aire',
-     'force_a_title': 'Succión Matricial (ψ = u_a − u_w)',
-     'force_a_sub': 'El humedecimiento por lluvia reduce ψ hacia 0, elevando K_r hacia 1 y eliminando el anclaje capilar',
-     'force_b_title': "Inclinación de la Pendiente (β vs. φ')",
-     'force_b_sub': "Las pendientes más empinadas que φ' = 28° requieren c' y −σ^s tan φ' para mantener FS ≥ 1.0",
-     'threshold_title': 'Equilibrio Límite de Pendiente Infinita',
-     'threshold_pass': 'Modelo por encima del umbral: FS ≥ 1.0 bajo ψ uniforme constante (no flujo transitorio)',
-     'threshold_fail': "Por debajo del equilibrio: FS < 1.0 antes de u_w positiva (β > φ' y ψ < 3.27 kPa a 34°)",
- },
- 'sidenote_1_es': {
-     'kicker': 'NOTA E.14-A · PICO DE SUCCIÓN EN FRANCO LIMOSO FINO (n ≤ 2) VS. ARENA LIMPIA (n > 2)',
-     'body': "Diferenciar |σ^s(ψ)| = ψ [1 + (α_vG ψ)^n]^(−(n−1)/n) muestra que d|σ^s|/dψ cambia de signo solo cuando n > 2. En el franco limoso fino (n = 1.60 ≤ 2), las películas adsorbentes y las distribuciones amplias de tamaño de poro mantienen un esfuerzo de succión tensil que crece monotónicamente en el rango de succión modelado. En la arena limpia uniforme (n = 2.68 > 2, α_vG = 0.145 kPa^−1), los puentes capilares pendulares se rompen después de ψ_peak = 7.964 kPa (|σ^s| = 4.52 kPa), reduciendo |σ^s| a 2.08 kPa en ψ = 40.0 kPa y dejando la arena seca en FS = 0.936 cuando β = 36° > φ' = 32°.",
- },
- 'sidenote_2_es': {
-     'kicker': 'NOTA E.14-B · ψ PRESCRITA CONSTANTE, γ CONSTANTE Y CONVENCIÓN DE UNIDADES DE α_vG',
-     'body': 'Este modelo simplificado de dos deslizadores prescribe una ψ uniforme constante en z = 2.0 m y una γ constante, en lugar de integrar la difusión transitoria acoplada de Richards (Iverson 2000, DOI 10.1029/2000WR900090) o el peso unitario dependiente de la humedad γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). También revisa cuidadosamente las unidades de los parámetros: α_vG aquí usa kPa^−1 (coincidiendo con ψ en kPa), mientras que las tablas de suelos de Carsel & Parrish reportan α en cm^−1 de carga hidráulica (1 kPa ≈ 10.194 cm H2O). Por debajo del nivel freático (ψ < 0), se aplica la presión de poros saturada de Terzaghi.',
- },
+    'act1_dropcap_es': (
+        'Quien moldea un castillo de arena húmeda en marea baja observa de cerca una paradoja cotidiana de la mecánica de '
+        'suelos en la playa. La arena seca cae formando un cono tendido cerca de treinta y dos grados, y la arena '
+        'sumergida se desploma bajo el agua, pero la arena húmeda se sostiene en paredes verticales. El agua capilar bajo '
+        'tensión entre granos vecinos los atrae hacia adentro por encima del nivel freático. En 1976, Yechezkel Mualem '
+        'vinculó la geometría de los poros con el flujo no saturado, y en 1980 Martinus van Genuchten expresó esa curva '
+        'de retención en forma cerrada. A la par, Delwyn Fredlund, Norbert Morgenstern y R. A. Widger formularon en 1978 '
+        'la resistencia al corte con carga normal neta y tensión capilar. Este folio es una explicación, no un método de '
+        'diseño, y ninguna cifra puede usarse en una estructura o ladera real.'
+    ),
+    'act1_body_es': (
+        'A partir de Mualem (1976, DOI 10.1029/WR012i003p00513), Fredlund, Morgenstern y Widger (1978, DOI 10.1139/t78-029) '
+        'y van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x), Richard M. Iverson acopló en 2000 la '
+        'infiltración transitoria con el equilibrio de ladera infinita (DOI 10.1029/2000WR900090). Luego, Ning Lu y '
+        'Jonathan W. Godt (2008, DOI 10.1029/2008WR006976) y Lu, Godt y Wu (2010, DOI 10.1029/2009WR008646) conectaron la '
+        'ponderación χ de Bishop con la retención de van Genuchten mediante σ^s(ψ) = −S_e(ψ) ψ. En un franco limoso '
+        '(α_vG = 0.02 kPa^−1, n = 1.60, γ = 19.0 kN/m^3, c\' = 2.0 kPa, φ\' = 28.0°, z = 2.0 m) a 34.0°, ψ = 24.0 kPa '
+        'da S_e = 0.904, σ^s = −21.69 kPa y FS = 1.557; bajar ψ a 2.0 kPa reduce σ^s a −2.00 kPa y el FS a 0.962.'
+    ),
+    'act1_stakes_es': (
+        'Separar el esfuerzo de succión efectivo −S_e ψ de la extrapolación lineal −ψ aclara por qué los taludes no '
+        'saturados fallan al humedecerse o al secarse, aunque esta explicación no es un método de diseño y ninguna de sus '
+        'cifras puede usarse en un talud o estructura real. En arena limpia gruesa (α_vG = 0.145 kPa^−1, n = 2.68, '
+        'γ = 18.0 kN/m^3, c\' = 0 kPa, φ\' = 32.0°, β = 36.0°), los meniscos se rompen tras ψ_peak = 7.964 kPa '
+        '(σ^s = −4.52 kPa, FS = 1.025). En ψ = 40.0 kPa, S_e baja a 0.052, σ^s cae a −2.08 kPa y el FS modelado llega a '
+        '0.936 (< 1.0), mientras que χ = 1.0 predeciría −40.0 kPa y FS = 2.320.'
+    ),
+    'pullquote_es': (
+        '"El suelo húmedo no espera a que haya una presión positiva de inundación para fallar: una vez que el agua de '
+        'lluvia suaviza la saturación efectiva S_e, el término de sujeción capilar σ^s = −S_e ψ se desvanece y un talud '
+        'pronunciado puede deslizarse aun estando no saturado."'
+    ),
+    'act2_analogy_es': (
+        'Un montón de canicas de vidrio húmedas sobre una charola de madera inclinada muestra esa sujeción capilar de '
+        'cerca. Una película delgada de agua en cada contacto forma cuellos curvos que atraen las canicas vecinas y '
+        'sostienen la pila por encima de su ángulo seco de reposo. Inundar la charola funde esos cuellos en agua libre '
+        'sin atracción interna, mientras que secarlas por completo rompe los puentes. Dónde termina la analogía: los '
+        'suelos de ladera combinan tamaños amplios de poro, películas de arcilla, filtración estratificada y raíces que '
+        'las canicas uniformes no tienen.'
+    ),
+    'act2_plain_primer_es': (
+        'Dos deslizadores actualizan en vivo la curva de franco limoso mientras la arena limpia queda como referencia '
+        'fija. La Succión Mátrica en el Plano de Deslizamiento (de 0.0 a 120.0 kPa) fija la tensión capilar a 2.0 m de '
+        'profundidad: si la arrastras hacia 0.0 kPa, la permeabilidad relativa sube de 0.1662 hacia 1.0000 mientras el '
+        'esfuerzo de succión cae hacia 0.00 kPa y el Factor de Seguridad cruza por debajo de 1.0 cerca de 3.27 kPa. La '
+        'Inclinación del Talud (de 20.0 a 45.0 grados) muestra pendientes menores a 28.0 grados estables aun saturadas.'
+    ),
+    'act2_intuition_es': (
+        'En van Genuchten (1980) con m = 1 − 1/n (n > 1), S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) desciende desde 1 en ψ = 0 hacia '
+        '0 a alta succión. Multiplicar S_e por ψ da el esfuerzo de succión de Lu–Godt–Wu σ^s(ψ) = −S_e(ψ) ψ ≤ 0, por lo '
+        'que el esfuerzo normal efectivo a profundidad z es σ\'_n = γ z cos²β − σ^s = γ z cos²β + S_e ψ. Diferenciar '
+        '|σ^s(ψ)| marca una transición en n = 2: para 1 < n ≤ 2 (franco limoso, n = 1.60), d|σ^s|/dψ sigue positivo para '
+        'todo ψ ≥ 0; para n > 2 (arena limpia, n = 2.68), cambia de signo tras ψ_peak = [α_vG (n − 2)^(1/n)]^(−1) = '
+        '7.964 kPa.'
+    ),
+    'act2_deepening_es': (
+        'Igualar la ponderación de Bishop a S_e en vez de 1.0 en franco limoso (α_vG = 0.02 kPa^−1, γ = 19.0 kN/m^3) y '
+        'arena limpia (α_vG = 0.145 kPa^−1, γ = 18.0 kN/m^3) captura ambos límites no saturados. En saturación (ψ = 0), '
+        'S_e = 1 y σ^s = 0 recuperan la ecuación de Terzaghi; bajo el nivel freático (ψ < 0, u_w > u_a), la presión '
+        'positiva reduce σ\'_n = σ_n − u_w. En cambio, usar χ = 1.0 en arena seca a ψ = 40.0 kPa ignora que solo 5.2% del '
+        'espacio poroso efectivo retiene agua (S_e = 0.052), convirtiendo un talud inestable de arena de 36° (FS = 0.936) '
+        'en un FS = 2.320 engañoso. Nota además que dK_r/dψ → −∞ cuando ψ → 0+ si 1 < n < 2, lo que exige acotar el '
+        'cálculo cerca de la saturación.'
+    ),
+    'act4_human_ai_es': (
+        'Los deslizamientos superficiales bajo lluvias intensas dañan caminos de ladera, terraplenes y cuencas de '
+        'montaña. Hacer auditables las ecuaciones de la zona vadosa —separando retención (S_e), ganancia de conductividad '
+        '(K_r) y sujeción capilar (σ^s = −S_e ψ)— permite que ingenieros, hidrólogos y verificadores abiertos revisen '
+        'cada supuesto línea por línea. Este folio expone una hipótesis explicativa acotada de Nivel T1–T2, no una '
+        'herramienta de diseño.'
+    ),
+    'act4_deepening_es': (
+        'Bajo esta hipótesis de Nivel T1–T2, las laderas superficiales con β > φ\' dependen de S_e ψ para sostener FS > 1.0 '
+        'y pierden equilibrio al humedecerse antes de surgir presión positiva, mientras las arenas limpias (n > 2) también '
+        'pierden succión al secarse. Este modelo 1D estacionario queda refutado donde la convergencia topográfica 3D, los '
+        'macroporos (Iverson 2000, DOI 10.1029/2000WR900090), la histéresis, la exfiltración del lecho rocoso o las '
+        'raíces gobiernen la falla. El defecto inducido χ = 1.0 en Python rechaza ilusiones de estabilidad en arena seca.'
+    ),
+    'disc_body_es': (
+        '¿Por qué fallan las laderas empinadas no saturadas antes de que el agua en los poros se vuelva positiva, mientras '
+        'que las arenas limpias y secas pierden cohesión capilar? Vincular la retención de van Genuchten–Mualem (1976, '
+        '1980) con el esfuerzo de succión de Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) separa el franco limoso '
+        'monotónico (n = 1.60; FS cae de 1.557 en ψ = 24 kPa a 0.962 en ψ = 2 kPa) de la arena limpia (n = 2.68; '
+        'FS = 0.936 en ψ = 40 kPa). Modelo explicativo, no de diseño.'
+    ),
+    'steps_es': [
+        (
+            'Etapa 1 (Retención de van Genuchten–Mualem, continuación de E.05): Sobre el nivel freático (ψ = u_a − u_w ≥ '
+            '0 kPa), van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) fija S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) '
+            'con m = 1 − 1/n (n > 1), y Mualem (1976, DOI 10.1029/WR012i003p00513) da K_r(S_e) = S_e^(1/2) '
+            '[1 − (1 − S_e^(1/m))^m]^2. En franco limoso (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) a ψ = 24.0 kPa, '
+            'S_e = 0.904 y K_r = 0.1662.'
+        ),
+        (
+            'Etapa 2 (Esfuerzo de Succión σ^s de Lu–Godt–Wu y Exponente n): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) '
+            'escriben σ\' = (σ − u_a) − σ^s con σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compresión positiva). En franco limoso (1 < n ≤ 2), '
+            '|σ^s| crece monotónicamente (−21.69 kPa en ψ = 24.0 kPa; −65.34 kPa en ψ = 120.0 kPa). En arena limpia '
+            '(n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| alcanza su pico en ψ_peak = 7.964 kPa (−4.52 kPa) y baja a '
+            '−2.08 kPa en ψ = 40.0 kPa (referencia fija).'
+        ),
+        (
+            'Etapa 3 (Colapso por Humedecimiento en Ladera Infinita No Saturada): Según Lu & Godt (2008, DOI '
+            '10.1029/2008WR006976) con succión uniforme en z = 2.0 m, γ = 19.0 kN/m^3, c\' = 2.0 kPa y φ\' = 28.0°, una '
+            'pendiente de franco limoso a β = 34.0° (> φ\') da FS = 1.557 en ψ = 24.0 kPa, cruza 1.0 cerca de ψ = 3.27 kPa, '
+            'baja a FS = 0.962 en ψ = 2.0 kPa y llega a FS = 0.902 en ψ = 0 kPa (no apto para obras reales).'
+        ),
+        (
+            'Etapa 4 (Hipótesis Abierta, Nivel T1–T2 y Refutación): Hipótesis (Nivel T1–T2): en laderas superficiales con '
+            'β > φ\', la caída bajo FS = 1.0 sigue la pérdida de S_e ψ antes de u_w positiva, mientras que fijar χ = 1.0 '
+            'en arena limpia seca (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c\' = 0, φ\' = 32°, β = 36°) infla el FS de 0.936 a '
+            '2.320. Queda refutada donde flujo 3D, macroporos (Iverson 2000, DOI 10.1029/2000WR900090), histéresis o '
+            'raíces gobiernen la falla.'
+        ),
+    ],
+    'rules_es': [
+        (
+            'Explicación, no un método de diseño: ninguna de estas cifras del modelo de succión constante y gamma '
+            'constante (deslizadores de franco limoso o referencia fija de arena limpia) puede usarse en una estructura o '
+            'talud real.'
+        ),
+        (
+            'Aplica el dominio físico psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1 y n > 1.0 (m = 1 - 1/n en (0, 1)) '
+            'para la saturación efectiva de van Genuchten S_e(psi) = [1 + (alpha_vg * psi)^n]^(-m) y la conductividad '
+            'relativa de Mualem K_r(S_e).'
+        ),
+        (
+            'Calcula el esfuerzo de succión cerrado de Lu-Godt-Wu como sigma_s(psi) = -S_e(psi) * psi <= 0 (sigma_s = 0 '
+            'en psi = 0), manteniendo chi = S_e en vez de extrapolar chi = 1.0 de Terzaghi al suelo no saturado.'
+        ),
+        (
+            'Diferencia la retención monotónica de grano fino (1 < n <= 2, franco limoso) de la no monotónica de grano '
+            'grueso (n > 2, arena limpia con pico en psi_peak = [alpha_vg * (n - 2)^(1/n)]^(-1)), e indica que filtración '
+            '3D, histéresis y cohesión de raíces no se modelan.'
+        ),
+    ],
+    'walkthrough_es': [
+        (
+            'Experimento 1 (Colapso por Humedecimiento mientras sigue No Saturada): Mantén la Inclinación β = 34.0° y '
+            'arrastra la Succión Mátrica ψ de 24.0 kPa a 2.0 kPa. Observa cómo K_r sube de 0.1662 a 0.7308 mientras σ^s '
+            'pasa de −21.69 kPa a −2.00 kPa y el FS cae de 1.557 a 0.962 (< 1.0) con agua aún en tensión.'
+        ),
+        (
+            'Experimento 2 (Límite Saturado ψ = 0 kPa y Ángulo Drenado β ≤ 28°): Fija ψ = 0.0 kPa para revisar el límite '
+            'saturado (S_e = 1.000, K_r = 1.0000, σ^s = 0.00 kPa, FS = 0.902 en β = 34°). Arrastra β bajo φ\' = 28.0° '
+            'hasta 24.0° y comprueba FS = 1.336 (> 1.2) con succión cero.'
+        ),
+        (
+            'Experimento 3 (Referencia Fija de Arena Limpia n > 2 y Observatorio de 4 Lentes): Compara el franco limoso '
+            'interactivo (n = 1.60) con la curva fija de arena limpia en la Lámina E.14-A (n = 2.68, pico |σ^s| = 4.52 kPa '
+            'en ψ = 7.964 kPa y 2.08 kPa en ψ = 40.0 kPa), y explora las cuatro lentes del Observatorio.'
+        ),
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Meniscos Capilares entre Granos No Saturados',
+        'analogy_sub': 'Los cuellos de agua atraen los granos mediante σ^s = −S_e ψ mientras los poros abiertos aún drenan aire',
+        'force_a_title': 'Succión Mátrica (ψ = u_a − u_w)',
+        'force_a_sub': 'El humedecimiento por lluvia reduce ψ hacia 0, elevando K_r hacia 1 y eliminando el anclaje capilar',
+        'force_b_title': "Inclinación de la Pendiente (β vs. φ')",
+        'force_b_sub': "Las pendientes más empinadas que φ' = 28° requieren c' y −σ^s tan φ' para mantener FS ≥ 1.0",
+        'threshold_title': 'Equilibrio Límite de Pendiente Infinita',
+        'threshold_pass': 'Modelo sobre el umbral: FS ≥ 1.0 bajo ψ uniforme constante (no apto para obras reales)',
+        'threshold_fail': "Por debajo del equilibrio: FS < 1.0 antes de u_w positiva (β > φ' y ψ < 3.27 kPa a 34°)",
+    },
+    'sidenote_1_es': {
+        'kicker': 'NOTA E.14-A · PICO DE SUCCIÓN EN FRANCO LIMOSO FINO (n ≤ 2) VS. ARENA LIMPIA (n > 2)',
+        'body': (
+            'Diferenciar |σ^s(ψ)| = ψ [1 + (α_vG ψ)^n]^(−(n−1)/n) muestra que d|σ^s|/dψ cambia de signo solo si n > 2. '
+            'En franco limoso (n = 1.60 ≤ 2), las películas adsorbentes sostienen una succión tensil monotónica. En arena '
+            'limpia (n = 2.68 > 2, α_vG = 0.145 kPa^−1), los puentes pendulares se rompen tras ψ_peak = 7.964 kPa '
+            '(|σ^s| = 4.52 kPa), bajando a 2.08 kPa en ψ = 40.0 kPa (FS = 0.936 si β = 36° > φ\' = 32°).'
+        ),
+    },
+    'sidenote_2_es': {
+        'kicker': 'NOTA E.14-B · ψ PRESCRITA CONSTANTE, γ CONSTANTE Y CONVENCIÓN DE UNIDADES DE α_vG',
+        'body': (
+            'Este modelo reducido de dos deslizadores omite la infiltración transitoria de Richards (Iverson 2000, DOI '
+            '10.1029/2000WR900090) y el peso unitario variable γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). Revisa '
+            'las unidades: aquí α_vG usa kPa^−1 para coincidir con ψ en kPa, mientras que tablas en carga de agua usan '
+            'cm^−1 (1 kPa ≈ 10.197 cm H2O).'
+        ),
+    },
 }

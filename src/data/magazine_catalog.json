@@ -1617,12 +1617,14 @@
         ],
         "lineage_mode": "CONTINUATION · Continues E.05 Terzaghi Effective Stress & E.13 Biot Poroelasticity",
         "title": "Unsaturated Soil Suction Stress, van Genuchten–Mualem Water Retention & Rainfall-Induced Infinite-Slope Instability",
-        "subtitle": "Continuing Folio E.05's saturated Terzaghi effective stress and E.13's poroelastic fault margin: an illustrative geotechnical screening study coupling van Genuchten–Mualem retention S_e(ψ) and K_r(S_e), Lu–Godt–Wu closed-form suction stress σ^s = −S_e ψ, and infinite-slope limit equilibrium FS across wetting hillslopes and dry sands.",
+        "subtitle": "Continuing Folios E.05 and E.13: an explanatory geotechnical model—not a slope or structural design method—coupling unsaturated water retention, closed-form capillary suction stress, and infinite-slope equilibrium across wetting hillslopes and dry sands.",
         "date_published": "2026-11-21",
         "date_redated": "2026-11-21",
         "current_edition": "REV 1.0",
         "status_badge": "VADOSE GEOMECHANICS · REV 1.0",
         "primary_kernel": "skills/engineering/e14/verify_e14_unsaturated_suction.py",
+        "kernel_verdict": "Silty-loam readouts 1–4 recomputed; clean sand fixed reference",
+        "kernel_verdict_es": "Lecturas 1–4 recalculadas en franco limoso; arena limpia fija",
         "governing_law": "S_e = [1 + (α_vG ψ)^n]^(−m) · σ^s = −S_e ψ · FS = tan φ' / tan β + (c' − σ^s tan φ') / (γ z sin β cos β)",
         "governing_law_latex": "S_e = \\left[1 + (\\alpha_{\\mathrm{vG}}\\psi)^n\\right]^{-m}, \\quad \\sigma^s = -S_e \\psi, \\\\ \\mathrm{FS} = \\frac{\\tan\\varphi'}{\\tan\\beta} + \\frac{c' - \\sigma^s \\tan\\varphi'}{\\gamma z \\sin\\beta \\cos\\beta}",
         "colophon": {
@@ -1633,7 +1635,7 @@
         },
         "sliders": [
           {
-            "label": "Matric Suction at Slip Plane (ψ = u_a − u_w)",
+            "label": "Matric Suction at Slip Plane",
             "min": 0.0,
             "max": 120.0,
             "step": 2.0,
@@ -1641,7 +1643,7 @@
             "unit": " kPa"
           },
           {
-            "label": "Slope Inclination (β)",
+            "label": "Slope Inclination",
             "min": 20.0,
             "max": 45.0,
             "step": 0.5,
@@ -1650,10 +1652,10 @@
           }
         ],
         "steps": [
-          "Stage 1 (van Genuchten–Mualem Water Retention, Continuing E.05): Above the water table (ψ = u_a − u_w ≥ 0 kPa), soil pores hold both air and capillary water. van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) parameterizes effective saturation as S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with m = 1 − 1/n (requiring n > 1), and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, S_e = 0.904 and K_r = 0.1662.",
-          "Stage 2 (Lu–Godt–Wu Suction Stress σ^s and Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) unify Bishop effective stress σ' = (σ − u_a) − σ^s via closed-form suction stress σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compression-positive convention, so negative σ^s pulls grains together). For silty loam (1 < n ≤ 2), |σ^s| rises monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and declines to −2.08 kPa by ψ = 40.0 kPa.",
-          "Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Following Lu & Godt (2008, DOI 10.1029/2008WR006976) with steady uniform suction at z = 2.0 m, γ = 19.0 kN/m^3, c' = 2.0 kPa, and φ' = 28.0°, a steep silty-loam slope at β = 34.0° (> φ') stands at FS = 1.557 when ψ = 24.0 kPa. Rain wetting to ψ = 2.0 kPa drops FS to 0.962 (< 1.0) even before pore-water pressure turns positive, and saturation (ψ = 0 kPa, K_r = 1.0) drops FS to 0.902.",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes steeper than their drained friction angle (β > φ'), storm-triggered collapse below FS = 1.0 tracks the loss of S_e ψ during wetting rather than waiting for positive u_w, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) falsely inflates FS from 0.936 to 2.320. This 1D steady-suction hypothesis is falsified where 3D topographic flow convergence, macropore bypass (Iverson 2000, DOI 10.1029/2000WR900090), wetting-branch hysteresis, or root cohesion governs field failure."
+          "Stage 1 (van Genuchten–Mualem Water Retention, Continuing E.05): Above the water table (ψ = u_a − u_w ≥ 0 kPa), van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) sets S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with m = 1 − 1/n (n > 1), and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, S_e = 0.904 and K_r = 0.1662.",
+          "Stage 2 (Lu–Godt–Wu Suction Stress σ^s & Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) write σ' = (σ − u_a) − σ^s with closed-form σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compression-positive). For silty loam (1 < n ≤ 2), |σ^s| grows monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and drops to −2.08 kPa at ψ = 40.0 kPa (fixed offline reference).",
+          "Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Under Lu & Godt (2008, DOI 10.1029/2008WR006976) with steady uniform suction at z = 2.0 m, γ = 19.0 kN/m^3, c' = 2.0 kPa, and φ' = 28.0°, a silty-loam slope at β = 34.0° (> φ') gives FS = 1.557 at ψ = 24.0 kPa, drops below 1.0 near ψ = 3.27 kPa, reaches FS = 0.962 at ψ = 2.0 kPa, and hits FS = 0.902 at ψ = 0 kPa (not for real slopes).",
+          "Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes with β > φ', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores (Iverson 2000, DOI 10.1029/2000WR900090), hysteresis, or root cohesion governs field failure."
         ],
         "readouts": [
           {
@@ -1674,28 +1676,28 @@
           }
         ],
         "spec_plate": {
-          "division": "VADOSE GEOTECHNICS / CSI 31 32 00 (FILING LABEL · DESIGN STUDY)",
-          "title": "Unsaturated Silty-Loam & Clean-Sand Hillslope Suction-Stress Screening Envelope",
-          "body": "Illustrative closed-form screening study, not a site geotechnical investigation or slope-stability design: prescribes steady uniform matric suction ψ ≥ 0 kPa at slip-plane depth z = 2.0 m with constant unit weight γ = 19.0 kN/m^3 (silty loam) or 18.0 kN/m^3 (clean sand), α_vG expressed in kPa^−1 (1 kPa ≈ 10.194 cm H2O), and atmospheric pore-air pressure u_a = 0. Below the water table (u_w > u_a, ψ < 0), behavior transitions to saturated Terzaghi effective stress. Transient Richards infiltration, wetting-drying hysteresis, and field tensiometry are required for any real slope assessment.",
+          "division": "VADOSE GEOTECHNICS / CSI 31 32 00 (FILING LABEL · NOT A DESIGN METHOD)",
+          "title": "Unsaturated Silty-Loam & Clean-Sand Hillslope Suction-Stress Explanatory Model",
+          "body": "Explanatory closed-form model, not a site geotechnical investigation or slope-stability design method (none of these numbers may be used on a real slope or structure): prescribes steady uniform matric suction ψ ≥ 0 kPa at slip-plane depth z = 2.0 m with constant unit weight γ = 19.0 kN/m^3 (silty loam, live sliders) or 18.0 kN/m^3 (clean sand, fixed reference), α_vG in kPa^−1 (1 kPa ≈ 10.197 cm H2O), and u_a = 0. Below the water table (u_w > u_a, ψ < 0), behavior transitions to saturated Terzaghi effective stress.",
           "meta": "Primary anchors: van Genuchten 1980 (DOI 10.2136/sssaj1980.03615995004400050002x) · Mualem 1976 (DOI 10.1029/WR012i003p00513) · Lu, Godt & Wu 2010 (DOI 10.1029/2009WR008646) · Iverson 2000 (DOI 10.1029/2000WR900090) · Model values, not field measurements"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.14-A · FINE SILTY LOAM (n ≤ 2) VS. CLEAN SAND (n > 2) SUCTION PEAK",
-          "body": "Differentiating |σ^s(ψ)| = ψ [1 + (α_vG ψ)^n]^(−(n−1)/n) shows that d|σ^s|/dψ flips sign only when n > 2. In fine silty loam (n = 1.60 ≤ 2), adsorptive films and broad pore-size distributions sustain a monotonically growing tensile suction stress across the modeled suction range. In uniform clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), pendular capillary bridges break down past ψ_peak = 7.964 kPa (|σ^s| = 4.52 kPa), reducing |σ^s| to 2.08 kPa at ψ = 40.0 kPa and leaving dry sand at FS = 0.936 when β = 36° > φ' = 32°."
+          "body": "Differentiating |σ^s(ψ)| = ψ [1 + (α_vG ψ)^n]^(−(n−1)/n) shows that d|σ^s|/dψ flips sign only when n > 2. In fine silty loam (n = 1.60 ≤ 2), adsorptive films and broad pore sizes keep tensile suction stress growing monotonically across the modeled range. In clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), pendular bridges break past ψ_peak = 7.964 kPa (|σ^s| = 4.52 kPa), dropping |σ^s| to 2.08 kPa at ψ = 40.0 kPa (FS = 0.936 at β = 36° > φ' = 32°)."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.14-B · STEADY PRESCRIBED ψ, CONSTANT γ & α_vG UNIT CONVENTION",
-          "body": "This reduced 2-slider model prescribes steady uniform ψ at z = 2.0 m and constant γ rather than integrating coupled transient Richards diffusion (Iverson 2000, DOI 10.1029/2000WR900090) or moisture-dependent unit weight γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). Also check parameter units carefully: α_vG here uses kPa^−1 (matching ψ in kPa), whereas Carsel & Parrish soil tables report α in cm^−1 of water head (1 kPa ≈ 10.194 cm H2O). Below the water table (ψ < 0), saturated Terzaghi pore pressure applies."
+          "body": "This reduced two-slider model omits transient Richards infiltration (Iverson 2000, DOI 10.1029/2000WR900090) and moisture-dependent unit weight γ(θ) (Lu & Godt 2008, DOI 10.1029/2008WR006976). Note parameter units: α_vG here uses kPa^−1 to match ψ in kPa, whereas water-head retention tables express α in cm^−1 (1 kPa ≈ 10.197 cm H2O)."
         },
         "skill": {
           "filename": "unsaturated-suction-slope-SKILL.md",
           "name": "unsaturated-suction-slope",
-          "description": "AI-agnostic civil geotechnical skill for van Genuchten-Mualem unsaturated soil water retention, Lu-Godt-Wu closed-form suction stress sigma_s = -S_e * psi, and rainfall-induced infinite-slope Factor of Safety.",
+          "description": "Explanatory civil geotechnical companion (not a slope or structural design method; none of its numbers apply to real slopes or structures) for van Genuchten-Mualem water retention, Lu-Godt-Wu closed-form suction stress, and infinite-slope limit equilibrium.",
           "rules": [
-            "Enforce the physical domain psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1, and n > 1.0 (m = 1 - 1/n in (0, 1)) for van Genuchten effective saturation S_e(psi) = [1 + (alpha_vg * psi)^n]^(-m) and Mualem relative hydraulic conductivity K_r(S_e).",
-            "Compute Lu-Godt-Wu closed-form suction stress as sigma_s(psi) = -S_e(psi) * psi <= 0 (with sigma_s = 0 at psi = 0), keeping effective weighting chi = S_e rather than extrapolating Terzaghi chi = 1.0 into unsaturated soil.",
-            "Distinguish fine-grained monotonic retention (1 < n <= 2, silty loam where |sigma_s| grows monotonically with suction) from coarse-grained non-monotonic retention (n > 2, clean sand where |sigma_s| peaks near air-entry and declines toward zero upon drying).",
-            "Frame infinite-slope stability as a steady-suction, constant-gamma Tier T1-T2 screening hypothesis that requires 3D seepage, wetting-drying hysteresis, and field tensiometry before any site-level slope evaluation."
+            "Explanation, not a design method: none of these steady-suction, constant-gamma model numbers (silty-loam browser sliders or fixed clean-sand offline reference) may be used on a real structure or slope.",
+            "Enforce psi = u_a - u_w >= 0 kPa, alpha_vg > 0 kPa^-1, and n > 1.0 (m = 1 - 1/n in (0, 1)) for van Genuchten effective saturation S_e(psi) = [1 + (alpha_vg * psi)^n]^(-m) and Mualem relative hydraulic conductivity K_r(S_e).",
+            "Compute Lu-Godt-Wu closed-form suction stress as sigma_s(psi) = -S_e(psi) * psi <= 0 (sigma_s = 0 at psi = 0), keeping effective weighting chi = S_e rather than extrapolating Terzaghi chi = 1.0 into unsaturated soil.",
+            "Distinguish monotonic fine-grained retention (1 < n <= 2, silty loam) from non-monotonic coarse-grained retention (n > 2, clean sand peaking at psi_peak = [alpha_vg * (n - 2)^(1/n)]^(-1)), and note that 3D seepage, hysteresis, and root cohesion remain unmodeled."
           ]
         },
         "revisions": [
@@ -1703,7 +1705,7 @@
             "edition": "REV 1.0",
             "date": "2026-11-21",
             "summary": "REV 1.0 (Published 2026-11-21): Volume VII Civil & Geotechnical Engineering monograph continuing Folios E.05 & E.13 via Mualem relative permeability (1976), Fredlund–Morgenstern–Widger unsaturated shear strength (1978), van Genuchten retention (1980), Iverson infiltration triggers (2000), and Lu–Godt–Wu closed-form suction stress (2008, 2010).",
-            "opus": "Verification note: all six primary DOIs in this folio were checked against Crossref on 2026-11-21 with zero retraction notices; all numerical outputs are recomputed offline by skills/engineering/e14/verify_e14_unsaturated_suction.py and represent illustrative closed-form steady-suction model outputs rather than field measurements."
+            "opus": "Verification note: all six primary DOIs in this folio were checked against Crossref on 2026-11-21 with zero retraction notices; all numerical outputs are recomputed offline by skills/engineering/e14/verify_e14_unsaturated_suction.py and represent illustrative closed-form steady-suction model outputs rather than field measurements or design calculations."
           }
         ],
         "volume": 7,
@@ -1712,13 +1714,15 @@
         "word_count": "4,700 WORDS",
         "scite": {
           "doi": "10.2136/sssaj1980.03615995004400050002x",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 27857,
-          "supporting": 105,
-          "mentioning": 12669,
+          "fetched_on": "2026-12-24",
+          "citing_publications": 29192,
+          "supporting": 106,
+          "mentioning": 12825,
           "contrasting": 4,
+          "unclassified": 541,
+          "total_smart_citations": 13476,
           "retracted": false,
-          "summary": "Scite Smart Citation Index entry for van Genuchten 1980, \"A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils\" (Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x), fetched 2026-11-21: 27,857 citing records (105 supporting, 12,669 mentioning, 4 contrasting) and no retraction notice. These counts describe that foundational paper, not this folio."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-24] for van Genuchten 1980, \"A Closed-form Equation for Predicting the Hydraulic Conductivity of Unsaturated Soils\" (Soil Science Society of America Journal, DOI 10.2136/sssaj1980.03615995004400050002x): 29,192 citing publications and 13,476 classified citation statements (106 supporting, 12,825 mentioning, 4 contrasting, 541 unclassified) with no retraction notice. These counts describe that paper, not this folio."
         },
         "headline": "Why damp soil can hold a steep hillside",
         "headline_es": "El tirón capilar que puede sostener una ladera empinada"
