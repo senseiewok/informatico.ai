@@ -76,5 +76,5 @@ package's formula puts above 5 degrees were below the horizon.
 
 ## What this does not cover
 
-Refraction, terrain, antenna patterns and signal loss. One day and two receivers. The rest of `itur` was not judged here. As of 2026-12-24 the
-correction has not been sent to the project.
+Refraction, terrain, antenna patterns and signal loss. One day and two receivers. The rest of `itur` was not judged here. The correction was
+offered to the project on 2026-12-25 as a [draft pull request](https://github.com/inigodelportillo/ITU-Rpy/pull/229), not answered yet.

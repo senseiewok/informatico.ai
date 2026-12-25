@@ -353,12 +353,30 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "So the case for the correction is the barometer, not the score. We checked four satellite passes over three places, not the whole archive. We do not know of any decision about water that this has affected. "
-                        "As of December 25, 2026, our reports to the project are written, with the corrections and tests, and not yet sent."
+                        "On December 25, 2026, we offered corrections with tests as three draft pull requests, a public way to propose a change: one for the pressure, one for the second slip, and one for some rows of the tower table that had landed on the wrong tower. The people who maintain the project decide whether and how to use them."
                     ),
                     "es": (
                         "Por eso el argumento a favor de la corrección es el barómetro, no la calificación. Revisamos cuatro pasos del satélite sobre tres lugares, no todo el archivo. No sabemos de ninguna decisión sobre el agua que esto haya afectado. "
-                        "Al 25 de diciembre de 2026, nuestros reportes para el proyecto están escritos, con las correcciones y las pruebas, y todavía no se envían."
+                        "El 25 de diciembre de 2026 ofrecimos correcciones con pruebas como tres borradores de pull request, una forma pública de proponer un cambio: uno para la presión, otro para el segundo error y otro para algunas filas de la tabla de torres que habían quedado en la torre equivocada. Quienes mantienen el proyecto deciden si los usan y cómo."
                     ),
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/meteorology-conversion/pull/4",
+                    "en": "See the draft correction for the pressure",
+                    "es": "Consulta el borrador de la corrección para la presión",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/PM-JPL/pull/28",
+                    "en": "See the draft correction for the second slip",
+                    "es": "Consulta el borrador de la corrección para el segundo error",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/JET3/pull/30",
+                    "en": "See the draft correction for the tower table",
+                    "es": "Consulta el borrador de la corrección para la tabla de torres",
                 },
                 {
                     "type": "link",
