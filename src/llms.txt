@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (119 SKILL.md companions, 72 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (120 SKILL.md companions, 73 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -153,9 +153,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.20)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Nineteen long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.
+- [Cross-Scale Essays](https://informatico.ai/essays/): Twenty long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -175,6 +175,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.17 Impedance Mismatch, Quarter-Wave & Bragg Sieves](https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/): Why adding a quarter-wave layer erases wave reflection at the geometric mean while periodic transparent bilayers open a Bragg stop band.
 - [ES.18 How to Trust This: Math, Physics, Cryo-EM & Film](https://informatico.ai/essays/how-to-trust-this/): How formal Lean proofs, mucus transport equations, cryo-EM coordinates, and planted-defect cinema gates separate measured data from drawn layers.
 - [ES.19 Buckling, Imperfection Knockdown & Snap-Through](https://informatico.ai/essays/buckling-imperfection-snap-through-sieve/): Why doubling length cuts Euler buckling to 1/4, tiny flaws knock down subcritical shells, and shallow arches snap with 3/4 energy release.
+- [ES.20 Fracture, Size Effect & Fatigue-Life Sieves](https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/): How Inglis stress concentration, Griffith-Bazant size effect, and Paris fatigue bounds govern brittle rupture and cyclic life in a verified model.
 
 ## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
 

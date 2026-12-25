@@ -714,6 +714,237 @@ function eBucklingSnap(pg) {
   });
 }
 
+function eFractureFatigue(pg) {
+  // Integer tick index 0..24 (step 1) hitting exact headline benchmarks:
+  //   size:    beta(k) = (0.5 + k/6)^2  -> k=0: 0.25, k=3: 1.00 (crossover), k=21: 16.00
+  //   notch:   r(k)    = 0.5 + 0.25*k   -> k=2: 1.0 (Kirsch), k=6: 2.0, k=14: 4.0 (9x), k=24: 6.5
+  //   fatigue: s(k)    = 0.80 + 0.05*k  -> k=4: 1.00, k=9: 1.25 (+25% -> 40.96%), k=24: 2.00
+  let ctrl = 3;
+  let mode = "size"; // "size" | "notch" | "fatigue"
+
+  function curNotchR(v = ctrl) { return 0.5 + 0.25 * v; }
+  function curBeta(v = ctrl) { const q = 0.5 + v / 6.0; return q * q; }
+  function curStressS(v = ctrl) { return 0.80 + 0.05 * v; }
+
+  const slider = pg.addRange({
+    labelEn: "Control (Size β / Notch r / Load s)",
+    labelEs: "Control (Tamaño β / Muesca r / Carga s)",
+    min: 0,
+    max: 24,
+    step: 1,
+    value: ctrl,
+    formatValue: (v) => {
+      if (mode === "notch") return `r = ${curNotchR(v).toFixed(2)}`;
+      if (mode === "fatigue") return `s = ${curStressS(v).toFixed(2)}×`;
+      return `β = ${curBeta(v).toFixed(2)}`;
+    },
+    onInput: (v) => { ctrl = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "size", labelEn: "Bažant Size", labelEs: "Escala Bažant" },
+      { id: "notch", labelEn: "Inglis Notch", labelEs: "Muesca Inglis" },
+      { id: "fatigue", labelEn: "Paris m = 4", labelEs: "Paris m = 4" },
+    ],
+    value: mode,
+    onChange: (v) => {
+      mode = v;
+      if (mode === "notch") ctrl = 14;
+      else if (mode === "fatigue") ctrl = 9;
+      else ctrl = 3;
+      slider.setValue(ctrl);
+      sync();
+    },
+  });
+
+  function sync() {
+    if (mode === "notch") {
+      const r = curNotchR(ctrl);
+      const kt = 1.0 + 2.0 * r;
+      const pk = 0.20 * kt;
+      pg.setInsight(
+        `At aspect ratio r = ${r.toFixed(2)}, Inglis concentration K_t = ${kt.toFixed(1)} turns 0.20 nominal load into ${pk.toFixed(2)} local stress (${pk > 1 ? "exceeds 1.00 ceiling" : "within 1.00 ceiling"}).`,
+        `Con razón r = ${r.toFixed(2)}, la concentración de Inglis K_t = ${kt.toFixed(1)} vuelve 0.20 nominal en ${pk.toFixed(2)} local (${pk > 1 ? "rebasa 1.00" : "debajo de 1.00"}).`
+      );
+      return;
+    }
+    if (mode === "fatigue") {
+      const s = curStressS(ctrl);
+      const rel = 100.0 / Math.pow(s, 4);
+      const lin = 100.0 / s;
+      pg.setInsight(
+        `At cyclic stress s = ${s.toFixed(2)}×, Stage-II Paris m = 4 leaves ${rel.toFixed(2)}% life (linear 1/s falsely predicts ${lin.toFixed(1)}%).`,
+        `Con esfuerzo cíclico s = ${s.toFixed(2)}×, Paris Etapa II (m = 4) deja ${rel.toFixed(2)}% de vida (la regla lineal 1/s predice ${lin.toFixed(1)}%).`
+      );
+      return;
+    }
+    const beta = curBeta(ctrl);
+    const bz = 1.0 / Math.sqrt(1.0 + beta);
+    const nv = Math.min(1.0, 1.0 / Math.sqrt(beta));
+    pg.setInsight(
+      `At size β = D/D₀ = ${beta.toFixed(2)}, Bažant Type-2 strength is ${(bz * 100).toFixed(1)}% vs. naive piecewise ${(nv * 100).toFixed(1)}% (drops to 70.7% at β = 1.00).`,
+      `En tamaño β = D/D₀ = ${beta.toFixed(2)}, Bažant Tipo 2 da ${(bz * 100).toFixed(1)}% frente a ${(nv * 100).toFixed(1)}% ingenuo (cae a 70.7% en β = 1.00).`
+    );
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { ctrl = clamp(ctrl + 1, 0, 24); slider.setValue(ctrl); sync(); return true; }
+    if (ev.key === "ArrowLeft") { ctrl = clamp(ctrl - 1, 0, 24); slider.setValue(ctrl); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    pg.roundRect(46, 56, 404, 286, 10, pal.card, pal.ruleStrong, 1.3);
+    const x0 = 84;
+    const x1 = 424;
+    const y0 = 92;
+    const y1 = 304;
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+
+    if (mode === "notch") {
+      const r = curNotchR(ctrl);
+      const kt = 1.0 + 2.0 * r;
+      const pk = 0.20 * kt;
+      const yCeil = y1 - (5.0 / 15.0) * (y1 - y0);
+      pg.line(x0, yCeil, x1, yCeil, pal.verdigris, 1.8, [5, 4]);
+      pg.line(x0, y1 - (1.0 / 15.0) * (y1 - y0), x1, y1 - (1.0 / 15.0) * (y1 - y0), pal.sienna, 1.8, [4, 4]);
+      pg.line(x0, y1 - (2.0 / 15.0) * (y1 - y0), x1, y1 - (14.0 / 15.0) * (y1 - y0), pal.prussian, 3.0);
+      const mx = x0 + ((r - 0.5) / 6.0) * (x1 - x0);
+      const my = y1 - (kt / 15.0) * (y1 - y0);
+      pg.circle(mx, my, 6.5, pk > 1.0 ? pal.minium : pal.verdigris, pal.card, 1.6);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("INGLIS PEAK σ_max/σ_u", "PICO INGLIS σ_max/σ_u"));
+      const col = pk > 1.0 ? pal.minium : pal.verdigris;
+      pg.text(`${pk.toFixed(2)}×`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+      pg.text(`K_t = ${kt.toFixed(1)} · r = ${r.toFixed(2)}`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.pill(
+        pk > 1.0 ? pg.L("ABOVE ELASTIC CEILING", "ARRIBA DEL TECHO") : pg.L("BELOW ELASTIC CEILING", "DEBAJO DEL TECHO"),
+        595,
+        272,
+        { align: "center", fill: col, stroke: col, color: pal.card }
+      );
+      return;
+    }
+
+    if (mode === "fatigue") {
+      const s = curStressS(ctrl);
+      const rel = 1.0 / Math.pow(s, 4);
+      const lin = 1.0 / s;
+      const c2d = pg.c2d;
+      // Dashed naive linear 1/s reference curve
+      c2d.save();
+      c2d.setLineDash([5, 4]);
+      c2d.beginPath();
+      for (let i = 0; i <= 60; i += 1) {
+        const sv = 0.80 + (i / 60.0) * 1.20;
+        const px = x0 + ((sv - 0.80) / 1.20) * (x1 - x0);
+        const py = y1 - (Math.min(1.20, 1.0 / sv) / 1.20) * (y1 - y0);
+        if (i === 0) c2d.moveTo(px, py);
+        else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.sienna;
+      c2d.lineWidth = 2.0;
+      c2d.stroke();
+      c2d.restore();
+      // Solid Paris m = 4 curve
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 60; i += 1) {
+        const sv = 0.80 + (i / 60.0) * 1.20;
+        const px = x0 + ((sv - 0.80) / 1.20) * (x1 - x0);
+        const py = y1 - (Math.min(1.20, 1.0 / Math.pow(sv, 4)) / 1.20) * (y1 - y0);
+        if (i === 0) c2d.moveTo(px, py);
+        else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.minium;
+      c2d.lineWidth = 3.0;
+      c2d.stroke();
+      c2d.restore();
+      const y50 = y1 - (0.50 / 1.20) * (y1 - y0);
+      pg.line(x0, y50, x1, y50, pal.verdigris, 1.6, [5, 4]);
+      const mx = x0 + ((s - 0.80) / 1.20) * (x1 - x0);
+      const my = y1 - (Math.min(1.20, rel) / 1.20) * (y1 - y0);
+      const myLin = y1 - (Math.min(1.20, lin) / 1.20) * (y1 - y0);
+      pg.line(mx, myLin, mx, my, pal.minium, 2.2);
+      pg.circle(mx, myLin, 4.5, pal.sienna);
+      pg.circle(mx, my, 6.5, rel >= 0.5 ? pal.verdigris : pal.minium, pal.card, 1.6);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("PARIS m = 4 LIFE", "VIDA PARIS m = 4"));
+      const col = rel >= 0.5 ? pal.verdigris : pal.minium;
+      pg.text(`${(rel * 100).toFixed(2)}%`, 595, 146, { align: "center", size: 32, font: "mono", color: col });
+      pg.text(`${pg.L("Linear 1/s", "Lineal 1/s")}: ${(lin * 100).toFixed(1)}%`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.pill(
+        rel >= 0.5 ? pg.L("ABOVE 50% FLOOR", "ARRIBA DEL 50%") : pg.L("FOURTH-POWER CLIFF", "CAÍDA DE 4ª POTENCIA"),
+        595,
+        272,
+        { align: "center", fill: col, stroke: col, color: pal.card }
+      );
+      return;
+    }
+
+    const beta = curBeta(ctrl);
+    const bz = 1.0 / Math.sqrt(1.0 + beta);
+    const nv = Math.min(1.0, 1.0 / Math.sqrt(beta));
+    const c2d = pg.c2d;
+    // 0.80 Bažant floor reference line
+    const y80 = y1 - 0.80 * (y1 - y0);
+    pg.line(x0, y80, x1, y80, pal.verdigris, 1.6, [5, 4]);
+    // Dashed naive piecewise asymptote min(1, 1/sqrt(beta))
+    c2d.save();
+    c2d.setLineDash([5, 4]);
+    c2d.beginPath();
+    for (let i = 0; i <= 60; i += 1) {
+      const bv = 0.25 * Math.pow(81.0, i / 60.0);
+      const px = x0 + (i / 60.0) * (x1 - x0);
+      const py = y1 - Math.min(1.0, 1.0 / Math.sqrt(bv)) * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py);
+      else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.sienna;
+    c2d.lineWidth = 2.0;
+    c2d.stroke();
+    c2d.restore();
+    // Solid Bažant Type-2 curve
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i <= 60; i += 1) {
+      const bv = 0.25 * Math.pow(81.0, i / 60.0);
+      const px = x0 + (i / 60.0) * (x1 - x0);
+      const py = y1 - (1.0 / Math.sqrt(1.0 + bv)) * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py);
+      else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+    const frac = Math.log(beta / 0.25) / Math.log(81.0);
+    const mx = x0 + Math.min(1.0, Math.max(0.0, frac)) * (x1 - x0);
+    const my = y1 - bz * (y1 - y0);
+    const myNv = y1 - nv * (y1 - y0);
+    pg.line(mx, myNv, mx, my, pal.minium, 2.2);
+    pg.circle(mx, myNv, 4.5, pal.sienna);
+    pg.circle(mx, my, 6.5, bz >= 0.8 ? pal.verdigris : pal.minium, pal.card, 1.6);
+
+    drawPanel(pg, 476, 56, 238, 286, pg.L("BAŽANT σ_N / f₀", "BAŽANT σ_N / f₀"));
+    const col = bz >= 0.8 ? pal.verdigris : (bz >= 0.6 ? pal.sienna : pal.minium);
+    pg.text(`${(bz * 100).toFixed(1)}%`, 595, 146, { align: "center", size: 34, font: "mono", color: col });
+    pg.text(`${pg.L("Naive min", "Mín ingenuo")}: ${(nv * 100).toFixed(1)}%`, 595, 182, { align: "center", size: 11, font: "mono", color: pal.slate });
+    pg.pill(
+      bz >= 0.8 ? pg.L("STRENGTH REGIME", "RÉGIMEN PLÁSTICO") : pg.L("BRITTLE SIZE DROP", "CAÍDA POR ESCALA"),
+      595,
+      272,
+      { align: "center", fill: col, stroke: col, color: pal.card }
+    );
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
   "buckling-imperfection-snap-through-sieve": eBucklingSnap,
@@ -724,6 +955,7 @@ export const PLAYGROUNDS = {
   "diffusive-lag-penetration-sieve": eLag,
   "embedding-winding-steric-sieve": eEmbedding,
   "four-gate-operator-sieve": (pg) => makeGateSieve(pg, 4),
+  "fracture-size-effect-fatigue-sieve": eFractureFatigue,
   "how-to-trust-this": eHowToTrustThis,
   "impedance-quarter-wave-bragg-sieve": eImpedanceBragg,
   "islands-blinders-conditional-survival": eIslands,

@@ -1621,6 +1621,137 @@ def generate_essay_plates() -> dict[str, str]:
     p19_bytes = _encode_png(w, h, b19)
     (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
     hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
+
+    # Plate 20: essay20.png (Fracture, Size Effect & Fatigue-Life Sieves — 3-zone Okabe-Ito zero-text plate)
+    b20 = _make_canvas(w, h, stone)
+    _fill_rect(b20, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b20, w, h, 618, 36, 1164, 304, vellum)
+    _fill_rect(b20, w, h, 618, 326, 1164, 594, vellum)
+    # Left Zone: Inglis-Kirsch K_t(r) = 1 + 2r vs nominal K_t = 1 + elliptical notch flow inset
+    lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
+    for gx in range(135, 550, 78):
+        _draw_line(b20, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
+    for gy in range(136, 556, 84):
+        _draw_line(b20, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
+    _draw_line(b20, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b20, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+    # Inset elliptical hole schematic: vertical major axis a = 48 perpendicular to horizontal uniaxial tension streamlines
+    ecx, ecy = 200.0, 178.0
+    for si in range(72):
+        th1 = (si / 72.0) * 2.0 * math.pi
+        th2 = ((si + 1) / 72.0) * 2.0 * math.pi
+        _draw_line(b20, w, h, ecx + 14.0 * math.cos(th1), ecy + 48.0 * math.sin(th1),
+                   ecx + 14.0 * math.cos(th2), ecy + 48.0 * math.sin(th2), 3.0, oi_vermillion, 0.90)
+    for sy_off in (-58.0, -34.0, 34.0, 58.0):
+        prev_fl = None
+        for si in range(48):
+            xf = 112.0 + (si / 47.0) * 176.0
+            dx_f = (xf - ecx) / 26.0
+            # Horizontal tension streamlines crowd tightly over the top and bottom tips (y = ecy +/- 48)
+            bump = (22.0 if sy_off < 0 else -22.0) * math.exp(-1.4 * dx_f * dx_f)
+            yf = ecy + sy_off - bump
+            if prev_fl is not None:
+                _draw_line(b20, w, h, prev_fl[0], prev_fl[1], xf, yf, 2.0, oi_blue, 0.48)
+            prev_fl = (xf, yf)
+    # Dashed nominal K_t = 1 baseline & dashed elastic ceiling K_t = 5 (for nominal 1/5)
+    def _k20x(rv: float) -> float:
+        return lx0 + (rv / 8.0) * (lx1 - lx0)
+    def _k20y(ktv: float) -> float:
+        return ly1 - (ktv / 18.0) * (ly1 - ly0)
+    for si in range(0, 60, 2):
+        xa = lx0 + (si / 60.0) * (lx1 - lx0)
+        xb = lx0 + ((si + 1) / 60.0) * (lx1 - lx0)
+        _draw_line(b20, w, h, xa, _k20y(1.0), xb, _k20y(1.0), 2.4, oi_amber, 0.85)
+        _draw_line(b20, w, h, xa, _k20y(5.0), xb, _k20y(5.0), 2.2, oi_green, 0.78)
+    # Shade overload wedge between K_t = 1 + 2r and K_t = 5 for r in [2, 8]
+    for si in range(48):
+        rv = 2.0 + (si / 47.0) * 6.0
+        px = _k20x(rv)
+        _draw_line(b20, w, h, px, _k20y(1.0 + 2.0 * rv), px, _k20y(5.0), 4.0, oi_vermillion, 0.16)
+    _draw_line(b20, w, h, _k20x(0.0), _k20y(1.0), _k20x(8.0), _k20y(17.0), 4.4, oi_blue, 0.96)
+    for rv_m, col_m in ((1.0, oi_green), (2.0, oi_amber), (4.0, oi_vermillion)):
+        mx, my = _k20x(rv_m), _k20y(1.0 + 2.0 * rv_m)
+        _draw_disc(b20, w, h, mx, my, 9.5, vellum)
+        _draw_ring(b20, w, h, mx, my, 9.5, 3.2, col_m)
+        _draw_disc(b20, w, h, mx, my, 4.2, col_m)
+
+    # Top-Right Zone: Bažant Type-2 Size Effect 1/sqrt(1 + beta) vs strength (1) & LEFM (1/sqrt(beta))
+    bx0, bx1, by0, by1 = 648.0, 1134.0, 66.0, 276.0
+    _draw_line(b20, w, h, bx0, by1, bx1, by1, 2.2, ink, 0.82)
+    _draw_line(b20, w, h, bx0, by0, bx0, by1, 2.2, ink, 0.82)
+    def _b20x(bv: float) -> float:
+        # log-like spacing over beta in [0.1, 16]
+        t_log = (math.log10(bv) - math.log10(0.1)) / (math.log10(16.0) - math.log10(0.1))
+        return bx0 + t_log * (bx1 - bx0)
+    def _b20y(sv: float) -> float:
+        return by1 - (sv / 1.12) * (by1 - by0)
+    # Naive piecewise asymptote min(1, 1/sqrt(beta)) dashed amber + shaded knockdown gap
+    prev_bz, prev_nv = None, None
+    for si in range(96):
+        bv = 0.1 * ((160.0) ** (si / 95.0))
+        s_bz = 1.0 / math.sqrt(1.0 + bv)
+        s_nv = min(1.0, 1.0 / math.sqrt(bv))
+        px = _b20x(bv)
+        py_bz = _b20y(s_bz)
+        py_nv = _b20y(s_nv)
+        if si % 2 == 0:
+            _draw_line(b20, w, h, px, py_nv, px, py_bz, 3.2, oi_amber, 0.22)
+        if prev_bz is not None:
+            if si % 3 != 0:
+                _draw_line(b20, w, h, prev_nv[0], prev_nv[1], px, py_nv, 2.6, oi_amber, 0.90)
+            _draw_line(b20, w, h, prev_bz[0], prev_bz[1], px, py_bz, 4.2, oi_blue, 0.96)
+        prev_bz, prev_nv = (px, py_bz), (px, py_nv)
+    # Crossover vertical gap at beta = 1 (1.0 -> 0.7071)
+    cx1 = _b20x(1.0)
+    _draw_line(b20, w, h, cx1, _b20y(1.0), cx1, _b20y(math.sqrt(0.5)), 3.2, oi_vermillion, 0.92)
+    for bv_m, col_m in ((0.25, oi_green), (1.0, oi_vermillion), (3.0, oi_blue), (15.0, oi_amber)):
+        mx, my = _b20x(bv_m), _b20y(1.0 / math.sqrt(1.0 + bv_m))
+        _draw_disc(b20, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b20, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b20, w, h, mx, my, 3.8, col_m)
+
+    # Bottom-Right Zone: Paris m = 4 stress cliff (1/s^4) vs naive linear (1/s) & Feddersen finite-width curve
+    px0, px1, py0, py1 = 648.0, 1134.0, 354.0, 566.0
+    _draw_line(b20, w, h, px0, py1, px1, py1, 2.2, ink, 0.82)
+    _draw_line(b20, w, h, px0, py0, px0, py1, 2.2, ink, 0.82)
+    def _p20x(sv: float) -> float:
+        return px0 + ((sv - 1.0) / 1.1) * (px1 - px0)
+    def _p20y(lv: float) -> float:
+        return py1 - (lv / 1.08) * (py1 - py0)
+    # 50% life floor horizontal dashed line
+    for si in range(0, 52, 2):
+        xa = px0 + (si / 52.0) * (px1 - px0)
+        xb = px0 + ((si + 1) / 52.0) * (px1 - px0)
+        _draw_line(b20, w, h, xa, _p20y(0.5), xb, _p20y(0.5), 2.0, ink, 0.45)
+    prev_m4, prev_lin, prev_fed = None, None, None
+    fed_scale = 8.05935 / 9.0
+    for si in range(96):
+        sv = 1.0 + (si / 95.0) * 1.10
+        l_m4 = 1.0 / (sv ** 4)
+        l_fed = fed_scale / (sv ** 4)
+        l_lin = 1.0 / sv
+        px = _p20x(sv)
+        py_m4, py_fed, py_lin = _p20y(l_m4), _p20y(l_fed), _p20y(l_lin)
+        if si % 2 == 0:
+            _draw_line(b20, w, h, px, py_lin, px, py_m4, 3.0, oi_vermillion, 0.18)
+        if prev_m4 is not None:
+            if si % 3 != 0:
+                _draw_line(b20, w, h, prev_lin[0], prev_lin[1], px, py_lin, 2.4, oi_amber, 0.88)
+            _draw_line(b20, w, h, prev_fed[0], prev_fed[1], px, py_fed, 3.0, oi_green, 0.88)
+            _draw_line(b20, w, h, prev_m4[0], prev_m4[1], px, py_m4, 4.2, oi_vermillion, 0.96)
+        prev_m4, prev_lin, prev_fed = (px, py_m4), (px, py_lin), (px, py_fed)
+    # Mark s = 1.25 vertical cliff (80% linear vs 40.96% m=4)
+    sx125 = _p20x(1.25)
+    _draw_line(b20, w, h, sx125, _p20y(0.80), sx125, _p20y(256.0 / 625.0), 3.2, oi_vermillion, 0.95)
+    for sv_m, lv_m, col_m in ((1.0, 1.0, oi_green), (1.25, 256.0 / 625.0, oi_vermillion), (2.0, 1.0 / 16.0, oi_blue)):
+        mx, my = _p20x(sv_m), _p20y(lv_m)
+        _draw_disc(b20, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b20, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b20, w, h, mx, my, 3.8, col_m)
+
+    p20_bytes = _encode_png(w, h, b20)
+    (PLATES_DIR / "essay20.png").write_bytes(p20_bytes)
+    hashes["essay20"] = hashlib.sha256(p20_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3044,6 +3175,128 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
 
+    if kind == "fracture_fatigue_sieve":
+        svg_aria_en = (
+            "Three-zone fracture mechanics observatory showing Inglis elliptical stress concentration, "
+            "Bažant Type-2 size effect crossover at D equals D0, and Paris m equals 4 fatigue life with Feddersen finite-width shift"
+        )
+        svg_aria_es = (
+            "Observatorio de fractura de tres zonas mostrando concentración de Inglis, "
+            "efecto de escala Tipo 2 de Bažant en D igual a D0 y vida de fatiga de Paris m igual a 4 con ajuste de Feddersen"
+        )
+        svg_aria = svg_aria_es if is_es else svg_aria_en
+
+        # Zone 1: Inglis K_t(r) = 1 + 2r over r in [0.5, 8.0], K_t in [0, 18]
+        kt_pts = []
+        for idx_k in range(31):
+            rv = 0.5 + (idx_k / 30.0) * 7.5
+            kx = 32.0 + ((rv - 0.5) / 7.5) * 228.0
+            ky = 250.0 - ((1.0 + 2.0 * rv) / 18.0) * 202.0
+            kt_pts.append(f"{kx:.1f},{ky:.1f}")
+        kt_poly = " ".join(kt_pts)
+        # Default r = 4.0 -> K_t = 9.0
+        kt_dot_x = 32.0 + ((4.0 - 0.5) / 7.5) * 228.0
+        kt_dot_y = 250.0 - (9.0 / 18.0) * 202.0
+
+        # Zone 2: Bažant Type-2 sigma_N/f_0 = 1/sqrt(1 + beta) over log10(beta) in [-1, log10(16)] (beta in [0.1, 16.0])
+        bz_pts, nv_pts = [], []
+        for idx_b in range(49):
+            bv = 0.1 * ((160.0) ** (idx_b / 48.0))
+            bx = 304.0 + (idx_b / 48.0) * 232.0
+            s_bz = 1.0 / math.sqrt(1.0 + bv)
+            s_nv = min(1.0, 1.0 / math.sqrt(bv))
+            bz_pts.append(f"{bx:.1f},{128.0 - s_bz * 82.0:.1f}")
+            nv_pts.append(f"{bx:.1f},{128.0 - s_nv * 82.0:.1f}")
+        bz_poly = " ".join(bz_pts)
+        nv_poly = " ".join(nv_pts)
+        # Default beta = 1.0 -> log10(1) = 0 -> frac = 1 / log10(160)
+        bz_frac1 = (0.0 - (-1.0)) / (math.log10(16.0) - (-1.0))
+        bz_dot_x = 304.0 + bz_frac1 * 232.0
+        bz_dot_y = 128.0 - math.sqrt(0.5) * 82.0
+
+        # Zone 3: Paris m = 4 relative life 1/s^4 vs naive 1/s over s in [0.80, 2.00], life in [0, 1.20]
+        p4_pts, pl_pts = [], []
+        for idx_p in range(49):
+            sv = 0.80 + (idx_p / 48.0) * 1.20
+            px = 304.0 + ((sv - 0.80) / 1.20) * 232.0
+            l4 = min(1.20, 1.0 / (sv ** 4))
+            ll = min(1.20, 1.0 / sv)
+            p4_pts.append(f"{px:.1f},{276.0 - (l4 / 1.20) * 88.0:.1f}")
+            pl_pts.append(f"{px:.1f},{276.0 - (ll / 1.20) * 88.0:.1f}")
+        p4_poly = " ".join(p4_pts)
+        pl_poly = " ".join(pl_pts)
+        # Default s = 1.25 -> 1/s^4 = 256/625 = 0.4096
+        p_dot_x = 304.0 + ((1.25 - 0.80) / 1.20) * 232.0
+        p_dot_y = 276.0 - ((256.0 / 625.0) / 1.20) * 88.0
+
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="fracture_fatigue_sieve" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.20" data-es="Observatorio Interactivo de Fractura, Escala y Fatiga · ES.20">Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.20</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff" data-es="Concentración de Inglis, Cruce Tipo 2 de Bažant y Precipicio de Fatiga Paris m = 4">Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 316" role="img" aria-label="{a(svg_aria)}" data-aria-en="{a(svg_aria_en)}" data-aria-es="{a(svg_aria_es)}">
+          <rect x="8" y="8" width="544" height="300" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <text x="24" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="1 · Inglis Uniaxial K_t(r) = 1 + 2r" data-es="1 · Inglis Uniaxial K_t(r) = 1 + 2r">1 · Inglis Uniaxial K_t(r) = 1 + 2r</text>
+          <line x1="32" y1="250" x2="260" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="48" x2="32" y2="250" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="32" y1="193.9" x2="260" y2="193.9" stroke="var(--tp-verdigris)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="32" y1="238.8" x2="260" y2="238.8" stroke="var(--tp-sienna)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <polyline data-ff-kt-curve points="{kt_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.8"/>
+          <circle data-ff-kt-dot cx="{kt_dot_x:.1f}" cy="{kt_dot_y:.1f}" r="5.6" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.6"/>
+          <text data-cs-read="kt_svg" x="24" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)" data-es="K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)">K_t = 9.00 · σ_max/σ_u = 1.80 (r = 4.0)</text>
+
+          <line x1="284" y1="22" x2="284" y2="296" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="30" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="2 · Bažant Type-2 σ_N / f₀ (β = D/D₀)" data-es="2 · Bažant Tipo 2 σ_N / f₀ (β = D/D₀)">2 · Bažant Type-2 σ_N / f₀ (β = D/D₀)</text>
+          <rect x="304" y="42" width="232" height="86" fill="var(--tp-vellum)" stroke="var(--tp-rule)"/>
+          <line x1="304" y1="62.4" x2="536" y2="62.4" stroke="var(--tp-verdigris)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <polyline points="{nv_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline points="{bz_poly}" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>
+          <circle data-ff-bz-dot cx="{bz_dot_x:.1f}" cy="{bz_dot_y:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="bz_svg" x="304" y="146" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)" data-es="σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)">σ_N/f₀ = 0.7071 (β = 1.00 · −29.3% vs min)</text>
+
+          <line x1="296" y1="158" x2="544" y2="158" stroke="var(--tp-rule)" stroke-width="1.2"/>
+          <text x="304" y="176" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="3 · Paris m = 4 Life &amp; Feddersen (2a_c/W)" data-es="3 · Vida Paris m = 4 y Feddersen (2a_c/W)">3 · Paris m = 4 Life &amp; Feddersen (2a_c/W)</text>
+          <line x1="304" y1="239.3" x2="536" y2="239.3" stroke="var(--tp-verdigris)" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <line x1="304" y1="276" x2="536" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <line x1="304" y1="188" x2="304" y2="276" stroke="var(--tp-ink)" stroke-width="1.3"/>
+          <polyline points="{pl_poly}" fill="none" stroke="var(--tp-sienna)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <polyline data-ff-paris-curve points="{p4_poly}" fill="none" stroke="var(--tp-minium)" stroke-width="2.6"/>
+          <circle data-ff-paris-dot cx="{p_dot_x:.1f}" cy="{p_dot_y:.1f}" r="5.2" fill="var(--tp-minium)" stroke="var(--tp-vellum)" stroke-width="1.5"/>
+          <text data-cs-read="paris_svg" x="304" y="294" fill="var(--tp-ink)" font-family="monospace" font-size="11.5" data-en="Life = 40.96% (s = 1.25 · 2a_c/W = 0.00)" data-es="Vida = 40.96% (s = 1.25 · 2a_c/W = 0.00)">Life = 40.96% (s = 1.25 · 2a_c/W = 0.00)</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Notch aspect ratio r = a/b (nominal load σ_nom/σ_u = 0.20)" data-es="Razón de muesca r = a/b (carga nominal σ_nom/σ_u = 0.20)">Notch aspect ratio r = a/b (nominal load σ_nom/σ_u = 0.20)</span>
+            <strong data-cs-read="notch_r" data-en="4.0 (4:1 notch)" data-es="4.0 (muesca 4:1)">4.0 (4:1 notch)</strong>
+            <input type="range" min="0.5" max="8.0" step="0.5" value="4.0" data-cs-input="notch_r">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Specimen size ratio β = D / D₀ (0.25 to 15.0)" data-es="Razón de tamaño β = D / D₀ (0.25 a 15.0)">Specimen size ratio β = D / D₀ (0.25 to 15.0)</span>
+            <strong data-cs-read="size_beta" data-en="1.00 (crossover)" data-es="1.00 (cruce)">1.00 (crossover)</strong>
+            <input type="range" min="0.25" max="15.00" step="0.25" value="1.00" data-cs-input="size_beta">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Cyclic stress scale s = Δσ / Δσ₀ (Paris m = 4)" data-es="Escala de esfuerzo cíclico s = Δσ / Δσ₀ (Paris m = 4)">Cyclic stress scale s = Δσ / Δσ₀ (Paris m = 4)</span>
+            <strong data-cs-read="paris_s" data-en="1.25 (+25% load)" data-es="1.25 (+25% carga)">1.25 (+25% load)</strong>
+            <input type="range" min="0.80" max="2.00" step="0.05" value="1.25" data-cs-input="paris_s">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Panel finite-width ratio u_max = 2a_c / W (≤ 0.70)" data-es="Razón de ancho finito u_max = 2a_c / W (≤ 0.70)">Panel finite-width ratio u_max = 2a_c / W (≤ 0.70)</span>
+            <strong data-cs-read="fed_u" data-en="0.00 (infinite plate)" data-es="0.00 (placa infinita)">0.00 (infinite plate)</strong>
+            <input type="range" min="0.00" max="0.70" step="0.10" value="0.00" data-cs-input="fed_u">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span data-en="Gate 1 (σ_max/σ_u ≤ 1.00):" data-es="Compuerta 1 (σ_max/σ_u ≤ 1.00):">Gate 1 (σ_max/σ_u ≤ 1.00):</span> <strong data-cs-read="kt_gate" data-en="1.80 &gt; 1.00 (FAIL · K_t = 9.0)" data-es="1.80 &gt; 1.00 (FALLA · K_t = 9.0)">1.80 &gt; 1.00 (FAIL · K_t = 9.0)</strong></div>
+            <div><span data-en="Gate 2 (σ_N/f₀ ≥ 0.80):" data-es="Compuerta 2 (σ_N/f₀ ≥ 0.80):">Gate 2 (σ_N/f₀ ≥ 0.80):</span> <strong data-cs-read="bz_gate" data-en="0.7071 &lt; 0.80 (FAIL · naive 1.0000)" data-es="0.7071 &lt; 0.80 (FALLA · ingenua 1.0000)">0.7071 &lt; 0.80 (FAIL · naive 1.0000)</strong></div>
+            <div><span data-en="Gate 3 (Life ≥ 50%):" data-es="Compuerta 3 (Vida ≥ 50%):">Gate 3 (Life ≥ 50%):</span> <strong data-cs-read="paris_gate" data-en="40.96% &lt; 50% (FAIL · N_f = 3.69)" data-es="40.96% &lt; 50% (FALLA · N_f = 3.69)">40.96% &lt; 50% (FAIL · N_f = 3.69)</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Nominal / Piecewise / Linear Planted Defect" data-es="Alternar Defecto Nominal / Lineal Ingenuo">Toggle Nominal / Piecewise / Linear Planted Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
+
     svg_aria = (
         "Cota de la Relación de Incertidumbre Termodinámica en Q_TUR = 2 con punto operativo en vivo"
         if is_es
@@ -3473,7 +3726,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
     aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
     aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
-    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Imperfecciones y Chasquido Súbito" if is_es else "Movement VII · Nonlinear Stability, Imperfection Knockdowns & Snap-Through"
+    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga" if is_es else "Movement VII · Nonlinear Stability, Fracture & Fatigue"
 
     m2_section = ""
     if essays[3:6]:
@@ -3545,8 +3798,8 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m7_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack7}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19" data-es="Movimiento VII · Estabilidad No Lineal, Abatimientos de Koiter y Chasquido · ES.19">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19</p>
-        <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.20" data-es="Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga · ES.19–ES.20">Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.20</p>
+        <h2 class="tp-h2" data-en="Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves" data-es="Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga">Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves</h2>
       </div>
       <div class="tp-rack-grid">
 {cards_m7}
@@ -3565,9 +3818,9 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 19 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 20 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecinueve ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veinte ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>

@@ -2832,7 +2832,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 19 Standalone Syntheses (ES.01–ES.19)" data-es="Ensayos Destacados entre Escalas · 19 Síntesis Independientes (ES.01–ES.19)">Cross-Scale Featured Essays · 19 Standalone Syntheses (ES.01–ES.19)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 20 Standalone Syntheses (ES.01–ES.20)" data-es="Ensayos Destacados entre Escalas · 20 Síntesis Independientes (ES.01–ES.20)">Cross-Scale Featured Essays · 20 Standalone Syntheses (ES.01–ES.20)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -7853,7 +7853,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.19)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.20)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:

@@ -212,4 +212,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive elastic stability comparator contrasting Koiter imperfection knockdowns and shallow-arch snap-through against linear scaling.",
         "aria_es": "Comparador interactivo de estabilidad elástica entre abatimientos de Koiter, chasquido de arco somero y escala lineal.",
     },
+    "fracture-size-effect-fatigue-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Fracture & Fatigue · Size Effect & Fourth-Power Cliff",
+        "kicker_es": "Fractura y Fatiga · Efecto de Escala y Cuarta Potencia",
+        "title_en": "Scale Up a Cracked Beam or Add 25% Load — Watch Strength & Life Drop",
+        "title_es": "Agranda la Viga o Sube 25% la Carga — Mira Caer Resistencia y Vida",
+        "prompt_en": "Switch between notch concentration, Bažant Type-2 size effect, and Paris m = 4 fatigue life to compare exact nonlinear bounds against naive flat or linear rules.",
+        "prompt_es": "Alterna entre concentración en muesca, efecto de escala Tipo 2 de Bažant y fatiga Paris m = 4 para comparar las cotas exactas contra reglas ingenuas.",
+        "aria_en": "Interactive fracture and fatigue comparator contrasting Inglis notch concentration, Bažant Type-2 size effect, and Paris fourth-power life against naive scaling.",
+        "aria_es": "Comparador interactivo de fractura y fatiga entre concentración de Inglis, efecto de escala Tipo 2 de Bažant y vida de Paris a la cuarta potencia.",
+    },
 }

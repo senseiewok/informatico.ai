@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -48,6 +48,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "impedance-quarter-wave-bragg-sieve",
                 "how-to-trust-this",
                 "buckling-imperfection-snap-through-sieve",
+                "fracture-size-effect-fatigue-sieve",
             ],
         )
 
@@ -159,6 +160,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "impedance-quarter-wave-bragg-sieve" / "ImpedanceBraggSieve.lean", 13),
             (SKILLS / "how-to-trust-this" / "HowToTrustThis.lean", 9),
             (SKILLS / "buckling-imperfection-snap-through-sieve" / "BucklingSnapSieve.lean", 14),
+            (SKILLS / "fracture-size-effect-fatigue-sieve" / "FractureSizeFatigueSieve.lean", 15),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")
             lean_src = lean_rel.read_text(encoding="utf-8")
