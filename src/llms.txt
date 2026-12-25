@@ -189,6 +189,10 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 - [The Frontier Atlas · Math & Physics](https://informatico.ai/atlas/): Explore where AI and formal verifiers make measurable progress across mathematics and physics, what each step enables, and where open barriers stay.
 
+## Fool Our Checker · A Puzzle About Checking Answers (/fool-our-checker/)
+
+- [Fool Our Checker: A Light Puzzle](https://informatico.ai/fool-our-checker/): Bend a wrong formula about a lamp and a ceiling until an automatic checker accepts it. A short puzzle about how to check an answer.
+
 ## About Informatico.ai & the Shared Verification Engine (Essay Zero)
 
 - [About Informatico & the Verification Engine](https://informatico.ai/about/): How an independent open-source lab builds interactive engineering essays and checks their model values by script, in the open.

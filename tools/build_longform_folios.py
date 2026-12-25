@@ -7304,7 +7304,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
 {render_cover_more_row()}
 {render_folio_crossword_section("hub", "INFORMATICO.AI")}
-    <p class="tp-cover-coders"><a class="tp-text-link" href="about/#for-builders" data-en="For builders and coders: use these essays with AI tools →" data-es="Para quienes programan y construyen: usa estos ensayos con herramientas de IA →">For builders and coders: use these essays with AI tools →</a> <a class="tp-text-link" href="essays/" data-en="{esc(sec['essays'][0])} →" data-es="{esc(sec['essays'][1])} →">{esc(sec['essays'][0])} →</a></p>
+    <p class="tp-cover-coders"><a class="tp-text-link" href="about/#for-builders" data-en="For builders and coders: use these essays with AI tools →" data-es="Para quienes programan y construyen: usa estos ensayos con herramientas de IA →">For builders and coders: use these essays with AI tools →</a> <a class="tp-text-link" href="fool-our-checker/" data-en="Try to fool our checker →" data-es="Intenta engañar a nuestro verificador →">Try to fool our checker →</a> <a class="tp-text-link" href="essays/" data-en="{esc(sec['essays'][0])} →" data-es="{esc(sec['essays'][1])} →">{esc(sec['essays'][0])} →</a></p>
 {render_site_footer(".")}
   </main>
   <script type="module" src="modules/main.mjs"></script>
@@ -7688,8 +7688,11 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
       <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas se ejecutan desde un clon y deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect.</p>
       <p class="tp-builders-skills"><span data-en="{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: " data-es="{skill_count} SKILL.md · {_verifier_count()} verificadores · Claude · Copilot · Cursor · Antigravity: ">{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: </span><a href="https://github.com/senseiewok/informatico.ai/tree/main/skills" target="_blank" rel="noopener noreferrer" data-en="Agent Skills &amp; Verifiers on GitHub →" data-es="Skills de IA y verificadores en GitHub →">Agent Skills &amp; Verifiers on GitHub →</a></p>
 
+      <h2 id="fool-our-checker" data-en="Don’t Trust the AI. Don’t Trust Us. Check It." data-es="No Confíes en la IA. No Confíes en Nosotros. Ponlo a Prueba.">Don’t Trust the AI. Don’t Trust Us. Check It.</h2>
+      <p><span data-en="We made a small puzzle about why one check is not enough. Your job is to be wrong and get away with it. " data-es="Hicimos un reto breve sobre por qué una sola prueba no basta. Te toca equivocarte y que no se note. ">We made a small puzzle about why one check is not enough. Your job is to be wrong and get away with it. </span><a href="../fool-our-checker/" data-en="Try to fool our checker →" data-es="Intenta engañar a nuestro verificador →">Try to fool our checker →</a></p>
+
       <h2 id="contact-heading" data-en="Check Our Math, and Write to Us" data-es="Revisa Nuestras Matemáticas y Escríbenos">Check Our Math, and Write to Us</h2>
-      <p><span data-en="Every page, solver, and verification script is open for inspection across our public GitHub repositories: " data-es="Cada página, solucionador y script de verificación está abierto a inspección en nuestros repositorios públicos de GitHub: ">Every page, solver, and verification script is open for inspection across our public GitHub repositories: </span><a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer">senseiewok/informatico.ai</a>, <a href="https://github.com/senseiewok/cf-research" target="_blank" rel="noopener noreferrer">senseiewok/cf-research</a><span data-en=", and " data-es=" y ">, and </span><a href="https://github.com/senseiewok/cf-skills" target="_blank" rel="noopener noreferrer">senseiewok/cf-skills</a>. <span data-en="If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please open an issue or write to us directly at " data-es="Si encuentras una cita rota, un caso límite numérico en un solucionador o una oración que rebase su fuente, abre un issue o escríbenos directamente a ">If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please open an issue or write to us directly at </span><a href="mailto:contact@senseiewok.ai">contact@senseiewok.ai</a> <span data-en="(please never include personal medical details)." data-es="(por favor nunca incluyas datos médicos personales).">(please never include personal medical details).</span></p>
+      <p><span data-en="Every page, solver, and verification script is open for inspection across our public GitHub repositories: " data-es="Cada página, solucionador y script de verificación está abierto a inspección en nuestros repositorios públicos de GitHub: ">Every page, solver, and verification script is open for inspection across our public GitHub repositories: </span><a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer">senseiewok/informatico.ai</a>, <a href="https://github.com/senseiewok/cf-research" target="_blank" rel="noopener noreferrer">senseiewok/cf-research</a><span data-en=", and " data-es=" y ">, and </span><a href="https://github.com/senseiewok/cf-skills" target="_blank" rel="noopener noreferrer">senseiewok/cf-skills</a>. <span data-en="If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please write to us at " data-es="Si encuentras una cita rota, un caso límite numérico en un solucionador o una oración que rebase su fuente, escríbenos a ">If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please write to us at </span><a href="mailto:contact@senseiewok.ai">contact@senseiewok.ai</a> <span data-en="(please never include personal medical details)." data-es="(por favor nunca incluyas datos médicos personales).">(please never include personal medical details).</span></p>
     </section>
 
 {render_site_footer(rel_res)}
@@ -7769,6 +7772,8 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append((f"engineering/{CC03.SLUG}/", CC03.DATE))
     import build_frontier_atlas  # noqa: E402
     entries.append(("atlas/", build_frontier_atlas.ATLAS_DATE))
+    import build_fool_our_checker  # noqa: E402
+    entries.append((f"{build_fool_our_checker.SLUG}/", build_fool_our_checker.DATE))
     entries.append(("about/", newest_all))
 
     blocks = [
@@ -7900,6 +7905,11 @@ def render_llms_txt(catalog: dict) -> str:
     lines.append("## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)")
     lines.append("")
     lines.append(f"- [{build_frontier_atlas.ATLAS_SEO[0]}]({page_url('atlas/')}): {build_frontier_atlas.ATLAS_SEO[1]}")
+    lines.append("")
+    import build_fool_our_checker as FOC  # noqa: E402
+    lines.append("## Fool Our Checker · A Puzzle About Checking Answers (/fool-our-checker/)")
+    lines.append("")
+    lines.append(f"- [{FOC.SEO[0]}]({page_url(FOC.SLUG + '/')}): {FOC.SEO[1]}")
     lines.append("")
     lines.append("## About Informatico.ai & the Shared Verification Engine (Essay Zero)")
     lines.append("")
@@ -8164,6 +8174,10 @@ def main() -> None:
     # Render Frontier Atlas (/atlas/ and /es-mx/atlas/)
     import build_frontier_atlas  # noqa: E402
     build_frontier_atlas.write_pages(catalog)
+
+    # Render the "Fool our checker" puzzle (/fool-our-checker/ and /es-mx/fool-our-checker/)
+    import build_fool_our_checker  # noqa: E402
+    build_fool_our_checker.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
