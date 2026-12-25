@@ -8,6 +8,8 @@ smaller heat capacity rate to the larger. Temperatures are measured from the unm
 unmixed stream closes the share `1 - exp (-N)` of its gap to the mixed stream, and the mixed stream gives up that heat.
 
 `Balanced`: counterflow with equal heat capacity rates.
+
+`Shortcut`: the two arrangements where EnergyPlus 26.2.0 returns 1 for a large exchanger.
 -/
 
 open Real MeasureTheory intervalIntegral
@@ -128,6 +130,56 @@ theorem coded_too_high {N : ℝ} (hN : 0 < N) : N / (1 + N) < 1 - exp (-N) := by
 
 end Balanced
 
+namespace Shortcut
+
+/-- The mixed stream is now the smaller one. It meets the same heat balance with `N` replaced by `c * N` and `c` by `1 / c`.
+The share of the gap it closes is the expression in the EnergyPlus Engineering Reference. -/
+theorem mixed_min_effectiveness {N c : ℝ} {T : ℝ → ℝ} (h : OnePass.Exchanger (c * N) (1 / c) T) (h0 : T 0 ≠ 0) :
+    (T 0 - T 1) / T 0 = 1 - exp (-(1 / c * (1 - exp (-(c * N))))) := by
+  rw [OnePass.profile h 1, mul_one]
+  field_simp
+
+/-- However large the exchanger, that share stays below `1 - exp (-1 / c)`. The program returned 1. -/
+theorem mixed_min_bound {N c : ℝ} (hc : 0 < c) :
+    1 - exp (-(1 / c * (1 - exp (-(c * N))))) < 1 - exp (-(1 / c)) := by
+  have h1 : 1 / c * (1 - exp (-(c * N))) < 1 / c := by
+    have : 0 < 1 / c * exp (-(c * N)) := by positivity
+    linarith [mul_sub (1 / c) 1 (exp (-(c * N)))]
+  have h2 : exp (-(1 / c)) < exp (-(1 / c * (1 - exp (-(c * N))))) := exp_lt_exp.2 (by linarith)
+  linarith
+
+/-- Both streams mixed: the expression in the Engineering Reference. It is taken from there, not derived here. -/
+noncomputable def bothMixed (N c : ℝ) : ℝ := 1 / (1 / (1 - exp (-N)) + c / (1 - exp (-(c * N))) - 1 / N)
+
+/-- With both streams mixed the share is below 1 for every size. The program returned 1 past size 20. -/
+theorem both_mixed_lt_one {N c : ℝ} (hN : 0 < N) (hc : 0 < c) : bothMixed N c < 1 := by
+  have a1 : 0 < 1 - exp (-N) := by have := exp_lt_one_iff.2 (neg_lt_zero.2 hN); linarith
+  have a2 : 1 < 1 / (1 - exp (-N)) := by rw [lt_div_iff₀ a1]; linarith [exp_pos (-N)]
+  have hcN : 0 < c * N := by positivity
+  have b1 : 0 < 1 - exp (-(c * N)) := by have := exp_lt_one_iff.2 (neg_lt_zero.2 hcN); linarith
+  have b2 : 1 - exp (-(c * N)) < c * N := by linarith [add_one_lt_exp (neg_ne_zero.2 hcN.ne')]
+  have b3 : 1 / N < c / (1 - exp (-(c * N))) := by
+    rw [div_lt_div_iff₀ hN b1]; linarith
+  have d : 1 < 1 / (1 - exp (-N)) + c / (1 - exp (-(c * N))) - 1 / N := by linarith
+  rw [bothMixed, div_lt_one (by linarith)]; exact d
+
+/-- As the size grows without end, the share tends to `1 / (1 + c)`: one half when the streams are balanced. -/
+theorem both_mixed_limit {c : ℝ} (hc : 0 < c) :
+    Filter.Tendsto (fun N => bothMixed N c) Filter.atTop (nhds (1 / (1 + c))) := by
+  have e1 : Filter.Tendsto (fun N : ℝ => exp (-N)) Filter.atTop (nhds 0) := tendsto_exp_neg_atTop_nhds_zero
+  have e2 : Filter.Tendsto (fun N : ℝ => exp (-(c * N))) Filter.atTop (nhds 0) :=
+    e1.comp (Filter.tendsto_id.const_mul_atTop hc)
+  have e3 : Filter.Tendsto (fun N : ℝ => 1 / N) Filter.atTop (nhds 0) := by
+    simpa using tendsto_inv_atTop_zero (𝕜 := ℝ)
+  have f1 := (tendsto_const_nhds (x := (1:ℝ))).div (e1.const_sub 1) (by norm_num)
+  have f2 := (tendsto_const_nhds (x := c)).div (e2.const_sub 1) (by norm_num)
+  have g := (tendsto_const_nhds (x := (1:ℝ))).div ((f1.add f2).sub e3) (by simp; positivity)
+  refine Filter.Tendsto.congr (fun N => rfl) (?_ : Filter.Tendsto _ _ _)
+  convert g using 2
+  norm_num
+
+end Shortcut
+
 #print axioms OnePass.effectiveness
 #print axioms OnePass.exists_exchanger
 #print axioms OnePass.coded_zero_pos
@@ -135,3 +187,7 @@ end Balanced
 #print axioms Balanced.effectiveness
 #print axioms Balanced.exists_exchanger
 #print axioms Balanced.coded_too_high
+#print axioms Shortcut.mixed_min_effectiveness
+#print axioms Shortcut.mixed_min_bound
+#print axioms Shortcut.both_mixed_lt_one
+#print axioms Shortcut.both_mixed_limit

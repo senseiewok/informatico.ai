@@ -26,7 +26,8 @@ from folios.essays.e20_bigger_cooler_cools_less import (  # noqa: E402
 )
 
 LEAN_SHA256 = "b0f9ee76bbbe40586762d7f5654d76bf73c2771089f6799828c288e73cd9eba7"
-ONE_PASS_SHA256 = "6897bdc314a0efbf9937fcef23933cebcb69c05a34cee1bee2cd0b888a5a35ac"
+ONE_PASS_SHA256 = "aa155a7e094eeba82df21afbcee3195a422467e19f49306a2bd164dfdca2581c"
+FIN_SHA256 = "be9e6ce3a2894c31a309f5167a14d12464066254b0199e29a919b64c29a3d8f2"
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -52,6 +53,34 @@ def _pairs(node: object):
                 yield item
             else:
                 yield from _pairs(item)
+
+
+def cone_flow(mach: float, wave: float, gas: float, steps: int = 4000) -> tuple[float, float]:
+    """Cone half angle and surface Mach number behind a conical shock, by integrating the Taylor-Maccoll equation."""
+    b = math.radians(wave)
+    normal = (mach * math.sin(b)) ** 2
+    ratio = (gas + 1) * normal / ((gas - 1) * normal + 2)
+    turn = b - math.atan(math.tan(b) / ratio)
+    behind = math.sqrt((1 + (gas - 1) / 2 * normal) / (gas * normal - (gas - 1) / 2)) / math.sin(b - turn)
+    speed = 1 / math.sqrt(2 / ((gas - 1) * behind**2) + 1)
+    k = (gas - 1) / 2
+
+    def slope(t: float, r: float, v: float) -> tuple[float, float]:
+        room = k * (1 - r * r - v * v)
+        return v, (v * v * r - room * (2 * r + v / math.tan(t))) / (room - v * v)
+
+    t, r, v, h = b, speed * math.cos(b - turn), -speed * math.sin(b - turn), -b / steps
+    while True:
+        a1, b1 = slope(t, r, v)
+        a2, b2 = slope(t + h / 2, r + h / 2 * a1, v + h / 2 * b1)
+        a3, b3 = slope(t + h / 2, r + h / 2 * a2, v + h / 2 * b2)
+        a4, b4 = slope(t + h, r + h * a3, v + h * b3)
+        r2, v2 = r + h / 6 * (a1 + 2 * a2 + 2 * a3 + a4), v + h / 6 * (b1 + 2 * b2 + 2 * b3 + b4)
+        if v2 >= 0:
+            part = v / (v - v2)
+            q = r + part * (r2 - r)
+            return math.degrees(t + part * h), math.sqrt(2 / ((gas - 1) * (1 / q**2 - 1)))
+        t, r, v = t + h, r2, v2
 
 
 def same_side_share(ntu: float, r: float, steps: int = 400) -> float:
@@ -296,6 +325,53 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     for needle in (f"{len(ours)} ", "81%", "82%", "26.1.0", "75 °C"):
         _require(said.count(needle) == 2, f"{needle!r} is not in the EnergyPlus text in both languages")
 
+    # Rockets, satellites, orbits and shocks: recorded package output against calculations made here
+    rec = json.loads((HERE / "other-programs-output.json").read_text(encoding="utf-8"))
+    rockets = next(x for x in ESSAY["sections"] if x["id"] == "sec-rockets")["blocks"]
+    said = " ".join(b["en"] + " | " + b["es"] for b in rockets if b["type"] == "p")
+    steps = 20000
+    angles = [(i + 0.5) * math.pi / 2 / steps for i in range(steps)]  # height sin(t), width cos(t), strip cos(t) dt
+    balance = sum(math.sin(t) * math.cos(t) ** 2 for t in angles) / sum(math.cos(t) ** 2 for t in angles)
+    fin = rec["rocketpy"]
+    shortcut = math.sqrt(1 - (8 / (3 * math.pi)) ** 2)
+    _require(abs(balance - 4 / (3 * math.pi)) < 1e-7 and abs(fin["Yma"] / fin["span"] - shortcut) < 1e-5, "fin points")
+    before, after = fin["flight"]["peak_roll_rate_rad_s"]
+    for needle in (f"{100 * balance:.1f}%", f"{100 * shortcut:.1f}%", f"{100 * fin['free_form_Yma_over_span']:.1f}%", f"{before:.1f}", f"{after:.1f}"):
+        _require(said.count(needle) >= 2, f"{needle!r} is not in the rocket text in both languages")
+    for name in ("rocketpy", "itur"):
+        count = f"{rec[name]['downloads_last_month'] / 1000:.0f}"
+        _require(f"{count} thousand" in said and f"{count} mil" in said, f"{name} downloads")
+    _require(fin["flight"]["apogee_m"][0] == fin["flight"]["apogee_m"][1], "the climb changed")
+    radius, far = 6378.137, 6378.137 + rec["itur"]["satellite_height_km"]
+    for gap, got in rec["itur"]["elevation_by_longitude_gap"].items():
+        g = math.radians(float(gap))
+        true = math.degrees(math.atan2(math.cos(g) - radius / far, math.sin(g)))
+        _require(abs(abs(true) - got) < 0.02 and (true < 0) == (float(gap) > 81.3), f"satellite height at {gap}: {true}")
+    a, j2, j3 = 1000 + 6378.1366, 1.0826359e-3, -2.5326564853e-6
+    tilt = math.degrees(math.asin(-2 * 5e-4 * a * j2 / (6378.1366 * j3)))
+    _require(abs(math.degrees(math.asin(math.sin(math.radians(tilt)) * math.pi / 360)) - rec["boinor"]["inclination"]) < 1e-3, "stray factor")
+    gas = rec["pygasflow"]
+    cone, surface = cone_flow(6.0, 20.0, 1.2)
+    _require(abs(cone - 16.68191) < 1e-3 and abs(surface - gas["inverse_function_gives"]) < 1e-3, f"cone flow {cone}, {surface}")
+    _require(abs(cone_flow(6.0, 20.0, 1.4)[1] - gas["mach_at_surface"]) < 1e-3, "the package's value is not the one for air")
+    _require(rec["nasa_page"]["printed"] == "cot(a) = tan(s) * [{((gam+1) * M^2)/(2 * M^2 * sin^2(s) - 1)} - 1]", "recorded formula")
+
+    def turned(mach: float, wave: float, as_printed: bool) -> float:
+        s, m2 = math.radians(wave), mach * mach
+        under = 2 * m2 * math.sin(s) ** 2 - 1 if as_printed else 2 * (m2 * math.sin(s) ** 2 - 1)
+        return math.degrees(math.atan(1 / (math.tan(s) * (2.4 * m2 / under - 1))))
+
+    _require(f"{turned(2, 40, True):.1f} {turned(2, 40, False):.1f}" == "20.6 10.6", "NASA formula at 40 degrees")
+    # Same turn from the shock's own balance: the speed along it is kept and the speed through it falls by the density ratio
+    through = (2 * math.sin(math.radians(40))) ** 2
+    ratio = 2.4 * through / (0.4 * through + 2)
+    _require(abs(40 - math.degrees(math.atan(math.tan(math.radians(40)) / ratio)) - turned(2, 40, False)) < 1e-9, "turn from the balance")
+    turn = [turned(2, 30, True), turned(2, 30 + 1e-9, False)]
+    want = [("90°", "−90°"), (f"{rec['boinor']['inclination']:.1f}°", f"{tilt:.1f}°"),
+            (f"Mach {gas['mach_at_surface']:.2f}", f"Mach {gas['inverse_function_gives']:.2f}"), (f"{turn[0]:.1f}°", f"{turn[1]:.0f}°")]
+    shown = [[(c[0] if isinstance(c, tuple) else c).split(",")[0] for c in row[2:]] for row in next(b["rows"] for b in rockets if b["type"] == "table")]
+    _require(shown == [list(w) for w in want], f"rocket table: {want}")
+
     # The two languages state the same numbers
     pairs = list(_pairs(ESSAY))
     for en, es in pairs:
@@ -320,12 +396,15 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     names = ("four_row_four_pass", "package_ne", "package_counterexample", "exists_exchanger")
     _require(out == [f"'FourRowCooler.{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in names], "saved Lean output")
 
-    one = (HERE / "OnePassExchanger.lean").read_bytes().replace(b"\r\n", b"\n")
-    _require(hashlib.sha256(one).hexdigest() == ONE_PASS_SHA256, "one-pass proof changed since its output was recorded")
-    _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", re.sub(r"/-.*?-/", "", one.decode("utf-8"), flags=re.S)), "unfinished step in the one-pass proof")
-    out = (HERE / "one-pass-lean-output.txt").read_text(encoding="utf-8").strip().splitlines()
-    printed = re.findall(r"#print axioms (\S+)", one.decode("utf-8"))
-    _require(len(printed) == 7 and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], "saved one-pass output")
+    for name, digest, saved, count in (("OnePassExchanger", ONE_PASS_SHA256, "one-pass-lean-output.txt", 11),
+                                       ("EllipticalFin", FIN_SHA256, "elliptical-fin-lean-output.txt", 4)):
+        raw = (HERE / f"{name}.lean").read_bytes().replace(b"\r\n", b"\n")
+        _require(hashlib.sha256(raw).hexdigest() == digest, f"{name}.lean changed since its output was recorded")
+        body = re.sub(r"/-.*?-/", "", raw.decode("utf-8"), flags=re.S)
+        _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), f"unfinished step in {name}.lean")
+        out = (HERE / saved).read_text(encoding="utf-8").strip().splitlines()
+        printed = re.findall(r"#print axioms (\S+)", body)
+        _require(len(printed) == count and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], f"saved output of {name}")
 
     return {
         "status": "PASS",

@@ -712,11 +712,11 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "A second setting, for streams that run in opposite directions, goes wrong only when the two are exactly balanced. For size 1 it gives 63.2%, and the answer is 50.0%. "
-                        "We proved both corrections in Lean too. Two other settings take a shortcut. When the exchanger is large for its flow, past size 20, they jump straight to 100%, where the answer can be 51.3%. The table comes from this one function, taken from version 26.2.0 and run alone."
+                        "We proved both corrections in Lean too. Two other settings take a shortcut. When the exchanger is large for its flow, past size 20, they jump straight to 100%, where the answer can be 51.3%. Lean confirms that the program's own manual equations never reach 100% there, at any size. The table comes from this one function, taken from version 26.2.0 and run alone."
                     ),
                     "es": (
                         "Una segunda opción, para flujos que corren en direcciones opuestas, falla solo cuando los dos están exactamente equilibrados. Con tamaño 1 da 63.2% y la respuesta es 50.0%. "
-                        "También demostramos las dos correcciones en Lean. Otras dos opciones toman un atajo. Cuando el intercambiador es grande para su flujo, con tamaño mayor que 20, saltan directo a 100%, donde la respuesta puede ser 51.3%. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
+                        "También demostramos las dos correcciones en Lean. Otras dos opciones toman un atajo. Cuando el intercambiador es grande para su flujo, con tamaño mayor que 20, saltan directo a 100%, donde la respuesta puede ser 51.3%. Lean confirma que ahí las ecuaciones del propio manual nunca llegan a 100%, con ningún tamaño. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
                     ),
                 },
                 {
@@ -750,6 +750,88 @@ ESSAY: dict = {
             ],
         },
         {
+            "id": "sec-rockets",
+            "short_en": "From coolers to rockets",
+            "short_es": "De enfriadores a cohetes",
+            "h2_en": "From Coolers to Rockets",
+            "h2_es": "De los Enfriadores a los Cohetes",
+            "blocks": [
+                {
+                    "type": "p",
+                    "en": (
+                        "Then we left heat behind. RocketPy is a free program that predicts how high-power rockets will fly. Some rockets carry fins set at a slight "
+                        "angle, so the air makes them spin. How hard they spin depends on where along the fin the air pushes. So where is that point?"
+                    ),
+                    "es": (
+                        "Luego dejamos atrás el calor. RocketPy es un programa gratuito que predice cómo volarán los cohetes de alta potencia. Algunos cohetes llevan aletas un poco "
+                        "inclinadas para que el aire los haga girar. Qué tan fuerte giran depende del punto de la aleta donde empuja el aire. ¿Dónde está ese punto?"
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "Cut the fin out of cardboard and you can find it with a fingertip. In the simple theory the program uses, each strip of fin pushes in proportion to its width, "
+                        "so the push acts where the cardboard balances. There is a tempting shortcut: look for the place where the fin is as wide as a certain average. On a fin with "
+                        "straight edges, the shortcut lands on the balance point. On a rounded, elliptical fin it lands too far out."
+                    ),
+                    "es": (
+                        "Recorta la aleta en cartón y puedes encontrarlo con la punta de un dedo. En la teoría sencilla que usa el programa, cada franja de la aleta empuja en proporción a su ancho, "
+                        "así que el empuje actúa donde el cartón queda en equilibrio. Hay un atajo tentador: buscar el lugar donde la aleta es tan ancha como cierto promedio. En una aleta de "
+                        "bordes rectos, el atajo cae en el punto de equilibrio. En una aleta redondeada, elíptica, cae demasiado lejos del cuerpo."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "For elliptical fins, the program used the shortcut: 52.9% of the way out, where the balance point is at 42.4%. Its own setting for fins drawn by hand gets "
+                        "41.7% for the same shape, close to it. In one flight we simulated, with fins tilted half a degree, the correction lowered the top spin from 23.8 to 21.6 radians per second. "
+                        "The rocket climbed just as high. We proved in Lean where the balance point is, and that the shortcut always lands beyond it."
+                    ),
+                    "es": (
+                        "Para las aletas elípticas, el programa usaba el atajo: a 52.9% del camino hacia la punta, cuando el punto de equilibrio está a 42.4%. Su propia opción para aletas dibujadas a mano "
+                        "da 41.7% con la misma forma, muy cerca. En un vuelo que simulamos, con aletas inclinadas medio grado, la corrección bajó el giro máximo de 23.8 a 21.6 radianes por segundo. "
+                        "El cohete subió igual de alto. Demostramos en Lean dónde está el punto de equilibrio y que el atajo siempre cae más allá."
+                    ),
+                },
+                {
+                    "type": "table",
+                    "caption_en": "Four more places where a simple question caught something: programs for satellite links, orbits and very fast air, and a NASA teaching page",
+                    "caption_es": "Cuatro lugares más donde una pregunta sencilla descubrió algo: programas para enlaces satelitales, órbitas y aire muy rápido, y una página educativa de la NASA",
+                    "headers_en": ["Where", "The question", "It said", "Right"],
+                    "headers_es": ["Dónde", "La pregunta", "Decía", "Es"],
+                    "rows": [
+                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy", "en": "itur", "es": "itur"},
+                         ("How high in the sky is a satellite, seen from the opposite side of the Earth?", "¿A qué altura en el cielo está un satélite, visto desde el lado opuesto de la Tierra?"),
+                         ("90°, overhead", "90°, justo arriba"), ("−90°, under your feet", "−90°, bajo tus pies")],
+                        [{"url": "https://github.com/boinor/boinor", "en": "boinor", "es": "boinor"},
+                         ("How tilted must this low orbit be to keep its shape?", "¿Qué tan inclinada debe estar esta órbita baja para conservar su forma?"),
+                         "0.2°", "29.6°"],
+                        [{"url": "https://github.com/Davide-sd/pygasflow", "en": "pygasflow", "es": "pygasflow"},
+                         ("Same cone, a gas other than air: how fast is the flow along it?", "El mismo cono, un gas distinto del aire: ¿qué tan rápido es el flujo sobre él?"),
+                         "Mach 4.24", "Mach 4.78"],
+                        [{"url": "https://www.grc.nasa.gov/www/k-12/airplane/oblique.html", "en": "NASA page", "es": "Página de la NASA"},
+                         ("If the shock wave is too weak to matter, how much does the air turn?", "Si la onda de choque es tan débil que no cuenta, ¿cuánto se desvía el aire?"),
+                         "11.4°", "0°"],
+                    ],
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "The NASA case is a typing slip in the text of a formula, a missing pair of parentheses, much like the one in EnergyPlus. How far does all this reach? "
+                        "In December 2026, itur was downloaded about 25 thousand times a month and RocketPy about 11 thousand, automatic installs included. boinor and pygasflow are "
+                        "small projects. We do not know of any flight, link or satellite these errors have harmed. We could find them only because the people who built these tools "
+                        "let everyone read their work."
+                    ),
+                    "es": (
+                        "El caso de la NASA es un error de escritura en el texto de una fórmula, un par de paréntesis que falta, muy parecido al de EnergyPlus. ¿Hasta dónde llega todo esto? "
+                        "En diciembre de 2026, itur se descargaba unas 25 mil veces al mes y RocketPy unas 11 mil, contando instalaciones automáticas. boinor y pygasflow son "
+                        "proyectos pequeños. No sabemos de ningún vuelo, enlace o satélite al que estos errores hayan dañado. Pudimos encontrarlos solo porque quienes crearon estas herramientas "
+                        "dejan que todos lean su trabajo."
+                    ),
+                },
+            ],
+        },
+        {
             "id": "sec-fix",
             "short_en": "Where the fix goes",
             "short_es": "A dónde va la corrección",
@@ -771,8 +853,8 @@ ESSAY: dict = {
                 },
                 {
                     "type": "table",
-                    "caption_en": "What we can offer, as of December 24, 2026. Nothing has been sent yet.",
-                    "caption_es": "Lo que podemos ofrecer, al 24 de diciembre de 2026. Todavía no se ha enviado nada.",
+                    "caption_en": "What we found and can offer, as of December 24, 2026.",
+                    "caption_es": "Lo que encontramos y podemos ofrecer, al 24 de diciembre de 2026.",
                     "headers_en": ["Project", "What we found and can offer"],
                     "headers_es": ["Proyecto", "Qué encontramos y podemos ofrecer"],
                     "rows": [
@@ -780,8 +862,14 @@ ESSAY: dict = {
                          ("The wrong term in this essay. We can offer the correction, a test that uses no formula, and the proof.",
                           "El término equivocado de este ensayo. Podemos ofrecer la corrección, una prueba que no usa ninguna fórmula y la demostración.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
-                         ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and a proof of the two formulas.",
-                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y la demostración de las dos fórmulas.")],
+                         ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and the proofs.",
+                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y las demostraciones.")],
+                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy", "es": "RocketPy"},
+                         ("The push point of elliptical fins. Sent, with a test and the proof. Its maintainers have not answered yet.",
+                          "El punto de empuje de las aletas elípticas. Corrección enviada, con una prueba y la demostración. Sus responsables todavía no responden.")],
+                        [("itur, boinor, pygasflow", "itur, boinor, pygasflow"),
+                         ("The errors in the table above. We can offer a correction and a test for each.",
+                          "Los errores de la tabla anterior. Podemos ofrecer una corrección y una prueba para cada uno.")],
                         [{"url": "https://github.com/oemof/tespy", "en": "TESPy", "es": "TESPy"},
                          ("No error in the arrangements we compared. This one is not included, so we can offer the proved formula, if its authors want it.",
                           "Ningún error en los arreglos que comparamos. Este no está incluido, así que podemos ofrecer la fórmula demostrada, si sus responsables la quieren.")],
@@ -799,17 +887,23 @@ ESSAY: dict = {
                 {
                     "type": "link",
                     "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/OnePassExchanger.lean",
-                    "en": "Lean proof for EnergyPlus: one pass, and balanced counterflow",
-                    "es": "Demostración en Lean para EnergyPlus: un paso y contraflujo equilibrado",
+                    "en": "Lean proof for EnergyPlus: both formulas and both shortcuts",
+                    "es": "Demostración en Lean para EnergyPlus: las dos fórmulas y los dos atajos",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/EllipticalFin.lean",
+                    "en": "Lean proof for RocketPy: where an elliptical fin balances",
+                    "es": "Demostración en Lean para RocketPy: dónde se equilibra una aleta elíptica",
                 },
                 {
                     "type": "p",
                     "en": (
-                        "We have sent nothing to any of these projects yet. When we do, why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every "
+                        "RocketPy's is the first correction we have sent. Why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every "
                         "year. They should not have to trust this one. They can run the test, run the proof, and decide."
                     ),
                     "es": (
-                        "Todavía no hemos enviado nada a ninguno de estos proyectos. Cuando lo hagamos, ¿por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí "
+                        "La de RocketPy es la primera corrección que enviamos. ¿Por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí "
                         "mismos, cada vez más escritos por IA. No deberían tener que confiar en este. Pueden correr la prueba, correr la demostración y decidir."
                     ),
                 },

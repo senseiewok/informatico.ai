@@ -95,15 +95,31 @@ exchanger, two stop with an error in both builds and seven of the other 23 chang
 | Counterflow, `C` exactly 1 | `1 - exp(-NTU)` | `NTU / (1 + NTU)` |
 
 Two more branches of that function return exactly 1 past a size guard: both streams mixed (NTU above 20; about 0.513 is right at `C = 1`) and the smaller
-stream mixed (`C` NTU above 20; the limit is `1 - exp(-1/C)`). They are recorded under `very_large_sizes` and are not covered by the Lean file.
+stream mixed (`C` NTU above 20; the limit is `1 - exp(-1/C)`). They are recorded under `very_large_sizes`. In the Lean file, `Shortcut.mixed_min_effectiveness` derives the second from the heat balance and `Shortcut.mixed_min_bound`
+shows it never reaches that limit. For both streams mixed, `Shortcut.both_mixed_lt_one` and `Shortcut.both_mixed_limit` show that the manual's equation stays below 1
+and tends to `1 / (1 + C)`; that equation is taken from the manual, not derived.
 
 `OnePassExchanger.lean` derives both correct values from the heat balance (`OnePass.effectiveness`, `Balanced.effectiveness`), shows that the coded crossflow expression
 still passes heat with no surface when `C < 1` (`coded_zero_pos`), and that it is right only for `C = 1` (`coded_eq_iff`). Same Lean and Mathlib versions as above;
 its output is in `one-pass-lean-output.txt`.
 
+## Rockets and other programs
+
+`other-programs-output.json` holds the package outputs; the script compares them with its own calculations.
+
+- **RocketPy** 1.14.0, elliptical fins: the lift arm was taken where the chord equals the mean aerodynamic chord (0.529 of the span). With lift in proportion to the
+  chord, it is the area's balance point, `4 / (3 pi)` = 0.424. It changes the spin of rockets with canted elliptical fins: 23.8 to 21.6 rad/s at the peak in our example.
+  `EllipticalFin.lean` proves the balance point (`balance_point`), that any fin's turning effect is its area at that point (`moment_eq`), and that the coded point is
+  always farther out (`coded_too_far`). The free-form fin gives 0.417 because its sum over 40 strips counts the root strip in full.
+- **itur** 0.5.1, `utils.elevation_angle`: never negative, so places beyond the horizon seem to see the satellite.
+- **boinor** 0.20.0, `Orbit.frozen` at 1000 km and eccentricity 5e-4: a stray `pi/360` gives 0.247 degrees. The equation in its own docstring gives 29.6.
+- **pygasflow** 1.4.1, `shock_angle_from_mach_cone_angle`: the surface Mach number ignores `gamma` (Mach 6, 16.68 degree cone, `gamma` 1.2: 4.24; its inverse function gives 4.78).
+- **NASA Glenn, oblique shocks** ([page](https://www.grc.nasa.gov/www/k-12/airplane/oblique.html), read 2026-12-24): the text prints `2 * M^2 * sin^2(s) - 1` where
+  `2 * (M^2 * sin^2(s) - 1)` is right. At Mach 2 with a 40 degree shock that gives a turn of 20.6 degrees, not 10.6. The picture on the page was not checked.
+
 ## Where the fix goes
 
-As of 2026-12-24 nothing has been sent. [`ht`](https://github.com/CalebBell/ht) needs the corrected term; the proof and a formula-free test go with it.
+As of 2026-12-24 only the RocketPy correction has been sent ([pull request](https://github.com/RocketPy-Team/RocketPy/pull/1337)). [`ht`](https://github.com/CalebBell/ht) needs the corrected term; the proof and a formula-free test go with it.
 In [TESPy](https://github.com/oemof/tespy) 0.12.4 we compared the crossflow and shell-and-tube formulas with independent solutions and found no error; it does
 not include this arrangement. We read the crossflow formulas of [Modelica Buildings](https://github.com/lbl-srg/modelica-buildings) and found no error.
 
