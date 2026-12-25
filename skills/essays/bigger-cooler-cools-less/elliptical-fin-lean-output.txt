@@ -1,0 +1,4 @@
+'EllipticalFin.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.balance_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.chord_at_coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.coded_too_far' depends on axioms: [propext, Classical.choice, Quot.sound]
