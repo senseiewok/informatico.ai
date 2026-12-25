@@ -150,8 +150,8 @@ def run_verification(planted_defect: bool = False) -> dict:
 
     # The project's own towers: one score worse, one better
     tw = json.loads((HERE / "towers.json").read_text(encoding="utf-8"))
-    _said(f"from {tw['model_before']} to {tw['model_after']} watts", f"de {tw['model_before']} a {tw['model_after']} watts")
-    _said(f"from {tw['four_models_before']} to {tw['four_models_after']}", f"de {tw['four_models_before']} a {tw['four_models_after']}")
+    _said(f"slightly worse with both corrections ({tw['model_before']} to {tw['model_after']},", f"empeora un poco con las dos correcciones (de {tw['model_before']} a {tw['model_after']},")
+    _said(f"slightly better ({tw['four_models_before']} to {tw['four_models_after']})", f"mejora un poco (de {tw['four_models_before']} a {tw['four_models_after']})")
     _require(tw["model_after"] > tw["model_before"] and tw["four_models_after"] < tw["four_models_before"], "direction of the scores")
 
     # The two languages state the same numbers

@@ -197,10 +197,10 @@ PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "kicker_es": "Modelo Táctil · Calefacción en Casa",
         "title_en": "Stretch the Radiator and Watch the Electricity Fall",
         "title_es": "Agranda el Radiador y Mira Bajar la Electricidad",
-        "prompt_en": "Drag Radiator Size from 1 to 8 times. The water cools, the electricity falls, and the room stays at 20 °C. Then try a perfect machine and see what the same radiator is worth.",
-        "prompt_es": "Desliza el Tamaño del Radiador de 1 a 8 veces. El agua se enfría, la electricidad baja y el cuarto sigue a 20 °C. Luego prueba una máquina perfecta y mira cuánto vale el mismo radiador.",
-        "aria_en": "Interactive drawing of a heat pump and a room: a larger radiator lets the water run cooler and lowers the electricity toward a fixed floor.",
-        "aria_es": "Dibujo interactivo de una bomba de calor y un cuarto: un radiador más grande permite agua más fresca y baja la electricidad hacia un piso fijo.",
+        "prompt_en": "Drag Radiator Size from 1 to 8 times. The water cools, the electricity falls, and the room stays at 20 °C. Then press the three Fix buttons in any order, start over, and try a different order. The gaps are the extra push heat needs to cross each heat exchanger.",
+        "prompt_es": "Desliza el Tamaño del Radiador de 1 a 8 veces. El agua se enfría, la electricidad baja y el cuarto sigue a 20 °C. Luego presiona los tres botones de Arregla en cualquier orden, empieza de nuevo y prueba otro orden. Los saltos son el empujón extra que el calor necesita para cruzar cada intercambiador.",
+        "aria_en": "Interactive drawing of a heat pump and a room: a larger radiator lets the water run cooler and lowers the electricity toward a fixed floor. Three buttons remove the losses in the order you choose; bars show what each fix saved.",
+        "aria_es": "Dibujo interactivo de una bomba de calor y un cuarto: un radiador más grande permite agua más fresca y baja la electricidad hacia un piso fijo. Tres botones quitan las pérdidas en el orden que elijas; las barras muestran cuánto ahorró cada arreglo.",
     },
 
     # ---------------- ARCHITECTURE (A.01 - A.18) ----------------

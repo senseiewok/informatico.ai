@@ -772,8 +772,8 @@ export function heatColor(v, alpha = 1) {
 function eBiggerCooler(pg) {
   const DAM = { ntu: 2.63, r: 6.3 / 32.6 }; // Rocky Reach at its rating: air 61.3 to 28.7, water 25.0 to 31.3
   const STEPS = 60;
-  let want = 1;
-  let ntu = 1;
+  let want = 4; // open where the two answers disagree: 96.3% solved, 84.9% by the package
+  let ntu = 4;
   let r = 0.2;
   let growing = false;
   let dam = false;
@@ -793,7 +793,7 @@ function eBiggerCooler(pg) {
     formatValue: (v) => Number(v).toFixed(1), onInput: (v) => set(Number(v)),
   });
   const ratio = pg.addRange({
-    labelEn: "Air heat / tube heat (R)", labelEs: "Calor aire / tubo (R)", min: 0.05, max: 1.5, step: 0.05, value: r,
+    labelEn: "Heat the air carries (R)", labelEs: "Calor del aire (R)", min: 0.05, max: 1.5, step: 0.05, value: r,
     formatValue: (v) => Number(v).toFixed(2), onInput: (v) => { r = Number(v); set(want); },
   });
   pg.addButton({
@@ -994,6 +994,20 @@ function eBiggerCooler(pg) {
       c2d.stroke();
       c2d.restore();
     };
+    // The gap between the two answers, shaded.
+    {
+      const { c2d } = pg;
+      c2d.save();
+      c2d.globalAlpha = 0.16;
+      c2d.beginPath();
+      c2d.moveTo(px(0), py(0));
+      for (let n = 0.05; n <= ntu; n += 0.05) c2d.lineTo(px(n), py(right(n)));
+      for (let n = ntu; n > 0; n -= 0.05) c2d.lineTo(px(n), py(wrong(n)));
+      c2d.closePath();
+      c2d.fillStyle = pal.minium;
+      c2d.fill();
+      c2d.restore();
+    }
     trace(right, pal.verdigris, false, 3.6);
     trace(wrong, pal.minium, true, 3.6);
     pg.circle(px(ntu), py(field.share), 6, pal.verdigris, pal.card, 1.6);
@@ -1018,6 +1032,10 @@ function eBiggerCooler(pg) {
       field = coolerField(ntu, r, STEPS);
       solved = [ntu, r];
     }
+    pg.setReadout([
+      ["Follow the heat", "Sigue el calor", pct(field.share), "good"],
+      ["Package formula", "Fórmula del paquete", pct(wrong(ntu)), "bad"],
+    ]);
     pg.clear();
     drawCooler(time);
     drawLines();
@@ -1078,11 +1096,22 @@ function eSatellite(pg) {
     sync();
     return true;
   });
+  const follow = (pt) => {
+    turn = Math.round((Math.atan2(pt.x - 235, 238 - pt.y) * 180) / Math.PI + 360) % 360;
+    orbit.setValue(turn);
+    sync();
+  };
+  pg.onPointer({ down: (pt) => { held = pt.x < 446; if (held) follow(pt); }, move: (pt, active) => { if (active && held) follow(pt); }, up: () => { held = false; } });
+  let held = false;
   sync();
 
   pg.setDraw(() => {
     const pal = pg.pal;
     const s = state();
+    pg.setReadout([
+      ["Corrected formula", "Fórmula corregida", deg(s.right), "good"],
+      ["The package's formula", "Fórmula del paquete", deg(s.old), s.right < 0 ? "bad" : "good"],
+    ]);
     pg.clear();
     const cx = 235;
     const cy = 238;
@@ -1103,6 +1132,9 @@ function eSatellite(pg) {
       const len = Math.hypot(dx, dy) || 1;
       const show = Math.min(len, 84);
       pg.arrow(you[0], you[1], you[0] + (dx / len) * show, you[1] + (dy / len) * show, pal.minium, 3);
+      pg.text(pg.L("The package points here", "El paquete apunta aquí"), you[0] + (dx / len) * show + (dx < 0 ? -10 : 10), you[1] + (dy / len) * show - 6, {
+        size: 14, weight: "700", color: pal.minium, align: dx < 0 ? "right" : "left",
+      });
     }
     pg.circle(you[0], you[1], 6, pal.ink, pal.card, 1.5);
     pg.circle(sat[0], sat[1], 8, s.right > 0 ? pal.verdigris : pal.sienna, pal.card, 1.5);
@@ -1125,7 +1157,7 @@ export function climbPressure(height, celsius, coded) {
 
 function eClimb(pg) {
   const TOP = 4400;
-  let height = 0;
+  let height = 2240; // open in Mexico City, where the two disagree
   let climbing = false;
   // The trail, from the beach to the summit: canvas points, evenly spaced in height.
   const trail = [[70, 336], [128, 314], [176, 280], [214, 246], [262, 214], [292, 172], [322, 130], [352, 84]];
@@ -1143,13 +1175,13 @@ function eClimb(pg) {
     const bad = Math.round(climbPressure(height, 20, true));
     if (height < 1) {
       pg.setInsight(
-        "At the sea both tubes read 1013. A test here would pass.",
-        "Al nivel del mar los dos tubos marcan 1013. Una prueba aquí saldría bien."
+        "At the sea both tubes read 1013, the right answer. A test here would pass, and that is how the mistake stayed hidden.",
+        "Al nivel del mar los dos tubos marcan 1013, la respuesta correcta. Una prueba aquí saldría bien, y así el error siguió escondido."
       );
     } else {
       pg.setInsight(
-        `At ${Math.round(height)} meters the formula says ${good} hPa. The code says ${bad}, more than at the sea.`,
-        `A ${Math.round(height)} metros la fórmula dice ${good} hPa. El código dice ${bad}, más que al nivel del mar.`
+        `At ${Math.round(height)} meters the formula says ${good} hPa. The code says ${bad}, more than at the sea. Now go down to sea level.`,
+        `A ${Math.round(height)} metros la fórmula dice ${good} hPa. El código dice ${bad}, más que al nivel del mar. Ahora baja al nivel del mar.`
       );
     }
   }
@@ -1195,6 +1227,10 @@ function eClimb(pg) {
       sync();
     }
     const { pal, c2d } = pg;
+    pg.setReadout([
+      ["Formula, hPa", "Fórmula, hPa", String(Math.round(climbPressure(height, 20, false))), "good"],
+      ["Code, hPa", "Código, hPa", String(Math.round(climbPressure(height, 20, true))), "bad"],
+    ]);
     pg.clear();
     c2d.save();
     c2d.beginPath();

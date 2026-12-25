@@ -170,7 +170,8 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     same_side = max(same_side_share(n / 2, ratio) for n in range(1, 61))
     _require(f"{100 * same_side:.1f}" == "83.8" and same_side < share, f"same-side limit is {same_side:.4f}")
     told = " ".join(b["en"] + " | " + b["es"] for s in ESSAY["sections"] if s["id"] == "sec-real" for b in s["blocks"] if b["type"] == "p")
-    _require(told.count(f"{100 * same_side:.1f}%") == 2, "same-side limit is not in the prose in both languages")
+    notes_said = " ".join(b["en"] + " | " + b["es"] for b in ESSAY["sidenotes"])
+    _require(notes_said.count(f"{100 * same_side:.1f}%") == 2, "same-side limit is not in the side notes in both languages")
     want = [f"{air_in} → {air_out} °C", f"{water_in} → {water_out} °C", f"{100 * share:.1f}%", f"{100 * ceiling:.1f}%",
             f"{air_in - ceiling * (air_in - water_in):.1f} °C", f"{fit:.2f}"]
     _require([row[1] for row in real["rows"]] == want, f"real cooler table: {want}")
@@ -199,7 +200,6 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         _require(max(effectiveness(xi_package(n / 50, r), r) for n in range(1, 1001)) < 0.91, f"{name}: package ceiling")
         rows.append([f"{name}: {a_in:.1f} → {a_out:.1f} °C", f"{100 * got:.1f}%", f"{100 * pkg:.1f}%"])
     measured = next(s for s in ESSAY["sections"] if s["id"] == "sec-measured")["blocks"]
-    tables = [b["rows"] for b in measured if b["type"] == "table"]
     told = " ".join(b["en"] + " | " + b["es"] for b in measured if b["type"] == "p")
     reads = [float(row[1][:-1]) for row in rows]
     for needle in ("91%", f"{min(reads):.1f}%", f"{max(reads):.1f}%"):
@@ -210,15 +210,17 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     lab = [(58.571, 39.212, 20.515, 21.349), (59.795, 35.036, 19.134, 20.733), (58.094, 34.416, 19.808, 20.623),
            (56.979, 35.623, 19.731, 20.318), (58.462, 37.476, 19.339, 19.973), (59.229, 35.780, 20.440, 20.930),
            (60.847, 34.285, 19.656, 20.168), (58.954, 34.849, 21.252, 21.361), (58.598, 34.159, 19.465, 19.613)]
-    made, seen = [], []
+    seen, gains = [], []
     for a_in, a_out, w_in, w_out in lab:
         got, r = (a_in - a_out) / (a_in - w_in), (w_out - w_in) / (a_in - a_out)
         n = _fit(got, lambda x: one_pass_share(x, r))
         right, pack = effectiveness(formula(n, r), r), effectiveness(xi_package(n, r), r)
         _require(pack < got <= right + 1e-6 < got + 0.003 and got - pack < 0.02, f"laboratory test at {a_in}: {got:.4f} {right:.4f} {pack:.4f}")
         seen.append(got)
-        made.append([f"{a_in:.1f} → {a_out:.1f} °C"] + [f"{100 * v:.1f}%" for v in (got, pack)])
-    _require(tables[0] == [made[i] for i in (0, 2, 6, 8)], f"laboratory table: {made}")
+        gains.append((right - got, got - pack))
+    _require(all(-1e-6 <= up < 0.003 and 0 < down < 0.02 for up, down in gains), f"laboratory gains: {gains}")
+    for part in ("by less than 0.3 points", "in all nine tests", "by under 2 points", "menos de 0.3 puntos", "en las nueve pruebas", "por menos de 2 puntos"):
+        _require(part in told, f"laboratory text: {part}")
     for n in range(1, 17):
         for r in (0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 1.5):
             _require(solve_rows(n / 2, r) >= one_pass_share(n / 2, r) - 1e-6, f"four passes close less at size {n / 2}, R={r}")
@@ -243,9 +245,6 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
 
     # The package formula and the row solver agree with recorded output of the package itself
     rec = json.loads((HERE / "package-output.json").read_text(encoding="utf-8"))
-    everything = json.dumps(ESSAY, ensure_ascii=False)
-    count = round(rec["downloads_last_month"] / 1000, -1)
-    _require(f"about {count:.0f} thousand" in everything and f"unas {count:.0f} mil" in everything, "download count")
     _require(rec["version"] == "1.2.0" and len(rec["values"]) == 24, "recorded package output")
     for v in rec["values"]:
         n, r, rows, got = v["NTU"], v["R"], v["rows"], v["effectiveness"]
@@ -268,7 +267,7 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     other = next(s for s in ESSAY["sections"] if s["id"] == "sec-elsewhere")["blocks"]
     want = [[f"{n:g}", f"{100 * larger_mixed_share(n, 0.5):.1f}%", f"{100 * half[n]:.1f}%"] for n in (0.01, 0.5, 1.0, 2.0)]
     _require(next(b["rows"] for b in other if b["type"] == "table") == want, f"EnergyPlus table: {want}")
-    said = " ".join(b["en"] + " | " + b["es"] for b in other if b["type"] == "p")
+    said = " ".join(b["en"] + " | " + b["es"] for b in other if b["type"] == "p") + " " + notes_said
     for needle in ("79.3%", f"{100 * (1 - math.exp(-1)):.1f}%", "50.0%", "26.2.0"):
         _require(said.count(needle) == 2, f"{needle!r} is not in the EnergyPlus text in both languages")
 

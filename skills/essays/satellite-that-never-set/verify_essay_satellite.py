@@ -136,12 +136,11 @@ def run_verification(planted_defect: bool = False) -> dict:
     _require(apart < 0.002, f"vector method differs from NASA by {apart}")
     _said("got its angles back to within 0.002 degrees", "recuperamos sus ángulos con menos de 0.002 grados")
 
-    # What the package itself printed, and its downloads, as recorded for ES.20
+    # What the package itself printed, as recorded for ES.20
     itur = json.loads((HERE.parent / "bigger-cooler-cools-less" / "other-programs-output.json").read_text(encoding="utf-8"))["itur"]
     d = 6371 + itur["satellite_height_km"]
     _require(all(abs(elevation_package(d, float(g)) - v) < 0.05 for g, v in itur["elevation_by_longitude_gap"].items()), "the package's formula differs from its recorded output")
     _said(f"It said {itur['elevation_by_longitude_gap']['180']:.0f} degrees.", f"Dijo {itur['elevation_by_longitude_gap']['180']:.0f} grados.")
-    _said(f"downloaded about {round(itur['downloads_last_month'] / 1000)} thousand times a month", f"se descargaba unas {round(itur['downloads_last_month'] / 1000)} mil veces al mes")
 
     # The two languages state the same numbers
     pairs = list(_pairs(ESSAY))

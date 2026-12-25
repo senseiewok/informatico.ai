@@ -136,6 +136,28 @@ class E18HeatPumpParityTests(unittest.TestCase):
         self.assertIn("floor 0.51", body)
         self.assertNotIn("innerHTML", body)
 
+    def test_repair_order_buttons_match_the_checker(self) -> None:
+        """The toy's own formula must give the checker's electricity for every set of losses still present."""
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("Node runtime not found on PATH")
+        sets = [list(c) for n in range(4) for c in combinations(self.v.LOSSES, n)]
+        code = (f"const m = await import({json.dumps(PLAYGROUNDS_JS.resolve().as_uri())});"
+                f"console.log(JSON.stringify({json.dumps(sets)}.map((s) => m.heatPumpUnits(s))));")
+        out = subprocess.run([node, "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        for present, got in zip(sets, json.loads(out.stdout), strict=True):
+            self.assertAlmostEqual(got, self.v.electricity(45, 5, tuple(present)), places=9, msg=str(present))
+
+    def test_no_template_labels_that_do_not_fit_a_heat_pump(self) -> None:
+        """This folio replaces the shared template's sentences; none of them may come back on either page."""
+        spine = e18.LONGFORM_DATA["plain_spine"]
+        old = [a for a, _ in spine["page"] + spine["en"]["labels"] + spine["es"]["labels"]]
+        for page in PAGES:
+            text = page.read_text(encoding="utf-8").split('id="tp-folio-mount"')[1].split("</main>")[0]
+            for label in old + ["truncation error", "Operator Coupling", "structural phase boundary"]:
+                self.assertNotIn(label, text, f"{page.parent}: {label}")
+
     def test_node_solver_parity(self) -> None:
         node = shutil.which("node")
         if not node:

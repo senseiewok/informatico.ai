@@ -42,7 +42,7 @@ class ES21VerifierParityTests(unittest.TestCase):
         essay = v.ESSAY
         try:
             for old, new in (("65 of 1441", "56 of 1441"), ("863 times out of 864", "864 times out of 863"), ("December 10, 2026, and", "December 11, 2026, and"),
-                             ("about 25 thousand", "about 250 thousand"), ("It said 90", "It said 45"), ("Average of 48", "Average of 24"),
+                             ("It said 90", "It said 45"), ("Average of 48", "Average of 24"),
                              ("more than 10 degrees up", "more than 5 degrees up"), ("a minute or two", "an hour or two"), ("sin una sola", "casi sin")):
                 v.ESSAY = swap(essay, old, new)
                 self.assertNotEqual(v.ESSAY, essay, old)

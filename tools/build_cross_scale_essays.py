@@ -3610,6 +3610,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     for sec in essay["sections"]:
         jumps.append((f"#{sec['id']}", sec["short_en"], sec["short_es"]))
     jumps.append(("#sources", "Sources", "Fuentes"))
+    series_html = f'        {bi("p", essay["series_en"], essay["series_es"], "tp-essay-series")}\n' if essay.get("series_en") else ""
     jump_html = "\n".join(
         f'      <a class="tp-essay-jump-pill" href="{a(jh)}" data-en="{a(je)}" data-es="{a(js)}">{t(je)}</a>'
         for jh, je, js in jumps
@@ -3661,7 +3662,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       <section class="tp-hero">
         <p class="tp-kicker">{bi("span", essay["kicker_en"], essay["kicker_es"])} · {bi("span", essay["reading_time_en"], essay["reading_time_es"])}</p>
         <h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
-        {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
+{series_html}        {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
         <div class="tz-dignity-stamp" role="note" aria-label="{aria_bound}">
           {bound_html}
         </div>

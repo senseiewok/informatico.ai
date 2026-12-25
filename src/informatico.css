@@ -8421,6 +8421,48 @@
     cursor: pointer;
   }
 
+  .tp-pg-readout {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .tp-pg-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.35rem 1rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .tp-pg-readout dt {
+      font-family: var(--tp-font-ui, system-ui, sans-serif);
+      font-size: 0.85rem;
+      color: var(--tp-graphite);
+    }
+
+    .tp-pg-readout dd {
+      margin: 0;
+      font-family: var(--font-mono, monospace);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--tp-ink);
+    }
+
+    .tp-pg-readout .tp-pg-readout-good {
+      color: var(--tp-verdigris);
+    }
+
+    .tp-pg-readout .tp-pg-readout-bad {
+      color: var(--tp-minium);
+    }
+  }
+
+  .tp-essay-series {
+    margin: 0.35rem 0 0.6rem;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.95rem;
+    color: var(--tp-slate);
+  }
+
   .tp-pg-insight {
     padding: 0.72rem 0.95rem;
     border-left: 3px solid var(--tp-prussian);

@@ -29,6 +29,9 @@ USTED_RE = re.compile(
 )
 
 
+TOY_AFTER_BRIDGE = {"e18"}
+
+
 def check_concreteness_order(html: str, slug: str) -> list[str]:
     """Verify Concreteness-Fading order: distill SVG -> POE -> Playground -> Glossary -> Proof Spine -> Act III -> Deep Lab -> Worked Example."""
     markers = [
@@ -42,6 +45,8 @@ def check_concreteness_order(html: str, slug: str) -> list[str]:
         ("deep_lab", f'data-deep-lab-slug="{slug}"'),
         ("worked_example", f'data-lt-worked="{slug}"'),
     ]
+    if slug in TOY_AFTER_BRIDGE:  # the prediction and the toy sit right after the plain-words box, ahead of the drawing
+        markers = [markers[1], markers[2], markers[0], *markers[3:]]
     errs: list[str] = []
     positions: list[tuple[str, int]] = []
     for name, needle in markers:

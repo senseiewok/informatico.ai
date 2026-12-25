@@ -89,14 +89,15 @@ ESSAY: dict = {
     ),
     "title_en": "The Cooler That Got Worse as It Got Bigger",
     "title_es": "El Enfriador Que Empeoraba al Crecer",
+    "series_en": "One of three stories about answers that must never happen: a cooler, a satellite, a mountain.",
+    "series_es": "Una de tres historias sobre respuestas que nunca deberían pasar: un enfriador, un satélite, una montaña.",
     "standfirst_en": (
-        "Add more tube to this cooler, on paper, and it should not cool less. One formula in a widely used engineering "
-        "package said it would. Nothing crashed and every test passed. Here is how a simple question caught it, and "
-        "how a computer-checked proof settles what the formula should be for the textbook model of this cooler."
+        "Hang wet clothes on a longer line and they do not come back wetter. Give a cooler more tube and it should not cool less. "
+        "One formula in a widely used engineering package said it would. Nothing crashed and every test passed. A question a child could ask caught it."
     ),
     "standfirst_es": (
-        "Si a este enfriador le agregas tubo, en el papel, no debería enfriar menos. Una fórmula en un paquete de ingeniería muy usado decía lo contrario. Nada falló y todas las pruebas pasaban. Aquí está cómo una pregunta "
-        "sencilla lo descubrió, y cómo una demostración revisada por computadora deja en claro cuál es la fórmula correcta para el modelo ideal de este enfriador."
+        "Si cuelgas la ropa mojada en un tendedero más largo, no regresa más mojada. Si a un enfriador le pones más tubo, no debería enfriar menos. "
+        "Una fórmula de un paquete de ingeniería muy usado decía que enfriaría menos. Nada falló y todas las pruebas pasaban. La descubrió una pregunta que podría hacer una niña o un niño."
     ),
     "card_dek_en": (
         "A formula with one slipped term, a common-sense question that exposed it, and a proof you can check. "
@@ -110,18 +111,16 @@ ESSAY: dict = {
     "plate_caption_es": "Un tubo que cruza cuatro filas y dos curvas que debieron ser una sola.",
     "predict": {
         "question_en": (
-            "Air blows across four rows of hot tubes that carry plenty of heat. You double the amount of tube and change "
-            "nothing else. What should happen to the share of the temperature gap that the air closes?"
+            "Air blows across four rows of hot tubes that carry plenty of heat. You keep adding tube and change nothing else. How close does the air get to the temperature of the tubes?"
         ),
         "question_es": (
-            "El aire sopla sobre cuatro filas de tubos calientes que llevan mucho calor. Duplicas la cantidad de tubo y no "
-            "cambias nada más. ¿Qué debe pasar con la parte de la diferencia de temperatura que cierra el aire?"
+            "El aire sopla sobre cuatro filas de tubos calientes que llevan mucho calor. Sigues agregando tubo y no cambias nada más. ¿Qué tanto se acerca el aire a la temperatura de los tubos?"
         ),
         "answer": "a",
         "choices": [
-            {"id": "a", "en": "It goes up, then levels off.", "es": "Sube y luego se aplana."},
-            {"id": "b", "en": "It goes up and then comes back down.", "es": "Sube y luego vuelve a bajar."},
-            {"id": "c", "en": "It doubles.", "es": "Se duplica."},
+            {"id": "a", "en": "Closer and closer, then it levels off.", "es": "Cada vez más cerca, y luego se aplana."},
+            {"id": "b", "en": "Closer at first, then farther away again.", "es": "Más cerca al principio y luego otra vez más lejos."},
+            {"id": "c", "en": "Past it: the air ends up hotter than the tubes.", "es": "Se pasa: el aire acaba más caliente que los tubos."},
         ],
         "explain_en": (
             "The closer the air gets to the temperature of the tubes, the less each extra bit of tube has to give. We solved this arrangement over a wide range of sizes, and the curve flattened without turning back. The package formula drew the second answer instead."
@@ -164,13 +163,13 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "Few people work that number out by hand. They call a function. One place to find it is ht, a free Python "
-                        "package that gathers heat-transfer formulas from handbooks and papers. It is careful, generous "
+                        "package that gathers heat-transfer formulas from handbooks and papers. We tested version 1.2.0. It is careful, generous "
                         "work, and we were checking its formulas by asking each one plain questions. For the cooler with four rows of "
                         "tube and four passes, the question was: if I make it bigger, does it get worse?"
                     ),
                     "es": (
                         "Casi nadie calcula ese número a mano. La gente llama a una función. Un lugar para encontrarla es ht, un paquete "
-                        "gratuito de Python que reúne fórmulas de transferencia de calor de manuales y artículos. Es un "
+                        "gratuito de Python que reúne fórmulas de transferencia de calor de manuales y artículos. Probamos la versión 1.2.0. Es un "
                         "trabajo cuidadoso y generoso, y nosotros revisábamos sus fórmulas haciéndole a cada una preguntas sencillas. "
                         "Para el enfriador con cuatro filas de tubo y cuatro pasos, la pregunta fue: si lo hago más grande, ¿empeora?"
                     ),
@@ -192,12 +191,8 @@ ESSAY: dict = {
                     "kicker_en": "Think of it this way",
                     "kicker_es": "Piénsalo así",
                     "paras": [(
-                        "Hang wet clothes on a longer line and they do not come back wetter. You may gain little from the extra line, "
-                        "but if your sums say you lose, check the sums. The picture stops there: some real coolers do lose out when they "
-                        "grow, because fans struggle or air leaks around the tubes. The formula includes none of that, so a falling curve here needs explaining.",
-                        "Si cuelgas la ropa mojada en un tendedero más largo, no regresa más mojada. Quizá ganes poco con la cuerda extra, "
-                        "pero si tus cuentas dicen que pierdes, revisa las cuentas. Hasta ahí llega la comparación: algunos enfriadores reales sí "
-                        "empeoran al crecer, porque el ventilador batalla o el aire se escapa por los lados. La fórmula no incluye nada de eso, así que aquí una curva que baja necesita explicación.",
+                        "Back to the clothesline. You may gain little from the extra line, but if your sums say the clothes come back wetter, check the sums. The picture stops there: some real coolers do lose out when they grow, because fans struggle or air leaks around the tubes. The formula includes none of that, so a falling curve here needs explaining.",
+                        "Volvamos al tendedero. Quizá ganes poco con la cuerda extra, pero si tus cuentas dicen que la ropa regresa más mojada, revisa las cuentas. Hasta ahí llega la comparación: algunos enfriadores reales sí empeoran al crecer, porque el ventilador batalla o el aire se escapa por los lados. La fórmula no incluye nada de eso, así que aquí una curva que baja necesita explicación.",
                     )],
                 },
             ],
@@ -466,23 +461,14 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "The paper's table does not say which side the water enters, but in our model the rating does. If it entered where the hot air arrives, our calculation says the air could close at most 83.8% of the gap. So, by that model, it enters on the far side. The paper prints the corrected formula, so the package's slip is not in it."
-                    ),
-                    "es": (
-                        "La tabla del artículo no dice de qué lado entra el agua, pero en nuestro modelo el dato nominal sí. Si entrara por donde llega el aire caliente, según nuestro cálculo el aire cerraría como máximo 83.8% de la diferencia. Así que, según ese modelo, entra por el lado opuesto. El artículo muestra la fórmula corregida, así que el error del paquete no está ahí."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
                         "There is a catch, and it matters if you use the package. The formula follows one of the two streams. Our calculation shows it must be the air, so we "
                         "used it that way. The package's help text points to the process fluid instead, the one in the tubes. Follow that advice here and the trouble hides: "
-                        "the sizes the two formulas ask for differ by less than 1%. So the slip mostly bites those who follow the air."
+                        "the sizes the two formulas ask for differ by less than 1%. So the slip bites when the stream you follow carries much less heat per degree than the other. Here, that is the air."
                     ),
                     "es": (
                         "Hay un detalle, y te importa si usas el paquete. La fórmula sigue a uno de los dos flujos. Nuestro cálculo muestra que debe ser el aire, y así la "
                         "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos. Si sigues ese consejo aquí, el problema se esconde: "
-                        "los tamaños que piden las dos fórmulas difieren en menos de 1%. Así que el error afecta sobre todo a quien sigue al aire."
+                        "los tamaños que piden las dos fórmulas difieren en menos de 1%. Así que el error pesa cuando el flujo que sigues lleva mucho menos calor por grado que el otro. Aquí, ese es el aire."
                     ),
                 },
             ],
@@ -515,53 +501,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Could another cooler decide? At the Autonomous University of the State of Morelos, in Mexico, researchers "
-                        "built a small one for the laboratory: four rows of ten tubes, with hot air outside and water inside. A 2019 doctoral thesis "
-                        "gives nine tests with copper tubes. One difference matters. There the water crosses once, not four times. So this cooler "
-                        "cannot test the four-pass formula. But it lets us put a fair question to that formula."
+                        "A small laboratory cooler built at the Autonomous University of the State of Morelos, in Mexico, lets us ask a fair question. Its water crosses once. Send it through four times, against the air, and it should not cool less. The corrected formula says that would help a little, by less than 0.3 points. The package formula says it would hurt, in all nine tests of a 2019 doctoral thesis, by under 2 points. Nobody ran that second experiment, but the direction is wrong."
                     ),
                     "es": (
-                        "¿Podría decidirlo otro enfriador? En la Universidad Autónoma del Estado de Morelos, en México, construyeron "
-                        "uno pequeño para el laboratorio: cuatro filas de diez tubos, con aire caliente por fuera y agua por dentro. Una tesis doctoral de 2019 "
-                        "da nueve pruebas con tubos de cobre. Hay una diferencia importante. Ahí el agua cruza una vez, no cuatro. Así que este "
-                        "enfriador no puede probar la fórmula de cuatro pasos. Pero nos deja hacerle una pregunta justa a esa fórmula."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "Keep the same cooler, the same air and the same water. Now send the water through four times, against the air. "
-                        "Should it cool less? In the row-by-row calculation it never does, at any size or flow we tried. We took the size that fits each test and asked both formulas."
-                    ),
-                    "es": (
-                        "Deja el mismo enfriador, el mismo aire y la misma agua. Ahora haz pasar el agua cuatro veces, en contra del aire. "
-                        "¿Debería enfriar menos? En el cálculo fila por fila nunca pasa, con ningún tamaño ni flujo de los que probamos. Tomamos el tamaño que corresponde a cada prueba y les preguntamos a las dos fórmulas."
-                    ),
-                },
-                {
-                    "type": "table",
-                    "caption_en": "Four of the nine tests. Share of the gap closed: measured with one pass, and given by the package formula for four passes at the same size",
-                    "caption_es": "Cuatro de las nueve pruebas. Parte de la diferencia que se cierra: medida con un paso y según la fórmula del paquete para cuatro pasos con el mismo tamaño",
-                    "headers_en": ["Air in the test", "Measured", "Package"],
-                    "headers_es": ["Aire en la prueba", "Medida", "Paquete"],
-                    "rows": [
-                        ["58.6 → 39.2 °C", "50.9%", "50.3%"],
-                        ["58.1 → 34.4 °C", "61.8%", "60.7%"],
-                        ["60.8 → 34.3 °C", "64.5%", "63.0%"],
-                        ["58.6 → 34.2 °C", "62.5%", "61.1%"],
-                    ],
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "The corrected formula says the change would help a little, by less than 0.3 points. The package formula says it would hurt, in all nine tests. The loss is small, "
-                        "under 2 points, and nobody ran that second experiment. But the direction is wrong. This is the same question as before, asked "
-                        "of a machine someone built: what must never happen?"
-                    ),
-                    "es": (
-                        "La fórmula corregida dice que el cambio ayudaría un poco, menos de 0.3 puntos. La del paquete dice que perjudicaría, en las nueve pruebas. La pérdida es pequeña, "
-                        "de menos de 2 puntos, y nadie hizo ese segundo experimento. Pero la dirección está mal. Es la misma pregunta de antes, hecha "
-                        "a una máquina que alguien construyó: ¿qué nunca debe pasar?"
+                        "Un enfriador pequeño de laboratorio, construido en la Universidad Autónoma del Estado de Morelos, en México, nos deja hacer una pregunta justa. Ahí el agua cruza una vez. Hazla pasar cuatro veces, en contra del aire, y no debería enfriar menos. La fórmula corregida dice que eso ayudaría un poco, menos de 0.3 puntos. La del paquete dice que perjudicaría, en las nueve pruebas de una tesis doctoral de 2019, por menos de 2 puntos. Nadie hizo ese segundo experimento, pero la dirección está mal."
                     ),
                 },
                 {
@@ -585,13 +528,13 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Often it matters little. When the air and the tube fluid carry similar amounts of heat, the package was within 1% "
+                        "Often it matters little. When the air carries between 0.8 and 1.5 times the heat per degree of the tube fluid, the package was within 1% "
                         "at the sizes we checked. The gap opens when the tube fluid carries far more, as with a strong water flow. "
                         "With 5 times the heat per degree, a design that must close 80% of the gap came out 14% larger than needed. "
                         "Ask for 90% and the package says no size will do. By our calculation, a size of 2.67 does it."
                     ),
                     "es": (
-                        "Muchas veces importa poco. Cuando el aire y el fluido del tubo llevan cantidades parecidas de calor, el paquete "
+                        "Muchas veces importa poco. Cuando el aire lleva entre 0.8 y 1.5 veces el calor por grado del fluido del tubo, el paquete "
                         "quedaba a menos de 1% en los tamaños que revisamos. La diferencia crece cuando el fluido lleva mucho más, como con "
                         "un flujo fuerte de agua. Con 5 veces el calor por grado, un diseño que debe cerrar 80% de la diferencia salía 14% "
                         "más grande de lo necesario. Pide 90% y el paquete dice que ningún tamaño alcanza. Según nuestro cálculo, un tamaño de 2.67 alcanza."
@@ -600,9 +543,7 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We know of no real cooler that was sized wrongly because of this, and we are not suggesting there is one. The error "
-                        "was in version 1.2.0 of the package on December 24, 2026. "
-                        "If you used this one function for four rows and four passes, it is worth running your case again."
+                        "We know of no real cooler that was sized wrongly because of this, and we are not suggesting there is one. The error was in version 1.2.0 of the package on December 24, 2026. If you used this one function for four rows and four passes, it is worth running your case again."
                     ),
                     "es": (
                         "No sabemos de ningún enfriador real mal dimensionado por esto, y no sugerimos que lo haya. El error estaba en la "
@@ -656,15 +597,6 @@ ESSAY: dict = {
                         "Con esa opción, un intercambiador casi sin superficie cierra 79.3% de la diferencia. La causa es pequeña: un paréntesis que se cierra en el lugar equivocado. "
                         "El propio manual del programa muestra la ecuación correcta y otro de sus archivos la tiene bien. Cuando los dos flujos llevan el mismo calor por grado, "
                         "el error se cancela y la respuesta es correcta."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "Three more settings of that function go wrong in narrower cases. One, for streams that run in opposite directions, gives 63.2% where the answer is 50.0%, but only when the two are exactly balanced. The other two jump straight to 100% when the exchanger is very large for its flow, where the answer can be 51.3%. Our Lean file works out the right share for three of the four settings from the heat balance. For the fourth, it shows that the manual's own equation never reaches 100%. The table comes from this one function, taken from version 26.2.0 and run alone."
-                    ),
-                    "es": (
-                        "Otras tres opciones de esa función fallan en casos más limitados. Una, para flujos en direcciones opuestas, da 63.2% donde la respuesta es 50.0%, pero solo cuando los dos están exactamente equilibrados. Las otras dos saltan directo a 100% cuando el intercambiador es muy grande para su flujo, donde la respuesta puede ser 51.3%. Nuestro archivo de Lean obtiene la parte correcta en tres de las cuatro opciones a partir del balance de calor. Para la cuarta, muestra que la ecuación del propio manual nunca llega a 100%. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
                     ),
                 },
                 {
@@ -730,10 +662,19 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "An essay does not repair a formula. The repair belongs in the program, where people will use it without reading this. In December 2026, ht was being downloaded about 100 thousand times a month, a count that includes automatic installs. A fourth program, RocketPy 1.14.0, places the air's force on elliptical rocket fins too far out: 52.9% of the way out from the body, where the balance point of the fin's area is at 42.4%. In the flight we simulated, with fins tilted half a degree, that changed how fast the rocket spun and not how high it climbed."
+                        "An essay does not repair a formula. The repair belongs in the program, where people will use it without reading this."
                     ),
                     "es": (
-                        "Un ensayo no repara una fórmula. La corrección debe ir en el programa, donde la gente la usará sin leer esto. En diciembre de 2026, ht se descargaba unas 100 mil veces al mes, una cifra que incluye instalaciones automáticas. Un cuarto programa, RocketPy 1.14.0, coloca demasiado lejos la fuerza del aire en las aletas elípticas de un cohete: a 52.9% de la distancia desde el cuerpo, cuando el punto de equilibrio del área de la aleta está a 42.4%. En el vuelo que simulamos, con aletas inclinadas medio grado, eso cambió qué tan rápido giraba el cohete y no qué tan alto subía."
+                        "Un ensayo no repara una fórmula. La corrección debe ir en el programa, donde la gente la usará sin leer esto."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "A fourth program joined the list while we were asking around. RocketPy 1.14.0 simulates the flight of small rockets. It places the air's force on elliptical fins too far out: 52.9% of the way out from the body. If each strip of fin lifts in proportion to its width, the usual assumption, the force acts at the balance point of the fin's area, 42.4%. In the flight we simulated, with fins tilted half a degree, that changed how fast the rocket spun and not how high it climbed."
+                    ),
+                    "es": (
+                        "Un cuarto programa se sumó a la lista mientras preguntábamos. RocketPy 1.14.0 simula el vuelo de cohetes pequeños. Coloca la fuerza del aire en las aletas elípticas demasiado lejos: a 52.9% de la distancia desde el cuerpo. Si cada franja de la aleta empuja en proporción a su ancho, que es el supuesto usual, la fuerza actúa en el punto de equilibrio del área, a 42.4%. En el vuelo que simulamos, con aletas inclinadas medio grado, eso cambió qué tan rápido giraba el cohete y no qué tan alto subía."
                     ),
                 },
                 {
@@ -852,6 +793,18 @@ ESSAY: dict = {
                     "en": "So pick a formula you rely on. Ask what it must never do. Then try to make it do that.",
                     "es": "Así que elige una fórmula en la que confíes. Pregúntate qué nunca debería hacer. Luego intenta que lo haga.",
                 },
+                {
+                    "type": "link",
+                    "url": "https://informatico.ai/essays/air-pressure-rises-as-you-climb/",
+                    "en": "Next, an answer your ears can check: The Code Where Air Pressure Rises as You Climb",
+                    "es": "Después, una respuesta que tus oídos pueden comprobar: El Código Donde la Presión del Aire Sube al Subir",
+                },
+                {
+                    "type": "link",
+                    "url": "https://informatico.ai/engineering/e18/",
+                    "en": "And a machine you may own one day: which loss should a heat pump fix first?",
+                    "es": "Y una máquina que quizá tengas algún día: ¿qué pérdida conviene arreglar primero en una bomba de calor?",
+                },
             ],
         },
     ],
@@ -871,10 +824,16 @@ ESSAY: dict = {
             "es": "Las pruebas del propio paquete siguen pasando con la corrección, una vez que se actualiza un número esperado que coincidía con la fórmula anterior.",
         },
         {
-            "label_en": "Limits of this page",
-            "label_es": "Límites de esta página",
-            "en": "This is a study of a formula, not design advice. Size real equipment with a qualified engineer and the maker's data.",
-            "es": "Este es el estudio de una fórmula, no una guía de diseño. Dimensiona equipo real con una persona ingeniera calificada y los datos del fabricante.",
+            "label_en": "Which side the water enters",
+            "label_es": "De qué lado entra el agua",
+            "en": "The paper's table for the dam does not say. If the water entered where the hot air arrives, our calculation says the air could close at most 83.8% of the gap. The rating is higher, so by that model it enters on the far side. The paper prints the corrected formula, so the package's slip is not in it.",
+            "es": "La tabla del artículo sobre la presa no lo dice. Si el agua entrara por donde llega el aire caliente, según nuestro cálculo el aire cerraría como máximo 83.8% de la diferencia. El dato nominal es mayor, así que según ese modelo entra por el lado opuesto. El artículo muestra la fórmula corregida, así que el error del paquete no está ahí.",
+        },
+        {
+            "label_en": "The other EnergyPlus settings",
+            "label_es": "Las otras opciones de EnergyPlus",
+            "en": "Three more go wrong in narrower cases. One, for streams that run in opposite directions, at size 1, gives 63.2% where the answer is 50.0%, and only when the two are exactly balanced. The other two jump straight to 100% when the exchanger is very large for its flow, where the answer can be 51.3%. Our Lean file works out the right share for three of the four settings from the heat balance. For the fourth, it shows that the manual's own equation never reaches 100%. The EnergyPlus table in the text comes from the exchanger's function alone, taken from version 26.2.0 and run by itself.",
+            "es": "Otras tres fallan en casos más limitados. Una, para flujos en direcciones opuestas, con tamaño 1, da 63.2% donde la respuesta es 50.0%, y solo cuando los dos están exactamente equilibrados. Las otras dos saltan directo a 100% cuando el intercambiador es muy grande para su flujo, donde la respuesta puede ser 51.3%. Nuestro archivo de Lean obtiene la parte correcta en tres de las cuatro opciones a partir del balance de calor. Para la cuarta, muestra que la ecuación del propio manual nunca llega a 100%. La tabla de EnergyPlus del texto sale de la función del intercambiador sola, tomada de la versión 26.2.0 y ejecutada aparte.",
         },
     ],
     "sources": [

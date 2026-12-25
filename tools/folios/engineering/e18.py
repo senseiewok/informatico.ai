@@ -30,12 +30,9 @@ FOLIO = {
     'category_code': 'E',
     'parent_folios': ['E.04', 'P.01'],
     'lineage_mode': 'CONTINUATION · Continues E.04 Heat Exchangers & P.01 Entropy Production',
-    'title': 'How Much Room Is Left? Heat Pumps, the Carnot Floor & the Loss You Fix First',
-    'subtitle': (
-        'By the simple sums on this page, a home heat pump uses about six times the least electricity physics allows '
-        'on a cool day. Three losses fill the space in between, and which one looks biggest depends on the order in '
-        'which you fix them.'
-    ),
+    'title': 'How Much Room Is Left? A Heat Pump and the Loss You Fix First',
+    'subtitle': "To give a room ten units of heat on a cool day, a plain electric heater uses ten units of electricity, a typical heat pump about three, and physics allows about half a unit. In this page's simple model three losses fill that space, and which one looks biggest depends on the order in which you fix them.",
+
     'date_published': '2026-12-23',
     'date_redated': '2026-12-23',
     'current_edition': 'REV 1.0',
@@ -81,15 +78,14 @@ FOLIO = {
             'three savings add to the same W − W_min = 2.487. The single savings do not stay put. Cooling the water '
             'to 20 °C saves 1.440 if done first and 0.746 if done last. Perfecting the machine saves 1.499 first and '
             '0.512 last. In three orders water ranks first; in the other three the machine does. The verifier repeats '
-            'this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them.'
+            'this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them. That is the multiplication at work: whichever of the two you fix first usually looks bigger.'
         ),
         (
             'Stage 4 (An Independent Ledger and What Would Show It Is Wrong): Entropy gives a second route. Multiply '
             'T_o by the entropy made in each part and the pieces are water 0.746, machine 1.532, and gaps 0.209, '
-            'which also add to 2.487. Hypothesis (Tier T1–T2): in a steady machine with these three losses, the size '
+            'which also add to 2.487. What we claim: in a steady machine with these three losses, the size '
             'of each saving depends on repair order, and at many settings so does which loss ranks first. It fails if '
-            '(1) the orders or the ledger do not close, (2) a measured machine departs from a constant η over this '
-            'range, which real compressors do to some degree, or (3) defrosting, pumps, or on-off cycling take a '
+            '(1) the orders or the ledger do not close, (2) measured losses turn out to add, not multiply, so that the machine\'s waste does not grow with the lift, or (3) defrosting, pumps, or on-off cycling take a '
             'large share, since none is modeled.'
         ),
     ],
@@ -209,6 +205,8 @@ LONGFORM_DATA = {
         'page, a typical home machine uses about six times that floor. Where does the rest go? Each loss can be '
         'named, yet the biggest one changes with the order in which you fix them.'
     ),
+    'why_it_matters': 'People spend money on the biggest loss. In this model the same heat pump has two, depending on which you fix first.',
+    'toy_after_bridge': True,
     'act1_plain_bridge': (
         'In plain words, a heat pump is a fridge turned around. It gathers warmth from cold outdoor air and '
         'passes it, hotter, to the water in your radiators. Suppose a room needs ten units of heat while it is '
@@ -221,13 +219,10 @@ LONGFORM_DATA = {
         'stored hot tap water.'
     ),
     'act1_body': (
-        'The papers behind this page play different parts. Iain Staffell, Dan Brett, Nigel Brandon, and Adam Hawkes '
-        '(2012, DOI 10.1039/c2ee22653g) reviewed domestic heat pumps; we read the abstract only. Manuel Lämmle and '
-        'colleagues (2023, DOI 10.1002/ente.202300379) measured heat pumps in existing homes, and we read much of '
+        'What do real homes show? Manuel Lämmle and colleagues (2023, DOI 10.1002/ente.202300379) measured heat pumps in existing homes, and we read much of '
         'that paper. Among the 58 systems they re-examined, the median air-source machine delivered 3.3 units of '
         'room heat per unit of electricity over a year. Homes with radiators had a median of 3.2 and homes with '
-        'floor heating 4.2, which the authors put down mainly to water temperature: 38.9 °C on average for radiators '
-        'and 33.2 °C for floors.'
+        'floor heating 4.2, which the authors put down mainly to water temperature: 38.9 °C on average for radiators and 33.2 °C for floors. For a wider view, Iain Staffell, Dan Brett, Nigel Brandon, and Adam Hawkes (2012, DOI 10.1039/c2ee22653g) reviewed domestic heat pumps; we read the abstract only.'
         '\n\n'
         'Simon Jurkschat and colleagues (2023, DOI 10.3390/en16217352) studied measurements from 100 apartment '
         'buildings and concluded that supply temperatures could often come down without cooling the rooms. The '
@@ -249,10 +244,8 @@ LONGFORM_DATA = {
         'nearly tie, at 1.10 for water and 1.01 for the machine. So the useful question is not which loss is '
         'biggest. It is which fix you can make next, and what it saves from where you stand today.'
     ),
-    'pullquote': (
-        '"Often there is no single biggest loss. What counts is the next fix, and what it saves from where you '
-        'stand today."'
-    ),
+    'pullquote': '"In this model there is often no single biggest loss. What counts is the next fix, and what it saves from where you stand today."',
+
     'chronology': [
         (
             '1824',
@@ -374,8 +367,7 @@ LONGFORM_DATA = {
         'set by salt; Elimelech and Phillip (2011, DOI 10.1126/science.1200488, abstract only) review how far it '
         'can fall. In our own ideal sum, for seawater at an assumed 27 bar of osmotic pressure with half of it '
         'recovered, the limit is 1.04 kWh per cubic meter. One single push at full pressure takes 1.50, even with '
-        'perfect pumps and all the pressure in the leftover brine recovered. Two stages take 1.24 and four take '
-        '1.14. Splitting one big step into small ones buys back most of the waste. Computing has a floor as well. '
+        'perfect pumps and all the pressure in the leftover brine recovered. Two stages, split at the best point, take 1.24, and four take 1.14. Splitting one big step into small ones buys back most of the waste. Computing has a floor as well. '
         'Bérut and colleagues (2012, DOI 10.1038/nature10872, abstract only) erased one bit held by a tiny bead '
         'and saw the heat released approach the predicted minimum when they went slowly.'
         '\n\n'
@@ -527,16 +519,11 @@ META_3D = (
 
 ES_TRANSLATION = {
     # Show the plain slider guide in Spanish too, not the technical digest (see build_longform_folios.py).
-    'title_es': '¿Cuánto margen queda? Bombas de calor, el piso de Carnot y la pérdida que arreglas primero',
-    'subtitle_es': (
-        'Según las cuentas sencillas de esta página, una bomba de calor doméstica usa unas seis veces la electricidad '
-        'mínima que permite la física en un día fresco. Tres pérdidas llenan ese espacio, y cuál parece la mayor '
-        'depende del orden en que las arregles.'
-    ),
-    'why_es': (
-        'Como una bomba de mano sobre un pozo, cada grado extra de subida cuesta trabajo, y una máquina oxidada cobra '
-        'de más por cada uno.'
-    ),
+    'title_es': '¿Cuánto margen queda? Una bomba de calor y la pérdida que arreglas primero',
+    'subtitle_es': 'Para darle diez unidades de calor a un cuarto en un día fresco, un calentador eléctrico común usa diez unidades de electricidad, una bomba de calor típica cerca de tres, y la física permite más o menos media unidad. En el modelo sencillo de esta página, tres pérdidas llenan ese espacio, y cuál parece la mayor depende del orden en que las arregles.',
+
+    'why_es': 'La gente gasta dinero en la pérdida mayor. En este modelo la misma bomba de calor tiene dos, según cuál arregles primero.',
+
     'bridge_es': 'Continúa E.04 y P.01: una explicación de un modelo simplificado, no es un método de diseño.',
     'plain_es': (
         'En palabras sencillas, una bomba de calor es un refrigerador puesto al revés. Junta calor del aire frío '
@@ -573,13 +560,11 @@ ES_TRANSLATION = {
         'según el orden en que las arregles.'
     ),
     'act1_body_es': (
-        'Los artículos detrás de esta página cumplen papeles distintos. Iain Staffell, Dan Brett, Nigel Brandon y Adam '
-        'Hawkes (2012, DOI 10.1039/c2ee22653g) revisaron las bombas de calor domésticas; solo leímos el resumen. '
-        'Manuel Lämmle y colegas (2023, DOI 10.1002/ente.202300379) midieron bombas de calor en viviendas existentes, '
+        '¿Qué muestran las casas reales? Manuel Lämmle y colegas (2023, DOI 10.1002/ente.202300379) midieron bombas de calor en viviendas existentes, '
         'y leímos buena parte de ese artículo. Entre los 58 sistemas que volvieron a examinar, el equipo de aire '
         'mediano entregó 3.3 unidades de calor por unidad de electricidad a lo largo de un año. Las casas con '
         'radiadores tuvieron una mediana de 3.2 y las de piso radiante, 4.2; el grupo lo atribuye sobre todo a la '
-        'temperatura del agua: 38.9 °C en promedio con radiadores y 33.2 °C con piso radiante.'
+        'temperatura del agua: 38.9 °C en promedio con radiadores y 33.2 °C con piso radiante. Para una mirada más amplia, Iain Staffell, Dan Brett, Nigel Brandon y Adam Hawkes (2012, DOI 10.1039/c2ee22653g) revisaron las bombas de calor domésticas; solo leímos el resumen.'
         '\n\n'
         'Simon Jurkschat y colegas (2023, DOI 10.3390/en16217352) estudiaron mediciones de 100 edificios de '
         'departamentos y concluyeron que muchas veces se podría bajar la temperatura del agua sin enfriar los cuartos. '
@@ -601,10 +586,8 @@ ES_TRANSLATION = {
         'los seis órdenes casi empatan: 1.10 para el agua y 1.01 para la máquina. Así que la pregunta útil no es cuál '
         'pérdida es la mayor. Es qué arreglo puedes hacer ahora y cuánto ahorra desde donde estás hoy.'
     ),
-    'pullquote_es': (
-        '"Muchas veces no hay una sola pérdida mayor. Lo que cuenta es el siguiente arreglo, y lo que ahorra '
-        'desde donde estás hoy."'
-    ),
+    'pullquote_es': '"En este modelo, muchas veces no hay una sola pérdida mayor. Lo que cuenta es el siguiente arreglo, y lo que ahorra desde donde estás hoy."',
+
     'act2_analogy_es': (
         'Mueve la palanca de una vieja bomba de mano sobre el pozo de un pueblo. Cada cubeta debe subir desde el agua '
         'hasta la salida, así que un pozo más hondo pide más esfuerzo. Ahora pon la salida un metro más arriba de lo '
@@ -674,7 +657,7 @@ ES_TRANSLATION = {
         'revisan cuánto puede bajar. En nuestra propia cuenta ideal, para agua de mar con una presión osmótica '
         'supuesta de 27 bar y la mitad recuperada, el límite es 1.04 kWh por metro cúbico. Un solo empujón a toda '
         'presión usa 1.50, aun con bombas perfectas y si se recupera toda la presión de la salmuera que sobra. '
-        'Dos etapas usan 1.24 y cuatro usan 1.14. Partir un paso grande en pasos pequeños recupera la mayor parte '
+        'Dos etapas, repartidas en el mejor punto, usan 1.24 y cuatro usan 1.14. Partir un paso grande en pasos pequeños recupera la mayor parte '
         'del desperdicio. La computación también tiene un piso. Bérut y colegas (2012, DOI 10.1038/nature10872, '
         'solo el resumen) borraron un bit guardado en una esfera diminuta y vieron que el calor liberado se '
         'acercaba al mínimo previsto cuando iban despacio.'
@@ -723,15 +706,15 @@ ES_TRANSLATION = {
             'ahorros suman la misma W − W_min = 2.487. Los ahorros sueltos no se quedan quietos. Bajar el agua a 20 °C '
             'ahorra 1.440 si va primero y 0.746 si va al final. Perfeccionar la máquina ahorra 1.499 primero y 0.512 al '
             'final. En tres órdenes gana el agua; en los otros tres, la máquina. El verificador repite esto en 1,116 '
-            'ajustes de grados enteros y encuentra ese mismo reparto de tres a tres en 733.'
+            'ajustes de grados enteros y encuentra ese mismo reparto de tres a tres en 733. Es la multiplicación en acción: el que arreglas primero de los dos suele verse mayor.'
         ),
         (
             'Etapa 4 (Una Cuenta Aparte y Qué Mostraría que Está Mal): La entropía da un segundo camino. Multiplica '
             'T_o por la entropía creada en cada parte y salen 0.746 para el agua, 1.532 para la máquina y 0.209 para '
-            'los saltos, que también suman 2.487. Hipótesis (Nivel T1–T2): en una máquina estable con estas tres '
+            'los saltos, que también suman 2.487. Lo que afirmamos: en una máquina estable con estas tres '
             'pérdidas, el tamaño de cada ahorro depende del orden de arreglo, y en muchos ajustes también depende '
-            'cuál pérdida queda primero. Falla si (1) los órdenes o la cuenta no cierran, (2) una máquina medida se '
-            'aparta de una η constante en este rango, algo que los compresores reales hacen en cierto grado, o (3) el '
+            'cuál pérdida queda primero. Falla si (1) los órdenes o la cuenta no cierran, (2) las pérdidas '
+            'medidas resultan sumarse y no multiplicarse, de modo que el desperdicio de la máquina no crece con la subida, o (3) el '
             'deshielo, las bombas de agua o los arranques y paros toman una parte grande, pues no están en el modelo.'
         ),
     ],
@@ -808,3 +791,132 @@ ES_TRANSLATION = {
         ),
     },
 }
+
+# Plain chapters in place of the shared template sentences, which do not describe this folio (see build_longform_folios.py).
+PLAIN_SPINE = {'en': {'i1': ['The page compares two machines that do the same job. Both keep a room at 20 °C while it is 5 °C outside, and both deliver ten units '
+               'of heat. One is typical. The other is as good as physics allows. Everything between them is loss, and the model gives it three '
+               'names: water hotter than the room, heat exchangers that need a push, and waste inside the machine.',
+               'The model leaves a lot out. It has no frost on the outdoor coil, no pumps, no stopping and starting, and no tank of hot tap water. '
+               'It also assumes that the machine reaches half of the ideal and that the exchangers need gaps of 2 and 6 degrees. Change those '
+               'assumptions and the numbers change. The pattern stays: when losses multiply, what one fix is worth depends on the fixes already '
+               'made.'],
+        'stage': ['Change the room or the weather and the floor moves. If the outdoor air were as warm as the room, the floor would be zero.',
+                  "Notice that the machine's half applies to the whole lift. That is why its waste grows when the water runs hotter.",
+                  'The savings from fixing each loss first add to 3.42, more than the 2.49 there is to save. Both numbers are right. They answer '
+                  'different questions.',
+                  'The two routes use different sums, so a slip in one should show up as a disagreement. The checker compares them over a grid of '
+                  'water and outdoor temperatures.'],
+        'ii1': ['Read the rule from left to right. Q is the heat the room receives. The difference between the hot and the cold temperature is the '
+                'lift, counted from the cold fluid outdoors to the hot fluid indoors. Multiply the heat by the lift, divide by the hot temperature in kelvins, and you have the electricity an ideal machine would need for that lift. Divide by η, the share of the ideal the real machine reaches, and you have '
+                'what the meter shows.',
+                'The next part is the floor. It uses the room and the outdoor air themselves, with no gaps and a perfect machine. The last part says '
+                'what lies between the two: the outdoor temperature multiplied by the entropy made along the way.'],
+        'ii2': 'The argument takes four steps. You can follow each one with a pocket calculator, and the script that comes with this page recomputes '
+               'the numbers:',
+        'ii3': ['The skill file that comes with this page asks anyone who reuses it, person or AI, to keep five rules:',
+                'The checker tests the numbers, not the judgment. We planted three mistakes in it, one at a time, to see that it fails when it '
+                'should.'],
+        'ii4': '<strong>What the two tests show:</strong> take one loss away and another can be worth a different amount. A chart that gives each '
+               'loss one fixed slice cannot show that.',
+        'iii2': 'Set the water to 45 °C and the outdoor air to 5 °C. The table shows what the model gives there. The last line says the ranking '
+                'depends on the order because, out of six orders, water comes first in three and the machine in the other three.',
+        'iv3': ['The same trap waits wherever losses multiply instead of add. Before you trust a chart of losses, ask in what order it removed them. '
+                'Another page asks a heat exchanger a question just as plain, whether more tube can ever cool less: <a '
+                'href="https://informatico.ai/essays/bigger-cooler-cools-less/">The Cooler That Got Worse as It Got Bigger</a>.',
+                '<strong>About this edition:</strong> {rev}'],
+        'labels': [('Classical Obstruction &amp; Structural Boundary', 'What We Compare, and What We Leave Out'),
+                   ('Formal Problem Statement, State-Space Manifold &amp; Governing Operator', 'The Rule in One Line'),
+                   ('Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)', 'The Argument in Four Steps'),
+                   ('Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds', 'Five Rules for Using These Numbers'),
+                   ('Counterfactual Axiom-Knockout &amp; Singular Boundary Anatomy', 'What If One Loss Disappeared?'),
+                   ('Worked Numerical Verification &amp; Reference Telemetry Benchmark', 'Check the Numbers'),
+                   ('Cross-Disciplinary Continuum &amp; Systems Transfer', 'Where Else This Happens'),
+                   (' Derivation &amp; State Transition', ''),
+                   ('CANONICAL GOVERNING OPERATOR', 'THE RULE BEHIND THIS PAGE'),
+                   ('Observable / Proof Metric', 'What Is Measured'),
+                   ('<strong>Formal Stage Mechanism:</strong> ', ''),
+                   ('Primary Counterfactual Knockout', 'First test'),
+                   ('Secondary Coupling &amp; Regime Boundary', 'Second test'),
+                   ('<strong>Invariant E.18-R', '<strong>Rule R')]},
+ 'es': {'i1': ['Esta página compara dos máquinas que hacen el mismo trabajo. Las dos mantienen un cuarto a 20 °C mientras afuera hay 5 °C, y las dos '
+               'entregan diez unidades de calor. Una es típica. La otra es tan buena como permite la física. Todo lo que hay entre ellas es pérdida, '
+               'y el modelo le da tres nombres: agua más caliente que el cuarto, intercambiadores que necesitan un empujón y desperdicio dentro de '
+               'la máquina.',
+               'El modelo deja mucho fuera. No tiene escarcha en el serpentín de afuera, ni bombas de agua, ni arranques y paros, ni un tanque de '
+               'agua caliente para la llave. También supone que la máquina alcanza la mitad del ideal y que los intercambiadores necesitan saltos de '
+               '2 y 6 grados. Cambia esos supuestos y cambian los números. El patrón se queda: cuando las pérdidas se multiplican, lo que vale un '
+               'arreglo depende de los arreglos que ya hiciste.'],
+        'stage': ['Cambia el cuarto o el clima y el piso se mueve. Si el aire de afuera estuviera tan tibio como el cuarto, el piso sería cero.',
+                  'Fíjate en que el factor de un medio de la máquina se aplica a toda la subida. Por eso su desperdicio crece cuando el agua corre más caliente.',
+                  'Los ahorros de arreglar cada pérdida primero suman 3.42, más que los 2.49 que hay por ahorrar. Los dos números son correctos. '
+                  'Responden preguntas distintas.',
+                  'Los dos caminos usan cuentas distintas, así que un error en uno debería notarse como un desacuerdo. El verificador los compara en '
+                  'una cuadrícula de temperaturas del agua y del exterior.'],
+        'ii1': ['Lee la regla de izquierda a derecha. Q es el calor que recibe el cuarto. La diferencia entre la temperatura caliente y la fría es '
+                'la subida, contada desde el fluido frío de afuera hasta el fluido caliente de adentro. Multiplica el calor por la subida, divide entre la temperatura caliente en kelvins, y tienes la electricidad que necesitaría una máquina ideal para esa subida. Divide entre η, la fracción del ideal que '
+                'alcanza la máquina real, y tienes lo que marca el medidor.',
+                'La siguiente parte es el piso. Usa el cuarto y el aire exterior mismos, sin saltos y con una máquina perfecta. La última parte dice '
+                'qué hay entre los dos: la temperatura exterior multiplicada por la entropía creada en el camino.'],
+        'ii2': 'El argumento tiene cuatro pasos. Puedes seguir cada uno con una calculadora de bolsillo, y el programa que acompaña a esta página '
+               'recalcula los números:',
+        'ii3': ['El archivo de skill que acompaña a esta página le pide a quien lo reutilice, persona o IA, que respete cinco reglas:',
+                'El verificador revisa los números, no el criterio. Le plantamos tres errores, uno a la vez, para ver que falla cuando debe.'],
+        'ii4': '<strong>Lo que muestran las dos pruebas:</strong> quita una pérdida y otra puede valer una cantidad distinta. Una gráfica que le da '
+               'a cada pérdida una sola rebanada fija no puede mostrar eso.',
+        'iii2': 'Pon el agua a 45 °C y el aire exterior a 5 °C. La tabla muestra lo que da el modelo ahí. La última línea dice que la clasificación '
+                'depende del orden porque, de seis órdenes, el agua va primero en tres y la máquina en los otros tres.',
+        'iv3': ['La misma trampa espera donde las pérdidas se multiplican en lugar de sumarse. Antes de confiar en una gráfica de pérdidas, pregunta '
+                'en qué orden las quitó. Otra página le hace a un intercambiador de calor una pregunta igual de sencilla, si más tubo puede enfriar '
+                'menos: <a href="https://informatico.ai/es-mx/essays/bigger-cooler-cools-less/">El Enfriador Que Empeoraba al Crecer</a>.',
+                '<strong>Sobre esta edición:</strong> {rev}'],
+        'labels': [('Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural', 'Qué Comparamos y Qué Dejamos Fuera'),
+                   ('Enunciado Formal, Variedad de Espacio de Estados y Operador Gobernante', 'La Regla en una Línea'),
+                   ('Descomposici&oacute;n Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)', 'El Argumento en Cuatro Pasos'),
+                   ('Invariantes de Verificaci&oacute;n Determinista, Escalamiento Dimensional y Cotas de Estabilidad',
+                    'Cinco Reglas para Usar Estos Números'),
+                   ('An&aacute;lisis Contrafactual de Supresi&oacute;n de Axiomas y Anatom&iacute;a de Frontera Singular',
+                    '¿Y Si Desapareciera una Pérdida?'),
+                   ('Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia', 'Revisa los Números'),
+                   ('Transferencia Interdisciplinaria de Sistemas y Continuo', 'Dónde Más Pasa Esto'),
+                   ('Derivaci&oacute;n y Transici&oacute;n de Estado &middot; ', ''),
+                   ('OPERADOR GOBERNANTE CAN&Oacute;NICO', 'LA REGLA DETRÁS DE ESTA PÁGINA'),
+                   ('Observable / M&eacute;trica de Prueba', 'Qué Se Mide'),
+                   ('<strong>Mecanismo formal de la etapa:</strong> ', ''),
+                   ('Supresi&oacute;n contrafactual primaria', 'Primera prueba'),
+                   ('Acoplamiento secundario y frontera de r&eacute;gimen', 'Segunda prueba'),
+                   ('<strong>Invariante E.18-R', '<strong>Regla R')]}}
+
+# Template labels to replace anywhere on the page, in both languages.
+PLAIN_SPINE['page'] = [('Frontier discovery', 'What this page shows'),
+ ('Descubrimiento de frontera', 'Lo que muestra esta página'),
+ ('2 · TWO COMPETING FORCES', '2 · TWO TEMPERATURES YOU CAN CHANGE'),
+ ('2 · DOS FUERZAS EN COMPETENCIA', '2 · DOS TEMPERATURAS QUE PUEDES CAMBIAR'),
+ ('3 · CRITICAL TIPPING POINT', '3 · THE QUESTION'),
+ ('3 · UMBRAL CRÍTICO DE FASE', '3 · LA PREGUNTA'),
+ ('STABLE / NOMINAL REGIME', 'SAME LOSS FIRST IN EVERY ORDER'),
+ ('RÉGIMEN ESTABLE / NOMINAL', 'LA MISMA PÉRDIDA PRIMERO EN TODOS LOS ÓRDENES'),
+ ('CRITICAL BREAKDOWN REGIME', 'FIRST PLACE DEPENDS ON THE ORDER'),
+ ('RÉGIMEN DE RUPTURA CRÍTICA', 'EL PRIMER LUGAR DEPENDE DEL ORDEN'),
+ ('sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly',
+  'leads to the two temperatures you can change (center) and to the question of whether the ranking survives a new order (right), which you can test'),
+ ('pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente',
+  'lleva a las dos temperaturas que puedes cambiar (centro) y a la pregunta de si la clasificación resiste otro orden (derecha), que puedes probar'),
+ ('VISUAL INTUITION BRIDGE → GOVERNING OPERATOR', 'FROM THE PICTURE TO THE RULE'),
+ ('PUENTE DE INTUICIÓN VISUAL → OPERADOR GOBERNANTE', 'DEL DIBUJO A LA REGLA'),
+ ('Acto I — Historia humana y punto de inflexi&oacute;n (E.18)', 'Acto I — Una perilla, un radiador y un piso que nadie puede perforar'),
+ ('Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante (E.18)',
+  'Acto II — Cómo funciona: una bomba de mano, tres subidas de más y una suma incómoda'),
+ ('Acto IV — Potencial humano + IA y transferencia entre escalas (E.18)', 'Acto IV — Otros pisos, límites honestos y hasta dónde llega esto'),
+ ('Live parameter coupling:', 'Drag this number:'),
+ ('Acoplamiento en vivo:', 'Arrastra este número:'),
+ ('under governing law', 'It feeds this rule:'),
+ ('bajo la ley gobernante', 'Alimenta esta regla:'),
+ ('Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:', 'Los números:'),
+ ('no asesoría médica', 'no es asesoría profesional'),
+ ('<strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de '
+  'conservación y radar polar) permiten explorar los umbrales críticos directamente en el navegador.',
+  '<strong>Acto III — Laboratorio:</strong> dos deslizadores, el del agua y el del aire exterior, muestran la electricidad, el piso y cuál pérdida queda primero en cada '
+  'orden.')]
+PLAIN_SPINE['headline_es'] = 'La misma bomba de calor tiene dos pérdidas mayores, según cuál arregles primero'
+
+LONGFORM_DATA['plain_spine'] = PLAIN_SPINE

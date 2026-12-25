@@ -70,6 +70,8 @@ ESSAY: dict = {
     ),
     "title_en": "The Code Where Air Pressure Rises as You Climb",
     "title_es": "El Código Donde la Presión del Aire Sube al Subir",
+    "series_en": "One of three stories about answers that must never happen: a cooler, a satellite, a mountain.",
+    "series_es": "Una de tres historias sobre respuestas que nunca deberían pasar: un enfriador, un satélite, una montaña.",
     "standfirst_en": (
         "Drive from the beach to the mountains and your ears pop, because the air is getting thinner. In one published program, the same trip "
         "makes the air thicker. We followed that one line of code into satellite maps of water, and then asked a barometer in Mexico City."
@@ -129,8 +131,8 @@ ESSAY: dict = {
                     "label_en": "Air pressure at a height",
                     "label_es": "La presión del aire a cierta altura",
                     "formula": "p = p₀ (1 − L h / T)^n",
-                    "note_en": "p₀ is the pressure at the sea, h the height, L how fast the air cools as you go up, T the air temperature where you are, in kelvin, and n a fixed number, about 5.26. It is an approximation: at the four stations below it lands within 5 hectopascals. With T above zero, the bracket shrinks as you climb. With T below zero, it grows. At h = 0 the temperature drops out and both give p₀.",
-                    "note_es": "p₀ es la presión al nivel del mar, h la altura, L qué tan rápido se enfría el aire al subir, T la temperatura del aire donde estás, en kelvin, y n un número fijo, cerca de 5.26. Es una aproximación: en las cuatro estaciones de abajo queda a menos de 5 hectopascales. Con T mayor que cero, el paréntesis se encoge al subir. Con T menor que cero, crece. En h = 0 la temperatura desaparece y las dos dan p₀.",
+                    "note_en": "p₀ is the pressure at the sea, h the height, L how fast the air cools as you go up, T a temperature in kelvin, and n a fixed number, about 5.26. This is the form the code uses, with T the air temperature where you are; textbooks start from the temperature at the sea. It is an approximation: at the four stations below it lands within 5 hectopascals. With T above zero, the bracket shrinks as you climb. With T below zero, it grows. At h = 0 the temperature drops out and both give p₀.",
+                    "note_es": "p₀ es la presión al nivel del mar, h la altura, L qué tan rápido se enfría el aire al subir, T una temperatura en kelvin, y n un número fijo, cerca de 5.26. Esta es la forma que usa el código, con T como la temperatura del aire donde estás; los libros parten de la temperatura al nivel del mar. Es una aproximación: en las cuatro estaciones de abajo queda a menos de 5 hectopascales. Con T mayor que cero, el paréntesis se encoge al subir. Con T menor que cero, crece. En h = 0 la temperatura desaparece y las dos dan p₀.",
                 },
             ],
         },
@@ -162,7 +164,7 @@ ESSAY: dict = {
                     "rows": [
                         [("Savannah, Georgia, 9 m", "Savannah, Georgia, 9 m"), "1016", "1012", "1015"],
                         [("Denver airport, 1647 m", "Aeropuerto de Denver, 1647 m"), "840", "838", "1270"],
-                        [("Mexico City, 2303 m", "Ciudad de México, 2303 m"), "774", "774", "1380"],
+                        [("Mexico City station, 2303 m", "Estación en la Ciudad de México, 2303 m"), "774", "774", "1380"],
                         [("Toluca, 2720 m", "Toluca, 2720 m"), "739", "734", "1452"],
                     ],
                 },
@@ -202,12 +204,21 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
+                        "Another of the four has its own copy of the pressure formula, and that copy is correct. A mistake like this says little about the people. It says something about where we all test."
+                    ),
+                    "es": (
+                        "Otro de los cuatro tiene su propia copia de la fórmula de la presión, y esa copia está bien. Un error así dice poco de las personas. Dice algo de dónde hacemos todos las pruebas."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
                         "NASA publishes the maps, the ingredients and the code, which is the only reason anyone can do what comes next. We ran the model again from the published ingredients. "
                         "With the code as it was, we got NASA's own file back at every one of 8.3 million cloud-free readings over land, to within 0.00001 millimeters a day. Then we made two corrections, to this line and to a second spot explained below, and changed nothing else."
                     ),
                     "es": (
                         "La NASA publica los mapas, los ingredientes y el código, y es la única razón por la que alguien puede hacer lo que sigue. Volvimos a correr el modelo con los ingredientes publicados. "
-                        "Con el código tal como estaba, recuperamos el archivo de la NASA en cada una de los 8.3 millones de lecturas sin nubes sobre tierra, con menos de 0.00001 milímetros al día de diferencia. Luego hicimos dos correcciones, en esta línea y en otro punto que explicamos más abajo, y no cambiamos nada más."
+                        "Con el código tal como estaba, recuperamos el archivo de la NASA en los 8.3 millones de lecturas sin nubes sobre tierra, con menos de 0.00001 milímetros al día de diferencia. Luego hicimos dos correcciones, en esta línea y en otro punto que explicamos más abajo, y no cambiamos nada más."
                     ),
                 },
                 {"type": "swipe_map"},
@@ -329,13 +340,11 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "The code's mountain pressure is wrong; three barometers in high places say so. Whether the corrected map is closer to the real water loss is a separate question, and we cannot answer it. "
-                        "The project keeps a table of ground towers that measure water leaving the land. Against that table, this model's typical error goes from 106.1 to 110.9 watts per square meter with both corrections, slightly worse. "
-                        "The error of the four models together goes from 93.0 to 92.3, slightly better. Something else in the model may also be off."
+                        "The project keeps a table of ground towers that measure water leaving the land. Against that table, this model's typical error gets slightly worse with both corrections (106.1 to 110.9, in the table's units), and the error of the four models together gets slightly better (93.0 to 92.3). Something else in the model may also be off."
                     ),
                     "es": (
                         "La presión que da el código en la montaña está mal; tres barómetros en lugares altos lo dicen. Si el mapa corregido se acerca más a la pérdida real de agua es otra pregunta, y no la podemos contestar. "
-                        "El proyecto tiene una tabla de torres en tierra que miden el agua que sale del suelo. Contra esa tabla, el error típico de este modelo pasa de 106.1 a 110.9 watts por metro cuadrado con las dos correcciones, un poco peor. "
-                        "El error de los cuatro modelos juntos pasa de 93.0 a 92.3, un poco mejor. Quizá otra cosa del modelo tampoco cuadra."
+                        "El proyecto tiene una tabla de torres en tierra que miden el agua que sale del suelo. Contra esa tabla, el error típico de este modelo empeora un poco con las dos correcciones (de 106.1 a 110.9, en las unidades de la tabla), y el de los cuatro modelos juntos mejora un poco (de 93.0 a 92.3). Quizá otra cosa del modelo tampoco cuadra."
                     ),
                 },
                 {
@@ -415,12 +424,6 @@ ESSAY: dict = {
             "label_es": "Un milímetro de agua",
             "en": "One millimeter a day means one liter of water leaving every square meter of land.",
             "es": "Un milímetro al día quiere decir un litro de agua que sale de cada metro cuadrado de suelo.",
-        },
-        {
-            "label_en": "Right next door",
-            "label_es": "Justo al lado",
-            "en": "Another of the four models has its own copy of the pressure formula, and that copy is correct. A mistake like this says little about the people. It says something about where we all test.",
-            "es": "Otro de los cuatro modelos tiene su propia copia de la fórmula de la presión, y esa copia está bien. Un error así dice poco de las personas. Dice algo de dónde hacemos todos las pruebas.",
         },
         {
             "label_en": "How the rerun was done",

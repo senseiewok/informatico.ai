@@ -77,6 +77,8 @@ ESSAY: dict = {
     ),
     "title_en": "The Satellite That Never Set",
     "title_es": "El Satélite Que Nunca Se Ocultaba",
+    "series_en": "One of three stories about answers that must never happen: a cooler, a satellite, a mountain.",
+    "series_es": "Una de tres historias sobre respuestas que nunca deberían pasar: un enfriador, un satélite, una montaña.",
     "standfirst_en": (
         "Ask a computer how high a satellite is in your sky, and it should sometimes say: it isn't there, it is on the other side of the "
         "Earth. One formula never said so. We asked a radio receiver at NASA's Goddard Space Flight Center who was right."
@@ -154,10 +156,8 @@ ESSAY: dict = {
                     "kicker_en": "Think of it this way",
                     "kicker_es": "Piénsalo así",
                     "paras": [(
-                        "A friend is somewhere in your building. You know the straight-line distance to them, and how far away they are along the floor. From those two numbers you can work out "
-                        "how steep the line to them is, but not whether to take the stairs up or down. The picture stops there: a satellite also moves.",
-                        "Una amiga está en algún lugar de tu edificio. Sabes a qué distancia está en línea recta y qué tan lejos queda a lo largo del piso. Con esos dos números puedes calcular "
-                        "qué tan empinada es la línea hacia ella, pero no si hay que subir o bajar las escaleras. Hasta ahí llega la comparación: un satélite además se mueve.",
+                        "A friend is somewhere in your building. You know how far away they are in a straight line, and how far you would walk across your own floor to stand directly above or below them. From those two numbers you can work out how steep the line to them is, but not whether to take the stairs up or down. The picture stops there: a satellite also moves.",
+                        "Una amiga está en algún lugar de tu edificio. Sabes qué tan lejos está en línea recta, y cuánto caminarías por tu propio piso para quedar justo arriba o abajo de ella. Con esos dos números puedes calcular qué tan empinada es la línea hacia ella, pero no si hay que subir o bajar las escaleras. Hasta ahí llega la comparación: un satélite además se mueve.",
                     )],
                 },
                 {
@@ -343,12 +343,12 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "In words: take any satellite above the ground, so that k (the R/d from before) is between 0 and 1. Take any angle g (the γ from before), from right overhead to the far side of the planet. "
-                        "Then the corrected formula gives exactly the angle whose sine is height divided by distance, which is what \"how high\" means here. A second theorem says the package's formula always gives the size of that angle without its sign. So it is right for every satellite above your horizon, and wrong for every one below it."
+                        "What the file settles: the package's formula is right for every satellite above your horizon, and wrong for every one below it. Two theorems say so. The first, shown above: take any satellite above the ground, so that k (the R/d from before) is between 0 and 1. Take any angle g (the γ from before), from right overhead to the far side of the planet. "
+                        "Then the corrected formula gives exactly the angle whose sine is height divided by distance, which is what \"how high\" means here. The second: the package's formula always gives the size of that angle without its sign."
                     ),
                     "es": (
-                        "En palabras: toma cualquier satélite por encima del suelo, de modo que k (el R/d de antes) esté entre 0 y 1. Toma cualquier ángulo g (el γ de antes), desde justo arriba hasta el otro lado del planeta. "
-                        "Entonces la fórmula corregida da exactamente el ángulo cuyo seno es altura entre distancia, que es lo que aquí significa \"qué tan alto\". Un segundo teorema dice que la fórmula del paquete siempre da el tamaño de ese ángulo sin su signo. Por eso acierta con todos los satélites sobre tu horizonte y falla con todos los que están debajo."
+                        "Lo que deja resuelto el archivo: la fórmula del paquete acierta con todos los satélites sobre tu horizonte y falla con todos los que están debajo. Lo dicen dos teoremas. El primero, el de arriba: toma cualquier satélite por encima del suelo, de modo que k (el R/d de antes) esté entre 0 y 1. Toma cualquier ángulo g (el γ de antes), desde justo arriba hasta el otro lado del planeta. "
+                        "Entonces la fórmula corregida da exactamente el ángulo cuyo seno es altura entre distancia, que es lo que aquí significa \"qué tan alto\". El segundo: la fórmula del paquete siempre da el tamaño de ese ángulo sin su signo."
                     ),
                 },
                 {
@@ -366,8 +366,8 @@ ESSAY: dict = {
             "id": "sec-matters",
             "short_en": "Who should care",
             "short_es": "A quién le importa",
-            "h2_en": "When It Matters, and When It Does Not",
-            "h2_es": "Cuándo Importa y Cuándo No",
+            "h2_en": "Who Needs to Know What Is Below the Horizon",
+            "h2_es": "A Quién Le Importa Lo Que Está Bajo el Horizonte",
             "blocks": [
                 {
                     "type": "p",
@@ -394,10 +394,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We do not know of any link or mission this has harmed. In December 2026 the package was downloaded about 25 thousand times a month, automatic installs included. We wrote a correction with tests. As of December 25, 2026, we have not sent it yet."
+                        "We do not know of any link or mission this has harmed. We wrote a correction with tests. As of December 25, 2026, we have not sent it yet."
                     ),
                     "es": (
-                        "No sabemos de ningún enlace o misión que esto haya dañado. En diciembre de 2026 el paquete se descargaba unas 25 mil veces al mes, contando instalaciones automáticas. Escribimos una corrección con pruebas. Al 25 de diciembre de 2026 todavía no la hemos enviado."
+                        "No sabemos de ningún enlace o misión que esto haya dañado. Escribimos una corrección con pruebas. Al 25 de diciembre de 2026 todavía no la hemos enviado."
                     ),
                 },
                 {
@@ -440,8 +440,14 @@ ESSAY: dict = {
                 {
                     "type": "link",
                     "url": "https://informatico.ai/essays/bigger-cooler-cools-less/",
-                    "en": "This page is a companion to a longer story: The Cooler That Got Worse as It Got Bigger",
-                    "es": "Esta página acompaña a una historia más larga: El Enfriador Que Empeoraba al Crecer",
+                    "en": "Another answer that should never happen: The Cooler That Got Worse as It Got Bigger",
+                    "es": "Otra respuesta que nunca debería pasar: El Enfriador Que Empeoraba al Crecer",
+                },
+                {
+                    "type": "link",
+                    "url": "https://informatico.ai/essays/air-pressure-rises-as-you-climb/",
+                    "en": "And one that is right only at sea level: The Code Where Air Pressure Rises as You Climb",
+                    "es": "Y una que acierta solo al nivel del mar: El Código Donde la Presión del Aire Sube al Subir",
                 },
             ],
         },
