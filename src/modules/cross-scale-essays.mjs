@@ -4304,14 +4304,47 @@ function pressGroup(root, attr, onPick) {
   }));
 }
 
+const SAFE_SWIPE_MAP_BASES = ["../../images/maps/", "../../../images/maps/"];
+const SAFE_SWIPE_PLACES = { june: "june", mexico: "mexico" };
+const SAFE_SWIPE_LAYERS = { pm: "pm", et: "et" };
+const SWIPE_VERSION_HEX_RE = /^[0-9a-f]{1,12}$/;
+
+export function sanitizeSwipeMapVersion(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!SWIPE_VERSION_HEX_RE.test(trimmed)) return "";
+  const parsed = Number.parseInt(trimmed, 16);
+  if (!Number.isSafeInteger(parsed) || parsed < 0) return "";
+  const padLen = Math.min(12, Math.max(1, trimmed.length));
+  return parsed.toString(16).padStart(padLen, "0");
+}
+
+export function buildSwipeMapImageHref(rawBase, rawPlace, rawLayer, index, rawVersion) {
+  const cleanBase = typeof rawBase === "string" ? rawBase.replace(/[^/]*$/, "") : "";
+  const safeBase = SAFE_SWIPE_MAP_BASES.find((p) => p === cleanBase);
+  const safePlace = typeof rawPlace === "string" && Object.hasOwn(SAFE_SWIPE_PLACES, rawPlace)
+    ? SAFE_SWIPE_PLACES[rawPlace]
+    : "";
+  const safeLayer = typeof rawLayer === "string" && Object.hasOwn(SAFE_SWIPE_LAYERS, rawLayer)
+    ? SAFE_SWIPE_LAYERS[rawLayer]
+    : "";
+  const safeIndex = index === 0 ? "0" : index === 1 ? "1" : "";
+  if (!safeBase || !safePlace || !safeLayer || !safeIndex) return "";
+  const safeVersion = sanitizeSwipeMapVersion(rawVersion);
+  return safeVersion
+    ? `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png?v=${safeVersion}`
+    : `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png`;
+}
+
 function initSwipeMap(root) {
   const svg = root.querySelector(".tp-swipe-svg");
   const range = root.querySelector("[data-sw-range]");
   const imgs = [0, 1].map((i) => root.querySelector(`[data-sw-img="${i}"]`));
   const pin = root.querySelector("[data-sw-pin]");
   const say = root.querySelector("[data-sw-read]");
-  const base = imgs[0].getAttribute("href").replace(/[^/]*$/, "");
-  const version = root.getAttribute("data-v");
+  const rawBase = (imgs[0].getAttribute("href") || "").replace(/[^/]*$/, "");
+  const base = SAFE_SWIPE_MAP_BASES.find((p) => p === rawBase) || "../../images/maps/";
+  const version = sanitizeSwipeMapVersion(root.getAttribute("data-v"));
   const dates = { june: ["ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026."], mexico: ["ECOSTRESS, November 27, 2019.", "ECOSTRESS, 27 de noviembre de 2019."] };
   const tops = { june: { pm: 8, et: 5 }, mexico: { pm: 6, et: 5 } };
   let place = "june";
@@ -4337,7 +4370,10 @@ function initSwipeMap(root) {
     range.setAttribute("aria-valuetext", isEs ? `${Math.round(p)} % como se publicó` : `${Math.round(p)}% as published`);
   };
   const load = () => {
-    imgs.forEach((im, i) => im.setAttribute("href", `${base}${place}-${layer}${i}.png?v=${version}`));
+    imgs.forEach((im, i) => {
+      const href = buildSwipeMapImageHref(base, place, layer, i, version);
+      if (href) im.setAttribute("href", href);
+    });
     const top = tops[place][layer];
     put(root.querySelector("[data-sw-top]"), `${top} mm a day or more`, `${top} mm al día o más`);
     put(root.querySelector("[data-sw-date]"), ...dates[place]);
@@ -4351,7 +4387,8 @@ function initSwipeMap(root) {
       if (asked) return;
       asked = true;
       try {
-        const res = await fetch(`${base}grid.json?v=${version}`);
+        const gridUrl = version ? `${base}grid.json?v=${version}` : `${base}grid.json`;
+        const res = await fetch(gridUrl);
         if (!res.ok) throw new Error(String(res.status));
         grid = await res.json();
       } catch {
@@ -4406,8 +4443,18 @@ function initSwipeMap(root) {
     read();
   });
   range.addEventListener("input", () => cut(Number(range.value)));
-  pressGroup(root, "data-sw-place", (v) => { place = v; load(); read(); });
-  pressGroup(root, "data-sw-layer", (v) => { layer = v; load(); read(); });
+  pressGroup(root, "data-sw-place", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_PLACES, v)) return;
+    place = SAFE_SWIPE_PLACES[v];
+    load();
+    read();
+  });
+  pressGroup(root, "data-sw-layer", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_LAYERS, v)) return;
+    layer = SAFE_SWIPE_LAYERS[v];
+    load();
+    read();
+  });
   window.addEventListener("tp-lang-change", () => cut(Number(range.value)));
   root.setAttribute("data-cs-ready", "true");
   cut(50);

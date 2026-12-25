@@ -74,6 +74,36 @@ class ES22VerifierParityTests(unittest.TestCase):
         names = {f"{p}-{m}{i}.png" for p in ("june", "mexico") for m in ("pm", "et") for i in (0, 1)} | {"grid.json"}
         self.assertEqual({f.name for f in maps.iterdir()}, names)
 
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_swipe_map_href_allowlist_and_xss_rejection(self) -> None:
+        lab = (ROOT / "src" / "modules" / "cross-scale-essays.mjs").as_uri()
+        code = (
+            f"const m = await import({json.dumps(lab)});"
+            "console.log(JSON.stringify({"
+            "en: m.buildSwipeMapImageHref('../../images/maps/june-pm0.png?v=cafa5d3c', 'june', 'pm', 0, 'cafa5d3c'),"
+            "es: m.buildSwipeMapImageHref('../../../images/maps/june-pm0.png?v=00ab12cd', 'mexico', 'et', 1, '00ab12cd'),"
+            "noVer: m.buildSwipeMapImageHref('../../images/maps/', 'june', 'et', 1, 'bad\"onload=alert(1)'),"
+            "badBase: m.buildSwipeMapImageHref('javascript:alert(1)/', 'june', 'pm', 0, 'cafa5d3c'),"
+            "badPlace: m.buildSwipeMapImageHref('../../images/maps/', '../etc/passwd', 'pm', 0, 'cafa5d3c'),"
+            "badLayer: m.buildSwipeMapImageHref('../../images/maps/', 'june', 'pm<svg>', 0, 'cafa5d3c'),"
+            "badIndex: m.buildSwipeMapImageHref('../../images/maps/', 'june', 'pm', 2, 'cafa5d3c'),"
+            "badVer: m.sanitizeSwipeMapVersion('cafa5d3c\"><svg onload=alert(1)>'),"
+            "leadZero: m.sanitizeSwipeMapVersion('0000cafe')"
+            "}));"
+        )
+        res = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        got = json.loads(res.stdout)
+        self.assertEqual(got["en"], "../../images/maps/june-pm0.png?v=cafa5d3c")
+        self.assertEqual(got["es"], "../../../images/maps/mexico-et1.png?v=00ab12cd")
+        self.assertEqual(got["noVer"], "../../images/maps/june-et1.png")
+        self.assertEqual(got["badBase"], "")
+        self.assertEqual(got["badPlace"], "")
+        self.assertEqual(got["badLayer"], "")
+        self.assertEqual(got["badIndex"], "")
+        self.assertEqual(got["badVer"], "")
+        self.assertEqual(got["leadZero"], "0000cafe")
+
 
 if __name__ == "__main__":
     unittest.main()
