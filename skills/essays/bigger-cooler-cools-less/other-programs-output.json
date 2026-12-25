@@ -29,20 +29,5 @@
       "180": 90.0
     },
     "downloads_last_month": 25324
-  },
-  "boinor": {
-    "version": "0.20.0",
-    "case": "Orbit.frozen, 1000 km, eccentricity 5e-4",
-    "inclination": 0.247
-  },
-  "pygasflow": {
-    "version": "1.4.1",
-    "case": "shock_angle_from_mach_cone_angle(6.0, 16.68191, 1.2), Mach number at the cone surface",
-    "mach_at_surface": 4.242252,
-    "inverse_function_gives": 4.779805
-  },
-  "nasa_page": {
-    "url": "https://www.grc.nasa.gov/www/k-12/airplane/oblique.html",
-    "printed": "cot(a) = tan(s) * [{((gam+1) * M^2)/(2 * M^2 * sin^2(s) - 1)} - 1]"
   }
 }

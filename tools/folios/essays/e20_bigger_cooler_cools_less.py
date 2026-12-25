@@ -73,14 +73,14 @@ ESSAY: dict = {
     "verifier": "verify_essay_bigger_cooler.py",
     "plate": PLATE_SLUG,
     "plate_slug": PLATE_SLUG,
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "published": "2026-12-24",
     "instrument": {"kind": "cooler_rows"},
     "instrument_kind": "cooler_rows",
     "kicker_en": "Cross-Scale Essay · ES.20 · Movement VII · Heat, Software & Proof",
     "kicker_es": "Ensayo entre Escalas · ES.20 · Movimiento VII · Calor, Software y Demostración",
-    "reading_time_en": "14 min read",
-    "reading_time_es": "14 min de lectura",
+    "reading_time_en": "12 min read",
+    "reading_time_es": "12 min de lectura",
     "seo": (
         "The Cooler That Got Worse as It Got Bigger",
         "A formula said a bigger air cooler would cool less. We solved the cooler row by row, proved the right formula in Lean, and explain what the proof means.",
@@ -141,6 +141,15 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
+                        "Some things should never happen. The Moon should not stay in your sky forever. A cooler should not cool less because you gave it more tube. In December 2026, formulas in free software that people use for real work gave both of those answers. Nothing visibly failed. We found them by asking questions a child could ask. This is mostly the story of the cooler, and of what it takes to settle such a thing: a calculation that follows the heat, a machine inside a dam, and a proof that a computer checks line by line."
+                    ),
+                    "es": (
+                        "Hay cosas que nunca deberían pasar. La Luna no debería quedarse para siempre en tu cielo. Un enfriador no debería enfriar menos porque le pusiste más tubo. En diciembre de 2026, fórmulas de programas gratuitos que la gente usa para trabajar de verdad daban esas dos respuestas. Nada falló a la vista. Las encontramos con preguntas que podría hacer una niña o un niño. Esta es sobre todo la historia del enfriador, y de lo que hace falta para resolver algo así: un cálculo que sigue el calor, una máquina dentro de una presa y una demostración que una computadora revisa línea por línea."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
                         "Behind a supermarket, a refinery or an office tower there is often a box of finned tubes with a fan. "
                         "Hot fluid runs through the tubes. Air blows across them and carries the heat away. To choose how much "
                         "tube to buy, an engineer needs one number: what share of the starting temperature gap the air will close."
@@ -160,7 +169,7 @@ ESSAY: dict = {
                         "tube and four passes, the question was: if I make it bigger, does it get worse?"
                     ),
                     "es": (
-                        "Casi nadie calcula ese número a mano. Llaman a una función. Un lugar para encontrarla es ht, un paquete "
+                        "Casi nadie calcula ese número a mano. La gente llama a una función. Un lugar para encontrarla es ht, un paquete "
                         "gratuito de Python que reúne fórmulas de transferencia de calor de manuales y artículos. Es un "
                         "trabajo cuidadoso y generoso, y nosotros revisábamos sus fórmulas haciéndole a cada una preguntas sencillas. "
                         "Para el enfriador con cuatro filas de tubo y cuatro pasos, la pregunta fue: si lo hago más grande, ¿empeora?"
@@ -270,43 +279,6 @@ ESSAY: dict = {
                     "note_es": (
                         "K es la parte de la diferencia que el aire cierra en una fila. R es el calor que lleva el aire por grado, "
                         "dividido entre el calor que lleva el fluido del tubo por grado."
-                    ),
-                },
-            ],
-        },
-        {
-            "id": "sec-matters",
-            "short_en": "Does it matter?",
-            "short_es": "¿Importa?",
-            "h2_en": "When It Matters, and When It Does Not",
-            "h2_es": "Cuándo Importa y Cuándo No",
-            "blocks": [
-                {
-                    "type": "p",
-                    "en": (
-                        "Often it matters little. When the air and the tube fluid carry similar amounts of heat, the package was within 1% "
-                        "at the sizes we checked. The gap opens when the tube fluid carries far more, as with a strong water flow. "
-                        "With 5 times the heat per degree, a design that must close 80% of the gap came out 14% larger than needed. "
-                        "Ask for 90% and the package says no size will do. By our calculation, a size of 2.67 does it."
-                    ),
-                    "es": (
-                        "Muchas veces importa poco. Cuando el aire y el fluido del tubo llevan cantidades parecidas de calor, el paquete "
-                        "quedaba a menos de 1% en los tamaños que revisamos. La diferencia crece cuando el fluido lleva mucho más, como con "
-                        "un flujo fuerte de agua. Con 5 veces el calor por grado, un diseño que debe cerrar 80% de la diferencia salía 14% "
-                        "más grande de lo necesario. Pide 90% y el paquete dice que ningún tamaño alcanza. Según nuestro cálculo, un tamaño de 2.67 alcanza."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "We know of no real cooler that was sized wrongly because of this, and we are not suggesting there is one. The error "
-                        "was in version 1.2.0 of the package on December 24, 2026. "
-                        "If you used this one function for four rows and four passes, it is worth running your case again."
-                    ),
-                    "es": (
-                        "No sabemos de ningún enfriador real mal dimensionado por esto, y no sugerimos que lo haya. El error estaba en la "
-                        "versión 1.2.0 del paquete el 24 de diciembre de 2026. "
-                        "Si usaste esta función para cuatro filas y cuatro pasos, vale la pena volver a correr tu caso."
                     ),
                 },
             ],
@@ -494,28 +466,22 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "One thing the paper's table does not say is which side the water enters. The rating itself answers. If the water "
-                        "entered where the hot air arrives, our calculation says the air could close at most 83.8% of the gap. This cooler is rated "
-                        "at 89.8%, so the water must enter on the far side, as in our model. The paper prints the corrected formula, "
-                        "so the package's slip is not in it. We did not check the rest of the paper's calculations."
+                        "The paper's table does not say which side the water enters, but in our model the rating does. If it entered where the hot air arrives, our calculation says the air could close at most 83.8% of the gap. So, by that model, it enters on the far side. The paper prints the corrected formula, so the package's slip is not in it."
                     ),
                     "es": (
-                        "La tabla del artículo no dice de qué lado entra el agua. El propio dato nominal responde. Si el agua entrara por donde "
-                        "llega el aire caliente, según nuestro cálculo el aire cerraría como máximo 83.8% de la diferencia. Este enfriador tiene "
-                        "un dato nominal de 89.8%, así que el agua debe entrar por el lado opuesto, como en nuestro modelo. El artículo muestra la "
-                        "fórmula corregida, así que el error del paquete no está ahí. No revisamos el resto de sus cálculos."
+                        "La tabla del artículo no dice de qué lado entra el agua, pero en nuestro modelo el dato nominal sí. Si entrara por donde llega el aire caliente, según nuestro cálculo el aire cerraría como máximo 83.8% de la diferencia. Así que, según ese modelo, entra por el lado opuesto. El artículo muestra la fórmula corregida, así que el error del paquete no está ahí."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
                         "There is a catch, and it matters if you use the package. The formula follows one of the two streams. Our calculation shows it must be the air, so we "
-                        "used it that way. The package's help text points to the tube fluid instead. Follow that advice here and the trouble hides: "
+                        "used it that way. The package's help text points to the process fluid instead, the one in the tubes. Follow that advice here and the trouble hides: "
                         "the sizes the two formulas ask for differ by less than 1%. So the slip mostly bites those who follow the air."
                     ),
                     "es": (
                         "Hay un detalle, y te importa si usas el paquete. La fórmula sigue a uno de los dos flujos. Nuestro cálculo muestra que debe ser el aire, y así la "
-                        "usamos. La ayuda del paquete señala en cambio al fluido del tubo. Si sigues ese consejo aquí, el problema se esconde: "
+                        "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos. Si sigues ese consejo aquí, el problema se esconde: "
                         "los tamaños que piden las dos fórmulas difieren en menos de 1%. Así que el error afecta sobre todo a quien sigue al aire."
                     ),
                 },
@@ -531,42 +497,19 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "A rating is a promise, so we also looked at measurements. The same paper gives sensor readings from the running plant for four of the "
-                        "12 coolers, over the first 40 minutes of its record. The values are ranges, and we used the middle of each. For each cooler we found the size "
-                        "that makes the corrected formula match, then asked the package formula about that same size."
+                        "A rating is a promise, so we also looked at measurements. The same paper gives sensor readings from four of the 12 coolers with the plant running. Taking the middle of each printed range, they closed between 65.9% and 70.1% of the gap. Take the sizes that make the corrected formula match, and the package formula lands less than one point lower. The sensor readings themselves are wider than that, so they do not pick a winner."
                     ),
                     "es": (
-                        "Un dato nominal es una promesa, así que también buscamos mediciones. El mismo artículo da lecturas de sensores de la planta en marcha para "
-                        "cuatro de los 12 enfriadores, durante los primeros 40 minutos de su registro. Los valores son intervalos y usamos el punto medio de cada uno. "
-                        "Para cada enfriador buscamos el tamaño con el que coincide la fórmula corregida y luego le preguntamos a la fórmula del paquete por ese mismo tamaño."
+                        "Un dato nominal es una promesa, así que también buscamos mediciones. El mismo artículo da lecturas de sensores de cuatro de los 12 enfriadores con la planta en marcha. Con el punto medio de cada rango publicado, cerraban entre 65.9% y 70.1% de la diferencia. Con los tamaños que hacen coincidir a la fórmula corregida, la del paquete queda menos de un punto abajo. Las propias lecturas varían más que eso, así que no eligen a la ganadora."
                     ),
-                },
-                {
-                    "type": "table",
-                    "caption_en": "Share of the gap closed: read by the sensors, and given by the package formula at the same size",
-                    "caption_es": "Parte de la diferencia que se cierra: medida por los sensores y según la fórmula del paquete con el mismo tamaño",
-                    "headers_en": ["Cooler and its air", "Read", "Package"],
-                    "headers_es": ["Enfriador y su aire", "Medida", "Paquete"],
-                    "rows": [
-                        ["HX1: 56.3 → 25.0 °C", "67.0%", "66.2%"],
-                        ["HX4: 55.0 → 25.1 °C", "65.9%", "65.1%"],
-                        ["HX7: 57.3 → 24.4 °C", "70.1%", "69.2%"],
-                        ["HX10: 53.6 → 25.1 °C", "65.9%", "65.3%"],
-                    ],
                 },
                 {
                     "type": "p",
                     "en": (
-                        "These measurements do not pick a winner. The two formulas differ here by less than one point, and the width of the sensor ranges alone moves "
-                        "the measured share by more than that. A small change of size makes either formula fit. That is also how a slip like this can go unnoticed: in "
-                        "ordinary use the wrong answer looks fine. At these water flows, a measured share above 91% would settle it, because the package formula cannot "
-                        "go that high."
+                        "That is how a slip like this goes unnoticed. At shares like these, the wrong answer looks fine. The gap widens as a buyer asks for more from one cooler, and near 90% the package formula gives out. At these water flows, a measured share above 91% would settle it, because the package formula cannot go that high."
                     ),
                     "es": (
-                        "Estas mediciones no eligen a la ganadora. Aquí las dos fórmulas difieren en menos de un punto, y tan solo el ancho de los intervalos de los "
-                        "sensores mueve la parte medida más que eso. Un pequeño cambio de tamaño hace que cualquiera de las dos coincida. Así también puede pasar "
-                        "inadvertido un error como este: en el uso común, la respuesta equivocada parece correcta. Con estos flujos de agua, una parte medida de más de 91% lo "
-                        "resolvería, porque la fórmula del paquete no puede llegar tan alto."
+                        "Así pasa inadvertido un error como este. Con partes como estas, la respuesta equivocada parece correcta. La diferencia crece cuando se le pide más a un solo enfriador, y cerca de 90% la fórmula del paquete ya no alcanza. Con estos flujos de agua, una parte medida de más de 91% lo resolvería, porque la fórmula del paquete no puede llegar tan alto."
                     ),
                 },
                 {
@@ -622,42 +565,49 @@ ESSAY: dict = {
                     ),
                 },
                 {
-                    "type": "table",
-                    "caption_en": "What working coolers close, from published measurements",
-                    "caption_es": "Lo que cierran enfriadores en operación, según mediciones publicadas",
-                    "headers_en": ["Cooler", "Share of the gap"],
-                    "headers_es": ["Enfriador", "Parte de la diferencia"],
-                    "rows": [
-                        [("Rocky Reach, United States: four coolers", "Rocky Reach, Estados Unidos: cuatro enfriadores"), ("65.9% to 70.1%", "65.9% a 70.1%")],
-                        [("Morelos, Mexico: laboratory, nine tests", "Morelos, México: laboratorio, nueve pruebas"), ("50.9% to 64.5%", "50.9% a 64.5%")],
-                        [("Manso, Brazil: one generator's coolers, mean temperatures", "Manso, Brasil: enfriadores de un generador, temperaturas medias"), "42.9%"],
-                        [("Furnas, Brazil: one generator's coolers, mean temperatures", "Furnas, Brasil: enfriadores de un generador, temperaturas medias"), "64.5%"],
-                    ],
+                    "type": "p",
+                    "en": (
+                        "We looked for a measurement that decides, in English, Spanish and several other languages. We found leads from Brazil and Korea, and none that settles it. If you have one, it is worth more than our argument."
+                    ),
+                    "es": (
+                        "Buscamos una medición que lo decida, en inglés, español y varios idiomas más. Encontramos pistas de Brasil y de Corea, y ninguna lo resuelve. Si tienes una, vale más que nuestro argumento."
+                    ),
+                },
+            ],
+        },
+        {
+            "id": "sec-matters",
+            "short_en": "Does it matter?",
+            "short_es": "¿Importa?",
+            "h2_en": "When It Matters, and When It Does Not",
+            "h2_es": "Cuándo Importa y Cuándo No",
+            "blocks": [
+                {
+                    "type": "p",
+                    "en": (
+                        "Often it matters little. When the air and the tube fluid carry similar amounts of heat, the package was within 1% "
+                        "at the sizes we checked. The gap opens when the tube fluid carries far more, as with a strong water flow. "
+                        "With 5 times the heat per degree, a design that must close 80% of the gap came out 14% larger than needed. "
+                        "Ask for 90% and the package says no size will do. By our calculation, a size of 2.67 does it."
+                    ),
+                    "es": (
+                        "Muchas veces importa poco. Cuando el aire y el fluido del tubo llevan cantidades parecidas de calor, el paquete "
+                        "quedaba a menos de 1% en los tamaños que revisamos. La diferencia crece cuando el fluido lleva mucho más, como con "
+                        "un flujo fuerte de agua. Con 5 veces el calor por grado, un diseño que debe cerrar 80% de la diferencia salía 14% "
+                        "más grande de lo necesario. Pide 90% y el paquete dice que ningún tamaño alcanza. Según nuestro cálculo, un tamaño de 2.67 alcanza."
+                    ),
                 },
                 {
                     "type": "p",
                     "en": (
-                        "None of these passes 71%, and the package formula can reach every one of them. The Brazilian study does not say how the water is routed, so those "
-                        "rows show how coolers run, not which formula is right. The slip bites near 90%, where a buyer asks for a lot from one cooler."
+                        "We know of no real cooler that was sized wrongly because of this, and we are not suggesting there is one. The error "
+                        "was in version 1.2.0 of the package on December 24, 2026. "
+                        "If you used this one function for four rows and four passes, it is worth running your case again."
                     ),
                     "es": (
-                        "Ninguno pasa de 71%, y la fórmula del paquete puede llegar a todos esos valores. El estudio brasileño no dice cómo circula el agua, así que esas "
-                        "filas muestran cómo trabajan los enfriadores, no cuál fórmula es correcta. El error pega cerca de 90%, cuando se le pide mucho a un solo enfriador."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "The closest we came to a deciding test is Korean. In 2015, researchers published a certification laboratory's test of a building's cooling coil with "
-                        "four rows. From the printed heat flow we get about 94%, more than the package formula allows. But the table disagrees with itself: "
-                        "its own error column points to about 83%, right at the limit of what the package formula allows. Part of the coil may also have been wet, and the paper does not say how many passes it had. "
-                        "So we count it as a lead, not as evidence. We searched in English, Spanish and several other languages and found no better one. If you have one, it is worth more than our argument."
-                    ),
-                    "es": (
-                        "Lo más cerca que estuvimos de una prueba decisiva es de Corea. En 2015 se publicó la prueba que un laboratorio de certificación hizo a un serpentín de "
-                        "enfriamiento para edificios, de cuatro filas. Con el flujo de calor impreso obtenemos cerca de 94%, más de lo que permite la fórmula del paquete. Pero la tabla se contradice: "
-                        "su propia columna de error apunta a cerca de 83%, justo en el límite de lo que permite la fórmula del paquete. Además, parte del serpentín pudo estar mojada y el artículo no dice cuántos pasos tenía. "
-                        "Por eso lo contamos como pista, no como evidencia. Buscamos en inglés, español y varios idiomas más, y no encontramos una mejor. Si tienes una, vale más que nuestro argumento."
+                        "No sabemos de ningún enfriador real mal dimensionado por esto, y no sugerimos que lo haya. El error estaba en la "
+                        "versión 1.2.0 del paquete el 24 de diciembre de 2026. "
+                        "Si usaste esta función para cuatro filas y cuatro pasos, vale la pena volver a correr tu caso."
                     ),
                 },
             ],
@@ -666,18 +616,18 @@ ESSAY: dict = {
             "id": "sec-elsewhere",
             "short_en": "Ask another program",
             "short_es": "Pregúntale a otro",
-            "h2_en": "The Same Kind of Question, Asked of Another Program",
-            "h2_es": "El Mismo Tipo de Pregunta, Hecha a Otro Programa",
+            "h2_en": "Was It a One-Off?",
+            "h2_es": "¿Fue un Caso Aislado?",
             "blocks": [
                 {
                     "type": "p",
                     "en": (
-                        "Was this a one-off? We took the question to other open programs. EnergyPlus is a free simulator that engineers use to "
+                        "We took the question to other open programs. EnergyPlus is a free simulator that engineers use to "
                         "estimate how much energy a building will need. It has a part that passes heat between two loops of water, with several settings for how the streams cross. "
                         "So we asked: if the exchanger has almost no surface, how much heat should it pass? Almost none."
                     ),
                     "es": (
-                        "¿Fue un caso aislado? Llevamos la pregunta a otros programas abiertos. EnergyPlus es un simulador gratuito que se usa en ingeniería para "
+                        "Llevamos la pregunta a otros programas abiertos. EnergyPlus es un simulador gratuito que se usa en ingeniería para "
                         "estimar cuánta energía necesitará un edificio. Tiene una parte que pasa calor entre dos circuitos de agua, con varias opciones para el cruce de los flujos. "
                         "Entonces preguntamos: si el intercambiador casi no tiene superficie, ¿cuánto calor debe pasar? Casi nada."
                     ),
@@ -711,142 +661,62 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "A second setting, for streams that run in opposite directions, goes wrong only when the two are exactly balanced. For size 1 it gives 63.2%, and the answer is 50.0%. "
-                        "We proved both corrections in Lean too. Two other settings take a shortcut. When the exchanger is large for its flow, past size 20, they jump straight to 100%, where the answer can be 51.3%. Lean confirms that the program's own manual equations never reach 100% there, at any size. The table comes from this one function, taken from version 26.2.0 and run alone."
+                        "Three more settings of that function go wrong in narrower cases. One, for streams that run in opposite directions, gives 63.2% where the answer is 50.0%, but only when the two are exactly balanced. The other two jump straight to 100% when the exchanger is very large for its flow, where the answer can be 51.3%. Our Lean file works out the right share for three of the four settings from the heat balance. For the fourth, it shows that the manual's own equation never reaches 100%. The table comes from this one function, taken from version 26.2.0 and run alone."
                     ),
                     "es": (
-                        "Una segunda opción, para flujos que corren en direcciones opuestas, falla solo cuando los dos están exactamente equilibrados. Con tamaño 1 da 63.2% y la respuesta es 50.0%. "
-                        "También demostramos las dos correcciones en Lean. Otras dos opciones toman un atajo. Cuando el intercambiador es grande para su flujo, con tamaño mayor que 20, saltan directo a 100%, donde la respuesta puede ser 51.3%. Lean confirma que ahí las ecuaciones del propio manual nunca llegan a 100%, con ningún tamaño. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
+                        "Otras tres opciones de esa función fallan en casos más limitados. Una, para flujos en direcciones opuestas, da 63.2% donde la respuesta es 50.0%, pero solo cuando los dos están exactamente equilibrados. Las otras dos saltan directo a 100% cuando el intercambiador es muy grande para su flujo, donde la respuesta puede ser 51.3%. Nuestro archivo de Lean obtiene la parte correcta en tres de las cuatro opciones a partir del balance de calor. Para la cuarta, muestra que la ecuación del propio manual nunca llega a 100%. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
-                        "Then we ran the whole program, version 26.1.0, which has the same lines, on one of its own example models. In all 230 steps with that exchanger "
-                        "working, it reported 100%. At those same flows the right share is between 81% and 82%. Yet the water still left at the 75 °C the model asks for, because "
-                        "the controls simply adjust the flow. So the error can sit in plain sight."
+                        "Then we ran the whole program, version 26.1.0, on one of its own example models. In all 230 steps with that exchanger working, it reported 100%, where the right share is between 81% and 82%. Yet the water still left at the 75 °C the model asks for, because the controls simply adjust the flow. An error can sit in plain sight."
                     ),
                     "es": (
-                        "Después corrimos el programa completo, versión 26.1.0, que tiene las mismas líneas, con uno de sus propios modelos de ejemplo. En los 230 pasos en que ese intercambiador "
-                        "trabajó, reportó 100%. Con esos mismos flujos, la parte correcta está entre 81% y 82%. Aun así, el agua salía a los 75 °C que pide el modelo, porque "
-                        "los controles simplemente ajustan el flujo. Así, el error puede estar a la vista."
+                        "Después corrimos el programa completo, versión 26.1.0, con uno de sus propios modelos de ejemplo. En los 230 pasos en que ese intercambiador trabajó, reportó 100%, cuando la parte correcta está entre 81% y 82%. Aun así, el agua salía a los 75 °C que pide el modelo, porque los controles simplemente ajustan el flujo. Un error puede estar a plena vista sin que nadie lo note."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
-                        "Does it reach the energy bill? We built the program with and without the corrections and gave its own examples with this kind of exchanger a year of Chicago weather. "
-                        "Of the 23 that ran, seven changed. In one large office, an exchanger had reported 100% for 77% of its working steps. Corrected, its average fell from 93% to 69%, "
-                        "yet the building's electricity for the year hardly moved. The largest change was 3.3% more purchased heat, in a simple test model. "
-                        "These are models, not buildings, and we do not know of any study the error has spoiled."
+                        "Does it reach the energy bill? We gave the program's own examples a year of Chicago weather, with and without the corrections. Of the 23 that ran, seven changed. The largest change was 3.3% more purchased heat, in a simple test model. In one large office the exchanger's average fell from 93% to 69%, yet the building's electricity for the year hardly moved. These are models, not buildings, and we do not know of any study the error has spoiled."
                     ),
                     "es": (
-                        "¿Llega a la cuenta de energía? Compilamos el programa con y sin las correcciones y les dimos a sus propios ejemplos con este tipo de intercambiador un año de clima de Chicago. "
-                        "De los 23 que corrieron, siete cambiaron. En una oficina grande, un intercambiador reportaba 100% en 77% de sus pasos de trabajo. Corregido, su promedio bajó de 93% a 69%, "
-                        "pero la electricidad del edificio en el año casi no se movió. El mayor cambio fue 3.3% más de calor comprado, en un modelo de prueba sencillo. "
-                        "Son modelos, no edificios, y no sabemos de ningún estudio que el error haya echado a perder."
+                        "¿Llega a la cuenta de energía? Les dimos a los propios ejemplos del programa un año de clima de Chicago, con y sin las correcciones. De los 23 que corrieron, siete cambiaron. El mayor cambio fue 3.3% más de calor comprado, en un modelo de prueba sencillo. En una oficina grande, el promedio del intercambiador bajó de 93% a 69%, pero la electricidad del edificio en el año casi no se movió. Son modelos, no edificios, y no sabemos de ningún estudio que el error haya echado a perder."
                     ),
                 },
             ],
         },
         {
-            "id": "sec-rockets",
-            "short_en": "From coolers to rockets",
-            "short_es": "De enfriadores a cohetes",
-            "h2_en": "From Coolers to Rockets",
-            "h2_es": "De los Enfriadores a los Cohetes",
+            "id": "sec-sky",
+            "short_en": "Ask the sky",
+            "short_es": "Pregúntale al cielo",
+            "h2_en": "The Moon That Never Set",
+            "h2_es": "La Luna Que Nunca Se Ocultaba",
             "blocks": [
                 {
                     "type": "p",
                     "en": (
-                        "Then we left heat behind. RocketPy is a free program that predicts how high-power rockets will fly. Some rockets carry fins set at a slight "
-                        "angle, so the air makes them spin. How hard they spin depends on where along the fin the air pushes. So where is that point?"
+                        "And the Moon? itur is a free package that estimates how much rain and air weaken a satellite's signal. One of its helpers works out how high something stands in your sky. We asked about a satellite on the exact opposite side of the Earth. It answered 90 degrees: straight up. The helper finds how steep the line is and loses whether it points up or down. So nothing ever sets. Give that formula the Moon's position over Mexico City, minute by minute for a day, and the Moon is up in all 1441 readings. NASA's calculation has it up in 599."
                     ),
                     "es": (
-                        "Luego dejamos atrás el calor. RocketPy es un programa gratuito que predice cómo volarán los cohetes de alta potencia. Algunos cohetes llevan aletas un poco "
-                        "inclinadas para que el aire los haga girar. Qué tan fuerte giran depende del punto de la aleta donde empuja el aire. ¿Dónde está ese punto?"
+                        "¿Y la Luna? itur es un paquete gratuito que estima cuánto debilitan la lluvia y el aire la señal de un satélite. Una de sus funciones calcula a qué altura está algo en tu cielo. Le preguntamos por un satélite justo del lado opuesto de la Tierra. Respondió 90 grados: justo arriba. La función encuentra qué tan inclinada está la línea y olvida si apunta hacia arriba o hacia abajo. Así, nada se oculta nunca. Dale a esa fórmula la posición de la Luna sobre la Ciudad de México, minuto a minuto durante un día, y la Luna está arriba en las 1441 lecturas. Según el cálculo de la NASA, está arriba en 599."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
-                        "Cut the fin out of cardboard and you can find it with a fingertip. In the simple theory the program uses, each strip of fin pushes in proportion to its width, "
-                        "so the push acts where the cardboard balances. There is a tempting shortcut: look for the place where the fin is as wide as a certain average. On a fin with "
-                        "straight edges, the shortcut lands on the balance point. On a rounded, elliptical fin it lands too far out."
+                        "Here we had what the cooler lacked: measurements that tell the two formulas apart. Radio receivers in Maryland and Texas had been listening to real satellites all day."
                     ),
                     "es": (
-                        "Recorta la aleta en cartón y puedes encontrarlo con la punta de un dedo. En la teoría sencilla que usa el programa, cada franja de la aleta empuja en proporción a su ancho, "
-                        "así que el empuje actúa donde el cartón queda en equilibrio. Hay un atajo tentador: buscar el lugar donde la aleta es tan ancha como cierto promedio. En una aleta de "
-                        "bordes rectos, el atajo cae en el punto de equilibrio. En una aleta redondeada, elíptica, cae demasiado lejos del cuerpo."
-                    ),
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "For elliptical fins, the program used the shortcut: 52.9% of the way out, where the balance point is at 42.4%. Its own setting for fins drawn by hand gets "
-                        "41.7% for the same shape, close to it. In one flight we simulated, with fins tilted half a degree, the correction lowered the top spin from 23.8 to 21.6 radians per second. "
-                        "The rocket climbed just as high. We proved in Lean where the balance point is, and that the shortcut always lands beyond it."
-                    ),
-                    "es": (
-                        "Para las aletas elípticas, el programa usaba el atajo: a 52.9% del camino hacia la punta, cuando el punto de equilibrio está a 42.4%. Su propia opción para aletas dibujadas a mano "
-                        "da 41.7% con la misma forma, muy cerca. En un vuelo que simulamos, con aletas inclinadas medio grado, la corrección bajó el giro máximo de 23.8 a 21.6 radianes por segundo. "
-                        "El cohete subió igual de alto. Demostramos en Lean dónde está el punto de equilibrio y que el atajo siempre cae más allá."
-                    ),
-                },
-                {
-                    "type": "table",
-                    "caption_en": "Four more places where a simple question caught something: programs for satellite links, orbits and very fast air, and a NASA teaching page",
-                    "caption_es": "Cuatro lugares más donde una pregunta sencilla descubrió algo: programas para enlaces satelitales, órbitas y aire muy rápido, y una página educativa de la NASA",
-                    "headers_en": ["Where", "The question", "It said", "Right"],
-                    "headers_es": ["Dónde", "La pregunta", "Decía", "Es"],
-                    "rows": [
-                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy", "en": "itur", "es": "itur"},
-                         ("How high in the sky is a satellite, seen from the opposite side of the Earth?", "¿A qué altura en el cielo está un satélite, visto desde el lado opuesto de la Tierra?"),
-                         ("90°, overhead", "90°, justo arriba"), ("−90°, under your feet", "−90°, bajo tus pies")],
-                        [{"url": "https://github.com/boinor/boinor", "en": "boinor", "es": "boinor"},
-                         ("How tilted must this low orbit be to keep its shape?", "¿Qué tan inclinada debe estar esta órbita baja para conservar su forma?"),
-                         "0.2°", "29.6°"],
-                        [{"url": "https://github.com/Davide-sd/pygasflow", "en": "pygasflow", "es": "pygasflow"},
-                         ("Same cone, a gas other than air: how fast is the flow along it?", "El mismo cono, un gas distinto del aire: ¿qué tan rápido es el flujo sobre él?"),
-                         "Mach 4.24", "Mach 4.78"],
-                        [{"url": "https://www.grc.nasa.gov/www/k-12/airplane/oblique.html", "en": "NASA page", "es": "Página de la NASA"},
-                         ("If the shock wave is too weak to matter, how much does the air turn?", "Si la onda de choque es tan débil que no cuenta, ¿cuánto se desvía el aire?"),
-                         "11.4°", "0°"],
-                    ],
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "We tested the satellite case on a real one. NASA's Jet Propulsion Laboratory calculates where the International Space Station was, minute by minute, as seen from Madrid on December 10, 2026. "
-                        "It was above the horizon at 65 of 1441 readings, one per minute. itur's formula puts it above the horizon at all 1441. Our corrected version gives the same 65, and its angle stays within 0.3 degrees of NASA's. "
-                        "The small difference is there mostly because the formula treats the Earth as a perfect ball. We proved in Lean that itur's formula always gives the size of the true angle and drops its sign."
-                    ),
-                    "es": (
-                        "Probamos el caso con un satélite real. El Laboratorio de Propulsión a Chorro de la NASA calcula dónde estuvo la Estación Espacial Internacional, minuto a minuto, vista desde Madrid el 10 de diciembre de 2026. "
-                        "Estuvo sobre el horizonte en 65 de 1441 lecturas, una por minuto. La fórmula de itur la pone sobre el horizonte en las 1441. Nuestra versión corregida da las mismas 65, y su ángulo no se aparta más de 0.3 grados del de la NASA. "
-                        "La pequeña diferencia se debe sobre todo a que la fórmula trata a la Tierra como una bola perfecta. Demostramos en Lean que la fórmula de itur siempre da el tamaño del ángulo verdadero y pierde el signo."
+                        "Aquí teníamos lo que le faltaba al enfriador: mediciones que distinguen a las dos fórmulas. Unos receptores de radio en Maryland y Texas llevaban todo el día escuchando satélites de verdad."
                     ),
                 },
                 {
                     "type": "link",
                     "url": "https://informatico.ai/essays/satellite-that-never-set/",
-                    "en": "The satellite has its own story: ES.21, The Satellite That Never Set",
-                    "es": "El satélite tiene su propia historia: ES.21, El Satélite Que Nunca Se Ocultaba",
-                },
-                {
-                    "type": "p",
-                    "en": (
-                        "The NASA page has a typing slip in the text of a formula, a missing pair of parentheses, much like the one in EnergyPlus. How far does all this reach? "
-                        "In December 2026, itur was downloaded about 25 thousand times a month and RocketPy about 11 thousand, automatic installs included. boinor and pygasflow are "
-                        "small projects. We do not know of any flight, link or satellite these errors have harmed. We could find them only because the people who built these tools "
-                        "let everyone read their work."
-                    ),
-                    "es": (
-                        "La página de la NASA tiene un error de escritura en el texto de una fórmula, un par de paréntesis que falta, muy parecido al de EnergyPlus. ¿Hasta dónde llega todo esto? "
-                        "En diciembre de 2026, itur se descargaba unas 25 mil veces al mes y RocketPy unas 11 mil, contando instalaciones automáticas. boinor y pygasflow son "
-                        "proyectos pequeños. No sabemos de ningún vuelo, enlace o satélite al que estos errores hayan dañado. Pudimos encontrarlos solo porque quienes crearon estas herramientas "
-                        "dejan que todos lean su trabajo."
-                    ),
+                    "en": "Read what the receivers heard: The Satellite That Never Set",
+                    "es": "Lee lo que escucharon los receptores: El Satélite Que Nunca Se Ocultaba",
                 },
             ],
         },
@@ -860,57 +730,44 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "An essay does not repair a formula. The repair belongs in the program, where people will use it without reading this. In December 2026, "
-                        "ht was being downloaded about 100 thousand times a month, a count that includes automatic installs. We also compared "
-                        "formulas of the same kind in TESPy, a package for modeling power plants, and in the Modelica Buildings library."
+                        "An essay does not repair a formula. The repair belongs in the program, where people will use it without reading this. In December 2026, ht was being downloaded about 100 thousand times a month, a count that includes automatic installs. A fourth program, RocketPy 1.14.0, places the air's force on elliptical rocket fins too far out: 52.9% of the way out from the body, where the balance point of the fin's area is at 42.4%. In the flight we simulated, with fins tilted half a degree, that changed how fast the rocket spun and not how high it climbed."
                     ),
                     "es": (
-                        "Un ensayo no repara una fórmula. La corrección debe ir en el programa, donde la gente la usará sin leer esto. En diciembre de 2026, "
-                        "ht se descargaba unas 100 mil veces al mes, una cuenta que incluye instalaciones automáticas. También comparamos "
-                        "fórmulas del mismo tipo en TESPy, un paquete para modelar centrales eléctricas, y en la biblioteca Buildings de Modelica."
+                        "Un ensayo no repara una fórmula. La corrección debe ir en el programa, donde la gente la usará sin leer esto. En diciembre de 2026, ht se descargaba unas 100 mil veces al mes, una cifra que incluye instalaciones automáticas. Un cuarto programa, RocketPy 1.14.0, coloca demasiado lejos la fuerza del aire en las aletas elípticas de un cohete: a 52.9% de la distancia desde el cuerpo, cuando el punto de equilibrio del área de la aleta está a 42.4%. En el vuelo que simulamos, con aletas inclinadas medio grado, eso cambió qué tan rápido giraba el cohete y no qué tan alto subía."
                     ),
                 },
                 {
                     "type": "table",
-                    "caption_en": "What we found and can offer, as of December 24, 2026.",
-                    "caption_es": "Lo que encontramos y podemos ofrecer, al 24 de diciembre de 2026.",
+                    "caption_en": "What we found and can offer, as of December 25, 2026.",
+                    "caption_es": "Lo que encontramos y podemos ofrecer, al 25 de diciembre de 2026.",
                     "headers_en": ["Project", "What we found and can offer"],
                     "headers_es": ["Proyecto", "Qué encontramos y podemos ofrecer"],
                     "rows": [
                         [{"url": "https://github.com/CalebBell/ht", "en": "ht", "es": "ht"},
-                         ("The wrong term in this essay. We can offer the correction, a test that uses no formula, and the proof.",
-                          "El término equivocado de este ensayo. Podemos ofrecer la corrección, una prueba que no usa ninguna fórmula y la demostración.")],
+                         ("The wrong term in this essay. We can offer the correction, a test that uses no formula, the proof, and a note on which stream the help text names.",
+                          "El término equivocado de este ensayo. Podemos ofrecer la corrección, una prueba que no usa ninguna fórmula, la demostración y una nota sobre cuál flujo señala la ayuda.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
                          ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and the proofs.",
                           "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y las demostraciones.")],
                         [{"url": "https://github.com/RocketPy-Team/RocketPy", "en": "RocketPy", "es": "RocketPy"},
-                         ("The push point of elliptical fins. We can offer the correction, a test and the proof.",
-                          "El punto de empuje de las aletas elípticas. Podemos ofrecer la corrección, una prueba y la demostración.")],
+                         ("The point where the air's force acts on elliptical fins. We can offer the correction, a test and the proof.",
+                          "El punto donde actúa la fuerza del aire en las aletas elípticas. Podemos ofrecer la corrección, una prueba y la demostración.")],
                         [{"url": "https://github.com/inigodelportillo/ITU-Rpy", "en": "itur", "es": "itur"},
-                         ("Satellites below the horizon that seem to be above it. We can offer the correction, a test, the proof, and a day of space station positions to try it on.",
-                          "Satélites bajo el horizonte que parecen estar arriba. Podemos ofrecer la corrección, una prueba, la demostración y un día de posiciones de la estación espacial para comprobarla.")],
-                        [("boinor, pygasflow", "boinor, pygasflow"),
-                         ("The errors in the table above. We can offer a correction and a test for each.",
-                          "Los errores de la tabla anterior. Podemos ofrecer una corrección y una prueba para cada uno.")],
-                        [{"url": "https://github.com/oemof/tespy", "en": "TESPy", "es": "TESPy"},
-                         ("No error in the arrangements we compared. This one is not included, so we can offer the proved formula, if its authors want it.",
-                          "Ningún error en los arreglos que comparamos. Este no está incluido, así que podemos ofrecer la fórmula demostrada, si sus responsables la quieren.")],
-                        [{"url": "https://github.com/lbl-srg/modelica-buildings", "en": "Modelica Buildings", "es": "Modelica Buildings"},
-                         ("No error in the crossflow formulas we compared. Nothing to fix.",
-                          "Ningún error en las fórmulas de flujo cruzado que comparamos. Nada que corregir.")],
+                         ("Satellites below the horizon that seem to be above it. We can offer the correction, a test, the proof, and a day of real receiver data to try it on.",
+                          "Satélites bajo el horizonte que parecen estar arriba. Podemos ofrecer la corrección, una prueba, la demostración y un día de datos reales de receptores para comprobarla.")],
                     ],
                 },
                 {
                     "type": "link",
                     "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/FourRowCooler.lean",
-                    "en": "Lean proof for ht and TESPy: four rows, four passes",
-                    "es": "Demostración en Lean para ht y TESPy: cuatro filas, cuatro pasos",
+                    "en": "Lean proof for ht: four rows, four passes",
+                    "es": "Demostración en Lean para ht: cuatro filas, cuatro pasos",
                 },
                 {
                     "type": "link",
                     "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/OnePassExchanger.lean",
-                    "en": "Lean proof for EnergyPlus: both formulas and both shortcuts",
-                    "es": "Demostración en Lean para EnergyPlus: las dos fórmulas y los dos atajos",
+                    "en": "Lean proofs for EnergyPlus: four settings of the exchanger",
+                    "es": "Demostraciones en Lean para EnergyPlus: cuatro opciones del intercambiador",
                 },
                 {
                     "type": "link",
@@ -927,12 +784,19 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "None of these projects has reviewed our corrections yet. Why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every "
-                        "year. They should not have to trust this one. They can run the test, run the proof, and decide."
+                        "As of December 25, 2026, none of these corrections is under review by the projects. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
                     ),
                     "es": (
-                        "Ninguno de estos proyectos ha revisado todavía nuestras correcciones. ¿Por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí "
-                        "mismos, cada vez más escritos por IA. No deberían tener que confiar en este. Pueden correr la prueba, correr la demostración y decidir."
+                        "Al 25 de diciembre de 2026, ninguna de estas correcciones está en revisión en los proyectos. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "Why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every year. They should not have to trust this one. They can run the test, run the proof, and decide."
+                    ),
+                    "es": (
+                        "¿Por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí mismos, cada vez más escritos por IA. No deberían tener que confiar en este. Pueden correr la prueba, correr la demostración y decidir."
                     ),
                 },
             ],
@@ -1001,8 +865,8 @@ ESSAY: dict = {
             "es": "Área de tubo por la facilidad con que el calor la cruza, dividida entre el calor que lleva el aire por grado. Si duplicas el tubo, se duplica.",
         },
         {
-            "label_en": "What was run",
-            "label_es": "Qué se ejecutó",
+            "label_en": "The package's tests",
+            "label_es": "Las pruebas del paquete",
             "en": "The package's own tests still pass with the correction, once one expected number that matched the old formula is updated.",
             "es": "Las pruebas del propio paquete siguen pasando con la corrección, una vez que se actualiza un número esperado que coincidía con la fórmula anterior.",
         },
@@ -1051,8 +915,8 @@ ESSAY: dict = {
             "citation": "Vaddi, P. K., Jia, W., & Wang, H. — Physics-Based Dynamic Modeling of Hydro Generator Cooling System Using Plant Data, Empirical Heat Transfer Correlations and Reduced Parameter Estimation, Dynamics 6(4), 43",
             "doi": "10.3390/dynamics6040043",
             "year": 2026,
-            "role_en": "The real cooler: rated temperatures from Table 2. Its Equation 32 prints the same corrected formula, credited to the Heat Exchanger Design Handbook, which we have not read.",
-            "role_es": "El enfriador real: temperaturas nominales de la Tabla 2. Su Ecuación 32 muestra la misma fórmula corregida, atribuida al Heat Exchanger Design Handbook, que no hemos leído.",
+            "role_en": "The real cooler: rated temperatures from Table 2 and sensor ranges from Table 9. Its Equation 32 prints the same corrected formula, credited to the Heat Exchanger Design Handbook, which we have not read.",
+            "role_es": "El enfriador real: temperaturas nominales de la Tabla 2 y rangos de sensores de la Tabla 9. Su Ecuación 32 muestra la misma fórmula corregida, atribuida al Heat Exchanger Design Handbook, que no hemos leído.",
         },
         {
             "id": "ES20-ZEZATTI2019",
@@ -1067,8 +931,8 @@ ESSAY: dict = {
             "citation": "Siniscalchi, R. T. — Determinação do rendimento de hidrogeradores utilizando técnicas de termografia infravermelha, master's thesis, Universidade Federal de Itajubá",
             "url": "https://repositorio.unifei.edu.br/jspui/bitstream/123456789/1732/1/dissertacao_0035449.pdf",
             "year": 2009,
-            "role_en": "Measured average air and water temperatures of the generator coolers at Manso and Furnas, Brazil.",
-            "role_es": "Temperaturas medias medidas de aire y agua en los enfriadores de los generadores de Manso y Furnas, Brasil.",
+            "role_en": "The Brazilian lead: measured generator coolers at Manso and Furnas. It does not settle the question.",
+            "role_es": "La pista de Brasil: enfriadores de generadores medidos en Manso y Furnas. No resuelve la pregunta.",
         },
         {
             "id": "ES20-KIM2015",

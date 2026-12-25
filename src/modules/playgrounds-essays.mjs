@@ -726,115 +726,301 @@ export function coolerShare(xi, r) {
   return (1 - 1 / xi) / r;
 }
 
-/** Solve the four rows from the heat balance alone; no effectiveness formula is used. */
-export function coolerSolve(ntu, r, steps = 120) {
+/**
+ * Solve the four rows from the heat balance alone; no effectiveness formula is used.
+ * Returns temperatures as shares of the gap: 0 is the air coming in, 1 is the hot fluid coming in.
+ * air[0..4] is the air below row 1 and above each row; tube[0..3] is the fluid in each row, left to right.
+ */
+export function coolerField(ntu, r, steps = 120) {
   const k = -Math.expm1(-ntu / 4);
   const a = (r * k) / steps;
-  let air = new Array(steps + 1).fill(0);
+  const air = [new Array(steps + 1).fill(0)];
+  const tube = [];
   let t = 1;
   for (let row = 0; row < 4; row += 1) {
-    const tube = new Array(steps + 1).fill(0);
+    const g = air[row];
+    const line = new Array(steps + 1).fill(0);
     let prev = -1;
     for (let j = 0; j <= steps; j += 1) {
       const i = row % 2 === 0 ? j : steps - j;
-      if (prev >= 0) t = (t * (1 + a / 2) - (a * (air[prev] + air[i])) / 2) / (1 - a / 2);
-      tube[i] = t;
+      if (prev >= 0) t = (t * (1 + a / 2) - (a * (g[prev] + g[i])) / 2) / (1 - a / 2);
+      line[i] = t;
       prev = i;
     }
-    air = air.map((g, i) => (1 - k) * g + k * tube[i]);
+    tube.push(line);
+    air.push(g.map((v, i) => (1 - k) * v + k * line[i]));
   }
-  const mean = (air.reduce((x, y) => x + y, 0) - (air[0] + air[steps]) / 2) / steps;
-  return mean / t;
+  const top = air[4];
+  const mean = (top.reduce((x, y) => x + y, 0) - (top[0] + top[steps]) / 2) / steps;
+  const scale = (line) => line.map((v) => v / t);
+  return { share: mean / t, air: air.map(scale), tube: tube.map(scale) };
+}
+
+export function coolerSolve(ntu, r, steps = 120) {
+  return coolerField(ntu, r, steps).share;
+}
+
+/** Cold blue through sand to hot red, for a share between 0 and 1. */
+export function heatColor(v, alpha = 1) {
+  const stops = [[36, 92, 158], [104, 160, 200], [232, 208, 160], [222, 122, 62], [170, 36, 26]];
+  const x = clamp(v, 0, 1) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(x));
+  const c = stops[i].map((s, n) => Math.round(s + (stops[i + 1][n] - s) * (x - i)));
+  return `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
 }
 
 function eBiggerCooler(pg) {
-  let ntu = 2;
+  const DAM = { ntu: 2.63, r: 6.3 / 32.6 }; // Rocky Reach at its rating: air 61.3 to 28.7, water 25.0 to 31.3
+  const STEPS = 60;
+  let want = 1;
+  let ntu = 1;
   let r = 0.2;
+  let growing = false;
+  let dam = false;
+  let field = coolerField(ntu, r, STEPS);
+  let solved = [ntu, r];
   const pct = (v) => `${(v * 100).toFixed(1)}%`;
-  const size = pg.addRange({
-    labelEn: "Cooler size", labelEs: "Tamaño", min: 0.5, max: 8, step: 0.1, value: ntu,
-    formatValue: (v) => Number(v).toFixed(1), onInput: (v) => { ntu = Number(v); sync(); },
-  });
-  pg.addRange({
-    labelEn: "Air heat / tube heat (R)", labelEs: "Calor aire / tubo (R)", min: 0.05, max: 1.5, step: 0.05, value: r,
-    formatValue: (v) => Number(v).toFixed(2), onInput: (v) => { r = Number(v); sync(); },
-  });
   const right = (n) => coolerShare(coolerXi(n, r, false), r);
   const wrong = (n) => coolerShare(coolerXi(n, r, true), r);
+  const peak = (n) => {
+    let best = [0, 0];
+    for (let q = 0.05; q <= n + 1e-9; q += 0.05) if (wrong(q) > best[1]) best = [q, wrong(q)];
+    return best;
+  };
+
+  const size = pg.addRange({
+    labelEn: "Add tube: cooler size", labelEs: "Agrega tubo: tamaño", min: 0.5, max: 8, step: 0.1, value: want,
+    formatValue: (v) => Number(v).toFixed(1), onInput: (v) => set(Number(v)),
+  });
+  const ratio = pg.addRange({
+    labelEn: "Air heat / tube heat (R)", labelEs: "Calor aire / tubo (R)", min: 0.05, max: 1.5, step: 0.05, value: r,
+    formatValue: (v) => Number(v).toFixed(2), onInput: (v) => { r = Number(v); set(want); },
+  });
+  pg.addButton({
+    labelEn: "Watch it grow", labelEs: "Míralo crecer", accent: true,
+    onClick: () => {
+      r = Number(ratio.input.value);
+      dam = false;
+      if (pg.reducedMotion()) { set(8); return; }
+      want = 0.5;
+      ntu = 0.5;
+      growing = true;
+      pg.setInsight("The cooler is growing. Watch the two lines.", "El enfriador está creciendo. Mira las dos líneas.");
+    },
+  });
+  pg.addButton({
+    labelEn: "The cooler in the dam", labelEs: "El enfriador de la presa",
+    onClick: () => { dam = false; r = DAM.r; ratio.setValue(0.2); set(DAM.ntu); dam = true; sync(); },
+  });
+
+  function set(n) {
+    growing = false;
+    if (dam) r = Number(ratio.input.value); // back from the dam's own ratio to the one on the slider
+    dam = false;
+    want = clamp(n, 0.5, 8);
+    size.setValue(want);
+    sync();
+  }
 
   function sync() {
-    const good = coolerSolve(ntu, r);
-    const bad = wrong(ntu);
-    const falling = wrong(ntu + 0.05) < bad - 1e-6;
-    if (falling) {
+    const good = coolerSolve(want, r);
+    const bad = wrong(want);
+    const top = peak(8)[1];
+    if (dam) {
       pg.setInsight(
-        `At size ${ntu.toFixed(1)} the package formula says ${pct(bad)}, and says a bigger cooler would do worse. Solved row by row, the answer is ${pct(good)}.`,
-        `Con tamaño ${ntu.toFixed(1)} la fórmula del paquete dice ${pct(bad)}, y que uno más grande lo haría peor. Resuelto fila por fila, la respuesta es ${pct(good)}.`
+        `Its maker's rated temperatures work out to 89.8%. Following the heat, this size gives ${pct(good)}. The package formula says ${pct(bad)}, and at this flow it never passes ${pct(top)}. In the real one the air is hot and the water cold; the share works the same way.`,
+        `Las temperaturas nominales de su fabricante dan 89.8%. Siguiendo el calor, este tamaño da ${pct(good)}. La fórmula del paquete dice ${pct(bad)}, y con este flujo nunca pasa de ${pct(top)}. En el real, el aire es el caliente y el agua la fría; la parte funciona igual.`
+      );
+    } else if (wrong(want + 0.05) < bad - 1e-6) {
+      pg.setInsight(
+        `Follow the heat and the air closes ${pct(good)} of the gap. The package formula says ${pct(bad)}, and that more tube would cool less.`,
+        `Si sigues el calor, el aire cierra ${pct(good)} de la diferencia. La fórmula del paquete dice ${pct(bad)}, y que más tubo enfriaría menos.`
       );
     } else {
       pg.setInsight(
-        `At size ${ntu.toFixed(1)} the package formula says ${pct(bad)} and the solved answer is ${pct(good)}.`,
-        `Con tamaño ${ntu.toFixed(1)} la fórmula del paquete dice ${pct(bad)} y la respuesta resuelta es ${pct(good)}.`
+        `Follow the heat and the air closes ${pct(good)} of the gap. The package formula says ${pct(bad)}. Add more tube.`,
+        `Si sigues el calor, el aire cierra ${pct(good)} de la diferencia. La fórmula del paquete dice ${pct(bad)}. Agrega más tubo.`
       );
     }
   }
+
+  // Drawing: the box is a sketch whose width follows the size; every color is a solved temperature.
+  const LEFT = 58;
+  const BASE = 306;
+  const TOP = 84;
+  const rowY = (i) => 280 - i * 56; // row 1, where the air enters, is at the bottom
+  const width = (n) => 90 + (n / 8) * 300;
+  pg.onPointer({
+    down: (pt) => { grab = Math.abs(pt.x - (LEFT + width(ntu) + 34)) < 34 && pt.y > TOP - 20 && pt.y < BASE + 20; },
+    move: (pt, active) => { if (active && grab) set(Number((((pt.x - LEFT - 124) / 300) * 8).toFixed(1))); },
+    up: () => { grab = false; },
+  });
+  let grab = false;
   pg.onKey((ev) => {
     const d = ev.key === "ArrowRight" ? 0.1 : (ev.key === "ArrowLeft" ? -0.1 : 0);
     if (!d) return false;
-    ntu = clamp(Number((ntu + d).toFixed(1)), 0.5, 8);
-    size.setValue(ntu);
-    sync();
+    set(Number((want + d).toFixed(1)));
     return true;
   });
   sync();
 
-  pg.setDraw(() => {
+  const at = (line, u) => {
+    const x = clamp(u, 0, 1) * STEPS;
+    const i = Math.min(STEPS - 1, Math.floor(x));
+    return line[i] + (line[i + 1] - line[i]) * (x - i);
+  };
+  /** Air temperature at height y: it changes only while crossing a row. */
+  const airAt = (u, y) => {
+    let v = 0;
+    for (let i = 0; i < 4; i += 1) {
+      const p = clamp((rowY(i) + 16 - y) / 32, 0, 1);
+      v += (at(field.air[i + 1], u) - at(field.air[i], u)) * p;
+    }
+    return v;
+  };
+
+  function drawCooler(time) {
+    const { c2d, pal } = pg;
+    const w = width(ntu);
+    const alpha = pal.dark ? 0.5 : 0.36;
+    pg.roundRect(LEFT - 8, TOP, w + 16, BASE - TOP, 12, pal.card, null);
+    // The air, as a field.
+    const cols = 24;
+    for (let c = 0; c < cols; c += 1) {
+      const u = (c + 0.5) / cols;
+      const g = c2d.createLinearGradient(0, BASE, 0, TOP);
+      for (let s = 0; s <= 14; s += 1) g.addColorStop(s / 14, heatColor(airAt(u, BASE - (s / 14) * (BASE - TOP)), alpha));
+      c2d.fillStyle = g;
+      c2d.fillRect(LEFT + (c / cols) * w, TOP + 2, w / cols + 0.6, BASE - TOP - 4);
+    }
+    // Fins: always the same spacing, so more tube means more of them.
+    for (let x = LEFT + 6; x < LEFT + w; x += 9) pg.line(x, TOP + 8, x, BASE - 8, pal.rule, 1);
+    // Air rising, one streak at a time.
+    const lanes = Math.max(6, Math.round(w / 17));
+    for (let n = 0; n < lanes * 3; n += 1) {
+      const u = ((n % lanes) + 0.5) / lanes;
+      const span = BASE - TOP + 74;
+      const y = BASE + 34 - ((time * 62 + ((n * 0.618034) % 1) * span + Math.floor(n / lanes) * (span / 3)) % span);
+      const x = LEFT + u * w + Math.sin(y / 23 + n) * 2.4;
+      const edge = Math.min(1, (BASE + 34 - y) / 26, (y - (TOP - 40)) / 26);
+      pg.line(x, y, x, y + 13, heatColor(airAt(u, y), 0.9 * Math.max(0, edge)), 3);
+    }
+    // The tube: one long pipe, four rows, drawn from the solved fluid temperature.
+    const out = at(field.tube[0], 0);
+    const bends = [[LEFT + w, 0, 1], [LEFT, 1, -1], [LEFT + w, 2, 1]];
+    const bend = ([x, i, side], color, lw) => {
+      c2d.beginPath();
+      c2d.strokeStyle = color;
+      c2d.lineWidth = lw;
+      c2d.ellipse(x, (rowY(i) + rowY(i + 1)) / 2, 20, 28, 0, -Math.PI / 2, Math.PI / 2, side < 0);
+      c2d.stroke();
+    };
+    for (let i = 0; i < 4; i += 1) pg.line(i % 3 ? LEFT : 12, rowY(i), LEFT + w, rowY(i), pal.graphite, 17);
+    bends.forEach((v) => bend(v, pal.graphite, 17));
+    pg.line(12, rowY(3), LEFT, rowY(3), heatColor(1), 12);
+    pg.line(12, rowY(0), LEFT, rowY(0), heatColor(out), 12);
+    bends.forEach((v) => bend(v, heatColor(at(field.tube[v[1]], v[2] > 0 ? 1 : 0)), 12));
+    const seg = 30;
+    for (let i = 0; i < 4; i += 1) {
+      const y = rowY(i);
+      for (let n = 0; n < seg; n += 1) {
+        pg.line(LEFT + (n / seg) * w, y, LEFT + ((n + 1) / seg) * w, y, heatColor(at(field.tube[i], (n + 0.5) / seg)), 12);
+      }
+      pg.line(i % 3 ? LEFT : 12, y - 3, LEFT + w, y - 3, "rgba(255,255,255,0.26)", 2.4);
+    }
+    // The fluid moving: beads along the whole pipe, bends included, top row to bottom row.
+    const arc = 76;
+    const lead = LEFT - 12;
+    const total = 2 * lead + 4 * w + 3 * arc;
+    const spot = (d) => {
+      let q = d;
+      if (q < lead) return [12 + q, rowY(3)];
+      q -= lead;
+      for (let i = 3; i >= 0; i -= 1) {
+        const toRight = i % 2 === 1;
+        if (q < w || i === 0) return [toRight ? LEFT + q : LEFT + w - q, rowY(i)];
+        q -= w;
+        if (q < arc) {
+          const turn = (q / arc) * Math.PI - Math.PI / 2;
+          return [(toRight ? LEFT + w : LEFT) + (toRight ? 20 : -20) * Math.cos(turn), (rowY(i) + rowY(i - 1)) / 2 + 28 * Math.sin(turn)];
+        }
+        q -= arc;
+      }
+      return [LEFT, rowY(0)];
+    };
+    const beads = Math.round(total / 44);
+    for (let n = 0; n < beads; n += 1) {
+      const [x, y] = spot(((time * 48 + (n / beads) * total) % total));
+      pg.circle(x, y, 2.7, "rgba(255,255,255,0.9)");
+    }
+    // A handle, so the cooler can be stretched by hand.
+    const hx = LEFT + w + 34;
+    pg.roundRect(hx - 8, 178, 16, 44, 8, pal.card, pal.ink, 1.6);
+    pg.line(hx - 2.5, 190, hx - 2.5, 210, pal.ink, 1.6);
+    pg.line(hx + 2.5, 190, hx + 2.5, 210, pal.ink, 1.6);
+    pg.text(pg.L("Hot fluid goes in", "Entra fluido caliente"), 8, 36, { size: 17 });
+    pg.arrow(26, 46, 26, 88, pal.ink, 2, 8);
+    pg.text(pg.L("Cold air rises through the fins", "El aire frío sube entre las aletas"), 8, 376, { size: 17 });
+  }
+
+  function drawLines() {
     const pal = pg.pal;
-    pg.clear();
-    const x0 = 78;
-    const x1 = 470;
-    const y0 = 62;
-    const y1 = 330;
+    const x0 = 540;
+    const x1 = 740;
+    const y0 = 196;
+    const y1 = 346;
     const px = (n) => x0 + (n / 8) * (x1 - x0);
     const py = (v) => y1 - v * (y1 - y0);
-    pg.text(pg.L("Share of the temperature gap closed", "Parte de la diferencia que se cierra"), x0 - 36, 36, { size: 14, color: pal.ink });
-    [0, 0.5, 1].forEach((v) => {
-      pg.line(x0, py(v), x1, py(v), pal.rule, 1);
-      pg.text(`${v * 100}%`, x0 - 8, py(v), { size: 13, align: "right", baseline: "middle", color: pal.slate });
-    });
-    [0, 2, 4, 6, 8].forEach((n) => pg.text(String(n), px(n), y1 + 20, { size: 13, align: "center", color: pal.slate }));
-    pg.text(pg.L("Cooler size (NTU)", "Tamaño del enfriador (NTU)"), (x0 + x1) / 2, y1 + 44, { size: 14, align: "center", color: pal.ink });
-    const curve = (fn, color, dash) => {
-      let p = [px(0), py(0)];
-      for (let i = 1; i <= 80; i += 1) {
-        const n = i / 10;
-        const q = [px(n), py(fn(n))];
-        if (!dash || i % 4 < 3) pg.line(p[0], p[1], q[0], q[1], color, 3);
-        p = q;
-      }
+    pg.line(x0 - 24, 24, x0 - 24, 376, pal.rule, 1);
+    pg.text(pg.L("Follow the heat", "Sigue el calor"), x0, 38, { size: 17 });
+    pg.text(pct(field.share), x0, 74, { size: 34, font: "mono", color: pal.verdigris });
+    pg.text(pg.L("Package formula", "Fórmula del paquete"), x0, 116, { size: 17 });
+    pg.text(pct(wrong(ntu)), x0, 152, { size: 34, font: "mono", color: pal.minium });
+    [0, 0.5, 1].forEach((v) => pg.line(x0, py(v), x1, py(v), pal.rule, 1));
+    pg.text("100%", x0, y0 - 7, { size: 13, color: pal.slate });
+    pg.text(pg.L("More tube →", "Más tubo →"), x1, y1 + 26, { size: 16, align: "right", color: pal.slate });
+    // Both lines draw themselves only as far as the reader has built.
+    const trace = (fn, color, dash, lw) => {
+      const { c2d } = pg;
+      c2d.save();
+      c2d.beginPath();
+      c2d.moveTo(px(0), py(0));
+      for (let n = 0.05; n <= ntu; n += 0.05) c2d.lineTo(px(n), py(fn(n)));
+      c2d.lineTo(px(ntu), py(fn(ntu)));
+      c2d.strokeStyle = color;
+      c2d.lineWidth = lw;
+      c2d.lineJoin = "round";
+      if (dash) c2d.setLineDash([9, 6]);
+      c2d.stroke();
+      c2d.restore();
     };
-    // What the maker's rating asks of the Rocky Reach cooler: 89.8% of the gap.
-    pg.line(x0, py(0.898), x1, py(0.898), pal.slate, 1.2);
-    pg.text(pg.L("Real one: 89.8%", "Uno real: 89.8%"), x0 + 6, py(0.898) - 6, { size: 12, color: pal.ink });
-    curve(wrong, pal.minium, true);
-    curve(right, pal.verdigris, false);
-    for (let n = 1; n <= 8; n += 1) pg.circle(px(n), py(coolerSolve(n, r)), 5, pal.card, pal.ink, 2);
-    pg.line(px(ntu), y0, px(ntu), y1, pal.slate, 1.2);
-    pg.circle(px(ntu), py(wrong(ntu)), 6, pal.minium, pal.card, 1.5);
-    pg.circle(px(ntu), py(right(ntu)), 6, pal.verdigris, pal.card, 1.5);
+    trace(right, pal.verdigris, false, 3.6);
+    trace(wrong, pal.minium, true, 3.6);
+    pg.circle(px(ntu), py(field.share), 6, pal.verdigris, pal.card, 1.6);
+    pg.circle(px(ntu), py(wrong(ntu)), 6, pal.minium, pal.card, 1.6);
+    const [at0, best] = peak(ntu);
+    if (best - wrong(ntu) > 0.004) {
+      pg.line(px(at0), py(best), px(ntu), py(best), pal.minium, 1.4, [3, 4]);
+      pg.arrow(px(ntu), py(best), px(ntu), py(wrong(ntu)) - 8, pal.minium, 2, 7);
+      pg.text(pg.L("Worse with more tube?", "¿Peor con más tubo?"), x1, py(0.5) + 22, { size: 16, align: "right", color: pal.minium });
+    }
+  }
 
-    const lx = 502;
-    const row = (y, label, value, color, mark) => {
-      mark(y - 5);
-      pg.text(label, lx + 36, y, { size: 14, color: pal.ink });
-      pg.text(value, lx + 36, y + 32, { size: 26, font: "mono", color });
-    };
-    row(96, pg.L("Solved row by row", "Resuelto fila por fila"), pct(coolerSolve(ntu, r)), pal.ink, (y) => pg.circle(lx + 12, y, 5, pal.card, pal.ink, 2));
-    row(186, pg.L("Corrected formula", "Fórmula corregida"), pct(right(ntu)), pal.verdigris, (y) => pg.line(lx, y, lx + 24, y, pal.verdigris, 3));
-    row(276, pg.L("Package formula", "Fórmula del paquete"), pct(wrong(ntu)), pal.minium, (y) => {
-      pg.line(lx, y, lx + 9, y, pal.minium, 3);
-      pg.line(lx + 15, y, lx + 24, y, pal.minium, 3);
-    });
+  pg.startLoop((dt, time) => {
+    if (growing) {
+      want = Math.min(8, want + dt * 1.15);
+      size.setValue(Number(want.toFixed(1)));
+      if (want >= 8) set(8);
+    }
+    ntu = growing || pg.reducedMotion() || grab ? want : ntu + (want - ntu) * Math.min(1, dt * 7);
+    if (Math.abs(want - ntu) < 0.004) ntu = want;
+    if (solved[0] !== ntu || solved[1] !== r) {
+      field = coolerField(ntu, r, STEPS);
+      solved = [ntu, r];
+    }
+    pg.clear();
+    drawCooler(time);
+    drawLines();
   });
 }
 
@@ -879,8 +1065,8 @@ function eSatellite(pg) {
   pg.addToggleGroup({
     value: which,
     options: [
-      { value: "gps", labelEn: "GPS satellite", labelEs: "Satélite GPS" },
-      { value: "station", labelEn: "Space station", labelEs: "Estación espacial" },
+      { id: "gps", labelEn: "GPS satellite", labelEs: "Satélite GPS" },
+      { id: "station", labelEn: "Space station", labelEs: "Estación espacial" },
     ],
     onChange: (v) => { which = v; sync(); },
   });

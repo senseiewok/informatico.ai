@@ -2799,7 +2799,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     for es_doc in CROSS_SCALE_ESSAYS:
         e_slug = es_doc["slug"]
         e_cur = ' aria-current="page"' if e_slug == active_slug else ""
-        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']}".lower())
+        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
         essay_items.append(
             f'<li data-contents-bounty-item data-search="{e_search}"><a href="{_href(rel_res, "essays/" + e_slug + "/")}"{e_cur}>'
             f'<span class="tp-contents-id">{esc(es_doc["code"])}</span> '

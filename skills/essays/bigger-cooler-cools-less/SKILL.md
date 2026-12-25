@@ -118,14 +118,10 @@ its output is in `one-pass-lean-output.txt`.
   site's geocentric latitude. Above the horizon: 65 of 1441 readings by JPL, 1441 by itur 0.5.1 (also run directly), 65 by the corrected formula, which stays within 0.3 degrees
   of JPL. Use itur's Earth radius, 6371 km; with 6378 km the count is 64. Horizons calls this trajectory "TLE-based": a computed track, not a sighting log.
   Essay ES.21 tests the same formula against GPS receivers.
-- **boinor** 0.20.0, `Orbit.frozen` at 1000 km and eccentricity 5e-4: a stray `pi/360` gives 0.247 degrees. The equation in its own docstring gives 29.6.
-- **pygasflow** 1.4.1, `shock_angle_from_mach_cone_angle`: the surface Mach number ignores `gamma` (Mach 6, 16.68 degree cone, `gamma` 1.2: 4.24; its inverse function gives 4.78).
-- **NASA Glenn, oblique shocks** ([page](https://www.grc.nasa.gov/www/k-12/airplane/oblique.html), read 2026-12-24): the text prints `2 * M^2 * sin^2(s) - 1` where
-  `2 * (M^2 * sin^2(s) - 1)` is right. At Mach 2 with a 40 degree shock that gives a turn of 20.6 degrees, not 10.6. The picture on the page was not checked.
 
 ## Where the fix goes
 
-As of 2026-12-24 no correction is under review by any of these projects. [`ht`](https://github.com/CalebBell/ht) needs the corrected term; the proof and a formula-free test go with it.
+As of 2026-12-25 no correction is under review by any of these projects. [`ht`](https://github.com/CalebBell/ht) needs the corrected term; the proof and a formula-free test go with it.
 In [TESPy](https://github.com/oemof/tespy) 0.12.4 we compared the crossflow and shell-and-tube formulas with independent solutions and found no error; it does
 not include this arrangement. We read the crossflow formulas of [Modelica Buildings](https://github.com/lbl-srg/modelica-buildings) and found no error.
 

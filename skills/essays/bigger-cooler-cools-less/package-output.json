@@ -3,6 +3,9 @@
  "version": "1.2.0",
  "function": "ht.hx.temperature_effectiveness_air_cooler",
  "recorded": "2026-12-24",
+ "downloads_last_month": 102501,
+ "downloads_source": "pypistats.org, read 2026-12-24; includes automated installs",
+ "help_text": "calculated with respect to stream 1 (process fluid side) [-]",
  "values": [
   {
    "rows": 2,

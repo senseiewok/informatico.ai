@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -73,6 +74,13 @@ class ES21VerifierParityTests(unittest.TestCase):
             self.assertAlmostEqual(right, elevation(d, g), places=6)
             self.assertAlmostEqual(old, elevation_package(d, g), places=6)
         self.assertEqual(read, sky)
+
+    def test_playground_choices_use_the_key_the_host_reads(self) -> None:
+        # The host reads `id` from each option; `value` left the two orbit buttons broken.
+        for path in sorted((ROOT / "src" / "modules").glob("playgrounds-*.mjs")):
+            text = path.read_text(encoding="utf-8")
+            for options in re.findall(r"options: \[.*?\]", text, flags=re.S):
+                self.assertNotRegex(options, r"\{\s*value:\s*[\"']", path.name)
 
 
 if __name__ == "__main__":

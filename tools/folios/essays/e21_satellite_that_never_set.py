@@ -56,6 +56,7 @@ def goddard_sky() -> list[list[int]]:
 ESSAY: dict = {
     "code": CODE,
     "slug": SLUG,
+    "search_words": "space espacio satellites satélites gps nasa",
     "skill_dir": SLUG,
     "verifier": "verify_essay_satellite.py",
     "plate": PLATE_SLUG,
@@ -393,10 +394,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We do not know of any link or mission this has harmed. In December 2026 the package was downloaded about 25 thousand times a month, automatic installs included. We wrote a correction with tests. As of December 24, 2026, we have not sent it yet."
+                        "We do not know of any link or mission this has harmed. In December 2026 the package was downloaded about 25 thousand times a month, automatic installs included. We wrote a correction with tests. As of December 25, 2026, we have not sent it yet."
                     ),
                     "es": (
-                        "No sabemos de ningún enlace o misión que esto haya dañado. En diciembre de 2026 el paquete se descargaba unas 25 mil veces al mes, contando instalaciones automáticas. Escribimos una corrección con pruebas. Al 24 de diciembre de 2026 todavía no la hemos enviado."
+                        "No sabemos de ningún enlace o misión que esto haya dañado. En diciembre de 2026 el paquete se descargaba unas 25 mil veces al mes, contando instalaciones automáticas. Escribimos una corrección con pruebas. Al 25 de diciembre de 2026 todavía no la hemos enviado."
                     ),
                 },
                 {
@@ -435,6 +436,12 @@ ESSAY: dict = {
                         "Después llévate la costumbre a tu propio trabajo. Elige una fórmula y dale un caso cuya respuesta ya conoce el sentido común: el otro lado de la Tierra, un tanque vacío, un día sin viento. "
                         "Un asistente de IA hizo la pregunta que abre esta página. La resolvieron un receptor en Maryland, un revisor de demostraciones y un planeta que estorba."
                     ),
+                },
+                {
+                    "type": "link",
+                    "url": "https://informatico.ai/essays/bigger-cooler-cools-less/",
+                    "en": "This page is a companion to a longer story: The Cooler That Got Worse as It Got Bigger",
+                    "es": "Esta página acompaña a una historia más larga: El Enfriador Que Empeoraba al Crecer",
                 },
             ],
         },
