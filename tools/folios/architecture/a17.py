@@ -45,9 +45,9 @@ FOLIO = {
         'solvers while real timber limits remain open.'
     ),
     'date_published': '2026-12-01',
-    'date_redated': '2026-12-01',
-    'current_edition': 'REV 1.0',
-    'status_badge': 'ELASTIC GRIDSHELL · REV 1.0',
+    'date_redated': '2026-12-25',
+    'current_edition': 'REV 1.1',
+    'status_badge': 'ELASTIC GRIDSHELL · REV 1.1',
     'primary_kernel': 'skills/architecture/a17/verify_a17_elastic_gridshell.py',
     'governing_law': (
         '∂²γ/(∂u ∂v) = −(1/R²) sin γ · σ_biax,max = (E_0/2)(d/R + b |κ_g|_max) · '
@@ -55,7 +55,7 @@ FOLIO = {
     ),
     'governing_law_latex': r"\frac{\partial^2 \gamma}{\partial u\,\partial v} = -\frac{1}{R^2}\sin\gamma, \\ \sigma_{\mathrm{biax,\max}} = \frac{E_0}{2}\left(\frac{d}{R} + b|\kappa_g|_{\max}\right), \\ (EI)_{\mathrm{eff}} = 2 E_0(I_1 + \gamma_{\mathrm{eff}} A_1 a_{\mathrm{sym}}^2), \\ p_{\mathrm{cr}}^{\mathrm{act}} = \gamma_{\mathrm{kd}}\frac{4}{R^2}\sqrt{B_m D_{\mathrm{eff}}}",
     'colophon': {
-        'identifier': 'A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.0',
+        'identifier': 'A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.1',
         'kernels': (
             '3D Sphere Compass Net & Chebyshev Sine-Gordon PDE · Grid-Wide Biaxial Forming Stress · '
             'Double-Layer Interlayer-Slip Stiffening'
@@ -242,6 +242,18 @@ FOLIO = {
     },
     'revisions': [
         {
+            'edition': 'REV 1.1',
+            'date': '2026-12-25',
+            'summary': (
+                'REV 1.1 (Redated 2026-12-25): Grounding pass correcting two first-author given names in Act I '
+                '(Lina Bouhaya; Michał Golański) against Crossref.'
+            ),
+            'opus': (
+                'Verification: seven DOIs re-checked on Crossref (zero retractions); equations recomputed offline by '
+                'skills/architecture/a17/verify_a17_elastic_gridshell.py.'
+            ),
+        },
+        {
             'edition': 'REV 1.0',
             'date': '2026-12-01',
             'summary': (
@@ -307,29 +319,26 @@ LONGFORM_DATA = {
         'Structural mechanics literature approaches elastic timber gridshells across four linked problems whose '
         'bibliographic lineage anchors our scope: Ulf Arne Girhammar (2009, International Journal of Mechanical '
         'Sciences, DOI 10.1016/j.ijmecsci.2009.05.003; Scite index checked 2026-12-01: 118 citing publications, '
-        'with 3 supporting, 73 mentioning, and 0 contrasting classified statements [observed: Scite ML citation '
-        'classification, accessed 2026-12-01]) analyzed composite beams with partial interlayer slip; Julian '
-        'Lienhard, Holger Alpermann, Christoph Gengnagel, and Jan Knippers (2013, International Journal of Space '
-        'Structures, DOI 10.1260/0266-3511.28.3-4.187; 182 citing publications, 0 supporting, 91 mentioning, '
-        '0 contrasting [observed: Scite ML citation classification, accessed 2026-12-01]) reviewed active bending '
-        'as a self-formation process; Lamia Bouhaya, Olivier Baverel, and Jean-François Caron (2014, Structural '
-        'and Multidisciplinary Optimization, DOI 10.1007/s00158-014-1088-9) studied gridshell bar orientation on '
-        'compass nets; Ian Liddell (2015, Case Studies in Structural Engineering, DOI 10.1016/j.csse.2015.08.001) '
-        'chronicled Frei Otto and the development of gridshells; Philippe Grönquist et al. (2020, Royal Society '
-        'Open Science, DOI 10.1098/rsos.192210) examined hygromorphic self-shaping wood gridshells; and Mateusz '
-        'Golański et al. (2026, Materials, DOI 10.3390/ma19020341) compared engineered timber thin-shell systems. '
-        'Because this run read bibliographic index records and Scite tallies rather than full subscription texts, '
-        'those six works are cited strictly for their subjects; all derivations, solvers, and model values below '
-        'are this folio\'s own.'
+        '3 supporting, 73 mentioning, 0 contrasting [observed: Scite ML citation classification, accessed '
+        '2026-12-01]) analyzed composite beams with partial interlayer slip; Julian Lienhard, Holger Alpermann, '
+        'Christoph Gengnagel, and Jan Knippers (2013, International Journal of Space Structures, DOI '
+        '10.1260/0266-3511.28.3-4.187) reviewed active bending as self-formation; Lina Bouhaya, Olivier Baverel, '
+        'and Jean-François Caron (2014, Structural and Multidisciplinary Optimization, DOI '
+        '10.1007/s00158-014-1088-9) studied gridshell bar orientation on compass nets; Ian Liddell (2015, Case '
+        'Studies in Structural Engineering, DOI 10.1016/j.csse.2015.08.001) chronicled Frei Otto and gridshell '
+        'development; Philippe Grönquist et al. (2020, Royal Society Open Science, DOI 10.1098/rsos.192210) '
+        'examined hygromorphic wood gridshells; and Michał Golański et al. (2026, Materials, DOI '
+        '10.3390/ma19020341) compared engineered timber thin-shell systems. Because this run read bibliographic '
+        'records and Scite tallies rather than full subscription texts, those six works are cited strictly for '
+        'their subjects; all derivations, solvers, and model values below are this folio\'s own.'
     ),
     'act1_stakes': (
-        'Two silent idealization traps ruin back-of-the-envelope gridshell estimates whenever either stage is '
-        'oversimplified. During forming, checking only vertical arch curvature at the crown overlooks sideways '
-        'geodesic bending along the outer perimeter, which adds nearly seven megapascals of edge fiber stress in '
-        'our twenty-meter spherical reference dome and peaks at the orthogonal mid-edge rather than the scissored '
-        'corner. After erection, assuming bolted wooden blocks fuse both plies into one solid monolith overstates '
-        'composite rib stiffness, whereas forgetting to lock the slots leaves the two thin layers sliding '
-        'independently so modeled shell buckling falls well below an illustrative three-fold margin.'
+        'Two idealization traps skew quick gridshell estimates when either stage is oversimplified. During '
+        'forming, checking only crown arch curvature overlooks lateral geodesic bending along the perimeter, which '
+        'adds nearly seven megapascals of edge fiber stress in our twenty-meter spherical reference dome and peaks '
+        'at the orthogonal mid-edge rather than the scissored corner. After erection, assuming bolted wood blocks '
+        'fuse both plies into one monolith overstates rib stiffness, whereas leaving slots unlocked lets twin '
+        'layers slide independently so modeled buckling drops below an illustrative three-fold margin.'
     ),
     'pullquote': (
         '"Thin laths survive erection only while twin layers slide apart; the dome survives winter loads only '
@@ -360,13 +369,13 @@ LONGFORM_DATA = {
     'act2_title': 'Act II — Cross-Field Intuition: Two Clamped Paperbacks, Scissored Squares, and Slip Efficiency',
     'act2_analogy': (
         'Hold two thin paperback books loosely stacked in your hands and flex them upward into a gentle arch. '
-        'Their covers and pages slide freely past one another at the ends, so bending the pair takes barely more '
-        'effort than bending one book at a time. Now hold that curved shape, pinch heavy binder clips along both '
-        'long edges so the covers can no longer slide, and press downward on the arch crown: the clipped stack '
-        'suddenly pushes back like a thick board because top and bottom books must stretch and compress around the '
-        'whole stack depth. Where this tabletop picture stops: paperback pages touch continuously across flat '
-        'sheets, whereas a double-layer timber gridshell crosses four woven lath plies at discrete bolted nodes '
-        'that scissor into diamonds across a doubly curved dome and still yield slightly at every wooden block.'
+        'Their covers and pages slide freely at the ends, so bending the pair takes barely more effort than '
+        'bending one book alone. Now hold that curve, pinch binder clips along both long edges so the covers '
+        'cannot slide, and press down on the crown: the clipped stack pushes back like a thick board because '
+        'top and bottom books stretch and compress across the full stack depth. Where this picture stops: '
+        'paperback pages touch continuously across flat sheets, whereas a double-layer timber gridshell crosses '
+        'four woven lath plies at discrete bolted nodes that scissor into diamonds across a dome and still '
+        'yield slightly at each wood block.'
     ),
     'act2_plain_primer': (
         'Try both sliders together in the interactive workbench below. Shear-Block Slip Stiffness comes first, '
@@ -624,8 +633,8 @@ ES_TRANSLATION = {
         'método de diseño, y ninguno de sus números debe usarse en una estructura real.'
     ),
  'act1_dropcap_es': 'Los carpinteros que levantan un techo de madera curvo se enfrentan a una vieja contradicción física. Las vigas gruesas resisten la nieve del invierno una vez que la estructura está en pie, pero la madera gruesa se quiebra cuando las cuadrillas doblan tablas rectas para formar un domo. Las tiras delgadas se doblan sin romperse; sin embargo, si se dejan sueltas después del levantamiento, esas tiras se cuelgan y se pandean bajo cargas de techo modestas. Ian Liddell relató en 2015 cómo Frei Otto y los ingenieros colaboradores resolvieron ese dilema con dos capas superpuestas de listones delgados. Atornillados a través de cruces ranurados en suelo plano, la cuadrícula se desplaza en forma de tijera para formar un domo mientras las capas gemelas se deslizan libremente una sobre otra. Luego, bloques de cortante de madera sujetan las capas curvas en costillas compuestas profundas, aunque la fluencia de la madera, la fractura de las uniones y la nieve desigual siguen siendo riesgos abiertos. Esta página es la explicación de un modelo simplificado, no un método de diseño, y ninguno de sus números puede usarse en una estructura real.',
- 'act1_body_es': 'La literatura de mecánica estructural aborda los gridshells elásticos de madera a través de cuatro problemas vinculados cuyo linaje bibliográfico delimita nuestro alcance: Ulf Arne Girhammar (2009, International Journal of Mechanical Sciences, DOI 10.1016/j.ijmecsci.2009.05.003; índice de Scite verificado el 2026-12-01: 118 publicaciones que lo citan, con 3 declaraciones de apoyo, 73 que lo mencionan y 0 contrastantes [observado: clasificación de citas de Scite ML, accedido el 2026-12-01]) analizó vigas compuestas con deslizamiento interlaminar parcial; Julian Lienhard, Holger Alpermann, Christoph Gengnagel y Jan Knippers (2013, International Journal of Space Structures, DOI 10.1260/0266-3511.28.3-4.187; 182 publicaciones que lo citan, 0 de apoyo, 91 que lo mencionan, 0 contrastantes [observado: clasificación de citas de Scite ML, accedido el 2026-12-01]) revisaron el doblado activo como un proceso de autoformación; Lamia Bouhaya, Olivier Baverel y Jean-François Caron (2014, Structural and Multidisciplinary Optimization, DOI 10.1007/s00158-014-1088-9) estudiaron la orientación de las barras de los gridshells en redes de compás; Ian Liddell (2015, Case Studies in Structural Engineering, DOI 10.1016/j.csse.2015.08.001) documentó a Frei Otto y el desarrollo de los gridshells; Philippe Grönquist et al. (2020, Royal Society Open Science, DOI 10.1098/rsos.192210) examinaron gridshells de madera autoformables higromórficos; y Mateusz Golański et al. (2026, Materials, DOI 10.3390/ma19020341) compararon sistemas de cascarones delgados de madera ingenierizada. Debido a que esta revisión leyó registros de índices bibliográficos y recuentos de Scite en lugar de los textos completos por suscripción, esas seis obras se citan estrictamente por sus temas; todas las derivaciones, solucionadores y valores del modelo a continuación son propios de este folio.',
- 'act1_stakes_es': 'Dos trampas de idealización silenciosas arruinan las estimaciones rápidas de gridshells siempre que cualquiera de las etapas se simplifique demasiado. Durante la formación, revisar solo la curvatura vertical del arco en la corona ignora el doblado geodésico lateral a lo largo del perímetro exterior, lo que añade casi siete megapascales de estrés de la fibra del borde en nuestro domo de referencia esférico de veinte metros y alcanza su punto máximo en el medio del borde ortogonal en lugar de en la esquina en tijera. Después del montaje, asumir que los bloques de madera atornillados fusionan ambas capas en un solo monolito sólido sobreestima la rigidez de la costilla compuesta, mientras que olvidar bloquear las ranuras deja que las dos capas delgadas se deslicen independientemente, por lo que el pandeo del cascarón modelado cae muy por debajo de un margen ilustrativo de tres veces.',
+ 'act1_body_es': 'La literatura de mecánica estructural aborda los gridshells elásticos de madera en cuatro problemas cuyo linaje bibliográfico delimita nuestro alcance: Ulf Arne Girhammar (2009, International Journal of Mechanical Sciences, DOI 10.1016/j.ijmecsci.2009.05.003; índice Scite al 2026-12-01: 118 publicaciones, 3 de apoyo, 73 menciones y 0 contrastantes [observado: clasificación Scite ML, 2026-12-01]) analizó vigas compuestas con deslizamiento parcial; Julian Lienhard, Holger Alpermann, Christoph Gengnagel y Jan Knippers (2013, International Journal of Space Structures, DOI 10.1260/0266-3511.28.3-4.187) revisaron la flexión activa como autoformación; Lina Bouhaya, Olivier Baverel y Jean-François Caron (2014, Structural and Multidisciplinary Optimization, DOI 10.1007/s00158-014-1088-9) estudiaron la orientación de barras en redes de compás; Ian Liddell (2015, Case Studies in Structural Engineering, DOI 10.1016/j.csse.2015.08.001) documentó a Frei Otto y las retículas; Philippe Grönquist et al. (2020, Royal Society Open Science, DOI 10.1098/rsos.192210) estudiaron retículas higromórficas; y Michał Golański et al. (2026, Materials, DOI 10.3390/ma19020341) compararon cascarones delgados de madera. Como esta revisión leyó registros bibliográficos y conteos de Scite sin textos completos por suscripción, esas seis obras se citan por su tema; las derivaciones, solucionadores y valores siguientes son propios de este folio.',
+ 'act1_stakes_es': 'Dos idealizaciones sesgan las estimaciones rápidas cuando se simplifica cualquiera de las etapas. Al formar el domo, revisar solo la curvatura vertical en la corona omite la flexión geodésica lateral en el perímetro, que suma casi siete megapascales en la fibra de borde de nuestro domo esférico de veinte metros y alcanza su máximo a mitad del borde ortogonal y no en la esquina en tijera. Tras el montaje, suponer que los bloques atornillados fusionan ambas capas en un monolito sobreestima la rigidez compuesta, mientras que dejar las ranuras sueltas permite que deslicen por separado y baja el pandeo modelado por debajo del margen ilustrativo de tres veces.',
  'pullquote_es': '"Los listones delgados sobreviven al montaje solo mientras las capas gemelas se deslizan; el domo sobrevive a las cargas invernales solo después de que los bloques de cortante bloquean ese deslizamiento".',
  'act2_analogy_es': 'Sostén dos libros delgados de bolsillo apilados sin apretar en tus manos y dóblalos hacia arriba en un arco suave. Sus portadas y páginas se deslizan libremente una sobre otra en los extremos, por lo que doblar el par requiere apenas más esfuerzo que doblar un libro a la vez. Ahora mantén esa forma curva, sujeta pinzas fuertes a lo largo de ambos bordes largos para que las portadas ya no puedan deslizarse y presiona hacia abajo en la corona del arco: la pila sujeta de repente reacciona como una tabla gruesa porque los libros superior e inferior deben estirarse y comprimirse a lo largo de todo el espesor de la pila. Aquí es donde termina esta analogía de escritorio: las páginas de los libros de bolsillo se tocan continuamente a través de hojas planas, mientras que un gridshell de madera de doble capa cruza cuatro capas de listones entrelazados en nodos empernados discretos que se desplazan en forma de diamantes a través de un domo de doble curvatura y aun así ceden ligeramente en cada bloque de madera.',
  'act2_plain_primer_es': 'Prueba ambos deslizadores juntos en la mesa de trabajo interactiva de abajo. Primero está la Rigidez de Deslizamiento del Bloque de Cortante, que va desde cero para ranuras desbloqueadas que se deslizan libremente, hasta veinte kilonewtons por milímetro para bloques sujetos con rigidez espaciados a un metro. Le sigue la Profundidad del Listón Individual, que abarca de treinta a setenta y cinco milímetros en el domo de radio fijo de veinte metros. La lectura uno muestra el ángulo de tijera fijo de la esquina de la red de compás, mientras que la lectura dos rastrea el estrés de formación biaxial máximo durante el levantamiento desacoplado frente a un límite de madera a corto plazo asumido. Fíjate en las lecturas tres y cuatro mientras la rigidez del sujecado aumenta la rigidez de la costilla compuesta y cruza el margen de pandeo ilustrativo, mientras que los listones excesivamente gruesos generan un sobreestrés durante la formación.',

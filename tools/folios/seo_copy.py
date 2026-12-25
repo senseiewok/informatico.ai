@@ -439,9 +439,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
 PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
-        "Fourteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
+        "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
         "Ensayos de Ingeniería Civil y Construcción | Informatico.ai",
-        "Catorce ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras, concreto y geomecánica.",
+        "Dieciocho ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras y geomecánica.",
     ),
     "architecture": (
         "Architecture Essays: Vaults, Color & Facades | Informatico.ai",

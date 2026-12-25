@@ -395,7 +395,7 @@ ES_TRANSLATION = {
     'plain_es': (
         'Imagina el marco cuadrado de una raqueta con una cuadrícula floja de ligas y una canica en cada cruce. Cada cruce baja '
         'hasta que el jalón hacia arriba de sus cuatro ligas equilibra el peso de la canica. Encontrar dónde se asienta cada cruce '
-        'parece enredado, porque al bajar se estiran las ligas y cambian sus pendientes al mismo tiempo. Supongan ahora que fijan, '
+        'parece enredado, porque al bajar se estiran las ligas y cambian sus pendientes al mismo tiempo. Supón ahora que fijas, '
         'liga por liga, una sola regla: cuánto jala cada una por centímetro de su longitud final. Esa decisión deshace el nudo '
         'algebraico. Cada cruce queda un paso fijo por debajo de la altura promedio de sus cuatro vecinos, según el peso de la '
         'canica. Toda la forma sale de un solo sistema de ecuaciones lineales, sin tanteos. Este folio es una explicación de un '

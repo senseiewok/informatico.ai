@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "drawing_choices": {
     "en": "Vertical elevation encodes epistemic standing, not importance or timeline. The upper ridge holds machine-checked theorems, arithmetic checks, or replicated measurements; the mid-slope holds constructive bounds and single-group leads; the lower basin holds proposed conjectures and open frontiers. Horizontal positions keep domains readable and carry no metric distance. Contours and ridgelines are visual framing.",
     "es": "La elevación vertical codifica el estado epistémico, no la importancia ni una línea de tiempo. La cresta superior reúne teoremas revisados en máquina, cotas aritméticas o mediciones replicadas; la ladera media reúne cotas constructivas e indicios de un solo grupo; la cuenca inferior reúne conjeturas propuestas y fronteras abiertas. La posición horizontal ordena dominios sin distancia métrica. Las curvas de nivel son marco visual."
@@ -97,7 +97,7 @@
         },
         {
           "type": "own_script",
-          "ref": "skills/math/m12/verify_m12_reading_proof.py"
+          "ref": "tests/test_m12_reading_proof.py"
         }
       ],
       "verifier_gap": {
@@ -115,7 +115,7 @@
         "defect_kind": "misstated formal spec",
         "verifier_catches_en": "M.12's statement strip flags mismatches between the English claim and the Lean signature before any proof is trusted.",
         "verifier_catches_es": "La tira de enunciados de M.12 detecta discrepancias entre la afirmación en prosa y la firma en Lean antes de aceptar la prueba.",
-        "cli_command": "python skills/math/m12/verify_m12_reading_proof.py --planted-defect"
+        "cli_command": "python -m unittest tests.test_m12_reading_proof"
       },
       "waits_on": null,
       "barrier_en": "",
@@ -626,7 +626,7 @@
       "checks": [
         {
           "type": "evaluator_verified",
-          "ref": "skills/math/m16/verify_m16_three_term_ap.py"
+          "ref": "skills/math/m16/verify_m16_progression_bounds.py"
         },
         {
           "type": "source_quote",
@@ -659,9 +659,9 @@
         "shallow_claim_en": "For N <= 24, r_3(N) looks linear compared with tiny Cantor ternary sets.",
         "shallow_claim_es": "Para N <= 24, r_3(N) parece casi lineal frente a conjuntos ternarios pequeños.",
         "defect_kind": "finite crossover trap",
-        "verifier_catches_en": "verify_m16_three_term_ap.py checks carry-free shell arithmetic and flags planted 3-term progressions immediately.",
-        "verifier_catches_es": "verify_m16_three_term_ap.py revisa sumas libres de acarreo y detecta al instante progresiones de 3 términos plantadas.",
-        "cli_command": "python skills/math/m16/verify_m16_three_term_ap.py --planted-defect"
+        "verifier_catches_en": "verify_m16_progression_bounds.py checks carry-free shell arithmetic and flags planted 3-term progressions immediately.",
+        "verifier_catches_es": "verify_m16_progression_bounds.py revisa sumas libres de acarreo y detecta al instante progresiones de 3 términos plantadas.",
+        "cli_command": "python skills/math/m16/verify_m16_progression_bounds.py --planted-defect"
       },
       "waits_on": "PROOF",
       "barrier_en": "Closing β between 1/9 and 1/2 requires sharper density-increment bounds without losing quasipolynomial structure.",
@@ -791,7 +791,7 @@
         "defect_kind": "topological bottleneck blindness",
         "verifier_catches_en": "Persistent homology and ES.14 Kirchhoff resistance sieves detect disconnected Betti_0 components.",
         "verifier_catches_es": "La homología persistente y las cribas de ES.14 detectan componentes Betti_0 desconectados.",
-        "cli_command": "python skills/essays/es14/verify_es14_porosity_throat_conductance_sieve.py --planted-defect"
+        "cli_command": "python skills/essays/porosity-throat-conductance-sieve/verify_essay_porosity_throat.py --planted-defect"
       },
       "waits_on": "MODEL",
       "barrier_en": "Topological persistence ignores viscous drag along narrow throats unless paired with Stokes–Brinkman conductance bounds.",
@@ -1394,7 +1394,7 @@
       "checks": [
         {
           "type": "sat_checker",
-          "ref": "skills/math/m15/verify_m15_diagonal_ramsey.py"
+          "ref": "skills/math/m15/verify_m15_ramsey_bounds.py"
         },
         {
           "type": "source_quote",
@@ -1427,9 +1427,9 @@
         "shallow_claim_en": "Leading asymptotic expressions look neat at k = 5 while violating finite combinatorics.",
         "shallow_claim_es": "Expresiones asintóticas lucen limpias en k = 5 mientras violan combinatoria finita.",
         "defect_kind": "asymptotic-at-small-k confusion",
-        "verifier_catches_en": "verify_m15_diagonal_ramsey.py separates finite rational first-moment bounds (far below the actual R(5,5) >= 43 floor) from leading asymptotic scaling.",
-        "verifier_catches_es": "verify_m15_diagonal_ramsey.py separa las cotas finitas racionales (muy por debajo de R(5,5) >= 43) del escalamiento asintótico.",
-        "cli_command": "python skills/math/m15/verify_m15_diagonal_ramsey.py --planted-defect"
+        "verifier_catches_en": "verify_m15_ramsey_bounds.py separates finite rational first-moment bounds (far below the actual R(5,5) >= 43 floor) from leading asymptotic scaling.",
+        "verifier_catches_es": "verify_m15_ramsey_bounds.py separa las cotas finitas racionales (muy por debajo de R(5,5) >= 43) del escalamiento asintótico.",
+        "cli_command": "python skills/math/m15/verify_m15_ramsey_bounds.py --planted-defect"
       },
       "waits_on": "PROOF",
       "barrier_en": "Symmetry breaking across 43–45-vertex graphs still outstrips naive SAT solvers without stronger structural pruning.",
@@ -1472,7 +1472,7 @@
       "checks": [
         {
           "type": "sat_checker",
-          "ref": "skills/math/m17/verify_m17_chromatic_plane.py"
+          "ref": "skills/math/m17/verify_m17_plane_chromatic.py"
         },
         {
           "type": "source_quote",
@@ -1505,9 +1505,9 @@
         "shallow_claim_en": "A slightly oversized hexagon looks 7-colorable locally while placing two unit-spaced vertices in one tile.",
         "shallow_claim_es": "Un hexágono apenas mayor parece 7-coloreable pero aloja puntos a distancia unidad dentro de una celda.",
         "defect_kind": "tiling diameter overflow",
-        "verifier_catches_en": "verify_m17_chromatic_plane.py enforces 0.7559 < d < 1.0000 and fails when a tile contains a unit chord.",
-        "verifier_catches_es": "verify_m17_chromatic_plane.py exige 0.7559 < d < 1.0000 y falla si una celda contiene cuerda unidad.",
-        "cli_command": "python skills/math/m17/verify_m17_chromatic_plane.py --planted-defect"
+        "verifier_catches_en": "verify_m17_plane_chromatic.py enforces 0.7559 < d < 1.0000 and fails when a tile contains a unit chord.",
+        "verifier_catches_es": "verify_m17_plane_chromatic.py exige 0.7559 < d < 1.0000 y falla si una celda contiene cuerda unidad.",
+        "cli_command": "python skills/math/m17/verify_m17_plane_chromatic.py --planted-defect"
       },
       "waits_on": "PROOF",
       "barrier_en": "No measurable or general 6-coloring tiling is known, and finding a 6-chromatic finite unit-distance graph remains open.",
