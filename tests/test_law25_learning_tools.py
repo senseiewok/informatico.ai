@@ -29,6 +29,9 @@ USTED_RE = re.compile(
 )
 
 
+TOY_AFTER_BRIDGE = {"e18"}
+
+
 def check_concreteness_order(html: str, slug: str) -> list[str]:
     """Verify Concreteness-Fading order: distill SVG -> POE -> Playground -> Glossary -> Proof Spine -> Act III -> Deep Lab -> Worked Example."""
     markers = [
@@ -42,6 +45,8 @@ def check_concreteness_order(html: str, slug: str) -> list[str]:
         ("deep_lab", f'data-deep-lab-slug="{slug}"'),
         ("worked_example", f'data-lt-worked="{slug}"'),
     ]
+    if slug in TOY_AFTER_BRIDGE:  # the prediction and the toy sit right after the plain-words box, ahead of the drawing
+        markers = [markers[1], markers[2], markers[0], *markers[3:]]
     errs: list[str] = []
     positions: list[tuple[str, int]] = []
     for name, needle in markers:
@@ -73,7 +78,7 @@ def check_csp_js(src: str) -> list[str]:
 
 class Law25LearningToolsTests(unittest.TestCase):
     def test_pilot_metadata_schema_and_mexico_city_tu_form(self) -> None:
-        self.assertEqual(len(LAW25_PILOT_SLUGS), 118)
+        self.assertEqual(len(LAW25_PILOT_SLUGS), 121)
         self.assertTrue({"e01", "e06", "e17", "a01", "a07", "a17", "a18", "a19", "p01", "p13", "m01", "m12", "m19", "b01", "b06", "x01", "x08"}.issubset(LAW25_PILOT_SLUGS))
         for slug in sorted(LAW25_PILOT_SLUGS):
             entry = LEARNING_TOOLS_META[slug]

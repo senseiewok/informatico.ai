@@ -44,7 +44,7 @@ Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay
   load spectra, threshold `Delta K_th`, residual stresses, fatigue design codes, or clinical advice.
 -/
 
-namespace Informatico.Essays.ES20
+namespace Informatico.Essays.ES23
 
 /-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
 structure SIDim where
@@ -314,4 +314,4 @@ theorem litster_2d_membrane_pore_linear_tension_scaling
     _ = sigma * rc := by rw [hhalf]
     _ = gamma := hrc
 
-end Informatico.Essays.ES20
+end Informatico.Essays.ES23

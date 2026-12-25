@@ -1,0 +1,179 @@
+{
+ "package": "ht",
+ "version": "1.2.0",
+ "function": "ht.hx.temperature_effectiveness_air_cooler",
+ "recorded": "2026-12-24",
+ "downloads_last_month": 102501,
+ "downloads_source": "pypistats.org, read 2026-12-24; includes automated installs",
+ "help_text": "calculated with respect to stream 1 (process fluid side) [-]",
+ "values": [
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.3900933630660175
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8220568143832135
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9499993081000119
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.9835224517373287
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7246849622271849
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6011194379714827
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.39018023001171853
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8275038661272899
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9602776208778074
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.994621273078472
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7604842833162706
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6314074113736698
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.38738534472346764
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.794152728993115
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.8490409140188426
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.7406915004858761
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7829621749714596
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6464502630236271
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.39022454405677864
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8301862077561362
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9647845950576112
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.9977126771580391
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7841072515804923
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6509349500963804
+  }
+ ]
+}

@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21", "ES.22", "ES.23"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -48,6 +48,9 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "impedance-quarter-wave-bragg-sieve",
                 "how-to-trust-this",
                 "buckling-imperfection-snap-through-sieve",
+                "bigger-cooler-cools-less",
+                "satellite-that-never-set",
+                "air-pressure-rises-as-you-climb",
                 "fracture-size-effect-fatigue-sieve",
             ],
         )
@@ -100,6 +103,19 @@ class CrossScaleEssaysTests(unittest.TestCase):
             en_raw = en_file.read_text(encoding="utf-8")
             self.assertEqual(builder.to_spanish_static(en_raw, swap=False, shift=False), en_raw)
 
+    def test_every_essay_page_shows_its_own_instrument(self) -> None:
+        # ES.18 once showed the ES.03 instrument because its branch sat after the default return.
+        kinds = [cse._instrument_kind(e) for e in ESSAYS]
+        self.assertEqual(len(set(kinds)), len(kinds))
+        for e, kind in zip(ESSAYS, kinds):
+            for prefix in (RESEARCH, RESEARCH / "es-mx"):
+                txt = (prefix / "essays" / e["slug"] / "index.html").read_text(encoding="utf-8")
+                self.assertEqual(re.findall(r'data-cs-instrument="([a-z_]+)"', txt), [kind], e["code"])
+
+    def test_unknown_instrument_kind_is_refused(self) -> None:
+        with self.assertRaises(ValueError):
+            cse.render_instrument({**ESSAYS[0], "instrument_kind": "nope", "instrument": {"kind": "nope"}}, False)
+
     def test_unique_plates_cached_dois_and_verifiers_with_planted_defects(self) -> None:
         cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
         seen_hashes: dict[str, str] = {}
@@ -115,6 +131,9 @@ class CrossScaleEssaysTests(unittest.TestCase):
 
             self.assertGreaterEqual(len(e["sources"]), 6, e["code"])
             for s in e["sources"]:
+                if "doi" not in s:  # a thesis with no DOI is cited by its repository address
+                    self.assertTrue(s["url"].startswith("https://"), f"{e['code']} source {s['id']} has neither a DOI nor an https address")
+                    continue
                 key = f"doi:{s['doi'].lower()}"
                 self.assertIn(key, cache, f"{e['code']} source {key} missing from offline DOI cache")
 
@@ -160,6 +179,9 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "impedance-quarter-wave-bragg-sieve" / "ImpedanceBraggSieve.lean", 13),
             (SKILLS / "how-to-trust-this" / "HowToTrustThis.lean", 9),
             (SKILLS / "buckling-imperfection-snap-through-sieve" / "BucklingSnapSieve.lean", 14),
+            (SKILLS / "bigger-cooler-cools-less" / "FourRowCooler.lean", 18),
+            (SKILLS / "satellite-that-never-set" / "SatelliteElevation.lean", 7),
+            (SKILLS / "air-pressure-rises-as-you-climb" / "PressureWithHeight.lean", 5),
             (SKILLS / "fracture-size-effect-fatigue-sieve" / "FractureSizeFatigueSieve.lean", 15),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")

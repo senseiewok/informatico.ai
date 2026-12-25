@@ -83,7 +83,7 @@ class SpanishPrimerTests(unittest.TestCase):
                 self.assertEqual(shown_primer(page)[:60], text_of(want)[:60])
                 # The technical digest stays in the Spanish synopsis.
                 if builder.FOLIO_ES_TRANSLATIONS[slug].get("deep_es"):
-                    self.assertIn("Umbral Crítico:", text_of(page))
+                    self.assertIn("Los números:" if slug == "e18" else "Umbral Crítico:", text_of(page))  # E.18 has its own labels
 
     def test_spanish_toolbox_pages_show_the_plain_slider_guide(self) -> None:
         for tool in TOOLCHAIN_FOLIOS:

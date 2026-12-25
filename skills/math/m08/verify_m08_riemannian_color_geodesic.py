@@ -6,6 +6,7 @@ import argparse
 from decimal import Decimal, ROUND_HALF_UP
 import json
 import math
+import sys
 from typing import Any, Sequence
 
 # CODATA 2022 second radiation constant c_2 = h * c / k_B in nm * K
@@ -512,4 +513,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     raise SystemExit(main())

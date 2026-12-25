@@ -1334,6 +1334,9 @@ def render_multi_chapter_monograph_sections(
             f"global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II."
         )
 
+    plain = (lf.get("plain_spine") or {}).get(lang)  # a folio may bring its own plain chapters
+    if plain:
+        act1_p1, act1_p2 = (esc(p) for p in plain["i1"])
     act1_subchapter_html = f"""
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
@@ -1372,6 +1375,9 @@ def render_multi_chapter_monograph_sections(
             </p>
           </div>"""
             )
+    if plain:
+        stage_cards = [re.sub(r"<p>\s*<strong>(?:Operator Coupling|Acoplamiento del operador).*?</p>", lambda _m, note=note: f"<p>{esc(note)}</p>", card, count=1, flags=re.S)
+                       for card, note in zip(stage_cards, plain["stage"], strict=True)]
     stages_html = "\n".join(stage_cards)
 
     rules_items = []
@@ -1381,7 +1387,7 @@ def render_multi_chapter_monograph_sections(
         rules_items.append(
             f"""          <li>
             <strong>{inv_lbl}</strong> {rule_c}
-            {_stage_note(py_ver_rel, doi_str, lang)}
+            {"" if plain else _stage_note(py_ver_rel, doi_str, lang)}
           </li>"""
         )
     rules_list_html = "\n".join(rules_items)
@@ -1480,6 +1486,12 @@ def render_multi_chapter_monograph_sections(
             f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
         )
 
+    ii3_intro_html = _ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])), lang)
+    if plain:
+        ii1_lead_html, ii1_wellposed_html = (esc(p) for p in plain["ii1"])
+        ii2_intro_html, ii4_nec_html = esc(plain["ii2"]), plain["ii4"]
+        ii3_intro_html, ii3_close_html = (esc(p) for p in plain["ii3"])
+
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
 
     act2_proof_spine_html = f"""
@@ -1510,7 +1522,7 @@ def render_multi_chapter_monograph_sections(
           <article class="tp-proof-chapter" id="ch-ii-3-{esc(slug)}">
             <h3 data-en="&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds" data-es="&sect; II.3 &middot; Invariantes de Verificaci&oacute;n Determinista, Escalamiento Dimensional y Cotas de Estabilidad">&sect; II.3 &middot; Deterministic Verification Invariants, Dimensional Scaling &amp; Stability Bounds</h3>
             <p>
-              {_ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])), lang)}
+              {ii3_intro_html}
             </p>
             <ol class="tp-invariant-list">
 {rules_list_html}
@@ -1561,6 +1573,8 @@ def render_multi_chapter_monograph_sections(
             f"Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
         )
 
+    if plain:
+        iii2_intro_html = esc(plain["iii2"])
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -1614,6 +1628,8 @@ def render_multi_chapter_monograph_sections(
             f"Folio <strong>{esc(fid)}</strong> equips engineers, mathematicians, physicists, and AI agents with a permanent, falsifiable building block for frontier discovery."
         )
 
+    if plain:
+        iv3_p1, iv3_p2 = plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")
     act4_transfer_html = f"""
         <section class="tp-transfer-chapter" id="ch-iv-3-{esc(slug)}" aria-labelledby="ch-iv-3-heading-{esc(slug)}">
           <h3 id="ch-iv-3-heading-{esc(slug)}" data-en="&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer" data-es="&sect; IV.3 &middot; Transferencia Interdisciplinaria de Sistemas y Continuo">&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer</h3>
@@ -1625,7 +1641,11 @@ def render_multi_chapter_monograph_sections(
           </p>
         </section>"""
 
-    return act1_subchapter_html, act2_proof_spine_html, act3_worked_verification_html, act4_transfer_html
+    chapters = (act1_subchapter_html, act2_proof_spine_html, act3_worked_verification_html, act4_transfer_html)
+    if plain:
+        for old, new in lf["plain_spine"]["en"]["labels"] + lf["plain_spine"]["es"]["labels"]:
+            chapters = tuple(c.replace(old, new) for c in chapters)
+    return chapters
 
 
 def _existing_skill_verifier(skill_dir: Path) -> tuple[str, str]:
@@ -1990,8 +2010,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     deep_es_c = decf(es_meta.get("deep_es", ""))
     sn1_body_c = decf((es_meta.get("sidenote_1_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_1_es"), dict) else None) or folio["sidenote_1"]["body"])
     sn2_body_c = decf((es_meta.get("sidenote_2_es", {}).get("body") if es and isinstance(es_meta.get("sidenote_2_es"), dict) else None) or sn2["body"])
-    plate_caption_c = decf(plate_info["caption"]) or f"Plate {fid}"
-    plate_alt_c = decf_title(plate_info["alt"])
+    plate_caption_c = decf((es and plate_info.get("caption_es")) or plate_info["caption"]) or f"Plate {fid}"
+    plate_alt_c = decf_title((es and plate_info.get("alt_es")) or plate_info["alt"])
     title_c = decf_title(folio["title"])
     title_es_c = decf_title(es_meta["title_es"])
     sub_c = decf_title(folio["subtitle"])
@@ -2034,7 +2054,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     disc_html = (
         f"""<div class="tp-discovery-news-box" role="region" aria-label="Frontier discovery">
           <span class="tp-kicker" data-en="Frontier discovery" data-es="Descubrimiento de frontera">Frontier discovery</span>
-          <h3>{esc(decf_title(disc["headline"]))}</h3>
+          <h3>{esc((lf.get("plain_spine") or {}).get("headline_es") if es and lf.get("plain_spine") else decf_title(disc["headline"]))}</h3>
           <p>{linkify_citations(esc(disc_body_c))}</p>
         </div>"""
         if disc_body_c
@@ -2168,6 +2188,9 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         proof_deep_open = proof_deep_close = ""
         worked_deep_open = worked_deep_close = ""
 
+    # A folio can ask for its toy right after the plain-words box instead of in Act II.
+    early_toy_html = f"{lt_poe_html}\n        {pilot_playground_html}" if lf.get("toy_after_bridge") and pilot_playground_html else ""
+
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
@@ -2216,7 +2239,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
       </div>
     </details>"""
-    return f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
+    mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
       {render_headline_eyebrow(slug)}<h1 class="tp-h1" data-en="{esc(title_c)}" data-es="{esc(title_es_c)}">{esc(title_c)}</h1>
@@ -2240,6 +2263,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <h2 id="act1-heading-{esc(slug)}" data-en="{esc(decf_act_title(act1_title))}" data-es="Acto I — Historia humana y punto de inflexi&oacute;n ({esc(fid)})">{esc(decf_act_title(act1_title))}</h2>
         <p class="tp-dropcap">{esc(act1_dropcap_c)}</p>
         {plain_bridge_html}
+        {early_toy_html}
         {prose_paragraphs(act1_body_c)}
         {act1_stakes_html}
         {pullquote_html if is_law25 else ""}
@@ -2266,8 +2290,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
         {analogy_box_html}
         {distill_svg_html}
-        {lt_poe_html}
-        {pilot_playground_html}
+        {"" if early_toy_html else lt_poe_html}
+        {"" if early_toy_html else pilot_playground_html}
         {lt_gloss_html}
         <p>
           {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
@@ -2396,6 +2420,9 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       </div>
     </details>{lt_json_script_block}
 </div>"""
+    for old, new in (lf.get("plain_spine") or {}).get("page", []):
+        mount_html = mount_html.replace(old, new)
+    return mount_html
 
 
 PILLAR_TITLES_ES = {
@@ -2799,7 +2826,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     for es_doc in CROSS_SCALE_ESSAYS:
         e_slug = es_doc["slug"]
         e_cur = ' aria-current="page"' if e_slug == active_slug else ""
-        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']}".lower())
+        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
         essay_items.append(
             f'<li data-contents-bounty-item data-search="{e_search}"><a href="{_href(rel_res, "essays/" + e_slug + "/")}"{e_cur}>'
             f'<span class="tp-contents-id">{esc(es_doc["code"])}</span> '
@@ -2832,7 +2859,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 20 Standalone Syntheses (ES.01–ES.20)" data-es="Ensayos Destacados entre Escalas · 20 Síntesis Independientes (ES.01–ES.20)">Cross-Scale Featured Essays · 20 Standalone Syntheses (ES.01–ES.20)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)" data-es="Ensayos Destacados entre Escalas · 23 Síntesis Independientes (ES.01–ES.23)">Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -7277,7 +7304,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
 {render_cover_more_row()}
 {render_folio_crossword_section("hub", "INFORMATICO.AI")}
-    <p class="tp-cover-coders"><a class="tp-text-link" href="about/#for-builders" data-en="For builders and coders: use these essays with AI tools →" data-es="Para quienes programan y construyen: usa estos ensayos con herramientas de IA →">For builders and coders: use these essays with AI tools →</a> <a class="tp-text-link" href="essays/" data-en="{esc(sec['essays'][0])} →" data-es="{esc(sec['essays'][1])} →">{esc(sec['essays'][0])} →</a></p>
+    <p class="tp-cover-coders"><a class="tp-text-link" href="about/#for-builders" data-en="For builders and coders: use these essays with AI tools →" data-es="Para quienes programan y construyen: usa estos ensayos con herramientas de IA →">For builders and coders: use these essays with AI tools →</a> <a class="tp-text-link" href="fool-our-checker/" data-en="Try to fool our checker →" data-es="Intenta engañar a nuestro verificador →">Try to fool our checker →</a> <a class="tp-text-link" href="essays/" data-en="{esc(sec['essays'][0])} →" data-es="{esc(sec['essays'][1])} →">{esc(sec['essays'][0])} →</a></p>
 {render_site_footer(".")}
   </main>
   <script type="module" src="modules/main.mjs"></script>
@@ -7564,6 +7591,7 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
     <section class="tp-prose tp-proof-spine" aria-labelledby="pace5-bridge-heading">
       <h2 id="pace5-bridge-heading" data-en="5 · Where the Shared Engine Goes Next: Cystic Fibrosis Research on senseiewok.ai" data-es="5 · Hacia Dónde Va el Motor Compartido: Investigación de Fibrosis Quística en senseiewok.ai">5 · Where the Shared Engine Goes Next: Cystic Fibrosis Research on senseiewok.ai</h2>
       <p data-en="When you finish an engineering or physics essay on Informatico.ai, you can follow related mathematical ideas across to senseiewok.ai, where they are applied to open Cystic Fibrosis questions—especially for the 8.0% of people in the CFF Patient Registry 2024 report who are not eligible for current CFTR modulators by genotype." data-es="Cuando terminas un ensayo de ingeniería o física en Informatico.ai, puedes seguir ideas matemáticas relacionadas hacia senseiewok.ai, donde se aplican a preguntas abiertas de Fibrosis Quística, especialmente para el 8.0% de las personas en el informe 2024 del Registro de Pacientes de la CFF que no son elegibles por genotipo para los moduladores de CFTR actuales.">When you finish an engineering or physics essay on Informatico.ai, you can follow related mathematical ideas across to senseiewok.ai, where they are applied to open Cystic Fibrosis questions—especially for the 8.0% of people in the CFF Patient Registry 2024 report who are not eligible for current CFTR modulators by genotype.</p>
+      <p data-en="That is the hope behind this site: to explore ideas at the edge of engineering, physics, and mathematics, check them in the open, and pass along any that the lab at senseiewok.ai might use in its cystic fibrosis research. One day, some of that work may help the people searching for a cure. This is a hope, not a result: nothing on this site is a treatment, or evidence of one." data-es="Esa es la esperanza detrás de este sitio: explorar ideas en la frontera de la ingeniería, la física y las matemáticas, ponerlas a prueba en abierto y compartir las que el laboratorio de senseiewok.ai pueda usar en su investigación de fibrosis quística. Algún día, parte de ese trabajo podría ayudar a quienes buscan una cura. Es una esperanza, no un resultado: nada en este sitio es un tratamiento ni evidencia de que exista uno.">That is the hope behind this site: to explore ideas at the edge of engineering, physics, and mathematics, check them in the open, and pass along any that the lab at senseiewok.ai might use in its cystic fibrosis research. One day, some of that work may help the people searching for a cure. This is a hope, not a result: nothing on this site is a treatment, or evidence of one.</p>
 
       <h3 id="shared-architecture-heading" data-en="How Engineering Ideas Are Used as Models in Open Cystic Fibrosis Research" data-es="Cómo se Usan Ideas de Ingeniería como Modelos en la Investigación Abierta de Fibrosis Quística">How Engineering Ideas Are Used as Models in Open Cystic Fibrosis Research</h3>
       <p><span data-en="Many interactive simulators on Informatico.ai rest on mathematics that also appears in biophysics. On this site, they explain civil bridges, acoustic vaults, non-equilibrium motors, and formal theorems in plain engineering terms. On " data-es="Muchos simuladores interactivos de Informatico.ai se apoyan en matemáticas que también aparecen en biofísica. En este sitio, explican puentes civiles, bóvedas acústicas, motores fuera del equilibrio y teoremas formales en términos de ingeniería. En ">Many interactive simulators on Informatico.ai rest on mathematics that also appears in biophysics. On this site, they explain civil bridges, acoustic vaults, non-equilibrium motors, and formal theorems in plain engineering terms. On </span><a href="https://senseiewok.ai/" target="_blank" rel="noopener noreferrer">senseiewok.ai</a><span data-en=", related equations are applied as models to open biophysical questions in Cystic Fibrosis:" data-es=", ecuaciones relacionadas se aplican como modelos a preguntas biofísicas abiertas en Fibrosis Quística:">, related equations are applied as models to open biophysical questions in Cystic Fibrosis:</span></p>
@@ -7660,8 +7688,11 @@ def render_about_page(catalog: dict, lang: str = "en") -> str:
       <p data-en="{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect." data-es="{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para probar. {_verifier_count()} verificadores de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas se ejecutan desde un clon y deben fallar ante un defecto plantado.">{total} long-form essays and 6 Grand-Challenge &amp; Open-Problem monographs. Each one tells the human story, builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. {_verifier_count()} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone and must fail under a planted defect.</p>
       <p class="tp-builders-skills"><span data-en="{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: " data-es="{skill_count} SKILL.md · {_verifier_count()} verificadores · Claude · Copilot · Cursor · Antigravity: ">{skill_count} AI SKILL.md · {_verifier_count()} verifiers · Claude · Copilot · Cursor · Antigravity: </span><a href="https://github.com/senseiewok/informatico.ai/tree/main/skills" target="_blank" rel="noopener noreferrer" data-en="Agent Skills &amp; Verifiers on GitHub →" data-es="Skills de IA y verificadores en GitHub →">Agent Skills &amp; Verifiers on GitHub →</a></p>
 
+      <h2 id="fool-our-checker" data-en="Don’t Trust the AI. Don’t Trust Us. Check It." data-es="No Confíes en la IA. No Confíes en Nosotros. Ponlo a Prueba.">Don’t Trust the AI. Don’t Trust Us. Check It.</h2>
+      <p><span data-en="We made a small puzzle about why one check is not enough. Your job is to be wrong and get away with it. " data-es="Hicimos un reto breve sobre por qué una sola prueba no basta. Te toca equivocarte y que no se note. ">We made a small puzzle about why one check is not enough. Your job is to be wrong and get away with it. </span><a href="../fool-our-checker/" data-en="Try to fool our checker →" data-es="Intenta engañar a nuestro verificador →">Try to fool our checker →</a></p>
+
       <h2 id="contact-heading" data-en="Check Our Math, and Write to Us" data-es="Revisa Nuestras Matemáticas y Escríbenos">Check Our Math, and Write to Us</h2>
-      <p><span data-en="Every page, solver, and verification script is open for inspection across our public GitHub repositories: " data-es="Cada página, solucionador y script de verificación está abierto a inspección en nuestros repositorios públicos de GitHub: ">Every page, solver, and verification script is open for inspection across our public GitHub repositories: </span><a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer">senseiewok/informatico.ai</a>, <a href="https://github.com/senseiewok/cf-research" target="_blank" rel="noopener noreferrer">senseiewok/cf-research</a><span data-en=", and " data-es=" y ">, and </span><a href="https://github.com/senseiewok/cf-skills" target="_blank" rel="noopener noreferrer">senseiewok/cf-skills</a>. <span data-en="If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please open an issue or write to us directly at " data-es="Si encuentras una cita rota, un caso límite numérico en un solucionador o una oración que rebase su fuente, abre un issue o escríbenos directamente a ">If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please open an issue or write to us directly at </span><a href="mailto:contact@senseiewok.ai">contact@senseiewok.ai</a> <span data-en="(please never include personal medical details)." data-es="(por favor nunca incluyas datos médicos personales).">(please never include personal medical details).</span></p>
+      <p><span data-en="Every page, solver, and verification script is open for inspection across our public GitHub repositories: " data-es="Cada página, solucionador y script de verificación está abierto a inspección en nuestros repositorios públicos de GitHub: ">Every page, solver, and verification script is open for inspection across our public GitHub repositories: </span><a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer">senseiewok/informatico.ai</a>, <a href="https://github.com/senseiewok/cf-research" target="_blank" rel="noopener noreferrer">senseiewok/cf-research</a><span data-en=", and " data-es=" y ">, and </span><a href="https://github.com/senseiewok/cf-skills" target="_blank" rel="noopener noreferrer">senseiewok/cf-skills</a>. <span data-en="If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please write to us at " data-es="Si encuentras una cita rota, un caso límite numérico en un solucionador o una oración que rebase su fuente, escríbenos a ">If you find a broken citation, a numerical edge case in a solver, or a sentence that outruns its source, please write to us at </span><a href="mailto:contact@senseiewok.ai">contact@senseiewok.ai</a> <span data-en="(please never include personal medical details)." data-es="(por favor nunca incluyas datos médicos personales).">(please never include personal medical details).</span></p>
     </section>
 
 {render_site_footer(rel_res)}
@@ -7741,6 +7772,8 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append((f"engineering/{CC03.SLUG}/", CC03.DATE))
     import build_frontier_atlas  # noqa: E402
     entries.append(("atlas/", build_frontier_atlas.ATLAS_DATE))
+    import build_fool_our_checker  # noqa: E402
+    entries.append((f"{build_fool_our_checker.SLUG}/", build_fool_our_checker.DATE))
     entries.append(("about/", newest_all))
 
     blocks = [
@@ -7853,7 +7886,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.20)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
@@ -7872,6 +7905,11 @@ def render_llms_txt(catalog: dict) -> str:
     lines.append("## The Frontier Atlas · Grounded Math & Physics Expedition Map (/atlas/)")
     lines.append("")
     lines.append(f"- [{build_frontier_atlas.ATLAS_SEO[0]}]({page_url('atlas/')}): {build_frontier_atlas.ATLAS_SEO[1]}")
+    lines.append("")
+    import build_fool_our_checker as FOC  # noqa: E402
+    lines.append("## Fool Our Checker · A Puzzle About Checking Answers (/fool-our-checker/)")
+    lines.append("")
+    lines.append(f"- [{FOC.SEO[0]}]({page_url(FOC.SLUG + '/')}): {FOC.SEO[1]}")
     lines.append("")
     lines.append("## About Informatico.ai & the Shared Verification Engine (Essay Zero)")
     lines.append("")
@@ -8136,6 +8174,10 @@ def main() -> None:
     # Render Frontier Atlas (/atlas/ and /es-mx/atlas/)
     import build_frontier_atlas  # noqa: E402
     build_frontier_atlas.write_pages(catalog)
+
+    # Render the "Fool our checker" puzzle (/fool-our-checker/ and /es-mx/fool-our-checker/)
+    import build_fool_our_checker  # noqa: E402
+    build_fool_our_checker.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"

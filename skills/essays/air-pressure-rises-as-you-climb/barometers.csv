@@ -1,0 +1,5 @@
+station,station_id,latitude,longitude,height_m,read_at_utc,satellite_at_utc,air_temperature_c,pressure_hpa,source
+Savannah International Airport,USW00003822,32.1314,-81.2022,8.8,2026-05-20T20:53,2026-05-20T20:23,30.6,1015.9,GHCNh 2026
+Denver International Airport,USW00003017,39.8467,-104.6561,1647.1,2026-08-20T17:53,2026-08-20T17:13,29.4,840.3,GHCNh 2026
+Mexico City (central),76680099999,19.4,-99.1833,2303.0,2019-11-27T21:00,2019-11-27T21:08,26.0,774.3,global-hourly FM-12
+Toluca,76675099999,19.2833,-99.6833,2720.0,2019-11-27T21:00,2019-11-27T21:08,23.7,738.5,global-hourly FM-12

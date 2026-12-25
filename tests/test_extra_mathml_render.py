@@ -24,7 +24,7 @@ class ExtraMathMLRenderTests(unittest.TestCase):
         errors = mathml_render.check_extra_cache()
         self.assertEqual(errors, [], f"Extra MathML cache check failed: {errors}")
         extra = mathml_render.discover_extra_equations()
-        self.assertEqual(len(extra), 65)
+        self.assertEqual(len(extra), 68)
 
     def test_all_cross_scale_essays_render_clean_mathml_en_and_es(self) -> None:
         for essay in CROSS_SCALE_ESSAYS:

@@ -4134,6 +4134,381 @@ function initBucklingSnapSieve(root) {
   render();
 }
 
+/** ES.20: solve four tube rows from the heat balance; also returns each row's tube temperatures. */
+export function solveCoolerRows(ntu, r, steps = 400) {
+  const k = -Math.expm1(-ntu / 4);
+  const a = (r * k) / steps;
+  let air = new Array(steps + 1).fill(0);
+  let t = 1;
+  const rows = [];
+  for (let row = 0; row < 4; row += 1) {
+    const tube = new Array(steps + 1).fill(0);
+    let prev = -1;
+    for (let j = 0; j <= steps; j += 1) {
+      const i = row % 2 === 0 ? j : steps - j;
+      if (prev >= 0) t = (t * (1 + a / 2) - (a * (air[prev] + air[i])) / 2) / (1 - a / 2);
+      tube[i] = t;
+      prev = i;
+    }
+    rows.push(tube);
+    air = air.map((g, i) => (1 - k) * g + k * tube[i]);
+  }
+  const mean = (air.reduce((x, y) => x + y, 0) - (air[0] + air[steps]) / 2) / steps;
+  return { share: mean / t, rows: rows.map((tube) => tube.map((v) => v / t)) };
+}
+
+export function coolerFormulaShare(ntu, r, packaged = false) {
+  const k = -Math.expm1(-ntu / 4);
+  const u = 1 - k / 2;
+  const e = Math.exp(2 * k * r);
+  const middle = packaged ? 1 - (r / 8) * k * u * e : (1 - 2 * r * k * u) * e;
+  const xi = (k / 2) * (1 - k / 2 + (k * k) / 4) + k * u * middle + e * e * u * u * u;
+  return (1 - 1 / xi) / r;
+}
+
+function initCoolerRows(root) {
+  const ntuInput = root.querySelector('[data-cs-input="ntu"]');
+  const ratioInput = root.querySelector('[data-cs-input="ratio"]');
+  const read = (key, txt) => {
+    const el = root.querySelector(`[data-cs-read="${key}"]`);
+    if (el) el.textContent = txt;
+  };
+  const pct = (v) => `${(v * 100).toFixed(2)}%`;
+  const yOf = (v) => 220 - 190 * v;
+
+  function render() {
+    const isEs = lang() === "es";
+    const ntu = Number(ntuInput.value);
+    const r = Number(ratioInput.value);
+    const sol = solveCoolerRows(ntu, r);
+    const right = coolerFormulaShare(ntu, r);
+    const pack = coolerFormulaShare(ntu, r, true);
+    read("ntu", ntu.toFixed(1));
+    read("ratio", r.toFixed(2));
+    read("solved", pct(sol.share));
+    read("right", pct(right));
+    read("package", pct(pack));
+    // Labels sit at the right-hand end of each line, pushed apart when lines are close.
+    const ends = sol.rows.map((tube, i) => ({ i: i + 1, y: yOf(tube[tube.length - 1]) + 4 })).sort((p, q) => p.y - q.y);
+    for (let j = 1; j < ends.length; j += 1) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + 14);
+    const over = Math.max(0, ends[ends.length - 1].y - 224);
+    ends.forEach(({ i, y }) => root.querySelector(`[data-cr-label="${i}"]`).setAttribute("y", (y - over).toFixed(1)));
+    sol.rows.forEach((tube, i) => {
+      const pts = tube.filter((_, j) => j % 10 === 0).map((v, j) => `${(54 + 9.4 * j).toFixed(1)},${yOf(v).toFixed(1)}`);
+      root.querySelector(`[data-cr-row="${i + 1}"]`).setAttribute("points", pts.join(" "));
+    });
+    const airY = yOf(sol.share);
+    const airLine = root.querySelector("[data-cr-air]");
+    airLine.setAttribute("y1", airY.toFixed(1));
+    airLine.setAttribute("y2", airY.toFixed(1));
+    root.querySelector("[data-cr-airlabel]").setAttribute("y", (airY > 200 ? airY - 7 : airY + 16).toFixed(1));
+    const status = root.querySelector("[data-cs-status]");
+    const gap = Math.abs(pack - sol.share) * 100;
+    status.setAttribute("data-state", gap < 1 ? "pass" : "defect");
+    const matches = Math.abs(right - sol.share) < 5e-5;
+    const tailEs = matches ? " La corregida coincide." : " La corregida no coincide.";
+    const tailEn = matches ? " The corrected one matches." : " The corrected one does not match.";
+    status.textContent = isEs
+      ? `La fórmula del paquete se aparta ${gap.toFixed(1)} puntos del cálculo fila por fila.${tailEs}`
+      : `The package formula is ${gap.toFixed(1)} points away from the row-by-row solution.${tailEn}`;
+  }
+
+  [ntuInput, ratioInput].forEach((el) => el.addEventListener("input", render));
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+/** ES.21: one half hour of the sky as [direction, height in tenths of a degree, received] triples. */
+export function readSky(text) {
+  return text.split("|").map((half) => {
+    const v = half.split(",").map(Number);
+    return Array.from({ length: v.length / 3 }, (_, i) => v.slice(3 * i, 3 * i + 3));
+  });
+}
+
+function initGpsSky(root) {
+  const sky = readSky(root.getAttribute("data-gs-sky"));
+  const input = root.querySelector('[data-cs-input="time"]');
+  const button = root.querySelector("[data-gs-old]");
+  const layer = root.querySelector("[data-gs-dots]");
+  const dots = sky[0].map(() => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "6");
+    c.setAttribute("stroke-width", "2.4");
+    layer.appendChild(c);
+    return c;
+  });
+  let old = false;
+  const read = (key, txt) => {
+    root.querySelector(`[data-cs-read="${key}"]`).textContent = txt;
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = sky[Number(input.value)];
+    const heard = now.filter((s) => s[2] === 1).length;
+    const up = now.filter((s) => s[1] > 0).length;
+    now.forEach(([az, tenths, got], i) => {
+      const c = dots[i];
+      const far = 120 * (1 - Math.abs(tenths) / 900);
+      const turn = (az * Math.PI) / 180;
+      c.setAttribute("cx", (170 + far * Math.sin(turn)).toFixed(1));
+      c.setAttribute("cy", (150 - far * Math.cos(turn)).toFixed(1));
+      c.setAttribute("visibility", tenths > 0 || old ? "visible" : "hidden");
+      c.setAttribute("fill", got ? "var(--tp-verdigris)" : "var(--tp-vellum)");
+      c.setAttribute("stroke", tenths > 0 ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      c.setAttribute("stroke-dasharray", tenths > 0 ? "none" : "3.2 3.1");
+    });
+    const mins = Number(input.value) * 30;
+    const time = `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 ? "30" : "00"}`;
+    read("time", time);
+    input.setAttribute("aria-valuetext", time);
+    read("heard", String(heard));
+    read("right", String(up));
+    read("package", String(now.length));
+    button.setAttribute("aria-pressed", String(old));
+    const status = root.querySelector("[data-cs-status]");
+    status.setAttribute("data-state", old ? "defect" : "pass");
+    if (old) {
+      status.textContent = isEs
+        ? `La fórmula del paquete pone ${now.length} satélites en el cielo. ${now.length - up} están en realidad bajo el horizonte y el receptor no escuchó ninguno de ellos.`
+        : `The package's formula puts ${now.length} satellites in the sky. ${now.length - up} are really below the horizon, and the receiver heard none of them.`;
+    } else {
+      status.textContent = isEs
+        ? `La fórmula corregida pone ${up} satélites en el cielo. El receptor escuchó ${heard} de ellos.`
+        : `The corrected formula puts ${up} satellites in the sky. The receiver heard ${heard} of them.`;
+    }
+  }
+
+  input.addEventListener("input", render);
+  button.addEventListener("click", () => {
+    old = !old;
+    render();
+  });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
+/** ES.22: air pressure in hPa at a height, by the formula or as coded in meteorology-conversion 1.0.3. */
+export function airPressure(height, celsius, coded) {
+  return 1013.25 * (1 - (0.0065 * height) / (celsius + (coded ? -273.15 : 273.15))) ** (9.807 / (0.0065 * 287));
+}
+
+function pressGroup(root, attr, onPick) {
+  const all = [...root.querySelectorAll(`[${attr}]`)];
+  all.forEach((b) => b.addEventListener("click", () => {
+    all.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    onPick(b.getAttribute(attr));
+  }));
+}
+
+const SAFE_SWIPE_MAP_BASES = ["../../images/maps/", "../../../images/maps/"];
+const SAFE_SWIPE_PLACES = { june: "june", mexico: "mexico" };
+const SAFE_SWIPE_LAYERS = { pm: "pm", et: "et" };
+const SWIPE_VERSION_HEX_RE = /^[0-9a-f]{1,12}$/;
+
+export function sanitizeSwipeMapVersion(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!SWIPE_VERSION_HEX_RE.test(trimmed)) return "";
+  const parsed = Number.parseInt(trimmed, 16);
+  if (!Number.isSafeInteger(parsed) || parsed < 0) return "";
+  const padLen = Math.min(12, Math.max(1, trimmed.length));
+  return parsed.toString(16).padStart(padLen, "0");
+}
+
+export function buildSwipeMapImageHref(rawBase, rawPlace, rawLayer, index, rawVersion) {
+  const cleanBase = typeof rawBase === "string" ? rawBase.replace(/[^/]*$/, "") : "";
+  const safeBase = SAFE_SWIPE_MAP_BASES.find((p) => p === cleanBase);
+  const safePlace = typeof rawPlace === "string" && Object.hasOwn(SAFE_SWIPE_PLACES, rawPlace)
+    ? SAFE_SWIPE_PLACES[rawPlace]
+    : "";
+  const safeLayer = typeof rawLayer === "string" && Object.hasOwn(SAFE_SWIPE_LAYERS, rawLayer)
+    ? SAFE_SWIPE_LAYERS[rawLayer]
+    : "";
+  const safeIndex = index === 0 ? "0" : index === 1 ? "1" : "";
+  if (!safeBase || !safePlace || !safeLayer || !safeIndex) return "";
+  const safeVersion = sanitizeSwipeMapVersion(rawVersion);
+  return safeVersion
+    ? `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png?v=${safeVersion}`
+    : `${safeBase}${safePlace}-${safeLayer}${safeIndex}.png`;
+}
+
+function initSwipeMap(root) {
+  const svg = root.querySelector(".tp-swipe-svg");
+  const range = root.querySelector("[data-sw-range]");
+  const imgs = [0, 1].map((i) => root.querySelector(`[data-sw-img="${i}"]`));
+  const pin = root.querySelector("[data-sw-pin]");
+  const say = root.querySelector("[data-sw-read]");
+  const rawBase = (imgs[0].getAttribute("href") || "").replace(/[^/]*$/, "");
+  const base = SAFE_SWIPE_MAP_BASES.find((p) => p === rawBase) || "../../images/maps/";
+  const version = sanitizeSwipeMapVersion(root.getAttribute("data-v"));
+  const dates = { june: ["ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026."], mexico: ["ECOSTRESS, November 27, 2019.", "ECOSTRESS, 27 de noviembre de 2019."] };
+  const tops = { june: { pm: 8, et: 5 }, mexico: { pm: 6, et: 5 } };
+  let place = "june";
+  let layer = "pm";
+  let spot = null;
+  let grid = null;
+  let asked = false;
+
+  // Text the page's own language switch also reads, so it never goes stale.
+  const put = (el, en, es) => {
+    el.setAttribute("data-en", en);
+    el.setAttribute("data-es", es);
+    el.textContent = lang() === "es" ? es : en;
+  };
+  const cut = (percent) => {
+    const p = Math.max(0, Math.min(100, percent));
+    const x = p * 4.8;
+    root.querySelector("[data-sw-clip]").setAttribute("x", x.toFixed(1));
+    root.querySelector("[data-sw-clip]").setAttribute("width", (480 - x).toFixed(1));
+    root.querySelector("[data-sw-seam]").setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    range.value = String(Math.round(p));
+    const isEs = lang() === "es";
+    range.setAttribute("aria-valuetext", isEs ? `${Math.round(p)} % como se publicó` : `${Math.round(p)}% as published`);
+  };
+  const load = () => {
+    imgs.forEach((im, i) => {
+      const href = buildSwipeMapImageHref(base, place, layer, i, version);
+      if (href) im.setAttribute("href", href);
+    });
+    const top = tops[place][layer];
+    put(root.querySelector("[data-sw-top]"), `${top} mm a day or more`, `${top} mm al día o más`);
+    put(root.querySelector("[data-sw-date]"), ...dates[place]);
+  };
+  async function read() {
+    if (!spot) return;
+    const [c, r] = spot;
+    pin.setAttribute("transform", `translate(${c * 12 + 6} ${r * 12 + 6})`);
+    pin.setAttribute("visibility", "visible");
+    if (!grid) {
+      if (asked) return;
+      asked = true;
+      try {
+        const gridUrl = version ? `${base}grid.json?v=${version}` : `${base}grid.json`;
+        const res = await fetch(gridUrl);
+        if (!res.ok) throw new Error(String(res.status));
+        grid = await res.json();
+      } catch {
+        asked = false;
+        put(say, "The numbers did not load. Tap again to retry.", "Los números no cargaron. Toca otra vez para reintentar.");
+        return;
+      }
+    }
+    const [h, pm0, pm1, et0, et1, ta] = grid[place].cells[spot[1] * 40 + spot[0]];
+    if (pm0 === undefined) {
+      put(say, `Height: about ${h} m.\nCloud, water or no data here.`, `Altura: unos ${h} m.\nAquí hay nube, agua o faltan datos.`);
+      return;
+    }
+    const [was, now] = (layer === "pm" ? [pm0, pm1] : [et0, et1]).map((v) => (v / 100).toFixed(1));
+    const [good, bad] = [false, true].map((coded) => Math.round(airPressure(h, ta / 10, coded)));
+    put(say,
+      `Height: about ${h} m.\nAir pressure: ${good} hPa by the formula, ${bad} in the code.\nWater: ${was} mm a day as published, ${now} with the code corrected.`,
+      `Altura: unos ${h} m.\nPresión del aire: ${good} hPa según la fórmula, ${bad} en el código.\nAgua: ${was} mm al día como se publicó, ${now} con el código corregido.`);
+  }
+
+  const at = (ev) => {
+    const b = svg.getBoundingClientRect();
+    return [((ev.clientX - b.left) / b.width) * 480, ((ev.clientY - b.top) / b.height) * 480];
+  };
+  let dragging = false;
+  let moved = false;
+  let start = 0;
+  svg.addEventListener("pointerdown", (ev) => {
+    start = ev.clientX;
+    moved = false;
+    dragging = Math.abs(at(ev)[0] - Number(range.value) * 4.8) < 22;
+    if (dragging) svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    // A press on the seam that does not move is a tap on the map.
+    if (Math.abs(ev.clientX - start) > 4) moved = true;
+    if (dragging && moved) cut(at(ev)[0] / 4.8);
+  });
+  svg.addEventListener("pointercancel", () => { dragging = false; });
+  svg.addEventListener("pointerup", (ev) => {
+    if (!dragging || !moved) {
+      spot = at(ev).map((v) => Math.max(0, Math.min(39, Math.floor(v / 12))));
+      read();
+    }
+    dragging = false;
+  });
+  svg.addEventListener("keydown", (ev) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    spot = spot ? spot.map((v, i) => Math.max(0, Math.min(39, v + step[i]))) : [20, 20];
+    read();
+  });
+  range.addEventListener("input", () => cut(Number(range.value)));
+  pressGroup(root, "data-sw-place", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_PLACES, v)) return;
+    place = SAFE_SWIPE_PLACES[v];
+    load();
+    read();
+  });
+  pressGroup(root, "data-sw-layer", (v) => {
+    if (!Object.hasOwn(SAFE_SWIPE_LAYERS, v)) return;
+    layer = SAFE_SWIPE_LAYERS[v];
+    load();
+    read();
+  });
+  window.addEventListener("tp-lang-change", () => cut(Number(range.value)));
+  root.setAttribute("data-cs-ready", "true");
+  cut(50);
+}
+
+function initWaterBands(root) {
+  const rows = JSON.parse(root.getAttribute("data-wb"));
+  const bars = root.querySelector("[data-wb-bars]");
+  const status = root.querySelector("[data-cs-status]");
+  const chart = root.querySelector("[data-wb-svg]");
+  let scene = "june";
+  let col = 1;
+  const make = (tag, attrs, text) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text) el.textContent = text;
+    bars.appendChild(el);
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = rows[scene];
+    bars.replaceChildren();
+    now.forEach((row, i) => {
+      const y = 48 + i * 39;
+      const drop = Math.abs(row[col]);
+      const name = row[0] || (isEs ? "Nivel del mar" : "Sea level");
+      make("text", { x: 140, y: y + 20, "text-anchor": "end", fill: "var(--tp-ink)", "font-size": 14 }, name);
+      make("rect", { x: 150, y, width: (drop * 7).toFixed(1), height: 28, fill: col === 1 ? "var(--tp-minium)" : "var(--tp-prussian)" });
+      make("text", { x: 158 + drop * 7, y: y + 20, fill: "var(--tp-ink)", "font-size": 14, "font-weight": 700 }, `${Math.round(drop)}%`);
+    });
+    const most = now.reduce((a, b) => (Math.abs(b[col]) > Math.abs(a[col]) ? b : a));
+    const top = Math.round(Math.abs(most[col]));
+    const each = now.map((row) => `${row[0] || (isEs ? "Nivel del mar" : "Sea level")}: ${Math.round(Math.abs(row[col]))}%`).join(", ");
+    chart.setAttribute("aria-label", (isEs ? "Cuánta agua menos con el código corregido. " : "How much less water with the code corrected. ") + each);
+    const less = most === now[now.length - 1] ? "" : isEs ? " Más arriba cambia menos." : " Higher up it changes less.";
+    status.setAttribute("data-state", scene === "coast" ? "pass" : "defect");
+    if (scene === "coast") {
+      status.textContent = isEs
+        ? `En la costa casi nada cambia: ${top} por ciento menos agua.`
+        : `At the coast almost nothing changes: ${top} percent less water.`;
+    } else {
+      status.textContent = isEs
+        ? `El mayor cambio está entre ${most[0].replace("–", " y ")}: ${top} por ciento menos agua con el código corregido.${less}`
+        : `The biggest change is between ${most[0].replace("–", " and ")}: ${top} percent less water with the code corrected.${less}`;
+    }
+  }
+  pressGroup(root, "data-wb-scene", (v) => { scene = v; render(); });
+  pressGroup(root, "data-wb-layer", (v) => { col = Number(v); render(); });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 function initFractureFatigueSieve(root) {
   const rInput = root.querySelector('[data-cs-input="notch_r"]');
   const betaInput = root.querySelector('[data-cs-input="size_beta"]');
@@ -4372,6 +4747,10 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
   once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
   once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
+  once('[data-cs-instrument="cooler_rows"]', initCoolerRows);
+  once('[data-cs-instrument="gps_sky"]', initGpsSky);
+  once('[data-cs-instrument="water_bands"]', initWaterBands);
+  once("[data-cs-swipe]", initSwipeMap);
   once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
 }
 

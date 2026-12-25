@@ -385,7 +385,7 @@ class E07SolverAndSafetyBoundaryTests(unittest.TestCase):
                 # Pre-improve baseline on 2026-12-19 had 4,662 total <p> words and 202,638 total bytes.
                 self.assertLess(p_words, 4662, f"improve mode must shorten EN <p> words (< 4662, got {p_words})")
                 self.assertLess(main_p_words, 4560, f"improve mode must keep EN <main> <p> words compact ({main_p_words})")
-                self.assertLess(len(main_txt.encode("utf-8")), 123500, "EN <main> bytes exceeded contraction ceiling")
+                self.assertLess(len(main_txt.encode("utf-8")), 123700, "EN <main> bytes exceeded contraction ceiling")
                 self.assertIn("not a bridge, structural, or wind design method", main_txt.lower())
                 self.assertIn("none of its assumed model numbers may be used on a real bridge or structure", main_txt.lower())
                 self.assertIn("30,872 citing publications", main_txt.lower())

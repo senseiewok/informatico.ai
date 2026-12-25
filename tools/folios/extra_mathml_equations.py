@@ -9,6 +9,18 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.22 air-pressure-rises-as-you-climb
+    "p = p₀ (1 − L h / T)^n": (
+        r"p=p_0\left(1-\frac{L\,h}{T}\right)^{n}"
+    ),
+    # ES.21 satellite-that-never-set
+    "tan(E) = (cos γ − R/d) / sin γ": (
+        r"\tan E=\frac{\cos\gamma-R/d}{\sin\gamma}"
+    ),
+    # ES.20 bigger-cooler-cools-less
+    "K (1 − K/2) [1 − 2 R K (1 − K/2)] exp(2 K R)": (
+        r"K\left(1-\frac{K}{2}\right)\left[1-2RK\left(1-\frac{K}{2}\right)\right]e^{2KR}"
+    ),
     # ---------------- CROSS-SCALE ESSAYS (43 equations across 17 essays) ----------------
     "D_p = γ_m M k_B T    ⟺    D_0 = k_B T / (M γ_m) = D_p / (M γ_m)²": (
         r"D_p = \gamma_m M k_B T, \\ \Longleftrightarrow\; D_0 = \frac{k_B T}{M \gamma_m} = \frac{D_p}{(M \gamma_m)^2}"
