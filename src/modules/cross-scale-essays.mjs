@@ -4219,6 +4219,78 @@ function initCoolerRows(root) {
   render();
 }
 
+/** ES.21: one half hour of the sky as [direction, height in tenths of a degree, received] triples. */
+export function readSky(text) {
+  return text.split("|").map((half) => {
+    const v = half.split(",").map(Number);
+    return Array.from({ length: v.length / 3 }, (_, i) => v.slice(3 * i, 3 * i + 3));
+  });
+}
+
+function initGpsSky(root) {
+  const sky = readSky(root.getAttribute("data-gs-sky"));
+  const input = root.querySelector('[data-cs-input="time"]');
+  const button = root.querySelector("[data-gs-old]");
+  const layer = root.querySelector("[data-gs-dots]");
+  const dots = sky[0].map(() => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "6");
+    c.setAttribute("stroke-width", "2.4");
+    layer.appendChild(c);
+    return c;
+  });
+  let old = false;
+  const read = (key, txt) => {
+    root.querySelector(`[data-cs-read="${key}"]`).textContent = txt;
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = sky[Number(input.value)];
+    const heard = now.filter((s) => s[2] === 1).length;
+    const up = now.filter((s) => s[1] > 0).length;
+    now.forEach(([az, tenths, got], i) => {
+      const c = dots[i];
+      const far = 120 * (1 - Math.abs(tenths) / 900);
+      const turn = (az * Math.PI) / 180;
+      c.setAttribute("cx", (170 + far * Math.sin(turn)).toFixed(1));
+      c.setAttribute("cy", (150 - far * Math.cos(turn)).toFixed(1));
+      c.setAttribute("visibility", tenths > 0 || old ? "visible" : "hidden");
+      c.setAttribute("fill", got ? "var(--tp-verdigris)" : "var(--tp-vellum)");
+      c.setAttribute("stroke", tenths > 0 ? "var(--tp-verdigris)" : "var(--tp-minium)");
+      c.setAttribute("stroke-dasharray", tenths > 0 ? "none" : "3.2 3.1");
+    });
+    const mins = Number(input.value) * 30;
+    const time = `${String(Math.floor(mins / 60)).padStart(2, "0")}:${mins % 60 ? "30" : "00"}`;
+    read("time", time);
+    input.setAttribute("aria-valuetext", time);
+    read("heard", String(heard));
+    read("right", String(up));
+    read("package", String(now.length));
+    button.setAttribute("aria-pressed", String(old));
+    const status = root.querySelector("[data-cs-status]");
+    status.setAttribute("data-state", old ? "defect" : "pass");
+    if (old) {
+      status.textContent = isEs
+        ? `La fórmula del paquete pone ${now.length} satélites en el cielo. ${now.length - up} están en realidad bajo el horizonte y el receptor no escuchó ninguno de ellos.`
+        : `The package's formula puts ${now.length} satellites in the sky. ${now.length - up} are really below the horizon, and the receiver heard none of them.`;
+    } else {
+      status.textContent = isEs
+        ? `La fórmula corregida pone ${up} satélites en el cielo. El receptor escuchó ${heard} de ellos.`
+        : `The corrected formula puts ${up} satellites in the sky. The receiver heard ${heard} of them.`;
+    }
+  }
+
+  input.addEventListener("input", render);
+  button.addEventListener("click", () => {
+    old = !old;
+    render();
+  });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -4244,6 +4316,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
   once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
   once('[data-cs-instrument="cooler_rows"]', initCoolerRows);
+  once('[data-cs-instrument="gps_sky"]', initGpsSky);
 }
 
 if (typeof document !== "undefined") {

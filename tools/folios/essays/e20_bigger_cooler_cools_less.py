@@ -828,6 +828,12 @@ ESSAY: dict = {
                     ),
                 },
                 {
+                    "type": "link",
+                    "url": "https://informatico.ai/essays/satellite-that-never-set/",
+                    "en": "The satellite has its own story: ES.21, The Satellite That Never Set",
+                    "es": "El satélite tiene su propia historia: ES.21, El Satélite Que Nunca Se Ocultaba",
+                },
+                {
                     "type": "p",
                     "en": (
                         "The NASA page has a typing slip in the text of a formula, a missing pair of parentheses, much like the one in EnergyPlus. How far does all this reach? "
@@ -914,7 +920,7 @@ ESSAY: dict = {
                 },
                 {
                     "type": "link",
-                    "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/SatelliteElevation.lean",
+                    "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/satellite-that-never-set/SatelliteElevation.lean",
                     "en": "Lean proof for itur: how high a satellite stands in the sky",
                     "es": "Demostración en Lean para itur: a qué altura está un satélite en el cielo",
                 },

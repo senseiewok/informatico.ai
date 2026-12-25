@@ -223,4 +223,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Chart of the share of the temperature gap closed against cooler size. The corrected curve rises and levels off along the solved dots; the package curve peaks and falls when the tube fluid carries much more heat than the air.",
         "aria_es": "Gráfica de la parte de la diferencia de temperatura que se cierra según el tamaño. La curva corregida sube y se aplana sobre los puntos resueltos; la del paquete llega a un máximo y baja cuando el fluido del tubo lleva mucho más calor que el aire.",
     },
+    "satellite-that-never-set": {
+        "archetype": "toy",
+        "kicker_en": "Try it · One satellite, two answers",
+        "kicker_es": "Pruébalo · Un satélite, dos respuestas",
+        "title_en": "Send the Satellite Behind the Earth",
+        "title_es": "Manda el Satélite Detrás de la Tierra",
+        "prompt_en": "Move the satellite around its orbit. You are the dot on top of the Earth. Watch what each formula says once the satellite drops below your horizon.",
+        "prompt_es": "Mueve el satélite por su órbita. Tú eres el punto en lo alto de la Tierra. Mira qué dice cada fórmula cuando el satélite baja de tu horizonte.",
+        "aria_en": "Drawing of the Earth with you on top and a satellite in orbit. Above your horizon both formulas give the same height. Below it, the corrected formula gives a negative angle and the package's points to the mirror image in the sky.",
+        "aria_es": "Dibujo de la Tierra contigo arriba y un satélite en órbita. Sobre tu horizonte las dos fórmulas dan la misma altura. Por debajo, la corregida da un ángulo negativo y la del paquete apunta a su reflejo en el cielo.",
+    },
 }

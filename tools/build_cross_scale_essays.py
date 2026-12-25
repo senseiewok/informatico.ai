@@ -1665,6 +1665,30 @@ def generate_essay_plates() -> dict[str, str]:
     p20_bytes = _encode_png(w, h, b20)
     (PLATES_DIR / "essay20.png").write_bytes(p20_bytes)
     hashes["essay20"] = hashlib.sha256(p20_bytes).hexdigest()[:8]
+
+    # Plate 21: essay21.png (The Satellite That Never Set; the GPS sky over Greenbelt at one real moment, no text)
+    from folios.essays.e21_satellite_that_never_set import goddard_sky as _sky21
+    b21 = _make_canvas(w, h, (14, 20, 34))
+    ice21, green21, copper21, blue21 = (230, 233, 238), (110, 208, 176), (232, 120, 88), (110, 142, 190)
+    now21 = _sky21()[24]
+    for cx21, old21 in ((320.0, False), (w - 320.0, True)):
+        cy21, rad21 = h / 2.0, 252.0
+        _draw_disc(b21, w, h, cx21, cy21, rad21, (24, 36, 60))
+        for ring21 in (rad21, rad21 * 2 / 3, rad21 / 3):
+            _draw_ring(b21, w, h, cx21, cy21, ring21, 3.0 if ring21 == rad21 else 1.4, blue21)
+        for az21, el21, heard21 in zip(now21[0::3], now21[1::3], now21[2::3]):
+            if el21 < 0 and not old21:
+                continue
+            far21 = rad21 * (1 - abs(el21) / 900.0)
+            px21 = cx21 + far21 * math.sin(math.radians(az21))
+            py21 = cy21 - far21 * math.cos(math.radians(az21))
+            if el21 < 0:
+                _draw_ring(b21, w, h, px21, py21, 11.0, 3.4, copper21)
+            else:
+                _draw_disc(b21, w, h, px21, py21, 11.0, green21 if heard21 else ice21)
+    p21_bytes = _encode_png(w, h, b21)
+    (PLATES_DIR / "essay21.png").write_bytes(p21_bytes)
+    hashes["essay21"] = hashlib.sha256(p21_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3093,6 +3117,58 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
         if is_es
         else "Thermodynamic Uncertainty Relation bound line at Q_TUR = 2 with live operating point"
     )
+    if kind == "gps_sky":
+        from folios.essays.e21_satellite_that_never_set import goddard_sky
+        svg_aria = (
+            "Mapa del cielo sobre Greenbelt, Maryland: el centro es justo arriba y el borde es el horizonte. Cada punto es un satélite GPS"
+            if is_es
+            else "Map of the sky over Greenbelt, Maryland: the center is straight up and the rim is the horizon. Each dot is a GPS satellite"
+        )
+        sky = "|".join(",".join(str(v) for v in half) for half in goddard_sky())
+        rings = "\n".join(f'          <circle cx="170" cy="150" r="{r}" fill="none" stroke="var(--tp-rule-strong)"/>' for r in (40, 80))
+        sides = "\n".join(
+            f'          <text x="{x}" y="{y}" text-anchor="middle" fill="var(--tp-ink)" font-size="13" data-en="{en}" data-es="{es}">{en}</text>'
+            for x, y, en, es in ((170, 22, "N", "N"), (170, 288, "S", "S"), (302, 155, "E", "E"), (38, 155, "W", "O"))
+        )
+        keys = "\n".join(
+            f'          <circle cx="342" cy="{y}" r="6" fill="{fill}" stroke="{line}" stroke-width="2.4"{' stroke-dasharray="3.2 3.1"' if "minium" in line else ""}/>'
+            f'<text x="358" y="{y + 5}" fill="var(--tp-ink)" font-size="13" data-en="{en}" data-es="{es}">{en}</text>'
+            for y, fill, line, en, es in (
+                (104, "var(--tp-verdigris)", "var(--tp-verdigris)", "Heard by the receiver", "El receptor lo escuchó"),
+                (134, "var(--tp-vellum)", "var(--tp-verdigris)", "Above the horizon, not heard", "Sobre el horizonte, sin oírse"),
+                (164, "var(--tp-vellum)", "var(--tp-minium)", "Really below the horizon", "En realidad, bajo el horizonte"),
+            )
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="gps_sky" data-gs-sky="{sky}" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Real data · ES.21", "Datos reales · ES.21", "tp-kicker")}
+        {bi("h2", "One Day of GPS over NASA Goddard", "Un Día de GPS sobre NASA Goddard", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 300" role="img" aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="292" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <circle cx="170" cy="150" r="120" fill="var(--tp-vellum)" stroke="var(--tp-ink)" stroke-width="2"/>
+{rings}
+{sides}
+{keys}
+          <g data-gs-dots></g>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            {bi("span", "Time on December 10, 2026 (GPS time)", "Hora del 10 de diciembre de 2026 (hora GPS)")}
+            <strong data-cs-read="time">12:00</strong>
+            <input type="range" min="0" max="47" step="1" value="24" data-cs-input="time">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div>{bi("span", "Heard by the receiver:", "Escuchados por el receptor:")} <strong data-cs-read="heard">–</strong></div>
+            <div>{bi("span", "In the sky, corrected formula:", "En el cielo, fórmula corregida:")} <strong data-cs-read="right">–</strong></div>
+            <div>{bi("span", "In the sky, package's formula:", "En el cielo, fórmula del paquete:")} <strong data-cs-read="package">–</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-gs-old aria-pressed="false" data-en="Show the sky by the package's formula" data-es="Mostrar el cielo según el paquete">Show the sky by the package's formula</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
     if kind == "cooler_rows":
         svg_aria = (
             "Temperatura del fluido a lo largo del tubo en las cuatro filas, con el aire que sale al final"
@@ -3292,8 +3368,8 @@ def render_block(blk: dict) -> str:
                 tds.append(f'<{tag} data-en="{a(ce)}" data-es="{a(cs)}">{t(ce)}</{close}>')
             trs.append("              <tr>" + "".join(tds) + "</tr>")
         trs_html = "\n".join(trs)
-        # Rows named by a link keep the names whole on a phone.
-        names = " tp-essay-table-names" if any(isinstance(row[0], dict) for row in blk["rows"]) else ""
+        # Rows named by a link, and tables that ask for it, keep words and numbers whole on a phone.
+        names = " tp-essay-table-names" if blk.get("whole_words") or any(isinstance(row[0], dict) for row in blk["rows"]) else ""
         return f"""        <div class="tp-essay-table-wrap">
           <table class="tp-telemetry-benchmark-table{names}">
             <caption data-en="{a(blk['caption_en'])}" data-es="{a(blk['caption_es'])}">{t(blk['caption_en'])}</caption>
@@ -3473,7 +3549,9 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     aria_essay = "Ensayo" if is_es else "Essay"
     aria_rail = f"Notas al margen de {essay['code']}" if is_es else f"{essay['code']} margin notes"
     aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
-    plate_alt = f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
+    plate_alt = essay.get("plate_alt_es" if is_es else "plate_alt_en") or (
+        f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
+    )
 
     lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
@@ -3671,7 +3749,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m7_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack7}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and a Formula Put Right · ES.19–ES.20" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido y una Fórmula Corregida · ES.19–ES.20">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and a Formula Put Right · ES.19–ES.20</p>
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.21" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido y Fórmulas Corregidas · ES.19–ES.21">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.21</p>
         <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
       </div>
       <div class="tp-rack-grid">
@@ -3691,9 +3769,9 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 20 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 21 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 21 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 21 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veinte ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Twenty-one standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veintiún ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty-one standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
@@ -3701,6 +3779,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
         <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
         <a class="tp-cta" href="bigger-cooler-cools-less/" data-en="Read ES.20 · The Cooler That Got Worse as It Got Bigger →" data-es="Leer ES.20 · El Enfriador Que Empeoraba al Crecer →">Read ES.20 · The Cooler That Got Worse as It Got Bigger →</a>
+        <a class="tp-cta" href="satellite-that-never-set/" data-en="Read ES.21 · The Satellite That Never Set →" data-es="Leer ES.21 · El Satélite Que Nunca Se Ocultaba →">Read ES.21 · The Satellite That Never Set →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>

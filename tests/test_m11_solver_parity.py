@@ -541,8 +541,8 @@ console.log(JSON.stringify(out));
         self.assertLess(en_words, 5700, f"EN <p> words ({en_words}) must be strictly shorter than 6,147 baseline")
         self.assertGreaterEqual(es_words, 4200)
         self.assertLess(es_words, 5950, f"ES <p> words ({es_words}) must be strictly shorter than 6,177 baseline (includes Law 25 ES learning blocks)")
-        self.assertLess(en_path.stat().st_size, 211600)  # includes Law 24 playground + Law 25 cognitive-science learning blocks + E.18/A.19 contents
-        self.assertLess(es_path.stat().st_size, 216700)  # includes Law 24 playground + Law 25 ES-MX learning blocks + E.18/A.19 contents
+        self.assertLess(en_path.stat().st_size, 212400)  # includes Law 24 playground + Law 25 cognitive-science learning blocks + E.18/A.19/ES.21 contents
+        self.assertLess(es_path.stat().st_size, 216700)  # includes Law 24 playground + Law 25 ES-MX learning blocks + E.18/A.19/ES.21 contents
         self.assertGreaterEqual(len(en_paras), 52)
         self.assertGreaterEqual(len(es_paras), 52)
 

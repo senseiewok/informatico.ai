@@ -19,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+SATELLITE = HERE.parent / "satellite-that-never-set"  # proof and station data are shared with ES.21
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e20_bigger_cooler_cools_less import (  # noqa: E402
@@ -28,7 +29,7 @@ from folios.essays.e20_bigger_cooler_cools_less import (  # noqa: E402
 LEAN_SHA256 = "b0f9ee76bbbe40586762d7f5654d76bf73c2771089f6799828c288e73cd9eba7"
 ONE_PASS_SHA256 = "aa155a7e094eeba82df21afbcee3195a422467e19f49306a2bd164dfdca2581c"
 STATION_SHA256 = "f276d8ce6f59531763a8a31d462aacc4a2b2934b862946ece0ee2c3326f05bac"
-SATELLITE_SHA256 = "9e6d69cab35620d34df121667289308aebe8330681d0ddefcda83905608c1ccc"
+SATELLITE_SHA256 = "e9c02e6b1ea3eaf66f4f0e79f159e776ad4f9182d87faf52dd9a73c95ef5ba30"
 FIN_SHA256 = "be9e6ce3a2894c31a309f5167a14d12464066254b0199e29a919b64c29a3d8f2"
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
@@ -350,7 +351,7 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         true = math.degrees(math.atan2(math.cos(g) - radius / far, math.sin(g)))
         _require(abs(abs(true) - got) < 0.02 and (true < 0) == (float(gap) > 81.3), f"satellite height at {gap}: {true}")
     # A day of the space station over Madrid: NASA JPL's elevation against the old and the corrected formula
-    raw = (HERE / "space-station-from-madrid.csv").read_bytes().replace(b"\r\n", b"\n")
+    raw = (SATELLITE / "space-station-from-madrid.csv").read_bytes().replace(b"\r\n", b"\n")
     _require(hashlib.sha256(raw).hexdigest() == STATION_SHA256, "space station file changed")
     lines = raw.decode("utf-8").split()[1:]
     up, coded_up, fixed_up, off = 0, 0, 0, 0.0
@@ -415,12 +416,13 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
 
     for name, digest, saved, count in (("OnePassExchanger", ONE_PASS_SHA256, "one-pass-lean-output.txt", 11),
                                        ("EllipticalFin", FIN_SHA256, "elliptical-fin-lean-output.txt", 4),
-                                       ("SatelliteElevation", SATELLITE_SHA256, "satellite-elevation-lean-output.txt", 4)):
-        raw = (HERE / f"{name}.lean").read_bytes().replace(b"\r\n", b"\n")
+                                       ("SatelliteElevation", SATELLITE_SHA256, "satellite-elevation-lean-output.txt", 5)):
+        folder = SATELLITE if name == "SatelliteElevation" else HERE
+        raw = (folder / f"{name}.lean").read_bytes().replace(b"\r\n", b"\n")
         _require(hashlib.sha256(raw).hexdigest() == digest, f"{name}.lean changed since its output was recorded")
         body = re.sub(r"/-.*?-/", "", raw.decode("utf-8"), flags=re.S)
         _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), f"unfinished step in {name}.lean")
-        out = (HERE / saved).read_text(encoding="utf-8").strip().splitlines()
+        out = (folder / saved).read_text(encoding="utf-8").strip().splitlines()
         printed = re.findall(r"#print axioms (\S+)", body)
         _require(len(printed) == count and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], f"saved output of {name}")
 

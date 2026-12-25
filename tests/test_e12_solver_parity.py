@@ -468,14 +468,14 @@ class E12SolverAndSafetyBoundaryTests(unittest.TestCase):
             self.assertGreaterEqual(p_words, 4200, f"{page.name} fell below 4,200 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 5500, f"improve mode must shorten EN <p> words (< 5500, got {p_words})")
-                self.assertLess(len(raw_bytes), 223300, f"improve mode must shorten EN bytes (< 223300, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01/E.18/A.19 contents
+                self.assertLess(len(raw_bytes), 224100, f"improve mode must shorten EN bytes (< 224100, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01/E.18/A.19/ES.21 contents
                 self.assertIn("not a power-grid, inverter, or protection-relay design method", txt.lower())
                 self.assertIn("none of its assumed model numbers may be used on a real power system or structure", txt.lower())
                 self.assertIn("3,626 citing publications", txt.lower())
                 self.assertIn("1,043 citing publications", txt.lower())
             else:
                 self.assertLess(p_words, 5494, f"improve mode must shorten ES-MX <p> words (< 5494, got {p_words})")
-                self.assertLess(len(raw_bytes), 230000, f"improve mode must shorten ES-MX bytes (< 230000, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01/E.18/A.19 contents
+                self.assertLess(len(raw_bytes), 230000, f"improve mode must shorten ES-MX bytes (< 230000, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + ES.15 drawer + Law 24 playground + Atlas/ES.18/C.01/E.18/A.19/ES.21 contents
                 self.assertIn("no un método de diseño eléctrico, de inversores ni de relevadores", txt.lower())
                 self.assertIn("ninguno de sus números puede usarse en una red o estructura real", txt.lower())
 

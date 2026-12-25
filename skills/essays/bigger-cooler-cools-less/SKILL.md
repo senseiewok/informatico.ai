@@ -111,12 +111,13 @@ its output is in `one-pass-lean-output.txt`.
   chord, it is the area's balance point, `4 / (3 pi)` = 0.424. It changes the spin of rockets with canted elliptical fins: 23.8 to 21.6 rad/s at the peak in our example.
   `EllipticalFin.lean` proves the balance point (`balance_point`), that any fin's turning effect is its area at that point (`moment_eq`), and that the coded point is
   always farther out (`coded_too_far`). The free-form fin gives 0.417 because its sum over 40 strips counts the root strip in full.
-- **itur** 0.5.1, `utils.elevation_angle`: never negative, so places beyond the horizon seem to see the satellite. `SatelliteElevation.lean` proves that the coded value is the
-  size of the true elevation (`coded_eq_abs`), so it is right above the horizon and wrong below it (`coded_wrong`). `space-station-from-madrid.csv` holds one day of the
+- **itur** 0.5.1, `utils.elevation_angle`: never negative, so places beyond the horizon seem to see the satellite. `../satellite-that-never-set/SatelliteElevation.lean` proves that the coded value is the
+  size of the true elevation (`coded_eq_abs`), so it is right above the horizon and wrong below it (`coded_wrong`). `space-station-from-madrid.csv` in the same folder holds one day of the
   International Space Station from Madrid. The elevations come from [NASA JPL Horizons](https://ssd.jpl.nasa.gov/horizons/): target -125544, site 40.4168 N, 3.7038 W, 0.66 km,
   2026-12-10 00:00 to 24:00 UT every minute, without refraction, retrieved 2026-12-24. Distance and Earth-center angle are computed from its position vectors, with the
   site's geocentric latitude. Above the horizon: 65 of 1441 readings by JPL, 1441 by itur 0.5.1 (also run directly), 65 by the corrected formula, which stays within 0.3 degrees
   of JPL. Use itur's Earth radius, 6371 km; with 6378 km the count is 64. Horizons calls this trajectory "TLE-based": a computed track, not a sighting log.
+  Essay ES.21 tests the same formula against GPS receivers.
 - **boinor** 0.20.0, `Orbit.frozen` at 1000 km and eccentricity 5e-4: a stray `pi/360` gives 0.247 degrees. The equation in its own docstring gives 29.6.
 - **pygasflow** 1.4.1, `shock_angle_from_mach_cone_angle`: the surface Mach number ignores `gamma` (Mach 6, 16.68 degree cone, `gamma` 1.2: 4.24; its inverse function gives 4.78).
 - **NASA Glenn, oblique shocks** ([page](https://www.grc.nasa.gov/www/k-12/airplane/oblique.html), read 2026-12-24): the text prints `2 * M^2 * sin^2(s) - 1` where

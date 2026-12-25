@@ -1,4 +1,4 @@
-"""Cross-Scale Featured Essays (ES.01–ES.20) for Informatico.ai."""
+"""Cross-Scale Featured Essays (ES.01–ES.21) for Informatico.ai."""
 from __future__ import annotations
 
 from .e01_mesoscopic import ESSAY as E01
@@ -21,7 +21,8 @@ from .e17_impedance_quarter_wave_bragg_sieve import ESSAY as E17
 from .e18_how_to_trust_this import ESSAY as E18
 from .e19_buckling_imperfection_snap_through_sieve import ESSAY as E19
 from .e20_bigger_cooler_cools_less import ESSAY as E20
+from .e21_satellite_that_never_set import ESSAY as E21
 
-ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20)
+ESSAYS: tuple[dict, ...] = (E01, E02, E03, E04, E05, E06, E07, E08, E09, E10, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21)
 
-__all__ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "ESSAYS"]
+__all__ = ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E19", "E20", "E21", "ESSAYS"]

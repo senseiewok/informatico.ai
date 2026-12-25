@@ -623,6 +623,14 @@
     "title": "Matrix analysis of statically and kinematically indeterminate frameworks",
     "year": 1986
   },
+  "doi:10.1016/0032-0633(95)00107-7": {
+    "fetched": "2026-12-24",
+    "first_author": "Acton",
+    "found": true,
+    "journal": "Planetary and Space Science",
+    "title": "Ancillary data services of NASA's Navigation and Ancillary Information Facility",
+    "year": 1996
+  },
   "doi:10.1016/0038-092x(75)90062-6": {
     "fetched": "2026-11-21",
     "first_author": "Catalanotti",
@@ -1822,6 +1830,14 @@
     "journal": "Journal of Structural Engineering",
     "title": "Coupled Flutter and Buffeting Analysis of Long-Span Bridges",
     "year": 1996
+  },
+  "doi:10.1061/(asce)0733-9453(2008)134:4(95)": {
+    "fetched": "2026-12-24",
+    "first_author": "Snay",
+    "found": true,
+    "journal": "Journal of Surveying Engineering",
+    "title": "Continuously Operating Reference Station (CORS): History, Applications, and Future Enhancements",
+    "year": 2008
   },
   "doi:10.1061/(asce)0887-3828(2003)17:3(144)": {
     "fetched": "2026-11-21",

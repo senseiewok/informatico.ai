@@ -19,6 +19,15 @@
     "mathml": "<math display=\"block\"><mrow><mi>dim</mi><mi>ker</mi><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>−</mo><mi>dim</mi><mrow><mi mathvariant=\"normal\">c</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">k</mi><mi mathvariant=\"normal\">e</mi><mi mathvariant=\"normal\">r</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo>,</mo></mrow></math> <math display=\"block\"><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mi>D</mi><mo>−</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mi>E</mi><mo>−</mo><mrow><mi mathvariant=\"normal\">r</mi><mi mathvariant=\"normal\">a</mi><mi mathvariant=\"normal\">n</mi><mi mathvariant=\"normal\">k</mi></mrow><mo stretchy=\"false\">(</mo><mi>C</mi><mo stretchy=\"false\">)</mo><mo stretchy=\"false\">)</mo><mo>=</mo><mi>D</mi><mo>−</mo><mi>E</mi></mrow></math>",
     "generator": "latex2mathml"
   },
+  "07fba2596107ca2b6a74c0b2f489b24fb6c7f67552f96d20a160ee4100af19f5": {
+    "latex": "\\tan E=\\frac{\\cos\\gamma-R/d}{\\sin\\gamma}",
+    "latex_sha256": "732790e991a9929b86628e4f85f4f7dab5e6f645b26677cf176cac14ff4fe036",
+    "clauses": [
+      "<math display=\"block\"><mrow><mi>tan</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mi>cos</mi><mi>γ</mi><mo>−</mo><mi>R</mi><mo>/</mo><mi>d</mi></mrow><mrow><mi>sin</mi><mi>γ</mi></mrow></mfrac></mrow></math>"
+    ],
+    "mathml": "<math display=\"block\"><mrow><mi>tan</mi><mi>E</mi><mo>=</mo><mfrac><mrow><mi>cos</mi><mi>γ</mi><mo>−</mo><mi>R</mi><mo>/</mo><mi>d</mi></mrow><mrow><mi>sin</mi><mi>γ</mi></mrow></mfrac></mrow></math>",
+    "generator": "latex2mathml"
+  },
   "0bd8acecee8e9b90fd4dcff8617fd44eae7a218d0998078e3e95c1e249bdd592": {
     "latex": "\\frac{\\delta(\\nu_A / \\nu_B)}{\\nu_A / \\nu_B} = \\Delta K_\\alpha\\, d_e\\, \\Phi_{\\mathrm{Pl}} \\cos(\\omega_\\phi t), \\\\ \\Phi_{\\mathrm{Pl}} = \\frac{\\hbar\\sqrt{8\\pi G \\rho_{\\mathrm{DM}}}}{m_\\phi c^3}",
     "latex_sha256": "aed8cec9115e799c6406d83e8dee94ba521a9ee553c7d60974e794cd41266c11",

@@ -9,6 +9,10 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.21 satellite-that-never-set
+    "tan(E) = (cos γ − R/d) / sin γ": (
+        r"\tan E=\frac{\cos\gamma-R/d}{\sin\gamma}"
+    ),
     # ES.20 bigger-cooler-cools-less
     "K (1 − K/2) [1 − 2 R K (1 − K/2)] exp(2 K R)": (
         r"K\left(1-\frac{K}{2}\right)\left[1-2RK\left(1-\frac{K}{2}\right)\right]e^{2KR}"

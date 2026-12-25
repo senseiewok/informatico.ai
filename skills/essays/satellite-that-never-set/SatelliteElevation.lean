@@ -8,7 +8,8 @@ radius divided by the satellite's distance from the center, so `0 < k < 1`. In u
 at `(k, 0)` and the satellite is at `(cos g, sin g)`: `cos g - k` is its height above your horizon plane and
 `sin g` its distance along the ground plane.
 The program itur 0.5.1 computed `arccos (sin g / range)`. We show that this is always the size of the true
-elevation, so the sign is lost: a satellite below the horizon seems to be above it.
+elevation, so the sign is lost: a satellite below the horizon seems to be above it. We also show that the
+correction, `arctan2 (cos g - k) (sin g)`, is the true elevation everywhere.
 -/
 
 open Real
@@ -66,9 +67,24 @@ theorem opposite_side {k : ℝ} (h0 : 0 < k) (h1 : k < 1) : elevation k π = -(�
     rw [range, cos_pi, show 1 + k ^ 2 - 2 * k * -1 = (1 + k) ^ 2 by ring, sqrt_sq (by linarith)]
   rw [elevation, hr, cos_pi, show (-1 - k) / (1 + k) = -1 by field_simp; ring, arcsin_neg_one]
 
+/-- The correction, `arctan2 (cos g - k) (sin g)`, written as the angle of the point `(sin g, cos g - k)`. -/
+noncomputable def corrected (k g : ℝ) : ℝ := Complex.arg ⟨sin g, cos g - k⟩
+
+/-- The correction is the true elevation, above and below the horizon. -/
+theorem corrected_eq {k g : ℝ} (h0 : 0 < k) (h1 : k < 1) (hg0 : 0 ≤ g) (hg1 : g ≤ π) :
+    corrected k g = elevation k g := by
+  have hn : ‖(⟨sin g, cos g - k⟩ : ℂ)‖ = range k g := by
+    have hr : 0 ≤ range k g := sqrt_nonneg _
+    rw [← sqrt_sq hr, range_sq g h0 h1, Complex.norm_def, Complex.normSq_mk]
+    congr 1
+    ring
+  have hs : 0 ≤ (⟨sin g, cos g - k⟩ : ℂ).re := sin_nonneg_of_nonneg_of_le_pi hg0 hg1
+  rw [corrected, Complex.arg_of_re_nonneg hs, hn, elevation]
+
 end SatelliteElevation
 
 #print axioms SatelliteElevation.range_sq
 #print axioms SatelliteElevation.coded_eq_abs
 #print axioms SatelliteElevation.coded_wrong
 #print axioms SatelliteElevation.opposite_side
+#print axioms SatelliteElevation.corrected_eq

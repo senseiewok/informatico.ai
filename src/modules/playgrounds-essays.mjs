@@ -838,6 +838,100 @@ function eBiggerCooler(pg) {
   });
 }
 
+/** ES.21: height angle in degrees. ratio = Earth radius / distance from its center; gap in degrees. */
+export function satelliteHeight(ratio, gap, packaged) {
+  const g = (gap * Math.PI) / 180;
+  const up = Math.cos(g) - ratio;
+  const along = Math.sin(g);
+  const rad = packaged ? Math.acos(Math.min(1, along / Math.hypot(up, along))) : Math.atan2(up, along);
+  return (rad * 180) / Math.PI;
+}
+
+function eSatellite(pg) {
+  const heights = { station: 420, gps: 20200 };
+  let which = "gps";
+  let turn = 125;
+  const deg = (v) => `${v < 0 ? "−" : ""}${Math.abs(v).toFixed(Math.abs(v) < 2 ? 1 : 0)}°`;
+  const state = () => {
+    const ratio = 6371 / (6371 + heights[which]);
+    const gap = Math.min(turn, 360 - turn);
+    return { ratio, gap, right: satelliteHeight(ratio, gap, false), old: satelliteHeight(ratio, gap, true) };
+  };
+
+  function sync() {
+    const s = state();
+    if (s.right > 0) {
+      pg.setInsight(
+        `The satellite is above your horizon, ${deg(s.right)} up. Both formulas agree.`,
+        `El satélite está sobre tu horizonte, a ${deg(s.right)} de altura. Las dos fórmulas coinciden.`
+      );
+    } else {
+      pg.setInsight(
+        `The Earth is in the way: the satellite is at ${deg(s.right)}, below your horizon. The package's formula says ${deg(s.old)}, up in the sky.`,
+        `La Tierra estorba: el satélite está a ${deg(s.right)}, bajo tu horizonte. La fórmula del paquete dice ${deg(s.old)}, arriba en el cielo.`
+      );
+    }
+  }
+  const orbit = pg.addRange({
+    labelEn: "Move the satellite", labelEs: "Mueve el satélite", min: 0, max: 360, step: 1, value: turn,
+    formatValue: (v) => `${Number(v).toFixed(0)}°`, onInput: (v) => { turn = Number(v); sync(); },
+  });
+  pg.addToggleGroup({
+    value: which,
+    options: [
+      { value: "gps", labelEn: "GPS satellite", labelEs: "Satélite GPS" },
+      { value: "station", labelEn: "Space station", labelEs: "Estación espacial" },
+    ],
+    onChange: (v) => { which = v; sync(); },
+  });
+  pg.onKey((ev) => {
+    const d = ev.key === "ArrowRight" ? 5 : (ev.key === "ArrowLeft" ? -5 : 0);
+    if (!d) return false;
+    turn = (turn + d + 360) % 360;
+    orbit.setValue(turn);
+    sync();
+    return true;
+  });
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    const s = state();
+    pg.clear();
+    const cx = 235;
+    const cy = 238;
+    const far = 138;
+    const earth = far * s.ratio;
+    const you = [cx, cy - earth];
+    const a = (turn * Math.PI) / 180;
+    const sat = [cx + far * Math.sin(a), cy - far * Math.cos(a)];
+    pg.circle(cx, cy, far, null, pal.ruleStrong, 1.2);
+    pg.circle(cx, cy, earth, pal.deep, pal.slate, 1.6);
+    for (let x = 24; x < 446; x += 14) pg.line(x, you[1], x + 7, you[1], pal.slate, 1.2);
+    pg.text(pg.L("Your horizon", "Tu horizonte"), 26, you[1] - 8, { size: 13, color: pal.ink });
+    pg.line(you[0], you[1], sat[0], sat[1], s.right > 0 ? pal.verdigris : pal.slate, 2);
+    if (s.right < 0) {
+      // Where the package's formula points: the same line, mirrored above the horizon.
+      const dx = sat[0] - you[0];
+      const dy = you[1] - sat[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const show = Math.min(len, 84);
+      pg.arrow(you[0], you[1], you[0] + (dx / len) * show, you[1] + (dy / len) * show, pal.minium, 3);
+    }
+    pg.circle(you[0], you[1], 6, pal.ink, pal.card, 1.5);
+    pg.circle(sat[0], sat[1], 8, s.right > 0 ? pal.verdigris : pal.sienna, pal.card, 1.5);
+
+    const lx = 486;
+    pg.text(pg.L("How high in your sky?", "¿Qué tan alto en tu cielo?"), lx, 56, { size: 15, color: pal.ink });
+    pg.text(pg.L("Corrected formula", "Fórmula corregida"), lx, 108, { size: 14, color: pal.ink });
+    pg.text(deg(s.right), lx, 146, { size: 32, font: "mono", color: pal.verdigris });
+    pg.text(pg.L("The package's formula", "Fórmula del paquete"), lx, 204, { size: 14, color: pal.ink });
+    pg.text(deg(s.old), lx, 242, { size: 32, font: "mono", color: s.right < 0 ? pal.minium : pal.verdigris });
+    pg.text(s.right > 0 ? pg.L("In your sky", "En tu cielo") : pg.L("Behind the Earth", "Detrás de la Tierra"), lx, 306, { size: 15, color: pal.ink });
+    pg.text(pg.L("Drawn to scale", "Dibujado a escala"), lx, 332, { size: 13, color: pal.slate });
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
   "bigger-cooler-cools-less": eBiggerCooler,
@@ -856,6 +950,7 @@ export const PLAYGROUNDS = {
   "mesoscopic-floor": eMesoscopic,
   "multipartite-witnesses-active-clocks": eWitness,
   "porosity-throat-conductance-sieve": ePorosity,
+  "satellite-that-never-set": eSatellite,
   "schur-complements-nuisance-identifiability": eSchur,
   "seven-gate-crown-sieve": (pg) => makeGateSieve(pg, 7),
   "tensegrity-microcausality-zero-modes": eTensegrity,
