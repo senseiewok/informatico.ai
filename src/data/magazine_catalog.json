@@ -2094,8 +2094,8 @@
           "P.01"
         ],
         "lineage_mode": "CONTINUATION · Continues E.04 Heat Exchangers & P.01 Entropy Production",
-        "title": "How Much Room Is Left? Heat Pumps, the Carnot Floor & the Loss You Fix First",
-        "subtitle": "By the simple sums on this page, a home heat pump uses about six times the least electricity physics allows on a cool day. Three losses fill the space in between, and which one looks biggest depends on the order in which you fix them.",
+        "title": "How Much Room Is Left? A Heat Pump and the Loss You Fix First",
+        "subtitle": "To give a room ten units of heat on a cool day, a plain electric heater uses ten units of electricity, a typical heat pump about three, and physics allows about half a unit. In this page's simple model three losses fill that space, and which one looks biggest depends on the order in which you fix them.",
         "date_published": "2026-12-23",
         "date_redated": "2026-12-23",
         "current_edition": "REV 1.0",
@@ -2130,8 +2130,8 @@
         "steps": [
           "Stage 1 (The Floor): Take Q = 10 units of heat (kilowatt-hours, say) delivered to a room at T_r = 20 °C while outdoor air sits at T_o. The first law says the electricity W and the heat drawn from outdoors add up to Q. The second law says entropy cannot fall, so Q / T_r must be at least (Q − W) / T_o, with temperatures in kelvins. Rearranged, W ≥ W_min = Q (T_r − T_o) / T_r. At 5 °C outdoors W_min = 0.512 units, and at −7 °C it is 0.921. No heat pump drawing on that outdoor air can use less.",
           "Stage 2 (Three Losses on Top): Real machines sit above the floor for three reasons in this model. Water: radiators run at T_w, hotter than the room. Gaps: heat only crosses a heat exchanger downhill, so the working fluid is assumed 2 K hotter than the water and 6 K colder than the air. Machine: compressor, motor, valve, and fan losses are lumped into one assumed factor η = 0.5, half of ideal. Together, W = Q (T_h − T_c) / (η T_h) with T_h = T_w + 2 K and T_c = T_o − 6 K. At 45 °C water and 5 °C outdoors W = 2.999 units.",
-          "Stage 3 (Six Orders, One Total): Remove the losses one at a time. There are six orders, and in each the three savings add to the same W − W_min = 2.487. The single savings do not stay put. Cooling the water to 20 °C saves 1.440 if done first and 0.746 if done last. Perfecting the machine saves 1.499 first and 0.512 last. In three orders water ranks first; in the other three the machine does. The verifier repeats this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them.",
-          "Stage 4 (An Independent Ledger and What Would Show It Is Wrong): Entropy gives a second route. Multiply T_o by the entropy made in each part and the pieces are water 0.746, machine 1.532, and gaps 0.209, which also add to 2.487. Hypothesis (Tier T1–T2): in a steady machine with these three losses, the size of each saving depends on repair order, and at many settings so does which loss ranks first. It fails if (1) the orders or the ledger do not close, (2) a measured machine departs from a constant η over this range, which real compressors do to some degree, or (3) defrosting, pumps, or on-off cycling take a large share, since none is modeled."
+          "Stage 3 (Six Orders, One Total): Remove the losses one at a time. There are six orders, and in each the three savings add to the same W − W_min = 2.487. The single savings do not stay put. Cooling the water to 20 °C saves 1.440 if done first and 0.746 if done last. Perfecting the machine saves 1.499 first and 0.512 last. In three orders water ranks first; in the other three the machine does. The verifier repeats this at 1,116 whole-degree settings and finds that same three-to-three split at 733 of them. That is the multiplication at work: whichever of the two you fix first usually looks bigger.",
+          "Stage 4 (An Independent Ledger and What Would Show It Is Wrong): Entropy gives a second route. Multiply T_o by the entropy made in each part and the pieces are water 0.746, machine 1.532, and gaps 0.209, which also add to 2.487. What we claim: in a steady machine with these three losses, the size of each saving depends on repair order, and at many settings so does which loss ranks first. It fails if (1) the orders or the ledger do not close, (2) measured losses turn out to add, not multiply, so that the machine's waste does not grow with the lift, or (3) defrosting, pumps, or on-off cycling take a large share, since none is modeled."
         ],
         "readouts": [
           {
@@ -2140,11 +2140,11 @@
           },
           {
             "label": "Heat per Unit of Electricity",
-            "value": "COP = 3.33 · Perfect machine at this water 7.95 (model)"
+            "value": "COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)"
           },
           {
             "label": "Savings If Fixed First",
-            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)"
+            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)"
           },
           {
             "label": "Which Loss Ranks First?",

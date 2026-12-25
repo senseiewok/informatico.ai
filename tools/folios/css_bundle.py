@@ -2864,6 +2864,12 @@ REVAMP_CSS = r"""
     border-radius: 8px;
     background-color: var(--tp-stone);
   }
+  .tp-plate-credit {
+    margin: 0.5rem 0.2rem 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--tp-graphite);
+  }
   .tp-essay-jump-bar {
     position: sticky;
     top: calc(3.5rem + 1px);
@@ -3072,6 +3078,18 @@ REVAMP_CSS = r"""
     border-radius: 6px;
     overflow-wrap: anywhere;
   }
+  .tp-essay-lean {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-family: var(--tp-font-mono, monospace);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--tp-ink);
+    background-color: var(--tp-vellum);
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   .tp-essay-eq-mathml,
   .tg-equation--mathml {
     display: flex;
@@ -3112,6 +3130,86 @@ REVAMP_CSS = r"""
   .tp-essay-table-wrap table {
     width: 100%;
     border-collapse: collapse;
+  }
+  .tp-essay-table-wrap table.tp-essay-table-names :is(th, td) {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  /* A real map with a seam to drag (ES.22) */
+  .tp-swipe {
+    max-width: 40rem;
+    margin: 1.6rem 0 2rem;
+    font-family: var(--tp-font-ui, sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--tp-ink);
+  }
+  .tp-swipe-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .tp-swipe-row .tp-cta[aria-pressed="true"] {
+    color: var(--tp-vellum);
+    background-color: var(--tp-ink);
+  }
+  .tp-swipe-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0 0.35rem;
+    font-weight: 700;
+  }
+  .tp-swipe-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--tp-rule-strong);
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .tp-day-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .tp-swipe-svg [data-sw-seam] {
+    cursor: ew-resize;
+  }
+  .tp-swipe-range {
+    display: block;
+    margin: 0.7rem 0;
+  }
+  .tp-swipe-range input {
+    display: block;
+    width: 100%;
+    min-height: 2rem;
+  }
+  .tp-swipe-key svg {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+  }
+  .tp-swipe .tp-swipe-key p,
+  .tp-swipe .tp-swipe-read {
+    margin: 0.45rem 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .tp-swipe .tp-swipe-read {
+    min-height: 6.4em;
+    padding: 0.7rem 0.85rem;
+    white-space: pre-line;
+    background-color: var(--tp-vellum);
+    border: 1px solid var(--tp-rule);
+    border-radius: 6px;
+  }
+  .tp-swipe-cap {
+    font-size: 0.86rem;
+    color: var(--tp-graphite);
   }
   @media (max-width: 860px) {
     .tp-essay-obs-grid {
@@ -4175,6 +4273,48 @@ REVAMP_CSS = r"""
     width: clamp(6.5rem, 15vw, 10rem);
     accent-color: var(--tp-minium);
     cursor: pointer;
+  }
+
+  .tp-pg-readout {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .tp-pg-readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.35rem 1rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .tp-pg-readout dt {
+      font-family: var(--tp-font-ui, system-ui, sans-serif);
+      font-size: 0.85rem;
+      color: var(--tp-graphite);
+    }
+
+    .tp-pg-readout dd {
+      margin: 0;
+      font-family: var(--font-mono, monospace);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--tp-ink);
+    }
+
+    .tp-pg-readout .tp-pg-readout-good {
+      color: var(--tp-verdigris);
+    }
+
+    .tp-pg-readout .tp-pg-readout-bad {
+      color: var(--tp-minium);
+    }
+  }
+
+  .tp-essay-series {
+    margin: 0.35rem 0 0.6rem;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.95rem;
+    color: var(--tp-slate);
   }
 
   .tp-pg-insight {

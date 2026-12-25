@@ -1,0 +1,5 @@
+'SatelliteElevation.range_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.coded_eq_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.coded_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.opposite_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.corrected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

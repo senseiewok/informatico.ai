@@ -4538,9 +4538,9 @@ export function initPlateSolvers(scope = document) {
         const sole = KINDS.find((k) => wins[k] === 6);
         const f2 = (x) => x.toFixed(2);
         if (kappaOut) kappaOut.textContent = `W = ${f2(drawn)} · Floor ${f2(floor)} (${(drawn / floor).toFixed(1)}× the floor, model)`;
-        if (deffOut) deffOut.textContent = `COP = ${f2(10 / drawn)} · Perfect machine at this water ${f2(10 / ideal)} (model)`;
+        if (deffOut) deffOut.textContent = `COP = ${f2(10 / drawn)} · Perfect machine, no gaps, at this water ${f2(10 / ideal)} (model)`;
         if (outR2) {
-          outR2.textContent = `Water ${f2(first.water)} · Machine ${f2(first.machine)} · Gaps ${f2(first.gaps)} (sum ${f2(first.water + first.machine + first.gaps)}, real gap ${f2(drawn - floor)})`;
+          outR2.textContent = `Water ${f2(first.water)} · Machine ${f2(first.machine)} · Gaps ${f2(first.gaps)} (sum ${f2(first.water + first.machine + first.gaps)}, above the floor ${f2(drawn - floor)})`;
         }
         if (percOut) {
           percOut.textContent = sole

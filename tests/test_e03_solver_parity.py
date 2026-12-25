@@ -426,7 +426,7 @@ class E03SolverAndSafetyBoundaryTests(unittest.TestCase):
             self.assertGreaterEqual(p_words, 4200, f"{page.name} fell below 4,200 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 4677, f"improve mode must shorten EN <p> words (< 4677, got {p_words})")
-                self.assertLess(len(raw_bytes), 201600, f"improve mode must shorten EN bytes (< 201600, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + Law 24 playground/Deep Lab + ES.17 (#279) + Atlas/ES.18/C.01/E.18/A.19 contents
+                self.assertLess(len(raw_bytes), 203200, f"improve mode must shorten EN bytes (< 203200, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + Law 24 playground/Deep Lab + ES.17 (#279) + Atlas/ES.18/C.01/E.18/A.19/ES.21/ES.22 contents
                 self.assertIn("not an acoustic or structural design method", txt.lower())
                 self.assertIn("none of its assumed model numbers may be used on a real building or duct", txt.lower())
                 self.assertIn("674 citing publications in scite on 2026-12-01", txt.lower())
@@ -434,7 +434,7 @@ class E03SolverAndSafetyBoundaryTests(unittest.TestCase):
                 self.assertIn("350 citing publications in scite on 2026-12-01", txt.lower())
             else:
                 self.assertLess(p_words, 5000, f"ES-MX <p> words (< 5000 including Law 25 ES learning blocks, got {p_words})")
-                self.assertLess(len(raw_bytes), 206500, f"improve mode must shorten ES-MX bytes (< 206500, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + Law 24 playground/Deep Lab + ES.17 (#279) + Atlas/ES.18/C.01/E.18/A.19 contents
+                self.assertLess(len(raw_bytes), 208100, f"improve mode must shorten ES-MX bytes (< 208100, got {len(raw_bytes)})")  # +MathML Core (#229) + Law 25 JSON/hooks (#254) + Law 24 playground/Deep Lab + ES.17 (#279) + Atlas/ES.18/C.01/E.18/A.19/ES.21/ES.22 contents
 
     def test_strict_input_validation_with_named_value_errors(self) -> None:
         with self.assertRaisesRegex(ValueError, r"freq_hz must be a finite real number"):

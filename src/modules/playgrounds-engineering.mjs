@@ -3925,6 +3925,13 @@ function e17(pg) {
 // =========================================================================
 // E.18: Stretch the radiator; the water cools and the electricity falls toward a fixed floor
 // =========================================================================
+/** Electricity for 10 units of heat (room 20 °C, air 5 °C) with the losses still present: "water" (45 °C), "machine" (half of ideal), "gaps" (2 K and 6 K). */
+export function heatPumpUnits(present) {
+  const hot = (present.includes("water") ? 45 : 20) + 273.15 + (present.includes("gaps") ? 2 : 0);
+  const cold = 278.15 - (present.includes("gaps") ? 6 : 0);
+  return (10 * (hot - cold)) / hot / (present.includes("machine") ? 0.5 : 1);
+}
+
 function e18(pg) {
   const OUTDOOR = 5;
   const ROOM = 20;
@@ -3960,7 +3967,7 @@ function e18(pg) {
     }
   }
 
-  pg.addToggleGroup({
+  const machineToggle = pg.addToggleGroup({
     value: machine,
     options: [
       { id: "typical", labelEn: "Typical Machine", labelEs: "Máquina Típica" },
@@ -3968,10 +3975,11 @@ function e18(pg) {
     ],
     onChange: (v) => {
       machine = v;
+      ordering = false;
       syncInsight();
     },
   });
-  pg.addRange({
+  const sizeRange = pg.addRange({
     labelEn: "Radiator Size",
     labelEs: "Tamaño del Radiador",
     min: 1,
@@ -3981,10 +3989,117 @@ function e18(pg) {
     formatValue: (v) => `${v}×`,
     onInput: (v) => {
       size = Number(v);
+      ordering = false;
+      syncInsight();
+    },
+  });
+
+  // Second view: remove the three losses in any order and see what each fix saves.
+  const LOSSES = {
+    water: ["Water", "Agua", "Fix the Water", "Arregla el Agua"],
+    machine: ["Machine", "Máquina", "Fix the Machine", "Arregla la Máquina"],
+    gaps: ["Gaps", "Saltos", "Fix the Gaps", "Arregla los Saltos"],
+  };
+  const steps = (list) => list.map((id, i) => {
+    const left = Object.keys(LOSSES).filter((k) => !list.slice(0, i).includes(k));
+    const from = heatPumpUnits(left);
+    const to = heatPumpUnits(left.filter((k) => k !== id));
+    return { id, from, to, saved: from - to };
+  });
+  let ordering = false;
+  let order = [];
+  let lastOrder = null;
+
+  function syncOrder() {
+    const done = steps(order);
+    const now = done[done.length - 1];
+    const [en, es] = now ? LOSSES[now.id] : ["", ""];
+    if (!now) {
+      pg.setInsight("Three losses are waiting. Which one would you fix first?", "Hay tres pérdidas esperando. ¿Cuál arreglarías primero?");
+    } else if (order.length < 3) {
+      pg.setInsight(
+        `${en}: fixing it here saves ${now.saved.toFixed(2)} units and leaves ${now.to.toFixed(2)}. Pick the next one.`,
+        `${es}: arreglar esto aquí ahorra ${now.saved.toFixed(2)} unidades y deja ${now.to.toFixed(2)}. Elige la siguiente.`
+      );
+    } else {
+      const saved = (list, id) => steps(list).find((s) => s.id === id).saved.toFixed(2);
+      if (lastOrder && lastOrder.join() !== order.join()) {
+        pg.setInsight(
+          `Both orders end at the floor, 0.51. The credit moved: water saved ${saved(order, "water")} this time and ${saved(lastOrder, "water")} last time; the machine, ${saved(order, "machine")} and ${saved(lastOrder, "machine")}.`,
+          `Los dos órdenes terminan en el piso, 0.51. Cambió el mérito: el agua ahorró ${saved(order, "water")} esta vez y ${saved(lastOrder, "water")} la anterior; la máquina, ${saved(order, "machine")} y ${saved(lastOrder, "machine")}.`
+        );
+      } else {
+        pg.setInsight(
+          `All three are fixed and you are at the floor, 0.51. Water saved ${saved(order, "water")} and the machine ${saved(order, "machine")}. Now try another order.`,
+          `Las tres ya están arregladas y llegaste al piso, 0.51. El agua ahorró ${saved(order, "water")} y la máquina ${saved(order, "machine")}. Ahora prueba otro orden.`
+        );
+      }
+    }
+    pg.requestDraw();
+  }
+  /** Repair orders start from a typical machine and the ordinary radiator, so the other two controls go back there. */
+  function startOrdering() {
+    ordering = true;
+    size = 1;
+    sizeRange.setValue(1);
+    machine = "typical";
+    machineToggle.setValue("typical");
+  }
+  function restart() {
+    if (order.length === 3) lastOrder = order;
+    order = [];
+  }
+  Object.keys(LOSSES).forEach((id) => pg.addButton({
+    labelEn: LOSSES[id][2],
+    labelEs: LOSSES[id][3],
+    onClick: () => {
+      startOrdering();
+      if (order.length === 3) restart();
+      if (!order.includes(id)) order = [...order, id];
+      syncOrder();
+    },
+  }));
+  pg.addButton({
+    labelEn: "Start Over",
+    labelEs: "Empezar de Nuevo",
+    onClick: () => {
+      startOrdering();
+      restart();
+      syncOrder();
+    },
+  });
+  pg.addButton({
+    labelEn: "Show the Radiator",
+    labelEs: "Ver el Radiador",
+    onClick: () => {
+      ordering = false;
       syncInsight();
     },
   });
   syncInsight();
+
+  /** One order as a staircase down to the floor: solid is what is left, outlined is what the fix saved. */
+  function drawStairs(list, x0, title) {
+    const pal = pg.pal;
+    const base = 338;
+    const scale = 78;
+    const y = (v) => base - v * scale;
+    pg.text(title, x0, 38, { size: 17, weight: "700", color: pal.ink });
+    const bar = (i, left, label, saved) => {
+      const x = x0 + i * 82;
+      pg.roundRect(x, y(left), 58, left * scale, 3, pal.prussian);
+      if (saved) {
+        pg.roundRect(x, y(left + saved), 58, saved * scale, 3, null, pal.verdigris, 2);
+        pg.text(`−${saved.toFixed(2)}`, x + 29, y(left + saved) - 8, { align: "center", size: 17, weight: "700", font: "mono", color: pal.verdigris });
+      } else {
+        pg.text(left.toFixed(2), x + 29, y(left) - 8, { align: "center", size: 17, weight: "700", font: "mono", color: pal.ink });
+      }
+      pg.text(label, x + 29, base + 22, { align: "center", size: 15, color: pal.ink });
+    };
+    bar(0, heatPumpUnits(Object.keys(LOSSES)), pg.L("Today", "Hoy"), 0);
+    steps(list).forEach((s, i) => bar(i + 1, s.to, pg.L(LOSSES[s.id][0], LOSSES[s.id][1]), s.saved));
+    pg.line(x0 - 8, y(FLOOR), x0 + 314, y(FLOOR), pal.sienna, 2.4, [5, 4]);
+  }
 
   let shownSize = size;
   let shownUnits = unitsAt(size);
@@ -3998,6 +4113,19 @@ function e18(pg) {
     const water = waterAt(shownSize);
     const warmth = clamp((water - ROOM) / 25, 0, 1);
     pg.clear();
+    if (ordering) {
+      pg.setReadout(steps(order).map((s) => [`${LOSSES[s.id][0]} saved`, `${LOSSES[s.id][1]}: ahorro`, s.saved.toFixed(2), "good"]));
+      drawStairs(order, 30, pg.L("This order", "Este orden"));
+      if (lastOrder) drawStairs(lastOrder, 420, pg.L("Your last order", "Tu orden anterior"));
+      else pg.text(pg.L("Your next try will show up here", "Tu siguiente intento saldrá aquí"), 560, 200, { align: "center", size: 15, color: pal.slate });
+      pg.text(pg.L("Dashed line: the least physics allows, 0.51", "Línea punteada: lo mínimo que permite la física, 0.51"), 30, 388, { size: 14, color: pal.slate });
+      return;
+    }
+    pg.setReadout([
+      ["Electricity used", "Electricidad usada", shownUnits.toFixed(2), ""],
+      ["Least physics allows", "Mínimo que permite la física", "0.51", "good"],
+      ["Water", "Agua", `${water.toFixed(0)} °C`, ""],
+    ]);
 
     // Outdoors: the machine and the air it draws on
     pg.text(pg.L("OUTDOORS 5 °C", "AFUERA 5 °C"), 98, 44, { align: "center", size: 12, weight: "700", color: pal.prussian });

@@ -148,6 +148,9 @@ function createPlaygroundContext(section) {
   let dirty = true;
   let insightEn = "";
   let insightEs = "";
+  let readoutEl = null;
+  let readoutRows = null;
+  let readoutShown = "";
   const audio = createAudioHelper();
   const langListeners = [];
   const themeListeners = [];
@@ -248,8 +251,32 @@ function createPlaygroundContext(section) {
     }
   }
 
+  /** Numbers from the drawing as page text, shown only on narrow screens: rows of [label EN, label ES, value, "good" | "bad" | ""]. */
+  function setReadout(rows) {
+    readoutRows = rows;
+    const next = JSON.stringify(rows) + isEsActive();
+    if (next === readoutShown) return;
+    readoutShown = next;
+    if (!readoutEl) {
+      readoutEl = document.createElement("dl");
+      readoutEl.className = "tp-pg-readout";
+      canvas.parentElement.after(readoutEl);
+    }
+    readoutEl.replaceChildren(...rows.map(([en, es, value, tone]) => {
+      const cell = document.createElement("div");
+      const name = document.createElement("dt");
+      const number = document.createElement("dd");
+      name.textContent = isEsActive() ? es : en;
+      number.textContent = value;
+      if (tone) number.className = `tp-pg-readout-${tone}`;
+      cell.append(name, number);
+      return cell;
+    }));
+  }
+
   function refreshLanguage() {
     updateAria();
+    if (readoutRows) setReadout(readoutRows);
     if (insightEl && (insightEn || insightEs)) {
       insightEl.textContent = isEsActive() ? insightEs : insightEn;
     }
@@ -625,6 +652,7 @@ function createPlaygroundContext(section) {
     addToggleGroup,
     addRange,
     setInsight,
+    setReadout,
     onPointer,
     onKey,
     onLangChange: (fn) => langListeners.push(fn),
