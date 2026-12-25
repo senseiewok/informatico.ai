@@ -864,9 +864,9 @@ ESSAY: dict = {
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
                          ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and the proofs.",
                           "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y las demostraciones.")],
-                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy", "es": "RocketPy"},
-                         ("The push point of elliptical fins. Sent, with a test and the proof. Its maintainers have not answered yet.",
-                          "El punto de empuje de las aletas elípticas. Corrección enviada, con una prueba y la demostración. Sus responsables todavía no responden.")],
+                        [{"url": "https://github.com/RocketPy-Team/RocketPy", "en": "RocketPy", "es": "RocketPy"},
+                         ("The push point of elliptical fins. We can offer the correction, a test and the proof.",
+                          "El punto de empuje de las aletas elípticas. Podemos ofrecer la corrección, una prueba y la demostración.")],
                         [("itur, boinor, pygasflow", "itur, boinor, pygasflow"),
                          ("The errors in the table above. We can offer a correction and a test for each.",
                           "Los errores de la tabla anterior. Podemos ofrecer una corrección y una prueba para cada uno.")],
@@ -899,11 +899,11 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "RocketPy's is the first correction we have sent. Why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every "
+                        "None of these projects has reviewed our corrections yet. Why send a proof with a small fix? Because the people who maintain free software get many confident messages, more of them written by AI every "
                         "year. They should not have to trust this one. They can run the test, run the proof, and decide."
                     ),
                     "es": (
-                        "La de RocketPy es la primera corrección que enviamos. ¿Por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí "
+                        "Ninguno de estos proyectos ha revisado todavía nuestras correcciones. ¿Por qué acompañar una corrección pequeña con una demostración? Porque quienes mantienen software libre reciben muchos mensajes muy seguros de sí "
                         "mismos, cada vez más escritos por IA. No deberían tener que confiar en este. Pueden correr la prueba, correr la demostración y decidir."
                     ),
                 },
