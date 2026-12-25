@@ -27,6 +27,8 @@ from folios.essays.e20_bigger_cooler_cools_less import (  # noqa: E402
 
 LEAN_SHA256 = "b0f9ee76bbbe40586762d7f5654d76bf73c2771089f6799828c288e73cd9eba7"
 ONE_PASS_SHA256 = "aa155a7e094eeba82df21afbcee3195a422467e19f49306a2bd164dfdca2581c"
+STATION_SHA256 = "f276d8ce6f59531763a8a31d462aacc4a2b2934b862946ece0ee2c3326f05bac"
+SATELLITE_SHA256 = "9e6d69cab35620d34df121667289308aebe8330681d0ddefcda83905608c1ccc"
 FIN_SHA256 = "be9e6ce3a2894c31a309f5167a14d12464066254b0199e29a919b64c29a3d8f2"
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
@@ -342,11 +344,26 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         count = f"{rec[name]['downloads_last_month'] / 1000:.0f}"
         _require(f"{count} thousand" in said and f"{count} mil" in said, f"{name} downloads")
     _require(fin["flight"]["apogee_m"][0] == fin["flight"]["apogee_m"][1], "the climb changed")
-    radius, far = 6378.137, 6378.137 + rec["itur"]["satellite_height_km"]
+    radius, far = 6371.0, 6371.0 + rec["itur"]["satellite_height_km"]
     for gap, got in rec["itur"]["elevation_by_longitude_gap"].items():
         g = math.radians(float(gap))
         true = math.degrees(math.atan2(math.cos(g) - radius / far, math.sin(g)))
         _require(abs(abs(true) - got) < 0.02 and (true < 0) == (float(gap) > 81.3), f"satellite height at {gap}: {true}")
+    # A day of the space station over Madrid: NASA JPL's elevation against the old and the corrected formula
+    raw = (HERE / "space-station-from-madrid.csv").read_bytes().replace(b"\r\n", b"\n")
+    _require(hashlib.sha256(raw).hexdigest() == STATION_SHA256, "space station file changed")
+    lines = raw.decode("utf-8").split()[1:]
+    up, coded_up, fixed_up, off = 0, 0, 0, 0.0
+    for line in lines:
+        dist, gap, jpl = (float(v) for v in line.split(",")[1:])
+        g, k = math.radians(gap), radius / dist
+        coded = math.degrees(math.acos(math.sin(g) / math.sqrt(1 + k * k - 2 * k * math.cos(g))))
+        fixed = math.degrees(math.atan2(math.cos(g) - k, math.sin(g)))
+        _require(abs(coded - abs(fixed)) < 1e-6, "the old formula is not the size of the true angle")
+        up, coded_up, fixed_up, off = up + (jpl > 0), coded_up + (coded > 0), fixed_up + (fixed > 0), max(off, abs(fixed - jpl))
+    _require((len(lines), up, coded_up, fixed_up) == (1441, 65, 1441, 65) and off < 0.3, f"space station: {len(lines)}, {up}, {coded_up}, {fixed_up}, {off}")
+    for needle in ("65 of 1441", "all 1441", "the same 65", "0.3 degrees", "65 de 1441", "las 1441", "las mismas 65", "0.3 grados"):
+        _require(needle in said, f"{needle!r} is not in the space station text")
     a, j2, j3 = 1000 + 6378.1366, 1.0826359e-3, -2.5326564853e-6
     tilt = math.degrees(math.asin(-2 * 5e-4 * a * j2 / (6378.1366 * j3)))
     _require(abs(math.degrees(math.asin(math.sin(math.radians(tilt)) * math.pi / 360)) - rec["boinor"]["inclination"]) < 1e-3, "stray factor")
@@ -397,7 +414,8 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
     _require(out == [f"'FourRowCooler.{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in names], "saved Lean output")
 
     for name, digest, saved, count in (("OnePassExchanger", ONE_PASS_SHA256, "one-pass-lean-output.txt", 11),
-                                       ("EllipticalFin", FIN_SHA256, "elliptical-fin-lean-output.txt", 4)):
+                                       ("EllipticalFin", FIN_SHA256, "elliptical-fin-lean-output.txt", 4),
+                                       ("SatelliteElevation", SATELLITE_SHA256, "satellite-elevation-lean-output.txt", 4)):
         raw = (HERE / f"{name}.lean").read_bytes().replace(b"\r\n", b"\n")
         _require(hashlib.sha256(raw).hexdigest() == digest, f"{name}.lean changed since its output was recorded")
         body = re.sub(r"/-.*?-/", "", raw.decode("utf-8"), flags=re.S)

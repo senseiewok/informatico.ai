@@ -817,13 +817,26 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "The NASA case is a typing slip in the text of a formula, a missing pair of parentheses, much like the one in EnergyPlus. How far does all this reach? "
+                        "We tested the satellite case on a real one. NASA's Jet Propulsion Laboratory calculates where the International Space Station was, minute by minute, as seen from Madrid on December 10, 2026. "
+                        "It was above the horizon at 65 of 1441 readings, one per minute. itur's formula puts it above the horizon at all 1441. Our corrected version gives the same 65, and its angle stays within 0.3 degrees of NASA's. "
+                        "The small difference is there mostly because the formula treats the Earth as a perfect ball. We proved in Lean that itur's formula always gives the size of the true angle and drops its sign."
+                    ),
+                    "es": (
+                        "Probamos el caso con un satélite real. El Laboratorio de Propulsión a Chorro de la NASA calcula dónde estuvo la Estación Espacial Internacional, minuto a minuto, vista desde Madrid el 10 de diciembre de 2026. "
+                        "Estuvo sobre el horizonte en 65 de 1441 lecturas, una por minuto. La fórmula de itur la pone sobre el horizonte en las 1441. Nuestra versión corregida da las mismas 65, y su ángulo no se aparta más de 0.3 grados del de la NASA. "
+                        "La pequeña diferencia se debe sobre todo a que la fórmula trata a la Tierra como una bola perfecta. Demostramos en Lean que la fórmula de itur siempre da el tamaño del ángulo verdadero y pierde el signo."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "The NASA page has a typing slip in the text of a formula, a missing pair of parentheses, much like the one in EnergyPlus. How far does all this reach? "
                         "In December 2026, itur was downloaded about 25 thousand times a month and RocketPy about 11 thousand, automatic installs included. boinor and pygasflow are "
                         "small projects. We do not know of any flight, link or satellite these errors have harmed. We could find them only because the people who built these tools "
                         "let everyone read their work."
                     ),
                     "es": (
-                        "El caso de la NASA es un error de escritura en el texto de una fórmula, un par de paréntesis que falta, muy parecido al de EnergyPlus. ¿Hasta dónde llega todo esto? "
+                        "La página de la NASA tiene un error de escritura en el texto de una fórmula, un par de paréntesis que falta, muy parecido al de EnergyPlus. ¿Hasta dónde llega todo esto? "
                         "En diciembre de 2026, itur se descargaba unas 25 mil veces al mes y RocketPy unas 11 mil, contando instalaciones automáticas. boinor y pygasflow son "
                         "proyectos pequeños. No sabemos de ningún vuelo, enlace o satélite al que estos errores hayan dañado. Pudimos encontrarlos solo porque quienes crearon estas herramientas "
                         "dejan que todos lean su trabajo."
@@ -867,7 +880,10 @@ ESSAY: dict = {
                         [{"url": "https://github.com/RocketPy-Team/RocketPy", "en": "RocketPy", "es": "RocketPy"},
                          ("The push point of elliptical fins. We can offer the correction, a test and the proof.",
                           "El punto de empuje de las aletas elípticas. Podemos ofrecer la corrección, una prueba y la demostración.")],
-                        [("itur, boinor, pygasflow", "itur, boinor, pygasflow"),
+                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy", "en": "itur", "es": "itur"},
+                         ("Satellites below the horizon that seem to be above it. We can offer the correction, a test, the proof, and a day of space station positions to try it on.",
+                          "Satélites bajo el horizonte que parecen estar arriba. Podemos ofrecer la corrección, una prueba, la demostración y un día de posiciones de la estación espacial para comprobarla.")],
+                        [("boinor, pygasflow", "boinor, pygasflow"),
                          ("The errors in the table above. We can offer a correction and a test for each.",
                           "Los errores de la tabla anterior. Podemos ofrecer una corrección y una prueba para cada uno.")],
                         [{"url": "https://github.com/oemof/tespy", "en": "TESPy", "es": "TESPy"},
@@ -895,6 +911,12 @@ ESSAY: dict = {
                     "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/EllipticalFin.lean",
                     "en": "Lean proof for RocketPy: where an elliptical fin balances",
                     "es": "Demostración en Lean para RocketPy: dónde se equilibra una aleta elíptica",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/senseiewok/informatico.ai/blob/main/skills/essays/bigger-cooler-cools-less/SatelliteElevation.lean",
+                    "en": "Lean proof for itur: how high a satellite stands in the sky",
+                    "es": "Demostración en Lean para itur: a qué altura está un satélite en el cielo",
                 },
                 {
                     "type": "p",
