@@ -512,14 +512,14 @@ class CoverFrontsTests(unittest.TestCase):
             main = root.find("main")
             self.assertFalse([a for a in main.find("section", "tp-fronts").find_all("a") if a.attrs["href"].startswith("http")], rel)
             links = root.find("p", "tp-cover-coders").find_all("a")
-            self.assertEqual([a.attrs["href"] for a in links], ["about/#for-builders", "essays/"], rel)  # each language has its own
+            self.assertEqual([a.attrs["href"] for a in links], ["about/#for-builders", "fool-our-checker/", "essays/"], rel)  # each language has its own
             self.assertEqual(links[0].attrs["data-en"], "For builders and coders: use these essays with AI tools →")
             for a in links:
                 self.assertTrue(resolves(rel, a.attrs["href"]), rel)
             # The jargon label is replaced by the hub's own words: its title names clocks, stone and living matter,
             # and its standfirst says the same mathematical structures recur at very different sizes.
             self.assertEqual(
-                (links[1].attrs["data-en"], links[1].attrs["data-es"]),
+                (links[2].attrs["data-en"], links[2].attrs["data-es"]),
                 (
                     "Clocks, stone and living matter: the same math at different scales →",
                     "Relojes, piedra y materia viva: las mismas matemáticas a distintas escalas →",
