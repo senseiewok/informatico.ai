@@ -1,10 +1,10 @@
 /-
-Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.20).
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.23).
 License: MIT
-Companion Formal Specification: Cross-Scale Essay ES.20 (`fracture-size-effect-fatigue-sieve`)
+Companion Formal Specification: Cross-Scale Essay ES.23 (`fracture-size-effect-fatigue-sieve`)
 Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
 
-Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.20):
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.23):
   FractureSizeFatigueSieve.lean checks ONLY discrete integer algebraic identities,
   cleared-denominator rational bounds, and exact ring identities in `Z[sqrt(2)]`
   (`ZSqrt2`, `DERIVED, NOT MEASURED`) for idealized linear-elastic fracture,

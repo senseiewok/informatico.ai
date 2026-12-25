@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Standalone deterministic verifier for Cross-Scale Essay ES.20 (fracture-size-effect-fatigue-sieve).
+"""Standalone deterministic verifier for Cross-Scale Essay ES.23 (fracture-size-effect-fatigue-sieve).
 
 Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
 Checks:
@@ -35,7 +35,7 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from folios.essays.e20_fracture_size_effect_fatigue_sieve import (  # noqa: E402
+from folios.essays.e23_fracture_size_effect_fatigue_sieve import (  # noqa: E402
     CODE,
     ESSAY,
     SLUG,
@@ -232,7 +232,7 @@ def run_verification(
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.20 (fracture-size-effect-fatigue-sieve).")
+    ap = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.23 (fracture-size-effect-fatigue-sieve).")
     ap.add_argument("--planted-defect", action="store_true", help="Inject planted defects and fail closed.")
     ap.add_argument(
         "--defect-gate",

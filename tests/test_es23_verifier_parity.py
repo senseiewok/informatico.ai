@@ -1,4 +1,4 @@
-"""Deterministic parity, 3-solver agreement, negative-control, and Node ESM frontend tests for ES.20 (`fracture-size-effect-fatigue-sieve`)."""
+"""Deterministic parity, 3-solver agreement, negative-control, and Node ESM frontend tests for ES.23 (`fracture-size-effect-fatigue-sieve`)."""
 from __future__ import annotations
 
 from fractions import Fraction
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "skills" / "essays" / "fracture-size-effect-fatigue-sieve"))
 
-from folios.essays.e20_fracture_size_effect_fatigue_sieve import (  # noqa: E402
+from folios.essays.e23_fracture_size_effect_fatigue_sieve import (  # noqa: E402
     _filter_elan_shim_output,
     evaluate_bazant_size_effect,
     evaluate_griffith_balance,
@@ -28,11 +28,11 @@ from folios.essays.e20_fracture_size_effect_fatigue_sieve import (  # noqa: E402
 from verify_essay_fracture_fatigue import run_verification  # noqa: E402
 
 
-class ES20VerifierParityTests(unittest.TestCase):
+class ES23VerifierParityTests(unittest.TestCase):
     def test_verifier_passes_clean_and_fails_closed_under_planted_defect_and_python_O(self) -> None:
         report = run_verification(planted_defect=False)
         self.assertEqual(report["status"], "PASS")
-        self.assertEqual(report["essay"], "ES.20")
+        self.assertEqual(report["essay"], "ES.23")
         self.assertEqual(int(report["lean_theorems"]), 15)
         with self.assertRaisesRegex(AssertionError, r"gate1_notch_4to1 false-passed"):
             run_verification(planted_defect=True, defect_gate="gate1")

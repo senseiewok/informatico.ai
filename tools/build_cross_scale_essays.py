@@ -1622,25 +1622,25 @@ def generate_essay_plates() -> dict[str, str]:
     (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
     hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
 
-    # Plate 20: essay20.png (Fracture, Size Effect & Fatigue-Life Sieves — 3-zone Okabe-Ito zero-text plate)
-    b20 = _make_canvas(w, h, stone)
-    _fill_rect(b20, w, h, 36, 36, 582, 594, vellum)
-    _fill_rect(b20, w, h, 618, 36, 1164, 304, vellum)
-    _fill_rect(b20, w, h, 618, 326, 1164, 594, vellum)
+    # Plate 23: essay23.png (Fracture, Size Effect & Fatigue-Life Sieves — 3-zone Okabe-Ito zero-text plate)
+    b23 = _make_canvas(w, h, stone)
+    _fill_rect(b23, w, h, 36, 36, 582, 594, vellum)
+    _fill_rect(b23, w, h, 618, 36, 1164, 304, vellum)
+    _fill_rect(b23, w, h, 618, 326, 1164, 594, vellum)
     # Left Zone: Inglis-Kirsch K_t(r) = 1 + 2r vs nominal K_t = 1 + elliptical notch flow inset
     lx0, lx1, ly0, ly1 = 76.0, 548.0, 76.0, 556.0
     for gx in range(135, 550, 78):
-        _draw_line(b20, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
+        _draw_line(b23, w, h, gx, ly0, gx, ly1, 1.0, rule, 0.55)
     for gy in range(136, 556, 84):
-        _draw_line(b20, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
-    _draw_line(b20, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
-    _draw_line(b20, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
+        _draw_line(b23, w, h, lx0, gy, lx1, gy, 1.0, rule, 0.55)
+    _draw_line(b23, w, h, lx0, ly1, lx1, ly1, 2.4, ink, 0.85)
+    _draw_line(b23, w, h, lx0, ly0, lx0, ly1, 2.4, ink, 0.85)
     # Inset elliptical hole schematic: vertical major axis a = 48 perpendicular to horizontal uniaxial tension streamlines
     ecx, ecy = 200.0, 178.0
     for si in range(72):
         th1 = (si / 72.0) * 2.0 * math.pi
         th2 = ((si + 1) / 72.0) * 2.0 * math.pi
-        _draw_line(b20, w, h, ecx + 14.0 * math.cos(th1), ecy + 48.0 * math.sin(th1),
+        _draw_line(b23, w, h, ecx + 14.0 * math.cos(th1), ecy + 48.0 * math.sin(th1),
                    ecx + 14.0 * math.cos(th2), ecy + 48.0 * math.sin(th2), 3.0, oi_vermillion, 0.90)
     for sy_off in (-58.0, -34.0, 34.0, 58.0):
         prev_fl = None
@@ -1651,7 +1651,7 @@ def generate_essay_plates() -> dict[str, str]:
             bump = (22.0 if sy_off < 0 else -22.0) * math.exp(-1.4 * dx_f * dx_f)
             yf = ecy + sy_off - bump
             if prev_fl is not None:
-                _draw_line(b20, w, h, prev_fl[0], prev_fl[1], xf, yf, 2.0, oi_blue, 0.48)
+                _draw_line(b23, w, h, prev_fl[0], prev_fl[1], xf, yf, 2.0, oi_blue, 0.48)
             prev_fl = (xf, yf)
     # Dashed nominal K_t = 1 baseline & dashed elastic ceiling K_t = 5 (for nominal 1/5)
     def _k20x(rv: float) -> float:
@@ -1661,24 +1661,24 @@ def generate_essay_plates() -> dict[str, str]:
     for si in range(0, 60, 2):
         xa = lx0 + (si / 60.0) * (lx1 - lx0)
         xb = lx0 + ((si + 1) / 60.0) * (lx1 - lx0)
-        _draw_line(b20, w, h, xa, _k20y(1.0), xb, _k20y(1.0), 2.4, oi_amber, 0.85)
-        _draw_line(b20, w, h, xa, _k20y(5.0), xb, _k20y(5.0), 2.2, oi_green, 0.78)
+        _draw_line(b23, w, h, xa, _k20y(1.0), xb, _k20y(1.0), 2.4, oi_amber, 0.85)
+        _draw_line(b23, w, h, xa, _k20y(5.0), xb, _k20y(5.0), 2.2, oi_green, 0.78)
     # Shade overload wedge between K_t = 1 + 2r and K_t = 5 for r in [2, 8]
     for si in range(48):
         rv = 2.0 + (si / 47.0) * 6.0
         px = _k20x(rv)
-        _draw_line(b20, w, h, px, _k20y(1.0 + 2.0 * rv), px, _k20y(5.0), 4.0, oi_vermillion, 0.16)
-    _draw_line(b20, w, h, _k20x(0.0), _k20y(1.0), _k20x(8.0), _k20y(17.0), 4.4, oi_blue, 0.96)
+        _draw_line(b23, w, h, px, _k20y(1.0 + 2.0 * rv), px, _k20y(5.0), 4.0, oi_vermillion, 0.16)
+    _draw_line(b23, w, h, _k20x(0.0), _k20y(1.0), _k20x(8.0), _k20y(17.0), 4.4, oi_blue, 0.96)
     for rv_m, col_m in ((1.0, oi_green), (2.0, oi_amber), (4.0, oi_vermillion)):
         mx, my = _k20x(rv_m), _k20y(1.0 + 2.0 * rv_m)
-        _draw_disc(b20, w, h, mx, my, 9.5, vellum)
-        _draw_ring(b20, w, h, mx, my, 9.5, 3.2, col_m)
-        _draw_disc(b20, w, h, mx, my, 4.2, col_m)
+        _draw_disc(b23, w, h, mx, my, 9.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 9.5, 3.2, col_m)
+        _draw_disc(b23, w, h, mx, my, 4.2, col_m)
 
     # Top-Right Zone: Bažant Type-2 Size Effect 1/sqrt(1 + beta) vs strength (1) & LEFM (1/sqrt(beta))
     bx0, bx1, by0, by1 = 648.0, 1134.0, 66.0, 276.0
-    _draw_line(b20, w, h, bx0, by1, bx1, by1, 2.2, ink, 0.82)
-    _draw_line(b20, w, h, bx0, by0, bx0, by1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, bx0, by1, bx1, by1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, bx0, by0, bx0, by1, 2.2, ink, 0.82)
     def _b20x(bv: float) -> float:
         # log-like spacing over beta in [0.1, 16]
         t_log = (math.log10(bv) - math.log10(0.1)) / (math.log10(16.0) - math.log10(0.1))
@@ -1695,25 +1695,25 @@ def generate_essay_plates() -> dict[str, str]:
         py_bz = _b20y(s_bz)
         py_nv = _b20y(s_nv)
         if si % 2 == 0:
-            _draw_line(b20, w, h, px, py_nv, px, py_bz, 3.2, oi_amber, 0.22)
+            _draw_line(b23, w, h, px, py_nv, px, py_bz, 3.2, oi_amber, 0.22)
         if prev_bz is not None:
             if si % 3 != 0:
-                _draw_line(b20, w, h, prev_nv[0], prev_nv[1], px, py_nv, 2.6, oi_amber, 0.90)
-            _draw_line(b20, w, h, prev_bz[0], prev_bz[1], px, py_bz, 4.2, oi_blue, 0.96)
+                _draw_line(b23, w, h, prev_nv[0], prev_nv[1], px, py_nv, 2.6, oi_amber, 0.90)
+            _draw_line(b23, w, h, prev_bz[0], prev_bz[1], px, py_bz, 4.2, oi_blue, 0.96)
         prev_bz, prev_nv = (px, py_bz), (px, py_nv)
     # Crossover vertical gap at beta = 1 (1.0 -> 0.7071)
     cx1 = _b20x(1.0)
-    _draw_line(b20, w, h, cx1, _b20y(1.0), cx1, _b20y(math.sqrt(0.5)), 3.2, oi_vermillion, 0.92)
+    _draw_line(b23, w, h, cx1, _b20y(1.0), cx1, _b20y(math.sqrt(0.5)), 3.2, oi_vermillion, 0.92)
     for bv_m, col_m in ((0.25, oi_green), (1.0, oi_vermillion), (3.0, oi_blue), (15.0, oi_amber)):
         mx, my = _b20x(bv_m), _b20y(1.0 / math.sqrt(1.0 + bv_m))
-        _draw_disc(b20, w, h, mx, my, 8.5, vellum)
-        _draw_ring(b20, w, h, mx, my, 8.5, 3.0, col_m)
-        _draw_disc(b20, w, h, mx, my, 3.8, col_m)
+        _draw_disc(b23, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b23, w, h, mx, my, 3.8, col_m)
 
     # Bottom-Right Zone: Paris m = 4 stress cliff (1/s^4) vs naive linear (1/s) & Feddersen finite-width curve
     px0, px1, py0, py1 = 648.0, 1134.0, 354.0, 566.0
-    _draw_line(b20, w, h, px0, py1, px1, py1, 2.2, ink, 0.82)
-    _draw_line(b20, w, h, px0, py0, px0, py1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, px0, py1, px1, py1, 2.2, ink, 0.82)
+    _draw_line(b23, w, h, px0, py0, px0, py1, 2.2, ink, 0.82)
     def _p20x(sv: float) -> float:
         return px0 + ((sv - 1.0) / 1.1) * (px1 - px0)
     def _p20y(lv: float) -> float:
@@ -1722,7 +1722,7 @@ def generate_essay_plates() -> dict[str, str]:
     for si in range(0, 52, 2):
         xa = px0 + (si / 52.0) * (px1 - px0)
         xb = px0 + ((si + 1) / 52.0) * (px1 - px0)
-        _draw_line(b20, w, h, xa, _p20y(0.5), xb, _p20y(0.5), 2.0, ink, 0.45)
+        _draw_line(b23, w, h, xa, _p20y(0.5), xb, _p20y(0.5), 2.0, ink, 0.45)
     prev_m4, prev_lin, prev_fed = None, None, None
     fed_scale = 8.05935 / 9.0
     for si in range(96):
@@ -1733,25 +1733,25 @@ def generate_essay_plates() -> dict[str, str]:
         px = _p20x(sv)
         py_m4, py_fed, py_lin = _p20y(l_m4), _p20y(l_fed), _p20y(l_lin)
         if si % 2 == 0:
-            _draw_line(b20, w, h, px, py_lin, px, py_m4, 3.0, oi_vermillion, 0.18)
+            _draw_line(b23, w, h, px, py_lin, px, py_m4, 3.0, oi_vermillion, 0.18)
         if prev_m4 is not None:
             if si % 3 != 0:
-                _draw_line(b20, w, h, prev_lin[0], prev_lin[1], px, py_lin, 2.4, oi_amber, 0.88)
-            _draw_line(b20, w, h, prev_fed[0], prev_fed[1], px, py_fed, 3.0, oi_green, 0.88)
-            _draw_line(b20, w, h, prev_m4[0], prev_m4[1], px, py_m4, 4.2, oi_vermillion, 0.96)
+                _draw_line(b23, w, h, prev_lin[0], prev_lin[1], px, py_lin, 2.4, oi_amber, 0.88)
+            _draw_line(b23, w, h, prev_fed[0], prev_fed[1], px, py_fed, 3.0, oi_green, 0.88)
+            _draw_line(b23, w, h, prev_m4[0], prev_m4[1], px, py_m4, 4.2, oi_vermillion, 0.96)
         prev_m4, prev_lin, prev_fed = (px, py_m4), (px, py_lin), (px, py_fed)
     # Mark s = 1.25 vertical cliff (80% linear vs 40.96% m=4)
     sx125 = _p20x(1.25)
-    _draw_line(b20, w, h, sx125, _p20y(0.80), sx125, _p20y(256.0 / 625.0), 3.2, oi_vermillion, 0.95)
+    _draw_line(b23, w, h, sx125, _p20y(0.80), sx125, _p20y(256.0 / 625.0), 3.2, oi_vermillion, 0.95)
     for sv_m, lv_m, col_m in ((1.0, 1.0, oi_green), (1.25, 256.0 / 625.0, oi_vermillion), (2.0, 1.0 / 16.0, oi_blue)):
         mx, my = _p20x(sv_m), _p20y(lv_m)
-        _draw_disc(b20, w, h, mx, my, 8.5, vellum)
-        _draw_ring(b20, w, h, mx, my, 8.5, 3.0, col_m)
-        _draw_disc(b20, w, h, mx, my, 3.8, col_m)
+        _draw_disc(b23, w, h, mx, my, 8.5, vellum)
+        _draw_ring(b23, w, h, mx, my, 8.5, 3.0, col_m)
+        _draw_disc(b23, w, h, mx, my, 3.8, col_m)
 
-    p20_bytes = _encode_png(w, h, b20)
-    (PLATES_DIR / "essay20.png").write_bytes(p20_bytes)
-    hashes["essay20"] = hashlib.sha256(p20_bytes).hexdigest()[:8]
+    p23_bytes = _encode_png(w, h, b23)
+    (PLATES_DIR / "essay23.png").write_bytes(p23_bytes)
+    hashes["essay23"] = hashlib.sha256(p23_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3231,7 +3231,7 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
 
         return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="fracture_fatigue_sieve" aria-labelledby="inst-heading">
       <div class="tp-essay-obs-head">
-        <p class="tp-kicker" data-en="Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.20" data-es="Observatorio Interactivo de Fractura, Escala y Fatiga · ES.20">Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.20</p>
+        <p class="tp-kicker" data-en="Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.23" data-es="Observatorio Interactivo de Fractura, Escala y Fatiga · ES.23">Interactive Fracture, Size Effect &amp; Fatigue Observatory · ES.23</p>
         <h2 id="inst-heading" class="tp-h2" data-en="Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff" data-es="Concentración de Inglis, Cruce Tipo 2 de Bažant y Precipicio de Fatiga Paris m = 4">Inglis Stress Concentration, Bažant Type-2 Crossover &amp; Paris m = 4 Fatigue Cliff</h2>
       </div>
       <div class="tp-essay-obs-grid">
@@ -3798,7 +3798,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m7_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack7}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.20" data-es="Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga · ES.19–ES.20">Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.20</p>
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.23" data-es="Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga · ES.19–ES.23">Movement VII · Nonlinear Stability, Fracture Size Effect &amp; Fatigue · ES.19–ES.23</p>
         <h2 class="tp-h2" data-en="Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves" data-es="Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga">Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves</h2>
       </div>
       <div class="tp-rack-grid">

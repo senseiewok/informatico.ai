@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Cross-Scale Essay ES.20 · Fracture, Size Effect & Fatigue-Life Sieves.
+"""Cross-Scale Essay ES.23 · Fracture, Size Effect & Fatigue-Life Sieves.
 
 Pure-Python stdlib rational (fractions.Fraction) and multi-solver fracture mechanics kernels:
   1. Gate 1 — Inglis-Kirsch uniaxial elliptical stress concentration K_t(r) = 1 + 2*r
@@ -21,7 +21,7 @@ Pure-Python stdlib rational (fractions.Fraction) and multi-solver fracture mecha
      to 2*a_c/W <= 0.70);
 paired with a 15-theorem pure Lean 4 Prelude companion (including non-vacuous Z[sqrt(2)] crossover
 and Litster 1975 2D fluid lipid-bilayer pore scaling r_c = gamma/sigma) and bilingual
-(EN / Mexico City tu-form es-MX) monograph data for Informatico.ai ES.20
+(EN / Mexico City tu-form es-MX) monograph data for Informatico.ai ES.23
 (/essays/fracture-size-effect-fatigue-sieve/).
 """
 from __future__ import annotations
@@ -36,9 +36,9 @@ import subprocess
 import tempfile
 import time
 
-CODE = "ES.20"
+CODE = "ES.23"
 SLUG = "fracture-size-effect-fatigue-sieve"
-PLATE_SLUG = "essay20"
+PLATE_SLUG = "essay23"
 
 _SUB_SUP_DIGITS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻₀₁₂₃₄₅₆₇₈₉", "0123456789-0123456789")
 _NUM_RE = re.compile(r"(?<![A-Za-z])[-−]?\d+(?:,\d{3})*(?:\.\d+)?(?:[eE][-−+]?\d+)?")
@@ -464,8 +464,8 @@ ESSAY: dict[str, object] = {
     "plate_slug": PLATE_SLUG,
     "published": "2026-12-25",
     "date": "2026-12-25",
-    "kicker_en": "Movement VII · Cross-Scale Essay ES.20 · Fracture, Size Effect & Fatigue",
-    "kicker_es": "Movimiento VII · Ensayo entre Escalas ES.20 · Fractura, Escala y Fatiga",
+    "kicker_en": "Movement VII · Cross-Scale Essay ES.23 · Fracture, Size Effect & Fatigue",
+    "kicker_es": "Movimiento VII · Ensayo entre Escalas ES.23 · Fractura, Escala y Fatiga",
     "reading_time_en": "14 min read · 3 exact gates · Lean 4",
     "reading_time_es": "14 min de lectura · 3 compuertas · Lean 4",
     "title_en": "Fracture, Size Effect & Fatigue-Life Sieves",
@@ -497,13 +497,13 @@ ESSAY: dict[str, object] = {
         "consumen casi toda la vida cuando la grieta aún es diminuta."
     ),
     "plate_caption_en": (
-        "Zero-text schematic plate (essay20.png): left, Inglis elliptical notch stress concentration "
+        "Zero-text schematic plate (essay23.png): left, Inglis elliptical notch stress concentration "
         "K_t = 1 + 2r vs. flat nominal stress; top-right, Bažant Type-2 size effect 1/sqrt(1 + D/D_0) "
         "strictly below both strength and brittle asymptotes (1/sqrt(2) ≈ 0.7071 at D = D_0); "
         "bottom-right, Paris m = 4 fatigue-life cliff (40.96% at s = 5/4) and Feddersen finite-width shift."
     ),
     "plate_caption_es": (
-        "Lámina sin texto (essay20.png): izquierda, concentración elíptica de Inglis K_t = 1 + 2r "
+        "Lámina sin texto (essay23.png): izquierda, concentración elíptica de Inglis K_t = 1 + 2r "
         "frente al esfuerzo nominal; arriba-derecha, efecto de escala Tipo 2 de Bažant 1/sqrt(1 + D/D_0) "
         "debajo de ambas asíntotas (1/sqrt(2) ≈ 0.7071 en D = D_0); abajo-derecha, caída de vida de "
         "Paris en m = 4 (40.96% en s = 5/4) y ajuste de ancho finito de Feddersen."
@@ -1020,7 +1020,7 @@ ESSAY: dict[str, object] = {
     ],
     "sources": [
         {
-            "id": "ES20-GRIFFITH1921",
+            "id": "ES23-GRIFFITH1921",
             "citation": "Griffith, A. A. — VI. The phenomena of rupture and flow in solids, Philosophical Transactions of the Royal Society of London A 221, 163–198",
             "doi": "10.1098/rsta.1921.0006",
             "year": 1921,
@@ -1028,7 +1028,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Criterio fundacional de balance de energía para ruptura frágil y fibras de vidrio.",
         },
         {
-            "id": "ES20-IRWIN1957",
+            "id": "ES23-IRWIN1957",
             "citation": "Irwin, G. R. — Analysis of Stresses and Strains Near the End of a Crack Traversing a Plate, Journal of Applied Mechanics 24(3), 361–364",
             "doi": "10.1115/1.4011547",
             "year": 1957,
@@ -1036,7 +1036,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Caracterización del campo de esfuerzos en la punta de grieta y equivalencia energética.",
         },
         {
-            "id": "ES20-PARIS1963",
+            "id": "ES23-PARIS1963",
             "citation": "Paris, P., & Erdogan, F. — A Critical Analysis of Crack Propagation Laws, Journal of Basic Engineering 85(4), 528–533",
             "doi": "10.1115/1.3656900",
             "year": 1963,
@@ -1044,7 +1044,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Comparación primaria de leyes empíricas de potencia para propagación de grietas en fatiga.",
         },
         {
-            "id": "ES20-LITSTER1975",
+            "id": "ES23-LITSTER1975",
             "citation": "Litster, J. D. — Stability of lipid bilayers and red blood cell membranes, Physics Letters A 53(3), 193–194",
             "doi": "10.1016/0375-9601(75)90402-8",
             "year": 1975,
@@ -1052,7 +1052,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Modelo 2D de nucleación de poros en bicapas lipídicas (r_c = γ/σ) frente a grietas 3D.",
         },
         {
-            "id": "ES20-HILLERBORG1976",
+            "id": "ES23-HILLERBORG1976",
             "citation": "Hillerborg, A., Modéer, M., & Petersson, P.-E. — Analysis of crack formation and crack growth in concrete by means of fracture mechanics and finite elements, Cement and Concrete Research 6(6), 773–781",
             "doi": "10.1016/0008-8846(76)90007-7",
             "year": 1976,
@@ -1060,7 +1060,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Modelo de zona de proceso cohesivo que une resistencia sin grieta y fractura en concreto.",
         },
         {
-            "id": "ES20-BAZANT1984",
+            "id": "ES23-BAZANT1984",
             "citation": "Bažant, Z. P. — Size Effect in Blunt Fracture: Concrete, Rock, Metal, Journal of Engineering Mechanics 110(4), 518–535",
             "doi": "10.1061/(asce)0733-9399(1984)110:4(518)",
             "year": 1984,
@@ -1068,7 +1068,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Derivación primaria de la ley de efecto de escala Tipo 2 para cuerpos semejantes con muesca.",
         },
         {
-            "id": "ES20-BAZANT1990",
+            "id": "ES23-BAZANT1990",
             "citation": "Bažant, Z. P., & Kazemi, M. T. — Determination of fracture energy, process zone length and brittleness number from size effect, with application to rock and concrete, International Journal of Fracture 44(2), 111–131",
             "doi": "10.1007/bf00047063",
             "year": 1990,
@@ -1076,7 +1076,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Extrae energía de fractura y longitud característica de zona de proceso D_0 del efecto de escala.",
         },
         {
-            "id": "ES20-BAZANT2009",
+            "id": "ES23-BAZANT2009",
             "citation": "Bažant, Z. P., & Yu, Q. — Universal Size Effect Law and Effect of Crack Depth on Quasi-Brittle Structure Strength, Journal of Engineering Mechanics 135(2), 78–84",
             "doi": "10.1061/(asce)0733-9399(2009)135:2(78)",
             "year": 2009,
@@ -1084,7 +1084,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Distingue el escalamiento Tipo 2 con muesca del Tipo 1 sin muesca según profundidad de grieta.",
         },
         {
-            "id": "ES20-YA2011",
+            "id": "ES23-YA2011",
             "citation": "Ya, S., Yamada, K., & Ishikawa, T. — Fatigue Evaluation of Rib-to-Deck Welded Joints of Orthotropic Steel Bridge Deck, Journal of Bridge Engineering 16(4), 492–499",
             "doi": "10.1061/(asce)be.1943-5592.0000181",
             "year": 2011,
@@ -1092,7 +1092,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Aplicación civil de evaluación de fatiga cíclica en tableros ortotrópicos soldados de puentes.",
         },
         {
-            "id": "ES20-JOCKWER2014",
+            "id": "ES23-JOCKWER2014",
             "citation": "Jockwer, R., Steiger, R., & Frangi, A. — State-of-the-Art Review of Approaches for the Design of Timber Beams with Notches, Journal of Structural Engineering 140(3), 04013068",
             "doi": "10.1061/(asce)st.1943-541x.0000838",
             "year": 2014,
@@ -1100,7 +1100,7 @@ ESSAY: dict[str, object] = {
             "role_es": "Revisión de enfoques de mecánica de fractura para rajadura frágil en vigas de madera con muesca.",
         },
         {
-            "id": "ES20-QIN2024",
+            "id": "ES23-QIN2024",
             "citation": "Qin, H., Kang, F., & Li, J. — Syncretic investigation on size effect in fracture behavior of dam concrete with physical experiment and mesoscale simulation, Theoretical and Applied Fracture Mechanics 134, 104649",
             "doi": "10.1016/j.tafmec.2024.104649",
             "year": 2024,

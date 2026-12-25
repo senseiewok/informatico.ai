@@ -1,11 +1,11 @@
 ---
-name: essay-es20-fracture-size-effect-fatigue-sieve
-description: Standalone deterministic verifier and pure Lean 4 Prelude companion for Informatico.ai Cross-Scale Essay ES.20 (Inglis-Kirsch stress concentration, Griffith-Bazant Type-2 size effect, Stage-II Paris-Erdogan fatigue life, and Feddersen finite-width quadrature).
+name: essay-es23-fracture-size-effect-fatigue-sieve
+description: Standalone deterministic verifier and pure Lean 4 Prelude companion for Informatico.ai Cross-Scale Essay ES.23 (Inglis-Kirsch stress concentration, Griffith-Bazant Type-2 size effect, Stage-II Paris-Erdogan fatigue life, and Feddersen finite-width quadrature).
 license: MIT
 compatibility: Python 3.10+ stdlib only (zero network calls); optional Lean 4.37+ Prelude (zero external imports).
 ---
 
-# Cross-Scale Essay ES.20 · Fracture, Size Effect & Fatigue-Life Sieves
+# Cross-Scale Essay ES.23 · Fracture, Size Effect & Fatigue-Life Sieves
 
 ## Non-Design Structural & Clinical Boundary (Read First)
 
