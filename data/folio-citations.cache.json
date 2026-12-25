@@ -5259,6 +5259,20 @@
     "title": "Functional correction of the untreatable CFTR 1717-1G>A mutation through mRNA- and sgRNA-optimized base editing.",
     "year": "2026"
   },
+  "scite:10.1002/andp.18531650505": {
+    "citing_publications": 266,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Annalen Der Physik",
+    "mentioning": 72,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Zur Theorie der Farbenmischung",
+    "total_smart_citations": 73,
+    "unclassified": 1,
+    "year": 1853
+  },
   "scite:10.1002/andp.19053221004": {
     "citing_publications": 4989,
     "classification_provenance": "Scite ML citation classification",
@@ -5296,9 +5310,9 @@
     "unclassified": 53
   },
   "scite:10.1002/andp.19203682202": {
-    "citing_publications": 102,
+    "citing_publications": 109,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-25",
     "found": true,
     "journal": "Annalen Der Physik",
     "mentioning": 20,
@@ -5308,6 +5322,34 @@
     "total_smart_citations": 21,
     "unclassified": 1,
     "year": 1920
+  },
+  "scite:10.1002/col.1049": {
+    "citing_publications": 2563,
+    "contrasting": 1,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Color Research & Application",
+    "mentioning": 1447,
+    "retracted": false,
+    "supporting": 8,
+    "title": "The development of the CIE 2000 colour‐difference formula: CIEDE2000",
+    "total_smart_citations": 1488,
+    "unclassified": 32,
+    "year": 2001
+  },
+  "scite:10.1002/col.20070": {
+    "citing_publications": 2779,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Color Research & Application",
+    "mentioning": 1350,
+    "retracted": false,
+    "supporting": 7,
+    "title": "The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations",
+    "total_smart_citations": 1379,
+    "unclassified": 22,
+    "year": 2004
   },
   "scite:10.1002/jgt.3190120406": {
     "citing_publications": 85,
@@ -5607,6 +5649,34 @@
     "supporting": 0,
     "total_smart_citations": 0,
     "unclassified": 0
+  },
+  "scite:10.1007/s00407-023-00304-2": {
+    "citing_publications": 8,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Archive for History of Exact Sciences",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Helmholtz and the geometry of color space: gestation and development of Helmholtz’s line element",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2023
+  },
+  "scite:10.1007/s00407-023-00317-x": {
+    "citing_publications": 7,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Archive for History of Exact Sciences",
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "title": "The Helmholtz legacy in color metrics: Schrödinger’s color theory",
+    "total_smart_citations": 0,
+    "unclassified": 0,
+    "year": 2023
   },
   "scite:10.1007/s00454-002-2885-2": {
     "citing_publications": 2459,
@@ -6951,6 +7021,20 @@
     "unclassified": 1,
     "year": 2018
   },
+  "scite:10.1073/pnas.2119753119": {
+    "citing_publications": 64,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Proceedings of the National Academy of Sciences",
+    "mentioning": 55,
+    "retracted": false,
+    "supporting": 2,
+    "title": "The non-Riemannian nature of perceptual color space",
+    "total_smart_citations": 57,
+    "unclassified": 0,
+    "year": 2022
+  },
   "scite:10.1080/00029890.1959.11989408": {
     "citing_publications": 381,
     "contrasting": 0,
@@ -7088,6 +7172,20 @@
     "total_smart_citations": 5148,
     "unclassified": 17,
     "year": 2012
+  },
+  "scite:10.1088/0959-5309/58/1/305": {
+    "citing_publications": 168,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Proceedings of the Physical Society",
+    "mentioning": 71,
+    "retracted": false,
+    "supporting": 3,
+    "title": "A modified Helmholtz line-element in brightness-colour space",
+    "total_smart_citations": 74,
+    "unclassified": 0,
+    "year": 1946
   },
   "scite:10.1088/1361-6382/abebf2": {
     "citing_publications": 2,
@@ -8657,9 +8755,9 @@
     "year": 2020
   },
   "scite:10.1162/qss_a_00146": {
-    "citing_publications": 247,
+    "citing_publications": 261,
     "contrasting": 0,
-    "fetched": "2026-12-20",
+    "fetched": "2026-12-25",
     "found": true,
     "journal": "Quantitative Science Studies",
     "mentioning": 88,
@@ -8790,6 +8888,20 @@
     "total_smart_citations": 222,
     "unclassified": 8
   },
+  "scite:10.1364/josa.32.000247": {
+    "citing_publications": 1279,
+    "contrasting": 1,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "Journal of the Optical Society of America",
+    "mentioning": 568,
+    "retracted": false,
+    "supporting": 21,
+    "title": "Visual Sensitivities to Color Differences in Daylight*",
+    "total_smart_citations": 602,
+    "unclassified": 12,
+    "year": 1942
+  },
   "scite:10.1364/josa.38.000448": {
     "citing_publications": 2805,
     "contrasting": 0,
@@ -8915,6 +9027,20 @@
     "supporting": 0,
     "total_smart_citations": 1,
     "unclassified": 0
+  },
+  "scite:10.2307/1422186": {
+    "citing_publications": 137,
+    "contrasting": 0,
+    "fetched": "2026-12-25",
+    "found": true,
+    "journal": "The American Journal of Psychology",
+    "mentioning": 89,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Metameric Color Stimuli, Fundamental Metamers, and Wyszecki's Metameric Blacks",
+    "total_smart_citations": 89,
+    "unclassified": 0,
+    "year": 1982
   },
   "scite:10.2307/2118559": {
     "citing_publications": 2279,

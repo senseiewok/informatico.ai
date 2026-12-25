@@ -6959,18 +6959,20 @@
         "pillar": "math",
         "category_code": "M",
         "title": "Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections",
-        "subtitle": "How Hermann Grassmann’s color-mixing laws compress spectra into three cone signals and create metamers, and how Riemannian line elements from Helmholtz, Schrödinger, and Stiles model curved hue paths while overestimating large intervals. Numbers shown are illustrative.",
+        "subtitle": "How Hermann Grassmann’s color-mixing laws compress spectra into three cone signals and create metamers, and how Riemannian line elements from Helmholtz, Schrödinger, and Stiles model curved hue paths while overestimating large intervals. Numbers shown are model values.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "RIEMANNIAN COLOR MATH · REV 1.1",
-        "primary_kernel": "tools/discovery/formal_proof_thermodynamic_landscape.py",
+        "primary_kernel": "skills/math/m08/verify_m08_riemannian_color_geodesic.py",
+        "kernel_verdict": "Partial: 3 of 4 readouts recomputed; card 4 states model scope",
+        "kernel_verdict_es": "Parcial: 3 de 4 lecturas recalculadas; la tarjeta 4 indica alcance",
         "governing_law": "Π_T: L²([380,780]) → ℝ³ · ds² = ∑ g_ij(x) dx^i dx^j (x ∈ ℝ³₊) · ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0",
         "governing_law_latex": "\\Pi_T : L^2([380,780]) \\to \\mathbb{R}^3, \\\\ ds^2 = \\sum g_{ij}(x)\\,dx^i dx^j \\;(x \\in \\mathbb{R}_+^3), \\\\ \\ddot{x}^k + \\Gamma^k_{ij} \\dot{x}^i \\dot{x}^j = 0",
         "colophon": {
           "identifier": "M.08 · Riemannian Color Manifold & Metamer Nullspace · CIE",
-          "kernels": "Weber–Fechner Metric · MacAdam Ellipses · Cohen–Kappauf Projector",
-          "benchmarks": "dim ker(Π_T) = ∞ · illustrative Δs_geo = 42.8, +9.4°, ΔE_00 = 0.18",
+          "kernels": "Weber–Fechner Metric · MacAdam Ellipses · Planck-Weighted Cohen–Kappauf Projector",
+          "benchmarks": "dim ker(Π_T) = ∞ (78 on 81 bands) · Δs_geo(0.50) = 42.80, +9.40°, Δs_met(3000 K) = 0.83",
           "bridge": "Schrödinger Geodesics ↔ A.07 Pigments & P.08 Thin-Film Optics"
         },
         "sliders": [
@@ -6993,32 +6995,32 @@
         ],
         "steps": [
           "Stage 1 (Grassmann Projection Π_T: L² → ℝ³): Positive reflectance ρ(λ) ∈ (0, 1] maps to cone signals x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ in ℝ³₊ (Grassmann 1853).",
-          "Stage 2 (Reflectance Projector): Weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits discrete reflectances ρ into a 3D fundamental component and metameric black (adapting Cohen & Kappauf 1982).",
-          "Stage 3 (Weber–Fechner Model Metric): Combining zero self-light offsets (c_k = 0 in Helmholtz 1891–1892) with Stiles’s (1946) Fechner weights yields model ds² = ∑ a_k (dx^k / x^k)².",
-          "Stage 4 (Log-Geodesics & Scale Caveat): Solving ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0 gives x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.4° illustrative); Bujack et al. (2022) show diminishing returns at large steps."
+          "Stage 2 (Reflectance Projector): Planck-weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits 81-band reflectances into a rank-3 fundamental and 78D metameric black (adapting Cohen & Kappauf 1982).",
+          "Stage 3 (Weber–Fechner Model Metric): Setting self-light offsets c_k = 0 (Helmholtz 1891–1892) with equal model fraction ω = 0.017 (a_k = 1/ω²) gives ds² = ∑ a_k (dx^k / x^k)².",
+          "Stage 4 (Log-Geodesics & Scale Caveat): Under the stated assumptions, x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.40° at t = 0.50); Bujack et al. (2022) show diminishing returns across large intervals (not yet unified in one metric)."
         ],
         "readouts": [
           {
             "label": "Geodesic Arc Length (model)",
-            "value": "Δs_geo = 42.8 at t = 0.50 (fixed illustrative)"
+            "value": "Δs_geo(0.50) = 42.80 (full = 85.60, model)"
           },
           {
             "label": "Chord vs. Geodesic Hue Shift (model)",
-            "value": "+9.4° for the flat chord (fixed illustrative)"
+            "value": "+9.40° at t = 0.50 (flat chord vs. log-arc)"
           },
           {
-            "label": "Near-Metamer Index (model)",
-            "value": "ΔE_00 = 0.18 at 6500 K (fixed illustrative)"
+            "label": "Illuminant Metamer Drift (model)",
+            "value": "Δs_met(6500 K) = 0.00 (6500 K match, model)"
           },
           {
             "label": "Model Geometry",
-            "value": "c_k = 0 Weber–Fechner metric (model, not a proof)"
+            "value": "c_k = 0 Weber–Fechner metric (flat log-cone model)"
           }
         ],
         "spec_plate": {
           "division": "MATHEMATICAL COLORIMETRY & DIFFERENTIAL GEOMETRY · TEACHING STUDY",
           "title": "Spectral Nullspace Projection & Weber–Fechner Geodesic Study",
-          "body": "Teaching study pairing Grassmann projection and Cohen–Kappauf metamer decomposition with closed-form geodesics under stated assumptions (c_k = 0). No spectral grid solver runs here; readouts are fixed illustrative text.",
+          "body": "Teaching study under the stated assumptions (c_k = 0, ω = 0.017, simulated 81-band Gaussian cones); psychophysical fit is untested and not verified here.",
           "meta": "Cited, not reproduced: Schrödinger 1920 (DOI 10.1002/andp.19203682202) · MacAdam 1942 (DOI 10.1364/JOSA.32.000247) · Bujack et al. 2022 (DOI 10.1073/pnas.2119753119)"
         },
         "sidenote_1": {
@@ -7027,23 +7029,23 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.08-B · COHEN–KAPPAUF PROJECTOR & METAMERISM",
-          "body": "Cohen & Kappauf (1982, DOI 10.2307/1422186) premultiply a radiant stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental metamer from metameric blacks. Weighting A into A_T applies orthogonal projection P_{A_T} to discrete reflectances, where shifting 6500 K to 3000 K may expose differences."
+          "body": "Cohen & Kappauf (1982, DOI 10.2307/1422186) premultiply a radiant stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental from metameric blacks. Weighting A into Planck A_T projects 81-band reflectances: a 6500 K blackbody metamer pair (Δs_met = 0.00) drifts to 0.83 at 3000 K."
         },
         "skill": {
           "filename": "riemannian-color-schrodinger-geodesic-SKILL.md",
           "name": "riemannian-color-schrodinger-geodesic",
           "description": "AI-agnostic colorimetry and differential-geometry skill for Grassmann projections, Cohen-Kappauf metamer projectors, MacAdam ellipses, Weber-Fechner geodesics, and non-Riemannian large-difference limits.",
           "rules": [
-            "Map reflectance rho(lambda) in [0, 1] to x_k = int S(lambda, T) rho(lambda) c_bar_k(lambda) d_lambda in R^3_{>=0} (strictly positive rho(lambda) in (0, 1] lands in R^3_+), keeping linear codomain R^3 distinct from R^3_+.",
-            "Use Cohen and Kappauf (1982) projector A(A^T A)^{-1}A^T on radiant stimuli, or weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T on discrete reflectances rho, to separate 3D fundamentals from metameric blacks.",
-            "Distinguish Helmholtz (1891-1892) self-light offsets c_k from Stiles (1946) unequal Fechner weights in model ds^2 = sum a_k (dx^k / x^k)^2, and note Bujack et al. (2022) diminishing returns at large color intervals."
+            "Map reflectance rho(lambda) in (0, 1] to x_k = sum_n S_norm(lambda_n, T) rho(lambda_n) c_bar_k(lambda_n) Delta_lambda in R^3_+ on the 81-band 380-780 nm grid, keeping linear codomain R^3 distinct from R^3_+.",
+            "Use Planck-weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T (adapting Cohen & Kappauf 1982) to split 81-band reflectances into a rank-3 fundamental and 78D metameric black.",
+            "Under the stated assumptions (c_k = 0 offsets, equal fraction omega = 0.017 vs. Stiles 1946 unequal weights, simulated Gaussian cones) in ds^2 = sum a_k (dx^k / x^k)^2, note the Bujack et al. (2022) large-interval scale caveat (not yet unified in one metric)."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The geodesic distance, the +9.4° chord hue shift and the ΔE_00 value are now labelled as illustrative model values, and the 'QED' verdict and the claim that geodesics eliminate the Abney effect are withdrawn. The metric ds² = ∑ a_k (dx^k/x^k)² is called a Helmholtz-type model, not the Fisher–Rao metric; the claim that color inspired Grassmann's exterior algebra, the invented 1853 scene, and the Cystic Fibrosis line in the Spanish block are removed.",
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The geodesic distance, the +9.4° chord hue shift and the ΔE_00 value are now labeled as illustrative model values, and the 'QED' verdict and the claim that geodesics remove the Abney effect are withdrawn. The metric ds² = ∑ a_k (dx^k/x^k)² is called a Helmholtz-type model, not the Fisher–Rao metric; the claim that color inspired Grassmann's exterior algebra, the invented 1853 scene, and the Cystic Fibrosis line in the Spanish block are removed.",
             "opus": "Review: all DOIs checked in Crossref and the Scite index on 2026-11-14; Schrödinger 1920 and MacAdam 1942 found in Scite. No DOIs added."
           },
           {
@@ -7056,16 +7058,18 @@
         "volume": 4,
         "volume_code": "VOL. 04",
         "reading_time": "19 MIN READ",
-        "word_count": "4,300 WORDS",
+        "word_count": "4,100 WORDS",
         "scite": {
           "doi": "10.1002/andp.19203682202",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 103,
+          "fetched_on": "2026-12-25",
+          "citing_publications": 109,
+          "total_smart_citations": 21,
           "supporting": 0,
           "mentioning": 20,
           "contrasting": 0,
+          "unclassified": 1,
           "retracted": false,
-          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-11-21]: 0 retractions; 103 citing publications (0 supporting, 20 mentioning, 0 contrasting) for Schrödinger 1920 (DOI 10.1002/andp.19203682202). Counts describe that paper, not this folio."
+          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-12-25]: 0 retractions; 109 citing publications and 21 classified citation statements (0 supporting, 20 mentioning, 0 contrasting, 1 unclassified) for Schrödinger 1920 (DOI 10.1002/andp.19203682202). Counts describe that paper, not this folio."
         },
         "headline": "Why colors match indoors and clash outside",
         "headline_es": "Por qué un color combina en la tienda y afuera no"

@@ -1132,24 +1132,23 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                               'label_es': 'El cambio de matiz desaparece por completo.',
                               'correct': False},
                              {'id': 'b',
-                              'label_en': 'There is a measurable shift, such as the illustrative +9.4°.',
-                              'label_es': 'Hay un desplazamiento medible, como el +9.4° ilustrativo.',
+                              'label_en': 'There is a model shift (+9.40° at t = 0.50).',
+                              'label_es': 'Hay un desplazamiento en el modelo (+9.40° en t = 0.50).',
                               'correct': True},
                              {'id': 'c',
                               'label_en': 'The path becomes perfectly linear in 3D space.',
                               'label_es': 'La ruta se vuelve perfectamente lineal en el espacio 3D.',
                               'correct': False}],
-                 'explain_en': 'The folio indicates that a flat chord results in a +9.4° hue shift compared '
-                               'to the curved geodesic path. This demonstrates that straight digital blends '
-                               'do not follow the curved nature of human perception.',
-                 'explain_es': 'El folio indica que una cuerda plana resulta en un desplazamiento de matiz '
-                               'de +9.4° en comparación con la ruta geodésica curva. Esto demuestra que las '
-                               'mezclas digitales rectas no siguen la naturaleza curva de la percepción '
-                               'humana.',
-                 'try_cta_en': 'Test this difference by dragging the dot across the ellipse in the '
-                               'playground below.',
-                 'try_cta_es': 'Prueba esta diferencia arrastrando el punto a través de la elipse en el '
-                               'simulador de abajo.'},
+                 'explain_en': 'At t = 0.50, the flat chord shifts chromaticity angle by +9.40° relative to '
+                               'the c_k = 0 log-geodesic model—a model property, not a proof about human '
+                               'vision.',
+                 'explain_es': 'En t = 0.50, la cuerda plana desplaza el ángulo cromático +9.40° frente al '
+                               'modelo log-geodésico (c_k = 0), una propiedad del modelo y no una prueba '
+                               'sobre la visión humana.',
+                 'try_cta_en': 'Drag across MacAdam ellipses in the playground below, or scrub t_geo and '
+                               'T_illum in the Deep Lab drawer.',
+                 'try_cta_es': 'Arrastra en las elipses de MacAdam abajo, o mueve t_geo y T_illum en el '
+                               'cajón del Laboratorio Profundo.'},
          'glossary': [{'id': 'grassmann-projection',
                        'symbol': 'Π_T',
                        'term_en': 'Grassmann Projection',
@@ -1246,12 +1245,12 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                         'label_en': 'The geodesic arc length drops to zero.',
                                         'label_es': 'La longitud del arco geodésico cae a cero.',
                                         'correct': False}],
-                           'explain_en': "Bujack et al. (2022) demonstrate that the model's predictive power "
-                                         'diminishes at large steps, meaning it is more accurate for smaller '
-                                         'color differences.',
-                           'explain_es': 'Bujack et al. (2022) demuestran que la capacidad predictiva del '
-                                         'modelo disminuye en pasos grandes, lo que significa que es más '
-                                         'preciso para diferencias de color pequeñas.'},
+                           'explain_en': 'Bujack et al. (2022) show diminishing returns across large steps, '
+                                         'so summing local Riemannian thresholds overestimates wide color '
+                                         'differences.',
+                           'explain_es': 'Bujack et al. (2022) muestran rendimientos decrecientes en pasos '
+                                         'grandes, por lo que sumar umbrales riemannianos locales '
+                                         'sobreestima diferencias amplias.'},
                           {'id': 'm08-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',

@@ -408,7 +408,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "headline_en": "Why colors match indoors and clash outside",
         "headline_es": "Por qué un color combina en la tienda y afuera no",
         "support_en": "Have you noticed a sweater match a pair of pants under bright store lamps, yet clash outdoors in afternoon sunlight?",
-        "support_es": "¿Les ha pasado que un suéter combina con sus pantalones bajo las lámparas de una tienda, pero desentona al salir al sol?",
+        "support_es": "¿Te ha pasado que un suéter combina con tus pantalones bajo las lámparas de una tienda, pero desentona al salir al sol?",
     },
     "m09": {
         "headline_en": "Sliding each grain of sand along a straight path",
