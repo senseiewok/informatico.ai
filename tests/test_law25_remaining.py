@@ -29,7 +29,7 @@ def _route_for(slug: str) -> str:
 
 class Law25RemainingTracksTests(unittest.TestCase):
     def test_all_31_remaining_pages_have_metadata_and_tu_form(self) -> None:
-        self.assertEqual(len(LEARNING_TOOLS_REMAINING), 36)
+        self.assertEqual(len(LEARNING_TOOLS_REMAINING), 37)
         for slug, entry in LEARNING_TOOLS_REMAINING.items():
             self.assertEqual(entry["slug"], slug)
             self.assertEqual(len(entry["poe"]["choices"]), 3)

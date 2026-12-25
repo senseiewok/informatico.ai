@@ -1118,7 +1118,121 @@ function eSatellite(pg) {
   });
 }
 
+/** ES.22: air pressure in hPa at a height, by the formula or as coded in meteorology-conversion 1.0.3. */
+export function climbPressure(height, celsius, coded) {
+  return 1013.25 * (1 - (0.0065 * height) / (celsius + (coded ? -273.15 : 273.15))) ** (9.807 / (0.0065 * 287));
+}
+
+function eClimb(pg) {
+  const TOP = 4400;
+  let height = 0;
+  let climbing = false;
+  // The trail, from the beach to the summit: canvas points, evenly spaced in height.
+  const trail = [[70, 336], [128, 314], [176, 280], [214, 246], [262, 214], [292, 172], [322, 130], [352, 84]];
+  const spot = (h) => {
+    const y = 336 - (h / TOP) * 252;
+    let i = 1;
+    while (i < trail.length - 1 && trail[i][1] > y) i += 1;
+    const [x0, y0] = trail[i - 1];
+    const [x1, y1] = trail[i];
+    return [x0 + ((y0 - y) / (y0 - y1)) * (x1 - x0), y];
+  };
+
+  function sync() {
+    const good = Math.round(climbPressure(height, 20, false));
+    const bad = Math.round(climbPressure(height, 20, true));
+    if (height < 1) {
+      pg.setInsight(
+        "At the sea both tubes read 1013. A test here would pass.",
+        "Al nivel del mar los dos tubos marcan 1013. Una prueba aquí saldría bien."
+      );
+    } else {
+      pg.setInsight(
+        `At ${Math.round(height)} meters the formula says ${good} hPa. The code says ${bad}, more than at the sea.`,
+        `A ${Math.round(height)} metros la fórmula dice ${good} hPa. El código dice ${bad}, más que al nivel del mar.`
+      );
+    }
+  }
+  const walk = pg.addRange({
+    labelEn: "Height", labelEs: "Altura", min: 0, max: TOP, step: 20, value: height,
+    formatValue: (v) => `${Math.round(Number(v))} m`, onInput: (v) => { climbing = false; height = Number(v); sync(); },
+  });
+  const go = (h) => { climbing = false; height = h; walk.setValue(h); sync(); };
+  pg.addButton({
+    labelEn: "Climb", labelEs: "Subir", accent: true,
+    onClick: () => {
+      if (pg.reducedMotion()) { go(TOP); return; }
+      if (height >= TOP) go(0);
+      climbing = true;
+    },
+  });
+  pg.addButton({ labelEn: "Sea level", labelEs: "Nivel del mar", onClick: () => go(0) });
+  pg.addButton({ labelEn: "Mexico City", labelEs: "Ciudad de México", onClick: () => go(2240) });
+  pg.onKey((ev) => {
+    const d = { ArrowRight: 100, ArrowUp: 100, ArrowLeft: -100, ArrowDown: -100 }[ev.key];
+    if (!d) return false;
+    go(clamp(height + d, 0, TOP));
+    return true;
+  });
+  sync();
+
+  const tube = (x, name, value, color) => {
+    const { pal } = pg;
+    const y = (v) => 336 - (v / 1800) * 216;
+    pg.text(name, x, 40, { size: 17, color: pal.ink });
+    pg.text(String(Math.round(value)), x, 80, { size: 34, font: "mono", color });
+    pg.roundRect(x, 108, 46, 232, 10, pal.card, pal.ruleStrong, 1.6);
+    pg.roundRect(x + 5, y(value), 36, 336 - y(value), 5, color);
+    pg.line(x - 7, y(1013.25), x + 53, y(1013.25), pal.ink, 1.6, [5, 4]);
+    pg.text(pg.L("Sea", "Mar"), x + 60, y(1013.25) + 5, { size: 14, color: pal.ink });
+  };
+
+  pg.startLoop((dt) => {
+    if (climbing) {
+      height = Math.min(TOP, height + dt * 1100);
+      walk.setValue(Math.round(height));
+      if (height >= TOP) climbing = false;
+      sync();
+    }
+    const { pal, c2d } = pg;
+    pg.clear();
+    c2d.save();
+    c2d.beginPath();
+    trail.forEach(([x, y], i) => (i ? c2d.lineTo(x, y) : c2d.moveTo(x, y)));
+    c2d.lineTo(384, 128);
+    c2d.lineTo(410, 176);
+    c2d.lineTo(452, 236);
+    c2d.lineTo(486, 336);
+    c2d.closePath();
+    c2d.fillStyle = pal.deep;
+    c2d.strokeStyle = pal.slate;
+    c2d.lineWidth = 2;
+    c2d.lineJoin = "round";
+    c2d.fill();
+    c2d.stroke();
+    c2d.restore();
+    pg.line(8, 337, 70, 337, pal.prussian, 5);
+    pg.text(pg.L("Sea", "Mar"), 10, 360, { size: 15, color: pal.ink });
+    const city = spot(2240);
+    pg.line(city[0] + 8, city[1], 400, city[1], pal.slate, 1.2, [4, 4]);
+    pg.text(pg.L("Mexico City", "Ciudad de México"), 292, city[1] + 20, { size: 15, color: pal.ink });
+    // The hiker: a head, a body, two legs and a pole.
+    const [x, y] = spot(height);
+    pg.line(x, y - 9, x, y - 22, pal.ink, 4);
+    pg.line(x, y - 10, x - 5, y, pal.ink, 3);
+    pg.line(x, y - 10, x + 5, y, pal.ink, 3);
+    pg.line(x, y - 19, x + 10, y - 13, pal.ink, 2.4);
+    pg.line(x + 10, y - 24, x + 10, y, pal.sienna, 2);
+    pg.circle(x, y - 28, 5.5, pal.ink);
+    pg.text(`${Math.round(height)} m`, Math.max(10, x - 74), y - 34, { size: 17, font: "mono", color: pal.ink });
+    tube(528, pg.L("Formula", "Fórmula"), climbPressure(height, 20, false), pal.verdigris);
+    tube(652, pg.L("Code", "Código"), climbPressure(height, 20, true), pal.minium);
+    pg.text(pg.L("Air pressure, hPa", "Presión del aire, hPa"), 528, 366, { size: 15, color: pal.ink });
+  });
+}
+
 export const PLAYGROUNDS = {
+  "air-pressure-rises-as-you-climb": eClimb,
   "barriers-pores-clocks": eBarriers,
   "bigger-cooler-cools-less": eBiggerCooler,
   "buckling-imperfection-snap-through-sieve": eBucklingSnap,

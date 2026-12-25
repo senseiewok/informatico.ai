@@ -1087,6 +1087,14 @@
     "title": "Consciousness in the universe: A review of the 'Orch OR' theory",
     "year": 2014
   },
+  "doi:10.1016/j.rse.2011.02.019": {
+    "fetched": "2026-12-25",
+    "first_author": "Mu",
+    "found": true,
+    "journal": "Remote Sensing of Environment",
+    "title": "Improvements to a MODIS global terrestrial evapotranspiration algorithm",
+    "year": 2011
+  },
   "doi:10.1016/j.rser.2010.08.019": {
     "fetched": "2026-11-21",
     "first_author": "Kuznik",
@@ -1310,6 +1318,14 @@
     "journal": "Water Resources Research",
     "title": "A closed-form equation for effective stress in unsaturated soil",
     "year": 2010
+  },
+  "doi:10.1029/2019wr026058": {
+    "fetched": "2026-12-25",
+    "first_author": "Fisher",
+    "found": true,
+    "journal": "Water Resources Research",
+    "title": "ECOSTRESS: NASA's Next Generation Mission to Measure Evapotranspiration From the International Space Station",
+    "year": 2020
   },
   "doi:10.1029/rg014i002p00227": {
     "fetched": "2026-11-20",

@@ -1689,6 +1689,10 @@ def generate_essay_plates() -> dict[str, str]:
     p21_bytes = _encode_png(w, h, b21)
     (PLATES_DIR / "essay21.png").write_bytes(p21_bytes)
     hashes["essay21"] = hashlib.sha256(p21_bytes).hexdigest()[:8]
+    # Plate 22 (essay22.png) is a crop of the two real maps in the article, drawn offline from the satellite scene and kept as is.
+    p22 = PLATES_DIR / "essay22.png"
+    if p22.is_file():
+        hashes["essay22"] = hashlib.sha256(p22.read_bytes()).hexdigest()[:8]
     return hashes
 
 
@@ -3117,6 +3121,41 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
         if is_es
         else "Thermodynamic Uncertainty Relation bound line at Q_TUR = 2 with live operating point"
     )
+    if kind == "water_bands":
+        from folios.essays.e22_air_pressure_rises_as_you_climb import scenes
+        got = scenes()
+        rows = {k: ([["", s["model"], s["main"]]] if k == "coast" else [[f"{b[0]}–{b[0] + 500} m", b[2], b[3]] for b in s["bands"]]) for k, s in got.items()}
+        svg_aria = (
+            "Barras: cuánto baja la pérdida de agua al corregir el código, por cada 500 metros de altura"
+            if is_es
+            else "Bars: how much lower the water loss is once the code is corrected, for each 500 meters of height"
+        )
+        ticks = "\n".join(
+            f'          <line x1="{150 + 7 * v}" y1="40" x2="{150 + 7 * v}" y2="280" stroke="var(--tp-rule)"/><text x="{150 + 7 * v}" y="30" text-anchor="middle" fill="var(--tp-ink)" font-size="13">{v}%</text>'
+            for v in (0, 10, 20, 30, 40, 50)
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="water_bands" data-wb="{a(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))}" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        {bi("p", "Real data · ES.22", "Datos reales · ES.22", "tp-kicker")}
+        {bi("h2", "How the Change Varies with Height", "Cómo Varía el Cambio con la Altura", "tp-h2", 'id="inst-heading"')}
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 300" role="img" data-wb-svg aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="292" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+{ticks}
+          <g data-wb-bars></g>
+        </svg>
+        <div class="tp-essay-controls">
+          <div class="tp-swipe-row" role="group" aria-label="Satellite pass" data-aria-en="Satellite pass" data-aria-es="Paso del satélite">
+{_buttons("data-wb-scene", (("june", "Colorado, June", "Colorado, junio"), ("august", "Colorado, August", "Colorado, agosto"), ("mexico", "Mexico City", "Ciudad de México"), ("coast", "Georgia coast", "Costa de Georgia")))}
+          </div>
+          <div class="tp-swipe-row" role="group" aria-label="Map" data-aria-en="Map" data-aria-es="Mapa">
+{_buttons("data-wb-layer", (("1", "This model", "Este modelo"), ("2", "Main map", "Mapa principal")))}
+          </div>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
     if kind == "gps_sky":
         from folios.essays.e21_satellite_that_never_set import goddard_sky
         svg_aria = (
@@ -3330,6 +3369,48 @@ def render_link(link: dict) -> str:
             f'data-en="{a(link["en"])}" data-es="{a(link["es"])}">{t(link["en"])}</a>')
 
 
+def _buttons(attr: str, options: tuple) -> str:
+    return "\n".join(
+        f'            <button type="button" class="tp-cta" {attr}="{key}" aria-pressed="{"true" if i == 0 else "false"}" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</button>'
+        for i, (key, en, es) in enumerate(options)
+    )
+
+
+def render_swipe_map() -> str:
+    """Two real maps of the same land with a seam to drag. Works as a still half-and-half picture without JavaScript."""
+    maps = RESEARCH / "images" / "maps"
+    names = [f"{place}-{layer}.png" for place in ("june", "mexico") for layer in ("pm0", "pm1", "et0", "et1")]
+    v = hashlib.sha256(b"".join((maps / n).read_bytes() for n in names) + (maps / "grid.json").read_bytes()).hexdigest()[:8]
+    # viridis, light to dark: the colors stay in order in gray and for color-blind readers
+    stops = "".join(f'<stop offset="{i * 25}%" stop-color="{c}"/>' for i, c in enumerate(("#fde725", "#5ec962", "#21918c", "#3b528b", "#440154")))
+    return f"""        <figure class="tp-swipe" data-cs-swipe data-v="{v}">
+          <div class="tp-swipe-row" role="group" aria-label="Place" data-aria-en="Place" data-aria-es="Lugar">
+{_buttons("data-sw-place", (("june", "Colorado Rockies", "Rocosas de Colorado"), ("mexico", "Mexico City and Toluca", "Ciudad de México y Toluca")))}
+          </div>
+          <div class="tp-swipe-row" role="group" aria-label="Map" data-aria-en="Map" data-aria-es="Mapa">
+{_buttons("data-sw-layer", (("pm", "This model", "Este modelo"), ("et", "Main map", "Mapa principal")))}
+          </div>
+          <div class="tp-swipe-ends" aria-hidden="true">{bi("span", "◀ As published", "◀ Como se publicó")}{bi("span", "Code corrected ▶", "Código corregido ▶")}</div>
+          <svg class="tp-swipe-svg" viewBox="0 0 480 480" tabindex="0" role="group" aria-label="Map of water leaving the land. Use the arrow keys to read a point" data-aria-en="Map of water leaving the land. Use the arrow keys to read a point" data-aria-es="Mapa del agua que sale del suelo. Usa las flechas para leer un punto">
+            <defs><clipPath id="sw-clip"><rect data-sw-clip x="240" y="0" width="240" height="480"/></clipPath></defs>
+            <image data-sw-img="0" href="../../images/maps/june-pm0.png?v={v}" width="480" height="480"/>
+            <image data-sw-img="1" href="../../images/maps/june-pm1.png?v={v}" width="480" height="480" clip-path="url(#sw-clip)"/>
+            <g data-sw-pin visibility="hidden"><circle r="9" fill="none" stroke="#111" stroke-width="5"/><circle r="9" fill="none" stroke="#fff" stroke-width="2.4"/></g>
+            <g data-sw-seam transform="translate(240 0)"><line y1="0" y2="480" stroke="#111" stroke-width="5"/><line y1="0" y2="480" stroke="#fff" stroke-width="2.4"/><circle cy="240" r="17" fill="#fff" stroke="#111" stroke-width="1.6"/><path d="M-5 -6 -11 0 -5 6 M5 -6 11 0 5 6" transform="translate(0 240)" fill="none" stroke="#111" stroke-width="2.2"/></g>
+          </svg>
+          <label class="tp-swipe-range">{bi("span", "Slide the seam", "Mueve la línea")}<input type="range" min="0" max="100" step="1" value="50" data-sw-range></label>
+          <div class="tp-swipe-key">
+            <svg viewBox="0 0 300 34" role="img" aria-label="Color scale, light to dark, from no water to the most water" data-aria-en="Color scale, light to dark, from no water to the most water" data-aria-es="Escala de color, de claro a oscuro, de nada de agua a la mayor cantidad"><defs><linearGradient id="sw-grad">{stops}</linearGradient></defs><rect x="1" y="1" width="298" height="14" fill="url(#sw-grad)" stroke="var(--tp-rule-strong)"/><text x="1" y="30" fill="var(--tp-ink)" font-size="13">0</text><text data-sw-top x="299" y="30" text-anchor="end" fill="var(--tp-ink)" font-size="13" data-en="8 mm a day or more" data-es="8 mm al día o más">8 mm a day or more</text></svg>
+            {bi("p", "Darker means more water leaving the land. Gray is cloud, open water or no data. The black line marks 3000 meters.", "Más oscuro quiere decir más agua que sale del suelo. El gris es nube, agua abierta o falta de datos. La línea negra marca los 3000 metros.")}
+          </div>
+          <p class="tp-swipe-read" data-sw-read role="status" data-en="Tap the map to read any spot." data-es="Toca el mapa para leer cualquier punto.">Tap the map to read any spot.</p>
+          <figcaption class="tp-swipe-cap">
+            {bi("span", "ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026.", "", "data-sw-date")}
+            {bi("span", "About 110 kilometers across, north at the top. Data: NASA. Corrected half: our rerun, with both corrections.", "Unos 110 kilómetros de lado, el norte arriba. Datos: NASA. Mitad corregida: nuestro cálculo, con las dos correcciones.")}
+          </figcaption>
+        </figure>"""
+
+
 def render_block(blk: dict) -> str:
     btype = blk["type"]
     if btype == "link":
@@ -3379,6 +3460,8 @@ def render_block(blk: dict) -> str:
             </tbody>
           </table>
         </div>"""
+    if btype == "swipe_map":
+        return render_swipe_map()
     if btype == "lean":
         # The statement is cut from the checked file at build time, so the page cannot drift from the proof.
         src = (Path(__file__).resolve().parent.parent / blk["file"]).read_text(encoding="utf-8")
@@ -3669,7 +3752,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
     cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
     cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
-    cards_m7 = render_essay_cards(essays[18:21], rel_res, is_es=is_es)
+    cards_m7 = render_essay_cards(essays[18:22], rel_res, is_es=is_es)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
     aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
@@ -3745,11 +3828,11 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     </section>"""
 
     m7_section = ""
-    if essays[18:21]:
+    if essays[18:22]:
         m7_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack7}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.21" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido y Fórmulas Corregidas · ES.19–ES.21">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.21</p>
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.22" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido y Fórmulas Corregidas · ES.19–ES.22">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and Formulas Put Right · ES.19–ES.22</p>
         <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
       </div>
       <div class="tp-rack-grid">
@@ -3769,9 +3852,9 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 21 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 21 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 21 Standalone Essays · Seven Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 22 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 22 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 22 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Twenty-one standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veintiún ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty-one standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Twenty-two standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veintidós ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty-two standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
@@ -3780,6 +3863,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
         <a class="tp-cta" href="bigger-cooler-cools-less/" data-en="Read ES.20 · The Cooler That Got Worse as It Got Bigger →" data-es="Leer ES.20 · El Enfriador Que Empeoraba al Crecer →">Read ES.20 · The Cooler That Got Worse as It Got Bigger →</a>
         <a class="tp-cta" href="satellite-that-never-set/" data-en="Read ES.21 · The Satellite That Never Set →" data-es="Leer ES.21 · El Satélite Que Nunca Se Ocultaba →">Read ES.21 · The Satellite That Never Set →</a>
+        <a class="tp-cta" href="air-pressure-rises-as-you-climb/" data-en="Read ES.22 · The Code Where Air Pressure Rises as You Climb →" data-es="Leer ES.22 · El Código Donde la Presión del Aire Sube al Subir →">Read ES.22 · The Code Where Air Pressure Rises as You Climb →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>

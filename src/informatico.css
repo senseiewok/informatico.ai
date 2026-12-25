@@ -7286,6 +7286,77 @@
     overflow-wrap: break-word;
     word-break: normal;
   }
+  /* A real map with a seam to drag (ES.22) */
+  .tp-swipe {
+    max-width: 40rem;
+    margin: 1.6rem 0 2rem;
+    font-family: var(--tp-font-ui, sans-serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--tp-ink);
+  }
+  .tp-swipe-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .tp-swipe-row .tp-cta[aria-pressed="true"] {
+    color: var(--tp-vellum);
+    background-color: var(--tp-ink);
+  }
+  .tp-swipe-ends {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0 0.35rem;
+    font-weight: 700;
+  }
+  .tp-swipe-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--tp-rule-strong);
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .tp-swipe-svg [data-sw-seam] {
+    cursor: ew-resize;
+  }
+  .tp-swipe-range {
+    display: block;
+    margin: 0.7rem 0;
+  }
+  .tp-swipe-range input {
+    display: block;
+    width: 100%;
+    min-height: 2rem;
+  }
+  .tp-swipe-key svg {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+  }
+  .tp-swipe .tp-swipe-key p,
+  .tp-swipe .tp-swipe-read {
+    margin: 0.45rem 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .tp-swipe .tp-swipe-read {
+    min-height: 6.4em;
+    padding: 0.7rem 0.85rem;
+    white-space: pre-line;
+    background-color: var(--tp-vellum);
+    border: 1px solid var(--tp-rule);
+    border-radius: 6px;
+  }
+  .tp-swipe-cap {
+    font-size: 0.86rem;
+    color: var(--tp-graphite);
+  }
   @media (max-width: 860px) {
     .tp-essay-obs-grid {
       grid-template-columns: minmax(0, 1fr);

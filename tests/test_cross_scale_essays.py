@@ -25,7 +25,7 @@ from test_informatico_seo import DANGLING, FORMULA, SITE, parse, url_to_file  # 
 
 class CrossScaleEssaysTests(unittest.TestCase):
     def test_seven_essays_and_hub_built_in_english_and_spanish_with_seo_and_jsonld(self) -> None:
-        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21"])
+        self.assertEqual([e["code"] for e in ESSAYS], ["ES.01", "ES.02", "ES.03", "ES.04", "ES.05", "ES.06", "ES.07", "ES.08", "ES.09", "ES.10", "ES.11", "ES.12", "ES.13", "ES.14", "ES.15", "ES.16", "ES.17", "ES.18", "ES.19", "ES.20", "ES.21", "ES.22"])
         self.assertEqual(
             [e["slug"] for e in ESSAYS],
             [
@@ -50,6 +50,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
                 "buckling-imperfection-snap-through-sieve",
                 "bigger-cooler-cools-less",
                 "satellite-that-never-set",
+                "air-pressure-rises-as-you-climb",
             ],
         )
 
@@ -179,6 +180,7 @@ class CrossScaleEssaysTests(unittest.TestCase):
             (SKILLS / "buckling-imperfection-snap-through-sieve" / "BucklingSnapSieve.lean", 14),
             (SKILLS / "bigger-cooler-cools-less" / "FourRowCooler.lean", 18),
             (SKILLS / "satellite-that-never-set" / "SatelliteElevation.lean", 7),
+            (SKILLS / "air-pressure-rises-as-you-climb" / "PressureWithHeight.lean", 5),
         ):
             self.assertTrue(lean_rel.is_file(), f"Missing Lean 4 companion {lean_rel}")
             lean_src = lean_rel.read_text(encoding="utf-8")

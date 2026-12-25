@@ -4291,6 +4291,177 @@ function initGpsSky(root) {
   render();
 }
 
+/** ES.22: air pressure in hPa at a height, by the formula or as coded in meteorology-conversion 1.0.3. */
+export function airPressure(height, celsius, coded) {
+  return 1013.25 * (1 - (0.0065 * height) / (celsius + (coded ? -273.15 : 273.15))) ** (9.807 / (0.0065 * 287));
+}
+
+function pressGroup(root, attr, onPick) {
+  const all = [...root.querySelectorAll(`[${attr}]`)];
+  all.forEach((b) => b.addEventListener("click", () => {
+    all.forEach((o) => o.setAttribute("aria-pressed", String(o === b)));
+    onPick(b.getAttribute(attr));
+  }));
+}
+
+function initSwipeMap(root) {
+  const svg = root.querySelector(".tp-swipe-svg");
+  const range = root.querySelector("[data-sw-range]");
+  const imgs = [0, 1].map((i) => root.querySelector(`[data-sw-img="${i}"]`));
+  const pin = root.querySelector("[data-sw-pin]");
+  const say = root.querySelector("[data-sw-read]");
+  const base = imgs[0].getAttribute("href").replace(/[^/]*$/, "");
+  const version = root.getAttribute("data-v");
+  const dates = { june: ["ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026."], mexico: ["ECOSTRESS, November 27, 2019.", "ECOSTRESS, 27 de noviembre de 2019."] };
+  const tops = { june: { pm: 8, et: 5 }, mexico: { pm: 6, et: 5 } };
+  let place = "june";
+  let layer = "pm";
+  let spot = null;
+  let grid = null;
+  let asked = false;
+
+  // Text the page's own language switch also reads, so it never goes stale.
+  const put = (el, en, es) => {
+    el.setAttribute("data-en", en);
+    el.setAttribute("data-es", es);
+    el.textContent = lang() === "es" ? es : en;
+  };
+  const cut = (percent) => {
+    const p = Math.max(0, Math.min(100, percent));
+    const x = p * 4.8;
+    root.querySelector("[data-sw-clip]").setAttribute("x", x.toFixed(1));
+    root.querySelector("[data-sw-clip]").setAttribute("width", (480 - x).toFixed(1));
+    root.querySelector("[data-sw-seam]").setAttribute("transform", `translate(${x.toFixed(1)} 0)`);
+    range.value = String(Math.round(p));
+    const isEs = lang() === "es";
+    range.setAttribute("aria-valuetext", isEs ? `${Math.round(p)} % como se publicó` : `${Math.round(p)}% as published`);
+  };
+  const load = () => {
+    imgs.forEach((im, i) => im.setAttribute("href", `${base}${place}-${layer}${i}.png?v=${version}`));
+    const top = tops[place][layer];
+    put(root.querySelector("[data-sw-top]"), `${top} mm a day or more`, `${top} mm al día o más`);
+    put(root.querySelector("[data-sw-date]"), ...dates[place]);
+  };
+  async function read() {
+    if (!spot) return;
+    const [c, r] = spot;
+    pin.setAttribute("transform", `translate(${c * 12 + 6} ${r * 12 + 6})`);
+    pin.setAttribute("visibility", "visible");
+    if (!grid) {
+      if (asked) return;
+      asked = true;
+      try {
+        const res = await fetch(`${base}grid.json?v=${version}`);
+        if (!res.ok) throw new Error(String(res.status));
+        grid = await res.json();
+      } catch {
+        asked = false;
+        put(say, "The numbers did not load. Tap again to retry.", "Los números no cargaron. Toca otra vez para reintentar.");
+        return;
+      }
+    }
+    const [h, pm0, pm1, et0, et1, ta] = grid[place].cells[spot[1] * 40 + spot[0]];
+    if (pm0 === undefined) {
+      put(say, `Height: about ${h} m.\nCloud, water or no data here.`, `Altura: unos ${h} m.\nAquí hay nube, agua o faltan datos.`);
+      return;
+    }
+    const [was, now] = (layer === "pm" ? [pm0, pm1] : [et0, et1]).map((v) => (v / 100).toFixed(1));
+    const [good, bad] = [false, true].map((coded) => Math.round(airPressure(h, ta / 10, coded)));
+    put(say,
+      `Height: about ${h} m.\nAir pressure: ${good} hPa by the formula, ${bad} in the code.\nWater: ${was} mm a day as published, ${now} with the code corrected.`,
+      `Altura: unos ${h} m.\nPresión del aire: ${good} hPa según la fórmula, ${bad} en el código.\nAgua: ${was} mm al día como se publicó, ${now} con el código corregido.`);
+  }
+
+  const at = (ev) => {
+    const b = svg.getBoundingClientRect();
+    return [((ev.clientX - b.left) / b.width) * 480, ((ev.clientY - b.top) / b.height) * 480];
+  };
+  let dragging = false;
+  let moved = false;
+  let start = 0;
+  svg.addEventListener("pointerdown", (ev) => {
+    start = ev.clientX;
+    moved = false;
+    dragging = Math.abs(at(ev)[0] - Number(range.value) * 4.8) < 22;
+    if (dragging) svg.setPointerCapture(ev.pointerId);
+  });
+  svg.addEventListener("pointermove", (ev) => {
+    // A press on the seam that does not move is a tap on the map.
+    if (Math.abs(ev.clientX - start) > 4) moved = true;
+    if (dragging && moved) cut(at(ev)[0] / 4.8);
+  });
+  svg.addEventListener("pointercancel", () => { dragging = false; });
+  svg.addEventListener("pointerup", (ev) => {
+    if (!dragging || !moved) {
+      spot = at(ev).map((v) => Math.max(0, Math.min(39, Math.floor(v / 12))));
+      read();
+    }
+    dragging = false;
+  });
+  svg.addEventListener("keydown", (ev) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    spot = spot ? spot.map((v, i) => Math.max(0, Math.min(39, v + step[i]))) : [20, 20];
+    read();
+  });
+  range.addEventListener("input", () => cut(Number(range.value)));
+  pressGroup(root, "data-sw-place", (v) => { place = v; load(); read(); });
+  pressGroup(root, "data-sw-layer", (v) => { layer = v; load(); read(); });
+  window.addEventListener("tp-lang-change", () => cut(Number(range.value)));
+  root.setAttribute("data-cs-ready", "true");
+  cut(50);
+}
+
+function initWaterBands(root) {
+  const rows = JSON.parse(root.getAttribute("data-wb"));
+  const bars = root.querySelector("[data-wb-bars]");
+  const status = root.querySelector("[data-cs-status]");
+  const chart = root.querySelector("[data-wb-svg]");
+  let scene = "june";
+  let col = 1;
+  const make = (tag, attrs, text) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text) el.textContent = text;
+    bars.appendChild(el);
+  };
+
+  function render() {
+    const isEs = lang() === "es";
+    const now = rows[scene];
+    bars.replaceChildren();
+    now.forEach((row, i) => {
+      const y = 48 + i * 39;
+      const drop = Math.abs(row[col]);
+      const name = row[0] || (isEs ? "Nivel del mar" : "Sea level");
+      make("text", { x: 140, y: y + 20, "text-anchor": "end", fill: "var(--tp-ink)", "font-size": 14 }, name);
+      make("rect", { x: 150, y, width: (drop * 7).toFixed(1), height: 28, fill: col === 1 ? "var(--tp-minium)" : "var(--tp-prussian)" });
+      make("text", { x: 158 + drop * 7, y: y + 20, fill: "var(--tp-ink)", "font-size": 14, "font-weight": 700 }, `${Math.round(drop)}%`);
+    });
+    const most = now.reduce((a, b) => (Math.abs(b[col]) > Math.abs(a[col]) ? b : a));
+    const top = Math.round(Math.abs(most[col]));
+    const each = now.map((row) => `${row[0] || (isEs ? "Nivel del mar" : "Sea level")}: ${Math.round(Math.abs(row[col]))}%`).join(", ");
+    chart.setAttribute("aria-label", (isEs ? "Cuánta agua menos con el código corregido. " : "How much less water with the code corrected. ") + each);
+    const less = most === now[now.length - 1] ? "" : isEs ? " Más arriba cambia menos." : " Higher up it changes less.";
+    status.setAttribute("data-state", scene === "coast" ? "pass" : "defect");
+    if (scene === "coast") {
+      status.textContent = isEs
+        ? `En la costa casi nada cambia: ${top} por ciento menos agua.`
+        : `At the coast almost nothing changes: ${top} percent less water.`;
+    } else {
+      status.textContent = isEs
+        ? `El mayor cambio está entre ${most[0].replace("–", " y ")}: ${top} por ciento menos agua con el código corregido.${less}`
+        : `The biggest change is between ${most[0].replace("–", " and ")}: ${top} percent less water with the code corrected.${less}`;
+    }
+  }
+  pressGroup(root, "data-wb-scene", (v) => { scene = v; render(); });
+  pressGroup(root, "data-wb-layer", (v) => { col = Number(v); render(); });
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -4317,6 +4488,8 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
   once('[data-cs-instrument="cooler_rows"]', initCoolerRows);
   once('[data-cs-instrument="gps_sky"]', initGpsSky);
+  once('[data-cs-instrument="water_bands"]', initWaterBands);
+  once("[data-cs-swipe]", initSwipeMap);
 }
 
 if (typeof document !== "undefined") {

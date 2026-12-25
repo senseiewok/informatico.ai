@@ -234,4 +234,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Drawing of the Earth with you on top and a satellite in orbit. Above your horizon both formulas give the same height. Below it, the corrected formula gives a negative angle and the package's points to the mirror image in the sky.",
         "aria_es": "Dibujo de la Tierra contigo arriba y un satélite en órbita. Sobre tu horizonte las dos fórmulas dan la misma altura. Por debajo, la corregida da un ángulo negativo y la del paquete apunta a su reflejo en el cielo.",
     },
+    "air-pressure-rises-as-you-climb": {
+        "archetype": "toy",
+        "kicker_en": "Try it · One mountain, two answers",
+        "kicker_es": "Pruébalo · Una montaña, dos respuestas",
+        "title_en": "Climb the Mountain",
+        "title_es": "Sube la Montaña",
+        "prompt_en": "Move the hiker up, or press Climb. One tube shows the air pressure by the formula, the other by the code. The air stays at 20 degrees Celsius so that only the height changes.",
+        "prompt_es": "Mueve al caminante hacia arriba o presiona Subir. Un tubo muestra la presión del aire según la fórmula y el otro según el código. El aire se queda a 20 grados Celsius para que solo cambie la altura.",
+        "aria_en": "A hiker on a mountain beside two pressure tubes. At the sea both read 1013 hectopascals. As the hiker climbs, the formula's tube falls and the code's tube rises.",
+        "aria_es": "Un caminante en una montaña junto a dos tubos de presión. Al nivel del mar los dos marcan 1013 hectopascales. Cuando el caminante sube, el tubo de la fórmula baja y el del código sube.",
+    },
 }
