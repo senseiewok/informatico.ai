@@ -84,7 +84,10 @@ would decide. We searched and found no published one that settles it. A four-row
 `HeatExchanger:FluidToFluid` in [EnergyPlus](https://github.com/NatLabRockies/EnergyPlus) 26.2.0 (`src/EnergyPlus/PlantHeatExchangerFluidToFluid.cc`) has two wrong
 branches. `energyplus-output.json` holds what that function returned when compiled on its own. It also holds a run of the full program, 26.1.0 (same lines), on its
 example `PlantLoopChainHeating.idf`: 100% reported at all 230 active steps, where 81% to 82% is right. The outlet still met its 75 °C setpoint, so the
-effect on that model is small.
+supply temperature hid it.
+
+`annual_runs` in the same file compares builds of develop without and with the corrections, over a year of Chicago weather. Of 25 shipped examples with this
+exchanger, two stop with an error in both builds and seven of the other 23 change. Facility energy changes by at most 3.3% (purchased heat, `PlantLoopChainHeating.idf`).
 
 | Case | Coded | Correct |
 | --- | --- | --- |

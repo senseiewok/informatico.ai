@@ -275,6 +275,19 @@ def run_verification(planted_defect: bool = False) -> dict[str, object]:
         _require(got == 1.0 and true < 0.9 if v["past_guard"] else abs(got - true) < 1e-5, f"very large size {v}")
     _require(said.count("51.3%") == 2, "very large sizes are not in the text in both languages")
 
+    # A year of weather for every shipped example with this exchanger, without and with the corrections
+    ran = [r for r in rec["annual_runs"]["examples"] if r["completed"]]
+    changed = [r for r in ran if any(x["changed"] for x in r["exchangers"])]
+    _require(len(ran) == 23 and len(changed) == 7, f"annual runs {len(ran)}, changed {len(changed)}")
+    office = next(r for r in changed if r["example"] == "FourPipeBeamLargeOffice")
+    cw = next(x for x in office["exchangers"] if x["name"].endswith("CW HX"))
+    _require(round(100 * cw["steps_at_exactly_1"][0] / cw["steps"][0]) == 77 and [round(100 * x) for x in cw["mean_effectiveness"]] == [93, 69], f"office {cw}")
+    _require(abs(office["facility_change_percent"]["Electricity:Facility"]) < 0.01, "office electricity")
+    top = max((abs(v), v, k) for r in changed for k, v in r["facility_change_percent"].items())
+    _require(round(top[1], 1) == 3.3 and top[2].startswith("DistrictHeating"), f"largest change {top}")
+    for part in ("Of the 23 that ran, seven changed", "100% for 77%", "from 93% to 69%", "3.3% more purchased heat", "De los 23 que corrieron, siete cambiaron", "100% en 77%", "de 93% a 69%", "3.3% más de calor comprado"):
+        _require(part in said, f"annual text: {part}")
+
     # The whole program, 26.1.0, on one of its own example models
     full = rec["full_program"]
     ours = [larger_mixed_share(full["UA_W_per_K"] / (demand * 4186), demand / supply, 2000) for supply, demand, _ in full["steps"]]

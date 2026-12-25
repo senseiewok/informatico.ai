@@ -712,11 +712,11 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "A second setting, for streams that run in opposite directions, goes wrong only when the two are exactly balanced. For size 1 it gives 63.2%, and the answer is 50.0%. "
-                        "We proved both corrections in Lean too. Two other settings jump straight to 100% for enormous exchangers, past size 20, where the answer can be 51.3%. The table comes from this one function, taken from version 26.2.0 and run alone."
+                        "We proved both corrections in Lean too. Two other settings take a shortcut. When the exchanger is large for its flow, past size 20, they jump straight to 100%, where the answer can be 51.3%. The table comes from this one function, taken from version 26.2.0 and run alone."
                     ),
                     "es": (
                         "Una segunda opción, para flujos que corren en direcciones opuestas, falla solo cuando los dos están exactamente equilibrados. Con tamaño 1 da 63.2% y la respuesta es 50.0%. "
-                        "También demostramos las dos correcciones en Lean. Otras dos opciones saltan directo a 100% con intercambiadores enormes, de tamaño mayor que 20, donde la respuesta puede ser 51.3%. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
+                        "También demostramos las dos correcciones en Lean. Otras dos opciones toman un atajo. Cuando el intercambiador es grande para su flujo, con tamaño mayor que 20, saltan directo a 100%, donde la respuesta puede ser 51.3%. La tabla sale de esta sola función, tomada de la versión 26.2.0 y ejecutada aparte."
                     ),
                 },
                 {
@@ -724,12 +724,27 @@ ESSAY: dict = {
                     "en": (
                         "Then we ran the whole program, version 26.1.0, which has the same lines, on one of its own example models. In all 230 steps with that exchanger "
                         "working, it reported 100%. At those same flows the right share is between 81% and 82%. Yet the water still left at the 75 °C the model asks for, because "
-                        "the controls simply adjust the flow. So the error can sit in plain sight and disturb nothing you would notice. We do not know of any building study it has spoiled."
+                        "the controls simply adjust the flow. So the error can sit in plain sight."
                     ),
                     "es": (
                         "Después corrimos el programa completo, versión 26.1.0, que tiene las mismas líneas, con uno de sus propios modelos de ejemplo. En los 230 pasos en que ese intercambiador "
                         "trabajó, reportó 100%. Con esos mismos flujos, la parte correcta está entre 81% y 82%. Aun así, el agua salía a los 75 °C que pide el modelo, porque "
-                        "los controles simplemente ajustan el flujo. Así, el error puede estar a la vista sin alterar nada que notes. No sabemos de ningún estudio de un edificio que haya echado a perder."
+                        "los controles simplemente ajustan el flujo. Así, el error puede estar a la vista."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "Does it reach the energy bill? We built the program with and without the corrections and gave its own examples with this kind of exchanger a year of Chicago weather. "
+                        "Of the 23 that ran, seven changed. In one large office, an exchanger had reported 100% for 77% of its working steps. Corrected, its average fell from 93% to 69%, "
+                        "yet the building's electricity for the year hardly moved. The largest change was 3.3% more purchased heat, in a simple test model. "
+                        "These are models, not buildings, and we do not know of any study the error has spoiled."
+                    ),
+                    "es": (
+                        "¿Llega a la cuenta de energía? Compilamos el programa con y sin las correcciones y les dimos a sus propios ejemplos con este tipo de intercambiador un año de clima de Chicago. "
+                        "De los 23 que corrieron, siete cambiaron. En una oficina grande, un intercambiador reportaba 100% en 77% de sus pasos de trabajo. Corregido, su promedio bajó de 93% a 69%, "
+                        "pero la electricidad del edificio en el año casi no se movió. El mayor cambio fue 3.3% más de calor comprado, en un modelo de prueba sencillo. "
+                        "Son modelos, no edificios, y no sabemos de ningún estudio que el error haya echado a perder."
                     ),
                 },
             ],
@@ -765,8 +780,8 @@ ESSAY: dict = {
                          ("The wrong term in this essay. We can offer the correction, a test that uses no formula, and the proof.",
                           "El término equivocado de este ensayo. Podemos ofrecer la corrección, una prueba que no usa ninguna fórmula y la demostración.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
-                         ("Two wrong formulas in the exchanger between water loops, and two bad jumps at enormous sizes. We can offer the corrections, a test, and a proof of the two formulas.",
-                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos saltos erróneos con tamaños enormes. Podemos ofrecer las correcciones, una prueba y la demostración de las dos fórmulas.")],
+                         ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and a proof of the two formulas.",
+                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y la demostración de las dos fórmulas.")],
                         [{"url": "https://github.com/oemof/tespy", "en": "TESPy", "es": "TESPy"},
                          ("No error in the arrangements we compared. This one is not included, so we can offer the proved formula, if its authors want it.",
                           "Ningún error en los arreglos que comparamos. Este no está incluido, así que podemos ofrecer la fórmula demostrada, si sus responsables la quieren.")],
