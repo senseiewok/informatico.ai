@@ -69,6 +69,27 @@ NEGATED_HYPE_ES_RE = re.compile(
     re.I,
 )
 HREF_ROUTE_RE = re.compile(r"^(?!es-mx/)[a-z0-9-]+(?:/[a-z0-9-]+)*/$")
+CLEAN_REL_FILE_RE = re.compile(r"^(?:skills|tools|tests|bounties|src|data)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.[A-Za-z0-9]+$")
+CLI_COMMAND_RE = re.compile(
+    r"^python (?:(?P<script>(?:skills|tools|bounties)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.py)(?: --(?:planted-defect(?:=[a-z0-9_-]+)?|offline))?"
+    r"|-m unittest (?P<ut>tests\.test_[a-z0-9_]+))$"
+)
+REPO_PATH_RE = re.compile(r"(?<![A-Za-z0-9_./\\-])[./\\]*(?:skills|tools|tests|bounties|src|data)[/\\][A-Za-z0-9_./\\-]*")
+TRAVERSAL_TOKEN_RE = re.compile(r"(?:^|[\s'\"(])\.\.(?:/|\\)")
+UNITTEST_REF_RE = re.compile(r"(?<![A-Za-z0-9_.])tests\.[A-Za-z0-9_.]+")
+VERIFIER_NAME_RE = re.compile(r"\bverify_[A-Za-z0-9_]+\.py\b")
+TEST_FILE_NAME_RE = re.compile(r"\btest_[a-z0-9_]+\.py\b")
+
+SQUEEZE_UNITS_ES: dict[str, str] = {
+    "d=4 density Δ₄": "densidad d=4 Δ₄",
+    "exponent β in exp(-c·log^β N)": "exponente β en exp(-c·log^β N)",
+    "growth base c in c^n": "base de crecimiento c en c^n",
+    "zero-density coeff A(σ) at σ=3/4": "coef. de densidad cero A(σ) en σ=3/4",
+    "zero-error capacity Θ(C₇)": "capacidad de error cero Θ(C₇)",
+    "vertices for R(5, 5)": "vértices para R(5, 5)",
+    "colors χ(ℝ²)": "colores χ(ℝ²)",
+    "elements |A(500)|": "elementos |A(500)|",
+}
 LAB_LEAK_RE = re.compile(
     "senseiewok" + r"\.ai|\bour " + r"lab\b|nuestro " + r"laboratorio|nuestra " + r"misi[oó]n",
     re.I,
@@ -187,6 +208,46 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
     if not isinstance(nodes, list) or len(nodes) < 12:
         errors.append("nodes must be a non-empty list (>= 12 nodes)")
         return errors
+
+    root_resolved = root.resolve()
+    known_verifiers: set[str] = set()
+    for scan_dir in ("skills", "tools"):
+        base_dir = root / scan_dir
+        if base_dir.is_dir():
+            for vp in base_dir.rglob("verify_*.py"):
+                known_verifiers.add(vp.name)
+
+    def _check_repo_refs(nid_label: str, field_label: str, text_val: str) -> None:
+        if TRAVERSAL_TOKEN_RE.search(text_val) or "/../" in text_val or "\\..\\" in text_val:
+            errors.append(f"{nid_label}: {field_label} contains disallowed parent-directory traversal {text_val!r}")
+        for pm in REPO_PATH_RE.finditer(text_val):
+            rel_tok = pm.group(0).rstrip(".,;:)")
+            if ".." in Path(rel_tok).parts or not CLEAN_REL_FILE_RE.fullmatch(rel_tok):
+                errors.append(f"{nid_label}: {field_label} contains malformed repo path {rel_tok!r}")
+                continue
+            cand = (root / rel_tok).resolve()
+            if not cand.is_relative_to(root_resolved) or not cand.is_file():
+                errors.append(f"{nid_label}: {field_label} references missing repo file {rel_tok!r}")
+        for um in UNITTEST_REF_RE.finditer(text_val):
+            mod_tok = um.group(0).rstrip(".,;:)")
+            if mod_tok.endswith(".py"):
+                continue
+            parts = mod_tok.split(".")
+            if len(parts) != 2 or not re.fullmatch(r"test_[a-z0-9_]+", parts[1]):
+                errors.append(f"{nid_label}: {field_label} must reference a 2-part tests.test_<module> target, got {mod_tok!r}")
+                continue
+            mod_rel = f"tests/{parts[1]}.py"
+            cand = (root / mod_rel).resolve()
+            if not cand.is_relative_to(root_resolved) or not cand.is_file():
+                errors.append(f"{nid_label}: {field_label} references missing test module {mod_rel!r}")
+        for vm in VERIFIER_NAME_RE.finditer(text_val):
+            vname = vm.group(0)
+            if vname not in known_verifiers:
+                errors.append(f"{nid_label}: {field_label} references unknown verifier script {vname!r}")
+        for tm in TEST_FILE_NAME_RE.finditer(text_val):
+            tname = tm.group(0)
+            if not (root / "tests" / tname).is_file():
+                errors.append(f"{nid_label}: {field_label} references missing test file tests/{tname}")
 
     node_by_id: dict[str, dict] = {}
     coords: list[tuple[str, float, float, str, str, str]] = []
@@ -336,9 +397,14 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
         if not isinstance(checks, list) or not checks:
             errors.append(f"{nid}: checks must be a non-empty list")
         else:
-            for c in checks:
+            for cidx, c in enumerate(checks):
                 if not isinstance(c, dict) or not isinstance(c.get("type"), str) or c.get("type") not in CHECK_TYPES or not isinstance(c.get("ref"), str) or not c.get("ref", "").strip():
                     errors.append(f"{nid}: invalid check entry {c!r}")
+                else:
+                    cref = c["ref"].strip()
+                    if c["type"] in ("own_script", "sat_checker") and not CLEAN_REL_FILE_RE.fullmatch(cref):
+                        errors.append(f"{nid}: checks[{cidx}].ref for {c['type']} must be a clean relative repo file path, got {cref!r}")
+                    _check_repo_refs(nid, f"checks[{cidx}].ref", cref)
             if state == "PROVED_MEASURED" and not any(isinstance(c, dict) and isinstance(c.get("type"), str) and c.get("type") in STRONG_CHECK_TYPES for c in checks):
                 errors.append(f"{nid}: PROVED_MEASURED requires a formal_proof, exact_certificate, or replicated_measurement check")
 
@@ -382,6 +448,8 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
                     errors.append(f"{nid}: non-proved node cannot set squeeze.closed=true")
                 if not isinstance(sq.get("unit"), str) or not sq.get("unit", "").strip():
                     errors.append(f"{nid}: squeeze requires non-empty unit")
+                elif sq["unit"] not in SQUEEZE_UNITS_ES:
+                    errors.append(f"{nid}: squeeze.unit {sq['unit']!r} missing Spanish entry in SQUEEZE_UNITS_ES")
                 for key in ("floor_label_en", "floor_label_es", "ceiling_label_en", "ceiling_label_es", "note_en", "note_es"):
                     if not isinstance(sq.get(key), str) or not sq.get(key, "").strip():
                         errors.append(f"{nid}: squeeze missing {key}")
@@ -399,6 +467,11 @@ def validate_atlas(data: dict, *, root: Path = ROOT, check_built_routes: bool = 
             for key in ("title_en", "title_es", "shallow_claim_en", "shallow_claim_es", "defect_kind", "verifier_catches_en", "verifier_catches_es", "cli_command"):
                 if not isinstance(bp.get(key), str) or not bp.get(key, "").strip():
                     errors.append(f"{nid}: boundary_poke missing {key}")
+            for ref_key in ("cli_command", "verifier_catches_en", "verifier_catches_es"):
+                if isinstance(bp.get(ref_key), str) and bp[ref_key].strip():
+                    if ref_key == "cli_command" and not CLI_COMMAND_RE.fullmatch(bp[ref_key].strip()):
+                        errors.append(f"{nid}: boundary_poke.cli_command violates allowlist grammar: {bp[ref_key]!r}")
+                    _check_repo_refs(nid, f"boundary_poke.{ref_key}", bp[ref_key].strip())
 
         failures = node.get("failures")
         if not isinstance(failures, list):
@@ -598,6 +671,26 @@ def check_parity(root: Path = ROOT) -> list[str]:
     mjs_p = root / "src" / "modules" / "frontier-atlas.mjs"
     css_v = hashlib.sha256(css_p.read_bytes()).hexdigest()[:8] if css_p.is_file() else ""
     mjs_v = hashlib.sha256(mjs_p.read_bytes()).hexdigest()[:8] if mjs_p.is_file() else ""
+    if mjs_p.is_file():
+        mjs_txt = mjs_p.read_text(encoding="utf-8")
+        m_sq = re.search(r"\bes\s*:\s*\{.*?squeezeUnits\s*:\s*\{([^}]*)\}", mjs_txt, re.S)
+        if not m_sq:
+            errors.append("src/modules/frontier-atlas.mjs missing I18N.es.squeezeUnits map")
+        else:
+            js_pairs: dict[str, str] = {}
+            bad_js_line = False
+            for raw_line in m_sq.group(1).splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+                lm = re.fullmatch(r'"([^"]+)"\s*:\s*"([^"]+)"\s*,?', line)
+                if not lm:
+                    errors.append(f"unparseable line in frontier-atlas.mjs I18N.es.squeezeUnits: {line!r}")
+                    bad_js_line = True
+                    break
+                js_pairs[lm.group(1)] = lm.group(2)
+            if not bad_js_line and js_pairs != SQUEEZE_UNITS_ES:
+                errors.append("SQUEEZE_UNITS_ES out of sync with I18N.es.squeezeUnits in frontier-atlas.mjs")
     for rel in ("src/atlas/index.html", "src/es-mx/atlas/index.html"):
         hp = root / rel
         if not hp.is_file():

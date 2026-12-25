@@ -3813,16 +3813,16 @@
         ],
         "lineage_mode": "CONTINUATION · Continues A.01 Funicular Thrust Surfaces & A.13 Heinz Isler Thin Shells",
         "title": "Félix Candela's Hypar Ruled Shells: Hyperbolic Paraboloid Membrane Shear & Straight-Line Formwork",
-        "subtitle": "Continuing Folio A.01's funicular thrust surfaces and A.13's inverted-hanging concrete shells: a structural design study of how hyperbolic paraboloid (hypar) geometry uses straight timber plank rulings to form doubly curved 40 mm concrete umbrellas (12.0 m quadrant semi-span, 4.0 m rise), mapping Pucher's flat-projection membrane shear model (N_xy = 31.35 kN/m, σ_2 = -0.784 MPa) alongside cantilevered free-edge, valley-rib, and thin-shell buckling boundaries.",
+        "subtitle": "Continuing Folio A.01's funicular thrust surfaces and A.13's inverted-hanging shells: an explanation of how hyperbolic paraboloid (hypar) geometry uses straight timber rulings to form doubly curved 40 mm concrete umbrellas (12.0 m quadrant semi-span, 4.0 m rise), pairing Pucher's flat-projection membrane shear model (N_xy = 31.35 kN/m, σ_2 = -0.784 MPa) with free-edge, valley-rib, and buckling limits; not a design method.",
         "date_published": "2026-11-21",
-        "date_redated": "2026-11-21",
-        "current_edition": "REV 1.0",
-        "status_badge": "CANDELA HYPAR SHELL · REV 1.0",
+        "date_redated": "2026-12-25",
+        "current_edition": "REV 1.1",
+        "status_badge": "CANDELA HYPAR SHELL · REV 1.1",
         "primary_kernel": "skills/architecture/a14/verify_a14_candela_hypar.py",
         "governing_law": "z = (h / (a b)) x y · N_xy = (q_0 a b) / (2 h) · σ_1 = +N_xy / t · σ_2 = -N_xy / t · M_x = M_y = 0",
         "governing_law_latex": "z = \\frac{h}{a b}\\,x y, \\quad N_{xy} = \\frac{q_0 a b}{2 h}, \\\\ \\sigma_1 = +\\frac{N_{xy}}{t}, \\quad \\sigma_2 = -\\frac{N_{xy}}{t}, \\quad M_x = M_y = 0",
         "colophon": {
-          "identifier": "A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.0",
+          "identifier": "A.14 · Félix Candela Hypar Ruled Shells & Pucher Membrane Shear · REV 1.1",
           "kernels": "Doubly-Ruled Hypar Saddle · Pucher Flat-Projection Shear · 45-Degree Principal Arch-Tie Field",
           "benchmarks": "Model values (not measurements): a = b = 12.0 m · h = 4.0 m · t = 40.0 mm · q_0 = 1.741 kN/m² · N_xy = 31.35 kN/m · σ_2 = -0.784 MPa · λ_comp = 20.1 · 80.0% shell-field thickness saving vs 200 mm slab · Q_storm = 8.0 L/s (576 m²)",
           "bridge": "Continues A.01/A.13 · Idealized Pucher membrane shear vs. cantilevered free-edge & rib behavior"
@@ -3870,9 +3870,9 @@
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 03 31 00 / 03 38 00 · CONCRETE HYPAR DESIGN STUDY",
+          "division": "EXPLANATORY MODEL · IDEALIZED PUCHER HYPAR MECHANICS (NOT A DESIGN SPEC)",
           "title": "Doubly-Ruled Hyperbolic Paraboloid Umbrella Shell (40 mm Field Model)",
-          "body": "Analytical design study of an idealized 4-quadrant hyperbolic paraboloid umbrella (24.0 m by 24.0 m overall plan, a = b = 12.0 m quadrant semi-span, h = 4.0 m rise, 40.0 mm shell field thickness) using Pucher flat-projection membrane equilibrium. Model values only; omits slope-angle dead-weight amplification, cantilevered free-edge bending, valley ribs, reinforcement detailing, and creep buckling. Not an engineered structural drawing or construction plan.",
+          "body": "Explanatory mathematical model (not a design method; none of its numbers may be used on a real structure) of an idealized 4-quadrant hyperbolic paraboloid umbrella (24.0 m by 24.0 m plan, a = b = 12.0 m quadrant semi-span, h = 4.0 m rise, 40.0 mm field thickness) under Pucher flat-projection equilibrium. Omits slope-angle weight amplification, cantilevered free-edge bending, valley ribs, reinforcement, and creep buckling.",
           "meta": "References: Candela 1960 (DOI 10.14359/8024, 10.14359/8026) · Billington & Garlock 2010 (DOI 10.1061/(asce)st.1943-541x.0000144) · Wang et al. 2020 (DOI 10.1016/j.engstruct.2020.111156) · Model values, not measurements"
         },
         "sidenote_1": {
@@ -3886,15 +3886,21 @@
         "skill": {
           "filename": "candela-hypar-membrane-shear-SKILL.md",
           "name": "candela-hypar-membrane-shear",
-          "description": "AI-agnostic architectural and structural engineering skill for Félix Candela's doubly-ruled hyperbolic paraboloid (hypar) concrete shells, Pucher flat-projection membrane shear equilibrium, and idealized cantilever/rib bounds.",
+          "description": "AI-agnostic explanatory mechanics skill for Félix Candela's doubly-ruled hyperbolic paraboloid (hypar) concrete shells, Pucher flat-projection membrane shear, and cantilever/rib limits (not a design method).",
           "rules": [
-            "Define one quadrant of a hyperbolic paraboloid saddle as z(x, y) = (h / (a * b)) * x * y with twist parameter c = (a * b) / h.",
+            "This is an explanation of an idealized mathematical model, not a structural design method; none of its numbers may be used on a real structure. Define one hypar quadrant as z(x, y) = (h / (a * b)) * x * y with twist c = (a * b) / h.",
             "Compute Pucher flat-projection membrane shear resultant as N_xy = (q_0 * a * b) / (2 * h) under uniform projected gravity load q_0, noting omitted slope-angle weight amplification.",
             "Resolve 45-degree principal stresses as sigma_1 = +N_xy / t (tension) and sigma_2 = -N_xy / t (compression) in the idealized interior membrane model.",
             "Evaluate compressive margin lambda_comp = (0.45 * f_ck) / |sigma_2| alongside shell-field thickness savings relative to a 200 mm slab, and flag free-edge bending and buckling limits."
           ]
         },
         "revisions": [
+          {
+            "edition": "REV 1.1",
+            "date": "2026-12-25",
+            "summary": "REV 1.1 (Redated 2026-12-25): Grounding pass replacing design-study framing with explicit non-design boundaries, stating bibliographic-record scope (Pucher 1934 cited via Candela 1960), dropping uncited entries (Heyman 1995; Maxwell 1864) and unattributed praise, and unifying es-MX tú register.",
+            "opus": "Verification: all 10 cited DOIs re-checked on Crossref with zero retractions; equations and readouts recomputed offline by skills/architecture/a14/verify_a14_candela_hypar.py (with --planted-defect)."
+          },
           {
             "edition": "REV 1.0",
             "date": "2026-11-21",
@@ -4048,7 +4054,7 @@
         ],
         "lineage_mode": "CONTINUATION · Continues A.15 Cable Nets & the Force Density Method and A.01 Funicular Thrust Surfaces",
         "title": "Dynamic Relaxation: Letting a Cable Net Settle by Itself, and the Time-Step Limit That Keeps It Honest",
-        "subtitle": "Continuing A.15: the same 30 m model net is found a second way, by giving every knot a fictitious mass, letting the net swing and removing its energy until it stops. The result matches the direct solve (centre sag 1.974 m), and a closed-form limit, 0.2264 s at q = 10 kN/m and m = 1 t, says how large the time step may be.",
+        "subtitle": "Continuing A.15: the same 30 m model net is found a second way, by giving every knot a fictitious mass, letting the net swing and removing its energy until it stops. The result matches the direct solve (center sag 1.974 m), and a closed-form limit, 0.2264 s at q = 10 kN/m and m = 1 t, says how large the time step may be.",
         "date_published": "2026-11-29",
         "date_redated": "2026-11-29",
         "current_edition": "REV 1.0",
@@ -4059,7 +4065,7 @@
         "colophon": {
           "identifier": "A.16 · Dynamic Relaxation & Kinetic Damping · REV 1.0",
           "kernels": "Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit",
-          "benchmarks": "Model values (not measurements): L = 30.0 m · 10 × 10 bays (a = 3.0 m) · q = 10 kN/m · w = 0.30 kN/m² · m = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · centre sag 1.974 m · 231 steps with 30 restores · best viscous factor 0.22 needs 187 steps",
+          "benchmarks": "Model values (not measurements): L = 30.0 m · 10 × 10 bays (a = 3.0 m) · q = 10 kN/m · w = 0.30 kN/m² · m = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · center sag 1.974 m · 231 steps with 30 restores · best viscous factor 0.22 needs 187 steps",
           "bridge": "Continues A.15 · A solution method for the same linear model, not a design method"
         },
         "sliders": [
@@ -4082,8 +4088,8 @@
         ],
         "steps": [
           "Stage 1 (Settling Instead of Solving): Folio A.15 found the net's shape by solving linear equations. Dynamic relaxation finds the same shape by letting an imagined dynamic system move: each knot gets a fictitious mass, the out-of-balance force accelerates it, and energy is removed until nothing moves. Barnes (1999, DOI 10.1260/0266351991494722) describes numerical procedures based on dynamic relaxation with kinetic damping for the form finding and analysis of cable nets and grid shells; Veenendaal and Block (2012, DOI 10.1016/j.ijsolstr.2012.08.008) compare form-finding methods for general networks.",
-          "Stage 2 (The Update and Its Speed Limit): For the sag z of each free knot, the out-of-balance force is R = w a² − q (4 z − sum of the four neighbours). The folio's own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. The matrix D = q (4 I − neighbour sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, and the undamped update stays bounded only below Δt_max = 2 √(m / λ_max) = 0.2264 s for m = 1 t. The verifier finds λ_max by power iteration, matches the closed form, and shows growth at 1.02 times the limit.",
-          "Stage 3 (Stopping the Swing): With no energy removed, the net keeps swinging: the undamped run in the verifier had not settled after 3,000 steps. Kinetic damping watches the total kinetic energy; when it passes a peak, the folio's version goes back to the position where the fastest step began, sets every velocity to zero and lets go again. At Δt = 0.10 s this reaches a largest residual under 1e-9 kN in 231 steps with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the centre).",
+          "Stage 2 (The Update and Its Speed Limit): For the sag z of each free knot, the out-of-balance force is R = w a² − q (4 z − sum of the four neighbors). The folio's own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. The matrix D = q (4 I − neighbor sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, and the undamped update stays bounded only below Δt_max = 2 √(m / λ_max) = 0.2264 s for m = 1 t. The verifier finds λ_max by power iteration, matches the closed form, and shows growth at 1.02 times the limit.",
+          "Stage 3 (Stopping the Swing): With no energy removed, the net keeps swinging: the undamped run in the verifier had not settled after 3,000 steps. Kinetic damping watches the total kinetic energy; when it passes a peak, the folio's version goes back to the position where the fastest step began, sets every velocity to zero and lets go again. At Δt = 0.10 s this reaches a largest residual under 1e-9 kN in 231 steps with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the center).",
           "Stage 4 (What the Model Does Not Say): A viscous factor scanned in steps of 0.01 does better here: 0.22 needs 187 steps, but only because the scan was run; kinetic damping needed no tuning. Some larger kinetic steps fail in this implementation: Δt = 0.12 s still converges in 196 steps, but at 0.15 s and 0.20 s it did not reach the tolerance in 5,000 steps. The model is linear, so the direct solve is cheaper at this size. It leaves out cable stretch, wind, snow, ponding, connections and supports."
         ],
         "readouts": [
@@ -4096,7 +4102,7 @@
             "value": "0.44 × the Limit · Stable"
           },
           {
-            "label": "Converged Centre Sag (Same as A.15)",
+            "label": "Converged Center Sag (Same as A.15)",
             "value": "1.974 m (Sag / Span 1/15.2)"
           },
           {
@@ -4169,14 +4175,14 @@
         "title": "Bending-Active Elastic Timber Gridshells: Chebyshev Compass-Net Scissor Kinematics, Biaxial Forming Stress & Slip-Coupled Double-Layer Stiffening",
         "subtitle": "Continuing A.02 timber gridshells, A.09 active bending, A.13 shell buckling, and A.16 dynamic relaxation with an explanation of how thin stacked wood laths bend onto a curved dome while sliding freely and stiffen after shear blocks clamp the layers together, checked against two independent solvers while real timber limits remain open.",
         "date_published": "2026-12-01",
-        "date_redated": "2026-12-01",
-        "current_edition": "REV 1.0",
-        "status_badge": "ELASTIC GRIDSHELL · REV 1.0",
+        "date_redated": "2026-12-25",
+        "current_edition": "REV 1.1",
+        "status_badge": "ELASTIC GRIDSHELL · REV 1.1",
         "primary_kernel": "skills/architecture/a17/verify_a17_elastic_gridshell.py",
         "governing_law": "∂²γ/(∂u ∂v) = −(1/R²) sin γ · σ_biax,max = (E_0/2)(d/R + b |κ_g|_max) · (EI)_eff = 2 E_0 (I_1 + γ_eff A_1 a_sym²) · p_cr^act = γ_kd (4/R²) √(B_m D_eff)",
         "governing_law_latex": "\\frac{\\partial^2 \\gamma}{\\partial u\\,\\partial v} = -\\frac{1}{R^2}\\sin\\gamma, \\\\ \\sigma_{\\mathrm{biax,\\max}} = \\frac{E_0}{2}\\left(\\frac{d}{R} + b|\\kappa_g|_{\\max}\\right), \\\\ (EI)_{\\mathrm{eff}} = 2 E_0(I_1 + \\gamma_{\\mathrm{eff}} A_1 a_{\\mathrm{sym}}^2), \\\\ p_{\\mathrm{cr}}^{\\mathrm{act}} = \\gamma_{\\mathrm{kd}}\\frac{4}{R^2}\\sqrt{B_m D_{\\mathrm{eff}}}",
         "colophon": {
-          "identifier": "A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.0",
+          "identifier": "A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.1",
           "kernels": "3D Sphere Compass Net & Chebyshev Sine-Gordon PDE · Grid-Wide Biaxial Forming Stress · Double-Layer Interlayer-Slip Stiffening",
           "benchmarks": "Assumed model values (not measurements): R = 20.0 m · a = 0.50 m · 20 × 20 half-grid (19.18 m meridian span, 2.448 m crown rise) · 50 × 40 mm laths · γ_corner = 75.72° · σ_biax,max = 17.88 MPa ≤ 20.80 MPa (0.859 util; 17.80 MPa corner) · γ_eff = 0.8468 · (EI)_eff = 65.480 kN·m² (11.16× vs. 5.867 sliding) · SF = 5.30 vs. 1.59 unlocked",
           "bridge": "Continues A.02/A.09/A.13/A.16 · An explanation of an idealized spherical model, not a structural design method"
@@ -4250,6 +4256,12 @@
           ]
         },
         "revisions": [
+          {
+            "edition": "REV 1.1",
+            "date": "2026-12-25",
+            "summary": "REV 1.1 (Redated 2026-12-25): Grounding pass correcting two first-author given names in Act I (Lina Bouhaya; Michał Golański) against Crossref.",
+            "opus": "Verification: seven DOIs re-checked on Crossref (zero retractions); equations recomputed offline by skills/architecture/a17/verify_a17_elastic_gridshell.py."
+          },
           {
             "edition": "REV 1.0",
             "date": "2026-12-01",
@@ -6959,18 +6971,20 @@
         "pillar": "math",
         "category_code": "M",
         "title": "Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections",
-        "subtitle": "How Hermann Grassmann’s color-mixing laws compress spectra into three cone signals and create metamers, and how Riemannian line elements from Helmholtz, Schrödinger, and Stiles model curved hue paths while overestimating large intervals. Numbers shown are illustrative.",
+        "subtitle": "How Hermann Grassmann’s color-mixing laws compress spectra into three cone signals and create metamers, and how Riemannian line elements from Helmholtz, Schrödinger, and Stiles model curved hue paths while overestimating large intervals. Numbers shown are model values.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "RIEMANNIAN COLOR MATH · REV 1.1",
-        "primary_kernel": "tools/discovery/formal_proof_thermodynamic_landscape.py",
+        "primary_kernel": "skills/math/m08/verify_m08_riemannian_color_geodesic.py",
+        "kernel_verdict": "Partial: 3 of 4 readouts recomputed; card 4 states model scope",
+        "kernel_verdict_es": "Parcial: 3 de 4 lecturas recalculadas; la tarjeta 4 indica alcance",
         "governing_law": "Π_T: L²([380,780]) → ℝ³ · ds² = ∑ g_ij(x) dx^i dx^j (x ∈ ℝ³₊) · ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0",
         "governing_law_latex": "\\Pi_T : L^2([380,780]) \\to \\mathbb{R}^3, \\\\ ds^2 = \\sum g_{ij}(x)\\,dx^i dx^j \\;(x \\in \\mathbb{R}_+^3), \\\\ \\ddot{x}^k + \\Gamma^k_{ij} \\dot{x}^i \\dot{x}^j = 0",
         "colophon": {
           "identifier": "M.08 · Riemannian Color Manifold & Metamer Nullspace · CIE",
-          "kernels": "Weber–Fechner Metric · MacAdam Ellipses · Cohen–Kappauf Projector",
-          "benchmarks": "dim ker(Π_T) = ∞ · illustrative Δs_geo = 42.8, +9.4°, ΔE_00 = 0.18",
+          "kernels": "Weber–Fechner Metric · MacAdam Ellipses · Planck-Weighted Cohen–Kappauf Projector",
+          "benchmarks": "dim ker(Π_T) = ∞ (78 on 81 bands) · Δs_geo(0.50) = 42.80, +9.40°, Δs_met(3000 K) = 0.83",
           "bridge": "Schrödinger Geodesics ↔ A.07 Pigments & P.08 Thin-Film Optics"
         },
         "sliders": [
@@ -6993,32 +7007,32 @@
         ],
         "steps": [
           "Stage 1 (Grassmann Projection Π_T: L² → ℝ³): Positive reflectance ρ(λ) ∈ (0, 1] maps to cone signals x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ in ℝ³₊ (Grassmann 1853).",
-          "Stage 2 (Reflectance Projector): Weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits discrete reflectances ρ into a 3D fundamental component and metameric black (adapting Cohen & Kappauf 1982).",
-          "Stage 3 (Weber–Fechner Model Metric): Combining zero self-light offsets (c_k = 0 in Helmholtz 1891–1892) with Stiles’s (1946) Fechner weights yields model ds² = ∑ a_k (dx^k / x^k)².",
-          "Stage 4 (Log-Geodesics & Scale Caveat): Solving ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0 gives x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.4° illustrative); Bujack et al. (2022) show diminishing returns at large steps."
+          "Stage 2 (Reflectance Projector): Planck-weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits 81-band reflectances into a rank-3 fundamental and 78D metameric black (adapting Cohen & Kappauf 1982).",
+          "Stage 3 (Weber–Fechner Model Metric): Setting self-light offsets c_k = 0 (Helmholtz 1891–1892) with equal model fraction ω = 0.017 (a_k = 1/ω²) gives ds² = ∑ a_k (dx^k / x^k)².",
+          "Stage 4 (Log-Geodesics & Scale Caveat): Under the stated assumptions, x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.40° at t = 0.50); Bujack et al. (2022) show diminishing returns across large intervals (not yet unified in one metric)."
         ],
         "readouts": [
           {
             "label": "Geodesic Arc Length (model)",
-            "value": "Δs_geo = 42.8 at t = 0.50 (fixed illustrative)"
+            "value": "Δs_geo(0.50) = 42.80 (full = 85.60, model)"
           },
           {
             "label": "Chord vs. Geodesic Hue Shift (model)",
-            "value": "+9.4° for the flat chord (fixed illustrative)"
+            "value": "+9.40° at t = 0.50 (flat chord vs. log-arc)"
           },
           {
-            "label": "Near-Metamer Index (model)",
-            "value": "ΔE_00 = 0.18 at 6500 K (fixed illustrative)"
+            "label": "Illuminant Metamer Drift (model)",
+            "value": "Δs_met(6500 K) = 0.00 (6500 K match, model)"
           },
           {
             "label": "Model Geometry",
-            "value": "c_k = 0 Weber–Fechner metric (model, not a proof)"
+            "value": "c_k = 0 Weber–Fechner metric (flat log-cone model)"
           }
         ],
         "spec_plate": {
           "division": "MATHEMATICAL COLORIMETRY & DIFFERENTIAL GEOMETRY · TEACHING STUDY",
           "title": "Spectral Nullspace Projection & Weber–Fechner Geodesic Study",
-          "body": "Teaching study pairing Grassmann projection and Cohen–Kappauf metamer decomposition with closed-form geodesics under stated assumptions (c_k = 0). No spectral grid solver runs here; readouts are fixed illustrative text.",
+          "body": "Teaching study under the stated assumptions (c_k = 0, ω = 0.017, simulated 81-band Gaussian cones); psychophysical fit is untested and not verified here.",
           "meta": "Cited, not reproduced: Schrödinger 1920 (DOI 10.1002/andp.19203682202) · MacAdam 1942 (DOI 10.1364/JOSA.32.000247) · Bujack et al. 2022 (DOI 10.1073/pnas.2119753119)"
         },
         "sidenote_1": {
@@ -7027,23 +7041,23 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE M.08-B · COHEN–KAPPAUF PROJECTOR & METAMERISM",
-          "body": "Cohen & Kappauf (1982, DOI 10.2307/1422186) premultiply a radiant stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental metamer from metameric blacks. Weighting A into A_T applies orthogonal projection P_{A_T} to discrete reflectances, where shifting 6500 K to 3000 K may expose differences."
+          "body": "Cohen & Kappauf (1982, DOI 10.2307/1422186) premultiply a radiant stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental from metameric blacks. Weighting A into Planck A_T projects 81-band reflectances: a 6500 K blackbody metamer pair (Δs_met = 0.00) drifts to 0.83 at 3000 K."
         },
         "skill": {
           "filename": "riemannian-color-schrodinger-geodesic-SKILL.md",
           "name": "riemannian-color-schrodinger-geodesic",
           "description": "AI-agnostic colorimetry and differential-geometry skill for Grassmann projections, Cohen-Kappauf metamer projectors, MacAdam ellipses, Weber-Fechner geodesics, and non-Riemannian large-difference limits.",
           "rules": [
-            "Map reflectance rho(lambda) in [0, 1] to x_k = int S(lambda, T) rho(lambda) c_bar_k(lambda) d_lambda in R^3_{>=0} (strictly positive rho(lambda) in (0, 1] lands in R^3_+), keeping linear codomain R^3 distinct from R^3_+.",
-            "Use Cohen and Kappauf (1982) projector A(A^T A)^{-1}A^T on radiant stimuli, or weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T on discrete reflectances rho, to separate 3D fundamentals from metameric blacks.",
-            "Distinguish Helmholtz (1891-1892) self-light offsets c_k from Stiles (1946) unequal Fechner weights in model ds^2 = sum a_k (dx^k / x^k)^2, and note Bujack et al. (2022) diminishing returns at large color intervals."
+            "Map reflectance rho(lambda) in (0, 1] to x_k = sum_n S_norm(lambda_n, T) rho(lambda_n) c_bar_k(lambda_n) Delta_lambda in R^3_+ on the 81-band 380-780 nm grid, keeping linear codomain R^3 distinct from R^3_+.",
+            "Use Planck-weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T (adapting Cohen & Kappauf 1982) to split 81-band reflectances into a rank-3 fundamental and 78D metameric black.",
+            "Under the stated assumptions (c_k = 0 offsets, equal fraction omega = 0.017 vs. Stiles 1946 unequal weights, simulated Gaussian cones) in ds^2 = sum a_k (dx^k / x^k)^2, note the Bujack et al. (2022) large-interval scale caveat (not yet unified in one metric)."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The geodesic distance, the +9.4° chord hue shift and the ΔE_00 value are now labelled as illustrative model values, and the 'QED' verdict and the claim that geodesics eliminate the Abney effect are withdrawn. The metric ds² = ∑ a_k (dx^k/x^k)² is called a Helmholtz-type model, not the Fisher–Rao metric; the claim that color inspired Grassmann's exterior algebra, the invented 1853 scene, and the Cystic Fibrosis line in the Spanish block are removed.",
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. The geodesic distance, the +9.4° chord hue shift and the ΔE_00 value are now labeled as illustrative model values, and the 'QED' verdict and the claim that geodesics remove the Abney effect are withdrawn. The metric ds² = ∑ a_k (dx^k/x^k)² is called a Helmholtz-type model, not the Fisher–Rao metric; the claim that color inspired Grassmann's exterior algebra, the invented 1853 scene, and the Cystic Fibrosis line in the Spanish block are removed.",
             "opus": "Review: all DOIs checked in Crossref and the Scite index on 2026-11-14; Schrödinger 1920 and MacAdam 1942 found in Scite. No DOIs added."
           },
           {
@@ -7056,16 +7070,18 @@
         "volume": 4,
         "volume_code": "VOL. 04",
         "reading_time": "19 MIN READ",
-        "word_count": "4,300 WORDS",
+        "word_count": "4,100 WORDS",
         "scite": {
           "doi": "10.1002/andp.19203682202",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 103,
+          "fetched_on": "2026-12-25",
+          "citing_publications": 109,
+          "total_smart_citations": 21,
           "supporting": 0,
           "mentioning": 20,
           "contrasting": 0,
+          "unclassified": 1,
           "retracted": false,
-          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-11-21]: 0 retractions; 103 citing publications (0 supporting, 20 mentioning, 0 contrasting) for Schrödinger 1920 (DOI 10.1002/andp.19203682202). Counts describe that paper, not this folio."
+          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-12-25]: 0 retractions; 109 citing publications and 21 classified citation statements (0 supporting, 20 mentioning, 0 contrasting, 1 unclassified) for Schrödinger 1920 (DOI 10.1002/andp.19203682202). Counts describe that paper, not this folio."
         },
         "headline": "Why colors match indoors and clash outside",
         "headline_es": "Por qué un color combina en la tienda y afuera no"

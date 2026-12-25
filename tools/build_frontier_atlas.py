@@ -17,10 +17,10 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 import build_longform_folios as B  # noqa: E402
-from check_frontier_atlas import validate_atlas  # noqa: E402
+from check_frontier_atlas import SQUEEZE_UNITS_ES, validate_atlas  # noqa: E402
 
 ATLAS_DATE = "2026-12-01"
-ATLAS_MODIFIED = "2026-12-24"
+ATLAS_MODIFIED = "2026-12-25"
 CSS_FILE = "frontier-atlas.css"
 MODULE_FILE = "frontier-atlas.mjs"
 
@@ -100,8 +100,10 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
         )
         sq = n.get("squeeze")
         if sq:
-            sq_en = f"{sq['floor_value']} to {sq['ceiling_value']} ({sq['unit']})"
-            sq_es = f"{sq['floor_value']} a {sq['ceiling_value']} ({sq['unit']})"
+            unit_en = sq["unit"]
+            unit_es = SQUEEZE_UNITS_ES[unit_en]
+            sq_en = f"{sq['floor_value']} to {sq['ceiling_value']} ({unit_en})"
+            sq_es = f"{sq['floor_value']} a {sq['ceiling_value']} ({unit_es})"
         else:
             sq_en, sq_es = "—", "—"
         rows.append(
@@ -179,7 +181,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
   <section class="tp-hero fa-hero" aria-labelledby="fa-hero-title">
     <p class="tp-kicker">{_bi("span", f"Interactive Expedition Atlas · {n_nodes} Landmarks & Frontiers · {n_edges} Typed Links · {n_quests} Quest Paths", f"Atlas de expedición · {n_nodes} hitos y fronteras · {n_edges} vínculos tipados · {n_quests} rutas")}</p>
     {_bi("h1", "The Frontier Atlas: Math, Physics & What Search Opens", "Atlas de Fronteras: Matemáticas, Física y qué abre la búsqueda", "tp-h1", 'id="fa-hero-title"')}
-    {_bi("p", "A grounded topographic map of Informatico.ai's mathematical and physical frontiers. Explore where AI search and machine-checked tools make measurable headway, what each advance enables downstream, and where open barriers and failed attempts remain.", "Un mapa topográfico fundamentado de las fronteras matemáticas y físicas en Informatico.ai. Explora dónde la búsqueda por IA y la verificación en máquina logran avances medibles, qué habilita cada paso y dónde persisten barreras abiertas y callejones sin salida.", "tp-standfirst")}
+    {_bi("p", "Topographic map of Informatico.ai's mathematical and physical frontiers. Explore where AI search and machine-checked tools make measurable headway, what each step enables, and where open barriers and failed attempts remain.", "Mapa topográfico de las fronteras matemáticas y físicas en Informatico.ai. Explora dónde la búsqueda por IA y la verificación en máquina logran avances medibles, qué habilita cada paso y dónde persisten barreras abiertas y callejones sin salida.", "tp-standfirst")}
   </section>
 
   <aside class="fa-boundary" role="note" aria-labelledby="fa-boundary-title">
@@ -202,7 +204,7 @@ def render_atlas_page(catalog: dict, data: dict, data_sha256: str, lang: str = "
     </div>
 
     <div id="fa-app-root" class="fa-app-root">
-      <p class="fa-loading">{_bi("span", "Loading interactive Frontier Atlas from verified JSON...", "Cargando Atlas de Fronteras interactivo desde JSON verificado...")}</p>
+      <p class="fa-loading">{_bi("span", "Loading interactive Frontier Atlas...", "Cargando Atlas de Fronteras interactivo...")}</p>
     </div>
 
     <details class="fa-fallback-ledger">

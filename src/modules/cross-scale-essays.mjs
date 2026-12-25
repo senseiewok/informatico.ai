@@ -4509,6 +4509,220 @@ function initWaterBands(root) {
   render();
 }
 
+function initFractureFatigueSieve(root) {
+  const rInput = root.querySelector('[data-cs-input="notch_r"]');
+  const betaInput = root.querySelector('[data-cs-input="size_beta"]');
+  const sInput = root.querySelector('[data-cs-input="paris_s"]');
+  const uInput = root.querySelector('[data-cs-input="fed_u"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const ktCurve = root.querySelector("[data-ff-kt-curve]");
+  const ktDot = root.querySelector("[data-ff-kt-dot]");
+  const bzDot = root.querySelector("[data-ff-bz-dot]");
+  const parisCurve = root.querySelector("[data-ff-paris-curve]");
+  const parisDot = root.querySelector("[data-ff-paris-dot]");
+
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => {
+    reads[el.getAttribute("data-cs-read")] = el;
+  });
+
+  let knockout = false;
+
+  function clampNum(raw, lo, hi, fallback) {
+    const s = raw == null ? "" : String(raw).trim();
+    if (!s) return fallback;
+    const v = Number(s);
+    return Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
+  }
+
+  function feddersenY(u) {
+    if (u <= 0) return 1.0;
+    const c = Math.cos(0.5 * Math.PI * Math.min(0.70, u));
+    return Math.sqrt(1.0 / c);
+  }
+
+  function integrateParisM4(uMax, sScale) {
+    // Log-space composite Simpson over x = ln(a) from a_i = 0.10 to a_c = 1.00 (400 even steps)
+    const ai = 0.10;
+    const ac = 1.00;
+    const n = 400;
+    const x0 = Math.log(ai);
+    const x1 = Math.log(ac);
+    const h = (x1 - x0) / n;
+    const f = (x) => {
+      const a = Math.exp(x);
+      const u = uMax > 0 ? uMax * (a / ac) : 0.0;
+      const y = feddersenY(u);
+      return Math.exp(-x) / Math.pow(y, 4);
+    };
+    let acc = f(x0) + f(x1);
+    for (let k = 1; k < n; k += 1) {
+      acc += (k % 2 === 1 ? 4.0 : 2.0) * f(x0 + k * h);
+    }
+    return ((acc * h) / 3.0) / Math.pow(sScale, 4);
+  }
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const r = clampNum(rInput?.value, 0.5, 8.0, 4.0);
+    const beta = clampNum(betaInput?.value, 0.25, 15.0, 1.0);
+    const s = clampNum(sInput?.value, 0.80, 2.00, 1.25);
+    const uMax = clampNum(uInput?.value, 0.00, 0.70, 0.00);
+
+    const ktExact = 1.0 + 2.0 * r;
+    const ktShown = knockout ? 1.0 : ktExact;
+    const peakExact = 0.20 * ktExact;
+    const peakShown = 0.20 * ktShown;
+    const ktPass = peakShown <= 1.0 + 1e-12;
+
+    const bzExact = 1.0 / Math.sqrt(1.0 + beta);
+    const bzNaive = Math.min(1.0, 1.0 / Math.sqrt(beta));
+    const bzShown = knockout ? bzNaive : bzExact;
+    const bzDropPct = (bzExact / bzNaive - 1.0) * 100.0;
+    const bzPass = bzShown >= 0.80 - 1e-12;
+
+    const nfExact = integrateParisM4(uMax, s);
+    const relExact = nfExact / 9.0;
+    const relLin = 1.0 / s;
+    const relShown = knockout ? relLin : relExact;
+    const parisPass = relShown >= 0.50 - 1e-12;
+
+    // Zone 1 curve & dot
+    if (ktCurve) {
+      const pts = [];
+      for (let i = 0; i <= 30; i += 1) {
+        const rv = 0.5 + (i / 30.0) * 7.5;
+        const kx = 32.0 + ((rv - 0.5) / 7.5) * 228.0;
+        const ky = 250.0 - ((knockout ? 1.0 : (1.0 + 2.0 * rv)) / 18.0) * 202.0;
+        pts.push(`${kx.toFixed(1)},${ky.toFixed(1)}`);
+      }
+      ktCurve.setAttribute("points", pts.join(" "));
+    }
+    if (ktDot) {
+      const kx = 32.0 + ((r - 0.5) / 7.5) * 228.0;
+      const ky = 250.0 - (ktShown / 18.0) * 202.0;
+      ktDot.setAttribute("cx", kx.toFixed(1));
+      ktDot.setAttribute("cy", ky.toFixed(1));
+      ktDot.setAttribute("fill", ktPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Zone 2 Bažant dot (log10 beta in [-1, log10(16)])
+    if (bzDot) {
+      const logFrac = (Math.log10(beta) - (-1.0)) / (Math.log10(16.0) - (-1.0));
+      const bx = 304.0 + Math.min(1.0, Math.max(0.0, logFrac)) * 232.0;
+      const by = 128.0 - bzShown * 82.0;
+      bzDot.setAttribute("cx", bx.toFixed(1));
+      bzDot.setAttribute("cy", by.toFixed(1));
+      bzDot.setAttribute("fill", bzPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    // Zone 3 Paris curve & dot
+    const fedScale = integrateParisM4(uMax, 1.0) / 9.0;
+    if (parisCurve) {
+      const pts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const sv = 0.80 + (i / 48.0) * 1.20;
+        const px = 304.0 + ((sv - 0.80) / 1.20) * 232.0;
+        const lv = knockout ? Math.min(1.20, 1.0 / sv) : Math.min(1.20, fedScale / Math.pow(sv, 4));
+        const py = 276.0 - (lv / 1.20) * 88.0;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      parisCurve.setAttribute("points", pts.join(" "));
+    }
+    if (parisDot) {
+      const px = 304.0 + ((s - 0.80) / 1.20) * 232.0;
+      const py = 276.0 - (Math.min(1.20, relShown) / 1.20) * 88.0;
+      parisDot.setAttribute("cx", px.toFixed(1));
+      parisDot.setAttribute("cy", py.toFixed(1));
+      parisDot.setAttribute("fill", parisPass ? "var(--tp-verdigris)" : "var(--tp-minium)");
+    }
+
+    if (reads.notch_r) {
+      const tag = Math.abs(r - 1.0) < 0.01 ? (isEs ? " (círculo Kirsch)" : " (Kirsch circle)") : (Math.abs(r - 4.0) < 0.01 ? (isEs ? " (muesca 4:1)" : " (4:1 notch)") : "");
+      reads.notch_r.textContent = `${r.toFixed(1)}${tag}`;
+    }
+    if (reads.size_beta) {
+      const tag = Math.abs(beta - 1.0) < 0.01 ? (isEs ? " (cruce)" : " (crossover)") : "";
+      reads.size_beta.textContent = `${beta.toFixed(2)}${tag}`;
+    }
+    if (reads.paris_s) {
+      const pctLoad = Math.round((s - 1.0) * 100);
+      const tag = pctLoad === 0 ? "" : (isEs ? ` (${pctLoad > 0 ? "+" : ""}${pctLoad}% carga)` : ` (${pctLoad > 0 ? "+" : ""}${pctLoad}% load)`);
+      reads.paris_s.textContent = `${s.toFixed(2)}${tag}`;
+    }
+    if (reads.fed_u) {
+      reads.fed_u.textContent = uMax <= 1e-6
+        ? (isEs ? "0.00 (placa infinita)" : "0.00 (infinite plate)")
+        : `${uMax.toFixed(2)} (Y = ${feddersenY(uMax).toFixed(3)})`;
+    }
+
+    if (reads.kt_svg) {
+      reads.kt_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: K_t = 1.00 (oculta ${peakExact.toFixed(2)})` : `DEFECT: K_t = 1.00 (hides ${peakExact.toFixed(2)})`)
+        : `K_t = ${ktExact.toFixed(2)} · σ_max/σ_u = ${peakExact.toFixed(2)} (r = ${r.toFixed(1)})`;
+    }
+    if (reads.bz_svg) {
+      const bzDropStr = `${bzDropPct < 0 ? "−" : ""}${Math.abs(bzDropPct).toFixed(1)}%`;
+      reads.bz_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: ingenua = ${bzNaive.toFixed(4)} (oculta ${bzExact.toFixed(4)})` : `DEFECT: naive = ${bzNaive.toFixed(4)} (hides ${bzExact.toFixed(4)})`)
+        : `σ_N/f₀ = ${bzExact.toFixed(4)} (β = ${beta.toFixed(2)} · ${bzDropStr} vs min)`;
+    }
+    if (reads.paris_svg) {
+      reads.paris_svg.textContent = knockout
+        ? (isEs ? `DEFECTO: 1/s = ${(relLin * 100).toFixed(2)}% (oculta ${(relExact * 100).toFixed(2)}%)` : `DEFECT: 1/s = ${(relLin * 100).toFixed(2)}% (hides ${(relExact * 100).toFixed(2)}%)`)
+        : `${isEs ? "Vida" : "Life"} = ${(relExact * 100).toFixed(2)}% (s = ${s.toFixed(2)} · 2a_c/W = ${uMax.toFixed(2)})`;
+    }
+
+    if (reads.kt_gate) {
+      const pf = ktPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.kt_gate.textContent = knockout
+        ? (isEs ? `Nominal 0.20 (${pf} · pico real ${peakExact.toFixed(2)})` : `Nominal 0.20 (${pf} · true peak ${peakExact.toFixed(2)})`)
+        : `${peakExact.toFixed(2)} ${ktPass ? "≤" : ">"} 1.00 (${pf} · K_t = ${ktExact.toFixed(1)})`;
+    }
+    if (reads.bz_gate) {
+      const pf = bzPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.bz_gate.textContent = knockout
+        ? (isEs ? `Ingenua ${bzNaive.toFixed(4)} (${pf} · real ${bzExact.toFixed(4)})` : `Naive ${bzNaive.toFixed(4)} (${pf} · true ${bzExact.toFixed(4)})`)
+        : `${bzExact.toFixed(4)} ${bzPass ? "≥" : "<"} 0.80 (${pf} · ${isEs ? "ingenua" : "naive"} ${bzNaive.toFixed(4)})`;
+    }
+    if (reads.paris_gate) {
+      const pf = parisPass ? (isEs ? "PASA" : "PASS") : (isEs ? "FALLA" : "FAIL");
+      reads.paris_gate.textContent = knockout
+        ? (isEs ? `Lineal ${(relLin * 100).toFixed(2)}% (${pf} · real ${(relExact * 100).toFixed(2)}%)` : `Linear ${(relLin * 100).toFixed(2)}% (${pf} · true ${(relExact * 100).toFixed(2)}%)`)
+        : `${(relExact * 100).toFixed(2)}% ${parisPass ? "≥" : "<"} 50% (${pf} · N_f = ${nfExact.toFixed(2)})`;
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = isEs
+          ? `Defecto ingenuo activo: oculta pico Inglis ${peakExact.toFixed(2)}, cruce Bažant ${bzExact.toFixed(4)} y vida Paris ${(relExact * 100).toFixed(2)}%.`
+          : `Planted naive defect active: hides Inglis peak ${peakExact.toFixed(2)}, Bažant crossover ${bzExact.toFixed(4)}, and Paris life ${(relExact * 100).toFixed(2)}%.`;
+        statusEl.setAttribute("data-state", "defect");
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: r = ${r.toFixed(1)} da K_t = ${ktExact.toFixed(1)}; β = ${beta.toFixed(2)} da σ_N/f₀ = ${bzExact.toFixed(4)}; s = ${s.toFixed(2)} con 2a_c/W = ${uMax.toFixed(2)} da vida ${(relExact * 100).toFixed(2)}%.`
+          : `Live readout: r = ${r.toFixed(1)} gives K_t = ${ktExact.toFixed(1)}; β = ${beta.toFixed(2)} gives σ_N/f₀ = ${bzExact.toFixed(4)}; s = ${s.toFixed(2)} with 2a_c/W = ${uMax.toFixed(2)} gives ${(relExact * 100).toFixed(2)}% life.`;
+        statusEl.setAttribute("data-state", (ktPass && bzPass && parisPass) ? "pass" : "defect");
+      }
+    }
+  }
+
+  [rInput, betaInput, sInput, uInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -4537,6 +4751,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="gps_sky"]', initGpsSky);
   once('[data-cs-instrument="water_bands"]', initWaterBands);
   once("[data-cs-swipe]", initSwipeMap);
+  once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
 }
 
 if (typeof document !== "undefined") {

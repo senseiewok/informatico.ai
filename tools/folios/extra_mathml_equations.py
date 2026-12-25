@@ -160,6 +160,15 @@ EXTRA_EQUATIONS: dict[str, str] = {
     "q(u) = u(u − 1)(u − 2),   q_snap = 2 / (3√3)  (q_snap² = 4/27),   ΔΠ_snap = 2/3 + 1/12 = 3/4   |   q_exact(u; θ₀) = 2 u(u − 1)(u − 2) / [s_u s₀ (s₀ + s_u)]": (
         r"q(u) = u(u - 1)(u - 2), \quad q_{\mathrm{snap}} = \frac{2}{3\sqrt{3}}\;\left(q_{\mathrm{snap}}^2 = \frac{4}{27}\right), \quad \Delta\Pi_{\mathrm{snap}} = \frac{2}{3} + \frac{1}{12} = \frac{3}{4}, \\ q_{\mathrm{exact}}(u;\theta_0) = \frac{2 u(u - 1)(u - 2)}{s_u s_0 (s_0 + s_u)}"
     ),
+    "K_t(r) = 1 + 2r = 1 + 2√(a / ρ) ,    r = 1 ⇒ K_t = 3 ,    r = 4 ⇒ K_t = 9": (
+        r"K_t(r) = 1 + 2r = 1 + 2\sqrt{\frac{a}{\rho}}, \\ r = 1 \Longrightarrow K_t = 3, \quad r = 4 \Longrightarrow K_t = 9"
+    ),
+    "G / G_c = (σ / σ_0)² (a / a_0) ,    (σ_N / f_0)² = 1 / (1 + D / D_0) < min(1, D_0 / D)": (
+        r"\frac{G}{G_c} = \left(\frac{\sigma}{\sigma_0}\right)^2 \frac{a}{a_0}, \\ \left(\frac{\sigma_N}{f_0}\right)^2 = \frac{1}{1 + D / D_0} < \min\left(1,\, \frac{D_0}{D}\right)"
+    ),
+    "N_f / N_ref,4 = (1 / s⁴) (1 / a_i − 1 / a_c) ,    Y_Fed(u) = √sec(π u / 2) ,    u = 2a / W ≤ 0.70": (
+        r"\frac{N_f}{N_{\mathrm{ref},4}} = \frac{1}{s^4}\left(\frac{1}{a_i} - \frac{1}{a_c}\right), \\ Y_{\mathrm{Fed}}(u) = \sqrt{\sec\left(\frac{\pi u}{2}\right)}, \quad u = \frac{2a}{W} \le 0.70"
+    ),
 
     # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------
     "d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g": (

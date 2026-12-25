@@ -245,4 +245,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "A hiker on a mountain beside two pressure tubes. At the sea both read 1013 hectopascals. As the hiker climbs, the formula's tube falls and the code's tube rises.",
         "aria_es": "Un caminante en una montaña junto a dos tubos de presión. Al nivel del mar los dos marcan 1013 hectopascales. Cuando el caminante sube, el tubo de la fórmula baja y el del código sube.",
     },
+    "fracture-size-effect-fatigue-sieve": {
+        "archetype": "comparator",
+        "kicker_en": "Fracture & Fatigue · Size Effect & Fourth-Power Cliff",
+        "kicker_es": "Fractura y Fatiga · Efecto de Escala y Cuarta Potencia",
+        "title_en": "Scale Up a Cracked Beam or Add 25% Load — Watch Strength & Life Drop",
+        "title_es": "Agranda la Viga o Sube 25% la Carga — Mira Caer Resistencia y Vida",
+        "prompt_en": "Switch between notch concentration, Bažant Type-2 size effect, and Paris m = 4 fatigue life to compare exact nonlinear bounds against naive flat or linear rules.",
+        "prompt_es": "Alterna entre concentración en muesca, efecto de escala Tipo 2 de Bažant y fatiga Paris m = 4 para comparar las cotas exactas contra reglas ingenuas.",
+        "aria_en": "Interactive fracture and fatigue comparator contrasting Inglis notch concentration, Bažant Type-2 size effect, and Paris fourth-power life against naive scaling.",
+        "aria_es": "Comparador interactivo de fractura y fatiga entre concentración de Inglis, efecto de escala Tipo 2 de Bažant y vida de Paris a la cuarta potencia.",
+    },
 }

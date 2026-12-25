@@ -6,7 +6,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ---
 # Bending-Active Elastic Timber Gridshells: Chebyshev Compass-Net Scissor Kinematics, Biaxial Forming Stress & Slip-Coupled Double-Layer Stiffening (Folio A.17)
 
-A plain-text companion to the essay at https://informatico.ai/architecture/a17/ (`A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.0`, `REV 1.0`, redated `2026-12-01`).
+A plain-text companion to the essay at https://informatico.ai/architecture/a17/ (`A.17 · Bending-Active Elastic Timber Gridshells & Slip-Coupled Stiffening · REV 1.1`, `REV 1.1`, redated `2026-12-25`).
 
 ## The governing relation
 `∂²γ/(∂u ∂v) = −(1/R²) sin γ · σ_biax,max = (E_0/2)(d/R + b |κ_g|_max) · (EI)_eff = 2 E_0 (I_1 + γ_eff A_1 a_sym²) · p_cr^act = γ_kd (4/R²) √(B_m D_eff)`

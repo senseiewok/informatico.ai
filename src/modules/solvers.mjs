@@ -2785,6 +2785,7 @@ export function initPlateSolvers(scope = document) {
   const mathClauseInput = document.getElementById("tp-math-clause");
   if (mathPrimeInput && mathClauseInput && mathPrimeInput.dataset.bound !== "true") {
     mathPrimeInput.dataset.bound = "true";
+    let m08RefPair = null;
     const updateMath = () => {
       const slug = getActiveSlug() || "m01";
       const p0 = parseFloat(mathPrimeInput.value);
@@ -2804,7 +2805,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m08: [" K", "t = "], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -3200,6 +3201,171 @@ export function initPlateSolvers(scope = document) {
         if (qedOut) qedOut.textContent = "Fixed Text · h_G² / 2 ≤ λ_2 ≤ 2 h_G (classical; analogy only)";
         if (qedBox) qedBox.setAttribute("data-alert", "false");
         syncSvgStageTelemetry("m02", `${r0} · E_IH·ln T = ${eLog}`);
+        return;
+      }
+
+      if (slug === "m08") {
+        // Folio M.08: Planck-weighted Cohen-Kappauf metamer projection & Weber-Fechner (c_k = 0) log-geodesic.
+        const tK = Math.max(2700, Math.min(9500, Math.round((Number.isFinite(p0) ? p0 : 6500) / 100) * 100));
+        const tGeo = Math.max(0.0, Math.min(1.0, Math.round((Number.isFinite(p1) ? p1 : 0.5) * 50) / 50));
+        const fmtHalfUp = (val, dec) => {
+          const factor = Math.pow(10, dec);
+          const absScaled = Math.floor(Math.abs(val) * factor + 0.5 + 1e-12) / factor;
+          const signed = val < 0 && absScaled > 0 ? -absScaled : absScaled;
+          return signed.toFixed(dec);
+        };
+        const tStr = fmtHalfUp(tGeo, 2);
+        if (pLabel) pLabel.textContent = `${tK} K`;
+        if (cLabel) cLabel.textContent = `t = ${tStr}`;
+        if (inlineP) {
+          const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+          const isEs = docLang.startsWith("es");
+          inlineP.textContent = isEs
+            ? `Temperatura de cuerpo negro = ${tK} K`
+            : `Illuminant Blackbody Temp = ${tK} K`;
+          inlineP.setAttribute("aria-valuenow", String(tK));
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Temperatura de cuerpo negro del iluminante igual a ${tK} kelvin`
+              : `Illuminant blackbody temperature equals ${tK} kelvin`
+          );
+        }
+
+        const x0 = [0.19, 0.20, 0.64];
+        const x1 = [0.63, 0.09, 0.52];
+        const omega = 0.017;
+        const aK = 1.0 / (omega * omega);
+        const lr0 = Math.log(x1[0] / x0[0]);
+        const lr1 = Math.log(x1[1] / x0[1]);
+        const lr2 = Math.log(x1[2] / x0[2]);
+        const dsFull = Math.sqrt(aK * (lr0 * lr0 + lr1 * lr1 + lr2 * lr2));
+        const dsAtT = tGeo * dsFull;
+        const xGeo = [
+          Math.pow(x0[0], 1.0 - tGeo) * Math.pow(x1[0], tGeo),
+          Math.pow(x0[1], 1.0 - tGeo) * Math.pow(x1[1], tGeo),
+          Math.pow(x0[2], 1.0 - tGeo) * Math.pow(x1[2], tGeo),
+        ];
+        const xChd = [
+          (1.0 - tGeo) * x0[0] + tGeo * x1[0],
+          (1.0 - tGeo) * x0[1] + tGeo * x1[1],
+          (1.0 - tGeo) * x0[2] + tGeo * x1[2],
+        ];
+        const chromAng = (pt) => {
+          const s = pt[0] + pt[1] + pt[2];
+          return (Math.atan2(pt[1] / s - 1.0 / 3.0, pt[0] / s - 1.0 / 3.0) * 180.0) / Math.PI;
+        };
+        const rawDiff = chromAng(xChd) - chromAng(xGeo);
+        const hueShift = ((((rawDiff + 180.0) % 360.0) + 360.0) % 360.0) - 180.0;
+
+        // 81-band (380..780 nm, 5 nm) Planck-weighted 6500 K blackbody metamer drift
+        const c2 = 1.438776877e7;
+        const buildAT = (tk) => {
+          const num560 = Math.expm1(c2 / (560.0 * tk));
+          const rows = new Array(81);
+          for (let n = 0; n < 81; n += 1) {
+            const lam = 380.0 + 5.0 * n;
+            const sNorm = Math.pow(560.0 / lam, 5) * (num560 / Math.expm1(c2 / (lam * tk)));
+            const w = sNorm * 5.0;
+            const sC = Math.exp(-0.5 * Math.pow((lam - 445.0) / 22.0, 2));
+            const mC = Math.exp(-0.5 * Math.pow((lam - 540.0) / 32.0, 2));
+            const lC = Math.exp(-0.5 * Math.pow((lam - 570.0) / 36.0, 2)) + 0.18 * Math.exp(-0.5 * Math.pow((lam - 445.0) / 20.0, 2));
+            rows[n] = [w * lC, w * mC, w * sC];
+          }
+          return rows;
+        };
+        if (!m08RefPair) {
+          const a6500 = buildAT(6500.0);
+          const g6 = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+          for (let n = 0; n < 81; n += 1) {
+            for (let p = 0; p < 3; p += 1) {
+              for (let q = 0; q < 3; q += 1) g6[p][q] += a6500[n][p] * a6500[n][q];
+            }
+          }
+          const det6 = g6[0][0] * (g6[1][1] * g6[2][2] - g6[1][2] * g6[2][1])
+            - g6[0][1] * (g6[1][0] * g6[2][2] - g6[1][2] * g6[2][0])
+            + g6[0][2] * (g6[1][0] * g6[2][1] - g6[1][1] * g6[2][0]);
+          const inv6 = [
+            [(g6[1][1] * g6[2][2] - g6[1][2] * g6[2][1]) / det6, (g6[0][2] * g6[2][1] - g6[0][1] * g6[2][2]) / det6, (g6[0][1] * g6[1][2] - g6[0][2] * g6[1][1]) / det6],
+            [(g6[1][2] * g6[2][0] - g6[1][0] * g6[2][2]) / det6, (g6[0][0] * g6[2][2] - g6[0][2] * g6[2][0]) / det6, (g6[0][2] * g6[1][0] - g6[0][0] * g6[1][2]) / det6],
+            [(g6[1][0] * g6[2][1] - g6[1][1] * g6[2][0]) / det6, (g6[0][1] * g6[2][0] - g6[0][0] * g6[2][1]) / det6, (g6[0][0] * g6[1][1] - g6[0][1] * g6[1][0]) / det6],
+          ];
+          const delta = new Array(81);
+          const cDelta = [0, 0, 0];
+          for (let n = 0; n < 81; n += 1) {
+            delta[n] = 0.14 * Math.sin((2.0 * Math.PI * n) / 16.0) + 0.09 * Math.cos((2.0 * Math.PI * n) / 9.0);
+            cDelta[0] += a6500[n][0] * delta[n];
+            cDelta[1] += a6500[n][1] * delta[n];
+            cDelta[2] += a6500[n][2] * delta[n];
+          }
+          const wDelta = [
+            inv6[0][0] * cDelta[0] + inv6[0][1] * cDelta[1] + inv6[0][2] * cDelta[2],
+            inv6[1][0] * cDelta[0] + inv6[1][1] * cDelta[1] + inv6[1][2] * cDelta[2],
+            inv6[2][0] * cDelta[0] + inv6[2][1] * cDelta[1] + inv6[2][2] * cDelta[2],
+          ];
+          const rho1 = new Array(81);
+          const rho2 = new Array(81);
+          for (let n = 0; n < 81; n += 1) {
+            const r1 = 0.50 + 0.12 * Math.sin((2.0 * Math.PI * n) / 80.0);
+            const b6 = delta[n] - (a6500[n][0] * wDelta[0] + a6500[n][1] * wDelta[1] + a6500[n][2] * wDelta[2]);
+            rho1[n] = r1;
+            rho2[n] = r1 + b6;
+          }
+          m08RefPair = { a6500, rho1, rho2 };
+        }
+        const aT = tK === 6500 ? m08RefPair.a6500 : buildAT(tK);
+        const c1 = [0, 0, 0];
+        const c2s = [0, 0, 0];
+        for (let n = 0; n < 81; n += 1) {
+          const r1 = m08RefPair.rho1[n];
+          const r2 = m08RefPair.rho2[n];
+          c1[0] += aT[n][0] * r1; c1[1] += aT[n][1] * r1; c1[2] += aT[n][2] * r1;
+          c2s[0] += aT[n][0] * r2; c2s[1] += aT[n][1] * r2; c2s[2] += aT[n][2] * r2;
+        }
+        const ml0 = Math.log(c2s[0] / c1[0]);
+        const ml1 = Math.log(c2s[1] / c1[1]);
+        const ml2 = Math.log(c2s[2] / c1[2]);
+        const dsMet = Math.sqrt(aK * (ml0 * ml0 + ml1 * ml1 + ml2 * ml2));
+
+        const hueAbsStr = fmtHalfUp(Math.abs(hueShift), 2);
+        const signPrefix = hueShift < 0.0 && hueAbsStr !== "0.00" ? "−" : "+";
+        const dsTStr = fmtHalfUp(dsAtT, 2);
+        const dsFullStr = fmtHalfUp(dsFull, 2);
+        const dsMetStr = fmtHalfUp(dsMet, 2);
+        const matchNote = tK === 6500 ? "6500 K match" : "shifted lamp";
+
+        const r0 = `Δs_geo(${tStr}) = ${dsTStr} (full = ${dsFullStr}, model)`;
+        const r1 = `${signPrefix}${hueAbsStr}° at t = ${tStr} (flat chord vs. log-arc)`;
+        const r2 = `Δs_met(${tK} K) = ${dsMetStr} (${matchNote}, model)`;
+        const r3 = "c_k = 0 Weber–Fechner metric (flat log-cone model)";
+        if (barrierOut) barrierOut.textContent = r0;
+        if (fluxOut) fluxOut.textContent = r1;
+        if (ethOut) ethOut.textContent = r2;
+        if (qedOut) qedOut.textContent = r3;
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const geoDot = document.getElementById("tp-m08-geo-dot");
+        if (geoDot) {
+          const omt = 1.0 - tGeo;
+          const bx = omt * omt * 115.0 + 2.0 * omt * tGeo * 195.0 + tGeo * tGeo * 295.0;
+          const by = omt * omt * 148.0 + 2.0 * omt * tGeo * 72.0 + tGeo * tGeo * 112.0;
+          geoDot.setAttribute("cx", fmtHalfUp(bx, 1));
+          geoDot.setAttribute("cy", fmtHalfUp(by, 1));
+        }
+        const deText = document.getElementById("tp-m08-de-text");
+        if (deText) {
+          deText.textContent = `Δs_geo(${tStr}) = ${dsTStr} · Chord Shift ${signPrefix}${hueAbsStr}° (Model)`;
+        }
+        const illumText = document.getElementById("tp-m08-illum-text");
+        if (illumText) {
+          illumText.textContent = `Planck T_illum = ${tK} K · Δs_met = ${dsMetStr} · dim ker(Π_T) = ∞`;
+        }
+        const metWave = document.getElementById("tp-m08-metamer-wave");
+        if (metWave) {
+          const sw = Math.min(2.9, 2.0 + dsMet * 0.65);
+          metWave.setAttribute("stroke-width", fmtHalfUp(sw, 2));
+        }
+        syncSvgStageTelemetry("m08", `T = ${tK} K · ${r0} · ${signPrefix}${hueAbsStr}° · Δs_met = ${dsMetStr}`);
         return;
       }
 
@@ -3779,7 +3945,7 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

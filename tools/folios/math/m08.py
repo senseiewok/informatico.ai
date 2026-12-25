@@ -6,6 +6,25 @@ SLUG = 'm08'
 
 PILLAR = 'math'
 
+_SCITE = {
+    'doi': '10.1002/andp.19203682202',
+    'fetched_on': '2026-12-25',
+    'citing_publications': 109,
+    'total_smart_citations': 21,
+    'supporting': 0,
+    'mentioning': 20,
+    'contrasting': 0,
+    'unclassified': 1,
+    'retracted': False,
+    'summary': (
+        'Scite index [observed: Scite ML citation classification, accessed '
+        '2026-12-25]: 0 retractions; 109 citing publications and 21 classified '
+        'citation statements (0 supporting, 20 mentioning, 0 contrasting, 1 '
+        'unclassified) for Schrödinger 1920 (DOI 10.1002/andp.19203682202). '
+        'Counts describe that paper, not this folio.'
+    ),
+}
+
 FOLIO = {'folio_id': 'M.08',
  'slug': 'm08',
  'pillar': 'math',
@@ -15,18 +34,20 @@ FOLIO = {'folio_id': 'M.08',
  'subtitle': 'How Hermann Grassmann’s color-mixing laws compress spectra into three cone signals '
              'and create metamers, and how Riemannian line elements from Helmholtz, Schrödinger, '
              'and Stiles model curved hue paths while overestimating large intervals. Numbers '
-             'shown are illustrative.',
+             'shown are model values.',
  'date_published': '2026-11-02',
  'date_redated': '2026-11-14',
  'current_edition': 'REV 1.1',
  'status_badge': 'RIEMANNIAN COLOR MATH · REV 1.1',
- 'primary_kernel': 'tools/discovery/formal_proof_thermodynamic_landscape.py',
+ 'primary_kernel': 'skills/math/m08/verify_m08_riemannian_color_geodesic.py',
+ 'kernel_verdict': 'Partial: 3 of 4 readouts recomputed; card 4 states model scope',
+ 'kernel_verdict_es': 'Parcial: 3 de 4 lecturas recalculadas; la tarjeta 4 indica alcance',
  'governing_law': 'Π_T: L²([380,780]) → ℝ³ · ds² = ∑ g_ij(x) dx^i dx^j (x ∈ ℝ³₊) · ẍ^k + Γ^k_ij '
                   'ẋ^i ẋ^j = 0',
  'governing_law_latex': r"\Pi_T : L^2([380,780]) \to \mathbb{R}^3, \\ ds^2 = \sum g_{ij}(x)\,dx^i dx^j \;(x \in \mathbb{R}_+^3), \\ \ddot{x}^k + \Gamma^k_{ij} \dot{x}^i \dot{x}^j = 0",
  'colophon': {'identifier': 'M.08 · Riemannian Color Manifold & Metamer Nullspace · CIE',
-              'kernels': 'Weber–Fechner Metric · MacAdam Ellipses · Cohen–Kappauf Projector',
-              'benchmarks': 'dim ker(Π_T) = ∞ · illustrative Δs_geo = 42.8, +9.4°, ΔE_00 = 0.18',
+              'kernels': 'Weber–Fechner Metric · MacAdam Ellipses · Planck-Weighted Cohen–Kappauf Projector',
+              'benchmarks': 'dim ker(Π_T) = ∞ (78 on 81 bands) · Δs_geo(0.50) = 42.80, +9.40°, Δs_met(3000 K) = 0.83',
               'bridge': 'Schrödinger Geodesics ↔ A.07 Pigments & P.08 Thin-Film Optics'},
  'sliders': [{'label': 'Illuminant Blackbody Temp (T_illum)',
               'min': 2700,
@@ -42,29 +63,28 @@ FOLIO = {'folio_id': 'M.08',
               'unit': 't = '}],
  'steps': ['Stage 1 (Grassmann Projection Π_T: L² → ℝ³): Positive reflectance ρ(λ) ∈ (0, 1] maps '
            'to cone signals x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ in ℝ³₊ (Grassmann 1853).',
-           'Stage 2 (Reflectance Projector): Weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits '
-           'discrete reflectances ρ into a 3D fundamental component and metameric black (adapting '
-           'Cohen & Kappauf 1982).',
-           'Stage 3 (Weber–Fechner Model Metric): Combining zero self-light offsets (c_k = 0 in '
-           'Helmholtz 1891–1892) with Stiles’s (1946) Fechner weights yields model ds² = ∑ a_k '
+           'Stage 2 (Reflectance Projector): Planck-weighted P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ splits '
+           '81-band reflectances into a rank-3 fundamental and 78D metameric black (adapting Cohen & '
+           'Kappauf 1982).',
+           'Stage 3 (Weber–Fechner Model Metric): Setting self-light offsets c_k = 0 (Helmholtz '
+           '1891–1892) with equal model fraction ω = 0.017 (a_k = 1/ω²) gives ds² = ∑ a_k '
            '(dx^k / x^k)².',
-           'Stage 4 (Log-Geodesics & Scale Caveat): Solving ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0 gives '
-           'x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.4° illustrative); Bujack et al. (2022) show '
-           'diminishing returns at large steps.'],
+           'Stage 4 (Log-Geodesics & Scale Caveat): Under the stated assumptions, x^k(t) = '
+           'x^k(0)^(1−t) x^k(1)^t (+9.40° at t = 0.50); Bujack et al. (2022) show diminishing '
+           'returns across large intervals (not yet unified in one metric).'],
  'readouts': [{'label': 'Geodesic Arc Length (model)',
-               'value': 'Δs_geo = 42.8 at t = 0.50 (fixed illustrative)'},
+               'value': 'Δs_geo(0.50) = 42.80 (full = 85.60, model)'},
               {'label': 'Chord vs. Geodesic Hue Shift (model)',
-               'value': '+9.4° for the flat chord (fixed illustrative)'},
-              {'label': 'Near-Metamer Index (model)',
-               'value': 'ΔE_00 = 0.18 at 6500 K (fixed illustrative)'},
+               'value': '+9.40° at t = 0.50 (flat chord vs. log-arc)'},
+              {'label': 'Illuminant Metamer Drift (model)',
+               'value': 'Δs_met(6500 K) = 0.00 (6500 K match, model)'},
               {'label': 'Model Geometry',
-               'value': 'c_k = 0 Weber–Fechner metric (model, not a proof)'}],
+               'value': 'c_k = 0 Weber–Fechner metric (flat log-cone model)'}],
  'spec_plate': {'division': 'MATHEMATICAL COLORIMETRY & DIFFERENTIAL GEOMETRY · TEACHING STUDY',
                 'title': 'Spectral Nullspace Projection & Weber–Fechner Geodesic Study',
-                'body': 'Teaching study pairing Grassmann projection and Cohen–Kappauf metamer '
-                        'decomposition with closed-form geodesics under stated assumptions (c_k = '
-                        '0). No spectral grid solver runs here; readouts are fixed illustrative '
-                        'text.',
+                'body': 'Teaching study under the stated assumptions (c_k = 0, ω = 0.017, '
+                        'simulated 81-band Gaussian cones); psychophysical fit is untested and '
+                        'not verified here.',
                 'meta': 'Cited, not reproduced: Schrödinger 1920 (DOI 10.1002/andp.19203682202) · '
                         'MacAdam 1942 (DOI 10.1364/JOSA.32.000247) · Bujack et al. 2022 (DOI '
                         '10.1073/pnas.2119753119)'},
@@ -76,30 +96,30 @@ FOLIO = {'folio_id': 'M.08',
                         '10.1007/s00407-023-00317-x).'},
  'sidenote_2': {'kicker': 'SIDENOTE M.08-B · COHEN–KAPPAUF PROJECTOR & METAMERISM',
                 'body': 'Cohen & Kappauf (1982, DOI 10.2307/1422186) premultiply a radiant '
-                        'stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental metamer from '
-                        'metameric blacks. Weighting A into A_T applies orthogonal projection '
-                        'P_{A_T} to discrete reflectances, where shifting 6500 K to 3000 K may '
-                        'expose differences.'},
+                        'stimulus by A(AᵀA)⁻¹Aᵀ to isolate its 3D fundamental from metameric '
+                        'blacks. Weighting A into Planck A_T projects 81-band reflectances: a '
+                        '6500 K blackbody metamer pair (Δs_met = 0.00) drifts to 0.83 at 3000 K.'},
  'skill': {'filename': 'riemannian-color-schrodinger-geodesic-SKILL.md',
            'name': 'riemannian-color-schrodinger-geodesic',
            'description': 'AI-agnostic colorimetry and differential-geometry skill for Grassmann '
                           'projections, Cohen-Kappauf metamer projectors, MacAdam ellipses, '
                           'Weber-Fechner geodesics, and non-Riemannian large-difference limits.',
-           'rules': ['Map reflectance rho(lambda) in [0, 1] to x_k = int S(lambda, T) rho(lambda) '
-                     'c_bar_k(lambda) d_lambda in R^3_{>=0} (strictly positive rho(lambda) in (0, '
-                     '1] lands in R^3_+), keeping linear codomain R^3 distinct from R^3_+.',
-                     'Use Cohen and Kappauf (1982) projector A(A^T A)^{-1}A^T on radiant stimuli, '
-                     'or weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T on discrete reflectances '
-                     'rho, to separate 3D fundamentals from metameric blacks.',
-                     'Distinguish Helmholtz (1891-1892) self-light offsets c_k from Stiles (1946) '
-                     'unequal Fechner weights in model ds^2 = sum a_k (dx^k / x^k)^2, and note '
-                     'Bujack et al. (2022) diminishing returns at large color intervals.']},
+           'rules': ['Map reflectance rho(lambda) in (0, 1] to x_k = sum_n S_norm(lambda_n, T) '
+                     'rho(lambda_n) c_bar_k(lambda_n) Delta_lambda in R^3_+ on the 81-band '
+                     '380-780 nm grid, keeping linear codomain R^3 distinct from R^3_+.',
+                     'Use Planck-weighted P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T (adapting Cohen & '
+                     'Kappauf 1982) to split 81-band reflectances into a rank-3 fundamental and '
+                     '78D metameric black.',
+                     'Under the stated assumptions (c_k = 0 offsets, equal fraction omega = 0.017 '
+                     'vs. Stiles 1946 unequal weights, simulated Gaussian cones) in ds^2 = sum '
+                     'a_k (dx^k / x^k)^2, note the Bujack et al. (2022) large-interval scale '
+                     'caveat (not yet unified in one metric).']},
  'revisions': [{'edition': 'REV 1.1',
                 'date': '2026-11-14',
                 'summary': 'REV 1.1 (Redated 2026-11-14): Grounding revision. The geodesic '
                            'distance, the +9.4° chord hue shift and the ΔE_00 value are now '
-                           "labelled as illustrative model values, and the 'QED' verdict and the "
-                           'claim that geodesics eliminate the Abney effect are withdrawn. The '
+                           "labeled as illustrative model values, and the 'QED' verdict and the "
+                           'claim that geodesics remove the Abney effect are withdrawn. The '
                            'metric ds² = ∑ a_k (dx^k/x^k)² is called a Helmholtz-type model, not '
                            "the Fisher–Rao metric; the claim that color inspired Grassmann's "
                            'exterior algebra, the invented 1853 scene, and the Cystic Fibrosis '
@@ -120,32 +140,12 @@ FOLIO = {'folio_id': 'M.08',
  'volume': 4,
  'volume_code': 'VOL. 04',
  'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
- 'scite': {'doi': '10.1002/andp.19203682202',
-           'fetched_on': '2026-11-21',
-           'citing_publications': 103,
-           'supporting': 0,
-           'mentioning': 20,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index [observed: Scite ML citation classification, accessed '
-                      '2026-11-21]: 0 retractions; 103 citing publications (0 supporting, 20 '
-                      'mentioning, 0 contrasting) for Schrödinger 1920 (DOI '
-                      '10.1002/andp.19203682202). Counts describe that paper, not this folio.'}}
+ 'word_count': '4,100 WORDS',
+ 'scite': _SCITE}
 
 LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
- 'scite': {'doi': '10.1002/andp.19203682202',
-           'fetched_on': '2026-11-21',
-           'citing_publications': 103,
-           'supporting': 0,
-           'mentioning': 20,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite index [observed: Scite ML citation classification, accessed '
-                      '2026-11-21]: 0 retractions; 103 citing publications (0 supporting, 20 '
-                      'mentioning, 0 contrasting) for Schrödinger 1920 (DOI '
-                      '10.1002/andp.19203682202). Counts describe that paper, not this folio.'},
+ 'word_count': '4,100 WORDS',
+ 'scite': _SCITE,
  'act1_title': "Act I — From Hermann Grassmann's Laws of Color Mixing to Erwin Schrödinger's "
                'Riemannian Color Metrics',
  'act1_dropcap': 'In 1853 Hermann Grassmann, a teacher in Stettin, published a study on color '
@@ -171,23 +171,20 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                       'and blue values do not look equally spaced to a human observer, and '
                       'straight digital blends might drift in hue. Curved threshold models suggest '
                       'why local steps bend, with one important caveat at large intervals.',
- 'act1_body': 'Projecting an infinite-dimensional wave space onto three signals leaves an '
-              'infinite-dimensional nullspace, so distinct spectra match whenever their difference '
-              'lies in that kernel (Grassmann 1853, DOI 10.1002/andp.18531650505). In 1920, '
-              'Schrödinger distinguished affine matching ("lower color metric") from a Riemannian '
-              'line element ("higher color metric") anchored in just-noticeable steps (DOI '
-              '10.1002/andp.19203682202; Roberti & Peruzzi 2023, DOI 10.1007/s00407-023-00317-x). '
-              'In 1942, David L. MacAdam recorded over 25,000 trials for one observer at 15 '
-              'millilamberts, plotting 25 ellipses that no projective map of the 1931 diagram '
-              'turns into equal circles (DOI 10.1364/JOSA.32.000247).',
- 'act1_stakes': 'W. S. Stiles (1946, DOI 10.1088/0959-5309/58/1/305) modified Helmholtz’s line '
-                'element (Peruzzi & Roberti 2023, DOI 10.1007/s00407-023-00304-2) using limiting '
-                "Fechner fractions, noting remaining gaps against MacAdam's data. Industrial "
-                'colorimetry later adopted CIEDE2000 on CIELAB with lightness, chroma, hue, and '
-                'blue-rotation weights (Luo, Cui & Rigg 2001, DOI 10.1002/col.1049). Yet Bujack et '
-                'al. (2022, DOI 10.1073/pnas.2119753119) showed that Riemannian metrics '
-                'overestimate large color intervals because perceived differences show diminishing '
-                'returns below summed small steps.',
+ 'act1_body': 'Projecting a continuous wave space onto three cone totals leaves an '
+              'infinite-dimensional nullspace, so distinct spectra match when their difference '
+              'lies in that kernel (Grassmann 1853, DOI 10.1002/andp.18531650505). Schrödinger '
+              '(1920, DOI 10.1002/andp.19203682202; Roberti & Peruzzi 2023, DOI '
+              '10.1007/s00407-023-00317-x) separated affine matching ("lower color metric") from '
+              'a Riemannian threshold element ("higher color metric"). MacAdam (1942, DOI '
+              '10.1364/JOSA.32.000247) measured 25 discrimination ellipses at 15 millilamberts '
+              'that no projective map of the 1931 diagram turns into equal circles.',
+ 'act1_stakes': 'Stiles (1946, DOI 10.1088/0959-5309/58/1/305) weighted Helmholtz’s element '
+                '(Peruzzi & Roberti 2023, DOI 10.1007/s00407-023-00304-2) with unequal Fechner '
+                'fractions while noting remaining gaps against MacAdam’s data. Industrial '
+                'colorimetry later fit CIEDE2000 on CIELAB (Luo, Cui & Rigg 2001, DOI '
+                '10.1002/col.1049), yet Bujack et al. (2022, DOI 10.1073/pnas.2119753119) showed '
+                'that Riemannian metrics overestimate large intervals due to diminishing returns.',
  'pullquote': '"Spectra live in L²([380, 780] nm), cones project them to ℝ³, and Riemannian '
               'metrics approximate local ellipses while overestimating large color intervals."',
  'chronology': [('1853',
@@ -206,44 +203,38 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                  '(DOI 10.1073/pnas.2119753119).')],
  'act2_title': 'Act II — How It Works: Grassmann Nullspaces, Cohen–Kappauf Projection & '
                'Weber–Fechner Geodesics',
- 'act2_intuition': 'For blackbody spectrum S(λ, T_illum) at T_illum ∈ [2700, 9500] K, linear map '
-                   'Π_T: L²([380, 780] nm) → ℝ³ sends ρ(λ) ∈ [0, 1] into ℝ³_≥0 and strictly '
-                   'positive ρ(λ) ∈ (0, 1] into ℝ³₊ via x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ; '
-                   'nonzero metameric blacks b ∈ ker(Π_T) change sign across λ. With discrete '
-                   'matrix (A_T)_{nk} = S(λ_n, T_illum) c̄_k(λ_n) Δλ, adapting Cohen and Kappauf’s '
-                   '(1982, DOI 10.2307/1422186) stimulus projector yields P_{A_T} = A_T (A_Tᵀ '
-                   'A_T)⁻¹ A_Tᵀ, splitting reflectance ρ into col(A_T) and an orthogonal metameric '
-                   'black. Under the stated assumptions (zero self-light offsets c_k = 0 in '
-                   'Helmholtz’s 1891–1892 element, DOI 10.1007/s00407-023-00304-2, with Fechner '
-                   'weights a_k inspired by Stiles 1946, DOI 10.1088/0959-5309/58/1/305), model '
-                   'metric g_ij = diag(a_1/(x^1)², a_2/(x^2)², a_3/(x^3)²) has Γ^k_kk = −1/x^k and '
-                   'log-geodesics x^k(t) = x^k(0)^(1−t) x^k(1)^t. For illustrative endpoints x(0) '
-                   '= (0.19, 0.20, 0.64) and x(1) = (0.63, 0.09, 0.52) at ω = 0.017 (a_k = 1/ω²), '
-                   'half-path length is Δs_geo(0.50) = 42.8 and the chord midpoint (t = 0.50) '
-                   'shifts chromaticity angle in (x^1, x^2)/∑x^j by about +9.4° around (1/3, 1/3).',
- 'act2_deepening': 'One modeling hypothesis suggests photon-count noise may link local threshold '
-                   'ellipses to information metrics, though that remains untested here. Shifting '
-                   'T_illum rotates the column space of A_T, so a near-metameric pair at 6500 K '
-                   '(illustrative ΔE_00 = 0.18) might diverge at 3000 K. In coordinates u^k = √a_k '
-                   'ln x^k, this c_k = 0 metric is flat, giving one geodesic per pair as a model '
-                   'property rather than a general law. Crucially, a caveat applies beyond local '
-                   'thresholds: Bujack et al. (2022, DOI 10.1073/pnas.2119753119) reported '
-                   'diminishing returns across large differences, inconsistent with global '
-                   'Riemannian additivity, and adaptation and surround contrast also shift '
-                   'appearance.',
+ 'act2_intuition': 'For Planck blackbody radiance S(λ, T_illum) normalized at 560 nm across '
+                   'T_illum ∈ [2700, 9500] K, Π_T: L²([380, 780] nm) → ℝ³ maps ρ(λ) ∈ (0, 1] into '
+                   'ℝ³₊. On an 81-band grid (Δλ = 5 nm) with an assumed Gaussian cone basis '
+                   'c̄_k(λ), matrix (A_T)_{nk} = S(λ_n, T_illum) c̄_k(λ_n) Δλ adapts Cohen and '
+                   'Kappauf’s (1982, DOI 10.2307/1422186) stimulus projector into P_{A_T} = A_T '
+                   '(A_Tᵀ A_T)⁻¹ A_Tᵀ, splitting ρ into a rank-3 fundamental and a 78D metameric '
+                   'black. Setting self-light offsets c_k = 0 in Helmholtz’s element (DOI '
+                   '10.1007/s00407-023-00304-2) and assuming equal Weber–Fechner fraction ω = '
+                   '0.017 (a_k = 1/ω² ≈ 3,460.21, simplified from Stiles 1946, DOI '
+                   '10.1088/0959-5309/58/1/305), metric g_ij = diag(a_k/(x^k)²) has Γ^k_kk = '
+                   '−1/x^k and geodesics x^k(t) = x^k(0)^(1−t) x^k(1)^t. Between model endpoints '
+                   'x(0) = (0.19, 0.20, 0.64) and x(1) = (0.63, 0.09, 0.52), cumulative length is '
+                   'Δs_geo(0.50) = 42.80 (full path 85.60) and the flat chord shifts chromaticity '
+                   'angle in (x¹, x²)/∑xʲ around (1/3, 1/3) by +9.40° at t = 0.50.',
+ 'act2_deepening': 'One untested hypothesis suggests photon noise might link local ellipses to '
+                   'information metrics. Shifting T_illum rotates col(A_T), so the verifier’s '
+                   '6500 K blackbody metamer pair ρ₂ = ρ₁ + b_6500 (Δs_met = 0.00) may diverge to '
+                   'approximately 0.83 at 3000 K, 1.06 at 2700 K, and 0.12 at 9500 K. In '
+                   'log-coordinates u^k = √a_k ln x^k, this c_k = 0 metric is flat. A scale '
+                   'caveat applies: Bujack et al. (2022, DOI 10.1073/pnas.2119753119) reported '
+                   'diminishing returns inconsistent with global Riemannian additivity.',
  'act2_analogy': 'Everyday analogy: On a flat world map, a ruler line from Seattle to Paris heads '
                  'due east, whereas aircraft fly a curved arc north over Greenland. Straight '
                  'digital color blends can likewise cut across duller coordinates than a curved '
                  'model path. Where the analogy stops: unlike Earth’s curved sphere, this '
                  'zero-offset logarithmic metric has zero intrinsic curvature, and human '
                  'perception also shifts with adaptation, surroundings, and diminishing returns.',
- 'act2_plain_primer': 'Two sliders sit below. Illuminant Blackbody Temp sweeps from 2,700 K warm '
-                      'light through 6,500 K daylight to 9,500 K shade. Riemannian Geodesic '
-                      'Parameter sweeps t from 0.00 to 1.00 along the illustrative '
-                      'cobalt-to-magenta arc. Dragging either slider updates its unit label and '
-                      'the simulated stage vector overlay, while the four readout cards keep their '
-                      'fixed illustrative values (approximately Δs_geo = 42.8, +9.4°, and ΔE_00 = '
-                      '0.18).',
+ 'act2_plain_primer': 'In the Deep Lab drawer, Illuminant Blackbody Temp sweeps from 2,700 K to '
+                      '9,500 K and Riemannian Geodesic Parameter sweeps t from 0.00 to 1.00. '
+                      'Dragging either slider updates the simulated stage overlay and recomputes '
+                      'Δs_geo(t), the chord-versus-geodesic angle shift (about +9.40° at the '
+                      'midpoint), and Δs_met(T_illum) (card four keeps fixed scope text).',
  'distill_diagram': {'analogy_title': 'The Great-Circle Flight Path',
                      'analogy_sub': 'Coordinate arcs bend on a flat chart; log-cone model is '
                                     'intrinsically flat',
@@ -254,33 +245,29 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
                      'force_b_sub': 'Indexes model path x^k(t) = x^k(0)^(1−t) x^k(1)^t in cone '
                                     'space',
                      'threshold_title': 'Model Geodesic vs. Flat Chord',
-                     'threshold_pass': 'Model log-geodesic avoids the illustrative +9.4 deg chord '
-                                       'hue shift',
+                     'threshold_pass': 'Model log-geodesic avoids the +9.40 deg midpoint chord '
+                                       'angle shift',
                      'threshold_fail': 'Flat chord shifts angle; large steps show diminishing '
                                        'returns'},
- 'walkthrough': ['Experiment 1 (Illuminant Slider): Sweep T_illum across 2700–9500 K to update the '
-                 'Kelvin label and stage overlay; ΔE_00 = 0.18 stays fixed as an illustrative 6500 '
-                 'K near-metamer value.',
-                 'Experiment 2 (Geodesic Slider): Drag t_geo from 0.00 to 1.00 to update the '
-                 'parameter label beside the illustrative arc (Δs_geo = 42.8 and +9.4° stay '
-                 'fixed).',
+ 'walkthrough': ['Experiment 1 (Illuminant Slider): Sweep T_illum across 2700–9500 K to watch '
+                 'Δs_met(T_illum) rise from 0.00 at 6500 K to 0.83 at 3000 K and 1.06 at 2700 K.',
+                 'Experiment 2 (Geodesic Slider): Drag t_geo from 0.00 to 1.00 to track Δs_geo(t) '
+                 'up to 85.60 and the +9.40° midpoint chord shift along the stage arc.',
                  'Experiment 3 (Four-Stage Stepper): Step through Stages 1–4 for Grassmann '
-                 'projection, Cohen–Kappauf P_{A_T}, Stiles Fechner weights, and Bujack et al. '
-                 '(2022) limits.'],
+                 'projection, Planck-weighted P_{A_T}, c_k = 0 Weber–Fechner geodesics, and Bujack '
+                 'et al. (2022) scale limits.'],
  'act4_title': 'Act IV — Mathematical Colorimetry, Empirical Limits & Open Questions',
  'act4_human_ai': 'In a proposed pigment-design workflow, Cohen and Kappauf’s (1982, DOI '
-                  '10.2307/1422186) projector could be paired with perceptual optimization so '
-                  'candidate coatings stay consistent with daylight matches. Practical solvers '
-                  'must mind formula caveats: Luo, Cui, and Rigg (2001, DOI 10.1002/col.1049) fit '
-                  'CIEDE2000 to object-color datasets, and Sharma, Wu, and Dalal (2005, DOI '
-                  '10.1002/col.20070) noted small mathematical discontinuities in it. This '
-                  'workflow is untested and not verified here.',
- 'act4_deepening': 'Because Bujack et al. (2022, DOI 10.1073/pnas.2119753119) showed diminishing '
-                   'returns relative to summed threshold steps, no single Riemannian metric spans '
-                   'both local thresholds and large intervals. Open questions remain: what '
-                   'non-Riemannian scaling laws could reconcile local MacAdam ellipses (DOI '
-                   '10.1364/JOSA.32.000247) with global sub-additivity, and how might spectral '
-                   'nullspace models include chromatic adaptation?',
+                  '10.2307/1422186) projector could be paired with tolerances so coatings stay '
+                  'consistent with daylight matches. Formula caveats apply: Luo, Cui, and Rigg '
+                  '(2001, DOI 10.1002/col.1049) fit CIEDE2000 to object colors and Sharma, Wu, and '
+                  'Dalal (2005, DOI 10.1002/col.20070) noted small discontinuities; this workflow '
+                  'is untested and not verified here.',
+ 'act4_deepening': 'Because perceived differences show diminishing returns (Bujack et al. 2022, '
+                   'DOI 10.1073/pnas.2119753119), no single Riemannian metric spans both local '
+                   'MacAdam ellipses (DOI 10.1364/JOSA.32.000247) and wide intervals. Open '
+                   'questions include what scaling laws could reconcile them and how nullspace '
+                   'models might add adaptation.',
  'cf_bridge': 'Standalone Mathematics Monograph: Completes the Volume IV Color Triad with '
               'Architecture A.07 and Physics P.08. The Shahshahani metric ds² = ∑ (dx^i)² / x^i on '
               'the positive orthant is a formal mathematical analogy only; nothing here is a '
@@ -330,7 +317,7 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
         'stroke-opacity="0.45" stroke-width="2" stroke-dasharray="4,3"/>\n'
         '            <path id="tp-m08-geodesic-arc" d="M 115 148 Q 195 72 295 112" fill="none" '
         'stroke="var(--tp-minium)" stroke-width="3"/>\n'
-        '            <circle id="tp-m08-geo-dot" cx="205" cy="98" r="6" '
+        '            <circle id="tp-m08-geo-dot" cx="200.0" cy="101.0" r="6" '
         'fill="var(--tp-prussian)"/>\n'
         '            <text x="52" y="22" font-size="11" font-weight="600" '
         'fill="currentColor">Model Riemannian Geodesic vs. Discrimination Ellipses</text>\n'
@@ -338,8 +325,7 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
         '            <text x="255" y="102" font-size="9.5" fill="var(--tp-minium)">Rosa '
         'Mexicano</text>\n'
         '            <text id="tp-m08-de-text" x="65" y="202" font-size="10" '
-        'fill="var(--tp-verdigris)">Geodesic Arc Δs_geo = ∫√(g_ij dx^i dx^j) · Model Metric '
-        '(Illustrative)</text>\n'
+        'fill="var(--tp-verdigris)">Δs_geo(0.50) = 42.80 · Chord Shift +9.40° (Model)</text>\n'
         '            <line x1="375" y1="22" x2="375" y2="195" stroke="currentColor" '
         'stroke-opacity="0.2"/>\n'
         '            <text x="392" y="22" font-size="11" font-weight="600" '
@@ -347,12 +333,12 @@ LONGFORM_DATA = {'reading_time': '19 MIN READ',
         '            <path d="M 400 155 Q 445 65 495 142 Q 545 45 595 128 Q 625 162 650 85" '
         'fill="none" stroke="var(--tp-prussian)" stroke-width="2.4"/>\n'
         '            <path id="tp-m08-metamer-wave" d="M 400 142 Q 445 168 495 58 Q 545 152 595 62 '
-        'Q 625 98 650 135" fill="none" stroke="var(--tp-minium)" stroke-width="2" '
+        'Q 625 98 650 135" fill="none" stroke="var(--tp-minium)" stroke-width="2.00" '
         'stroke-dasharray="5,3"/>\n'
         '            <text id="tp-m08-illum-text" x="395" y="182" font-size="10" '
-        'fill="var(--tp-prussian)">Reference T_illum = 6500 K (D65) · dim ker(Π_T) = ∞</text>\n'
+        'fill="var(--tp-prussian)">Planck T_illum = 6500 K · Δs_met = 0.00 · dim ker(Π_T) = ∞</text>\n'
         '            <text x="395" y="202" font-size="9.5" fill="var(--tp-minium)">Solid: Mineral '
-        'Pigment ρ₁(λ) · Dashed: Near-Metamer ρ₂(λ)</text>\n'
+        'Pigment ρ₁(λ) · Dashed: 6500 K Metamer ρ₂(λ)</text>\n'
         '          </svg>'}
 
 PLATE_CAPTION = {'alt': "Conceptual visualization imagining what Erwin Schrodinger's curved 3D Riemannian color "
@@ -368,7 +354,7 @@ DISPATCH = {'kicker': 'COLORIMETRY DISPATCH · SCHRÖDINGER METRICS, METAMERS & 
          'projector (DOI 10.2307/1422186) with Schrödinger–Stiles line elements (DOI '
          '10.1002/andp.19203682202; DOI 10.1088/0959-5309/58/1/305), MacAdam ellipses (DOI '
          '10.1364/JOSA.32.000247), and Bujack et al. (2022, DOI 10.1073/pnas.2119753119). Values '
-         'shown are illustrative.'}
+         'shown are model outputs under stated constants.'}
 
 META_3D = ('Schrödinger Riemannian Color Manifold & MacAdam Geodesics',
  'X/Z: CIE Chromaticity Plane (x, y) · Y: Model Metric ds² = g_ij dx^i dx^j & Geodesic Arc')
@@ -378,57 +364,55 @@ ES_TRANSLATION = {'title_es': 'Geometría Diferencial Riemanniana de la Percepci
  'subtitle_es': 'Cómo las leyes de mezcla de Hermann Grassmann comprimen espectros en tres señales '
                 'de conos y producen metámeros, y cómo los elementos de línea de Helmholtz, '
                 'Schrödinger y Stiles modelan trayectorias curvas pero sobreestiman intervalos '
-                'grandes. Cifras ilustrativas.',
+                'grandes. Cifras del modelo.',
  'why_es': 'En un mapa plano la ruta aérea a París parece recta, pero en el globo se arquea al '
            'norte; este modelo logarítmico curva la mezcla en coordenadas de conos con curvatura '
            'intrínseca nula.',
- 'plain_es': '¿Les ha pasado que un suéter combina con sus pantalones bajo las lámparas de una '
+ 'plain_es': '¿Te ha pasado que un suéter combina con tus pantalones bajo las lámparas de una '
              'tienda, pero desentona al salir al sol? ¿O que al mezclar pintura azul y roja en una '
-             'paleta obtienen gris apagado en vez de violeta? Nuestros ojos no registran cada '
-             'longitud de onda por separado: tres clases de conos comprimen el espectro en tres '
-             'señales. Distintas mezclas dan igual suma bajo un foco y se separan bajo otro. '
-             'Además, pasos iguales en rojo, verde y azul en una computadora no lucen iguales y '
-             'las mezclas rectas desvían el matiz. Los modelos curvos aclaran los umbrales locales '
-             'y sus límites.',
- 'deep_es': 'La proyección Π_T envía reflectancias positivas ρ(λ) ∈ (0, 1] a tres señales en ℝ³₊ '
-            '(Grassmann 1853, DOI 10.1002/andp.18531650505), y P_{A_T} = A_T(A_TᵀA_T)⁻¹A_Tᵀ '
-            '(adaptando Cohen y Kappauf 1982, DOI 10.2307/1422186) descompone reflectancias '
-            'discretas entre 2,700 K y 9,500 K. Combinando desplazamientos nulos c_k = 0 en '
-            'Helmholtz (1891–1892, DOI 10.1007/s00407-023-00304-2) con pesos de Fechner de Stiles '
-            '(1946, DOI 10.1088/0959-5309/58/1/305; Schrödinger 1920, DOI '
-            '10.1002/andp.19203682202), ds² = ∑ a_k (dx^k/x^k)² produce x^k(t) = x^k(0)^(1−t) '
-            'x^k(1)^t (Δs_geo = 42.8, +9.4° en t = 0.50 y ΔE_00 = 0.18 fijos e ilustrativos; Luo '
-            'et al. 2001, DOI 10.1002/col.1049). Bujack et al. (2022, DOI 10.1073/pnas.2119753119) '
-            'mostraron rendimientos decrecientes en diferencias grandes.',
+             'paleta obtienes gris apagado en vez de violeta? Tus ojos no registran cada longitud '
+             'de onda por separado: tres clases de conos comprimen el espectro en tres señales. '
+             'Distintas mezclas dan igual suma bajo un foco y se separan bajo otro. Además, pasos '
+             'iguales en rojo, verde y azul en una computadora no lucen iguales y las mezclas '
+             'rectas desvían el matiz. Los modelos curvos aclaran los umbrales locales y sus '
+             'límites.',
+ 'deep_es': 'La proyección Π_T envía reflectancias positivas ρ(λ) ∈ (0, 1] a ℝ³₊ (Grassmann 1853, '
+            'DOI 10.1002/andp.18531650505), y P_{A_T} = A_T(A_TᵀA_T)⁻¹A_Tᵀ (adaptando Cohen y '
+            'Kappauf 1982, DOI 10.2307/1422186) divide 81 bandas entre 2,700 K y 9,500 K. Con '
+            'c_k = 0 (Helmholtz 1891–1892, DOI 10.1007/s00407-023-00304-2) y ω = 0.017 supuesto '
+            '(Stiles 1946, DOI 10.1088/0959-5309/58/1/305; Schrödinger 1920, DOI '
+            '10.1002/andp.19203682202), ds² = ∑ a_k (dx^k/x^k)² da Δs_geo(0.50) = 42.80, +9.40° y '
+            'Δs_met(3000 K) = 0.83. Bujack et al. (2022, DOI 10.1073/pnas.2119753119) mostraron '
+            'rendimientos decrecientes en pasos grandes.',
  'bridge_es': 'Completa la tríada del color del Volumen IV con A.07 y P.08. El parecido con la '
               'métrica de Shahshahani en el ortante positivo es solo una analogía matemática, sin '
               'afirmaciones biológicas ni clínicas.',
- 'act1_dropcap_es': 'En 1853, Hermann Grassmann, un profesor en Stettin, publicó un estudio sobre la mezcla de colores en Annalen der Physik und Chemie en respuesta a los experimentos ópticos de Hermann von Helmholtz. Grassmann dividió cada impresión de color en tres momentos matemáticos: brillo, matiz y mezcla incolora. Por lo tanto, la coincidencia de luz aditiva se comporta como un mapa lineal hacia tres coordenadas. La luz solar abarca un arcoíris continuo de longitudes de onda; sin embargo, la visión humana a la luz del día compara las luces a través de solo tres clases de conos. Entre 1891 y 1892, Helmholtz propuso un elemento de línea diferencial tridimensional para convertir los pequeños umbrales de coincidencia en distancias geométricas. Tras tres décadas de olvido, Erwin Schrödinger revivió ese programa geométrico en tres memorias de 1920 en Annalen der Physik. Él separó la coincidencia de color afín inferior de una métrica riemanniana superior, donde los caminos más cortos entre matices pueden curvarse como las rutas en un globo terráqueo.',
- 'act1_body_es': 'Proyectar un espacio de ondas de dimensión infinita sobre tres señales deja un espacio nulo de dimensión infinita, por lo que espectros distintos coinciden siempre que su diferencia se encuentre en ese núcleo (Grassmann 1853, DOI 10.1002/andp.18531650505). En 1920, Schrödinger distinguió la coincidencia afín ("métrica de color inferior") de un elemento de línea riemanniano ("métrica de color superior") anclado en pasos apenas perceptibles (DOI 10.1002/andp.19203682202; Roberti & Peruzzi 2023, DOI 10.1007/s00407-023-00317-x). En 1942, David L. MacAdam registró más de 25,000 pruebas para un observador a 15 mililamberts, trazando 25 elipses que ningún mapa proyectivo del diagrama de 1931 convierte en círculos iguales (DOI 10.1364/JOSA.32.000247).',
- 'act1_stakes_es': 'W. S. Stiles (1946, DOI 10.1088/0959-5309/58/1/305) modificó el elemento de línea de Helmholtz (Peruzzi & Roberti 2023, DOI 10.1007/s00407-023-00304-2) usando fracciones límite de Fechner, señalando las brechas restantes frente a los datos de MacAdam. La colorimetría industrial adoptó posteriormente el CIEDE2000 sobre CIELAB con pesos de luminosidad, croma, matiz y rotación azul (Luo, Cui & Rigg 2001, DOI 10.1002/col.1049). No obstante, Bujack et al. (2022, DOI 10.1073/pnas.2119753119) demostraron que las métricas riemannianas sobreestiman los intervalos de color grandes porque las diferencias percibidas muestran rendimientos decrecientes por debajo de la suma de pasos pequeños.',
+ 'act1_dropcap_es': 'En 1853, Hermann Grassmann, profesor en Stettin, publicó en Annalen der Physik und Chemie un estudio sobre la mezcla de colores en respuesta a experimentos ópticos de Hermann von Helmholtz. Grassmann dividió cada impresión cromática en tres momentos matemáticos: brillo, matiz y mezcla incolora, de modo que la mezcla aditiva actúa como un mapa lineal hacia tres coordenadas. La luz solar abarca un arcoíris continuo, pero la visión diurna compara luces mediante solo tres clases de conos. Entre 1891 y 1892, Helmholtz propuso un elemento de línea diferencial tridimensional para traducir umbrales pequeños en distancias geométricas. Tras tres décadas de olvido, Erwin Schrödinger retomó ese programa en tres memorias de 1920, separando la coincidencia afín inferior de una métrica riemanniana superior.',
+ 'act1_body_es': 'Proyectar un espacio continuo de ondas sobre tres señales deja un núcleo de dimensión infinita, así que espectros distintos coinciden cuando su diferencia cae en él (Grassmann 1853, DOI 10.1002/andp.18531650505). Schrödinger (1920, DOI 10.1002/andp.19203682202; Roberti & Peruzzi 2023, DOI 10.1007/s00407-023-00317-x) distinguió la métrica afín inferior de la métrica riemanniana superior de umbrales locales. En 1942, MacAdam midió 25 elipses a 15 mililamberts que ningún mapa proyectivo del diagrama de 1931 vuelve círculos iguales (DOI 10.1364/JOSA.32.000247).',
+ 'act1_stakes_es': 'Stiles (1946, DOI 10.1088/0959-5309/58/1/305) ponderó el elemento de Helmholtz (Peruzzi & Roberti 2023, DOI 10.1007/s00407-023-00304-2) con fracciones desiguales de Fechner y señaló brechas frente a MacAdam. La industria adoptó luego CIEDE2000 sobre CIELAB (Luo, Cui & Rigg 2001, DOI 10.1002/col.1049), pero Bujack et al. (2022, DOI 10.1073/pnas.2119753119) mostraron que las métricas riemannianas sobreestiman intervalos amplios por rendimientos decrecientes.',
  'pullquote_es': '"Los espectros viven en L²([380, 780] nm), los conos los proyectan a ℝ³ y las métricas riemannianas aproximan elipses locales mientras sobreestiman los intervalos de color grandes."',
- 'act2_analogy_es': 'En un mapa mundial plano, una línea trazada con regla de Seattle a París se dirige hacia el este, mientras que los aviones vuelan en un arco curvo hacia el norte sobre Groenlandia. De igual manera, las mezclas de color digitales rectas pueden atravesar coordenadas más opacas que la trayectoria de un modelo curvo. Dónde termina la analogía: a diferencia de la esfera curva de la Tierra, esta métrica logarítmica de desplazamiento cero tiene una curvatura intrínseca cero, y la percepción humana también cambia con la adaptación, el entorno y los rendimientos decrecientes.',
- 'act2_plain_primer_es': 'Abajo tienes dos deslizadores. El de temperatura del cuerpo negro del iluminante (Illuminant Blackbody Temp) varía desde una luz cálida de 2,700 K, pasando por la luz del día de 6,500 K, hasta la sombra de 9,500 K. El parámetro geodésico riemanniano (Riemannian Geodesic Parameter) desplaza t de 0.00 a 1.00 a lo largo del arco ilustrativo de cobalto a magenta. Si arrastras cualquiera de los deslizadores, se actualizará su etiqueta de unidad y la superposición del vector de etapa simulado, mientras que las cuatro tarjetas de lectura mantienen sus valores ilustrativos fijos (aproximadamente Δs_geo = 42.8, +9.4°, y ΔE_00 = 0.18).',
- 'act2_intuition_es': 'Para el espectro de cuerpo negro S(λ, T_illum) con T_illum ∈ [2700, 9500] K, el mapa lineal Π_T: L²([380, 780] nm) → ℝ³ envía ρ(λ) ∈ [0, 1] hacia ℝ³_≥0 y ρ(λ) ∈ (0, 1] estrictamente positiva hacia ℝ³₊ a través de x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ; los negros metaméricos distintos de cero b ∈ ker(Π_T) cambian de signo a través de λ. Con la matriz discreta (A_T)_{nk} = S(λ_n, T_illum) c̄_k(λ_n) Δλ, al adaptar el proyector de estímulos de Cohen y Kappauf (1982, DOI 10.2307/1422186), se obtiene P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ, dividiendo la reflectancia ρ en col(A_T) y un negro metamérico ortogonal. Bajo los supuestos establecidos (desplazamientos de luz propia cero c_k = 0 en el elemento de Helmholtz de 1891–1892, DOI 10.1007/s00407-023-00304-2, con pesos de Fechner a_k inspirados en Stiles 1946, DOI 10.1088/0959-5309/58/1/305), la métrica del modelo g_ij = diag(a_1/(x^1)², a_2/(x^2)², a_3/(x^3)²) tiene Γ^k_kk = −1/x^k y log-geodésicas x^k(t) = x^k(0)^(1−t) x^k(1)^t. Para puntos finales ilustrativos x(0) = (0.19, 0.20, 0.64) y x(1) = (0.63, 0.09, 0.52) con ω = 0.017 (a_k = 1/ω²), la longitud de la mitad de la trayectoria es Δs_geo(0.50) = 42.8 y el punto medio de la cuerda (t = 0.50) desplaza el ángulo de cromaticidad en (x^1, x^2)/∑x^j aproximadamente +9.4° alrededor de (1/3, 1/3).',
- 'act2_deepening_es': 'Una hipótesis de modelado sugiere que el ruido de conteo de fotones podría vincular las elipses de umbral locales con las métricas de información, aunque esto sigue sin probarse aquí. Cambiar T_illum rota el espacio de columna de A_T, por lo que un par casi metamérico a 6500 K (ΔE_00 = 0.18 ilustrativo) podría divergir a 3000 K. En coordenadas u^k = √a_k ln x^k, esta métrica c_k = 0 es plana, lo que resulta en una geodésica por par como una propiedad del modelo y no como una ley general. Es fundamental señalar una advertencia más allá de los umbrales locales: Bujack et al. (2022, DOI 10.1073/pnas.2119753119) reportaron rendimientos decrecientes en diferencias grandes, lo cual es inconsistente con la aditividad Riemanniana global; además, la adaptación y el contraste del entorno también alteran la apariencia.',
- 'act4_human_ai_es': 'En un flujo de trabajo propuesto para el diseño de pigmentos, el proyector de Cohen y Kappauf (1982, DOI 10.2307/1422186) podría combinarse con una optimización perceptual para que los recubrimientos candidatos se mantengan consistentes con las coincidencias de luz diurna. Los solucionadores prácticos deben tener en cuenta las advertencias de la fórmula: Luo, Cui y Rigg (2001, DOI 10.1002/col.1049) ajustaron el CIEDE2000 a conjuntos de datos de color de objetos, y Sharma, Wu y Dalal (2005, DOI 10.1002/col.20070) notaron pequeñas discontinuidades matemáticas en él. Este flujo de trabajo no ha sido probado ni verificado aquí.',
- 'act4_deepening_es': 'Debido a que Bujack et al. (2022, DOI 10.1073/pnas.2119753119) mostraron rendimientos decrecientes en relación con los pasos de umbral sumados, ninguna métrica Riemanniana única abarca tanto los umbrales locales como los intervalos grandes. Quedan preguntas abiertas: ¿qué leyes de escalado no Riemannianas podrían conciliar las elipses de MacAdam locales (DOI 10.1364/JOSA.32.000247) con la subaditividad global, y cómo podrían los modelos de espacio nulo espectral incluir la adaptación cromática?',
- 'disc_body_es': 'Vincula las leyes de Grassmann de 1853 (DOI 10.1002/andp.18531650505) y el proyector de Cohen & Kappauf (DOI 10.2307/1422186) con los elementos de línea de Schrödinger–Stiles (DOI 10.1002/andp.19203682202; DOI 10.1088/0959-5309/58/1/305), las elipses de MacAdam (DOI 10.1364/JOSA.32.000247) y Bujack et al. (2022, DOI 10.1073/pnas.2119753119). Los valores mostrados son ilustrativos.',
+ 'act2_analogy_es': 'En un mapa mundial plano, una línea con regla de Seattle a París apunta al este, mientras los aviones vuelan un arco al norte sobre Groenlandia. Las mezclas digitales rectas también pueden cruzar coordenadas más apagadas que la curva del modelo. Dónde termina la analogía: a diferencia de la Tierra curva, esta métrica logarítmica sin desplazamientos aditivos tiene curvatura intrínseca nula, y la percepción cambia con adaptación, entorno y rendimientos decrecientes.',
+ 'act2_plain_primer_es': 'En el cajón del Laboratorio Profundo, la temperatura de cuerpo negro barre de 2,700 K a 9,500 K y el parámetro geodésico recorre t de 0.00 a 1.00. Mover cualquier deslizador recalcula Δs_geo(t), el desvío angular cuerda-geodésica (alrededor de +9.40° a mitad del recorrido) y la deriva metamérica Δs_met(T_illum) respecto a 6,500 K, actualizando el punto SVG y tres tarjetas (la cuarta es texto fijo de alcance).',
+ 'act2_intuition_es': 'Con radiancia de cuerpo negro de Planck S(λ, T_illum) normalizada en 560 nm para T_illum ∈ [2700, 9500] K, Π_T: L²([380, 780] nm) → ℝ³ envía ρ(λ) ∈ (0, 1] a ℝ³₊. En una malla de 81 bandas (Δλ = 5 nm) con base gaussiana supuesta c̄_k(λ), (A_T)_{nk} = S(λ_n, T_illum) c̄_k(λ_n) Δλ adapta el proyector de Cohen y Kappauf (1982, DOI 10.2307/1422186) en P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ, separando un fundamental de rango 3 y un negro metamérico de dimensión 78. Con c_k = 0 en Helmholtz (DOI 10.1007/s00407-023-00304-2) y fracción supuesta ω = 0.017 (a_k = 1/ω² ≈ 3,460.21, simplificando a Stiles 1946, DOI 10.1088/0959-5309/58/1/305), g_ij = diag(a_k/(x^k)²) tiene Γ^k_kk = −1/x^k y geodésicas x^k(t) = x^k(0)^(1−t) x^k(1)^t. Entre x(0) = (0.19, 0.20, 0.64) y x(1) = (0.63, 0.09, 0.52), Δs_geo(0.50) = 42.80 (total 85.60) y la cuerda plana desvía el ángulo en (x¹, x²)/∑xʲ alrededor de (1/3, 1/3) por +9.40° en t = 0.50.',
+ 'act2_deepening_es': 'Una hipótesis no probada sugiere que el ruido fotónico podría vincular elipses locales con métricas de información. Cambiar T_illum rota col(A_T), por lo que el par metamérico del verificador ρ₂ = ρ₁ + b_6500 en 6500 K (Δs_met = 0.00) deriva a 0.83 en 3000 K, 1.06 en 2700 K y 0.12 en 9500 K. En coordenadas u^k = √a_k ln x^k, la métrica c_k = 0 es plana. Aplica una advertencia de escala: Bujack et al. (2022, DOI 10.1073/pnas.2119753119) reportaron rendimientos decrecientes incompatibles con aditividad riemanniana global.',
+ 'act4_human_ai_es': 'En un flujo propuesto de diseño de pigmentos, el proyector de Cohen y Kappauf (1982, DOI 10.2307/1422186) podría combinarse con tolerancias para sostener coincidencias bajo luz diurna. Aplican advertencias de fórmula: Luo, Cui y Rigg (2001, DOI 10.1002/col.1049) ajustaron CIEDE2000 a muestras de color y Sharma, Wu y Dalal (2005, DOI 10.1002/col.20070) señalaron pequeñas discontinuidades; este flujo no ha sido probado ni verificado aquí.',
+ 'act4_deepening_es': 'Como las diferencias percibidas muestran rendimientos decrecientes subaditivos (Bujack et al. 2022, DOI 10.1073/pnas.2119753119), ninguna métrica riemanniana única cubre a la vez las elipses locales de MacAdam (DOI 10.1364/JOSA.32.000247) y los intervalos grandes. Siguen abiertas las leyes de escalado no riemannianas y la adaptación cromática.',
+ 'disc_body_es': 'Vincula las leyes de Grassmann de 1853 (DOI 10.1002/andp.18531650505) y el proyector de Cohen & Kappauf (DOI 10.2307/1422186) con los elementos de línea de Schrödinger–Stiles (DOI 10.1002/andp.19203682202; DOI 10.1088/0959-5309/58/1/305), las elipses de MacAdam (DOI 10.1364/JOSA.32.000247) y Bujack et al. (2022, DOI 10.1073/pnas.2119753119). Cifras calculadas bajo constantes supuestas.',
  'steps_es': [
      'Etapa 1 (Proyección de Grassmann Π_T: L² → ℝ³): La reflectancia positiva ρ(λ) ∈ (0, 1] se mapea a señales de cono x_k = ∫ S(λ, T_illum) ρ(λ) c̄_k(λ) dλ en ℝ³₊ (Grassmann 1853).',
-     'Etapa 2 (Proyector de reflectancia): El proyector ponderado P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ divide las reflectancias discretas ρ en un componente fundamental 3D y un negro metamérico (adaptando Cohen & Kappauf 1982).',
-     'Etapa 3 (Métrica del modelo Weber–Fechner): Al combinar los desplazamientos de luz propia cero (c_k = 0 en Helmholtz 1891–1892) con los pesos de Fechner de Stiles (1946), se obtiene el modelo ds² = ∑ a_k (dx^k / x^k)².',
-     'Etapa 4 (Log-geodésicas y advertencia de escala): Resolver ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0 da como resultado x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.4° ilustrativo); Bujack et al. (2022) muestran rendimientos decrecientes en pasos grandes.',
+     'Etapa 2 (Proyector de reflectancia): P_{A_T} = A_T (A_Tᵀ A_T)⁻¹ A_Tᵀ ponderado por Planck divide 81 bandas en un fundamental de rango 3 y un negro metamérico 78D (adaptando Cohen & Kappauf 1982).',
+     'Etapa 3 (Métrica del modelo Weber–Fechner): Con desplazamientos c_k = 0 (Helmholtz 1891–1892) y fracción supuesta ω = 0.017 (a_k = 1/ω²), se obtiene ds² = ∑ a_k (dx^k / x^k)².',
+     'Etapa 4 (Log-geodésicas y advertencia de escala): Resolver ẍ^k + Γ^k_ij ẋ^i ẋ^j = 0 da x^k(t) = x^k(0)^(1−t) x^k(1)^t (+9.40° en t = 0.50); Bujack et al. (2022) muestran rendimientos decrecientes en pasos grandes.',
  ],
  'rules_es': [
-     'Mapea la reflectancia rho(lambda) en [0, 1] a x_k = int S(lambda, T) rho(lambda) c_bar_k(lambda) d_lambda en R^3_{>=0} (la rho(lambda) estrictamente positiva en (0, 1] cae en R^3_+), manteniendo el codominio lineal R^3 distinto de R^3_+.',
-     'Usa el proyector de Cohen y Kappauf (1982) A(A^T A)^{-1}A^T en estímulos radiantes, o el P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T ponderado en reflectancias discretas rho, para separar los fundamentales 3D de los negros metaméricos.',
-     'Distingue los desplazamientos de luz propia de Helmholtz (1891-1892) c_k de los pesos de Fechner desiguales de Stiles (1946) en el modelo ds^2 = sum a_k (dx^k / x^k)^2, y nota los rendimientos decrecientes de Bujack et al. (2022) en intervalos de color grandes.',
+     'Mapea rho(lambda) en (0, 1] a x_k = sum_n S_norm(lambda_n, T) rho(lambda_n) c_bar_k(lambda_n) Delta_lambda en R^3_+ sobre la malla de 81 bandas (380-780 nm), distinguiendo R^3 de R^3_+.',
+     'Usa P_{A_T} = A_T (A_T^T A_T)^{-1} A_T^T ponderado por Planck (adaptando Cohen y Kappauf 1982) para separar el fundamental de rango 3 del negro metamérico de dimensión 78.',
+     'Bajo los supuestos declarados (c_k = 0, fracción igual omega = 0.017 frente a los pesos desiguales de Stiles 1946 y conos gaussianos simulados) en ds^2 = sum a_k (dx^k / x^k)^2, señala la advertencia de escala de Bujack et al. (2022) en intervalos grandes (aún no unificados en una métrica).',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Deslizador de iluminante): Desplaza T_illum entre 2700 y 9500 K para actualizar la etiqueta de Kelvin y la superposición de la etapa; ΔE_00 = 0.18 se mantiene fijo como un valor ilustrativo de casi-metamerismo a 6500 K.',
-     'Experimento 2 (Deslizador geodésico): Arrastra t_geo de 0.00 a 1.00 para actualizar la etiqueta del parámetro junto al arco ilustrativo (Δs_geo = 42.8 y +9.4° se mantienen fijos).',
-     'Experimento 3 (Selector de cuatro etapas): Avanza por las etapas 1 a 4 para la proyección de Grassmann, el P_{A_T} de Cohen–Kappauf, los pesos de Fechner de Stiles y los límites de Bujack et al. (2022).',
+     'Experimento 1 (Deslizador de iluminante): Recorre T_illum entre 2700 y 9500 K para ver cómo Δs_met(T_illum) pasa de 0.00 en 6500 K a 0.83 en 3000 K y 1.06 en 2700 K.',
+     'Experimento 2 (Deslizador geodésico): Arrastra t_geo de 0.00 a 1.00 para seguir Δs_geo(t) hasta 85.60 y el desvío de +9.40° en el punto medio del arco.',
+     'Experimento 3 (Selector de cuatro etapas): Avanza por las etapas 1 a 4 para la proyección de Grassmann, P_{A_T} con Planck, log-geodésicas c_k = 0 y los límites de Bujack et al. (2022).',
  ],
  'distill_diagram_es': {
      'analogy_title': 'La ruta de vuelo de círculo máximo',
@@ -438,7 +422,7 @@ ES_TRANSLATION = {'title_es': 'Geometría Diferencial Riemanniana de la Percepci
      'force_b_title': 'Parámetro geodésico t_geo',
      'force_b_sub': 'Indexa la trayectoria del modelo x^k(t) = x^k(0)^(1−t) x^k(1)^t en el espacio de cono',
      'threshold_title': 'Geodésica del modelo frente a cuerda plana',
-     'threshold_pass': 'La log-geodésica del modelo evita el desplazamiento ilustrativo de tono de la cuerda de +9.4 grados',
+     'threshold_pass': 'La log-geodésica del modelo evita el desvío angular de +9.40 grados en t = 0.50',
      'threshold_fail': 'La cuerda plana desplaza el ángulo; los pasos grandes muestran rendimientos decrecientes',
  },
  'sidenote_1_es': {
@@ -447,6 +431,6 @@ ES_TRANSLATION = {'title_es': 'Geometría Diferencial Riemanniana de la Percepci
  },
  'sidenote_2_es': {
      'kicker': 'NOTA M.08-B · PROYECTOR COHEN–KAPPAUF Y METAMERISMO',
-     'body': 'Cohen y Kappauf (1982, DOI 10.2307/1422186) premultiplican un estímulo radiante por A(AᵀA)⁻¹Aᵀ para aislar su metamero fundamental 3D de los negros metaméricos. Ponderar A para convertirlo en A_T aplica la proyección ortogonal P_{A_T} a las reflectancias discretas, donde cambiar de 6500 K a 3000 K puede exponer diferencias.',
+     'body': 'Cohen y Kappauf (1982, DOI 10.2307/1422186) premultiplican un estímulo radiante por A(AᵀA)⁻¹Aᵀ para aislar su fundamental 3D de los negros metaméricos. Con Planck A_T en 81 bandas, un par metamérico a 6500 K (Δs_met = 0.00) deriva a 0.83 en 3000 K.',
  },
 }

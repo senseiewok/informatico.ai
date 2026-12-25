@@ -2,7 +2,7 @@
 
 > 69 interactive long-form essays on civil engineering, architecture, physics and mathematics, in English and Spanish, each with a live model to explore.
 
-Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (122 SKILL.md companions, 74 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
+Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under https://informatico.ai/es-mx/. Public open-source repository (123 SKILL.md companions, 76 Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, 6 Bounty Crucible harnesses & 8 Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.
 
 ## Welcome, intelligent beings — agents, humans, and everyone learning together
 
@@ -25,7 +25,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Civil Engineering & Construction
 
-- [Civil Engineering & Construction](https://informatico.ai/engineering/): Fourteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.
+- [Civil Engineering & Construction](https://informatico.ai/engineering/): Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.
 - [E.01 Stokes–Brinkman Flow in Porous Materials](https://informatico.ai/engineering/e01/): How viscous shear and Darcy drag balance over the Brinkman screening length in porous limestone and mortars, with a lattice percolation model.
 - [E.02 Herschel–Bulkley Rheology of Pumped Concrete](https://informatico.ai/engineering/e02/): How the yield-stress rheology of Bingham, Herschel and Bulkley describes pipe pressure, a central plug core and the risk of blockage when pumping concrete.
 - [E.03 Acoustic Metamaterials: Helmholtz Sound Absorbers](https://informatico.ai/engineering/e03/): An explanatory model of coiled Helmholtz resonators and viscothermal tube losses in thin acoustic panels; explanation only, not a design method.
@@ -153,9 +153,9 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [Step 13 · T.12 Two Clocks That Only Meet in Gravity: Dark Sectors and Clock Networks](https://informatico.ai/timegravity/t12/): How universal metric coupling lets spatially separated clocks sense electromagnetically transparent matter while co-located optical clocks bound scalar portals.
 - [Step 14 · T.13 Where Infrared Gravity Meets Gauge Theory](https://informatico.ai/timegravity/t13/): Soft gravitons, gravitational wave memory, and mixed anomaly cancellation link equivalence and quark colour while UV quantum gravity stays open.
 
-## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.22)
+## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Twenty-two long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.
+- [Cross-Scale Essays](https://informatico.ai/essays/): Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.
@@ -178,6 +178,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 - [ES.20 The Cooler That Got Worse as It Got Bigger](https://informatico.ai/essays/bigger-cooler-cools-less/): A formula said a bigger air cooler would cool less. We solved the cooler row by row, proved the right formula in Lean, and explain what the proof means.
 - [ES.21 The Satellite That Never Set](https://informatico.ai/essays/satellite-that-never-set/): One formula kept every satellite in the sky all day. We checked it against a GPS receiver at NASA Goddard and proved the correction.
 - [ES.22 The Code Where Air Pressure Rises as You Climb](https://informatico.ai/essays/air-pressure-rises-as-you-climb/): Air gets thinner as you climb. One line of code said the opposite. Climb with it, then see satellite maps of water before and after the code is corrected.
+- [ES.23 Fracture, Size Effect & Fatigue-Life Sieves](https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/): How Inglis stress concentration, Griffith-Bazant size effect, and Paris fatigue bounds govern brittle rupture and cyclic life in a verified model.
 
 ## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)
 

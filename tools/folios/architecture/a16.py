@@ -16,7 +16,7 @@ FOLIO = {
     'title': 'Dynamic Relaxation: Letting a Cable Net Settle by Itself, and the Time-Step Limit That Keeps It Honest',
     'subtitle': (
         'Continuing A.15: the same 30 m model net is found a second way, by giving every knot a fictitious mass, letting the '
-        'net swing and removing its energy until it stops. The result matches the direct solve (centre sag 1.974 m), and a '
+        'net swing and removing its energy until it stops. The result matches the direct solve (center sag 1.974 m), and a '
         'closed-form limit, 0.2264 s at q = 10 kN/m and m = 1 t, says how large the time step may be.'
     ),
     'date_published': '2026-11-29',
@@ -31,7 +31,7 @@ FOLIO = {
         'kernels': 'Residual R = w a² − D z · Explicit Velocity–Position Update · Kinetic-Energy Peak Restore · Eigenvalue Time-Step Limit',
         'benchmarks': (
             'Model values (not measurements): L = 30.0 m · 10 × 10 bays (a = 3.0 m) · q = 10 kN/m · w = 0.30 kN/m² · '
-            'm = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · centre sag 1.974 m · 231 steps with 30 restores · '
+            'm = 1 t per knot · Δt = 0.10 s · limit 0.2264 s · center sag 1.974 m · 231 steps with 30 restores · '
             'best viscous factor 0.22 needs 187 steps'
         ),
         'bridge': 'Continues A.15 · A solution method for the same linear model, not a design method',
@@ -65,15 +65,15 @@ FOLIO = {
         ),
         (
             'Stage 2 (The Update and Its Speed Limit): For the sag z of each free knot, the out-of-balance force is '
-            'R = w a² − q (4 z − sum of the four neighbours). The folio\'s own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. '
-            'The matrix D = q (4 I − neighbour sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, '
+            'R = w a² − q (4 z − sum of the four neighbors). The folio\'s own explicit update is v ← v + (Δt / m) R, then z ← z + Δt v. '
+            'The matrix D = q (4 I − neighbor sum) has largest eigenvalue λ_max = 4 q (1 + cos(π / 10)) = 78.042 kN/m for the model net, '
             'and the undamped update stays bounded only below Δt_max = 2 √(m / λ_max) = 0.2264 s for m = 1 t. The verifier finds λ_max '
             'by power iteration, matches the closed form, and shows growth at 1.02 times the limit.'
         ),
         (
             'Stage 3 (Stopping the Swing): With no energy removed, the net keeps swinging: the undamped run in the verifier had not settled after 3,000 steps. Kinetic damping '
             'watches the total kinetic energy; when it passes a peak, the folio\'s version goes back to the position where the fastest step began, sets every velocity to zero and lets go again. At Δt = 0.10 s this reaches a largest residual under 1e-9 kN in 231 steps '
-            'with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the centre).'
+            'with 30 restores, and the sag matches the A.15 solve to better than 1e-6 m (1.974 m at the center).'
         ),
         (
             'Stage 4 (What the Model Does Not Say): A viscous factor scanned in steps of 0.01 does better here: 0.22 needs 187 steps, '
@@ -91,7 +91,7 @@ FOLIO = {
             'value': '0.44 × the Limit · Stable',
         },
         {
-            'label': 'Converged Centre Sag (Same as A.15)',
+            'label': 'Converged Center Sag (Same as A.15)',
             'value': '1.974 m (Sag / Span 1/15.2)',
         },
         {
@@ -269,7 +269,7 @@ LONGFORM_DATA = {
     },
     'act2_intuition': (
         'Take the sag z of the free knots, measured downward. Its out-of-balance force at one knot is R = w a² − q (4 z − sum of the '
-        'four neighbours), the load minus what the four bars hold up. Collect the bar terms in the matrix D, so R = w a² − D z; '
+        'four neighbors), the load minus what the four bars hold up. Collect the bar terms in the matrix D, so R = w a² − D z; '
         'the shape in equilibrium has R = 0, which is the A.15 equation. Now give every knot a fictitious mass m and let the '
         'knots move: m dv/dt = R. The folio updates the velocity first, v ← v + (Δt / m) R, then the position, z ← z + Δt v. '
         'Each mode of the net then oscillates at its own frequency, and the highest one has λ_max = 4 q (1 + cos(π / N)) for an '
@@ -282,7 +282,7 @@ LONGFORM_DATA = {
         'the net had not settled after 3,000 steps. Kinetic damping tracks the total kinetic energy; when it has passed a peak, '
         'the folio\'s version goes back to the position it had when the fastest step began, sets all velocities to zero and starts again. It reached a '
         'largest residual under 1e-9 kN in 231 steps with 30 restores, and its sag field differs from the dense direct solve by '
-        'less than 1e-6 m, a centre sag of 1.974 m (1/15.2 of the span). A constant viscous factor, scanned from 0.01 to 0.99 in '
+        'less than 1e-6 m, a center sag of 1.974 m (1/15.2 of the span). A constant viscous factor, scanned from 0.01 to 0.99 in '
         'steps of 0.01, did better at this step: 0.22 reached the same tolerance in 187 steps. The scan needs the answer in hand to '
         'pick the factor, while kinetic damping needed no tuning, and at Δt = 0.05 s the order flips (357 steps for kinetic damping, '
         '364 for the best viscous factor). Kinetic damping also has a weakness in this implementation: at Δt = 0.12 s it took 196 steps, '
@@ -325,8 +325,8 @@ LONGFORM_DATA = {
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
     ],
     'svg': (
-        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Section through the centre of the model cable net, and the time-step limit">\n'
-        '            <text x="44" y="24" font-size="10.5" font-weight="600" fill="currentColor">Centre-Line Section of the Relaxed Model Net</text>\n'
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Section through the center of the model cable net, and the time-step limit">\n'
+        '            <text x="44" y="24" font-size="10.5" font-weight="600" fill="currentColor">Center-Line Section of the Relaxed Model Net</text>\n'
         '            <line x1="40" y1="60" x2="340" y2="60" stroke="currentColor" stroke-opacity="0.3"/>\n'
         '            <g id="tp-a16-net" data-base-y="60">\n'
         '              <polyline id="tp-a16-profile" points="40,60 70,83.3 100,99.9 130,110.9 160,117.2 190,119.2 220,117.2 250,110.9 280,99.9 310,83.3 340,60" fill="none" stroke="var(--tp-prussian)" stroke-width="2" vector-effect="non-scaling-stroke"/>\n'
@@ -335,7 +335,7 @@ LONGFORM_DATA = {
         '            <circle cx="340" cy="60" r="4" fill="currentColor"/>\n'
         '            <text id="tp-a16-span-lbl" x="190" y="186" text-anchor="middle" font-size="9" fill="currentColor">L = 30.0 m · q = 10 kN/m · m = 1.00 t · sag 1.974 m</text>\n'
         '            <line x1="376" y1="24" x2="376" y2="192" stroke="currentColor" stroke-opacity="0.2"/>\n'
-        '            <text x="394" y="24" font-size="10.5" font-weight="600" fill="currentColor">Time-Step Limit and Centre Sag</text>\n'
+        '            <text x="394" y="24" font-size="10.5" font-weight="600" fill="currentColor">Time-Step Limit and Center Sag</text>\n'
         '            <rect id="tp-a16-lim-bar" x="420" y="120" width="52" height="48" rx="2" fill="var(--tp-minium)" fill-opacity="0.3" stroke="var(--tp-minium)" stroke-width="1.6"/>\n'
         '            <rect id="tp-a16-sag-bar" x="520" y="120" width="52" height="48" rx="2" fill="var(--tp-prussian)" fill-opacity="0.3" stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
         '            <line x1="404" y1="146.8" x2="488" y2="146.8" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity="0.7"/>\n'
@@ -343,7 +343,7 @@ LONGFORM_DATA = {
         '            <text id="tp-a16-lim-lbl" x="446" y="112" text-anchor="middle" font-size="9" fill="var(--tp-minium)">0.2264 s</text>\n'
         '            <text id="tp-a16-sag-lbl" x="546" y="112" text-anchor="middle" font-size="9" fill="var(--tp-prussian)">1.974 m</text>\n'
         '            <text x="446" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Δt_max</text>\n'
-        '            <text x="546" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Centre sag</text>\n'
+        '            <text x="546" y="182" text-anchor="middle" font-size="8.5" fill="currentColor">Center sag</text>\n'
         '            <text x="44" y="40" font-size="8.5" fill="currentColor">Vertical scale ×3 (drawing capped at twice the reference sag)</text>\n'
         '            <text x="44" y="206" font-size="10" fill="var(--tp-verdigris)">Dynamic Relaxation Model · An Explanation, Not a Design Method</text>\n'
         '          </svg>'
@@ -352,11 +352,11 @@ LONGFORM_DATA = {
 
 PLATE_CAPTION = {
     'alt': (
-        'Diagram-only folio: no photographic plate. The section drawing on this page shows the centre line of the model '
+        'Diagram-only folio: no photographic plate. The section drawing on this page shows the center line of the model '
         'cable net after relaxation, beside the time-step limit.'
     ),
     'caption': (
-        'Folio A.16 has no studio plate. Its figure is the computed centre-line section of the model net, redrawn from the '
+        'Folio A.16 has no studio plate. Its figure is the computed center-line section of the model net, redrawn from the '
         'verifier\'s solve.'
     ),
 }
@@ -365,7 +365,7 @@ DISPATCH = {
     'kicker': 'FORM-FINDING DISPATCH · BARNES 1999 · VEENENDAAL & BLOCK 2012 · SCHEK 1974',
     'headline': 'Let the Net Go, Stop It at Its Fastest, and It Settles Where the Equations Say',
     'body': (
-        'On the 30 m square model net of Folio A.16, kinetic damping reaches the direct solve (centre sag 1.974 m) in 231 steps at '
+        'On the 30 m square model net of Folio A.16, kinetic damping reaches the direct solve (center sag 1.974 m) in 231 steps at '
         'Δt = 0.10 s, below the closed-form limit of 0.2264 s. A tuned viscous factor needed 187 steps. Model values only, '
         'not measurements, and not a design method.'
     ),
@@ -373,7 +373,7 @@ DISPATCH = {
 
 META_3D = (
     'Dynamic Relaxation Time-Step Limit & Settled Net',
-    'X: Force Density q · Z: Fictitious Mass m · Y: Time-Step Limit & Centre Sag',
+    'X: Force Density q · Z: Fictitious Mass m · Y: Time-Step Limit & Center Sag',
 )
 
 ES_TRANSLATION = {

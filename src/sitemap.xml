@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://informatico.ai/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -162,7 +162,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/architecture/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/"/>
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/architecture/a14/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a14/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a14/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a14/"/>
@@ -298,7 +298,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/architecture/a17/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a17/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a17/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a17/"/>
@@ -1041,6 +1041,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/air-pressure-rises-as-you-climb/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/engineering/golf-gti/</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/golf-gti/"/>
@@ -1082,7 +1090,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/about/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>
@@ -1090,7 +1098,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/"/>
@@ -1250,7 +1258,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/architecture/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/"/>
@@ -1362,7 +1370,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/architecture/a14/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a14/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a14/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a14/"/>
@@ -1386,7 +1394,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/architecture/a17/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/architecture/a17/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/architecture/a17/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/architecture/a17/"/>
@@ -2129,6 +2137,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/air-pressure-rises-as-you-climb/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/es-mx/engineering/golf-gti/</loc>
     <lastmod>2026-11-15</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/golf-gti/"/>
@@ -2170,7 +2186,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/about/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/about/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/about/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/about/"/>

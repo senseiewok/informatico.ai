@@ -200,6 +200,48 @@ class FrontierAtlasValidatorTests(unittest.TestCase):
         errs_q = validate_atlas(d_quad, root=ROOT, check_built_routes=False)
         self.assertTrue(any("quadrant" in e for e in errs_q), errs_q)
 
+    def test_missing_repo_script_or_verifier_refs_are_caught(self) -> None:
+        base = json.loads(DATA_JSON.read_text(encoding="utf-8"))
+
+        d_check = copy.deepcopy(base)
+        d_check["nodes"][0]["checks"][0] = {"type": "own_script", "ref": "skills/math/m99/verify_m99_missing.py"}
+        errs_c = validate_atlas(d_check, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("missing repo file" in e for e in errs_c), errs_c)
+
+        for traversal_ref in (
+            "../outside_repo_script.py",
+            "skills/../tools/check_frontier_atlas.py",
+            "./skills/math/m99/missing.py",
+            "/skills/math/m99/missing.py",
+            r"skills\math\m99\missing.py",
+        ):
+            d_trav = copy.deepcopy(base)
+            d_trav["nodes"][0]["checks"][0] = {"type": "evaluator_verified", "ref": traversal_ref}
+            errs_tr = validate_atlas(d_trav, root=ROOT, check_built_routes=False)
+            self.assertTrue(len(errs_tr) > 0, traversal_ref)
+
+        for bad_cmd in (
+            "python -m unittest tests.test_m99_missing_suite",
+            "python -m unittest tests.test_m12_reading_proof.NonExistentSuite",
+            "python ../skills/math/m16/verify_m16_progression_bounds.py --planted-defect",
+            "python ../outside_repo_script.py",
+        ):
+            d_cli = copy.deepcopy(base)
+            d_cli["nodes"][0]["boundary_poke"]["cli_command"] = bad_cmd
+            errs_u = validate_atlas(d_cli, root=ROOT, check_built_routes=False)
+            self.assertTrue(len(errs_u) > 0, bad_cmd)
+
+        d_prose = copy.deepcopy(base)
+        d_prose["nodes"][0]["boundary_poke"]["verifier_catches_en"] = "verify_m99_ghost.py rejects invalid inputs."
+        errs_p = validate_atlas(d_prose, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("unknown verifier script" in e for e in errs_p), errs_p)
+
+        d_unit = copy.deepcopy(base)
+        sq_node = next(n for n in d_unit["nodes"] if n.get("squeeze"))
+        sq_node["squeeze"]["unit"] = "bits per channel use"
+        errs_sq = validate_atlas(d_unit, root=ROOT, check_built_routes=False)
+        self.assertTrue(any("SQUEEZE_UNITS_ES" in e for e in errs_sq), errs_sq)
+
     def test_skill_verifier_cli_normal_and_planted_defect(self) -> None:
         ok = subprocess.run([sys.executable, "-X", "utf8", str(VERIFIER_PY)], capture_output=True, text=True, encoding="utf-8", timeout=30)
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
@@ -296,6 +338,10 @@ class FrontierAtlasMarkupTests(unittest.TestCase):
             hub_html = (SRC / hub_rel).read_text(encoding="utf-8")
             self.assertIn('class="fa-hub-callout"', hub_html, hub_rel)
             self.assertIn("atlas/", hub_html, hub_rel)
+
+        es_atlas = (SRC / "es-mx/atlas/index.html").read_text(encoding="utf-8")
+        self.assertIn("(densidad d=4 Δ₄)</span>", es_atlas)
+        self.assertNotIn("(d=4 density Δ₄)</span>", es_atlas)
 
     def test_esm_is_strict_csp_safe(self) -> None:
         # Prove regex containing '"' does not invert string parity and let "/*" hide code

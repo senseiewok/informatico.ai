@@ -499,14 +499,13 @@ ES_TRANSLATION = {
         'resonancias magnéticas.'
     ),
     'plain_es': (
-        'En 1917, Sōichi Kakeya preguntó qué tan pequeña puede ser una región plana donde gire '
-        'una aguja completa, y Abram Besicovitch mostró que el área puede hacerse tan pequeña '
-        'como se quiera. Desde entonces, los matemáticos se preguntaron si en tres dimensiones '
-        'este conjunto de agujas apuntando en todas direcciones podía encogerse en una '
-        'superficie plana, o si debía conservar dimensión tres. En febrero de 2025, Hong Wang y '
-        'Joshua Zahl publicaron un preprint (arXiv:2502.17655) con estimaciones de volumen para '
-        'dimensión tres. En análisis armónico, paquetes de ondas se comportan como tubos '
-        'delgados; este folio no afirma efectos sobre escáneres médicos ni brechas entre primos.'
+        'Imagina girar un palo de escoba dentro de un pasillo estrecho con pequeñas maniobras de '
+        'tres puntos. Con giros hábiles, el área barrida en el piso puede reducirse casi a nada. '
+        'Desde Besicovitch, los matemáticos se preguntaron si en tres dimensiones este conjunto '
+        'de agujas apuntando en todas direcciones podía encogerse en una superficie plana, o si '
+        'debía conservar dimensión tres (preprint de Wang y Zahl, arXiv:2502.17655). En análisis '
+        'armónico, paquetes de ondas se comportan como tubos delgados; este folio no afirma '
+        'efectos sobre escáneres médicos ni brechas entre primos.'
     ),
     'deep_es': (
         'Este folio presenta por separado dos resultados independientes: el preprint de Wang y '

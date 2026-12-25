@@ -439,9 +439,9 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
 PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
-        "Fourteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
+        "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
         "Ensayos de Ingeniería Civil y Construcción | Informatico.ai",
-        "Catorce ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras, concreto y geomecánica.",
+        "Dieciocho ensayos interactivos de ingeniería civil y construcción: bombeo e impresión 3D de concreto, puentes, tuneladoras y geomecánica.",
     ),
     "architecture": (
         "Architecture Essays: Vaults, Color & Facades | Informatico.ai",
@@ -488,9 +488,9 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "essays": (
         "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
-        "Twenty-two long-form essays where quantum decoherence, formal verification, buckling, waves and transport connect clocks, stone and living matter.",
+        "Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
-        "Veintidós ensayos donde decoherencia cuántica, verificación formal, pandeo, ondas y transporte conectan relojes, piedra y materia viva.",
+        "Veintitrés ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, ondas y transporte conectan relojes, piedra y materia viva.",
     ),
 }
 
