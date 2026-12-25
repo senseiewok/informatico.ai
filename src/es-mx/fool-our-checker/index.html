@@ -283,7 +283,7 @@
         </div>
       </div>
       <div class="foc-panel">
-        <div class="foc-rounds" data-foc="rounds" role="group" aria-label="Rondas"></div>
+        <div class="foc-rounds" data-foc="rounds" role="group" data-aria-en="Rounds" data-aria-es="Rondas" aria-label="Rondas"></div>
         <div class="foc-control">
           <div class="foc-control-head"><label for="foc-h" data-en="Lift the ceiling" data-es="Sube el techo">Sube el techo</label><span class="foc-control-value" data-foc="h-out" aria-hidden="true"></span></div>
           <input id="foc-h" data-foc="h" type="range" min="0.3" max="3" step="0.01" value="0.8">
@@ -296,14 +296,16 @@
           <div class="foc-control-head"><label for="foc-m" data-en="Dim or boost it" data-es="Atenúala o auméntala">Atenúala o auméntala</label><span class="foc-control-value" data-foc="m-out" aria-hidden="true"></span></div>
           <input id="foc-m" data-foc="m" type="range" min="0.5" max="1.5" step="0.01" value="1">
         </div>
-        <div class="foc-signs" role="group" aria-label="Signo de la fórmula">
+        <div class="foc-signs" role="group" data-aria-en="Sign in the formula" data-aria-es="Signo de la fórmula" aria-label="Signo de la fórmula">
           <button class="foc-btn" type="button" data-foc="plus" aria-pressed="false" data-en="Plus sign" data-es="Signo más">Signo más</button>
           <button class="foc-btn" type="button" data-foc="minus" aria-pressed="true" data-en="Minus sign" data-es="Signo menos">Signo menos</button>
         </div>
         <p class="foc-formula" data-foc="formula"></p>
         <ul class="foc-checks" data-foc="checks"></ul>
         <div class="foc-verdict" data-foc="verdict">
-          <div role="status" aria-live="polite"><p class="foc-verdict-title" data-foc="verdict-title"></p><p data-foc="verdict-text"></p></div>
+          <p class="foc-verdict-title" data-foc="verdict-title"></p>
+          <p data-foc="verdict-text"></p>
+          <p class="tp-sr-only" role="status" data-foc="said"></p>
           <button type="button" class="foc-btn foc-btn-go" data-foc="next" hidden></button>
         </div>
       </div>
@@ -335,6 +337,6 @@
     </footer>
   </main>
   <script type="module" src="../../modules/main.mjs"></script>
-  <script type="module" src="../../modules/fool-our-checker.mjs?v=33435776"></script>
+  <script type="module" src="../../modules/fool-our-checker.mjs?v=ce62be98"></script>
 </body>
 </html>

@@ -85,6 +85,9 @@ export const TEXT = {
       "It counts at one height, and you pick it. Is there a height where wrong looks right?",
       "Five heights now. Could you be wrong by just a little?",
     ],
+    minusHint: "With the minus sign the answer never stays between 0 and 100%. Try the plus sign.",
+    failed: "Did not pass: ",
+    power: " to the power ",
     next: "Add a stronger check",
     end: "The last hole never fully closes. More rays let us accept a smaller gap, more heights leave fewer places to hide, and we should tell you how big the hole is. Here, the biggest error we could still sneak through was 1.6 points.",
     unit: "× half its width",
@@ -113,6 +116,9 @@ export const TEXT = {
       "Cuenta en una sola altura, y tú la eliges. ¿Habrá una donde lo equivocado parezca correcto?",
       "Ahora son cinco alturas. ¿Podrías equivocarte solo un poquito?",
     ],
+    minusHint: "Con el signo menos, la respuesta no se queda entre 0 y 100%. Prueba el signo más.",
+    failed: "No pasó: ",
+    power: " a la potencia ",
     next: "Agrega una prueba más fuerte",
     end: "El último hueco nunca se cierra del todo. Con más rayos podemos aceptar una diferencia menor, con más alturas quedan menos lugares donde esconderse, y debemos decirte de qué tamaño es el hueco. Aquí, el mayor error que todavía logramos colar fue de 1.6 puntos.",
     unit: "× la mitad de su ancho",
@@ -161,8 +167,17 @@ function percent(v) {
 
 export function mount(root) {
   const $ = (name) => root.querySelector(`[data-foc="${name}"]`);
-  // The verdict is a live region: write it only when it changes, so a screen reader is not told the same thing twice.
-  const say = (name, text) => { if ($(name).textContent !== text) $(name).textContent = text; };
+  // Screen readers hear the verdict once the controls settle, not at every slider step, and the closing text only once.
+  let timer = 0;
+  let endSaid = false;
+  function announce(parts, ending) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const text = [...parts, ending && !endSaid ? ending : ""].filter(Boolean).join(" ");
+      if (ending) endSaid = true;
+      if ($("said").textContent !== text) $("said").textContent = text;
+    }, 700);
+  }
   let s = { ...START };
   const rounds = CHECKS.map((_, i) => {
     const b = document.createElement("button");
@@ -193,7 +208,10 @@ export function mount(root) {
     $("fill").classList.toggle("foc-fill-over", over);
 
     const power = document.createElement("sup");
-    power.textContent = String(Number(s.p.toFixed(2)));
+    const spoken = document.createElement("span");
+    spoken.className = "tp-sr-only";
+    spoken.textContent = t.power;
+    power.append(spoken, String(Number(s.p.toFixed(2))));
     $("formula").replaceChildren(`${s.m === 1 ? "" : `${Math.round(s.m * 100)}% × `}1 ÷ (1 ${s.minus ? "−" : "+"} ${t.height}`, power, ")");
 
     rounds.forEach((b, i) => {
@@ -215,12 +233,13 @@ export function mount(root) {
     }));
     const last = s.round === CHECKS.length - 1;
     $("verdict").classList.toggle("foc-verdict-fooled", fooled);
-    say("verdict-title", right ? t.right : fooled ? t.fooled : t.caught);
-    say("verdict-text", right
-      ? t.rightP
-      : fooled
-        ? t.fooledP(worst.toFixed(1)) + (last ? ` ${t.end}` : "")
-        : `${t.caughtP} ${t.hints[s.round]}`);
+    const title = right ? t.right : fooled ? t.fooled : t.caught;
+    const body = right ? t.rightP : fooled ? t.fooledP(worst.toFixed(1)) : `${t.caughtP} ${s.minus ? t.minusHint : t.hints[s.round]}`;
+    const ending = fooled && last ? t.end : "";
+    const failed = results.flatMap((ok, i) => (ok ? [] : [t.checks[i][0]]));
+    $("verdict-title").textContent = title;
+    $("verdict-text").textContent = ending ? `${body} ${ending}` : body;
+    announce([`${title}.`, failed.length ? `${t.failed}${failed.join("; ")}.` : "", body], ending);
     $("next").textContent = t.next;
     $("next").hidden = !fooled || last;
     drawRoom($("rays"), s);

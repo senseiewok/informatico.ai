@@ -74,18 +74,20 @@ def render_page(catalog: dict, lang: str = "en") -> str:
         </div>
       </div>
       <div class="foc-panel">
-        <div class="foc-rounds" data-foc="rounds" role="group" aria-label="{"Rondas" if es else "Rounds"}"></div>
+        <div class="foc-rounds" data-foc="rounds" role="group" data-aria-en="Rounds" data-aria-es="Rondas" aria-label="{"Rondas" if es else "Rounds"}"></div>
 {_control("h", "Lift the ceiling", "Sube el techo", "0.3", "3", "0.8")}
 {_control("p", "Bend the formula", "Dobla la fórmula", "1", "3", "2")}
 {_control("m", "Dim or boost it", "Atenúala o auméntala", "0.5", "1.5", "1")}
-        <div class="foc-signs" role="group" aria-label="{"Signo de la fórmula" if es else "Sign in the formula"}">
+        <div class="foc-signs" role="group" data-aria-en="Sign in the formula" data-aria-es="Signo de la fórmula" aria-label="{"Signo de la fórmula" if es else "Sign in the formula"}">
           {_bi("button", "Plus sign", "Signo más", "foc-btn", 'type="button" data-foc="plus" aria-pressed="false"')}
           {_bi("button", "Minus sign", "Signo menos", "foc-btn", 'type="button" data-foc="minus" aria-pressed="true"')}
         </div>
         <p class="foc-formula" data-foc="formula"></p>
         <ul class="foc-checks" data-foc="checks"></ul>
         <div class="foc-verdict" data-foc="verdict">
-          <div role="status" aria-live="polite"><p class="foc-verdict-title" data-foc="verdict-title"></p><p data-foc="verdict-text"></p></div>
+          <p class="foc-verdict-title" data-foc="verdict-title"></p>
+          <p data-foc="verdict-text"></p>
+          <p class="tp-sr-only" role="status" data-foc="said"></p>
           <button type="button" class="foc-btn foc-btn-go" data-foc="next" hidden></button>
         </div>
       </div>
