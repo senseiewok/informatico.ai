@@ -32,7 +32,7 @@ PLATE_ALTS: dict[str, str] = {
     "e15": "Two concrete beams on rollers beneath a steel test press, with hairline cracks, in a bright hall.",
     "e16": "Smooth white cylindrical pier in a clear shallow river at blue hour with a gravel scour hollow around its base.",
     "e17": "Cutaway gray concrete cylinder on wet dark basalt by dusk water, thin teal rim band and two steel rods inside the core.",
-    "e18": "Long white radiator glowing amber in a dim room; through the window, a white heat pump unit stands in a frosty blue garden.",
+    "e18": "AI illustration: a white radiator glows amber in a dim room; outside, a heat pump unit stands in a frosty garden.",
     # Architecture
     "a01": "Stone voussoir arch on a white plinth with a single fine teal light line curving through the center of the stones.",
     "a02": "Woven toroidal ring of interlocking pale timber beams on a round white plinth, warm amber light along the joints.",

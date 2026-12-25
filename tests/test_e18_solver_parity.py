@@ -41,9 +41,9 @@ def _readouts(r: dict) -> tuple[str, str, str, str]:
     sole = next((k for k, c in n.items() if c == 6), None)
     return (
         f"W = {r['drawn']:.2f} · Floor {r['floor']:.2f} ({r['times_floor']:.1f}× the floor, model)",
-        f"COP = {r['heat_per_unit']:.2f} · Perfect machine at this water {10 / r['limit_at_this_water']:.2f} (model)",
+        f"COP = {r['heat_per_unit']:.2f} · Perfect machine, no gaps, at this water {10 / r['limit_at_this_water']:.2f} (model)",
         f"Water {f['water']:.2f} · Machine {f['machine']:.2f} · Gaps {f['gaps']:.2f} "
-        f"(sum {sum(f.values()):.2f}, real gap {r['drawn'] - r['floor']:.2f})",
+        f"(sum {sum(f.values()):.2f}, above the floor {r['drawn'] - r['floor']:.2f})",
         f"{sole.upper()} RANKS FIRST IN ALL 6 ORDERS" if sole
         else f"DEPENDS ON ORDER · WATER {n['water']}, MACHINE {n['machine']}, GAPS {n['gaps']} OF 6",
     )

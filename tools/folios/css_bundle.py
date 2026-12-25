@@ -2864,6 +2864,12 @@ REVAMP_CSS = r"""
     border-radius: 8px;
     background-color: var(--tp-stone);
   }
+  .tp-plate-credit {
+    margin: 0.5rem 0.2rem 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--tp-graphite);
+  }
   .tp-essay-jump-bar {
     position: sticky;
     top: calc(3.5rem + 1px);
@@ -3162,6 +3168,11 @@ REVAMP_CSS = r"""
     border: 1px solid var(--tp-rule-strong);
     cursor: crosshair;
     touch-action: pan-y;
+  }
+  .tp-day-svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   .tp-swipe-svg [data-sw-seam] {
     cursor: ew-resize;

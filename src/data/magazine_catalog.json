@@ -2140,11 +2140,11 @@
           },
           {
             "label": "Heat per Unit of Electricity",
-            "value": "COP = 3.33 · Perfect machine at this water 7.95 (model)"
+            "value": "COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)"
           },
           {
             "label": "Savings If Fixed First",
-            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)"
+            "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)"
           },
           {
             "label": "Which Loss Ranks First?",

@@ -127,7 +127,7 @@ def run_verification(planted_defect: bool = False) -> dict:
           f"{_round(s['june']['model_pressure_only'])} por ciento. Corregir los dos lo baja {_round(s['june']['model'])}.")
     _said("Fix only the pressure and you overshoot.", "Si corriges solo la presión, te pasas.")
     _said("we made two corrections, to this line and to a second spot explained below", "hicimos dos correcciones, en esta línea y en otro punto que explicamos más abajo")
-    _said("lands within 5 hectopascals", "a menos de 5 hectopascales")
+    _said("lands within 5 hectopascals", "a no más de 5 hectopascales")
     _require(planted_defect or worst < 5, f"formula is up to {worst:.1f} hPa from the barometers")
     _require(abs(s["june"]["model_pressure_only"]) > abs(s["june"]["model"]) and all(abs(x["main"]) < abs(x["model"]) for x in s.values()), "order of the changes")
 

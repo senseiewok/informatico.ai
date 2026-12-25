@@ -91,6 +91,8 @@ ESSAY: dict = {
     "title_es": "El Enfriador Que Empeoraba al Crecer",
     "series_en": "One of three stories about answers that must never happen: a cooler, a satellite, a mountain.",
     "series_es": "Una de tres historias sobre respuestas que nunca deberían pasar: un enfriador, un satélite, una montaña.",
+    "plate_credit_en": "Picture: drawn by us from the page's own numbers. Free to reuse with credit, CC BY 4.0.",
+    "plate_credit_es": "Imagen: dibujada por nosotros con los números de esta página. Puedes reutilizarla si das crédito, CC BY 4.0.",
     "standfirst_en": (
         "Hang wet clothes on a longer line and they do not come back wetter. Give a cooler more tube and it should not cool less. "
         "One formula in a widely used engineering package said it would. Nothing crashed and every test passed. A question a child could ask caught it."
@@ -646,7 +648,7 @@ ESSAY: dict = {
                 },
                 {
                     "type": "link",
-                    "url": "https://informatico.ai/essays/satellite-that-never-set/",
+                    "url": "../satellite-that-never-set/",
                     "en": "Read what the receivers heard: The Satellite That Never Set",
                     "es": "Lee lo que escucharon los receptores: El Satélite Que Nunca Se Ocultaba",
                 },
@@ -674,7 +676,7 @@ ESSAY: dict = {
                         "A fourth program joined the list while we were asking around. RocketPy 1.14.0 simulates the flight of small rockets. It places the air's force on elliptical fins too far out: 52.9% of the way out from the body. If each strip of fin lifts in proportion to its width, the usual assumption, the force acts at the balance point of the fin's area, 42.4%. In the flight we simulated, with fins tilted half a degree, that changed how fast the rocket spun and not how high it climbed."
                     ),
                     "es": (
-                        "Un cuarto programa se sumó a la lista mientras preguntábamos. RocketPy 1.14.0 simula el vuelo de cohetes pequeños. Coloca la fuerza del aire en las aletas elípticas demasiado lejos: a 52.9% de la distancia desde el cuerpo. Si cada franja de la aleta empuja en proporción a su ancho, que es el supuesto usual, la fuerza actúa en el punto de equilibrio del área, a 42.4%. En el vuelo que simulamos, con aletas inclinadas medio grado, eso cambió qué tan rápido giraba el cohete y no qué tan alto subía."
+                        "Un cuarto programa se sumó a la lista mientras preguntábamos. RocketPy 1.14.0 simula el vuelo de cohetes pequeños. Coloca la fuerza del aire en las aletas elípticas demasiado lejos: a 52.9% del camino entre el cuerpo y la punta de la aleta. Si cada franja de la aleta empuja en proporción a su ancho, que es el supuesto usual, la fuerza actúa en el punto de equilibrio del área, a 42.4%. En el vuelo que simulamos, con aletas inclinadas medio grado, eso cambió qué tan rápido giraba el cohete y no qué tan alto subía."
                     ),
                 },
                 {
@@ -795,13 +797,13 @@ ESSAY: dict = {
                 },
                 {
                     "type": "link",
-                    "url": "https://informatico.ai/essays/air-pressure-rises-as-you-climb/",
+                    "url": "../air-pressure-rises-as-you-climb/",
                     "en": "Next, an answer your ears can check: The Code Where Air Pressure Rises as You Climb",
                     "es": "Después, una respuesta que tus oídos pueden comprobar: El Código Donde la Presión del Aire Sube al Subir",
                 },
                 {
                     "type": "link",
-                    "url": "https://informatico.ai/engineering/e18/",
+                    "url": "../../engineering/e18/",
                     "en": "And a machine you may own one day: which loss should a heat pump fix first?",
                     "es": "Y una máquina que quizá tengas algún día: ¿qué pérdida conviene arreglar primero en una bomba de calor?",
                 },
@@ -880,6 +882,7 @@ ESSAY: dict = {
         {
             "id": "ES20-ZEZATTI2019",
             "citation": "Zezatti Flores, V. M. — Evaluación del comportamiento térmico de un intercambiador de calor considerando problemas de corrosión y recubrimiento de NiP, doctoral thesis, Universidad Autónoma del Estado de Morelos",
+            "citation_es": "Zezatti Flores, V. M. — Evaluación del comportamiento térmico de un intercambiador de calor considerando problemas de corrosión y recubrimiento de NiP, tesis de doctorado, Universidad Autónoma del Estado de Morelos",
             "url": "https://riaa.uaem.mx/xmlui/bitstream/handle/20.500.12055/810/ZEFVLC02T.pdf?sequence=1&isAllowed=y",
             "year": 2019,
             "role_en": "The laboratory cooler in Morelos: temperatures from Table 4.2, copper tubes. The four-pass values are ours.",
@@ -888,6 +891,7 @@ ESSAY: dict = {
         {
             "id": "ES20-SINISCALCHI2009",
             "citation": "Siniscalchi, R. T. — Determinação do rendimento de hidrogeradores utilizando técnicas de termografia infravermelha, master's thesis, Universidade Federal de Itajubá",
+            "citation_es": "Siniscalchi, R. T. — Determinação do rendimento de hidrogeradores utilizando técnicas de termografia infravermelha, tesis de maestría, Universidade Federal de Itajubá",
             "url": "https://repositorio.unifei.edu.br/jspui/bitstream/123456789/1732/1/dissertacao_0035449.pdf",
             "year": 2009,
             "role_en": "The Brazilian lead: measured generator coolers at Manso and Furnas. It does not settle the question.",

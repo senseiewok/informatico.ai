@@ -1132,8 +1132,8 @@ function eSatellite(pg) {
       const len = Math.hypot(dx, dy) || 1;
       const show = Math.min(len, 84);
       pg.arrow(you[0], you[1], you[0] + (dx / len) * show, you[1] + (dy / len) * show, pal.minium, 3);
-      pg.text(pg.L("The package points here", "El paquete apunta aquí"), you[0] + (dx / len) * show + (dx < 0 ? -10 : 10), you[1] + (dy / len) * show - 6, {
-        size: 14, weight: "700", color: pal.minium, align: dx < 0 ? "right" : "left",
+      pg.text(pg.L("The package points here", "El paquete apunta aquí"), clamp(you[0] + (dx / len) * show, 96, 386), Math.max(16, you[1] + (dy / len) * show - 24), {
+        size: 14, weight: "700", color: pal.minium, align: "center",
       });
     }
     pg.circle(you[0], you[1], 6, pal.ink, pal.card, 1.5);
@@ -1159,6 +1159,7 @@ function eClimb(pg) {
   const TOP = 4400;
   let height = 2240; // open in Mexico City, where the two disagree
   let climbing = false;
+  let climbed = 0; // meters so far in this climb; the height shown moves in the slider's 20-meter steps
   // The trail, from the beach to the summit: canvas points, evenly spaced in height.
   const trail = [[70, 336], [128, 314], [176, 280], [214, 246], [262, 214], [292, 172], [322, 130], [352, 84]];
   const spot = (h) => {
@@ -1196,6 +1197,8 @@ function eClimb(pg) {
       if (pg.reducedMotion()) { go(TOP); return; }
       if (height >= TOP) go(0);
       climbing = true;
+      climbed = height;
+      pg.setInsight("Climbing. Watch the two tubes.", "Subiendo. Fíjate en los dos tubos.");
     },
   });
   pg.addButton({ labelEn: "Sea level", labelEs: "Nivel del mar", onClick: () => go(0) });
@@ -1221,10 +1224,13 @@ function eClimb(pg) {
 
   pg.startLoop((dt) => {
     if (climbing) {
-      height = Math.min(TOP, height + dt * 1100);
-      walk.setValue(Math.round(height));
-      if (height >= TOP) climbing = false;
-      sync();
+      climbed = Math.min(TOP, climbed + dt * 1100);
+      height = Math.floor(climbed / 20) * 20;
+      walk.setValue(height);
+      if (height >= TOP) {
+        climbing = false;
+        sync();
+      }
     }
     const { pal, c2d } = pg;
     pg.setReadout([

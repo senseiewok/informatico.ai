@@ -55,7 +55,15 @@ The proof is about two formulas. The barometers tie the first one to real air.
   Heights are the product's own, above the ellipsoid, so the coast reads slightly below zero.
 - `towers.json`: the project's own benchmark before and after. One score gets worse and one gets better.
 
-NASA and NOAA data are free to use. The scenes are `44982_003_13TDE_20260611T203503`, `46068_009_13TDE_20260820T171304`,
+The license above covers our text and code. The data keep their sources' terms, so credit them:
+
+- NASA ECOSTRESS, from the LP DAAC: [ECO_L3T_JET.003](https://doi.org/10.5067/ECOSTRESS/ECO_L3T_JET.003). Its plant and brightness input,
+  [ECO_L2T_STARS.003](https://doi.org/10.5067/ECOSTRESS/ECO_L2T_STARS.003), contains modified Copernicus Sentinel data 2019 and 2026. NASA has not reviewed or endorsed this work.
+- NOAA NCEI: [GHCNh version 1](https://doi.org/10.25921/jp3d-3v19) for Savannah and Denver. The two Mexican readings come from the older hourly archive.
+  Older NOAA notices restrict commercial redistribution of weather data from outside the United States (WMO Resolution 40). We have not confirmed
+  the current wording, so check with NOAA before you redistribute those two rows commercially.
+
+The scenes are `44982_003_13TDE_20260611T203503`, `46068_009_13TDE_20260820T171304`,
 `14QMG_20191127T210815` and `17RMQ_20260520T202322`.
 
 ## Use it on another tool

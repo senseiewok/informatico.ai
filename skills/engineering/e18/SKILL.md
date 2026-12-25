@@ -26,8 +26,8 @@ A plain-text companion to the essay at https://informatico.ai/engineering/e18/ (
 
 ## Reference values stated in the essay
 - **Electricity for 10 Units of Heat**: `W = 3.00 · Floor 0.51 (5.9× the floor, model)`
-- **Heat per Unit of Electricity**: `COP = 3.33 · Perfect machine at this water 7.95 (model)`
-- **Savings If Fixed First**: `Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)`
+- **Heat per Unit of Electricity**: `COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)`
+- **Savings If Fixed First**: `Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)`
 - **Which Loss Ranks First?**: `DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6`
 
 ## Check it yourself

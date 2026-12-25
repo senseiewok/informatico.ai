@@ -3365,7 +3365,9 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
 # ---------------------------------------------------------------------------
 
 def render_link(link: dict) -> str:
-    return (f'<a href="{a(link["url"])}" target="_blank" rel="noopener noreferrer" '
+    # A relative address is one of our own pages: it opens in place and keeps the reader's language.
+    away = ' target="_blank" rel="noopener noreferrer"' if link["url"].startswith("https:") else ""
+    return (f'<a href="{a(link["url"])}"{away} '
             f'data-en="{a(link["en"])}" data-es="{a(link["es"])}">{t(link["en"])}</a>')
 
 
@@ -3406,7 +3408,33 @@ def render_swipe_map() -> str:
           <p class="tp-swipe-read" data-sw-read role="status" data-en="Tap the map to read any spot." data-es="Toca el mapa para leer cualquier punto.">Tap the map to read any spot.</p>
           <figcaption class="tp-swipe-cap">
             {bi("span", "ECOSTRESS, June 11, 2026.", "ECOSTRESS, 11 de junio de 2026.", "", "data-sw-date")}
-            {bi("span", "About 110 kilometers across, north at the top. Data: NASA. Corrected half: our rerun, with both corrections.", "Unos 110 kilómetros de lado, el norte arriba. Datos: NASA. Mitad corregida: nuestro cálculo, con las dos correcciones.")}
+            {bi("span", "About 110 kilometers across, north at the top. Corrected half: our rerun, with both corrections. Maps made by us from NASA ECOSTRESS data. Contains modified Copernicus Sentinel data 2019 and 2026. NASA has not reviewed or endorsed them.", "Unos 110 kilómetros de lado, el norte arriba. Mitad corregida: nuestro cálculo, con las dos correcciones. Mapas hechos por nosotros con datos ECOSTRESS de la NASA. Contiene datos modificados de Copernicus Sentinel (Contains modified Copernicus Sentinel data 2019, 2026). La NASA no los ha revisado ni avalado.")}
+          </figcaption>
+        </figure>"""
+
+
+def render_day_strips() -> str:
+    """One day of four objects in the sky, minute by minute: a bar for NASA's answer over a bar for the package's formula."""
+    from folios.essays.e21_satellite_that_never_set import day_above_horizon
+    names = (("Space station", "Estación espacial"), ("Hubble telescope", "Telescopio Hubble"), ("The Moon", "La Luna"), ("Webb telescope", "Telescopio Webb"))
+    parts = []
+    for i, ((en, es), (nasa, package)) in enumerate(zip(names, day_above_horizon(), strict=True)):
+        y = 6 + i * 74
+        parts.append(f'            <text x="0" y="{y + 14}" fill="var(--tp-ink)" font-size="17" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</text>')
+        for top, up, color in ((y + 22, nasa, "verdigris"), (y + 42, package, "minium")):
+            parts.append(f'            <rect x="0" y="{top}" width="480" height="17" fill="var(--tp-mortar)"/>')
+            edges = [k for k in range(len(up) + 1) if (k < len(up) and up[k]) != (k > 0 and up[k - 1])]
+            for start, end in zip(edges[0::2], edges[1::2], strict=True):
+                wide = 480 * (end - start) / len(up)
+                parts.append(f'            <rect x="{480 * start / len(up):.1f}" y="{top}" width="{wide:.1f}" height="17" fill="var(--tp-{color})"/>')
+    aria_en = "Bars for one day, left to right. By NASA the space station and Hubble are up in short bursts and the Moon and Webb for less than, or about, half the day. By the package's formula all four are up all day"
+    aria_es = "Barras de un día, de izquierda a derecha. Según la NASA, la estación espacial y Hubble están arriba en ratos cortos, y la Luna y Webb menos de medio día o cerca de medio día. Según la fórmula del paquete, los cuatro están arriba todo el día"
+    return f"""        <figure class="tp-swipe tp-day-strips">
+          <svg class="tp-day-svg" viewBox="0 0 480 296" role="img" aria-label="{a(aria_en)}" data-aria-en="{a(aria_en)}" data-aria-es="{a(aria_es)}">
+{chr(10).join(parts)}
+          </svg>
+          <figcaption class="tp-swipe-cap">
+            {bi("span", "One day from left to right. A colored stretch means above the horizon. Top bar of each pair, green: NASA. Bottom bar, red: the package's formula.", "Un día de izquierda a derecha. Un tramo de color quiere decir sobre el horizonte. Barra de arriba de cada par, verde: la NASA. Barra de abajo, roja: la fórmula del paquete.")}
           </figcaption>
         </figure>"""
 
@@ -3462,6 +3490,8 @@ def render_block(blk: dict) -> str:
         </div>"""
     if btype == "swipe_map":
         return render_swipe_map()
+    if btype == "day_strips":
+        return render_day_strips()
     if btype == "lean":
         # The statement is cut from the checked file at build time, so the page cannot drift from the proof.
         src = (Path(__file__).resolve().parent.parent / blk["file"]).read_text(encoding="utf-8")
@@ -3494,10 +3524,13 @@ def render_sources(essay: dict) -> str:
     for s in essay["sources"]:
         doi = s.get("doi") or urlsplit(s["url"]).netloc
         url = f"https://doi.org/{doi}" if s.get("doi") else s["url"]
+        cite = f"<td>{t(s['citation'])} ({s['year']})</td>"
+        if s.get("citation_es"):
+            cite = bi("td", f"{s['citation']} ({s['year']})", f"{s['citation_es']} ({s['year']})")
         rows.append(
             f"""              <tr>
                 <th scope="row"><code>{t(s['id'])}</code></th>
-                <td>{t(s['citation'])} ({t(str(s['year']))})</td>
+                {cite}
                 <td><a href="{a(url)}" target="_blank" rel="noopener noreferrer"><code>{t(doi)}</code></a></td>
                 <td data-en="{a(s['role_en'])}" data-es="{a(s['role_es'])}">{t(s['role_en'])}</td>
               </tr>"""
@@ -3637,6 +3670,10 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
     )
 
+    plate_credit = ""
+    if essay.get("plate_credit_en"):
+        plate_credit = "\n        " + bi("figcaption", essay["plate_credit_en"], essay["plate_credit_es"], "tp-plate-credit")
+
     lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
@@ -3668,7 +3705,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         </div>
       </section>
       <figure class="tp-essay-lead-plate">
-        <img src="{rel_res}/plates/{pslug}.png?v={v}" width="1200" height="630" loading="eager" decoding="async" alt="{a(plate_alt)}">
+        <img src="{rel_res}/plates/{pslug}.png?v={v}" width="1200" height="630" loading="eager" decoding="async" alt="{a(plate_alt)}">{plate_credit}
       </figure>
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">
 {jump_html}
@@ -3720,7 +3757,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     </nav>
     <p class="tp-pager-all">
       <a href="../" data-en="All {len(essays)} Cross-Scale Essays →" data-es="Los {len(essays)} Ensayos entre Escalas →">All {len(essays)} Cross-Scale Essays →</a> ·
-      <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.12) →" data-es="Tiempo y Gravedad (T.00–T.12) →">Time &amp; Gravity (T.00–T.12) →</a>
+      <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.13) →" data-es="Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity (T.00–T.13) →</a>
     </p>
 {B.render_site_footer(rel_res)}
   </main>

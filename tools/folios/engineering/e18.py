@@ -91,8 +91,8 @@ FOLIO = {
     ],
     'readouts': [
         {'label': 'Electricity for 10 Units of Heat', 'value': 'W = 3.00 · Floor 0.51 (5.9× the floor, model)'},
-        {'label': 'Heat per Unit of Electricity', 'value': 'COP = 3.33 · Perfect machine at this water 7.95 (model)'},
-        {'label': 'Savings If Fixed First', 'value': 'Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, real gap 2.49)'},
+        {'label': 'Heat per Unit of Electricity', 'value': 'COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)'},
+        {'label': 'Savings If Fixed First', 'value': 'Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)'},
         {'label': 'Which Loss Ranks First?', 'value': 'DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6'},
     ],
     'spec_plate': {
@@ -287,8 +287,8 @@ LONGFORM_DATA = {
         'machine, from a lukewarm 25 °C to a hot 60 °C. Outdoor Temperature sets the air the machine draws on, from '
         'a hard frost at −15 °C to a mild 15 °C. The room stays at 20 °C and always receives ten units of heat. Read '
         'the first line for the electricity used and the floor beneath it. The third line shows what each fix would '
-        'save if you did it first. Add those three numbers and you get more than the whole gap, which cannot be '
-        'right. That awkward sum is the clue this page follows.'
+        'save if you did it first. Add those three numbers and you get more than all the electricity above the floor, '
+        'which cannot be right. That awkward sum is the clue this page follows.'
     ),
     'distill_diagram': {
         'analogy_title': 'Spout Height, Water Level, and Rust',
@@ -311,7 +311,7 @@ LONGFORM_DATA = {
         'use it in a worked example, giving 4.4 units of heat per unit of electricity for a 35 °C lift and 3.0 '
         'for 55 °C from a 0 °C source. Their half is counted from source to water, so it already includes the '
         'gaps. Ours applies between the gaps, which makes our machine about 0.42 on their scale. So η = 0.5 here '
-        'is an assumption, and so are the two round gaps. With water at 45 °C the model gives 3.33, close to '
+        'is an assumption, and so are the two round gaps. With water at 45 °C the model gives 3.33 units of heat per unit of electricity, close to '
         'their measured median of 3.3. Treat that as a sanity check and not as proof, because their homes ran '
         'cooler water over a whole year of weather.'
     ),
@@ -320,8 +320,8 @@ LONGFORM_DATA = {
         'machine halves the electricity that any lift needs, so it saves more when the lift is long. Shortening '
         'the lift saves twice as much while the machine is still wasteful. So the machine fix and the two lift '
         'fixes shrink each other\'s value. Fixed first, the three save 1.440 (water), 1.499 (machine), and 0.484 '
-        '(gaps), a sum of 3.423 against a true gap of 2.487. Fixed last, they save 0.746, 0.512, and 0.268, a sum '
-        'of only 1.525. Neither sum is the real gap.'
+        '(gaps), a sum of 3.423, though only 2.487 units lie above the floor. Fixed last, they save 0.746, 0.512, and 0.268, a sum '
+        'of only 1.525. Neither sum matches that 2.487.'
         '\n\n'
         'Averaging over all six orders is one fair split, an idea known from game theory as the Shapley value. It '
         'gives 1.097 for water, 1.010 for the machine, and 0.380 for the gaps, and those do add to 2.487. Yet the '
@@ -359,7 +359,7 @@ LONGFORM_DATA = {
         'that neither headline was safe. At 733 of 1,116 settings water and the machine each rank first in three '
         'orders. At 206, mostly cool water in cold air, the machine ranks first in all six. The other 177 split '
         'some other way. The check is short enough to read: skills/engineering/e18/verify_e18_heat_pump_floor.py '
-        'builds the gap once by subtraction and again by adding up the entropy made in each part, and it must '
+        'builds the distance to the floor once by subtraction and again by adding up the entropy made in each part, and it must '
         'fail when we plant any of three mistakes in it.'
     ),
     'act4_deepening': (
@@ -470,7 +470,7 @@ LONGFORM_DATA = {
         '            <text x="48" y="193" font-size="8.4" fill="currentColor">Water 25 °C</text>\n'
         '            <text x="352" y="193" text-anchor="end" font-size="8.4" fill="currentColor">60 °C</text>\n'
         '            <text x="112" y="193" font-size="8.4" fill="var(--tp-prussian)">Machine</text>\n'
-        '            <text x="160" y="193" font-size="8.4" fill="var(--tp-sienna)">Perfect machine</text>\n'
+        '            <text x="160" y="193" font-size="8.4" fill="var(--tp-sienna)">Perfect, no gaps</text>\n'
         '            <text x="240" y="193" font-size="8.4" fill="var(--tp-verdigris)">Floor</text>\n'
         '            <line x1="372" y1="24" x2="372" y2="192" stroke="currentColor" stroke-opacity="0.2"/>\n'
         '            <text x="386" y="21" font-size="10.2" font-weight="600" fill="currentColor">Saved if fixed first (outline) or last (solid)</text>\n'
@@ -493,8 +493,15 @@ LONGFORM_DATA = {
 
 PLATE_CAPTION = {
     'alt': (
-        'Long white radiator glowing amber in a dim room; through the window, a white heat pump unit stands in a frosty '
-        'blue garden.'
+        'AI illustration: a white radiator glows amber in a dim room; outside, a heat pump unit stands in a frosty garden.'
+    ),
+    'alt_es': (
+        'Ilustración de IA: un radiador blanco brilla en ámbar en un cuarto oscuro; afuera, una bomba de calor en un jardín helado.'
+    ),
+    'caption_es': (
+        'Lámina conceptual E.18-V (imaginando cómo se vería) · Ilustración generada con IA de un radiador blanco y largo en un cuarto '
+        'oscuro, con una bomba de calor afuera, en un jardín helado: una imagen libre del calor que pasa del aire frío a un cuarto '
+        'tibio. El brillo ámbar es artístico, porque los radiadores de verdad no brillan. No es una casa, un producto ni una instalación real.'
     ),
     'caption': (
         'AI-generated illustration, not a real home or product. The figure below it is drawn from the same numbers the '
@@ -561,8 +568,8 @@ ES_TRANSLATION = {
     ),
     'act1_body_es': (
         '¿Qué muestran las casas reales? Manuel Lämmle y colegas (2023, DOI 10.1002/ente.202300379) midieron bombas de calor en viviendas existentes, '
-        'y leímos buena parte de ese artículo. Entre los 58 sistemas que volvieron a examinar, el equipo de aire '
-        'mediano entregó 3.3 unidades de calor por unidad de electricidad a lo largo de un año. Las casas con '
+        'y leímos buena parte de ese artículo. Entre los 58 sistemas que volvieron a examinar, la mediana de los '
+        'equipos de aire fue de 3.3 unidades de calor por unidad de electricidad a lo largo de un año. Las casas con '
         'radiadores tuvieron una mediana de 3.2 y las de piso radiante, 4.2; el grupo lo atribuye sobre todo a la '
         'temperatura del agua: 38.9 °C en promedio con radiadores y 33.2 °C con piso radiante. Para una mirada más amplia, Iain Staffell, Dan Brett, Nigel Brandon y Adam Hawkes (2012, DOI 10.1039/c2ee22653g) revisaron las bombas de calor domésticas; solo leímos el resumen.'
         '\n\n'
@@ -579,7 +586,7 @@ ES_TRANSLATION = {
     ),
     'act1_stakes_es': (
         '¿Por qué importa una clasificación? Porque la gente gasta dinero según ella. Si una gráfica dice que el '
-        'compresor desperdicia más, quien compra espera un compresor mejor. Si dice que el agua caliente desperdicia '
+        'compresor desperdicia más, quien compra espera a que salga un compresor mejor. Si dice que el agua caliente desperdicia '
         'más, esa misma persona llama a quien instala radiadores. En este modelo, con agua a 45 °C y 5 °C afuera, las '
         'dos gráficas salen de la misma máquina. Arregla primero la máquina y ahorra 1.50 unidades, contra 0.75 del '
         'agua al final. Arregla primero el agua y ahorra 1.44, contra 0.51 de la máquina al final. En promedio sobre '
@@ -592,14 +599,14 @@ ES_TRANSLATION = {
         'Mueve la palanca de una vieja bomba de mano sobre el pozo de un pueblo. Cada cubeta debe subir desde el agua '
         'hasta la salida, así que un pozo más hondo pide más esfuerzo. Ahora pon la salida un metro más arriba de lo '
         'que la cubeta necesita, deja que el nivel del agua baje un poco y permite que el óxido endurezca la palanca. '
-        'Cada falla te cuesta esfuerzo. El óxido pesa más en un pozo hondo que en uno bajo, porque luchas contra él en '
+        'Cada falla te cuesta esfuerzo. El óxido pesa más en un pozo hondo que en uno poco profundo, porque luchas contra él en '
         'cada jalón. Baja la salida y el óxido también cuesta menos. Hasta aquí llega la imagen: una cubeta pesa lo '
         'mismo a cualquier profundidad, así que su subida depende solo de la altura, mientras que el trabajo de mover '
         'calor depende también de qué tan lejos del cero absoluto está el lado caliente.'
     ),
     'act2_plain_primer_es': (
-        'Dos deslizadores mueven el panel técnico de abajo. Temperatura del Agua del Radiador fija qué tan caliente '
-        'sale el agua de la máquina, desde unos tibios 25 °C hasta 60 °C. Temperatura Exterior fija el aire que usa la '
+        'Dos deslizadores mueven el panel técnico de abajo. Temperatura del Agua del Radiador (Radiator Water Temperature en el panel) fija qué tan caliente '
+        'sale el agua de la máquina, desde unos tibios 25 °C hasta 60 °C. Temperatura Exterior (Outdoor Temperature) fija el aire que usa la '
         'máquina, desde una helada de −15 °C hasta unos suaves 15 °C. El cuarto se queda a 20 °C y siempre recibe diez '
         'unidades de calor. Lee la primera línea para ver la electricidad usada y el piso debajo de ella. La tercera '
         'muestra cuánto ahorraría cada arreglo si lo hicieras primero. Suma esos tres números y obtienes más que toda '
@@ -616,7 +623,7 @@ ES_TRANSLATION = {
         'subida de 35 °C y 3.0 para 55 °C desde una fuente a 0 °C. Su mitad se cuenta de la fuente al agua, así '
         'que ya incluye los saltos. La nuestra se aplica entre los saltos, y eso deja a nuestra máquina en cerca '
         'de 0.42 en su escala. Así que aquí η = 0.5 es un supuesto, igual que los dos saltos redondos. Con agua a '
-        '45 °C el modelo da 3.33, cerca de la mediana medida de 3.3. Tómalo como una revisión de sentido común y '
+        '45 °C el modelo da 3.33 unidades de calor por unidad de electricidad, cerca de la mediana medida de 3.3. Tómalo como una revisión de sentido común y '
         'no como prueba, porque esas casas usaron agua más fresca durante todo un año de clima.'
     ),
     'act2_deepening_es': (

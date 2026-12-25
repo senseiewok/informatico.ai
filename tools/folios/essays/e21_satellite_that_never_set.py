@@ -53,6 +53,17 @@ def goddard_sky() -> list[list[int]]:
     return out
 
 
+def day_above_horizon() -> list[tuple[list[bool], list[bool]]]:
+    """Space station, Hubble, Moon, Webb: for each minute of the day, above the horizon by NASA and by the package's formula."""
+    seen: dict[str, tuple[list[bool], list[bool]]] = {}
+    for name, key in (("space-station-from-madrid.csv", "station"), ("hubble-moon-webb-from-mexico-city.csv", "")):
+        for row in read_csv(name):
+            nasa, package = seen.setdefault(key or row["object"], ([], []))
+            nasa.append(float(row["jpl_elevation_deg"]) > 0)
+            package.append(elevation_package(float(row["distance_km"]), float(row["gap_deg"])) > 0)
+    return [seen[k] for k in ("station", "hubble", "moon", "webb")]
+
+
 ESSAY: dict = {
     "code": CODE,
     "slug": SLUG,
@@ -91,6 +102,8 @@ ESSAY: dict = {
     "card_dek_es": "Una fórmula que olvidó dónde es abajo, un receptor de radio que sí lo sabía y una demostración que puedes revisar. Recorre un día real del cielo.",
     "plate_alt_en": "Two sky maps over Maryland at the same moment: ten GPS satellites above the horizon on the left, all 32 on the right",
     "plate_alt_es": "Dos mapas del cielo sobre Maryland en el mismo momento: diez satélites GPS sobre el horizonte a la izquierda, los 32 a la derecha",
+    "plate_credit_en": "Picture: drawn by us from NOAA CORS Network data of December 10, 2026. Free to reuse with credit, CC BY 4.0.",
+    "plate_credit_es": "Imagen: dibujada por nosotros con datos de la red NOAA CORS del 10 de diciembre de 2026. Puedes reutilizarla si das crédito, CC BY 4.0.",
     "plate_caption_en": "The same moment over Maryland. Left, the GPS satellites above the horizon. Right, the sky the package's formula draws.",
     "plate_caption_es": "El mismo momento sobre Maryland. A la izquierda, los satélites GPS sobre el horizonte. A la derecha, el cielo que dibuja la fórmula del paquete.",
     "predict": {
@@ -255,6 +268,7 @@ ESSAY: dict = {
                         "distintos lugares de la Tierra. Le preguntamos por el mismo día, minuto a minuto: la estación espacial vista desde Madrid y el resto desde la Ciudad de México."
                     ),
                 },
+                {"type": "day_strips"},
                 {
                     "type": "table",
                     "whole_words": True,
@@ -308,7 +322,7 @@ ESSAY: dict = {
                     ),
                     "es": (
                         "A partir de la posición de la estación espacial en Horizons, seguimos esos pasos y recuperamos sus ángulos con menos de 0.002 grados de diferencia. Nada de esto es secreto. La NASA regala un conjunto de herramientas llamado SPICE, con su documentación, "
-                        "y cualquiera puede hacerle una pregunta a Horizons desde una página web. itur no es un programa de la NASA. Su fórmula corta es una buena opción para una estimación rápida, una vez que recupera el signo."
+                        "y cualquiera puede hacerle una pregunta a Horizons desde una página web. itur no es un programa de la NASA. Su fórmula corta es una opción razonable para una estimación rápida, una vez que recupera el signo."
                     ),
                 },
             ],
@@ -439,13 +453,13 @@ ESSAY: dict = {
                 },
                 {
                     "type": "link",
-                    "url": "https://informatico.ai/essays/bigger-cooler-cools-less/",
+                    "url": "../bigger-cooler-cools-less/",
                     "en": "Another answer that should never happen: The Cooler That Got Worse as It Got Bigger",
                     "es": "Otra respuesta que nunca debería pasar: El Enfriador Que Empeoraba al Crecer",
                 },
                 {
                     "type": "link",
-                    "url": "https://informatico.ai/essays/air-pressure-rises-as-you-climb/",
+                    "url": "../air-pressure-rises-as-you-climb/",
                     "en": "And one that is right only at sea level: The Code Where Air Pressure Rises as You Climb",
                     "es": "Y una que acierta solo al nivel del mar: El Código Donde la Presión del Aire Sube al Subir",
                 },

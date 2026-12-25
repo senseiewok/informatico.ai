@@ -14,7 +14,7 @@ SKILL = ROOT / "skills" / "essays" / "satellite-that-never-set"
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(SKILL))
 
-from folios.essays.e21_satellite_that_never_set import elevation, elevation_package, goddard_sky  # noqa: E402
+from folios.essays.e21_satellite_that_never_set import day_above_horizon, elevation, elevation_package, goddard_sky  # noqa: E402
 from verify_essay_satellite import run_verification  # noqa: E402
 
 
@@ -74,6 +74,15 @@ class ES21VerifierParityTests(unittest.TestCase):
             self.assertAlmostEqual(right, elevation(d, g), places=6)
             self.assertAlmostEqual(old, elevation_package(d, g), places=6)
         self.assertEqual(read, sky)
+
+    def test_day_bars_add_up_to_the_table(self) -> None:
+        self.assertEqual([(sum(nasa), sum(package)) for nasa, package in day_above_horizon()], [(65, 1441), (93, 1441), (599, 1441), (748, 1441)])
+        for lang in ("", "es-mx/"):
+            page = (ROOT / "src" / lang / "essays" / "satellite-that-never-set" / "index.html").read_text(encoding="utf-8")
+            figure = page.split('class="tp-day-svg"')[1].split("</svg>")[0]
+            widths = {c: [float(w) for w in re.findall(rf'width="([\d.]+)" height="17" fill="var\(--tp-{c}\)"', figure)] for c in ("verdigris", "minium")}
+            self.assertAlmostEqual(sum(widths["verdigris"]), 480 * (65 + 93 + 599 + 748) / 1441, delta=2)
+            self.assertEqual(widths["minium"], [480.0] * 4)
 
     def test_playground_choices_use_the_key_the_host_reads(self) -> None:
         # The host reads `id` from each option; `value` left the two orbit buttons broken.

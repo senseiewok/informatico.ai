@@ -64,6 +64,8 @@ The model is a round Earth without air. The data below tie it to the real sky.
 - `space-station-vector-check.csv`: the same elevations worked out from the position vectors, on the ellipsoid, as the angle from the
   local vertical. They match Horizons to 0.002 degrees. The round-Earth formula matches to 0.6 degrees at worst (Hubble).
 
+The license above covers our text and code. Credit the data to the NOAA CORS Network and to NASA JPL Horizons.
+
 A receiver that hears a satellite shows it is up. A receiver that does not may have an obstacle or a setting that hides it, so silence is weak evidence.
 
 ## Use it on another tool

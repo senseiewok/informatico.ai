@@ -4068,6 +4068,14 @@ function e18(pg) {
       syncOrder();
     },
   });
+  pg.addButton({
+    labelEn: "Show the Radiator",
+    labelEs: "Ver el Radiador",
+    onClick: () => {
+      ordering = false;
+      syncInsight();
+    },
+  });
   syncInsight();
 
   /** One order as a staircase down to the floor: solid is what is left, outlined is what the fix saved. */
