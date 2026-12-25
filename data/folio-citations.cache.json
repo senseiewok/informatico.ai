@@ -999,6 +999,14 @@
     "title": "On the Bures–Wasserstein distance between positive definite matrices",
     "year": 2019
   },
+  "doi:10.1016/j.ijheatmasstransfer.2013.10.022": {
+    "fetched": "2026-12-24",
+    "first_author": "Cabezas-Gómez",
+    "found": true,
+    "journal": "International Journal of Heat and Mass Transfer",
+    "title": "New thermal effectiveness data and formulae for some cross-flow arrangements of practical interest",
+    "year": 2014
+  },
   "doi:10.1016/j.ijmecsci.2009.05.003": {
     "fetched": "2026-12-01",
     "first_author": "Girhammar",
@@ -3343,6 +3351,22 @@
     "title": "Ground Effect Aerodynamics of Race Cars",
     "year": 2006
   },
+  "doi:10.1115/1.3245625": {
+    "fetched": "2026-12-24",
+    "first_author": "Pignotti",
+    "found": true,
+    "journal": "Journal of Heat Transfer",
+    "title": "Mean Temperature Difference in Multipass Crossflow",
+    "year": 1983
+  },
+  "doi:10.1115/1.3245626": {
+    "fetched": "2026-12-24",
+    "first_author": "Pignotti",
+    "found": true,
+    "journal": "Journal of Heat Transfer",
+    "title": "Mean Temperature Difference Charts for Air Coolers",
+    "year": 1983
+  },
   "doi:10.1115/1.3607667": {
     "fetched": "2026-11-20",
     "first_author": "Hutchinson",
@@ -4191,6 +4215,14 @@
     "title": "Computational Optimal Transport with Applications to Data Sciences",
     "year": 2019
   },
+  "doi:10.1590/s0104-66322007000400005": {
+    "fetched": "2026-12-24",
+    "first_author": "Navarro",
+    "found": true,
+    "journal": "Brazilian Journal of Chemical Engineering",
+    "title": "Effectiveness-ntu computation with a mathematical model for cross-flow heat exchangers",
+    "year": 2007
+  },
   "doi:10.1617/s11527-016-0829-1": {
     "fetched": "2026-11-21",
     "first_author": "Isebaert",
@@ -4454,6 +4486,14 @@
     "journal": "Buildings",
     "title": "Advances in Connection Techniques for Raw Bamboo Structures—A Review",
     "year": 2024
+  },
+  "doi:10.3390/dynamics6040043": {
+    "fetched": "2026-12-24",
+    "first_author": "Vaddi",
+    "found": true,
+    "journal": "Dynamics",
+    "title": "Physics-Based Dynamic Modeling of Hydro Generator Cooling System Using Plant Data, Empirical Heat Transfer Correlations and Reduced Parameter Estimation",
+    "year": 2026
   },
   "doi:10.3390/en16217352": {
     "fetched": "2026-12-23",
@@ -4858,6 +4898,14 @@
     "journal": "QScience Connect",
     "title": "Evaluation of adaptive facades: The case study of Al Bahr Towers in the UAE",
     "year": 2017
+  },
+  "doi:10.5762/kais.2015.16.10.6445": {
+    "fetched": "2026-12-24",
+    "first_author": "Kim",
+    "found": true,
+    "journal": "Journal of the Korea Academia-Industrial cooperation Society",
+    "title": "Thermal Design of a Cooling Coil for Building Air Conditioning",
+    "year": 2015
   },
   "doi:10.58347/tml.2025.1724a": {
     "fetched": "2026-11-04",

@@ -4134,6 +4134,91 @@ function initBucklingSnapSieve(root) {
   render();
 }
 
+/** ES.20: solve four tube rows from the heat balance; also returns each row's tube temperatures. */
+export function solveCoolerRows(ntu, r, steps = 400) {
+  const k = -Math.expm1(-ntu / 4);
+  const a = (r * k) / steps;
+  let air = new Array(steps + 1).fill(0);
+  let t = 1;
+  const rows = [];
+  for (let row = 0; row < 4; row += 1) {
+    const tube = new Array(steps + 1).fill(0);
+    let prev = -1;
+    for (let j = 0; j <= steps; j += 1) {
+      const i = row % 2 === 0 ? j : steps - j;
+      if (prev >= 0) t = (t * (1 + a / 2) - (a * (air[prev] + air[i])) / 2) / (1 - a / 2);
+      tube[i] = t;
+      prev = i;
+    }
+    rows.push(tube);
+    air = air.map((g, i) => (1 - k) * g + k * tube[i]);
+  }
+  const mean = (air.reduce((x, y) => x + y, 0) - (air[0] + air[steps]) / 2) / steps;
+  return { share: mean / t, rows: rows.map((tube) => tube.map((v) => v / t)) };
+}
+
+export function coolerFormulaShare(ntu, r, packaged = false) {
+  const k = -Math.expm1(-ntu / 4);
+  const u = 1 - k / 2;
+  const e = Math.exp(2 * k * r);
+  const middle = packaged ? 1 - (r / 8) * k * u * e : (1 - 2 * r * k * u) * e;
+  const xi = (k / 2) * (1 - k / 2 + (k * k) / 4) + k * u * middle + e * e * u * u * u;
+  return (1 - 1 / xi) / r;
+}
+
+function initCoolerRows(root) {
+  const ntuInput = root.querySelector('[data-cs-input="ntu"]');
+  const ratioInput = root.querySelector('[data-cs-input="ratio"]');
+  const read = (key, txt) => {
+    const el = root.querySelector(`[data-cs-read="${key}"]`);
+    if (el) el.textContent = txt;
+  };
+  const pct = (v) => `${(v * 100).toFixed(2)}%`;
+  const yOf = (v) => 220 - 190 * v;
+
+  function render() {
+    const isEs = lang() === "es";
+    const ntu = Number(ntuInput.value);
+    const r = Number(ratioInput.value);
+    const sol = solveCoolerRows(ntu, r);
+    const right = coolerFormulaShare(ntu, r);
+    const pack = coolerFormulaShare(ntu, r, true);
+    read("ntu", ntu.toFixed(1));
+    read("ratio", r.toFixed(2));
+    read("solved", pct(sol.share));
+    read("right", pct(right));
+    read("package", pct(pack));
+    // Labels sit at the right-hand end of each line, pushed apart when lines are close.
+    const ends = sol.rows.map((tube, i) => ({ i: i + 1, y: yOf(tube[tube.length - 1]) + 4 })).sort((p, q) => p.y - q.y);
+    for (let j = 1; j < ends.length; j += 1) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + 14);
+    const over = Math.max(0, ends[ends.length - 1].y - 224);
+    ends.forEach(({ i, y }) => root.querySelector(`[data-cr-label="${i}"]`).setAttribute("y", (y - over).toFixed(1)));
+    sol.rows.forEach((tube, i) => {
+      const pts = tube.filter((_, j) => j % 10 === 0).map((v, j) => `${(54 + 9.4 * j).toFixed(1)},${yOf(v).toFixed(1)}`);
+      root.querySelector(`[data-cr-row="${i + 1}"]`).setAttribute("points", pts.join(" "));
+    });
+    const airY = yOf(sol.share);
+    const airLine = root.querySelector("[data-cr-air]");
+    airLine.setAttribute("y1", airY.toFixed(1));
+    airLine.setAttribute("y2", airY.toFixed(1));
+    root.querySelector("[data-cr-airlabel]").setAttribute("y", (airY > 200 ? airY - 7 : airY + 16).toFixed(1));
+    const status = root.querySelector("[data-cs-status]");
+    const gap = Math.abs(pack - sol.share) * 100;
+    status.setAttribute("data-state", gap < 1 ? "pass" : "defect");
+    const matches = Math.abs(right - sol.share) < 5e-5;
+    const tailEs = matches ? " La corregida coincide." : " La corregida no coincide.";
+    const tailEn = matches ? " The corrected one matches." : " The corrected one does not match.";
+    status.textContent = isEs
+      ? `La fórmula del paquete se aparta ${gap.toFixed(1)} puntos del cálculo fila por fila.${tailEs}`
+      : `The package formula is ${gap.toFixed(1)} points away from the row-by-row solution.${tailEn}`;
+  }
+
+  [ntuInput, ratioInput].forEach((el) => el.addEventListener("input", render));
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -4158,6 +4243,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="impedance_bragg_sieve"]', initImpedanceBraggSieve);
   once('[data-cs-instrument="trust_provenance_dag"]', initTrustProvenanceDag);
   once('[data-cs-instrument="buckling_snap_sieve"]', initBucklingSnapSieve);
+  once('[data-cs-instrument="cooler_rows"]', initCoolerRows);
 }
 
 if (typeof document !== "undefined") {

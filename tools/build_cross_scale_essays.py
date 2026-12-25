@@ -15,6 +15,7 @@ import struct
 import sys
 import zlib
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -1621,6 +1622,49 @@ def generate_essay_plates() -> dict[str, str]:
     p19_bytes = _encode_png(w, h, b19)
     (PLATES_DIR / "essay19.png").write_bytes(p19_bytes)
     hashes["essay19"] = hashlib.sha256(p19_bytes).hexdigest()[:8]
+
+    # Plate 20: essay20.png (The Cooler That Got Worse as It Got Bigger; drawn from the essay's own formulas, no text)
+    from folios.essays.e20_bigger_cooler_cools_less import effectiveness as _eff20, xi_corrected as _xic20, xi_package as _xip20
+    b20 = _make_canvas(w, h, (16, 25, 38))
+    ice20, amber20, copper20, blue20 = (230, 233, 238), (232, 168, 85), (214, 110, 78), (110, 168, 214)
+    # Left: one tube through four rows, hot at the top (where it enters) and cooler at the bottom.
+    rows20 = [500.0, 390.0, 280.0, 170.0]
+    for ax20 in range(92, 500, 34):
+        _draw_line(b20, w, h, float(ax20), 72.0, float(ax20), 566.0, 1.6, blue20, 0.20)
+    for i20, ry20 in enumerate(rows20):
+        f20 = i20 / 3.0
+        col20 = tuple(int(round(c0 + (c1 - c0) * f20)) for c0, c1 in zip(blue20, copper20))
+        _draw_line(b20, w, h, 104.0, ry20, 476.0, ry20, 17.0, col20, 1.0)
+        for fx20 in range(116, 470, 17):
+            _draw_line(b20, w, h, float(fx20), ry20 - 27.0, float(fx20), ry20 + 27.0, 2.0, ice20, 0.34)
+        if i20 < 3:
+            ex20 = 476.0 if i20 % 2 == 0 else 104.0
+            sg20 = 1.0 if i20 % 2 == 0 else -1.0
+            prev20 = None
+            for ai20 in range(25):
+                th20 = -math.pi / 2 + math.pi * ai20 / 24.0
+                pt20 = (ex20 + sg20 * 40.0 * math.cos(th20), ry20 - 55.0 - 55.0 * math.sin(th20))
+                if prev20 is not None:
+                    _draw_line(b20, w, h, prev20[0], prev20[1], pt20[0], pt20[1], 17.0, col20, 1.0)
+                prev20 = pt20
+    # Right: share of the gap closed against size, corrected (light) and package (copper), R = 0.2, size 0 to 8.
+    gx0, gx1, gy0, gy1 = 640.0, 1140.0, 84.0, 556.0
+    _draw_line(b20, w, h, gx0, gy1, gx1, gy1, 2.4, ice20, 0.8)
+    _draw_line(b20, w, h, gx0, gy0, gx0, gy1, 2.4, ice20, 0.8)
+    for gd20 in range(int(gx0), int(gx1), 20):
+        _draw_line(b20, w, h, float(gd20), gy0, float(gd20 + 10), gy0, 1.6, ice20, 0.4)
+    for fn20, col20, lw20 in ((_xip20, copper20, 5.6), (_xic20, ice20, 5.6)):
+        prev20 = (gx0, gy1)
+        for si20 in range(1, 161):
+            n20 = 8.0 * si20 / 160.0
+            pt20 = (gx0 + (gx1 - gx0) * si20 / 160.0, gy1 - (gy1 - gy0) * _eff20(fn20(n20, 0.2), 0.2))
+            _draw_line(b20, w, h, prev20[0], prev20[1], pt20[0], pt20[1], lw20, col20, 1.0)
+            prev20 = pt20
+        if fn20 is _xip20:
+            _draw_disc(b20, w, h, prev20[0], prev20[1], 11.0, amber20)
+    p20_bytes = _encode_png(w, h, b20)
+    (PLATES_DIR / "essay20.png").write_bytes(p20_bytes)
+    hashes["essay20"] = hashlib.sha256(p20_bytes).hexdigest()[:8]
     return hashes
 
 
@@ -3049,44 +3093,51 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
         if is_es
         else "Thermodynamic Uncertainty Relation bound line at Q_TUR = 2 with live operating point"
     )
-    return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="tur_pores" aria-labelledby="inst-heading">
+    if kind == "cooler_rows":
+        svg_aria = (
+            "Temperatura del fluido a lo largo del tubo en las cuatro filas, con el aire que sale al final"
+            if is_es
+            else "Temperature of the fluid along the tube in each of the four rows, with the air leaving at the end"
+        )
+        ticks = "\n".join(
+            f'          <line x1="54" y1="{y}" x2="430" y2="{y}" stroke="var(--tp-rule)"/><text x="48" y="{y + 4}" text-anchor="end" fill="var(--tp-ink)" font-size="11">{lab}</text>'
+            for y, lab in ((30, "100%"), (125, "50%"), (220, "0%"))
+        )
+        lines = "\n".join(
+            f'          <polyline data-cr-row="{i}" points="" fill="none" stroke="{col}" stroke-width="2.6"/>'
+            f'<text data-cr-label="{i}" x="438" y="40" fill="var(--tp-ink)" font-size="12" data-en="Row {i}" data-es="Fila {i}">Row {i}</text>'
+            for i, col in ((1, "var(--tp-prussian)"), (2, "var(--tp-verdigris)"), (3, "var(--tp-sienna)"), (4, "var(--tp-minium)"))
+        )
+        return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="cooler_rows" aria-labelledby="inst-heading">
       <div class="tp-essay-obs-head">
-        <p class="tp-kicker" data-en="Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03" data-es="Explorador Termodinámico de Relojes y Barreras · ES.03">Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03</p>
-        <h2 id="inst-heading" class="tp-h2" data-en="Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue" data-es="Cota de Precisión en Relojes Markovianos (Q_TUR ≥ 2) y Rescate de Kramers">Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue</h2>
+        {bi("p", "Interactive model · ES.20", "Modelo interactivo · ES.20", "tp-kicker")}
+        {bi("h2", "Inside the Four Rows", "Dentro de las Cuatro Filas", "tp-h2", 'id="inst-heading"')}
       </div>
       <div class="tp-essay-obs-grid">
-        <svg class="tp-essay-svg" viewBox="0 0 560 260" role="img" aria-label="{svg_aria}">
-          <rect x="8" y="8" width="544" height="244" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
-          <rect x="60" y="212" width="370" height="30" fill="var(--tp-minium-soft)"/>
-          <line x1="60" y1="212" x2="430" y2="212" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="6 4"/>
-          <text x="440" y="216" fill="var(--tp-minium)" font-size="12" font-weight="700">Q_TUR = 2</text>
-          <text x="70" y="232" fill="var(--tp-minium)" font-size="11" data-en="Forbidden classical Markovian region (Q_TUR &lt; 2)" data-es="Región markoviana clásica prohibida (Q_TUR &lt; 2)">Forbidden classical Markovian region (Q_TUR &lt; 2)</text>
-          <line x1="60" y1="40" x2="60" y2="242" stroke="var(--tp-ink)" stroke-width="1.5"/>
-          <circle data-tur-point cx="240.0" cy="160.9" r="9" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="2.5"/>
-          <text x="72" y="58" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Operating point above universal 2 k_B dissipation floor" data-es="Punto operativo sobre el piso universal de disipación 2 k_B">Operating point above universal 2 k_B dissipation floor</text>
+        <svg class="tp-essay-svg" viewBox="0 0 560 250" role="img" aria-label="{svg_aria}">
+          <rect x="4" y="4" width="552" height="242" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+{ticks}
+{lines}
+          <line x1="54" y1="125" x2="430" y2="125" data-cr-air stroke="var(--tp-ink)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text data-cr-airlabel x="60" y="118" fill="var(--tp-ink)" font-size="12" data-en="Mean air leaving" data-es="Aire medio al salir">Mean air leaving</text>
+          <text x="54" y="238" fill="var(--tp-ink)" font-size="11" data-en="Tube temperature, from one end of the row to the other" data-es="Temperatura del tubo, de un extremo de la fila al otro">Tube temperature, from one end of the row to the other</text>
         </svg>
         <div class="tp-essay-controls">
           <label class="tp-essay-ctrl">
-            <span data-en="Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)" data-es="Afinidad termodinámica por ciclo A (k_B T, ej. ATP ≈ 20)">Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)</span>
-            <strong data-cs-read="affinity">20.0 k_B T</strong>
-            <input type="range" min="1" max="40" step="1" value="20" data-cs-input="affinity">
+            {bi("span", "Cooler size (NTU)", "Tamaño del enfriador (NTU)")}
+            <strong data-cs-read="ntu">4.0</strong>
+            <input type="range" min="0.5" max="8" step="0.1" value="4" data-cs-input="ntu">
           </label>
           <label class="tp-essay-ctrl">
-            <span data-en="Markov ring states per tick N_states" data-es="Estados del anillo markoviano por pulso N_states">Markov ring states per tick N_states</span>
-            <strong data-cs-read="states">4</strong>
-            <input type="range" min="2" max="12" step="1" value="4" data-cs-input="states">
-          </label>
-          <label class="tp-essay-ctrl">
-            <span data-en="Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)" data-es="Reducción de barrera de activación ΔΔG‡ (k_B T)">Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)</span>
-            <strong data-cs-read="ddg">3.0 k_B T</strong>
-            <input type="range" min="0" max="6" step="0.5" value="3.0" data-cs-input="ddg">
+            {bi("span", "Heat the air carries, compared with the tube fluid (R)", "Calor que lleva el aire, comparado con el fluido del tubo (R)")}
+            <strong data-cs-read="ratio">0.20</strong>
+            <input type="range" min="0.05" max="1.5" step="0.05" value="0.2" data-cs-input="ratio">
           </label>
           <div class="tp-essay-readout-box">
-            <div><span>Q_TUR:</span> <strong data-cs-read="qtur" data-en="5.068 ≥ 2 (PASS)" data-es="5.068 ≥ 2 (PASA)">5.068 ≥ 2 (PASS)</strong></div>
-            <div><span data-en="Cycle Fano factor Var(N)/⟨N⟩:" data-es="Factor de Fano cíclico Var(N)/⟨N⟩:">Cycle Fano factor Var(N)/⟨N⟩:</span> <strong data-cs-read="relvar">0.253</strong></div>
-            <div><span data-en="Kramers flux multiplier:" data-es="Multiplicador de flujo Kramers:">Kramers flux multiplier:</span> <strong data-cs-read="boost">20.1×</strong></div>
+            <div>{bi("span", "Solved row by row:", "Resuelto fila por fila:")} <strong data-cs-read="solved">96.34%</strong></div>
+            <div>{bi("span", "Corrected formula:", "Fórmula corregida:")} <strong data-cs-read="right">96.34%</strong></div>
+            <div>{bi("span", "Package formula:", "Fórmula del paquete:")} <strong data-cs-read="package">84.90%</strong></div>
           </div>
-          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Perpetuum-Mobile Defect" data-es="Alternar Defecto de Móvil Perpetuo">Toggle Perpetuum-Mobile Defect</button>
         </div>
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
@@ -3148,14 +3199,65 @@ def render_instrument(essay: dict, is_es: bool = False) -> str:
       </div>
       <p class="tp-essay-status" data-cs-status role="status"></p>
     </section>"""
+    if kind != "tur_pores":
+        raise ValueError(f"Unknown essay instrument: {kind!r}")
+    return f"""    <section id="instrument" class="tp-essay-observatory" data-cs-instrument="tur_pores" aria-labelledby="inst-heading">
+      <div class="tp-essay-obs-head">
+        <p class="tp-kicker" data-en="Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03" data-es="Explorador Termodinámico de Relojes y Barreras · ES.03">Interactive Thermodynamic Clock &amp; Barrier Explorer · ES.03</p>
+        <h2 id="inst-heading" class="tp-h2" data-en="Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue" data-es="Cota de Precisión en Relojes Markovianos (Q_TUR ≥ 2) y Rescate de Kramers">Markovian Clock Precision Bound (Q_TUR ≥ 2) &amp; Kramers Barrier Rescue</h2>
+      </div>
+      <div class="tp-essay-obs-grid">
+        <svg class="tp-essay-svg" viewBox="0 0 560 260" role="img" aria-label="{svg_aria}">
+          <rect x="8" y="8" width="544" height="244" rx="10" fill="var(--tp-stone)" stroke="var(--tp-rule)"/>
+          <rect x="60" y="212" width="370" height="30" fill="var(--tp-minium-soft)"/>
+          <line x1="60" y1="212" x2="430" y2="212" stroke="var(--tp-minium)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="440" y="216" fill="var(--tp-minium)" font-size="12" font-weight="700">Q_TUR = 2</text>
+          <text x="70" y="232" fill="var(--tp-minium)" font-size="11" data-en="Forbidden classical Markovian region (Q_TUR &lt; 2)" data-es="Región markoviana clásica prohibida (Q_TUR &lt; 2)">Forbidden classical Markovian region (Q_TUR &lt; 2)</text>
+          <line x1="60" y1="40" x2="60" y2="242" stroke="var(--tp-ink)" stroke-width="1.5"/>
+          <circle data-tur-point cx="240.0" cy="160.9" r="9" fill="var(--tp-prussian)" stroke="var(--tp-vellum)" stroke-width="2.5"/>
+          <text x="72" y="58" fill="var(--tp-ink)" font-size="12" font-weight="700" data-en="Operating point above universal 2 k_B dissipation floor" data-es="Punto operativo sobre el piso universal de disipación 2 k_B">Operating point above universal 2 k_B dissipation floor</text>
+        </svg>
+        <div class="tp-essay-controls">
+          <label class="tp-essay-ctrl">
+            <span data-en="Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)" data-es="Afinidad termodinámica por ciclo A (k_B T, ej. ATP ≈ 20)">Cycle thermodynamic affinity A (k_B T, e.g. ATP ≈ 20)</span>
+            <strong data-cs-read="affinity">20.0 k_B T</strong>
+            <input type="range" min="1" max="40" step="1" value="20" data-cs-input="affinity">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Markov ring states per tick N_states" data-es="Estados del anillo markoviano por pulso N_states">Markov ring states per tick N_states</span>
+            <strong data-cs-read="states">4</strong>
+            <input type="range" min="2" max="12" step="1" value="4" data-cs-input="states">
+          </label>
+          <label class="tp-essay-ctrl">
+            <span data-en="Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)" data-es="Reducción de barrera de activación ΔΔG‡ (k_B T)">Allosteric / thermal barrier reduction ΔΔG‡ (k_B T)</span>
+            <strong data-cs-read="ddg">3.0 k_B T</strong>
+            <input type="range" min="0" max="6" step="0.5" value="3.0" data-cs-input="ddg">
+          </label>
+          <div class="tp-essay-readout-box">
+            <div><span>Q_TUR:</span> <strong data-cs-read="qtur" data-en="5.068 ≥ 2 (PASS)" data-es="5.068 ≥ 2 (PASA)">5.068 ≥ 2 (PASS)</strong></div>
+            <div><span data-en="Cycle Fano factor Var(N)/⟨N⟩:" data-es="Factor de Fano cíclico Var(N)/⟨N⟩:">Cycle Fano factor Var(N)/⟨N⟩:</span> <strong data-cs-read="relvar">0.253</strong></div>
+            <div><span data-en="Kramers flux multiplier:" data-es="Multiplicador de flujo Kramers:">Kramers flux multiplier:</span> <strong data-cs-read="boost">20.1×</strong></div>
+          </div>
+          <button type="button" class="tp-cta" data-cs-knockout aria-pressed="false" data-en="Toggle Perpetuum-Mobile Defect" data-es="Alternar Defecto de Móvil Perpetuo">Toggle Perpetuum-Mobile Defect</button>
+        </div>
+      </div>
+      <p class="tp-essay-status" data-cs-status role="status"></p>
+    </section>"""
 
 
 # ---------------------------------------------------------------------------
 # Block, Sidenote, Source, Skill, Pager & Hub Renderers
 # ---------------------------------------------------------------------------
 
+def render_link(link: dict) -> str:
+    return (f'<a href="{a(link["url"])}" target="_blank" rel="noopener noreferrer" '
+            f'data-en="{a(link["en"])}" data-es="{a(link["es"])}">{t(link["en"])}</a>')
+
+
 def render_block(blk: dict) -> str:
     btype = blk["type"]
+    if btype == "link":
+        return f"        <p>{render_link(blk)}</p>"
     if btype == "p":
         return f"        {bi('p', blk['en'], blk['es'])}"
     if btype in ("bridge", "analogy"):
@@ -3180,20 +3282,37 @@ def render_block(blk: dict) -> str:
         for row in blk["rows"]:
             tds = []
             for idx, cell in enumerate(row):
+                if isinstance(cell, dict):
+                    tag, close = ('th scope="row"', "th") if idx == 0 else ("td", "td")
+                    tds.append(f"<{tag}>{render_link(cell)}</{close}>")
+                    continue
                 ce, cs = cell if isinstance(cell, (tuple, list)) else (str(cell), str(cell))
                 tag = 'th scope="row"' if idx == 0 else "td"
                 close = "th" if idx == 0 else "td"
                 tds.append(f'<{tag} data-en="{a(ce)}" data-es="{a(cs)}">{t(ce)}</{close}>')
             trs.append("              <tr>" + "".join(tds) + "</tr>")
         trs_html = "\n".join(trs)
+        # Rows named by a link keep the names whole on a phone.
+        names = " tp-essay-table-names" if any(isinstance(row[0], dict) for row in blk["rows"]) else ""
         return f"""        <div class="tp-essay-table-wrap">
-          <table class="tp-telemetry-benchmark-table">
+          <table class="tp-telemetry-benchmark-table{names}">
             <caption data-en="{a(blk['caption_en'])}" data-es="{a(blk['caption_es'])}">{t(blk['caption_en'])}</caption>
             <thead><tr>{ths}</tr></thead>
             <tbody>
 {trs_html}
             </tbody>
           </table>
+        </div>"""
+    if btype == "lean":
+        # The statement is cut from the checked file at build time, so the page cannot drift from the proof.
+        src = (Path(__file__).resolve().parent.parent / blk["file"]).read_text(encoding="utf-8")
+        start = src.index(f"theorem {blk['theorem']} ")
+        code = src[start:src.index(" := by", start)]
+        url = f"https://github.com/senseiewok/informatico.ai/blob/main/{blk['file']}"
+        return f"""        <div class="tp-essay-eq">
+          {bi("span", blk["label_en"], blk["label_es"], "tp-essay-eq-label")}
+          <pre class="tp-essay-lean" tabindex="0" role="region" aria-label="{a(blk['label_en'])}" data-aria-en="{a(blk['label_en'])}" data-aria-es="{a(blk['label_es'])}"><code translate="no">{t(code)}</code></pre>
+          <p class="tp-essay-eq-note"><a href="{a(url)}" target="_blank" rel="noopener noreferrer" data-en="{a(blk['link_en'])}" data-es="{a(blk['link_es'])}">{t(blk['link_en'])}</a></p>
         </div>"""
     raise ValueError(f"Unknown essay block type: {btype!r}")
 
@@ -3214,8 +3333,8 @@ def render_sections(essay: dict) -> str:
 def render_sources(essay: dict) -> str:
     rows = []
     for s in essay["sources"]:
-        doi = s["doi"]
-        url = f"https://doi.org/{doi}"
+        doi = s.get("doi") or urlsplit(s["url"]).netloc
+        url = f"https://doi.org/{doi}" if s.get("doi") else s["url"]
         rows.append(
             f"""              <tr>
                 <th scope="row"><code>{t(s['id'])}</code></th>
@@ -3342,7 +3461,15 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     next_e = essays[(idx + 1) % len(essays)]
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_jump = "Secciones del ensayo" if is_es else "Sections of this essay"
-    aria_bound = "Límite de investigación no clínica" if is_es else "Non-clinical research boundary"
+    if "boundary_en" in essay:  # an essay's own limits, where the shared notice does not fit its subject
+        aria_bound = "Límites de esta página" if is_es else "Limits of this page"
+        bound_html = (bi("strong", "LIMITS OF THIS PAGE", "LÍMITES DE ESTA PÁGINA") + "\n          "
+                      + bi("span", essay["boundary_en"], essay["boundary_es"]))
+    else:
+        aria_bound = "Límite de investigación no clínica" if is_es else "Non-clinical research boundary"
+        bound_html = ('<strong data-en="NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY" data-es="LÍMITE DE INVESTIGACIÓN FÍSICA NO CLÍNICA">'
+                      "NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY</strong>\n          "
+                      + bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES))
     aria_essay = "Ensayo" if is_es else "Essay"
     aria_rail = f"Notas al margen de {essay['code']}" if is_es else f"{essay['code']} margin notes"
     aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
@@ -3375,8 +3502,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
         {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
         <div class="tz-dignity-stamp" role="note" aria-label="{aria_bound}">
-          <strong data-en="NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY" data-es="LÍMITE DE INVESTIGACIÓN FÍSICA NO CLÍNICA">NON-CLINICAL RESEARCH &amp; PHYSICS BOUNDARY</strong>
-          {bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES)}
+          {bound_html}
         </div>
       </section>
       <figure class="tp-essay-lead-plate">
@@ -3545,7 +3671,7 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
         m7_section = f"""
     <section class="tp-issue-rack" aria-label="{aria_rack7}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19" data-es="Movimiento VII · Estabilidad No Lineal, Abatimientos de Koiter y Chasquido · ES.19">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through · ES.19</p>
+        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and a Formula Put Right · ES.19–ES.20" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido y una Fórmula Corregida · ES.19–ES.20">Movement VII · Nonlinear Stability, Imperfection Knockdowns &amp; Snap-Through, and a Formula Put Right · ES.19–ES.20</p>
         <h2 class="tp-h2" data-en="Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs" data-es="Esbeltez de Pandeo, Imperfecciones de Koiter y Precipicios de Chasquido">Buckling Slenderness, Koiter Imperfections, and Snap-Through Cliffs</h2>
       </div>
       <div class="tp-rack-grid">
@@ -3565,15 +3691,16 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 19 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 19 Standalone Essays · Seven Movements &amp; Formal Verification</p>
+      <p class="tp-kicker" data-en="Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 20 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 20 Standalone Essays · Seven Movements &amp; Formal Verification</p>
       <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Diecinueve ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Nineteen standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-standfirst" data-en="Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veinte ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado y cribas de pandeo, Koiter y chasquido súbito— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, and Euler/Rankine–Gordon/Koiter/snap-through stability sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
         <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
         <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
         <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
         <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
+        <a class="tp-cta" href="bigger-cooler-cools-less/" data-en="Read ES.20 · The Cooler That Got Worse as It Got Bigger →" data-es="Leer ES.20 · El Enfriador Que Empeoraba al Crecer →">Read ES.20 · The Cooler That Got Worse as It Got Bigger →</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
       </div>
     </section>

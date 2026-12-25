@@ -212,4 +212,15 @@ ESSAYS_PLAYGROUNDS_META: dict[str, dict[str, str]] = {
         "aria_en": "Interactive elastic stability comparator contrasting Koiter imperfection knockdowns and shallow-arch snap-through against linear scaling.",
         "aria_es": "Comparador interactivo de estabilidad elástica entre abatimientos de Koiter, chasquido de arco somero y escala lineal.",
     },
+    "bigger-cooler-cools-less": {
+        "archetype": "comparator",
+        "kicker_en": "Try it · Two formulas, one cooler",
+        "kicker_es": "Pruébalo · Dos fórmulas, un enfriador",
+        "title_en": "Make the Cooler Bigger",
+        "title_es": "Haz Más Grande el Enfriador",
+        "prompt_en": "Drag the size to the right. The dots are the cooler solved row by row in your browser. See which curve they follow.",
+        "prompt_es": "Mueve el tamaño a la derecha. Los puntos son el enfriador resuelto fila por fila en tu navegador. Mira qué curva siguen.",
+        "aria_en": "Chart of the share of the temperature gap closed against cooler size. The corrected curve rises and levels off along the solved dots; the package curve peaks and falls when the tube fluid carries much more heat than the air.",
+        "aria_es": "Gráfica de la parte de la diferencia de temperatura que se cierra según el tamaño. La curva corregida sube y se aplana sobre los puntos resueltos; la del paquete llega a un máximo y baja cuando el fluido del tubo lleva mucho más calor que el aire.",
+    },
 }

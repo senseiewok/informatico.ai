@@ -209,3 +209,53 @@ LEARNING_TOOLS_REMAINING: dict[str, dict] = {
     slug: _simple_entry(slug, fid, ten, tes, cen, ces, sym)
     for slug, fid, ten, tes, cen, ces, sym in _SPECS
 }
+
+LEARNING_TOOLS_REMAINING["bigger-cooler-cools-less"] = _mk(
+    "bigger-cooler-cools-less",
+    "ES.20",
+    "One curve below comes from a formula with a slip. How could you tell which, without knowing the right formula?",
+    "Una de las curvas de abajo viene de una fórmula con un error. ¿Cómo sabrías cuál, sin conocer la fórmula correcta?",
+    ("Pick the curve with the lower numbers.", "Elegir la curva con los números más bajos."),
+    ("Look for the one that says a bigger cooler closes less of the gap.", "Buscar la que dice que un enfriador más grande cierra menos de la diferencia."),
+    ("You cannot tell without the original paper.", "No se puede saber sin el artículo original."),
+    "Solved directly, this cooler gains less and less from extra tube, but it does not lose. A curve that turns down needs an explanation, whatever its source.",
+    "Resuelto directamente, este enfriador gana cada vez menos con el tubo extra, pero no pierde. Una curva que baja necesita explicación, venga de donde venga.",
+    [
+        ("NTU", "Size", "Tamaño", "Tube area times how easily heat crosses it, divided by the heat the air carries per degree.", "Área de tubo por la facilidad con que el calor la cruza, dividida entre el calor que lleva el aire por grado."),
+        ("R", "Heat-carrying ratio", "Proporción de calor", "Heat the air carries per degree, divided by the same for the tube fluid.", "Calor que lleva el aire por grado, dividido entre el del fluido del tubo."),
+        ("K", "Share closed in one row", "Parte cerrada en una fila", "How much of the gap to the tube the air closes while crossing one row.", "Cuánto de la diferencia con el tubo cierra el aire al cruzar una fila."),
+        ("Lean", "Proof checker", "Revisor de demostraciones", "A program that checks each step of a mathematical argument.", "Un programa que revisa cada paso de un argumento matemático."),
+    ],
+    ("Check a Formula in Three Steps", "Revisa una Fórmula en Tres Pasos"),
+    ("Set size 2 and R = 0.2. The package formula gives 79.4%.", "Pon tamaño 2 y R = 0.2. La fórmula del paquete da 79.4%."),
+    ("Now set size 8 with the same R. It gives 74.1%, for four times the tube.", "Ahora pon tamaño 8 con la misma R. Da 74.1%, con cuatro veces más tubo."),
+    ("What do those two numbers tell you?", "¿Qué te dicen esos dos números?"),
+    ("At least one is wrong, because more tube should not cool less in this model.", "Al menos uno está mal, porque en este modelo más tubo no debe enfriar menos."),
+    ("Size 2 is the best design.", "El tamaño 2 es el mejor diseño."),
+    ("Both are right and coolers are surprising.", "Ambos están bien y los enfriadores son sorprendentes."),
+    ("Two outputs can expose a formula even when you do not know either true value.", "Dos resultados pueden delatar una fórmula aunque no conozcas ninguno de los valores verdaderos."),
+    (
+        "The old test compared the formula with a number that matched the formula. What can such a test catch?",
+        "La prueba anterior comparaba la fórmula con un número que coincidía con ella. ¿Qué puede detectar esa prueba?",
+        "Any mistake in the formula.",
+        "Cualquier error en la fórmula.",
+        "A later change to the formula, but not a mistake made on the first day.",
+        "Un cambio posterior en la fórmula, pero no un error del primer día.",
+        "Nothing at all.",
+        "Nada en absoluto.",
+        "It freezes today's answer, right or wrong.",
+        "Congela la respuesta de hoy, esté bien o mal.",
+    ),
+    (
+        "The proof was accepted by Lean. What does that leave open?",
+        "Lean aceptó la demostración. ¿Qué deja abierto?",
+        "Whether the algebra is right.",
+        "Si el álgebra es correcta.",
+        "Whether a real cooler behaves like the ideal model.",
+        "Si un enfriador real se comporta como el modelo ideal.",
+        "Whether the formula works for large sizes.",
+        "Si la fórmula sirve para tamaños grandes.",
+        "The proof starts from the model's assumptions. Only measurements can test those.",
+        "La demostración parte de los supuestos del modelo. Solo las mediciones pueden ponerlos a prueba.",
+    ),
+)

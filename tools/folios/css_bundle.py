@@ -3072,6 +3072,18 @@ REVAMP_CSS = r"""
     border-radius: 6px;
     overflow-wrap: anywhere;
   }
+  .tp-essay-lean {
+    margin: 0;
+    padding: 0.7rem 0.8rem;
+    font-family: var(--tp-font-mono, monospace);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--tp-ink);
+    background-color: var(--tp-vellum);
+    border-radius: 6px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
   .tp-essay-eq-mathml,
   .tg-equation--mathml {
     display: flex;
@@ -3112,6 +3124,10 @@ REVAMP_CSS = r"""
   .tp-essay-table-wrap table {
     width: 100%;
     border-collapse: collapse;
+  }
+  .tp-essay-table-wrap table.tp-essay-table-names :is(th, td) {
+    overflow-wrap: break-word;
+    word-break: normal;
   }
   @media (max-width: 860px) {
     .tp-essay-obs-grid {

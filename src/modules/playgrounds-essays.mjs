@@ -714,8 +714,133 @@ function eBucklingSnap(pg) {
   });
 }
 
+export function coolerXi(ntu, r, packaged) {
+  const k = -Math.expm1(-ntu / 4);
+  const u = 1 - k / 2;
+  const e = Math.exp(2 * k * r);
+  const middle = packaged ? 1 - (r / 8) * k * u * e : (1 - 2 * r * k * u) * e;
+  return (k / 2) * (1 - k / 2 + (k * k) / 4) + k * u * middle + e * e * u * u * u;
+}
+
+export function coolerShare(xi, r) {
+  return (1 - 1 / xi) / r;
+}
+
+/** Solve the four rows from the heat balance alone; no effectiveness formula is used. */
+export function coolerSolve(ntu, r, steps = 120) {
+  const k = -Math.expm1(-ntu / 4);
+  const a = (r * k) / steps;
+  let air = new Array(steps + 1).fill(0);
+  let t = 1;
+  for (let row = 0; row < 4; row += 1) {
+    const tube = new Array(steps + 1).fill(0);
+    let prev = -1;
+    for (let j = 0; j <= steps; j += 1) {
+      const i = row % 2 === 0 ? j : steps - j;
+      if (prev >= 0) t = (t * (1 + a / 2) - (a * (air[prev] + air[i])) / 2) / (1 - a / 2);
+      tube[i] = t;
+      prev = i;
+    }
+    air = air.map((g, i) => (1 - k) * g + k * tube[i]);
+  }
+  const mean = (air.reduce((x, y) => x + y, 0) - (air[0] + air[steps]) / 2) / steps;
+  return mean / t;
+}
+
+function eBiggerCooler(pg) {
+  let ntu = 2;
+  let r = 0.2;
+  const pct = (v) => `${(v * 100).toFixed(1)}%`;
+  const size = pg.addRange({
+    labelEn: "Cooler size", labelEs: "Tamaño", min: 0.5, max: 8, step: 0.1, value: ntu,
+    formatValue: (v) => Number(v).toFixed(1), onInput: (v) => { ntu = Number(v); sync(); },
+  });
+  pg.addRange({
+    labelEn: "Air heat / tube heat (R)", labelEs: "Calor aire / tubo (R)", min: 0.05, max: 1.5, step: 0.05, value: r,
+    formatValue: (v) => Number(v).toFixed(2), onInput: (v) => { r = Number(v); sync(); },
+  });
+  const right = (n) => coolerShare(coolerXi(n, r, false), r);
+  const wrong = (n) => coolerShare(coolerXi(n, r, true), r);
+
+  function sync() {
+    const good = coolerSolve(ntu, r);
+    const bad = wrong(ntu);
+    const falling = wrong(ntu + 0.05) < bad - 1e-6;
+    if (falling) {
+      pg.setInsight(
+        `At size ${ntu.toFixed(1)} the package formula says ${pct(bad)}, and says a bigger cooler would do worse. Solved row by row, the answer is ${pct(good)}.`,
+        `Con tamaño ${ntu.toFixed(1)} la fórmula del paquete dice ${pct(bad)}, y que uno más grande lo haría peor. Resuelto fila por fila, la respuesta es ${pct(good)}.`
+      );
+    } else {
+      pg.setInsight(
+        `At size ${ntu.toFixed(1)} the package formula says ${pct(bad)} and the solved answer is ${pct(good)}.`,
+        `Con tamaño ${ntu.toFixed(1)} la fórmula del paquete dice ${pct(bad)} y la respuesta resuelta es ${pct(good)}.`
+      );
+    }
+  }
+  pg.onKey((ev) => {
+    const d = ev.key === "ArrowRight" ? 0.1 : (ev.key === "ArrowLeft" ? -0.1 : 0);
+    if (!d) return false;
+    ntu = clamp(Number((ntu + d).toFixed(1)), 0.5, 8);
+    size.setValue(ntu);
+    sync();
+    return true;
+  });
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    const x0 = 78;
+    const x1 = 470;
+    const y0 = 62;
+    const y1 = 330;
+    const px = (n) => x0 + (n / 8) * (x1 - x0);
+    const py = (v) => y1 - v * (y1 - y0);
+    pg.text(pg.L("Share of the temperature gap closed", "Parte de la diferencia que se cierra"), x0 - 36, 36, { size: 14, color: pal.ink });
+    [0, 0.5, 1].forEach((v) => {
+      pg.line(x0, py(v), x1, py(v), pal.rule, 1);
+      pg.text(`${v * 100}%`, x0 - 8, py(v), { size: 13, align: "right", baseline: "middle", color: pal.slate });
+    });
+    [0, 2, 4, 6, 8].forEach((n) => pg.text(String(n), px(n), y1 + 20, { size: 13, align: "center", color: pal.slate }));
+    pg.text(pg.L("Cooler size (NTU)", "Tamaño del enfriador (NTU)"), (x0 + x1) / 2, y1 + 44, { size: 14, align: "center", color: pal.ink });
+    const curve = (fn, color, dash) => {
+      let p = [px(0), py(0)];
+      for (let i = 1; i <= 80; i += 1) {
+        const n = i / 10;
+        const q = [px(n), py(fn(n))];
+        if (!dash || i % 4 < 3) pg.line(p[0], p[1], q[0], q[1], color, 3);
+        p = q;
+      }
+    };
+    // What the maker's rating asks of the Rocky Reach cooler: 89.8% of the gap.
+    pg.line(x0, py(0.898), x1, py(0.898), pal.slate, 1.2);
+    pg.text(pg.L("Real one: 89.8%", "Uno real: 89.8%"), x0 + 6, py(0.898) - 6, { size: 12, color: pal.ink });
+    curve(wrong, pal.minium, true);
+    curve(right, pal.verdigris, false);
+    for (let n = 1; n <= 8; n += 1) pg.circle(px(n), py(coolerSolve(n, r)), 5, pal.card, pal.ink, 2);
+    pg.line(px(ntu), y0, px(ntu), y1, pal.slate, 1.2);
+    pg.circle(px(ntu), py(wrong(ntu)), 6, pal.minium, pal.card, 1.5);
+    pg.circle(px(ntu), py(right(ntu)), 6, pal.verdigris, pal.card, 1.5);
+
+    const lx = 502;
+    const row = (y, label, value, color, mark) => {
+      mark(y - 5);
+      pg.text(label, lx + 36, y, { size: 14, color: pal.ink });
+      pg.text(value, lx + 36, y + 32, { size: 26, font: "mono", color });
+    };
+    row(96, pg.L("Solved row by row", "Resuelto fila por fila"), pct(coolerSolve(ntu, r)), pal.ink, (y) => pg.circle(lx + 12, y, 5, pal.card, pal.ink, 2));
+    row(186, pg.L("Corrected formula", "Fórmula corregida"), pct(right(ntu)), pal.verdigris, (y) => pg.line(lx, y, lx + 24, y, pal.verdigris, 3));
+    row(276, pg.L("Package formula", "Fórmula del paquete"), pct(wrong(ntu)), pal.minium, (y) => {
+      pg.line(lx, y, lx + 9, y, pal.minium, 3);
+      pg.line(lx + 15, y, lx + 24, y, pal.minium, 3);
+    });
+  });
+}
+
 export const PLAYGROUNDS = {
   "barriers-pores-clocks": eBarriers,
+  "bigger-cooler-cools-less": eBiggerCooler,
   "buckling-imperfection-snap-through-sieve": eBucklingSnap,
   "coupled-constraints-formal-proof": eCoupled,
   "cycle-affinity-tur-gates": eCycle,
