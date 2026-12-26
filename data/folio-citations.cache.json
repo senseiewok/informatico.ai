@@ -464,7 +464,7 @@
     "year": 2001
   },
   "doi:10.1007/s002110050002": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-12-26",
     "first_author": "Benamou",
     "found": true,
     "journal": "Numerische Mathematik",
@@ -622,6 +622,14 @@
     "journal": "International Journal of Solids and Structures",
     "title": "Matrix analysis of statically and kinematically indeterminate frameworks",
     "year": 1986
+  },
+  "doi:10.1016/0021-9797(72)90228-7": {
+    "fetched": "2026-12-26",
+    "first_author": "Everett",
+    "found": true,
+    "journal": "Journal of Colloid and Interface Science",
+    "title": "Model studies of capillary condensation. I. Cylindrical pore model with zero contact angle",
+    "year": 1972
   },
   "doi:10.1016/0032-0633(95)00107-7": {
     "fetched": "2026-12-24",
@@ -825,6 +833,14 @@
   },
   "doi:10.1016/j.cell.2019.01.006": {
     "fetched": "2026-11-14",
+    "first_author": "Schiebinger",
+    "found": true,
+    "journal": "Cell",
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "year": 2019
+  },
+  "doi:10.1016/j.cell.2019.02.026": {
+    "fetched": "2026-12-26",
     "first_author": "Schiebinger",
     "found": true,
     "journal": "Cell",
@@ -1054,6 +1070,22 @@
     "journal": "Information Processing Letters",
     "title": "New lower bound on the Shannon capacity of C7 from circular graphs",
     "year": 2019
+  },
+  "doi:10.1016/j.jcf.2024.06.002": {
+    "fetched": "2026-12-26",
+    "first_author": "Danahay",
+    "found": true,
+    "journal": "Journal of Cystic Fibrosis",
+    "title": "ETD001: A novel inhaled ENaC blocker with an extended duration of action in vivo",
+    "year": 2025
+  },
+  "doi:10.1016/j.jcis.2008.01.009": {
+    "fetched": "2026-12-26",
+    "first_author": "Fries",
+    "found": true,
+    "journal": "Journal of Colloid and Interface Science",
+    "title": "An analytic solution of capillary rise restrained by gravity",
+    "year": 2008
   },
   "doi:10.1016/j.jcp.2018.10.045": {
     "fetched": "2026-11-24",
@@ -1287,6 +1319,30 @@
     "title": "Open Catalyst 2020 (OC20) Dataset and Community Challenges",
     "year": 2021
   },
+  "doi:10.1021/ja01269a058": {
+    "fetched": "2026-12-26",
+    "first_author": "Cohan",
+    "found": true,
+    "journal": "Journal of the American Chemical Society",
+    "title": "Sorption Hysteresis and the Vapor Pressure of Concave Surfaces",
+    "year": 1938
+  },
+  "doi:10.1021/ma00010a043": {
+    "fetched": "2026-12-26",
+    "first_author": "Pincus",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "Colloid stabilization with grafted polyelectrolytes",
+    "year": 1991
+  },
+  "doi:10.1021/ma60077a009": {
+    "fetched": "2026-12-26",
+    "first_author": "de Gennes",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "Conformations of Polymers Attached to an Interface",
+    "year": 1980
+  },
   "doi:10.1021/ma980922a": {
     "fetched": "2026-11-30",
     "first_author": "Amsden",
@@ -1358,6 +1414,14 @@
     "journal": "Water Resources Research",
     "title": "Validity of Cubic Law for fluid flow in a deformable rock fracture",
     "year": 1980
+  },
+  "doi:10.1038/290575a0": {
+    "fetched": "2026-12-26",
+    "first_author": "Fisher",
+    "found": true,
+    "journal": "Nature",
+    "title": "The Kelvin equation and the capillary condensation of water",
+    "year": 1981
   },
   "doi:10.1038/37745": {
     "fetched": "2026-11-24",
@@ -1567,6 +1631,14 @@
     "title": "Observation of thermal Hawking radiation and its temperature in an analogue black hole",
     "year": 2019
   },
+  "doi:10.1038/s41586-020-2978-1": {
+    "fetched": "2026-12-26",
+    "first_author": "Yang",
+    "found": true,
+    "journal": "Nature",
+    "title": "Capillary condensation under atomic-scale confinement",
+    "year": 2020
+  },
   "doi:10.1038/s41586-021-03250-7": {
     "fetched": "2026-11-09",
     "first_author": "Westphal",
@@ -1774,6 +1846,14 @@
     "journal": "EPJ Web of Conferences",
     "title": "Evaluating the moisture transfer of membranes for total heat exchanger",
     "year": 2017
+  },
+  "doi:10.1051/jphys:01977003808098300": {
+    "fetched": "2026-12-26",
+    "first_author": "Alexander",
+    "found": true,
+    "journal": "Journal de Physique",
+    "title": "Adsorption of chain molecules with a polar head a scaling description",
+    "year": 1977
   },
   "doi:10.1056/nejmra1813799": {
     "fetched": "2026-11-04",
@@ -2183,6 +2263,14 @@
     "title": "LVIII. <i>The limits of economy of material in frame-structures</i>",
     "year": 1904
   },
+  "doi:10.1080/14786442308634144": {
+    "fetched": "2026-12-26",
+    "first_author": "Bosanquet",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "LV. On the flow of liquids into capillary tubes",
+    "year": 1923
+  },
   "doi:10.1080/14786445408647437": {
     "fetched": "2026-12-23",
     "first_author": "Thomson",
@@ -2198,6 +2286,14 @@
     "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
     "title": "XLV. <i>On reciprocal figures and diagrams of forces</i>",
     "year": 1864
+  },
+  "doi:10.1080/14786447108640606": {
+    "fetched": "2026-12-26",
+    "first_author": "Thomson",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "LX. On the equilibrium of vapour at a curved surface of liquid",
+    "year": 1871
   },
   "doi:10.1080/14786448208628425": {
     "fetched": "2026-11-28",
@@ -2470,6 +2566,14 @@
     "journal": "Philosophical Transactions of the Royal Society of London. Series A, Containing Papers of a Mathematical or Physical Character",
     "title": "VI. The phenomena of rupture and flow in solids",
     "year": 1921
+  },
+  "doi:10.1098/rstl.1805.0005": {
+    "fetched": "2026-12-26",
+    "first_author": "Young",
+    "found": true,
+    "journal": "Philosophical Transactions of the Royal Society of London",
+    "title": "III. An essay on the cohesion of fluids",
+    "year": 1805
   },
   "doi:10.1103/2jm3-4976": {
     "fetched": "2026-11-09",
@@ -3215,6 +3319,22 @@
     "title": "The cosmological constant problem",
     "year": 1989
   },
+  "doi:10.1103/revmodphys.80.839": {
+    "fetched": "2026-12-26",
+    "first_author": "Schoch",
+    "found": true,
+    "journal": "Reviews of Modern Physics",
+    "title": "Transport phenomena in nanofluidics",
+    "year": 2008
+  },
+  "doi:10.1104/pp.88.3.581": {
+    "fetched": "2026-12-26",
+    "first_author": "Sperry",
+    "found": true,
+    "journal": "Plant Physiology",
+    "title": "Mechanism of Water Stress-Induced Xylem Embolism",
+    "year": 1988
+  },
   "doi:10.1109/focs57990.2023.00059": {
     "fetched": "2026-11-24",
     "first_author": "Kelley",
@@ -3318,6 +3438,14 @@
     "journal": "Journal of the American Ceramic Society",
     "title": "Penetration of Chloride Ions into Cement Pastes and Concretes",
     "year": 1972
+  },
+  "doi:10.1111/j.1469-8137.2007.02317.x": {
+    "fetched": "2026-12-26",
+    "first_author": "Choat",
+    "found": true,
+    "journal": "New Phytologist",
+    "title": "Structure and function of bordered pits: new discoveries and impacts on whole-plant hydraulic function",
+    "year": 2008
   },
   "doi:10.1111/j.1531-314x.2006.00032.x": {
     "fetched": "2026-11-20",
@@ -4264,7 +4392,7 @@
     "year": 1973
   },
   "doi:10.1561/2200000073": {
-    "fetched": "2026-11-07",
+    "fetched": "2026-12-26",
     "first_author": "Peyré",
     "found": true,
     "journal": "Foundations and Trends® in Machine Learning",
@@ -4334,6 +4462,14 @@
     "journal": "Proceedings of the Institution of Civil Engineers",
     "title": "THE ALLOWABLE SETTLEMENTS OF BUILDINGS.",
     "year": 1956
+  },
+  "doi:10.1680/macr.1989.41.147.51": {
+    "fetched": "2026-12-26",
+    "first_author": "Hall",
+    "found": true,
+    "journal": "Magazine of Concrete Research",
+    "title": "Water sorptivity of mortars and concretes: a review",
+    "year": 1989
   },
   "doi:10.17798/bitlisfen.1308933": {
     "fetched": "2026-12-23",
@@ -5455,6 +5591,20 @@
     "unclassified": 22,
     "year": 2004
   },
+  "scite:10.1002/cpa.3160440402": {
+    "citing_publications": 2501,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Communications on Pure and Applied Mathematics",
+    "mentioning": 1663,
+    "retracted": false,
+    "supporting": 13,
+    "title": "Polar factorization and monotone rearrangement of vector‐valued functions",
+    "total_smart_citations": 1695,
+    "unclassified": 19,
+    "year": 1991
+  },
   "scite:10.1002/jgt.3190120406": {
     "citing_publications": 85,
     "contrasting": 0,
@@ -5539,6 +5689,20 @@
     "total_smart_citations": 475,
     "unclassified": 1,
     "year": 2010
+  },
+  "scite:10.1006/aima.1997.1634": {
+    "citing_publications": 1385,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Advances in Mathematics",
+    "mentioning": 931,
+    "retracted": false,
+    "supporting": 10,
+    "title": "A Convexity Principle for Interacting Gases",
+    "total_smart_citations": 958,
+    "unclassified": 17,
+    "year": 1997
   },
   "scite:10.1007/978-0-387-74642-5": {
     "citing_publications": 371,
@@ -5715,16 +5879,16 @@
     "year": 2001
   },
   "scite:10.1007/s002110050002": {
-    "citing_publications": 2137,
+    "citing_publications": 2593,
     "contrasting": 0,
-    "fetched": "2026-11-22",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Numerische Mathematik",
-    "mentioning": 2121,
+    "mentioning": 2196,
     "retracted": false,
-    "supporting": 19,
+    "supporting": 21,
     "title": "A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem",
-    "total_smart_citations": 2146,
+    "total_smart_citations": 2223,
     "unclassified": 6,
     "year": 2000
   },
@@ -6026,6 +6190,34 @@
     "unclassified": 0,
     "year": 2017
   },
+  "scite:10.1016/j.cell.2019.01.006": {
+    "citing_publications": 1504,
+    "contrasting": 2,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cell",
+    "mentioning": 1415,
+    "retracted": false,
+    "supporting": 25,
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "total_smart_citations": 1442,
+    "unclassified": 0,
+    "year": 2019
+  },
+  "scite:10.1016/j.cell.2019.02.026": {
+    "citing_publications": 250,
+    "contrasting": 1,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cell",
+    "mentioning": 241,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "total_smart_citations": 246,
+    "unclassified": 0,
+    "year": 2019
+  },
   "scite:10.1016/j.cemconcomp.2015.11.002": {
     "citing_publications": 154,
     "contrasting": 0,
@@ -6039,6 +6231,20 @@
     "total_smart_citations": 46,
     "unclassified": 0,
     "year": 2016
+  },
+  "scite:10.1016/j.cemconres.2004.12.012": {
+    "citing_publications": 220,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "mentioning": 79,
+    "retracted": false,
+    "supporting": 5,
+    "title": "Forced and natural carbonation of lime-based mortars with and without additives: Mineralogical and textural changes",
+    "total_smart_citations": 87,
+    "unclassified": 3,
+    "year": 2005
   },
   "scite:10.1016/j.cemconres.2007.01.006": {
     "citing_publications": 381,
@@ -6190,6 +6396,20 @@
     "total_smart_citations": 19,
     "unclassified": 0,
     "year": 2021
+  },
+  "scite:10.1016/j.exmath.2018.01.002": {
+    "citing_publications": 603,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Expositiones Mathematicae",
+    "mentioning": 424,
+    "retracted": false,
+    "supporting": 5,
+    "title": "On the Bures–Wasserstein distance between positive definite matrices",
+    "total_smart_citations": 429,
+    "unclassified": 0,
+    "year": 2019
   },
   "scite:10.1016/j.ijmecsci.2009.05.003": {
     "citing_publications": 118,
@@ -6646,6 +6866,34 @@
     "total_smart_citations": 5,
     "unclassified": 0
   },
+  "scite:10.1038/s41586-018-0393-7": {
+    "citing_publications": 1506,
+    "contrasting": 6,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Nature",
+    "mentioning": 1661,
+    "retracted": false,
+    "supporting": 99,
+    "title": "A revised airway epithelial hierarchy includes CFTR-expressing ionocytes",
+    "total_smart_citations": 1772,
+    "unclassified": 6,
+    "year": 2018
+  },
+  "scite:10.1038/s41586-018-0394-6": {
+    "citing_publications": 1370,
+    "contrasting": 10,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Nature",
+    "mentioning": 1167,
+    "retracted": false,
+    "supporting": 74,
+    "title": "A single-cell atlas of the airway epithelium reveals the CFTR-rich pulmonary ionocyte",
+    "total_smart_citations": 1255,
+    "unclassified": 4,
+    "year": 2018
+  },
   "scite:10.1038/s41586-019-1241-0": {
     "citing_publications": 514,
     "classification_provenance": "Scite ML citation classification",
@@ -6888,6 +7136,20 @@
     "supporting": 314,
     "total_smart_citations": 4681,
     "unclassified": 9
+  },
+  "scite:10.1051/epjconf/201714302080": {
+    "citing_publications": 2,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "EPJ Web of Conferences",
+    "mentioning": 1,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Evaluating the moisture transfer of membranes for total heat exchanger",
+    "total_smart_citations": 1,
+    "unclassified": 0,
+    "year": 2017
   },
   "scite:10.1061/(ASCE)0733-9399(1994)120:8(1718)": {
     "citing_publications": 195,
@@ -7202,6 +7464,20 @@
     "supporting": 0,
     "total_smart_citations": 4,
     "unclassified": 0
+  },
+  "scite:10.1081/pde-100002243": {
+    "citing_publications": 2245,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Communications in Partial Differential Equations",
+    "mentioning": 1811,
+    "retracted": false,
+    "supporting": 19,
+    "title": "The Geometry of Dissipative Evolution Equations: The Porous Medium Equation",
+    "total_smart_citations": 1846,
+    "unclassified": 16,
+    "year": 2001
   },
   "scite:10.1086/148307": {
     "citing_publications": 2869,
@@ -8228,16 +8504,16 @@
     "unclassified": 1
   },
   "scite:10.1103/physrevresearch.2.023068": {
-    "citing_publications": 741,
+    "citing_publications": 873,
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Physical Review Research",
-    "mentioning": 524,
+    "mentioning": 557,
     "retracted": false,
     "supporting": 2,
     "title": "Dedalus: A flexible framework for numerical simulations with spectral methods",
-    "total_smart_citations": 526,
+    "total_smart_citations": 559,
     "unclassified": 0,
     "year": 2020
   },
@@ -8356,6 +8632,20 @@
     "total_smart_citations": 202,
     "unclassified": 3
   },
+  "scite:10.1111/j.1531-314x.2008.00234.x": {
+    "citing_publications": 4,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Journal of Architectural Education",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Modeling the Void",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2008
+  },
   "scite:10.1112/mtk.70138": {
     "citing_publications": 10,
     "classification_provenance": "Scite ML citation classification",
@@ -8397,16 +8687,16 @@
     "year": 1958
   },
   "scite:10.1115/1.3644004": {
-    "citing_publications": 2942,
+    "citing_publications": 2274,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of Applied Mechanics",
-    "mentioning": 1078,
+    "mentioning": 1207,
     "retracted": false,
-    "supporting": 19,
+    "supporting": 21,
     "title": "Compact Heat Exchangers",
-    "total_smart_citations": 1136,
+    "total_smart_citations": 1267,
     "unclassified": 39,
     "year": 1960
   },
@@ -8518,16 +8808,16 @@
     "unclassified": 8
   },
   "scite:10.1126/science.1223012": {
-    "citing_publications": 933,
+    "citing_publications": 1031,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Science",
-    "mentioning": 1034,
+    "mentioning": 1047,
     "retracted": false,
     "supporting": 22,
     "title": "A Periciliary Brush Promotes the Lung Health by Separating the Mucus Layer from Airway Epithelia",
-    "total_smart_citations": 1057,
+    "total_smart_citations": 1070,
     "unclassified": 1,
     "year": 2012
   },
@@ -8760,6 +9050,20 @@
     "total_smart_citations": 24,
     "unclassified": 0
   },
+  "scite:10.1145/325165.325171": {
+    "citing_publications": 551,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Acm Siggraph Computer Graphics",
+    "mentioning": 14,
+    "retracted": false,
+    "supporting": 0,
+    "title": "The hemi-cube",
+    "total_smart_citations": 16,
+    "unclassified": 2,
+    "year": 1985
+  },
   "scite:10.1145/3372885.3373824": {
     "citing_publications": 458,
     "contrasting": 0,
@@ -8801,6 +9105,20 @@
     "total_smart_citations": 413,
     "unclassified": 4,
     "year": 1982
+  },
+  "scite:10.1145/800031.808601": {
+    "citing_publications": 600,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Proceedings of the 11th Annual Conference on Computer Graphics and Interactive Techniques",
+    "mentioning": 156,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Modeling the interaction of light between diffuse surfaces",
+    "total_smart_citations": 160,
+    "unclassified": 4,
+    "year": 1984
   },
   "scite:10.1146/annurev-biochem-051710-133623": {
     "citing_publications": 492,
@@ -8861,7 +9179,7 @@
   "scite:10.1162/qss_a_00146": {
     "citing_publications": 261,
     "contrasting": 0,
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Quantitative Science Studies",
     "mentioning": 88,
@@ -8995,30 +9313,44 @@
   "scite:10.1364/josa.32.000247": {
     "citing_publications": 1279,
     "contrasting": 1,
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of the Optical Society of America",
-    "mentioning": 568,
+    "mentioning": 567,
     "retracted": false,
     "supporting": 21,
     "title": "Visual Sensitivities to Color Differences in Daylight*",
-    "total_smart_citations": 602,
+    "total_smart_citations": 601,
     "unclassified": 12,
     "year": 1942
   },
   "scite:10.1364/josa.38.000448": {
-    "citing_publications": 2805,
+    "citing_publications": 2962,
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of the Optical Society of America",
-    "mentioning": 1209,
+    "mentioning": 1211,
     "retracted": false,
     "supporting": 15,
     "title": "New Contributions to the Optics of Intensely Light-Scattering Materials Part I",
-    "total_smart_citations": 1232,
+    "total_smart_citations": 1237,
     "unclassified": 11,
     "year": 1948
+  },
+  "scite:10.1364/josa.44.000330": {
+    "citing_publications": 626,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Journal of the Optical Society of America",
+    "mentioning": 289,
+    "retracted": false,
+    "supporting": 4,
+    "title": "New Contributions to the Optics of Intensely Light-Scattering Materials Part II: Nonhomogeneous Layers*",
+    "total_smart_citations": 300,
+    "unclassified": 7,
+    "year": 1954
   },
   "scite:10.1515/crll.1989.399.1": {
     "citing_publications": 324,
@@ -9034,6 +9366,34 @@
     "total_smart_citations": 16,
     "unclassified": 0,
     "year": 1989
+  },
+  "scite:10.1561/2200000073": {
+    "citing_publications": 5386,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Foundations and Trends® in Machine Learning",
+    "mentioning": 2727,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Computational Optimal Transport with Applications to Data Sciences",
+    "total_smart_citations": 2735,
+    "unclassified": 4,
+    "year": 2019
+  },
+  "scite:10.1617/s11527-016-0829-1": {
+    "citing_publications": 10,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Materials and Structures",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "An empirical method for the estimation of permeability in natural hydraulic lime mortars",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2016
   },
   "scite:10.1680/geot.1993.43.2.315": {
     "citing_publications": 575,
@@ -9243,6 +9603,48 @@
     "supporting": 0,
     "total_smart_citations": 9,
     "unclassified": 0
+  },
+  "scite:10.3758/brm.40.1.304": {
+    "citing_publications": 29,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Behavior Research Methods",
+    "mentioning": 17,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Creating physically accurate visual stimuli for free: Spectral rendering with RADIANCE",
+    "total_smart_citations": 17,
+    "unclassified": 0,
+    "year": 2008
+  },
+  "scite:10.3989/mc.2025.379124": {
+    "citing_publications": 6,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Materiales De Construcción",
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Petrographic and petrophysical characterization of the main aerial and hydraulic mortars used in the construction and rehabilitation sectors",
+    "total_smart_citations": 0,
+    "unclassified": 0,
+    "year": 2025
+  },
+  "scite:10.4000/ambiances.606": {
+    "citing_publications": 6,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Ambiances",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "The Living Experience as a design content: from concept to appropriation",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2015
   },
   "scite:10.4007/annals.2003.157.689": {
     "citing_publications": 377,

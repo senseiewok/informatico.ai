@@ -286,8 +286,14 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p02": {
         "headline_en": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios",
-        "support_en": "Because these tiny hairs have no nerves connecting them, they coordinate purely through the liquid between them.",
-        "support_es": "Estos pelitos no tienen cables ni nervios que los dirijan; se coordinan únicamente a través del líquido que los rodea.",
+        "support_en": (
+            "Millions of microscopic hairs line our breathing passages like a living carpet whose job is to sweep dust and debris up toward the throat.",
+            "No nerve connects them. When one hair pushes water during its power stroke, that small wake nudges nearby hairs to follow a split second later.",
+        ),
+        "support_es": (
+            "Millones de pelitos microscópicos cubren nuestras vías respiratorias como una alfombra viva.",
+            "Ningún nervio conecta un pelito con otro. Cuando uno empuja el agua, su pequeña corriente invita al vecino a seguirlo.",
+        ),
     },
     "p03": {
         "headline_en": "Mucus as a dense, tangled fishing net",
@@ -296,13 +302,10 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
         "support_es": "imagina que el moco protector es como una red de pescar enredada.",
     },
     "p04": {
-        "headline_en": "The airway surface as a mattress and a blanket",
-        "headline_es": "Las vías respiratorias: un colchón bajo una sábana",
-        "support_en": "To visualize the airway surface, imagine a springy memory-foam mattress covered by a soft blanket.",
-        "support_es": (
-            "imagina un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo).",
-            "En nuestras vías respiratorias, esta fuerza define una batalla vital entre dos geles.",
-        ),
+        "headline_en": "How a tethered brush keeps airway mucus apart",
+        "headline_es": "Cómo un cepillo anclado separa el moco en las vías",
+        "support_en": "Water stays inside the tethered brush as long as its own osmotic swelling resists the overlying mucus gel.",
+        "support_es": "El agua se queda dentro del cepillo anclado mientras su propia presión osmótica resiste el empuje del gel de moco superior.",
     },
     "p05": {
         "headline_en": "How a proton leaks through a thinned barrier",

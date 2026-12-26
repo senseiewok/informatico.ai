@@ -134,7 +134,7 @@ FOLIO = {
         'filename': 'dynamic-relaxation-cable-net-SKILL.md',
         'name': 'dynamic-relaxation-cable-net',
         'description': (
-            'AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net: fictitious masses, an explicit update, '
+            'AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net; fictitious masses, an explicit update, '
             'a closed-form time-step limit from the largest eigenvalue, and a check against a direct solve. An explanation, not a '
             'design method.'
         ),

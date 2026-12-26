@@ -858,7 +858,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/essays/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -1047,6 +1047,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
   </url>
   <url>
     <loc>https://informatico.ai/engineering/golf-gti/</loc>
@@ -1954,7 +1962,7 @@
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/essays/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/"/>
@@ -2143,6 +2151,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/fracture-size-effect-fatigue-sieve/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/essays/capillary-wicking-kelvin-hysteresis-sieve/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/engineering/golf-gti/</loc>

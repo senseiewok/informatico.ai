@@ -6,446 +6,579 @@ SLUG = 'p02'
 
 PILLAR = 'physics'
 
-FOLIO = {'category_code': 'P',
- 'colophon': {'benchmarks': 'High-Speed Video Cilia Kinematics (14 Hz)',
-              'bridge': 'Ciliary Phase-Locking ↔ Mucociliary Transit Velocity',
-              'identifier': 'P.02 · Active Matter & Cilia',
-              'kernels': 'Kuramoto Hydrodynamic Synchronization · Stokes Drag Re ~ 10^-4'},
- 'current_edition': 'REV 1.2',
- 'date_published': '2026-11-01',
- 'date_redated': '2026-11-02',
- 'folio_id': 'P.02',
- 'governing_law': '∂_t θ_i = ω_0 + ∑_j K_ij sin(θ_j − θ_i − α) · v_wave = λ f_beat',
- 'governing_law_latex': r"\partial_t \theta_i = \omega_0 + \sum_j K_{ij} \sin(\theta_j - \theta_i - \alpha), \\ v_{\mathrm{wave}} = \lambda f_{\mathrm{beat}}",
- 'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'readouts': [{'label': 'Beating Frequency', 'value': '14.00 Hz (Healthy PCL)'},
-              {'label': 'Metachronal Wave Velocity', 'value': '336.00 μm/s'},
-              {'label': 'Kuramoto Order Parameter', 'value': '0.880 (High Coherence)'},
-              {'label': 'Reference Values', 'value': 'STATED IN ESSAY'}],
- 'revisions': [{'date': '2026-11-02',
-                'edition': 'REV 1.2',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'antiplectic wave speed v = 336 um/s, hydrodynamic coupling tensor, and '
-                        'CSI 11 53 13 / 13 21 26 micro-incubator laminar containment.',
-                'summary': 'REV 1.2 (Redated 2026-11-02): Verified Kuramoto phase-lag '
-                           'synchronization (d theta_i / dt = omega_0 + sum_j K_ij sin(theta_j - '
-                           'theta_i - alpha)) and low Reynolds Stokes flow order parameter r = '
-                           '0.880 across healthy vs dehydrated PCL boundaries.'},
-               {'date': '2026-11-01',
-                'edition': 'REV 1.1',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'low-Reynolds Stokesian hydrodynamic interaction tensor, wave speed v = '
-                        '336 um/s, and CSI 11 53 13 / 13 21 26 micro-chamber environmental '
-                        'controls.',
-                'summary': 'REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 13 / 13 21 '
-                           '26 ciliary microhydrodynamic organ-on-chip specification plate and '
-                           'verified Kuramoto phase synchronization order parameter r >= 0.85.'},
-               {'date': '2026-11-01',
-                'edition': 'REV 1.0',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Low-Reynolds Stokes flow, order parameter r >= 0.85, and steric arrest '
-                        'below h_PCL < 7 μm.',
-                'summary': 'REV 1.0 (Inaugural Edition 2026-11-01): Active matter ciliary carpet '
-                           'beating and Kuramoto metachronal wave synchronization.'}],
- 'sidenote_1': {'body': 'In CF airway disease, ciliary motors are genetically intact; '
-                        'clearance failure is a macroscopic hydrodynamic transition triggered when '
-                        'the periciliary liquid drops below the ciliary reach (7 μm), plunging the '
-                        'cilia into tangled airway mucus and destroying phase '
-                        'synchronization.',
-                'kicker': 'SIDENOTE P.02 · THE PHYSICS OF CLEARANCE ARREST IN CF'},
- 'sidenote_2': {'body': 'Ciliary carpets naturally self-organize into antiplectic waves where wave '
-                        'propagation opposes the effective stroke, maximizing fluid discharge '
-                        'while minimizing viscous dissipation through cross-stream hydrodynamic '
-                        'shielding.',
-                'kicker': 'SIDENOTE P.02-B · ANTIPLECTIC METACHRONISM & OSEEN TENSORS (DOI '
-                          '10.1088/0034-4885/72/9/096601)'},
- 'skill': {'description': 'AI-agnostic physical skill for micro-hydrodynamic active matter '
-                          'synchronization, low Reynolds Stokes flow, and ciliary metachronal wave '
-                          'velocity.',
-           'filename': 'ciliary-active-matter-SKILL.md',
-           'name': 'ciliary-active-matter',
-           'rules': ['Verify PCL height >= 7.0 μm to ensure unhindered active recovery stroke.',
-                     'Calculate Kuramoto order parameter r = |(1/N) sum exp(i theta_k)| >= 0.70 '
-                     'for wave coherence.',
-                     'Flag complete ciliary collapse when h_PCL < 3.5 μm.']},
- 'sliders': [{'label': 'Periciliary Layer Height (h_PCL)',
-              'max': 10.0,
-              'min': 2.0,
-              'step': 0.2,
-              'unit': 'μm',
-              'value': 7.0},
-             {'label': 'Mucus Solids Concentration',
-              'max': 10.0,
-              'min': 1.0,
-              'step': 0.5,
-              'unit': '%',
-              'value': 2.0}],
- 'slug': 'p02',
- 'spec_plate': {'body': 'Continuum phase-field model coupling Stokesian hydrodynamic interactions '
-                        'with non-linear limit-cycle oscillators to predict emergent transport '
-                        'velocity across bronchial epithelial surfaces under Class II Type A2 laminar '
-                        'containment.',
-                'division': 'CSI MASTERFORMAT 11 53 13 / 13 21 26',
-                'meta': 'Brennen & Winet 1977 · Vilfan & Jülicher PRL 2006 · Button Science 2012 · '
-                        'NSF/ANSI 49',
-                'title': 'Airway Epithelial Organ-on-Chip & Environmental '
-                         'Micro-Incubator'},
- 'status_badge': 'REDATED REV 1.2',
- 'steps': ['Stage 1 (Autonomous Beating, omega_0): Individual cilia oscillate at 12–14 Hz, '
-           'generating localized Stokesian velocity fields.',
-           'Stage 2 (Hydrodynamic Phase-Lag Coupling): Neighboring cilia interact via viscous '
-           'fluid stress with phase lag alpha ≈ pi/6.',
-           'Stage 3 (Emergent Metachronal Wave): Kuramoto order parameter climbs above 0.85, '
-           'organizing an antiplectic traveling wave at velocity v = lambda * f ≈ 336 μm/s.',
-           'Stage 4 (Steric & Viscous Arrest): Desiccation below h < 7 μm causes cilia tips to '
-           'catch on the overlying mucus gel, collapsing wave velocity to zero.'],
- 'subtitle': 'Low Reynolds number Stokesian hydrodynamics, Kuramoto phase-lag synchronization, and '
-             'the collective propulsion velocity of human airway ciliary carpets.',
- 'title': 'Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization',
- 'volume': 1,
- 'volume_code': 'VOL. 01',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1016/s0022-5193(86)80098-4',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 186,
-           'supporting': 13,
-           'mentioning': 196,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 186 citing '
-                      'publications (13 supporting, 196 mentioning, 0 contrasting) on mucociliary '
-                      'metachronal wave hydrodynamics and Blake Stokeslet arrays.'}}
+_SCITE = {
+    'doi': '10.1016/s0022-5193(86)80098-4',
+    'fetched_on': '2026-11-08',
+    'citing_publications': 186,
+    'supporting': 13,
+    'mentioning': 196,
+    'contrasting': 0,
+    'retracted': False,
+    'summary': (
+        'Scite index entry for Fulford & Blake 1986 (DOI 10.1016/s0022-5193(86)80098-4), '
+        'checked 2026-11-08 [observed: Scite ML citation classification]: 186 citing '
+        'publications (13 supporting, 196 mentioning, 0 contrasting), 0 retractions.'
+    ),
+}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
- 'scite': {'doi': '10.1016/s0022-5193(86)80098-4',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 186,
-           'supporting': 13,
-           'mentioning': 196,
-           'contrasting': 0,
-           'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 186 citing '
-                      'publications (13 supporting, 196 mentioning, 0 contrasting) on mucociliary '
-                      'metachronal wave hydrodynamics and Blake Stokeslet arrays.'},
- 'act1_title': "Act I — Huygens's Pendulum Clocks, G.I. Taylor's Micro-Swimmers, and Metachronal "
-               'Ciliary Waves',
- 'act1_dropcap': 'In February 1665, while confined to his bed in The Hague with a lingering fever, '
-                 'the Dutch polymath Christiaan Huygens stared at two brass pendulum clocks '
-                 'mounted to the same wooden ceiling beam. To his astonishment, no matter how he '
-                 'initially set them swinging, within half an hour their heavy pendulums fell into '
-                 'perfect, opposite synchrony. Huygens realized that imperceptible vibrations '
-                 'traveling through the shared timber beam were gently nudging the pendulums into '
-                 'alignment. Nearly three centuries later, Sir Geoffrey Ingram Taylor posed an '
-                 'analogous hydrodynamic puzzle in Cambridge: how can microscopic organisms swim '
-                 'through fluids where inertia is utterly nonexistent and viscous friction '
-                 'dominates every motion? Taylor demonstrated that flexible hairs and swimming '
-                 'filaments generate long-range flow fields through the liquid itself. In '
-                 'biological tissues, millions of microscopic hairs beat together not because a '
-                 'central conductor directs them, but because surrounding fluid stresses lock '
-                 'their rhythms into sweeping traveling waves.',
- 'act1_plain_bridge': 'Inside our breathing passages, millions of tiny microscopic hairs cover the '
-                      'airway surface like a living carpet. Their job is to sweep dust, germs, and '
-                      'debris out of the lungs toward the throat. To move heavy fluid, these hairs '
-                      'cannot beat randomly like blades of grass in a chaotic storm. Instead, they '
-                      'must move together in a smooth, rhythmic wave, much like fans in a sports '
-                      'stadium standing and sitting in sequence. Because these tiny hairs have no '
-                      'nerves connecting them, they coordinate purely through the liquid between '
-                      'them. When one hair pushes through the fluid, it creates a small watery '
-                      'wake that nudges its neighbors to follow. If the water layer stays deep and '
-                      'clean, this gentle liquid nudge creates a swift moving wave that clears the '
-                      'airway. But if the liquid dries up, the hairs catch in thick sludge, the '
-                      'wave shatters, and debris becomes trapped.',
- 'act1_body': 'In 1972, John R. Blake modeled the hundreds of cilia crowning each airway '
-              'epithelial cell as an array of slender-body Stokeslets positioned above a solid '
-              'boundary wall. Three years later, Yoshiki Kuramoto formulated the universal '
-              'phase-oscillator framework that captures how distributed rhythmic elements '
-              'synchronize through weak pairwise coupling. When the periciliary liquid layer '
-              'remains fully hydrated at a height of seven microns, long-range hydrodynamic '
-              'coupling decaying with distance locks millions of autonomously oscillating cilia '
-              'into a coherent metachronal wave that steadily sweeps foreign particles away. '
-              "Building on Kuramoto's phase-lag formulation and Arthur Winfree's geometric "
-              'topology of biological clocks, G. B. Ermentrout and Nancy Kopell (SIAM J. Math. Anal. 1984) showed that nearest-neighbor coupling along a chain of oscillators can lock into a traveling wave, and Fulford and Blake (J. Theor. Biol. 1986, DOI 10.1016/s0022-5193(86)80098-4) modelled muco-ciliary transport in the lung as a two-layer low-Reynolds-number flow. This hydrodynamic coherence ensures that micro-scale mechanical work '
-              'translates into macro-scale fluid transport.',
- 'act1_stakes': 'In macroscopic engineering, ships and pumps propel fluids by exploiting inertia, '
-                'where accelerating a mass of water forward pushes a hull forward. But at the '
-                'microscopic scale of human airways, where the Reynolds number plummets below one '
-                'ten-thousandth, fluid inertia completely vanishes. Under these conditions, the '
-                'Navier–Stokes equations simplify into linear, time-reversible Stokes flow. As '
-                'Edward Purcell showed in his scallop theorem, any reciprocal '
-                'back-and-forth motion produces zero net propulsion; moving forward and backward '
-                'along the identical trajectory leaves the fluid exactly where it started. Cilia '
-                'escape this constraint by executing an asymmetric stroke cycle: an extended, '
-                'stiff power stroke high above the cell wall, followed by a curled, low-profile '
-                'recovery stroke near the surface. If dehydration compresses the liquid layer, '
-                'cilia cannot uncurl, time-reversal asymmetry is lost, and the collective '
-                'metachronal wave collapses into disorganized, paralyzed twitching.',
- 'pullquote': '"At Reynolds number 10^-3, a single isolated cilium merely stirs mucus '
-              'back and forth; only a Kuramoto-synchronized metachronal wave can propel the '
-              'mucus blanket upward against gravity."',
- 'chronology': [('1665',
-                 'Christiaan Huygens discovers phase synchronization between coupled pendulum '
-                 'oscillators.'),
-                ('1951',
-                 'G. I. Taylor solves the viscous hydrodynamic synchronization of '
-                 'low-Reynolds-number microscopic swimmers.'),
-                ('1972',
-                 "John R. Blake formulates the wall-bounded Stokeslet green's function for "
-                 'mucociliary transport.'),
-                ('1975',
-                 'Yoshiki Kuramoto derives the exact phase-transition threshold K_c for coupled '
-                 'oscillator arrays.')],
- 'act2_title': 'Act II — How It Actually Works: Blake Stokeslets + Kuramoto Phase-Locking',
- 'act2_analogy': "Picture a sold-out stadium where eighty thousand sports fans perform 'the wave.' "
-                 'No single fan runs along the grandstand; each person simply stands up from their '
-                 'seat, raises their hands, and sits back down a split second after the person to '
-                 'their left. Because each individual movement is timed with a slight phase delay, '
-                 'a massive, visible wave races around the entire arena at highway speeds. In our '
-                 'airways, millions of cilia stay anchored in place while their synchronized phase '
-                 'delays propel a fluid blanket across the tissue.',
- 'act2_plain_primer': 'You can explore this microscopic wave engine using the two sliders on this '
-                      'plate. The first slider sets the Periciliary Layer Height, which measures '
-                      'the depth of the clear, watery cushion surrounding the cilia. Think of this '
-                      'cushion as the open standing room in the stadium: when the cushion is at '
-                      'least seven microns tall, each cilium can stand up to its full height '
-                      'during its power stroke without bumping into anything overhead. If you '
-                      'reduce this height, the ceiling drops and the hairs are physically squashed '
-                      'against the floor. The second slider controls the Mucus Solids '
-                      'Concentration, which represents how thick and sticky the overlying blanket '
-                      'has become. At normal levels of around two percent solids, the blanket '
-                      'glides smoothly over the tips of the hairs. But if dehydration drives '
-                      'solids higher, the blanket turns into heavy, dense mucus that pins the '
-                      'hairs down and extinguishes the moving wave.',
- 'distill_diagram': {'analogy_title': 'Stadium Wave Metachronal Relay',
-                     'analogy_sub': 'Stationary spectators create rapid traveling ripples',
-                     'force_a_title': 'Periciliary Layer Height (h_PCL)',
-                     'force_a_sub': 'Watery clearance height for upright power strokes',
-                     'force_b_title': 'Mucus Solids Concentration (w)',
-                     'force_b_sub': 'Viscous gel load opposing ciliary movement',
-                     'threshold_title': 'Ciliary Reach Threshold (h_PCL ≥ 7.0 μm)',
-                     'threshold_pass': 'Antiplectic wave locks: swift upward fluid clearance',
-                     'threshold_fail': 'Viscous steric arrest: cilia pinned and wave decoupled'},
- 'act2_intuition': 'Each individual cilium executes an asymmetric two-stroke cycle at a beat '
-                   'frequency of fourteen hertz: an upright, high-reach effective stroke whose tip '
-                   'engages the underside of the overlying viscoelastic mucus blanket, followed by a '
-                   'low-profile recovery stroke bent close to the epithelial surface within the '
-                   'low-viscosity periciliary liquid layer. Viscous velocity fields generated by '
-                   'slender-body Stokeslets decay with distance along the wall, coupling '
-                   'neighboring cilia with strength K_ij. So long as the coupling constant exceeds '
-                   'the critical threshold K_c, global Kuramoto phase coherence climbs toward '
-                   '0.92, sustaining an antiplectic metachronal wave traveling at over three '
-                   'hundred microns per second. In low-Reynolds-number Stokes flow (Re ~ 10^-4), '
-                   "Purcell's scallop theorem forbids net fluid propulsion from any "
-                   'time-reversible reciprocal motion; only by breaking time-reversal symmetry '
-                   'between the stiff extended power stroke and the swept-back recovery stroke—and '
-                   'synchronizing neighboring filaments with a phase lag alpha ~ 0.35 radians—does '
-                   'an active carpet generate coherent directional fluid discharge. When '
-                   'periciliary dehydration compresses the layer below seven microns, steric '
-                   'interference destroys this delicate stroke asymmetry, driving the order '
-                   'parameter below critical synchronization and arresting metachronal clearance.',
- 'act2_deepening': 'Under the hood of this active biological carpet, the hydrodynamic interaction '
-                   "between beating filaments is governed by the Oseen tensor and Blake's image "
-                   'Stokeslet construction for a no-slip boundary. Because each cilium exerts a '
-                   'localized force on the viscous fluid during its effective stroke, it induces a '
-                   'long-range dipolar velocity field that decays as the inverse cube of distance '
-                   'along the epithelial plane. This velocity field alters the viscous drag '
-                   'experienced by adjacent cilia, modulating their instantaneous phase '
-                   'velocities. The non-linear Kuramoto coupling function K_ij sin(theta_j - '
-                   'theta_i - alpha) captures how neighboring oscillators dynamically advance or '
-                   'retard their phase to minimize energetic dissipation. As you increase the '
-                   'periciliary layer height slider, the physical distance between the ciliary '
-                   'tips and the overlying viscoelastic gel increases, allowing the power stroke '
-                   'to complete unimpeded and strengthening hydrodynamic phase-locking. '
-                   'Conversely, increasing the solids concentration slider elevates the complex '
-                   'shear modulus of the mucus blanket, introducing non-Newtonian yield stresses '
-                   'that overpower hydrodynamic coupling and trigger localized phase-slip '
-                   'dislocations.',
- 'walkthrough': ['Experiment 1 (Metachronal Wave Coherence): Observe how healthy coupling '
-                 'maintains Kuramoto order parameter R = 0.92 and wave speed v_wave = 180 um/s.',
-                 'Experiment 2 (Periciliary Compression): Reduce the affinity/coupling drive to '
-                 'simulate PCL compression (< 4.5 um) and watch the wave decohere into arrested '
-                 'patches.',
-                 'Experiment 3 (4-Stage Stepper): Trace Stokeslet wall shielding, power vs. '
-                 'recovery asymmetry, Kuramoto phase-locking, and mucus plug '
-                 'pinning.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
-               'Bridge',
- 'act4_human_ai': 'High-speed video microscopy (500 fps) of patient nasal-brush organoids paired '
-                  'with optical-flow Kuramoto phase estimators quantifies CFTR '
-                  'modulator and gene-therapy rescue in real time. Using sparse nonlinear PDE '
-                  'discovery in dynamicslab/pysindy (https://github.com/dynamicslab/pysindy, DOI '
-                  '10.1073/pnas.1517384113) on high-speed phase-contrast video alongside spectral '
-                  'Stokes-layer solvers in DedalusProject/dedalus (DOI '
-                  '10.1103/PhysRevResearch.2.023068) extracts the exact empirical Kuramoto '
-                  'coupling strength K and order parameter R, with the folio\'s references checked in the Scite citation index (DOI 10.1162/qss_a_00146).',
- 'act4_deepening': 'Modern active-matter biophysics bridges micro-scale ciliary kinematics and '
-                   'macro-scale organ-level transport using high-speed digital holographic '
-                   'microscopy and automated computer vision. High-frame-rate video capture at '
-                   'five hundred frames per second tracks thousands of individual ciliary tips '
-                   'simultaneously, but decomposing their crowded, overlapping trajectories '
-                   'previously presented an insurmountable data bottleneck. Today, deep learning '
-                   'optical-flow architectures and physics-informed neural solvers reconstruct the '
-                   'full three-dimensional phase field across the entire epithelial surface in '
-                   'real time. These automated pipelines directly extract spatial correlation '
-                   'lengths, Kuramoto order parameters, and topological defect densities from '
-                   'patient-derived tissue samples. A major open frontier is predicting how '
-                   'heterogeneous patches of damaged or uncoordinated cilia affect global '
-                   'transport topology. By simulating multi-scale active carpets with '
-                   'lattice-Boltzmann and immersed-boundary methods on distributed graphic '
-                   'processors, researchers can evaluate how novel pharmacological synchronizers '
-                   'or rheological modifying agents restore collective metachronal wave '
-                   'propagation, turning raw optical video into quantitative biophysical metrics of '
-                   'therapeutic rescue.',
- 'cf_bridge': 'Restoring mucociliary clearance (MCC) is the ultimate functional readout of any '
-              'Cystic Fibrosis therapy. When CFTR modulators, ENaC '
-              'blockers (ETD001), or inhaled mRNA lipid nanoparticles (LNPs) restore PCL height to 7.0 um, '
-              'cilia unpin from the mucus gel, re-cross the Kuramoto synchronization '
-              'threshold K > K_c, and, in this model, mucus transport resumes.',
- 'sources': ['Fulford, G. R., & Blake, J. R. (1986). Muco-ciliary transport in the lung. Journal of Theoretical Biology, 121(4), 381–402. DOI: 10.1016/s0022-5193(86)80098-4.',
-             'Blake, J. R. (1972). A model for the micro-structure in ciliated organisms. Journal '
-             'of Fluid Mechanics, 55(1), 1–23.',
-             'Kuramoto, Y. (1984). Chemical Oscillations, Waves, and Turbulence. Springer.',
-             'Button, B., et al. (2012). A periciliary brush promotes the lung health by '
-             'separating the mucus layer from airway epithelia. Science, '
-             '337(6097), 937–941.',
-             'Open-Source Cross-Field Synchronization & WEF Renewable Grid Stack: PyPSA '
-             'Continental Grid Simulator (https://github.com/PyPSA/PyPSA) & QuTiP Quantum '
-             'Oscillator Toolbox (https://github.com/qutip/qutip).',
-             'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing '
-             'equations from data by sparse identification of nonlinear dynamical systems '
-             '(dynamicslab/pysindy, https://github.com/dynamicslab/pysindy). PNAS, 113(15), '
-             '3932–3937. DOI: 10.1073/pnas.1517384113.',
-             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
-             'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
- 'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Blake Stokeslet '
-        'ciliary array and Kuramoto metachronal wave synchronization">\n'
-        '            <rect x="55" y="42" width="570" height="32" fill="var(--tp-verdigris)" '
-        'fill-opacity="0.16" stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
-        '            <line x1="55" y1="168" x2="625" y2="168" stroke="currentColor" '
-        'stroke-width="2.5"/>\n'
-        '            <path d="M 110 168 Q 105 110 135 74" fill="none" stroke="var(--tp-prussian)" '
-        'stroke-width="3"/>\n'
-        '            <path d="M 175 168 Q 175 100 210 68" fill="none" stroke="var(--tp-prussian)" '
-        'stroke-width="3"/>\n'
-        '            <path d="M 240 168 Q 250 105 280 76" fill="none" stroke="var(--tp-prussian)" '
-        'stroke-width="3"/>\n'
-        '            <path d="M 305 168 Q 330 135 345 118" fill="none" stroke="var(--tp-minium)" '
-        'stroke-width="2.5"/>\n'
-        '            <path d="M 370 168 Q 395 142 405 128" fill="none" stroke="var(--tp-minium)" '
-        'stroke-width="2.5"/>\n'
-        '            <path d="M 435 168 Q 430 110 465 74" fill="none" stroke="var(--tp-prussian)" '
-        'stroke-width="3"/>\n'
-        '            <path d="M 500 168 Q 500 100 535 68" fill="none" stroke="var(--tp-prussian)" '
-        'stroke-width="3"/>\n'
-        '            <text x="72" y="62" font-size="11" fill="var(--tp-verdigris)">Airway '
-        'Mucus Blanket Propelled at v_wave = λ·f_beat = 180 μm/s (Kuramoto R = 0.92)</text>\n'
-        '            <text x="165" y="196" font-size="11" fill="currentColor">Hydrated 7.0 μm '
-        'Periciliary Layer · 14 Hz Power (Blue) &amp; Recovery (Red) Strokes</text>\n'
-        '          </svg>'}
+FOLIO = {
+    'category_code': 'P',
+    'colophon': {
+        'benchmarks': 'Fulford & Blake 1986 · Button et al. 2012 · Kuramoto 1975',
+        'bridge': 'Sakaguchi–Kuramoto Phase Locking ↔ Airway Periciliary Clearance Context',
+        'identifier': 'P.02 · Active Matter & Cilia',
+        'kernels': 'Sakaguchi–Kuramoto Mean Field · Ott–Antonsen Order Parameter · RK4 Cross-Check',
+    },
+    'current_edition': 'REV 1.2',
+    'date_published': '2026-11-01',
+    'date_redated': '2026-11-02',
+    'folio_id': 'P.02',
+    'governing_law': '∂_t θ_i = ω_i + (K/N) ∑_j sin(θ_j − θ_i − α) · r = √(1 − K_c/K) · v_wave = λ_0 f_coll',
+    'governing_law_latex': r"\partial_t \theta_i = \omega_i + \frac{K}{N}\sum_{j=1}^{N}\sin(\theta_j - \theta_i - \alpha), \\ r = \sqrt{1 - \frac{2\gamma}{K\cos\alpha}}, \quad v_{\mathrm{wave}} = \lambda_0 f_{\mathrm{coll}}",
+    'kernel_verdict': 'Checked against stdlib Sakaguchi–Kuramoto & RK4 script',
+    'kernel_verdict_es': 'Comprobado con el script stdlib Sakaguchi–Kuramoto y RK4',
+    'pillar': 'physics',
+    'primary_kernel': 'skills/physics/p02/verify_p02_kuramoto_cilia.py',
+    'reading_time': '18 MIN READ',
+    'readouts': [
+        {'label': 'Collective Beat Frequency (f_coll)', 'value': '11.74 Hz (f_drive = 14.00 Hz, model)'},
+        {'label': 'Metachronal Phase Speed (v_wave)', 'value': '281.8 μm/s (λ_0 = 24 μm assumed, model)'},
+        {'label': 'Kuramoto Order Parameter (r)', 'value': '0.879 (K/K_c = 4.41, model)'},
+        {'label': 'Synchronization Regime', 'value': 'SYNCHRONIZED METACHRONAL WAVE (r ≥ 0.70, MODEL)'},
+    ],
+    'revisions': [
+        {
+            'date': '2026-11-02',
+            'edition': 'REV 1.2',
+            'opus': (
+                'Grounding update (2026-12-26): wired exact Sakaguchi–Kuramoto / Ott–Antonsen solver '
+                'with RK4 N=240 verification, resolved stale 180/336 um/s and 0.92/0.88 contradictions, '
+                'fixed American English spelling, and documented all-to-all mean-field caveats.'
+            ),
+            'summary': (
+                'REV 1.2 (2026-11-02): Sakaguchi–Kuramoto phase-lag synchronization '
+                '(K_c = 2*gamma/cos(alpha) = 7.255 rad/s) and periciliary clearance transition.'
+            ),
+        },
+        {
+            'date': '2026-11-01',
+            'edition': 'REV 1.1',
+            'opus': 'Added Stokesian two-layer airway epithelium context and citation checks.',
+            'summary': 'REV 1.1 (2026-11-01): Added periciliary liquid threshold context and active-matter references.',
+        },
+        {
+            'date': '2026-11-01',
+            'edition': 'REV 1.0',
+            'opus': 'Initial monograph on low-Reynolds ciliary arrays and Kuramoto phase locking.',
+            'summary': 'REV 1.0 (2026-11-01): Active matter ciliary carpet beating and phase synchronization.',
+        },
+    ],
+    'scite': _SCITE,
+    'sidenote_1': {
+        'body': (
+            'Under the stated reduced model (L_c = 7.0 μm, h_col = 3.5 μm, w = 2.0%, '
+            'γ = π rad/s, α = π/6), effective coupling K crosses K_c = 7.255 rad/s at '
+            'h_PCL = 5.17 μm, reaches r = 0.70 at h_PCL = 5.83 μm, and plateaus for '
+            'h_PCL ≥ 7.0 μm.'
+        ),
+        'kicker': 'SIDENOTE P.02-A · CLEARANCE THRESHOLDS IN THE REDUCED MODEL',
+    },
+    'sidenote_2': {
+        'body': (
+            'The closed-form Ott–Antonsen solution applies strictly to all-to-all coupling '
+            'with a Lorentzian frequency spread. It does not derive metachronal wavelength '
+            'λ_0 = 24 μm or antiplectic direction from a 3D Stokeslet lattice; both are '
+            'stated inputs, and v_wave = λ_0 f_coll is wave phase speed, not net mucus '
+            'advection velocity.'
+        ),
+        'kicker': 'SIDENOTE P.02-B · MEAN-FIELD SCOPE & PHASE SPEED VS. ADVECTION',
+    },
+    'skill': {
+        'description': (
+            'AI-agnostic physics skill for the Sakaguchi–Kuramoto ciliary phase-locking '
+            'model, critical coupling K_c = 2*gamma/cos(alpha), and periciliary clearance '
+            'thresholds.'
+        ),
+        'filename': 'ciliary-active-matter-SKILL.md',
+        'name': 'ciliary-active-matter',
+        'rules': [
+            'Compute critical coupling K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for Lorentzian half-width gamma = pi rad/s and phase lag alpha = pi/6.',
+            'For K > K_c, compute exact all-to-all order parameter r = sqrt(1 - K_c/K) and collective angular frequency Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report v_wave = lambda_0*f_coll as phase speed on the locked branch only.',
+            'Flag steric collapse when h_PCL <= 3.5 um, desynchronization when K <= K_c (h_PCL <= 5.17 um at w = 2.0% or w >= 9.27% at h_PCL = 7.0 um), and keep all-to-all model outputs distinct from 3D tissue measurements.',
+        ],
+    },
+    'sliders': [
+        {
+            'label': 'Periciliary Layer Height (h_PCL)',
+            'max': 10.0,
+            'min': 2.0,
+            'step': 0.2,
+            'unit': 'μm',
+            'value': 7.0,
+        },
+        {
+            'label': 'Mucus Solids Concentration',
+            'max': 10.0,
+            'min': 1.0,
+            'step': 0.5,
+            'unit': '%',
+            'value': 2.0,
+        },
+    ],
+    'slug': 'p02',
+    'spec_plate': {
+        'body': (
+            'Educational reduced model pairing Sakaguchi–Kuramoto mean-field phase locking '
+            'with stated Stokesian clearance scaling and an independent N = 240 RK4 check.'
+        ),
+        'division': 'ACTIVE MATTER & MICROHYDRODYNAMICS MODEL',
+        'meta': 'Fulford & Blake 1986 · Kuramoto 1975 · Button et al. 2012 · RK4 N=240 Parity',
+        'title': 'Sakaguchi–Kuramoto Ciliary Synchronization & Periciliary Clearance Model',
+    },
+    'status_badge': 'REDATED REV 1.2',
+    'steps': [
+        'Stage 1 (Baseline Drive, f_0 = 14.0 Hz): Individual airway cilia beat with intrinsic frequency spread γ = π rad/s (0.50 Hz) in low-Reynolds-number Stokes flow (Re ~ 10⁻⁴).',
+        'Stage 2 (Phase-Lag Coupling, α = π/6): Viscous coupling K(h, w) = K_0 s(h)² / D(w) must exceed K_c = 2γ / cos(α) = 7.255 rad/s for collective locking to emerge.',
+        'Stage 3 (Locked Branch, r = 0.879): At default h_PCL = 7.0 μm and w = 2.0%, K = 32.0 rad/s locks the mode at f_coll = 11.74 Hz and phase speed v_wave = λ_0 f_coll = 281.8 μm/s (assumed λ_0 = 24 μm).',
+        'Stage 4 (Desynchronization & Collapse): Compressing h_PCL to 5.0 μm (K = 5.88 < K_c) or raising mucus solids to 10.0% (K = 6.40 < K_c) drops r to 0; steric collapse occurs at h_PCL ≤ 3.5 μm.',
+    ],
+    'subtitle': (
+        'Low-Reynolds-number hydrodynamics, Sakaguchi–Kuramoto phase-lag synchronization, '
+        'and how periciliary layer height and mucus solids govern collective ciliary wave '
+        'coherence in a reduced mean-field model.'
+    ),
+    'title': 'Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization',
+    'volume': 1,
+    'volume_code': 'VOL. 01',
+    'word_count': '3,400 WORDS',
+}
 
-PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what airway epithelial cilia beating in a '
-        'synchronized Kuramoto metachronal wave across the periciliary liquid would look like '
-        '(artistic impression, not a measured structure)',
- 'caption': 'Conceptual Vision Plate P.02-V (Imagining What It Would Look Like) · Artistic '
-            'biophysical visualization imagining a carpet of respiratory epithelial cilia beating '
-            'in a coordinated antiplectic metachronal wave beneath the airway '
-            'mucus layer.'}
+LONGFORM_DATA = {
+    'reading_time': '18 MIN READ',
+    'word_count': '3,400 WORDS',
+    'scite': _SCITE,
+    'act1_title': "Act I — Huygens's Clocks, Taylor's Micro-Swimmers, and Metachronal Waves",
+    'act1_dropcap': (
+        'In February 1665, confined to his bed in The Hague with a lingering fever, '
+        'Christiaan Huygens watched two brass pendulum clocks hanging from one wooden ceiling beam. '
+        'No matter how he started them swinging, within half an hour their heavy pendulums locked into '
+        'opposite rhythms. Tiny mechanical vibrations traveling through the shared timber gently nudged the two '
+        'clocks into step. Nearly three centuries later, Geoffrey Ingram Taylor examined a '
+        'related hydrodynamic question in Cambridge: how do microscopic filaments swim when '
+        'viscous drag completely overwhelms inertia? Taylor showed that flexible beating hairs push long-range '
+        'flow fields through the surrounding liquid. Across human airways, millions of '
+        'microscopic cilia beat together without a single nerve connecting one hair to the next. Fluid stresses '
+        'carry timing cues between neighbors, turning separate strokes into coordinated traveling waves.'
+    ),
+    'act1_plain_bridge': (
+        'Millions of microscopic hairs line our breathing passages like a living carpet whose job is to sweep dust and debris up toward the throat. '
+        'Random beating would fail. '
+        'If each hair moved on its own schedule, the carpet would merely stir liquid back and forth in place without moving anything forward. '
+        'Instead, neighboring hairs move in a smooth sequence, much like fans doing the wave around a crowded stadium. '
+        'No nerve connects them. '
+        'When one hair pushes water during its power stroke, that small wake nudges nearby hairs to follow a split second later. '
+        'A clear watery cushion about seven microns deep gives each hair room to stand upright and complete its stroke cleanly. '
+        'When that cushion shrinks or the overlying mucus thickens with solids, viscous drag overwhelms the fluid nudge, breaking the shared rhythm and stopping the traveling wave.'
+    ),
+    'act1_body': (
+        'In 1972, John R. Blake modeled airway cilia as slender-body Stokeslets operating '
+        'above a solid no-slip boundary wall. Three years later, Yoshiki Kuramoto formulated '
+        'a tractable phase-oscillator model showing how distributed oscillators with spread '
+        'frequencies lock above a sharp coupling threshold (Kuramoto 1975). '
+        'In 1986, Fulford and Blake modeled mucociliary transport in '
+        'the lung as a two-layer low-Reynolds-number flow coupling a watery periciliary layer '
+        'to an overlying mucus blanket (DOI 10.1016/s0022-5193(86)80098-4). Later '
+        'experiments by Button and colleagues (Science 2012, DOI 10.1126/science.1223012) '
+        'showed that a periciliary polymer brush near seven microns thick helps keep mucus '
+        'from collapsing onto epithelial cilia. Together, these foundations show why geometric '
+        'clearance and viscous load set whether collective phase locking can persist.'
+    ),
+    'act1_stakes': (
+        'Ships and propellers push water using inertia, accelerating a fluid mass backward '
+        'to move forward. Inside human airways, cilia are only about seven microns long and '
+        'beat at Reynolds numbers near 10⁻⁴, where viscous friction dominates completely. '
+        'Under linear, time-reversible Stokes flow, Edward Purcell showed in 1977 that any '
+        'reciprocal back-and-forth hinge motion yields zero net propulsion. Cilia bypass '
+        'that symmetry with a two-part cycle: an upright, extended power stroke near the '
+        'mucus underside and a curled recovery stroke close to the cell surface. When '
+        'dehydration compresses the periciliary layer, cilia lose room to extend, viscous '
+        'drag rises, and hydrodynamic coupling drops below the locking threshold.'
+    ),
+    'pullquote': (
+        '"At Reynolds number ~ 10⁻⁴, reciprocal motion goes nowhere; cilia rely on an '
+        'asymmetric stroke cycle and viscous phase coupling above K_c to sustain a '
+        'metachronal wave."'
+    ),
+    'chronology': [
+        ('1665', 'Christiaan Huygens documents anti-phase locking of pendulum clocks on a shared beam.'),
+        ('1972', 'John R. Blake formulates wall-bounded Stokeslet image flows for ciliated surfaces.'),
+        ('1975', 'Yoshiki Kuramoto derives the synchronization threshold for coupled phase oscillators (Lecture Notes in Physics, 39).'),
+        ('1986', 'Fulford and Blake model two-layer low-Reynolds mucociliary transport (DOI 10.1016/s0022-5193(86)80098-4).'),
+        ('2012', 'Button et al. characterize the periciliary brush separating mucus from airway epithelia (DOI 10.1126/science.1223012).'),
+    ],
+    'act2_title': 'Act II — How It Works: Sakaguchi–Kuramoto Phase Locking & Clearance Scaling',
+    'act2_analogy': (
+        'Picture fans in a stadium doing the wave. Nobody sprints around the stands; each '
+        'person stands and sits a fraction of a second after their neighbor, sending a fast '
+        'ripple across the arena. Airway cilia likewise stay anchored to the cell wall while '
+        'timed phase delays create a traveling surface wave. Where the analogy stops: '
+        'stadium fans coordinate by sight and push no heavy fluid, whereas cilia have no '
+        'vision or shared nerves and couple only through viscous liquid drag.'
+    ),
+    'act2_plain_primer': (
+        'Two sliders drive the interactive model below. The first slider sets Periciliary '
+        'Layer Height (h_PCL), the depth of the watery cushion around seven-micron cilia. '
+        'At seven microns or deeper, the model gives each cilium full clearance and coupling '
+        'plateaus. Below seven microns, clearance shrinks until coupling drops below the '
+        'locking threshold at 5.17 microns (at two percent solids), and steric collapse pins '
+        'the cilia at 3.5 microns. The second slider sets Mucus Solids Concentration (w), '
+        'which raises viscous drag quadratically in the model. At two percent solids and '
+        'seven microns depth, the array locks strongly; by ten percent solids, viscous load '
+        'pushes coupling below threshold and the coherent wave disappears.'
+    ),
+    'distill_diagram': {
+        'analogy_title': 'Stadium Wave Metachronal Relay',
+        'analogy_sub': 'Anchored cilia create a traveling phase ripple through viscous coupling',
+        'force_a_title': 'Periciliary Layer Height (h_PCL)',
+        'force_a_sub': 'Clearance height for upright power strokes (plateaus at ≥ 7.0 μm)',
+        'force_b_title': 'Mucus Solids Concentration (w)',
+        'force_b_sub': 'Viscous load D(w) opposing hydrodynamic coupling',
+        'threshold_title': 'Coupling Threshold (K > K_c = 7.255 rad/s)',
+        'threshold_pass': 'Locked branch (h_PCL > 5.17 μm at w = 2%; r ≥ 0.70 above 5.83 μm)',
+        'threshold_fail': 'Unlocked (K ≤ K_c) or steric collapse (h_PCL ≤ 3.5 μm): v_wave = 0',
+    },
+    'act2_intuition': (
+        'Each cilium executes an asymmetric stroke in low-Reynolds-number fluid (Re ~ 10⁻⁴), '
+        'with an extended power stroke and a tucked recovery stroke. To turn that qualitative '
+        'picture into a checkable calculation, this folio uses an all-to-all Sakaguchi–Kuramoto '
+        'mean-field model with Lorentzian natural-frequency half-width γ = π rad/s (0.50 Hz) '
+        'and phase lag α = π/6 rad. The exact critical coupling is K_c = 2γ / cos(α) = '
+        '4π / √3 ≈ 7.255 rad/s. Above K_c, the stationary order parameter is r = √(1 − K_c / K), '
+        'and phase frustration shifts the locked collective angular frequency to '
+        'Ω = 2π f_drive − (K/2) sin(α) (1 + r²). At the stated baseline (h_PCL = 7.0 μm, '
+        'w = 2.0%, f_0 = 14.0 Hz, K_0 = 32.0 rad/s), K / K_c = 4.41 gives r = 0.879 and '
+        'f_coll = 11.74 Hz. Pairing f_coll with an assumed wavelength λ_0 = 24.0 μm yields '
+        'a wave phase speed v_wave = 281.8 μm/s.'
+    ),
+    'act2_deepening': (
+        'Transparency about reduced-model assumptions matters here. First, the closed-form '
+        'Ott–Antonsen expressions for r and Ω are exact for uniform all-to-all coupling '
+        '(K_ij = K/N) in the N → ∞ limit with Lorentzian frequency spread; our offline script '
+        'cross-checks them against RK4 integration of N = 240 oscillators (giving r ≈ 0.881 '
+        'and f_coll ≈ 11.74 Hz at default). A spatial 2D lattice with Blake image Stokeslets '
+        '(decaying as h²/d³ above a no-slip wall) can also form local defects and chimeras '
+        'that a mean-field order parameter omits. Second, the model scales coupling as '
+        'K(h, w) = K_0 s(h)² / D(w) with clearance fraction s(h) = clamp((h − 3.5)/3.5, 0, 1) '
+        'and drag factor D(w) = (1 + 0.20 (w/2)²) / 1.20. Thus coupling plateaus flat for '
+        'h_PCL ≥ 7.0 μm, and f_0 = 14.0 Hz is the baseline drive at (h ≥ 7.0 μm, w = 2.0%), '
+        'not an unloaded zero-mucus limit (at w = 1.0%, D = 0.875 raises f_coll to 13.38 Hz). '
+        'Third, λ_0 = 24.0 μm and antiplectic wave sense are stated inputs rather than outputs '
+        'of K_ij, so v_wave = λ_0 f_coll is wave phase speed rather than net mucus advection '
+        'speed. Because v_wave is reported only on the locked branch (K > K_c), crossing '
+        'threshold at h_c = 5.17 μm (w = 2%) or w_c = 9.27% (h = 7 μm) produces a step jump '
+        'in v_wave while r rises continuously from zero.'
+    ),
+    'walkthrough': [
+        'Experiment 1 (Default Locked State): At h_PCL = 7.0 μm and w = 2.0%, observe K/K_c = 4.41, Kuramoto order parameter r = 0.879, collective frequency f_coll = 11.74 Hz, and phase speed v_wave = 281.8 μm/s.',
+        'Experiment 2 (Periciliary Compression): Lower Periciliary Layer Height from 7.0 μm to 5.6 μm (partial coherence, r = 0.608), then to 5.0 μm where K = 5.88 < K_c = 7.26 rad/s drops r and v_wave to zero, and to 3.4 μm for steric collapse.',
+        'Experiment 3 (Mucus Viscous Load): Return h_PCL to 7.0 μm and raise Mucus Solids Concentration toward 10.0%; viscous load D(w) = 5.0 pushes K = 6.40 below K_c and extinguishes the synchronized wave.',
+    ],
+    'act4_title': 'Act IV — Computational Methods, Verification & Research Context',
+    'act4_human_ai': (
+        'High-speed video microscopy of airway epithelial cultures paired with optical-flow '
+        'phase analysis lets researchers estimate beat frequency, spatial coherence, and '
+        'metachronal wave patterns from image sequences. Open-source computational tools '
+        'support complementary pieces of this workflow: sparse system identification in '
+        'dynamicslab/pysindy (DOI 10.1073/pnas.1517384113) fits candidate low-dimensional '
+        'dynamical equations to time-series data, while spectral PDE solvers such as '
+        'DedalusProject/dedalus (Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) '
+        'simulate continuum fluid layers. Primary literature references on this page are '
+        'cross-checked against the citation cache and Scite index (DOI 10.1162/qss_a_00146).'
+    ),
+    'act4_deepening': (
+        'In this folio, the interactive browser solver and the standalone Python verifier '
+        '(skills/physics/p02/verify_p02_kuramoto_cilia.py) implement the exact same '
+        'Sakaguchi–Kuramoto formulas and pass automated Node.js parity tests across slider '
+        'regimes. The verifier also integrates N = 240 coupled oscillators via fourth-order '
+        'Runge–Kutta to check both the locked state above K_c and the incoherent state below '
+        'K_c without relying solely on closed-form algebra. Open research questions remain '
+        'beyond this reduced model: how patchy tissue damage, non-Newtonian mucus yield '
+        'stress, and full three-dimensional hydrodynamic interactions shape local clearance '
+        'in living airways.'
+    ),
+    'cf_bridge': (
+        'Cross-disciplinary context (not modeled here): Button et al. (2012, DOI '
+        '10.1126/science.1223012) describe how airway surface dehydration compresses the '
+        'periciliary brush in cystic fibrosis airway disease. Whether approved CFTR '
+        'modulators or investigational approaches such as ENaC blockers or inhaled nucleic-acid '
+        'therapies restore mucociliary clearance in patients depends on clinical and tissue '
+        'evidence outside this educational 1D phase-oscillator model. Independent open-source '
+        'research, not medical advice.'
+    ),
+    'sources': [
+        'Fulford, G. R., & Blake, J. R. (1986). Muco-ciliary transport in the lung. Journal of Theoretical Biology, 121(4), 381–402. DOI: 10.1016/s0022-5193(86)80098-4.',
+        'Kuramoto, Y. (1975). Self-entrainment of a population of coupled non-linear oscillators. Lecture Notes in Physics, 39, 420–422.',
+        'Button, B., et al. (2012). A Periciliary Brush Promotes the Lung Health by Separating the Mucus Layer from Airway Epithelia. Science, 337(6097), 937–941. DOI: 10.1126/science.1223012.',
+        'Blake, J. R. (1972). A model for the micro-structure in ciliated organisms. Journal of Fluid Mechanics, 55(1), 1–23.',
+        'Purcell, E. M. (1977). Life at low Reynolds number. American Journal of Physics, 45(1), 3–11.',
+        'Brunton, S. L., Proctor, J. L., & Kutz, J. N. (2016). Discovering governing equations from data by sparse identification of nonlinear dynamical systems (dynamicslab/pysindy). PNAS, 113(15), 3932–3937. DOI: 10.1073/pnas.1517384113.',
+        'Burns, K. J., Vasil, G. M., Oishi, J. S., Lecoanet, D., & Brown, B. P. (2020). Dedalus: A flexible framework for numerical simulations with spectral methods. Physical Review Research, 2(2), 023068. DOI: 10.1103/PhysRevResearch.2.023068.',
+        'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning. Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
+    ],
+    'svg': (
+        '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" aria-label="Sakaguchi-Kuramoto '
+        'ciliary array and periciliary clearance model illustration">\n'
+        '            <rect id="tp-p02-mucus-bar" x="55" y="82.5" width="570" height="25.5" '
+        'fill="var(--tp-verdigris)" fill-opacity="0.18" stroke="var(--tp-verdigris)" stroke-width="2"/>\n'
+        '            <line x1="55" y1="168" x2="625" y2="168" stroke="currentColor" stroke-width="2.5"/>\n'
+        '            <path d="M 110 168 Q 105 132 135 108" fill="none" stroke="var(--tp-prussian)" stroke-width="3"/>\n'
+        '            <path d="M 175 168 Q 175 128 210 104" fill="none" stroke="var(--tp-prussian)" stroke-width="3"/>\n'
+        '            <path d="M 240 168 Q 250 132 280 110" fill="none" stroke="var(--tp-prussian)" stroke-width="3"/>\n'
+        '            <path d="M 305 168 Q 330 146 345 134" fill="none" stroke="var(--tp-minium)" stroke-width="2.5"/>\n'
+        '            <path d="M 370 168 Q 395 148 405 138" fill="none" stroke="var(--tp-minium)" stroke-width="2.5"/>\n'
+        '            <path d="M 435 168 Q 430 132 465 108" fill="none" stroke="var(--tp-prussian)" stroke-width="3"/>\n'
+        '            <path d="M 500 168 Q 500 128 535 104" fill="none" stroke="var(--tp-prussian)" stroke-width="3"/>\n'
+        '            <path id="tp-p02-wave-path" d="M 80 118.0 Q 112.5 101.7 145 118.0 Q 177.5 134.3 210 118.0 '
+        'Q 242.5 101.7 275 118.0 Q 307.5 134.3 340 118.0 Q 372.5 101.7 405 118.0 Q 437.5 134.3 470 118.0 '
+        'Q 502.5 101.7 535 118.0 Q 567.5 134.3 600 118.0" fill="none" stroke="var(--tp-prussian)" '
+        'stroke-width="2" stroke-dasharray="5 4"/>\n'
+        '            <text id="tp-p02-banner-text" x="62" y="24" font-size="11" fill="var(--tp-verdigris)">'
+        'Sakaguchi–Kuramoto (model) · r = 0.879 · f_coll = 11.74 Hz · v_wave = 281.8 μm/s</text>\n'
+        '            <text id="tp-p02-sub-text" x="62" y="196" font-size="11" fill="currentColor">'
+        'h_PCL = 7.0 μm · solids w = 2.0% · K/K_c = 4.41 (α = π/6, λ_0 = 24 μm assumed)</text>\n'
+        '          </svg>'
+    ),
+}
 
-DISPATCH = {'kicker': 'FRONTIER ACTIVE MATTER DISPATCH · HYDRODYNAMIC METACHRONAL COHERENCE',
- 'headline': 'Kuramoto Phase Synchronization Explains How Airway Cilia Coordinate '
-             'Mucociliary Clearance',
- 'body': 'Active-matter modelling (Fulford & Blake (1986) DOI '
-         '10.1016/s0022-5193(86)80098-4; Kuramoto synchronization) describes how hydrodynamic Oseen coupling across a periciliary liquid depth near 7 μm can lock millions of beating '
-         'cilia (12–15 Hz) into coherent antiplectic metachronal waves.'}
+PLATE_CAPTION = {
+    'alt': (
+        'Conceptual visualization imagining airway epithelial cilia beating in a '
+        'coordinated metachronal wave beneath a translucent mucus layer (artistic impression, '
+        'not a measured micrograph)'
+    ),
+    'caption': (
+        'Conceptual Vision Plate P.02-V (Imagining What It Would Look Like) · Artistic '
+        'illustration imagining a carpet of airway cilia beating in a coordinated wave '
+        'beneath the mucus layer; not a measured micrograph.'
+    ),
+}
 
-META_3D = ('Kuramoto Symplectic Metachronal Ciliary Wave Train',
- 'X: Streamwise Epithelial Axis · Z: Spanwise Cilia Array · Y: Metachronal Phase Wave Height')
+DISPATCH = {
+    'kicker': 'ACTIVE MATTER HYDRODYNAMICS · SAKAGUCHI–KURAMOTO PHASE LOCKING',
+    'headline': 'Sakaguchi–Kuramoto Phase Locking and Periciliary Clearance Thresholds',
+    'body': (
+        'Active-matter modeling (Fulford & Blake 1986, DOI 10.1016/s0022-5193(86)80098-4; '
+        'Kuramoto 1975; Button et al. 2012, DOI '
+        '10.1126/science.1223012) frames how periciliary layer height and mucus solids load '
+        'govern whether coupled airway cilia stay above the synchronization threshold.'
+    ),
+}
 
-ES_TRANSLATION = {'title_es': 'Hidrodinámica de Materia Activa y Sincronización de Ondas Metacrónicas Ciliares',
- 'subtitle_es': 'Hidrodinámica de Stokes a bajo número de Reynolds, sincronización con desfase de '
-                'Kuramoto y velocidad de propulsión colectiva de las alfombras ciliares de las '
-                'vías respiratorias humanas.',
- 'why_es': "Como la 'ola' en un estadio donde cada espectador se levanta una fracción de segundo "
-           'después de su vecino, millones de cilios microscópicos coordinan su batido a través '
-           'del fluido para impulsar el moco hacia afuera.',
- 'plain_es': 'En 1665, Christiaan Huygens descubrió que dos relojes de péndulo colgados de la '
-             'misma viga de madera terminaban balanceándose en perfecta sincronía gracias a '
-             'pequeñísimas vibraciones compartidas. En nuestras vías respiratorias ocurre un '
-             'fenómeno asombrosamente similar. Millones de diminutos filamentos microscópicos '
-             'llamados cilios cubren el tejido como una alfombra viva encargada de limpiar polvo y '
-             'microbios. Estos pelitos no tienen cables ni nervios que los dirijan; se coordinan '
-             'únicamente a través del líquido que los rodea. Cuando un cilio se mueve, genera una '
-             'suave corriente que empuja al de al lado a moverse justo un instante después. Esto '
-             "crea una ola coordinada que viaja por la superficie, muy parecida a la 'ola' que "
-             'hacen los aficionados en un estadio de futbol. Mientras la capa de agua se mantenga '
-             'a una altura saludable de siete micras, la ola se propaga a gran velocidad y expulsa '
-             'las impurezas. Pero si el agua se seca, los cilios quedan atrapados en moco espeso y '
-             'la ola se detiene por completo.',
- 'deep_es': 'La física de materia activa y la hidrodinámica a bajo número de Reynolds explican '
-            'cómo las alfombras ciliares superan el teorema del molusco de Purcell, que prohíbe el '
-            'movimiento neto si el batido es simétrico en el tiempo. Los cilios rompen esta '
-            'simetría ejecutando un golpe de avance extendido y rígido, seguido de un golpe de '
-            'recuperación curvado cerca de la célula. Este mecanismo depende de dos factores '
-            'acoplados: la profundidad de la capa de líquido periciliar y la concentración de '
-            'sólidos en el gel mucoso suprayacente. Si la altura del líquido supera el umbral '
-            'crítico de siete micras, el acoplamiento hidrodinámico entre filamentos vecinos '
-            'supera el umbral de Kuramoto, organizando una onda metacrónica antipléctica coherente '
-            'con un parámetro de orden superior a cero punto ochenta y cinco. Si la capa se '
-            'deshidrata, el moco aplasta mecánicamente las puntas de los cilios, anulando la '
-            'sincronización de fase. Mediante cámaras de alta velocidad y modelos computacionales '
-            'de redes complejas, los científicos pueden rastrear hoy esta transición de fase en '
-            'tiempo real.',
- 'bridge_es': 'Muestra por qué mantener una profundidad de líquido periciliar h_ASL ≥ 7 μm es '
-              'indispensable para que el acoplamiento hidrodinámico de Oseen mantenga el '
-              'aclaramiento mucociliar en la Fibrosis Quística.',
- 'act1_dropcap_es': 'En febrero de 1665, mientras se encontraba postrado en cama en La Haya debido a una fiebre persistente, el polímata neerlandés Christiaan Huygens observó dos relojes de péndulo de latón montados en la misma viga de madera del techo. Para su asombro, sin importar cómo los hubiera puesto en movimiento inicialmente, en menos de media hora sus pesados péndulos entraron en una sincronía perfecta y opuesta. Huygens comprendió que unas vibraciones imperceptibles que viajaban a través de la viga de madera compartida estaban alineando suavemente los péndulos. Casi tres siglos después, Sir Geoffrey Ingram Taylor planteó un acertijo hidrodinámico análogo en Cambridge: ¿cómo pueden los organismos microscópicos nadar a través de fluidos donde la inercia es inexistente y la fricción viscosa domina cada movimiento? Taylor demostró que los pelos flexibles y los filamentos nadadores generan campos de flujo de largo alcance a través del propio líquido. En los tejidos biológicos, millones de pelos microscópicos laten al unísono, no porque un director central los guíe, sino porque las tensiones del fluido circundante bloquean sus ritmos en ondas viajeras envolventes.',
- 'act1_body_es': 'En 1972, John R. Blake modeló los cientos de cilios que coronan cada célula epitelial de las vías respiratorias como una matriz de Stokeslets de cuerpo esbelto posicionados sobre una pared límite sólida. Tres años más tarde, Yoshiki Kuramoto formuló el marco universal de osciladores de fase que describe cómo los elementos rítmicos distribuidos se sincronizan mediante un acoplamiento débil por pares. Cuando la capa de líquido periciliar permanece completamente hidratada a una altura de siete micras, el acoplamiento hidrodinámico de largo alcance, que decae con la distancia, sincroniza millones de cilios que oscilan autónomamente en una onda metacronal coherente que desplaza constantemente las partículas extrañas. Basándose en la formulación de desfase de Kuramoto y en la topología geométrica de los relojes biológicos de Arthur Winfree, G. B. Ermentrout y Nancy Kopell (SIAM J. Math. Anal. 1984) demostraron que el acoplamiento de vecinos más cercanos a lo largo de una cadena de osciladores puede sincronizarse en una onda viajera, y Fulford y Blake (J. Theor. Biol. 1986, DOI 10.1016/s0022-5193(86)80098-4) modelaron el transporte mucociliar en el pulmón como un flujo de dos capas con número de Reynolds bajo. Esta coherencia hidrodinámica permite que el trabajo mecánico a microescala se traduzca en un transporte de fluidos a macroescala.',
- 'act1_stakes_es': 'En la ingeniería macroscópica, los barcos y las bombas propulsan fluidos aprovechando la inercia, donde acelerar una masa de agua hacia adelante impulsa el casco hacia adelante. Pero a la escala microscópica de las vías respiratorias humanas, donde el número de Reynolds cae por debajo de una diezmilésima, la inercia del fluido desaparece por completo. Bajo estas condiciones, las ecuaciones de Navier–Stokes se simplifican en un flujo de Stokes lineal y reversible en el tiempo. Como demostró Edward Purcell en su teorema de la vieira, cualquier movimiento recíproco de ida y vuelta produce una propulsión neta nula; moverse hacia adelante y hacia atrás siguiendo la misma trayectoria deja el fluido exactamente donde empezó. Los cilios escapan a esta restricción ejecutando un ciclo de batido asimétrico: un golpe de potencia extendido y rígido muy por encima de la pared celular, seguido de un golpe de recuperación curvado y de bajo perfil cerca de la superficie. Si la deshidratación comprime la capa líquida, los cilios no pueden desenrollarse, se pierde la asimetría de reversión temporal y la onda metacronal colectiva colapsa en contracciones paralizadas y desorganizadas.',
- 'pullquote_es': '"Con un número de Reynolds de 10^-3, un solo cilio aislado simplemente agita el moco de un lado a otro; solo una onda metacronal sincronizada mediante el modelo de Kuramoto puede propulsar el manto de moco hacia arriba contra la gravedad."',
- 'act2_analogy_es': "Imagina un estadio lleno donde ochenta mil aficionados realizan 'la ola'. Ningún aficionado corre a lo largo de las gradas; cada persona simplemente se levanta de su asiento, levanta las manos y se vuelve a sentar una fracción de segundo después de la persona a su izquierda. Debido a que cada movimiento individual está coordinado con un ligero desfase, una ola masiva y visible recorre toda la arena a velocidades de autopista. En nuestras vías respiratorias, millones de cilios permanecen anclados en su lugar mientras sus desfases sincronizados propulsan un manto de fluido a través del tejido.",
- 'act2_plain_primer_es': 'Puedes explorar este motor de ondas microscópico utilizando los dos deslizadores de esta placa. El primer deslizador ajusta la Altura de la Capa Periciliar, que mide la profundidad del colchón acuoso y transparente que rodea los cilios. Piensa en este colchón como el espacio disponible en las gradas del estadio: cuando el colchón tiene al menos siete micras de altura, cada cilio puede erguirse a su máxima altura durante su golpe de potencia sin chocar con nada arriba. Si reduces esta altura, el techo baja y los pelos quedan físicamente aplastados contra el suelo. El segundo deslizador controla la Concentración de Sólidos del Moco, que representa qué tan grueso y pegajoso se ha vuelto el manto superyacente. En niveles normales de alrededor del dos por ciento de sólidos, el manto se desliza suavemente sobre las puntas de los pelos. Pero si la deshidratación eleva la concentración de sólidos, el manto se convierte en un moco pesado y denso que inmoviliza los pelos y extingue la onda en movimiento.',
- 'act2_intuition_es': 'Cada cilio individual ejecuta un ciclo asimétrico de dos tiempos a una frecuencia de latido de catorce hertz: un golpe efectivo vertical de gran alcance, cuya punta se acopla a la parte inferior del manto de moco viscoelástico suprayacente, seguido de un golpe de recuperación de bajo perfil, doblado cerca de la superficie epitelial dentro de la capa de líquido periciliar de baja viscosidad. Los campos de velocidad viscosa generados por los Stokeslets de cuerpo esbelto decaen con la distancia a lo largo de la pared, acoplando los cilios vecinos con una fuerza K_ij. Mientras la constante de acoplamiento supere el umbral crítico K_c, la coherencia de fase global de Kuramoto asciende hacia 0.92, manteniendo una onda metacronal antiplectic que viaja a más de trescientas micras por segundo. En el flujo de Stokes de número de Reynolds bajo (Re ~ 10^-4), el teorema de la vieira de Purcell prohíbe la propulsión neta de fluidos a partir de cualquier movimiento recíproco reversible en el tiempo; solo mediante la ruptura de la simetría de inversión temporal entre el golpe de potencia extendido y rígido y el golpe de recuperación retraído —y sincronizando los filamentos vecinos con un desfase de fase alpha ~ 0.35 radianes— una alfombra activa genera una descarga de fluido direccional coherente. Cuando la deshidratación periciliar comprime la capa por debajo de las siete micras, la interferencia estérica destruye esta delicada asimetría del golpe, reduciendo el parámetro de orden por debajo de la sincronización crítica y deteniendo la depuración metacronal.',
- 'act2_deepening_es': 'En el funcionamiento interno de esta alfombra biológica activa, la interacción hidrodinámica entre los filamentos que laten se rige por el tensor de Oseen y la construcción de Stokeslet imagen de Blake para un límite de no deslizamiento. Debido a que cada cilio ejerce una fuerza localizada sobre el fluido viscoso durante su golpe efectivo, induce un campo de velocidad dipolar de largo alcance que decae como el inverso del cubo de la distancia a lo largo del plano epitelial. Este campo de velocidad altera el arrastre viscoso experimentado por los cilios adyacentes, modulando sus velocidades de fase instantáneas. La función de acoplamiento no lineal de Kuramoto K_ij sin(theta_j - theta_i - alpha) captura cómo los osciladores vecinos adelantan o retrasan dinámicamente su fase para minimizar la disipación energética. Al aumentar el deslizador de altura de la capa periciliar, la distancia física entre las puntas ciliares y el gel viscoelástico suprayacente aumenta, permitiendo que el golpe de potencia se complete sin impedimentos y fortaleciendo el bloqueo de fase hidrodinámico. Por el contrario, aumentar el deslizador de concentración de sólidos eleva el módulo de cizalladura complejo del manto de moco, introduciendo esfuerzos de fluencia no newtonianos que superan el acoplamiento hidrodinámico y provocan dislocaciones de deslizamiento de fase localizadas.',
- 'act4_human_ai_es': 'La microscopía de video de alta velocidad (500 fps) de organoides de cepillado nasal de pacientes, combinada con estimadores de fase de Kuramoto por flujo óptico, cuantifica en tiempo real el rescate mediante moduladores de CFTR y terapia génica. El uso del descubrimiento de EDPs no lineales dispersas en dynamicslab/pysindy (https://github.com/dynamicslab/pysindy, DOI 10.1073/pnas.1517384113) en videos de contraste de fase de alta velocidad, junto con solucionadores espectrales de capa de Stokes en DedalusProject/dedalus (DOI 10.1103/PhysRevResearch.2.023068), extrae la fuerza de acoplamiento de Kuramoto K y el parámetro de orden R empíricos exactos, con las referencias del folio verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'La biofísica de la materia activa moderna vincula la cinemática ciliar a microescala y el transporte a nivel de órgano a macroescala mediante microscopía holográfica digital de alta velocidad y visión computarizada automatizada. La captura de video de alta frecuencia de fotogramas a quinientos fotogramas por segundo rastrea miles de puntas ciliares individuales simultáneamente, pero la descomposición de sus trayectorias congestionadas y superpuestas representaba anteriormente un cuello de botella de datos insuperable. Actualmente, las arquitecturas de flujo óptico de aprendizaje profundo y los solucionadores neuronales informados por la física reconstruyen el campo de fase tridimensional completo en toda la superficie epitelial en tiempo real. Estos flujos de trabajo automatizados extraen directamente longitudes de correlación espacial, parámetros de orden de Kuramoto y densidades de defectos topológicos a partir de muestras de tejido derivadas de pacientes. Una frontera abierta importante es predecir cómo las áreas heterogéneas de cilios dañados o descoordinados afectan la topología del transporte global. Al simular alfombras activas multiescala con métodos de Boltzmann de red y de frontera sumergida en procesadores gráficos distribuidos, los investigadores pueden evaluar cómo los nuevos sincronizadores farmacológicos o agentes modificadores reológicos restauran la propagación de la onda metacronal colectiva, convirtiendo el video óptico bruto en métricas biofísicas cuantitativas de rescate terapéutico.',
- 'disc_body_es': 'El modelado de materia activa (Fulford & Blake (1986) DOI 10.1016/s0022-5193(86)80098-4; sincronización de Kuramoto) describe cómo el acoplamiento de Oseen hidrodinámico a través de una profundidad de líquido periciliar cercana a 7 μm puede bloquear millones de cilios en latido (12–15 Hz) en ondas metacronales antiplectic coherentes.',
- 'steps_es': [
-     'Etapa 1 (Latido autónomo, omega_0): Los cilios individuales oscilan a 12–14 Hz, generando campos de velocidad Stokesianos localizados.',
-     'Etapa 2 (Acoplamiento de desfase hidrodinámico): Los cilios vecinos interactúan a través del esfuerzo del fluido viscoso con un desfase de fase alpha ≈ pi/6.',
-     'Etapa 3 (Onda metacronal emergente): El parámetro de orden de Kuramoto asciende por encima de 0.85, organizando una onda viajera antiplectic a una velocidad v = lambda * f ≈ 336 μm/s.',
-     'Etapa 4 (Detención estérica y viscosa): La desecación por debajo de h < 7 μm provoca que las puntas de los cilios se enganchen en el gel de moco suprayacente, reduciendo la velocidad de la onda a cero.',
- ],
- 'rules_es': [
-     'Verificar que la altura de la PCL sea >= 7.0 μm para asegurar un golpe de recuperación activo sin obstrucciones.',
-     'Calcular el parámetro de orden de Kuramoto r = |(1/N) sum exp(i theta_k)| >= 0.70 para la coherencia de la onda.',
-     'Marcar el colapso ciliar completo cuando h_PCL < 3.5 μm.',
- ],
- 'walkthrough_es': [
-     'Experimento 1 (Coherencia de la onda metacronal): Observar cómo el acoplamiento saludable mantiene el parámetro de orden de Kuramoto R = 0.92 y la velocidad de la onda v_wave = 180 um/s.',
-     'Experimento 2 (Compresión periciliar): Reducir el impulso de afinidad/acoplamiento para simular la compresión de la PCL (< 4.5 um) y observar cómo la onda se decoherente en parches detenidos.',
-     'Experimento 3 (Secuenciador de 4 etapas): Rastrear el blindaje de pared del Stokeslet, la asimetría entre potencia y recuperación, el bloqueo de fase de Kuramoto y el anclaje del tapón de moco.',
- ],
- 'distill_diagram_es': {
-     'analogy_title': 'Relevo metacronal de la ola del estadio',
-     'analogy_sub': 'Espectadores estacionarios crean ondulaciones rápidas en movimiento',
-     'force_a_title': 'Altura de la capa periciliar (h_PCL)',
-     'force_a_sub': 'Altura de depuración acuosa para golpes de potencia verticales',
-     'force_b_title': 'Concentración de sólidos del moco (w)',
-     'force_b_sub': 'Carga de gel viscoso que se opone al movimiento ciliar',
-     'threshold_title': 'Umbral de alcance ciliar (h_PCL ≥ 7.0 μm)',
-     'threshold_pass': 'Bloqueo de onda antiplectic: depuración rápida del fluido hacia arriba',
-     'threshold_fail': 'Detención estérica viscosa: cilios anclados y onda desacoplada',
- },
- 'sidenote_1_es': {
-     'body': 'En la enfermedad de las vías respiratorias por fibrosis quística (FQ), los motores ciliares están genéticamente intactos; la falla en la depuración es una transición hidrodinámica macroscópica desencadenada cuando el líquido periciliar cae por debajo del alcance ciliar (7 μm), sumergiendo los cilios en el moco enredado de las vías respiratorias y destruyendo la sincronización de fase.',
-     'kicker': 'NOTA LATERAL P.02 · LA FÍSICA DE LA DETENCIÓN DE LA DEPURACIÓN EN FQ',
- },
- 'sidenote_2_es': {
-     'body': 'Las alfombras ciliares se autoorganizan naturalmente en ondas antiplectic donde la propagación de la onda se opone al golpe efectivo, maximizando la descarga de fluido mientras se minimiza la disipación viscosa mediante el blindaje hidrodinámico transversal.',
-     'kicker': 'NOTA LATERAL P.02-B · METACRONISMO ANTIPLECTIC Y TENSORES DE OSEEN (DOI 10.1088/0034-4885/72/9/096601)',
- },
+META_3D = (
+    'Sakaguchi–Kuramoto Antiplectic Ciliary Phase Wave (model)',
+    'X: Streamwise Epithelial Axis · Z: Spanwise Cilia Array · Y: Metachronal Phase Wave Height',
+)
+
+ES_TRANSLATION = {
+    'title_es': 'Hidrodinámica de Materia Activa y Sincronización de Ondas Metacrónicas Ciliares',
+    'subtitle_es': (
+        'Hidrodinámica a bajo número de Reynolds, sincronización con desfase de '
+        'Sakaguchi–Kuramoto y cómo la altura periciliar y los sólidos del moco gobiernan '
+        'la coherencia colectiva en un modelo reducido de campo medio.'
+    ),
+    'why_es': (
+        'Como la ola en un estadio donde cada persona se levanta un instante después de su '
+        'vecina, millones de cilios coordinan su batido a través del fluido sin nervios.'
+    ),
+    'plain_es': (
+        'Millones de pelitos microscópicos cubren nuestras vías respiratorias como una '
+        'alfombra viva. Su tarea es barrer polvo y partículas hacia la garganta. '
+        'Si cada pelito se moviera al azar, el líquido solo se agitaría en el mismo sitio. '
+        'En cambio, los vecinos se mueven en secuencia, como la ola en un estadio de futbol. '
+        'Ningún nervio conecta un pelito con otro. '
+        'Cuando uno empuja el agua, su pequeña corriente invita al vecino a seguirlo. '
+        'Un colchón de agua de unas siete micras permite que cada cilio se estire por completo. '
+        'Si esa capa se mantiene hidratada y el moco ligero, el acoplamiento aguanta. '
+        'Si el colchón se encoge o el moco se vuelve espeso, el arrastre vence al empuje. '
+        'El ritmo compartido se rompe y la onda viajera se detiene.'
+    ),
+    'deep_es': (
+        'Este folio implementa un modelo de campo medio de Sakaguchi–Kuramoto con dispersión '
+        'lorentziana γ = π rad/s (0.50 Hz) y desfase α = π/6, comprobado por integración RK4 '
+        'de N = 240 osciladores. En el punto base (h_PCL = 7.0 μm, w = 2.0%), K/K_c = 4.41 '
+        'produce r = 0.879, f_coll = 11.74 Hz y velocidad de fase v_wave = 281.8 μm/s con '
+        'λ_0 = 24 μm asumida; por debajo de h_PCL = 5.17 μm o por encima de w = 9.27%, '
+        'K ≤ K_c y la onda coherente desaparece.'
+    ),
+    'bridge_es': (
+        'Contexto interdisciplinario (no modelado aquí): Button et al. (2012, DOI '
+        '10.1126/science.1223012) describen cómo la deshidratación superficial comprime el '
+        'cepillo periciliar en la fibrosis quística. Si los moduladores aprobados de CFTR o '
+        'enfoques en investigación restauran el aclaramiento mucociliar depende de evidencia '
+        'clínica fuera de este modelo educativo. Investigación independiente, no asesoría médica.'
+    ),
+    'act1_dropcap_es': (
+        'En febrero de 1665, en cama en La Haya por una fiebre persistente, Christiaan '
+        'Huygens observó dos relojes de péndulo colgados de una misma viga de madera. '
+        'Sin importar cómo los pusiera en marcha, en media hora sus péndulos quedaban en '
+        'ritmo opuesto y sincronizado. Vibraciones diminutas en la viga los alineaban. '
+        'Casi tres siglos después, Geoffrey Ingram Taylor estudió una pregunta cercana en '
+        'Cambridge: cómo nadan los filamentos microscópicos cuando la fricción viscosa domina '
+        'a la inercia. Taylor mostró que las fibras en movimiento crean campos de flujo de '
+        'largo alcance. En las vías respiratorias humanas, millones de cilios laten en '
+        'conjunto sin cables nerviosos entre ellos; el fluido comparte la señal de tiempo y '
+        'organiza ondas viajeras.'
+    ),
+    'act1_body_es': (
+        'En 1972, John R. Blake modeló los cilios respiratorios como Stokeslets de cuerpo '
+        'esbelto sobre una pared sólida sin deslizamiento. Tres años después, Yoshiki '
+        'Kuramoto formuló un modelo de osciladores de fase que muestra cómo frecuencias '
+        'distintas se acoplan al superar un umbral crítico (Kuramoto 1975). '
+        'En 1986, Fulford y Blake modelaron el transporte mucociliar '
+        'pulmonar como un flujo de dos capas a bajo número de Reynolds que acopla la capa '
+        'periciliar acuosa con el manto de moco (DOI 10.1016/s0022-5193(86)80098-4). '
+        'Experimentos posteriores de Button y colaboradores (Science 2012, DOI '
+        '10.1126/science.1223012) mostraron que un cepillo periciliar cercano a siete micras '
+        'ayuda a separar el moco del epitelio. Juntas, estas bases explican por qué el '
+        'espacio libre y la carga viscosa deciden si la sincronización persiste.'
+    ),
+    'act1_stakes_es': (
+        'Los barcos y las hélices impulsan agua gracias a la inercia. En las vías '
+        'respiratorias humanas, los cilios miden cerca de siete micras y trabajan a números '
+        'de Reynolds cercanos a 10⁻⁴, donde la fricción viscosa domina por completo. En flujo '
+        'de Stokes lineal y reversible en el tiempo, Edward Purcell mostró en 1977 que un '
+        'movimiento simétrico de ida y vuelta no produce propulsión neta. Los cilios rompen '
+        'esa simetría con un ciclo en dos tiempos: un golpe de empuje erguido cerca del moco '
+        'y un golpe de regreso encogido junto a la pared celular. Si la deshidratación encoge '
+        'la capa periciliar, falta espacio para estirarse, sube el arrastre y el acoplamiento '
+        'cae por debajo del umbral.'
+    ),
+    'pullquote_es': (
+        '"A número de Reynolds ~ 10⁻⁴, un vaivén simétrico no avanza; los cilios dependen '
+        'de un batido asimétrico y de un acoplamiento viscoso por encima de K_c para sostener '
+        'una onda metacrónica."'
+    ),
+    'act2_analogy_es': (
+        'Imagina un estadio donde el público hace la ola. Nadie corre por las gradas; cada '
+        'persona se levanta y se sienta una fracción de segundo después de su vecina, creando '
+        'un pulso veloz alrededor de la cancha. Los cilios respiratorios también siguen '
+        'anclados a la célula mientras sus desfases forman una onda superficial. Donde '
+        'termina la analogía: en el estadio la gente se coordina con la vista y no empuja '
+        'fluido pesado, mientras que los cilios no ven ni comparten nervios y se acoplan solo '
+        'por arrastre viscoso en el líquido.'
+    ),
+    'act2_plain_primer_es': (
+        'Dos deslizadores controlan el modelo interactivo. El primero ajusta la Altura de la '
+        'Capa Periciliar (h_PCL), la profundidad del colchón acuoso alrededor de cilios de '
+        'siete micras. A partir de siete micras el modelo otorga holgura completa y el '
+        'acoplamiento llega a una meseta. Por debajo de siete micras el acoplamiento cae '
+        'hasta cruzar el umbral crítico en 5.17 micras (con dos por ciento de sólidos), y el '
+        'colapso estérico detiene los cilios en 3.5 micras. El segundo deslizador ajusta la '
+        'Concentración de Sólidos del Moco (w), que eleva la carga viscosa de forma cuadrática '
+        'en el modelo. Con dos por ciento de sólidos y siete micras el sistema se acopla; al '
+        'llegar a diez por ciento la carga viscosa rompe la sincronización y la onda cesa.'
+    ),
+    'act2_intuition_es': (
+        'Cada cilio ejecuta un golpe asimétrico a bajo número de Reynolds (Re ~ 10⁻⁴). Para '
+        'volver esa imagen un cálculo comprobable, este folio usa un modelo de campo medio '
+        'todo-con-todo de Sakaguchi–Kuramoto con semiancho lorentziano γ = π rad/s (0.50 Hz) '
+        'y desfase α = π/6 rad. El acoplamiento crítico exacto es K_c = 2γ / cos(α) = '
+        '4π / √3 ≈ 7.255 rad/s. Por encima de K_c, el parámetro de orden estacionario es '
+        'r = √(1 − K_c / K) y el desfase desplaza la frecuencia angular colectiva a '
+        'Ω = 2π f_drive − (K/2) sin(α) (1 + r²). En el estado base (h_PCL = 7.0 μm, '
+        'w = 2.0%, f_0 = 14.0 Hz, K_0 = 32.0 rad/s), K / K_c = 4.41 entrega r = 0.879 y '
+        'f_coll = 11.74 Hz. Con una longitud de onda asumida λ_0 = 24.0 μm se obtiene la '
+        'velocidad de fase v_wave = 281.8 μm/s.'
+    ),
+    'act2_deepening_es': (
+        'Conviene dejar claros los límites del modelo reducido. Primero, las fórmulas '
+        'cerradas de Ott–Antonsen para r y Ω son exactas para acoplamiento uniforme '
+        'todo-con-todo (K_ij = K/N) en el límite N → ∞ con distribución lorentziana; nuestro '
+        'script sin conexión las contrasta con integración RK4 de N = 240 osciladores '
+        '(r ≈ 0.881 y f_coll ≈ 11.74 Hz en el valor base). Una red espacial 2D con '
+        'Stokeslets imagen de Blake (decaimiento h²/d³ sobre pared sólida) puede presentar '
+        'defectos locales ausentes en el campo medio. Segundo, el modelo escala '
+        'K(h, w) = K_0 s(h)² / D(w) con fracción libre s(h) = clamp((h − 3.5)/3.5, 0, 1) y '
+        'carga viscosa D(w) = (1 + 0.20 (w/2)²) / 1.20. Así, el acoplamiento se aplana para '
+        'h_PCL ≥ 7.0 μm y f_0 = 14.0 Hz es la frecuencia base en (h ≥ 7.0 μm, w = 2.0%), no '
+        'un límite sin carga (en w = 1.0%, D = 0.875 eleva f_coll a 13.38 Hz). Tercero, '
+        'λ_0 = 24.0 μm y el sentido antipléctico son entradas asumidas, por lo que '
+        'v_wave = λ_0 f_coll es velocidad de fase y no rapidez neta de arrastre del moco. '
+        'Al definir v_wave solo en la rama acoplada (K > K_c), cruzar el umbral en '
+        'h_c = 5.17 μm (w = 2%) o w_c = 9.27% (h = 7 μm) produce un salto en v_wave mientras '
+        'r crece de manera continua desde cero.'
+    ),
+    'act4_human_ai_es': (
+        'La microscopía de video de alta velocidad en cultivos epiteliales, combinada con '
+        'análisis de fase por flujo óptico, permite estimar frecuencia de batido, coherencia '
+        'espacial y patrones metacrónicos a partir de imágenes. Herramientas de código abierto '
+        'cubren etapas complementarias: la identificación dispersa en dynamicslab/pysindy '
+        '(DOI 10.1073/pnas.1517384113) ajusta ecuaciones dinámicas candidatas a series de '
+        'tiempo, mientras que solucionadores espectrales de EDP como DedalusProject/dedalus '
+        '(Burns et al. 2020, DOI 10.1103/PhysRevResearch.2.023068) simulan capas de fluido '
+        'continuo. Las citas primarias de esta página se contrastan contra el caché de citas '
+        'y el índice Scite (DOI 10.1162/qss_a_00146).'
+    ),
+    'act4_deepening_es': (
+        'En este folio, el solucionador del navegador y el verificador independiente en '
+        'Python (skills/physics/p02/verify_p02_kuramoto_cilia.py) ejecutan las mismas '
+        'ecuaciones de Sakaguchi–Kuramoto y superan pruebas automáticas de paridad en Node.js. '
+        'El verificador integra además N = 240 osciladores mediante Runge–Kutta de cuarto '
+        'orden para comprobar tanto la rama acoplada sobre K_c como la pérdida de coherencia '
+        'bajo K_c. Fuera de este modelo reducido siguen abiertas preguntas clave: cómo el '
+        'daño heterogéneo en parches, el esfuerzo de fluencia no newtoniano del moco y las '
+        'interacciones hidrodinámicas en tres dimensiones moldean el transporte en tejido vivo.'
+    ),
+    'disc_body_es': (
+        'El modelado de materia activa (Fulford & Blake 1986, DOI '
+        '10.1016/s0022-5193(86)80098-4; Kuramoto 1975; Button et al. '
+        '2012, DOI 10.1126/science.1223012) enmarca cómo la altura periciliar y la carga de '
+        'sólidos del moco determinan si los cilios acoplados superan el umbral de sincronización.'
+    ),
+    'steps_es': [
+        'Etapa 1 (Impulso base, f_0 = 14.0 Hz): Los cilios laten con dispersión intrínseca γ = π rad/s (0.50 Hz) en flujo de Stokes (Re ~ 10⁻⁴).',
+        'Etapa 2 (Acoplamiento con desfase, α = π/6): El acoplamiento viscoso K(h, w) = K_0 s(h)² / D(w) debe superar K_c = 2γ / cos(α) = 7.255 rad/s para lograr bloqueo colectivo.',
+        'Etapa 3 (Rama acoplada, r = 0.879): En el punto base h_PCL = 7.0 μm y w = 2.0%, K = 32.0 rad/s fija f_coll = 11.74 Hz y velocidad de fase v_wave = λ_0 f_coll = 281.8 μm/s (con λ_0 = 24 μm asumida).',
+        'Etapa 4 (Desincronización y colapso): Comprimir h_PCL a 5.0 μm (K = 5.88 < K_c) o subir sólidos del moco a 10.0% (K = 6.40 < K_c) lleva r a 0; el colapso estérico ocurre en h_PCL ≤ 3.5 μm.',
+    ],
+    'rules_es': [
+        'Calcular el acoplamiento crítico K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s para semiancho lorentziano gamma = pi rad/s y desfase alpha = pi/6.',
+        'Para K > K_c, calcular el parámetro de orden exacto todo-con-todo r = sqrt(1 - K_c/K) y la frecuencia angular colectiva Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); reportar v_wave = lambda_0*f_coll como velocidad de fase solo en la rama acoplada.',
+        'Marcar colapso estérico cuando h_PCL <= 3.5 um, desincronización cuando K <= K_c (h_PCL <= 5.17 um en w = 2.0% o w >= 9.27% en h_PCL = 7.0 um), y distinguir las salidas del modelo de campo medio de mediciones en tejido 3D.',
+    ],
+    'walkthrough_es': [
+        'Experimento 1 (Estado acoplado base): En h_PCL = 7.0 μm y w = 2.0%, observa K/K_c = 4.41, parámetro de orden de Kuramoto r = 0.879, frecuencia colectiva f_coll = 11.74 Hz y velocidad de fase v_wave = 281.8 μm/s.',
+        'Experimento 2 (Compresión periciliar): Reduce la Altura de la Capa Periciliar de 7.0 μm a 5.6 μm (coherencia parcial, r = 0.608), luego a 5.0 μm donde K = 5.88 < K_c = 7.26 rad/s anula r y v_wave, y a 3.4 μm para colapso estérico.',
+        'Experimento 3 (Carga viscosa del moco): Regresa h_PCL a 7.0 μm y sube la Concentración de Sólidos hacia 10.0%; la carga D(w) = 5.0 empuja K = 6.40 por debajo de K_c y apaga la onda sincronizada.',
+    ],
+    'distill_diagram_es': {
+        'analogy_title': 'Relevo metacrónico de la ola del estadio',
+        'analogy_sub': 'Cilios anclados crean una onda de fase viajera por acoplamiento viscoso',
+        'force_a_title': 'Altura de la capa periciliar (h_PCL)',
+        'force_a_sub': 'Holgura para golpes erguidos (meseta a partir de ≥ 7.0 μm)',
+        'force_b_title': 'Concentración de sólidos del moco (w)',
+        'force_b_sub': 'Carga viscosa D(w) que frena el acoplamiento hidrodinámico',
+        'threshold_title': 'Umbral de acoplamiento (K > K_c = 7.255 rad/s)',
+        'threshold_pass': 'Rama acoplada (h_PCL > 5.17 μm en w = 2%; r ≥ 0.70 arriba de 5.83 μm)',
+        'threshold_fail': 'Desincronizada (K ≤ K_c) o colapso estérico (h_PCL ≤ 3.5 μm): v_wave = 0',
+    },
+    'sidenote_1_es': {
+        'body': (
+            'En el modelo reducido declarado (L_c = 7.0 μm, h_col = 3.5 μm, w = 2.0%, '
+            'γ = π rad/s, α = π/6), el acoplamiento K cruza K_c = 7.255 rad/s en '
+            'h_PCL = 5.17 μm, alcanza r = 0.70 en h_PCL = 5.83 μm y entra en meseta para '
+            'h_PCL ≥ 7.0 μm.'
+        ),
+        'kicker': 'NOTA LATERAL P.02-A · UMBRALES DE HOLGURA EN EL MODELO REDUCIDO',
+    },
+    'sidenote_2_es': {
+        'body': (
+            'La solución cerrada de Ott–Antonsen aplica estrictamente al acoplamiento '
+            'todo-con-todo con frecuencias lorentzianas. No deduce la longitud de onda '
+            'λ_0 = 24 μm ni el sentido antipléctico desde una red de Stokeslets en 3D; '
+            'ambos son entradas asumidas, y v_wave = λ_0 f_coll es velocidad de fase, no '
+            'rapidez neta de arrastre del moco.'
+        ),
+        'kicker': 'NOTA LATERAL P.02-B · ALCANCE DE CAMPO MEDIO Y VELOCIDAD DE FASE',
+    },
 }

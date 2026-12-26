@@ -414,11 +414,11 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
          'micro_checks': [{'id': 'e04-c1',
                            'kicker_en': 'What Breaks If…? · Frost Limits',
                            'kicker_es': '¿Qué Se Rompe Si…? · Límites de Escarcha',
-                           'question_en': 'Based on the linear estimate T_frost = −3.0 − 9.5 (ε_l / 79.4%), '
-                                          'what happens to the frost-free outdoor limit if the latent '
+                           'question_en': 'Based on the illustrative linear estimate T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) with ε_l,ref = 3.85 / 4.85 ≈ 79.4%, '
+                                          'what happens to the modeled frost-free outdoor limit if latent '
                                           'moisture recovery (ε_l) increases?',
-                           'question_es': 'Según la estimación lineal T_frost = −3.0 − 9.5 (ε_l / 79.4%), '
-                                          '¿qué pasa con el límite exterior libre de escarcha si la '
+                           'question_es': 'Según la estimación lineal ilustrativa T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) con ε_l,ref = 3.85 / 4.85 ≈ 79.4%, '
+                                          '¿qué pasa con el límite exterior modelado libre de escarcha si la '
                                           'recuperación de humedad latente (ε_l) aumenta?',
                            'choices': [{'id': 'a',
                                         'label_en': 'The limit temperature rises (becomes warmer)',
@@ -433,12 +433,15 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                         'label_es': 'La temperatura límite baja (se vuelve más fría)',
                                         'correct': True}],
                            'explain_en': 'Increasing ε_l increases the value subtracted from −3.0, making '
-                                         'the resulting T_frost more negative. This means the system can '
-                                         'operate at colder outdoor temperatures before frosting occurs.',
+                                         'the resulting T_frost more negative. In this uncalibrated linear '
+                                         'illustration (not a real-equipment frost rating), higher modeled '
+                                         'latent recovery shifts the estimated threshold toward colder outdoor '
+                                         'temperatures.',
                            'explain_es': 'Aumentar ε_l incrementa el valor que se resta de −3.0, haciendo '
-                                         'que la T_frost resultante sea más negativa. Esto significa que el '
-                                         'sistema puede operar a temperaturas exteriores más frías antes de '
-                                         'que aparezca la escarcha.'},
+                                         'que la T_frost resultante sea más negativa. En esta ilustración '
+                                         'lineal no calibrada (no una clasificación de equipo real), una mayor '
+                                         'recuperación latente modelada desplaza el umbral estimado hacia '
+                                         'temperaturas exteriores más frías.'},
                           {'id': 'e04-c2',
                            'kicker_en': 'What Breaks If…? · Membrane Thickness',
                            'kicker_es': '¿Qué Se Rompe Si…? · Espesor de Membrana',
@@ -461,12 +464,13 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                         'label_es': 'No tiene efecto',
                                         'correct': False}],
                            'explain_en': 'The total resistance to moisture transfer is 1/U_m = 2/h_m + δ_m / '
-                                         'D_eff. Increasing δ_m increases the resistance, which lowers the '
-                                         'overall transfer coefficient U_m and consequently reduces ε_l.',
+                                         'D_w (with sorption-partitioned air-equivalent diffusivity D_w). '
+                                         'Increasing δ_m increases the resistance, which lowers U_m and '
+                                         'consequently reduces modeled ε_l.',
                            'explain_es': 'La resistencia total a la transferencia de humedad es 1/U_m = '
-                                         '2/h_m + δ_m / D_eff. Aumentar δ_m incrementa la resistencia, lo '
-                                         'que reduce el coeficiente de transferencia U_m y, por '
-                                         'consecuencia, baja la ε_l.'}]},
+                                         '2/h_m + δ_m / D_w (con difusividad equivalente en aire D_w). '
+                                         'Aumentar δ_m incrementa la resistencia, lo que reduce U_m y, por '
+                                         'consecuencia, baja la ε_l modelada.'}]},
  'e05': {'slug': 'e05',
          'folio_id': 'E.05',
          'poe': {'kicker_en': 'Predict Before You Play · Surcharge vs. Pore Pressure',

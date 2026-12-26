@@ -337,7 +337,7 @@ export function initUniversalSvgAndControlAnimations(scope = document) {
       // (never on a plain chart: moving a plotted curve off its axes would misstate it).
       if (!isTwoPanelCf && !isPlainChart) {
         primaryDynamicCurves = Array.from(svg.querySelectorAll("path, polyline")).filter((el) => {
-          if (el.getAttribute("data-custom-curve") === "1") return false;
+          if (el.getAttribute("data-custom-curve") === "1" || svg.querySelector("#tp-p02-wave-path")) return false;
           const stroke = el.getAttribute("stroke") || "";
           return stroke.includes("var(--tp-") && !el.closest(".tp-svg-live-layer");
         });
@@ -1623,16 +1623,95 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a07") {
-        const thetaSun = v0;
-        const ks = v1;
-        const f12 = 0.61; // folio assumption
-        if (riseLabel) riseLabel.textContent = `${thetaSun.toFixed(1)}°`;
-        if (loadLabel) loadLabel.textContent = `K/S = ${ks.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `θ_sun = ${thetaSun.toFixed(1)}°`;
-        const rInf = Math.max(0.05, 1.0 + ks - Math.sqrt(ks * ks + 2.0 * ks));
-        const bGain = 1.0 / Math.max(0.15, 1.0 - rInf * f12);
-        if (thrustOut) thrustOut.textContent = `${rInf.toFixed(3)} (at K/S = ${ks.toFixed(2)})`;
-        if (kernOut) kernOut.textContent = `+${((bGain - 1.0) * 100.0).toFixed(1)}% (assumed F_12 = 0.61)`;
+        // Folio A.07 Kubelka-Munk infinite-thickness reflectance R_inf = 1 / (1 + x + sqrt(x^2 + 2x))
+        // + collapsed 1-parameter diffuse radiosity multiplier 1 / (1 - R_inf * 0.61) + direct cot(theta_sun).
+        const rawTheta = parseFloat(archSpanInput.value);
+        const rawKs = parseFloat(archLoadInput.value);
+        const thetaSun =
+          Number.isFinite(rawTheta) && rawTheta > 0.0
+            ? Math.min(75.0, Math.max(15.0, rawTheta))
+            : 42.0;
+        const ks =
+          Number.isFinite(rawKs) && rawKs > 0.0
+            ? Math.min(2.5, Math.max(0.05, rawKs))
+            : 0.48;
+        const docLang = (document.documentElement?.getAttribute("lang") || "en").toLowerCase();
+        const isEs = docLang.startsWith("es");
+        const thetaStr = thetaSun.toFixed(1);
+        const ksStr = ks.toFixed(2);
+        const thetaRad = (thetaSun * Math.PI) / 180.0;
+        const cotTheta = Math.cos(thetaRad) / Math.sin(thetaRad);
+        const cotStr = cotTheta.toFixed(2);
+        const rInf = 1.0 / (1.0 + ks + Math.sqrt(ks * ks + 2.0 * ks));
+        const bGainPct = (1.0 / (1.0 - rInf * 0.61) - 1.0) * 100.0;
+        const rInfStr = rInf.toFixed(3);
+        const gainStr = bGainPct.toFixed(1);
+
+        if (riseLabel) riseLabel.textContent = `${thetaStr}°`;
+        if (loadLabel) loadLabel.textContent = `K/S = ${ksStr}`;
+        if (inlineRise) {
+          inlineRise.textContent = isEs
+            ? `Elevación Solar Incidente = ${thetaStr}°`
+            : `Incident Solar Elevation = ${thetaStr}°`;
+          inlineRise.setAttribute("aria-valuenow", thetaStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Elevación solar incidente igual a ${thetaStr} grados`
+              : `Incident solar elevation equals ${thetaStr} degrees`
+          );
+        }
+
+        const r0Txt = isEs
+          ? `${rInfStr} (con K/S = ${ksStr}, modelo)`
+          : `${rInfStr} (at K/S = ${ksStr}, model)`;
+        const r1Txt = isEs
+          ? `+${gainStr}% (F_12 = 0.61 supuesto, modelo)`
+          : `+${gainStr}% (assumed F_12 = 0.61, model)`;
+        const r2Txt = isEs
+          ? `cot ${thetaStr}° = ${cotStr} (615 · 465 nm fijos)`
+          : `cot ${thetaStr}° = ${cotStr} (615 · 465 nm fixed)`;
+        const r3Txt = isEs
+          ? "MODELO LAMBERTIANO · NO ES ESPECIFICACIÓN (TEXTO FIJO)"
+          : "LAMBERTIAN MODEL · NOT A DESIGN SPEC (FIXED TEXT)";
+
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+
+        const sunShaft = document.getElementById("tp-a07-sun-shaft");
+        const wallLbl = document.getElementById("tp-a07-wall-label");
+        const kmCurve = document.getElementById("tp-a07-km-curve");
+        if (sunShaft) {
+          const dx = Math.floor(63.0 * cotTheta + 0.5);
+          const xBotL = Math.min(342, Math.max(165, 185 + dx));
+          const xBotR = Math.min(392, Math.max(215, 235 + dx));
+          sunShaft.setAttribute("points", `185,24 235,24 ${xBotR},142 ${xBotL},142`);
+        }
+        if (wallLbl) {
+          wallLbl.textContent = isEs
+            ? `θ_sun = ${thetaStr}° · R_∞ = ${rInfStr} · Rebote +${gainStr}% (modelo)`
+            : `θ_sun = ${thetaStr}° · R_∞ = ${rInfStr} · Gain +${gainStr}% (model)`;
+        }
+        if (kmCurve) {
+          const stations = [
+            [435, 4.0],
+            [488, 3.2],
+            [540, 1.8],
+            [592, 1.0],
+            [645, 0.75],
+          ];
+          const knots = stations.map(([xPx, multK]) => {
+            const xEff = ks * multK;
+            const rSt = 1.0 / (1.0 + xEff + Math.sqrt(xEff * xEff + 2.0 * xEff));
+            const yPx = (170.0 - 128.0 * rSt).toFixed(1);
+            return `${xPx} ${yPx}`;
+          });
+          kmCurve.setAttribute("d", `M ${knots.join(" L ")}`);
+        }
+        syncSvgStageTelemetry("a07", r0Txt);
         return;
       }
       if (slug === "a08") {
@@ -2759,7 +2838,7 @@ export function initPlateSolvers(scope = document) {
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
         const active = getActiveSlug() || "a01";
-        if (active === "a13" || active === "a18" || active === "a19") updateArch();
+        if (active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
       });
     }
     const initArchSlug = getActiveSlug() || "a01";
@@ -2769,6 +2848,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a04" ||
       initArchSlug === "a05" ||
       initArchSlug === "a06" ||
+      initArchSlug === "a07" ||
       initArchSlug === "a08" ||
       initArchSlug === "a10" ||
       initArchSlug === "a13" ||
@@ -2805,7 +2885,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -3366,6 +3446,165 @@ export function initPlateSolvers(scope = document) {
           metWave.setAttribute("stroke-width", fmtHalfUp(sw, 2));
         }
         syncSvgStageTelemetry("m08", `T = ${tK} K · ${r0} · ${signPrefix}${hueAbsStr}° · Δs_met = ${dsMetStr}`);
+        return;
+      }
+
+      if (slug === "m09") {
+        // Folio M.09: 1D Gaussian Bures-Wasserstein McCann geodesic & 4-bin [0,1] log-domain Sinkhorn scaling
+        // (parity with skills/math/m09/verify_m09_wasserstein_sinkhorn.py).
+        const tGeo = Math.max(0.0, Math.min(1.0, Math.round((Number.isFinite(p0) ? p0 : 0.5) * 100) / 100));
+        const epsReg = Math.max(0.01, Math.min(0.5, Math.round((Number.isFinite(p1) ? p1 : 0.05) * 100) / 100));
+        const fmtHalfUp = (val, dec) => {
+          const factor = Math.pow(10, dec);
+          const absScaled = Math.floor(Math.abs(val) * factor + 0.5 + 1e-12) / factor;
+          const signed = val < 0 && absScaled > 0 ? -absScaled : absScaled;
+          return signed.toFixed(dec);
+        };
+        const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+        const isEs = docLang.startsWith("es");
+
+        const tStr = fmtHalfUp(tGeo, 2);
+        const epsStr = fmtHalfUp(epsReg, 2);
+        if (pLabel) pLabel.textContent = `t = ${tStr}`;
+        if (cLabel) cLabel.textContent = `ε = ${epsStr}`;
+        if (inlineP) {
+          inlineP.textContent = `t = ${tStr}`;
+          inlineP.setAttribute("aria-valuenow", tStr);
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Tiempo de transporte geodésico de McCann t igual a ${tStr}`
+              : `McCann geodesic transport time t equal to ${tStr}`
+          );
+        }
+
+        const m0 = -1.05;
+        const s0 = 0.83;
+        const m1 = 1.05;
+        const s1 = 1.47;
+        const dm = m1 - m0;
+        const ds = s1 - s0;
+        const w2SqTotal = dm * dm + ds * ds;
+        const mT = (1.0 - tGeo) * m0 + tGeo * m1;
+        const sT = (1.0 - tGeo) * s0 + tGeo * s1;
+        const w2Sq0t = Math.pow(mT - m0, 2) + Math.pow(sT - s0, 2);
+        const sMixT = Math.sqrt((1.0 - tGeo) * s0 * s0 + tGeo * s1 * s1 + tGeo * (1.0 - tGeo) * dm * dm);
+
+        const mu0 = [0.15, 0.35, 0.35, 0.15];
+        const mu1 = [0.10, 0.25, 0.40, 0.25];
+        const logMu0 = mu0.map((w) => Math.log(w));
+        const logMu1 = mu1.map((w) => Math.log(w));
+        const cost = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => Math.pow((i - j) / 3.0, 2)));
+        const lse = (arr) => {
+          let mx = arr[0];
+          for (let k = 1; k < arr.length; k += 1) if (arr[k] > mx) mx = arr[k];
+          let s = 0.0;
+          for (let k = 0; k < arr.length; k += 1) s += Math.exp(arr[k] - mx);
+          return mx + Math.log(s);
+        };
+        const fDual = [0.0, 0.0, 0.0, 0.0];
+        const gDual = [0.0, 0.0, 0.0, 0.0];
+        let pi = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+        let iters = 0;
+        for (let it = 1; it <= 300; it += 1) {
+          for (let i = 0; i < 4; i += 1) {
+            fDual[i] = epsReg * logMu0[i] - epsReg * lse([0, 1, 2, 3].map((j) => (gDual[j] - cost[i][j]) / epsReg));
+          }
+          for (let j = 0; j < 4; j += 1) {
+            gDual[j] = epsReg * logMu1[j] - epsReg * lse([0, 1, 2, 3].map((i) => (fDual[i] - cost[i][j]) / epsReg));
+          }
+          pi = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => Math.exp((fDual[i] + gDual[j] - cost[i][j]) / epsReg)));
+          let rowErr = 0.0;
+          let colErr = 0.0;
+          for (let i = 0; i < 4; i += 1) {
+            rowErr += Math.abs(pi[i][0] + pi[i][1] + pi[i][2] + pi[i][3] - mu0[i]);
+            colErr += Math.abs(pi[0][i] + pi[1][i] + pi[2][i] + pi[3][i] - mu1[i]);
+          }
+          iters = it;
+          if (Math.max(rowErr, colErr) < 1e-12) break;
+        }
+        let entCost = 0.0;
+        for (let i = 0; i < 4; i += 1) {
+          for (let j = 0; j < 4; j += 1) entCost += pi[i][j] * cost[i][j];
+        }
+        const exactLp = 1.0 / 30.0;
+        const bias = Math.max(0.0, entCost - exactLp);
+
+        const w2FullStr = fmtHalfUp(w2SqTotal, 2);
+        const w20tStr = fmtHalfUp(w2Sq0t, 2);
+        const mtStr = fmtHalfUp(mT, 2);
+        const stStr = fmtHalfUp(sT, 2);
+        const smixStr = fmtHalfUp(sMixT, 2);
+        const costStr = fmtHalfUp(entCost, 4);
+        const biasStr = fmtHalfUp(bias, 4);
+
+        let regText = "";
+        if (epsReg <= 0.02) {
+          regText = isEs
+            ? "ACOPLAMIENTO DE BAJO DESENFOQUE (sesgo < 10⁻⁴, modelo 1D y 4 nodos)"
+            : "LOW-BLUR COUPLING (bias < 10⁻⁴, 1D Gaussian & 4-bin model)";
+        } else if (epsReg <= 0.15) {
+          regText = isEs
+            ? "SUAVIZADO ENTRÓPICO MODERADO (sesgo O(ε), modelo 1D y 4 nodos)"
+            : "MODERATE ENTROPIC SMOOTHING (O(ε) bias, 1D Gaussian & 4-bin model)";
+        } else {
+          regText = isEs
+            ? "DIFUSIÓN ENTRÓPICA AMPLIA (alto sesgo O(ε), modelo 1D y 4 nodos)"
+            : "DIFFUSE ENTROPIC SPREAD (high O(ε) blur, 1D Gaussian & 4-bin model)";
+        }
+
+        const r0 = isEs
+          ? `W_2²(0→${tStr}) = ${w20tStr} (total W_2² = ${w2FullStr}, modelo)`
+          : `W_2²(0→${tStr}) = ${w20tStr} (full W_2² = ${w2FullStr}, model)`;
+        const r1 = isEs
+          ? `m_${tStr} = ${mtStr} · σ_${tStr} = ${stStr} (mezcla σ = ${smixStr}, modelo)`
+          : `m_${tStr} = ${mtStr} · σ_${tStr} = ${stStr} (mixture σ = ${smixStr}, model)`;
+        const r2 = isEs
+          ? `${iters} pasos en ε = ${epsStr} (⟨C,π_ε⟩ = ${costStr}, sesgo +${biasStr}, modelo)`
+          : `${iters} steps at ε = ${epsStr} (⟨C,π_ε⟩ = ${costStr}, bias +${biasStr}, model)`;
+
+        if (barrierOut) barrierOut.textContent = r0;
+        if (fluxOut) fluxOut.textContent = r1;
+        if (ethOut) ethOut.textContent = r2;
+        if (qedOut) qedOut.textContent = regText;
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const packet = document.getElementById("tp-m09-geodesic-packet");
+        if (packet) {
+          const xc = 95.0 + 200.0 * tGeo;
+          const hw = 36.0 * sT;
+          const yCtrl = 185.0 - 108.0 / sT;
+          packet.setAttribute(
+            "d",
+            `M ${fmtHalfUp(xc - hw, 1)} 185.0 Q ${fmtHalfUp(xc, 1)} ${fmtHalfUp(yCtrl, 1)} ${fmtHalfUp(xc + hw, 1)} 185.0`
+          );
+        }
+        const mapCurve = document.getElementById("tp-m09-map-curve");
+        if (mapCurve) {
+          const sw = 2.4 + 8.0 * epsReg;
+          mapCurve.setAttribute("stroke-width", fmtHalfUp(sw, 2));
+        }
+        const opDot = document.getElementById("tp-m09-op-dot");
+        if (opDot) {
+          const omt = 1.0 - tGeo;
+          const bx = omt * omt * 390.0 + 2.0 * omt * tGeo * 507.5 + tGeo * tGeo * 625.0;
+          const by = omt * omt * 172.0 + 2.0 * omt * tGeo * 112.0 + tGeo * tGeo * 52.0;
+          opDot.setAttribute("cx", fmtHalfUp(bx, 1));
+          opDot.setAttribute("cy", fmtHalfUp(by, 1));
+        }
+        const w2Text = document.getElementById("tp-m09-svg-w2-text");
+        if (w2Text) {
+          w2Text.textContent = isEs
+            ? `W₂²(0→${tStr}) = ${w20tStr} (total ${w2FullStr}) · m_t = ${mtStr}, σ_t = ${stStr}`
+            : `W₂²(0→${tStr}) = ${w20tStr} (full ${w2FullStr}) · m_t = ${mtStr}, σ_t = ${stStr}`;
+        }
+        const skText = document.getElementById("tp-m09-sinkhorn-text");
+        if (skText) {
+          skText.textContent = isEs
+            ? `Log-Sinkhorn (4 nodos): ε = ${epsStr} · ${iters} pasos · sesgo +${biasStr}`
+            : `4-Bin Log-Sinkhorn: ε = ${epsStr} · ${iters} steps · bias +${biasStr}`;
+        }
+        syncSvgStageTelemetry("m09", `${r0} · ${r2}`);
         return;
       }
 
@@ -3945,7 +4184,13 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("tp-lang-change", () => {
+        const active = getActiveSlug() || "m01";
+        if (active === "m08" || active === "m09") updateMath();
+      });
+    }
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)
@@ -4044,17 +4289,119 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e04") {
-        const ntuS = v0;
-        const ntuM = v1;
-        if (phiLabel) phiLabel.textContent = `NTU = ${ntuS.toFixed(1)}`;
-        if (radLabel) radLabel.textContent = `NTU_m = ${ntuM.toFixed(2)}`;
-        if (inlinePhi) inlinePhi.textContent = `NTU = ${ntuS.toFixed(1)}`;
-        const epsS = (ntuS / (1.0 + ntuS)) * 100.0;
-        const epsL = (ntuM / (1.0 + ntuM)) * 100.0;
-        const tFrost = -3.0 - 9.5 * (epsL / 79.4);
-        if (kappaOut) kappaOut.textContent = `${epsS.toFixed(1)}% (NTU = ${ntuS.toFixed(1)})`;
-        if (deffOut) deffOut.textContent = `${epsL.toFixed(1)}% (NTU_m = ${ntuM.toFixed(2)})`;
-        if (outR2) outR2.textContent = `${tFrost.toFixed(1)} °C (illustrative linear estimate; -3.0 °C sensible-only)`;
+        // Folio E.04 balanced counter-current enthalpy recovery teaching model (C_r = 1, parity with
+        // skills/engineering/e04/verify_e04_enthalpy_ntu.py; explanatory model, not an HVAC design method).
+        const ntuS = Number.isFinite(p0) ? Math.min(12.0, Math.max(1.0, p0)) : 7.5;
+        const ntuM = Number.isFinite(p1) ? Math.min(8.0, Math.max(0.5, p1)) : 3.85;
+        const doc = scope?.ownerDocument || document;
+        const langAttr = (doc?.documentElement?.getAttribute?.("lang") || "en").toLowerCase();
+        const isEs = langAttr.startsWith("es");
+        const ntuSStr = ntuS.toFixed(1);
+        const ntuMStr = ntuM.toFixed(2);
+        if (phiLabel) phiLabel.textContent = `NTU = ${ntuSStr}`;
+        if (radLabel) radLabel.textContent = `NTU_m = ${ntuMStr}`;
+        if (inlinePhi) {
+          const inlineTxt = `NTU = ${ntuSStr}`;
+          inlinePhi.textContent = inlineTxt;
+          inlinePhi.setAttribute("aria-valuenow", ntuSStr);
+          inlinePhi.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Unidades de transferencia sensible NTU igual a ${ntuSStr}`
+              : `Sensible transfer units NTU equals ${ntuSStr}`
+          );
+        }
+        const epsS = ntuS / (1.0 + ntuS);
+        const epsL = ntuM / (1.0 + ntuM);
+        const epsLRef = 3.85 / 4.85;
+        const tFrost = -3.0 - 9.5 * (epsL / epsLRef);
+        const fmtDegC = (tVal) => {
+          const mag = Math.abs(tVal).toFixed(1);
+          if (Number(mag) === 0) return mag;
+          return tVal < 0.0 ? `−${mag}` : mag;
+        };
+        const epsSPct = (epsS * 100.0).toFixed(1);
+        const epsLPct = (epsL * 100.0).toFixed(1);
+        const tFrostStr = fmtDegC(tFrost);
+        const r0Txt = isEs
+          ? `${epsSPct}% (NTU = ${ntuSStr}, modelo)`
+          : `${epsSPct}% (NTU = ${ntuSStr}, model)`;
+        const r1Txt = isEs
+          ? `${epsLPct}% (NTU_m = ${ntuMStr}, modelo)`
+          : `${epsLPct}% (NTU_m = ${ntuMStr}, model)`;
+        const r2Txt = isEs
+          ? `${tFrostStr} °C (estimación lineal ilustrativa; −3.0 °C sólo sensible)`
+          : `${tFrostStr} °C (illustrative linear estimate; −3.0 °C sensible-only)`;
+        const r3Txt = isEs
+          ? "FLUJO BALANCEADO C_r = 1 · MODELO EDUCATIVO (TEXTO FIJO)"
+          : "BALANCED C_r = 1 · TEACHING MODEL (FIXED TEXT)";
+        if (kappaOut) kappaOut.textContent = r0Txt;
+        if (deffOut) deffOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (percOut) percOut.textContent = r3Txt;
+        if (percBox) percBox.setAttribute("data-alert", "false");
+
+        const mapX = (uVal) => 60.0 + (Math.min(12.0, Math.max(0.0, uVal)) / 12.0) * 560.0;
+        const mapY = (eVal) => 185.0 - 152.0 * Math.min(1.0, Math.max(0.0, eVal));
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const ccCurve = findEl("tp-e04-cc-curve");
+        if (ccCurve) {
+          const pts = [];
+          for (let idx = 0; idx <= 24; idx += 1) {
+            const u = 0.5 * idx;
+            const e = u / (1.0 + u);
+            pts.push(`${idx === 0 ? "M" : "L"} ${mapX(u).toFixed(1)} ${mapY(e).toFixed(1)}`);
+          }
+          ccCurve.setAttribute("d", pts.join(" "));
+        }
+        const parCurve = findEl("tp-e04-par-curve");
+        if (parCurve) {
+          const pts = [];
+          for (let idx = 0; idx <= 24; idx += 1) {
+            const u = 0.5 * idx;
+            const e = 0.5 * (1.0 - Math.exp(-2.0 * u));
+            pts.push(`${idx === 0 ? "M" : "L"} ${mapX(u).toFixed(1)} ${mapY(e).toFixed(1)}`);
+          }
+          parCurve.setAttribute("d", pts.join(" "));
+        }
+        const sensDot = findEl("tp-e04-sens-dot");
+        if (sensDot) {
+          sensDot.setAttribute("cx", mapX(ntuS).toFixed(1));
+          sensDot.setAttribute("cy", mapY(epsS).toFixed(1));
+        }
+        const latDot = findEl("tp-e04-lat-dot");
+        if (latDot) {
+          latDot.setAttribute("cx", mapX(ntuM).toFixed(1));
+          latDot.setAttribute("cy", mapY(epsL).toFixed(1));
+        }
+        const sensTxt = findEl("tp-e04-sens-text");
+        if (sensTxt) {
+          sensTxt.textContent = isEs
+            ? `Sensible a contracorriente ε_s = ${epsSPct}% (NTU = ${ntuSStr}, modelo)`
+            : `Sensible Counter-Current ε_s = ${epsSPct}% (NTU = ${ntuSStr}, model)`;
+        }
+        const latTxt = findEl("tp-e04-lat-text");
+        if (latTxt) {
+          latTxt.textContent = isEs
+            ? `Latente en membrana ε_l = ${epsLPct}% (NTU_m = ${ntuMStr}, modelo)`
+            : `Latent Membrane ε_l = ${epsLPct}% (NTU_m = ${ntuMStr}, model)`;
+        }
+        const statusTxt = findEl("tp-e04-status-text");
+        if (statusTxt) {
+          statusTxt.textContent = isEs
+            ? `Tope flujo paralelo ε_máx = 50.0% · Escarcha est. ${tFrostStr} °C (ilustrativo)`
+            : `Parallel-Flow Ceiling ε_max = 50.0% · Frost Est. ${tFrostStr} °C (illustrative)`;
+        }
+        const svgTitle = findEl("tp-e04-svg-title");
+        if (svgTitle) {
+          svgTitle.textContent = isEs
+            ? "Efectividad a contracorriente balanceada NTU / (1 + NTU) frente al tope de 50% en flujo paralelo de NTU 0 a 12"
+            : "Balanced counter-current effectiveness NTU / (1 + NTU) versus 50% parallel-flow ceiling across NTU 0 to 12";
+        }
+        syncSvgStageTelemetry(
+          "e04",
+          isEs ? `Efectividad sensible (ε_s): ${r0Txt}` : `Sensible Effectiveness (ε_s): ${r0Txt}`
+        );
         return;
       }
       if (slug === "e07") {
@@ -4804,8 +5151,22 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("tp-lang-change", () => {
+        const active = getActiveSlug() || "e01";
+        if (active === "e04" || active === "e18") updateEng();
+      });
+    }
+    const engDocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && engDocEl && engDocEl.nodeType === 1) {
+      const obs = new MutationObserver(() => {
+        const active = getActiveSlug() || "e01";
+        if (active === "e04" || active === "e18") updateEng();
+      });
+      obs.observe(engDocEl, { attributes: true, attributeFilter: ["lang"] });
+    }
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e07") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
@@ -4829,12 +5190,112 @@ export function initPlateSolvers(scope = document) {
       const statusOut = document.getElementById("out-status");
 
       if (slug === "p02") {
-        const hPcl = v0;
-        const solids = v1;
+        // Folio P.02 reduced Sakaguchi-Kuramoto / Ott-Antonsen all-to-all Lorentzian model
+        // (parity with skills/physics/p02/verify_p02_kuramoto_cilia.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const hPcl = Number.isFinite(raw0) ? Math.min(10.0, Math.max(2.0, raw0)) : 7.0;
+        const solids = Number.isFinite(raw1) ? Math.min(10.0, Math.max(1.0, raw1)) : 2.0;
         if (atpOut) atpOut.textContent = `${hPcl.toFixed(1)} μm`;
-        if (vmOut) vmOut.textContent = `${solids.toFixed(1)} %`;
+        if (vmOut) vmOut.textContent = `${solids.toFixed(1)}%`;
         if (inlineAtp) inlineAtp.textContent = `h_PCL = ${hPcl.toFixed(1)} μm`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+
+        const lC = 7.0;
+        const hCol = 3.5;
+        const f0 = 14.0;
+        const gamma = Math.PI;
+        const alpha = Math.PI / 6.0;
+        const k0 = 32.0;
+        const lam0 = 24.0;
+        const s = Math.min(1.0, Math.max(0.0, (hPcl - hCol) / (lC - hCol)));
+        const drag = (1.0 + 0.20 * Math.pow(solids / 2.0, 2)) / 1.20;
+        const kEff = (k0 * s * s) / drag;
+        const kC = (2.0 * gamma) / Math.cos(alpha);
+        const kRatio = kEff / kC;
+        const fDrive = (f0 * s) / drag;
+
+        let rOrder = 0.0;
+        let fColl = 0.0;
+        let vWave = 0.0;
+        let regime = "";
+        if (hPcl <= hCol || s <= 0.0) {
+          regime = isEs
+            ? "COLAPSO ESTÉRICO (h_PCL ≤ 3.5 μm, MODELO)"
+            : "STERIC COLLAPSE (h_PCL ≤ 3.5 μm, MODEL)";
+        } else if (kEff <= kC) {
+          regime = isEs
+            ? "DESINCRONIZADA (K ≤ K_c, MODELO)"
+            : "DESYNCHRONIZED (K ≤ K_c, MODEL)";
+        } else {
+          rOrder = Math.sqrt(1.0 - kC / kEff);
+          const omega = 2.0 * Math.PI * fDrive - 0.5 * kEff * Math.sin(alpha) * (1.0 + rOrder * rOrder);
+          fColl = omega / (2.0 * Math.PI);
+          vWave = lam0 * fColl;
+          regime = rOrder >= 0.70
+            ? (isEs ? "ONDA METACRÓNICA SINCRONIZADA (r ≥ 0.70, MODELO)" : "SYNCHRONIZED METACHRONAL WAVE (r ≥ 0.70, MODEL)")
+            : (isEs ? "COHERENCIA PARCIAL (0 < r < 0.70, MODELO)" : "PARTIAL COHERENCE (0 < r < 0.70, MODEL)");
+        }
+
+        const modWord = isEs ? "modelo" : "model";
+        const unlockedWord = isEs ? "desacoplada" : "unlocked";
+        const assumedWord = isEs ? "asumida" : "assumed";
+        const noWaveWord = isEs ? "sin onda coherente" : "no coherent wave";
+        if (effOut) {
+          effOut.textContent = rOrder > 0.0
+            ? `${fColl.toFixed(2)} Hz (f_drive = ${fDrive.toFixed(2)} Hz, ${modWord})`
+            : `0.00 Hz (f_drive = ${fDrive.toFixed(2)} Hz, ${unlockedWord}, ${modWord})`;
+        }
+        if (ratioOut) {
+          ratioOut.textContent = rOrder > 0.0
+            ? `${vWave.toFixed(1)} μm/s (λ_0 = 24 μm ${assumedWord}, ${modWord})`
+            : `0.0 μm/s (${noWaveWord}, ${modWord})`;
+        }
+        if (outR2) {
+          outR2.textContent = `${rOrder.toFixed(3)} (K/K_c = ${kRatio.toFixed(2)}, ${modWord})`;
+        }
+        if (statusOut) statusOut.textContent = regime;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", rOrder > 0.0 ? "false" : "true");
+
+        const mucusH = 24.0 + (solids - 1.0) * 1.5;
+        const mucusBottom = 148.0 - (hPcl - 2.0) * 8.0;
+        const mucusY = mucusBottom - mucusH;
+        const mucusBar = findEl("tp-p02-mucus-bar");
+        if (mucusBar) {
+          mucusBar.setAttribute("y", mucusY.toFixed(1));
+          mucusBar.setAttribute("height", mucusH.toFixed(1));
+          mucusBar.setAttribute("fill-opacity", Math.min(0.42, 0.12 + 0.03 * solids).toFixed(2));
+        }
+        const amp = rOrder > 0.0 ? 4.0 + 14.0 * rOrder : 0.0;
+        const baseY = mucusBottom + 10.0;
+        const hi = (baseY - amp).toFixed(1);
+        const lo = (baseY + amp).toFixed(1);
+        const by = baseY.toFixed(1);
+        const wavePath = findEl("tp-p02-wave-path");
+        if (wavePath) {
+          wavePath.setAttribute(
+            "d",
+            `M 80 ${by} Q 112.5 ${hi} 145 ${by} Q 177.5 ${lo} 210 ${by} ` +
+            `Q 242.5 ${hi} 275 ${by} Q 307.5 ${lo} 340 ${by} ` +
+            `Q 372.5 ${hi} 405 ${by} Q 437.5 ${lo} 470 ${by} ` +
+            `Q 502.5 ${hi} 535 ${by} Q 567.5 ${lo} 600 ${by}`
+          );
+        }
+        const bannerText = findEl("tp-p02-banner-text");
+        if (bannerText) {
+          bannerText.textContent = isEs
+            ? `Sakaguchi–Kuramoto (modelo) · r = ${rOrder.toFixed(3)} · f_coll = ${fColl.toFixed(2)} Hz · v_wave = ${vWave.toFixed(1)} μm/s`
+            : `Sakaguchi–Kuramoto (model) · r = ${rOrder.toFixed(3)} · f_coll = ${fColl.toFixed(2)} Hz · v_wave = ${vWave.toFixed(1)} μm/s`;
+        }
+        const subText = findEl("tp-p02-sub-text");
+        if (subText) {
+          subText.textContent = isEs
+            ? `h_PCL = ${hPcl.toFixed(1)} μm · sólidos w = ${solids.toFixed(1)}% · K/K_c = ${kRatio.toFixed(2)} (α = π/6, λ_0 = 24 μm asumida)`
+            : `h_PCL = ${hPcl.toFixed(1)} μm · solids w = ${solids.toFixed(1)}% · K/K_c = ${kRatio.toFixed(2)} (α = π/6, λ_0 = 24 μm assumed)`;
+        }
+        if (effOut) syncSvgStageTelemetry("p02", effOut.textContent);
         return;
       }
       if (slug === "p03") {
@@ -4847,12 +5308,93 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p04") {
-        const cftr = v0;
-        const enac = v1;
-        if (atpOut) atpOut.textContent = `${cftr.toFixed(2)} x`;
-        if (vmOut) vmOut.textContent = `${enac.toFixed(2)} x`;
-        if (inlineAtp) inlineAtp.textContent = `CFTR factor = ${cftr.toFixed(2)}`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+        // Folio P.04 ideal 1:1 Donnan & de Gennes 9/4 two-gel algebraic teaching model
+        // (verified by skills/physics/p04/verify_p04_donnan_brush.py; not medical advice).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const gCl = Number.isFinite(raw0) ? Math.min(2.0, Math.max(0.0, raw0)) : 1.0;
+        const gNa = Number.isFinite(raw1) ? Math.min(3.0, Math.max(0.5, raw1)) : 1.0;
+        if (atpOut) atpOut.textContent = `${gCl.toFixed(1)} x`;
+        if (vmOut) vmOut.textContent = `${gNa.toFixed(1)} x`;
+        if (inlineAtp) inlineAtp.textContent = `g_Cl = ${gCl.toFixed(1)} x`;
+
+        const rtJMol = 8.314462618 * 310.0;
+        const cS = 150.0;
+        const h0Um = 7.0;
+        const cf0Mm = 8.4;
+        const jNet = 2.0 * gCl - 1.5 * gNa;
+        const wPct = 2.0 * Math.exp(0.3 * (0.5 - jNet));
+        const piMuc = 200.0 * Math.pow(wPct / 2.0, 2.25);
+        const piBrush0 = rtJMol * (Math.hypot(2.0 * cS, cf0Mm) - 2.0 * cS);
+        let hPcl = h0Um;
+        if (piMuc > piBrush0) {
+          const u = piMuc / rtJMol;
+          const cfEq = Math.sqrt(u * u + 4.0 * cS * u);
+          hPcl = cfEq > 0.0 ? Math.min(h0Um, h0Um * (cf0Mm / cfEq)) : h0Um;
+        }
+        const signJ = jNet >= 0.0 ? "+" : "−";
+        const jStr = `${signJ}${Math.abs(jNet).toFixed(2)}`;
+        const isAlert = hPcl < 3.5;
+        let regimeText;
+        if (hPcl >= 6.5) {
+          regimeText = isEs
+            ? "CEPILLO HIDRATADO (h_PCL ≥ 6.5 μm, MODELO)"
+            : "HYDRATED BRUSH (h_PCL ≥ 6.5 μm, MODEL)";
+        } else if (hPcl >= 3.5) {
+          regimeText = isEs
+            ? "COMPRESIÓN PARCIAL (3.5 ≤ h_PCL < 6.5 μm, MODELO)"
+            : "PARTIAL COMPRESSION (3.5 ≤ h_PCL < 6.5 μm, MODEL)";
+        } else {
+          regimeText = isEs
+            ? "COLAPSO OSMÓTICO (h_PCL < 3.5 μm, MODELO)"
+            : "OSMOTIC COLLAPSE (h_PCL < 3.5 μm, MODEL)";
+        }
+        if (effOut) {
+          effOut.textContent = isEs
+            ? `${hPcl.toFixed(2)} μm (Π_cepillo,0 = ${piBrush0.toFixed(1)} Pa, modelo)`
+            : `${hPcl.toFixed(2)} μm (Π_brush,0 = ${piBrush0.toFixed(1)} Pa, model)`;
+        }
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${piMuc.toFixed(1)} Pa (w = ${wPct.toFixed(2)}%, modelo)`
+            : `${piMuc.toFixed(1)} Pa (w = ${wPct.toFixed(2)}%, model)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${jStr} μEq/(cm²·h) (modelo)`
+            : `${jStr} μEq/(cm²·h) (model)`;
+        }
+        if (statusOut) statusOut.textContent = regimeText;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", isAlert ? "true" : "false");
+
+        const opDot = findEl("tp-p04-op-dot");
+        if (opDot) {
+          const wClamped = Math.max(0.5, Math.min(9.5, wPct));
+          const opX = 70.0 + ((wClamped - 0.5) / 9.0) * 540.0;
+          const loLog = Math.log10(20.0);
+          const hiLog = Math.log10(10000.0);
+          const lv = Math.log10(Math.max(20.0, Math.min(10000.0, piMuc)));
+          const opY = 180.0 - ((lv - loLog) / (hiLog - loLog)) * 148.0;
+          opDot.setAttribute("cx", opX.toFixed(1));
+          opDot.setAttribute("cy", opY.toFixed(1));
+          opDot.setAttribute("fill", isAlert ? "var(--tp-minium)" : (hPcl >= 6.5 ? "var(--tp-verdigris)" : "var(--tp-sienna)"));
+        }
+        const bannerText = findEl("tp-p04-banner-text");
+        if (bannerText) {
+          bannerText.textContent = isEs
+            ? `Cepillo de Donnan (modelo) · h_PCL = ${hPcl.toFixed(2)} μm · Π_muc = ${piMuc.toFixed(1)} Pa · J_net = ${jStr}`
+            : `Donnan Brush (model) · h_PCL = ${hPcl.toFixed(2)} μm · Π_muc = ${piMuc.toFixed(1)} Pa · J_net = ${jStr}`;
+        }
+        const subText = findEl("tp-p04-sub-text");
+        if (subText) {
+          subText.textContent = isEs
+            ? `Sólidos del modelo w = ${wPct.toFixed(2)}% · log Π_muc (20–10,000 Pa) · c_s = 150 mM, c_f0 = 8.40 mM`
+            : `Model mucus solids w = ${wPct.toFixed(2)}% · log Π_muc (20–10,000 Pa) · c_s = 150 mM, c_f0 = 8.40 mM`;
+        }
+        if (effOut) syncSvgStageTelemetry("p04", effOut.textContent);
         return;
       }
       if (slug === "p05") {
@@ -5152,8 +5694,15 @@ export function initPlateSolvers(scope = document) {
     };
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
+    const physLangRoot = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
+      new MutationObserver(() => {
+        const curPhysSlug = getActiveSlug();
+        if (curPhysSlug === "p02" || curPhysSlug === "p04") updatePhys();
+      }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
+    }
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

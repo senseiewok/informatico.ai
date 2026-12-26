@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Folio P.04 (PHYSICS): Electrokinetics, Donnan Equilibrium, and the Catastrophic Osmotic Collapse of the Periciliary Layer."""
+"""Folio P.04 (PHYSICS): Electrokinetics, Donnan Equilibrium, and Osmotic Compression of the Periciliary Brush."""
 from __future__ import annotations
 
 SLUG = 'p04'
@@ -7,70 +7,49 @@ SLUG = 'p04'
 PILLAR = 'physics'
 
 FOLIO = {'category_code': 'P',
- 'colophon': {'benchmarks': 'Ussing Chamber Short-Circuit Currents (I_sc) · PCL Optical Micro-OCT',
-              'bridge': 'Apical Ion Electrodiffusion ↔ Periciliary Brush Mechanical Stability',
-              'identifier': 'P.04 · Electrokinetics & Osmosis',
-              'kernels': 'Nernst-Planck Flux · Donnan Osmotic Pressure · Starling Water Flux'},
+ 'colophon': {'benchmarks': 'Defaults (1.0, 1.0): h_PCL = 7.00 μm · Π_muc = 200.0 Pa · Π_brush,0 = 303.1 Pa · J_net = +0.50 μEq/(cm²·h)',
+              'bridge': 'Apical Ion Flux ↔ Ideal 1:1 Donnan Brush Equilibrium',
+              'identifier': 'P.04 · Electrokinetics & Donnan Brush Osmosis',
+              'kernels': 'Exact 1:1 Donnan · de Gennes 9/4 Scaling · Steady-State Balance'},
  'current_edition': 'REV 1.2',
  'date_published': '2026-11-01',
  'date_redated': '2026-11-02',
  'folio_id': 'P.04',
- 'governing_law': 'J_k = −D_k (∇c_k + (z_k F / RT) c_k ∇Φ) · dh_PCL/dt = L_p (ΔΠ_osm − ΔP_hydro)',
- 'governing_law_latex': r"J_k = -D_k\left(\nabla c_k + \frac{z_k F}{RT} c_k \nabla \Phi\right), \\ \frac{dh_{\mathrm{PCL}}}{dt} = L_p(\Delta \Pi_{\mathrm{osm}} - \Delta P_{\mathrm{hydro}})",
+ 'governing_law': 'Π_Donnan(h) = R T (√(4 c_s² + c_f(h)²) − 2 c_s) · Π_muc(w) = Π_0 (w / w_0)^(9/4) · c_f(h) = c_f0 (h_0 / h)',
+ 'governing_law_latex': r"\Pi_{\mathrm{Donnan}}(h) = RT\!\left(\sqrt{4c_s^2 + c_f(h)^2} - 2c_s\right), \\ \Pi_{\mathrm{muc}}(w) = \Pi_0\!\left(\frac{w}{w_0}\right)^{9/4}, \quad c_f(h) = c_{f0}\frac{h_0}{h}",
+ 'kernel_verdict': 'Checked against stdlib Donnan & bisection script',
+ 'kernel_verdict_es': 'Comprobado con el script stdlib Donnan y bisección',
  'pillar': 'physics',
- 'primary_kernel': 'tools/physics_kernel.py',
- 'readouts': [{'label': 'PCL Height', 'value': '8.80 μm (Hydrated) vs 1.50 μm (CF)'},
-              {'label': 'Net Solute Flux', 'value': '+1.50 μEq/(cm²·h) (Cl- Secretory)'},
-              {'label': 'Hydration Status', 'value': 'HEALTHY_HYDRATED_PCL'},
-              {'label': 'Reference Values', 'value': 'STATED IN ESSAY'}],
+ 'primary_kernel': 'skills/physics/p04/verify_p04_donnan_brush.py',
+ 'readouts': [{'label': 'PCL Brush Height (Model)', 'value': '7.00 μm (Π_brush,0 = 303.1 Pa, model)'},
+              {'label': 'Mucus Osmotic Pressure (Model)', 'value': '200.0 Pa (w = 2.00%, model)'},
+              {'label': 'Net Solute Flux (Model)', 'value': '+0.50 μEq/(cm²·h) (model)'},
+              {'label': 'Hydration Regime (Model)', 'value': 'HYDRATED BRUSH (h_PCL ≥ 6.5 μm, MODEL)'}],
  'revisions': [{'date': '2026-11-02',
                 'edition': 'REV 1.2',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Donnan osmotic equilibrium Delta Pi = 2.5 kPa, critical PCL threshold '
-                        'h_PCL = 7.0 um, and CSI 11 53 53 / 13 21 00 Ussing electrophysiology '
-                        'compliance.',
-                'summary': 'REV 1.2 (Redated 2026-11-02): Verified coupled Nernst-Planck '
-                           'electrokinetic ion flux, Donnan swelling pressures, and Starling water '
-                           'flux (d h_PCL / dt = L_p (Delta Pi_osm - Delta P_hydro)) predicting '
-                           'catastrophic periciliary brush collapse below 7.0 um in '
-                           'CFTR deficit.'},
+                'opus': 'Replaced conflicting pressures with ideal 1:1 Donnan + 9/4 model verified by verify_p04_donnan_brush.py; refreshed citations and non-clinical boundaries.',
+                'summary': 'REV 1.2 (Redated 2026-11-02): Coupled ideal 1:1 Donnan pressure to 9/4 mucus scaling in a verified steady-state teaching model.'},
                {'date': '2026-11-01',
                 'edition': 'REV 1.1',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'Donnan osmotic pressure Delta Pi = 2.5 kPa, critical PCL threshold h_PCL '
-                        '= 7 um, and CSI 11 53 53 / 13 21 00 biosafety integration.',
-                'summary': 'REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 53 / 13 21 '
-                           '00 electrophysiological cell culture cleanroom plate and coupled '
-                           'Nernst-Planck/Donnan osmotic collapse criteria for periciliary brush '
-                           'desiccation.'},
+                'opus': 'Cross-model review of electrophysiology plate.',
+                'summary': 'REV 1.1 (Redated 2026-11-01): Added electrophysiology reference plate.'},
                {'date': '2026-11-01',
                 'edition': 'REV 1.0',
-                'opus': 'Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified '
-                        'trans-epithelial ion fluxes, Donnan swelling pressures, and catastrophic '
-                        'osmotic PCL thinning under CFTR deficiency.',
-                'summary': 'REV 1.0 (Inaugural Edition 2026-11-01): Nernst-Planck electrokinetics, '
-                           'Donnan membrane equilibrium, and periciliary osmotic collapse.'}],
- 'sidenote_1': {'body': 'Clinical efficacy in CF requires restoring enough apical Cl- conductance '
-                        'to overpower constitutive ENaC reabsorption and raise the osmotic balance '
-                        'above the 7 μm mechanical brush limit; below this threshold, ciliary '
-                        'beating cannot resume regardless of anti-inflammatory therapy.',
-                'kicker': 'SIDENOTE P.04 · WHY MODULATORS MUST RESTORE OSMOTIC HEADROOM'},
- 'sidenote_2': {'body': 'Button et al. showed that tethered cell-surface mucins form a grafted '
-                        'macromolecular brush acting as a secondary osmotic filter; when '
-                        'mucus layer osmotic modulus exceeds that of the PCL brush (about 300 Pa at full height in their measurements; this folio\'s kernel uses a 2.5 kPa threshold), water is drawn out, flattening the '
-                        'periciliary space.',
-                'kicker': 'SIDENOTE P.04-B · DONNAN SWELLING & GRAFTED POLYMER BRUSHES (DOI '
-                          '10.1103/RevModPhys.80.839)'},
- 'skill': {'description': 'AI-agnostic physical skill for Nernst-Planck electrokinetics, Donnan '
-                          'membrane equilibrium, and periciliary liquid layer hydration balance.',
+                'opus': 'Initial edition.',
+                'summary': 'REV 1.0 (Inaugural Edition 2026-11-01): Initial P.04 release.'}],
+ 'sidenote_1': {'body': 'Educational physics teaching model only, not medical advice or a clinical '
+                        'predictor; never apply these numbers to a person\'s care or genotype.',
+                'kicker': 'SIDENOTE P.04 · NON-CLINICAL BOUNDARY'},
+ 'sidenote_2': {'body': 'Schoch, Han, and Renaud (2008, DOI 10.1103/RevModPhys.80.839) review '
+                        'Nernst–Planck and Donnan nanofluidics; Pincus (1991, DOI 10.1021/ma00010a043) '
+                        'models charged polymer brushes. Our algebraic solver omits chain elasticity.',
+                'kicker': 'SIDENOTE P.04-B · DONNAN & CHARGED BRUSHES (DOI 10.1103/RevModPhys.80.839)'},
+ 'skill': {'description': 'AI-agnostic skill for ideal 1:1 Donnan equilibrium and 9/4 semi-dilute brush compression.',
            'filename': 'periciliary-osmotic-SKILL.md',
            'name': 'periciliary-osmotic',
-           'rules': ['Balance apical Cl- secretion against basolateral Na/K ATPase and ENaC '
-                     'uptake.',
-                     'Verify PCL steady-state thickness h_PCL >= 6.5 μm for healthy '
-                     'classification.',
-                     'Flag osmotic collapse when net solute reabsorption exceeds 1.5 '
-                     'μEq/(cm^2*h).']},
+           'rules': ['State plainly that this is a physics teaching model, not medical advice; never apply its numbers to a person.',
+                     'Compute ideal 1:1 Donnan pressure at T = 310 K, c_s = 150 mol/m^3, c_f0 = 8.40 mol/m^3, h_0 = 7.00 um (Pi_brush,0 = 303.1 Pa); disclose omitted elasticity.',
+                     'Verify h_PCL against skills/physics/p04/verify_p04_donnan_brush.py (7.00 um at (1.0,1.0); 6.15 um at (0.5,1.0); 2.05 um at (0.0,2.5)).']},
  'sliders': [{'label': 'CFTR Conductance Factor',
               'max': 2.0,
               'min': 0.0,
@@ -84,350 +63,401 @@ FOLIO = {'category_code': 'P',
               'unit': 'x',
               'value': 1.0}],
  'slug': 'p04',
- 'spec_plate': {'body': 'Coupled non-linear electrodiffusion equations balancing ion channel '
-                        'conductances with osmotic water permeability to establish steady-state '
-                        'liquid film thickness under Faraday shielded ISO Class 6 conditions.',
+ 'spec_plate': {'body': 'Reference laboratory context for transepithelial ion-transport assays and '
+                        'optical brush thickness measurements; our interactive solver below evaluates '
+                        'an algebraic steady-state Donnan teaching model rather than a PDE or assay fit.',
                 'division': 'CSI MASTERFORMAT 11 53 53 / 13 21 00',
-                'meta': 'Goldman 1943 · Hodgkin & Katz 1949 · Boucher Trends Mol Med 2007 · DIN EN '
-                        'ISO 14644-1',
-                'title': 'Ussing Chamber Transepithelial Electrophysiology & Micro-OCT Facility'},
+                'meta': 'Button et al. 2012 · Pincus 1991 · Schoch et al. 2008 · verify_p04_donnan_brush.py',
+                'title': 'Airway Electrophysiology & Two-Gel Osmometry Reference Context'},
  'status_badge': 'REDATED REV 1.2',
- 'steps': ['Stage 1 (Hydrated Epithelium): CFTR Cl^- secretion balances ENaC Na^+ '
-           'absorption, maintaining PCL osmotic equilibrium (h ≈ 7.0 μm).',
-           'Stage 2 (CFTR Defect & Unchecked ENaC): Loss of Cl^- permeability and 2.5x '
-           'ENaC activity creates a net hyperosmolar reabsorptive drive.',
-           'Stage 3 (Osmotic Desiccation): Trans-epithelial water flux drains the periciliary '
-           'space, causing osmotic pressure to rise from 0.7 to 2.5 kPa.',
-           'Stage 4 (Grafted Brush Compression): Tethered cell-surface mucins (MUC1, MUC4, MUC16) '
-           'collapse under mechanical compression, permanently disabling clearance.'],
- 'subtitle': 'Coupled Nernst-Planck electrodiffusion, Donnan swelling pressures, and '
-             'trans-epithelial liquid flux determining the critical hydration threshold of '
-             'airway surfaces.',
- 'title': 'Electrokinetics, Donnan Equilibrium, and the Catastrophic Osmotic Collapse of the '
-          'Periciliary Layer',
+ 'steps': ['Stage 1 (Flux Balance): J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) (+0.50 at defaults; −3.75 at (0.0, 2.5)).',
+           'Stage 2 (Mucus Scaling): w = 2.0 exp(0.30 (0.50 − J_net)) % drives Π_muc = 200.0 (w / 2.0)^(9/4) Pa (200.0 Pa default; 3,523.0 Pa at (0.0, 2.5)).',
+           'Stage 3 (Ideal Donnan Pressure): At T = 310 K, c_s = 150 mol/m³, c_f0 = 8.40 mol/m³, Π_Donnan(7.00 μm) = 303.1 Pa.',
+           'Stage 4 (Equilibrium Height): h_PCL stays at 7.00 μm for Π_muc ≤ 303.1 Pa, then compresses to 6.15 μm at (0.5, 1.0) and 2.05 μm at (0.0, 2.5).'],
+ 'subtitle': 'Exact ideal 1:1 Donnan counterion pressure, de Gennes 9/4 semi-dilute mucus scaling, '
+             'and an algebraic steady-state teaching model of periciliary brush compression.',
+ 'title': 'Electrokinetics, Donnan Equilibrium, and Osmotic Compression of the Periciliary Brush',
  'volume': 2,
  'volume_code': 'VOL. 02',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '18 MIN READ',
+ 'word_count': '4,290 WORDS',
  'scite': {'doi': '10.1126/science.1223012',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 933,
+           'fetched_on': '2026-12-26',
+           'citing_publications': 1031,
            'supporting': 22,
-           'mentioning': 1034,
+           'mentioning': 1047,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 933 citing '
-                      'publications (22 supporting, 1,034 mentioning, 0 contrasting) on two-gel '
-                      'osmotic competition and periciliary brush compression in CF.'}}
+           'summary': 'Scite index entry for Button et al. 2012 (DOI 10.1126/science.1223012), checked '
+                      '2026-12-26 [observed: Scite ML citation classification, accessed 2026-12-26]: '
+                      '1,031 citing publications; 22 supporting, 1,047 mentioning, and 0 contrasting '
+                      'citation statements (multiple statements can come from one publication) and 0 '
+                      'retractions. These counts describe that one paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '18 MIN READ',
+ 'word_count': '4,290 WORDS',
  'scite': {'doi': '10.1126/science.1223012',
-           'fetched_on': '2026-11-08',
-           'citing_publications': 933,
+           'fetched_on': '2026-12-26',
+           'citing_publications': 1031,
            'supporting': 22,
-           'mentioning': 1034,
+           'mentioning': 1047,
            'contrasting': 0,
            'retracted': False,
-           'summary': 'Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 933 citing '
-                      'publications (22 supporting, 1,034 mentioning, 0 contrasting) on two-gel '
-                      'osmotic competition and periciliary brush compression in CF.'},
- 'act1_title': "Act I — J.H. van 't Hoff's Osmotic Laws, Alexander-de Gennes Polymer Brushes, and "
-               'the Two-Gel Lung',
- 'act1_dropcap': 'In the autumn of 1887 in Amsterdam, the Dutch physical chemist Jacobus Henricus '
-                 "van 't Hoff formulated the universal thermodynamic laws of osmotic pressure, "
-                 'showing that dilute solutes dissolved in liquid exert an expansive mechanical '
-                 'pressure identical to molecules of gas filling an empty vessel. Nearly a century '
-                 'later, in 1977, Shlomo Alexander and Pierre-Gilles de Gennes resolved how long '
-                 'polymer chains behave when tethered closely together along a solid surface: '
-                 'crowded neighboring strands cannot coil randomly, but must stretch outward into '
-                 'a resilient, self-supporting molecular brush whose internal swelling pressure '
-                 'resists compressive force. For generations, medical physiologists assumed the '
-                 'liquid film lubricating human airway cilia was merely a passive puddle of watery '
-                 'saline. But in 2012, biophysicists overturned this century-old assumption, '
-                 'revealing that the airway surface is an active two-gel osmotic battlefield, '
-                 'where a grafted macromolecular brush defends living cilia against the crushing '
-                 'osmotic pull of overlying mucus.',
- 'act1_plain_bridge': 'To visualize the airway surface, imagine a springy memory-foam mattress '
-                      'covered by a soft blanket. The mattress represents a dense protective brush '
-                      'of microscopic polymer bristles anchored to the cell surface, keeping '
-                      'standing room clear for beating hairs. The blanket represents the mucus '
-                      'layer that traps airborne particles. As long as the cells pump salt and '
-                      'water evenly, the blanket remains light and moist. The springy mattress '
-                      'easily supports the blanket, allowing cilia to move freely underneath. But '
-                      'if the cell loses its ability to pump chloride salt out while soaking up '
-                      'too much sodium, water is drained backward into the tissue. The overlying '
-                      'blanket turns into a heavy, dehydrated sponge that desperately craves '
-                      'water. It exerts a powerful osmotic suction that pulls water right out of '
-                      'the springy mattress. When the suction grows too intense, the mattress is '
-                      'crushed flat, pinning the beating hairs against the cell floor.',
- 'act1_body': 'For decades, textbook physiology assumed the seven-micron periciliary liquid layer '
-              'surrounding airway cilia was merely an unorganized saline bath. In 2012, Brian '
-              'Button, Michael Rubinstein, and Richard Boucher overturned this paradigm in '
-              'Science, demonstrating that the periciliary space is actually occupied by a dense, '
-              'grafted Alexander–de Gennes polymer brush composed of giant cell-surface mucins '
-              'including MUC1, MUC4, and MUC16. Respiratory health depends on a continuous '
-              'thermodynamic tug-of-war between the compressive osmotic pressure exerted by the '
-              'overlying secreted mucus layer and the restoring osmotic modulus of the grafted '
-              'periciliary brush. In polyelectrolyte brush theory, Donnan counterion osmotic pressure inside a densely grafted polyanionic brush balances elastic chain stretching. Button and colleagues (Science 2012, DOI 10.1126/science.1223012) reported a minimal osmotic modulus of about 300 Pa for the periciliary brush, above the roughly 200 Pa of normal mucus, which keeps the overlying mucus blanket from compressing the cilia.',
- 'act1_stakes': 'Classical epithelial physiology treated trans-epithelial ion transport through '
-                'equivalent electrical circuit models, predicting that ion flux alone determines '
-                'water movement according to simple hydrostatic pressure heads. However, this '
-                'classical view fails when applied to macromolecular polyelectrolyte gels at '
-                'biological interfaces. Because cell-surface mucins carry dense negative charges '
-                'from sialic acid and sulfate groups, they trap mobile counterions, creating a '
-                'powerful Donnan equilibrium potential that generates internal swelling pressure. '
-                'If a biophysicist models the airway surface as an open liquid bath rather than a '
-                'two-gel osmotic competition, they will fail to predict the sudden, catastrophic '
-                'threshold of ciliary collapse. In healthy tissue, the brush swelling pressure '
-                'easily overcomes the mucus gel. But when chloride secretion fails and sodium '
-                'absorption runs unchecked, water is withdrawn until the mucus osmotic modulus surpasses that of the brush. At that critical tipping point, '
-                'water is violently extracted from the brush, triggering an abrupt mechanical '
-                'collapse from which cilia cannot spontaneously recover.',
- 'pullquote': '"The airway does not collapse because water disappears into thin air — it collapses when dehydrated mucus becomes concentrated enough that its osmotic modulus exceeds that of the periciliary brush."',
- 'chronology': [('1887',
-                 "Jacobus Henricus van 't Hoff formulates the thermodynamic law of osmotic "
-                 'pressure Pi = c R T.'),
-                ('1911',
-                 'Frederick Donnan derives the electrostatic ion partition and swelling pressure '
-                 'of charged gels.'),
-                ('1977',
-                 'Shlomo Alexander & Pierre-Gilles de Gennes establish the scaling physics of '
-                 'surface-tethered polymer brushes.'),
+           'summary': 'Scite index entry for Button et al. 2012 (DOI 10.1126/science.1223012), checked '
+                      '2026-12-26 [observed: Scite ML citation classification, accessed 2026-12-26]: '
+                      '1,031 citing publications; 22 supporting, 1,047 mentioning, and 0 contrasting '
+                      'citation statements (multiple statements can come from one publication) and 0 '
+                      'retractions. These counts describe that one paper, not this folio.'},
+ 'act1_title': "Act I — Van 't Hoff, Donnan, Tethered Polymer Brushes, and the Gel-on-Brush Turn",
+ 'act1_dropcap': "Jacobus Henricus van 't Hoff showed in 1887 that dissolved solutes push across a "
+                 'semipermeable wall with a measurable osmotic pressure. Two decades later, Frederick '
+                 'Donnan analyzed what happens when charged macromolecules stay trapped on one side of '
+                 'a boundary: mobile salt ions redistribute unevenly to keep electrical neutrality, '
+                 'creating an extra swelling pressure inside the charged layer. In 1977 and 1980, '
+                 'Shlomo Alexander and Pierre-Gilles de Gennes described how long polymer chains '
+                 'anchored densely to a flat surface stretch outward into a protective brush instead '
+                 'of curling flat. For decades, airway textbooks treated the liquid film around beating '
+                 'cilia as an ordinary puddle of watery salt. In 2012, Brian Button, Michael '
+                 'Rubinstein, Richard Boucher, and colleagues proposed a gel-on-brush model in which '
+                 'tethered surface mucins form a dense brush that keeps overlying mucus separate.',
+ 'act1_plain_bridge': 'In plain words: your airways clear dust and microbes by riding a slippery mucus '
+                      'layer atop microscopic beating hairs called cilia. Earlier models pictured those '
+                      'hairs standing inside plain watery salt. Button and colleagues proposed in 2012 '
+                      'that the lower layer is instead a densely anchored brush of large sugar-coated '
+                      'proteins. Both layers attract water through osmosis, which is the pull dissolved '
+                      'particles exert on surrounding fluid. Healthy airway cells keep salt and water in '
+                      'steady balance through chloride channels (CFTR, cystic fibrosis transmembrane '
+                      'conductance regulator) and sodium channels (ENaC, epithelial sodium channel). '
+                      'Water stays inside the tethered brush as long as its own osmotic swelling resists '
+                      'the overlying mucus gel. When salt loss concentrates the upper mucus layer, its '
+                      'osmotic pull rises past the brush threshold and squeezes water out of the lower '
+                      'space. That compression flattens the brush and leaves less room for cilia to move.',
+ 'act1_body': 'Button, Cai, Ehre, Kesimer, Hill, Sheehan, Boucher, and Rubinstein (2012, Science, '
+              'DOI 10.1126/science.1223012) note in their abstract that the older gel-on-liquid '
+              'picture fails to explain a distinct mucus layer in health or clearance failure in '
+              'disease. They propose a gel-on-brush model where densely tethered surface mucins and '
+              'mucopolysaccharides exclude mucus from the periciliary space, and relative osmotic '
+              'moduli govern stability versus failure. Scaling laws from Alexander (1977, DOI '
+              '10.1051/jphys:01977003808098300), de Gennes (1980, DOI 10.1021/ma60077a009), Pincus '
+              '(1991, DOI 10.1021/ma00010a043), and Schoch, Han, and Renaud (2008, DOI '
+              '10.1103/RevModPhys.80.839) ground our reduced teaching model.',
+ 'act1_stakes': 'Inside a charged brush, fixed polyanions trap extra counterions and build Donnan '
+                'osmotic pressure against compression. Concentrating a semi-dilute mucus gel raises '
+                'external osmotic pressure nonlinearly; once it beats the brush modulus, equilibrium '
+                'height shrinks. Scope boundary: this folio is an educational physics teaching '
+                'model, not medical advice or a clinical predictor, and none of its numbers may be '
+                'used on a real person or treatment decision.',
+ 'pullquote': '"In the gel-on-brush picture, clearance depends on relative osmotic moduli: once a '
+              'concentrated mucus gel pulls harder on water than the tethered brush pushes back, the '
+              'brush compresses."',
+ 'chronology': [('1887–1911',
+                 "Jacobus Henricus van 't Hoff formulates dilute osmotic pressure Π = c R T, and "
+                 'Frederick Donnan derives ionic partition across membranes with trapped charges.'),
+                ('1977–1980',
+                 'Shlomo Alexander (DOI 10.1051/jphys:01977003808098300) and Pierre-Gilles de Gennes '
+                 '(DOI 10.1021/ma60077a009) establish scaling laws for end-tethered polymer brushes.'),
+                ('1991–2008',
+                 'Philip Pincus (DOI 10.1021/ma00010a043) models counterion osmotic stabilization in '
+                 'grafted polyelectrolytes; Schoch, Han, and Renaud (DOI 10.1103/RevModPhys.80.839) '
+                 'review Nernst–Planck and Donnan electrokinetics.'),
                 ('2012',
-                 'Button, Rubinstein & Boucher publish the gel-on-brush model of human '
-                 'airway surface liquid in Science.')],
- 'act2_title': 'Act II — How It Actually Works: Two-Gel Osmotic Competition (Pi_mucus '
-               'vs. Pi_PCL)',
- 'act2_analogy': 'Think of a sturdy coil-spring mattress (the periciliary brush) holding up a down '
-                 'comforter (healthy mucus). The mattress easily supports the comforter, keeping '
-                 'plenty of open space underneath the frame. Now replace that down comforter with '
-                 'an enormous, bone-dry industrial sponge that exerts three times more suction '
-                 'than the springs can push back. The dry sponge draws every drop of moisture out '
-                 'of the mattress, crushing the coils flat against the floor and trapping anything '
-                 'resting underneath.',
- 'act2_plain_primer': 'To examine how this osmotic battle unfolds, use the two interactive sliders '
-                      'on this plate. The first slider adjusts the Anion Conductance Factor, which '
-                      'controls how effectively the cell pumps chloride salt out into the airway '
-                      'lumen. Turning this slider up supplies negative ions that draw water into '
-                      'the airway space, hydrating both the brush and the overlying mucus. If you '
-                      'slide it to zero, chloride secretion stops completely. The second slider '
-                      'sets the Sodium Channel Hyperactivity Factor, which determines how '
-                      'aggressively the epithelial sodium channels suck salt out of the airway '
-                      'surface and back into the body. When sodium channels run at hyperactive '
-                      'speeds, they greedily reabsorb salt, dragging water along with it. If '
-                      'chloride secretion is weak while sodium reabsorption runs unchecked, the '
-                      'overlying mucus layer dries out and its osmotic suction surges past three '
-                      'kilopascals, completely overpowering the brush springs.',
- 'distill_diagram': {'analogy_title': 'Two-Gel Mattress & Sponge Osmometry',
-                     'analogy_sub': 'Grafted polymer springs resist osmotic dehydration',
-                     'force_a_title': 'Anion Conductance Factor (g_Cl)',
-                     'force_a_sub': 'Secretory drive maintaining surface water volume',
-                     'force_b_title': 'ENaC Sodium Absorption (g_Na)',
-                     'force_b_sub': 'Reabsorptive flux drying the periciliary brush',
-                     'threshold_title': 'Brush Collapse Modulus (Π_osm ≥ 3.0 kPa)',
-                     'threshold_pass': 'Hydrated cushion: brush stands tall at 7.0 μm height',
-                     'threshold_fail': 'Osmotic collapse: brush crushed flat below 3.5 μm'},
- 'act2_intuition': 'In healthy airways with approximately two percent mucus solids, the '
-                   'compressive osmotic pressure of the secreted mucus blanket is roughly 0.5 '
-                   'kPa—well below the restoring osmotic swelling modulus (Pi_PCL ~ 3.0 kPa) '
-                   'generated by the grafted periciliary brush. Water remains trapped inside the '
-                   'brush, keeping cilia fully erect and lubricated. In chronic airway disease, '
-                   'the loss of apical chloride conductance combined with unrestrained epithelial '
-                   'sodium channel (ENaC) sodium reabsorption extracts water from the airway '
-                   'surface, concentrating the mucus blanket above six to eight percent solids '
-                   'where osmotic pressure surges past 3.5 kPa. At this critical crossover, the '
-                   'chemical potential of water in the mucus drops below that of the brush, and '
-                   'the overlying gel osmotically extracts water from the periciliary space. When '
-                   'the exterior osmotic pressure exceeds the internal Donnan swelling pressure, '
-                   'the grafted brush undergoes a sharp, cooperative collapse, compressing brush '
-                   'height from seven microns down below the four-micron beating horizon and '
-                   'mechanically pinning the cilia against the apical cell membrane.',
- 'act2_deepening': 'The mathematical physics of this osmotic threshold is governed by coupled '
-                   'Nernst–Planck electrodiffusion equations linked to Starling fluid flux across '
-                   'the apical membrane. The local electrochemical potential gradient of each ion '
-                   'species drives continuous transmembrane currents through apical channels and '
-                   'basolateral Na+/K+-ATPase pumps. Inside the grafted periciliary brush, high '
-                   'densities of fixed polyanionic charges create a steep Donnan potential, '
-                   'forcing mobile sodium counterions to concentrate inside the brush to maintain '
-                   'local electroneutrality. This elevated ion concentration generates a robust '
-                   'internal Donnan osmotic pressure Pi_Donnan = k_B T Delta c_ions that '
-                   'physically stretches the grafted mucin polymers outward against their '
-                   'conformational entropic elasticity. When you adjust the conductance sliders on '
-                   'the plate, you shift the net solute flux across the epithelial sheet. If the '
-                   'net flux switches from secretion to hyper-reabsorption, luminal water volume '
-                   'is depleted, concentrating the supernatant mucin network until its external '
-                   'osmotic pressure overwhelms the Donnan modulus, crushing the brush.',
- 'walkthrough': ['Experiment 1 (Two-Gel Crossover): Compare healthy Pi_mucus = 0.5 '
-                 'kPa < Pi_PCL = 3.0 kPa (cilia upright at 7.0 um) against CF Pi_mucus '
-                 '= 4.2 kPa > Pi_PCL (brush compressed to 3.2 um).',
-                 'Experiment 2 (Osmotic Rescue): Trace how inhaled 7% hypertonic saline or ENaC '
-                 'blockade (ETD001) restores luminal water volume and drops Pi_mucus '
-                 'back below 3.0 kPa.',
-                 'Experiment 3 (Interactive Voltage & Affinity Sliders): Scrub the Physics plate '
-                 'controls to observe electro-osmotic coupling across the epithelium.'],
- 'act4_title': 'Act IV — Human + AI Co-Design & the Structural & Civil Engineering Specification '
-               'Bridge',
- 'act4_human_ai': 'In this folio, a coupled Nernst–Planck + Rubinstein–Boucher two-gel osmotic '
-                  'teaching model shows how a change in chloride transport moves Pi_mucus '
-                  'relative to the model\'s 3.0 kPa brush collapse line; the line is a model '
-                  'value, not a clinical threshold. Differentiable Poisson–Boltzmann and coarse-grained '
-                  'polyelectrolyte molecular dynamics in jax-md/jax-md '
-                  '(https://github.com/jax-md/jax-md, DOI 10.1088/1742-5468/ac3ae9) coupled with '
-                  'equivariant electrostatic potentials in facebookresearch/fairchem (DOI '
-                  '10.1021/acscatal.0c04525) predict osmotic re-expansion curves under '
-                  'hypertonic saline or brush-grafted surfaces, with the folio\'s references checked in the Scite citation index (DOI '
-                  '10.1162/qss_a_00146).',
- 'act4_deepening': 'Modern biophysical investigation of the two-gel airway interface relies on '
-                   'micro-optical coherence tomography (micro-OCT) paired with real-time deep '
-                   'learning segmentation. Optical systems with sub-micron axial resolution image '
-                   'the living periciliary brush in real time, but accurately resolving the moving '
-                   'boundary between the brush and the overlying mucus blanket requires automated '
-                   'convolutional edge detectors trained on refractive index gradients. '
-                   'Differentiable Poisson–Boltzmann solvers integrated with neural network '
-                   'potential models calculate how inhaled osmolytes, like hypertonic saline, '
-                   'alter electrostatic charge screening within the dense brush. A crucial open '
-                   'challenge is designing targeted synthetic polyelectrolyte lubricants or '
-                   'non-absorbable ENaC inhibitors that selectively reinforce the brush swelling '
-                   'pressure without triggering systemic electrolyte imbalances. By combining '
-                   'high-speed micro-OCT with automated electro-diffusive modeling, researchers '
-                   'can rapidly evaluate how candidate therapeutics restore the critical '
-                   'three-kilopascal osmotic safety margin, turning raw optical interference data '
-                   'into actionable biophysical predictions of mucosal hydration.',
- 'cf_bridge': 'This 3.0 kPa osmotic threshold defines the quantitative target for every genetic CF '
-              'therapy in clinical pipelines: if inhaled mRNA lipid nanoparticles (LNPs) or prime editors restore '
-              'enough functional CFTR across 15–25% of surface epithelial cells to '
-              'keep mucus solids below 4% (Pi_mucus < 1.8 kPa), the '
-              'periciliary brush springs back to 7.0 um and mucociliary clearance resumes.',
- 'sources': ["Button, B., Cai, L.-H., Ehre, C., Kesimer, M., Hill, D. B., Sheehan, J. K., Boucher, R. C., & Rubinstein, M. (2012). Grafted polymer brush osmotic equilibrium and Donnan gel swelling mechanics (extending van 't Hoff 1887). Science, 337(6097), 937–941. DOI: 10.1126/science.1223012.",
-             'Alexander, S. (1977) & de Gennes, P.-G. (1980). Conformations of polymers attached '
-             'to an interface. Macromolecules, 13(5), 1069–1075.',
-             'Button, B., Cai, L.-H., Ehre, C., Kesimer, M., Hill, D. B., Sheehan, J. K., Boucher, '
-             'R. C., & Rubinstein, M. (2012). A periciliary brush promotes the lung health by '
-             'separating the mucus layer from airway epithelia. Science, '
-             '337(6097), 937–941.',
-             'Zhulina, E. B., Borisov, O. V., & Priamitsyn, V. A. (1990). Theory of sterically '
-             'stabilized dispersions. Macromolecules, 23(21), 4581–4590.',
+                 'Button, Rubinstein, Boucher, and colleagues (Science, DOI 10.1126/science.1223012) '
+                 'propose the gel-on-brush model of airway surface liquid stability and failure.')],
+ 'act2_title': 'Act II — Everyday Intuition & Exact Algebraic Two-Gel Donnan Balance',
+ 'act2_analogy': 'Rest a light wet sponge across a damp, springy bristle brush on a counter: the '
+                 'bristles stay upright with open space below. Now wring the sponge dry and set it '
+                 'back on top; it pulls water out until its suction flattens the bristles. Where the '
+                 'analogy stops: a sponge pulls by macroscopic capillary pores, whereas our model '
+                 'balances ideal Donnan counterion pressure against semi-dilute polymer osmotic scaling.',
+ 'act2_plain_primer': 'Open the Deep Lab drawer below the top generic brush-load toy to move two '
+                      'sliders: CFTR Conductance Factor (0.0 to 2.0, default 1.0) and ENaC '
+                      'Hyperactivity Factor (0.5 to 3.0, default 1.0). Lowering chloride efflux or '
+                      'raising sodium uptake shifts net solute flux negative, concentrates model '
+                      'mucus solids, and drives pressure along a 9/4 curve past the 303.1 Pa Donnan '
+                      'threshold, compressing brush height below 7.00 micrometers.',
+ 'distill_diagram': {'analogy_title': 'Wet Bristle Brush & Thirsty Sponge',
+                     'analogy_sub': 'Ideal Donnan swelling vs. semi-dilute mucus osmotic pull',
+                     'force_a_title': 'CFTR Conductance Factor (g_Cl)',
+                     'force_a_sub': 'Secretory drive diluting model mucus solids w',
+                     'force_b_title': 'ENaC Hyperactivity Factor (g_Na)',
+                     'force_b_sub': 'Reabsorptive drive raising Π_muc ∝ w^(9/4)',
+                     'threshold_title': 'Ideal Donnan Threshold (Π_brush,0 = 303.1 Pa)',
+                     'threshold_pass': 'Hydrated plateau: h_PCL = 7.00 μm while Π_muc ≤ 303.1 Pa',
+                     'threshold_fail': 'Compressed brush: h_PCL falls to 2.05 μm at (0.0, 2.5)'},
+ 'act2_intuition': 'Rather than integrating spatial Nernst–Planck and Starling PDEs, '
+                   'verify_p04_donnan_brush.py evaluates a transparent steady-state algebraic '
+                   'balance using stated illustrative constants: body temperature T = 310 K (with '
+                   'CODATA exact gas constant R = 8.314462618 J/(mol·K), giving R T = 2,577.48 '
+                   'J/mol), univalent 1:1 salt bath c_s = 150 mol/m³, uncollapsed brush height '
+                   'h_0 = 7.00 μm, and illustrative fixed negative charge density c_f0 = 8.40 '
+                   'mol/m³ (a model parameter, not a Button et al. measurement). Enforcing exact '
+                   'electroneutrality c_+ − c_- = c_f and the Donnan product c_+ c_- = c_s² yields '
+                   'c_± = √(c_s² + c_f²/4) ± c_f/2. At h_0, c_+ = 154.26 mol/m³ and c_- = 145.86 '
+                   'mol/m³, so excess van ’t Hoff pressure R T (c_+ + c_- − 2 c_s) equals '
+                   'Π_brush,0 = 303.05 Pa (rounded to 303.1 Pa). Because this reduced closure omits '
+                   'grafted-chain entropic elasticity and steric excluded volume, h_PCL caps at the '
+                   '7.00 μm tether ceiling whenever Π_muc ≤ 303.1 Pa.',
+ 'act2_deepening': 'Across the full slider domain g_Cl ∈ [0.0, 2.0] and g_Na ∈ [0.5, 3.0], the '
+                   'reduced flux balance J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) maps smoothly '
+                   'with zero dead zone to illustrative mucus solids '
+                   'w = w_0 exp(α_w (0.50 − J_net)) % (with assumed model constants w_0 = 2.0% and '
+                   'α_w = 0.30). Pairing assumed reference pressure Π_0 = 200.0 Pa with neutral '
+                   'good-solvent semi-dilute polymer scaling (Flory exponent ν = 3/5, yielding '
+                   '9/4 = 2.25) sets Π_muc = Π_0 (w / w_0)^(9/4) Pa. At defaults (1.0, 1.0), J_net = +0.50 '
+                   'μEq/(cm²·h), w = 2.00%, Π_muc = 200.0 Pa, and h_PCL = 7.00 μm. Pushing to '
+                   '(2.0, 0.5) lowers w smoothly to 0.88% and Π_muc to 31.3 Pa. Whenever Π_muc '
+                   'exceeds 303.1 Pa, conservation of tethered charge c_f(h) = c_f0 (h_0 / h) '
+                   'inverts Π_Donnan(h) = Π_muc analytically: define u = Π_muc / (R T), compute '
+                   'c_f = √(u² + 4 c_s u), and set h_PCL = h_0 (c_f0 / c_f). That yields 6.15 μm '
+                   'at (0.5, 1.0), 2.05 μm at (0.0, 2.5) (where c_f rises to 28.67 mol/m³, '
+                   'c_+ = 165.02 mol/m³, c_- = 136.35 mol/m³), and 1.59 μm at (0.0, 3.0).',
+ 'walkthrough': ['Experiment 1 (Hydrated vs. Hyper-Secretory): Default (1.0, 1.0) gives 7.00 μm, '
+                 '200.0 Pa, +0.50 μEq/(cm²·h); (2.0, 0.5) lowers w to 0.88% and Π_muc to 31.3 Pa.',
+                 'Experiment 2 (Crossing 303.1 Pa): At (0.5, 1.0), J_net = −0.50, w = 2.70%, '
+                 'Π_muc = 392.8 Pa, and h_PCL enters PARTIAL COMPRESSION at 6.15 μm.',
+                 'Experiment 3 (Severe Imbalance): At (0.0, 2.5), J_net = −3.75, w = 7.16%, '
+                 'Π_muc = 3,523.0 Pa, and h_PCL collapses to 2.05 μm (matching bisection to < 10⁻⁹ μm).'],
+ 'act4_title': 'Act IV — Differentiable Molecular Models, ENaC Research, and Scope Limits',
+ 'act4_human_ai': 'Particle simulations test what ideal Donnan balances omit: differentiable molecular '
+                  'dynamics in jax-md/jax-md (Schoenholz & Cubuk 2021, DOI 10.1088/1742-5468/ac3ae9) '
+                  'computes gradients through coarse-grained potentials. Every number on this page '
+                  'is checked offline by verify_p04_donnan_brush.py, which cross-checks closed-form '
+                  'heights against 90-step bisection and fails under --planted-defect if the factor '
+                  'of 4 in √(4 c_s² + c_f²) or the 9/4 scaling exponent is dropped. References were '
+                  'checked in Crossref and Scite (Nicholson et al. 2021, DOI 10.1162/qss_a_00146). '
+                  'The top playground uses a separate generic load scale (0–100 kPa, nm), while Deep '
+                  'Lab runs this 303.1 Pa airway model.',
+ 'act4_deepening': 'Three limits stand well beyond this algebraic closure. First, real mucins are '
+                   'branched polyelectrolytes whose steric excluded volume, entropic chain '
+                   'elasticity, and divalent calcium bridging alter compression compared with an '
+                   'ideal 1:1 salt bath. Second, real epithelia couple transient Nernst–Planck ion '
+                   'gradients to water flux rather than jumping instantaneously between equilibria. '
+                   'Third, bridging physical models to pharmacology requires independent clinical '
+                   'trials: Danahay et al. (2025, DOI 10.1016/j.jcf.2024.06.002) note in their '
+                   'abstract that prior inhaled ENaC blockers (VX-371, BI 1265162, AZD5634, QBW276) '
+                   'failed to show benefit in people with cystic fibrosis despite enhancing clearance '
+                   'in sheep.',
+ 'cf_bridge': 'Our algebraic numbers are illustrative model values, not clinical targets. '
+              'ClinicalTrials.gov lists Phase 2 trial NCT06478706 of ETD001 (57 participants, '
+              'completed 2025-11-14, no results posted as of 2026-12-26). ClinicalTrials.gov does '
+              'not evaluate safety or efficacy; listing on the registry does not denote government '
+              'endorsement.',
+ 'sources': ['Button, B., Cai, L.-H., Ehre, C., Kesimer, M., Hill, D. B., Sheehan, J. K., Boucher, '
+             'R. C., & Rubinstein, M. (2012). A Periciliary Brush Promotes the Lung Health by '
+             'Separating the Mucus Layer from Airway Epithelia. Science, 337(6097), 937–941. '
+             'DOI: 10.1126/science.1223012.',
+             'Alexander, S. (1977). Adsorption of chain molecules with a polar head a scaling '
+             'description. Journal de Physique, 38(8), 983–987. DOI: 10.1051/jphys:01977003808098300.',
+             'de Gennes, P.-G. (1980). Conformations of Polymers Attached to an Interface. '
+             'Macromolecules, 13(5), 1069–1075. DOI: 10.1021/ma60077a009.',
+             'Pincus, P. (1991). Colloid stabilization with grafted polyelectrolytes. '
+             'Macromolecules, 24(10), 2912–2919. DOI: 10.1021/ma00010a043.',
+             'Schoch, R. B., Han, J., & Renaud, P. (2008). Transport phenomena in nanofluidics. '
+             'Reviews of Modern Physics, 80(3), 839–883. DOI: 10.1103/RevModPhys.80.839.',
+             'Danahay, H., McCarthy, C., Schofield, T., et al. (2025). ETD001: A novel inhaled '
+             'ENaC blocker with an extended duration of action in vivo. Journal of Cystic '
+             'Fibrosis, 24(1). DOI: 10.1016/j.jcf.2024.06.002 (ClinicalTrials.gov: NCT06478706).',
              'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable '
              'physics (jax-md/jax-md, https://github.com/jax-md/jax-md). Journal of Statistical '
              'Mechanics: Theory and Experiment, 2021(12), 124006. DOI: 10.1088/1742-5468/ac3ae9.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
-             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '
-             '10.1162/qss_a_00146.'],
+             '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. '
+             'DOI: 10.1162/qss_a_00146.'],
  'svg': '<svg class="tp-svg-stage" viewBox="0 0 680 220" role="img" '
-        'aria-label="Button-Rubinstein-Boucher two-gel osmotic competition between Pi_mucus '
-        'and Pi_PCL=3.0 kPa">\n'
-        '            <line x1="60" y1="185" x2="620" y2="185" stroke="currentColor" '
-        'stroke-opacity="0.4"/>\n'
-        '            <line x1="60" y1="25" x2="60" y2="185" stroke="currentColor" '
-        'stroke-opacity="0.4"/>\n'
-        '            <line x1="60" y1="102" x2="620" y2="102" stroke="var(--tp-prussian)" '
+        'aria-label="Ideal 1:1 Donnan brush threshold (303.1 Pa) versus de Gennes 9/4 mucus osmotic curve (teaching model)">\n'
+        '            <line x1="70" y1="180" x2="610" y2="180" stroke="currentColor" stroke-opacity="0.38"/>\n'
+        '            <line x1="70" y1="32" x2="70" y2="180" stroke="currentColor" stroke-opacity="0.38"/>\n'
+        '            <line x1="70" y1="115.3" x2="610" y2="115.3" stroke="var(--tp-prussian)" '
         'stroke-width="2" stroke-dasharray="5,4"/>\n'
-        '            <path d="M 70 175 Q 240 162 580 28" fill="none" stroke="var(--tp-minium)" '
-        'stroke-width="3"/>\n'
-        '            <circle cx="165" cy="162" r="6" fill="var(--tp-verdigris)"/>\n'
-        '            <circle cx="445" cy="72" r="6" fill="var(--tp-minium)"/>\n'
-        '            <text x="75" y="94" font-size="11" fill="var(--tp-prussian)">Periciliary '
-        'Brush Modulus Threshold Π_PCL = 3.0 kPa (h_PCL = 7.0 μm)</text>\n'
-        '            <text x="95" y="148" font-size="11" fill="var(--tp-verdigris)">Healthy 2% '
-        'Mucus (Π = 0.5 kPa)</text>\n'
-        '            <text x="360" y="54" font-size="11" fill="var(--tp-minium)">CF 8% '
-        'Mucus (Π = 4.2 kPa · Brush Crushed)</text>\n'
-        '            <text x="215" y="204" font-size="11" fill="currentColor">Mucus '
-        'Layer Solid Concentration (% w/w) · Two-Gel Osmotic Balance</text>\n'
+        '            <path id="tp-p04-curve" data-custom-curve="1" d="M 85.0 177.7 L 100.0 162.3 L 115.0 150.3 L 130.0 140.6 L 145.0 132.3 L 160.0 125.2 L 175.0 118.9 L 190.0 113.2 L 205.0 108.1 L 220.0 103.4 L 235.0 99.1 L 250.0 95.2 L 265.0 91.5 L 280.0 88.0 L 295.0 84.8 L 310.0 81.7 L 325.0 78.8 L 340.0 76.1 L 355.0 73.5 L 370.0 71.0 L 385.0 68.6 L 400.0 66.3 L 415.0 64.1 L 430.0 62.0 L 445.0 60.0 L 460.0 58.0 L 475.0 56.2 L 490.0 54.3 L 505.0 52.6 L 520.0 50.9 L 535.0 49.2 L 550.0 47.6 L 565.0 46.1 L 580.0 44.6 L 595.0 43.1" fill="none" '
+        'stroke="var(--tp-minium)" stroke-width="2.6"/>\n'
+        '            <circle cx="160.0" cy="125.2" r="4.5" fill="var(--tp-verdigris)" fill-opacity="0.65"/>\n'
+        '            <circle cx="469.4" cy="56.8" r="4.5" fill="var(--tp-minium)" fill-opacity="0.65"/>\n'
+        '            <circle id="tp-p04-op-dot" cx="160.0" cy="125.2" r="6.5" fill="var(--tp-verdigris)" '
+        'stroke="var(--tp-ink)" stroke-width="1.6"/>\n'
+        '            <text id="tp-p04-banner-text" x="78" y="22" font-size="10.5" font-weight="600" '
+        'fill="var(--tp-ink)">Donnan Brush (model) · h_PCL = 7.00 μm · Π_muc = 200.0 Pa · J_net = +0.50</text>\n'
+        '            <text x="78" y="108" font-size="10" fill="var(--tp-prussian)">Ideal Donnan Threshold '
+        'Π_brush,0 = 303.1 Pa (h_0 = 7.00 μm, model)</text>\n'
+        '            <text x="172" y="138" font-size="9.5" fill="var(--tp-verdigris)">Default (1.0, 1.0): '
+        '200.0 Pa</text>\n'
+        '            <text x="392" y="48" font-size="9.5" fill="var(--tp-minium)">CF-like (0.0, 2.5): '
+        '3,523.0 Pa · 2.05 μm</text>\n'
+        '            <text id="tp-p04-sub-text" x="78" y="200" font-size="9.5" fill="currentColor">'
+        'Model mucus solids w = 2.00% · log Π_muc (20–10,000 Pa) · c_s = 150 mM, c_f0 = 8.40 mM</text>\n'
         '          </svg>'}
 
 PLATE_CAPTION = {'alt': 'Conceptual visualization imagining what the airway surface two-gel osmotic '
         'brush system (mucus gel over tethered periciliary mucin brush) would look '
         'like (artistic impression, not a measured structure)',
  'caption': 'Conceptual Vision Plate P.04-V (Imagining What It Would Look Like) · Artistic '
-            'cross-sectional visualization imagining the Button-Rubinstein-Boucher two-gel system: '
-            'a grafted periciliary mucin brush supporting an overlying mucus gel '
-            'layer.'}
+            'cross-sectional visualization imagining the gel-on-brush concept: a tethered '
+            'periciliary brush beneath an overlying mucus gel layer (not a laboratory measurement).'}
 
-DISPATCH = {'kicker': 'FRONTIER PULMONARY PHYSICS DISPATCH · THE TWO-GEL OSMOTIC BRUSH MODEL',
- 'headline': "Button, Rubinstein & Boucher's Gel-on-Brush Discovery Redefined Airway "
-             'Surface Dehydration',
- 'body': 'In a landmark Science study (Button, Rubinstein et al. (2012, Science DOI '
-         '10.1126/science.1223012)), researchers proposed a gel-on-brush model in place of the '
-         'simple water-layer picture of the lung, reporting that osmotic pressure competition between the mucus gel and '
-         'tethered periciliary mucin brush governs collapse of the periciliary layer. An inhaled '
-         'ENaC blocker, ETD001 (DOI 10.1016/j.jcf.2024.06.002), has been studied in a phase II trial in people with CF '
-         '(NCT06478706); this folio states no result of that trial.'}
+DISPATCH = {'kicker': 'FRONTIER PULMONARY PHYSICS DISPATCH · GEL-ON-BRUSH & ENaC PHARMACOLOGY',
+ 'headline': 'From the Gel-on-Brush Hypothesis to Investigational Inhaled ENaC Blockers',
+ 'body': 'Button et al. (2012, Science, DOI 10.1126/science.1223012) proposed a gel-on-brush '
+         'model in which relative osmotic moduli of mucus and a tethered periciliary brush govern '
+         'clearance stability versus failure. Danahay et al. (2025, Journal of Cystic Fibrosis, '
+         'DOI 10.1016/j.jcf.2024.06.002) note in their abstract that earlier inhaled ENaC blockers '
+         'failed to show clinical benefit in people with cystic fibrosis, while investigational '
+         'ETD001 showed a duration of action of at least 16 hours in a sheep mucociliary clearance '
+         'model at a dose reported as well tolerated in Phase 1 studies. Phase 2 study NCT06478706 '
+         '(57 participants, completed 2025-11-14) has no results posted on ClinicalTrials.gov as of '
+         '2026-12-26; ClinicalTrials.gov does not evaluate safety or efficacy; listing on the '
+         'registry does not denote government endorsement.'}
 
-META_3D = ('Donnan–Nernst–Planck Periciliary Brush Terrace',
- 'X: Epithelial-to-Lumen Distance · Z: Brush Graft Axis · Y: Donnan Electrostatic & Osmotic Step')
+META_3D = ('Donnan–Two-Gel Periciliary Brush Terrace (Illustrative)',
+ 'X: Epithelial-to-Lumen Distance · Z: Brush Graft Axis · Y: Donnan Osmotic Compression Step')
 
-ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y el Colapso Osmótico de la Capa Periciliar',
- 'subtitle_es': 'Electrodifusión acoplada de Nernst–Planck, presiones osmóticas de Donnan y flujo '
-                'líquido transepitelial que determinan el umbral crítico de hidratación de la '
-                'superficie pulmonar.',
- 'why_es': 'Imagina un colchón firme de espuma (el cepillo periciliar PCL) sosteniendo una sábana '
-           'ligera (moco sano al 2%); si reemplazas la sábana por un delantal de plomo (moco '
-           'deshidratado al 8% en FQ), el colchón se aplasta.',
- 'plain_es': "En 1887, Jacobus Henricus van 't Hoff mostró que las sustancias disueltas en agua ejercen una presión osmótica real, capaz de empujar y mover fluidos con enorme fuerza mecánica. En nuestras vías respiratorias, esta fuerza define una batalla vital entre dos geles. Para entenderlo de manera sencilla, imagina un colchón de resortes muy firme (el cepillo de moléculas protectoras ancladas a las células) sosteniendo una sábana ligera (el moco que atrapa polvo). Mientras las células bombeen sal y agua de forma equilibrada, el colchón de resortes sostiene la sábana sin esfuerzo, dejando siete micras de espacio libre para que los cilios batan con libertad. Sin embargo, cuando los canales de sal fallan y el tejido reabsorbe agua en exceso, el moco se seca y se convierte en una esponja pesadísima y sedienta. Esta esponja ejerce una succión osmótica tan potente que absorbe el agua del colchón de resortes, aplastándolo por completo y dejando a los cilios inmovilizados contra el suelo celular.",
- 'deep_es': 'El modelo de dos geles de Button, Rubinstein y Boucher propone que la hidratación '
-            'de la superficie respiratoria es una competencia termodinámica regida por el '
-            'equilibrio de Donnan y las leyes de escala de polielectrolitos de Alexander-de '
-            'Gennes. Dos fuerzas compiten continuamente: la presión osmótica de hinchamiento del '
-            'cepillo periciliar anclado y la presión de deshidratación de la capa de moco '
-            'suprayacente. En condiciones saludables, el cepillo mantiene una presión de tres '
-            'kilopascals que supera fácilmente al moco. No obstante, si la conductancia de cloruro '
-            'se anula y la reabsorción de sodio por ENaC se acelera, la concentración de sólidos '
-            'del moco supera el seis por ciento y su presión osmótica rebasa el umbral crítico de '
-            'tres kilopascals. En ese instante exacto, el moco deshidrata el cepillo periciliar, '
-            'reduciendo su altura de siete a menos de tres micras y colapsando el aclaramiento '
-            'mucociliar. Hoy en día, la microtomografía óptica de coherencia combinada con modelos '
-            'computacionales permite diseñar terapias osmóticas e inhibidores de ENaC que '
-            'restauran este margen de seguridad.',
- 'bridge_es': 'Explica el modelo de dos geles de Button, Rubinstein y Boucher y fundamenta las '
-              'terapias de rehidratación osmótica e inhibidores inhalados de ENaC (como ETD001) en '
-              'la Fibrosis Quística.',
- 'act1_dropcap_es': "En el otoño de 1887 en Ámsterdam, el fisicoquímico neerlandés Jacobus Henricus van 't Hoff formuló las leyes termodinámicas universales de la presión osmótica, demostrando que los solutos diluidos disueltos en un líquido ejercen una presión mecánica expansiva idéntica a la de las moléculas de gas que llenan un recipiente vacío. Casi un siglo después, en 1977, Shlomo Alexander y Pierre-Gilles de Gennes resolvieron cómo se comportan las cadenas largas de polímeros cuando están ancladas estrechamente a lo largo de una superficie sólida: las hebras vecinas hacinadas no pueden enrollarse al azar, sino que deben extenderse hacia afuera formando un cepillo molecular resiliente y autosustentado, cuya presión de hinchamiento interna resiste la fuerza de compresión. Durante generaciones, los fisiólogos médicos asumieron que la película líquida que lubrica los cilios de las vías respiratorias humanas era simplemente un charco pasivo de solución salina acuosa. Sin embargo, en 2012, biofísicos refutaron esta suposición centenaria, revelando que la superficie de las vías respiratorias es un campo de batalla osmótico activo de dos geles, donde un cepillo macromolecular injertado defiende a los cilios vivos contra la fuerza de atracción osmótica aplastante del moco suprayacente.",
- 'act1_body_es': 'Durante décadas, la fisiología de los libros de texto asumió que la capa de líquido periciliar de siete micras que rodea los cilios respiratorios era simplemente un baño salino desorganizado. En 2012, Brian Button, Michael Rubinstein y Richard Boucher refutaron este paradigma en Science, demostrando que el espacio periciliar está ocupado en realidad por un cepillo de polímeros de Alexander–de Gennes denso e injertado, compuesto por mucinas gigantes de la superficie celular, incluidas MUC1, MUC4 y MUC16. La salud respiratoria depende de un tira y afloja termodinámico continuo entre la presión osmótica compresiva ejercida por la capa de moco secretado suprayacente y el módulo osmótico restaurador del cepillo periciliar injertado. En la teoría de cepillos de polielectrolitos, la presión osmótica de los contraiones de Donnan dentro de un cepillo polianiónico densamente injertado equilibra el estiramiento elástico de la cadena. Button y sus colegas (Science 2012, DOI 10.1126/science.1223012) reportaron un módulo osmótico mínimo de aproximadamente 300 Pa para el cepillo periciliar, por encima de los aproximadamente 200 Pa del moco normal, lo que evita que la manta de moco suprayacente comprima los cilios.',
- 'act1_stakes_es': 'La fisiología epitelial clásica abordó el transporte iónico transepitelial mediante modelos de circuitos eléctricos equivalentes, prediciendo que el flujo iónico por sí solo determina el movimiento del agua según simples cargas de presión hidrostática. Sin embargo, esta visión clásica falla al aplicarse a geles de polielectrolitos macromoleculares en interfaces biológicas. Debido a que las mucinas de la superficie celular poseen densas cargas negativas provenientes del ácido siálico y de grupos sulfato, atrapan contraiones móviles, creando un potente potencial de equilibrio de Donnan que genera una presión de hinchamiento interna. Si un biofísico modela la superficie de las vías respiratorias como un baño líquido abierto en lugar de una competencia osmótica de dos geles, no podrá predecir el umbral repentino y catastrófico del colapso ciliar. En el tejido sano, la presión de hinchamiento del cepillo supera fácilmente al gel de moco. Pero cuando la secreción de cloruro falla y la absorción de sodio ocurre sin control, el agua se retira hasta que el módulo osmótico del moco supera al del cepillo. En ese punto crítico de inflexión, el agua es extraída violentamente del cepillo, provocando un colapso mecánico abrupto del cual los cilios no pueden recuperarse espontáneamente.',
- 'pullquote_es': '"Las vías respiratorias no colapsan porque el agua desaparezca en el aire; colapsan cuando el moco deshidratado se concentra lo suficiente como para que su módulo osmótico exceda el del cepillo periciliar."',
- 'act2_analogy_es': 'Imagina un colchón de resortes resistente (el cepillo periciliar) que sostiene un edredón de plumas (moco sano). El colchón sostiene el edredón con facilidad, manteniendo mucho espacio libre debajo de la estructura. Ahora reemplaza ese edredón de plumas por una esponja industrial enorme y completamente seca que ejerza tres veces más succión de la que los resortes pueden contrarrestar. La esponja seca extrae cada gota de humedad del colchón, aplastando los resortes contra el suelo y atrapando cualquier cosa que descanse debajo.',
- 'act2_plain_primer_es': 'Para examinar cómo se desarrolla esta batalla osmótica, usa los dos deslizadores interactivos de esta placa. El primer deslizador ajusta el Factor de Conductancia Aniónica, que controla la eficacia con la que la célula bombea sal de cloruro hacia la luz de las vías respiratorias. Al aumentar este deslizador, se suministran iones negativos que atraen agua hacia el espacio respiratorio, hidratando tanto el cepillo como el moco suprayacente. Si lo deslizas hasta cero, la secreción de cloruro se detiene por completo. El segundo deslizador establece el Factor de Hiperactividad del Canal de Sodio, que determina la agresividad con la que los canales epiteliales de sodio absorben la sal de la superficie respiratoria para devolverla al cuerpo. Cuando los canales de sodio operan a velocidades hiperactivas, reabsorben la sal ávidamente, arrastrando el agua con ella. Si la secreción de cloruro es débil mientras la reabsorción de sodio ocurre sin control, la capa de moco suprayacente se seca y su succión osmótica supera los tres kilopascals, venciendo por completo los resortes del cepillo.',
- 'act2_intuition_es': 'En las vías respiratorias sanas, con aproximadamente un dos por ciento de sólidos en el moco, la presión osmótica compresiva de la capa de moco secretada es de aproximadamente 0.5 kPa, cifra que se encuentra muy por debajo del módulo de hinchamiento osmótico restaurador (Pi_PCL ~ 3.0 kPa) generado por el cepillo periciliar injertado. El agua permanece atrapada dentro del cepillo, manteniendo los cilios totalmente erectos y lubricados. En las enfermedades crónicas de las vías respiratorias, la pérdida de la conductancia apical de cloruro, combinada con la reabsorción de sodio no restringida a través del canal epitelial de sodio (ENaC), extrae agua de la superficie respiratoria, concentrando la capa de moco por encima del seis u ocho por ciento de sólidos, punto en el cual la presión osmótica supera los 3.5 kPa. En este cruce crítico, el potencial químico del agua en el moco cae por debajo del potencial del cepillo, y el gel suprayacente extrae osmóticamente el agua del espacio periciliar. Cuando la presión osmótica exterior excede la presión de hinchamiento de Donnan interna, el cepillo injertado sufre un colapso cooperativo brusco, comprimiendo la altura del cepillo de siete micras a menos de cuatro micras (el horizonte de batido) y anclando mecánicamente los cilios contra la membrana celular apical.',
- 'act2_deepening_es': 'La física matemática de este umbral osmótico se rige por ecuaciones de electrodifusión de Nernst–Planck acopladas al flujo de fluido de Starling a través de la membrana apical. El gradiente de potencial electroquímico local de cada especie iónica impulsa corrientes transmembrana continuas a través de los canales apicales y las bombas basolaterales Na+/K+-ATPase. Dentro del cepillo periciliar injertado, las altas densidades de cargas polianiónicas fijas crean un potencial de Donnan pronunciado, obligando a los contraiones de sodio móviles a concentrarse dentro del cepillo para mantener la electroneutralidad local. Esta elevada concentración iónica genera una robusta presión osmótica interna de Donnan Pi_Donnan = k_B T Delta c_ions que estira físicamente los polímeros de mucina injertados hacia afuera contra su elasticidad entrópica conformacional. Al ajustar los deslizadores de conductancia en la placa, se modifica el flujo neto de solutos a través de la hoja epitelial. Si el flujo neto cambia de secreción a hiperreabsorción, el volumen de agua luminal se agota, concentrando la red de mucina sobrenadante hasta que su presión osmótica externa supera el módulo de Donnan, aplastando el cepillo.',
- 'act4_human_ai_es': 'En este folio, un modelo educativo osmótico de dos geles acoplados de Nernst–Planck + Rubinstein–Boucher muestra cómo un cambio en el transporte de cloruro desplaza la Pi_mucus en relación con la línea de colapso del cepillo de 3.0 kPa del modelo; dicha línea es un valor del modelo, no un umbral clínico. La dinámica molecular de polielectrolitos de grano grueso y Poisson–Boltzmann diferenciable en jax-md/jax-md (https://github.com/jax-md/jax-md, DOI 10.1088/1742-5468/ac3ae9), acoplados con potenciales electrostáticos equivariantes en facebookresearch/fairchem (DOI 10.1021/acscatal.0c04525), predicen curvas de reexpansión osmótica bajo solución salina hipertónica o superficies con cepillos injertados; las referencias del folio fueron verificadas en el índice de citas Scite (DOI 10.1162/qss_a_00146).',
- 'act4_deepening_es': 'La investigación biofísica moderna de la interfaz de dos geles de las vías respiratorias se basa en la tomografía de coherencia óptica micro-óptica (micro-OCT) combinada con segmentación por aprendizaje profundo en tiempo real. Los sistemas ópticos con resolución axial submicrónica capturan imágenes del cepillo periciliar vivo en tiempo real, pero resolver con precisión el límite móvil entre el cepillo y la capa de moco suprayacente requiere detectores de bordes convolucionales automatizados, entrenados en gradientes de índice de refracción. Los resolvedores de Poisson–Boltzmann diferenciables, integrados con modelos de potencial de redes neuronales, calculan cómo los osmolitos inhalados, como la solución salina hipertónica, alteran el apantallamiento de la carga electrostática dentro del cepillo denso. Un desafío abierto crucial es el diseño de lubricantes de polielectrolitos sintéticos dirigidos o inhibidores de ENaC no absorbibles que refuercen selectivamente la presión de hinchamiento del cepillo sin provocar desequilibrios electrolíticos sistémicos. Al combinar la micro-OCT de alta velocidad con el modelado electro-difusivo automatizado, los investigadores pueden evaluar rápidamente cómo las terapias candidatas restauran el margen de seguridad osmótico crítico de tres kilopascales, convirtiendo los datos brutos de interferencia óptica en predicciones biofísicas accionables sobre la hidratación mucosal.',
- 'disc_body_es': 'En un estudio fundamental de Science (Button, Rubinstein et al. (2012, Science DOI 10.1126/science.1223012)), los investigadores propusieron un modelo de gel sobre cepillo en lugar de la simple concepción de capa de agua del pulmón, informando que la competencia de presión osmótica entre el gel de moco y el cepillo de mucina periciliar anclado rige el colapso de la capa periciliar. Un bloqueador de ENaC inhalado, ETD001 (DOI 10.1016/j.jcf.2024.06.002), ha sido estudiado en un ensayo de fase II en personas con fibrosis quística (NCT06478706); este folio no presenta resultados de dicho ensayo.',
+ES_TRANSLATION = {'title_es': 'Electrocinética, Equilibrio de Donnan y Compresión Osmótica del Cepillo Periciliar',
+ 'subtitle_es': 'Presión ideal de contraiones de Donnan 1:1, escalamiento semidiluido 9/4 de de Gennes '
+                'y un modelo algebraico didáctico en estado estacionario de la compresión del cepillo periciliar.',
+ 'why_es': 'En el modelo de gel sobre cepillo, el agua permanece dentro del cepillo anclado mientras su '
+           'presión osmótica interna supere la succión del moco; si el moco se concentra, el cepillo se comprime.',
+ 'plain_es': 'En palabras sencillas: tus vías respiratorias limpian polvo y microbios deslizando una '
+             'capa de moco sobre vellos microscópicos llamados cilios. Los modelos antiguos suponían '
+             'que esos cilios se movían dentro de un simple charco de agua salada. En 2012, Button y '
+             'sus colegas propusieron que la capa inferior es un cepillo denso de proteínas '
+             'ancladas a la superficie celular. Ambas capas atraen agua por ósmosis, que es la fuerza '
+             'con la que las partículas disueltas jalan el líquido vecino. Las células respiratorias '
+             'sanas equilibran sal y agua mediante canales de cloruro (CFTR, regulador de '
+             'conductancia transmembrana de la fibrosis quística) y canales de sodio (ENaC, canal '
+             'epitelial de sodio). El agua se queda dentro del cepillo anclado mientras su propia '
+             'presión osmótica resiste el empuje del gel de moco superior. Cuando la pérdida de agua '
+             'concentra el moco, su tracción osmótica rebasa el umbral del cepillo y lo comprime.',
+ 'deep_es': 'Modelo didáctico de física, no asesoría médica ni predictor clínico; ninguno de sus '
+            'números debe usarse en una persona. A T = 310 K y c_s = 150 mol/m³ (h_0 = 7.00 μm, '
+            'c_f0 = 8.40 mol/m³), verify_p04_donnan_brush.py fija Π_cepillo,0 = 303.1 Pa (sin '
+            'elasticidad de cadena). Con J_net = 2.00 g_Cl − 1.50 g_Na, w = 2.0 exp(0.30 (0.50 − J_net)) % '
+            'y Π_muc = 200.0 (w / 2.0)^(9/4) Pa, (1.0, 1.0) da 7.00 μm y 200.0 Pa; (0.5, 1.0) da '
+            '6.15 μm y 392.8 Pa; y (0.0, 2.5) da 2.05 μm y 3,523.0 Pa.',
+ 'bridge_es': 'Gel sobre cepillo (Button et al. 2012) con equilibrio ideal de Donnan 1:1 y escala 9/4; modelo didáctico, sin afirmaciones clínicas.',
+ 'act1_dropcap_es': "Jacobus Henricus van 't Hoff mostró en 1887 que los solutos disueltos ejercen "
+                    'una presión osmótica medible contra una membrana semipermeable. Dos décadas '
+                    'después, Frederick Donnan analizó qué pasa cuando macromoléculas cargadas '
+                    'quedan retenidas de un lado: los iones móviles de sal se reparten de forma '
+                    'desigual para mantener neutralidad eléctrica y crean presión de hinchamiento. '
+                    'En 1977 y 1980, Shlomo Alexander y Pierre-Gilles de Gennes describieron cómo '
+                    'cadenas poliméricas ancladas densamente a una superficie se estiran en cepillo. '
+                    'Durante décadas, los libros trataron el líquido periciliar como un charco '
+                    'salino; en 2012, Brian Button, Michael Rubinstein, Richard Boucher y colegas '
+                    'propusieron el modelo de gel sobre cepillo donde mucinas ancladas separan el '
+                    'moco del epitelio.',
+ 'act1_body_es': 'Button, Cai, Ehre, Kesimer, Hill, Sheehan, Boucher y Rubinstein (2012, Science, '
+                 'DOI 10.1126/science.1223012) señalan en su resumen que el esquema de gel sobre '
+                 'líquido no explica la capa separada de moco ni su falla en enfermedad. Proponen '
+                 'un modelo de gel sobre cepillo donde mucinas y mucopolisacáridos anclados '
+                 'excluyen el moco del espacio periciliar y los módulos osmóticos relativos rigen '
+                 'la estabilidad. Alexander (1977, DOI 10.1051/jphys:01977003808098300), de Gennes '
+                 '(1980, DOI 10.1021/ma60077a009), Pincus (1991, DOI 10.1021/ma00010a043) y Schoch, '
+                 'Han y Renaud (2008, DOI 10.1103/RevModPhys.80.839) sustentan este modelo reducido.',
+ 'act1_stakes_es': 'Dentro de un cepillo cargado, los polianiones fijos atrapan contraiones extra y '
+                   'generan presión de Donnan contra la compresión. Al concentrarse el gel de moco, '
+                   'su presión osmótica sube de forma no lineal y comprime el cepillo cuando supera '
+                   'su módulo. Límite de alcance: este folio es un modelo didáctico de física, no '
+                   'asesoría médica ni predictor clínico, y ninguno de sus números debe usarse en '
+                   'una persona ni en decisiones de tratamiento.',
+ 'pullquote_es': '"En el modelo de gel sobre cepillo, cuando el moco concentrado jala agua con más '
+                 'fuerza que el empuje del cepillo anclado, el cepillo se comprime."',
+ 'act2_analogy_es': 'Apoya una esponja ligera mojada sobre un cepillo húmedo de cerdas firmes: las '
+                    'cerdas quedan erguidas con espacio libre. Ahora exprime la esponja hasta '
+                    'secarla y vuélvela a apoyar; extrae agua hasta aplanar las cerdas. Dónde '
+                    'termina la analogía: la esponja jala por poros capilares macroscópicos, '
+                    'mientras nuestro modelo equilibra presión ideal de Donnan contra escalamiento '
+                    'osmótico semidiluido.',
+ 'act2_plain_primer_es': 'Abre el cajón del Deep Lab debajo del juguete superior para mover dos '
+                         'deslizadores: CFTR Conductance Factor (0.0 a 2.0, predeterminado 1.0) y '
+                         'ENaC Hyperactivity Factor (0.5 a 3.0, predeterminado 1.0). Reducir '
+                         'cloruro o subir sodio vuelve negativo el flujo neto, concentra los '
+                         'sólidos del modelo y eleva la presión en curva 9/4 arriba de 303.1 Pa, '
+                         'comprimiendo la altura por debajo de 7.00 micras.',
+ 'act2_intuition_es': 'En vez de integrar EDP espaciales de Nernst–Planck y Starling, '
+                      'verify_p04_donnan_brush.py evalúa un balance algebraico transparente con '
+                      'constantes ilustrativas declaradas: temperatura corporal T = 310 K (con la '
+                      'constante exacta CODATA R = 8.314462618 J/(mol·K), dando R T = 2,577.48 '
+                      'J/mol), baño salino 1:1 c_s = 150 mol/m³, altura h_0 = 7.00 μm y carga fija '
+                      'ilustrativa c_f0 = 8.40 mol/m³ (parámetro del modelo, no medición de Button '
+                      'et al.). Imponer electroneutralidad exacta c_+ − c_- = c_f y el producto de '
+                      'Donnan c_+ c_- = c_s² da c_± = √(c_s² + c_f²/4) ± c_f/2. En h_0, '
+                      'c_+ = 154.26 mol/m³ y c_- = 145.86 mol/m³, fijando la presión de van ’t Hoff '
+                      'R T (c_+ + c_- − 2 c_s) en Π_cepillo,0 = 303.05 Pa (redondeado a 303.1 Pa). Sin '
+                      'elasticidad entrópica de cadena ni volumen excluido, h_PCL se mantiene en el '
+                      'tope de 7.00 μm mientras Π_muc ≤ 303.1 Pa.',
+ 'act2_deepening_es': 'En todo el dominio g_Cl ∈ [0.0, 2.0] y g_Na ∈ [0.5, 3.0], el balance '
+                      'reducido J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) pasa sin zona muerta a '
+                      'los sólidos ilustrativos w = w_0 exp(α_w (0.50 − J_net)) % (con constantes '
+                      'asumidas del modelo w_0 = 2.0% y α_w = 0.30). Combinar la presión de '
+                      'referencia asumida Π_0 = 200.0 Pa con el escalamiento semidiluido en buen '
+                      'solvente (exponente de Flory ν = 3/5, dando 9/4 = 2.25) fija '
+                      'Π_muc = Π_0 (w / w_0)^(9/4) Pa. En (1.0, 1.0) da +0.50 '
+                      'μEq/(cm²·h), 2.00%, 200.0 Pa y 7.00 μm; en (2.0, 0.5) baja suavemente a '
+                      '0.88% y 31.3 Pa. Cuando Π_muc supera 303.1 Pa, conservar la carga anclada '
+                      'c_f(h) = c_f0 (h_0 / h) invierte Π_Donnan(h) = Π_muc en forma cerrada: '
+                      'u = Π_muc / (R T), c_f = √(u² + 4 c_s u) y h_PCL = h_0 (c_f0 / c_f), lo que '
+                      'da 6.15 μm en (0.5, 1.0), 2.05 μm en (0.0, 2.5) (con c_f = 28.67 mol/m³, '
+                      'c_+ = 165.02 mol/m³, c_- = 136.35 mol/m³) y 1.59 μm en (0.0, 3.0).',
+ 'act4_human_ai_es': 'Las simulaciones de partículas prueban lo que el balance ideal omite: '
+                     'jax-md/jax-md (Schoenholz y Cubuk 2021, DOI 10.1088/1742-5468/ac3ae9) calcula '
+                     'gradientes sobre potenciales de grano grueso. Cada número de esta página se '
+                     'verifica fuera de línea con verify_p04_donnan_brush.py, que contrasta la '
+                     'fórmula cerrada contra bisección de 90 pasos y falla con --planted-defect si '
+                     'se omite el factor 4 en √(4 c_s² + c_f²) o el exponente 9/4. Las citas se '
+                     'revisaron en Crossref y Scite (Nicholson et al. 2021, DOI '
+                     '10.1162/qss_a_00146). El juguete superior usa otra escala genérica '
+                     '(0–100 kPa, nm), mientras el Deep Lab corre este modelo de 303.1 Pa.',
+ 'act4_deepening_es': 'Tres límites quedan fuera de este cierre algebraico. Primero, las mucinas '
+                      'reales son polielectrolitos ramificados cuyo volumen excluido estérico, '
+                      'elasticidad entrópica y puentes con calcio divalente modifican la compresión '
+                      'frente a una sal 1:1 ideal. Segundo, el epitelio real acopla gradientes '
+                      'transitorios de Nernst–Planck con flujo de agua en vez de saltar entre '
+                      'equilibrios. Tercero, llevar modelos físicos a farmacología exige ensayos '
+                      'clínicos independientes: Danahay et al. (2025, DOI '
+                      '10.1016/j.jcf.2024.06.002) señalan en su resumen que bloqueadores inhalados '
+                      'de ENaC previos (VX-371, BI 1265162, AZD5634, QBW276) no mostraron beneficio '
+                      'clínico en personas con fibrosis quística pese a actuar en ovejas.',
+ 'disc_body_es': 'Button et al. (2012, Science, DOI 10.1126/science.1223012) propusieron el modelo '
+                 'de gel sobre cepillo. Danahay et al. (2025, J. Cyst. Fibros., DOI '
+                 '10.1016/j.jcf.2024.06.002) reportan que bloqueadores inhalados de ENaC previos '
+                 'fallaron en clínica, mientras ETD001 mostró ≥ 16 h de acción en un modelo en '
+                 'ovejas con tolerabilidad en fase 1. El ensayo de fase 2 NCT06478706 (57 '
+                 'participantes, completado el 2025-11-14) no tiene resultados publicados al '
+                 '2026-12-26; ClinicalTrials.gov no evalúa seguridad ni eficacia; figurar en el '
+                 'registro no implica respaldo gubernamental.',
  'steps_es': [
-     'Etapa 1 (Epitelio hidratado): La secreción de Cl^- por CFTR equilibra la absorción de Na^+ por ENaC, manteniendo el equilibrio osmótico de la PCL (h ≈ 7.0 μm).',
-     'Etapa 2 (Defecto de CFTR y ENaC sin control): La pérdida de permeabilidad al Cl^- y una actividad de ENaC 2.5 veces mayor crean un impulso reabsorbente hiperosmolar neto.',
-     'Etapa 3 (Desecación osmótica): El flujo de agua trans-epitelial drena el espacio periciliar, provocando que la presión osmótica aumente de 0.7 a 2.5 kPa.',
-     'Etapa 4 (Compresión del cepillo injertado): Las mucinas ancladas a la superficie celular (MUC1, MUC4, MUC16) colapsan bajo compresión mecánica, desactivando permanentemente la depuración.',
+     'Etapa 1 (Balance de flujo): J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) (+0.50 en predeterminados; −3.75 en (0.0, 2.5)).',
+     'Etapa 2 (Escala del moco): w = 2.0 exp(0.30 (0.50 − J_net)) % impulsa Π_muc = 200.0 (w / 2.0)^(9/4) Pa (200.0 Pa; 3,523.0 Pa en (0.0, 2.5)).',
+     'Etapa 3 (Donnan ideal): A T = 310 K, c_s = 150 mol/m³, c_f0 = 8.40 mol/m³, Π_Donnan(7.00 μm) = 303.1 Pa.',
+     'Etapa 4 (Altura de equilibrio): h_PCL queda en 7.00 μm para Π_muc ≤ 303.1 Pa y baja a 6.15 μm en (0.5, 1.0) y 2.05 μm en (0.0, 2.5).',
  ],
  'rules_es': [
-     'Equilibrar la secreción apical de Cl- frente a la captación de Na/K ATPase basolateral y ENaC.',
-     'Verificar que el espesor en estado estacionario de la PCL h_PCL >= 6.5 μm para una clasificación saludable.',
-     'Marcar el colapso osmótico cuando la reabsorción neta de solutos exceda 1.5 μEq/(cm^2*h).',
+     'Declara que es un modelo didáctico de física, no asesoría médica; nunca apliques sus números a una persona.',
+     'Calcula la presión ideal de Donnan 1:1 a T = 310 K, c_s = 150 mol/m³, c_f0 = 8.40 mol/m³, h_0 = 7.00 μm (303.1 Pa); declara la elasticidad omitida.',
+     'Verifica h_PCL con skills/physics/p04/verify_p04_donnan_brush.py (7.00 μm en (1.0,1.0); 6.15 μm en (0.5,1.0); 2.05 μm en (0.0,2.5)).',
  ],
  'walkthrough_es': [
-     'Experimento 1 (Cruce de dos geles): Comparar la condición sana Pi_mucus = 0.5 kPa < Pi_PCL = 3.0 kPa (cilios erectos a 7.0 um) frente a la condición de fibrosis quística Pi_mucus = 4.2 kPa > Pi_PCL (cepillo comprimido a 3.2 um).',
-     'Experimento 2 (Rescate osmótico): Rastrear cómo la solución salina hipertónica al 7% inhalada o el bloqueo de ENaC (ETD001) restaura el volumen de agua luminal y reduce la Pi_mucus nuevamente por debajo de 3.0 kPa.',
-     'Experimento 3 (Deslizadores interactivos de voltaje y afinidad): Ajustar los controles de la placa de Física para observar el acoplamiento electro-osmótico a través del epitelio.',
+     'Experimento 1 (Hidratado vs. hipersecretor): (1.0, 1.0) da 7.00 μm, 200.0 Pa, +0.50 μEq/(cm²·h); (2.0, 0.5) baja w a 0.88% y Π_muc a 31.3 Pa.',
+     'Experimento 2 (Cruce de 303.1 Pa): En (0.5, 1.0), J_net = −0.50, w = 2.70%, Π_muc = 392.8 Pa y h_PCL entra en COMPRESIÓN PARCIAL a 6.15 μm.',
+     'Experimento 3 (Desequilibrio severo): En (0.0, 2.5), J_net = −3.75, w = 7.16%, Π_muc = 3,523.0 Pa y h_PCL colapsa a 2.05 μm (bisección < 10⁻⁹ μm).',
  ],
  'distill_diagram_es': {
-     'analogy_title': 'Osmometría de colchón y esponja de dos geles',
-     'analogy_sub': 'Los resortes de polímeros injertados resisten la deshidratación osmótica',
-     'force_a_title': 'Factor de conductancia aniónica (g_Cl)',
-     'force_a_sub': 'Impulso secretor que mantiene el volumen de agua superficial',
-     'force_b_title': 'Absorción de sodio por ENaC (g_Na)',
-     'force_b_sub': 'Flujo reabsorbente que seca el cepillo periciliar',
-     'threshold_title': 'Módulo de colapso del cepillo (Π_osm ≥ 3.0 kPa)',
-     'threshold_pass': 'Cojín hidratado: el cepillo se mantiene erguido a una altura de 7.0 μm',
-     'threshold_fail': 'Colapso osmótico: el cepillo se aplasta por debajo de 3.5 μm',
+     'analogy_title': 'Cepillo húmedo y esponja sedienta',
+     'analogy_sub': 'Hinchamiento ideal de Donnan frente a tracción osmótica semidiluida',
+     'force_a_title': 'CFTR Conductance Factor (g_Cl)',
+     'force_a_sub': 'Impulso secretor que diluye los sólidos w del modelo',
+     'force_b_title': 'ENaC Hyperactivity Factor (g_Na)',
+     'force_b_sub': 'Impulso reabsortivo que eleva Π_muc ∝ w^(9/4)',
+     'threshold_title': 'Umbral ideal de Donnan (Π_cepillo,0 = 303.1 Pa)',
+     'threshold_pass': 'Meseta hidratada: h_PCL = 7.00 μm mientras Π_muc ≤ 303.1 Pa',
+     'threshold_fail': 'Cepillo comprimido: h_PCL baja a 2.05 μm en (0.0, 2.5)',
  },
  'sidenote_1_es': {
-     'body': 'La eficacia clínica en la fibrosis quística requiere restaurar suficiente conductancia apical de Cl- para superar la reabsorción constitutiva de ENaC y elevar el equilibrio osmótico por encima del límite mecánico del cepillo de 7 μm; por debajo de este umbral, el batido ciliar no puede reanudarse independientemente de la terapia antiinflamatoria.',
-     'kicker': 'NOTA LATERAL P.04 · POR QUÉ LOS MODULADORES DEBEN RESTAURAR EL MARGEN OSMÓTICO',
+     'body': 'Modelo didáctico de física, no asesoría médica ni predictor clínico; nunca apliques estos números al cuidado o genotipo de una persona.',
+     'kicker': 'NOTA LATERAL P.04 · FRONTERA NO CLÍNICA',
  },
  'sidenote_2_es': {
-     'body': 'Button et al. demostraron que las mucinas ancladas a la superficie celular forman un cepillo macromolecular injertado que actúa como un filtro osmótico secundario; cuando el módulo osmótico de la capa de moco excede el del cepillo de la PCL (aproximadamente 300 Pa a altura completa en sus mediciones; el núcleo de este folio utiliza un umbral de 2.5 kPa), el agua es extraída, aplanando el espacio periciliar.',
-     'kicker': 'NOTA LATERAL P.04-B · HINCHAMIENTO DE DONNAN Y CEPILLOS DE POLÍMEROS INJERTADOS (DOI 10.1103/RevModPhys.80.839)',
+     'body': 'Schoch, Han y Renaud (2008, DOI 10.1103/RevModPhys.80.839) revisan electrocinética de Nernst–Planck y Donnan; Pincus (1991, DOI 10.1021/ma00010a043) modela cepillos cargados. El solucionador algebraico omite elasticidad de cadena.',
+     'kicker': 'NOTA LATERAL P.04-B · DONNAN Y CEPILLOS CARGADOS (DOI 10.1103/RevModPhys.80.839)',
  },
 }

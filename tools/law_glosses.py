@@ -165,8 +165,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "la covarianza de fluctuaciones sigue la curvatura de la entropía, mientras la afinidad química equivale a la energía térmica por el logaritmo de tasas directas e inversas",
     },
     "p02": {
-        "en": "coupled oscillators advance at their natural beat frequency shifted by phase-lagged neighbor interactions, driving a metachronal wave at wavelength times beat frequency",
-        "es": "los osciladores acoplados avanzan a su frecuencia natural modulada por vecinos desfasados, impulsando una onda metacrónica cuya velocidad es longitud de onda por frecuencia",
+        "en": "phase-lagged oscillators lock above a critical coupling-to-spread ratio, setting wave phase speed to assumed wavelength times locked collective frequency",
+        "es": "osciladores acoplados con desfase se bloquean sobre una razón crítica de acoplamiento a dispersión, con velocidad de fase igual a longitud asumida por frecuencia",
     },
     "p03": {
         "en": "mucus viscosity thins smoothly with shear rate between high and low plateaus, while polymer mesh spacing shrinks as a power law of concentration",

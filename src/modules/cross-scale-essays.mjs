@@ -4723,6 +4723,304 @@ function initFractureFatigueSieve(root) {
   render();
 }
 
+function initCapillaryKelvinSieve(root) {
+  const poreInput = root.querySelector('[data-cs-input="pore_r"]');
+  const cosInput = root.querySelector('[data-cs-input="cos_th"]');
+  const logtInput = root.querySelector('[data-cs-input="log_t"]');
+  const rhInput = root.querySelector('[data-cs-input="rh_cond"]');
+  const koBtn = root.querySelector("[data-cs-knockout]");
+  const statusEl = root.querySelector("[data-cs-status]");
+  const wideCeil = root.querySelector("[data-ck-wide-ceiling]");
+  const wideCurve = root.querySelector("[data-ck-wide-curve]");
+  const timeLine = root.querySelector("[data-ck-time-line]");
+  const narrowCurve = root.querySelector("[data-ck-narrow-curve]");
+  const wideDot = root.querySelector("[data-ck-wide-dot]");
+  const narrowDot = root.querySelector("[data-ck-narrow-dot]");
+  const pullCurve = root.querySelector("[data-ck-pull-curve]");
+  const spdCurve = root.querySelector("[data-ck-spd-curve]");
+  const pullDot = root.querySelector("[data-ck-pull-dot]");
+  const spdDot = root.querySelector("[data-ck-spd-dot]");
+  const cohanCurve = root.querySelector("[data-ck-cohan-curve]");
+  const gapLine = root.querySelector("[data-ck-gap-line]");
+  const cohanDot = root.querySelector("[data-ck-cohan-dot]");
+  const reads = {};
+  root.querySelectorAll("[data-cs-read]").forEach((el) => { reads[el.getAttribute("data-cs-read")] = el; });
+  let knockout = false;
+
+  const RK_WATER_NM = 1.078238;
+
+  function clampNum(raw, lo, hi, fallback) {
+    const v = Number(raw);
+    if (!Number.isFinite(v)) return fallback;
+    return Math.min(hi, Math.max(lo, v));
+  }
+
+  function solveWashburnU(tau) {
+    if (!(tau > 0.0)) return 0.0;
+    let lo = tau;
+    let hi = tau + 1.0;
+    let z = tau < 0.2 ? Math.sqrt(2.0 * tau) : tau + (1.0 - Math.exp(-tau));
+    if (!(lo < z && z < hi)) z = 0.5 * (lo + hi);
+    for (let it = 0; it < 60; it += 1) {
+      const f = z + Math.expm1(-z) - tau;
+      if (Math.abs(f) < 1e-13 * Math.max(1.0, tau)) break;
+      if (f < 0.0) lo = z;
+      else hi = z;
+      const fp = -Math.expm1(-z);
+      const cand = fp > 1e-14 ? z - f / fp : 0.5 * (lo + hi);
+      z = (lo < cand && cand < hi) ? cand : 0.5 * (lo + hi);
+    }
+    return -Math.expm1(-z);
+  }
+
+  function render() {
+    const isEs = document.documentElement.lang.toLowerCase().startsWith("es");
+    const rhoR = clampNum(poreInput?.value, 0.25, 1.00, 0.25);
+    const cosTh = clampNum(cosInput?.value, -0.50, 1.00, 1.00);
+    const logT = clampNum(logtInput?.value, -1.50, 2.30, 0.34);
+    const rhCond = clampNum(rhInput?.value, 0.20, 0.95, 0.80);
+    const tTilde = Math.pow(10.0, logT);
+
+    // Gate 1: Young-Laplace pressure & Jurin height
+    const dpExact = cosTh / rhoR;
+    const dpShown = knockout ? cosTh : dpExact;
+    const neutral = Math.abs(cosTh) < 1e-9;
+    const hydrophobic = cosTh < -1e-9;
+    const wetting = cosTh > 1e-9;
+
+    // Gate 2: Wetting Lucas-Washburn speed & gravity race (strictly for cosTh > 0)
+    const speedExact = wetting ? Math.sqrt(cosTh * rhoR) : 0.0;
+    const speedNaive = wetting ? Math.sqrt(cosTh / rhoR) : 0.0;
+    const speedShown = knockout ? speedNaive : speedExact;
+    const hw = wetting ? cosTh * solveWashburnU(tTilde / Math.max(cosTh, 1e-9)) : 0.0;
+    const rho3 = rhoR * rhoR * rhoR;
+    const hn = wetting ? (cosTh / rhoR) * solveWashburnU((rho3 * tTilde) / Math.max(cosTh, 1e-9)) : 0.0;
+
+    // Gate 3: Cohan open-cylinder hysteresis
+    const rhEvapExact = rhCond * rhCond;
+    const rhEvapShown = knockout ? rhCond : rhEvapExact;
+    const gapShown = rhCond - rhEvapShown;
+    const rNm = (-1.0 / (2.0 * Math.log(rhCond))) * RK_WATER_NM;
+
+    // Zone 1 SVG updates (wide ceiling, wide curve, narrow curve, time cursor, both dots)
+    const tx = 32.0 + ((logT - (-1.50)) / 3.85) * 228.0;
+    if (wideCeil) {
+      const yCeil = 250.0 - (Math.max(0.0, cosTh) / 4.25) * 202.0;
+      wideCeil.setAttribute("y1", yCeil.toFixed(1));
+      wideCeil.setAttribute("y2", yCeil.toFixed(1));
+    }
+    if (timeLine) {
+      timeLine.setAttribute("x1", tx.toFixed(1));
+      timeLine.setAttribute("x2", tx.toFixed(1));
+    }
+    if (wideCurve) {
+      const wpts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const lt = -1.5 + (i / 48.0) * 3.85;
+        const tv = Math.pow(10.0, lt);
+        const rx = 32.0 + (i / 48.0) * 228.0;
+        const hwv = wetting ? cosTh * solveWashburnU(tv / Math.max(cosTh, 1e-9)) : 0.0;
+        const ry = 250.0 - (Math.min(4.25, Math.max(0.0, hwv)) / 4.25) * 202.0;
+        wpts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+      }
+      wideCurve.setAttribute("points", wpts.join(" "));
+    }
+    if (narrowCurve) {
+      const pts = [];
+      for (let i = 0; i <= 48; i += 1) {
+        const lt = -1.5 + (i / 48.0) * 3.85;
+        const tv = Math.pow(10.0, lt);
+        const rx = 32.0 + (i / 48.0) * 228.0;
+        const hnv = wetting ? (cosTh / rhoR) * solveWashburnU((rho3 * tv) / Math.max(cosTh, 1e-9)) : 0.0;
+        const ry = 250.0 - (Math.min(4.25, Math.max(0.0, hnv)) / 4.25) * 202.0;
+        pts.push(`${rx.toFixed(1)},${ry.toFixed(1)}`);
+      }
+      narrowCurve.setAttribute("points", pts.join(" "));
+    }
+    if (wideDot) {
+      wideDot.setAttribute("cx", tx.toFixed(1));
+      wideDot.setAttribute("cy", (250.0 - (Math.min(4.25, Math.max(0.0, hw)) / 4.25) * 202.0).toFixed(1));
+    }
+    if (narrowDot) {
+      narrowDot.setAttribute("cx", tx.toFixed(1));
+      narrowDot.setAttribute("cy", (250.0 - (Math.min(4.25, Math.max(0.0, hn)) / 4.25) * 202.0).toFixed(1));
+    }
+
+    // Zone 2 SVG updates (both pullCurve and spdCurve react to cosTh, wetting, and knockout)
+    if (pullCurve) {
+      const ppts = [];
+      for (let i = 0; i <= 36; i += 1) {
+        const rv = 0.25 + (i / 36.0) * 1.25;
+        const px = 304.0 + ((rv - 0.25) / 1.25) * 232.0;
+        const pv = Math.min(4.5, Math.abs(knockout ? cosTh : cosTh / rv));
+        const py = 128.0 - (pv / 4.5) * 82.0;
+        ppts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      pullCurve.setAttribute("points", ppts.join(" "));
+    }
+    if (spdCurve) {
+      const pts = [];
+      for (let i = 0; i <= 36; i += 1) {
+        const rv = 0.25 + (i / 36.0) * 1.25;
+        const px = 304.0 + ((rv - 0.25) / 1.25) * 232.0;
+        const sv = wetting ? (knockout ? Math.min(4.5, Math.sqrt(cosTh / rv)) : Math.sqrt(cosTh * rv)) : 0.0;
+        const py = 128.0 - (sv / 4.5) * 82.0;
+        pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      spdCurve.setAttribute("points", pts.join(" "));
+    }
+    const px = 304.0 + ((rhoR - 0.25) / 1.25) * 232.0;
+    if (pullDot) {
+      pullDot.setAttribute("cx", px.toFixed(1));
+      pullDot.setAttribute("cy", (128.0 - (Math.min(4.5, Math.abs(dpShown)) / 4.5) * 82.0).toFixed(1));
+    }
+    if (spdDot) {
+      spdDot.setAttribute("cx", px.toFixed(1));
+      spdDot.setAttribute("cy", (128.0 - (Math.min(4.5, speedShown) / 4.5) * 82.0).toFixed(1));
+    }
+
+    // Zone 3 SVG updates
+    if (cohanCurve) {
+      const pts = [];
+      for (let i = 0; i <= 30; i += 1) {
+        const xv = 0.20 + (i / 30.0) * 0.75;
+        const hx = 304.0 + ((xv - 0.20) / 0.75) * 232.0;
+        const yv = knockout ? xv : xv * xv;
+        pts.push(`${hx.toFixed(1)},${(276.0 - yv * 86.0).toFixed(1)}`);
+      }
+      cohanCurve.setAttribute("points", pts.join(" "));
+    }
+    const hx = 304.0 + ((rhCond - 0.20) / 0.75) * 232.0;
+    const hyRev = 276.0 - rhCond * 86.0;
+    const hyEv = 276.0 - rhEvapShown * 86.0;
+    if (gapLine) {
+      gapLine.setAttribute("x1", hx.toFixed(1));
+      gapLine.setAttribute("x2", hx.toFixed(1));
+      gapLine.setAttribute("y1", hyRev.toFixed(1));
+      gapLine.setAttribute("y2", hyEv.toFixed(1));
+    }
+    if (cohanDot) {
+      cohanDot.setAttribute("cx", hx.toFixed(1));
+      cohanDot.setAttribute("cy", hyEv.toFixed(1));
+      cohanDot.setAttribute("fill", knockout ? "var(--tp-minium)" : "var(--tp-verdigris)");
+    }
+
+    if (reads.pore_r) {
+      const tag = Math.abs(rhoR - 0.25) < 0.01 ? (isEs ? " (cuarto de radio)" : " (quarter radius)") : (Math.abs(rhoR - 0.50) < 0.01 ? (isEs ? " (mitad de radio)" : " (half radius)") : "");
+      reads.pore_r.textContent = `${rhoR.toFixed(2)}${tag}`;
+    }
+    if (reads.cos_th) {
+      const tag = hydrophobic ? (isEs ? " (barrera hidrofóbica)" : " (hydrophobic barrier)") : (neutral ? (isEs ? " (θ = 90° neutro)" : " (θ = 90° neutral)") : (isEs ? " (humectable)" : " (wetting)"));
+      reads.cos_th.textContent = `${cosTh.toFixed(2)}${tag}`;
+    }
+    if (reads.log_t) {
+      const nearCross = wetting && Math.abs(rhoR - 0.25) < 0.01 && Math.abs(tTilde - 2.1886 * cosTh) < 0.12 * cosTh;
+      reads.log_t.textContent = nearCross
+        ? (isEs ? `t̃ = ${tTilde.toFixed(2)} (cruce)` : `t̃ = ${tTilde.toFixed(2)} (crossover)`)
+        : `t̃ = ${tTilde.toFixed(2)}`;
+    }
+    if (reads.rh_cond) {
+      reads.rh_cond.textContent = `${Math.round(rhCond * 100)}% (r ≈ ${rNm.toFixed(2)} nm)`;
+    }
+
+    if (reads.race_svg) {
+      if (neutral) {
+        reads.race_svg.textContent = isEs ? "c=0 (θ=90°): menisco plano" : "c=0 (θ=90°): flat meniscus";
+      } else if (hydrophobic) {
+        reads.race_svg.textContent = isEs ? "c<0: barrera hidrofóbica" : "c<0: hydrophobic barrier";
+      } else {
+        const leader = Math.abs(hn - hw) < 0.02 ? (isEs ? "CRUCE" : "CROSS") : (hn > hw ? (isEs ? "FINO" : "NARROW") : (isEs ? "ANCHO" : "WIDE"));
+        reads.race_svg.textContent = `h_w=${hw.toFixed(3)} h_n=${hn.toFixed(3)} (t̃=${tTilde.toFixed(2)} ${leader})`;
+      }
+    }
+    if (reads.ps_svg) {
+      if (knockout) {
+        reads.ps_svg.textContent = wetting
+          ? (isEs ? `DEF: ΔP=${dpShown.toFixed(2)} v=${speedNaive.toFixed(2)}×` : `DEF: ΔP=${dpShown.toFixed(2)} v=${speedNaive.toFixed(2)}×`)
+          : (isEs ? `DEF: ΔP=${dpShown.toFixed(2)} (real ${dpExact.toFixed(2)})` : `DEF: ΔP=${dpShown.toFixed(2)} (true ${dpExact.toFixed(2)})`);
+      } else {
+        reads.ps_svg.textContent = `ΔP=${dpExact.toFixed(2)}× · v=${speedExact.toFixed(2)}× (ρ=${rhoR.toFixed(2)})`;
+      }
+    }
+    if (reads.cohan_svg) {
+      reads.cohan_svg.textContent = knockout
+        ? (isEs ? `DEF: rev ${Math.round(rhCond * 100)}% (real ${Math.round(rhEvapExact * 100)}%)` : `DEF: rev ${Math.round(rhCond * 100)}% (true ${Math.round(rhEvapExact * 100)}%)`)
+        : `${isEs ? "HR" : "RH"}: ${Math.round(rhCond * 100)}%→${Math.round(rhEvapExact * 100)}% (Δ=${Math.round(gapShown * 100)}%)`;
+    }
+
+    if (reads.g1_gate) {
+      if (neutral) {
+        reads.g1_gate.textContent = isEs ? "0.00× neutro (menisco plano, θ = 90°)" : "0.00× neutral (flat meniscus, θ = 90°)";
+      } else if (knockout) {
+        reads.g1_gate.textContent = isEs
+          ? `DEFECTO ${dpShown.toFixed(2)}× (oculta ${dpExact.toFixed(2)}×)`
+          : `DEFECT ${dpShown.toFixed(2)}× (hides ${dpExact.toFixed(2)}×)`;
+      } else if (hydrophobic) {
+        reads.g1_gate.textContent = isEs ? `${dpExact.toFixed(2)}× barrera hidrofóbica` : `${dpExact.toFixed(2)}× hydrophobic barrier`;
+      } else {
+        reads.g1_gate.textContent = isEs ? `${dpExact.toFixed(2)}× succión (techo ${dpExact.toFixed(2)}×)` : `${dpExact.toFixed(2)}× suction (${dpExact.toFixed(2)}× ceiling)`;
+      }
+    }
+    if (reads.g2_gate) {
+      if (!wetting) {
+        reads.g2_gate.textContent = isEs ? "Comp. 2 inactiva (requiere cos θ > 0)" : "Gate 2 inactive (requires cos θ > 0)";
+      } else {
+        const rat = hw > 1e-9 ? hn / hw : 0.0;
+        reads.g2_gate.textContent = knockout
+          ? (isEs ? `DEFECTO ${speedShown.toFixed(2)}× (real ${speedExact.toFixed(2)}×)` : `DEFECT ${speedShown.toFixed(2)}× (true ${speedExact.toFixed(2)}×)`)
+          : (isEs ? `${speedExact.toFixed(2)}× rapidez · h_n/h_w = ${rat.toFixed(2)}` : `${speedExact.toFixed(2)}× speed · h_n/h_w = ${rat.toFixed(2)}`);
+      }
+    }
+    if (reads.g3_gate) {
+      reads.g3_gate.textContent = knockout
+        ? (isEs ? `DEFECTO rev. ${(rhEvapShown * 100).toFixed(1)}% (real ${(rhEvapExact * 100).toFixed(1)}%)` : `DEFECT rev. ${(rhEvapShown * 100).toFixed(1)}% (true ${(rhEvapExact * 100).toFixed(1)}%)`)
+        : (isEs ? `${(rhEvapExact * 100).toFixed(1)}% (trampa ΔRH = ${(gapShown * 100).toFixed(1)}%)` : `${(rhEvapExact * 100).toFixed(1)}% (ΔRH = ${(gapShown * 100).toFixed(1)}% trap)`);
+    }
+
+    if (statusEl) {
+      if (knockout) {
+        statusEl.textContent = wetting
+          ? (isEs
+              ? `Defecto sembrado activo: omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), afirma rapidez ${speedNaive.toFixed(2)}× vs. ${speedExact.toFixed(2)}× y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%.`
+              : `Planted naive defect active: drops 1/r pull (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×), claims ${speedNaive.toFixed(2)}× speed vs. ${speedExact.toFixed(2)}×, and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap.`)
+          : (isEs
+              ? `Defecto sembrado activo (cos θ = ${cosTh.toFixed(2)} ≤ 0): omite 1/r en ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) y borra la brecha de Cohan de ${((rhCond - rhEvapExact) * 100).toFixed(1)}%; Compuerta 2 inactiva.`
+              : `Planted naive defect active (cos θ = ${cosTh.toFixed(2)} ≤ 0): drops 1/r in ΔP (${dpShown.toFixed(2)}× vs. ${dpExact.toFixed(2)}×) and erases the ${((rhCond - rhEvapExact) * 100).toFixed(1)}% Cohan gap; Gate 2 inactive.`);
+        statusEl.setAttribute("data-state", "defect");
+      } else if (neutral) {
+        statusEl.textContent = isEs
+          ? `Mojado neutro (cos θ = 0.00, θ = 90°): menisco plano con empuje capilar cero (ΔP = 0.00×); la imbibición de Washburn requiere cos θ > 0.`
+          : `Neutral wetting (cos θ = 0.00, θ = 90°): flat meniscus with zero capillary drive (ΔP = 0.00×); Washburn imbibition strictly requires cos θ > 0.`;
+        statusEl.setAttribute("data-state", "pass");
+      } else if (hydrophobic) {
+        statusEl.textContent = isEs
+          ? `Régimen hidrofóbico (cos θ = ${cosTh.toFixed(2)} < 0): Young–Laplace produce barrera de entrada (${dpExact.toFixed(2)}×); la imbibición de Washburn requiere cos θ > 0.`
+          : `Hydrophobic regime (cos θ = ${cosTh.toFixed(2)} < 0): Young–Laplace creates an entry barrier (${dpExact.toFixed(2)}×); Washburn imbibition strictly requires cos θ > 0.`;
+        statusEl.setAttribute("data-state", "pass");
+      } else {
+        statusEl.textContent = isEs
+          ? `Lectura en vivo: ρ_r = ${rhoR.toFixed(2)} da succión ${dpExact.toFixed(2)}× pero rapidez inicial ${speedExact.toFixed(2)}×; en t̃ = ${tTilde.toFixed(2)}, h_w = ${hw.toFixed(3)} frente a h_n = ${hn.toFixed(3)}; Cohan vacía en ${(rhEvapExact * 100).toFixed(1)}%.`
+          : `Live readout: ρ_r = ${rhoR.toFixed(2)} gives ${dpExact.toFixed(2)}× pull yet ${speedExact.toFixed(2)}× early speed; at t̃ = ${tTilde.toFixed(2)}, h_w = ${hw.toFixed(3)} vs. h_n = ${hn.toFixed(3)}; Cohan empties at ${(rhEvapExact * 100).toFixed(1)}%.`;
+        statusEl.setAttribute("data-state", "pass");
+      }
+    }
+  }
+
+  [poreInput, cosInput, logtInput, rhInput].forEach((el) => {
+    if (el) el.addEventListener("input", render);
+  });
+  if (koBtn) {
+    koBtn.addEventListener("click", () => {
+      knockout = !knockout;
+      koBtn.setAttribute("aria-pressed", String(knockout));
+      render();
+    });
+  }
+  window.addEventListener("tp-lang-change", render);
+  root.setAttribute("data-cs-ready", "true");
+  render();
+}
+
 export function initCrossScaleEssays(scope = document) {
   const once = (sel, fn) => scope.querySelectorAll(sel).forEach((el) => {
     if (!el.hasAttribute("data-cs-ready")) fn(el);
@@ -4752,6 +5050,7 @@ export function initCrossScaleEssays(scope = document) {
   once('[data-cs-instrument="water_bands"]', initWaterBands);
   once("[data-cs-swipe]", initSwipeMap);
   once('[data-cs-instrument="fracture_fatigue_sieve"]', initFractureFatigueSieve);
+  once('[data-cs-instrument="capillary_kelvin_sieve"]', initCapillaryKelvinSieve);
 }
 
 if (typeof document !== "undefined") {

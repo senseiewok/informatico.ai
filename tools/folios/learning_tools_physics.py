@@ -160,32 +160,30 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                          'del poro.'}]},
  'p02': {'slug': 'p02',
          'folio_id': 'P.02',
-         'poe': {'kicker_en': 'Predict Before You Play · Fluid Dynamics',
-                 'kicker_es': 'Predice Antes de Jugar · Dinámica de Fluidos',
-                 'question_en': 'If you reduce the Periciliary Layer (PCL) height to 5 μm, what happens to '
-                                'the metachronal wave velocity?',
-                 'question_es': 'Si reduces la altura de la capa periciliar (PCL) a 5 μm, ¿qué pasa con la '
-                                'velocidad de la onda metacronal?',
+         'poe': {'kicker_en': 'Predict Before You Play · Phase Locking',
+                 'kicker_es': 'Predice Antes de Jugar · Bloqueo de Fase',
+                 'question_en': 'At 2.0% mucus solids, if you lower Periciliary Layer (PCL) height from '
+                                '7.0 μm to 5.0 μm, what happens to the model wave phase speed?',
+                 'question_es': 'Con 2.0% de sólidos, si bajas la altura periciliar (h_PCL) de 7.0 μm a '
+                                '5.0 μm, ¿qué pasa con la velocidad de fase v_wave del modelo?',
                  'choices': [{'id': 'a',
-                              'label_en': 'It increases due to higher mucus concentration',
-                              'label_es': 'Aumenta debido a la mayor concentración de moco',
+                              'label_en': 'It rises because the fluid is shallower',
+                              'label_es': 'Aumenta porque la capa es menos profunda',
                               'correct': False},
                              {'id': 'b',
-                              'label_en': 'It collapses to zero',
-                              'label_es': 'Colapsa a cero',
+                              'label_en': 'It drops to 0 μm/s because coupling K falls below K_c',
+                              'label_es': 'Cae a 0 μm/s porque el acoplamiento K baja de K_c',
                               'correct': True},
                              {'id': 'c',
-                              'label_en': 'It remains constant at 336 μm/s',
-                              'label_es': 'Se mantiene constante en 336 μm/s',
+                              'label_en': 'It stays fixed at 281.8 μm/s',
+                              'label_es': 'Se queda fija en 281.8 μm/s',
                               'correct': False}],
-                 'explain_en': 'Desiccation below 7 μm causes cilia tips to catch on the overlying mucus '
-                               'gel. This steric arrest stops the wave velocity entirely.',
-                 'explain_es': 'La desecación por debajo de los 7 μm hace que las puntas de los cilios se '
-                               'enganchen en el gel de moco. Este arresto estérico detiene la velocidad de '
-                               'la onda por completo.',
-                 'try_cta_en': 'Adjust the PCL height slider in the playground to see the wave stop.',
-                 'try_cta_es': 'Ajusta el deslizador de la altura de la PCL en el simulador para ver cómo se '
-                               'detiene la onda.'},
+                 'explain_en': 'At h_PCL = 5.0 μm and w = 2.0%, effective coupling K drops to 5.88 rad/s, '
+                               'below K_c = 7.255 rad/s, so r = 0 and no coherent wave forms in the model.',
+                 'explain_es': 'En h_PCL = 5.0 μm y w = 2.0%, el acoplamiento efectivo K cae a 5.88 rad/s, '
+                               'bajo K_c = 7.255 rad/s, así que r = 0 y no hay onda coherente en el modelo.',
+                 'try_cta_en': 'Move the PCL height slider to 5.0 μm below to see r and v_wave drop to zero.',
+                 'try_cta_es': 'Baja el deslizador h_PCL a 5.0 μm para ver r y v_wave caer a cero.'},
          'glossary': [{'id': 'kuramoto-order-parameter',
                        'symbol': 'r',
                        'term_en': 'Kuramoto Order Parameter',
@@ -196,12 +194,12 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                    'osciladores; el 1 significa armonía perfecta.'},
                       {'id': 'metachronal-wave',
                        'symbol': 'v_wave',
-                       'term_en': 'Metachronal Wave',
-                       'term_es': 'Onda Metacronal',
-                       'plain_en': 'A coordinated wave of movement where neighboring cilia beat with a '
-                                   'slight time delay, like a stadium wave.',
-                       'plain_es': 'Una onda de movimiento coordinado donde los cilios vecinos laten con un '
-                                   'ligero retraso, como la ola en un estadio.'},
+                       'term_en': 'Metachronal Phase Speed',
+                       'term_es': 'Velocidad de Fase Metacrónica',
+                       'plain_en': 'Travel speed λ_0 f_coll of the coordinated ciliary phase ripple '
+                                   '(distinct from net mucus flow).',
+                       'plain_es': 'Rapidez λ_0 f_coll del pulso de fase ciliar coordinado (distinta del '
+                                   'flujo neto de moco).'},
                       {'id': 'periciliary-layer',
                        'symbol': 'h_PCL',
                        'term_en': 'Periciliary Layer',
@@ -214,106 +212,104 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                        'symbol': 'Re ≪ 1',
                        'term_en': 'Stokesian Hydrodynamics',
                        'term_es': 'Hidrodinámica Stokesiana',
-                       'plain_en': 'Fluid flow where viscosity is so dominant that inertia is negligible, '
-                                   'typical for microscopic objects in water.',
-                       'plain_es': 'Flujo de fluido donde la viscosidad domina tanto que la inercia es '
-                                   'despreciable, típico de objetos microscópicos en agua.'}],
+                       'plain_en': 'Low-Reynolds flow where viscous drag dominates fluid inertia so '
+                                   'reciprocal strokes yield zero net push.',
+                       'plain_es': 'Flujo a bajo Reynolds donde la viscosidad domina a la inercia y un '
+                                   'vaivén simétrico no avanza.'}],
          'worked_example': {'kicker_en': 'Faded Worked Example · Full → Partial → Your Turn',
                             'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
-                            'title_en': 'Calculate Wave Velocity',
-                            'title_es': 'Calcula la Velocidad de la Onda',
-                            'intro_en': 'The wave velocity is governed by the relation v_wave = λ f_beat, '
-                                        'assuming the PCL height is sufficient.',
-                            'intro_es': 'La velocidad de la onda se rige por la relación v_wave = λ f_beat, '
-                                        'asumiendo que la altura de la PCL es suficiente.',
-                            'step1_label_en': 'Step 1 · Full Example (Healthy State)',
-                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Estado Saludable)',
-                            'step1_body_en': 'Given a beating frequency f_beat = 14 Hz and a wavelength λ = '
-                                             '24 μm, the velocity is v = 24 μm × 14 Hz = 336 μm/s.',
-                            'step1_body_es': 'Dada una frecuencia de latido f_beat = 14 Hz y una longitud de '
-                                             'onda λ = 24 μm, la velocidad es v = 24 μm × 14 Hz = 336 μm/s.',
-                            'step2_label_en': 'Step 2 · Your Turn, With Help (Lower Frequency)',
-                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Frecuencia Baja)',
-                            'step2_body_en': 'If the frequency drops to the lower healthy bound of 12 Hz, '
-                                             'the velocity becomes v = 24 μm × 12 Hz = 288 μm/s.',
-                            'step2_body_es': 'Si la frecuencia cae al límite saludable inferior de 12 Hz, la '
-                                             'velocidad se convierte en v = 24 μm × 12 Hz = 288 μm/s.',
-                            'step3_label_en': 'Step 3 · Your Turn (Boundary Condition)',
-                            'step3_label_es': 'Paso 3 · Tu Turno (Condición de Frontera)',
-                            'step3_question_en': 'If the beating frequency is 14 Hz but the PCL height '
-                                                 '(h_PCL) is reduced to 5 μm, what is the resulting wave '
-                                                 'velocity?',
-                            'step3_question_es': 'Si la frecuencia de latido es de 14 Hz pero la altura de '
-                                                 'la PCL (h_PCL) se reduce a 5 μm, ¿cuál es la velocidad '
-                                                 'resultante de la onda?',
+                            'title_en': 'Evaluate Sakaguchi–Kuramoto Locking & Phase Speed',
+                            'title_es': 'Evalúa el Bloqueo de Sakaguchi–Kuramoto y la Velocidad de Fase',
+                            'intro_en': 'Above K_c = 2γ/cos(α) = 7.255 rad/s, r = √(1 − K_c/K) and '
+                                        'v_wave = λ_0 f_coll (λ_0 = 24 μm assumed; educational model, not '
+                                        'clinical or design assessment).',
+                            'intro_es': 'Por encima de K_c = 2γ/cos(α) = 7.255 rad/s, r = √(1 − K_c/K) y '
+                                        'v_wave = λ_0 f_coll (λ_0 = 24 μm asumida; modelo educativo, no de '
+                                        'evaluación clínica ni diseño).',
+                            'step1_label_en': 'Step 1 · Full Example (Baseline h_PCL = 7.0 μm, w = 2.0%)',
+                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Base h_PCL = 7.0 μm, w = 2.0%)',
+                            'step1_body_en': 'Here K = 32.0 rad/s, so r = √(1 − 7.255/32.0) = 0.879. Phase lag '
+                                             'α = π/6 lowers f_drive = 14.00 Hz to f_coll = 11.74 Hz, giving '
+                                             'v_wave = 24 μm × 11.74 Hz = 281.8 μm/s.',
+                            'step1_body_es': 'Aquí K = 32.0 rad/s, así que r = √(1 − 7.255/32.0) = 0.879. El '
+                                             'desfase α = π/6 baja f_drive = 14.00 Hz a f_coll = 11.74 Hz, dando '
+                                             'v_wave = 24 μm × 11.74 Hz = 281.8 μm/s.',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Partial Coherence h_PCL = 5.6 μm)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Coherencia Parcial h_PCL = 5.6 μm)',
+                            'step2_body_en': 'At h_PCL = 5.6 μm and w = 2.0%, s = 0.60 and K = 11.52 rad/s > K_c, '
+                                             'so r = 0.608, f_coll = 7.77 Hz, and v_wave = 186.5 μm/s (below the '
+                                             'r ≥ 0.70 high-coherence mark).',
+                            'step2_body_es': 'En h_PCL = 5.6 μm y w = 2.0%, s = 0.60 y K = 11.52 rad/s > K_c, '
+                                             'así que r = 0.608, f_coll = 7.77 Hz y v_wave = 186.5 μm/s (bajo la '
+                                             'marca de alta coherencia r ≥ 0.70).',
+                            'step3_label_en': 'Step 3 · Your Turn (Below Threshold h_PCL = 5.0 μm)',
+                            'step3_label_es': 'Paso 3 · Tu Turno (Bajo Umbral h_PCL = 5.0 μm)',
+                            'step3_question_en': 'At h_PCL = 5.0 μm and w = 2.0%, K drops to 5.88 rad/s (< K_c). '
+                                                 'What is the model wave phase speed v_wave?',
+                            'step3_question_es': 'En h_PCL = 5.0 μm y w = 2.0%, K cae a 5.88 rad/s (< K_c). '
+                                                 '¿Cuál es la velocidad de fase v_wave del modelo?',
                             'step3_choices': [{'id': 'a',
-                                               'label_en': '0 μm/s',
-                                               'label_es': '0 μm/s',
+                                               'label_en': '0.0 μm/s (unlocked branch)',
+                                               'label_es': '0.0 μm/s (rama desacoplada)',
                                                'correct': True},
                                               {'id': 'b',
-                                               'label_en': '336 μm/s',
-                                               'label_es': '336 μm/s',
+                                               'label_en': '281.8 μm/s',
+                                               'label_es': '281.8 μm/s',
                                                'correct': False},
                                               {'id': 'c',
-                                               'label_en': '288 μm/s',
-                                               'label_es': '288 μm/s',
+                                               'label_en': '186.5 μm/s',
+                                               'label_es': '186.5 μm/s',
                                                'correct': False}],
-                            'step3_explain_en': 'Regardless of the frequency, any PCL height below 7 μm '
-                                                'causes steric arrest, which collapses the wave velocity to '
-                                                'zero.',
-                            'step3_explain_es': 'Independientemente de la frecuencia, cualquier altura de '
-                                                'PCL inferior a 7 μm provoca un arresto estérico, lo que '
-                                                'colapsa la velocidad de la onda a cero.'},
+                            'step3_explain_en': 'Because K = 5.88 rad/s is below K_c = 7.255 rad/s, r = 0 and '
+                                                'the coherent wave speed collapses to 0.0 μm/s.',
+                            'step3_explain_es': 'Como K = 5.88 rad/s queda por debajo de K_c = 7.255 rad/s, '
+                                                'r = 0 y la velocidad de onda coherente cae a 0.0 μm/s.'},
          'micro_checks': [{'id': 'p02-c1',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 1',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 1',
-                           'question_en': 'What happens to the transport of mucus if the Kuramoto order '
-                                          'parameter (r) drops to 0.50?',
-                           'question_es': '¿Qué pasa con el transporte de moco si el parámetro de orden de '
-                                          'Kuramoto (r) cae a 0.50?',
+                           'question_en': 'In this model, what happens if mucus solids rise from 2.0% to 10.0% '
+                                          'while h_PCL stays at 7.0 μm?',
+                           'question_es': 'En este modelo, ¿qué pasa si los sólidos del moco suben de 2.0% a '
+                                          '10.0% mientras h_PCL sigue en 7.0 μm?',
                            'choices': [{'id': 'a',
-                                        'label_en': 'The wave velocity doubles',
-                                        'label_es': 'La velocidad de la onda se duplica',
+                                        'label_en': 'Wave speed doubles from extra friction',
+                                        'label_es': 'La velocidad de onda se duplica por la fricción',
                                         'correct': False},
                                        {'id': 'b',
-                                        'label_en': 'The cilia stop beating entirely',
-                                        'label_es': 'Los cilios dejan de latir por completo',
+                                        'label_en': 'Order parameter r stays at 0.879',
+                                        'label_es': 'El parámetro de orden r permanece en 0.879',
                                         'correct': False},
                                        {'id': 'c',
-                                        'label_en': 'Wave coherence is lost, failing to propel mucus',
-                                        'label_es': 'Se pierde la coherencia de la onda, fallando en '
-                                                    'propulsar el moco',
+                                        'label_en': 'Viscous load drops K to 6.40 < K_c, so r drops to 0',
+                                        'label_es': 'La carga viscosa baja K a 6.40 < K_c, así que r cae a 0',
                                         'correct': True}],
-                           'explain_en': 'Coherence requires a Kuramoto order parameter r ≥ 0.70. A value of '
-                                         '0.50 indicates insufficient synchronization to maintain a '
-                                         'traveling wave.',
-                           'explain_es': 'La coherencia requiere un parámetro de orden de Kuramoto r ≥ 0.70. '
-                                         'Un valor de 0.50 indica una sincronización insuficiente para '
-                                         'mantener una onda viajera.'},
+                           'explain_en': 'At w = 10.0%, D(w) = 5.0 reduces K to 6.40 rad/s, below K_c = 7.255 '
+                                         'rad/s, extinguishing synchronization even at full 7.0 μm depth.',
+                           'explain_es': 'Con w = 10.0%, D(w) = 5.0 reduce K a 6.40 rad/s, por debajo de '
+                                         'K_c = 7.255 rad/s, apagando la sincronización incluso a 7.0 μm.'},
                           {'id': 'p02-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',
-                           'question_en': 'At what specific PCL height threshold is a complete ciliary '
-                                          'collapse flagged?',
-                           'question_es': '¿En qué umbral específico de altura de la PCL se marca un colapso '
-                                          'ciliar completo?',
+                           'question_en': 'At what PCL height does the model flag complete steric collapse '
+                                          '(f_drive = 0)?',
+                           'question_es': '¿En qué altura de PCL marca el modelo colapso estérico completo '
+                                          '(f_drive = 0)?',
                            'choices': [{'id': 'a',
-                                        'label_en': 'Below 3.5 μm',
-                                        'label_es': 'Por debajo de 3.5 μm',
+                                        'label_en': 'At or below 3.5 μm',
+                                        'label_es': 'En 3.5 μm o menos',
                                         'correct': True},
                                        {'id': 'b',
-                                        'label_en': 'Below 7.0 μm',
-                                        'label_es': 'Por debajo de 7.0 μm',
+                                        'label_en': 'At 7.0 μm',
+                                        'label_es': 'En 7.0 μm',
                                         'correct': False},
                                        {'id': 'c',
-                                        'label_en': 'Below 2.0 μm',
-                                        'label_es': 'Por debajo de 2.0 μm',
+                                        'label_en': 'Only below 1.0 μm',
+                                        'label_es': 'Solo por debajo de 1.0 μm',
                                         'correct': False}],
-                           'explain_en': 'While velocity drops at 7 μm, the rules specifically flag complete '
-                                         'ciliary collapse when h_PCL falls below 3.5 μm.',
-                           'explain_es': 'Aunque la velocidad cae a los 7 μm, las reglas marcan '
-                                         'específicamente el colapso ciliar completo cuando la h_PCL cae por '
-                                         'debajo de 3.5 μm.'}]},
+                           'explain_en': 'Locking fails below h_c ≈ 5.17 μm (w = 2%); steric collapse sets '
+                                         's(h) = 0 and f_drive = 0 at h_PCL ≤ 3.5 μm.',
+                           'explain_es': 'El bloqueo cesa bajo h_c ≈ 5.17 μm (w = 2%); el colapso estérico '
+                                         'fija s(h) = 0 y f_drive = 0 en h_PCL ≤ 3.5 μm.'}]},
  'p03': {'slug': 'p03',
          'folio_id': 'P.03',
          'poe': {'kicker_en': 'Predict Before You Play · Diffusion Dynamics',
@@ -472,162 +468,120 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                          'orden de magnitud.'}]},
  'p04': {'slug': 'p04',
          'folio_id': 'P.04',
-         'poe': {'kicker_en': 'Predict Before You Play · Osmotic Balance',
-                 'kicker_es': 'Predice Antes de Jugar · Balance Osmótico',
-                 'question_en': 'If CFTR conductance is lost and ENaC activity increases to 2.5x, what '
-                                'happens to the PCL height?',
-                 'question_es': 'Si el CFTR deja de funcionar y la actividad del ENaC sube a 2.5 veces, ¿qué '
-                                'pasa con la altura de la PCL?',
+         'poe': {'kicker_en': 'Predict Before You Play · Osmotic Balance (Model)',
+                 'kicker_es': 'Predice Antes de Jugar · Balance Osmótico (Modelo)',
+                 'question_en': 'In the Deep Lab Donnan teaching model, if g_Cl drops to 0.0 and g_Na rises to 2.5, what happens to the modeled brush height h_PCL?',
+                 'question_es': 'En el modelo didáctico de Donnan del Deep Lab, si g_Cl baja a 0.0 y g_Na sube a 2.5, ¿qué pasa con la altura modelada h_PCL?',
                  'choices': [{'id': 'a',
-                              'label_en': 'It increases beyond 8.80 μm',
-                              'label_es': 'Aumenta más allá de los 8.80 μm',
+                              'label_en': 'It stays at the 7.00 μm plateau',
+                              'label_es': 'Se queda en la meseta de 7.00 μm',
                               'correct': False},
                              {'id': 'b',
-                              'label_en': 'It collapses toward 1.50 μm',
-                              'label_es': 'Colapsa hacia los 1.50 μm',
+                              'label_en': 'It compresses from 7.00 μm to 2.05 μm',
+                              'label_es': 'Se comprime de 7.00 μm a 2.05 μm',
                               'correct': True},
                              {'id': 'c',
-                              'label_en': 'It remains stable at 7.0 μm',
-                              'label_es': 'Se mantiene estable en 7.0 μm',
+                              'label_en': 'It swells to 8.80 μm',
+                              'label_es': 'Se hincha hasta 8.80 μm',
                               'correct': False}],
-                 'explain_en': 'Loss of Cl− secretion combined with 2.5x ENaC activity creates a '
-                               'hyperosmolar reabsorptive drive. This drains water from the periciliary '
-                               'space, reducing height from 7.0 μm to 1.50 μm.',
-                 'explain_es': 'La pérdida de secreción de Cl− junto con un ENaC 2.5 veces más activo crea '
-                               'una fuerza reabsortiva hiperosmolar. Esto drena el agua del espacio '
-                               'periciliar, bajando la altura de 7.0 μm a 1.50 μm.',
-                 'try_cta_en': 'Adjust the CFTR and ENaC sliders in the playground to see this collapse in '
-                               'real time.',
-                 'try_cta_es': 'Mueve los deslizadores de CFTR y ENaC en el simulador para ver este colapso '
-                               'en tiempo real.'},
+                 'explain_en': 'At (g_Cl = 0.0, g_Na = 2.5), net solute flux is −3.75 μEq/(cm²·h), model mucus solids rise to 7.16%, and Π_muc climbs to 3,523.0 Pa—well above the 303.1 Pa Donnan threshold—compressing h_PCL to 2.05 μm (illustrative model, not a clinical value).',
+                 'explain_es': 'En (g_Cl = 0.0, g_Na = 2.5), el flujo neto es −3.75 μEq/(cm²·h), los sólidos del modelo suben a 7.16% y Π_muc llega a 3,523.0 Pa —muy por encima del umbral de Donnan de 303.1 Pa— comprimiendo h_PCL a 2.05 μm (modelo ilustrativo, no clínico).',
+                 'try_cta_en': 'Test the generic brush-load toy below, then open the Deep Lab drawer to move the CFTR and ENaC sliders.',
+                 'try_cta_es': 'Prueba el juguete de carga del cepillo abajo y luego abre el cajón del Deep Lab para mover los deslizadores de CFTR y ENaC.'},
          'glossary': [{'id': 'periciliary-layer',
                        'symbol': 'PCL',
-                       'term_en': 'Periciliary Layer',
-                       'term_es': 'Capa Periciliar',
-                       'plain_en': 'A thin layer of water that keeps the cilia upright so they can push '
-                                   'mucus out of the lungs.',
-                       'plain_es': 'Una capa delgada de agua que mantiene los cilios erguidos para que '
-                                   'puedan empujar el moco fuera de los pulmones.'},
+                       'term_en': 'Periciliary Brush',
+                       'term_es': 'Cepillo Periciliar',
+                       'plain_en': 'A densely tethered layer of surface mucins around the cilia modeled here as an ideal 1:1 Donnan brush.',
+                       'plain_es': 'Una capa densamente anclada de mucinas alrededor de los cilios modelada aquí como un cepillo ideal de Donnan 1:1.'},
                       {'id': 'donnan-equilibrium',
-                       'symbol': 'Π_osm',
+                       'symbol': 'Π_Donnan',
                        'term_en': 'Donnan Equilibrium',
                        'term_es': 'Equilibrio de Donnan',
-                       'plain_en': 'A state where ions distribute themselves across a membrane based on '
-                                   'their charge and the presence of non-diffusible particles.',
-                       'plain_es': 'Un estado donde los iones se distribuyen a través de una membrana según '
-                                   'su carga y la presencia de partículas que no pueden atravesarla.'},
+                       'plain_en': 'Ionic balance where trapped charges attract extra mobile counterions, creating an excess osmotic swelling pressure.',
+                       'plain_es': 'Equilibrio iónico donde las cargas atrapadas atraen contraiones móviles extra y generan una presión osmótica de hinchamiento.'},
                       {'id': 'cftr-protein',
                        'symbol': 'CFTR',
                        'term_en': 'CFTR Channel',
                        'term_es': 'Canal CFTR',
-                       'plain_en': 'A protein channel that lets chloride ions move out of the cell to pull '
-                                   'water into the airway surface.',
-                       'plain_es': 'Un canal de proteína que permite que los iones de cloruro salgan de la '
-                                   'célula para atraer agua hacia la superficie respiratoria.'},
+                       'plain_en': 'An epithelial chloride channel whose model conductance factor g_Cl scales the secretory term.',
+                       'plain_es': 'Un canal epitelial de cloruro cuyo factor de conductancia g_Cl escala el término secretor del modelo.'},
                       {'id': 'enac-channel',
                        'symbol': 'ENaC',
                        'term_en': 'ENaC Channel',
                        'term_es': 'Canal ENaC',
-                       'plain_en': 'A channel that absorbs sodium into the cell, which can pull water away '
-                                   'from the airway surface if overactive.',
-                       'plain_es': 'Un canal que absorbe sodio hacia la célula, lo que puede quitarle agua a '
-                                   'la superficie respiratoria si está hiperactivo.'}],
+                       'plain_en': 'An epithelial sodium channel whose model hyperactivity factor g_Na scales the reabsorptive term.',
+                       'plain_es': 'Un canal epitelial de sodio cuyo factor de hiperactividad g_Na escala el término reabsortivo del modelo.'}],
          'worked_example': {'kicker_en': 'Faded Worked Example · Full → Partial → Your Turn',
                             'kicker_es': 'Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno',
-                            'title_en': 'Determine PCL Hydration Status',
-                            'title_es': 'Determina el Estado de Hidratación de la PCL',
-                            'intro_en': 'The hydration status depends on whether the PCL height h_PCL meets '
-                                        'the minimum healthy threshold.',
-                            'intro_es': 'El estado de hidratación depende de si la altura de la PCL (h_PCL) '
-                                        'cumple con el umbral mínimo saludable.',
-                            'step1_label_en': 'Step 1 · Full Example (Healthy)',
-                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Saludable)',
-                            'step1_body_en': 'In a healthy state, CFTR Cl− secretion balances ENaC Na+ '
-                                             'absorption. The resulting PCL height is h ≈ 7.0 μm. Since 7.0 '
-                                             'μm ≥ 6.5 μm, the status is HEALTHY_HYDRATED_PCL.',
-                            'step1_body_es': 'En un estado saludable, la secreción de Cl− del CFTR equilibra '
-                                             'la absorción de Na+ del ENaC. La altura resultante de la PCL '
-                                             'es h ≈ 7.0 μm. Como 7.0 μm ≥ 6.5 μm, el estado es '
-                                             'HEALTHY_HYDRATED_PCL.',
-                            'step2_label_en': 'Step 2 · Your Turn, With Help (CF Defect)',
-                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Defecto de CF)',
-                            'step2_body_en': 'With a CFTR defect and 2.5x ENaC activity, net solute '
-                                             'reabsorption exceeds 1.5 μEq/(cm²·h). This causes water flux '
-                                             'to drain the PCL until the height drops to 1.50 μm.',
-                            'step2_body_es': 'Con un defecto de CFTR y un ENaC 2.5 veces más activo, la '
-                                             'reabsorción neta de solutos supera los 1.5 μEq/(cm²·h). Esto '
-                                             'hace que el flujo de agua drene la PCL hasta que la altura '
-                                             'baje a 1.50 μm.',
-                            'step3_label_en': 'Step 3 · Your Turn (Classification)',
-                            'step3_label_es': 'Paso 3 · Tu Turno (Clasificación)',
-                            'step3_question_en': 'Based on the threshold in Step 1, how is a PCL height of '
-                                                 '1.50 μm classified?',
-                            'step3_question_es': 'Basándote en el umbral del Paso 1, ¿cómo se clasifica una '
-                                                 'altura de PCL de 1.50 μm?',
+                            'title_en': 'Check Model Brush Height Across the 303.1 Pa Threshold',
+                            'title_es': 'Revisa la Altura del Cepillo al Cruzar el Umbral de 303.1 Pa',
+                            'intro_en': 'In this teaching model, the brush stays at h_0 = 7.00 μm whenever Π_muc ≤ 303.1 Pa and compresses via exact 1:1 Donnan balance above 303.1 Pa.',
+                            'intro_es': 'En este modelo didáctico, el cepillo se queda en h_0 = 7.00 μm mientras Π_muc ≤ 303.1 Pa y se comprime con el balance exacto de Donnan 1:1 arriba de 303.1 Pa.',
+                            'step1_label_en': 'Step 1 · Full Example (Default 1.0, 1.0)',
+                            'step1_label_es': 'Paso 1 · Ejemplo Completo (Predeterminado 1.0, 1.0)',
+                            'step1_body_en': 'At g_Cl = 1.0 and g_Na = 1.0, J_net = +0.50 μEq/(cm²·h), w = 2.00%, and Π_muc = 200.0 Pa ≤ 303.1 Pa. The brush remains at h_PCL = 7.00 μm (HYDRATED BRUSH, model).',
+                            'step1_body_es': 'En g_Cl = 1.0 y g_Na = 1.0, J_net = +0.50 μEq/(cm²·h), w = 2.00% y Π_muc = 200.0 Pa ≤ 303.1 Pa. El cepillo sigue en h_PCL = 7.00 μm (CEPILLO HIDRATADO, modelo).',
+                            'step2_label_en': 'Step 2 · Partial Example (0.5, 1.0)',
+                            'step2_label_es': 'Paso 2 · Ejemplo Parcial (0.5, 1.0)',
+                            'step2_body_en': 'At g_Cl = 0.5 and g_Na = 1.0, J_net = −0.50 μEq/(cm²·h), w rises to 2.70%, and Π_muc = 392.8 Pa > 303.1 Pa, compressing h_PCL to 6.15 μm (PARTIAL COMPRESSION, model).',
+                            'step2_body_es': 'En g_Cl = 0.5 y g_Na = 1.0, J_net = −0.50 μEq/(cm²·h), w sube a 2.70% y Π_muc = 392.8 Pa > 303.1 Pa, comprimiendo h_PCL a 6.15 μm (COMPRESIÓN PARCIAL, modelo).',
+                            'step3_label_en': 'Step 3 · Your Turn (0.0, 2.5)',
+                            'step3_label_es': 'Paso 3 · Tu Turno (0.0, 2.5)',
+                            'step3_question_en': 'At (0.0, 2.5), Π_muc reaches 3,523.0 Pa and h_PCL drops to 2.05 μm. Which model regime applies?',
+                            'step3_question_es': 'En (0.0, 2.5), Π_muc llega a 3,523.0 Pa y h_PCL baja a 2.05 μm. ¿Qué régimen del modelo corresponde?',
                             'step3_choices': [{'id': 'a',
-                                               'label_en': 'Healthy Hydrated',
-                                               'label_es': 'Hidratado Saludable',
+                                               'label_en': 'Hydrated Brush (h_PCL ≥ 6.5 μm)',
+                                               'label_es': 'Cepillo Hidratado (h_PCL ≥ 6.5 μm)',
                                                'correct': False},
                                               {'id': 'b',
-                                               'label_en': 'Hyper-hydrated',
-                                               'label_es': 'Hiper-hidratado',
+                                               'label_en': 'Partial Compression (3.5 ≤ h_PCL < 6.5 μm)',
+                                               'label_es': 'Compresión Parcial (3.5 ≤ h_PCL < 6.5 μm)',
                                                'correct': False},
                                               {'id': 'c',
-                                               'label_en': 'Osmotic Collapse',
-                                               'label_es': 'Colapso Osmótico',
+                                               'label_en': 'Osmotic Collapse (h_PCL < 3.5 μm)',
+                                               'label_es': 'Colapso Osmótico (h_PCL < 3.5 μm)',
                                                'correct': True}],
-                            'step3_explain_en': 'A height of 1.50 μm is well below the 6.5 μm minimum '
-                                                'required for a healthy classification, indicating a '
-                                                'collapsed state.',
-                            'step3_explain_es': 'Una altura de 1.50 μm está muy por debajo del mínimo de 6.5 '
-                                                'μm requerido para una clasificación saludable, lo que '
-                                                'indica un estado colapsado.'},
+                            'step3_explain_en': 'At 2.05 μm, h_PCL falls below the 3.5 μm half-height cutoff, entering the model\'s OSMOTIC COLLAPSE regime.',
+                            'step3_explain_es': 'Con 2.05 μm, h_PCL queda por debajo del corte de media altura de 3.5 μm y entra al régimen de COLAPSO OSMÓTICO del modelo.'},
          'micro_checks': [{'id': 'p04-c1',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 1',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 1',
-                           'question_en': 'What happens to the PCL if net solute reabsorption exceeds 1.5 '
-                                          'μEq/(cm²·h)?',
-                           'question_es': '¿Qué pasa con la PCL si la reabsorción neta de solutos supera los '
-                                          '1.5 μEq/(cm²·h)?',
+                           'question_en': 'In this ideal 1:1 Donnan model, when does h_PCL begin compressing below 7.00 μm?',
+                           'question_es': 'En este modelo ideal de Donnan 1:1, ¿cuándo empieza h_PCL a comprimirse por debajo de 7.00 μm?',
                            'choices': [{'id': 'a',
-                                        'label_en': 'It triggers osmotic collapse',
-                                        'label_es': 'Provoca un colapso osmótico',
+                                        'label_en': 'Once Π_muc exceeds the 303.1 Pa brush Donnan threshold',
+                                        'label_es': 'Cuando Π_muc supera el umbral de Donnan del cepillo de 303.1 Pa',
                                         'correct': True},
                                        {'id': 'b',
-                                        'label_en': 'It increases PCL height to 8.80 μm',
-                                        'label_es': 'Aumenta la altura de la PCL a 8.80 μm',
+                                        'label_en': 'Whenever g_Cl rises above 1.0',
+                                        'label_es': 'Cada vez que g_Cl sube arriba de 1.0',
                                         'correct': False},
                                        {'id': 'c',
-                                        'label_en': 'It stabilizes the molecular brush',
-                                        'label_es': 'Estabiliza el cepillo molecular',
+                                        'label_en': 'Only after Π_muc exceeds 3,000 Pa',
+                                        'label_es': 'Solo cuando Π_muc supera 3,000 Pa',
                                         'correct': False}],
-                           'explain_en': 'Net solute reabsorption above 1.5 μEq/(cm²·h) creates the osmotic '
-                                         'drive that drains the periciliary space.',
-                           'explain_es': 'La reabsorción neta de solutos por encima de 1.5 μEq/(cm²·h) crea '
-                                         'la fuerza osmótica que drena el espacio periciliar.'},
+                           'explain_en': 'Compression starts as soon as external mucus osmotic pressure Π_muc surpasses Π_brush,0 = 303.1 Pa (at T = 310 K, c_s = 150 mM, c_f0 = 8.40 mM).',
+                           'explain_es': 'La compresión empieza en cuanto la presión osmótica externa Π_muc rebasa Π_cepillo,0 = 303.1 Pa (a T = 310 K, c_s = 150 mM, c_f0 = 8.40 mM).'},
                           {'id': 'p04-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
                            'kicker_es': '¿Qué Se Rompe Si…? · Reto de Memoria 2',
-                           'question_en': 'What is the minimum PCL height required to be classified as '
-                                          'healthy?',
-                           'question_es': '¿Cuál es la altura mínima de la PCL para ser clasificada como '
-                                          'saludable?',
+                           'question_en': 'Why does Π_muc grow faster than linearly when model mucus solids w double?',
+                           'question_es': '¿Por qué Π_muc crece más rápido que linealmente cuando los sólidos w del modelo se duplican?',
                            'choices': [{'id': 'a',
-                                        'label_en': '1.50 μm',
-                                        'label_es': '1.50 μm',
-                                        'correct': False},
-                                       {'id': 'b',
-                                        'label_en': '6.5 μm',
-                                        'label_es': '6.5 μm',
+                                        'label_en': 'It follows neutral good-solvent semi-dilute scaling (w / w_0)^(9/4)',
+                                        'label_es': 'Sigue el escalamiento semidiluido en buen solvente (w / w_0)^(9/4)',
                                         'correct': True},
+                                       {'id': 'b',
+                                        'label_en': 'Because bath salt c_s doubles at the same time',
+                                        'label_es': 'Porque la sal del baño c_s se duplica al mismo tiempo',
+                                        'correct': False},
                                        {'id': 'c',
-                                        'label_en': '0.7 kPa',
-                                        'label_es': '0.7 kPa',
+                                        'label_en': 'Because temperature T rises above 310 K',
+                                        'label_es': 'Porque la temperatura T sube por encima de 310 K',
                                         'correct': False}],
-                           'explain_en': 'The rules specify that a steady-state thickness h_PCL ≥ 6.5 μm is '
-                                         'required for a healthy classification.',
-                           'explain_es': 'Las reglas especifican que se requiere un espesor en estado '
-                                         'estacionario h_PCL ≥ 6.5 μm para una clasificación saludable.'}]},
+                           'explain_en': 'With the de Gennes 9/4 (2.25) scaling exponent, doubling w multiplies Π_muc by 2^(9/4) ≈ 4.76 instead of 2.',
+                           'explain_es': 'Con el exponente 9/4 (2.25) de de Gennes, duplicar w multiplica Π_muc por 2^(9/4) ≈ 4.76 en lugar de 2.'}]},
  'p05': {'slug': 'p05',
          'folio_id': 'P.05',
          'poe': {'kicker_en': 'Predict Before You Play · Quantum Leakage',
