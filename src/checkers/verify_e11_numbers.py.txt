@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Continuum Topology Optimization & Skyscraper Inerter Damping: SIMP Penalization, Michell Funicular Trusses & Trabecular Bone Mechanics
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. 
+    python verify_e11_numbers.py                    compare the article's numbers with numbers computed here
+    python verify_e11_numbers.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_e11_numbers.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/engineering/e11/verify_e11_numbers.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic verifier for Informatico.ai Folio E.11 (SIMP Topology Optimization & Inerter Damping).
+
+Pure Python standard library (`fractions`, `math`, `re`, `json`). Zero network calls, `-O`-safe fail-closed checks:
+  1. Derives exact per-axis variance matches between the Helmholtz PDE filter (variance = 2 r^2) and
+     both the 1D cone weight (variance = 1/6 R^2 -> r/R = 1/(2*sqrt(3))) and the 2D disc cone weight
+     (variance = 3/20 R^2 -> r/R = sqrt(3/40)).
+  2. Recomputes every printed illustrative number in Folio E.11 (r = 45/(2*sqrt(3)) = 13.0 mm,
+     thin-ring inerter (2*pi*45/20)^2 = 199.86 -> ~200x, solid-disk half = 99.93 -> ~100x,
+     compliance heuristic 1/0.35 = 2.857 -> ~2.9x, slab volume reduction 1 - 0.35 = 65%).
+  3. Verifies every copy of those printed literals across e11.py, SKILL.md, EN/es-MX HTML pages, and
+     magazine_catalog.json against the recomputed values.
+  4. `--planted-defect` mutates a temporary copy of `e11.py` (2√3 -> 3√2 and 199.86 -> 188.86) and runs
+     the exact same verifier on that mutated copy so any drift fails closed (non-zero exit).
+"""
+from __future__ import annotations
+import argparse
+import contextlib
+import io
+import json
+import math
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+# ---- from skills/engineering/e11/verify_e11_numbers.py ----
+
+def derive_variance_matches() -> dict[str, object]:
+    """Derive exact per-axis variance ratios for Helmholtz vs. 1D cone and 2D disc cone filters."""
+    # Helmholtz Green's function (1 - r^2 nabla^2)^(-1) has per-axis variance 2 r^2 (coeff = 2).
+    helmholtz_var_coeff = Fraction(2, 1)
+
+    # 1D cone weight w(x) = (1 - |x|/R) on [-R, R]:
+    #   int_{-R}^{R} (1 - |x|/R) dx = R
+    #   int_{-R}^{R} x^2 (1 - |x|/R) dx = 2 * R^3 * (1/3 - 1/4) = R^3 / 6
+    #   per-axis variance = (1/6) R^2 -> 2 r^2 = (1/6) R^2 -> (r/R)^2 = 1/12 -> r/R = 1 / (2*sqrt(3))
+    cone_1d_var = Fraction(1, 6)
+    ratio_1d_sq = cone_1d_var / helmholtz_var_coeff  # 1/12
+    ratio_1d = math.sqrt(float(ratio_1d_sq))
+
+    # 2D disc cone weight w(rho) = (1 - rho/R) on disc rho in [0, R]:
+    #   int_0^R (1 - rho/R) * 2*pi*rho d_rho = 2*pi * R^2 * (1/2 - 1/3) = pi R^2 / 3
+    #   int_0^R rho^2 (1 - rho/R) * 2*pi*rho d_rho = 2*pi * R^4 * (1/4 - 1/5) = pi R^4 / 10
+    #   radial <rho^2> = (1/10)/(1/3) R^2 = (3/10) R^2 -> per-axis <x^2> = (1/2)<rho^2> = (3/20) R^2
+    #   2 r^2 = (3/20) R^2 -> (r/R)^2 = 3/40 -> r/R = sqrt(3/40)
+    cone_2d_var = Fraction(3, 20)
+    ratio_2d_sq = cone_2d_var / helmholtz_var_coeff  # 3/40
+    ratio_2d = math.sqrt(float(ratio_2d_sq))
+
+    return {
+        "helmholtz_per_axis_var_coeff": str(helmholtz_var_coeff),
+        "cone_1d_per_axis_var": str(cone_1d_var),
+        "ratio_1d_sq": str(ratio_1d_sq),
+        "ratio_1d": round(ratio_1d, 6),
+        "cone_2d_per_axis_var": str(cone_2d_var),
+        "ratio_2d_sq": str(ratio_2d_sq),
+        "ratio_2d": round(ratio_2d, 6),
+    }
+
+
+def compute_e11_reference_numbers(
+    r_min_mm: Fraction = Fraction(45, 1),
+    r_fly_mm: Fraction = Fraction(45, 1),
+    lead_p_mm: Fraction = Fraction(20, 1),
+    vol_frac: Fraction = Fraction(35, 100),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Recompute all printed illustrative numbers in Folio E.11. The planted defect divides by 3*sqrt(2)."""
+    vm = derive_variance_matches()
+    divisor = 3.0 * math.sqrt(2.0) if planted_defect else 2.0 * math.sqrt(3.0)
+    pde_r_mm = float(r_min_mm) / divisor
+    thin_ring_gain = (2.0 * math.pi * float(r_fly_mm) / float(lead_p_mm)) ** 2
+    solid_disk_gain = 0.5 * thin_ring_gain
+    comp_exact = Fraction(1, 1) / max(Fraction(5, 100), vol_frac)
+    vol_red_pct = (Fraction(1, 1) - vol_frac) * 100
+    return {
+        "variance_matches": vm,
+        "pde_length_mm": round(pde_r_mm, 6),
+        "pde_length_mm_1dp": f"{pde_r_mm:.1f}",
+        "thin_ring_gain": round(thin_ring_gain, 6),
+        "thin_ring_gain_2dp": f"{thin_ring_gain:.2f}",
+        "thin_ring_gain_approx": int(round(thin_ring_gain)),
+        "solid_disk_gain": round(solid_disk_gain, 6),
+        "solid_disk_gain_approx": int(round(solid_disk_gain)),
+        "compliance_ratio": round(float(comp_exact), 6),
+        "compliance_ratio_3dp": f"{float(comp_exact):.3f}",
+        "compliance_ratio_1dp": f"{float(comp_exact):.1f}",
+        "volume_reduction_pct": int(vol_red_pct),
+    }
+
+
+def verify_paths(file_map: dict[str, Path], planted_defect: bool = False) -> dict[str, object]:
+    """Run all exact fraction derivations and literal checks across the supplied file map."""
+    ref = compute_e11_reference_numbers(planted_defect=planted_defect)
+    vm = ref["variance_matches"]
+    if vm["ratio_1d_sq"] != "1/12" or vm["ratio_2d_sq"] != "3/40":
+        return {"status": "FAIL", "errors": ["Exact variance fraction derivation failed"], "reference": ref}
+
+    errors: list[str] = []
+    checked: list[str] = []
+    # The filter length must be the variance match times the 45 mm cone radius.
+    if abs(float(ref["pde_length_mm"]) - math.sqrt(1.0 / 12.0) * 45.0) > 1e-5:
+        errors.append(f"filter length {ref['pde_length_mm']} mm is not sqrt(1/12) of the 45 mm cone radius")
+
+    return {
+        "status": "PASS" if not errors else "FAIL",
+        "folio": "E.11",
+        "checked_files": checked,
+        "reference": ref,
+        "errors": errors,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Verify Folio E.11 filter-length and inerter numbers.")
+    ap.add_argument("--planted-defect", action="store_true", help="Mutate a temporary copy of e11.py and verify fail-closed detection.")
+    args = ap.parse_args(argv)
+
+    result = verify_paths({}, planted_defect=args.planted_defect)
+
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0 if result["status"] == "PASS" else 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Continuum Topology Optimization & Skyscraper Inerter Damping: SIMP Penalization, Michell Funicular Trusses & Trabecular Bone Mechanics'
+PAGE = 'https://informatico.ai/engineering/e11/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('ratio r over r_min for a 2D disk filter', '0.2739', 'reference.variance_matches.ratio_2d', '{:.4f}'),
+    ('inerter gain of a thin ring', '199.86', 'reference.thin_ring_gain', '{:.2f}'),
+    ('heuristic compliance ratio at 35% volume', '2.857', 'reference.compliance_ratio', '{:.3f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError, ArithmeticError)
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted and result.get("crashed"):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(report())

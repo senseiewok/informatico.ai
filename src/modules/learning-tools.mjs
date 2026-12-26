@@ -1,63 +1,39 @@
 /**
  * @module learning-tools
- * Law 25: Cognitive-Science Learning Architecture for Informatico.ai.
- *
- * Implements five evidence-backed active learning mechanics (zero-build vanilla ES6,
- * strict-CSP safe: zero DOM HTML string sinks and zero inline style mutations):
- *   1. Reader Depth Switcher ("Story & Intuition" vs "Full Monograph")
- *   2. 1-Click POE Prediction Card (Pre-Testing Effect — Richland, Kornell & Kao 2009)
- *   3. Inline Tap-to-Gloss Concept Popovers (Spatial Contiguity — native popover="auto")
- *   4. Faded Worked Example (Full -> Partial -> Your Turn; ICAP — Chi & Wylie 2014)
- *   5. Counterfactual Micro-Checks ("What Breaks If...?") + Leitner Spaced-Retrieval Queue
- *      persisted in localStorage (`informatico.passport.v2`, compatible with v1).
+ * Reading tools for Informatico.ai (Law 25): the short or full view of an article, and a word list whose entries
+ * open to a plain definition. No quizzes. Zero-build ES6, strict-CSP safe: no HTML string sinks, no inline style.
  */
 
 const DEPTH_KEY = "informatico.readerDepth.v1";
-const STUDY_KEY = "informatico.passport.v2";
-const LEITNER_DAYS = [1, 3, 7, 14];
 const memoryStore = new Map();
 
 const UI_STRINGS = {
   en: {
-    depthLabel: "Reading mode",
-    depthStory: "Story & Intuition",
-    depthFull: "Full Monograph",
-    depthHintStory: "Focused view: story, playground, glossary, and key checks (formal proofs folded below).",
-    depthHintFull: "Complete monograph: story, playground, full derivations and proofs, and deep lab.",
-    expandDeep: "Show formal proof & technical section ↓",
-    collapseDeep: "Return to Story & Intuition view ↑",
-    glossKicker: "Key Ideas & Symbols · Tap Any Card to Gloss",
-    glossHint: "Plain-language definitions right where you need them — press Esc or tap outside to close.",
-    poeCorrect: "Your prediction matched the mechanism.",
-    poeWrong: "Surprising twist — testing a wrong prediction actually sharpens memory.",
-    workedCorrect: "Verified against this folio's model.",
-    workedWrong: "Not quite — check the proportionality in Steps 1–2 and try again.",
-    checkCorrect: "Mental model checked.",
-    checkWrong: "Good catch to test — read why this boundary matters and retry anytime.",
-    passportSaved: (box, days) => `Saved to your study queue (Box ${box} · next review in ${days}d)`,
-    passportDue: (count) => count === 1 ? "1 concept due for review in this folio" : `${count} concepts due for review in this folio`,
-    passportCount: (done, total) => `${done} of ${total} active checks practiced on this page`,
+    depthLabel: "View",
+    depthStory: "Short",
+    depthFull: "Full",
+    depthHintStory: "The story, the model to try and the word list.",
+    depthHintFull: "Everything: ",
+    depthParts: ["the story", "the model", "the proof", "the data lab"],
+    depthAnd: " and ",
+    minRead: (n) => `${n} min read`,
+    expandDeep: "Show the proof and technical part ↓",
+    collapseDeep: "Back to the short view ↑",
+    glossKicker: "Tap a word for its meaning",
     closeBtn: "Close",
   },
   es: {
-    depthLabel: "Modo de lectura",
-    depthStory: "Historia e Intuición",
-    depthFull: "Monografía Completa",
-    depthHintStory: "Vista digerible: historia, simulador, glosario y retos clave (pruebas formales plegadas abajo).",
-    depthHintFull: "Monografía completa: historia, simulador, derivaciones y demostraciones completas, y laboratorio profundo.",
-    expandDeep: "Ver prueba formal y sección técnica ↓",
-    collapseDeep: "Volver a Historia e Intuición ↑",
-    glossKicker: "Ideas Clave y Símbolos · Toca Cualquier Tarjeta",
-    glossHint: "Definiciones en lenguaje sencillo justo donde las necesitas — pulsa Esc o toca afuera para cerrar.",
-    poeCorrect: "Tu predicción coincidió con el mecanismo.",
-    poeWrong: "Giro inesperado: poner a prueba una predicción que falla afina todavía más la memoria.",
-    workedCorrect: "Verificado contra el modelo de este folio.",
-    workedWrong: "Casi: revisa la relación en los Pasos 1–2 y vuelve a intentarlo.",
-    checkCorrect: "Modelo mental verificado.",
-    checkWrong: "Buen punto para probar: lee por qué importa esta frontera y vuelve a intentarlo cuando quieras.",
-    passportSaved: (box, days) => `Guardado en tu repaso espaciado (Caja ${box} · próximo repaso en ${days} d)`,
-    passportDue: (count) => count === 1 ? "1 concepto listo para repasar en este folio" : `${count} conceptos listos para repasar en este folio`,
-    passportCount: (done, total) => `${done} de ${total} retos activos practicados en esta página`,
+    depthLabel: "Vista",
+    depthStory: "Corta",
+    depthFull: "Completa",
+    depthHintStory: "La historia, el modelo para probar y la lista de palabras.",
+    depthHintFull: "Todo: ",
+    depthParts: ["la historia", "el modelo", "la demostración", "el laboratorio de datos"],
+    depthAnd: " y ",
+    minRead: (n) => `${n} min de lectura`,
+    expandDeep: "Ver la demostración y la parte técnica ↓",
+    collapseDeep: "Volver a la vista corta ↑",
+    glossKicker: "Toca una palabra para ver qué significa",
     closeBtn: "Cerrar",
   },
 };
@@ -85,42 +61,6 @@ function safeSet(key, val) {
   }
 }
 
-function loadStudyState() {
-  const raw = safeGet(STUDY_KEY);
-  if (raw) {
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object" && parsed.cards && typeof parsed.cards === "object") {
-        return parsed;
-      }
-    } catch (_err) {
-      // Fall through to clean state
-    }
-  }
-  return { version: 2, cards: {}, poe: {} };
-}
-
-function saveStudyState(state) {
-  safeSet(STUDY_KEY, JSON.stringify(state));
-}
-
-function recordLeitnerCard(cardId, isCorrect) {
-  const state = loadStudyState();
-  const prev = state.cards[cardId] || { box: 0, attempts: 0 };
-  const nextBox = isCorrect ? Math.min(prev.box + 1, LEITNER_DAYS.length) : 1;
-  const days = LEITNER_DAYS[Math.max(0, nextBox - 1)];
-  const now = Date.now();
-  state.cards[cardId] = {
-    box: nextBox,
-    attempts: prev.attempts + 1,
-    lastCorrect: Boolean(isCorrect),
-    updatedAt: now,
-    nextReviewAt: now + days * 86400000,
-  };
-  saveStudyState(state);
-  return { box: nextBox, days };
-}
-
 function getLang() {
   const lang = (document.documentElement.lang || "en").toLowerCase();
   return lang.startsWith("es") ? "es" : "en";
@@ -143,11 +83,87 @@ function pick(obj, baseKey, lang) {
   return obj[`${baseKey}_${lang}`] || obj[`${baseKey}_en`] || "";
 }
 
+const FOLDED = '[data-depth-tier="deep"]';
+const WORDS_PER_MINUTE = 250; // the pace the published times use
+// Not reading text: controls, the toy, the cards, the crossword, the source list and the data lab.
+const NOT_READING =
+  "script, style, nav, button, svg, tp-article-audio, .tp-playground, .tp-lt-card, .tp-lt-depth-host, " +
+  ".tp-depth-fold-banner, .tp-puzzle-atelier, .tp-sources-list, .tp-deep-lab-drawer, .tp-es-dossier";
+
+/** Minutes to read the text a reader can see now: folded blocks and closed <details> do not count. */
+export function visibleReadingMinutes(mount) {
+  const readable = new Map();
+  const isReadable = (node) => {
+    if (!node || node === mount) return true;
+    if (!readable.has(node)) {
+      const shut = node.parentElement && node.parentElement.matches("details:not([open])") && node.tagName !== "SUMMARY";
+      readable.set(node, !shut && !node.matches(NOT_READING) && getComputedStyle(node).display !== "none" && isReadable(node.parentElement));
+    }
+    return readable.get(node);
+  };
+  let words = 0;
+  const walker = document.createTreeWalker(mount, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const found = walker.currentNode.data.match(/[\p{L}\p{N}][^\s]*/gu);
+    if (found && isReadable(walker.currentNode.parentElement)) words += found.length;
+  }
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+function depthHint(mount, t, isStory) {
+  if (isStory) return t.depthHintStory;
+  const present = [true, mount.querySelector(".tp-playground"), true, mount.querySelector(".tp-deep-lab-drawer")];
+  const parts = t.depthParts.filter((_part, i) => present[i]);
+  const last = parts.pop();
+  return `${t.depthHintFull}${parts.length ? parts.join(", ") + t.depthAnd : ""}${last}.`;
+}
+
 function initDepthSwitcher(mount, switcherHost) {
-  if (!mount || !switcherHost) return;
-  const saved = safeGet(DEPTH_KEY);
-  const initial = saved === "story" ? "story" : "full";
-  mount.setAttribute("data-reader-depth", initial);
+  if (!mount) return;
+  const folds = Boolean(switcherHost && mount.querySelector(FOLDED)); // nothing to fold: no switch, links still open closed parts
+  if (folds) mount.setAttribute("data-reader-depth", safeGet(DEPTH_KEY) === "story" ? "story" : "full");
+
+  // The published time in the kicker is for the whole article, so the shorter mode counts its own.
+  const timeLabel = Array.from(mount.querySelectorAll(".tp-kicker [data-en]")).find((n) => /^\d+ min read$/i.test(n.dataset.en));
+  const published = timeLabel && { en: timeLabel.dataset.en, es: timeLabel.dataset.es };
+  const syncReadingTime = () => {
+    if (!timeLabel) return;
+    const isStory = mount.getAttribute("data-reader-depth") === "story";
+    const n = isStory ? visibleReadingMinutes(mount) : 0;
+    timeLabel.dataset.en = isStory ? UI_STRINGS.en.minRead(n) : published.en;
+    timeLabel.dataset.es = isStory ? UI_STRINGS.es.minRead(n) : published.es;
+    timeLabel.textContent = timeLabel.dataset[getLang()];
+  };
+
+  const setDepth = (mode, remember = true) => {
+    mount.setAttribute("data-reader-depth", mode);
+    if (remember) safeSet(DEPTH_KEY, mode);
+    renderBar();
+    syncFoldCtas();
+    syncReadingTime();
+  };
+
+  /** A link to a section that Story mode folds away opens the full article first; true if the target was hidden. */
+  const reveal = (hash) => {
+    if (!mount.isConnected || !hash || hash.length < 2) return false;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (_err) {
+      return false;
+    }
+    if (!target || !mount.contains(target)) return false;
+    let hidden = false;
+    if (mount.getAttribute("data-reader-depth") === "story" && target.closest(FOLDED)) {
+      setDepth("full", false); // this page only: the reader's choice for other articles stays
+      hidden = true;
+    }
+    for (let box = target.closest("details:not([open])"); box; box = box.parentElement.closest("details:not([open])")) {
+      box.open = true;
+      hidden = true;
+    }
+    return hidden;
+  };
 
   const renderBar = () => {
     const lang = getLang();
@@ -169,10 +185,7 @@ function initDepthSwitcher(mount, switcherHost) {
       btn.setAttribute("aria-pressed", current === mode ? "true" : "false");
       if (current === mode) btn.classList.add("is-active");
       btn.addEventListener("click", () => {
-        mount.setAttribute("data-reader-depth", mode);
-        safeSet(DEPTH_KEY, mode);
-        renderBar();
-        syncFoldCtas();
+        setDepth(mode);
       });
       return btn;
     };
@@ -180,7 +193,7 @@ function initDepthSwitcher(mount, switcherHost) {
     pills.appendChild(mkBtn("full", t.depthFull));
     wrap.appendChild(pills);
 
-    const hint = el("span", "tp-depth-hint", current === "story" ? t.depthHintStory : t.depthHintFull);
+    const hint = el("span", "tp-depth-hint", depthHint(mount, t, current === "story"));
     wrap.appendChild(hint);
     switcherHost.appendChild(wrap);
   };
@@ -195,85 +208,30 @@ function initDepthSwitcher(mount, switcherHost) {
       if (btn.dataset.depthBound !== "true") {
         btn.dataset.depthBound = "true";
         btn.addEventListener("click", () => {
-          const next = mount.getAttribute("data-reader-depth") === "story" ? "full" : "story";
-          mount.setAttribute("data-reader-depth", next);
-          safeSet(DEPTH_KEY, next);
-          renderBar();
-          syncFoldCtas();
+          setDepth(mount.getAttribute("data-reader-depth") === "story" ? "full" : "story");
         });
       }
     });
   };
 
-  renderBar();
-  syncFoldCtas();
-  window.addEventListener("tp-lang-change", () => {
-    if (!switcherHost.isConnected) return;
+  const drawSwitch = () => {
+    if (!folds || !switcherHost.isConnected) return;
     renderBar();
     syncFoldCtas();
-  });
-}
-
-function renderPoeCard(host, data, slug) {
-  if (!host || !data.poe) return;
-  const state = { pickedId: null };
-  const stored = loadStudyState();
-  if (stored.poe && stored.poe[slug]) {
-    state.pickedId = stored.poe[slug];
-  }
-
-  const draw = () => {
-    const lang = getLang();
-    const t = UI_STRINGS[lang];
-    const poe = data.poe;
-    clearNode(host);
-
-    host.appendChild(el("div", "tp-lt-kicker", pick(poe, "kicker", lang)));
-    host.appendChild(el("h3", "tp-lt-title", pick(poe, "question", lang)));
-
-    const list = el("div", "tp-lt-choices");
-    list.setAttribute("role", "group");
-    list.setAttribute("aria-label", pick(poe, "kicker", lang));
-
-    let pickedChoice = null;
-    poe.choices.forEach((c) => {
-      const btn = el("button", "tp-lt-choice-btn", pick(c, "label", lang));
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", state.pickedId === c.id ? "true" : "false");
-      if (state.pickedId === c.id) {
-        pickedChoice = c;
-        btn.classList.add(c.correct ? "is-correct" : "is-wrong");
-      } else if (state.pickedId && c.correct) {
-        btn.classList.add("is-reveal-correct");
-      }
-      btn.addEventListener("click", () => {
-        state.pickedId = c.id;
-        const st = loadStudyState();
-        st.poe = st.poe || {};
-        st.poe[slug] = c.id;
-        saveStudyState(st);
-        draw();
-      });
-      list.appendChild(btn);
-    });
-    host.appendChild(list);
-
-    const feedback = el("div", "tp-lt-feedback");
-    feedback.setAttribute("role", "status");
-    feedback.setAttribute("aria-live", "polite");
-    if (pickedChoice) {
-      feedback.classList.add("is-visible", pickedChoice.correct ? "is-correct" : "is-wrong");
-      feedback.appendChild(el("strong", "tp-lt-verdict", pickedChoice.correct ? t.poeCorrect : t.poeWrong));
-      feedback.appendChild(el("div", "tp-lt-explain", pick(poe, "explain", lang)));
-      feedback.appendChild(el("div", "tp-lt-cta-note", pick(poe, "try_cta", lang)));
-    }
-    host.appendChild(feedback);
+    syncReadingTime();
   };
 
-  draw();
-  window.addEventListener("tp-lang-change", () => {
-    if (host.isConnected) draw();
+  drawSwitch();
+  mount.addEventListener("click", (ev) => {
+    const link = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (link) reveal(link.getAttribute("href")); // then the browser follows the link to a section that is now there
   });
+  const onHash = () => {
+    if (reveal(window.location.hash)) document.getElementById(decodeURIComponent(window.location.hash.slice(1))).scrollIntoView();
+  };
+  window.addEventListener("hashchange", onHash);
+  onHash();
+  window.addEventListener("tp-lang-change", drawSwitch);
 }
 
 function renderGlossaryBar(host, data, slug) {
@@ -286,7 +244,6 @@ function renderGlossaryBar(host, data, slug) {
     clearNode(host);
 
     host.appendChild(el("div", "tp-lt-kicker", t.glossKicker));
-    host.appendChild(el("div", "tp-lt-subhint", t.glossHint));
 
     const pillRow = el("div", "tp-lt-gloss-row");
     const fallbackBox = el("div", "tp-lt-gloss-fallback");
@@ -348,157 +305,6 @@ function renderGlossaryBar(host, data, slug) {
   });
 }
 
-function renderWorkedExample(host, data) {
-  if (!host || !data.worked_example) return;
-  const state = { pickedId: null };
-
-  const draw = () => {
-    const lang = getLang();
-    const t = UI_STRINGS[lang];
-    const we = data.worked_example;
-    clearNode(host);
-
-    host.appendChild(el("div", "tp-lt-kicker", pick(we, "kicker", lang)));
-    host.appendChild(el("h3", "tp-lt-title", pick(we, "title", lang)));
-    host.appendChild(el("div", "tp-lt-subhint", pick(we, "intro", lang)));
-
-    const grid = el("div", "tp-lt-worked-steps");
-
-    const s1 = el("div", "tp-lt-worked-card is-full");
-    s1.appendChild(el("div", "tp-lt-step-badge", pick(we, "step1_label", lang)));
-    s1.appendChild(el("div", "tp-lt-step-body", pick(we, "step1_body", lang)));
-    grid.appendChild(s1);
-
-    const s2 = el("div", "tp-lt-worked-card is-partial");
-    s2.appendChild(el("div", "tp-lt-step-badge", pick(we, "step2_label", lang)));
-    s2.appendChild(el("div", "tp-lt-step-body", pick(we, "step2_body", lang)));
-    grid.appendChild(s2);
-
-    const s3 = el("div", "tp-lt-worked-card is-turn");
-    s3.appendChild(el("div", "tp-lt-step-badge", pick(we, "step3_label", lang)));
-    s3.appendChild(el("div", "tp-lt-step-body", pick(we, "step3_question", lang)));
-
-    const choices = el("div", "tp-lt-choices");
-    let pickedChoice = null;
-    we.step3_choices.forEach((c) => {
-      const btn = el("button", "tp-lt-choice-btn", pick(c, "label", lang));
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", state.pickedId === c.id ? "true" : "false");
-      if (state.pickedId === c.id) {
-        pickedChoice = c;
-        btn.classList.add(c.correct ? "is-correct" : "is-wrong");
-      } else if (state.pickedId && c.correct) {
-        btn.classList.add("is-reveal-correct");
-      }
-      btn.addEventListener("click", () => {
-        state.pickedId = c.id;
-        recordLeitnerCard(`${data.slug}-worked`, c.correct);
-        draw();
-      });
-      choices.appendChild(btn);
-    });
-    s3.appendChild(choices);
-
-    const fb = el("div", "tp-lt-feedback");
-    fb.setAttribute("role", "status");
-    fb.setAttribute("aria-live", "polite");
-    if (pickedChoice) {
-      fb.classList.add("is-visible", pickedChoice.correct ? "is-correct" : "is-wrong");
-      fb.appendChild(el("strong", "tp-lt-verdict", pickedChoice.correct ? t.workedCorrect : t.workedWrong));
-      fb.appendChild(el("div", "tp-lt-explain", pick(we, "step3_explain", lang)));
-    }
-    s3.appendChild(fb);
-    grid.appendChild(s3);
-
-    host.appendChild(grid);
-  };
-
-  draw();
-  window.addEventListener("tp-lang-change", () => {
-    if (host.isConnected) draw();
-  });
-}
-
-function renderMicroChecks(host, data) {
-  if (!host || !Array.isArray(data.micro_checks) || !data.micro_checks.length) return;
-  const localPicks = {};
-
-  const draw = () => {
-    const lang = getLang();
-    const t = UI_STRINGS[lang];
-    const study = loadStudyState();
-    clearNode(host);
-
-    const cardsWrap = el("div", "tp-lt-checks-grid");
-    let practiced = 0;
-    let dueCount = 0;
-    const now = Date.now();
-
-    data.micro_checks.forEach((chk) => {
-      const card = el("article", "tp-lt-check-card");
-      card.appendChild(el("div", "tp-lt-kicker", pick(chk, "kicker", lang)));
-      card.appendChild(el("h3", "tp-lt-check-q", pick(chk, "question", lang)));
-
-      const savedCard = study.cards && study.cards[chk.id];
-      if (savedCard) {
-        practiced += 1;
-        if (savedCard.nextReviewAt && savedCard.nextReviewAt <= now) {
-          dueCount += 1;
-        }
-      }
-
-      const choices = el("div", "tp-lt-choices");
-      let pickedChoice = null;
-      chk.choices.forEach((c) => {
-        const btn = el("button", "tp-lt-choice-btn", pick(c, "label", lang));
-        btn.type = "button";
-        btn.setAttribute("aria-pressed", localPicks[chk.id] === c.id ? "true" : "false");
-        if (localPicks[chk.id] === c.id) {
-          pickedChoice = c;
-          btn.classList.add(c.correct ? "is-correct" : "is-wrong");
-        } else if (localPicks[chk.id] && c.correct) {
-          btn.classList.add("is-reveal-correct");
-        }
-        btn.addEventListener("click", () => {
-          localPicks[chk.id] = c.id;
-          recordLeitnerCard(chk.id, c.correct);
-          draw();
-        });
-        choices.appendChild(btn);
-      });
-      card.appendChild(choices);
-
-      const fb = el("div", "tp-lt-feedback");
-      fb.setAttribute("role", "status");
-      fb.setAttribute("aria-live", "polite");
-      if (pickedChoice) {
-        const latest = loadStudyState().cards[chk.id];
-        const box = latest ? latest.box : 1;
-        const days = LEITNER_DAYS[Math.max(0, box - 1)];
-        fb.classList.add("is-visible", pickedChoice.correct ? "is-correct" : "is-wrong");
-        fb.appendChild(el("strong", "tp-lt-verdict", pickedChoice.correct ? t.checkCorrect : t.checkWrong));
-        fb.appendChild(el("div", "tp-lt-explain", pick(chk, "explain", lang)));
-        fb.appendChild(el("div", "tp-lt-leitner-note", t.passportSaved(box, days)));
-      }
-      card.appendChild(fb);
-      cardsWrap.appendChild(card);
-    });
-
-    const summary = el("div", "tp-lt-study-summary");
-    summary.appendChild(el("span", "tp-lt-study-pill", t.passportCount(practiced, data.micro_checks.length)));
-    if (dueCount > 0) {
-      summary.appendChild(el("span", "tp-lt-study-due", t.passportDue(dueCount)));
-    }
-    host.appendChild(summary);
-    host.appendChild(cardsWrap);
-  };
-
-  draw();
-  window.addEventListener("tp-lang-change", () => {
-    if (host.isConnected) draw();
-  });
-}
-
 export function initLearningTools(scope = document) {
   const root = scope && scope.querySelector ? scope : document;
   const dataScripts = root.querySelectorAll('script[type="application/json"][data-learning-tools]');
@@ -517,9 +323,6 @@ export function initLearningTools(scope = document) {
 
     const mount = root.querySelector(`#tp-folio-mount[data-folio-slug="${slug}"]`) || document.getElementById("tp-folio-mount");
     initDepthSwitcher(mount, root.querySelector(`[data-lt-depth="${slug}"]`));
-    renderPoeCard(root.querySelector(`[data-lt-poe="${slug}"]`), data, slug);
     renderGlossaryBar(root.querySelector(`[data-lt-gloss="${slug}"]`), data, slug);
-    renderWorkedExample(root.querySelector(`[data-lt-worked="${slug}"]`), data);
-    renderMicroChecks(root.querySelector(`[data-lt-checks="${slug}"]`), data);
   });
 }

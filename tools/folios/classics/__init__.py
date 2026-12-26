@@ -1,4 +1,4 @@
-"""Cult Classics: standalone special features (CC.xx), one page each, no shelf until a second one earns it.
+"""Specials: standalone features (CC.xx), one page each, gathered on /specials/.
 
 Since 2026-11-29 they live under their pillar (not under /classics/): the Golf GTI and the MINI JCW in /engineering/,
 La Sagrada Familia in /architecture/. SPECIAL_FEATURES maps each slug to its pillar. They are pages with a Spanish twin,

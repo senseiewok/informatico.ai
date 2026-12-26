@@ -1,0 +1,752 @@
+"""What each standalone checker compares itself with. Read by tools/standalone_checkers.py; edit by hand.
+
+`expected` rows are (what it is, the value as the article prints it, where it is in the checker's JSON, how to print it).
+`files` are the data files the checker reads. `only` names the one tool whose checks go into the download.
+"""
+from __future__ import annotations
+
+CHECKERS: dict[str, dict] = {
+    "skills/architecture/a13/verify_a13_isler_buckling.py": {
+        "title": "Heinz Isler's Funicular Thin-Shell Domes: Inverted-Hanging Form-Finding, Zoelly Buckling & Imperfection Knockdowns",
+        "page": "architecture/a13/",
+        "expected": [
+            ("classical buckling pressure, 90 mm shell (kN/m²)", "282.9", "reference_90mm.classical_buckling_kpa", "{:.1f}"),
+            ("knock-down factor", "0.189", "reference_90mm.knockdown_gamma", "{:.3f}"),
+            ("buckling pressure after the knock-down (kN/m²)", "53.4", "reference_90mm.actual_buckling_kpa", "{:.1f}"),
+            ("buckling ratio", "16.1", "reference_90mm.buckling_ratio_lambda", "{:.1f}"),
+        ],
+    },
+    "skills/architecture/a14/verify_a14_candela_hypar.py": {
+        "title": "Félix Candela's Hypar Ruled Shells: Hyperbolic Paraboloid Membrane Shear & Straight-Line Formwork",
+        "page": "architecture/a14/",
+        "expected": [
+            ("total load (kN/m²)", "1.741", "reference_umbrella.q_total_kn_m2", "{:.3f}"),
+            ("membrane shear (kN/m)", "31.35", "reference_umbrella.membrane_shear_kn_m", "{:.2f}"),
+            ("compressive stress (MPa)", "-0.784", "reference_umbrella.sigma_2_mpa", "{:.3f}"),
+        ],
+    },
+    "skills/architecture/a15/verify_a15_force_density_net.py": {
+        "title": 'Cable Nets and the Force Density Method: Turning a Hanging Shape into a Linear System',
+        "page": "architecture/a15/",
+        "expected": [
+            ("sag at the center of the net (m)", "1.974", "reference_net.centre_line_sag_m.5", "{:.3f}"),
+            ("largest bar force (kN)", "30.99", "reference_net.max_bar_force_kn", "{:.2f}"),
+            ("sag of the continuous membrane (m)", "1.989", "reference_net.continuous_sag_m", "{:.3f}"),
+        ],
+    },
+    "skills/architecture/a16/verify_a16_dynamic_relaxation.py": {
+        "title": 'Dynamic Relaxation: Letting a Cable Net Settle by Itself, and the Time-Step Limit That Keeps It Honest',
+        "page": "architecture/a16/",
+        "expected": [
+            ("center sag, solved directly (m)", "1.974", "reference.direct_centre_sag_m", "{:.3f}"),
+            ("largest stable time step (s)", "0.2264", "reference.dt_max_s", "{:.4f}"),
+            ("steps with kinetic damping", "231", "reference.kinetic_steps", "{}"),
+            ("steps with the best viscous damping", "187", "reference.viscous_steps", "{}"),
+        ],
+    },
+    "skills/architecture/a17/verify_a17_elastic_gridshell.py": {
+        "title": 'Bending-Active Elastic Timber Gridshells: Chebyshev Compass-Net Scissor Kinematics, Biaxial Forming Stress & Slip-Coupled Double-Layer Stiffening',
+        "page": "architecture/a17/",
+        "expected": [
+            ("scissor angle at the corner (degrees)", "75.7237", "reference.corner_scissor_angle_deg", "{:.4f}"),
+            ("largest bending stress while forming (MPa)", "17.88", "reference.max_biaxial_forming_stress_mpa", "{:.2f}"),
+            ("stiffness of the joined layers (kN·m²)", "65.4801", "reference.ei_effective_kn_m2", "{:.4f}"),
+        ],
+    },
+    "skills/architecture/a18/verify_a18_courtyard_canyon.py": {
+        "title": 'Shaded Courtyard Street Canyons vs. Specular Glass Avenues: Hottel Crossed-String Radiosity, Curtain-Wall Mirror Down-Bounce & Nocturnal Sky-View Purge',
+        "page": "architecture/a18/",
+        "expected": [
+            ("mean radiant temperature, stone courtyard (°C)", "47.51", "reference.courtyard_tmrt_c", "{:.2f}"),
+            ("floor in shade (%)", "86.6", "reference.floor_shade_pct", "{:.1f}"),
+            ("mean radiant temperature, glass at the same width (°C)", "50.81", "reference.glass_same_width_tmrt_c", "{:.2f}"),
+        ],
+    },
+    "skills/architecture/a19/verify_a19_bamboo_timber_joints.py": {
+        "title": 'Woven & Dowel-Yielding Bamboo–Timber Wind Frames: Rotational Fuse Hierarchy, Hollow-Culm Split Guard & Cyclic Gust Hysteresis',
+        "page": "architecture/a19/",
+        "expected": [
+            ("wind force at the eave (kN)", "3.231", "reference.f_eave_kn", "{:.3f}"),
+            ("drift (mrad)", "31.64", "reference.theta_mrad", "{:.2f}"),
+            ("energy per cycle in the bay (J)", "381.52", "reference.ed_bay_j", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e11/verify_e11_numbers.py": {
+        "title": 'Continuum Topology Optimization & Skyscraper Inerter Damping: SIMP Penalization, Michell Funicular Trusses & Trabecular Bone Mechanics',
+        "page": "engineering/e11/",
+        "expected": [
+            ("ratio r over r_min for a 2D disk filter", "0.2739", "reference.variance_matches.ratio_2d", "{:.4f}"),
+            ("inerter gain of a thin ring", "199.86", "reference.thin_ring_gain", "{:.2f}"),
+            ("heuristic compliance ratio at 35% volume", "2.857", "reference.compliance_ratio", "{:.3f}"),
+        ],
+    },
+    "skills/engineering/e13/verify_e13_biot_poroelasticity.py": {
+        "title": 'Biot 3D Poroelasticity, Skempton Undrained Coupling & Mohr–Coulomb Fault Slip Margin in Geologic CO2 Storage',
+        "page": "engineering/e13/",
+        "expected": [
+            ("Skempton coefficient with brine", "0.394", "nominal.skempton_b", "{:.3f}"),
+            ("critical pressure rise, sedimentary (MPa)", "9.40", "nominal.critical_delta_p_mpa", "{:.2f}"),
+            ("critical pressure rise, basement (MPa)", "0.57", "basement_k0_0_60.critical_delta_p_mpa", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e14/verify_e14_unsaturated_suction.py": {
+        "title": 'Unsaturated Soil Suction Stress, van Genuchten–Mualem Water Retention & Rainfall-Induced Infinite-Slope Instability',
+        "page": "engineering/e14/",
+        "expected": [
+            ("effective saturation", "0.904", "nominal.effective_saturation_se", "{:.3f}"),
+            ("factor of safety at 24 kPa suction", "1.557", "nominal.factor_of_safety", "{:.3f}"),
+            ("factor of safety when saturated", "0.902", "saturated.factor_of_safety", "{:.3f}"),
+        ],
+    },
+    "skills/engineering/e15/verify_e15_bazant_size_effect.py": {
+        "title": 'Quasi-Brittle Concrete Fracture, Bažant Size Effect Law & Hillerborg Process-Zone Scaling',
+        "page": "engineering/e15/",
+        "expected": [
+            ("nominal strength, 400 mm beam (MPa)", "2.502", "default_beam_400mm.nominal_strength_mpa", "{:.3f}"),
+            ("nominal strength, 100 mm beam (MPa)", "3.482", "small_lab_beam_100mm.nominal_strength_mpa", "{:.3f}"),
+            ("fracture energy (N/m)", "127.84", "default_beam_400mm.fracture_energy_gf_n_per_m", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e16/verify_e16_pier_scour_timescale.py": {
+        "title": 'Bridge Pier Local Scour, Shields Sediment Threshold & Flood-Duration Time-Scale Lag',
+        "page": "engineering/e16/",
+        "expected": [
+            ("equilibrium scour, S/M (m)", "2.505", "default_24h_flood.ys_sm_eq_m", "{:.3f}"),
+            ("time to equilibrium (days)", "42.09", "default_24h_flood.equilibrium_time_te_days", "{:.2f}"),
+            ("scour after 24 hours (m)", "1.817", "default_24h_flood.ys_transient_m", "{:.3f}"),
+        ],
+    },
+    "skills/engineering/e17/verify_e17_chloride_diffusion.py": {
+        "title": 'Chloride Diffusion in Marine Concrete: Time-Transformed Fickian Ingress, the Aging-Exponent Trap & Open Threshold Dispersion',
+        "page": "engineering/e17/",
+        "expected": [
+            ("chloride at the steel after 50 years, integrated (%)", "0.4487", "reference_50yr.c_int_pct", "{:.4f}"),
+            ("the same with the shortcut (%)", "0.3926", "reference_50yr.c_plug_pct", "{:.4f}"),
+            ("years to the assumed 0.40% marker", "32.57", "reference_50yr.dt_int_star_yr", "{:.2f}"),
+        ],
+    },
+    "skills/engineering/e18/verify_e18_heat_pump_floor.py": {
+        "title": 'How Much Room Is Left? A Heat Pump and the Loss You Fix First',
+        "page": "engineering/e18/",
+        "expected": [
+            ("electricity the heat pump draws", "2.999", "reference.drawn", "{:.3f}"),
+            ("least electricity physics allows", "0.512", "reference.floor", "{:.3f}"),
+            ("saved by fixing the water first", "1.440", "reference.first_fix.water", "{:.3f}"),
+            ("saved by fixing the water last", "0.746", "reference.last_fix.water", "{:.3f}"),
+        ],
+    },
+    "skills/essays/air-pressure-rises-as-you-climb/verify_essay_pressure.py": {
+        "title": 'The Code Where Air Pressure Rises as You Climb',
+        "page": "essays/air-pressure-rises-as-you-climb/",
+        "expected": [
+            ("Mexico City, measured (hPa)", "774", "measured_formula_code_hpa.2.0", "{}"),
+            ("Mexico City, by the formula (hPa)", "774", "measured_formula_code_hpa.2.1", "{}"),
+            ("Mexico City, by the formula as coded (hPa)", "1380", "measured_formula_code_hpa.2.2", "{}"),
+            ("how far too high the code is there (%)", "78", "code_too_high_in_mexico_city_percent", "{}"),
+        ],
+        "files": [
+            "skills/essays/air-pressure-rises-as-you-climb/*.lean",
+            "skills/essays/air-pressure-rises-as-you-climb/*.json",
+            "skills/essays/air-pressure-rises-as-you-climb/*.csv",
+            "skills/essays/air-pressure-rises-as-you-climb/*.txt",
+        ],
+    },
+    "skills/essays/barriers-pores-clocks/verify_essay_barriers_pores_clocks.py": {
+        "title": 'Barriers, Pores, and Clocks',
+        "page": "essays/barriers-pores-clocks/",
+        "expected": [
+            ("least entropy for a 1% clock (k_B)", "20,000", "tur_grid.clock_1pct_min_entropy_kb", "{:,.0f}"),
+            ("cost of a 4-state pump cycle, Q", "5.068", "tur_grid.atp_4state_q_tur", "{:.3f}"),
+            ("flux gained from a barrier 6 k_B T lower", "403.43", "transport_and_barriers.kramers_6kbt_multiplier", "{:.2f}"),
+        ],
+    },
+    "skills/essays/bigger-cooler-cools-less/verify_essay_bigger_cooler.py": {
+        "title": 'The Cooler That Got Worse as It Got Bigger',
+        "page": "essays/bigger-cooler-cools-less/",
+        "expected": [
+            ("gap closed at size 8, solved row by row", "99.7%", "solved_corrected_package_by_size.8.0", "{}"),
+            ("the same by the corrected formula", "99.7%", "solved_corrected_package_by_size.8.1", "{}"),
+            ("the same by the package formula", "74.1%", "solved_corrected_package_by_size.8.2", "{}"),
+            ("package formula at size 4, a smaller cooler", "84.9%", "solved_corrected_package_by_size.4.2", "{}"),
+        ],
+        "files": [
+            "skills/essays/bigger-cooler-cools-less/*.lean",
+            "skills/essays/bigger-cooler-cools-less/*.json",
+            "skills/essays/bigger-cooler-cools-less/*.txt",
+            "skills/essays/satellite-that-never-set/*.lean",
+            "skills/essays/satellite-that-never-set/*.txt",
+        ],
+    },
+    "skills/essays/buckling-imperfection-snap-through-sieve/verify_essay_buckling_snap.py": {
+        "title": 'Why Slender Things Snap Before They Break: Buckling, Imperfection Knockdown, and Snap-Through Sieves',
+        "page": "essays/buckling-imperfection-snap-through-sieve/",
+        "expected": [
+            ("capacity with a symmetric 1/26 flaw", "13/16", "gate2_sym_1_4_lam", "{}"),
+            ("snap load squared", "4/27", "gate3_q_snap_sq", "{}"),
+            ("energy let go in the snap", "3/4", "gate3_delta_pi", "{}"),
+        ],
+        "files": [
+            "skills/essays/buckling-imperfection-snap-through-sieve/*.lean",
+        ],
+    },
+    "skills/essays/coupled-constraints-formal-proof/verify_essay_coupled_constraints.py": {
+        "title": 'Coupled Timeless Constraints: Wheeler–DeWitt Clocks, 33 µm Torsion Walls, Bilateral Echoes, and Zero-Sorry Proof',
+        "page": "essays/coupled-constraints-formal-proof/",
+        "expected": [
+            ("first zero of the clock's visibility (m·s)", "10.68", "verified_benchmarks.sr87_first_zero_dh_t_m_s", "{:.2f}"),
+            ("95% bound on the smearing length (µm)", "33.08", "verified_benchmarks.recast_sigma_95_um", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/coupled-constraints-formal-proof/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/cycle-affinity-tur-gates/verify_essay_cycle_affinity.py": {
+        "title": 'Cycle Affinity, Time-Reversal Asymmetry, and the Irreversible Gate: From Hydraulic Check-Valves to ATP-Driven Channels',
+        "page": "essays/cycle-affinity-tur-gates/",
+        "expected": [
+            ("open share", "0.4000", "p_open_invariant", "{:.4f}"),
+            ("cycle affinity (k_B T)", "4.0073", "cycle_affinity_j4_kbt", "{:.4f}"),
+            ("cost of precision, Q", "2.3203", "q_tur_j4", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/cycle-affinity-tur-gates/*.lean",
+        ],
+    },
+    "skills/essays/damping-paradox-resonance-sieve/verify_essay_damping_resonance.py": {
+        "title": 'More Friction Can Amplify Shake: High-Frequency Crossover, Critical Coupling, and Tuned-Absorber Fixed Points',
+        "page": "essays/damping-paradox-resonance-sieve/",
+        "expected": [
+            ("transmission squared, light damping", "34/1609", "gate1_r3_light_t_sq", "{}"),
+            ("transmission squared, critical damping", "37/100", "gate1_r3_crit_t_sq", "{}"),
+            ("amplitude at the first fixed point", "4.5826", "gate3_rk4_r_p_amp", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/damping-paradox-resonance-sieve/*.lean",
+        ],
+    },
+    "skills/essays/derived-not-measured/verify_essay_derived_not_measured.py": {
+        "title": 'Derived, Not Measured: Why Machine-Precision Math Never Substitutes for an Experiment',
+        "page": "essays/derived-not-measured/",
+        "expected": [
+            ("concurrence", "0.16", "probes.bmv_concurrence", "{:.2f}"),
+        ],
+    },
+    "skills/essays/diffusive-lag-penetration-sieve/verify_essay_diffusive_lag.py": {
+        "title": 'Steady Resistance Is Not Arrival Time: Square-Length Lag, Two-Layer Storage Asymmetry, and Reaction–Diffusion Sieves',
+        "page": "essays/diffusive-lag-penetration-sieve/",
+        "expected": [
+            ("lag of half the slab", "1/6", "slab_half_lag", "{}"),
+            ("share of the flux that reaches the wall at φ = 4", "0.0366", "thiele_phi4_f_wall", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/diffusive-lag-penetration-sieve/*.lean",
+        ],
+    },
+    "skills/essays/embedding-winding-steric-sieve/verify_essay_embedding_steric.py": {
+        "title": 'Watertight Is Not Embedded: Generalized Winding Chambers, Thin Necks, and Steric Clearance Sieves',
+        "page": "essays/embedding-winding-steric-sieve/",
+        "expected": [
+            ("volume (mm³)", "7,320.0", "signed_volume_w46_mm3", "{:,.1f}"),
+            ("triangle pairs that cross", "52", "disjoint_intersections_w46", "{}"),
+            ("diffusion left with a 200 nm mesh", "0.9094", "d_over_d0_xi200", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/embedding-winding-steric-sieve/*.lean",
+        ],
+    },
+    "skills/essays/four-gate-operator-sieve/verify_essay_four_gate_sieve.py": {
+        "title": 'The Four-Gate Operator Sieve: From 310.15 K Lipid Bilayers to Sub-50 µm Torsion, Quantum Entanglement, and Warped Spacetime',
+        "page": "essays/four-gate-operator-sieve/",
+        "expected": [
+            ("signed 95% bound (µm)", "27.22", "lb95_signed_sigma0_um", "{:.2f}"),
+            ("unsigned 95% bound (µm)", "38.47", "lb95_unsigned_sigma0_um", "{:.2f}"),
+            ("Mermin witness at 2 K", "3.6741", "mermin_m3_gr_2k", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/four-gate-operator-sieve/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/fracture-size-effect-fatigue-sieve/verify_essay_fracture_fatigue.py": {
+        "title": 'Fracture, Size Effect & Fatigue-Life Sieves',
+        "page": "essays/fracture-size-effect-fatigue-sieve/",
+        "expected": [
+            ("life left at 1.25 times the stress", "256/625", "gate3_paris_s125_rel", "{}"),
+            ("strength squared at the crossover size", "1/2", "gate2_bazant_crossover_sq", "{}"),
+        ],
+        "files": [
+            "skills/essays/fracture-size-effect-fatigue-sieve/*.lean",
+        ],
+    },
+    "skills/essays/how-to-trust-this/verify_essay_how_to_trust_this.py": {
+        "title": 'How to Trust This: Bringing Formal Proofs, Transport Physics, Cryo-EM, and Cinema Into One Verifiable Chain',
+        "page": "essays/how-to-trust-this/",
+        "expected": [
+            ("share that got through", "11/50", "compartment_fraction", "{}"),
+            ("hindrance by Renkin, 40 nm in 110 nm", "49/121", "renkin_40_110", "{}"),
+            ("hindrance by Amsden, 120 nm in 110 nm", "0.3964", "amsden_120_110", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/how-to-trust-this/*.lean",
+        ],
+    },
+    "skills/essays/impedance-quarter-wave-bragg-sieve/verify_essay_impedance_bragg.py": {
+        "title": 'Adding a Layer Can Erase Reflection—or Turn Clear Glass Into a Mirror: Quarter-Wave Matching and Bragg Bandgap Sieves',
+        "page": "essays/impedance-quarter-wave-bragg-sieve/",
+        "expected": [
+            ("reflected with no layer", "16/25", "gate1_bare_z1_9_r", "{}"),
+            ("passed with the arithmetic-mean layer", "225/289", "gate2_arith_zm5_t", "{}"),
+            ("passed through four mirror pairs", "1024/66049", "gate3_bragg_n4_t", "{}"),
+        ],
+        "files": [
+            "skills/essays/impedance-quarter-wave-bragg-sieve/*.lean",
+        ],
+    },
+    "skills/essays/islands-blinders-conditional-survival/verify_essay_islands_conditional_survival.py": {
+        "title": 'Islands, Blinders, and Conditional Survival: Three Ways Entropy Curves Bend',
+        "page": "essays/islands-blinders-conditional-survival/",
+        "expected": [
+            ("entropy at the switch (nats)", "2.079", "verified_benchmarks.qes_k3_nats", "{:.3f}"),
+            ("random-state peak (nats)", "1.589", "verified_benchmarks.page_haar_k3_nats", "{:.3f}"),
+            ("runs thrown away (%)", "82.20", "verified_benchmarks.doob_gamma_0p25_discarded_pct", "{:.2f}"),
+        ],
+    },
+    "skills/essays/loophole-free-parallel-horizon/verify_essay_parallel_horizon.py": {
+        "title": 'The Parallel Horizon & A Model-Conditional Quantum Island: Derived Bounds, Cryogenic Valleys, and Why This Is Not a Theory of Everything',
+        "page": "essays/loophole-free-parallel-horizon/",
+        "expected": [
+            ("95% bound on the smearing length (µm)", "33.08", "sigma_95_um", "{:.2f}"),
+            ("horizon for small splits (µm)", "51.18", "parallel_dc0_um", "{:.2f}"),
+            ("horizon for large splits (µm)", "73.14", "parallel_dc_inf_um", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/loophole-free-parallel-horizon/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/mesoscopic-floor/verify_essay_mesoscopic_floor.py": {
+        "title": 'The Mesoscopic Floor: Falling Diamonds, Thermal Baths, and Polymer Sieves',
+        "page": "essays/mesoscopic-floor/",
+        "expected": [
+            ("free diffusion in water (µm²/s)", "6.58", "verified_benchmarks.stokes_einstein_d0_310K_um2_s", "{:.2f}"),
+            ("diffusion left with a 300 nm mesh", "0.909", "verified_benchmarks.ogston_hindrance_xi_300nm", "{:.3f}"),
+            ("diffusion left with a 70 nm mesh", "0.220", "verified_benchmarks.ogston_hindrance_xi_70nm", "{:.3f}"),
+        ],
+    },
+    "skills/essays/multipartite-witnesses-active-clocks/verify_essay_multipartite_witnesses.py": {
+        "title": 'Multipartite Witnesses, Scaling Tomography & Active Clocks: Separating Quantum Gravity from Classical Hybrids Beyond Two Bodies',
+        "page": "essays/multipartite-witnesses-active-clocks/",
+        "expected": [
+            ("Mermin witness at 2 K", "3.6741", "mermin_2k_at_tpi", "{:.4f}"),
+            ("largest value for the collapse model", "0.9268", "dp3_mermin_log_grid_max", "{:.4f}"),
+            ("gain in √ϑ, ytterbium over carbon", "165.83", "aziz_yb_over_c12_sqrt_theta_ratio", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/multipartite-witnesses-active-clocks/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/porosity-throat-conductance-sieve/verify_essay_porosity_throat.py": {
+        "title": 'Average Porosity Is Not Flow: Bottleneck Throats, Series–Parallel Bounds, and Kirchhoff Resistance Sieves',
+        "page": "essays/porosity-throat-conductance-sieve/",
+        "expected": [
+            ("open space left", "0.925", "tube_half_void_frac", "{:.3f}"),
+            ("flow the porosity rule overstates, narrow throat", "23.86", "tube_quarter_overpred", "{:.2f}"),
+            ("bridge flow, cross-link closed", "1.8824", "bridge_asym_jump.0", "{:.4f}"),
+            ("bridge flow, cross-link open", "6.2041", "bridge_asym_jump.1", "{:.4f}"),
+        ],
+        "files": [
+            "skills/essays/porosity-throat-conductance-sieve/*.lean",
+        ],
+    },
+    "skills/essays/satellite-that-never-set/verify_essay_satellite.py": {
+        "title": 'The Satellite That Never Set',
+        "page": "essays/satellite-that-never-set/",
+        "expected": [
+            ("satellites up over Goddard by the package's formula", "32.0", "satellites_up_code_corrected_heard.0.0", "{}"),
+            ("by the corrected formula", "11.1", "satellites_up_code_corrected_heard.0.1", "{}"),
+            ("heard by the receiver", "10.0", "satellites_up_code_corrected_heard.0.2", "{}"),
+            ("minutes the space station is up over Madrid, by NASA", "65", "readings_up_nasa_corrected_code.0.0", "{}"),
+            ("the same by the package's formula", "1441", "readings_up_nasa_corrected_code.0.2", "{}"),
+        ],
+        "files": [
+            "skills/essays/satellite-that-never-set/*.lean",
+            "skills/essays/satellite-that-never-set/*.csv",
+            "skills/essays/satellite-that-never-set/*.txt",
+            "skills/essays/bigger-cooler-cools-less/other-programs-output.json",
+        ],
+    },
+    "skills/essays/schur-complements-nuisance-identifiability/verify_essay_schur_identifiability.py": {
+        "title": 'Schur Complements & Nuisance Identifiability: Floating Calibrations, 3-Point Optimal Designs, and Why Sloppy Fits Still Constrain a Smeared-Gravity Recast',
+        "page": "essays/schur-complements-nuisance-identifiability/",
+        "expected": [
+            ("95% bound, equal weights (µm)", "32.98", "schur_sigma_95_equal_um", "{:.2f}"),
+            ("95% bound, absolute torque weights (µm)", "32.87", "schur_sigma_95_abs_torque_um", "{:.2f}"),
+            ("gain from moving to 25 µm", "13.20", "sub50um_gain_25um", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/schur-complements-nuisance-identifiability/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/seven-gate-crown-sieve/verify_essay_seven_gate_crown.py": {
+        "title": 'The Seven-Gate Crown Sieve: Chiral Anomaly Locks, the 88.11 µm Vacuum Scale, and Ghost-Free Entire Gravity',
+        "page": "essays/seven-gate-crown-sieve/",
+        "expected": [
+            ("vacuum scale, Planck 2018 (µm)", "88.11", "l_lambda_planck18_um", "{:.2f}"),
+            ("signed 95% bound (µm)", "32.98", "lstar_95_signed_um", "{:.2f}"),
+            ("unsigned 95% bound (µm)", "44.95", "lstar_95_unsigned_um", "{:.2f}"),
+        ],
+        "files": [
+            "skills/essays/seven-gate-crown-sieve/*.lean",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/essays/tensegrity-microcausality-zero-modes/verify_essay_tensegrity_microcausality.py": {
+        "title": 'Tensegrity, Microcausality, and Zero Modes: How Constraint Rank Locks Space Frames and Quantum Subsystems',
+        "page": "essays/tensegrity-microcausality-zero-modes/",
+        "expected": [
+            ("rank with misplaced bars", "17", "verified_benchmarks.cube_misplaced_18bars_rank", "{}"),
+            ("rank of the twisted prism", "11", "verified_benchmarks.tensegrity_3prism_30deg_rank", "{}"),
+            ("negativity", "0.078", "verified_benchmarks.bmv_negativity", "{:.3f}"),
+        ],
+    },
+    "skills/math/m08/verify_m08_riemannian_color_geodesic.py": {
+        "title": 'Riemannian Differential Geometry of Color Perception: Helmholtz–Schrödinger Geodesics, MacAdam Metric Tensors & Grassmann Spectral Hilbert Projections',
+        "page": "math/m08/",
+        "expected": [
+            ("curved path length at the middle", "42.80", "benchmarks.ds_geo_t050", "{:.2f}"),
+            ("full path length", "85.60", "benchmarks.ds_geo_t100", "{:.2f}"),
+            ("metric distance at 3000 K", "0.83", "benchmarks.ds_met_3000k", "{:.2f}"),
+        ],
+    },
+    "skills/math/m13/verify_m13_shannon_capacity.py": {
+        "title": 'Shannon Zero-Error Graph Capacity, Lovász Theta Sandwich & the Open Seven-Cycle Gap',
+        "page": "math/m13/",
+        "expected": [
+            ("Lovász theta of the 5-cycle", "2.2361", "c5_slider.lovasz_theta", "{:.4f}"),
+            ("Lovász theta of the 7-cycle", "3.3177", "c7_slider.lovasz_theta", "{:.4f}"),
+            ("best known lower rate for the 7-cycle", "3.2579", "c7_slider.best_lower_rate", "{:.4f}"),
+        ],
+    },
+    "skills/math/m14/verify_m14_sphere_packing.py": {
+        "title": 'Sphere Packing in Dimensions 3, 4, 8 & 24: Cohn–Elkies Bounds, Modular Functions & Open Gaps',
+        "page": "math/m14/",
+        "expected": [
+            ("neighbors of a sphere in the Leech lattice", "196,560", "lattices.d24_Leech.kissing", "{:,}"),
+            ("neighbors of a sphere in E8", "240", "lattices.d8_E8.kissing", "{}"),
+            ("words in the Golay code", "4,096", "golay_g24.golay_codewords", "{:,}"),
+        ],
+    },
+    "skills/math/m15/verify_m15_ramsey_bounds.py": {
+        "title": 'Diagonal Ramsey Numbers: Paley Colorings, Erdős Random Floors, the Book Algorithm & Open Gaps',
+        "page": "math/m15/",
+        "expected": [
+            ("colorings of K6 checked, all of them", "32,768", "r33_exhaustive_k6.k6_total_colorings", "{:,}"),
+            ("colorings with only two one-color triangles", "1,760", "r33_exhaustive_k6.k6_extremal_coloring_count", "{:,}"),
+            ("Erdős–Szekeres ceiling for k = 5", "70", "default_slider_k5_p050.erdos_szekeres_binomial", "{}"),
+        ],
+    },
+    "skills/math/m16/verify_m16_progression_bounds.py": {
+        "title": 'Three-Term Arithmetic Progressions: Behrend Spheres, Fourier Bias & Kelley–Meka Bounds',
+        "page": "math/m16/",
+        "expected": [
+            ("largest progression-free set in 1 to 24", "10", "r3_1_to_24.24", "{}"),
+            ("vectors in the 5-digit grid", "625", "default_slider_d5_m4.total_grid_vectors", "{}"),
+            ("spherical shells in that grid", "65", "default_slider_d5_m4.shell_count", "{}"),
+        ],
+    },
+    "skills/math/m17/verify_m17_plane_chromatic.py": {
+        "title": 'The Chromatic Number of the Plane: Moser Spindles, Hexagonal Tilings & the Open {5, 6, 7} Window',
+        "page": "math/m17/",
+        "expected": [
+            ("edges of the Moser spindle", "11", "reference.moser.edges", "{}"),
+            ("4-colorings of the Moser spindle", "384", "reference.moser.colorings_4", "{}"),
+            ("4-colorings of the Golomb graph", "2,280", "reference.golomb.colorings_4", "{:,}"),
+            ("gap between same-color hexagons", "1.1641", "reference.tiling_ref.same_color_gap", "{:.4f}"),
+        ],
+    },
+    "skills/math/m18/verify_m18_distinct_distances.py": {
+        "title": 'Distinct Distances in the Plane: Square vs. Hexagonal Lattices, Rigid-Motion Lifts & the Open Log-Root Gap',
+        "page": "math/m18/",
+        "expected": [
+            ("distinct distances in a 6 by 6 square grid", "19", "s6.distinct_distances", "{}"),
+            ("distinct distances in the 37-point hexagonal patch", "15", "h3.distinct_distances", "{}"),
+            ("equal-length quadruples in the square grid", "115,120", "s6.equal_length_quadruples", "{:,}"),
+        ],
+    },
+    "skills/physics/p05/verify_p05_wkb_bell_tunneling.py": {
+        "title": 'Quantum WKB Barrier Penetration, Bell Parabolic Tunneling Corrections, and Hydrogen Isotope Effects',
+        "page": "physics/p05/",
+        "expected": [
+            ("tunneling probability, hydrogen", "4.15e-09", "default_h_310k.t_wkb_h", "{:.2e}"),
+            ("tunneling correction, hydrogen", "2.47", "default_h_310k.kappa_tun_h", "{:.2f}"),
+            ("tunneling correction, deuterium", "1.50", "default_h_310k.kappa_tun_d", "{:.2f}"),
+        ],
+    },
+    "skills/physics/p13/verify_p13_neural_weather_surrogate.py": {
+        "title": 'Neural Weather Surrogates and Conservation Drift: Fast Autoregressive Storm Rollouts, Spectral Blurring, and Dual Energy–Enstrophy Guards',
+        "page": "physics/p13/",
+        "expected": [
+            ("energy kept by the surrogate after 10 days", "0.859", "reference_10d_beta035.surrogate_e_ratio", "{:.3f}"),
+            ("enstrophy kept by the surrogate", "0.715", "reference_10d_beta035.surrogate_z_ratio", "{:.3f}"),
+            ("position error of the crest (km)", "773.1", "reference_10d_beta035.surrogate_crest_err_km", "{:.1f}"),
+        ],
+    },
+    "skills/timegravity/t01/verify_t01_time_slope_geodesic.py": {
+        "title": 'Gravity as a Slope in the Rate of Time',
+        "page": "timegravity/t01/",
+        "expected": [
+            ("acceleration from the slope of time (m/s²)", "-9.80665", "central_number.a_eff_m_per_s2", "{:.5f}"),
+        ],
+        "files": [
+            "src/timegravity/t01/files/*.json",
+        ],
+    },
+    "skills/timegravity/t02/verify_t02_gps_one_rate.py": {
+        "title": 'Everyone Moves at One Rate',
+        "page": "timegravity/t02/",
+        "expected": [
+            ("gravity's effect on the clock (µs/day)", "45.65", "central_number.grav_us_per_day", "{:.2f}"),
+            ("speed's effect on the clock (µs/day)", "-7.21", "central_number.vel_us_per_day", "{:.2f}"),
+            ("net (µs/day)", "38.44", "central_number.net_us_per_day", "{:.2f}"),
+        ],
+        "files": [
+            "src/timegravity/t02/files/*.json",
+        ],
+    },
+    "skills/timegravity/t03/verify_t03_poisson_equivalence.py": {
+        "title": 'What Sets the Slope',
+        "page": "timegravity/t03/",
+        "expected": [
+            ("surface acceleration (m/s²)", "9.798", "central_number.g_surface_m_s2", "{:.3f}"),
+        ],
+        "files": [
+            "src/timegravity/t03/files/*.json",
+        ],
+    },
+    "skills/timegravity/t04/verify_t04_clock_visibility.py": {
+        "title": 'A Clock in Two Places',
+        "page": "timegravity/t04/",
+        "expected": [
+            ("visibility after 1 s at 1 m", "0.9892", "central_number.v_1m_1s_sr_clock", "{:.4f}"),
+            ("first zero of the visibility (m·s)", "10.7", "central_number.first_zero_dh_T_m_s", "{:.1f}"),
+        ],
+        "files": [
+            "src/timegravity/t04/files/*.json",
+        ],
+    },
+    "skills/timegravity/t05/verify_t05_entanglement_channels.py": {
+        "title": 'Does Gravity Entangle, and Would That Settle It?',
+        "page": "timegravity/t05/",
+        "expected": [
+            ("entanglement phase (rad)", "0.314", "central_number.entanglement_phase_rad", "{:.3f}"),
+            ("concurrence", "0.156", "central_number.concurrence", "{:.3f}"),
+            ("time to full entanglement (s)", "25.0", "central_number.time_to_full_entanglement_s", "{:.1f}"),
+        ],
+        "files": [
+            "src/timegravity/t05/files/*.json",
+        ],
+    },
+    "skills/timegravity/t06/verify_t06_collapse_bound.py": {
+        "title": 'Does Gravity Collapse the Wave?',
+        "page": "timegravity/t06/",
+        "expected": [
+            ("model collapse time (s)", "0.0226", "central_number.tau_1um_1e-14kg_2R_s", "{:.4f}"),
+            ("upper limit on the excess photons", "111", "central_number.excess_upper_limit_counts_95", "{:.0f}"),
+        ],
+        "files": [
+            "src/timegravity/t06/files/*.json",
+            "data/eotwash2020_table11_4.json",
+        ],
+    },
+    "skills/timegravity/t07/verify_t07_page_wootters.py": {
+        "title": 'The Equation with No Time',
+        "page": "timegravity/t07/",
+        "expected": [
+            ("share of the state that satisfies the constraint", "1.0000", "central_number.projection_onto_kernel", "{:.4f}"),
+        ],
+        "files": [
+            "src/timegravity/t07/files/*.json",
+        ],
+    },
+    "skills/timegravity/t08/verify_t08_horizon_thermodynamics.py": {
+        "title": 'A Horizon Has a Temperature',
+        "page": "timegravity/t08/",
+        "expected": [
+            ("temperature of a one-solar-mass black hole (nK)", "61.7", "central_number.solar_hawking_temp_nk", "{:.1f}"),
+            ("its entropy over k_B", "1.049e+77", "central_number.solar_s_bh_over_kb", "{:.3e}"),
+        ],
+        "files": [
+            "src/timegravity/t08/files/*.json",
+        ],
+    },
+    "skills/timegravity/t09/verify_t09_kerr_ringdown.py": {
+        "title": 'A Horizon Rings Like a Bell',
+        "page": "timegravity/t09/",
+        "expected": [
+            ("horizon radius (km)", "158.68", "central_number.gw150914_fiducial.r_plus_km", "{:.2f}"),
+            ("ringing frequency (Hz)", "273.07", "central_number.gw150914_fiducial.f_220_hz", "{:.2f}"),
+            ("damping time (ms)", "3.747", "central_number.gw150914_fiducial.tau_220_ms", "{:.3f}"),
+        ],
+        "files": [
+            "src/timegravity/t09/files/*.json",
+        ],
+    },
+    "skills/timegravity/t10/verify_t10_page_curve.py": {
+        "title": "Page's Counting Argument",
+        "page": "timegravity/t10/",
+        "expected": [
+            ("peak entropy (nats)", "2.966", "central_number.peak_nats", "{:.3f}"),
+            ("entropy at the last cut (nats)", "0.692", "central_number.final_nats", "{:.3f}"),
+        ],
+        "files": [
+            "src/timegravity/t10/files/*.json",
+        ],
+    },
+    "skills/timegravity/t11/verify_t11_einselection.py": {
+        "title": 'What Selects the World a Clock Sees?',
+        "page": "timegravity/t11/",
+        "expected": [
+            ("record held by two of six modes (bits)", "0.9983", "central_number.k2_plateau_bits", "{:.4f}"),
+            ("time for the cosmic background to localize the dust grain (s)", "1.63", "central_number.dust_10um_tau_cmb_s", "{:.2f}"),
+        ],
+        "files": [
+            "src/timegravity/t11/files/*.json",
+        ],
+    },
+    "skills/timegravity/t12/verify_t12_dark_clock.py": {
+        "title": 'Two Clocks That Only Meet in Gravity',
+        "page": "timegravity/t12/",
+        "expected": [
+            ("dark matter over ordinary matter", "5.3643", "central_number.dark_to_baryon_ratio", "{:.4f}"),
+            ("dark share of matter", "84.3%", "central_number.dark_fraction_of_matter", "{:.1%}"),
+        ],
+        "files": [
+            "src/timegravity/t12/files/*.json",
+        ],
+    },
+    "skills/timegravity/t13/verify_t13_holonomy_soft.py": {
+        "title": 'Where Infrared Gravity Meets Gauge Theory',
+        "page": "timegravity/t13/",
+        "expected": [
+            ("obstruction for spin 3", "0.367", "central_number.s3_universal_unit_obstruction_norm", "{:.3f}"),
+            ("characteristic memory step", "3.50e-22", "central_number.gw150914_delta_h_char", "{:.2e}"),
+        ],
+        "files": [
+            "src/timegravity/t13/files/*.json",
+            "skills/timegravity/t13/*.lean",
+        ],
+    },
+    "skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py": {
+        "title": 'Zero-Build WebGL2 GLB Inspector & Byte-Level 2-Manifold Geometry Verifier',
+        "page": "toolchain/x01/",
+        "expected": [
+            ("volume (mm³)", "24,000.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("volume with one triangle flipped (mm³)", "22,000.0", "x01_format_checks.flipped_tri0_signed_volume_mm3", "{:,.1f}"),
+            ("size of the GLB file (bytes)", "2,716", "x01_format_checks.glb_bytes", "{:,}"),
+        ],
+        "files": [
+            "src/toolchain/x01/files/*.*",
+            "skills/toolchain/x01/make_x01.py",
+            "src/toolchain/x01/files/fuzz/*",
+        ],
+        "only": "x01",
+    },
+    "skills/toolchain/x02/verify_x02_toolchain_x02_parametric_step_3mf_roundtrip.py": {
+        "title": 'Code-First Parametric Solids & Measured STEP AP242, 3MF, and GLB Round-Trip Fidelity',
+        "page": "toolchain/x02/",
+        "expected": [
+            ("volume (mm³)", "43,200.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("chord error with 32 segments (mm)", "0.0722", "x02_roundtrip_checks.chordal_sagitta_mm", "{:.4f}"),
+        ],
+        "files": [
+            "src/toolchain/x02/files/*.*",
+            "skills/toolchain/x02/make_x02.py",
+        ],
+        "only": "x02",
+    },
+    "skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py": {
+        "title": "The Small Architecture Studio's Vault, Timber & Reciprocal Frame Kit: Equilibrium to Open CAD",
+        "page": "toolchain/x03/",
+        "expected": [
+            ("horizontal thrust (kN)", "27.0", "x03_coupled_envelope_checks.horizontal_thrust_kN", "{:.1f}"),
+            ("net cooling at air temperature (W/m²)", "98.43", "x03_coupled_envelope_checks.q_net_at_ambient_W_m2", "{:.2f}"),
+            ("cooling of one bay (W)", "461.8", "x03_coupled_envelope_checks.bay_passive_cooling_W", "{:.1f}"),
+        ],
+        "files": [
+            "src/toolchain/x03/files/*.*",
+            "skills/toolchain/x03/make_x03.py",
+        ],
+        "only": "x03",
+    },
+    "skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py": {
+        "title": 'Miura-Ori Deployable Solar Screens: From 3D Folding Kinematics (GLB) to Flat-Pattern DXF',
+        "page": "toolchain/x04/",
+        "expected": [
+            ("volume (mm³)", "144,000.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("triangles in the folded sheet", "32", "geometry_checks.faces", "{}"),
+        ],
+        "files": [
+            "src/toolchain/x04/files/*.*",
+            "skills/toolchain/x04/make_x04.py",
+        ],
+        "only": "x04",
+    },
+    "skills/toolchain/x05/verify_x05_toolchain_x05_simp_manifold_3mf.py": {
+        "title": 'Topology-Optimized Structural Struts to Watertight 3MF & Build-Plate Overhang Audit',
+        "page": "toolchain/x05/",
+        "expected": [
+            ("volume (mm³)", "46,080.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("steepest wall overhang (degrees)", "14.0362", "x05_strut_checks.max_wall_overhang_deg", "{:.4f}"),
+        ],
+        "files": [
+            "src/toolchain/x05/files/*.*",
+            "skills/toolchain/x05/make_x05.py",
+        ],
+        "only": "x05",
+    },
+    "skills/toolchain/x06/verify_x06_toolchain_x06_topological_metamaterial_cell.py": {
+        "title": 'Sub-Wavelength Acoustic & Topological Metamaterial Unit Cells: Genus g = 1 & Betti-Number Verification',
+        "page": "toolchain/x06/",
+        "expected": [
+            ("volume (mm³)", "349,440.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("rank of the edge matrix", "15", "x06_topology_checks.rank_d1_f2", "{}"),
+            ("rank of the face matrix", "31", "x06_topology_checks.rank_d2_f2", "{}"),
+        ],
+        "files": [
+            "src/toolchain/x06/files/*.*",
+            "skills/toolchain/x06/make_x06.py",
+        ],
+        "only": "x06",
+    },
+    "skills/toolchain/x07/verify_x07_toolchain_x07_gauss_bonnet_audit.py": {
+        "title": 'Discrete Gauss–Bonnet Curvature & Cotangent-Laplacian Mesh Quality Audit',
+        "page": "toolchain/x07/",
+        "expected": [
+            ("volume (mm³)", "47,416.9", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("sum of the angle defects (rad)", "12.5664", "x07_curvature_checks.gauss_bonnet_sum_rad", "{:.4f}"),
+            ("surface area (mm²)", "6,665.5656", "x07_curvature_checks.surface_area_mm2", "{:,.4f}"),
+        ],
+        "files": [
+            "src/toolchain/x07/files/*.*",
+            "skills/toolchain/x07/make_x07.py",
+        ],
+        "only": "x07",
+    },
+    "skills/toolchain/x08/verify_x08_toolchain_x08_polyhedral_inertia_tipover.py": {
+        "title": 'Polyhedral Mass Properties, Principal Inertia & Static Tip-Over Audit',
+        "page": "toolchain/x08/",
+        "expected": [
+            ("volume (mm³)", "48,600.0", "geometry_checks.signed_volume_mm3", "{:,.1f}"),
+            ("smallest principal moment (mm⁵)", "8,092,688.82", "x08_mass_stability_checks.principal_moments_mm5.0", "{:,.2f}"),
+            ("height of the center of mass (mm)", "30.6", "x08_mass_stability_checks.center_of_mass_mm.2", "{:.1f}"),
+        ],
+        "files": [
+            "src/toolchain/x08/files/*.*",
+            "skills/toolchain/x08/make_x08.py",
+        ],
+        "only": "x08",
+    },
+}

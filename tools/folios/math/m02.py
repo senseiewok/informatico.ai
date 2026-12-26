@@ -231,8 +231,8 @@ FOLIO = {
     ),
     'volume': 1,
     'volume_code': 'VOL. 01',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,750 WORDS',
     'scite': {
         'doi': '10.1515/crll.1989.399.1',
         'fetched_on': '2026-12-22',
@@ -254,7 +254,10 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
+    'reading_time': '11 MIN READ',
+    'act1_title': (
+        "Act I — Riemann's eight pages on the primes"
+    ),
     'act1_dropcap': (
         'In 1859, upon his election to the Berlin Academy of Sciences, Bernhard Riemann '
         'submitted an eight-page memoir on how many primes fall below a given magnitude. '
@@ -264,26 +267,29 @@ LONGFORM_DATA = {
         'remarked that it is very likely all the non-trivial zeros lie along one central '
         'vertical line at real part one-half. He set the remark aside after a few '
         'attempts, since his immediate prime-counting formula did not depend on it. That '
-        'statement is now called the Riemann Hypothesis, and more than sixteen decades '
-        'later it has still not been proved. Rather than wait, mathematicians learned to '
-        'bound how many stray zeros could ever lie off that central line.'
+        'statement is now called the Riemann Hypothesis, and it stood unproved for more '
+        'than sixteen decades. In November 2026 a Lean proof was released, and the Lean '
+        'FRO and the Mathlib Initiative stated that they have full confidence it is '
+        'correct; our companion essay M.12 reports what was checked and by whom. Long '
+        'before that, mathematicians had learned to bound how many stray zeros could lie '
+        'off that central line.'
     ),
     'act1_plain_bridge': (
         'In plain words, Riemann asked how the primes are spread along the number line. '
         'Primes like two, three, five, and seven build every integer. At first glance '
         'they look scattered at random, yet counting them tracks the places where '
         "Riemann's extended zeta function drops to zero. Riemann conjectured that every "
-        'non-trivial zero shares one line. That conjecture is still open today. Even '
-        'without settling it, zero-density estimates cap how many stray zeros might drift '
-        'off that central line across long stretches of numbers. Recent machine-checked '
-        'announcements in this series are examined in our companion hub essay, without '
-        "claiming that Riemann's old question is solved. Prime numbers also underpin "
+        'non-trivial zero shares one line. For more than a century and a half that '
+        'conjecture stood open. Even without settling it, zero-density estimates cap how '
+        'many stray zeros might drift off that central line across long stretches of '
+        'numbers. Recent machine-checked announcements, including the November 2026 Lean '
+        'proof, are examined in our companion hub essay. Prime numbers also underpin '
         'modern public-key cryptography, though this folio makes no claim that any '
         'result here makes a code safe or unsafe. A zero-density bound is a '
         'tool for counting primes, not a verdict on digital security.'
     ),
     'act1_body': (
-        'While the Riemann Hypothesis remains unproved, Albert Ingham, Hugh Montgomery, '
+        'Long before any proof was announced, Albert Ingham, Hugh Montgomery, '
         'and Martin Huxley derived zero-density estimates of the form '
         'N(sigma, T) <= T^(c(1-sigma) + eps) bounding zeros off the critical line '
         '(Ingham 1940, DOI 10.1093/qmath/os-11.1.201; Huxley 1972, '
@@ -545,7 +551,7 @@ LONGFORM_DATA = {
             'that one paper, not this folio.'
         ),
     },
-    'word_count': '4,550 WORDS',
+    'word_count': '2,750 WORDS',
 }
 
 PLATE_CAPTION = {
@@ -610,10 +616,11 @@ ES_TRANSLATION = {
         'y siete, construyen todos los números enteros mediante la multiplicación. A simple '
         'vista parecen esparcidos al azar, pero contarlos sigue de cerca dónde se anula la '
         'función zeta. La Hipótesis de Riemann conjetura que todos los ceros no triviales '
-        'caen sobre una misma recta central, y sigue abierta. Aun sin resolver esa '
-        'conjetura, las estimaciones de densidad limitan cuántos ceros podrían alejarse de '
-        'esa recta. Esos límites bastan para acotar la distancia entre primos consecutivos '
-        'en tramos largos. Los anuncios recientes verificados por computadora se examinan '
+        'caen sobre una misma recta central, y estuvo abierta más de siglo y medio. Aun '
+        'sin resolver esa conjetura, las estimaciones de densidad limitan cuántos ceros '
+        'podrían alejarse de esa recta. Esos límites bastan para acotar la distancia entre '
+        'primos consecutivos en tramos largos. Los anuncios recientes verificados por '
+        'computadora, incluida la demostración en Lean de noviembre de 2026, se examinan '
         'con cautela en el ensayo central de esta serie. Los primos también sostienen la '
         'criptografía de clave pública, pero ningún resultado tratado aquí vuelve seguro o '
         'inseguro ningún cifrado.'
@@ -627,6 +634,9 @@ ES_TRANSLATION = {
         'según los comentarios en arXiv de Alpöge y Furman (arXiv:2608.13637), Claude '
         '(Anthropic) descubrió la prueba de forma autónoma y los autores la verificaron.'
     ),
+    'act1_title_es': (
+        'Acto I — Las ocho páginas de Riemann sobre los primos'
+    ),
     'act1_dropcap_es': (
         'En 1859, al ingresar como miembro correspondiente de la Academia de Ciencias de '
         'Berlín, Bernhard Riemann presentó una memoria de ocho páginas sobre cuántos '
@@ -637,11 +647,14 @@ ES_TRANSLATION = {
         'que todos los ceros no triviales caigan sobre una sola recta vertical central, con '
         'parte real igual a un medio. Dejó la observación de lado tras algunos intentos '
         'porque su cálculo inmediato no dependía de ella. Ese enunciado se conoce hoy como '
-        'la Hipótesis de Riemann y sigue sin haber sido probado. En vez de esperar, los '
-        'matemáticos aprendieron a limitar cuántos ceros podrían apartarse de esa recta.'
+        'la Hipótesis de Riemann, y pasó más de dieciséis décadas sin demostración. En '
+        'noviembre de 2026 se publicó una demostración en Lean, y el Lean FRO y la Mathlib '
+        'Initiative declararon que tienen plena confianza en que es correcta; nuestro '
+        'ensayo M.12 cuenta qué se revisó y quién lo hizo. Mucho antes, los matemáticos ya '
+        'habían aprendido a limitar cuántos ceros podrían apartarse de esa recta.'
     ),
     'act1_body_es': (
-        'Aunque la Hipótesis de Riemann sigue sin probarse, Albert Ingham, Hugh Montgomery '
+        'Mucho antes de que se anunciara una demostración, Albert Ingham, Hugh Montgomery '
         'y Martin Huxley establecieron estimaciones de densidad de ceros de la forma '
         'N(sigma, T) <= T^(c(1-sigma) + eps) fuera de la recta crítica (Ingham 1940, '
         'DOI 10.1093/qmath/os-11.1.201; Huxley 1972, DOI 10.1007/BF01418933). Conrey '

@@ -44,7 +44,7 @@ class PublicInformaticoRepoTests(unittest.TestCase):
     def test_106_bilingual_pages_and_bounty_crucible_mounted(self) -> None:
         xml = (RESEARCH / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", xml)
-        self.assertEqual(len(locs), 272 + 2 * len(CITY_TOOLS))  # +ES.23 (2026-12-25); +fool-our-checker (2026-12-25); +2: /essays/air-pressure-rises-as-you-climb/ (2026-12-25); +2: /essays/satellite-that-never-set/ (2026-12-24); +2: /essays/bigger-cooler-cools-less/ (2026-12-24); +A.19 (2026-12-24); +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
+        self.assertEqual(len(locs), 276 + 2 * len(CITY_TOOLS))  # +2: /latest/ in both languages; +ES.23 (2026-12-25); +fool-our-checker (2026-12-25); +2: /essays/air-pressure-rises-as-you-climb/ (2026-12-25); +2: /essays/satellite-that-never-set/ (2026-12-24); +2: /essays/bigger-cooler-cools-less/ (2026-12-24); +A.19 (2026-12-24); +E.18 (2026-12-23); +2: /essays/buckling-imperfection-snap-through-sieve/ (2026-12-23); +2: /essays/how-to-trust-this/ (2026-12-22); +2: /essays/impedance-quarter-wave-bragg-sieve/ (2026-12-22); +2: /architecture/a18/ (2026-12-20); +2: /essays/damping-paradox-resonance-sieve/ (2026-12-19); +2: /essays/diffusive-lag-penetration-sieve/ (2026-12-18); +2: /physics/p13/ (2026-12-08); +2: /atlas/, +2: /architecture/a17/, +2: /math/m19/, +2: /essays/porosity-throat-conductance-sieve/, +2: /math/m18/ (2026-12-01); +2: /essays/embedding-winding-steric-sieve/, +2: /engineering/e17/ (2026-11-30)
         self.assertTrue((RESEARCH / "about" / "index.html").is_file())
         self.assertTrue((RESEARCH / "es-mx" / "about" / "index.html").is_file())
         hub_html = (RESEARCH / "index.html").read_text(encoding="utf-8")
@@ -155,7 +155,8 @@ class PublicInformaticoRepoTests(unittest.TestCase):
                     txt = html_file.read_text(encoding="utf-8")
                     paras = re.findall(r"<p[^>]*>(.*?)</p>", txt, re.S)
                     words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in paras)
-                    self.assertGreaterEqual(words, 4200, f"{html_file} has only {words} visible <p> words (< 4200)")
+                    # 4200 until 2026-12-25, when about a third of every folio's words were shared filler; see test_no_template_filler.py
+                    self.assertGreaterEqual(words, 2700, f"{html_file} has only {words} visible <p> words (< 2700)")
                     self.assertGreaterEqual(len(paras), 52, f"{html_file} has only {len(paras)} <p> paragraphs (< 52)")
                     self.assertIn('class="tp-proof-spine"', txt, html_file)
                     self.assertEqual(txt.count('class="tp-proof-chapter"'), 4, html_file)

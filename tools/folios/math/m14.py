@@ -190,28 +190,30 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,800 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,800 WORDS',
     'parent_folios': ['M.03', 'M.09'],
     'lineage_mode': 'SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Why Cannonballs Stack Cleanly in Three Dimensions Yet Hide Secret Crystals in Eight and Twenty-Four',
+    'act1_title': (
+        'Act I — From a crate of oranges to twenty-four dimensions'
+    ),
     'act1_dropcap': (
-        'Walk into a corner grocery and watch how oranges sit in a wooden crate: staggered rows nestle together so '
-        'neatly that a child can stack them. The Kepler conjecture says no arrangement of identical spheres in three '
-        'dimensions beats that stacking, which fills about seventy-four percent of space. A machine-checked proof of '
-        'that claim appeared in twenty seventeen. Add dimensions and the best known packings fill much less room: '
-        'about twenty-five percent in eight dimensions, and about a fifth of one percent in twenty-four. Yet both '
-        'dimensions hold crystal lattices of rare symmetry, the eight-dimensional Gosset lattice and the '
-        'twenty-four-dimensional Leech lattice. In two papers in the same twenty seventeen issue of Annals of '
-        'Mathematics, Maryna Viazovska settled dimension eight and a five-author team including her settled dimension '
-        'twenty-four, showing no packing there is denser.'
+        "Picture oranges in a grocer's wooden crate. The staggered rows nestle together so neatly that a child "
+        'can stack them, and the fruit fills about seventy-four percent of the space. Can any other arrangement '
+        'of identical spheres fill more? In three dimensions the answer is no. That is the Kepler conjecture, and '
+        'a machine-checked proof of it appeared in 2017. Mathematicians ask the same question in spaces with more '
+        'dimensions, where the known packings fill much less room: about twenty-five percent in eight dimensions, '
+        'and about a fifth of one percent in twenty-four. Those two cases were settled in 2017 as well, the first '
+        'by Maryna Viazovska and the second by a five-author team that included her. In four dimensions, where '
+        'each sphere can touch twenty-four neighbors at once, mathematicians still do not know whether some other '
+        'arrangement beats the neatest grid.'
     ),
     'act1_plain_bridge': (
         'In plain words, sphere packing asks how tightly you can cram identical marbles into a huge room without '
@@ -225,12 +227,18 @@ LONGFORM_DATA = {
         'four-dimensional race wide open.'
     ),
     'act1_body': (
-        'In 2003, Henry Cohn and Noam Elkies introduced a Fourier linear programming bound in Annals of Mathematics '
-        '(DOI 10.4007/annals.2003.157.689). A radial Schwartz function f with f̂(0) > 0, non-negative Fourier transform, '
-        'and non-positive values past a cutoff radius bounds every packing from above. Oleg Musin (2008, '
-        'DOI 10.4007/annals.2008.168.1) showed the four-dimensional kissing number is twenty-four. Thomas Hales and '
-        'the Flyspeck team (2017, DOI 10.1017/fmp.2017.1) published a machine-checked proof of the Kepler conjecture '
-        'in HOL Light and Isabelle.'
+        'Both record holders are crystal lattices of rare symmetry: the Gosset lattice in eight dimensions, where '
+        'each sphere touches 240 neighbors, and the Leech lattice in twenty-four, where each touches 196,560. The '
+        'tool behind both results is a bound that Henry Cohn and Noam Elkies introduced in 2003. It caps the '
+        'density of every possible packing in a given dimension with one well-chosen function. In dimensions '
+        'eight and twenty-four the right function makes that cap tight. Dimension four stays open, and this page '
+        'computes how far its own simple test functions still sit above the neatest four-dimensional grid.\n\nIn '
+        '2003, Henry Cohn and Noam Elkies introduced a Fourier linear programming bound in Annals of Mathematics '
+        '(DOI 10.4007/annals.2003.157.689). A radial Schwartz function f with f̂(0) > 0, non-negative Fourier '
+        'transform, and non-positive values past a cutoff radius bounds every packing from above. Oleg Musin '
+        '(2008, DOI 10.4007/annals.2008.168.1) showed the four-dimensional kissing number is twenty-four. Thomas '
+        'Hales and the Flyspeck team (2017, DOI 10.1017/fmp.2017.1) published a machine-checked proof of the '
+        'Kepler conjecture in HOL Light and Isabelle.'
     ),
     'act1_stakes': (
         'In dimension 8, Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.7) showed no unit-ball '
@@ -489,8 +497,35 @@ ES_TRANSLATION = {
         'Las cotas polinomiales de Cohn–Elkies acotan la densidad desde arriba de d = 2 a d = 24, separando '
         'el cierre modular en d = 8 y d = 24 de la brecha abierta en d = 4.'
     ),
- 'act1_dropcap_es': 'Entra a una frutería y fíjate cómo se acomodan las naranjas en un huacal: las filas alternadas encajan tan bien que un niño puede apilarlas sin regla. La conjetura de Kepler dice que ningún arreglo de esferas idénticas en tres dimensiones supera ese apilamiento, que llena cerca del setenta y cuatro por ciento del espacio; en dos mil diecisiete apareció una prueba verificada por computadora. Conforme subes de dimensión, los mejores empaques conocidos llenan mucho menos: cerca del veinticinco por ciento en ocho dimensiones y cerca de una quinta parte del uno por ciento en veinticuatro. Aun así, ambas dimensiones albergan redes cristalinas de simetría excepcional, la red de Gosset y la red de Leech, mostradas como las más densas allí en dos artículos de dos mil diecisiete en Annals of Mathematics por Maryna Viazovska y un equipo de cinco autores con ella.',
- 'act1_body_es': 'En 2003, Henry Cohn y Noam Elkies introdujeron una cota de programación lineal de Fourier en Annals of Mathematics (DOI 10.4007/annals.2003.157.689). Una función radial de Schwartz f con f̂(0) > 0, transformada de Fourier no negativa y valores no positivos tras un radio de corte acota desde arriba cualquier empaque. Oleg Musin (2008, DOI 10.4007/annals.2008.168.1) mostró que el número de contacto (o de beso) en cuatro dimensiones es veinticuatro. Thomas Hales y el equipo Flyspeck (2017, DOI 10.1017/fmp.2017.1) publicaron una demostración verificada por máquina de la conjetura de Kepler en HOL Light e Isabelle.',
+    'act1_title_es': (
+        'Acto I — De un huacal de naranjas a veinticuatro dimensiones'
+    ),
+ 'act1_dropcap_es': (
+     'Imagina naranjas en el huacal de una frutería. Las filas alternadas encajan tan bien que un niño puede '
+     'apilarlas, y la fruta llena cerca del setenta y cuatro por ciento del espacio. ¿Habrá otro acomodo de '
+     'esferas idénticas que llene más? En tres dimensiones la respuesta es no. Esa es la conjetura de Kepler, '
+     'y en 2017 apareció una prueba verificada por computadora. Los matemáticos hacen la misma pregunta en '
+     'espacios con más dimensiones, donde los empaques conocidos llenan mucho menos: cerca del veinticinco por '
+     'ciento en ocho dimensiones y cerca de una quinta parte del uno por ciento en veinticuatro. Esos dos '
+     'casos también quedaron resueltos en 2017, el primero por Maryna Viazovska y el segundo por un equipo de '
+     'cinco autores que la incluía. En cuatro dimensiones, donde cada esfera puede tocar a veinticuatro '
+     'vecinas a la vez, todavía no se sabe si algún otro acomodo supera a la red más ordenada.'
+ ),
+ 'act1_body_es': (
+     'Las dos campeonas son redes cristalinas de simetría excepcional: la red de Gosset en ocho dimensiones, '
+     'donde cada esfera toca a 240 vecinas, y la red de Leech en veinticuatro, donde cada una toca a 196,560. '
+     'La herramienta detrás de ambos resultados es una cota que Henry Cohn y Noam Elkies introdujeron en 2003. '
+     'Pone un techo a la densidad de cualquier empaque posible en una dimensión dada con una sola función bien '
+     'elegida. En las dimensiones ocho y veinticuatro, la función adecuada vuelve exacto ese techo. La '
+     'dimensión cuatro sigue abierta, y esta página calcula qué tan arriba de la red más ordenada de cuatro '
+     'dimensiones quedan todavía sus propias funciones de prueba sencillas.\n\nEn 2003, Henry Cohn y Noam Elkies '
+     'introdujeron una cota de programación lineal de Fourier en Annals of Mathematics (DOI '
+     '10.4007/annals.2003.157.689). Una función radial de Schwartz f con f̂(0) > 0, transformada de Fourier no '
+     'negativa y valores no positivos tras un radio de corte acota desde arriba cualquier empaque. Oleg Musin '
+     '(2008, DOI 10.4007/annals.2008.168.1) mostró que el número de contacto (o de beso) en cuatro dimensiones '
+     'es veinticuatro. Thomas Hales y el equipo Flyspeck (2017, DOI 10.1017/fmp.2017.1) publicaron una '
+     'demostración verificada por máquina de la conjetura de Kepler en HOL Light e Isabelle.'
+ ),
  'act1_stakes_es': 'En dimensión 8, Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.7) mostró que ningún empaque de bolas unitarias supera la red de Gosset de ocho dimensiones (alrededor de 0.253670, con 240 vecinas en contacto). Cohn, Kumar, Miller, Radchenko y Viazovska (2017, Annals of Mathematics, DOI 10.4007/annals.2017.185.3.8) mostraron lo mismo en dimensión 24 para la red de Leech (alrededor de 0.001930, con 196,560 vecinas). En 2022 los mismos cinco autores (Annals of Mathematics, DOI 10.4007/annals.2022.196.3.3) mostraron que ambas redes minimizan la energía para todo potencial completamente monotónico de la distancia al cuadrado.',
  'pullquote_es': '"Cohn y Elkies reemplazaron una jungla incontable de configuraciones de esferas con una condición de signo de Fourier; la función adecuada cierra las dimensiones 8 y 24, mientras que la dimensión 4 sigue abierta".',
  'act2_analogy_es': 'Piensa en una campana escuchada de dos maneras: como vibración en el espacio y como espectro de tonos. La cota de Cohn–Elkies busca una onda radial cuyo espectro no sea negativo y cuya altura espacial no sea positiva más allá de cierto radio; acortar ese radio baja el techo de densidad. Dónde termina la analogía: una campana real disipa energía en el aire, mientras que esta onda radial es estática en cualquier dimensión, tocando la mejor red en ocho y veinticuatro dimensiones y dejando hueco con polinomios simples.',

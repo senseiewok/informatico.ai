@@ -102,8 +102,9 @@ def _render_fallback_rows(data: dict, rel_res: str, lang: str) -> str:
         if sq:
             unit_en = sq["unit"]
             unit_es = SQUEEZE_UNITS_ES[unit_en]
-            sq_en = f"{sq['floor_value']} to {sq['ceiling_value']} ({unit_en})"
-            sq_es = f"{sq['floor_value']} a {sq['ceiling_value']} ({unit_es})"
+            # Each end is named, so a bound computed on the page is not read as the published one.
+            sq_en = f"{sq['floor_value']} ({sq['floor_label_en']}) to {sq['ceiling_value']} ({sq['ceiling_label_en']}); {unit_en}"
+            sq_es = f"{sq['floor_value']} ({sq['floor_label_es']}) a {sq['ceiling_value']} ({sq['ceiling_label_es']}); {unit_es}"
         else:
             sq_en, sq_es = "—", "—"
         rows.append(

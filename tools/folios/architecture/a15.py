@@ -161,8 +161,8 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     # Counted from #tp-folio-mount <p> paragraphs on the built page (2026-12-18): ~5,275 words across 69 <p> paragraphs; 23 minutes at ~230 wpm.
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'scite': {
         'doi': '10.1016/0045-7825(74)90045-0',
         'fetched_on': '2026-11-28',
@@ -181,8 +181,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'parent_folios': ['A.01', 'A.12', 'A.13'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces, A.12 Tensegrity Domes & A.13 Isler Shells',
     'scite': FOLIO['scite'],
@@ -190,7 +190,7 @@ LONGFORM_DATA = {
         'Cable roofs and courtyard canopies carry only pull, so an engineer could not draw their shape first and check forces later. '
         'Under stated assumptions, fixing each cable\'s pull per meter turns that coupled puzzle into one direct linear solve.'
     ),
-    'act1_title': 'Act I — A Net Has No Shape Until You Choose Its Forces',
+    'act1_title': 'Act I — A net with no shape of its own',
     'act1_dropcap': (
         'Hang a fishing net by its edges and gravity pulls it into a soft bowl; pull those edges harder and the bowl flattens. '
         'A tension net has no fixed shape of its own. '
@@ -385,6 +385,7 @@ ES_TRANSLATION = {
         'una red tensada en un sistema lineal, resuelto en una red modelo cuadrada de 30 m '
         '(10 × 10 celdas con 10 kN/m de densidad de fuerza y 0.30 kN/m² de carga) cuyo centro baja 1.974 m con todas las barras a tensión.'
     ),
+    'act1_title_es': 'Acto I — Una red sin forma propia',
     'why_es': (
         'Las cubiertas de cables solo trabajan a tensión, así que no se puede dibujar primero su forma y revisar las fuerzas después. '
         'Fijar el jalón por metro de cada cable convierte ese problema geométrico acoplado en un solo sistema lineal directo.'

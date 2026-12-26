@@ -38,9 +38,11 @@ from tests.test_film_facade_browser import serve_with_headers
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
-SECTION_KEYS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
-SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Bounties", "Toolbox", "Atlas", "About")
-SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Retos", "Herramientas", "Atlas", "Acerca de")
+SECTION_KEYS = ("engineering", "architecture", "physics", "math", "latest", "essays", "bounties", "toolchain", "atlas", "about")
+SECTIONS_EN = ("Engineering", "Architecture", "Physics", "Mathematics", "Latest", "Essays across scales", "Bounties", "Toolbox", "Atlas", "About")
+SECTIONS_ES = ("Ingeniería", "Arquitectura", "Física", "Matemáticas", "Lo nuevo", "Ensayos entre escalas", "Retos", "Herramientas", "Atlas", "Acerca de")
+# The bar on a wide screen has room for eight; the dialog also lists the essays across scales and About.
+BAR_KEYS = tuple(k for k in SECTION_KEYS if k not in ("essays", "about"))
 PHONES = ((375, 812), (390, 844))
 # (name, route, the section the page belongs to, labels, list heading)
 PAGES = (
@@ -189,7 +191,7 @@ def _pages_with_contents() -> list[Path]:
 class ContentsSectionListMarkupTests(unittest.TestCase):
     """No browser: the section list is in the HTML of every page that has the Contents dialog."""
 
-    def test_every_page_lists_the_eight_sections_in_its_language(self) -> None:
+    def test_every_page_lists_every_section_in_its_language(self) -> None:
         pages = _pages_with_contents()
         self.assertGreater(len(pages), 200, "expected the whole site, English and Spanish")
         spanish = 0
@@ -221,8 +223,8 @@ class ContentsSectionListMarkupTests(unittest.TestCase):
                 dialog_current = [l["key"] for l in links if l["current"] == "page"]
                 self.assertLessEqual(len(dialog_current), 1)
                 if parsed.masthead_links:
-                    self.assertEqual(tuple(l["key"] for l in parsed.masthead_links), SECTION_KEYS)
-                    self.assertEqual(dialog_current, masthead_current)
+                    self.assertEqual(tuple(l["key"] for l in parsed.masthead_links), BAR_KEYS)
+                    self.assertEqual([k for k in dialog_current if k in BAR_KEYS], masthead_current)
                 # The heading takes the opening focus, ahead of any field or button.
                 self.assertIsNotNone(parsed.title_attrs, "dialog heading missing")
                 self.assertIn("autofocus", parsed.title_attrs)

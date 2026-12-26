@@ -860,52 +860,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "seven_gate_crown",
     "instrument": {"kind": "seven_gate_crown"},
-    "predict": {
-        "question_en": (
-            "In one chiral Standard Model generation with integer-normalized hypercharge y_int = 6Y and lepton doublet "
-            "scale l = −3, what happens to electric charge quantization if mixed gravitational anomaly cancellation "
-            "[Grav]²U(1)_Y = 0 is omitted, and how does Lee et al. (2020) Table 11.4 constrain a ghost-free entire "
-            "graviton form factor F(ℓ_*²q²) = exp(ℓ_*²q²)?"
-        ),
-        "question_es": (
-            "En una generación quiral del Modelo Estándar con hipercarga entera y_int = 6Y y escala leptónica l = −3, "
-            "¿qué ocurre con la cuantización de la carga eléctrica si se omite la anomalía gravitatoria mixta "
-            "[Grav]²U(1)_Y = 0, y cómo acota la Tabla 11.4 de Lee et al. (2020) a un factor de forma gravitatorio "
-            "entero libre de fantasmas F(ℓ_*²q²) = exp(ℓ_*²q²)?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Pure gauge anomalies alone already pin integer hypercharges {u, d} = {−4, +2}, while Casimir cantilevers at 5 µm restrict ℓ_* below 1 µm.",
-                "es": "Las anomalías de norma puras ya fijan por sí solas {u, d} = {−4, +2}, mientras las micropalancas de Casimir en 5 µm restringen ℓ_* por debajo de 1 µm.",
-            },
-            {
-                "id": "b",
-                "en": "Without [Grav]²U(1)_Y = 0, [U(1)_Y]³ = 0 admits the continuous irrational branch e(t) = [18(t² + 3)]^{1/3} (e(0) = 54^{1/3} ≈ 3.7798), while 3-D Fourier inversion maps exp(−ℓ_*²q²)/q² to erf(r / 2ℓ_*)/r bounded at ℓ_* < 32.98 µm (signed Schur).",
-                "es": "Sin [Grav]²U(1)_Y = 0, [U(1)_Y]³ = 0 admite la rama irracional continua e(t) = [18(t² + 3)]^{1/3} (e(0) = 54^{1/3} ≈ 3.7798), mientras la inversión 3-D lleva exp(−ℓ_*²q²)/q² a erf(r / 2ℓ_*)/r acotado en ℓ_* < 32.98 µm (Schur con signo).",
-            },
-            {
-                "id": "c",
-                "en": "Setting F(ℓ_*²q²) = exp(ℓ_*²q²) introduces a spin-2 ghost at q² = −ℓ_*⁻² and suppresses 2.0 K Mermin entanglement at D = 75 µm below 2.0.",
-                "es": "Elegir F(ℓ_*²q²) = exp(ℓ_*²q²) introduce un fantasma de espín 2 en q² = −ℓ_*⁻² y reduce el entrelazamiento de Mermin a 2.0 K en D = 75 µm por debajo de 2.0.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "With l = −3, [SU(2)_L]²U(1)_Y = 0 fixes q = 1 and [SU(3)_C]²U(1)_Y = 0 sets u + d = −2, collapsing [U(1)_Y]³ = 0 "
-            "to (u + 4)³ + (d + 4)³ = e³. Omitting [Grav]²U(1)_Y = 0 leaves the continuous real family e(t) = [18(t² + 3)]^{1/3} "
-            "(Minahan, Ramond & Warner, 1990; e(0) = 54^{1/3} ≈ 3.7798), whereas restoring [Grav]²U(1)_Y = 0 pins e = 6 and "
-            "{u, d} = {−4, +2}. Meanwhile, exp(ℓ_*²q²) has 0 roots in C, maps in 3-D to erf(r / 2ℓ_*)/r with |ΔF / F_N| ≤ 1 "
-            "(invisible to |α|_95 >> 1 Casimir tests), and faces the signed Eöt-Wash Schur bound ℓ_* < 32.98 µm."
-        ),
-        "explain_es": (
-            "Con l = −3, [SU(2)_L]²U(1)_Y = 0 fija q = 1 y [SU(3)_C]²U(1)_Y = 0 impone u + d = −2, reduciendo [U(1)_Y]³ = 0 "
-            "a (u + 4)³ + (d + 4)³ = e³. Omitir [Grav]²U(1)_Y = 0 deja libre la familia irracional e(t) = [18(t² + 3)]^{1/3} "
-            "(Minahan, Ramond y Warner, 1990; e(0) = 54^{1/3} ≈ 3.7798), mientras restaurar [Grav]²U(1)_Y = 0 fija e = 6 y "
-            "{u, d} = {−4, +2}. A su vez, exp(ℓ_*²q²) tiene 0 ceros en C, se invierte en 3-D hacia erf(r / 2ℓ_*)/r con |ΔF / F_N| ≤ 1 "
-            "(invisible ante pruebas Casimir con |α|_95 >> 1) y queda acotado en ℓ_* < 32.98 µm por Schur con signo."
-        ),
-    },
     "sections": [
         {
             "id": "mesoscopic-to-crown-peaks",

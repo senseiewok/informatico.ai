@@ -217,7 +217,7 @@ class CultClassicPages(unittest.TestCase):
     def test_revamp_monograph_sections_audio_crossword_and_racks(self):
         en_html = EN.read_text(encoding="utf-8")
         es_html = ES.read_text(encoding="utf-8")
-        self.assertEqual(len(C.SOURCES), 37)
+        self.assertEqual(len(C.SOURCES), 38)
         self.assertNotIn("jugada", es_html.lower())
         for needle in (
             'id="relay"',

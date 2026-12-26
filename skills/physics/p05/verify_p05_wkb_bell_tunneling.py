@@ -104,7 +104,8 @@ def run_verification(*, planted_defect: bool = bool(0)) -> dict[str, Any]:
         ok_err = int("2*pi" in str(exc))
     if not ok_err:
         errs.append("singularity check missed")
-    return {"status": "PASS" if not errs else "FAIL", "folio_id": "P.05", "failures": errs}
+    return {"status": "PASS" if not errs else "FAIL", "folio_id": "P.05", "failures": errs,
+            "default_h_310k": {k: d0[k] for k in ("t_wkb_h", "u_b_h", "kappa_tun_h", "kappa_tun_d", "bell_ratio_h_over_d")}}
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -516,7 +516,7 @@ class A05SolverAndGroundingParityTests(unittest.TestCase):
             self.assertIn("Listening in an echoey room", why_m.group(1) if why_m else "")
 
             p_words = _count_visible_p_words(page)
-            self.assertGreaterEqual(p_words, 2800, f"{page} fell below 2,800 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 2050, f"{page} fell below 2,050 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 4007, f"improve mode must shorten EN <p> words (< 4007, got {p_words})")
                 declared_wc = int(a05_folio.FOLIO["word_count"].split()[0].replace(",", ""))

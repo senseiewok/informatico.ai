@@ -77,8 +77,9 @@ FOLIO = {
             'matches surface energy, scaling nominal strength as D^(−1/2). Concrete is not ideally brittle: ahead of a '
             'visible notch, microcracking and aggregate bridging form a finite Fracture Process Zone (FPZ). Hillerborg, '
             'Modéer, and Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modeled this softening zone via tensile '
-            'strength f\'_t, initial fracture energy G_f, and characteristic length l_ch = E\' G_f / (f\'_t)^2 (424.5 mm '
-            'at E\' = 34.0 GPa, f\'_t = 3.20 MPa, G_f = 127.84 N/m).'
+            'strength f\'_t, the total fracture energy G_F, and a characteristic length E\' G_F / (f\'_t)^2. This page puts the smaller '
+            'initial energy G_f into the same formula, l_ch = E\' G_f / (f\'_t)^2, which gives 424.5 mm '
+            'at E\' = 34.0 GPa, f\'_t = 3.20 MPa, G_f = 127.84 N/m.'
         ),
         (
             'Stage 2 (Bažant Type II Size Effect Law & Brittleness Number β_B): For geometrically similar notched '
@@ -121,7 +122,7 @@ FOLIO = {
             'member design: tracks Type II geometrically similar notched specimens (notch ratio α_0 > 0, LEFM shape '
             'factors g(α_0) = 1.12 and g\'(α_0) = 3.80, E\' = 34.0 GPa, B f\'_t = 4.20 MPa, f\'_t = 3.20 MPa). '
             'Holding B f\'_t, E\', g(α_0), and g\'(α_0) constant while sweeping transitional size D_0 scales initial '
-            'fracture energy G_f, process-zone length c_f, and Hillerborg l_ch linearly with D_0, comparing tougher '
+            'fracture energy G_f, process-zone length c_f, and the characteristic length l_ch linearly with D_0, comparing tougher '
             'versus more brittle mixes at constant small-scale plastic strength. Unnotched Type I members, stirrup '
             'reinforcement, and full-scale testing fall outside this reduced 2-slider curve.'
         ),
@@ -172,7 +173,8 @@ FOLIO = {
             (
                 'Check unit identity (MPa^2 * mm / GPa = N/m) when evaluating initial Mode I fracture energy '
                 'G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E\', effective FPZ length c_f = D_0 * g(alpha_0) / g\'(alpha_0), '
-                'and Hillerborg characteristic length l_ch = E\' * G_f / f_t^2 (mm).'
+                'and the characteristic length l_ch = E\' * G_f / f_t^2 (mm), which is Hillerborg\'s formula evaluated with the '
+                'initial energy G_f in place of his total fracture energy G_F.'
             ),
             (
                 'Frame Type II size-effect scaling as a Tier T1-T2 structural screening hypothesis that stops at '
@@ -200,25 +202,25 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,400 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,400 WORDS',
     'parent_folios': ['E.02', 'E.09', 'E.11'],
     'lineage_mode': 'CONTINUATION · Continues E.02 Concrete Rheology, E.09 Self-Healing & E.11 Compliance',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Why Small Concrete Beams Test Stronger Than Deep Bridge Girders',
+    'act1_title': 'Act I — Small beams that test stronger than deep ones',
     'act1_dropcap': (
         'In 1976, Swedish structural engineer Arne Hillerborg stood before a puzzling gap in how concrete breaks. '
         'A small notched concrete beam cast for a university laboratory bench routinely carried higher nominal stress '
-        'than a geometrically identical beam poured ten times deeper for a bridge pier or dam spillway. Classical '
+        'than a beam of the same proportions poured ten times deeper for a bridge pier or dam spillway. Classical '
         'plastic strength rules treated material strength as a fixed number independent of member height, while '
         'classical brittle fracture predicted a steep drop in strength as beam depth grew. Neither picture matched '
-        'real concrete structures. Hillerborg and his colleagues Mikael Modéer and Per-Erik Petersson proposed that '
+        'real concrete structures. Hillerborg and his colleagues Matz Modéer and Per-Erik Petersson proposed that '
         'concrete ahead of a crack tip does not snap cleanly like window glass. Instead, microcracks and rough stone '
         'aggregates share tensile stress across a finite softening zone before splitting apart. Explaining how that '
         'process zone sets structural brittleness governs safe scaling from laboratory test benches to full civil spans.'
@@ -235,7 +237,7 @@ LONGFORM_DATA = {
     ),
     'act1_body': (
         'In 1984, Zdeněk P. Bažant united those two limits—small-scale plastic strength and large-scale Linear Elastic '
-        'Fracture Mechanics (LEFM, introduced by Alan Arnold Griffith in 1921, DOI 10.1098/rsta.1921.0006) in a single '
+        'Fracture Mechanics (LEFM, which grew from Alan Arnold Griffith\'s 1921 energy balance, DOI 10.1098/rsta.1921.0006) in a single '
         'asymptotic matching law known as the Type II Size Effect Law (Journal of Engineering Mechanics, DOI '
         '10.1061/(ASCE)0733-9399(1984)110:4(518)). Bažant scaled nominal failure stress using structural depth D, '
         'transitional size D_0, and small-scale plastic intercept B f\'_t so that small members approach plastic yield '
@@ -265,8 +267,8 @@ LONGFORM_DATA = {
         ),
         (
             '1976',
-            'Arne Hillerborg, Mikael Modéer, and Per-Erik Petersson introduce the fictitious crack model with cohesive '
-            'softening and characteristic length l_ch = E\' G_f / (f\'_t)^2 (Cement and Concrete Research, DOI '
+            'Arne Hillerborg, Matz Modéer, and Per-Erik Petersson introduce the fictitious crack model with cohesive '
+            'softening and a characteristic length E\' G_F / (f\'_t)^2 built on the total fracture energy G_F (Cement and Concrete Research, DOI '
             '10.1016/0008-8846(76)90007-7).'
         ),
         (
@@ -288,16 +290,16 @@ LONGFORM_DATA = {
         ),
         (
             '2024',
-            'Qin, Lin, and Guo combine large-scale dam-concrete fracture tests with mesoscale aggregate simulation to '
-            'examine aggregate-size effects on size-effect transition (Theoretical and Applied Fracture Mechanics, DOI '
-            '10.1016/j.tafmec.2024.104649).'
+            'Qin et al. combine physical experiments with mesoscale simulation to study the size effect in the '
+            'fracture of dam concrete (Theoretical and Applied Fracture Mechanics, DOI '
+            '10.1016/j.tafmec.2024.104649; only the bibliographic record was read).'
         ),
     ],
     'act2_title': 'Act II — Cross-Field Intuition: Perforated Paper, Aggregate Bridges & the Brittleness Number',
     'act2_analogy': (
-        'Everyday analogy: Compare tearing a small notched strip of heavy woven cardboard against tearing a wide '
-        'poster board made of the same card stock. Along the notch tip, loose paper fibers fray and bridge across a '
-        'finger-width zone about 20 mm wide. On a 30 mm narrow strip, that frayed zone spans nearly the whole remaining '
+        'Everyday analogy: Compare tearing a small notched strip of heavy cardboard against tearing a wide '
+        'poster board made of the same card stock. Suppose that along the notch tip the loose paper fibers fray and bridge across a '
+        'finger-width zone, say 20 mm. On a 30 mm narrow strip, that frayed zone spans nearly the whole remaining '
         'ligament, so you feel the strip pull evenly before parting. On a 1,000 mm wide sheet, the same 20 mm frayed '
         'zone sits like a tiny pinprick at the notch tip while elastic tension across the broad sheet concentrates '
         'energy right into that tip, unzipping the sheet at far lower average stress. This analogy stops where '
@@ -332,7 +334,7 @@ LONGFORM_DATA = {
         'from 0 in the plastic limit (β_B → 0) to −0.5 in Griffith LEFM (β_B → ∞). Notice the calibration boundary: '
         'holding B f\'_t = 4.20 MPa, E\' = 34.0 GPa, f\'_t = 3.20 MPa, g(α_0) = 1.12, and g\'(α_0) = 3.80 fixed while '
         'varying D_0 scales initial fracture energy G_f = (B f\'_t)^2 D_0 g(α_0) / E\', process-zone length '
-        'c_f = D_0 g(α_0) / g\'(α_0), and Hillerborg characteristic length l_ch = E\' G_f / (f\'_t)^2 linearly with D_0.'
+        'c_f = D_0 g(α_0) / g\'(α_0), and the characteristic length l_ch = E\' G_f / (f\'_t)^2 linearly with D_0.'
     ),
     'act2_deepening': (
         'Bažant and Kazemi (1990) turned this scaling relation into a direct laboratory extraction method. Squaring and '
@@ -340,7 +342,7 @@ LONGFORM_DATA = {
         'Fitting five notched beams across D ∈ {100, 200, 400, 800, 1600} mm recovers B f\'_t = 4.20 MPa and '
         'D_0 = 220.0 mm directly from regression slope C and intercept A, yielding initial fracture energy '
         'G_f = 127.84 N/m (note unit identity: MPa^2 · mm / GPa = N/m), effective FPZ length c_f = 64.84 mm, and '
-        'Hillerborg l_ch = 424.5 mm. By contrast, replacing (1 + D / D_0) with 1 assumes scale-invariant plastic '
+        'characteristic length l_ch = 424.5 mm. By contrast, replacing (1 + D / D_0) with 1 assumes scale-invariant plastic '
         'strength, leaving slope s = 0 and inflating a D = 2,000 mm girder\'s modeled capacity from 1.322 MPa to '
         '4.200 MPa (a 3.177× unconservative defect).'
     ),
@@ -358,16 +360,15 @@ LONGFORM_DATA = {
             '(59.6%) to 3.040 MPa (72.4%) as the beam shifts back toward the ductile crossover.'
         ),
         (
-            'Experiment 3 (Asymptotic Slope & 4-Lens Observatory): Drag D toward 2,400 mm at D_0 = 80 mm (β_B = 30.0) '
-            'to inspect the LEFM brittle asymptote (σ_N = 0.754 MPa, slope s = −0.484 close to −0.500), and explore '
-            'the 4-Lens Observatory tabs (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar).'
+            'Experiment 3 (Asymptotic Slope): Drag D toward 2,400 mm at D_0 = 80 mm (β_B = 30.0) '
+            'to inspect the LEFM brittle asymptote (σ_N = 0.754 MPa, slope s = −0.484 close to −0.500).'
         ),
     ],
     'act4_title': 'Act IV — Imagining Humanity\'s Future: Dam Safety, Mesoscale Digital Twins & Falsifiable Scaling',
     'act4_human_ai': (
         'Large concrete dams, deep transfer girders, and nuclear containment shells sit well above the laboratory beam '
         'scale where standard cube and cylinder strengths are measured. Coupling closed-form Type II size-effect scaling '
-        'with mesoscale aggregate experiments (Qin, Lin & Guo 2024, DOI 10.1016/j.tafmec.2024.104649) and offline '
+        'with physical experiments and mesoscale simulation (Qin et al. 2024, DOI 10.1016/j.tafmec.2024.104649) and offline '
         'regression verifiers allows structural engineers to keep size-dependent brittleness transparent alongside '
         'code provisions rather than extrapolating small-specimen stress linearly.'
     ),
@@ -407,9 +408,9 @@ LONGFORM_DATA = {
             'DOI: 10.1061/(ASCE)0733-9399(2009)135:2(78).'
         ),
         (
-            'Qin, J., Lin, C., & Guo, J. (2024). Syncretic investigation on size effect in fracture behavior of dam '
-            'concrete with physical experiment and mesoscale simulation. Theoretical and Applied Fracture Mechanics, '
-            '133, 104649. DOI: 10.1016/j.tafmec.2024.104649.'
+            'Qin, X., Lin, W., Guo, J., Hu, S., Wang, X., & Chen, X. (2024). Syncretic investigation on size effect in '
+            'fracture behavior of dam concrete with physical experiment and mesoscale simulation. Theoretical and '
+            'Applied Fracture Mechanics, 134, 104649. DOI: 10.1016/j.tafmec.2024.104649.'
         ),
         (
             'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and '
@@ -473,6 +474,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Vigas pequeñas que resisten más por área que las profundas',
     'title_es': 'Fractura Cuasi-Frágil en Concreto, Ley de Efecto de Tamaño de Bažant y Zona de Proceso',
     'subtitle_es': (
         'Continuación de los Folios E.02, E.09 y E.11: estudio ilustrativo de mecánica de fractura que acopla la grieta '
@@ -500,25 +502,25 @@ ES_TRANSLATION = {
         'con el defecto plástico (3.177× mayor). La regresión de Bažant–Kazemi (1990, DOI 10.1007/BF00047063) recupera '
         'G_f = 127.84 N/m, c_f = 64.84 mm y l_ch = 424.5 mm. Esta hipótesis de nivel T1–T2 se refuta en vigas sin '
         'entalla Tipo I (Bažant y Yu 2009, DOI 10.1061/(ASCE)0733-9399(2009)135:2(78)), elementos con estribos o fibras '
-        'densas o piezas donde D se aproxima al tamaño del agregado (Qin et al. 2024, DOI 10.1016/j.tafmec.2024.104649).'
+        'densas o piezas donde D se aproxima al tamaño del agregado.'
     ),
     'bridge_es': (
         'Escalar con σ_N = B f\'_t / √(1 + D / D_0) separa la respuesta dúctil de laboratorio del comportamiento '
         'cuasi-frágil en trabes profundas (modelo ilustrativo Tipo II, no un cálculo normativo).'
     ),
- 'act1_dropcap_es': 'En 1976, el ingeniero estructural sueco Arne Hillerborg se enfrentó a una brecha desconcertante en la forma en que se rompe el concreto. Una viga de concreto pequeña y entallada, fundida para un banco de laboratorio universitario, soportaba rutinariamente un esfuerzo nominal mayor que una viga geométricamente idéntica fundida diez veces más profunda para el pilar de un puente o el vertedero de una presa. Las reglas clásicas de resistencia plástica trataban la resistencia del material como un número fijo independiente de la altura del elemento, mientras que la fractura frágil clásica predecía una caída abrupta de la resistencia a medida que aumentaba la profundidad de la viga. Ninguna de las dos visiones coincidía con las estructuras de concreto reales. Hillerborg y sus colegas Mikael Modéer y Per-Erik Petersson propusieron que el concreto delante de la punta de una grieta no se rompe limpiamente como el vidrio de una ventana. En su lugar, las microgrietas y los agregados de piedra rugosa comparten el esfuerzo de tensión a través de una zona de ablandamiento finita antes de separarse. Explicar cómo esa zona de proceso determina la fragilidad estructural es fundamental para lograr un escalado seguro desde los bancos de prueba de laboratorio hasta los tramos civiles completos.',
- 'act1_body_es': "En 1984, Zdeněk P. Bažant unificó esos dos límites —la resistencia plástica a pequeña escala y la Mecánica de Fractura Elástica Lineal (LEFM, introducida por Alan Arnold Griffith en 1921, DOI 10.1098/rsta.1921.0006) a gran escala— en una sola ley de acoplamiento asintótico conocida como la Ley del Efecto de Tamaño Tipo II (Journal of Engineering Mechanics, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)). Bažant escaló el esfuerzo nominal de falla utilizando la profundidad estructural D, el tamaño de transición D_0 y el intercepto plástico de pequeña escala B f'_t, de modo que los elementos pequeños se aproximan a la fluencia plástica, mientras que los elementos profundos se aproximan al escalado de fractura de raíz cuadrada. Seis años después, Bažant y Mohammad T. Kazemi (1990, DOI 10.1007/BF00047063) demostraron que al graficar la resistencia al cuadrado inversa frente a la profundidad, la curva se convierte en una línea cuya pendiente e intercepto extraen directamente la energía de fractura Modo I G_f y la longitud efectiva de la zona de proceso de fractura (FPZ) c_f a partir de las cargas máximas de vigas entalladas.",
+ 'act1_dropcap_es': 'En 1976, el ingeniero estructural sueco Arne Hillerborg se enfrentó a una brecha desconcertante en la forma en que se rompe el concreto. Una viga de concreto pequeña y entallada, fundida para un banco de laboratorio universitario, soportaba rutinariamente un esfuerzo nominal mayor que una viga de las mismas proporciones fundida diez veces más profunda para el pilar de un puente o el vertedero de una presa. Las reglas clásicas de resistencia plástica trataban la resistencia del material como un número fijo independiente de la altura del elemento, mientras que la fractura frágil clásica predecía una caída abrupta de la resistencia a medida que aumentaba la profundidad de la viga. Ninguna de las dos visiones coincidía con las estructuras de concreto reales. Hillerborg y sus colegas Matz Modéer y Per-Erik Petersson propusieron que el concreto delante de la punta de una grieta no se rompe limpiamente como el vidrio de una ventana. En su lugar, las microgrietas y los agregados de piedra rugosa comparten el esfuerzo de tensión a través de una zona de ablandamiento finita antes de separarse. Explicar cómo esa zona de proceso determina la fragilidad estructural es fundamental para lograr un escalado seguro desde los bancos de prueba de laboratorio hasta los tramos civiles completos.',
+ 'act1_body_es': "En 1984, Zdeněk P. Bažant unificó esos dos límites —la resistencia plástica a pequeña escala y la Mecánica de Fractura Elástica Lineal (LEFM, que nació del balance de energía de Alan Arnold Griffith de 1921, DOI 10.1098/rsta.1921.0006) a gran escala— en una sola ley de acoplamiento asintótico conocida como la Ley del Efecto de Tamaño Tipo II (Journal of Engineering Mechanics, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)). Bažant escaló el esfuerzo nominal de falla utilizando la profundidad estructural D, el tamaño de transición D_0 y el intercepto plástico de pequeña escala B f'_t, de modo que los elementos pequeños se aproximan a la fluencia plástica, mientras que los elementos profundos se aproximan al escalado de fractura de raíz cuadrada. Seis años después, Bažant y Mohammad T. Kazemi (1990, DOI 10.1007/BF00047063) demostraron que al graficar la resistencia al cuadrado inversa frente a la profundidad, la curva se convierte en una línea cuya pendiente e intercepto extraen directamente la energía de fractura Modo I G_f y la longitud efectiva de la zona de proceso de fractura (FPZ) c_f a partir de las cargas máximas de vigas entalladas.",
  'act1_stakes_es': "Ignorar el escalado de tamaño al pasar de especímenes de laboratorio a elementos civiles profundos introduce un error no conservador sustancial en zonas de cortante sin refuerzo o con refuerzo ligero. Bajo nuestra calibración ilustrativa (B f'_t = 4.20 MPa, tamaño de transición D_0 = 220.0 mm, módulo efectivo E' = 34.0 GPa, g(α_0) = 1.12, g'(α_0) = 3.80), una viga de laboratorio de 100 mm soporta σ_N = 3.482 MPa (82.9% de B f'_t), una viga de 400 mm cae a 2.502 MPa (59.6%) y una viga a escala real de 2,000 mm cae a 1.322 MPa (31.5% de B f'_t, número de fragilidad β_B = 9.091). Extrapolar el límite plástico de pequeña escala de 4.20 MPa directamente a D = 2,000 mm sobreestima la capacidad de fractura nominal por un factor de 3.177× en el modelo.",
  'pullquote_es': '"La zona de proceso de fractura puenteada por agregados no crece con el puente: a medida que la profundidad estructural D supera el tamaño de transición D_0, la resistencia nominal pasa suavemente de la fluencia plástica hacia la fragilidad de Griffith D^(−1/2)."',
- 'act2_analogy_es': 'Compara el rasgar una tira pequeña y entallada de cartón tejido grueso frente a rasgar una cartulina ancha hecha del mismo material. A lo largo de la punta de la entalla, las fibras de papel sueltas se deshilachan y forman puentes a través de una zona del ancho de un dedo, de unos 20 mm. En una tira estrecha de 30 mm, esa zona deshilachada abarca casi todo el ligamento restante, por lo que sientes que la tira se estira uniformemente antes de separarse. En una hoja ancha de 1,000 mm, la misma zona deshilachada de 20 mm se comporta como un pequeño pinchazo en la punta de la entalla, mientras que la tensión elástica a través de la hoja ancha concentra la energía justo en esa punta, abriendo la hoja como un cierre con un esfuerzo promedio mucho menor. Esta analogía termina donde la trabazón de agregados gruesos tridimensionales y la fricción por cortante compresivo reemplazan el simple rasgado de fibras por tensión.',
+ 'act2_analogy_es': 'Compara el rasgar una tira pequeña y entallada de cartón grueso frente a rasgar una cartulina ancha hecha del mismo material. Supón que, a lo largo de la punta de la entalla, las fibras de papel sueltas se deshilachan y forman puentes en una zona del ancho de un dedo, digamos 20 mm. En una tira estrecha de 30 mm, esa zona deshilachada abarca casi todo el ligamento restante, por lo que sientes que la tira se estira uniformemente antes de separarse. En una hoja ancha de 1,000 mm, la misma zona deshilachada de 20 mm se comporta como un pequeño pinchazo en la punta de la entalla, mientras que la tensión elástica a través de la hoja ancha concentra la energía justo en esa punta, abriendo la hoja como un cierre con un esfuerzo promedio mucho menor. Esta analogía termina donde la trabazón de agregados gruesos tridimensionales y la fricción por cortante compresivo reemplazan el simple rasgado de fibras por tensión.',
  'act2_plain_primer_es': 'Este banco interactivo de fractura controla dos escalas geométricas y de material del modelo de Bažant–Kazemi. El primer deslizador es la Profundidad Estructural (D, de 50 a 2,400 mm), que representa la altura de una viga de concreto entallada probada en proporción geométrica. Si arrastras D hacia arriba, mueves el espécimen hacia la derecha a lo largo de la curva del efecto de tamaño, elevando el número de fragilidad β_B y bajando la resistencia nominal σ_N hacia la pendiente de fractura elástica de −1/2. El segundo deslizador es el Tamaño de Transición (D_0, de 80 a 500 mm), que refleja qué tan grande es la zona de proceso de fractura puenteada por agregados en relación con la geometría del espécimen; si aumentas D_0, expandes la energía de fractura G_f y la longitud de la zona de proceso c_f, elevando la resistencia nominal en profundidades medias.',
- 'act2_intuition_es': "En el balance de liberación de energía de Bažant (1984), hacer avanzar una muesca a través de una viga cuasi-frágil libera energía de deformación de una banda con un ancho proporcional a la longitud de la FPZ controlada por los agregados c_f, así como del volumen elástico exterior proporcional a D. Al combinar ambos términos se obtiene σ_N(D) = B f'_t / √(1 + D / D_0), donde el número de fragilidad β_B = D / D_0 mide el tamaño estructural en relación con la escala de transición material-geometría D_0. Al tomar la derivada log-log se obtiene la pendiente local s = d ln σ_N / d ln D = −β_B / [2(1 + β_B)], la cual se desplaza suavemente desde 0 en el límite plástico (β_B → 0) hasta −0.5 en la LEFM de Griffith (β_B → ∞). Fíjate en el límite de calibración: al mantener fijos B f'_t = 4.20 MPa, E' = 34.0 GPa, f'_t = 3.20 MPa, g(α_0) = 1.12 y g'(α_0) = 3.80 mientras varías D_0, se escalan linealmente la energía de fractura inicial G_f = (B f'_t)^2 D_0 g(α_0) / E', la longitud de la zona de proceso c_f = D_0 g(α_0) / g'(α_0) y la longitud característica de Hillerborg l_ch = E' G_f / (f'_t)^2.",
- 'act2_deepening_es': "Bažant y Kazemi (1990) convirtieron esta relación de escalamiento en un método de extracción directa de laboratorio. Al elevar al cuadrado e invertir σ_N(D) se obtiene Y = 1 / σ_N^2 = C D + A, donde A = 1 / (B f'_t)^2 y C = 1 / [(B f'_t)^2 D_0]. Al ajustar cinco vigas con muesca en D ∈ {100, 200, 400, 800, 1600} mm, se recuperan B f'_t = 4.20 MPa y D_0 = 220.0 mm directamente a partir de la pendiente de regresión C y el intercepto A, resultando en una energía de fractura inicial G_f = 127.84 N/m (nota la identidad de unidades: MPa^2 · mm / GPa = N/m), una longitud efectiva de FPZ c_f = 64.84 mm y una l_ch de Hillerborg de 424.5 mm. Por el contrario, reemplazar (1 + D / D_0) por 1 asume una resistencia plástica invariante a la escala, lo que deja la pendiente s = 0 e infla la capacidad modelada de una trabe de D = 2,000 mm de 1.322 MPa a 4.200 MPa (un defecto no conservador de 3.177×).",
- 'act4_human_ai_es': 'Las presas de concreto grandes, las trabes de transferencia profundas y los contenimientos nucleares se encuentran muy por encima de la escala de vigas de laboratorio donde se miden las resistencias estándar de cubos y cilindros. El acoplamiento del escalamiento del efecto de tamaño Tipo II de forma cerrada con experimentos de agregados a mesoescala (Qin, Lin & Guo 2024, DOI 10.1016/j.tafmec.2024.104649) y verificadores de regresión fuera de línea permite que los ingenieros estructurales mantengan la fragilidad dependiente del tamaño de forma transparente junto con las normativas, en lugar de extrapolar linealmente el esfuerzo de especímenes pequeños.',
+ 'act2_intuition_es': "En el balance de liberación de energía de Bažant (1984), hacer avanzar una muesca a través de una viga cuasi-frágil libera energía de deformación de una banda con un ancho proporcional a la longitud de la FPZ controlada por los agregados c_f, así como del volumen elástico exterior proporcional a D. Al combinar ambos términos se obtiene σ_N(D) = B f'_t / √(1 + D / D_0), donde el número de fragilidad β_B = D / D_0 mide el tamaño estructural en relación con la escala de transición material-geometría D_0. Al tomar la derivada log-log se obtiene la pendiente local s = d ln σ_N / d ln D = −β_B / [2(1 + β_B)], la cual se desplaza suavemente desde 0 en el límite plástico (β_B → 0) hasta −0.5 en la LEFM de Griffith (β_B → ∞). Fíjate en el límite de calibración: al mantener fijos B f'_t = 4.20 MPa, E' = 34.0 GPa, f'_t = 3.20 MPa, g(α_0) = 1.12 y g'(α_0) = 3.80 mientras varías D_0, se escalan linealmente la energía de fractura inicial G_f = (B f'_t)^2 D_0 g(α_0) / E', la longitud de la zona de proceso c_f = D_0 g(α_0) / g'(α_0) y la longitud característica l_ch = E' G_f / (f'_t)^2.",
+ 'act2_deepening_es': "Bažant y Kazemi (1990) convirtieron esta relación de escalamiento en un método de extracción directa de laboratorio. Al elevar al cuadrado e invertir σ_N(D) se obtiene Y = 1 / σ_N^2 = C D + A, donde A = 1 / (B f'_t)^2 y C = 1 / [(B f'_t)^2 D_0]. Al ajustar cinco vigas con muesca en D ∈ {100, 200, 400, 800, 1600} mm, se recuperan B f'_t = 4.20 MPa y D_0 = 220.0 mm directamente a partir de la pendiente de regresión C y el intercepto A, resultando en una energía de fractura inicial G_f = 127.84 N/m (nota la identidad de unidades: MPa^2 · mm / GPa = N/m), una longitud efectiva de FPZ c_f = 64.84 mm y una longitud característica l_ch de 424.5 mm. Por el contrario, reemplazar (1 + D / D_0) por 1 asume una resistencia plástica invariante a la escala, lo que deja la pendiente s = 0 e infla la capacidad modelada de una trabe de D = 2,000 mm de 1.322 MPa a 4.200 MPa (un defecto no conservador de 3.177×).",
+ 'act4_human_ai_es': 'Las presas de concreto grandes, las trabes de transferencia profundas y los contenimientos nucleares se encuentran muy por encima de la escala de vigas de laboratorio donde se miden las resistencias estándar de cubos y cilindros. El acoplamiento del escalamiento del efecto de tamaño Tipo II de forma cerrada con experimentos físicos y simulación a mesoescala (Qin et al. 2024, DOI 10.1016/j.tafmec.2024.104649) y verificadores de regresión fuera de línea permite que los ingenieros estructurales mantengan la fragilidad dependiente del tamaño de forma transparente junto con las normativas, en lugar de extrapolar linealmente el esfuerzo de especímenes pequeños.',
  'act4_deepening_es': "Bajo la hipótesis de Nivel T1–T2 planteada aquí, los elementos de concreto con muesca geométricamente similares y sin refuerzo de cortante distribuido siguen σ_N(D) = B f'_t (1 + D / D_0)^(−1/2), transitando desde la fluencia plástica hacia la fractura de Griffith D^(−1/2) a medida que β_B = D / D_0 excede la unidad. Esta hipótesis Tipo II se falsifica explícitamente en vigas de módulo de ruptura Tipo I sin muesca, donde la aleatoriedad de la capa límite produce una asíntota finita de tamaño grande (Bažant & Yu 2009, DOI 10.1061/(ASCE)0733-9399(2009)135:2(78)), en vigas fuertemente confinadas por estribos o con puenteo de fibras que evitan la localización de una sola grieta, o en tamaños miniatura D comparables al diámetro del agregado grueso d_a. Mantener un defecto implantado de χ_size = 0 invariante a la escala dentro del verificador evita que los errores de extrapolación plástica pasen el filtrado automatizado.",
  'disc_body_es': '¿Por qué las vigas de prueba de concreto pequeñas con muesca soportan un esfuerzo nominal más alto que las trabes de puente de dos metros del mismo lote? El acoplamiento del modelo de grieta ficticia de Hillerborg (1976) con la Ley del Efecto de Tamaño Tipo II de Bažant (1984, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) rastrea el cambio de 3.482 MPa en D = 100 mm a 1.322 MPa en D = 2,000 mm (D_0 = 220 mm, G_f = 127.84 N/m).',
  'steps_es': [
-     "Etapa 1 (De la LEFM de Griffith a la Zona de Grieta Ficticia de Hillerborg): Griffith (1921, DOI 10.1098/rsta.1921.0006) demostró que una grieta aguda en un sólido frágil crece cuando la liberación de energía elástica almacenada coincide con la energía superficial, escalando la resistencia nominal como D^(−1/2). El concreto no es idealmente frágil: delante de una muesca visible, el microagrietamiento y el puenteo de agregados forman una Zona de Proceso de Fractura (FPZ) finita. Hillerborg, Modéer y Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modelaron esta zona de ablandamiento mediante la resistencia a la tensión f'_t, la energía de fractura inicial G_f y la longitud característica l_ch = E' G_f / (f'_t)^2 (424.5 mm para E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m).",
+     "Etapa 1 (De la LEFM de Griffith a la Zona de Grieta Ficticia de Hillerborg): Griffith (1921, DOI 10.1098/rsta.1921.0006) demostró que una grieta aguda en un sólido frágil crece cuando la liberación de energía elástica almacenada coincide con la energía superficial, escalando la resistencia nominal como D^(−1/2). El concreto no es idealmente frágil: delante de una muesca visible, el microagrietamiento y el puenteo de agregados forman una Zona de Proceso de Fractura (FPZ) finita. Hillerborg, Modéer y Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modelaron esta zona de ablandamiento mediante la resistencia a la tensión f'_t, la energía de fractura total G_F y una longitud característica E' G_F / (f'_t)^2. Esta página usa en la misma fórmula la energía inicial G_f, que es menor: l_ch = E' G_f / (f'_t)^2 da 424.5 mm para E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m.",
      "Etapa 2 (Ley del Efecto de Tamaño Tipo II de Bažant y Número de Fragilidad β_B): Para elementos con muesca geométricamente similares (relación de muesca α_0 = a_0 / D > 0), Bažant (1984, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) concilió la fluencia plástica en D pequeños frente a la LEFM en D grandes mediante σ_N(D) = B f'_t / √(1 + β_B), con el número de fragilidad β_B = D / D_0. Usando una calibración ilustrativa de B f'_t = 4.20 MPa y D_0 = 220.0 mm, una viga de laboratorio de 100 mm alcanza σ_N = 3.482 MPa (82.9% de B f'_t, β_B = 0.455), mientras que una viga de 400 mm cae a 2.502 MPa (59.6%, β_B = 1.818) y la pendiente log-log s = −β_B / [2(1 + β_B)] se vuelve más pronunciada, pasando de −0.156 a −0.323.",
      "Etapa 3 (Regresión de Bažant–Kazemi para G_f y Longitud de la Zona de Proceso c_f): Bažant y Kazemi (1990, DOI 10.1007/BF00047063) invirtieron la curva del efecto de tamaño en una relación lineal Y = 1 / σ_N^2 = C D + A, donde G_f = (B f'_t)^2 D_0 g(α_0) / E' y la longitud efectiva de la FPZ es c_f = D_0 g(α_0) / g'(α_0). Con factores de geometría LEFM g(α_0) = 1.12 y g'(α_0) = 3.80 en D_0 = 220.0 mm, el modelo produce G_f = 127.84 N/m y c_f = 64.84 mm. Duplicar D_0 a 440.0 mm (una mezcla de agregados más tenaz con B f'_t fijo) eleva G_f a 255.68 N/m, c_f a 129.68 mm y la resistencia nominal de la viga de 400 mm a 3.040 MPa.",
      "Etapa 4 (Hipótesis Abierta, Nivel T1–T2 y Condición de Falsificación): Hipótesis (Nivel T1–T2): en vigas de concreto con muesca geométricamente similares y sin refuerzo de cortante distribuido, el esfuerzo nominal de falla disminuye según σ_N = B f'_t (1 + D / D_0)^(−1/2) hacia el escalamiento de Griffith D^(−1/2) a medida que crece la profundidad estructural; en D = 2000 mm (D_0 = 220 mm, β_B = 9.091), la σ_N modelada cae a 1.322 MPa (31.5%, pendiente −0.450), mientras que ignorar (1 + D / D_0) sobreestima la capacidad en 3.177× a 4.20 MPa. Esta hipótesis Tipo II se falsifica en vigas Tipo I sin muesca gobernadas por la resistencia de la capa límite de Weibull (Bažant & Yu 2009, DOI 10.1061/(ASCE)0733-9399(2009)135:2(78)), en elementos fuertemente confinados por estribos o con fibras de acero que detienen la localización, o donde el tamaño del agregado d_a es comparable a D.",
@@ -526,13 +528,13 @@ ES_TRANSLATION = {
  'rules_es': [
      "Asegura que los parámetros D, D_0, B*f_t, E', f_t, g(alpha_0) y g'(alpha_0) sean estrictamente positivos y finitos dentro de elementos Tipo II con muesca geométricamente similares (alpha_0 = a_0 / D > 0).",
      'Calcula la resistencia nominal mediante la Ley del Efecto de Tamaño Tipo II de Bazant sigma_N = B*f_t / sqrt(1 + D/D_0) con el número de fragilidad beta_B = D / D_0 y la pendiente log-log s = -beta_B / (2*(1 + beta_B)), evitando la extrapolación plástica invariante a la escala.',
-     "Verifica la identidad de unidades (MPa^2 * mm / GPa = N/m) al evaluar la energía de fractura inicial Modo I G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', la longitud efectiva de la FPZ c_f = D_0 * g(alpha_0) / g'(alpha_0) y la longitud característica de Hillerborg l_ch = E' * G_f / f_t^2 (mm).",
+     "Verifica la identidad de unidades (MPa^2 * mm / GPa = N/m) al evaluar la energía de fractura inicial Modo I G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', la longitud efectiva de la FPZ c_f = D_0 * g(alpha_0) / g'(alpha_0) y la longitud característica l_ch = E' * G_f / f_t^2 (mm), que es la fórmula de Hillerborg evaluada con la energía inicial G_f en lugar de su energía de fractura total G_F.",
      'Plantea el escalamiento del efecto de tamaño Tipo II como una hipótesis de filtrado estructural de Nivel T1-T2 que se detiene en vigas Tipo I sin muesca, elementos de cortante confinados por estribos o reforzados con fibras, y verificaciones de diseño normativas.',
  ],
  'walkthrough_es': [
      "Experimento 1 (Viga de Lab vs. Trabe a Escala Real con D_0 = 220 mm): Mantén el Tamaño de Transición D_0 = 220 mm y varía la Profundidad Estructural D desde 100 mm hasta 2,000 mm. Observa cómo la fragilidad β_B sube de 0.455 a 9.091 mientras la resistencia nominal σ_N cae de 3.482 MPa (82.9% de B f'_t) pasando por 2.502 MPa en D = 400 mm hasta llegar a 1.322 MPa (retención del 31.5%), con la pendiente log-log volviéndose más pronunciada de −0.156 a −0.450.",
      'Experimento 2 (Tenacidad del Agregado y Transición D_0): Mantén la Profundidad Estructural D = 400 mm y aumenta el Tamaño de Transición D_0 de 220 mm a 440 mm. Observa cómo la energía de fractura inicial G_f se duplica de 127.84 N/m a 255.68 N/m y la longitud de la FPZ c_f se duplica de 64.84 mm a 129.68 mm, elevando la resistencia modelada de 2.502 MPa (59.6%) a 3.040 MPa (72.4%) a medida que la viga se desplaza de vuelta hacia la transición dúctil.',
-     'Experimento 3 (Pendiente Asintótica y Observatorio de 4 Lentes): Arrastra D hacia 2,400 mm con D_0 = 80 mm (β_B = 30.0) para inspeccionar la asíntota frágil de la LEFM (σ_N = 0.754 MPa, pendiente s = −0.484 cercana a −0.500), y explora las pestañas del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar).',
+     'Experimento 3 (Pendiente Asintótica): Arrastra D hacia 2,400 mm con D_0 = 80 mm (β_B = 30.0) para inspeccionar la asíntota frágil de la LEFM (σ_N = 0.754 MPa, pendiente s = −0.484 cercana a −0.500).',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Zona de Proceso Deshilachada vs. Profundidad Estructural',

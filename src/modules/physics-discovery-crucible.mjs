@@ -243,7 +243,7 @@ function bindBountyWorkbench(wb) {
           colBadge.textContent = `B₂ VALID · ${totalPairs} DISTINCT SUMS`;
           colBadge.setAttribute("fill", "var(--tp-verdigris)");
         } else if (!boundBreached) {
-          colBadge.textContent = `SEARCH GAP · |A| = ${kInt} > MC ${mcLen} (< ${bound.toFixed(4)})`;
+          colBadge.textContent = `NOT GREEDY · |A| = ${kInt} > ${mcLen} (< ${bound.toFixed(4)})`;
           colBadge.setAttribute("fill", "var(--tp-prussian)");
         } else {
           colBadge.textContent = `BOUND BREACH · |A| = ${kInt} ≥ ${bound.toFixed(4)}`;

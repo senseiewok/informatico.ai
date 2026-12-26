@@ -110,16 +110,6 @@ export function applyMagazineLanguage(isEs, scope = document) {
       : "About this illustration";
   });
 
-  const lensLabels = isEs
-    ? ["1 · Superficie 3D", "2 · Retrato de Fase", "3 · Listón de Conservación", "4 · Radar Polar de 6 Ejes"]
-    : ["1 · 3D Surface", "2 · Phase Portrait", "3 · Conservation Ribbon", "4 · 6-Axis Polar Radar"];
-  rootScope.querySelectorAll(".tp-lens-btn[data-lens-mode]").forEach((btn) => {
-    const idx = parseInt(btn.getAttribute("data-lens-mode") || "-1", 10);
-    if (idx >= 0 && idx < lensLabels.length) {
-      btn.textContent = lensLabels[idx];
-    }
-  });
-
   rootScope.querySelectorAll("button[data-skill-download]").forEach((el) => {
     const fn = el.getAttribute("data-skill-download") || "SKILL.md";
     el.textContent = (isEs ? "Descargar SKILL.md (" : "Download SKILL.md (") + fn + ")";

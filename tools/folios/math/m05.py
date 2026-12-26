@@ -129,19 +129,21 @@ FOLIO = {'folio_id': 'M.05',
  'governing_law_latex': r"\mathrm{DD}+\mathrm{AR}\;\text{Closure}, \\ \det(B_5) = 0 \;(\text{Cayley–Menger})",
  'volume': 3,
  'volume_code': 'VOL. 03',
- 'reading_time': '19 MIN READ',
- 'word_count': '3,800 WORDS',
+ 'reading_time': '8 MIN READ',
+ 'word_count': '2,070 WORDS',
  'scite': dict(_SCITE)}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '3,800 WORDS',
+LONGFORM_DATA = {'reading_time': '8 MIN READ',
+ 'word_count': '2,070 WORDS',
  'scite': dict(_SCITE),
  'why_it_matters': 'A loose four-bar wooden frame sways out of square until one diagonal slat braces opposite corners into two rigid triangles—an everyday picture for how an added helper line can unlock a stalled geometry argument.',
- 'act1_title': "Act I — From Euclid's Auxiliary Lines to AlphaGeometry's Neuro-Symbolic Search",
+ 'act1_title': (
+     'Act I — Choosing which extra line to draw'
+ ),
  'act1_dropcap': "In Book I, Proposition 47 of Euclid's Elements, the square on a right triangle's hypotenuse equals the sum of the squares on the other two sides. The classical argument draws extra lines from vertices of the squares to opposite corners, forming pairs of triangles with equal area. Choosing which extra line to draw is the inventive step that automated geometry programs struggled to find.",
  'act1_plain_bridge': 'In plain words, tackling a hard geometry problem can feel like walking through a dark house. Familiar rules for angles, parallel lines, and circles may not open the next door. Sometimes the way forward is to add a helper line or point to the drawing, after which the rules you already have apply again. A program limited to what is already drawn cannot add that point. AlphaGeometry pairs a rule-applying engine with a neural model that suggests helper points. This folio makes no claim beyond plane geometry problems.',
  'act1_body': 'In January 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He, and Thang Luong reported AlphaGeometry in Nature (DOI 10.1038/s41586-023-06747-5). A neural language model, trained from scratch on about 100 million synthetic theorems and deductions, guides a symbolic engine. The engine combines a Deductive Database with Algebraic Rules (DD+AR) to derive consequences from the premises; when it stalls, the neural model proposes an auxiliary construction and deduction resumes. On 30 olympiad-level test problems, the paper reports 25 solved against 10 for the previous best method, approaching an average International Mathematical Olympiad gold medalist. In 2025, Chervonyi et al. reported AlphaGeometry2 (arXiv:2502.03544), raising the solve rate on IMO 2000–2024 geometry problems from 54% to 84%.',
- 'act1_stakes': 'Automated geometry deduction has followed two main routes. Algebraic methods, developed by Wu Wen-Tsun and detailed by Chou, Gao, and Zhang (1994), turn geometric statements into polynomial equations. Synthetic methods apply step-by-step rules closer to human arguments. AlphaGeometry keeps deductions inside a symbolic engine while delegating auxiliary point proposals to a neural model, producing human-readable steps that can be checked line by line.',
+ 'act1_stakes': 'Automated geometry deduction has followed two main routes. Algebraic methods, developed by Wu Wen-Tsun, turn geometric statements into polynomial equations. Synthetic methods apply step-by-step rules closer to human arguments. Chou, Gao, and Zhang (1994) aimed at automated proofs that people can read. AlphaGeometry keeps deductions inside a symbolic engine while delegating auxiliary point proposals to a neural model, producing human-readable steps that can be checked line by line.',
  'pullquote': 'Symbolic deduction can only use objects that are already in the diagram; a neural '
               'model proposes an auxiliary point, and the symbolic engine then checks whether it '
               'helps.',
@@ -271,9 +273,12 @@ ES_TRANSLATION = {'title_es': 'Búsqueda Deductiva Neuro-Simbólica (AlphaGeomet
               'ningún medicamento, y nada de esto es asesoría médica.',
  'plain_es': 'En palabras sencillas, abordar un problema difícil de geometría se parece a recorrer una casa a oscuras. Las reglas conocidas sobre ángulos, rectas paralelas y círculos pueden no abrir la siguiente puerta. A veces el camino es añadir una línea o un punto auxiliar al dibujo, y entonces las reglas que ya teníamos vuelven a servir. Un programa limitado a lo ya trazado no puede agregar ese punto. AlphaGeometry combina un motor de reglas con un modelo neuronal que sugiere puntos auxiliares. Este folio no afirma usos fuera de la geometría plana.',
  'deep_es': '',
+ 'act1_title_es': (
+     'Acto I — Elegir qué línea auxiliar trazar'
+ ),
  'act1_dropcap_es': 'En el Libro I, Proposición 47 de los Elementos de Euclides, el cuadrado sobre la hipotenusa de un triángulo rectángulo equivale a la suma de los cuadrados sobre los otros dos lados. El argumento clásico traza líneas adicionales desde los vértices de los cuadrados hacia las esquinas opuestas, formando pares de triángulos de igual área. Elegir qué línea auxiliar trazar es el paso creativo que más costó automatizar en geometría.',
  'act1_body_es': 'En enero de 2024, Trieu Trinh, Yuhuai Wu, Quoc Le, He He y Thang Luong presentaron AlphaGeometry en Nature (DOI 10.1038/s41586-023-06747-5). Un modelo neuronal de lenguaje, entrenado desde cero con unos 100 millones de teoremas y deducciones sintéticas, guía a un motor simbólico. El motor combina una Base de Datos Deductiva con Reglas Algebraicas (DD+AR); cuando se estanca, el modelo neuronal propone una construcción auxiliar y la deducción continúa. En 30 problemas de nivel olímpico, el artículo reporta 25 resueltos frente a 10 del mejor método previo, acercándose al desempeño promedio de una medalla de oro en la Olimpiada Internacional de Matemática. En 2025, Chervonyi et al. reportaron AlphaGeometry2 (arXiv:2502.03544), elevando la tasa de resolución en geometría de la IMO (2000–2024) del 54% al 84%.',
- 'act1_stakes_es': 'La deducción automática en geometría ha seguido dos vías principales. Los métodos algebraicos, desarrollados por Wu Wen-Tsun y expuestos por Chou, Gao y Zhang (1994), traducen enunciados geométricos a ecuaciones polinómicas. Los métodos sintéticos aplican reglas paso a paso cercanas a un argumento humano. AlphaGeometry mantiene cada deducción en el motor simbólico y delega al modelo neuronal las propuestas auxiliares, generando pasos legibles y verificables línea por línea.',
+ 'act1_stakes_es': 'La deducción automática en geometría ha seguido dos vías principales. Los métodos algebraicos, desarrollados por Wu Wen-Tsun, traducen enunciados geométricos a ecuaciones polinómicas. Los métodos sintéticos aplican reglas paso a paso cercanas a un argumento humano. Chou, Gao y Zhang (1994) buscaron demostraciones automáticas que una persona pudiera leer. AlphaGeometry mantiene cada deducción en el motor simbólico y delega al modelo neuronal las propuestas auxiliares, generando pasos legibles y verificables línea por línea.',
  'pullquote_es': 'La deducción simbólica solo puede usar objetos que ya estén en el diagrama; un modelo neuronal propone un punto auxiliar y luego el motor simbólico verifica si este ayuda.',
  'act2_analogy_es': 'Un marco de madera de cuatro barras articuladas en las esquinas se inclina como un rombo en cuanto empujas el travesaño superior. Si fijas un listón diagonal entre dos esquinas opuestas, el marco queda bloqueado en dos triángulos rígidos. Donde termina la analogía: un listón bloquea el movimiento físico de un marco, mientras que un punto auxiliar en geometría plana solo aporta nuevas incidencias para que las reglas deductivas las evalúen.',
  'act2_plain_primer_es': 'En esta página, el Deslizador 1 (profundidad de construcción auxiliar, de 1 a 8, valor inicial k_aux = 3) y el Deslizador 2 (densidad del grafo de restricciones, de 2.5 a 6.0, valor inicial α = 4.26) ajustan las etiquetas en vivo y la vista 3D ilustrativa del Acto III. Las cuatro tarjetas de lectura permanecen como texto fijo de referencia; ningún deslizador ejecuta AlphaGeometry ni calcula un umbral crítico.',

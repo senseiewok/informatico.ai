@@ -369,7 +369,7 @@ function a01(pg) {
       stroke: hinged ? pal.minium : outsideKern ? pal.sienna : pal.verdigris,
       color: pal.card,
     });
-    pg.text(`H ≈ ${(sol.H * 42).toFixed(0)} kN`, 66, 375, { size: 11, font: "mono", color: pal.slate });
+    pg.text(`H ≈ ${(sol.H * 42).toFixed(0)} kN`, 66, 375, { readout: ["Side thrust H", "Empuje lateral H"], size: 11, font: "mono", color: pal.slate });
   });
 }
 
@@ -640,11 +640,13 @@ function a02(pg) {
     pg.line(495, 198, 709, 198, pal.rule, 1);
     pg.text(pg.L(`Active Beams: ${activeCount} / 16`, `Vigas Activas: ${activeCount} / 16`), 498, 224, { size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Peak Utilization: ${maxUtil.toFixed(2)}`, `Uso Máximo: ${maxUtil.toFixed(2)}`), 498, 250, {
+      readout: true,
       size: 12,
       font: "mono",
       color: maxUtil > 1.0 ? pal.minium : pal.verdigris,
     });
     pg.text(pg.L(`Notch Lever Arm: ${leverFactor.toFixed(3)} L`, `Brazo de Traslape: ${leverFactor.toFixed(3)} L`), 498, 276, {
+      readout: true,
       size: 12,
       font: "mono",
       color: pal.slate,
@@ -907,9 +909,9 @@ function a03(pg) {
     pg.roundRect(532, 166, 200, 182, 10, pal.card, pal.ruleStrong, 1.4);
     pg.text(pg.L("STACK DRAFT TELEMETRY", "TELEMETRÍA DE TIRO SOLAR"), 632, 192, { align: "center", size: 11, color: pal.ink });
     pg.text(`ΔT: +${dT.toFixed(1)} K`, 550, 222, { size: 12, font: "mono", color: pal.sienna });
-    pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { size: 12, font: "mono", color: pal.ink });
-    pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { size: 12, font: "mono", color: pal.prussian });
-    pg.text(`${ach.toFixed(1)} ${pg.L("ACH", "ren/h")}`, 550, 294, { size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
+    pg.text(`ΔP: ${dp.toFixed(2)} Pa`, 550, 246, { readout: ["Pressure difference ΔP", "Diferencia de presión ΔP"], size: 12, font: "mono", color: pal.ink });
+    pg.text(`v: ${vel.toFixed(2)} m/s`, 550, 270, { readout: ["Air speed v", "Velocidad del aire v"], size: 12, font: "mono", color: pal.prussian });
+    pg.text(`${ach.toFixed(1)} ${pg.L("ACH", "ren/h")}`, 550, 294, { readout: ["Air changes", "Renovaciones de aire"], size: 12, font: "mono", color: bothOpen ? pal.verdigris : pal.minium });
 
     pg.pill(
       bothOpen ? pg.L("SOLAR CHIMNEY ACTIVE", "CHIMENEA SOLAR ACTIVA") : pg.L("FLOW BLOCKED", "FLUJO BLOQUEADO"),
@@ -1112,8 +1114,8 @@ function a04(pg) {
     // Readout box top-right
     pg.roundRect(450, 44, 270, 88, 8, pal.card, pal.ruleStrong, 1.2);
     pg.text(pg.L("CLEAR 48m MUSEUM FLOOR (COLUMN-FREE)", "PISO DE 48m LIBRE DE COLUMNAS"), 585, 65, { align: "center", size: 10, color: pal.slate });
-    pg.text(pg.L(`Pin Reaction Vp: ${Math.round(vp)} kN`, `Reacción en Perno Vp: ${Math.round(vp)} kN`), 466, 90, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Rocker Tilt: ${(tiltRad * 180 / Math.PI).toFixed(1)}° (exaggerated)`, `Inclinación Balancín: ${(tiltRad * 180 / Math.PI).toFixed(1)}°`), 466, 114, { size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Pin Reaction Vp: ${Math.round(vp)} kN`, `Reacción en Perno Vp: ${Math.round(vp)} kN`), 466, 90, { readout: true, size: 11, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Rocker Tilt: ${(tiltRad * 180 / Math.PI).toFixed(1)}° (exaggerated)`, `Inclinación Balancín: ${(tiltRad * 180 / Math.PI).toFixed(1)}°`), 466, 114, { readout: true, size: 11, font: "mono", color: pal.verdigris });
   });
 }
 
@@ -1385,8 +1387,8 @@ function a05(pg) {
     pg.line(curX, py0, curX, py1, pal.verdigris, 1.5);
 
     const sti = clamp(0.86 - 0.14 * m.rt60, 0.38, 0.92);
-    pg.text(`RT60: ${m.rt60.toFixed(2)} s`, gx + 20, gy + 244, { size: 12, font: "mono", color: pal.ink });
-    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI = ${sti.toFixed(2)}`, gx + 20, gy + 266, { size: 11, font: "mono", color: pal.slate });
+    pg.text(`RT60: ${m.rt60.toFixed(2)} s`, gx + 20, gy + 244, { readout: true, size: 12, font: "mono", color: pal.ink });
+    pg.text(`ᾱ = ${m.alpha.toFixed(2)} · STI = ${sti.toFixed(2)}`, gx + 20, gy + 266, { readout: true, size: 11, font: "mono", color: pal.slate });
     pg.pill(pg.L(m.en, m.es), gx + gw / 2, gy + 286, {
       align: "center",
       fill: finish === "concrete" ? pal.prussian : finish === "wood" ? pal.sienna : pal.verdigris,
@@ -1553,6 +1555,7 @@ function a06(pg) {
       pg.text(pg.L(st.en, st.es), cxMid, botY + 24, { align: "center", size: 11, color: pal.ink });
       const ok = val >= 85;
       pg.pill(entered ? `${val}%` : "—", cxMid, botY + 48, {
+        readout: [st.en, st.es],
         align: "center",
         fill: !entered ? pal.card : ok ? pal.verdigris : val >= 50 ? pal.sienna : pal.minium,
         stroke: pal.ruleStrong,
@@ -2021,10 +2024,11 @@ function a08(pg) {
     // Right energy balance & ΔT panel
     pg.roundRect(502, 26, 224, 342, 10, pal.card, pal.ruleStrong, 1.5);
     pg.text(pg.L("RADIATIVE BALANCE", "BALANCE RADIATIVO"), 614, 52, { align: "center", size: 12, color: pal.ink });
-    pg.text(pg.L(`Solar Gain: ${pSun.toFixed(0)} W/m²`, `Calor Solar: ${pSun.toFixed(0)} W/m²`), 520, 88, { size: 11, font: "mono", color: pal.sienna });
-    pg.text(pg.L(`8–13 μm Out: ${pSky.toFixed(0)} W/m²`, `Emisión IR: ${pSky.toFixed(0)} W/m²`), 520, 114, { size: 11, font: "mono", color: pal.prussian });
+    pg.text(pg.L(`Solar Gain: ${pSun.toFixed(0)} W/m²`, `Calor Solar: ${pSun.toFixed(0)} W/m²`), 520, 88, { readout: true, size: 11, font: "mono", color: pal.sienna });
+    pg.text(pg.L(`8–13 μm Out: ${pSky.toFixed(0)} W/m²`, `Emisión IR: ${pSky.toFixed(0)} W/m²`), 520, 114, { readout: true, size: 11, font: "mono", color: pal.prussian });
     const netSign = pNet > 0 ? "+" : "";
     pg.text(pg.L(`Net Cooling: ${netSign}${pNet.toFixed(1)} W/m²`, `Enfriam. Neto: ${netSign}${pNet.toFixed(1)} W/m²`), 520, 140, {
+      readout: true,
       size: 11,
       font: "mono",
       color: pNet > 0 ? pal.verdigris : pal.minium,
@@ -2033,7 +2037,7 @@ function a08(pg) {
     // Roof temperature thermometer visual
     pg.line(520, 162, 706, 162, pal.rule, 1);
     const dtSign = dT > 0 ? "+" : "−";
-    pg.text(pg.L(`Roof: ${tRoof.toFixed(1)} °C`, `Techo: ${tRoof.toFixed(1)} °C`), 614, 198, { align: "center", size: 17, color: dT < 0 ? pal.verdigris : pal.minium });
+    pg.text(pg.L(`Roof: ${tRoof.toFixed(1)} °C`, `Techo: ${tRoof.toFixed(1)} °C`), 614, 198, { readout: true, align: "center", size: 17, color: dT < 0 ? pal.verdigris : pal.minium });
     pg.text(`${dtSign}${Math.abs(dT).toFixed(1)} °C ${pg.L("vs Air", "vs Aire")}`, 614, 226, {
       align: "center",
       size: 13,
@@ -2236,8 +2240,8 @@ function a09(pg) {
     pg.text(pg.L("Passive grain backing", "Base pasiva rígida"), 600, 214, { align: "center", size: 10, color: pal.slate });
 
     pg.line(492, 232, 708, 232, pal.rule, 1);
-    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 258, { size: 12, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Fin Opening: ${openDeg.toFixed(0)}°`, `Apertura: ${openDeg.toFixed(0)}°`), 500, 282, { size: 12, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Humidity: ${Math.round(currentRh)}% RH`, `Humedad: ${Math.round(currentRh)}% HR`), 500, 258, { readout: true, size: 12, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Fin Opening: ${openDeg.toFixed(0)}°`, `Apertura: ${openDeg.toFixed(0)}°`), 500, 282, { readout: true, size: 12, font: "mono", color: pal.verdigris });
     pg.text(pg.L("Motor Power: 0 W", "Consumo Motor: 0 W"), 500, 306, { size: 12, font: "mono", color: pal.slate });
 
     pg.pill(
@@ -2837,8 +2841,9 @@ function a12(pg) {
     pg.text(pg.L("Snipped Wire", "Cable Cortado"), 576, 186, { size: 11, color: pal.minium });
 
     pg.line(524, 206, 710, 206, pal.rule, 1);
-    pg.text(pg.L(`Intact Wires: ${18 - cutCount} / 18`, `Cables Sanos: ${18 - cutCount} / 18`), 526, 234, { size: 12, font: "mono", color: pal.ink });
+    pg.text(pg.L(`Intact Wires: ${18 - cutCount} / 18`, `Cables Sanos: ${18 - cutCount} / 18`), 526, 234, { readout: true, size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Dome Stiffness: ${stiffnessPct}%`, `Rigidez Domo: ${stiffnessPct}%`), 526, 260, {
+      readout: true,
       size: 12,
       font: "mono",
       color: cutCount > 0 ? pal.minium : pal.verdigris,
@@ -3038,9 +3043,9 @@ function a13(pg) {
     pg.text(pg.L("ISLER SHELL PHYSICS", "FÍSICA CASCARÓN ISLER"), 616, 82, { align: "center", size: 12, color: pal.ink });
     pg.text(pg.L(`Span L: ${spanM.toFixed(1)} m`, `Claro L: ${spanM.toFixed(1)} m`), 522, 118, { size: 12, font: "mono", color: pal.ink });
     pg.text(pg.L(`Rise / Sag: ${sagM.toFixed(1)} m`, `Flecha f: ${sagM.toFixed(1)} m`), 522, 144, { size: 12, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Curvature R: ${radM.toFixed(1)} m`, `Radio R: ${radM.toFixed(1)} m`), 522, 170, { size: 12, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Curvature R: ${radM.toFixed(1)} m`, `Radio R: ${radM.toFixed(1)} m`), 522, 170, { readout: true, size: 12, font: "mono", color: pal.slate });
     pg.text(pg.L("Thickness t: 90 mm", "Espesor t: 90 mm"), 522, 196, { size: 12, font: "mono", color: pal.slate });
-    pg.text(`R / t = ${Math.round((radM * 1000) / 90)}`, 522, 222, { size: 12, font: "mono", color: pal.verdigris });
+    pg.text(`R / t = ${Math.round((radM * 1000) / 90)}`, 522, 222, { readout: true, size: 12, font: "mono", color: pal.verdigris });
 
     pg.pill(
       isDome ? pg.L("PURE COMPRESSION SHELL", "CASCARÓN EN COMPRESIÓN") : pg.L("HANGING TENSION CLOTH", "TELA COLGANTE EN TENSIÓN"),
@@ -3276,6 +3281,23 @@ function a15(pg) {
       cornerH = [96, 18, 102, 22];
       qBase = 10;
       qSlider.setValue(qBase);
+      mastSlider.setValue(cornerH[cursorMast]);
+      syncInsight();
+    },
+  });
+
+  // The masts move up and down, and on a phone that finger scrolls the page: tap a mast, then use this slider.
+  let cursorMast = 0;
+  const mastSlider = pg.addRange({
+    labelEn: "Mast height",
+    labelEs: "Altura del mástil",
+    min: 10,
+    max: 132,
+    step: 1,
+    value: cornerH[cursorMast],
+    formatValue: (v, es) => `${(v / 9).toFixed(1)} m (${es ? "mástil" : "mast"} ${cursorMast + 1})`,
+    onInput: (v) => {
+      cornerH[cursorMast] = v;
       syncInsight();
     },
   });
@@ -3368,7 +3390,6 @@ function a15(pg) {
   }
   syncInsight();
 
-  let cursorMast = 0;
 
   pg.onPointer({
     down: (pt) => {
@@ -3384,7 +3405,10 @@ function a15(pg) {
         }
       });
       activeMast = best;
-      if (best >= 0) cursorMast = best;
+      if (best >= 0) {
+        cursorMast = best;
+        mastSlider.setValue(cornerH[best]);
+      }
     },
     move: (pt, active) => {
       if (active && activeMast >= 0) {
@@ -3394,6 +3418,7 @@ function a15(pg) {
           0
         );
         cornerH[activeMast] = clamp(Math.round(base[1] - pt.y), 10, 132);
+        mastSlider.setValue(cornerH[activeMast]);
         syncInsight();
       }
     },
@@ -3403,11 +3428,11 @@ function a15(pg) {
   });
 
   pg.onKey((ev) => {
-    if (ev.key >= "1" && ev.key <= "4") { cursorMast = parseInt(ev.key, 10) - 1; return true; }
-    if (ev.key === "ArrowLeft") { cursorMast = (cursorMast + 3) % 4; return true; }
-    if (ev.key === "ArrowRight") { cursorMast = (cursorMast + 1) % 4; return true; }
-    if (ev.key === "ArrowUp") { cornerH[cursorMast] = clamp(cornerH[cursorMast] + 10, 10, 132); syncInsight(); return true; }
-    if (ev.key === "ArrowDown") { cornerH[cursorMast] = clamp(cornerH[cursorMast] - 10, 10, 132); syncInsight(); return true; }
+    if (ev.key >= "1" && ev.key <= "4") { cursorMast = parseInt(ev.key, 10) - 1; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowLeft") { cursorMast = (cursorMast + 3) % 4; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowRight") { cursorMast = (cursorMast + 1) % 4; mastSlider.setValue(cornerH[cursorMast]); return true; }
+    if (ev.key === "ArrowUp") { cornerH[cursorMast] = clamp(cornerH[cursorMast] + 10, 10, 132); mastSlider.setValue(cornerH[cursorMast]); syncInsight(); return true; }
+    if (ev.key === "ArrowDown") { cornerH[cursorMast] = clamp(cornerH[cursorMast] - 10, 10, 132); mastSlider.setValue(cornerH[cursorMast]); syncInsight(); return true; }
     return false;
   });
 
@@ -3488,8 +3513,8 @@ function a15(pg) {
     pg.text("D · z = p − D_f z_f", 633, 114, { align: "center", size: 13, font: "mono", color: pal.prussian });
     pg.line(554, 134, 712, 134, pal.rule, 1);
     pg.text(pg.L(`Grid: 7 × 7 (25 free)`, `Red: 7 × 7 (25 libres)`), 552, 160, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Center Height: ${(centerZ / 9).toFixed(1)} m`, `Altura Centro: ${(centerZ / 9).toFixed(1)} m`), 552, 186, { size: 11, font: "mono", color: pal.verdigris });
-    pg.text(pg.L(`Relief Span: ${((maxZ - minZ) / 9).toFixed(1)} m`, `Desnivel: ${((maxZ - minZ) / 9).toFixed(1)} m`), 552, 212, { size: 11, font: "mono", color: pal.slate });
+    pg.text(pg.L(`Center Height: ${(centerZ / 9).toFixed(1)} m`, `Altura Centro: ${(centerZ / 9).toFixed(1)} m`), 552, 186, { readout: true, size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Relief Span: ${((maxZ - minZ) / 9).toFixed(1)} m`, `Desnivel: ${((maxZ - minZ) / 9).toFixed(1)} m`), 552, 212, { readout: true, size: 11, font: "mono", color: pal.slate });
     pg.text(`q = ${qBase} kN/m`, 552, 238, { size: 11, font: "mono", color: pal.sienna });
 
     pg.pill(
@@ -3952,12 +3977,12 @@ function a17(pg) {
 
     pg.line(rx + 18, ry + 162, rx + rw - 18, ry + 162, pal.rule, 1);
     pg.text(pg.L(`Squeeze: ${Math.round(squeeze * 100)}%`, `Compresión: ${Math.round(squeeze * 100)}%`), rx + 18, ry + 190, { size: 11, font: "mono", color: pal.ink });
-    pg.text(pg.L(`Arch Rise: ${(archRise / 22).toFixed(1)} m`, `Flecha Domo: ${(archRise / 22).toFixed(1)} m`), rx + 18, ry + 214, { size: 11, font: "mono", color: pal.verdigris });
+    pg.text(pg.L(`Arch Rise: ${(archRise / 22).toFixed(1)} m`, `Flecha Domo: ${(archRise / 22).toFixed(1)} m`), rx + 18, ry + 214, { readout: true, size: 11, font: "mono", color: pal.verdigris });
     pg.text(
       `σ_max: ${maxStressMpa.toFixed(1)} MPa`,
       rx + 18,
       ry + 238,
-      { size: 11, font: "mono", color: maxStressMpa > 20.8 ? pal.minium : pal.ink }
+      { readout: ["Peak stress σ_max", "Esfuerzo máximo σ_max"], size: 11, font: "mono", color: maxStressMpa > 20.8 ? pal.minium : pal.ink }
     );
     pg.text(pg.L("Timber Bound: 20.8 MPa", "Límite Madera: 20.8 MPa"), rx + 18, ry + 258, { size: 10, color: pal.slate });
 
@@ -4598,7 +4623,7 @@ function a18(pg) {
       pg.L(`Floor Shade: ${res.shadePct.toFixed(1)}%`, `Sombra en Piso: ${res.shadePct.toFixed(1)}%`),
       rx + 16,
       ry + 62,
-      { size: 11, font: "mono", color: pal.ink }
+      { readout: true, size: 11, font: "mono", color: pal.ink }
     );
     pg.text(
       `Floor SVF ψ_sky: ${res.svfFloor.toFixed(3)}`,
@@ -4610,7 +4635,7 @@ function a18(pg) {
       `Walkway T_mrt: ${res.tmrtC.toFixed(1)} °C`,
       rx + 16,
       ry + 118,
-      { size: 12, font: "mono", color: res.tmrtC > 50.0 ? pal.minium : pal.verdigris }
+      { readout: ["Walkway T_mrt", "T_mrt en el pasillo"], size: 12, font: "mono", color: res.tmrtC > 50.0 ? pal.minium : pal.verdigris }
     );
     pg.text(
       pg.L("Day Model Bound: ≤ 50.0 °C", "Tope Diurno Modelo: ≤ 50.0 °C"),
@@ -4625,7 +4650,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 168,
-      { size: 11, font: "mono", color: pal.sienna }
+      { readout: true, size: 11, font: "mono", color: pal.sienna }
     );
     pg.text(
       pg.L(
@@ -4634,7 +4659,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 198,
-      { size: 11, font: "mono", color: res.qNight < 30.0 ? pal.minium : pal.verdigris }
+      { readout: true, size: 11, font: "mono", color: res.qNight < 30.0 ? pal.minium : pal.verdigris }
     );
     pg.text(
       pg.L("Night Model Bound: ≥ 30.0 W/m²", "Piso Nocturno Modelo: ≥ 30.0 W/m²"),
@@ -4649,7 +4674,7 @@ function a18(pg) {
       ),
       rx + 16,
       ry + 246,
-      { size: 11, font: "mono", color: pal.ink }
+      { readout: true, size: 11, font: "mono", color: pal.ink }
     );
 
     const dayOk = res.tmrtC <= 50.0;
@@ -5011,7 +5036,7 @@ function a19(pg) {
       ),
       218,
       352,
-      { align: "center", size: 11, font: "mono", color: r.withinDrift && !r.split ? pal.ink : pal.minium }
+      { readout: true, align: "center", size: 11, font: "mono", color: r.withinDrift && !r.split ? pal.ink : pal.minium }
     );
 
     // Right panel: (theta, M_j) Hysteresis Loop vs. Culm-Split Ceiling

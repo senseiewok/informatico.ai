@@ -171,6 +171,14 @@ EXTRA_EQUATIONS: dict[str, str] = {
     ),
 
     # ---------------- TIME & GRAVITY (16 equations across 14 pages) ----------------
+    "Δτ = g Δh T/c²,  V = |⟨ψ(τ₁)|ψ(τ₂)⟩| = |cos(ω Δτ/2)|": (
+        r"\Delta\tau = \frac{g\, \Delta h\, T}{c^2}, \\ "
+        r"V = \left| \langle \psi(\tau_1) | \psi(\tau_2) \rangle \right| = \left| \cos\!\left( \frac{\omega\, \Delta\tau}{2} \right) \right|"
+    ),
+    "φ = G m² t/(ħ d),  Δφ = φ_LR + φ_RL − φ_LL − φ_RR": (
+        r"\phi = \frac{G m^2 t}{\hbar\, d}, \\ "
+        r"\Delta\phi = \phi_{LR} + \phi_{RL} - \phi_{LL} - \phi_{RR}"
+    ),
     "d²z/dτ² = −(A′(z)/2)(c dt/dτ)²,  A(z) = 1 + 2gz/c²  ⇒  a = −g": (
         r"\frac{d^2 z}{d\tau^2} = -\frac{A'(z)}{2}\left(c\frac{dt}{d\tau}\right)^2, \\ A(z) = 1 + \frac{2 g z}{c^2} \Longrightarrow a = -g"
     ),

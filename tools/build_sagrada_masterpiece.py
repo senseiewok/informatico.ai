@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import html
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -52,6 +53,41 @@ def cite(keys: list[str]) -> str:
     if not keys:
         return ""
     return f'<p class="sf-cite">{" ".join(stamp(k) for k in keys)}</p>'
+
+
+def cite_fig(keys: list[str]) -> str:
+    """Source chips that stay with a figure (photo and plate credits are never folded away from their image)."""
+    if not keys:
+        return ""
+    return f'<p class="sf-cite sf-cite-fig">{" ".join(stamp(k) for k in keys)}</p>'
+
+
+_CITE_ROW = re.compile(r'[ \t]*<p class="sf-cite">(.*?)</p>\n?', re.S)
+_CITE_CHIP = re.compile(r'<a class="sf-stamp[^>]*>.*?</a>', re.S)
+
+
+def fold_cites(block: str) -> str:
+    """Replace the chip rows scattered through one section with a single "Sources for this part" line at its end.
+
+    Every chip keeps its href="#src-..." link, so each source stays cited; a chip named twice in a section is listed once.
+    """
+    chips: list[str] = []
+
+    def take(m: re.Match) -> str:
+        for chip in _CITE_CHIP.findall(m.group(1)):
+            if chip not in chips:
+                chips.append(chip)
+        return ""
+
+    body = _CITE_ROW.sub(take, block)
+    if not chips:
+        return block
+    label = bi("span", "Sources for this part:", "Fuentes de esta parte:", "sf-cite-label")
+    line = f'        <p class="sf-cite sf-cite-part">{label} {" ".join(chips)}</p>\n'
+    head, sep, tail = body.rpartition("</section>")
+    if not sep:
+        return body.rstrip("\n") + "\n" + line.rstrip("\n")
+    return f"{head}{line}      {sep}{tail}"
 
 
 # --------------------------------------------------------------------------------------------- backdrop & SVG helpers
@@ -130,7 +166,7 @@ def render_inline_figure(item: dict, is_es: bool, extra_cls: str = "", include_i
           </div>
           {bi("figcaption", item["caption_en"], item["caption_es"])}
           <div class="sf-inline-foot">
-            {cite(item["src"])}
+            {cite_fig(item["src"])}
             <button type="button" class="sf-btn sf-btn-quiet sf-zoom-btn" data-sf-open-media="{a(item['id'])}" data-en="Fullscreen plate" data-es="Ampliar lámina">{t('Ampliar lámina' if is_es else 'Fullscreen plate')}</button>
           </div>
         </figure>"""
@@ -159,7 +195,7 @@ def render_media_figure(item: dict, is_es: bool, in_gallery: bool = False) -> st
             <img src="../../{a(item['image'])}" width="{item['width']}" height="{item['height']}" loading="lazy" decoding="async" alt="{a(alt_txt)}" data-alt-en="{a(item['alt_en'])}" data-alt-es="{a(item['alt_es'])}">
           </div>
           {bi("figcaption", item["caption_en"], item["caption_es"])}
-          {cite(item["src"])}
+          {cite_fig(item["src"])}
         </figure>"""
 
 
@@ -806,7 +842,7 @@ def render_relay_section(is_es: bool) -> str:
 
 
 def render_shard_svg() -> str:
-    """Multi-point 3.0 m hyperboloid profile recovered from a 0.35 m 1936 plaster shard vs unruled Taylor drift."""
+    """Multi-point 3.0 m hyperboloid profile recovered from a 0.35 m surviving band vs unruled Taylor drift."""
     p = M.SHARD_RECOVERY_MODEL
     a_t, c_t = p["a_true_m"], p["c_true_m"]
     k_t = (a_t / c_t) ** 2
@@ -825,7 +861,7 @@ def render_shard_svg() -> str:
     pts_f = pts_str(r_free, z1, z_top, 14)
     pts_p = pts_str(r_true, z1, z2, 4)
     return f"""<svg class="sf-shard-recover-svg sf-svg-stage" viewBox="0 0 340 250" width="340" height="250" role="img" aria-labelledby="sf-shard-svg-t">
-              <title id="sf-shard-svg-t">Full 3.0 m hyperboloid profile recovered from a 0.35 m 1936 plaster shard vs unruled freeform Taylor drift</title>
+              <title id="sf-shard-svg-t">Full 3.0 m hyperboloid profile recovered from a 0.35 m surviving band vs unruled freeform Taylor drift</title>
               <line class="sf-funicular-axis" x1="48" y1="220" x2="310" y2="220"/>
               <line class="sf-funicular-axis" x1="48" y1="20" x2="48" y2="220"/>
               <polyline class="sf-shard-true" points="{pts_t}"/>
@@ -833,7 +869,7 @@ def render_shard_svg() -> str:
               <polyline class="sf-shard-ruled" points="{pts_t}"/>
               <polyline class="sf-shard-piece" points="{pts_p}"/>
               <text class="sf-svg-caption-text" x="56" y="24" data-en="z = 3.00 m vault rim" data-es="z = 3.00 m corona de bóveda">z = 3.00 m vault rim</text>
-              <text class="sf-svg-sub-text" x="180" y="200" data-en="0.35 m surviving shard" data-es="Fragmento 0.35 m">0.35 m surviving shard</text>
+              <text class="sf-svg-sub-text" x="180" y="200" data-en="0.35 m surviving band" data-es="Franja de 0.35 m">0.35 m surviving band</text>
             </svg>"""
 
 
@@ -945,6 +981,7 @@ def render_benches_section(is_es: bool) -> str:
           <p class="tp-kicker">{bi("span", lb["kicker_en"], lb["kicker_es"])}</p>
           {bi("h2", lb["title_en"], lb["title_es"], "sf-h2", 'id="sf-light-bench-h"')}
           {bi("p", lb["intro_en"], lb["intro_es"], "sf-lede")}
+          {cite(["zhaoburry2024", "yoshikawa2004", "alambeigi2024"])}
           <div class="sf-bench" data-sf-light>
             <svg class="sf-svg-stage" viewBox="0 0 360 220" width="360" height="220" role="img" aria-labelledby="sf-light-t">
               <title id="sf-light-t">Nave cross-section showing east Nativity blue-green rays shifting through zenith oculi to west Passion amber light</title>
@@ -960,8 +997,9 @@ def render_benches_section(is_es: bool) -> str:
                 <label class="sf-range-label" for="sf-solar-range"><span>{bi("span", "Solar azimuth hour", "Hora solar")}</span><span class="sf-range-val" id="sf-solar-val">09:30</span></label>
                 <input id="sf-solar-range" class="sf-range" type="range" min="7.0" max="19.0" step="0.25" value="9.5" aria-valuetext="09:30">
               </div>
-              <p class="sf-readout" data-sf-light-readout aria-live="polite">09:30 · East Nativity glass · MODEL Eyring stone RT60 ≈ 4.6 s</p>
-              {cite(["eyring1930", "zhaoburry2024", "yoshikawa2004", "alambeigi2024"])}
+              <p class="sf-readout" data-sf-light-readout aria-live="polite">09:30 · East Nativity glass · MODEL Eyring stone RT60 ≈ 24.5 s</p>
+              {bi("p", "Illustration only: if we assume a volume of 185,000 cubic meters, 26,400 square meters of surface and an average sound absorption of 4.5%, Eyring’s formula gives about 24.5 seconds. These three inputs are our assumptions, not survey data, and this is not the measured reverberation of the nave.", "Solo una ilustración: si suponemos un volumen de 185,000 metros cúbicos, 26,400 metros cuadrados de superficie y una absorción media del sonido de 4.5%, la fórmula de Eyring da unos 24.5 segundos. Estos tres datos son supuestos nuestros, no datos de un levantamiento, y este no es el tiempo de reverberación medido en la nave.", "sf-small")}
+              {cite(["eyring1930"])}
             </div>
           </div>
           {render_inline_figure(_media_map()["photo-stained-glass"], is_es, "sf-light-figure")}
@@ -1155,14 +1193,14 @@ def render_sources(is_es: bool) -> str:
         )
     note_en = (
         f"All read on {C.ACCESSED}. Basílica marks official Basílica de la Sagrada Família publications; Engineering marks "
-        "Ingenia / Royal Academy of Engineering coverage; Paper marks peer-reviewed journal articles checked in Crossref "
-        "and Scite on the same day with zero retractions; Photo Archive marks Wikimedia Commons documentary photographs under "
+        "Ingenia / Royal Academy of Engineering coverage; Paper marks scholarly works looked up in Crossref "
+        "and Scite on 2026-12-26, with no retraction notice found; Photo Archive marks Wikimedia Commons documentary photographs under "
         "Public Domain, CC0, or CC BY attribution."
     )
     note_es = (
         f"Todas consultadas el {C.ACCESSED}. Basílica marca publicaciones oficiales del templo; Ingeniería marca cobertura técnica "
-        "de Ingenia / Royal Academy of Engineering; Artículo marca artículos arbitrados revisados en Crossref y Scite el mismo día "
-        "sin retractaciones; Archivo Fotográfico marca fotografías documentales de Wikimedia Commons en Dominio Público, CC0 o CC BY."
+        "de Ingenia / Royal Academy of Engineering; Artículo marca obras académicas consultadas en Crossref y Scite el 2026-12-26, "
+        "sin ningún aviso de retractación; Archivo Fotográfico marca fotografías documentales de Wikimedia Commons en Dominio Público, CC0 o CC BY."
     )
     return f"""      <section class="sf-sources" id="sources" aria-labelledby="sf-src-h">
         {bi("h2", "Sources", "Fuentes", "sf-h2", 'id="sf-src-h"')}
@@ -1197,8 +1235,8 @@ def render_page(catalog: dict, lang: str = "en") -> str:
     ht = C.HERO_TRIBUTE
     sketch_item = _media_map()["plate-gaudi-sketch"]
     pause_label = ("Pausar movimiento", "Reanudar movimiento") if is_es else ("Pause motion", "Resume motion")
-    opening = "\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING)
-    parts = "\n".join(render_part(p, is_es) for p in C.PARTS)
+    opening = fold_cites("\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING))
+    parts = "\n".join(fold_cites(render_part(p, is_es)) for p in C.PARTS)
     closing = "\n".join(f'        {bi("p", p["en"], p["es"])}' for p in C.CLOSING)
 
     jumps = [
@@ -1250,7 +1288,6 @@ def render_page(catalog: dict, lang: str = "en") -> str:
           </div>
 {hero_sketch}
         </div>
-{honor_roll}
         <div class="sf-hero-tools">
           <button type="button" class="sf-btn sf-btn-quiet" data-sf-pause aria-pressed="false" data-label-pause="{a(pause_label[0])}" data-label-resume="{a(pause_label[1])}">{t(pause_label[0])}</button>
           <tp-article-audio data-folio="{a(C.CODE)}" data-reading-time="{a(h['reading_es'] if is_es else h['reading_en'])}"></tp-article-audio>
@@ -1260,21 +1297,22 @@ def render_page(catalog: dict, lang: str = "en") -> str:
       <section class="sf-opening" aria-label="{a('Inicio' if is_es else 'Opening')}">
 {opening}
       </section>
-{render_relay_section(is_es)}
+{fold_cites(render_relay_section(is_es))}
       <div class="sf-chronology-track">
 {render_era_rail()}
 {parts}
       </div>
-{render_atelier_section(is_es)}
-{render_benches_section(is_es)}
-{render_architects_study_section(is_es)}
-{render_lab_section(is_es)}
+{fold_cites(render_atelier_section(is_es))}
+{fold_cites(render_benches_section(is_es))}
+{fold_cites(render_architects_study_section(is_es))}
+{fold_cites(render_lab_section(is_es))}
 {render_visual_gallery_section(is_es)}
 {crossword}
 {render_silent(is_es)}
       <section class="sf-closing" aria-label="{a('Cierre' if is_es else 'Closing')}">
 {closing}
       </section>
+{honor_roll}
 {render_sources(is_es)}
       {bi("p", C.FOOTER_NOTE["en"], C.FOOTER_NOTE["es"], "sf-footnote")}
     </article>

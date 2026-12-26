@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import html
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -56,6 +57,41 @@ def cite(keys: list[str]) -> str:
     if not keys:
         return ""
     return f'<p class="cc-cite">{" ".join(stamp(k) for k in keys)}</p>'
+
+
+def cite_fig(keys: list[str]) -> str:
+    """Source chips that stay with a figure (photo and plate credits are never folded away from their image)."""
+    if not keys:
+        return ""
+    return f'<p class="cc-cite cc-cite-fig">{" ".join(stamp(k) for k in keys)}</p>'
+
+
+_CITE_ROW = re.compile(r'[ \t]*<p class="cc-cite">(.*?)</p>\n?', re.S)
+_CITE_CHIP = re.compile(r'<a class="cc-stamp[^>]*>.*?</a>', re.S)
+
+
+def fold_cites(block: str) -> str:
+    """Replace the chip rows scattered through one section with a single "Sources for this part" line at its end.
+
+    Every chip keeps its href="#src-..." link, so each source stays cited; a chip named twice in a section is listed once.
+    """
+    chips: list[str] = []
+
+    def take(m: re.Match) -> str:
+        for chip in _CITE_CHIP.findall(m.group(1)):
+            if chip not in chips:
+                chips.append(chip)
+        return ""
+
+    body = _CITE_ROW.sub(take, block)
+    if not chips:
+        return block
+    label = bi("span", "Sources for this part:", "Fuentes de esta parte:", "cc-cite-label")
+    line = f'        <p class="cc-cite cc-cite-part">{label} {" ".join(chips)}</p>\n'
+    head, sep, tail = body.rpartition("</section>")
+    if not sep:
+        return body.rstrip("\n") + "\n" + line.rstrip("\n")
+    return f"{head}{line}      {sep}{tail}"
 
 
 def _media_map() -> dict[str, dict]:
@@ -175,7 +211,7 @@ def render_inline_figure(item: dict, is_es: bool, extra_cls: str = "", include_i
           </div>
           {bi("figcaption", item["caption_en"], item["caption_es"])}
           <div class="cc-inline-foot">
-            {cite(item["src"])}
+            {cite_fig(item["src"])}
             <button type="button" class="cc-btn cc-btn-quiet cc-zoom-btn" data-cc-open-media="{a(item['id'])}" data-en="Fullscreen plate" data-es="Ampliar lámina">{t("Ampliar lámina" if is_es else "Fullscreen plate")}</button>
           </div>
         </figure>"""
@@ -204,7 +240,7 @@ def render_media_figure(item: dict, is_es: bool, in_gallery: bool = False) -> st
             <img src="../../{a(item['image'])}" width="{item['width']}" height="{item['height']}" loading="lazy" decoding="async" alt="{a(alt_txt)}" data-alt-en="{a(item['alt_en'])}" data-alt-es="{a(item['alt_es'])}">
           </div>
           {bi("figcaption", item["caption_en"], item["caption_es"])}
-          {cite(item["src"])}
+          {cite_fig(item["src"])}
         </figure>"""
 
 
@@ -764,7 +800,7 @@ def render_sankey_ribbon(is_es: bool) -> str:
           <div class="cc-pill-bar" role="group" aria-label="{a('Selector de estrategia de flujo de par' if is_es else 'Torque flow strategy selector')}">{btns_html}</div>
           <div class="cc-svg-scroll">{svg}</div>
           <p class="cc-readout" data-cc-sankey-readout aria-live="polite" data-lock-en="{a(sx['readout_lock_en'])}" data-lock-es="{a(sx['readout_lock_es'])}" data-xds-en="{a(sx['readout_xds_en'])}" data-xds-es="{a(sx['readout_xds_es'])}" data-open-en="{a(sx['readout_open_en'])}" data-open-es="{a(sx['readout_open_es'])}">{t(sx['readout_lock_es'] if is_es else sx['readout_lock_en'])}</p>
-          <table class="sr-only"><caption>MODEL 3,000 Nm differential torque conservation</caption><thead><tr><th>Strategy</th><th>Road Drive</th><th>Brake / Unused</th></tr></thead><tbody><tr><td>VAQ 1,600 Nm</td><td>2,560 Nm</td><td>0 Nm</td></tr><tr><td>XDS+</td><td>2,164 Nm</td><td>500 Nm</td></tr><tr><td>Open</td><td>1,664 Nm</td><td>1,336 Nm</td></tr></tbody></table>
+          <table class="sr-only"><caption>MODEL 3,000 Nm differential torque conservation</caption><thead><tr><th>Strategy</th><th>Road Drive</th><th>Brake / Unused</th></tr></thead><tbody><tr><td>VAQ 1,600 Nm</td><td>2,560 Nm</td>{bi("td", "0 Nm brake · 440 Nm unused", "0 Nm freno · 440 Nm sin usar")}</tr><tr><td>XDS+</td><td>2,164 Nm</td>{bi("td", "500 Nm brake · 336 Nm unused", "500 Nm freno · 336 Nm sin usar")}</tr><tr><td>Open</td><td>1,664 Nm</td>{bi("td", "0 Nm brake · 1,336 Nm unused", "0 Nm freno · 1,336 Nm sin usar")}</tr></tbody></table>
           {cite(sx["src"])}
         </div>"""
 
@@ -1302,14 +1338,15 @@ def render_sources(is_es: bool) -> str:
             f'<a href="{a(s["url"])}" rel="noopener noreferrer">{t(s["label"])}</a></li>'
         )
     note_en = (
-        f"All read on {C.ACCESSED}. VW marks a Volkswagen statement; Press marks independent coverage; Paper marks 15 "
-        "peer-reviewed articles checked in Crossref and Scite on the same day with zero retractions (general "
-        "mechanisms, none tested these cars); Photo Archive marks Wikimedia Commons photographs under PD, CC0, or CC BY attribution."
+        f"All read on {C.ACCESSED} unless the entry gives another date. VW marks a Volkswagen statement; Press marks "
+        "independent coverage; Paper marks 18 peer-reviewed articles checked in Crossref and Scite with zero retractions, "
+        "most recently in Scite on 2026-12-25 (general mechanisms, none tested these cars); Photo Archive marks Wikimedia Commons photographs under PD, CC0, or CC BY attribution."
     )
     note_es = (
-        f"Todas consultadas el {C.ACCESSED}. VW marca una declaración de Volkswagen; Prensa, cobertura independiente; "
-        "Artículo marca 15 textos arbitrados verificados en Crossref y Scite el mismo día sin retractaciones (mecanismos "
-        "generales, ninguno probó estos autos); Archivo Fotográfico marca fotografías reales de Wikimedia Commons en DP, CC0 o CC BY."
+        f"Todas consultadas el {C.ACCESSED}, salvo que la entrada indique otra fecha. VW marca una declaración de "
+        "Volkswagen; Prensa, cobertura independiente; Artículo marca 18 textos arbitrados verificados en Crossref y Scite "
+        "sin retractaciones, la vez más reciente en Scite el 2026-12-25 (mecanismos generales, ninguno probó estos "
+        "autos); Archivo Fotográfico marca fotografías reales de Wikimedia Commons en DP, CC0 o CC BY."
     )
     return f"""      <section class="cc-sources" id="sources" aria-labelledby="cc-src-h">
         {bi("h2", "Sources", "Fuentes", "cc-h2", 'id="cc-src-h"')}
@@ -1339,8 +1376,8 @@ def render_page(catalog: dict, lang: str = "en") -> str:
     ht = C.HERO_TRIBUTE
     sketch_item = _media_map()["plate-1974-sketch"]
     pause_label = ("Pausar movimiento", "Reanudar movimiento") if is_es else ("Pause motion", "Resume motion")
-    parts = "\n".join(render_part(p, is_es) for p in C.PARTS)
-    opening = "\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING)
+    parts = "\n".join(fold_cites(render_part(p, is_es)) for p in C.PARTS)
+    opening = fold_cites("\n".join(f'        {bi("p", p["en"], p["es"])}\n        {cite(p["src"])}' for p in C.OPENING))
     closing = "\n".join(f'        {bi("p", p["en"], p["es"])}' for p in C.CLOSING)
     hero_sketch = render_inline_figure(sketch_item, is_es, "cc-hero-sketch", include_id=True)
     honor_roll = f"""        <aside class="cc-honor-roll" aria-label="{a(ht['kicker_es'] if is_es else ht['kicker_en'])}">
@@ -1392,7 +1429,6 @@ def render_page(catalog: dict, lang: str = "en") -> str:
           </div>
 {hero_sketch}
         </div>
-{honor_roll}
         <div class="cc-hero-tools">
           <button type="button" class="cc-btn cc-btn-quiet" data-cc-pause aria-pressed="false" data-label-pause="{a(pause_label[0])}" data-label-resume="{a(pause_label[1])}">{t(pause_label[0])}</button>
           <tp-article-audio data-folio="{a(C.CODE)}" data-reading-time="{a(h['reading_es'] if is_es else h['reading_en'])}"></tp-article-audio>
@@ -1402,23 +1438,24 @@ def render_page(catalog: dict, lang: str = "en") -> str:
       <section class="cc-opening" aria-label="{a('Inicio' if is_es else 'Opening')}">
 {opening}
       </section>
-{render_relay_section(is_es)}
+{fold_cites(render_relay_section(is_es))}
       <div class="cc-chronology-track">
 {render_gen_rail(is_es)}
 {parts}
       </div>
-{render_axle_loupe_section(is_es)}
-{render_atelier_section(is_es)}
-{render_polar_radar(is_es)}
-{render_laps_section(is_es)}
-{render_engineers_study_section(is_es)}
-{render_lab_section(is_es)}
+{fold_cites(render_axle_loupe_section(is_es))}
+{fold_cites(render_atelier_section(is_es))}
+{fold_cites(render_polar_radar(is_es))}
+{fold_cites(render_laps_section(is_es))}
+{fold_cites(render_engineers_study_section(is_es))}
+{fold_cites(render_lab_section(is_es))}
 {render_visual_gallery_section(is_es)}
 {crossword}
 {render_silent(is_es)}
       <section class="cc-closing" aria-label="{a('Cierre' if is_es else 'Closing')}">
 {closing}
       </section>
+{honor_roll}
 {render_sources(is_es)}
       {bi("p", C.FOOTER_NOTE["en"], C.FOOTER_NOTE["es"], "cc-footnote")}
     </article>

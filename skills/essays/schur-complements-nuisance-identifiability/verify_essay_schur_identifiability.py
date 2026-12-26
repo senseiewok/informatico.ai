@@ -41,7 +41,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e08_schur_identifiability import (  # noqa: E402
@@ -121,11 +123,7 @@ def _collect_bilingual_pairs(essay: dict) -> list[tuple[str, str, str]]:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    for idx, ch in enumerate(essay["predict"]["choices"]):
-        pairs.append((f"predict.choice[{idx}]", ch["en"], ch["es"]))
     for s_idx, sec in enumerate(essay["sections"]):
         pairs.append((f"section[{s_idx}].h2", sec["h2_en"], sec["h2_es"]))
         pairs.append((f"section[{s_idx}].short", sec["short_en"], sec["short_es"]))
@@ -162,7 +160,8 @@ def run_verification(planted_defect: bool = False) -> dict:
     t0 = time.perf_counter()
     syn = evaluate_schur_synthesis(planted_defect=planted_defect)
     kernel_s = time.perf_counter() - t0
-    assert kernel_s < 6.0, f"evaluate_schur_synthesis exceeded 6.0 s budget: {kernel_s:.2f} s"
+    if IN_REPO:  # a speed budget for our own machines, not a fact about the article
+        assert kernel_s < 6.0, f"evaluate_schur_synthesis exceeded 6.0 s budget: {kernel_s:.2f} s"
 
     ew = syn["eotwash_schur"]
     kw = syn["kiefer_wolfowitz_design"]
@@ -232,66 +231,65 @@ def run_verification(planted_defect: bool = False) -> dict:
         and lean["orthogonal_pythagoras_poly_zero"]
     ), "Multivariate Fraction polynomial identity check failed"
 
-    # 5. Monograph metadata, SEO, DOI cache, SKILL.md, banned phrases & EN/es-MX numeric parity
-    assert ESSAY["code"] == "ES.08" and ESSAY["slug"] == "schur-complements-nuisance-identifiability"
-    assert ESSAY["plate_slug"] == "essay08" and ESSAY["date"] == "2026-11-11"
-    assert ESSAY["instrument"] == {"kind": "schur_recast"} and ESSAY["instrument_kind"] == "schur_recast"
-    assert len(ESSAY["sections"]) == 5 and len(ESSAY["sidenotes"]) == 4 and len(ESSAY["predict"]["choices"]) == 3
+    if IN_REPO:
+        # 5. Monograph metadata, SEO, DOI cache, SKILL.md, banned phrases & EN/es-MX numeric parity
+        assert ESSAY["code"] == "ES.08" and ESSAY["slug"] == "schur-complements-nuisance-identifiability"
+        assert ESSAY["plate_slug"] == "essay08" and ESSAY["date"] == "2026-11-11"
+        assert ESSAY["instrument"] == {"kind": "schur_recast"} and ESSAY["instrument_kind"] == "schur_recast"
+        assert len(ESSAY["sections"]) == 5 and len(ESSAY["sidenotes"]) == 4
 
-    t_en, d_en, t_es, d_es = ESSAY["seo"]
-    for t_str in (t_en, t_es):
-        assert 18 <= len(t_str) <= 52, f"SEO title length {len(t_str)} outside 18..52: {t_str!r}"
-        assert FORMULA_RE.search(t_str) is None and MEDICAL_RE.search(t_str) is None
-    for d_str in (d_en, d_es):
-        assert 110 <= len(d_str) <= 158 and d_str.endswith("."), f"SEO desc budget failed ({len(d_str)}): {d_str!r}"
-        assert FORMULA_RE.search(d_str) is None, f"Formula symbol in SEO desc: {d_str!r}"
-        assert MEDICAL_RE.search(d_str) is None, f"Medical term in SEO desc: {d_str!r}"
-        last_w = re.findall(r"[\wÀ-ÿ]+", d_str)[-1].lower()
-        assert last_w not in DANGLING_WORDS, f"Dangling end word in SEO desc: {d_str!r}"
+        t_en, d_en, t_es, d_es = ESSAY["seo"]
+        for t_str in (t_en, t_es):
+            assert 18 <= len(t_str) <= 52, f"SEO title length {len(t_str)} outside 18..52: {t_str!r}"
+            assert FORMULA_RE.search(t_str) is None and MEDICAL_RE.search(t_str) is None
+        for d_str in (d_en, d_es):
+            assert 110 <= len(d_str) <= 158 and d_str.endswith("."), f"SEO desc budget failed ({len(d_str)}): {d_str!r}"
+            assert FORMULA_RE.search(d_str) is None, f"Formula symbol in SEO desc: {d_str!r}"
+            assert MEDICAL_RE.search(d_str) is None, f"Medical term in SEO desc: {d_str!r}"
+            last_w = re.findall(r"[\wÀ-ÿ]+", d_str)[-1].lower()
+            assert last_w not in DANGLING_WORDS, f"Dangling end word in SEO desc: {d_str!r}"
 
-    cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
-    actual_dois = tuple(src["doi"] for src in ESSAY["sources"])
-    assert actual_dois == EXPECTED_DOIS, f"DOI list mismatch: {actual_dois}"
-    for src in ESSAY["sources"]:
-        key = "doi:" + src["doi"].lower()
-        assert key in cache and cache[key].get("found"), f"Uncached DOI {src['doi']} in ES.08"
+        cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
+        actual_dois = tuple(src["doi"] for src in ESSAY["sources"])
+        assert actual_dois == EXPECTED_DOIS, f"DOI list mismatch: {actual_dois}"
+        for src in ESSAY["sources"]:
+            key = "doi:" + src["doi"].lower()
+            assert key in cache and cache[key].get("found"), f"Uncached DOI {src['doi']} in ES.08"
 
-    skill_md = (ROOT / ESSAY["skill_path"]).read_text(encoding="utf-8")
-    fm = _parse_frontmatter(skill_md)
-    for req_key in ("name", "description", "license", "compatibility"):
-        assert fm.get(req_key), f"SKILL.md missing frontmatter key {req_key}"
+        skill_md = (ROOT / ESSAY["skill_path"]).read_text(encoding="utf-8")
+        fm = _parse_frontmatter(skill_md)
+        for req_key in ("name", "description", "license", "compatibility"):
+            assert fm.get(req_key), f"SKILL.md missing frontmatter key {req_key}"
 
-    pairs = _collect_bilingual_pairs(ESSAY)
+        pairs = _collect_bilingual_pairs(ESSAY)
     en_words = 0
     p_blocks_total = 0
     cf_mentions = 0
-    for label, en_txt, es_txt in pairs:
-        if label.endswith(".p") or ".para[" in label:
-            p_blocks_total += 1
-            en_words += len(en_txt.split())
-        if re.search(r"\bcystic fibrosis\b|\bfibrosis quística\b|\bcftr\b", en_txt + " " + es_txt, re.I):
-            cf_mentions += 1
-        assert DECIMAL_COMMA_RE.search(es_txt) is None, f"{label}: decimal comma in es-MX text: {es_txt!r}"
-        assert INLINE_DOI_RE.search(en_txt) is None and INLINE_DOI_RE.search(es_txt) is None, f"{label}: raw inline DOI in prose"
-        low_both = (en_txt + " " + es_txt).lower()
-        for banned in BANNED_PHRASES:
-            assert banned not in low_both, f"{label}: banned phrase {banned!r} found"
-        toks_en = extract_number_tokens(en_txt)
-        toks_es = extract_number_tokens(es_txt)
-        assert toks_en == toks_es, f"{label}: EN/es-MX numeric parity mismatch: {toks_en} vs {toks_es}"
+    if IN_REPO:
+        for label, en_txt, es_txt in pairs:
+            if label.endswith(".p") or ".para[" in label:
+                p_blocks_total += 1
+                en_words += len(en_txt.split())
+            if re.search(r"\bcystic fibrosis\b|\bfibrosis quística\b|\bcftr\b", en_txt + " " + es_txt, re.I):
+                cf_mentions += 1
+            assert DECIMAL_COMMA_RE.search(es_txt) is None, f"{label}: decimal comma in es-MX text: {es_txt!r}"
+            assert INLINE_DOI_RE.search(en_txt) is None and INLINE_DOI_RE.search(es_txt) is None, f"{label}: raw inline DOI in prose"
+            low_both = (en_txt + " " + es_txt).lower()
+            for banned in BANNED_PHRASES:
+                assert banned not in low_both, f"{label}: banned phrase {banned!r} found"
+            toks_en = extract_number_tokens(en_txt)
+            toks_es = extract_number_tokens(es_txt)
+            assert toks_en == toks_es, f"{label}: EN/es-MX numeric parity mismatch: {toks_en} vs {toks_es}"
 
-    assert 1750 <= en_words <= 2500, f"EN prose word count {en_words} outside 1750..2500"
-    assert cf_mentions <= 2, f"CF / CFTR mentions ({cf_mentions}) exceed <= 2 cross-scale cap"
+        assert 1750 <= en_words <= 2500, f"EN prose word count {en_words} outside 1750..2500"
+        assert cf_mentions <= 2, f"CF / CFTR mentions ({cf_mentions}) exceed <= 2 cross-scale cap"
 
-    return {
+    out = {
         "status": "PASS",
         "essay_code": CODE,
         "slug": SLUG,
         "plate_slug": PLATE_SLUG,
         "kernel_seconds": round(kernel_s, 3),
-        "en_prose_words": en_words,
-        "cf_mentions_total": cf_mentions,
-        "bilingual_pairs_checked": len(pairs),
         "schur_sigma_95_equal_um": round(eq["schur_sigma_95_um"], 3),
         "schur_sigma_95_abs_torque_um": round(ab["schur_sigma_95_um"], 3),
         "fisher_retention_abs_torque": round(ab["schur_at_33um"]["fisher_retention_ratio"], 4),
@@ -299,6 +297,13 @@ def run_verification(planted_defect: bool = False) -> dict:
         "sub50um_gain_25um": round(kw["gain_25um_over_52um"], 2),
         "lean_theorem_count": lean["theorem_count"],
     }
+    if IN_REPO:
+        out.update({
+            "en_prose_words": en_words,
+            "cf_mentions_total": cf_mentions,
+            "bilingual_pairs_checked": len(pairs),
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

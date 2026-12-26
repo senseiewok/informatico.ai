@@ -340,8 +340,8 @@ class FrontierAtlasMarkupTests(unittest.TestCase):
             self.assertIn("atlas/", hub_html, hub_rel)
 
         es_atlas = (SRC / "es-mx/atlas/index.html").read_text(encoding="utf-8")
-        self.assertIn("(densidad d=4 Δ₄)</span>", es_atlas)
-        self.assertNotIn("(d=4 density Δ₄)</span>", es_atlas)
+        self.assertIn("; densidad d=4 Δ₄</span>", es_atlas)
+        self.assertNotIn("d=4 density Δ₄</span>", es_atlas)
 
     def test_esm_is_strict_csp_safe(self) -> None:
         # Prove regex containing '"' does not invert string parity and let "/*" hide code

@@ -22,16 +22,9 @@ FOLIO = {'slug': 'b06',
                 'de la cancelación de anomalías quirales U(1)_Y × SU(2)_L × SU(3)_C del Modelo Estándar, junto a las cotas de '
                 'entropía de entrelazamiento crítico que se estudian con herramientas como '
                 'ITensors.jl y NetKet.',
- 'why_en': 'Why does the electric charge of a proton balance the charge of an electron, even '
-           'though quarks carry fractional charges of +2/3 and -1/3? In the Standard Model, quantum '
-           'gauge invariance requires four anomaly traces—including the cubic hypercharge sum '
-           '∑ d_f Y_f³—to vanish, an algebraic identity encoded in Lean 4 via PhysLean '
-           '(Tooby-Smith, 2025, DOI 10.1016/j.cpc.2024.109457).',
- 'why_es': '¿Por qué la carga eléctrica del protón compensa la del electrón aunque los quarks '
-           'tengan cargas fraccionarias +2/3 y -1/3? En el Modelo Estándar, la invariancia gauge '
-           'cuántica exige que cuatro trazas de anomalía—incluida la suma cúbica ∑ d_f Y_f³—se '
-           'anulen, una identidad algebraica codificada en Lean 4 mediante PhysLean (Tooby-Smith, '
-           '2025, DOI 10.1016/j.cpc.2024.109457).',
+ 'why_en': 'The charges of the proton and the electron are equal and opposite, which is what lets atoms be electrically neutral. In the Standard Model that balance is tied to four sums that must vanish for the theory to stay consistent.',
+ 'why_es': 'Las cargas del protón y del electrón son iguales y de signo opuesto, y eso permite que los átomos sean eléctricamente neutros. En el Modelo Estándar, ese equilibrio está ligado a cuatro sumas que deben anularse para que la teoría sea consistente.',
+ 'why_it_matters': 'The charges of the proton and the electron are equal and opposite, which is what lets atoms be electrically neutral. In the Standard Model that balance is tied to four sums that must vanish for the theory to stay consistent.',
  'governing_law': 'Tr[Y] = Tr[Y³] = Tr[τ²Y] = Tr[λ²Y] = 0 · S_vN(L) = (c/6) ln(L) + s_1 = 0.8828 ≤ '
                   'ln(χ = 64) = 4.1589',
  'governing_law_latex': r"\mathrm{Tr}[Y] = \mathrm{Tr}[Y^3] = 0, \\ \mathrm{Tr}[\tau^2 Y] = \mathrm{Tr}[\lambda^2 Y] = 0, \\ S_{\mathrm{vN}}(L) = \frac{c}{6}\ln(L) + s_1 = 0.8828, \\ \le \ln(\chi = 64) = 4.1589",
@@ -67,29 +60,11 @@ FOLIO = {'slug': 'b06',
                     ('itensor/ITensors.jl (MPS / DMRG)', 'https://github.com/itensor/ITensors.jl'),
                     ('netket/netket (Neural Quantum States)', 'https://github.com/netket/netket'),
                     ('qutip/qutip (Open Quantum Systems)', 'https://github.com/qutip/qutip')],
- 'act1_dropcap': 'In quantum field theory, a symmetry of the classical Lagrangian does not '
-                 'automatically survive quantization: one-loop triangle diagrams coupling '
-                 'three chiral gauge currents can break gauge invariance unless the fermion '
-                 'hypercharges satisfy four algebraic trace identities. In a single generation of '
-                 'the Standard Model, fifteen Weyl multiplets—left-handed quark doublets Q_L '
-                 '(3, 2, 1/6), right-handed up and down singlets u_R^c (3̄, 1, -2/3) and d_R^c '
-                 '(3̄, 1, 1/3), left-handed lepton doublets L_L (1, 2, -1/2), and right-handed '
-                 'positrons e_R^c (1, 1, 1)—make the gravitational, mixed non-Abelian, and cubic '
-                 'hypercharge traces vanish.',
- 'act1_body': "Joseph Tooby-Smith's HEPLean / PhysLean library (2025, DOI 10.1016/j.cpc.2024.109457) "
-              'formalizes Standard Model anomaly cancellation, Lorentz groups, Maxwell '
-              "electrodynamics, and Wick's theorem in Lean 4 (as described by its author). "
-              "Paired with Matthew Fishman, Steven White, and Miles Stoudenmire's ITensors.jl "
-              '(2022, DOI 10.21468/SciPostPhysCodeb.4) and Giuseppe Carleo and Filippo '
-              "Vicentini's NetKet (2022, DOI 10.21468/SciPostPhysCodeb.7), this folio's Python "
-              'harness evaluates those four anomaly traces and the Calabrese–Cardy scaling '
-              'relation S_vN(L) = (c/6) ln(L) + s_1 ≤ ln(χ) for the 1D critical Transverse-Field '
-              'Ising Model (c = 1/2, E₀/N = -4/π = -1.27323954).',
- 'pullquote': '6(1/6)³ + 3(-2/3)³ + 3(1/3)³ + 2(-1/2)³ + 1(1)³ = 0: one line of rational '
-              'arithmetic in Lean 4 matches electric charge neutrality in atoms.',
- 'chronology': [('1969',
-                 'Stephen Adler, John Bell, and Roman Jackiw identify chiral triangle anomalies in '
-                 'quantum electrodynamics.'),
+ 'act1_dropcap': "A proton holds three quarks with electric charges of +2/3 or −1/3, and an electron carries a charge of −1. Yet the proton's charge and the electron's are equal and opposite. Why should the fractions of one family of particles balance the whole number of another? In the Standard Model the balance is tied to the consistency of the theory. Each generation of matter has fifteen fields, grouped in five multiplets, and four sums over their hypercharges must all come to zero, or quantum corrections could break the theory's gauge symmetry. One of those sums is a single line of arithmetic with fractions, and it comes to exactly zero. This page checks all four in a short Python script. It then turns to a second, separate calculation about how much memory a chain of quantum spins needs.",
+ 'act1_body': "The five Weyl multiplets, fifteen fields in all, are the left-handed quark doublets Q_L (3, 2, 1/6), the right-handed up and down singlets u_R^c (3̄, 1, -2/3) and d_R^c (3̄, 1, 1/3), the left-handed lepton doublets L_L (1, 2, -1/2), and the right-handed positrons e_R^c (1, 1, 1); together they make the gravitational, mixed non-Abelian, and cubic hypercharge traces vanish. The cubic trace reads 6(1/6)³ + 3(-2/3)³ + 3(1/3)³ + 2(-1/2)³ + 1(1)³ = 0. Joseph Tooby-Smith's HEPLean / PhysLean library (2025, DOI 10.1016/j.cpc.2024.109457) is a Lean 4 project for high energy physics; its author's paper covers quark-mixing matrices, anomaly cancellation, and Higgs physics. Paired with Matthew Fishman, Steven White, and Miles Stoudenmire's ITensors.jl (2022, DOI 10.21468/SciPostPhysCodeb.4) and Giuseppe Carleo and Filippo Vicentini's NetKet (2022, DOI 10.21468/SciPostPhysCodeb.7), this folio's Python harness evaluates those four anomaly traces and the Calabrese–Cardy scaling relation S_vN(L) = (c/6) ln(L) + s_1 ≤ ln(χ) for the 1D critical Transverse-Field Ising Model (c = 1/2, E₀/N = -4/π = -1.27323954).",
+ 'pullquote': "Four sums over the hypercharges of fifteen fields must all be zero, and in this page's Python check they are.",
+ 'act1_title': "Act I — Why a proton's charge matches an electron's",
+ 'chronology': [('1969–1972', 'Stephen Adler, John Bell and Roman Jackiw show that triangle diagrams break a classical chiral symmetry of electrodynamics. In 1972 Claude Bouchiat, John Iliopoulos and Philippe Meyer show how quark and lepton charges cancel the problem in the electroweak theory.'),
                 ('1970',
                  'Pierre Pfeuty solves the 1D Transverse-Field Quantum Ising Model, giving '
                  'critical ground-state energy density E₀/N = -4/π.'),
@@ -191,18 +166,7 @@ FOLIO = {'slug': 'b06',
                       'storing all states grows exponentially with system size. Tensor networks '
                       'like Matrix Product States organize the chain with a fixed bond capacity so '
                       'critical 1D entanglement fits within manageable memory.',
- 'act1_stakes': 'In 1969, Stephen Adler, John Bell, and Roman Jackiw showed that one-loop '
-                'triangle diagrams may break classical chiral symmetries in quantum '
-                'electrodynamics. In the Standard Model, fifteen Weyl fermion multiplets per '
-                'generation make four anomaly traces—including the cubic hypercharge sum ∑ d_f '
-                'Y_f^3—vanish; holding the observed hypercharges fixed, lepton-quark '
-                'cancellation requires N_c = 3 quark colors. Joseph Tooby-Smith’s HEPLean / '
-                'PhysLean library (2025, DOI 10.1016/j.cpc.2024.109457) encodes these anomaly '
-                'identities in Lean 4 (as described by its author; not verified here). In '
-                'parallel, simulating N interacting spins faces an exponential 2^N Hilbert space; '
-                'Steven White’s DMRG, ITensors.jl (DOI 10.21468/SciPostPhysCodeb.4), and NetKet '
-                '(DOI 10.21468/SciPostPhysCodeb.7) use Matrix Product States along 1D chains '
-                'where Calabrese–Cardy entanglement grows logarithmically with chain length.',
+ 'act1_stakes': 'In 1969, Stephen Adler, John Bell, and Roman Jackiw showed that one-loop triangle diagrams may break classical chiral symmetries in quantum electrodynamics. In the Standard Model, fifteen Weyl fermion fields per generation make four anomaly traces—including the cubic hypercharge sum ∑ d_f Y_f^3—vanish; holding the observed hypercharges fixed, lepton-quark cancellation requires N_c = 3 quark colors. Joseph Tooby-Smith’s HEPLean / PhysLean library (2025, DOI 10.1016/j.cpc.2024.109457) encodes these anomaly identities in Lean 4 (as described by its author; not verified here). In parallel, simulating N interacting spins faces an exponential 2^N Hilbert space; Steven White’s DMRG, ITensors.jl (DOI 10.21468/SciPostPhysCodeb.4), and NetKet (DOI 10.21468/SciPostPhysCodeb.7) use Matrix Product States along 1D chains where Calabrese–Cardy entanglement grows logarithmically with chain length.',
  'act2_analogy': 'Picture a delicate suspension bridge suspended between two sheer canyon walls. '
                  'To keep the road completely level without snapping cables, the bridge relies on '
                  'two distinct structural principles. First, the vertical suspension cables must '
@@ -313,51 +277,15 @@ FOLIO = {'slug': 'b06',
                           '& DMRG Chains to PhysLean in Lean 4',
  'easy_history_title_es': 'Cómo los Pioneros Humanos Llegaron a Esta Frontera: De las Anomalías '
                           'Triangulares de 1969 y DMRG a PhysLean en Lean 4',
- 'easy_history_en': 'In 1969, Stephen Adler, John Bell, and Roman Jackiw identified a trap in '
-                    'quantum field theory: virtual fermion triangle loops can break classical '
-                    'gauge symmetries and spoil unitarity unless anomaly sums vanish. In the '
-                    'Standard Model, each generation has 15 chiral fermion fields with hypercharges '
-                    '+1/6, −2/3, +1/3, −1/2, and +1; when quarks come in three colors, the cubed '
-                    'sum vanishes: 6(1/6)³ + 3(−2/3)³ + 3(1/3)³ + 2(−1/2)³ + 1(1)³ = 0, matching '
-                    'proton–electron charge balance.\n'
-                    '\n'
-                    'In condensed-matter physics, simulating N entangled spins needs 2^N numbers, '
-                    'which outgrows memory past small N. In 1992, Steven White introduced DMRG, and '
-                    'in 2004 Pasquale Calabrese and John Cardy derived logarithmic entanglement '
-                    'scaling S_vN(L) = (c/6) ln(L) + s₁ for critical 1D chains (DOI '
-                    '10.1088/1742-5468/2004/06/P06002). Joseph Tooby-Smith’s HEPLean / PhysLean '
-                    'library (2025, DOI 10.1016/j.cpc.2024.109457) encodes Standard Model anomaly '
-                    'cancellation in Lean 4 (as its author describes it; not re-checked here), '
-                    'while ITensors.jl (DOI 10.21468/SciPostPhysCodeb.4) and NetKet (DOI '
-                    '10.21468/SciPostPhysCodeb.7) model critical chains with tensor networks.',
- 'easy_history_es': 'En 1969, Stephen Adler, John Bell y Roman Jackiw identificaron una trampa en '
-                    'la teoría cuántica de campos: los lazos triangulares de fermiones pueden '
-                    'romper simetrías clásicas de norma si las sumas de anomalía no se anulan. En '
-                    'el Modelo Estándar, cada generación contiene 15 campos de fermiones quirales '
-                    'con hipercargas +1/6, −2/3, +1/3, −1/2 y +1; con tres colores de quark, la '
-                    'suma cúbica se anula: 6(1/6)³ + 3(−2/3)³ + 3(1/3)³ + 2(−1/2)³ + 1(1)³ = 0, en '
-                    'concordancia con el equilibrio de carga entre protón y electrón.\n'
-                    '\n'
-                    'En física de muchos cuerpos, simular N espines requiere 2^N amplitudes. En '
-                    '1992, Steven White introdujo DMRG, y en 2004 Pasquale Calabrese y John Cardy '
-                    'derivaron el escalamiento logarítmico S_vN(L) = (c/6) ln(L) + s₁ en puntos '
-                    'críticos 1D (DOI 10.1088/1742-5468/2004/06/P06002). La biblioteca HEPLean / '
-                    'PhysLean de Joseph Tooby-Smith (2025, DOI 10.1016/j.cpc.2024.109457) '
-                    'codifica la cancelación de anomalías del Modelo Estándar en Lean 4 (según la '
-                    'describe su autor; no se revisó aquí), mientras ITensors.jl (DOI '
-                    '10.21468/SciPostPhysCodeb.4) y NetKet (DOI 10.21468/SciPostPhysCodeb.7) '
-                    'modelan cadenas críticas con redes tensoriales.',
+ 'easy_history_en': 'In 1969 Stephen Adler, John Bell, and Roman Jackiw found that triangle loops of virtual fermions break a classical chiral symmetry of electrodynamics. In 1972 Claude Bouchiat, John Iliopoulos, and Philippe Meyer showed how quark and lepton charges cancel the problem in the electroweak theory. In the Standard Model, each generation has 15 chiral fermion fields with hypercharges +1/6, −2/3, +1/3, −1/2, and +1; when quarks come in three colors, the cubed sum vanishes: 6(1/6)³ + 3(−2/3)³ + 3(1/3)³ + 2(−1/2)³ + 1(1)³ = 0, matching proton–electron charge balance.\n\nIn condensed-matter physics, simulating N entangled spins needs 2^N numbers, which outgrows memory past small N. In 1992 Steven White introduced DMRG, and in 2004 Pasquale Calabrese and John Cardy derived logarithmic entanglement scaling S_vN(L) = (c/6) ln(L) + s₁ for critical 1D chains. Joseph Tooby-Smith’s HEPLean / PhysLean library (2025) encodes Standard Model anomaly cancellation in Lean 4 (as its author describes it; not re-checked here), while ITensors.jl and NetKet model critical chains with tensor networks.',
+ 'easy_history_es': 'En 1969, Stephen Adler, John Bell y Roman Jackiw encontraron que los lazos triangulares de fermiones virtuales rompen una simetría quiral clásica de la electrodinámica. En 1972, Claude Bouchiat, John Iliopoulos y Philippe Meyer mostraron cómo las cargas de quarks y leptones cancelan el problema en la teoría electrodébil. En el Modelo Estándar, cada generación contiene 15 campos de fermiones quirales con hipercargas +1/6, −2/3, +1/3, −1/2 y +1; con tres colores de quark, la suma cúbica se anula: 6(1/6)³ + 3(−2/3)³ + 3(1/3)³ + 2(−1/2)³ + 1(1)³ = 0, en concordancia con el equilibrio de carga entre protón y electrón.\n\nEn física de muchos cuerpos, simular N espines entrelazados requiere 2^N números, más de lo que cabe en memoria en cuanto N deja de ser pequeño. En 1992, Steven White introdujo DMRG, y en 2004 Pasquale Calabrese y John Cardy derivaron el escalamiento logarítmico del entrelazamiento S_vN(L) = (c/6) ln(L) + s₁ en cadenas críticas 1D. La biblioteca HEPLean / PhysLean de Joseph Tooby-Smith (2025) codifica la cancelación de anomalías del Modelo Estándar en Lean 4 (según la describe su autor; no se revisó aquí), mientras ITensors.jl y NetKet modelan cadenas críticas con redes tensoriales.',
  'history_milestones': [{'year': '1969',
                          'who_en': 'Stephen Adler, John Bell & Roman Jackiw',
                          'who_es': 'Stephen Adler, John Bell y Roman Jackiw',
-                         'title_en': 'Chiral Triangle Gauge Anomalies (ABJ)',
+                         'title_en': 'Chiral Triangle Anomalies (ABJ)',
                          'title_es': 'Anomalías Quirales Triangulares (ABJ)',
-                         'summary_en': 'Discovers that one-loop chiral fermion triangle diagrams '
-                                       'break gauge invariance unless trace sums vanish '
-                                       'identically.',
-                         'summary_es': 'Descubre que los diagramas triangulares de fermiones '
-                                       'quirales rompen la invariancia gauge salvo que sus trazas '
-                                       'se anulen.',
+                         'summary_en': 'Show that one-loop fermion triangle diagrams break a classical chiral symmetry of electrodynamics.',
+                         'summary_es': 'Muestran que los diagramas triangulares de fermiones de un lazo rompen una simetría quiral clásica de la electrodinámica.',
                          'roadblock_en': 'Any non-zero trace in U(1)_Y × SU(2)_L × SU(3)_C '
                                          'destroys unitarity and renormalizability.',
                          'roadblock_es': 'Cualquier traza distinta de cero en U(1)_Y × SU(2)_L × '
@@ -449,42 +377,11 @@ FOLIO = {'slug': 'b06',
                  '128 espines requiere S_vN = 0.883 nats de entrelazamiento. Con χ = 64, el canal '
                  'soporta ln(64) = 4.159 nats (¡APROBADO!); si bajas χ a 2, ln(2) = 0.693 < 0.883 '
                  'colapsa.',
- 'act1_dropcap_es': 'En la teoría cuántica de campos, una simetría del lagrangiano clásico no '
-                    'sobrevive automáticamente a la cuantización: los diagramas triangulares de un '
-                    'lazo que acoplan tres corrientes gauge quirales pueden romper la invariancia '
-                    'gauge salvo que las hipercargas fermiónicas satisfagan cuatro identidades '
-                    'algebraicas de traza. En una sola generación del Modelo Estándar, quince '
-                    'multipletes de Weyl—dobletes de quarks izquierdos Q_L (3, 2, 1/6), singletes '
-                    'derechos up y down u_R^c (3̄, 1, -2/3) y d_R^c (3̄, 1, 1/3), dobletes de '
-                    'leptones izquierdos L_L (1, 2, -1/2) y positrones derechos e_R^c (1, 1, '
-                    '1)—anulan las trazas gravitacional, mixtas no abelianas y cúbica de '
-                    'hipercarga.',
- 'act1_body_es': 'La biblioteca HEPLean / PhysLean de Joseph Tooby-Smith (2025, DOI '
-                 '10.1016/j.cpc.2024.109457) lleva la teoría de tipos de Lean 4 a la física '
-                 'teórica, codificando la cancelación de anomalías del Modelo Estándar, grupos de '
-                 'Lorentz, electrodinámica de Maxwell y el teorema de Wick (según la describe su '
-                 'autor). En combinación con ITensors.jl (Fishman et al., 2022, DOI '
-                 '10.21468/SciPostPhysCodeb.4) y NetKet (Vicentini et al., 2022, DOI '
-                 '10.21468/SciPostPhysCodeb.7), el script de este folio evalúa las cuatro trazas '
-                 'de anomalía y la relación de Calabrese–Cardy S_vN(L) = (c/6) ln(L) + s_1 ≤ '
-                 'ln(χ) para la cadena crítica de Ising 1D (c = 1/2, E₀/N = -4/π = -1.27323954).',
- 'act1_stakes_es': 'En 1969, Stephen Adler, John Bell y Roman Jackiw mostraron que los diagramas '
-                   'triangulares de un lazo pueden romper simetrías quirales clásicas en la '
-                   'electrodinámica cuántica. En el Modelo Estándar, quince multipletes de Weyl '
-                   'por generación hacen que cuatro trazas de anomalía—incluida la suma cúbica '
-                   '∑ d_f Y_f³—se anulen; con las hipercargas observadas fijas, esa cancelación '
-                   'exige N_c = 3 colores de quark. La biblioteca PhysLean de Tooby-Smith (2025, '
-                   'DOI 10.1016/j.cpc.2024.109457) codifica estas condiciones en Lean 4 (según la '
-                   'describe su autor; no se verificó aquí).\n'
-                   '\n'
-                   'En física de muchos cuerpos, simular N espines en 2^N estados enfrenta una '
-                   'escala exponencial; el método DMRG de Steven White, ITensors.jl (DOI '
-                   '10.21468/SciPostPhysCodeb.4) y NetKet (DOI 10.21468/SciPostPhysCodeb.7) '
-                   'emplean Estados de Producto Matricial (MPS) sobre cadenas 1D donde el '
-                   'entrelazamiento de Calabrese–Cardy crece solo logarítmicamente.',
- 'pullquote_es': '6(1/6)³ + 3(-2/3)³ + 3(1/3)³ + 2(-1/2)³ + 1(1)³ = 0: una sola línea de '
-                 'aritmética racional en Lean 4 concuerda con la neutralidad eléctrica de los '
-                 'átomos.',
+ 'act1_dropcap_es': 'Un protón contiene tres quarks con cargas eléctricas de +2/3 o −1/3, y un electrón lleva una carga de −1. Aun así, la carga del protón y la del electrón son iguales y de signo opuesto. ¿Por qué las fracciones de una familia de partículas habrían de equilibrar el número entero de otra? En el Modelo Estándar, ese equilibrio está ligado a la consistencia de la teoría. Cada generación de materia tiene quince campos, agrupados en cinco multipletes, y cuatro sumas sobre sus hipercargas deben dar cero; de lo contrario, las correcciones cuánticas podrían romper la simetría gauge de la teoría. Una de esas sumas es una sola línea de aritmética con fracciones, y da exactamente cero. Esta página revisa las cuatro con un script corto en Python. Después pasa a un segundo cálculo, aparte, sobre cuánta memoria necesita una cadena de espines cuánticos.',
+ 'act1_body_es': 'Los cinco multipletes de Weyl, quince campos en total, son los dobletes de quarks izquierdos Q_L (3, 2, 1/6), los singletes derechos up y down u_R^c (3̄, 1, -2/3) y d_R^c (3̄, 1, 1/3), los dobletes de leptones izquierdos L_L (1, 2, -1/2) y los positrones derechos e_R^c (1, 1, 1); juntos anulan las trazas gravitacional, mixtas no abelianas y cúbica de hipercarga. La traza cúbica es 6(1/6)³ + 3(-2/3)³ + 3(1/3)³ + 2(-1/2)³ + 1(1)³ = 0. La biblioteca HEPLean / PhysLean de Joseph Tooby-Smith (2025, DOI 10.1016/j.cpc.2024.109457) es un proyecto en Lean 4 para la física de altas energías; el artículo de su autor abarca las matrices de mezcla de quarks, la cancelación de anomalías y la física del Higgs. En combinación con ITensors.jl (Fishman et al., 2022, DOI 10.21468/SciPostPhysCodeb.4) y NetKet (Vicentini et al., 2022, DOI 10.21468/SciPostPhysCodeb.7), el script de este folio evalúa las cuatro trazas de anomalía y la relación de Calabrese–Cardy S_vN(L) = (c/6) ln(L) + s_1 ≤ ln(χ) para la cadena crítica de Ising 1D (c = 1/2, E₀/N = -4/π = -1.27323954).',
+ 'act1_stakes_es': 'En 1969, Stephen Adler, John Bell y Roman Jackiw mostraron que los diagramas triangulares de un lazo pueden romper simetrías quirales clásicas en la electrodinámica cuántica. En el Modelo Estándar, quince campos fermiónicos de Weyl por generación hacen que cuatro trazas de anomalía—incluida la suma cúbica ∑ d_f Y_f³—se anulen; con las hipercargas observadas fijas, esa cancelación exige N_c = 3 colores de quark. La biblioteca PhysLean de Tooby-Smith (2025, DOI 10.1016/j.cpc.2024.109457) codifica estas condiciones en Lean 4 (según la describe su autor; no se verificó aquí).\n\nEn física de muchos cuerpos, simular N espines en 2^N estados enfrenta una escala exponencial; el método DMRG de Steven White, ITensors.jl (DOI 10.21468/SciPostPhysCodeb.4) y NetKet (DOI 10.21468/SciPostPhysCodeb.7) emplean Estados de Producto Matricial (MPS) sobre cadenas 1D donde el entrelazamiento de Calabrese–Cardy crece solo logarítmicamente.',
+ 'pullquote_es': 'Cuatro sumas sobre las hipercargas de quince campos deben dar cero, y en la comprobación en Python de esta página así ocurre.',
+ 'act1_title_es': 'Acto I — Por qué la carga del protón iguala la del electrón',
  'act2_intuition_es': '¿Por qué los Estados de Producto Matricial (MPS) en ITensors.jl representan '
                       'cadenas críticas 1D de forma compacta? Un enlace de dimensión χ entre dos '
                       'mitades de la cadena transporta como máximo ln(χ) nats de entropía de '

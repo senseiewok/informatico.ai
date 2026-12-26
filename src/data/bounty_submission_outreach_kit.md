@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | **B.01** | **Erdős Problem #30 ($1,000)** | **OPEN** | Publish a proof or counterexample and record it via [erdosproblems.com/30](https://www.erdosproblems.com/30). |
 | **B.01** | **XTX Markets AIMO Prize** | **CLOSED (`2026-09-16`)** | XTX Markets ended the AIMO Prize (`~$1.62M` awarded) and reallocated to Lean FRO (`$10M`), Mathlib (`$10M`), and **SAIR Foundation** research challenges. |
-| **B.02** | **XPRIZE Quantum Applications ($5M)** | **CLOSED to new entrants (`May 2026`)** | Restricted to the 12 Phase I (Dec 2025) and Wildcard (May 2026) finalists. |
+| **B.02** | **XPRIZE Quantum Applications ($5M)** | **CLOSED to new entrants (`March 2026`)** | Restricted to the 12 Phase I (Dec 2025) and Wildcard (May 2026) finalists. |
 | **B.02** | **Unitary Foundation Microgrants & Metriq** | **OPEN (Rolling)** | Submit a rolling microgrant proposal (`<= $4,000`) via [unitary.foundation/grants](https://unitary.foundation/grants/) or log reproducible QEC benchmarks on [metriq.info](https://metriq.info/). *(Note: `unitaryHACK 2026` concluded 3–17 June 2026.)* |
 | **B.03** | **XPRIZE Carbon Removal ($100M)** | **CONCLUDED (`Apr 2025`)** | Winners announced (Mati Carbon `$50M`, NetZero `$15M`, Vaulted Deep `$8M`, UNDO `$5M`); archived reference only. |
 | **B.03** | **IStructE Structural Awards** | **COMMISSIONED BUILDINGS ONLY** | Annual awards judge completed, physically constructed works; theoretical slab studies are ineligible. |

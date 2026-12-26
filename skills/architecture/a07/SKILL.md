@@ -17,7 +17,7 @@ A plain-text companion to the essay at https://informatico.ai/architecture/a07/ 
 3. Specify matte, vapor-permeable lime plaster (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012; Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124) with an unmeasured 85-degree gloss < 2 GU target so diffuse bounce dominates over specular glare.
 
 ## How it works, in four stages
-- Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1976; Coelho 2015, DOI 10.4000/ambiances.606), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.
+- Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.
 - Stage 2 (Kubelka–Munk Scattering): For K/S = 0.48, Kubelka's infinite-thickness equation (1948, DOI 10.1364/JOSA.38.000448) gives R_∞ = 1 + K/S − √((K/S)² + 2 K/S) = 0.389, assuming a matte Lambertian layer.
 - Stage 3 (Enclosure Inter-Reflection): Following the diffuse radiosity balance (Goral et al. 1984, DOI 10.1145/800031.808601), a one-parameter enclosure series with effective return factor F_12 = 0.61 gives gain 1 / (1 − R_∞ F_12) − 1 ≈ +31.1% (multiplier 1.311) at R_∞ = 0.389—an illustrative model value, not a measured color shift.
 - Stage 4 (Torres de Satélite Parallax & Albers Contrast): Built by Barragán and Mathias Goeritz (1957–58; Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x), the towers—the tallest about 52 m—shift silhouette from moving cars while juxtaposed planes illustrate relational contrast (Albers 1963).
@@ -36,4 +36,4 @@ The reference values above are stated in the essay. No script in this repository
 - What the essay compares against: Model values: R_∞ = 0.389 at K/S = 0.48 · +31.1% bounce gain at F_12 = 0.61 (illustrative)
 
 ## Recent research context
-- **A Kubelka–Munk and Radiosity Reading of Luis Barragán's Architecture of Color**: Combining Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448), diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601), and Josef Albers's Interaction of Color (1963), this folio models how matte walls in rooms such as Casa Gilardi (Coelho 2015, DOI 10.4000/ambiances.606) inter-reflect light: R_∞ = 0.389 at K/S = 0.48 and an illustrative +31.1% bounce gain at F_12 = 0.61. No building was measured.
+- **A Kubelka–Munk and Radiosity Reading of Luis Barragán's Architecture of Color**: Combining Paul Kubelka's two-flux scattering law (1948, DOI 10.1364/JOSA.38.000448), diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601), and Josef Albers's Interaction of Color (1963), this folio models how matte walls in rooms such as Casa Gilardi inter-reflect light: R_∞ = 0.389 at K/S = 0.48 and an illustrative +31.1% bounce gain at F_12 = 0.61. No building was measured.

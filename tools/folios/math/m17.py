@@ -205,17 +205,19 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     'reading_time': '16 MIN READ',
-    'word_count': '3,400 WORDS',
+    'word_count': '3,930 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
     'reading_time': '16 MIN READ',
-    'word_count': '3,400 WORDS',
+    'word_count': '3,930 WORDS',
     'parent_folios': ['M.13', 'M.14', 'M.15', 'M.16'],
     'lineage_mode': 'CONTINUATION · Extends M.13 Graph Capacity, M.14 Sphere Packing & M.15 Ramsey Bounds',
     'scite': _SCITE,
-    'act1_title': 'Act I — Eleven Rods on a Flat Floor, and a Question Still Open Since Mid-Century',
+    'act1_title': (
+        'Act I — Seven dots joined by eleven equal rods'
+    ),
     'act1_dropcap': (
         'Leo and William Moser drew a small figure of seven dots joined by eleven equal rods in 1961, '
         'tucked inside a brief problem note for the Canadian Mathematical Bulletin. Each rod measures '
@@ -538,6 +540,9 @@ ES_TRANSLATION = {
         'en k = 6). Los resúmenes citados de de Grey (2018, 1,581 vértices), Exoo e Ismailescu (2020), '
         'Heule (2018, 553 vértices) y Parts (2020, 509 vértices y 2,442 aristas) sitúan la ventana '
         'abierta en χ(ℝ²) ∈ {5, 6, 7}, separada del problema medible de de Oliveira Filho y Vallentin (2010).'
+    ),
+    'act1_title_es': (
+        'Acto I — Siete puntos unidos por once varillas iguales'
     ),
  'act1_dropcap_es': 'Leo y William Moser dibujaron una pequeña figura de siete puntos unidos por once varillas iguales en 1961, incluida en una breve nota de problemas para el Canadian Mathematical Bulletin. Cada varilla mide una unidad de largo. Intenta pintar los siete puntos con tres crayones de modo que ninguna varilla toque dos colores iguales en sus extremos; verás que te topas con un muro cada vez. Ese pequeño marco forma parte de un rompecabezas mucho más grande sobre cómo pintar cada punto de un plano infinito con la menor cantidad de colores posible, manteniendo separados los pares con distancia unitaria. Siete parches hexagonales repetidos son suficientes para pintar todo el plano sin conflictos. Durante casi seis décadas, los matemáticos supieron que la respuesta estaba entre cuatro, cinco, seis o siete colores. Redes finitas asistidas por computadora han descartado los cuatro colores, pero el número final sigue sin resolverse hoy en día.',
  'act1_body_es': 'El problema pide el número cromático del plano euclidiano, escrito como χ(ℝ²): el menor número de colores necesarios para colorear cada punto de ℝ² de modo que no haya dos puntos a una distancia euclidiana 1 que tengan el mismo color. Alexander Soifer analiza la historia y las variaciones del problema en The Mathematical Coloring Book (2009, DOI 10.1007/978-0-387-74642-5). Un paso fundamental es la compacidad: N. G. de Bruijn y Paul Erdős (1951, DOI 10.1016/S1385-7258(51)50053-7) estudiaron la reducción de grafos infinitos a subgrafos finitos, lo que permite que cualquier grafo finito de distancia unitaria en el plano establezca un límite inferior para χ(ℝ²). Diez años después, Leo y William Moser (1961, DOI 10.1017/S0008439500025765) publicaron su huso (spindle) de siete vértices y once aristas, estableciendo que χ(ℝ²) ≥ 4. Debido a que este análisis leyó registros bibliográficos y resúmenes de preprints en lugar de los PDF completos de las revistas, cada artículo citado se referencia solo por lo que indica su registro o resumen; cada coordenada, conteo de colores y distancia de polígono a continuación fue computada independientemente por el verificador de este folio.',

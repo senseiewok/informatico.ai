@@ -50,7 +50,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - A grid of tiles: one row per clock reading, two columns for the qubit's `|+x⟩`, `|−x⟩` components; a plot of `P(+x | tₙ)` with the `cos²` curve. The slider picks a reading.
 - Knockout: read the clock in its energy basis and the plot goes flat at 1/2, a different split with no time in it. Planted defect: a clock whose spectrum does not match the constraint; the residual readout leaves zero.
-- Predict before you reveal: the reader guesses what the other split shows before switching to it.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

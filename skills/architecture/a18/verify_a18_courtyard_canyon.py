@@ -34,7 +34,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "architecture" / "a18" / "index.html",
     ROOT / "src" / "es-mx" / "architecture" / "a18" / "index.html",
@@ -758,7 +760,8 @@ def run_checks(planted_defect: str = "") -> dict[str, object]:
         )
 
     # 5. HTML & solvers.mjs parity check.
-    failures.extend(check_html_and_solver_parity(ref))
+    if IN_REPO:
+        failures.extend(check_html_and_solver_parity(ref))
 
     return {
         "status": "FAIL" if failures else "PASS",
@@ -810,6 +813,8 @@ def _parse_cli_defect(args: list[str]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes otherwise use a code page without these symbols
     args = sys.argv[1:] if argv is None else argv
     try:
         defect = _parse_cli_defect(args)

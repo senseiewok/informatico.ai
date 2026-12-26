@@ -20,7 +20,9 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+from folios.essays import essay_headline, first_published, newest_first  # noqa: E402
 import build_longform_folios as B  # noqa: E402
+import standalone_checkers  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
@@ -1834,26 +1836,6 @@ def plate_hash(plate_slug: str) -> str:
 # ---------------------------------------------------------------------------
 # Interactive SVG Instruments for ES.01, ES.02, ES.03
 # ---------------------------------------------------------------------------
-
-def render_predict_box(essay: dict, is_es: bool = False) -> str:
-    pred = essay["predict"]
-    btns = []
-    for ch in pred["choices"]:
-        btns.append(
-            f'          <button type="button" class="tp-cta" data-choice="{a(ch["id"])}" aria-pressed="false" '
-            f'data-en="{a(ch["en"])}" data-es="{a(ch["es"])}">{t(ch["en"])}</button>'
-        )
-    btns_html = "\n".join(btns)
-    aria_pred = "Predice antes de revelar" if is_es else "Predict before reveal"
-    return f"""    <section class="tp-essay-predict" data-cs-predict data-answer="{a(pred['answer'])}" data-explain-en="{a(pred['explain_en'])}" data-explain-es="{a(pred['explain_es'])}" aria-label="{aria_pred}">
-      <p class="tp-kicker" data-en="Predict Before You Reveal · Active Intuition Check" data-es="Predice Antes de Revelar · Prueba de Intuición">Predict Before You Reveal · Active Intuition Check</p>
-      {bi("p", pred["question_en"], pred["question_es"], "tp-essay-predict-q")}
-      <div class="tp-essay-predict-btns">
-{btns_html}
-      </div>
-      <p class="tp-essay-predict-verdict" data-cs-verdict hidden role="status"></p>
-    </section>"""
-
 
 def render_instrument(essay: dict, is_es: bool = False) -> str:
     kind = _instrument_kind(essay)
@@ -3768,6 +3750,8 @@ def render_sections(essay: dict) -> str:
 {blocks}
         </section>"""
         )
+    if essay.get("pause_en"):  # one fact from the essay, large and alone, after the second section
+        out.insert(2, f'        <blockquote class="tp-pullquote">{bi("p", essay["pause_en"], essay["pause_es"])}</blockquote>')
     return "\n".join(out)
 
 
@@ -3789,7 +3773,7 @@ def render_sources(essay: dict) -> str:
         )
     rows_html = "\n".join(rows)
     return f"""        <section id="sources" class="tp-essay-sec">
-          <h2 class="tp-h2" data-en="Primary Sources &amp; Offline DOI Ledger" data-es="Fuentes Primarias y Registro DOI sin Conexión">Primary Sources &amp; Offline DOI Ledger</h2>
+          <h2 class="tp-h2" data-en="Sources" data-es="Fuentes">Sources</h2>
           <div class="tp-essay-table-wrap">
             <table class="tp-telemetry-benchmark-table tp-essay-sources">
               <thead>
@@ -3808,20 +3792,28 @@ def render_sources(essay: dict) -> str:
         </section>"""
 
 
-def render_skill_box(essay: dict, is_es: bool = False) -> str:
+def render_skill_box(essay: dict, is_es: bool = False, rel_res: str = "../..") -> str:
     sp = _skill_path(essay)
     vp = _verifier_path(essay)
     gh_skill = f"https://github.com/senseiewok/informatico.ai/blob/main/{sp}"
     gh_ver = f"https://github.com/senseiewok/informatico.ai/blob/main/{vp}"
+    fn = Path(vp).name
+    short, short_en, short_es, short_link = standalone_checkers.reproduce_href(essay["slug"], rel_res), "", "", ""
+    if short:
+        short_en = " The shorter `reproduce.py` prints only the wrong value and the right value."
+        short_es = " El archivo `reproduce.py`, más corto, muestra solo el valor equivocado y el correcto."
+        short_link = (f'\n            <a class="tp-cta" href="{a(short)}" download="reproduce.py" data-en="Download the short version (reproduce.py)" '
+                      f'data-es="Descargar la versión corta (reproduce.py)">Download the short version (reproduce.py)</a>')
     aria_skill = "SKILL.md portable y verificador en Python" if is_es else "Portable SKILL.md and Python verifier"
     return f"""        <aside class="tp-plain-bridge-box tp-essay-skill-box" aria-label="{aria_skill}">
           {bi("span", "Portable AI SKILL.md & Deterministic Python Verifier", "Compañero SKILL.md Portable y Verificador en Python", "tp-plain-bridge-kicker")}
           {bi("p",
-              f"Run `python {vp}` locally (standard library only, zero network calls) to recompute every equation on this page, and `--planted-defect` to check that the verifier fails closed when a regime or epistemic rule is broken.",
-              f"Ejecuta `python {vp}` localmente (solo biblioteca estándar, cero red) para recalcular cada ecuación de esta página, y `--planted-defect` para comprobar que el verificador falla en cerrado ante un defecto plantado.")}
+              f"Download the verifier and run `python {fn}` in any folder (one file, standard library only, zero network calls). It prints the article's numbers beside the ones it computes. Add `--planted-defect` to check that it fails when a defect is planted.{short_en}",
+              f"Descarga el verificador y ejecuta `python {fn}` en cualquier carpeta (un solo archivo, solo biblioteca estándar, cero red). Muestra los números del artículo junto a los que calcula. Agrega `--planted-defect` para comprobar que falla ante un defecto plantado.{short_es}")}
           <p class="tp-series-rack-ctas">
+            <a class="tp-cta" href="{a(standalone_checkers.href(vp, rel_res))}" download="{a(fn)}" data-en="Download the verifier ({a(fn)})" data-es="Descargar el verificador ({a(fn)})">Download the verifier ({t(fn)})</a>{short_link}
             <a class="tp-cta" href="{a(gh_skill)}" target="_blank" rel="noopener noreferrer"><code>{t(sp)}</code> →</a>
-            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer"><code>{t(vp)}</code> →</a>
+            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer" data-en="Read the checker (needs the full repository) →" data-es="Leer el verificador (necesita el repositorio completo) →">Read the checker (needs the full repository) →</a>
           </p>
         </aside>"""
 
@@ -3842,16 +3834,17 @@ def render_essay_cards(essays: list[dict], rel_res: str, is_es: bool = False) ->
     cards = []
     for es_doc in essays:
         slug = es_doc["slug"]
+        head_en, head_es = essay_headline(es_doc)
         pslug = _plate_slug(es_doc)
         v = plate_hash(pslug)
         href = B._href(rel_res, f"essays/{slug}/")
         img_src = B._href(rel_res, f"plates/{pslug}.png?v={v}")
-        alt_txt = es_doc["title_es"] if is_es else es_doc["title_en"]
+        alt_txt = head_es if is_es else head_en
         cards.append(
             f"""        <a class="tp-rack-card tp-essay-card" href="{a(href)}">
           <span class="tp-rack-thumb-wrap"><img class="tp-essay-thumb" src="{a(img_src)}" alt="{a(alt_txt)}" width="1200" height="630" loading="lazy" decoding="async"></span>
           <span class="tp-rack-top"><span class="tp-rack-id" data-en="{a(es_doc['code'])} · Cross-Scale" data-es="{a(es_doc['code'])} · Entre Escalas">{t(es_doc['code'])} · Cross-Scale</span><span class="tp-rack-badge" data-en="{a(es_doc['reading_time_en'])}" data-es="{a(es_doc['reading_time_es'])}">{t(es_doc['reading_time_en'])}</span></span>
-          <strong class="tp-rack-title" data-en="{a(es_doc['title_en'])}" data-es="{a(es_doc['title_es'])}">{t(es_doc['title_en'])}</strong>
+          <strong class="tp-rack-title" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</strong>
           <span class="tp-rack-dek" data-en="{a(es_doc['card_dek_en'])}" data-es="{a(es_doc['card_dek_es'])}">{t(es_doc['card_dek_en'])}</span>
         </a>"""
         )
@@ -3875,7 +3868,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     image = f"https://informatico.ai/plates/{pslug}.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", B.page_url("essays/", lang)),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", B.page_url("essays/", lang)),
         (essay["code"], canon),
     ]
     ld = B._ld(
@@ -3885,13 +3878,13 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         canon,
         lang,
         image=image,
-        date_published=edate,
+        date_published=first_published(essay),
         date_modified=edate,
         crumbs=crumbs,
     )
     head = B.render_head(full_title, seo_d, path, "article", image, rel_root, rel_res, ld, lang)
 
-    jumps = [("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
+    jumps = [(f"#tp-pg-title-{slug}", "Play", "Jugar"), ("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
     for sec in essay["sections"]:
         jumps.append((f"#{sec['id']}", sec["short_en"], sec["short_es"]))
     jumps.append(("#sources", "Sources", "Fuentes"))
@@ -3902,8 +3895,14 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     )
 
     idx = next(i for i, e in enumerate(essays) if e["slug"] == slug)
-    prev_e = essays[(idx - 1) % len(essays)]
-    next_e = essays[(idx + 1) % len(essays)]
+    def near(i: int) -> dict | None:
+        if not 0 <= i < len(essays):
+            return None
+        e = essays[i]
+        img = f'<img class="tp-next-img" src="{rel_res}/plates/{_plate_slug(e)}.png" width="1200" height="630" alt="" loading="lazy" decoding="async">'
+        return {"href": f"../{a(e['slug'])}/", "title_en": e["title_en"], "title_es": e["title_es"],
+                "line_en": e["card_dek_en"], "line_es": e["card_dek_es"], "image": img}
+
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_jump = "Secciones del ensayo" if is_es else "Sections of this essay"
     if "boundary_en" in essay:  # an essay's own limits, where the shared notice does not fit its subject
@@ -3917,7 +3916,6 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
                       + bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES))
     aria_essay = "Ensayo" if is_es else "Essay"
     aria_rail = f"Notas al margen de {essay['code']}" if is_es else f"{essay['code']} margin notes"
-    aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
     plate_alt = essay.get("plate_alt_es" if is_es else "plate_alt_en") or (
         f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
     )
@@ -3926,32 +3924,38 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     if essay.get("plate_credit_en"):
         plate_credit = "\n        " + bi("figcaption", essay["plate_credit_en"], essay["plate_credit_es"], "tp-plate-credit")
 
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    lt_gloss = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_poe = f'      <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
-        lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'      <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'      <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
+        if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
+            lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
+    # The plain headline is the large line and the technical title stays the h1 under it, as on the folios.
+    headline_html = ""
+    if essay.get("headline_en"):
+        headline_html = bi("p", essay["headline_en"], essay["headline_es"], "tp-headline-eyebrow") + "\n        "
+    # An essay with a plain deck shows it under the title; its technical standfirst then opens the specialists' fold.
+    deck_en, deck_es = essay.get("deck_en") or essay["standfirst_en"], essay.get("deck_es") or essay["standfirst_es"]
+    lab_note_html = ""
+    if essay.get("deck_en"):
+        lab_note_html = "          " + bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-method-subtitle") + "\n"
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, slug, active_pillar="physics")}
+{B.render_masthead(rel_res, essay["pillar"], lang)}
+{B.render_contents_dialog(rel_res, catalog, slug, active_pillar=essay["pillar"])}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../../">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></li>
         <li class="tp-crumb-item" aria-current="page"><span>{t(essay['code'])}</span></li>
       </ol>
     </nav>
     <div id="tp-folio-mount" data-folio-id="{a(essay['code'])}" data-folio-slug="{a(slug)}">
       <section class="tp-hero">
-        <p class="tp-kicker">{bi("span", essay["kicker_en"], essay["kicker_es"])} · {bi("span", essay["reading_time_en"], essay["reading_time_es"])}</p>
-        <h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
-{series_html}        {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
+        <p class="tp-kicker">{bi("span", f"Essay · {essay['code']}", f"Ensayo · {essay['code']}")} · {bi("span", essay["reading_time_en"].split(" · ")[0], essay["reading_time_es"].split(" · ")[0])}</p>
+        {headline_html}<h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
+{series_html}        {bi("p", deck_en, deck_es, "tp-standfirst")}
         <div class="tz-dignity-stamp" role="note" aria-label="{aria_bound}">
           {bound_html}
         </div>
@@ -3962,8 +3966,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">
 {jump_html}
       </nav>
-{render_predict_box(essay, is_es=is_es)}
-{lt_depth}{lt_poe}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
         <header class="tp-pg-head">
           <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
           <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>
@@ -3975,21 +3978,21 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if is_es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
         <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
-{lt_gloss}{lt_checks}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
+{lt_gloss}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
         <summary class="tp-deep-lab-summary">
-          <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
+          <span class="tp-deep-lab-title" data-en="The full model, for specialists" data-es="El modelo completo, para especialistas">{'El modelo completo, para especialistas' if is_es else 'The full model, for specialists'}</span>
           <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
         </summary>
         <div class="tp-deep-lab-body">
-{render_instrument(essay, is_es=is_es)}
+{lab_note_html}{render_instrument(essay, is_es=is_es)}
         </div>
       </details>
-{lt_worked}{lt_json}
+{lt_json}
       <section class="tp-folio-layout" aria-label="{aria_essay}">
         <div class="tp-prose">
 {render_sections(essay)}
           {bi("p", essay["ai_line_en"], essay["ai_line_es"], "tg-ai-line")}
-{render_skill_box(essay, is_es=is_es)}
+{render_skill_box(essay, is_es=is_es, rel_res=rel_res)}
 {render_sources(essay)}
         </div>
         <aside class="tp-rail" aria-label="{a(aria_rail)}">
@@ -3997,20 +4000,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         </aside>
       </section>
     </div>
-    <nav class="tp-pager" aria-label="{aria_pager}">
-      <a class="tp-pager-link tp-pager-prev" href="../{a(prev_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="← Companion Essay · {a(prev_e['code'])}" data-es="← Ensayo Compañero · {a(prev_e['code'])}">← Companion Essay · {t(prev_e['code'])}</span>
-        <strong class="tp-pager-title" data-en="{a(prev_e['title_en'])}" data-es="{a(prev_e['title_es'])}">{t(prev_e['title_en'])}</strong>
-      </a>
-      <a class="tp-pager-link tp-pager-next" href="../{a(next_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="Next Essay · {a(next_e['code'])} →" data-es="Siguiente Ensayo · {a(next_e['code'])} →">Next Essay · {t(next_e['code'])} →</span>
-        <strong class="tp-pager-title" data-en="{a(next_e['title_en'])}" data-es="{a(next_e['title_es'])}">{t(next_e['title_en'])}</strong>
-      </a>
-    </nav>
-    <p class="tp-pager-all">
-      <a href="../" data-en="All {len(essays)} Cross-Scale Essays →" data-es="Los {len(essays)} Ensayos entre Escalas →">All {len(essays)} Cross-Scale Essays →</a> ·
-      <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.13) →" data-es="Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity (T.00–T.13) →</a>
-    </p>
+{B.next_nav(section_en="the essays", section_es="los ensayos", next_en="Next essay", next_es="Siguiente ensayo", index_href="../", all_en=f"All {len(essays)} essays", all_es=f"Los {len(essays)} ensayos", nxt=near(idx + 1), prev=near(idx - 1))}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -4018,6 +4008,33 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 </body>
 </html>
 """
+
+
+# The seven groups in writing order: first essay, one past the last, and a plain name (EN, ES) that says what the
+# essays in it are about. The hub shows them newest first. The last one is open: a new essay joins it.
+MOVEMENTS = (
+    (0, 3, "Diamonds, labels and clocks", "Diamantes, etiquetas y relojes"),
+    (3, 6, "Frames, horizons and an equation with no time", "Armazones, horizontes y una ecuación sin tiempo"),
+    (6, 9, "Proposed tabletop tests of gravity", "Pruebas de mesa propuestas para la gravedad"),
+    (9, 12, "Filters for ideas, and gates that run one way", "Filtros para ideas y compuertas de un solo sentido"),
+    (12, 15, "Shapes, bottlenecks and waiting times", "Formas, cuellos de botella y tiempos de espera"),
+    (15, 18, "Shaking, waves and how we check our work", "Vibraciones, ondas y cómo comprobamos nuestro trabajo"),
+    (18, None, "Things that snap or crack, and three answers that must never happen",
+     "Cosas que saltan o se agrietan, y tres respuestas que nunca deberían pasar"),
+)
+
+
+# The hub opens on the three stories a reader can hold at once; each clause is that essay's own title, retold.
+HUB_STANDFIRST_EN = (
+    "A cooler that cools less as it grows. A satellite that never sets. Air pressure that rises as you climb. "
+    "Three of these essays each follow one answer that must never happen. The rest show how the same mathematical "
+    "structures connect falling clocks, stone vaults and living pores. The newest are first."
+)
+HUB_STANDFIRST_ES = (
+    "Un enfriador que enfría menos al crecer. Un satélite que nunca se oculta. Una presión del aire que aumenta conforme subes la montaña. "
+    "Tres de estos ensayos siguen, cada uno, una respuesta que nunca debería pasar. Los demás muestran cómo las mismas "
+    "estructuras matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos. Los más nuevos van primero."
+)
 
 
 def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> str:
@@ -4032,140 +4049,64 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     image = "https://informatico.ai/plates/essay01.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", canon),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", canon),
     ]
     ld = B._ld("CollectionPage", seo_t.replace(f" | {BRAND}", ""), seo_d, canon, lang, image=image, crumbs=crumbs)
     head = B.render_head(seo_t, seo_d, path, "website", image, rel_root, rel_res, ld, lang)
-    cards_m1 = render_essay_cards(essays[:3], rel_res, is_es=is_es)
-    cards_m2 = render_essay_cards(essays[3:6], rel_res, is_es=is_es)
-    cards_m3 = render_essay_cards(essays[6:9], rel_res, is_es=is_es)
-    cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
-    cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
-    cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
-    cards_m7 = render_essay_cards(essays[18:23], rel_res, is_es=is_es)
+    racks = []
+    for first, stop, head_en, head_es in reversed(MOVEMENTS):
+        members = essays[first:stop]
+        group = newest_first(members)
+        if not group:
+            continue
+        codes = f"{members[0]['code']}–{members[-1]['code']}"
+        racks.append(f"""    <section class="tp-issue-rack" aria-label="{a(head_es if is_es else head_en)}">
+      <div class="tp-section-head">
+        <p class="tp-kicker">{t(codes)}</p>
+        <h2 class="tp-h2" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</h2>
+      </div>
+      <div class="tp-rack-grid">
+{render_essay_cards(group, rel_res, is_es=is_es)}
+      </div>
+    </section>""")
+    racks_html = "\n".join(racks)
+    newest_slug = newest_first(essays)[0]["slug"]
+    n = len(essays)
+    # The three stories that share a series line, each named by its own title and linked from the top of the hub.
+    stories = [e for e in essays if e.get("series_en")]
+    story_links = " · ".join(
+        f'<a class="tp-text-link" href="{a(e["slug"])}/" data-en="{a(essay_headline(e)[0])}" data-es="{a(essay_headline(e)[1])}">{t(essay_headline(e)[0])}</a>'
+        for e in stories)
+    stories_html = (f'      <p class="tp-essay-series"><span data-en="The three stories:" data-es="Las tres historias:">The three stories:</span> {story_links}</p>\n'
+                    if len(stories) == 3 else "")
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
-    aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
-    aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
-    aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
-    aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
-    aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
-    aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
-    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga" if is_es else "Movement VII · Nonlinear Stability, Fracture & Fatigue"
-
-    m2_section = ""
-    if essays[3:6]:
-        m2_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack2}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof" data-es="Movimiento II · ES.04–ES.06 · Rigidez, Horizontes y Prueba Formal Acoplada">Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof</p>
-        <h2 class="tp-h2" data-en="Frames, Horizons, and One Timeless Operator" data-es="Celosías, Horizontes y un Operador Atemporal">Frames, Horizons, and One Timeless Operator</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m2}
-      </div>
-    </section>"""
-
-    m3_section = ""
-    if essays[6:9]:
-        m3_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack3}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks" data-es="Movimiento III · ES.07–ES.09 · Horizontes Paralelos, Identificabilidad de Schur y Relojes Multipartitos">Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks</p>
-        <h2 class="tp-h2" data-en="The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks" data-es="El Horizonte Paralelo, la Identificabilidad Ortogonal y los Relojes Cuánticos Multipartitos">The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m3}
-      </div>
-    </section>"""
-
-    m4_section = ""
-    if essays[9:12]:
-        m4_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack4}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement IV · Coda &amp; Crown · ES.10–ES.12" data-es="Movimiento IV · Coda y Corona · ES.10–ES.12">Movement IV · Coda &amp; Crown · ES.10–ES.12</p>
-        <h2 class="tp-h2" data-en="Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates" data-es="Cribas Biarmónicas, Bloqueo Quiral y Compuertas Cíclicas Irreversibles">Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m4}
-      </div>
-    </section>"""
-
-    m5_section = ""
-    if essays[12:15]:
-        m5_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack5}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15" data-es="Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15">Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15</p>
-        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo">Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m5}
-      </div>
-    </section>"""
-
-    m6_section = ""
-    if essays[15:18]:
-        m6_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack6}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18" data-es="Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18">Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18</p>
-        <h2 class="tp-h2" data-en="Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema" data-es="Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable">Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m6}
-      </div>
-    </section>"""
-
-    m7_section = ""
-    if essays[18:23]:
-        m7_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack7}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–ES.23" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido, Fórmulas Corregidas, Fractura y Fatiga · ES.19–ES.23">Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–ES.23</p>
-        <h2 class="tp-h2" data-en="Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves" data-es="Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga">Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m7}
-      </div>
-    </section>"""
 
     return f"""{head}
 <body class="tp-body tp-page-hub">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, active_pillar="physics")}
+{B.render_masthead(rel_res, "essays", lang)}
+{B.render_contents_dialog(rel_res, catalog, active_pillar="essays")}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../">Informatico.ai</a></li>
-        <li class="tp-crumb-item" aria-current="page"><span data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</span></li>
+        <li class="tp-crumb-item" aria-current="page"><span data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</span></li>
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 23 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 23 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 23 Standalone Essays · Seven Movements &amp; Formal Verification</p>
-      <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Twenty-three standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veintitrés ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty-three standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
+      <h1 class="tp-h1" data-en="Essays Across Scales: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Essays Across Scales: Clocks, Stone, and Living Matter</h1>
+      {bi("p", HUB_STANDFIRST_EN, HUB_STANDFIRST_ES, "tp-standfirst")}
       <div class="tp-series-rack-ctas">
-        <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
-        <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
-        <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
-        <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
-        <a class="tp-cta" href="bigger-cooler-cools-less/" data-en="Read ES.20 · The Cooler That Got Worse as It Got Bigger →" data-es="Leer ES.20 · El Enfriador Que Empeoraba al Crecer →">Read ES.20 · The Cooler That Got Worse as It Got Bigger →</a>
-        <a class="tp-cta" href="satellite-that-never-set/" data-en="Read ES.21 · The Satellite That Never Set →" data-es="Leer ES.21 · El Satélite Que Nunca Se Ocultaba →">Read ES.21 · The Satellite That Never Set →</a>
-        <a class="tp-cta" href="air-pressure-rises-as-you-climb/" data-en="Read ES.22 · The Code Where Air Pressure Rises as You Climb →" data-es="Leer ES.22 · El Código Donde la Presión del Aire Sube al Subir →">Read ES.22 · The Code Where Air Pressure Rises as You Climb →</a>
-        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
+        <a class="tp-cta tp-cta-primary" href="{newest_slug}/" data-en="Start with the newest" data-es="Empieza por lo más nuevo">Start with the newest</a>
+        <a class="tp-cta" href="how-to-trust-this/" data-en="How we check our work" data-es="Cómo comprobamos nuestro trabajo">How we check our work</a>
+        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity, in 14 steps" data-es="Tiempo y Gravedad, en 14 pasos">Time &amp; Gravity, in 14 steps</a>
       </div>
+{stories_html}    </section>
+{racks_html}
+    <section class="tp-specialists" aria-labelledby="for-specialists">
+      <h2 id="for-specialists" class="tp-h2" data-en="For specialists" data-es="Para especialistas">For specialists</h2>
+      <p data-en="Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="En toda la colección, las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
     </section>
-    <section class="tp-issue-rack" aria-label="{aria_rack1}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks" data-es="Movimiento I · ES.01–ES.03 · Baños Térmicos, Registros Epistémicos y Relojes Markovianos">Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks</p>
-        <h2 class="tp-h2" data-en="Floors, Ledgers, and Dissipative Clocks" data-es="Pisos, Registros y Relojes Disipativos">Floors, Ledgers, and Dissipative Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m1}
-      </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}{m7_section}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -4184,6 +4125,7 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     essays = load_essays()
     catalog = catalog or B.update_catalogs()
     written: list[Path] = []
+    standalone_checkers.write("skills/essays/")
 
     en_hub = RESEARCH / "essays"
     es_hub = RESEARCH / B.ES_PREFIX.strip("/") / "essays"

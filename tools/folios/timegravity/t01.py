@@ -63,9 +63,9 @@ PAGE: dict = {
     "next_title_en": "What sets the slope",
     "next_title_es": "Qué fija la pendiente",
     "next_built": False,
-    "prev_code": "T.00",
-    "prev_title_en": "The hub",
-    "prev_title_es": "El punto de partida",
+    "prev_code": "T.02",
+    "prev_title_en": "Everyone moves at one rate",
+    "prev_title_es": "Todos avanzamos a un mismo ritmo",
     "ledger_ids": [PR, HKP, HKO, GPA, CHOU, BOTH, ZHENG, EIN, WILL],
     "ai_line_en": (
         "AI contribution to the cited results: none. No AI system contributed to any measurement or derivation cited on "

@@ -20,18 +20,9 @@ FOLIO = {'slug': 'b02',
  'subtitle_es': 'Cómo los estabilizadores topológicos de código de superficie en Stim y los '
                 'hamiltonianos de espacio activo en PySCF cuantifican los qubits físicos '
                 'necesarios para simular la fijación biológica de nitrógeno.',
- 'why_en': 'Industrial Haber–Bosch fertilizer plants burn natural gas at 450 °C '
-           'and 200 atmospheres, accounting for roughly 1–2% of global CO₂ emissions, while soil bacteria fix '
-           'nitrogen at room temperature using the FeMoCo [Fe₇MoS₉C] enzyme cofactor. Simulating '
-           "FeMoCo's strongly correlated electrons is the application-scale benchmark explored by "
-           'the $5M XPRIZE Quantum Applications (closed to new entrants in May 2026) and Unitary '
-           "Foundation's open Metriq registry.",
- 'why_es': 'El proceso industrial Haber–Bosch para fabricar fertilizantes opera a 450 °C y 200 '
-           'atmósferas y genera alrededor de 1–2% de las emisiones globales de CO₂, mientras que las bacterias del '
-           'suelo fijan nitrógeno a temperatura ambiente con el cofactor FeMoCo [Fe₇MoS₉C]. '
-           'Simular sus electrones fuertemente correlacionados es el tipo de referencia a escala '
-           'de aplicación que inspiraron XPRIZE Quantum Applications (cerrado a nuevos equipos en '
-           'mayo de 2026) y el registro abierto Metriq.info.',
+ 'why_en': 'Fertilizer plants make ammonia near 450 °C and 200 atmospheres, burn large amounts of natural gas, and account for roughly 1–2% of global carbon dioxide emissions. Working out how the bacterial enzyme does the same job at room temperature could inform catalysts for lower-carbon agriculture.',
+ 'why_es': 'Las plantas de fertilizantes fabrican amoníaco cerca de 450 °C y 200 atmósferas, queman grandes cantidades de gas natural y generan alrededor de 1–2% de las emisiones globales de dióxido de carbono. Entender cómo la enzima bacteriana hace el mismo trabajo a temperatura ambiente podría orientar catalizadores para una agricultura con menos carbono.',
+ 'why_it_matters': 'Fertilizer plants make ammonia near 450 °C and 200 atmospheres, burn large amounts of natural gas, and account for roughly 1–2% of global carbon dioxide emissions. Working out how the bacterial enzyme does the same job at room temperature could inform catalysts for lower-carbon agriculture.',
  'governing_law': 'P_L = 0.03 (p_phys / p_th)^((d+1)/2) · Q_phys = 2 · N_tiles · d² (d = 27 ⇒ P_L '
                   '= 3.00 × 10⁻¹⁶)',
  'governing_law_latex': r"P_L = 0.03\left(\frac{p_{\mathrm{phys}}}{p_{\mathrm{th}}}\right)^{(d+1)/2}, \\ Q_{\mathrm{phys}} = 2\,N_{\mathrm{tiles}}\,d^2, \\ (d = 27 \Longrightarrow P_L = 3.00 \times 10^{-16})",
@@ -70,32 +61,17 @@ FOLIO = {'slug': 'b02',
                      'https://unitaryhack.dev/'),
                     ('quantumlib/Stim (Stabilizer QEC)', 'https://github.com/quantumlib/Stim'),
                     ('pyscf/pyscf (Electronic Structure)', 'https://github.com/pyscf/pyscf')],
- 'act1_dropcap': "Why is the nitrogenase iron-molybdenum cofactor FeMoCo ([Fe₇MoS₉C]) so hard for even the "
-                 "world's largest classical supercomputers? Its"
-                 ' open d-shell iron and molybdenum atoms share 54 '
-                 'strongly correlated electrons across 54 spatial orbitals (108 spin-orbitals), '
-                 'embedded in a 108-qubit Fock space of dimension 2¹⁰⁸ ≈ 3.2 × 10³² where single-reference '
-                 'density functional theory and coupled-cluster approximations break down. In 2026 a classical calculation did estimate the '
-                 'ground-state energy of a widely studied FeMoCo model to chemical accuracy (Zhai et al., '
-                 'DOI 10.1126/sciadv.aeg7106); the reaction pathway remains a harder question.',
- 'act1_body': "Quantum Phase Estimation (QPE) and qubitized block-encoding can resolve FeMoCo's "
-              'active-space energy to chemical accuracy (1.6 mHa = 1 kcal/mol) in polynomial time, '
-              'but only if every logical gate survives billions of syndrome-extraction cycles '
-              'without a single logical bit-flip or phase-flip error. The $5M XPRIZE Quantum '
-              'Applications competition (now in finalist evaluation after closing to new entrants in May 2026) challenged researchers to produce rigorous fault-tolerant resource '
-              "estimates for high-impact SDG problems, while Unitary Foundation's self-service Metriq.info and "
-              "rolling microgrants support open benchmarks built on Craig Gidney's megahertz "
-              "stabilizer simulator (quantumlib/Stim) and Qiming Sun's ab-initio quantum chemistry "
-              'engine (pyscf/pyscf).',
- 'pullquote': 'Below the 1% surface-code threshold, adding physical qubits flips quantum noise '
-              'from an exponential enemy into an exponentially suppressed whisper.',
+ 'act1_dropcap': "A fertilizer plant makes ammonia by forcing nitrogen and hydrogen together near 450 °C and 200 atmospheres. Bacteria on the roots of clover and beans do the same reaction at room temperature, with an enzyme cluster called FeMoCo. Chemists want to know how the cluster does it, and the calculation is very hard because 54 of its electrons act together. In 2026 ordinary computers did reach chemical accuracy for the resting energy of one widely studied FeMoCo model; the path of the reaction is a harder question. A quantum computer could model that chemistry natively, but only if its error correction holds up across billions of steps. So this page asks a builder's question: how many physical qubits would that protection take?",
+ 'act1_body': "Why is FeMoCo ([Fe₇MoS₉C]) so hard for classical computers? Its open d-shell iron and molybdenum atoms share 54 strongly correlated electrons across 54 spatial orbitals (108 spin-orbitals), embedded in a 108-qubit Fock space of dimension 2¹⁰⁸ ≈ 3.2 × 10³² where single-reference density functional theory and low-order approximations are unreliable. The 2026 classical result is the estimate by Zhai et al. (DOI 10.1126/sciadv.aeg7106) of the ground-state energy of a widely studied FeMoCo model to chemical accuracy. Quantum Phase Estimation (QPE) and qubitized block-encoding can resolve FeMoCo's active-space energy to chemical accuracy (1.6 mHa = 1 kcal/mol) in polynomial time, but only if every logical gate survives billions of syndrome-extraction cycles without a single logical bit-flip or phase-flip error. The $5M XPRIZE Quantum Applications competition (now in finalist evaluation; wildcard registration closed in March 2026 and the wildcard finalists were named in May 2026) challenged researchers to produce rigorous fault-tolerant resource estimates for high-impact SDG problems, while Unitary Foundation's self-service Metriq.info and rolling microgrants support open benchmarks built on Craig Gidney's megahertz stabilizer simulator (quantumlib/Stim) and Qiming Sun's ab-initio quantum chemistry engine (pyscf/pyscf).",
+ 'pullquote': "In this page's illustrative model, 428,652 physical qubits are enough to keep errors in check when each gate fails once in a thousand tries.",
+ 'act1_title': 'Act I — A furnace, a soil bacterium and one enzyme',
  'chronology': [('1997',
                  'Alexei Kitaev introduces toric and topological surface codes, encoding logical '
                  'qubits into non-local homology cycles.'),
                 ('2012',
-                 'Austin Fowler, Matteo Mariantoni, John Martinis, and Andrew Cleland establish '
-                 'the ~1% surface-code circuit threshold and magic-state factory architecture (DOI '
-                 '10.1103/PhysRevA.86.032324).'),
+                 'Austin Fowler, Matteo Mariantoni, John Martinis, and Andrew Cleland report a '
+                 'surface-code threshold of 0.57% per step in their simulations and describe a '
+                 'magic-state factory architecture (DOI 10.1103/PhysRevA.86.032324).'),
                 ('2017',
                  'Markus Reiher, Nathan Wiebe, Dave Wecker, Matthias Troyer, and Krysta Svore '
                  'publish the first fault-tolerant FeMoCo nitrogenase resource estimate (DOI '
@@ -105,7 +81,8 @@ FOLIO = {'slug': 'b02',
                  'megahertz stabilizer syndrome sampling.'),
                 ('2024–2026',
                  'XPRIZE Quantum Applications ($5M) selects 7 Phase I (Dec 2025) and 5 Wildcard '
-                 '(May 2026) finalists and closes to new entrants; unitaryHACK 2026 concludes '
+                 '(May 2026) finalists, with Wildcard registration closed since March 2026; '
+                 'unitaryHACK 2026 concludes '
                  '(3–17 June 2026), leaving rolling Unitary Foundation microgrants (<= $4,000) '
                  'and self-service Metriq.info benchmarks active.')],
  'act2_intuition': 'A planar rotated surface code of odd distance d arranges 2d² physical qubits '
@@ -138,8 +115,7 @@ FOLIO = {'slug': 'b02',
            'workflows, packages such as PySCF extract the 54-electron, 54-orbital FeMoCo active-space '
            'integrals for qubitized walk operators (not executed by this folio\'s Python script).',
            'Stage 2: Threshold Scaling Context (External Stim / Fowler Model) — Stabilizer simulators '
-           'such as Stim sample syndrome circuits; this harness evaluates Fowler et al. (2012)\'s '
-           'phenomenological ratio (p_phys / p_th) = 0.10 at p_phys = 10⁻³ and p_th = 10⁻².',
+           'such as Stim sample syndrome circuits; this harness evaluates the ratio (p_phys / p_th) from the formula in Fowler et al. (2012), which is 0.10 at p_phys = 10⁻³ with this page’s rounded p_th = 10⁻² (the paper reports 0.57%).',
            'Stage 3: Code Distance Selection for Deep Toffoli Circuits — Choose odd code distance '
            'd = 27 so the exponent (d+1)/2 = 14 drives P_L = 0.03 × 10⁻¹⁴ = 3.00 × 10⁻¹⁶ below this '
            'folio\'s 10⁻¹² per-round logical error ceiling.',
@@ -179,7 +155,7 @@ FOLIO = {'slug': 'b02',
                      'folio\'s illustrative choice, not a figure taken from Reiher et al. (2017). '
                      'The script does not run Stim, PySCF, PyMatching, or Lean 4.',
                      'Suitable as an open educational resource-estimation example, for instance for Unitary Foundation\'s Metriq.info registry.'],
- 't2_t3_open_horizon': ['XPRIZE Quantum Applications ($5M purse, closed to new entrants May 2026): '
+ 't2_t3_open_horizon': ['XPRIZE Quantum Applications ($5M purse; Wildcard registration closed in March 2026): '
                         'Only the 12 Phase I and Wildcard finalists remain eligible to compete in '
                         'the competition itself; this page stands as a reference resource study.',
                         'Active open participation routes: Submit rolling Unitary Foundation '
@@ -187,31 +163,13 @@ FOLIO = {'slug': 'b02',
                         'reproducible benchmarks directly at metriq.info, or contribute open '
                         'issues/PRs to quantumlib/Stim and pyscf/pyscf (annual unitaryHACK 2026 '
                         'ran 3–17 June 2026).'],
- 'sources': ['Zhai, H., et al. (2026). Classical quantum chemical solution of the FeMo-cofactor model to chemical '
-             'accuracy and its implications. Science Advances, 12(43), eaeg7106. DOI: 10.1126/sciadv.aeg7106.',
-             'Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface '
-             'codes: Towards practical large-scale quantum computation. Physical Review A, 86(3), '
-             '032324. DOI 10.1103/PhysRevA.86.032324',
-             'Reiher, M., Wiebe, N., Svore, K. M., Wecker, D., & Troyer, M. (2017). Elucidating '
-             'reaction mechanisms on quantum computers. Proceedings of the National Academy of '
-             'Sciences, 114(29), 7555–7560. DOI 10.1073/pnas.1619152114',
-             'Gidney, C. (2021). Stim: a fast stabilizer circuit simulator. Quantum, 5, 497. DOI '
-             '10.22331/q-2021-07-06-497',
-             'Sun, Q., et al. (2020). Recent developments in the PySCF program package. The '
-             'Journal of Chemical Physics, 153(2), 024109. DOI 10.1063/5.0006074'],
- 'act1_plain_bridge': 'Modern food production relies heavily on synthetic nitrogen fertilizer. '
-                      'Industrial chemical plants make that fertilizer through the Haber–Bosch process, '
-                      'combining nitrogen and hydrogen near 450 degrees Celsius and 200 atmospheres of '
-                      'pressure. That reaction consumes large amounts of natural gas and accounts for '
-                      'roughly 1–2% of global carbon dioxide emissions. By contrast, humble bacteria '
-                      'living quietly in ordinary garden soil carry out nitrogen fixation at room '
-                      'temperature and ambient pressure using an enzyme cofactor called FeMoCo. Why '
-                      "can't human scientists simply copy the bacteria? Because the electrons inside "
-                      'FeMoCo are strongly entangled, pushing an exact classical simulation far beyond '
-                      'current supercomputers. Fault-tolerant quantum computers could model that '
-                      'chemistry natively, but only if error correction holds up across deep circuits. '
-                      'This folio walks through a simplified resource-scaling model to illustrate how '
-                      'gate error rate and code distance trade off against physical qubit count.',
+ 'sources': ['Zhai, H., et al. (2026). Classical quantum chemical solution of the FeMo-cofactor model to chemical accuracy and its implications. Science Advances, 12(43), eaeg7106. DOI: 10.1126/sciadv.aeg7106.',
+  'Fowler, A. G., Mariantoni, M., Martinis, J. M., & Cleland, A. N. (2012). Surface codes: Towards practical large-scale quantum computation. Physical Review A, 86(3), 032324. DOI 10.1103/PhysRevA.86.032324',
+  'Reiher, M., Wiebe, N., Svore, K. M., Wecker, D., & Troyer, M. (2017). Elucidating reaction mechanisms on quantum computers. Proceedings of the National Academy of Sciences, 114(29), 7555–7560. DOI 10.1073/pnas.1619152114',
+  'Gidney, C. (2021). Stim: a fast stabilizer circuit simulator. Quantum, 5, 497. DOI 10.22331/q-2021-07-06-497',
+  'Sun, Q., et al. (2020). Recent developments in the PySCF program package. The Journal of Chemical Physics, 153(2), 024109. DOI 10.1063/5.0006074',
+  'Erisman, J. W., Sutton, M. A., Galloway, J., Klimont, Z., & Winiwarter, W. (2008). How a century of ammonia synthesis changed the world. Nature Geoscience, 1(10), 636–639.'],
+ 'act1_plain_bridge': "Modern food production relies heavily on synthetic nitrogen fertilizer. Industrial chemical plants make that fertilizer through the Haber–Bosch process, combining nitrogen and hydrogen near 450 degrees Celsius and 200 atmospheres of pressure. That reaction consumes large amounts of natural gas and accounts for roughly 1–2% of global carbon dioxide emissions. By contrast, humble bacteria living quietly in ordinary garden soil carry out nitrogen fixation at room temperature and ambient pressure using an enzyme cofactor called FeMoCo. Why can't human scientists simply copy the bacteria? Because many electrons inside FeMoCo act together, and its full reaction is still very hard to calculate. In 2026 ordinary computers did reach chemical accuracy for the resting energy of one widely studied model; the path of the reaction is a harder question. Fault-tolerant quantum computers could model that chemistry natively, but only if error correction holds up across deep circuits. This folio walks through a simplified resource-scaling model to illustrate how gate error rate and code distance trade off against physical qubit count.",
  'act1_stakes': 'Replacing high-temperature Haber–Bosch ammonia synthesis with ambient catalytic '
                 'nitrogen fixation is a major long-term target in chemical engineering. Industrial '
                 'ammonia plants operate near 450 °C and 200 atmospheres and contribute roughly '
@@ -225,8 +183,8 @@ FOLIO = {'slug': 'b02',
                 'resource estimates. On uncorrected quantum hardware, noise corrupts fragile '
                 'superpositions within microseconds. Topological quantum error correction—such as '
                 "Kitaev's rotated surface code—encodes one logical qubit across a grid of noisy "
-                'physical qubits. The $5M XPRIZE Quantum Applications competition (closed to new '
-                "entrants May 2026) and Unitary Foundation's Metriq registry frame the question "
+                'physical qubits. The $5M XPRIZE Quantum Applications competition (Wildcard '
+                "registration closed in March 2026) and Unitary Foundation's Metriq registry frame the question "
                 'this folio illustrates: under a phenomenological surface-code scaling law, how '
                 'do gate error rate and code distance change the physical qubit count? In open '
                 'research workflows, stabilizer simulators such as Stim and quantum chemistry '
@@ -353,20 +311,7 @@ FOLIO = {'slug': 'b02',
                    'P_L = 3.00 × 10⁻¹⁰), and omitted distillation factories (n_factory_tiles = 0)—'
                    'and exits non-zero only when all three fail as expected. That is a scripted '
                    'consistency check, not peer review.',
- 'plain_es': 'En palabras sencillas, gran parte de la producción moderna de alimentos depende de '
-             'fertilizantes nitrogenados sintéticos. Las plantas químicas fabrican este amoníaco '
-             'mediante el proceso industrial Haber–Bosch, combinando nitrógeno e hidrógeno cerca '
-             'de 450 grados Celsius y 200 atmósferas de presión, lo que genera alrededor de 1–2% '
-             'de las emisiones globales de dióxido de carbono. En contraste, bacterias del suelo '
-             'fijan nitrógeno a temperatura y presión ambiente usando un cofactor enzimático '
-             'llamado FeMoCo. Los científicos no han podido imitar a la bacteria porque sus '
-             'electrones están tan entrelazados que una simulación clásica exacta rebasa por mucho a '
-             'las supercomputadoras actuales. Las computadoras cuánticas tolerantes a fallos '
-             'podrían modelar esta química de forma nativa, pero el ruido ambiental degrada los '
-             'qubits en microsegundos. El código de superficie agrupa qubits físicos en teselas '
-             'lógicas que suprimen el error exponencialmente por debajo del umbral del 1%. Este '
-             'simulador ilustra cómo cambian el error lógico y el conteo de qubits físicos al '
-             'variar la distancia de código y el ruido de compuerta.',
+ 'plain_es': 'Gran parte de la producción moderna de alimentos depende de fertilizantes nitrogenados sintéticos. Las plantas químicas fabrican este amoníaco mediante el proceso industrial Haber–Bosch, combinando nitrógeno e hidrógeno cerca de 450 grados Celsius y 200 atmósferas de presión, lo que genera alrededor de 1–2% de las emisiones globales de dióxido de carbono. En contraste, bacterias del suelo fijan nitrógeno a temperatura y presión ambiente usando un cofactor enzimático llamado FeMoCo. Los científicos no han podido imitar a la bacteria porque muchos electrones dentro de FeMoCo actúan en conjunto y su reacción completa sigue siendo muy difícil de calcular. En 2026, computadoras convencionales alcanzaron precisión química en la energía del estado base de un modelo muy estudiado; el camino de la reacción es una pregunta más difícil. Las computadoras cuánticas tolerantes a fallos podrían modelar esta química de forma nativa, pero el ruido ambiental degrada los qubits en microsegundos. El código de superficie agrupa qubits físicos en teselas lógicas que suprimen el error exponencialmente por debajo del umbral del 1%. Este simulador ilustra cómo cambian el error lógico y el conteo de qubits físicos al variar la distancia de código y el ruido de compuerta.',
  'deep_es': 'Este ejemplo desarrollado para FeMoCo ilustra el equilibrio entre la distancia '
             'topológica impar d y la tasa de error físico de compuerta p_phys. El modelo usa un '
             'diseño ilustrativo de 294 teselas lógicas (114 de datos y 180 de destilación de '
@@ -377,55 +322,10 @@ FOLIO = {'slug': 'b02',
             'del techo de 10⁻¹² de este folio, con una huella de 428,652 qubits físicos '
             '(Q_phys = 2 · N_teselas · d²). Cruzar el 1% de error físico rompe el régimen '
             'sub-umbral.',
- 'easy_history_title_en': 'How Human Pioneers Reached This Frontier: From 1909 Fertilizer Furnaces & '
-                          'Topological Loops to Stim & XPRIZE Quantum',
- 'easy_history_title_es': 'Cómo los Pioneros Humanos Llegaron a Esta Frontera: De los Hornos de 1909 '
-                          'y los Lazos Topológicos a Stim y XPRIZE Quantum',
- 'easy_history_en': 'In 1909, German chemists Fritz Haber and Carl Bosch figured out how to '
-                    'pull nitrogen gas out of thin air and turn it into crop fertilizer, saving '
-                    'billions of people from famine. Yet their industrial recipe required crushing '
-                    'pressures of 200 atmospheres and roaring furnaces at 450 °C, burning vast '
-                    'quantities of fossil gas. Meanwhile, humble soil bacteria on the roots of '
-                    'clover and beans quietly perform the same reaction at room temperature '
-                    'using a metallic enzyme cluster called FeMoCo ([Fe₇MoS₉C]). For decades, '
-                    'chemists tried to model how FeMoCo splits the triple bond of nitrogen, only to '
-                    'hit an exponential brick wall: its 54 interacting electrons live inside a '
-                    '108-qubit Fock space (dimension 2¹⁰⁸ ≈ 3.2 × 10³²) that overflows classical '
-                    'supercomputer memory.\n\n'
-                    'To simulate quantum chemistry natively, physicists turned to quantum computers, '
-                    'immediately confronting a second wall: hardware fragility. A stray thermal '
-                    'vibration spoils a physical qubit in microseconds. In 1997, Russian physicist '
-                    'Alexei Kitaev proposed a radical solution—stitching qubits into a topological '
-                    'checkerboard so errors are caught by neighborhood parity checks without '
-                    'peeking at the fragile quantum state. In 2012, Austin Fowler and colleagues '
-                    'showed that once physical gate errors drop below a 1% threshold, widening '
-                    'this surface-code quilt suppresses logical errors exponentially. Five years '
-                    'later, Markus Reiher and collaborators calculated the first concrete qubit '
-                    'budget for FeMoCo, and in 2021 Craig Gidney released Stim, making it possible '
-                    'to test millions of syndrome cycles in seconds—a tool now widely used in open quantum error-correction work.',
- 'easy_history_es': 'En 1909, los químicos alemanes Fritz Haber y Carl Bosch descubrieron cómo '
-                    'capturar el nitrógeno del aire para fabricar fertilizantes agrícolas, salvando '
-                    'del hambre a miles de millones de personas. Sin embargo, su receta industrial '
-                    'exigía presiones aplastantes de 200 atmósferas y hornos ardientes a 450 °C, '
-                    'quemando enormes volúmenes de gas natural. Mientras tanto, humildes bacterias '
-                    'en las raíces del trébol y el frijol realizan la misma reacción a '
-                    'temperatura ambiente gracias a un pequeño cúmulo metálico llamado FeMoCo '
-                    '([Fe₇MoS₉C]). Durante décadas, los químicos intentaron simular cómo FeMoCo '
-                    'rompe el triple enlace del nitrógeno, pero chocaron contra un muro '
-                    'exponencial: sus 54 electrones entrelazados viven en un espacio de Fock de '
-                    '108 qubits (dimensión 2¹⁰⁸ ≈ 3.2 × 10³²) que desborda la memoria de las '
-                    'supercomputadoras clásicas.\n\n'
-                    'Para simular la química cuántica en su propio idioma, los físicos recurrieron a '
-                    'las computadoras cuánticas, enfrentando de inmediato un segundo muro: la '
-                    'extrema fragilidad del hardware. Cualquier vibración térmica arruina un qubit '
-                    'físico en microsegundos. En 1997, el físico ruso Alexei Kitaev propuso una '
-                    'salida brillante: tejer los qubits en un tablero topológico para detectar '
-                    'errores mediante controles de paridad vecinales sin destruir el estado '
-                    'cuántico. En 2012, Austin Fowler y sus colegas demostraron que si el error '
-                    'físico baja del umbral del 1%, ampliar este código de superficie reduce el '
-                    'error lógico de forma exponencial. En 2017, Markus Reiher y su equipo '
-                    'calcularon el primer presupuesto cuántico para FeMoCo, y en 2021 Craig Gidney '
-                    'lanzó Stim, permitiendo simular millones de ciclos en segundos—una herramienta hoy muy usada en el trabajo abierto de corrección cuántica de errores.',
+ 'easy_history_title_en': 'How Human Pioneers Reached This Frontier: From Fertilizer Furnaces & Topological Loops to Stim & XPRIZE Quantum',
+ 'easy_history_title_es': 'Cómo los Pioneros Humanos Llegaron a Esta Frontera: De los Hornos de Fertilizante y los Lazos Topológicos a Stim y XPRIZE Quantum',
+ 'easy_history_en': "In 1909 Fritz Haber showed in the laboratory how to turn nitrogen from the air into ammonia. By 1913 Carl Bosch had made it work at factory scale. By one estimate, the fertilizer it makes now helps feed close to half the world's people (Erisman and colleagues, 2008). The industrial recipe needs pressures of 200 atmospheres and furnaces at 450 °C, and it burns vast quantities of fossil gas. Meanwhile, soil bacteria on the roots of clover and beans perform the same reaction at room temperature using a metallic enzyme cluster called FeMoCo ([Fe₇MoS₉C]). For decades, chemists have tried to model how FeMoCo splits the triple bond of nitrogen. The difficulty is its 54 interacting electrons, whose joint states span a space of dimension 2¹⁰⁸ ≈ 3.2 × 10³². In 2026 a classical calculation did estimate the ground-state energy of a widely studied FeMoCo model to chemical accuracy (Zhai and colleagues, 2026); the reaction pathway remains a harder question.\n\nTo simulate quantum chemistry natively, physicists turned to quantum computers and met a second obstacle: hardware fragility. A stray thermal vibration spoils a physical qubit in microseconds. In 1997 the Russian physicist Alexei Kitaev proposed stitching qubits into a topological checkerboard, so that errors are caught by neighborhood parity checks without peeking at the fragile quantum state. In 2012 Austin Fowler and colleagues found a threshold of 0.57% per step in their simulations and showed that below the threshold a wider surface code suppresses logical errors exponentially. This page's model uses a rounded threshold of 1%, which makes its numbers more optimistic than the paper's. In 2017 Markus Reiher and collaborators calculated the first concrete qubit budget for FeMoCo, and in 2021 Craig Gidney released Stim, which made it possible to test millions of syndrome cycles in seconds and is now widely used in open quantum error-correction work.",
+ 'easy_history_es': 'En 1909, Fritz Haber mostró en el laboratorio cómo convertir el nitrógeno del aire en amoníaco. En 1913, Carl Bosch ya lo había llevado a escala industrial. Según una estimación, el fertilizante que produce ayuda hoy a alimentar a casi la mitad de la población mundial (Erisman y colaboradores, 2008). La receta industrial exige presiones de 200 atmósferas y hornos a 450 °C, y quema enormes volúmenes de gas natural. Mientras tanto, bacterias del suelo en las raíces del trébol y del frijol realizan la misma reacción a temperatura ambiente con un cúmulo metálico llamado FeMoCo ([Fe₇MoS₉C]). Durante décadas, los químicos han intentado simular cómo FeMoCo rompe el triple enlace del nitrógeno. La dificultad son sus 54 electrones en interacción, cuyos estados conjuntos ocupan un espacio de dimensión 2¹⁰⁸ ≈ 3.2 × 10³². En 2026, un cálculo clásico sí estimó con precisión química la energía del estado base de un modelo de FeMoCo muy estudiado (Zhai y colaboradores, 2026); la ruta de la reacción sigue siendo una pregunta más difícil.\n\nPara simular la química cuántica de forma nativa, los físicos recurrieron a las computadoras cuánticas y se toparon con un segundo obstáculo: la fragilidad del hardware. Cualquier vibración térmica arruina un qubit físico en microsegundos. En 1997, el físico ruso Alexei Kitaev propuso tejer los qubits en un tablero topológico, para detectar errores con controles de paridad entre vecinos sin mirar el frágil estado cuántico. En 2012, Austin Fowler y sus colegas encontraron en sus simulaciones un umbral de 0.57% por paso y mostraron que, por debajo del umbral, un código de superficie más ancho reduce el error lógico de forma exponencial. El modelo de esta página usa un umbral redondeado de 1%, lo que vuelve sus números más optimistas que los del artículo. En 2017, Markus Reiher y su equipo calcularon el primer presupuesto concreto de qubits para FeMoCo, y en 2021 Craig Gidney publicó Stim, que permite probar millones de ciclos de síndrome en segundos y hoy se usa mucho en el trabajo abierto de corrección cuántica de errores.',
  'history_milestones': [{'year': '1997',
                          'who_en': 'Alexei Kitaev',
                          'who_es': 'Alexei Kitaev',
@@ -442,11 +342,11 @@ FOLIO = {'slug': 'b02',
                         {'year': '2012',
                          'who_en': 'Austin Fowler, John Martinis & Colleagues',
                          'who_es': 'Austin Fowler, John Martinis y Colegas',
-                         'title_en': 'The 1% Surface-Code Threshold & Magic States',
-                         'title_es': 'El Umbral del 1% y las Fábricas de Estados Mágicos',
-                         'summary_en': 'Establishes p_th ≈ 1% circuit threshold and P_L = 0.03 '
+                         'title_en': 'The Surface-Code Threshold & Magic States',
+                         'title_es': 'El Umbral del Código de Superficie y las Fábricas de Estados Mágicos',
+                         'summary_en': 'Reports a threshold of 0.57% in simulations and the P_L = 0.03 '
                                        '(p_phys / p_th)^((d+1)/2) scaling with 15-to-1 T-factories.',
-                         'summary_es': 'Establece el umbral p_th ≈ 1% y la ley P_L = 0.03 (p_phys / '
+                         'summary_es': 'Reporta un umbral de 0.57% en sus simulaciones y la ley P_L = 0.03 (p_phys / '
                                        'p_th)^((d+1)/2) con fábricas 15 a 1 de compuertas T.',
                          'roadblock_en': 'Distillation factories dominate total physical qubit '
                                          'footprint for deep chemistry circuits.',
@@ -510,25 +410,8 @@ FOLIO = {'slug': 'b02',
                  '7, necesita (7 + 1) / 2 = 4 fallos: 0.03 × (0.10)⁴ = 3 × 10⁻⁶. En nuestro ejemplo '
                  'con d = 27, exige (27 + 1) / 2 = 14 pasos, reduciendo el error a 0.03 '
                  '× 10⁻¹⁴ = 3.00 × 10⁻¹⁶ por ciclo usando 2 × 294 × 27² = 428,652 qubits físicos.',
- 'act1_dropcap_es': '¿Por qué el cofactor de hierro y molibdeno de la nitrogenasa, FeMoCo ([Fe₇MoS₉C]), es tan '
-                    'difícil incluso para las supercomputadoras clásicas más grandes del mundo? Sus átomos '
-                    'de hierro y molibdeno de capa d abierta comparten 54 electrones fuertemente '
-                    'correlacionados en 54 orbitales espaciales (108 espín-orbitales), '
-                    'inmersos en un espacio de Fock de 108 qubits de dimensión 2¹⁰⁸ ≈ 3.2 × 10³² donde la teoría '
-                    'del funcional de la densidad de referencia única y las aproximaciones de '
-                    'cúmulos acoplados colapsan.',
- 'act1_body_es': 'La Estimación de Fase Cuántica (QPE) y la codificación por bloques qubitizada '
-                 'pueden resolver la energía del espacio activo de FeMoCo con precisión química '
-                 '(1.6 mHa = 1 kcal/mol) en tiempo polinomial, pero solo si cada compuerta lógica '
-                 'sobrevive a miles de millones de ciclos de extracción de síndromes sin un solo '
-                 'error lógico de inversión de bit o de fase. La competencia XPRIZE Quantum Applications '
-                 'de 5 millones de dólares (en evaluación de finalistas tras cerrar a nuevos participantes en mayo de 2026) '
-                 'retó a los investigadores a producir estimaciones '
-                 'rigurosas de recursos tolerantes a fallos para problemas de alto impacto '
-                 'ambiental, mientras que el registro abierto Metriq.info y las microbecas continuas de Unitary '
-                 'Foundation impulsan los bancos de pruebas de código abierto construidos sobre el '
-                 'simulador estabilizador de megahertz de Craig Gidney (quantumlib/Stim) y el motor '
-                 'de química cuántica ab-initio de Qiming Sun (pyscf/pyscf).',
+ 'act1_dropcap_es': 'Una planta de fertilizantes fabrica amoníaco al forzar la unión de nitrógeno e hidrógeno cerca de 450 °C y 200 atmósferas. Las bacterias en las raíces del trébol y del frijol hacen la misma reacción a temperatura ambiente, con un cúmulo enzimático llamado FeMoCo. Los químicos quieren saber cómo lo logra, y el cálculo es muy difícil porque 54 de sus electrones actúan en conjunto. En 2026, computadoras convencionales sí alcanzaron precisión química en la energía del estado base de un modelo de FeMoCo muy estudiado; el camino de la reacción es una pregunta más difícil. Una computadora cuántica podría modelar esa química de forma nativa, pero solo si su corrección de errores aguanta miles de millones de pasos. Por eso esta página hace una pregunta práctica: ¿cuántos qubits físicos costaría esa protección?',
+ 'act1_body_es': '¿Por qué FeMoCo ([Fe₇MoS₉C]) es tan difícil para las computadoras clásicas? Sus átomos de hierro y molibdeno de capa d abierta comparten 54 electrones fuertemente correlacionados en 54 orbitales espaciales (108 espín-orbitales), inmersos en un espacio de Fock de 108 qubits de dimensión 2¹⁰⁸ ≈ 3.2 × 10³² donde la teoría del funcional de la densidad de referencia única y las aproximaciones de orden bajo no son confiables. El resultado clásico de 2026 es la estimación de Zhai et al. (DOI 10.1126/sciadv.aeg7106) de la energía del estado base de un modelo de FeMoCo muy estudiado, con precisión química. La Estimación de Fase Cuántica (QPE) y la codificación por bloques qubitizada pueden resolver la energía del espacio activo de FeMoCo con precisión química (1.6 mHa = 1 kcal/mol) en tiempo polinomial, pero solo si cada compuerta lógica sobrevive a miles de millones de ciclos de extracción de síndromes sin un solo error lógico de inversión de bit o de fase. La competencia XPRIZE Quantum Applications de 5 millones de dólares (en evaluación de finalistas; el registro Wildcard cerró en marzo de 2026 y sus finalistas se anunciaron en mayo de 2026) retó a los investigadores a producir estimaciones rigurosas de recursos tolerantes a fallos para problemas de alto impacto ambiental, mientras que el registro abierto Metriq.info y las microbecas continuas de Unitary Foundation impulsan los bancos de pruebas de código abierto construidos sobre el simulador estabilizador de megahertz de Craig Gidney (quantumlib/Stim) y el motor de química cuántica ab-initio de Qiming Sun (pyscf/pyscf).',
  'act1_stakes_es': 'Reemplazar la síntesis industrial de amoníaco Haber–Bosch de alta temperatura por '
                    'fijación catalítica a temperatura ambiente es un objetivo de largo plazo en '
                    'ingeniería química. Las plantas industriales operan cerca de 450 °C y 200 '
@@ -545,16 +428,15 @@ FOLIO = {'slug': 'b02',
                    'superposiciones cuánticas en microsegundos. La corrección topológica mediante '
                    'el código de superficie rotado de Kitaev codifica un qubit lógico sobre una '
                    'cuadrícula de qubits físicos ruidosos. La competencia XPRIZE Quantum '
-                   'Applications de 5 millones de dólares (cerrada a nuevos equipos en mayo de '
+                   'Applications de 5 millones de dólares (el registro Wildcard cerró en marzo de '
                    '2026) y el registro abierto Metriq de Unitary Foundation enmarcan la pregunta '
                    'que este folio ilustra: bajo una ley fenomenológica de escalamiento, ¿cómo '
                    'cambian la tasa de error y la distancia el conteo de qubits físicos? En flujos '
                    'de investigación abiertos, simuladores estabilizadores como Stim y paquetes de '
                    'química cuántica como PySCF anteceden a modelos de recursos como '
                    'P_L ≈ 0.03 (p_phys / p_th)^((d+1)/2).',
- 'pullquote_es': 'Por debajo del umbral del 1% del código de superficie, añadir qubits físicos '
-                 'convierte el ruido cuántico de un enemigo exponencial en un susurro '
-                 'exponencialmente suprimido.',
+ 'pullquote_es': 'En el modelo ilustrativo de esta página, 428,652 qubits físicos bastan para mantener a raya los errores cuando cada compuerta falla una vez cada mil intentos.',
+ 'act1_title_es': 'Acto I — Un horno, una bacteria del suelo y una enzima',
  'act2_intuition_es': 'Un código de superficie plano rotado de distancia impar d dispone 2d² qubits '
                       'físicos sobre un tablero de ajedrez de estabilizadores de cuatro cuerpos '
                       'tipo X y tipo Z. En el régimen sub-umbral (p_phys < p_th ≈ 0.01), un '
@@ -686,8 +568,7 @@ FOLIO = {'slug': 'b02',
               'el script en Python de este folio).',
               'Etapa 2: Contexto de Escalamiento de Umbral (Stim / Modelo de Fowler) — Los '
               'simuladores estabilizadores como Stim muestrean circuitos de síndrome; este script '
-              'evalúa la razón fenomenológica de Fowler et al. (2012) (p_phys / p_th) = 0.10 en '
-              'p_phys = 10⁻³ y p_th = 10⁻².',
+              'evalúa la razón (p_phys / p_th) de la fórmula de Fowler et al. (2012), que vale 0.10 en p_phys = 10⁻³ con el umbral redondeado de esta página, p_th = 10⁻² (el artículo reporta 0.57%).',
               'Etapa 3: Selección de Distancia de Código para Circuitos Profundos — Elige la '
               'distancia impar d = 27 para que el exponente (d+1)/2 = 14 lleve P_L = 0.03 × '
               '10⁻¹⁴ = 3.00 × 10⁻¹⁶ por debajo del techo por ronda de 10⁻¹² de este folio.',
@@ -714,7 +595,7 @@ FOLIO = {'slug': 'b02',
                         'una cifra tomada de Reiher et al. (2017). El script no ejecuta Stim, '
                         'PySCF, PyMatching ni Lean 4.',
                         'Adecuado como ejemplo educativo abierto de estimación de recursos, por ejemplo para el registro Metriq.info de Unitary Foundation.'],
- 't2_t3_open_horizon_es': ['XPRIZE Quantum Applications (bolsa de $5M, cerrado a nuevos equipos en mayo de 2026): '
+ 't2_t3_open_horizon_es': ['XPRIZE Quantum Applications (bolsa de $5M; el registro Wildcard cerró en marzo de 2026): '
                            'Solo los 12 finalistas de Fase I y Wildcard '
                            'continúan en competencia; este folio permanece como estudio de referencia.',
                            'Rutas abiertas vigentes: Postular a las microbecas continuas de Unitary '

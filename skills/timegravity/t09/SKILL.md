@@ -51,7 +51,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left panel: damped ringdown strain `h(t)` for `(2,2,0)` and `(2,2,1)` with interactive sliders for remnant mass `M / M_☉` (`20–100 M_☉`) and spin `χ` (`0.00–0.90`). Right panel: `(f_{220}, τ_{220})` and `(f_{221}, τ_{221})` trajectories in the frequency–damping plane, plus horizon radius `r_+`, area `A`, and Smarr balance.
 - Knockout: replace Kerr with a spin-blind Schwarzschild horizon (`χ = 0` locked); the frequency misses `273 Hz` by `53 Hz` and Smarr's rotational work term fails.
-- Predict before you reveal: whether spinning up a black hole at fixed mass makes itshorizon area larger or smaller, and its fundamental ringdown pitch higher or lower.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

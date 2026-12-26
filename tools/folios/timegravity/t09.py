@@ -99,30 +99,12 @@ PAGE: dict = {
             "continua radial de Leaver fallan, y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the spin slider: if you hold a black hole's mass M fixed and spin it up from χ = 0 to χ = 0.90, what happens to its horizon area A and its fundamental ringdown pitch f₂₂₀?",
-        "q_es": "Antes de mover el deslizador de espín: si mantienes fija la masa M de un agujero negro y aumentas su espín de χ = 0 a χ = 0.90, ¿qué pasa con el área de su horizonte A y su frecuencia fundamental de resonancia f₂₂₀?",
-        "options": [
-            ("Area grows and pitch drops", "El área crece y el tono baja"),
-            ("Area shrinks and pitch rises (it rings faster and longer)", "El área se encoge y el tono sube (resuena más rápido y por más tiempo)"),
-            ("Both stay unchanged because mass is fixed", "Ambos permanecen iguales porque la masa está fija"),
-        ],
-        "answer": 1,
-        "reveal_en": "Area shrinks as 1 + √(1 − χ²) while the co-rotating (ℓ=m=2) frequency rises by 80 % from χ = 0 to χ = 0.90 and its quality factor more than doubles.",
-        "reveal_es": "El área se encoge como 1 + √(1 − χ²) mientras la frecuencia corrotante (ℓ=m=2) sube un 80 % de χ = 0 a χ = 0.90 y su factor de calidad se multiplica por más de dos.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · What gravitational-wave detectors have measured", "es": "I · Lo que han medido los detectores de ondas gravitacionales", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(
             C("MEASURED", [ABBOTT, ABBOTT_GR, ISI21],
-              "When two black holes merge, the remnant settles through a damped sinusoidal ringdown whose fundamental frequency and damping "
-              "time agree with the final Kerr mass and spin inferred from the inspiral: observed in 2015 by the LIGO and Virgo collaborations "
-              "in GW150914 (remnant around 62 M_☉ and χ ≈ 0.68, ringing near 250–275 Hz with a 4 ms decay) and independently reanalysed in "
-              "2021 to test Hawking's area law on the public strain data.",
-              "Cuando dos agujeros negros se fusionan, el remanente se asienta mediante una resonancia sinusoidal amortiguada cuya frecuencia "
-              "fundamental y tiempo de amortiguamiento concuerdan con la masa y el espín finales de Kerr inferidos de la fase espiral: observado "
-              "en 2015 por las colaboraciones LIGO y Virgo en GW150914 (remanente de unas 62 M_☉ y χ ≈ 0.68, resonando cerca de 250–275 Hz con un "
-              "decaimiento de 4 ms) y reanalizado de forma independiente en 2021 para poner a prueba la ley del área de Hawking en los datos públicos de deformación."),
+              "When two black holes merge, the remnant settles through a damped sinusoidal ringdown whose fundamental frequency and damping time agree with the final Kerr mass and spin inferred from the inspiral: observed in 2015 by the twin LIGO detectors and reported by the LIGO and Virgo collaborations in GW150914 (remnant around 62 M_☉ and χ ≈ 0.68, ringing near 250–275 Hz with a 4 ms decay) and independently reanalysed in 2021 to test Hawking\'s area law on the public strain data.",
+              "Cuando dos agujeros negros se fusionan, el remanente se asienta mediante una resonancia sinusoidal amortiguada cuya frecuencia fundamental y tiempo de amortiguamiento concuerdan con la masa y el espín finales de Kerr inferidos de la fase espiral: observado en 2015 por los detectores gemelos de LIGO y reportado por las colaboraciones LIGO y Virgo en GW150914 (remanente de unas 62 M_☉ y χ ≈ 0.68, resonando cerca de 250–275 Hz con un decaimiento de 4 ms) y reanalizado de forma independiente en 2021 para poner a prueba la ley del área de Hawking en los datos públicos de deformación."),
             T(" Those measured merger waveforms anchor the Kerr horizon geometry and quasinormal-mode spectrum derived below.",
               " Esas formas de onda de fusión medidas anclan la geometría del horizonte de Kerr y el espectro de modos cuasinormales derivados abajo."),
         ),
@@ -226,12 +208,8 @@ PAGE: dict = {
               "En 2025 las colaboraciones LIGO, Virgo y KAGRA reportaron GW250114 con relación señal a ruido de red de 80, acotando las "
               "frecuencias de los modos de resonancia posteriores a la fusión dentro del 30 por ciento de la predicción de Kerr y encontrando el "
               "área del horizonte remanente mayor que la suma de las áreas iniciales con alta credibilidad."),
-            T(" Under the track's 24-month rule this 2025 row is capped at SINGLE RESULT, and its area figure is quoted strictly as the "
-              "collaboration's posterior result—never recomputed from median masses. That brings us to the final page of the track: if a "
-              "horizon's area only grows in classical mergers and radiates thermally by Hawking's law, what happens to quantum information when the black hole evaporates?",
-              " Bajo la regla de 24 meses de la serie esta fila de 2025 tiene como tope RESULTADO ÚNICO, y su cifra de área se cita estrictamente "
-              "como el resultado posterior de la colaboración, nunca recalculada a partir de masas medianas. Eso nos lleva a la última página de la "
-              "serie: si el área de un horizonte solo crece en fusiones clásicas y radia térmicamente según la ley de Hawking, ¿qué pasa con la información cuántica cuando el agujero negro se evapora?"),
+            T(" Under the track\'s 24-month rule this 2025 row is capped at SINGLE RESULT, and its area figure is quoted strictly as the collaboration\'s posterior result—never recomputed from median masses. That brings us to the next page of the track: if a horizon\'s area only grows in classical mergers and radiates thermally by Hawking\'s law, what happens to quantum information when the black hole evaporates?",
+              " Bajo la regla de 24 meses de la serie esta fila de 2025 tiene como tope RESULTADO ÚNICO, y su cifra de área se cita estrictamente como el resultado posterior de la colaboración, nunca recalculada a partir de masas medianas. Eso nos lleva a la siguiente página de la serie: si el área de un horizonte solo crece en fusiones clásicas y radia térmicamente según la ley de Hawking, ¿qué pasa con la información cuántica cuando el agujero negro se evapora?"),
         ),
         {"type": "change_box",
          "items": [

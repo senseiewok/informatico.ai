@@ -155,6 +155,12 @@
     text-decoration: none;
     white-space: nowrap;
   }
+  @media (max-width: 980px) {
+    /* One line that scrolls sideways, like the bars on the other articles. */
+    .tg-jump-bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tg-jump-bar::-webkit-scrollbar { display: none; }
+    .tg-jump-pill { flex-shrink: 0; min-height: 2.25rem; }
+  }
   .tg-jump-pill:hover, .tg-jump-pill:focus-visible { background-color: var(--tp-ink); color: var(--tp-vellum); }
 
   .tg-equation {
@@ -245,30 +251,6 @@
   .tg-open-question .tp-kicker { margin-bottom: 0.3rem; }
   .tg-open-question p { margin: 0.3rem 0 0; font-size: 1.2rem; font-weight: 700; }
   .tg-open-question .tg-next { margin-top: 0.5rem; font-size: 0.9rem; font-weight: 400; color: var(--tp-graphite); }
-
-  /* Predict before reveal (pedagogy): a question, three answers, a verdict once the reader commits. */
-  .tg-predict {
-    margin: 0.4rem 0 1rem;
-    padding: 0.8rem 1rem;
-    border: 1px dashed var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-  }
-  .tg-predict-q { margin: 0 0 0.55rem; font-size: 0.95rem; line-height: 1.5; }
-  .tg-predict-kicker {
-    display: inline-block;
-    margin-right: 0.4rem;
-    font-family: var(--font-mono, monospace);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--tp-sienna);
-  }
-  .tg-predict .tp-step-btn[aria-pressed="true"] { background-color: var(--tp-prussian); border-color: var(--tp-prussian); color: var(--tp-vellum); }
-  .tg-predict-verdict { margin: 0.6rem 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--tp-graphite); }
-  .tg-predict-verdict[data-correct="true"] { color: var(--tp-verdigris); }
-  .tg-predict-verdict[data-correct="false"] { color: var(--tp-sienna); }
 
   /* T.02 and T.03 instrument parts */
   .tg-zigzag { stroke: var(--tp-minium); }

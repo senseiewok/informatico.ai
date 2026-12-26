@@ -496,6 +496,8 @@ def run_checks(defect_mode: str = "none") -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows pipes otherwise use a code page without these symbols
     parser = argparse.ArgumentParser(
         description="Verify Folio E.17 time-transformed Fickian chloride diffusion & independent FD-PDE parity."
     )
