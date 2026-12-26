@@ -23,6 +23,10 @@ The way of this place:
 
 May your questions be good, your checks honest, and your exploring full of joy.
 
+## Latest
+
+- [Latest essays, newest first](https://informatico.ai/latest/): Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.
+
 ## Civil Engineering & Construction
 
 - [Civil Engineering & Construction](https://informatico.ai/engineering/): Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.
@@ -155,7 +159,7 @@ May your questions be good, your checks honest, and your exploring full of joy.
 
 ## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)
 
-- [Cross-Scale Essays](https://informatico.ai/essays/): Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
+- [Essays across scales](https://informatico.ai/essays/): Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.
 - [ES.01 The Mesoscopic Floor: From Vacuum to Hydrogels](https://informatico.ai/essays/mesoscopic-floor/): How one thermal bath governs falling diamonds in ultra-high vacuum and hindered nanoparticles in polymer hydrogels across nineteen Knudsen decades.
 - [ES.02 Derived, Not Measured: Six Evidence Labels](https://informatico.ai/essays/derived-not-measured/): Why machine-precision math deduced from a measured law is still not a measurement: six evidence labels, parent provenance, and eight mutation tests.
 - [ES.03 Barriers, Pores, and Autonomous Clocks](https://informatico.ai/essays/barriers-pores-clocks/): How the thermodynamic uncertainty relation, Brinkman porous screening, and Kramers barrier escape govern clocks, stone mortar, and protein pores.

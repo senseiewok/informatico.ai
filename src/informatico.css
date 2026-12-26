@@ -4212,6 +4212,7 @@
     background: none;
     color: var(--tp-graphite);
     min-height: 2.5rem;
+    white-space: nowrap;
     display: inline-flex;
     align-items: center;
   }
@@ -4400,7 +4401,7 @@
     outline: none;
   }
 
-  /* The masthead's seven sections, shown in the dialog wherever the masthead hides them (1279px and below). */
+  /* Every section, shown in the dialog wherever the masthead hides them (1279px and below). */
   .tp-contents-sections {
     display: none;
   }
@@ -8184,6 +8185,103 @@
   }
   .tp-more-item {
     min-width: 0;
+  }
+  /* The newest essays: a strip of four under the cover's hero, and the whole dated list on /latest/. */
+  .tp-newest {
+    margin: 1.6rem 0 1.8rem;
+    padding: 1.2rem 0 1.4rem;
+    border-top: 1px solid var(--tp-rule-strong);
+    border-bottom: 1px solid var(--tp-rule);
+  }
+  .tp-newest-list,
+  .tp-latest-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tp-newest-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+  .tp-latest-item {
+    min-width: 0;
+  }
+  .tp-body a.tp-latest-title {
+    display: inline-block;
+    font-family: var(--font-serif, Georgia, serif);
+    font-size: 1.14rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--tp-ink);
+    text-decoration: none;
+    overflow-wrap: break-word;
+  }
+  .tp-body a.tp-latest-title:hover {
+    text-decoration: underline;
+  }
+  .tp-standfirst + .tp-series-rack-ctas {
+    margin-top: 1.1rem;
+  }
+  .tp-specialists {
+    margin: 2rem 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--tp-rule-strong);
+  }
+  .tp-specialists p {
+    max-width: 72ch;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--tp-graphite);
+  }
+  .tp-latest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.75rem;
+    margin: 0.35rem 0 0;
+    font-family: var(--tp-font-ui, system-ui, sans-serif);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--tp-slate);
+  }
+  .tp-latest-section {
+    font-weight: 600;
+  }
+  .tp-newest-all {
+    margin: 1rem 0 0;
+  }
+  .tp-latest-month {
+    margin: 0 0 2.2rem;
+    max-width: 52rem;
+  }
+  .tp-latest-list .tp-latest-item {
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--tp-rule);
+  }
+  .tp-latest-list .tp-latest-meta {
+    margin: 0;
+  }
+  .tp-latest-head {
+    margin: 0.15rem 0 0;
+  }
+  .tp-body .tp-latest-list a.tp-latest-title {
+    font-size: 1.3rem;
+  }
+  .tp-latest-line {
+    margin: 0.3rem 0 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--tp-graphite);
+  }
+  @media (max-width: 1080px) {
+    .tp-newest-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .tp-newest-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .tp-more-title {
     display: block;
