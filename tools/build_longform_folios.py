@@ -2661,7 +2661,7 @@ def render_pager(rel_res: str, pillar: str, folios: list[dict], active: dict) ->
         f = folios[i]
         es_meta = get_folio_es_meta(f["slug"], f, f["colophon"])
         return next_item(rel_res, f"{pillar}/{f['slug']}/", f["slug"], decf_title(f["title"]), decf_title(es_meta["title_es"]),
-                         ((f.get("longform") or f).get("why_it_matters", ""), es_meta["why_es"]))
+                         (LONGFORM[f["slug"]].get("why_it_matters", ""), es_meta["why_es"]))
 
     return next_nav(section_en=en, section_es=es, index_href=_href(rel_res, pillar + "/"),
                     all_en=f"All {len(folios)} {en} essays", all_es=f"Los {len(folios)} ensayos de {es}",
