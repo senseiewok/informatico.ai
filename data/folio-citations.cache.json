@@ -464,7 +464,7 @@
     "year": 2001
   },
   "doi:10.1007/s002110050002": {
-    "fetched": "2026-11-04",
+    "fetched": "2026-12-26",
     "first_author": "Benamou",
     "found": true,
     "journal": "Numerische Mathematik",
@@ -825,6 +825,14 @@
   },
   "doi:10.1016/j.cell.2019.01.006": {
     "fetched": "2026-11-14",
+    "first_author": "Schiebinger",
+    "found": true,
+    "journal": "Cell",
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "year": 2019
+  },
+  "doi:10.1016/j.cell.2019.02.026": {
+    "fetched": "2026-12-26",
     "first_author": "Schiebinger",
     "found": true,
     "journal": "Cell",
@@ -4264,7 +4272,7 @@
     "year": 1973
   },
   "doi:10.1561/2200000073": {
-    "fetched": "2026-11-07",
+    "fetched": "2026-12-26",
     "first_author": "Peyré",
     "found": true,
     "journal": "Foundations and Trends® in Machine Learning",
@@ -5455,6 +5463,20 @@
     "unclassified": 22,
     "year": 2004
   },
+  "scite:10.1002/cpa.3160440402": {
+    "citing_publications": 2501,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Communications on Pure and Applied Mathematics",
+    "mentioning": 1663,
+    "retracted": false,
+    "supporting": 13,
+    "title": "Polar factorization and monotone rearrangement of vector‐valued functions",
+    "total_smart_citations": 1695,
+    "unclassified": 19,
+    "year": 1991
+  },
   "scite:10.1002/jgt.3190120406": {
     "citing_publications": 85,
     "contrasting": 0,
@@ -5539,6 +5561,20 @@
     "total_smart_citations": 475,
     "unclassified": 1,
     "year": 2010
+  },
+  "scite:10.1006/aima.1997.1634": {
+    "citing_publications": 1385,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Advances in Mathematics",
+    "mentioning": 931,
+    "retracted": false,
+    "supporting": 10,
+    "title": "A Convexity Principle for Interacting Gases",
+    "total_smart_citations": 958,
+    "unclassified": 17,
+    "year": 1997
   },
   "scite:10.1007/978-0-387-74642-5": {
     "citing_publications": 371,
@@ -5715,16 +5751,16 @@
     "year": 2001
   },
   "scite:10.1007/s002110050002": {
-    "citing_publications": 2137,
+    "citing_publications": 2593,
     "contrasting": 0,
-    "fetched": "2026-11-22",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Numerische Mathematik",
-    "mentioning": 2121,
+    "mentioning": 2196,
     "retracted": false,
-    "supporting": 19,
+    "supporting": 21,
     "title": "A computational fluid mechanics solution to the Monge-Kantorovich mass transfer problem",
-    "total_smart_citations": 2146,
+    "total_smart_citations": 2223,
     "unclassified": 6,
     "year": 2000
   },
@@ -6026,6 +6062,34 @@
     "unclassified": 0,
     "year": 2017
   },
+  "scite:10.1016/j.cell.2019.01.006": {
+    "citing_publications": 1504,
+    "contrasting": 2,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cell",
+    "mentioning": 1415,
+    "retracted": false,
+    "supporting": 25,
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "total_smart_citations": 1442,
+    "unclassified": 0,
+    "year": 2019
+  },
+  "scite:10.1016/j.cell.2019.02.026": {
+    "citing_publications": 250,
+    "contrasting": 1,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cell",
+    "mentioning": 241,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming",
+    "total_smart_citations": 246,
+    "unclassified": 0,
+    "year": 2019
+  },
   "scite:10.1016/j.cemconcomp.2015.11.002": {
     "citing_publications": 154,
     "contrasting": 0,
@@ -6190,6 +6254,20 @@
     "total_smart_citations": 19,
     "unclassified": 0,
     "year": 2021
+  },
+  "scite:10.1016/j.exmath.2018.01.002": {
+    "citing_publications": 603,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Expositiones Mathematicae",
+    "mentioning": 424,
+    "retracted": false,
+    "supporting": 5,
+    "title": "On the Bures–Wasserstein distance between positive definite matrices",
+    "total_smart_citations": 429,
+    "unclassified": 0,
+    "year": 2019
   },
   "scite:10.1016/j.ijmecsci.2009.05.003": {
     "citing_publications": 118,
@@ -6645,6 +6723,34 @@
     "supporting": 0,
     "total_smart_citations": 5,
     "unclassified": 0
+  },
+  "scite:10.1038/s41586-018-0393-7": {
+    "citing_publications": 1506,
+    "contrasting": 6,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Nature",
+    "mentioning": 1661,
+    "retracted": false,
+    "supporting": 99,
+    "title": "A revised airway epithelial hierarchy includes CFTR-expressing ionocytes",
+    "total_smart_citations": 1772,
+    "unclassified": 6,
+    "year": 2018
+  },
+  "scite:10.1038/s41586-018-0394-6": {
+    "citing_publications": 1370,
+    "contrasting": 10,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Nature",
+    "mentioning": 1167,
+    "retracted": false,
+    "supporting": 74,
+    "title": "A single-cell atlas of the airway epithelium reveals the CFTR-rich pulmonary ionocyte",
+    "total_smart_citations": 1255,
+    "unclassified": 4,
+    "year": 2018
   },
   "scite:10.1038/s41586-019-1241-0": {
     "citing_publications": 514,
@@ -7202,6 +7308,20 @@
     "supporting": 0,
     "total_smart_citations": 4,
     "unclassified": 0
+  },
+  "scite:10.1081/pde-100002243": {
+    "citing_publications": 2245,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Communications in Partial Differential Equations",
+    "mentioning": 1811,
+    "retracted": false,
+    "supporting": 19,
+    "title": "The Geometry of Dissipative Evolution Equations: The Porous Medium Equation",
+    "total_smart_citations": 1846,
+    "unclassified": 16,
+    "year": 2001
   },
   "scite:10.1086/148307": {
     "citing_publications": 2869,
@@ -8861,7 +8981,7 @@
   "scite:10.1162/qss_a_00146": {
     "citing_publications": 261,
     "contrasting": 0,
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Quantitative Science Studies",
     "mentioning": 88,
@@ -9034,6 +9154,20 @@
     "total_smart_citations": 16,
     "unclassified": 0,
     "year": 1989
+  },
+  "scite:10.1561/2200000073": {
+    "citing_publications": 5386,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Foundations and Trends® in Machine Learning",
+    "mentioning": 2727,
+    "retracted": false,
+    "supporting": 4,
+    "title": "Computational Optimal Transport with Applications to Data Sciences",
+    "total_smart_citations": 2735,
+    "unclassified": 4,
+    "year": 2019
   },
   "scite:10.1680/geot.1993.43.2.315": {
     "citing_publications": 575,

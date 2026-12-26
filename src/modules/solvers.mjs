@@ -2805,7 +2805,7 @@ export function initPlateSolvers(scope = document) {
 
       // Slider labels in the folio's own units. For these folios the readouts are the essay's stated values;
       // the lab does not model them, so it only updates the labels.
-      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m09: ["t = ", "ε = "], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
+      const LABEL_UNITS = { m05: ["k_aux = ", "α = "], m06: ["d_poly = ", "α = "], m07: [" kW", " modes"], m10: [" nm", "σ = "], m12: ["moves = ", "kernels = "], m19: ["k = ", "η = "] };
       const decimals = (el) => ((el.step || "1").split(".")[1] || "").length;
       const fmt = (el, unit) => {
         const v = parseFloat(el.value).toFixed(decimals(el));
@@ -3366,6 +3366,165 @@ export function initPlateSolvers(scope = document) {
           metWave.setAttribute("stroke-width", fmtHalfUp(sw, 2));
         }
         syncSvgStageTelemetry("m08", `T = ${tK} K · ${r0} · ${signPrefix}${hueAbsStr}° · Δs_met = ${dsMetStr}`);
+        return;
+      }
+
+      if (slug === "m09") {
+        // Folio M.09: 1D Gaussian Bures-Wasserstein McCann geodesic & 4-bin [0,1] log-domain Sinkhorn scaling
+        // (parity with skills/math/m09/verify_m09_wasserstein_sinkhorn.py).
+        const tGeo = Math.max(0.0, Math.min(1.0, Math.round((Number.isFinite(p0) ? p0 : 0.5) * 100) / 100));
+        const epsReg = Math.max(0.01, Math.min(0.5, Math.round((Number.isFinite(p1) ? p1 : 0.05) * 100) / 100));
+        const fmtHalfUp = (val, dec) => {
+          const factor = Math.pow(10, dec);
+          const absScaled = Math.floor(Math.abs(val) * factor + 0.5 + 1e-12) / factor;
+          const signed = val < 0 && absScaled > 0 ? -absScaled : absScaled;
+          return signed.toFixed(dec);
+        };
+        const docLang = ((document.documentElement && document.documentElement.getAttribute("lang")) || "").toLowerCase();
+        const isEs = docLang.startsWith("es");
+
+        const tStr = fmtHalfUp(tGeo, 2);
+        const epsStr = fmtHalfUp(epsReg, 2);
+        if (pLabel) pLabel.textContent = `t = ${tStr}`;
+        if (cLabel) cLabel.textContent = `ε = ${epsStr}`;
+        if (inlineP) {
+          inlineP.textContent = `t = ${tStr}`;
+          inlineP.setAttribute("aria-valuenow", tStr);
+          inlineP.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Tiempo de transporte geodésico de McCann t igual a ${tStr}`
+              : `McCann geodesic transport time t equal to ${tStr}`
+          );
+        }
+
+        const m0 = -1.05;
+        const s0 = 0.83;
+        const m1 = 1.05;
+        const s1 = 1.47;
+        const dm = m1 - m0;
+        const ds = s1 - s0;
+        const w2SqTotal = dm * dm + ds * ds;
+        const mT = (1.0 - tGeo) * m0 + tGeo * m1;
+        const sT = (1.0 - tGeo) * s0 + tGeo * s1;
+        const w2Sq0t = Math.pow(mT - m0, 2) + Math.pow(sT - s0, 2);
+        const sMixT = Math.sqrt((1.0 - tGeo) * s0 * s0 + tGeo * s1 * s1 + tGeo * (1.0 - tGeo) * dm * dm);
+
+        const mu0 = [0.15, 0.35, 0.35, 0.15];
+        const mu1 = [0.10, 0.25, 0.40, 0.25];
+        const logMu0 = mu0.map((w) => Math.log(w));
+        const logMu1 = mu1.map((w) => Math.log(w));
+        const cost = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => Math.pow((i - j) / 3.0, 2)));
+        const lse = (arr) => {
+          let mx = arr[0];
+          for (let k = 1; k < arr.length; k += 1) if (arr[k] > mx) mx = arr[k];
+          let s = 0.0;
+          for (let k = 0; k < arr.length; k += 1) s += Math.exp(arr[k] - mx);
+          return mx + Math.log(s);
+        };
+        const fDual = [0.0, 0.0, 0.0, 0.0];
+        const gDual = [0.0, 0.0, 0.0, 0.0];
+        let pi = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+        let iters = 0;
+        for (let it = 1; it <= 300; it += 1) {
+          for (let i = 0; i < 4; i += 1) {
+            fDual[i] = epsReg * logMu0[i] - epsReg * lse([0, 1, 2, 3].map((j) => (gDual[j] - cost[i][j]) / epsReg));
+          }
+          for (let j = 0; j < 4; j += 1) {
+            gDual[j] = epsReg * logMu1[j] - epsReg * lse([0, 1, 2, 3].map((i) => (fDual[i] - cost[i][j]) / epsReg));
+          }
+          pi = [0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => Math.exp((fDual[i] + gDual[j] - cost[i][j]) / epsReg)));
+          let rowErr = 0.0;
+          let colErr = 0.0;
+          for (let i = 0; i < 4; i += 1) {
+            rowErr += Math.abs(pi[i][0] + pi[i][1] + pi[i][2] + pi[i][3] - mu0[i]);
+            colErr += Math.abs(pi[0][i] + pi[1][i] + pi[2][i] + pi[3][i] - mu1[i]);
+          }
+          iters = it;
+          if (Math.max(rowErr, colErr) < 1e-12) break;
+        }
+        let entCost = 0.0;
+        for (let i = 0; i < 4; i += 1) {
+          for (let j = 0; j < 4; j += 1) entCost += pi[i][j] * cost[i][j];
+        }
+        const exactLp = 1.0 / 30.0;
+        const bias = Math.max(0.0, entCost - exactLp);
+
+        const w2FullStr = fmtHalfUp(w2SqTotal, 2);
+        const w20tStr = fmtHalfUp(w2Sq0t, 2);
+        const mtStr = fmtHalfUp(mT, 2);
+        const stStr = fmtHalfUp(sT, 2);
+        const smixStr = fmtHalfUp(sMixT, 2);
+        const costStr = fmtHalfUp(entCost, 4);
+        const biasStr = fmtHalfUp(bias, 4);
+
+        let regText = "";
+        if (epsReg <= 0.02) {
+          regText = isEs
+            ? "ACOPLAMIENTO DE BAJO DESENFOQUE (sesgo < 10⁻⁴, modelo 1D y 4 nodos)"
+            : "LOW-BLUR COUPLING (bias < 10⁻⁴, 1D Gaussian & 4-bin model)";
+        } else if (epsReg <= 0.15) {
+          regText = isEs
+            ? "SUAVIZADO ENTRÓPICO MODERADO (sesgo O(ε), modelo 1D y 4 nodos)"
+            : "MODERATE ENTROPIC SMOOTHING (O(ε) bias, 1D Gaussian & 4-bin model)";
+        } else {
+          regText = isEs
+            ? "DIFUSIÓN ENTRÓPICA AMPLIA (alto sesgo O(ε), modelo 1D y 4 nodos)"
+            : "DIFFUSE ENTROPIC SPREAD (high O(ε) blur, 1D Gaussian & 4-bin model)";
+        }
+
+        const r0 = isEs
+          ? `W_2²(0→${tStr}) = ${w20tStr} (total W_2² = ${w2FullStr}, modelo)`
+          : `W_2²(0→${tStr}) = ${w20tStr} (full W_2² = ${w2FullStr}, model)`;
+        const r1 = isEs
+          ? `m_${tStr} = ${mtStr} · σ_${tStr} = ${stStr} (mezcla σ = ${smixStr}, modelo)`
+          : `m_${tStr} = ${mtStr} · σ_${tStr} = ${stStr} (mixture σ = ${smixStr}, model)`;
+        const r2 = isEs
+          ? `${iters} pasos en ε = ${epsStr} (⟨C,π_ε⟩ = ${costStr}, sesgo +${biasStr}, modelo)`
+          : `${iters} steps at ε = ${epsStr} (⟨C,π_ε⟩ = ${costStr}, bias +${biasStr}, model)`;
+
+        if (barrierOut) barrierOut.textContent = r0;
+        if (fluxOut) fluxOut.textContent = r1;
+        if (ethOut) ethOut.textContent = r2;
+        if (qedOut) qedOut.textContent = regText;
+        if (qedBox) qedBox.setAttribute("data-alert", "false");
+
+        const packet = document.getElementById("tp-m09-geodesic-packet");
+        if (packet) {
+          const xc = 95.0 + 200.0 * tGeo;
+          const hw = 36.0 * sT;
+          const yCtrl = 185.0 - 108.0 / sT;
+          packet.setAttribute(
+            "d",
+            `M ${fmtHalfUp(xc - hw, 1)} 185.0 Q ${fmtHalfUp(xc, 1)} ${fmtHalfUp(yCtrl, 1)} ${fmtHalfUp(xc + hw, 1)} 185.0`
+          );
+        }
+        const mapCurve = document.getElementById("tp-m09-map-curve");
+        if (mapCurve) {
+          const sw = 2.4 + 8.0 * epsReg;
+          mapCurve.setAttribute("stroke-width", fmtHalfUp(sw, 2));
+        }
+        const opDot = document.getElementById("tp-m09-op-dot");
+        if (opDot) {
+          const omt = 1.0 - tGeo;
+          const bx = omt * omt * 390.0 + 2.0 * omt * tGeo * 507.5 + tGeo * tGeo * 625.0;
+          const by = omt * omt * 172.0 + 2.0 * omt * tGeo * 112.0 + tGeo * tGeo * 52.0;
+          opDot.setAttribute("cx", fmtHalfUp(bx, 1));
+          opDot.setAttribute("cy", fmtHalfUp(by, 1));
+        }
+        const w2Text = document.getElementById("tp-m09-svg-w2-text");
+        if (w2Text) {
+          w2Text.textContent = isEs
+            ? `W₂²(0→${tStr}) = ${w20tStr} (total ${w2FullStr}) · m_t = ${mtStr}, σ_t = ${stStr}`
+            : `W₂²(0→${tStr}) = ${w20tStr} (full ${w2FullStr}) · m_t = ${mtStr}, σ_t = ${stStr}`;
+        }
+        const skText = document.getElementById("tp-m09-sinkhorn-text");
+        if (skText) {
+          skText.textContent = isEs
+            ? `Log-Sinkhorn (4 nodos): ε = ${epsStr} · ${iters} pasos · sesgo +${biasStr}`
+            : `4-Bin Log-Sinkhorn: ε = ${epsStr} · ${iters} steps · bias +${biasStr}`;
+        }
+        syncSvgStageTelemetry("m09", `${r0} · ${r2}`);
         return;
       }
 
@@ -3945,7 +4104,13 @@ export function initPlateSolvers(scope = document) {
     };
     mathPrimeInput.addEventListener("input", updateMath);
     mathClauseInput.addEventListener("input", updateMath);
-    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("tp-lang-change", () => {
+        const active = getActiveSlug() || "m01";
+        if (active === "m08" || active === "m09") updateMath();
+      });
+    }
+    if ((getActiveSlug() || "m01") === "m01" || getActiveSlug() === "m02" || getActiveSlug() === "m03" || getActiveSlug() === "m04" || getActiveSlug() === "m07" || getActiveSlug() === "m08" || getActiveSlug() === "m09" || getActiveSlug() === "m11" || getActiveSlug() === "m13" || getActiveSlug() === "m14" || getActiveSlug() === "m15" || getActiveSlug() === "m16" || getActiveSlug() === "m17" || getActiveSlug() === "m18") updateMath();
   }
 
   // 5. Engineering Stokes-Brinkman (E.01), Acoustic Metamaterials (E.03) & Enthalpy Cores (E.04)

@@ -1350,12 +1350,12 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                         'específico.',
                             'step1_label_en': 'Step 1 · Full Example (Total Effort)',
                             'step1_label_es': 'Paso 1 · Ejemplo Completo (Esfuerzo Total)',
-                            'step1_body_en': 'For the illustrative Gaussian pair, the total squared distance '
-                                             'W₂² is fixed at 4.82. This represents the minimum kinetic '
-                                             'energy required to transform μ₀ into μ₁.',
-                            'step1_body_es': 'Para el par de Gaussianas ilustrativas, la distancia cuadrada '
-                                             'total W₂² es fija en 4.82. Esto representa la energía cinética '
-                                             'mínima requerida para transformar μ₀ en μ₁.',
+                            'step1_body_en': 'For the model Gaussian pair N(−1.05, 0.83²) and N(1.05, 1.47²), the '
+                                             'full squared distance W₂² equals 2.10² + 0.64² = 4.8196 (≈ 4.82), '
+                                             'twice the minimum fluid kinetic action ½W₂² transforming μ₀ into μ₁.',
+                            'step1_body_es': 'Para el par gaussiano del modelo N(−1.05, 0.83²) y N(1.05, 1.47²), '
+                                             'la distancia cuadrada total W₂² es 2.10² + 0.64² = 4.8196 (≈ 4.82), '
+                                             'el doble de la acción cinética mínima ½W₂² que transforma μ₀ en μ₁.',
                             'step2_label_en': 'Step 2 · Your Turn, With Help (Midpoint State)',
                             'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Estado Medio)',
                             'step2_body_en': 'At the midpoint of the McCann geodesic (t = 0.50), the model '

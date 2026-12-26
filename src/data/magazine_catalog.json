@@ -7104,18 +7104,20 @@
         ],
         "lineage_mode": "TRIAD_SYNTHESIS · Synthesizes M.04 PFR Entropic Distance, M.07 Pontryagin Control & M.08 Riemannian Geodesics",
         "title": "Monge–Kantorovich Optimal Transport, Benamou–Brenier Wasserstein-2 Geodesic Fluid Dynamics, Sinkhorn Entropic Regularization & Flow Matching",
-        "subtitle": "Synthesizing Folios M.04, M.07, and M.08: how Jean-David Benamou and Yann Brenier recast quadratic Wasserstein-2 optimal transport as a pressureless fluid flow of least kinetic energy. Numerical readouts shown here are fixed illustrative model values.",
+        "subtitle": "Synthesizing Folios M.04, M.07, and M.08: how Jean-David Benamou and Yann Brenier recast quadratic Wasserstein-2 optimal transport as a pressureless fluid flow of least kinetic energy. Under the stated assumptions, numbers are 1D and 4-bin model values.",
         "date_published": "2026-11-03",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "OPTIMAL TRANSPORT · REV 1.1",
-        "primary_kernel": "tools/discovery/frontier_ai_math_catalog.py",
+        "primary_kernel": "skills/math/m09/verify_m09_wasserstein_sinkhorn.py",
+        "kernel_verdict": "Checked against stdlib Bures–Wasserstein & log-Sinkhorn script",
+        "kernel_verdict_es": "Comprobado con el script stdlib Bures–Wasserstein y log-Sinkhorn",
         "governing_law": "W_2²(μ_0, μ_1) = inf ∫_0^1 ∫ ρ|v|² dx dt · ∂_t ρ + ∇·(ρ∇ψ) = 0 · ∂_t ψ + ½|∇ψ|² = 0",
         "governing_law_latex": "W_2^2(\\mu_0,\\mu_1) = \\inf \\int_0^1 \\int \\rho |v|^2\\,dx\\,dt, \\\\ \\partial_t \\rho + \\nabla \\cdot (\\rho \\nabla \\psi) = 0, \\quad \\partial_t \\psi + \\frac{1}{2}|\\nabla \\psi|^2 = 0",
         "colophon": {
           "identifier": "M.09 · Benamou–Brenier Wasserstein-2 Optimal Transport",
-          "kernels": "Benamou–Brenier Continuity & HJB · Brenier Convex Potential ∇Φ · Sinkhorn Scaling",
-          "benchmarks": "Illustrative 1D Gaussians: W_2² = 4.82 · t = 0.50 (σ = 1.15) · ε = 0.05 (18 steps)",
+          "kernels": "Benamou–Brenier Continuity & HJB · Bures–Wasserstein 1D · Log-Domain Sinkhorn Scaling",
+          "benchmarks": "1D Gaussians N(−1.05, 0.83²)→N(1.05, 1.47²): W_2² = 4.82 · t = 0.50 (σ = 1.15) · 4-bin Sinkhorn ε = 0.05 (96 steps)",
           "bridge": "Synthesizes M.04/M.07/M.08 · Waddington-OT trajectory inference (Schiebinger et al. 2019) as a method reference"
         },
         "sliders": [
@@ -7140,30 +7142,30 @@
           "Stage 1 (Kantorovich Couplings): Relaxes Monge maps T_# μ_0 = μ_1 into a linear program over couplings π ∈ Π(μ_0, μ_1) when discrete mass splits (DOI 10.1561/2200000073).",
           "Stage 2 (Brenier Polar Factorization, DOI 10.1002/cpa.3160440402): When μ_0, μ_1 ∈ P_2(ℝ^d) and μ_0 vanishes on Lebesgue-null sets, T(x) = ∇Φ(x) = x + ∇ψ_0(x) for convex Φ.",
           "Stage 3 (Benamou–Brenier Geodesic, DOI 10.1007/s002110050002): Minimizing ½∬ ρ|v|² dx dt = ½W_2² under ∂_t ρ + ∇·(ρv) = 0 gives v = ∇ψ and ∂_t ψ + ½|∇ψ|² = 0 (DOI 10.1006/aima.1997.1634).",
-          "Stage 4 (Sinkhorn Scaling, arXiv:1306.0895): Penalty ε KL(π || μ_0⊗μ_1) gives π_ij = u_i K_ij v_j with K_ij = exp(−||x_i − y_j||² / ε) and O(ε) bias (18 steps fixed illustrative)."
+          "Stage 4 (Log-Sinkhorn Scaling, arXiv:1306.0895): Penalty ε KL(π || μ_0⊗μ_1) on the 4-bin [0, 1] grid (LP cost 1/30) converges in 96 steps at ε = 0.05 with bias +0.0029."
         ],
         "readouts": [
           {
             "label": "Squared Wasserstein Distance (W_2², model)",
-            "value": "4.82 (fixed illustrative Gaussian pair)"
+            "value": "W_2²(0→0.50) = 1.20 (full W_2² = 4.82, model)"
           },
           {
-            "label": "Midpoint Mean & Spread (t = 0.50, model)",
-            "value": "μ_0.5 = 0.00 · σ_0.5 = 1.15 (fixed illustrative)"
+            "label": "McCann Geodesic State (m_t, σ_t, model)",
+            "value": "m_0.50 = 0.00 · σ_0.50 = 1.15 (mixture σ = 1.59, model)"
           },
           {
-            "label": "Sinkhorn Scaling Step Count (model)",
-            "value": "18 steps at ε = 0.05 (fixed illustrative)"
+            "label": "Log-Sinkhorn Scaling (4-bin grid, model)",
+            "value": "96 steps at ε = 0.05 (⟨C,π_ε⟩ = 0.0362, bias +0.0029, model)"
           },
           {
-            "label": "Model Geometry",
-            "value": "Benamou–Brenier geodesic (teaching model, not a solver)"
+            "label": "Transport Regime (model)",
+            "value": "MODERATE ENTROPIC SMOOTHING (O(ε) bias, 1D Gaussian & 4-bin model)"
           }
         ],
         "spec_plate": {
           "division": "APPLIED MATHEMATICS & OPTIMAL TRANSPORT · TEACHING STUDY",
           "title": "Benamou–Brenier Fluid Geodesic & Entropic Sinkhorn Study",
-          "body": "Teaching study pairing Monge–Kantorovich couplings, Benamou–Brenier continuity and Hamilton–Jacobi equations, 1D Gaussian displacement interpolation, and Sinkhorn scaling under stated assumptions. No solver runs here; readouts are fixed illustrative text.",
+          "body": "Teaching study under the stated assumptions pairing 1D Gaussian displacement interpolation with a simulated 4-bin log-Sinkhorn solver (bias caveat). Cited studies are not re-run or verified here.",
           "meta": "Cited, not reproduced: Brenier 1991 (DOI 10.1002/cpa.3160440402) · Benamou & Brenier 2000 (DOI 10.1007/s002110050002) · Peyré & Cuturi 2019 (DOI 10.1561/2200000073)"
         },
         "sidenote_1": {
@@ -7179,17 +7181,17 @@
           "name": "wasserstein-optimal-transport-benamou-brenier",
           "description": "AI-agnostic optimal-transport skill for Monge-Kantorovich couplings, Brenier polar factorization, Benamou-Brenier Wasserstein-2 fluid geodesics, Bures-Wasserstein Gaussian displacement interpolation, and entropic Sinkhorn scaling.",
           "rules": [
-            "Relate W_2^2(mu_0, mu_1) = inf int_0^1 int rho |v|^2 dx dt under d_t rho + nabla.(rho v) = 0 to kinetic saddle point (1/2) W_2^2 = inf int_0^1 int (1/2) rho |v|^2 dx dt, giving v = nabla psi and d_t psi + (1/2)|nabla psi|^2 = 0 (DOI 10.1007/s002110050002).",
-            "Check that mu_0 vanishes on Lebesgue-null sets before asserting T = nabla Phi (DOI 10.1002/cpa.3160440402), and interpolate both mean m_t = (1-t)m_0 + t m_1 and covariance along McCann paths (DOI 10.1006/aima.1997.1634; DOI 10.1016/j.exmath.2018.01.002).",
-            "Stabilize Sinkhorn scaling pi_ij = u_i exp(-c_ij / epsilon) v_j in the log domain for small epsilon > 0, note its O(epsilon) bias (arXiv:1306.0895), and state when readouts are fixed illustrative values."
+            "Relate W_2^2(mu_0, mu_1) = inf int_0^1 int rho |v|^2 dx dt under d_t rho + nabla.(rho v) = 0 to kinetic action (1/2) W_2^2 = inf int_0^1 int (1/2) rho |v|^2 dx dt, giving v = nabla psi and d_t psi + (1/2)|nabla psi|^2 = 0 (DOI 10.1007/s002110050002).",
+            "Check that mu_0 vanishes on Lebesgue-null sets before asserting T = nabla Phi (DOI 10.1002/cpa.3160440402), and interpolate both mean m_t = (1-t)m_0 + t m_1 and spread along 1D McCann paths (DOI 10.1006/aima.1997.1634; DOI 10.1016/j.exmath.2018.01.002).",
+            "Under the stated assumptions, stabilize Sinkhorn updates in the log domain for small epsilon > 0, check L1 marginal error against 1e-12 with its O(epsilon) bias caveat, and keep simulated 4-bin counts distinct from high-D data (arXiv:1306.0895)."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. W_2² = 4.82, σ_t = 1.15 and the 18 Sinkhorn steps are now labeled as illustrative values (the Gaussian parameters behind them are not stated), and the 'QED PASS' verdict is withdrawn. The claims that optimal transport has reconstructed basal-to-ionocyte trajectories and that flow matching designs lipid nanoparticles are withdrawn; the bridge now describes a possible analysis, sourced to Schiebinger et al. 2019 and the 2018 ionocyte papers. The invented 1781 scene is trimmed.",
-            "opus": "Review: all DOIs checked in Crossref and the Scite index on 2026-11-14. Added Schiebinger et al. 2019 (DOI 10.1016/j.cell.2019.01.006), Montoro et al. 2018 (DOI 10.1038/s41586-018-0393-7) and Plasschaert et al. 2018 (DOI 10.1038/s41586-018-0394-6)."
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision. W_2² = 4.82, σ_t = 1.15 and Sinkhorn counts are labeled as model values, and the 'QED PASS' verdict is withdrawn. The claims that optimal transport has reconstructed basal-to-ionocyte trajectories and that flow matching designs lipid nanoparticles are withdrawn; the bridge now describes a possible analysis, sourced to Schiebinger et al. 2019 and the 2018 ionocyte papers. The invented 1781 scene is trimmed.",
+            "opus": "Review: DOIs checked in Crossref and Scite on 2026-11-14 (refreshed 2026-12-26 with stdlib 1D & 4-bin verifier). Added Schiebinger et al. 2019 (DOI 10.1016/j.cell.2019.01.006), Montoro et al. 2018 (DOI 10.1038/s41586-018-0393-7) and Plasschaert et al. 2018 (DOI 10.1038/s41586-018-0394-6)."
           },
           {
             "edition": "REV 1.0",
@@ -7200,17 +7202,19 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "19 MIN READ",
-        "word_count": "4,550 WORDS",
+        "reading_time": "18 MIN READ",
+        "word_count": "4,350 WORDS",
         "scite": {
           "doi": "10.1007/s002110050002",
-          "fetched_on": "2026-11-22",
-          "citing_publications": 2137,
-          "supporting": 19,
-          "mentioning": 2121,
+          "fetched_on": "2026-12-26",
+          "citing_publications": 2593,
+          "total_smart_citations": 2223,
+          "supporting": 21,
+          "mentioning": 2196,
           "contrasting": 0,
+          "unclassified": 6,
           "retracted": false,
-          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-11-22]: 0 retractions; 2,137 citing publications (19 supporting, 2,121 mentioning, 0 contrasting citation statements) for Benamou & Brenier 2000 (DOI 10.1007/s002110050002). Counts describe that paper, not this folio."
+          "summary": "Scite index [observed: Scite ML citation classification, accessed 2026-12-26]: 0 retractions; 2,593 citing publications and 2,223 classified citation statements (21 supporting, 2,196 mentioning, 0 contrasting, 6 unclassified) for Benamou & Brenier 2000 (DOI 10.1007/s002110050002). Counts describe that paper, not this folio."
         },
         "headline": "Sliding each grain of sand along a straight path",
         "headline_es": "Deslizar cada grano de arena en línea recta"
