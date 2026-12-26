@@ -5,6 +5,7 @@ One list feeds both: every essay with its own publication date, newest first. Th
 first published, never the day it was last revised, so an old essay with a fix does not come back as new."""
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -41,6 +42,7 @@ def _row(slug: str, path: str, date: str, title: tuple[str, str], seo: tuple, se
             "line_en": seo[1], "line_es": seo[3], "section": section, "png": png}
 
 
+PLATES_DIR = B.ROOT / "src" / "plates"
 CLASSIC_PLATES = {"golf-gti": "cc01", "sagrada-familia": "cc02", "mini-jcw": "cc03"}
 
 
@@ -93,6 +95,11 @@ def _picture(row: dict, rel_res: str) -> str:
     else:
         return ""
     img = f'<img class="tp-latest-img" src="{src}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+    thumb = PLATES_DIR / f"{row['png']}-560.avif" if row["png"] else None
+    if thumb and thumb.is_file():  # a drawn PNG plate: its small copy, made by tools/build_plate_variants.py --thumbs
+        sha = hashlib.sha256(thumb.read_bytes()).hexdigest()[:8]
+        return (f'<span class="tp-latest-pic"><picture><source type="image/avif" srcset="{rel_res}/plates/{thumb.name}?v={sha} 560w" sizes="(min-width: 981px) 280px, 104px">'
+                f"{img}</picture></span>")
     return f'<span class="tp-latest-pic">{B.picturize_plates(img)}</span>'
 
 

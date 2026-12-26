@@ -92,13 +92,73 @@ def variant_problems(slug: str, directory: Path = PLATES) -> list[str]:
     return problems
 
 
+# Small copies of the drawn PNG plates for the Latest page, where each is shown 104 to 280 px wide.
+THUMB_WIDTH = 560
+THUMB_CEILING_KB = 30
+THUMB_LEDGER = ROOT / "data" / "plate-thumbs.json"
+
+
+def thumb_masters(directory: Path = PLATES) -> list[Path]:
+    return sorted([*directory.glob("essay*.png"), *directory.glob("cc0*.png")])
+
+
+def thumb_path(slug: str, directory: Path = PLATES) -> Path:
+    return directory / f"{slug}-{THUMB_WIDTH}.avif"
+
+
+def _sha8(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+
+def thumb_problems(directory: Path = PLATES, ledger: Path = THUMB_LEDGER) -> list[str]:
+    """A thumb that is missing, too heavy, or made from an older drawing than the one on disk."""
+    import json
+
+    made = json.loads(ledger.read_text(encoding="utf-8")) if ledger.is_file() else {}
+    out = []
+    for master in thumb_masters(directory):
+        t = thumb_path(master.stem, directory)
+        if not t.is_file():
+            out.append(f"{t.name}: missing")
+        elif t.stat().st_size > THUMB_CEILING_KB * 1024:
+            out.append(f"{t.name}: over the {THUMB_CEILING_KB} KB ceiling")
+        elif made.get(master.stem) != _sha8(master):
+            out.append(f"{t.name}: made from an older {master.name}")
+    return out
+
+
+def write_thumbs(directory: Path = PLATES, ledger: Path = THUMB_LEDGER) -> int:
+    import json
+    from PIL import Image
+
+    made = {}
+    for master in thumb_masters(directory):
+        with Image.open(master) as im:
+            im = im.convert("RGB").resize((THUMB_WIDTH, round(THUMB_WIDTH * im.height / im.width)), Image.LANCZOS)
+            for quality in range(START_QUALITY, MIN_QUALITY - 1, -4):
+                buf = io.BytesIO()
+                im.save(buf, "AVIF", quality=quality, speed=SPEED)
+                if buf.tell() <= THUMB_CEILING_KB * 1024:
+                    break
+        thumb_path(master.stem, directory).write_bytes(buf.getvalue())
+        made[master.stem] = _sha8(master)
+    ledger.write_text(json.dumps(made, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return len(made)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--write", action="store_true")
+    mode.add_argument("--thumbs", action="store_true", help="(re)make the small copies of the drawn PNG plates")
     ap.add_argument("--dir", type=Path, default=PLATES)
     args = ap.parse_args(argv)
+    if args.thumbs:
+        print(f"PASS: wrote {write_thumbs(args.dir)} thumbs")
+        return 0
 
     bad = 0
     totals = {w: 0 for w in WIDTHS}

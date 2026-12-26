@@ -32,8 +32,21 @@ class OneLeftEdgeTests(unittest.TestCase):
     def test_one_section_mark_script_and_no_scroll_takeover(self) -> None:
         js = (ROOT / "src" / "modules" / "theme-plate.mjs").read_text(encoding="utf-8")
         self.assertIn('"aria-current", "location"', js)
-        self.assertNotRegex(js, r"scrollIntoView|scrollTo\(|preventDefault\(\).{0,80}wheel")
+        self.assertNotRegex(js, r"scrollTo\(|scrollBy\(|preventDefault\(\).{0,80}wheel")
+        # One jump is allowed: the browser's own jump to a #link, repeated once after the page has loaded.
+        self.assertEqual(js.count("scrollIntoView"), 1)
+        self.assertIn('behavior: "instant"', js)
+        self.assertIn("if (touched) return;", js)
         self.assertNotIn("scroll-snap-type", MAGAZINE)
+
+    def test_the_drawn_plates_on_latest_have_fresh_small_copies(self) -> None:
+        import sys
+        sys.path.insert(0, str(ROOT / "tools"))
+        import build_plate_variants
+        self.assertEqual(build_plate_variants.thumb_problems(), [], "run: python tools/build_plate_variants.py --thumbs")
+        latest = (ROOT / "src" / "latest" / "index.html").read_text(encoding="utf-8")
+        self.assertGreater(latest.count("-560.avif?v="), 20)
+        self.assertNotIn("white-space: nowrap", re.search(r"main \.tp-bounty-pass-pill \{[^}]*\}", MAGAZINE).group(0))
 
 
 if __name__ == "__main__":

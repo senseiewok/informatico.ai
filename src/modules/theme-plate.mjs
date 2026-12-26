@@ -232,6 +232,25 @@ export function initThemePlate(scope = document) {
     mark();
   }
 
+  // A link that points deep into a page: pictures and fonts can move the page after the browser's own jump, so the
+  // target ends up low. Once everything has loaded, repeat the browser's jump one time. Never after the reader has
+  // touched the page, and never animated.
+  if (typeof window !== "undefined" && window.location.hash.length > 1 && document.documentElement.dataset.hashSettled !== "true") {
+    document.documentElement.dataset.hashSettled = "true";
+    let touched = false;
+    const touch = () => { touched = true; };
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((name) => window.addEventListener(name, touch, { once: true, passive: true }));
+    const settle = () => {
+      if (touched) return;
+      let target = null;
+      try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { target = null; }
+      if (target && target.getClientRects().length) target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((done) => window.addEventListener("load", done, { once: true }));
+    const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    Promise.all([loaded, fonts]).then(() => window.requestAnimationFrame(settle));
+  }
+
   const params = new URLSearchParams(window.location.search);
   const langParam = (params.get("lang") || "").toLowerCase();
   const initialEs = langParam === "es" || langParam === "es-mx" || document.documentElement.lang === "es-MX";

@@ -1102,6 +1102,7 @@
   align-items: center;
   min-height: 2.75rem;
   padding: 0.4rem 1.3rem;
+  border: 1px solid transparent;
   border-radius: 0;
   background: var(--tp-ink);
   color: var(--tp-stone);

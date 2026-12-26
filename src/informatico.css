@@ -9701,7 +9701,7 @@
     display: block;
   }
 
-  .tp-body main :is(.tp-kicker, .tp-this-week-label) {
+  .tp-body:not(.cc-page, .sf-page, .fa-page, .foc-page) main :is(.tp-kicker, .tp-this-week-label) {
     font: 500 0.88rem/1.4 var(--tp-font-ui);
     letter-spacing: 0;
     text-transform: none;
@@ -9849,6 +9849,20 @@
     position: absolute;
     inset: calc(100svh - min(100svh - 4rem, 840px, 92vw)) max(4vw, calc((100vw - var(--mag-page)) / 2)) auto auto;
     animation: none;
+  }
+
+  /* Review 2026-12-26: a long "PASS" line wraps inside its card and is no longer cut */
+  .tp-body main .tp-bounty-pass-pill {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* With forced colors a shadow is not drawn, so the section you are in gets an underline */
+  @media (forced-colors: active) {
+    .tp-body :is(.tp-act-pill, .tp-essay-jump-pill, .tg-jump-pill)[aria-current] {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.4em;
+    }
   }
 }
 
