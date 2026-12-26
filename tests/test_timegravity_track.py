@@ -489,7 +489,7 @@ class TimeGravityBatch3Tests(unittest.TestCase):
         for page in pages:
             txt = page.read_text(encoding="utf-8")
             self.assertNotIn('data-tp-nav="timegravity"', txt, f"{page} still has a Time & Gravity masthead item")
-            self.assertIn('aria-label="Time and Gravity track pages"', txt, f"{page} lacks the Contents-dialog series block")
+            self.assertRegex(txt, 'aria-label="(Time and Gravity steps|Pasos de Tiempo y Gravedad)"', f"{page} lacks the Contents-dialog series block")
             self.assertIn("T.07", txt, f"{page} Contents dialog lacks T.07")
             after_physics = txt.split('data-pillar="physics"', 1)[1]
             next_col = after_physics.find('class="tp-contents-col"')

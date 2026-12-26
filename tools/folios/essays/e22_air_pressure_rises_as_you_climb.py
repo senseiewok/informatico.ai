@@ -49,7 +49,7 @@ def scenes() -> dict:
 ESSAY: dict = {
     "code": CODE,
     "slug": SLUG,
-    "search_words": "nasa ecostress evapotranspiration evapotranspiración altitude altitud mexico city ciudad de méxico celsius kelvin barometer barómetro water agua",
+    "search_words": "mountain montaña weather clima nasa ecostress evapotranspiration evapotranspiración altitude altitud mexico city ciudad de méxico celsius kelvin barometer barómetro water agua",
     "skill_dir": SLUG,
     "verifier": "verify_essay_pressure.py",
     "plate": PLATE_SLUG,
@@ -353,18 +353,18 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "So the case for the correction is the barometer, not the score. We checked four satellite passes over three places, not the whole archive. We do not know of any decision about water that this has affected. "
-                        "On December 25, 2026, we offered corrections with tests as three draft pull requests, a public way to propose a change: one for the pressure, one for the gamma that is worked out but never used, which may have been a choice, and one for some rows of the tower table that had landed on the wrong tower. The scores above use the table as published. The people who maintain the project decide whether and how to use them. As of that day, nobody on the project had reviewed them."
+                        "On December 25, 2026, we offered corrections with tests as three pull requests, a public way to propose a change: one for the pressure, one for the gamma that is worked out but never used, which may have been a choice, and one for some rows of the tower table that had landed on the wrong tower. The scores above use the table as published. The people who maintain the project decide whether and how to use them. As of that day, nobody on the project had reviewed them."
                     ),
                     "es": (
                         "Por eso el argumento a favor de la corrección es el barómetro, no la calificación. Revisamos cuatro pasos del satélite sobre tres lugares, no todo el archivo. No sabemos de ninguna decisión sobre el agua que esto haya afectado. "
-                        "El 25 de diciembre de 2026 ofrecimos correcciones con pruebas como tres borradores de pull request, una forma pública de proponer un cambio: uno para la presión, otro para el gamma que se calcula pero no se usa, que quizá fue una decisión, y otro para algunas filas de la tabla de torres que habían quedado en la torre equivocada. Las cifras de arriba usan la tabla tal como se publicó. Quienes mantienen el proyecto deciden si los usan y cómo. Hasta ese día, nadie del proyecto los había revisado."
+                        "El 25 de diciembre de 2026 ofrecimos correcciones con pruebas como tres pull requests, una forma pública de proponer un cambio: uno para la presión, otro para el gamma que se calcula pero no se usa, que quizá fue una decisión, y otro para algunas filas de la tabla de torres que habían quedado en la torre equivocada. Las cifras de arriba usan la tabla tal como se publicó. Quienes mantienen el proyecto deciden si los usan y cómo. Hasta ese día, nadie del proyecto los había revisado."
                     ),
                 },
                 {
                     "type": "link",
                     "url": "https://github.com/JPL-Evapotranspiration-Algorithms/meteorology-conversion/pull/4",
-                    "en": "See the draft correction for the pressure",
-                    "es": "Consulta el borrador de la corrección para la presión",
+                    "en": "See the proposed correction for the pressure",
+                    "es": "Consulta la corrección propuesta para la presión",
                 },
                 {
                     "type": "link",
@@ -375,8 +375,8 @@ ESSAY: dict = {
                 {
                     "type": "link",
                     "url": "https://github.com/JPL-Evapotranspiration-Algorithms/JET3/pull/30",
-                    "en": "See the draft correction for the tower table",
-                    "es": "Consulta el borrador de la corrección para la tabla de torres",
+                    "en": "See the proposed correction for the tower table",
+                    "es": "Consulta la corrección propuesta para la tabla de torres",
                 },
                 {
                     "type": "link",

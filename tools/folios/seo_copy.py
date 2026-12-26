@@ -437,6 +437,12 @@ FOLIO_SEO: dict[str, tuple[str, str, str, str]] = {
 
 # pillar -> (title_en, description_en, title_es, description_es); titles are complete (brand included).
 PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
+    "latest": (
+        "Latest Essays, Newest First | Informatico.ai",
+        "Every essay in the order it was published, newest first, across engineering, architecture, physics and mathematics, in English and Spanish.",
+        "Lo nuevo: ensayos recientes | Informatico.ai",
+        "Todos los ensayos en el orden en que se publicaron, del más nuevo al más antiguo: ingeniería, arquitectura, física y matemáticas.",
+    ),
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
         "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",
@@ -487,7 +493,7 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
         "Cómo un laboratorio independiente de código abierto crea ensayos interactivos y comprueba sus valores de modelo con scripts, en público.",
     ),
     "essays": (
-        "Cross-Scale Essays · Shared Laws & Verification | Informatico.ai",
+        "Essays Across Scales · Shared Laws & Verification | Informatico.ai",
         "Twenty-three long-form essays where quantum decoherence, formal proofs, buckling, fracture, waves and transport connect clocks, stone and living matter.",
         "Ensayos entre Escalas · Leyes y Verificación | Informatico.ai",
         "Veintitrés ensayos donde decoherencia cuántica, pruebas formales, pandeo, fractura, ondas y transporte conectan relojes, piedra y materia viva.",

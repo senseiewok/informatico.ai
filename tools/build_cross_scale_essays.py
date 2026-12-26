@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
+from folios.essays import essay_headline, first_published, newest_first  # noqa: E402
 import build_longform_folios as B  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
@@ -3842,16 +3843,17 @@ def render_essay_cards(essays: list[dict], rel_res: str, is_es: bool = False) ->
     cards = []
     for es_doc in essays:
         slug = es_doc["slug"]
+        head_en, head_es = essay_headline(es_doc)
         pslug = _plate_slug(es_doc)
         v = plate_hash(pslug)
         href = B._href(rel_res, f"essays/{slug}/")
         img_src = B._href(rel_res, f"plates/{pslug}.png?v={v}")
-        alt_txt = es_doc["title_es"] if is_es else es_doc["title_en"]
+        alt_txt = head_es if is_es else head_en
         cards.append(
             f"""        <a class="tp-rack-card tp-essay-card" href="{a(href)}">
           <span class="tp-rack-thumb-wrap"><img class="tp-essay-thumb" src="{a(img_src)}" alt="{a(alt_txt)}" width="1200" height="630" loading="lazy" decoding="async"></span>
           <span class="tp-rack-top"><span class="tp-rack-id" data-en="{a(es_doc['code'])} · Cross-Scale" data-es="{a(es_doc['code'])} · Entre Escalas">{t(es_doc['code'])} · Cross-Scale</span><span class="tp-rack-badge" data-en="{a(es_doc['reading_time_en'])}" data-es="{a(es_doc['reading_time_es'])}">{t(es_doc['reading_time_en'])}</span></span>
-          <strong class="tp-rack-title" data-en="{a(es_doc['title_en'])}" data-es="{a(es_doc['title_es'])}">{t(es_doc['title_en'])}</strong>
+          <strong class="tp-rack-title" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</strong>
           <span class="tp-rack-dek" data-en="{a(es_doc['card_dek_en'])}" data-es="{a(es_doc['card_dek_es'])}">{t(es_doc['card_dek_en'])}</span>
         </a>"""
         )
@@ -3875,7 +3877,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     image = f"https://informatico.ai/plates/{pslug}.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", B.page_url("essays/", lang)),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", B.page_url("essays/", lang)),
         (essay["code"], canon),
     ]
     ld = B._ld(
@@ -3885,7 +3887,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         canon,
         lang,
         image=image,
-        date_published=edate,
+        date_published=first_published(essay),
         date_modified=edate,
         crumbs=crumbs,
     )
@@ -3937,13 +3939,13 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, slug, active_pillar="physics")}
+{B.render_masthead(rel_res, essay["pillar"], lang)}
+{B.render_contents_dialog(rel_res, catalog, slug, active_pillar=essay["pillar"])}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../../">Informatico.ai</a></li>
-        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</a></li>
+        <li class="tp-crumb-item"><a class="tp-crumb-link" href="../" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></li>
         <li class="tp-crumb-item" aria-current="page"><span>{t(essay['code'])}</span></li>
       </ol>
     </nav>
@@ -4008,7 +4010,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       </a>
     </nav>
     <p class="tp-pager-all">
-      <a href="../" data-en="All {len(essays)} Cross-Scale Essays →" data-es="Los {len(essays)} Ensayos entre Escalas →">All {len(essays)} Cross-Scale Essays →</a> ·
+      <a href="../" data-en="All {len(essays)} essays across scales →" data-es="Los {len(essays)} ensayos entre escalas →">All {len(essays)} essays across scales →</a> ·
       <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.13) →" data-es="Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity (T.00–T.13) →</a>
     </p>
 {B.render_site_footer(rel_res)}
@@ -4018,6 +4020,61 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 </body>
 </html>
 """
+
+
+# The seven movements in writing order: first essay, one past the last, spoken label (EN, ES), kicker (EN, ES) and
+# heading (EN, ES), already HTML-escaped. The hub shows them newest first. The last one is open: a new essay joins it.
+MOVEMENTS = (
+    (0, 3,
+     "Movement I: Floors, Ledgers & Clocks",
+     "Movimiento I: Pisos, Registros y Relojes",
+     "Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks",
+     "Movimiento I · ES.01–ES.03 · Baños Térmicos, Registros Epistémicos y Relojes Markovianos",
+     "Floors, Ledgers, and Dissipative Clocks",
+     "Pisos, Registros y Relojes Disipativos"),
+    (3, 6,
+     "Movement II: Frames, Horizons & Timeless Operators",
+     "Movimiento II: Celosías, Horizontes y Operadores Atemporales",
+     "Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof",
+     "Movimiento II · ES.04–ES.06 · Rigidez, Horizontes y Prueba Formal Acoplada",
+     "Frames, Horizons, and One Timeless Operator",
+     "Celosías, Horizontes y un Operador Atemporal"),
+    (6, 9,
+     "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries",
+     "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas",
+     "Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks",
+     "Movimiento III · ES.07–ES.09 · Horizontes Paralelos, Identificabilidad de Schur y Relojes Multipartitos",
+     "The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks",
+     "El Horizonte Paralelo, la Identificabilidad Ortogonal y los Relojes Cuánticos Multipartitos"),
+    (9, 12,
+     "Movement IV · Coda & Crown",
+     "Movimiento IV · Coda y Corona",
+     "Movement IV · Coda &amp; Crown · ES.10–ES.12",
+     "Movimiento IV · Coda y Corona · ES.10–ES.12",
+     "Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates",
+     "Cribas Biarmónicas, Bloqueo Quiral y Compuertas Cíclicas Irreversibles"),
+    (12, 15,
+     "Movement V · Embedding, Throats, Diffusive Lag & Sieves",
+     "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas",
+     "Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15",
+     "Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15",
+     "Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves",
+     "Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo"),
+    (15, 18,
+     "Movement VI · Damping Paradoxes, Critical Coupling & Resonance",
+     "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia",
+     "Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18",
+     "Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18",
+     "Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema",
+     "Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable"),
+    (18, None,
+     "Movement VII · Nonlinear Stability, Fracture & Fatigue",
+     "Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga",
+     "Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–{last}",
+     "Movimiento VII · Estabilidad No Lineal, Chasquido, Fórmulas Corregidas, Fractura y Fatiga · ES.19–{last}",
+     "Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves",
+     "Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga"),
+)
 
 
 def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> str:
@@ -4032,140 +4089,56 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     image = "https://informatico.ai/plates/essay01.png"
     crumbs = [
         ("Informatico.ai", B.page_url("", lang)),
-        ("Ensayos entre Escalas" if is_es else "Cross-Scale Essays", canon),
+        ("Ensayos entre escalas" if is_es else "Essays across scales", canon),
     ]
     ld = B._ld("CollectionPage", seo_t.replace(f" | {BRAND}", ""), seo_d, canon, lang, image=image, crumbs=crumbs)
     head = B.render_head(seo_t, seo_d, path, "website", image, rel_root, rel_res, ld, lang)
-    cards_m1 = render_essay_cards(essays[:3], rel_res, is_es=is_es)
-    cards_m2 = render_essay_cards(essays[3:6], rel_res, is_es=is_es)
-    cards_m3 = render_essay_cards(essays[6:9], rel_res, is_es=is_es)
-    cards_m4 = render_essay_cards(essays[9:12], rel_res, is_es=is_es)
-    cards_m5 = render_essay_cards(essays[12:15], rel_res, is_es=is_es)
-    cards_m6 = render_essay_cards(essays[15:18], rel_res, is_es=is_es)
-    cards_m7 = render_essay_cards(essays[18:23], rel_res, is_es=is_es)
+    racks = []
+    for first, stop, aria_en, aria_es, kick_en, kick_es, head_en, head_es in reversed(MOVEMENTS):
+        group = newest_first(essays[first:stop])
+        if not group:
+            continue
+        kick_en, kick_es = (k.replace("{last}", essays[-1]["code"]) for k in (kick_en, kick_es))
+        racks.append(f"""    <section class="tp-issue-rack" aria-label="{aria_es if is_es else aria_en}">
+      <div class="tp-section-head">
+        <p class="tp-kicker" data-en="{kick_en}" data-es="{kick_es}">{kick_en}</p>
+        <h2 class="tp-h2" data-en="{head_en}" data-es="{head_es}">{head_en}</h2>
+      </div>
+      <div class="tp-rack-grid">
+{render_essay_cards(group, rel_res, is_es=is_es)}
+      </div>
+    </section>""")
+    racks_html = "\n".join(racks)
+    newest_slug = newest_first(essays)[0]["slug"]
+    n = len(essays)
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
-    aria_rack1 = "Movimiento I: Pisos, Registros y Relojes" if is_es else "Movement I: Floors, Ledgers & Clocks"
-    aria_rack2 = "Movimiento II: Celosías, Horizontes y Operadores Atemporales" if is_es else "Movement II: Frames, Horizons & Timeless Operators"
-    aria_rack3 = "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas" if is_es else "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries"
-    aria_rack4 = "Movimiento IV · Coda y Corona" if is_es else "Movement IV · Coda & Crown"
-    aria_rack5 = "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas" if is_es else "Movement V · Embedding, Throats, Diffusive Lag & Sieves"
-    aria_rack6 = "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia" if is_es else "Movement VI · Damping Paradoxes, Critical Coupling & Resonance"
-    aria_rack7 = "Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga" if is_es else "Movement VII · Nonlinear Stability, Fracture & Fatigue"
-
-    m2_section = ""
-    if essays[3:6]:
-        m2_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack2}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof" data-es="Movimiento II · ES.04–ES.06 · Rigidez, Horizontes y Prueba Formal Acoplada">Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof</p>
-        <h2 class="tp-h2" data-en="Frames, Horizons, and One Timeless Operator" data-es="Celosías, Horizontes y un Operador Atemporal">Frames, Horizons, and One Timeless Operator</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m2}
-      </div>
-    </section>"""
-
-    m3_section = ""
-    if essays[6:9]:
-        m3_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack3}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks" data-es="Movimiento III · ES.07–ES.09 · Horizontes Paralelos, Identificabilidad de Schur y Relojes Multipartitos">Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks</p>
-        <h2 class="tp-h2" data-en="The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks" data-es="El Horizonte Paralelo, la Identificabilidad Ortogonal y los Relojes Cuánticos Multipartitos">The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m3}
-      </div>
-    </section>"""
-
-    m4_section = ""
-    if essays[9:12]:
-        m4_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack4}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement IV · Coda &amp; Crown · ES.10–ES.12" data-es="Movimiento IV · Coda y Corona · ES.10–ES.12">Movement IV · Coda &amp; Crown · ES.10–ES.12</p>
-        <h2 class="tp-h2" data-en="Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates" data-es="Cribas Biarmónicas, Bloqueo Quiral y Compuertas Cíclicas Irreversibles">Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m4}
-      </div>
-    </section>"""
-
-    m5_section = ""
-    if essays[12:15]:
-        m5_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack5}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15" data-es="Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15">Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15</p>
-        <h2 class="tp-h2" data-en="Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves" data-es="Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo">Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m5}
-      </div>
-    </section>"""
-
-    m6_section = ""
-    if essays[15:18]:
-        m6_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack6}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18" data-es="Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18">Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18</p>
-        <h2 class="tp-h2" data-en="Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema" data-es="Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable">Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m6}
-      </div>
-    </section>"""
-
-    m7_section = ""
-    if essays[18:23]:
-        m7_section = f"""
-    <section class="tp-issue-rack" aria-label="{aria_rack7}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–ES.23" data-es="Movimiento VII · Estabilidad No Lineal, Chasquido, Fórmulas Corregidas, Fractura y Fatiga · ES.19–ES.23">Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–ES.23</p>
-        <h2 class="tp-h2" data-en="Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves" data-es="Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga">Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m7}
-      </div>
-    </section>"""
 
     return f"""{head}
 <body class="tp-body tp-page-hub">
-{B.render_masthead(rel_res, "physics", lang)}
-{B.render_contents_dialog(rel_res, catalog, active_pillar="physics")}
+{B.render_masthead(rel_res, "essays", lang)}
+{B.render_contents_dialog(rel_res, catalog, active_pillar="essays")}
   <main id="main" class="tp-shell" tabindex="-1">
     <nav class="tp-breadcrumb-bar" aria-label="{aria_crumb}">
       <ol class="tp-breadcrumb-list">
         <li class="tp-crumb-item"><a class="tp-crumb-link" href="../">Informatico.ai</a></li>
-        <li class="tp-crumb-item" aria-current="page"><span data-en="Cross-Scale Essays" data-es="Ensayos entre Escalas">Cross-Scale Essays</span></li>
+        <li class="tp-crumb-item" aria-current="page"><span data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</span></li>
       </ol>
     </nav>
     <section class="tp-hero">
-      <p class="tp-kicker" data-en="Featured Synthesis · 23 Standalone Essays · Seven Movements &amp; Formal Verification" data-es="Síntesis entre Escalas · 23 Ensayos Independientes · Siete Movimientos y Verificación Formal">Featured Synthesis · 23 Standalone Essays · Seven Movements &amp; Formal Verification</p>
-      <h1 class="tp-h1" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Twenty-three standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="Veintitrés ensayos independientes en siete movimientos sobre dónde las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Twenty-three standalone essays in seven movements exploring where the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+      <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
+      <h1 class="tp-h1" data-en="Essays Across Scales: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Essays Across Scales: Clocks, Stone, and Living Matter</h1>
+      <p class="tp-standfirst" data-en="Essays on how the same mathematical structures connect falling clocks, stone vaults and living pores. The newest are first." data-es="Ensayos sobre cómo las mismas estructuras matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos. Los más nuevos van primero.">Essays on how the same mathematical structures connect falling clocks, stone vaults and living pores. The newest are first.</p>
       <div class="tp-series-rack-ctas">
-        <a class="tp-cta tp-cta-primary" href="mesoscopic-floor/" data-en="Start Movement I · ES.01 The Mesoscopic Floor →" data-es="Iniciar Movimiento I · ES.01 El Piso Mesoscópico →">Start Movement I · ES.01 The Mesoscopic Floor →</a>
-        <a class="tp-cta" href="loophole-free-parallel-horizon/" data-en="Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →" data-es="Entrar al Movimiento III · ES.07–ES.09 Horizontes y Relojes →">Enter Movement III · ES.07–ES.09 Horizons &amp; Multipartite Clocks →</a>
-        <a class="tp-cta" href="seven-gate-crown-sieve/" data-en="Read ES.11 · The Seven-Gate Crown Sieve →" data-es="Leer ES.11 · La Criba Corona de Siete Compuertas →">Read ES.11 · The Seven-Gate Crown Sieve →</a>
-        <a class="tp-cta" href="how-to-trust-this/" data-en="Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →" data-es="Leer ES.18 · Cómo Confiar en Esto (Pruebas, Crio-ME y Cine) →">Read ES.18 · How to Trust This (Proofs, Cryo-EM &amp; Cinema) →</a>
-        <a class="tp-cta" href="buckling-imperfection-snap-through-sieve/" data-en="Start Movement VII · ES.19 Buckling &amp; Snap-Through →" data-es="Iniciar Movimiento VII · ES.19 Pandeo y Chasquido →">Start Movement VII · ES.19 Buckling &amp; Snap-Through →</a>
-        <a class="tp-cta" href="bigger-cooler-cools-less/" data-en="Read ES.20 · The Cooler That Got Worse as It Got Bigger →" data-es="Leer ES.20 · El Enfriador Que Empeoraba al Crecer →">Read ES.20 · The Cooler That Got Worse as It Got Bigger →</a>
-        <a class="tp-cta" href="satellite-that-never-set/" data-en="Read ES.21 · The Satellite That Never Set →" data-es="Leer ES.21 · El Satélite Que Nunca Se Ocultaba →">Read ES.21 · The Satellite That Never Set →</a>
-        <a class="tp-cta" href="air-pressure-rises-as-you-climb/" data-en="Read ES.22 · The Code Where Air Pressure Rises as You Climb →" data-es="Leer ES.22 · El Código Donde la Presión del Aire Sube al Subir →">Read ES.22 · The Code Where Air Pressure Rises as You Climb →</a>
-        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity Core Series (T.00–T.13) →" data-es="Serie Principal Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity Core Series (T.00–T.13) →</a>
+        <a class="tp-cta tp-cta-primary" href="{newest_slug}/" data-en="Start with the newest" data-es="Empieza por lo más nuevo">Start with the newest</a>
+        <a class="tp-cta" href="how-to-trust-this/" data-en="How we check our work" data-es="Cómo comprobamos nuestro trabajo">How we check our work</a>
+        <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity, in 14 steps" data-es="Tiempo y Gravedad, en 14 pasos">Time &amp; Gravity, in 14 steps</a>
       </div>
     </section>
-    <section class="tp-issue-rack" aria-label="{aria_rack1}">
-      <div class="tp-section-head">
-        <p class="tp-kicker" data-en="Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks" data-es="Movimiento I · ES.01–ES.03 · Baños Térmicos, Registros Epistémicos y Relojes Markovianos">Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks</p>
-        <h2 class="tp-h2" data-en="Floors, Ledgers, and Dissipative Clocks" data-es="Pisos, Registros y Relojes Disipativos">Floors, Ledgers, and Dissipative Clocks</h2>
-      </div>
-      <div class="tp-rack-grid">
-{cards_m1}
-      </div>
-    </section>{m2_section}{m3_section}{m4_section}{m5_section}{m6_section}{m7_section}
+{racks_html}
+    <section class="tp-specialists" aria-labelledby="for-specialists">
+      <h2 id="for-specialists" class="tp-h2" data-en="For specialists" data-es="Para especialistas">For specialists</h2>
+      <p data-en="Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes." data-es="En toda la colección, las mismas estructuras matemáticas y reglas de verificación —fluctuación-disipación, procedencia epistémica, incertidumbre termodinámica, rango-nulidad y microcausalidad, supervivencia condicional de Doob, ligaduras atemporales acopladas, horizontes paralelos cerrados, complementos de Schur de Fisher, testigos Mermin / relojes activos, la criba de operadores de cuatro compuertas, la criba corona de siete compuertas, las compuertas de afinidad cíclica iso-P_o, las cribas de devanado poliedral y holgura estérica, las cotas serie–paralelo con redes de Kirchhoff, el rezago difusivo parabólico con inversión de dos capas y cribado de Thiele, el cruce de Kelvin–Voigt con acoplamiento crítico y puntos fijos de Den Hartog, el ajuste de cuarto de onda con bandas prohibidas de Bragg, grafos de procedencia con fallo cerrado, cribas de pandeo, Koiter y chasquido súbito, y cribas de fractura de Inglis, escala de Bažant y fatiga de Paris— reaparecen en modelos de diamantes de ondas de materia de 10⁻¹⁴ kg, celosías estructurales, cascarones delgados, vigas fisuradas, mallas CAD, morteros porosos, horizontes de agujeros negros, cavidades acústicas, recubrimientos ópticos y membranas biológicas a nanoescala.">Across the collection, the same mathematical structures and verification rules—fluctuation-dissipation, epistemic parent-row provenance, thermodynamic uncertainty, rank–nullity microcausality, Doob conditional survival, coupled timeless constraints, closed-form parallel horizons, Fisher Schur-complement identifiability, tripartite Mermin / active-clock witnesses, the four-gate biharmonic operator sieve, the seven-gate chiral and entire-UV crown sieve, iso-P_o cycle-affinity gates, polyhedral winding / steric clearance sieves, series–parallel conductance / Kirchhoff resistance sieves, parabolic diffusive lag / two-layer storage / Thiele reaction–diffusion sieves, Kelvin–Voigt crossover / critical coupling / Den Hartog fixed-point sieves, quarter-wave impedance matching / Floquet–Bragg stop-band sieves, fail-closed provenance DAGs, Euler/Rankine–Gordon/Koiter/snap-through stability sieves, and Inglis/Griffith–Bažant/Paris–Erdogan fracture and fatigue sieves—recur in models of 10⁻¹⁴ kg matter-wave diamonds, space-frame trusses, thin shells, cracked beams, CAD meshes, porous mortars, black-hole horizons, acoustic cavities, optical coatings, and nanoscale biological membranes.</p>
+    </section>
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>

@@ -468,6 +468,9 @@ ESSAY: dict[str, object] = {
     "kicker_es": "Movimiento VII · Ensayo entre Escalas ES.23 · Fractura, Escala y Fatiga",
     "reading_time_en": "14 min read · 3 exact gates · Lean 4",
     "reading_time_es": "14 min de lectura · 3 compuertas · Lean 4",
+    "headline_en": "Why a Bigger Cracked Beam Breaks at a Lower Stress",
+    "headline_es": "Por Qué una Viga Agrietada Más Grande se Rompe a un Esfuerzo Menor",
+    "search_words": "crack grieta fatigue fatiga",
     "title_en": "Fracture, Size Effect & Fatigue-Life Sieves",
     "title_es": "Fractura, Efecto de Escala y Fatiga",
     "card_dek_en": (

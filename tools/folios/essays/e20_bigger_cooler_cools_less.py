@@ -68,6 +68,7 @@ def solve_rows(ntu: float, r: float, rows: int = 4, steps: int = 800) -> float:
 
 ESSAY: dict = {
     "code": CODE,
+    "search_words": "heat exchanger intercambiador de calor fan ventilador",
     "slug": SLUG,
     "skill_dir": SLUG,
     "verifier": "verify_essay_bigger_cooler.py",
@@ -686,16 +687,16 @@ ESSAY: dict = {
                     "headers_en": ["Project", "What we found and offered"],
                     "headers_es": ["Proyecto", "Qué encontramos y ofrecimos"],
                     "rows": [
-                        [{"url": "https://github.com/CalebBell/ht/pull/30", "en": "ht: the draft correction", "es": "ht: el borrador de la corrección"},
+                        [{"url": "https://github.com/CalebBell/ht/pull/30", "en": "ht: the proposed correction", "es": "ht: la corrección propuesta"},
                          ("The wrong term in this essay. We offered the correction, a test that uses no formula, the proof, and a note on which stream the help text names.",
                           "El término equivocado de este ensayo. Ofrecimos la corrección, una prueba que no usa ninguna fórmula, la demostración y una nota sobre cuál flujo señala la ayuda.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
                          ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. The corrections, a test and the proofs are written and not sent yet.",
                           "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Las correcciones, una prueba y las demostraciones están escritas y todavía no se envían.")],
-                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy: the draft correction", "es": "RocketPy: el borrador de la corrección"},
+                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy: the proposed correction", "es": "RocketPy: la corrección propuesta"},
                          ("The point where the air's force acts on elliptical fins. We offered the correction, a test and the proof.",
                           "El punto donde actúa la fuerza del aire en las aletas elípticas. Ofrecimos la corrección, una prueba y la demostración.")],
-                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229", "en": "itur: the draft correction", "es": "itur: el borrador de la corrección"},
+                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229", "en": "itur: the proposed correction", "es": "itur: la corrección propuesta"},
                          ("Satellites below the horizon that seem to be above it. We offered the correction, a test and the proof, checked against a day of real receiver data.",
                           "Satélites bajo el horizonte que parecen estar arriba. Ofrecimos la corrección, una prueba y la demostración, comprobadas con un día de datos reales de receptores.")],
                     ],
@@ -727,10 +728,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "As of December 25, 2026, three of these corrections are open as draft pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
+                        "As of December 25, 2026, three of these corrections are open as pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
                     ),
                     "es": (
-                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como borradores de pull request, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
+                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como pull requests, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
                     ),
                 },
                 {

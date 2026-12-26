@@ -2449,10 +2449,11 @@ PILLAR_NAV_LABELS = {
     "architecture": ("Architecture", "Arquitectura"),
     "physics": ("Physics", "Física"),
     "math": ("Mathematics", "Matemáticas"),
+    "latest": ("Latest", "Lo nuevo"),
     "bounties": ("Bounties", "Retos"),
     "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
-    "essays": ("Cross-Scale Essays", "Ensayos entre Escalas"),
+    "essays": ("Essays across scales", "Ensayos entre escalas"),
     "atlas": ("Frontier Atlas", "Atlas de Fronteras"),
     "about": ("About", "Acerca de"),
 }
@@ -2645,12 +2646,12 @@ def render_folio_toolchain_companion(slug: str, rel_res: str = "../..") -> str:
 
 
 def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> str:
-    """One slim header: brand, the four disciplines + Bounties + Tech & Tools, Contents, language and theme."""
+    """One slim header: brand, the bar links (MASTHEAD_BAR), Contents, language and theme."""
     links = []
     # Time & Gravity is a series inside Physics (2026-11-09 council): it is reached from /physics/, the Contents
     # dialog's Physics column, the home chip and the footer, not from a masthead item of its own.
-    for p_key in MASTHEAD_SECTIONS:
-        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
+    for p_key in MASTHEAD_BAR:
+        en, es = SECTION_TILE_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<a class="tp-nav-link" data-tp-nav="{p_key}" href="{_href(rel_res, p_key + "/")}"'
@@ -2685,16 +2686,23 @@ def render_masthead(rel_res: str, active_pillar: str = "", lang: str = "en") -> 
   </header>"""
 
 
-MASTHEAD_SECTIONS = ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "atlas", "about")
+# The bar has room for eight short names. The Contents dialog lists every section, so it also has the essays across
+# scales and About (which the footer links too).
+MASTHEAD_BAR = ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "atlas")
+CONTENTS_SECTIONS = ("engineering", "architecture", "physics", "math", "latest", "essays", "bounties", "toolchain", "atlas", "about")
+SECTION_TILE_LABELS = {"atlas": ("Atlas", "Atlas")}
+
+# Everyday words a reader may type that are in neither title of a section's essay.
+EXTRA_SEARCH_WORDS = {"e18": "heating calefacción cooling aire acondicionado"}
 
 
 def render_contents_sections(rel_res: str, active_pillar: str = "") -> str:
-    """The masthead's seven sections again, at the top of the Contents dialog.
+    """Every section, at the top of the Contents dialog.
 
-    Below 861px the masthead hides its own links, so on a phone this list is the way to a whole section."""
+    Below 1280px the masthead hides its own links, so on a phone this list is the way to a whole section."""
     links = []
-    for p_key in MASTHEAD_SECTIONS:
-        en, es = ("Atlas", "Atlas") if p_key == "atlas" else PILLAR_NAV_LABELS[p_key]
+    for p_key in CONTENTS_SECTIONS:
+        en, es = SECTION_TILE_LABELS.get(p_key) or PILLAR_NAV_LABELS[p_key]
         cur = ' aria-current="page"' if p_key == active_pillar else ""
         links.append(
             f'<li><a href="{_href(rel_res, p_key + "/")}" data-contents-section="{p_key}"'
@@ -2731,14 +2739,14 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         )
     tg_items_html = "\n            ".join(tg_items)
     tg_series_html = f"""
-          <section class="tp-contents-series" aria-label="Time and Gravity track pages">
+          <section class="tp-contents-series" aria-label="Time and Gravity steps" data-aria-en="Time and Gravity steps" data-aria-es="Pasos de Tiempo y Gravedad">
             <h3><a href="{_href(rel_res, 'timegravity/')}" data-en="Series · Time &amp; Gravity · 14 steps (T.00–T.13)" data-es="Serie · Tiempo y Gravedad · 14 pasos (T.00–T.13)">Series · Time &amp; Gravity · 14 steps (T.00–T.13)</a></h3>
             <ol>
             {tg_items_html}
             </ol>
           </section>"""
     eng_series_html = f"""
-          <section class="tp-contents-series" aria-label="Cult Classics">
+          <section class="tp-contents-series" aria-label="Cult Classics" data-aria-en="Cult Classics" data-aria-es="Clásicos de culto">
             <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Applied Mechanics · Cult Classics" data-es="Mecánica Aplicada · Clásicos de Culto">Applied Mechanics · Cult Classics</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'engineering/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
@@ -2746,7 +2754,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             </ol>
           </section>"""
     arch_series_html = f"""
-          <section class="tp-contents-series" aria-label="Architecture Cult Classics">
+          <section class="tp-contents-series" aria-label="Architecture Cult Classics" data-aria-en="Architecture Cult Classics" data-aria-es="Clásicos de culto de arquitectura">
             <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Cult Classics" data-es="Arquitectura · Clásicos de Culto">Architecture · Cult Classics</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'architecture/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
@@ -2763,7 +2771,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             cur = ' aria-current="page"' if slug == active_slug else ""
             # The list shows the plain headline; the technical titles stay searchable.
             head_en, head_es = plain_headline(slug)
-            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es}".lower())
+            search = esc(f"{f['folio_id']} {head_en} {head_es} {title_en} {title_es} {EXTRA_SEARCH_WORDS.get(slug, '')}".strip().lower())
             items.append(
                 f'<li data-contents-item data-search="{search}"><a href="{_href(rel_res, p_key + "/" + slug + "/")}"{cur}>'
                 f'<span class="tp-contents-id">{esc(f["folio_id"])}</span> '
@@ -2819,31 +2827,30 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     if city_items:
         city_items_html = "\n            ".join(city_items)
         city_section_html = f"""
-      <section class="tp-contents-bounties" aria-label="City tools">
+      <section class="tp-contents-bounties" aria-label="City tools" data-aria-en="City tools" data-aria-es="Herramientas de ciudad">
         <h3><a href="{_href(rel_res, 'toolchain/')}#tp-city-tools" data-en="{esc(CITY_TOOLS_GROUP_TITLE_EN)}" data-es="{esc(CITY_TOOLS_GROUP_TITLE_ES)}">{esc(CITY_TOOLS_GROUP_TITLE_EN)}</a></h3>
         <ol>
             {city_items_html}
         </ol>
       </section>"""
-    tools_total = len(TOOLCHAIN_FOLIOS) + len(CITY_TOOLS)
-    from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
+    from folios.essays import essay_headline, newest_first  # noqa: E402
     essay_items = []
-    for es_doc in CROSS_SCALE_ESSAYS:
+    for es_doc in newest_first():
         e_slug = es_doc["slug"]
+        e_head_en, e_head_es = essay_headline(es_doc)
         e_cur = ' aria-current="page"' if e_slug == active_slug else ""
-        e_search = esc(f"{es_doc['code']} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
+        e_search = esc(f"{es_doc['code']} {es_doc.get('headline_en', '')} {es_doc.get('headline_es', '')} {es_doc['title_en']} {es_doc['title_es']} {es_doc.get('search_words', '')}".strip().lower())
         essay_items.append(
             f'<li data-contents-bounty-item data-search="{e_search}"><a href="{_href(rel_res, "essays/" + e_slug + "/")}"{e_cur}>'
             f'<span class="tp-contents-id">{esc(es_doc["code"])}</span> '
-            f'<span class="tp-contents-title" data-en="{esc(es_doc["title_en"])}" data-es="{esc(es_doc["title_es"])}">{esc(es_doc["title_en"])}</span></a></li>'
+            f'<span class="tp-contents-title" data-en="{esc(e_head_en)}" data-es="{esc(e_head_es)}">{esc(e_head_en)}</span></a></li>'
         )
     essay_items_html = "\n            ".join(essay_items)
-    total = sum(len(v) for v in catalog["pillars"].values())
     return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
-        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; {len(CROSS_SCALE_ESSAYS)} syntheses" aria-label="Search essays, bounties and tools">
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search all essays" data-placeholder-en="Search all essays" data-placeholder-es="Buscar en todos los ensayos" aria-label="Search essays, bounties and tools" data-aria-en="Search essays, bounties and tools" data-aria-es="Buscar ensayos, retos y herramientas">
         <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
       </div>
 {render_contents_sections(rel_res, active_pillar)}
@@ -2851,24 +2858,24 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
       <div class="tp-contents-grid">
 {cols_html}
       </div>
-      <section class="tp-contents-bounties" aria-label="Grand Challenge and Open-Problem Folios">
-        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)" data-es="Grandes Retos y Problemas Abiertos · 6 Folios Dedicados (B.01–B.06)">Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)</a></h3>
-        <ol>
-            {bounty_items_html}
-        </ol>
-      </section>
-      <section class="tp-contents-bounties" aria-label="Tech and Tools Toolbox Folios">
-        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)" data-es="Tecnología y Herramientas · Caja de Herramientas 3D y CAD Abierto (X.01–X.08)">Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)</a></h3>
-        <ol>
-            {tool_items_html}
-        </ol>
-      </section>{city_section_html}
-      <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)" data-es="Ensayos Destacados entre Escalas · 23 Síntesis Independientes (ES.01–ES.23)">Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)</a></h3>
+      <section class="tp-contents-bounties" aria-label="Essays across scales" data-aria-en="Essays across scales" data-aria-es="Ensayos entre escalas">
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a></h3>
         <ol>
             {essay_items_html}
         </ol>
       </section>
+      <section class="tp-contents-bounties" aria-label="Bounties: open problems" data-aria-en="Bounties: open problems" data-aria-es="Retos: problemas abiertos">
+        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Bounties: open problems" data-es="Retos: problemas abiertos">Bounties: open problems</a></h3>
+        <ol>
+            {bounty_items_html}
+        </ol>
+      </section>
+      <section class="tp-contents-bounties" aria-label="Toolbox: 3D files and tools" data-aria-en="Toolbox: 3D files and tools" data-aria-es="Herramientas: archivos 3D">
+        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Toolbox: 3D files and tools" data-es="Herramientas: archivos 3D">Toolbox: 3D files and tools</a></h3>
+        <ol>
+            {tool_items_html}
+        </ol>
+      </section>{city_section_html}
     </div>
   </dialog>"""
 
@@ -2892,10 +2899,10 @@ def render_breadcrumb(rel_res: str, pillar: str, folio: dict | None = None) -> s
 def render_site_footer(rel_res: str) -> str:
     links = " · ".join(
         f'<a href="{_href(rel_res, p + "/")}" data-en="{esc(PILLAR_NAV_LABELS[p][0])}" data-es="{esc(PILLAR_NAV_LABELS[p][1])}">{esc(PILLAR_NAV_LABELS[p][0])}</a>'
-        for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
+        for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
     )
     return f"""    <footer class="tp-footer tp-site-footer">
-      <nav aria-label="Footer"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
+      <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice.</p>
     </footer>"""
 
@@ -3197,17 +3204,17 @@ def render_architecture_classics_rack(rel_res: str) -> str:
     </section>"""
 
 
-def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
-    """Featured three-card showcase of Cross-Scale Companion Essays (/essays/, ES.01–ES.03)."""
-    from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
+def render_cross_scale_essays_showcase(rel_res: str, lang: str, pillar: str) -> str:
+    """The essays across scales that belong to one section, newest first, on that section's hub."""
+    from folios.essays import essay_headline, newest_first  # noqa: E402
     es = lang == "es"
     cards = []
-    for es_doc in CROSS_SCALE_ESSAYS:
+    for es_doc in (e for e in newest_first() if e["pillar"] == pillar):
         slug = es_doc["slug"]
         pslug = es_doc.get("plate_slug") or es_doc["plate"]
         href = _href(rel_res, f"essays/{slug}/")
         img_src = f"{_href(rel_res, 'plates/' + pslug + '.png')}?v={_png_sha8(pslug)}"
-        t_en, t_es = decf_title(es_doc["title_en"]), decf_title(es_doc["title_es"])
+        t_en, t_es = (decf_title(x) for x in essay_headline(es_doc))
         d_en = re.sub(r"cystic fibrosis", "dense-hydrogel", decf_title(es_doc["card_dek_en"]), flags=re.I)
         d_es = re.sub(r"fibrosis quística", "hidrogel denso", decf_title(es_doc["card_dek_es"]), flags=re.I)
         alt_txt = f"Lámina esquemática de {es_doc['code']} · {t_es}" if es else f"Schematic plate for {es_doc['code']} · {t_en}"
@@ -3222,18 +3229,18 @@ def render_cross_scale_essays_showcase(rel_res: str, lang: str = "en") -> str:
     cards_html = "\n".join(cards)
     hub_href = _href(rel_res, "essays/")
     n = len(cards)
-    # The same sentence the section used to open and close with, without the list of methods in between
-    # (each essay's own card names its method).
-    stand_en = f"{n} essays in seven parts on how the same mathematical ideas connect falling clocks, stone vaults, and living pores."
-    stand_es = f"{n} ensayos en siete partes sobre cómo las mismas ideas matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos."
+    count_en, count_es = (f"{n} essays", f"{n} ensayos") if n > 1 else ("1 essay", "1 ensayo")
+    stand_en = "From our essays across scales, which follow the same mathematical ideas through things of very different sizes."
+    stand_es = "De nuestros ensayos entre escalas, que siguen las mismas ideas matemáticas en cosas de tamaños muy distintos."
     return f"""
     <section class="tp-cross-scale-showcase" id="cross-scale-essays" aria-labelledby="cross-scale-essays-heading">
-      <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
-      <h2 id="cross-scale-essays-heading" class="tp-h2"><a href="{hub_href}" data-en="Cross-Scale Essays: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Cross-Scale Essays: Clocks, Stone, and Living Matter</a></h2>
+      <p class="tp-kicker" data-en="{count_en}" data-es="{count_es}">{count_en}</p>
+      <h2 id="cross-scale-essays-heading" class="tp-h2" data-en="More on this subject" data-es="Más sobre este tema">More on this subject</h2>
       <p class="tp-standfirst" data-en="{esc(stand_en)}" data-es="{esc(stand_es)}">{esc(stand_en)}</p>
       <div class="tp-cross-scale-grid">
 {cards_html}
       </div>
+      <p><a class="tp-text-link" href="{hub_href}" data-en="All essays across scales →" data-es="Todos los ensayos entre escalas →">All essays across scales →</a></p>
     </section>"""
 
 
@@ -3293,17 +3300,23 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
 """
     extra_sections = ""
     if pillar == "engineering":
-        extra_sections = f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
+        extra_sections = (
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, pillar)}"
+            f"\n{render_cult_classics_rack(rel_res, 'cult-classics-eng')}"
+        )
+    elif pillar == "architecture":
+        extra_sections = f"\n{render_cross_scale_essays_showcase(rel_res, lang, pillar)}"
     elif pillar == "physics":
         extra_sections = (
             f"\n{render_frontier_atlas_callout(rel_res)}"
             f"\n{render_timegravity_series_rack(rel_res)}"
-            f"\n{render_cross_scale_essays_showcase(rel_res, lang)}"
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, 'physics')}"
             f"\n{render_symbolic_physics_lab_section(rel_res)}"
             f"\n{render_oss_physics_radar_section(rel_res)}"
         )
     elif pillar == "math":
         extra_sections = (
+            f"\n{render_cross_scale_essays_showcase(rel_res, lang, 'math')}"
             f"\n{render_frontier_atlas_callout(rel_res)}"
             f"\n{render_symbolic_physics_lab_section(rel_res)}"
             f"\n{render_oss_physics_radar_section(rel_res)}"
@@ -7238,7 +7251,7 @@ def render_cover_more_row() -> str:
 
 
 def render_hub_index(catalog: dict, lang: str = "en") -> str:
-    """The cover: hero with the click-to-play film, This week's essay and Read next, four section fronts,
+    """The cover: hero with the click-to-play film, the four newest essays, This week's essay and Read next, four section fronts,
     a "More to explore" row, the crossword, and two small links. The Toolbox, the open problems, the Time &
     Gravity series, the classics and the essays across scales each live on their own hub."""
     es = lang == "es"
@@ -7259,6 +7272,8 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
     ).replace("</", "<" + "\\/")
     import build_frontier_atlas  # noqa: E402
     _fa_css = f"{build_frontier_atlas.CSS_FILE}?v={build_frontier_atlas._asset_version(build_frontier_atlas.CSS_FILE)}"
+    sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
+    import build_latest  # noqa: E402  (lazy: it imports this module)
     head = render_head(hub_title, hub_desc, "", "website", "https://informatico.ai/plates/utopian-city-future.jpg", ".", ".", hub_ld, lang, extra_css=_fa_css)
 
     # "Start reading" opens this week's essay: the first of the rotation here, the current one once
@@ -7304,6 +7319,7 @@ def render_hub_index(catalog: dict, lang: str = "en") -> str:
       </div>
 {hero_media}
     </section>
+{build_latest.render_strip(catalog)}
 {render_frontier_atlas_callout(".")}
 {render_cover_rotating_spotlight_and_schedule(".")}
 {render_cover_films_section(".")}{render_cover_fronts(catalog, lang)}
@@ -7741,6 +7757,8 @@ def render_research_sitemap(catalog: dict) -> str:
         + [c["date_redated"] for c in CITY_TOOLS]
     )
     entries.append(("", newest_all))
+    import build_latest  # noqa: E402
+    entries.append(("latest/", build_latest.latest_articles(catalog)[0]["date"]))
     for pillar, folios in catalog["pillars"].items():
         entries.append((f"{pillar}/", max(_folio_lastmod(f) for f in folios)))
         for f in folios:
@@ -7847,7 +7865,8 @@ def render_llms_txt(catalog: dict) -> str:
     t_en, d_en, _t_es, _d_es = (x.replace("{total}", str(total)) for x in HUB_SEO)
     lines = [f"# {BRAND}", "", f"> {d_en}", "",
              f"Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under {page_url('', 'es')}. Public open-source repository ({skill_count} SKILL.md companions, {_verifier_count()} Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, {len(BOUNTY_FOLIOS)} Bounty Crucible harnesses & {len(TOOLCHAIN_FOLIOS)} Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.", "",
-             *WELCOME_FOR_AGENTS, ""]
+             *WELCOME_FOR_AGENTS, "",
+             "## Latest", "", f"- [Latest essays, newest first]({page_url('latest/')}): {PILLAR_SEO['latest'][1]}", ""]
     for pillar, folios in catalog["pillars"].items():
         lines.append(f"## {PILLAR_TITLES[pillar]}")
         lines.append("")
@@ -7893,7 +7912,7 @@ def render_llms_txt(catalog: dict) -> str:
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
     lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)")
     lines.append("")
-    lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
+    lines.append(f"- [Essays across scales]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:
         lines.append(f"- [{es_doc['code']} {es_doc['seo'][0]}]({page_url('essays/' + es_doc['slug'] + '/')}): {es_doc['seo'][1]}")
     lines.append("")
@@ -7926,10 +7945,10 @@ def render_llms_txt(catalog: dict) -> str:
 def render_not_found() -> str:
     """The informatico.ai 404 page. Served at any depth, so every address in it is absolute; never indexed."""
     links = " · ".join(
-        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     links_es = " · ".join(
-        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -7974,6 +7993,7 @@ def _es_shift_srcset(value: str) -> str:
 
 
 _ARIA_LABEL_ATTR = re.compile(r'(\saria-label=")[^"]*(")')
+_PLACEHOLDER_ATTR = re.compile(r'(\splaceholder=")[^"]*(")')
 
 
 def _es_shift_url(attr: str, value: str) -> str:
@@ -7994,7 +8014,8 @@ class _SpanishStatic(html.parser.HTMLParser):
     - swap: an element carrying both data-en and a non-empty data-es gets data-es as its only text, exactly what
       theme-plate.mjs does in the browser (el.textContent = data-es), so the Spanish is in the HTML itself;
       an element carrying aria-label and a non-empty data-aria-es gets that as its aria-label (folio-router.mjs
-      does the same in the browser when the language is switched in place);
+      does the same in the browser when the language is switched in place), and likewise a placeholder with
+      data-placeholder-es;
     - shift: relative file addresses get one more "../" (see _es_shift_url).
     With both off the output equals the input (tests/test_informatico_seo.py checks this on every page)."""
 
@@ -8021,6 +8042,9 @@ class _SpanishStatic(html.parser.HTMLParser):
         if self.swap and a.get("aria-label") is not None and a.get("data-aria-es"):
             label_es = html.escape(a["data-aria-es"], quote=True)
             raw = _ARIA_LABEL_ATTR.sub(lambda m: m.group(1) + label_es + m.group(2), raw, count=1)
+        if self.swap and a.get("placeholder") is not None and a.get("data-placeholder-es"):
+            hint_es = html.escape(a["data-placeholder-es"], quote=True)
+            raw = _PLACEHOLDER_ATTR.sub(lambda m: m.group(1) + hint_es + m.group(2), raw, count=1)
         self.out.append(self._start(raw))
         if tag in _VOID_TAGS:
             return
@@ -8183,6 +8207,10 @@ def main() -> None:
     # Render the "Fool our checker" puzzle (/fool-our-checker/ and /es-mx/fool-our-checker/)
     import build_fool_our_checker  # noqa: E402
     build_fool_our_checker.write_pages(catalog)
+
+    # Render the Latest page (/latest/ and /es-mx/latest/)
+    import build_latest  # noqa: E402
+    build_latest.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"
