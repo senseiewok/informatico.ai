@@ -8774,32 +8774,6 @@
     font-size: 1rem;
   }
 
-  @media (min-width: 900px) {
-    #tp-folio-mount .tp-hero {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 1.5rem;
-      align-items: start;
-    }
-
-    #tp-folio-mount .tp-hero > * {
-      grid-column: 1 / -1;
-      min-width: 0;
-    }
-
-    #tp-folio-mount .tp-hero > :is(.tp-standfirst, .tp-why-matters-lead, .tz-dignity-stamp, .tp-essay-series, .tg-hero-lineage, .tg-boundary-banner, .tp-toolchain-boundary-banner) {
-      grid-column: 7 / -1;
-    }
-
-    #tp-folio-mount .tp-hero .tp-headline-eyebrow + .tp-h1 {
-      grid-column: 1 / 7;
-    }
-
-    #tp-folio-mount .tp-hero .tp-headline-eyebrow + .tp-h1 + .tp-standfirst {
-      grid-column: 7 / -1;
-    }
-  }
-
   /* The lead picture */
   #tp-folio-mount :is(.tp-editorial-figure, .tp-essay-lead-plate) {
     margin-top: clamp(1.8rem, 4vw, 3.5rem);
@@ -9404,5 +9378,42 @@
     .tp-specials {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  /* One left edge. The title, the intro, the text, the formulas with their label and note, and the tables all start
+     on the same line; only the side notes stand to the right. */
+  #tp-folio-mount .tp-hero > .tp-essay-series {
+    margin: 0 0 0.9rem;
+  }
+
+  #tp-folio-mount .tp-hero > :is(.tg-hero-lineage, .tg-boundary-banner, .tp-toolchain-boundary-banner) {
+    max-width: 62rem;
+  }
+
+  .tp-body main :is(.tp-essay-eq-mathml, .tg-equation--mathml, .tp-theorem-eq--mathml) {
+    justify-content: flex-start;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .tp-body main .tp-distill-foot {
+    text-align: left;
+  }
+
+  .tp-body main .tp-deep-lab-body {
+    padding-inline: 0;
+  }
+
+  .tp-body .tp-crumb-item:first-child :is(a, span) {
+    padding-left: 0;
+  }
+
+  #tp-folio-mount > :is(.tp-editorial-figure, .tg-step-rail, .tg-jump-bar) {
+    max-width: none;
+  }
+
+  /* The intro is as wide as the text below it */
+  #tp-folio-mount .tp-hero > :is(.tp-standfirst, .tp-why-matters-lead, .tz-dignity-stamp) {
+    max-width: 37.5rem;
   }
 }
