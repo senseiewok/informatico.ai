@@ -121,7 +121,7 @@ its output is in `one-pass-lean-output.txt`.
 
 ## Where the fix goes
 
-Draft pull requests opened 2026-12-25, none answered yet: [`ht`](https://github.com/CalebBell/ht/pull/30) (the corrected term and a formula-free test), [RocketPy](https://github.com/RocketPy-Team/RocketPy/pull/1337) and [itur](https://github.com/inigodelportillo/ITU-Rpy/pull/229). The EnergyPlus corrections are written and not sent.
+Draft pull requests opened 2026-12-25, none reviewed yet: [`ht`](https://github.com/CalebBell/ht/pull/30) (the corrected term and a formula-free test), [RocketPy](https://github.com/RocketPy-Team/RocketPy/pull/1337) and [itur](https://github.com/inigodelportillo/ITU-Rpy/pull/229). The EnergyPlus corrections are written and not sent.
 In [TESPy](https://github.com/oemof/tespy) 0.12.4 we compared the crossflow and shell-and-tube formulas with independent solutions and found no error; it does
 not include this arrangement. We read the crossflow formulas of [Modelica Buildings](https://github.com/lbl-srg/modelica-buildings) and found no error.
 

@@ -1400,7 +1400,7 @@ function a05(pg) {
 // A.06: Constructed Wetland Living Filter
 // =========================================================================
 function a06(pg) {
-  let flowMode = "slow"; // slow (3.2d) vs fast (0.6d)
+  let flowMode = "slow"; // slow (3.2 d, the default) or fast (0.8 d, the shortest stay the article covers)
   let pulseProgress = 0.88; // 0..1 across x
   let running = false;
 
@@ -1413,7 +1413,7 @@ function a06(pg) {
   pg.addToggleGroup({
     options: [
       { id: "slow", labelEn: "Slow Flow (3.2 days)", labelEs: "Flujo Lento (3.2 días)" },
-      { id: "fast", labelEn: "Fast Flow (0.6 days)", labelEs: "Flujo Rápido (0.6 días)" },
+      { id: "fast", labelEn: "Fast Flow (0.8 days)", labelEs: "Flujo Rápido (0.8 días)" },
     ],
     value: flowMode,
     onChange: (next) => {
@@ -1438,30 +1438,26 @@ function a06(pg) {
     },
   });
 
-  function stageClarities() {
-    if (flowMode === "slow") return [12, 38, 69, 92, 98];
-    return [12, 24, 41, 56, 68];
-  }
-
-  function currentClarity(p) {
-    const c = stageClarities();
-    const scaled = clamp(p, 0, 1) * 4;
-    const idx = Math.min(3, Math.floor(scaled));
-    const frac = scaled - idx;
-    return Math.round(lerp(c[idx], c[idx + 1], frac));
+  // Percent of the organic load removed after a fraction p of the stay, by the article's model:
+  // C = C* + (C_in − C*)·e^(−k·τ), with C_in = 140 mg/L, C* = 3 mg/L and k = 1.12 per day (assumed values).
+  function removed(p) {
+    const days = (flowMode === "slow" ? 3.2 : 0.8) * clamp(p, 0, 1);
+    return Math.round(100 * (1 - (3 + 137 * Math.exp(-1.12 * days)) / 140));
   }
 
   function syncInsight() {
-    const clar = currentClarity(pulseProgress);
+    const now = removed(pulseProgress);
+    const end = removed(1);
+    const done = pulseProgress >= 1;
     if (flowMode === "slow") {
       pg.setInsight(
-        `Slow residence (3.2 days) gives roots, biofilm microbes, and UV-C enough contact time to raise clarity to ${clar}%.`,
-        `El flujo lento (3.2 días) da tiempo a las raíces, biopelícula y luz UV-C para llevar la claridad a ${clar}%.`
+        `Slow flow (3.2 days) gives the microbes on gravel and roots time to eat the organic load. ${done ? "" : `${now}% is gone so far. `}At the outlet, ${end}% is gone (model).`,
+        `El flujo lento (3.2 días) da tiempo a los microbios de la grava y las raíces de comerse la carga orgánica. ${done ? "" : `Hasta aquí ya desapareció ${now}%. `}A la salida, desapareció ${end}% (modelo).`
       );
     } else {
       pg.setInsight(
-        `Fast flow (0.6 days) rushes water past microbes and UV-C — outlet clarity stalls near ${clar}%.`,
-        `El flujo rápido (0.6 días) arrastra el agua sin dar tiempo a los microbios ni al UV-C — la claridad baja a ${clar}%.`
+        `Fast flow (0.8 days) rushes past the microbes. ${done ? "" : `${now}% of the organic load is gone so far. `}At the outlet, only ${end}% of the load is gone (model).`,
+        `El flujo rápido (0.8 días) casi no da tiempo a los microbios. ${done ? "" : `Hasta aquí ya desapareció ${now}% de la carga orgánica. `}A la salida, solo desapareció ${end}% (modelo).`
       );
     }
   }
@@ -1483,7 +1479,7 @@ function a06(pg) {
     }
 
     pg.text(
-      pg.L("CONSTRUCTED WETLAND STAGES · RESIDENCE TIME DRIVES WATER CLARITY", "ETAPAS DEL HUMEDAL ARTIFICIAL · EL TIEMPO DE RESIDENCIA DEFINE LA CLARIDAD"),
+      pg.L("ORGANIC LOAD REMOVED AT EACH STEP · MORE TIME, CLEANER WATER", "CARGA ORGÁNICA ELIMINADA EN CADA PASO · MÁS TIEMPO, AGUA MÁS LIMPIA"),
       pg.W / 2,
       22,
       { align: "center", size: 11, color: pal.slate }
@@ -1494,11 +1490,10 @@ function a06(pg) {
     const wTot = xEnd - x0;
     const stages = [
       { x: x0, w: wTot * 0.25, en: "1. Gravel Bed", es: "1. Lecho de Grava" },
-      { x: x0 + wTot * 0.25, w: wTot * 0.28, en: "2. Reed Roots", es: "2. Raíces de Juncos" },
+      { x: x0 + wTot * 0.25, w: wTot * 0.28, en: "2. Reed Roots", es: "2. Raíces de Carrizo" },
       { x: x0 + wTot * 0.53, w: wTot * 0.25, en: "3. Biofilm", es: "3. Biopelícula" },
-      { x: x0 + wTot * 0.78, w: wTot * 0.22, en: "4. UV-C Lamp", es: "4. Lámpara UV-C" },
+      { x: x0 + wTot * 0.78, w: wTot * 0.22, en: "4. Outlet Gravel", es: "4. Grava de Salida" },
     ];
-    const clars = stageClarities();
 
     // Trough bed & background gradient from muddy amber to clear teal
     const topY = 148;
@@ -1542,21 +1537,19 @@ function a06(pg) {
       pg.circle(bx - 3, by - 2, 2.5, pal.card, null, 0);
     }
 
-    // Stage 4: UV-C lamp and rays
-    const uvX = stages[3].x + stages[3].w * 0.5;
-    pg.roundRect(uvX - 38, topY - 12, 76, 14, 6, "#a855f7", pal.ink, 1.4);
-    for (let k = -2; k <= 2; k++) {
-      pg.line(uvX + k * 14, topY + 2, uvX + k * 20, botY - 8, "rgba(192, 132, 252, 0.55)", 2, [4, 4]);
+    // Stage 4: Outlet gravel
+    for (let i = 0; i < 16; i++) {
+      const gx = stages[3].x + 20 + (i % 4) * 33 + ((i * 7) % 9);
+      const gy = topY + 34 + Math.floor(i / 4) * 30 + ((i * 5) % 8);
+      pg.circle(gx, gy, 7 + (i % 3) * 2, pal.mortar, pal.ruleStrong, 1.2);
     }
 
-    // Stage dividers and clarity bars
+    // Stage dividers and the share removed by the end of each stage, once the pulse has passed it
     stages.forEach((st, idx) => {
       if (idx > 0) pg.line(st.x, topY, st.x, botY, pal.ruleStrong, 1.5, [4, 4]);
-      const reached = pulseProgress * 4 >= idx + 0.35;
-      const val = reached ? clars[idx + 1] : clars[idx];
+      const val = removed(Math.min(pulseProgress, (st.x + st.w - x0) / wTot));
       const cxMid = st.x + st.w / 2;
       pg.text(pg.L(st.en, st.es), cxMid, botY + 24, { align: "center", size: 11, color: pal.ink });
-      // Clarity meter pill
       const ok = val >= 85;
       pg.pill(`${val}%`, cxMid, botY + 48, {
         align: "center",
@@ -1572,15 +1565,15 @@ function a06(pg) {
       const px = clamp(frontX - d.offset * wTot, x0, xEnd);
       const localProg = (px - x0) / wTot;
       const py = topY + 26 + d.yFrac * (botY - topY - 46);
-      const cleanFrac = flowMode === "slow" ? localProg : localProg * 0.55;
+      const cleanFrac = removed(localProg) / 100;
       const col = cleanFrac < 0.32 ? "#92400e" : cleanFrac < 0.65 ? pal.sienna : pal.prussian;
       pg.circle(px, py, d.size * (1 - 0.35 * cleanFrac), col, null, 0);
     });
 
     pg.line(frontX, topY - 8, frontX, botY + 6, pal.ink, 2.2, [5, 3]);
-    const liveClarity = currentClarity(pulseProgress);
+    const gone = removed(pulseProgress);
     pg.pill(
-      pg.L(`Clarity Front: ${liveClarity}%`, `Claridad del Frente: ${liveClarity}%`),
+      pg.L(`Removed so far: ${gone}%`, `Eliminado hasta aquí: ${gone}%`),
       clamp(frontX, 110, pg.W - 110),
       128,
       { align: "center", fill: pal.card, stroke: pal.ink, color: pal.ink }

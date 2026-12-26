@@ -2212,7 +2212,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
-        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias conservan abajo su texto de referencia verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
+        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias conservan abajo su texto de referencia verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     else:
@@ -2236,7 +2236,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>

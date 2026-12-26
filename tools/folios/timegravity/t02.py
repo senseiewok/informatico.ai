@@ -96,8 +96,8 @@ PAGE: dict = {
         ),
     },
     "predict": {
-        "q_en": "Before you press the knockout: if the satellite clock is left uncorrected for one day, how far off will a position fix drift?",
-        "q_es": "Antes de pulsar el apagado: si el reloj satelital se deja sin corregir un día, ¿cuánto se desviará una posición?",
+        "q_en": "Before you press the knockout: if the satellite clock is left uncorrected for one day, how far off will the measured distance to it drift?",
+        "q_es": "Antes de pulsar el apagado: si el reloj satelital se deja sin corregir un día, ¿cuánto se desviará la distancia medida hasta él?",
         "options": [("About 11 metres", "Unos 11 metros"), ("About 11 kilometres", "Unos 11 kilómetros"), ("Nothing: the receiver cancels it", "Nada: el receptor lo cancela")],
         "answer": 1,
         "reveal_en": "The instrument shows about 11.5 km per day: 38.4 µs of clock offset multiplied by c.",

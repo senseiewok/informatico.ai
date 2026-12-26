@@ -1157,7 +1157,8 @@ export function climbPressure(height, celsius, coded) {
 
 function eClimb(pg) {
   const TOP = 4400;
-  let height = 2240; // open in Mexico City, where the two disagree
+  const CITY = 2303; // the Mexico City weather station in the article's table
+  let height = CITY; // open where the two disagree
   let climbing = false;
   let climbed = 0; // meters so far in this climb; the height shown moves in the slider's 20-meter steps
   // The trail, from the beach to the summit: canvas points, evenly spaced in height.
@@ -1202,7 +1203,7 @@ function eClimb(pg) {
     },
   });
   pg.addButton({ labelEn: "Sea level", labelEs: "Nivel del mar", onClick: () => go(0) });
-  pg.addButton({ labelEn: "Mexico City", labelEs: "Ciudad de México", onClick: () => go(2240) });
+  pg.addButton({ labelEn: "Mexico City", labelEs: "Ciudad de México", onClick: () => go(CITY) });
   pg.onKey((ev) => {
     const d = { ArrowRight: 100, ArrowUp: 100, ArrowLeft: -100, ArrowDown: -100 }[ev.key];
     if (!d) return false;
@@ -1255,7 +1256,7 @@ function eClimb(pg) {
     c2d.restore();
     pg.line(8, 337, 70, 337, pal.prussian, 5);
     pg.text(pg.L("Sea", "Mar"), 10, 360, { size: 15, color: pal.ink });
-    const city = spot(2240);
+    const city = spot(CITY);
     pg.line(city[0] + 8, city[1], 400, city[1], pal.slate, 1.2, [4, 4]);
     pg.text(pg.L("Mexico City", "Ciudad de México"), 292, city[1] + 20, { size: 15, color: pal.ink });
     // The hiker: a head, a body, two legs and a pole.

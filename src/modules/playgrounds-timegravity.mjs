@@ -110,9 +110,9 @@ function t02(pg) {
   });
 
   function calc() {
-    const GM = 3.986e14;
-    const Re = 6.371e6;
-    const c = 2.998e8;
+    const GM = 3.986004418e14;
+    const Re = 6.378137e6; // equatorial radius, as in the article's kernel
+    const c = 299792458;
     const r = orbitKm * 1000;
     const gravUs = (GM / (c * c)) * (1 / Re - 1 / r) * 86400 * 1e6;
     const velUs = -(GM / (2 * c * c * r)) * 86400 * 1e6;

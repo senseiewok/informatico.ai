@@ -81,8 +81,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '(3/12) − (1/4) − (0/3) − (2/2) = 1 + 0.25 − 0.25 − 0 − 1 = 0.',
                             'step1_body_es': 'Para N = 2: μ = 3, ν₂ = 1, ν₃ = 0, ν∞ = 2. Cálculo: 1 + (3/12) '
                                              '− (1/4) − (0/3) − (2/2) = 1 + 0.25 − 0.25 − 0 − 1 = 0.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (N = 11)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (N = 11)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (N = 11)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (N = 11)',
                             'step2_body_en': 'At N = 11, the formula results in a value ≥ 1. This is the '
                                              'first level where nonzero cusp forms actually appear.',
                             'step2_body_es': 'En N = 11, la fórmula da un valor ≥ 1. Este es el primer nivel '
@@ -232,8 +232,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '12/5 × (1 − 3/4) = 12/5 × 1/4 = 3/5.',
                             'step1_body_es': 'Para σ = 3/4 y la constante de Huxley c = 12/5: Exponente '
                                              'Total = 12/5 × (1 − 3/4) = 12/5 × 1/4 = 3/5.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Ingham)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Ingham)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Ingham)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Ingham)',
                             'step2_body_en': "For σ = 3/4 and Ingham's constant c = 3/(2−σ): First, "
                                              'calculate c = 3/(2 − 0.75) = 3/1.25 = 2.4. Then, Total '
                                              'Exponent = 2.4 × (1 − 0.75) = 0.6, which is 3/5.',
@@ -392,8 +392,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Puntos: x=(0,0), y=(0,1), z=(0,2). Suma: (0+0+0, 0+1+2) = (0, '
                                              '3). Como 3 ≡ 0 (mod 3), el resultado es (0,0). Esto es una '
                                              'línea; el conjunto NO es un cap set.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Checking a Non-Line)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Checando una No-Línea)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Checking a Non-Line)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Checando una No-Línea)',
                             'step2_body_en': 'Points: x=(0,0), y=(1,0), z=(1,1). Sum: (0+1+1, 0+0+1) = (2, '
                                              '1). Since (2,1) ≠ (0,0), these three points do not form a '
                                              'line.',
@@ -547,8 +547,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              'entropy bound is log₂(2.0) = 1.0 bit.',
                             'step1_body_es': 'Si |A| = 8 y |A + A| = 16, entonces K = 16 / 8 = 2.0. El '
                                              'límite de entropía es log₂(2.0) = 1.0 bit.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (K = 4.0)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (K = 4.0)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (K = 4.0)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (K = 4.0)',
                             'step2_body_en': 'If |A| = 10 and |A + A| = 40, then K = 40 / 10 = 4.0. The '
                                              'entropy bound is log₂(4.0) = 2.0 bits.',
                             'step2_body_es': 'Si |A| = 10 y |A + A| = 40, entonces K = 40 / 10 = 4.0. El '
@@ -704,8 +704,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'El sistema comienza con un grafo de premisas G_0. El motor '
                                              'DD+AR se ejecuta y encuentra 14 invariantes. La demostración '
                                              'se traba porque ya no aplican más reglas simbólicas.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Neural Intervention)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Intervención Neural)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Neural Intervention)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Intervención Neural)',
                             'step2_body_en': 'The neural model proposes an auxiliary point (k_aux = 1). This '
                                              'new point is added to the graph. Now, the DD+AR engine runs '
                                              'again and the invariants jump from 14 to 47.',
@@ -869,8 +869,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Para una cadena de 20 pasos donde cada paso tiene una '
                                              'probabilidad de 0.99723, la validez total es 0.99723²⁰ ≈ '
                                              '94.6%.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Lower Precision)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Menor Precisión)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Lower Precision)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Menor Precisión)',
                             'step2_body_en': 'For a 20-step chain where each step has a probability of '
                                              '0.9566, the total validity is 0.9566²⁰ ≈ 41.2%.',
                             'step2_body_es': 'Para una cadena de 20 pasos donde cada paso tiene una '
@@ -1031,8 +1031,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              'despliega a una potencia constante P_k = 350 kW, la energía se '
                                              'agota rápido, dejando al coche sin boost el resto de la '
                                              'vuelta.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Taper Transition)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Transición de Taper)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Taper Transition)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Transición de Taper)',
                             'step2_body_en': 'Instead of clipping, the model introduces a taper. The '
                                              'transition occurs at the optimal taper velocity v_switch = '
                                              '298.4 km/h. At this point, the power P_k begins to reduce '
@@ -1195,8 +1195,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '× 20^(0.5) = 10^0.5 × 20^0.5 = √200 ≈ 14.14.',
                             'step1_body_es': 'Si x(0) = 10 y x(1) = 20. Para t = 0.5: x(0.5) = 10^(1−0.5) × '
                                              '20^(0.5) = 10^0.5 × 20^0.5 = √200 ≈ 14.14.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (t = 0.5)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (t = 0.5)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (t = 0.5)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (t = 0.5)',
                             'step2_body_en': 'Given x(0) = 2 and x(1) = 8. At t = 0.5: x(0.5) = 2^0.5 × '
                                              '8^0.5 = √(2 × 8) = √16 = 4.',
                             'step2_body_es': 'Si x(0) = 2 y x(1) = 8. Para t = 0.5: x(0.5) = 2^0.5 × 8^0.5 = '
@@ -1356,8 +1356,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Para el par de Gaussianas ilustrativas, la distancia cuadrada '
                                              'total W₂² es fija en 4.82. Esto representa la energía cinética '
                                              'mínima requerida para transformar μ₀ en μ₁.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Midpoint State)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Estado Medio)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Midpoint State)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Estado Medio)',
                             'step2_body_en': 'At the midpoint of the McCann geodesic (t = 0.50), the model '
                                              'shows a mean μ₀.₅ = 0.00 and a spread σ₀.₅ = 1.15.',
                             'step2_body_es': 'En el punto medio de la geodésica de McCann (t = 0.50), el '
@@ -1510,8 +1510,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              'calculation is χ = 1 − 3 + 0 = −2.',
                             'step1_body_es': 'Dados los parámetros: β₀ = 1, β₁ = 3 y β₂ = 0. El cálculo es χ '
                                              '= 1 − 3 + 0 = −2.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Modified Loop)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Ciclo Modificado)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Modified Loop)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Ciclo Modificado)',
                             'step2_body_en': 'Imagine a different complex where β₀ = 1, β₁ = 1, and β₂ = 0. '
                                              'The calculation becomes χ = 1 − 1 + 0 = 0.',
                             'step2_body_es': 'Imagina un complejo diferente donde β₀ = 1, β₁ = 1 y β₂ = 0. '
@@ -1663,8 +1663,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '2.3077 × 0.25 = 0.5769.',
                             'step1_body_es': 'Usando la fórmula (30/13)(1 − σ): (30/13) × (1 − 0.75) ≈ '
                                              '2.3077 × 0.25 = 0.5769.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Huxley)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Huxley)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Huxley)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Huxley)',
                             'step2_body_en': 'Using the formula (12/5)(1 − σ): (12/5) × (1 − 0.75) = 2.400 × '
                                              '0.25 = 0.6000.',
                             'step2_body_es': 'Usando la fórmula (12/5)(1 − σ): (12/5) × (1 − 0.75) = 2.400 × '
@@ -1801,8 +1801,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              'simplifies exactly to √5 ≈ 2.236068.',
                             'step1_body_es': 'Para n = 5: ϑ(C₅) = 5 cos(π/5) / [1 + cos(π/5)]. Esto se '
                                              'simplifica exactamente a √5 ≈ 2.236068.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (C₇)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (C₇)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (C₇)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (C₇)',
                             'step2_body_en': 'For n = 7: ϑ(C₇) = 7 cos(π/7) / [1 + cos(π/7)]. Calculating '
                                              'the cosine values gives ϑ(C₇) ≈ 3.317667.',
                             'step2_body_es': 'Para n = 7: ϑ(C₇) = 7 cos(π/7) / [1 + cos(π/7)]. Al calcular '
@@ -1963,8 +1963,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Para d = 8, la red E_8 tiene una densidad Δ_8 = π⁴/384 ≈ '
                                              '0.253670. La cota del polinomio de grado 5 es 0.303541. Como '
                                              '0.253670 < 0.303541, la cota es válida pero no es exacta.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Dimension 24)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Dimensión 24)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Dimension 24)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Dimensión 24)',
                             'step2_body_en': 'For d = 24, the Leech lattice Λ_24 has a density Δ_24 = '
                                              'π¹²/12! ≈ 0.001930. The degree-5 bound is 0.008955. The ratio '
                                              'is 0.008955 / 0.001930 ≈ 4.63x.',
@@ -2131,8 +2131,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'C(4, 3) = 4 y C(3, 2) = 3. E = 4[0.5^3 + 0.5^3] = 4[0.125 + '
                                              '0.125] = 1. Como E no es estrictamente menor a 1, n = 4 no es '
                                              'un testigo para R(3, 3) > 4 mediante este método.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (k=5, n=11, p=0.50)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (k=5, n=11, p=0.50)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (k=5, n=11, p=0.50)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (k=5, n=11, p=0.50)',
                             'step2_body_en': 'C(11, 5) = 462 and C(5, 2) = 10. E = 462[0.5^10 + 0.5^10] = '
                                              '462[2 × 0.0009765] ≈ 0.902. Because 0.902 < 1, we conclude n_1 '
                                              '= 11, meaning R(5, 5) ≥ 12.',
@@ -2301,8 +2301,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '3, dando 2^2 = 4 elementos. Pero el conjunto {1, 2, 4, 8, 9} '
                                              'no tiene 3-APs y tiene 5 elementos. Por lo tanto, r_3(9) = 5, '
                                              'que es mayor que |C_3(9)| = 4.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (N = 20)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (N = 20)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (N = 20)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (N = 20)',
                             'step2_body_en': 'For N = 20, the ternary baseline |C_3(20)| is 8. Checking the '
                                              'actual maximum, we find the set {1, 2, 6, 7, 9, 14, 15, 18, '
                                              '20} is 3-AP-free. This means r_3(20) = 9, again exceeding the '
@@ -2469,8 +2469,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Calcula d_same = (√7 / 2) × 0.88 ≈ 1.3229 × 0.88 = 1.1641. '
                                              'Revisa los límites: 0.88 < 1 (Cierto) y 1.1641 > 1 (Cierto). '
                                              'El coloreo es válido.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (d = 0.70)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (d = 0.70)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (d = 0.70)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (d = 0.70)',
                             'step2_body_en': 'Calculate d_same = 1.3229 × 0.70 ≈ 0.9260. Check boundaries: '
                                              '0.70 < 1 (True), but 0.9260 > 1 is False. The coloring fails '
                                              'because same-color tiles are too close.',
@@ -2631,8 +2631,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                             'step1_body_es': 'Para la cuadrícula cuadrada S_6, n = 36. Al usar la fórmula: D '
                                              '≥ ⌈√((36 − 2)/2)⌉ = ⌈√34/2⌉ = ⌈√17⌉ ≈ ⌈4.12⌉ = 5. El D_sq real '
                                              'es 19, que está muy por encima de este piso.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (H_3)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (H_3)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (H_3)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (H_3)',
                             'step2_body_en': 'For the hexagonal patch H_3, n = 37. The calculation is D ≥ '
                                              '⌈√((37 − 2)/2)⌉ = ⌈√35/2⌉ = ⌈√17.5⌉. Since √17.5 is '
                                              'approximately 4.18, the ceiling ⌈4.18⌉ results in a floor of '
@@ -2781,8 +2781,8 @@ LEARNING_TOOLS_MATH: dict[str, dict] = {'m01': {'slug': 'm01',
                                              '256 = 512.',
                             'step1_body_es': 'Para ML-KEM-512, el rango k = 2. Dimensión total = k × n = 2 × '
                                              '256 = 512.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (ML-KEM-768)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (ML-KEM-768)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (ML-KEM-768)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (ML-KEM-768)',
                             'step2_body_en': 'For ML-KEM-768, the rank k = 3. Total dimension = 3 × 256 = '
                                              '768.',
                             'step2_body_es': 'Para ML-KEM-768, el rango k = 3. Dimensión total = 3 × 256 = '

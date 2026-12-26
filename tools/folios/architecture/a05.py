@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Folio A.05 (ARCHITECTURE): Acoustic Sabin–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)."""
+"""Folio A.05 (ARCHITECTURE): Acoustic Sabine–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)."""
 from __future__ import annotations
 
 SLUG = 'a05'
@@ -29,7 +29,7 @@ FOLIO = {
     'slug': 'a05',
     'pillar': 'architecture',
     'category_code': 'A',
-    'title': 'Acoustic Sabin–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
+    'title': 'Acoustic Sabine–Eyring Reverberation, Diffusive Coffered Vaults, and Speech Intelligibility (STI ≥ 0.68)',
     'subtitle': (
         'An architectural-acoustics explanation, not a design method: how Sabine decay, Eyring '
         'logarithmic absorption, and Schroeder prime-sequence coffers model room reverberation.'
@@ -368,7 +368,7 @@ META_3D = (
 
 ES_TRANSLATION = {
     'title_es': (
-        'Reverberación Acústica de Sabin–Eyring, Bóvedas Difusoras de Residuo Cuadrático y Claridad del Habla '
+        'Reverberación Acústica de Sabine–Eyring, Bóvedas Difusoras de Residuo Cuadrático y Claridad del Habla '
         '(STI ≥ 0.68)'
     ),
     'subtitle_es': (

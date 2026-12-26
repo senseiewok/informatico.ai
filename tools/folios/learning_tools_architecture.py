@@ -78,8 +78,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '(8 × 4.5) = (24 × 324) / 36 = 7776 / 36 = 216.0 kN.',
                             'step1_body_es': 'Dados q = 24 kN/m, L = 18 m y f = 4.5 m: H = (24 × 18²) / (8 × '
                                              '4.5) = (24 × 324) / 36 = 7776 / 36 = 216.0 kN.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Stability)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Estabilidad)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Stability)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Estabilidad)',
                             'step2_body_en': 'With thickness t = 600 mm and offset e = 32 mm, the geometric '
                                              'factor is SF = 600 / (2 × 32) = 600 / 64 = 9.38. Since 9.38 ≥ '
                                              '3.00, it is inside the middle third.',
@@ -231,8 +231,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Dados L = 1.493 m, λ = 0.25 y V_lap = 18.4 kN: Primero, '
                                              'calcula a = 0.25 × 1.493 = 0.373 m. Luego, M_lap = 18.4 × '
                                              '0.373 × (1 − 0.25) = 5.15 kN·m.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Shifted Ratio)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cambio de Ratio)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Shifted Ratio)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cambio de Ratio)',
                             'step2_body_en': 'Given L = 1.493 m, λ = 0.30, and V_lap = 20 kN: First, find a '
                                              '= 0.30 × 1.493 = 0.448 m. Now calculate M_lap = 20 × 0.448 × '
                                              '(1 − 0.30) = 6.27 kN·m.',
@@ -393,8 +393,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              'K: Δp = 1.2 × 9.81 × 9.0 × (11.2 / 303) = 3.92 Pa.',
                             'step1_body_es': 'Con H = 9.0 m, ΔT = 11.2 K, ρ_0 = 1.2 kg/m³ y T_ext = 303 K: '
                                              'Δp = 1.2 × 9.81 × 9.0 × (11.2 / 303) = 3.92 Pa.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Increased Height)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Mayor Altura)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Increased Height)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Mayor Altura)',
                             'step2_body_en': 'If we increase height to H = 18.0 m while keeping ΔT = 11.2 K: '
                                              'Δp = 1.2 × 9.81 × 18.0 × (11.2 / 303) ≈ 7.84 Pa. The pressure '
                                              'doubles because H doubled.',
@@ -562,8 +562,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '4,800 · (1.60 / 6.00) = 1,280.0 kN.',
                             'step1_body_es': 'Dados V_p = 4,800 kN, a = 1.60 m y c = 6.00 m: T_tie = 4,800 · '
                                              '(1.60 / 6.00) = 1,280.0 kN.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Changing Arm Length)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cambiando el Brazo)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Changing Arm Length)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cambiando el Brazo)',
                             'step2_body_en': 'If we increase the cantilever arm (a) to 2.00 m while keeping '
                                              'V_p = 4,800 kN and c = 6.00 m: T_tie = 4,800 · (2.00 / 6.00) = '
                                              '1,600.0 kN.',
@@ -719,8 +719,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Para V = 2,400 m³, S = 1,075 m² y α = 0.44: T_60 = '
                                              '0.161(2,400) / [−1,075 ln(1 − 0.44)]. Esto resulta en 386.4 / '
                                              '[−1,075 × (−0.58)], que es igual a 0.62 s.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Increasing Absorption)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Aumentando la Absorción)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Increasing Absorption)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Aumentando la Absorción)',
                             'step2_body_en': 'If we increase α to 0.72 (the slider max), the term ln(1 − '
                                              '0.72) becomes more negative (−1.27). This increases the '
                                              'denominator, which forces the T_60 value to drop significantly '
@@ -878,8 +878,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              'reduction.',
                             'step1_body_es': 'Para H_UV = 45 mJ/cm², el cálculo es: 0.12 × 45 = 5.40-Log de '
                                              'reducción.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Below Target)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Bajo el Objetivo)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Below Target)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Bajo el Objetivo)',
                             'step2_body_en': 'For H_UV = 33 mJ/cm², the calculation is: 0.12 × 33 = 3.96-Log '
                                              'reduction (which is below the 4.00-Log target).',
                             'step2_body_es': 'Para H_UV = 33 mJ/cm², el cálculo es: 0.12 × 33 = 3.96-Log de '
@@ -1030,8 +1030,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '√((0.48)² + 2 × 0.48). This results in R_∞ = 0.389.',
                             'step1_body_es': 'Para una relación de pigmento K/S = 0.48, calculamos R_∞ = 1 + '
                                              '0.48 − √((0.48)² + 2 × 0.48). Esto resulta en R_∞ = 0.389.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Gain)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Ganancia)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Gain)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Ganancia)',
                             'step2_body_en': 'Using R_∞ = 0.389 and a return factor F_12 = 0.61, the gain is '
                                              'calculated as 1 / (1 − 0.389 × 0.61) − 1. This equals '
                                              'approximately +31.1%.',
@@ -1197,8 +1197,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Para R_solar = 0.97 y ε_LWIR = 0.95: P_sun = (1 − 0.97) × '
                                              '1,000 = 30.0 W/m². P_sky = 116.4 × (0.95 / 0.95) = 116.4 W/m². '
                                              'P_net = 116.4 − 30.0 = +86.4 W/m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Lower Reflectance)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Menor Reflectancia)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Lower Reflectance)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Menor Reflectancia)',
                             'step2_body_en': 'For R_solar = 0.88 and ε_LWIR = 0.95: P_sun = (1 − 0.88) × '
                                              '1,000 = 120.0 W/m². P_sky remains 116.4 W/m². P_net = 116.4 − '
                                              '120.0 = −3.6 W/m² (Net Heating).',
@@ -1362,8 +1362,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Con ΔMC = 6.0%, h = 6.0 mm, m = 2 y n = 10.6, el modelo '
                                              'calcula una curvatura κ = 1.42 m⁻¹, resultando en una '
                                              'deflexión de punta δ_tip = 128.2 mm para L = 425 mm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Moisture Shift)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cambio de Humedad)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Moisture Shift)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cambio de Humedad)',
                             'step2_body_en': 'If we double the moisture shift to ΔMC = 12.0% while keeping h '
                                              '= 6.0 mm and other constants, the curvature κ scales linearly. '
                                              'Therefore, κ becomes 1.42 m⁻¹ × 2 = 2.84 m⁻¹.',
@@ -1522,8 +1522,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '0.809) = 0.60 · (1 − 0.683) = 0.60 · 0.317 ≈ 0.19.',
                             'step1_body_es': 'SHGC = 0.60 · (1 − 0.845 · cos 36.0°) = 0.60 · (1 − 0.845 · '
                                              '0.809) = 0.60 · (1 − 0.683) = 0.60 · 0.317 ≈ 0.19.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (θ = 10.0°)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (θ = 10.0°)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (θ = 10.0°)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (θ = 10.0°)',
                             'step2_body_en': 'SHGC = 0.60 · (1 − 0.845 · cos 10.0°) = 0.60 · (1 − 0.845 · '
                                              '0.985) = 0.60 · (1 − 0.832) = 0.60 · 0.168 ≈ 0.10.',
                             'step2_body_es': 'SHGC = 0.60 · (1 − 0.845 · cos 10.0°) = 0.60 · (1 − 0.845 · '
@@ -1682,8 +1682,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Dados $q_{net}(T_a) = 98.4 \text{ W/m}^2$ y $h_{comb} = 13.9 \t'
                                              'ext{ W/(m}^2\text{·K)}$, la caída de temperatura es $\\Delta '
                                              'T_{eq} = -98.4 / 13.9 \text{ ≈ } -7.08 \text{ °C}$.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Variable Flux)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Flujo Variable)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Variable Flux)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Flujo Variable)',
                             'step2_body_en': 'If the net flux $q_{net}(T_a)$ increases to $150 \text{ '
                                              'W/m}^2$ while $h_{comb}$ remains $13.9 \text{ W/(m}^2\t'
                                              'ext{·K)}$, the new $\\Delta T_{eq}$ is calculated as $-150 / '
@@ -1855,8 +1855,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Datos: Intercambio con el cielo = 128.4 W/m², R_solar = 0.97 e '
                                              'I_sun = 1,000 W/m². Absorción = (1 − 0.97) × 1,000 = 30 W/m². '
                                              'Por lo tanto, q_net = 128.4 − 30 = 98.4 W/m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Absorption Focus)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Enfoque en Absorción)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Absorption Focus)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Enfoque en Absorción)',
                             'step2_body_en': 'If R_solar is 0.97 and I_sun is 1,000 W/m², the absorption '
                                              'remains 30 W/m². To find q_net, subtract this 30 W/m² from the '
                                              'fixed sky exchange of 128.4 W/m².',
@@ -2019,8 +2019,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_body_es': 'Para E = 30.0 × 10⁶ kN/m², ν = 0.20, t = 0.090 m y R = 31.819 m, '
                                              'la presión de pandeo clásica es p_cr^cl = (2 × 30.0 × 10⁶ / '
                                              '√(3(1 − 0.20²))) × (0.090 / 31.819)² = 282.9 kN/m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Doubling 60.0 mm → 120.0 mm)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Duplicar 60.0 mm → 120.0 mm)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Doubling 60.0 mm → 120.0 mm)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Duplicar 60.0 mm → 120.0 mm)',
                             'step2_body_en': 'At t = 60.0 mm, unrounded p_cr^cl = 125.714 kN/m² (125.7 kN/m²). '
                                              'Doubling thickness to t = 120.0 mm multiplies (t/R)² by 2² = 4, '
                                              'giving p_cr^cl = 4 × 125.714 = 502.9 kN/m² on the slider.',
@@ -2184,8 +2184,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              'es Nₓᵧ = (1.741 × 12 × 12) / (2 × 4) = 31.35 kN/m. El esfuerzo '
                                              'de compresión es σ₂ = -Nₓᵧ / t = -31.35 / 0.040 = -783.75 kPa '
                                              '(≈ -0.784 MPa).',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Changing Rise)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cambiando la Altura)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Changing Rise)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cambiando la Altura)',
                             'step2_body_en': 'If we reduce the rise to h = 2.0 m, the shear becomes Nₓᵧ = '
                                              '(1.741 × 12 × 12) / (2 × 2) = 62.7 kN/m. Now, calculate the '
                                              'new stress σ₂ using the same thickness t = 40 mm.',
@@ -2338,8 +2338,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '× 0.30 × 30² / 10 = 1.989 m.',
                             'step1_body_es': 'Para L = 30.0 m, w = 0.30 kN/m² y q = 10 kN/m: z_c = 0.07367 × '
                                              '0.30 × 30² / 10 = 1.989 m.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Increased Load)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Carga Aumentada)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Increased Load)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Carga Aumentada)',
                             'step2_body_en': 'If the roof load w increases to 0.60 kN/m² (double) while L '
                                              'and q stay the same: z_c = 0.07367 × 0.60 × 900 / 10 = 3.978 '
                                              'm.',
@@ -2502,8 +2502,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '78.042) = 2 × 0.1131 = 0.2264 s.',
                             'step1_body_es': 'Dados m = 1 t y λ_max = 78.042 kN/m: Δt_max = 2 √(1 / 78.042) '
                                              '= 2 × 0.1131 = 0.2264 s.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Increased Mass)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Masa Aumentada)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Increased Mass)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Masa Aumentada)',
                             'step2_body_en': 'If we increase mass to m = 4 t, the limit becomes: Δt_max = 2 '
                                              '√(4 / 78.042) = 2 × 0.2264 = 0.4528 s.',
                             'step2_body_es': 'Si aumentamos la masa a m = 4 t, el límite se convierte en: '
@@ -2669,8 +2669,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              '0.7343. La eficiencia de doble capa simétrica es γ_eff = '
                                              '2(0.7343) / (1 + 0.7343) = 0.8468. Esto eleva la rigidez de '
                                              '(EI)_0 = 5.867 kN·m² a (EI)_eff = 65.480 kN·m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Unlocked State)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Estado Desbloqueado)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Unlocked State)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Estado Desbloqueado)',
                             'step2_body_en': 'If the shear blocks are unlocked, K_ser = 0. This means γ_1 = '
                                              '0 and consequently γ_eff = 0. The effective stiffness (EI)_eff '
                                              'drops back to the sliding reference value of 5.867 kN·m².',
@@ -2827,8 +2827,8 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                              'Take the square root: √3.25 = 1.8028. Subtract H/W = 1.50 → ψ_sky = 0.3028.',
                             'step1_body_es': 'Calcula H/W = 12.0 / 8.0 = 1.50. Eleva al cuadrado y suma 1: 1 + 1.50² = '
                                              '3.25. Saca raíz cuadrada: √3.25 = 1.8028. Resta 1.50 → ψ_sky = 0.3028.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Square Canyon W = 12.0 m)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cañón Cuadrado W = 12.0 m)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Square Canyon W = 12.0 m)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cañón Cuadrado W = 12.0 m)',
                             'step2_body_en': 'Now H/W = 12.0 / 12.0 = 1.00. Inside the root: 1 + 1.00² = 2.00, so '
                                              '√2 = 1.4142. Subtract 1.00 → ψ_sky = 0.4142 (wider sky wedge, faster night cooling).',
                             'step2_body_es': 'Ahora H/W = 12.0 / 12.0 = 1.00. Dentro de la raíz: 1 + 1.00² = 2.00, así '
@@ -3011,8 +3011,8 @@ LEARNING_TOOLS_ARCHITECTURE['a19'] = {
             'La rigidez posfluencia es 25.0 + 0.06 × 120 = 32.2 kN·m/rad, dando θ = 31.64 mrad (82.3 mm ≤ 130.0 mm) '
             'y M_j = 1.309 ≤ 1.600 kN·m (E_D,bay = 381.52 J/ciclo, ξ_eq = 24.85%).'
         ),
-        'step2_label_en': 'Step 2 · Partial Scaffold (Rigid Bolt, M_y = 2.20 kN·m)',
-        'step2_label_es': 'Paso 2 · Andamiaje Parcial (Perno Rígido, M_y = 2.20 kN·m)',
+        'step2_label_en': 'Step 2 · Your Turn, With Help (Rigid Bolt, M_y = 2.20 kN·m)',
+        'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Perno Rígido, M_y = 2.20 kN·m)',
         'step2_body_en': (
             'Elastic joint share (120 / 145) × 2.0999 = 1.7378 kN·m crosses M_split = 1.60 kN·m before M_y = 2.20 kN·m. '
             'With corner resistance dropped to M_res = 0.40 kN·m, the frame carries the rest: θ = (2.0999 − 0.40) / 25.0 = 68.00 mrad (176.8 mm > 130.0 mm).'

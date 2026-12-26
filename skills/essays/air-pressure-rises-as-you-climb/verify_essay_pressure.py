@@ -27,18 +27,18 @@ from folios.essays.e22_air_pressure_rises_as_you_climb import (  # noqa: E402
 SHA256 = {
     "PressureWithHeight.lean": "9688f49c0206ab268cfc1e5cff23c33df9714d0d08209c190a7b047976d17838",
     "barometers.csv": "3d87354da88de4dbdd28c3b8d43a9d99524bfdf364bf5e5d914f87f605aa5085",
-    "scenes.json": "ad2fefd6c4cf1a312aafcdaac48d1cb7ad20ee3b4b0ac81c6e2b3c763d4721f8",
+    "scenes.json": "bf0e692ed6a10d4a3da437e359abc3bb0a885bd16a2ecb9c711ff272fcf28a77",
     "towers.json": "076adf68a7673ddf84e99efaddd617af5cf15385967507577850f2c0b7123d01",
 }
 MAPS_SHA256 = {
     "june-et0.png": "30cc7eef3209e310",
-    "june-et1.png": "97ea206bc53fed3d",
+    "june-et1.png": "918fe81891ee8c33",
     "june-pm0.png": "fb9d282442b06ebe",
-    "june-pm1.png": "9418c4764ed08c5a",
+    "june-pm1.png": "82530e73979f7b21",
     "mexico-et0.png": "ffdc480e21d8b4d9",
-    "mexico-et1.png": "03db7a720f9287a3",
+    "mexico-et1.png": "f9141159abd8dd24",
     "mexico-pm0.png": "bdd09690a3eb1c84",
-    "mexico-pm1.png": "c8c6a565df31b25f",
+    "mexico-pm1.png": "828eff8f528a30e6",
 }
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
@@ -107,7 +107,7 @@ def run_verification(planted_defect: bool = False) -> dict:
     # Statements about the climb
     sea = pressure(0, 20)
     _require(sea == pressure_package(0, 20), "the two differ at the sea")
-    _require(0.22 < 1 - pressure(2240, 20) / sea < 0.28 and 0.30 < pressure_package(2240, 20) / sea - 1 < 0.37, "a quarter down, a third up")
+    _require(0.22 < 1 - pressure(2303, 20) / sea < 0.28 and 0.30 < pressure_package(2303, 20) / sea - 1 < 0.37, "a quarter down, a third up")
     _said("It falls by about a quarter.", "Baja cerca de una cuarta parte.")
     _said("It rises by about a third.", "Sube cerca de un tercio.")
     _require(0.28 < 1 - pressure(3000, 20) / sea < 0.36 and 0.45 < pressure_package(3000, 20) / sea - 1 < 0.5, "3000 m prediction")

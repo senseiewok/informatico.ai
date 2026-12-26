@@ -899,7 +899,7 @@ function e03(pg) {
 // =========================================================================
 function e04(pg) {
   let mode = "counter"; // "parallel" | "counter"
-  let plates = 4;
+  let plates = 5;
   let flowPhase = 0;
 
   const TH_IN = 80;
@@ -1609,8 +1609,8 @@ function e07(pg) {
     const st = stats();
     if (st.flutter) {
       pg.setInsight(
-        `Flutter onset! At ${wind} m/s (above ${st.uCrit} m/s limit), the ${deck === "flat" ? "flat bluff deck" : "twin-box deck"} traps shedding eddies that twist and heave in coupled resonance.`,
-        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s), los vórtices acoplados retuercen y levantan el tablero.`
+        `Flutter onset! At ${wind} m/s (above ${st.uCrit} m/s limit), each twist of the ${deck === "flat" ? "flat deck" : "twin-box deck"} changes the wind's push in a way that feeds the next twist. The deck drives itself; no outside rhythm is needed.`,
+        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s), cada giro del tablero cambia el empuje del viento y alimenta el siguiente giro. El tablero se impulsa solo, sin un ritmo externo.`
       );
     } else {
       pg.setInsight(

@@ -3645,7 +3645,7 @@ def render_swipe_map() -> str:
 {_buttons("data-sw-layer", (("pm", "This model", "Este modelo"), ("et", "Main map", "Mapa principal")))}
           </div>
           <div class="tp-swipe-ends" aria-hidden="true">{bi("span", "◀ As published", "◀ Como se publicó")}{bi("span", "Code corrected ▶", "Código corregido ▶")}</div>
-          <svg class="tp-swipe-svg" viewBox="0 0 480 480" tabindex="0" role="group" aria-label="Map of water leaving the land. Use the arrow keys to read a point" data-aria-en="Map of water leaving the land. Use the arrow keys to read a point" data-aria-es="Mapa del agua que sale del suelo. Usa las flechas para leer un punto">
+          <svg class="tp-swipe-svg" viewBox="0 0 480 480" tabindex="0" role="group" aria-label="Map of water leaving the land. Use the arrow keys to read a point" data-aria-en="Map of water leaving the land. Use the arrow keys to read a point" data-aria-es="Mapa del agua que la tierra y las plantas le dan al aire. Usa las flechas para leer un punto">
             <defs><clipPath id="sw-clip"><rect data-sw-clip x="240" y="0" width="240" height="480"/></clipPath></defs>
             <image data-sw-img="0" href="../../images/maps/june-pm0.png?v={v}" width="480" height="480"/>
             <image data-sw-img="1" href="../../images/maps/june-pm1.png?v={v}" width="480" height="480" clip-path="url(#sw-clip)"/>
@@ -3655,7 +3655,7 @@ def render_swipe_map() -> str:
           <label class="tp-swipe-range">{bi("span", "Slide the seam", "Mueve la línea")}<input type="range" min="0" max="100" step="1" value="50" data-sw-range></label>
           <div class="tp-swipe-key">
             <svg viewBox="0 0 300 34" role="img" aria-label="Color scale, light to dark, from no water to the most water" data-aria-en="Color scale, light to dark, from no water to the most water" data-aria-es="Escala de color, de claro a oscuro, de nada de agua a la mayor cantidad"><defs><linearGradient id="sw-grad">{stops}</linearGradient></defs><rect x="1" y="1" width="298" height="14" fill="url(#sw-grad)" stroke="var(--tp-rule-strong)"/><text x="1" y="30" fill="var(--tp-ink)" font-size="13">0</text><text data-sw-top x="299" y="30" text-anchor="end" fill="var(--tp-ink)" font-size="13" data-en="8 mm a day or more" data-es="8 mm al día o más">8 mm a day or more</text></svg>
-            {bi("p", "Darker means more water leaving the land. Gray is cloud, open water or no data. The black line marks 3000 meters.", "Más oscuro quiere decir más agua que sale del suelo. El gris es nube, agua abierta o falta de datos. La línea negra marca los 3000 metros.")}
+            {bi("p", "Darker means more water leaving the land. Gray is cloud, open water or no data. The black line marks 3000 meters.", "Más oscuro quiere decir más agua que la tierra y las plantas le dan al aire. El gris es nube, agua abierta o falta de datos. La línea negra marca los 3000 metros.")}
           </div>
           <p class="tp-swipe-read" data-sw-read role="status" data-en="Tap the map to read any spot." data-es="Toca el mapa para leer cualquier punto.">Tap the map to read any spot.</p>
           <figcaption class="tp-swipe-cap">
@@ -3791,7 +3791,7 @@ def render_sources(essay: dict) -> str:
     return f"""        <section id="sources" class="tp-essay-sec">
           <h2 class="tp-h2" data-en="Primary Sources &amp; Offline DOI Ledger" data-es="Fuentes Primarias y Registro DOI sin Conexión">Primary Sources &amp; Offline DOI Ledger</h2>
           <div class="tp-essay-table-wrap">
-            <table class="tp-telemetry-benchmark-table">
+            <table class="tp-telemetry-benchmark-table tp-essay-sources">
               <thead>
                 <tr>
                   <th scope="col">ID</th>

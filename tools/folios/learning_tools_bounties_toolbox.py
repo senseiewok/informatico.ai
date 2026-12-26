@@ -76,8 +76,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              'Total sums: 6. Formula: 3(3+1)/2 = 6. Result: PASS.',
                             'step1_body_es': 'Pares: (1,1)=2, (1,2)=3, (1,5)=6, (2,2)=4, (2,5)=7, (5,5)=10. '
                                              'Sumas totales: 6. Fórmula: 3(3+1)/2 = 6. Resultado: PASA.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Set A = {1, 3, 4})',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Conjunto A = {1, 3, 4})',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Set A = {1, 3, 4})',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Conjunto A = {1, 3, 4})',
                             'step2_body_en': 'Pairs: (1,1)=2, (1,3)=4, (1,4)=5, (3,3)=6, (3,4)=7, (4,4)=8. '
                                              'All sums are unique. Total sums: 6. Formula: 3(3+1)/2 = 6. '
                                              'Result: PASS.',
@@ -220,8 +220,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Dados p_phys = 0.001, p_th = 0.01 y d = 27: P_L = 0.03 * '
                                              '(0.001 / 0.01)^((27+1)/2) = 0.03 * (0.1)^14 = 3.00 * 10^-16. '
                                              'Esto está muy por debajo del límite de 10^-12.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Physical Footprint)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Huella Física)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Physical Footprint)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Huella Física)',
                             'step2_body_en': 'To find the total qubits (Q_phys), we use the formula Q_phys = '
                                              '2 * N_tiles * d^2. With N_tiles = 294 and d = 27, the '
                                              'calculation is: 2 * 294 * 27^2 = 2 * 294 * 729 = 428,652 '
@@ -365,8 +365,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              '12.4 = 51.80 - 12.4 = 39.40 kg CO₂e/m².',
                             'step1_body_es': 'Dado V/V₀ = 0.35 y m_CO₂ = 12.4: e_net = (148.0 * 0.35) - 12.4 '
                                              '= 51.80 - 12.4 = 39.40 kg CO₂e/m².',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Compliance)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cumplimiento)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Compliance)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cumplimiento)',
                             'step2_body_en': 'Using the surrogate formula: c/c₀ = 1.0 + 0.40(1 - 0.35)^1.35. '
                                              'Calculating (0.65)^1.35 ≈ 0.56, so c/c₀ = 1.0 + (0.40 * 0.56) '
                                              '= 1.224.',
@@ -504,8 +504,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              '(8 * 2.56) = 2048 / 20.48 = 100.00 kN.',
                             'step1_body_es': 'Para L = 16m, q = 8.0 kN/m y f = 2.56m: H = (8.0 * 16^2) / (8 '
                                              '* 2.56) = 2048 / 20.48 = 100.00 kN.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Net Flux)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Flujo Neto)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Net Flux)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Flujo Neto)',
                             'step2_body_en': 'Given ε_IR = 0.96, R_sol = 0.97, and I_sol = 1000 W/m²: q_net '
                                              '= (158.0 * 0.96) - 23.3 - (1 - 0.97) * 1000 = 151.68 - 23.3 - '
                                              '30.0 = 98.38 W/m².',
@@ -657,8 +657,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              'u³]. Con σ = 0.02, los pesos brutos de los términos físicos '
                                              'son aprox -0.9992 (u·u_x) y 0.0996 (u_xx), mientras que los '
                                              'términos de ruido son muy pequeños (ej. 0.0036).',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (STLSQ Pruning)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Poda STLSQ)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (STLSQ Pruning)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Poda STLSQ)',
                             'step2_body_en': 'Apply the threshold λ = 0.05. Any weight |ξ_k| < 0.05 is set '
                                              'to zero. The noise terms [0.0036, -0.0044, 0.0030, 0.0050] are '
                                              "pruned, leaving only the support ['u*u_x', 'u_xx'].",
@@ -817,8 +817,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Sumamos las hipercargas cúbicas de los multipletes de Weyl. '
                                              'Para el Modelo Estándar, Tr[Y³] = 0. Como 0 < 10⁻¹², el '
                                              'sistema está libre de anomalías.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Entanglement Bound)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Límite de Entrelazamiento)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Entanglement Bound)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Límite de Entrelazamiento)',
                             'step2_body_en': 'Given S_vN = 0.8828 nats and χ = 64, we calculate the '
                                              'capacity: ln(64) = 4.1589. Since 4.1589 ≥ 0.8828, the MPS can '
                                              'represent the state.',
@@ -970,8 +970,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Dados V=14, E=36 y F=24: Calcula χ = 14 - 36 + 24 = 2. Como '
                                              'χ=2 y 3F=2E (3*24=72, 2*36=72), la malla es una variedad '
                                              'cerrada de género cero.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Volume Calculation)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Cálculo de Volumen)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Volume Calculation)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Cálculo de Volumen)',
                             'step2_body_en': 'To find the volume, we sum the signed tetrahedra: V = (1/6) ∑ '
                                              'v_0 · (v_1 × v_2). For the x01 artifact, this sum results in '
                                              '24,000.0 mm³.',
@@ -1125,8 +1125,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'El pedestal consta de una brida base (60 x 40 x 12 mm = 28,800 '
                                              'mm³) y un saliente (40 x 20 x 18 mm = 14,400 mm³). Volumen '
                                              'Total = 28,800 + 14,400 = 43,200 mm³.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Verifying Parity)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Verificación de Paridad)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Verifying Parity)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Verificación de Paridad)',
                             'step2_body_en': 'To verify parity, we check if the parsed volume from the STEP, '
                                              '3MF, and GLB files equals 43,200 mm³. If the difference ΔV / V '
                                              'is less than 10⁻⁶, the parity check passes.',
@@ -1281,8 +1281,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Para un espesor de bloque t = 400 mm, el límite del Kern es t '
                                              '/ 6. Cálculo: 400 / 6 = 66.67 mm. Cualquier excentricidad |e| '
                                              '≤ 66.67 mm es estable.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Checking Eccentricity)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Revisión de Excentricidad)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Checking Eccentricity)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Revisión de Excentricidad)',
                             'step2_body_en': 'If the current thrust eccentricity |e| is 18 mm, we compare it '
                                              'to the limit: 18 mm ≤ 66.67 mm. Since this is true, the joint '
                                              'remains in compression.',
@@ -1437,8 +1437,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Calculamos la suma alternada: 78° - 102° + 102° - 78° = 0°. '
                                              'Como el resultado es 0°, el vértice cumple con el teorema de '
                                              'Kawasaki-Justin.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Maekawa Parity)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Paridad de Maekawa)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Maekawa Parity)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Paridad de Maekawa)',
                             'step2_body_en': 'With 3 Mountain (M) and 1 Valley (V) creases, we check the '
                                              'parity: |3 - 1| = __. This equals 2, confirming it is '
                                              'flat-foldable.',
@@ -1586,8 +1586,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              '√(1600*1024)) = 20,821.33 mm³.',
                             'step1_body_es': 'Para A0=1600 y A1=1024: V1 = (16/3)(1600 + 1024 + '
                                              '√(1600*1024)) = 20,821.33 mm³.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Segment 2)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Segmento 2)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Segment 2)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Segmento 2)',
                             'step2_body_en': 'For A1=1024 and A2=576: V2 = (16/3)(1024 + 576 + √(1024*576)) '
                                              '= 12,629.33 mm³.',
                             'step2_body_es': 'Para A1=1024 y A2=576: V2 = (16/3)(1024 + 576 + √(1024*576)) = '
@@ -1734,8 +1734,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Dados V = 16, E = 48 y F = 32, calculamos χ = V − E + F. '
                                              'Entonces, 16 − 48 + 32 = 0. Como χ = 2 − 2g, entonces 0 = 2 − '
                                              '2g, lo que significa que g = 1.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Calculating Volume)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Calculando Volumen)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Calculating Volume)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Calculando Volumen)',
                             'step2_body_en': 'To find the solid volume V, use the formula V = (L_o² − L_i²) '
                                              'H. With L_o = 80, L_i = 24, and H = 60: V = (80² − 24²) × 60 = '
                                              '(6400 − 576) × 60 = 5824 × 60 = 349,440 mm³.',
@@ -1889,8 +1889,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                                              'δ_v en los 42 vértices. El total debe ser 2π(2) = 4π ≈ 12.5664 '
                                              'rad. Si la suma es 12.5664, la topología es cerrada y '
                                              'consistente.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Weight Audit)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Auditoría de Pesos)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Weight Audit)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Auditoría de Pesos)',
                             'step2_body_en': 'To check for sliver triangles, we examine the cotangent '
                                              'weights w_{ij} = ½(cot α + cot β). In a healthy dome, all 120 '
                                              'edges should have w_{ij} ≥ 0. If we find w_{ij} < 0, the mesh '
@@ -2049,8 +2049,8 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                             'step1_body_es': 'Dado x_cm = 16.20 mm y un borde de base en 24.00 mm, el margen '
                                              'm_tip = 24.00 - 16.20 = +7.80 mm. Como m_tip > 0, el objeto se '
                                              'mantiene en pie.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Analyzing Overhang)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Analizando el Voladizo)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Analyzing Overhang)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Analizando el Voladizo)',
                             'step2_body_en': 'If the cantilever reach increases such that x_cm becomes 28.00 '
                                              'mm, and the base edge remains at 24.00 mm, then m_tip = 24.00 '
                                              '- 28.00 = [Calculate this value].',

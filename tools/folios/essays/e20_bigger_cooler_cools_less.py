@@ -464,12 +464,12 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "There is a catch, and it matters if you use the package. The formula follows one of the two streams. Our calculation shows it must be the air, so we "
-                        "used it that way. The package's help text points to the process fluid instead, the one in the tubes. Follow that advice here and the trouble hides: "
+                        "used it that way. The package's help text points to the process fluid instead, the one in the tubes, and the paper on the dam follows that one too. Do that here and the trouble hides: "
                         "the sizes the two formulas ask for differ by less than 1%. So the slip bites when the stream you follow carries much less heat per degree than the other. Here, that is the air."
                     ),
                     "es": (
                         "Hay un detalle, y te importa si usas el paquete. La fórmula sigue a uno de los dos flujos. Nuestro cálculo muestra que debe ser el aire, y así la "
-                        "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos. Si sigues ese consejo aquí, el problema se esconde: "
+                        "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos, y el artículo sobre la presa también sigue a ese. Si lo haces así aquí, el problema se esconde: "
                         "los tamaños que piden las dos fórmulas difieren en menos de 1%. Así que el error pesa cuando el flujo que sigues lleva mucho menos calor por grado que el otro. Aquí, ese es el aire."
                     ),
                 },
@@ -727,10 +727,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "As of December 25, 2026, three of these corrections are open as draft pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them, and none has answered yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
+                        "As of December 25, 2026, three of these corrections are open as draft pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
                     ),
                     "es": (
-                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como borradores de pull request, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguno ha respondido todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
+                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como borradores de pull request, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
                     ),
                 },
                 {
@@ -822,8 +822,8 @@ ESSAY: dict = {
         {
             "label_en": "The package's tests",
             "label_es": "Las pruebas del paquete",
-            "en": "The package's own tests still pass with the correction, once one expected number that matched the old formula is updated.",
-            "es": "Las pruebas del propio paquete siguen pasando con la corrección, una vez que se actualiza un número esperado que coincidía con la fórmula anterior.",
+            "en": "With the correction, one of the package's own tests fails, because its expected number matched the old formula. We update that number, and then all of them pass.",
+            "es": "Con la corrección, una de las pruebas del propio paquete falla, porque su número esperado coincidía con la fórmula anterior. Actualizamos ese número y entonces pasan todas.",
         },
         {
             "label_en": "Which side the water enters",

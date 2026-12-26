@@ -4669,6 +4669,7 @@ export function initPlateSolvers(scope = document) {
         const waterC = Number.isFinite(p0) ? Math.max(25, Math.min(60, p0)) : 45;
         const outdoorC = Number.isFinite(p1) ? Math.max(-15, Math.min(15, p1)) : 5;
         const degC = (t) => `${t < 0 ? "−" : ""}${Math.abs(t).toFixed(0)} °C`;
+        const isEs = (document.documentElement?.getAttribute?.("lang") || "").toLowerCase().startsWith("es");
         if (phiLabel) phiLabel.textContent = degC(waterC);
         if (radLabel) radLabel.textContent = degC(outdoorC);
         if (inlinePhi) inlinePhi.textContent = degC(waterC);
@@ -4703,15 +4704,34 @@ export function initPlateSolvers(scope = document) {
         }
         const sole = KINDS.find((k) => wins[k] === 6);
         const f2 = (x) => x.toFixed(2);
-        if (kappaOut) kappaOut.textContent = `W = ${f2(drawn)} · Floor ${f2(floor)} (${(drawn / floor).toFixed(1)}× the floor, model)`;
-        if (deffOut) deffOut.textContent = `COP = ${f2(10 / drawn)} · Perfect machine, no gaps, at this water ${f2(10 / ideal)} (model)`;
+        if (kappaOut) {
+          const times = (drawn / floor).toFixed(1);
+          kappaOut.textContent = isEs
+            ? `W = ${f2(drawn)} · Piso ${f2(floor)} (${times}× el piso, modelo)`
+            : `W = ${f2(drawn)} · Floor ${f2(floor)} (${times}× the floor, model)`;
+        }
+        if (deffOut) {
+          deffOut.textContent = isEs
+            ? `COP = ${f2(10 / drawn)} · Máquina perfecta, sin saltos, con esta agua ${f2(10 / ideal)} (modelo)`
+            : `COP = ${f2(10 / drawn)} · Perfect machine, no gaps, at this water ${f2(10 / ideal)} (model)`;
+        }
         if (outR2) {
-          outR2.textContent = `Water ${f2(first.water)} · Machine ${f2(first.machine)} · Gaps ${f2(first.gaps)} (sum ${f2(first.water + first.machine + first.gaps)}, above the floor ${f2(drawn - floor)})`;
+          const sum = f2(first.water + first.machine + first.gaps);
+          outR2.textContent = isEs
+            ? `Agua ${f2(first.water)} · Máquina ${f2(first.machine)} · Saltos ${f2(first.gaps)} (suma ${sum}, sobre el piso ${f2(drawn - floor)})`
+            : `Water ${f2(first.water)} · Machine ${f2(first.machine)} · Gaps ${f2(first.gaps)} (sum ${sum}, above the floor ${f2(drawn - floor)})`;
         }
         if (percOut) {
-          percOut.textContent = sole
-            ? `${sole.toUpperCase()} RANKS FIRST IN ALL 6 ORDERS`
-            : `DEPENDS ON ORDER · WATER ${wins.water}, MACHINE ${wins.machine}, GAPS ${wins.gaps} OF 6`;
+          const NAMES_ES = { water: "EL AGUA", machine: "LA MÁQUINA", gaps: "LOS SALTOS" };
+          if (isEs) {
+            percOut.textContent = sole
+              ? `PRIMER LUGAR EN LOS 6 ÓRDENES: ${NAMES_ES[sole]}`
+              : `DEPENDE DEL ORDEN · AGUA ${wins.water}, MÁQUINA ${wins.machine}, SALTOS ${wins.gaps} DE 6`;
+          } else {
+            percOut.textContent = sole
+              ? `${sole.toUpperCase()} RANKS FIRST IN ALL 6 ORDERS`
+              : `DEPENDS ON ORDER · WATER ${wins.water}, MACHINE ${wins.machine}, GAPS ${wins.gaps} OF 6`;
+          }
         }
         if (percBox) percBox.setAttribute("data-alert", sole ? "false" : "true");
 
@@ -4746,7 +4766,9 @@ export function initPlateSolvers(scope = document) {
         }
         const e18Status = document.getElementById("tp-e18-status-lbl");
         if (e18Status) {
-          e18Status.textContent = `Water ${degC(waterC)} · Outdoors ${degC(outdoorC)} · ${f2(drawn)} units used, floor ${f2(floor)} · Not a design method`;
+          e18Status.textContent = isEs
+            ? `Agua ${degC(waterC)} · Afuera ${degC(outdoorC)} · ${f2(drawn)} unidades usadas, piso ${f2(floor)} · No es un método de diseño`
+            : `Water ${degC(waterC)} · Outdoors ${degC(outdoorC)} · ${f2(drawn)} units used, floor ${f2(floor)} · Not a design method`;
         }
         if (kappaOut) syncSvgStageTelemetry("e18", kappaOut.textContent);
         return;

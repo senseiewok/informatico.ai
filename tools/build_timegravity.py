@@ -1604,7 +1604,7 @@ def plate_d(page: dict) -> str:
                 '<rect x="132" y="138" width="38" height="16" rx="3" fill="var(--tp-minium)" opacity="0.85"/>'
                 '<rect x="182" y="120" width="66" height="16" rx="3" fill="var(--tp-verdigris)" opacity="0.9"/>'
                 '<line x1="38" y1="134" x2="256" y2="134" stroke="var(--tp-ink)" stroke-width="1"/>'
-                '<text x="150" y="180" text-anchor="middle" font-size="8.3" fill="var(--tp-graphite)" data-en="+45.7 (height) − 7.2 (speed) = +38.6 µs/day" data-es="+45.7 (altura) − 7.2 (velocidad) = +38.6 µs/día">+45.7 (height) − 7.2 (speed) = +38.6 µs/day</text>'
+                '<text x="150" y="180" text-anchor="middle" font-size="8.3" fill="var(--tp-graphite)" data-en="+45.65 (height) − 7.21 (speed) = +38.4 µs/day" data-es="+45.65 (altura) − 7.21 (velocidad) = +38.4 µs/día">+45.65 (height) − 7.21 (speed) = +38.4 µs/day</text>'
             ),
             "p2_on_en": "▲ Both pieces kept: dτ/dt = 1 + ΔΦ/c² − v²/2c²",
             "p2_on_es": "▲ Ambas partes: dτ/dt = 1 + ΔΦ/c² − v²/2c²",
@@ -1620,20 +1620,20 @@ def plate_d(page: dict) -> str:
             "p2_off2_es": "deriva por c · 45.7 µs ≈ 13.7 km/día.",
             "p3_ok_en": "✓ DOUBLE-ENTRY GPS BUDGET",
             "p3_ok_es": "✓ PRESUPUESTO GPS DE DOBLE ENTRADA",
-            "p3_ok1_en": "+45.7 − 7.2 = +38.5 µs/day (11.5 km/d)",
-            "p3_ok1_es": "+45.7 − 7.2 = +38.5 µs/día (11.5 km/d)",
+            "p3_ok1_en": "+45.65 − 7.21 = +38.4 µs/day (11.5 km/d)",
+            "p3_ok1_es": "+45.65 − 7.21 = +38.4 µs/día (11.5 km/d)",
             "p3_ok2_en": "|weak − exact| < 0.3 µs/day",
             "p3_ok2_es": "|débil − exacto| < 0.3 µs/día",
-            "p3_bad_en": "⚠ PLANTED DEFECT: WRONG SIGN ON v²",
-            "p3_bad_es": "⚠ DEFECTO PLANTADO: SIGNO ERRÓNEO EN v²",
-            "p3_bad1_en": "+v²/2c² gives +52.9 µs/day;",
-            "p3_bad1_es": "+v²/2c² da +52.9 µs/día;",
+            "p3_bad_en": "⚠ PLANTED DEFECT: WRONG SIGN ON HEIGHT",
+            "p3_bad_es": "⚠ DEFECTO PLANTADO: SIGNO ERRÓNEO EN LA ALTURA",
+            "p3_bad1_en": "−ΔΦ/c² gives −52.9 µs/day;",
+            "p3_bad1_es": "−ΔΦ/c² da −52.9 µs/día;",
             "p3_bad2_en": "rejected against the Schwarzschild metric.",
             "p3_bad2_es": "rechazado frente a la métrica de Schwarzschild.",
-            "foot_en": "PLATE T.02-D · VISUAL INTUITION BRIDGE → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · GPS net +38.6 µs/day · Δr = 20,184 km",
-            "foot_es": "LÁMINA T.02-D · PUENTE DE INTUICIÓN VISUAL → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · neto GPS +38.6 µs/día · Δr = 20,184 km",
-            "cap_en": "Plate T.02-D · Visual Intuition Bridge: one clock law carries both the height speedup (+45.7 µs/day) and the speed slowing (−7.2 µs/day); the knockout drops the height term and the planted defect flips the velocity sign.",
-            "cap_es": "Lámina T.02-D · Puente de Intuición Visual: una sola ley del reloj lleva tanto el adelanto por altura (+45.7 µs/día) como el atraso por velocidad (−7.2 µs/día); el apagado quita la altura y el defecto plantado invierte el signo de la velocidad.",
+            "foot_en": "PLATE T.02-D · VISUAL INTUITION BRIDGE → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · GPS net +38.4 µs/day · Δr = 20,184 km",
+            "foot_es": "LÁMINA T.02-D · PUENTE DE INTUICIÓN VISUAL → dτ/dt ≈ 1 + ΔΦ/c² − v²/(2c²) · neto GPS +38.4 µs/día · Δr = 20,184 km",
+            "cap_en": "Plate T.02-D · Visual Intuition Bridge: one clock law carries both the height speedup (+45.7 µs/day) and the speed slowing (−7.2 µs/day); the knockout drops the height term and the planted defect flips the height sign.",
+            "cap_es": "Lámina T.02-D · Puente de Intuición Visual: una sola ley del reloj lleva tanto el adelanto por altura (+45.7 µs/día) como el atraso por velocidad (−7.2 µs/día); el apagado quita la altura y el defecto plantado invierte el signo de la altura.",
         },
         "t03": {
             "title_en": "Plate T.03-D Visual Intuition Bridge: mass shapes the radial clock well via Poisson's equation and two different bodies fall side by side",
