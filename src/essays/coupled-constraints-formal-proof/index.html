@@ -531,22 +531,22 @@
         </section>
         </div>
         <aside class="tp-rail" aria-label="ES.06 margin notes">
-        <div class="tp-sidenote">
+        <div class="tp-rail-note"><div class="tp-sidenote">
           <strong class="tp-sidenote-label" data-en="Sidenote 1 · Why Bandwidth Scaling Uses [−3, −1, 1, 5]" data-es="Nota al Margen 1 · Por Qué el Reescalado Usa [−3, −1, 1, 5]">Sidenote 1 · Why Bandwidth Scaling Uses [−3, −1, 1, 5]</strong>
           <p data-en="Resolving α_grav = 1.091 × 10⁻¹⁶ natively on a uniform Fourier clock lattice would require ~10¹⁶ discrete levels. Setting dimensionless modes [−3, −1, 1, 5] on a 16-level Pegg–Barnett clock tests exact non-perturbative nullspace projection while our Decimal kernel evaluates the physical 10⁻¹⁶ optical 87Sr shift without 64-bit floating-point cancellation." data-es="Resolver α_grav = 1.091 × 10⁻¹⁶ de forma nativa en una red uniforme de Fourier exigiría ~10¹⁶ niveles discretos. Fijar modos enteros [−3, −1, 1, 5] en un reloj de Pegg–Barnett de 16 niveles prueba la proyección exacta al núcleo nulo mientras Decimal evalúa el giro físico de 10⁻¹⁶ en 87Sr sin cancelación de 64 bits.">Resolving α_grav = 1.091 × 10⁻¹⁶ natively on a uniform Fourier clock lattice would require ~10¹⁶ discrete levels. Setting dimensionless modes [−3, −1, 1, 5] on a 16-level Pegg–Barnett clock tests exact non-perturbative nullspace projection while our Decimal kernel evaluates the physical 10⁻¹⁶ optical 87Sr shift without 64-bit floating-point cancellation.</p>
-        </div>
-        <div class="tp-sidenote">
+        </div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote">
           <strong class="tp-sidenote-label" data-en="Sidenote 2 · Why 33 µm Supersedes the Retired 44.07 µm Match" data-es="Nota al Margen 2 · Por Qué 33 µm Supera el Ajuste Retirado de 44.07 µm">Sidenote 2 · Why 33 µm Supersedes the Retired 44.07 µm Match</strong>
           <p data-en="Matching the smeared torque deficit to |α| = 1 at a single 52 µm gap ignores the 95-run separation profile and the positive best-fit lean (α* &gt; 0) in Table 11.4 of the 2020 Eöt-Wash analysis. Projecting onto the signed −α_95 profile tightens the 95% bound from 44.07 µm to 33.08 µm and excludes z = 30 µm (σ_c = 39.4 µm)." data-es="Igualar el déficit de par a |α| = 1 en una sola separación de 52 µm ignora el perfil de 95 corridas y la inclinación positiva (α* &gt; 0) de la Tabla 11.4 de Eöt-Wash 2020. Proyectar sobre el límite con signo −α_95 ajusta la cota al 95% de 44.07 µm a 33.08 µm y excluye z = 30 µm (σ_c = 39.4 µm).">Matching the smeared torque deficit to |α| = 1 at a single 52 µm gap ignores the 95-run separation profile and the positive best-fit lean (α* &gt; 0) in Table 11.4 of the 2020 Eöt-Wash analysis. Projecting onto the signed −α_95 profile tightens the 95% bound from 44.07 µm to 33.08 µm and excludes z = 30 µm (σ_c = 39.4 µm).</p>
-        </div>
-        <div class="tp-sidenote">
+        </div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote">
           <strong class="tp-sidenote-label" data-en="Sidenote 3 · Unstated Averaging Window in Torque Residuals" data-es="Nota al Margen 3 · Ventana de Promedio No Declarada en Residuos de Par">Sidenote 3 · Unstated Averaging Window in Torque Residuals</strong>
           <p data-en="Lee et al. (2020) report the 0.0054 fN · m torque uncertainty at s = 72 µm without stating the per-point integration time T. Following our T.06 kernel, we carry T ∈ [10³ s, 10⁴ s] and r_N ∈ [1 fm, 7 fm] explicitly as named assumptions, yielding 12.98 to 16.52 decades of suppression below Cavendish." data-es="Lee et al. (2020) reportan la incertidumbre de par de 0.0054 fN · m en s = 72 µm sin declarar el tiempo T por punto. Siguiendo nuestro núcleo T.06, mantenemos T ∈ [10³ s, 10⁴ s] y r_N ∈ [1 fm, 7 fm] como supuestos explícitos, dando de 12.98 a 16.52 décadas de supresión bajo Cavendish.">Lee et al. (2020) report the 0.0054 fN · m torque uncertainty at s = 72 µm without stating the per-point integration time T. Following our T.06 kernel, we carry T ∈ [10³ s, 10⁴ s] and r_N ∈ [1 fm, 7 fm] explicitly as named assumptions, yielding 12.98 to 16.52 decades of suppression below Cavendish.</p>
-        </div>
-        <div class="tp-sidenote">
+        </div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote">
           <strong class="tp-sidenote-label" data-en="Sidenote 4 · Pure Core Lean 4 Without External Imports" data-es="Nota al Margen 4 · Lean 4 Puro sin Importaciones Externas">Sidenote 4 · Pure Core Lean 4 Without External Imports</strong>
           <p data-en="By formulating SIDim and cross-multiplied redshift numerators over core Int rather than Mathlib&#x27;s ℚ, IRUG_Unification.lean compiles in a bare Lean 4 toolchain using only rfl, decide, omega, grind, and Int.mul_add / Int.neg_mul_neg, mirrored 1:1 by Python&#x27;s exact fractions.Fraction ring check." data-es="Al formular SIDim y los numeradores de corrimiento sobre Int puro en vez de ℚ de Mathlib, IRUG_Unification.lean compila en Lean 4 base usando solo rfl, decide, omega, grind e Int.mul_add / Int.neg_mul_neg, replicado 1:1 por el anillo exacto fractions.Fraction en Python.">By formulating SIDim and cross-multiplied redshift numerators over core Int rather than Mathlib's ℚ, IRUG_Unification.lean compiles in a bare Lean 4 toolchain using only rfl, decide, omega, grind, and Int.mul_add / Int.neg_mul_neg, mirrored 1:1 by Python's exact fractions.Fraction ring check.</p>
-        </div>
+        </div></div>
         </aside>
       </section>
     </div>

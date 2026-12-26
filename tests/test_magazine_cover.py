@@ -606,9 +606,14 @@ class CoverFrontsTests(unittest.TestCase):
             self.assertIn(f".{cls}", block, cls)
         for banned in ("line-clamp", "text-overflow", "nowrap", "overflow: hidden", "max-height", "-webkit-box"):
             self.assertNotIn(banned, block, f"{banned!r} in the section-front styles")
-        # No older rule clamps these classes either.
+        # No other rule clamps or cuts these classes either: the magazine layer sets only their typeface, size and color.
+        rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
         for cls in FRONT_TEXT_CLASSES + MORE_TEXT_CLASSES:
-            self.assertEqual(css.count(f".{cls}"), block.count(f".{cls}"), f".{cls} is styled outside the phase 2 block")
+            named = [(sel, body) for sel, body in rules if re.search(rf"\.{cls}(?![\w-])", sel)]
+            self.assertTrue(named, cls)
+            for sel, body in named:
+                for banned in ("line-clamp", "text-overflow", "nowrap", "overflow: hidden", "max-height", "-webkit-box"):
+                    self.assertNotIn(banned, body, f"{banned!r} on {sel.strip()[-120:]}")
 
     def test_section_dividers_use_the_strong_rule(self) -> None:
         css = " ".join((SRC / "informatico.css").read_text(encoding="utf-8").split())
@@ -1557,7 +1562,7 @@ class MagazineCoverBrowserTests(unittest.TestCase):
                     self.assertNotIn("mono", card["idFont"].lower(), f"{route}: {card['slug']}")
                     self.assertGreaterEqual(card["idTop"], card["titleBottom"] - 1, f"{route}: the code is above the title on {card['slug']}")
                     self.assertLess(card["idSize"], card["titleSize"] * 0.8, f"{route}: {card['slug']}")
-                    self.assertNotIn("grotesk", card["titleFont"].split(",")[0].lower(), f"{route}: {card['slug']}")
+                    self.assertIn("grotesk", card["titleFont"].split(",")[0].lower(), f"{route}: {card['slug']}")
                 self.assertEqual(problems, [], route)
             finally:
                 ctx.close()

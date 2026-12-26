@@ -1097,6 +1097,18 @@
   font-size: 0.84rem;
 }
 
+.fa-hub-callout .fa-primary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--tp-ink);
+  color: var(--tp-stone);
+  font-weight: 500;
+}
+
 .fa-primary-link:hover {
   opacity: 0.92;
 }
@@ -1314,17 +1326,14 @@
 
 /* Hub callout banner on /math/ and /physics/ */
 .fa-hub-callout {
-  margin: 1.5rem 0 1.75rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--tp-rule-strong);
-  border-left: 4px solid var(--tp-verdigris);
-  border-radius: 8px;
-  background: var(--tp-vellum);
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--tp-rule-strong);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
+  align-items: end;
+  gap: 1.25rem 2rem;
 }
 
 .fa-hub-callout-copy {
@@ -1333,17 +1342,14 @@
 
 .fa-hub-callout-kicker {
   margin: 0 0 0.25rem;
-  font-family: var(--tp-font-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--tp-verdigris);
+  font: 500 0.88rem/1.4 var(--tp-font-ui);
+  color: var(--tp-slate);
 }
 
 .fa-hub-callout-title {
-  margin: 0 0 0.25rem;
-  font-family: var(--tp-font-editorial);
-  font-size: 1.2rem;
+  margin: 0 0 0.4rem;
+  font: 500 clamp(1.5rem, 2.4vw, 2.1rem)/1.14 var(--tp-font-ui);
+  letter-spacing: -0.025em;
   color: var(--tp-ink);
 }
 

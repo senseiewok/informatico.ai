@@ -145,7 +145,7 @@ class GeneratedPages(unittest.TestCase):
         for page in self.pages:
             html = page.read_text(encoding="utf-8")
             for block in re.findall(r"<picture>.*?</picture>", html, re.S):
-                if not re.search(r'<img\b[^>]*src="[^"]+\.jpg\?v=[0-9a-f]{8}"', block):
+                if not re.search(r'<img\b[^>]*src="[^"]+\.(?:jpg|png)\?v=[0-9a-f]{8,12}"', block):
                     bad.append(str(page.relative_to(ROOT)))
         self.assertEqual(bad[:10], [])
 

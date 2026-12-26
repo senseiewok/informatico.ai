@@ -5,6 +5,7 @@ One list feeds both: every essay with its own publication date, newest first. Th
 first published, never the day it was last revised, so an old essay with a fix does not come back as new."""
 from __future__ import annotations
 
+import hashlib
 import sys
 from pathlib import Path
 
@@ -36,9 +37,13 @@ def month_words(iso: str) -> tuple[str, str]:
     return f"{MONTHS_EN[m - 1]} {y}", f"{MONTHS_ES[m - 1].capitalize()} de {y}"
 
 
-def _row(slug: str, path: str, date: str, title: tuple[str, str], seo: tuple, section: str) -> dict:
+def _row(slug: str, path: str, date: str, title: tuple[str, str], seo: tuple, section: str, png: str = "") -> dict:
     return {"slug": slug, "path": path, "date": date, "title_en": title[0], "title_es": title[1],
-            "line_en": seo[1], "line_es": seo[3], "section": section}
+            "line_en": seo[1], "line_es": seo[3], "section": section, "png": png}
+
+
+PLATES_DIR = B.ROOT / "src" / "plates"
+CLASSIC_PLATES = {"golf-gti": "cc01", "sagrada-familia": "cc02", "mini-jcw": "cc03"}
 
 
 def latest_articles(catalog: dict) -> list[dict]:
@@ -54,9 +59,10 @@ def latest_articles(catalog: dict) -> list[dict]:
     for cc in (cc01, cc02, cc03):
         section = B.SPECIAL_FEATURES[cc.SLUG]
         path = f"{section}/{cc.SLUG}/"
-        rows.append(_row(cc.SLUG, path, CLASSICS_FIRST_PUBLISHED, CLASSIC_TITLES[cc.SLUG], cc.SEO, section))
+        rows.append(_row(cc.SLUG, path, CLASSICS_FIRST_PUBLISHED, CLASSIC_TITLES[cc.SLUG], cc.SEO, section, CLASSIC_PLATES[cc.SLUG]))
     for e in ESSAYS:
-        rows.append(_row(e["slug"], f"essays/{e['slug']}/", first_published(e), essay_headline(e), e["seo"], e["pillar"]))
+        rows.append(_row(e["slug"], f"essays/{e['slug']}/", first_published(e), essay_headline(e), e["seo"], e["pillar"],
+                         str(e.get("plate_slug") or e["plate"])))
     rows.reverse()
     rows.sort(key=lambda r: same_day_rank(r["slug"]))
     rows.sort(key=lambda r: r["date"], reverse=True)
@@ -78,6 +84,23 @@ def _title(row: dict, rel_res: str) -> str:
         f'<a class="tp-latest-title" href="{B._href(rel_res, row["path"])}" data-en="{B.esc(row["title_en"])}" '
         f'data-es="{B.esc(row["title_es"])}">{B.esc(row["title_en"])}</a>'
     )
+
+
+def _picture(row: dict, rel_res: str) -> str:
+    """The article's own lead picture. Decorative here: the title beside it says what it is."""
+    if row["png"]:
+        src, w, h = f"{rel_res}/plates/{row['png']}.png?v={B._png_sha8(row['png'])}", 1200, 630
+    elif B.plate_exists(row["slug"]):
+        src, w, h = B.plate_src(f"{rel_res}/plates/", row["slug"]), 1280, 720
+    else:
+        return ""
+    img = f'<img class="tp-latest-img" src="{src}" width="{w}" height="{h}" alt="" loading="lazy" decoding="async">'
+    thumb = PLATES_DIR / f"{row['png']}-560.avif" if row["png"] else None
+    if thumb and thumb.is_file():  # a drawn PNG plate: its small copy, made by tools/build_plate_variants.py --thumbs
+        sha = hashlib.sha256(thumb.read_bytes()).hexdigest()[:8]
+        return (f'<span class="tp-latest-pic"><picture><source type="image/avif" srcset="{rel_res}/plates/{thumb.name}?v={sha} 560w" sizes="(min-width: 981px) 280px, 104px">'
+                f"{img}</picture></span>")
+    return f'<span class="tp-latest-pic">{B.picturize_plates(img)}</span>'
 
 
 def render_strip(catalog: dict, rel_res: str = ".") -> str:
@@ -115,6 +138,7 @@ def render_page(catalog: dict, lang: str = "en") -> str:
         m_en, m_es = month_words(month)
         items = "\n".join(
             f"""          <li class="tp-latest-item">
+            {_picture(r, rel)}
             <p class="tp-latest-meta">{_time(r)} {_section(r)}</p>
             <h3 class="tp-latest-head">{_title(r, rel)}</h3>
             <p class="tp-latest-line" data-en="{B.esc(r['line_en'])}" data-es="{B.esc(r['line_es'])}">{B.esc(r['line_en'])}</p>

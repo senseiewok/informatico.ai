@@ -88,7 +88,7 @@ LANDING_JS = """(hash) => {
   let stack = 0;
   const stuck = [];
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest('dialog')) continue;
+    if (el.closest('dialog, .tp-rail')) continue;  // a side note is beside the target, never above it
     const cs = getComputedStyle(el);
     if (cs.position !== 'sticky') continue;
     const r = el.getBoundingClientRect();
