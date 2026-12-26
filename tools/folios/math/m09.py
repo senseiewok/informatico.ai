@@ -215,8 +215,7 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                  'Gaspard Monge formulates the cut-and-fill earthwork transport problem (déblais '
                  'et remblais).'),
                 ('1942–1991',
-                 'Kantorovich relaxes transport to linear programming over couplings; Brenier '
-                 'characterizes quadratic maps via convex gradients (DOI 10.1002/cpa.3160440402).'),
+                 'Kantorovich relaxes transport to linear programming over couplings; Brenier characterizes optimal maps for quadratic cost as gradients of convex functions (DOI 10.1002/cpa.3160440402).'),
                 ('1997–2001',
                  'McCann introduces displacement interpolation (DOI 10.1006/aima.1997.1634); '
                  'Benamou & Brenier publish the fluid formulation (DOI 10.1007/s002110050002); '

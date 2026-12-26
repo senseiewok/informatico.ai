@@ -473,9 +473,61 @@ MAGAZINE_CSS = """
     color: var(--tp-stone);
   }
 
-  .tp-body .tp-pg-btn[aria-pressed="false"] {
+  /* A choice is a word, underlined when it is the one in use; only an action is a solid block */
+  .tp-body .tp-pg-btn[aria-pressed] {
+    padding-inline: 0.2rem;
+    border: 0;
     background: none;
+    color: var(--tp-graphite);
+  }
+
+  .tp-body .tp-pg-btn[aria-pressed="true"] {
+    box-shadow: inset 0 -2px 0 var(--tp-ink);
     color: var(--tp-ink);
+  }
+
+  .tp-body .tp-pg-btn[aria-pressed]:hover {
+    color: var(--tp-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  /* Links that were drawn as chips */
+  .tp-body :is(.tp-scite-badge-link, .tp-pg-bridge-btn, .tg-hero-lineage-link) {
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--tp-font-ui);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--tp-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  /* Evidence labels are words after the sentence, not chips, and the sentence is not a link */
+  .tp-body .tg-claim {
+    border-bottom: 0;
+  }
+
+  .tp-body :is(.tg-claim, .tg-claim-look)::after {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* The timeline: thin lines only */
+  .tp-body .tp-chronology,
+  .tp-body .tp-chronology :is(th, td) {
+    border: 0;
+    background: none;
+  }
+
+  .tp-body .tp-chronology :is(th, td) {
+    padding-inline: 0 1.2rem;
+    border-top: 1px solid var(--tp-rule);
   }
 
   /* Folded parts: a line and a plus */

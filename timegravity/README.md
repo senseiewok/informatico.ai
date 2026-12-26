@@ -45,7 +45,6 @@ Reading order (`T.00` → `T.02` → `T.01` → `T.03` → `T.04` → `T.05` →
 | Metrology (GUM uncertainty budget) | T.02 propagates the stated 1σ of GM, a and R to the net term and combines them in quadrature; c is exact. |
 | Evidence synthesis (citation polarity & claim-number parity) | Every ledger DOI carries Scite's public tallies (`scite:<doi>` in the cache; `[observed: Scite ML citation classification]`); the lint fails on a retracted row, requires an audited `contrasting_audit` scope note whenever `contrasting > supporting`, and enforces exact numeric parity across every English and `es-MX` claim span. |
 | Aviation (checklist) | `timegravity/LABEL-CHECKLIST.md`: the human decision procedure the lint cannot replace. |
-| Pedagogy (predict before reveal) | Every claim page (`T.01`–`T.13`) asks the reader to commit to a prediction before the knockout or planted defect reveals the verdict. |
 | Cartography (one map, many views) | Each instrument keeps one state object that every panel and readout reads from. |
 
 ## The ledger and the label lint

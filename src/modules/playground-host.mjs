@@ -538,7 +538,7 @@ function createPlaygroundContext(section) {
   }
 
   function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
-    const rad = Math.min(r, w / 2, h / 2);
+    const rad = fill === pal.card ? 0 : Math.min(r, w / 2, h / 2); // panels are square; drawn objects keep their shape
     c2d.save();
     c2d.beginPath();
     c2d.moveTo(x + rad, y);
@@ -588,6 +588,7 @@ function createPlaygroundContext(section) {
     c2d.restore();
   }
 
+  /** A read-only label on the drawing: colored words on the page's own color, so it never looks like a button. */
   function pill(str, x, y, opts = {}) {
     noteReadout(String(str), opts.readout, opts.fill);
     const size = Math.max(12, opts.size || 12);
@@ -601,8 +602,13 @@ function createPlaygroundContext(section) {
     const rawRx = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
     const rx = Math.max(4, Math.min(W - w - 4, rawRx));
     const ry = y - h / 2;
-    roundRect(rx, ry, w, h, h / 2, opts.fill || pal.card, opts.stroke || pal.ruleStrong, 1.2);
-    c2d.fillStyle = opts.color || pal.ink;
+    c2d.globalAlpha = 0.88;
+    c2d.fillStyle = pal.card;
+    c2d.fillRect(rx, ry, w, h);
+    c2d.globalAlpha = 1;
+    const loud = [pal.minium, pal.verdigris, pal.prussian, pal.sienna].includes(opts.fill);
+    const legible = [pal.minium, pal.verdigris, pal.prussian, pal.sienna, pal.ink].includes(opts.color);
+    c2d.fillStyle = loud ? opts.fill : legible ? opts.color : pal.ink;
     c2d.textAlign = "center";
     c2d.textBaseline = "middle";
     c2d.fillText(String(str), rx + w / 2, y + 0.5, w - padX);

@@ -320,8 +320,7 @@ LONGFORM_DATA = {
         ),
         (
             '1971–1989',
-            'Martin Huxley derives the uniform 12/5 zero-density slope; Brian Conrey estimates '
-            'that more than two-fifths of zeta zeros lie on the critical line.',
+            'Martin Huxley derives the uniform 12/5 zero-density slope; Brian Conrey proves that more than two-fifths of zeta zeros lie on the critical line.',
         ),
         (
             '2024–2026',

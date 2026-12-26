@@ -86,6 +86,8 @@ ESSAY: dict = {
     "plate_alt_es": "Un mapa satelital del agua que la tierra y las plantas le dan al aire en las Rocosas de Colorado, partido a la mitad. La mitad izquierda, tal como se publicó, es más oscura que la derecha, con el código corregido",
     "plate_credit_en": "Map: made by us from NASA ECOSTRESS data. Contains modified Copernicus Sentinel data 2026.",
     "plate_credit_es": "Mapa: hecho por nosotros con datos ECOSTRESS de la NASA. Contiene datos modificados de Copernicus Sentinel (Contains modified Copernicus Sentinel data 2026).",
+    "pause_en": "Climb from a beach to a weather station in Mexico City, 2303 meters up, and watch the air pressure. It falls by about a quarter. In the code of this story, it rises by about a third.",
+    "pause_es": "Sube de una playa a una estación meteorológica en la Ciudad de México, a 2303 metros de altura, y mira la presión del aire. Baja cerca de una cuarta parte. En el código de esta historia, sube cerca de un tercio.",
     "sections": [
         {
             "id": "sec-line",

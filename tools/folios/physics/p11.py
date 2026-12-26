@@ -190,8 +190,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                  'Alexei Kitaev formulates toric/surface topological quantum error-correcting '
                  'codes and non-Abelian anyon braiding.'),
                 ('2008–2017',
-                 'Topological band invariants (DOI 10.1103/PhysRevLett.100.013904) and Reiher et '
-                 'al. establish fault-tolerant quantum resource bounds for FeMoCo nitrogenase.'),
+                 'Reiher et al. estimate the resources a fault-tolerant quantum computer would need to study the FeMoCo cluster of nitrogenase.'),
                 ('2024–2026',
                  'Below-threshold surface-code logical qubits are demonstrated (DOI 10.1038/s41586-024-08449-y), and open-source quantumlib/Stim + pyscf/pyscf + Qiskit/qiskit pipelines let anyone rehearse catalytic QPE resource estimates.')],
  'act2_title': "Act II — Cross-Field Intuition: The Choir Director's Parity Check & Braided Knots",

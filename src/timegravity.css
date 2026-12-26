@@ -252,8 +252,6 @@
   .tg-open-question p { margin: 0.3rem 0 0; font-size: 1.2rem; font-weight: 700; }
   .tg-open-question .tg-next { margin-top: 0.5rem; font-size: 0.9rem; font-weight: 400; color: var(--tp-graphite); }
 
-  /* Predict before reveal (pedagogy): a question, three answers, a verdict once the reader commits. */
-
   /* T.02 and T.03 instrument parts */
   .tg-zigzag { stroke: var(--tp-minium); }
   .tg-zigzag[data-state="flat"] { stroke: var(--tp-verdigris); }

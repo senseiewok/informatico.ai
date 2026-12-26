@@ -14,6 +14,7 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
+from folios import BOUNTY_FOLIOS, LONGFORM, TOOLCHAIN_FOLIOS  # noqa: E402
 from folios.learning_tools_meta import LEARNING_TOOLS_META  # noqa: E402
 from folios.learning_tools_remaining import NO_WORD_LIST  # noqa: E402
 from folios.magazine_css import MAGAZINE_CSS  # noqa: E402
@@ -21,7 +22,7 @@ from folios.next_card import first_sentence, next_nav  # noqa: E402
 
 QUIZ = re.compile(
     r"data-(?:lt-(?:poe|checks|worked)|cs-predict|tg-predict)|tp-essay-predict|tp-lt-(?:poe|checks|worked|choice|verdict|study|leitner)"
-    r"|tg-predict|initPredict|Predict before you|Predice antes de", re.I)
+    r"|tg-predict|initPredict|Predict before|Predice antes de", re.I)
 USTED = re.compile(r"\b(usted|ustedes|vosotros|vuestro|vuestra|ordenador|fichero|grifo)\b", re.I)
 SECTIONS = {"e": "engineering", "a": "architecture", "p": "physics", "m": "math", "b": "bounties", "x": "toolchain"}
 TOY_FIRST = {"e18"}
@@ -50,7 +51,7 @@ class ReadingPageTests(unittest.TestCase):
 
     def test_no_quiz_is_left_anywhere(self) -> None:
         self.assertEqual({k: q for k, v in self.pages.items() if (q := quiz_marks(v))}, {})
-        for path in [*SRC.glob("*.css"), *(SRC / "modules").glob("*.mjs"), *(ROOT / "skills").rglob("SKILL.md")]:
+        for path in [*SRC.glob("*.css"), *(SRC / "modules").glob("*.mjs"), *(ROOT / "skills").rglob("SKILL.md"), *ROOT.glob("*/README.md")]:
             self.assertEqual(quiz_marks(path.read_text(encoding="utf-8")), [], path)
         for slug, entry in LEARNING_TOOLS_META.items():
             self.assertLessEqual(set(entry), {"slug", "folio_id", "glossary"}, slug)
@@ -99,6 +100,8 @@ class ReadingPageTests(unittest.TestCase):
             target = ((SRC / path).parent / card.group(1).split("?")[0] / "index.html").resolve()
             self.assertTrue(target.is_file(), f"{path}: {card.group(1)}")
             self.assertNotEqual(target, (SRC / path).resolve(), path)
+            if 'rel="next"' in nav:
+                self.assertRegex(nav, r'tp-next-line"[^>]*>[^<]{15,}<', path)
             title = re.search(r'tp-next-title"[^>]*>([^<]+)<', nav).group(1)
             self.assertGreater(len(title.strip()), 3, path)
             for word in ("('", "None", "&#x27;,"):
@@ -129,6 +132,20 @@ class ReadingPageTests(unittest.TestCase):
     def test_no_review_is_claimed_that_the_page_cannot_show(self) -> None:
         for path, text in self.pages.items():
             self.assertNotRegex(text, r'tp-council-verdict"[^>]*>(?:Approved|Aprobado por)', path)
+
+    def test_spanish_timelines_are_in_spanish_and_say_the_same(self) -> None:
+        rows = {s: [" — ".join(r[1:]) for r in d["chronology"]] for s, d in [
+            *LONGFORM.items(), *((b["slug"], b) for b in BOUNTY_FOLIOS), *((x["slug"], x) for x in TOOLCHAIN_FOLIOS)]}
+        spanish = json.loads((ROOT / "data" / "chronology-es.json").read_text(encoding="utf-8"))
+        self.assertEqual({s: set(r) for s, r in rows.items()}, {s: set(d) for s, d in spanish.items()}, "translate the changed lines")
+        for slug, lines in spanish.items():
+            for en, es in lines.items():
+                self.assertNotEqual(en, es, slug)
+                self.assertEqual(sorted(re.findall(r"\d+", en)), sorted(re.findall(r"\d+", es)), slug)
+                self.assertIsNone(USTED.search(es), es)
+        page = html.unescape(self.pages["es-mx/engineering/e06/index.html"])
+        self.assertNotIn("introduces the earthquake response spectrum", page)
+        self.assertIn(spanish["e06"][rows["e06"][0]], page)
 
     def test_the_script_is_safe_and_loaded(self) -> None:
         js = (SRC / "modules" / "learning-tools.mjs").read_text(encoding="utf-8")

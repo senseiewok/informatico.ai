@@ -112,6 +112,8 @@ ESSAY: dict = {
     ),
     "plate_caption_en": "A tube passing through four rows, and two curves that should have been one.",
     "plate_caption_es": "Un tubo que cruza cuatro filas y dos curvas que debieron ser una sola.",
+    "pause_en": "The closer the air gets to the temperature of the tubes, the less each extra bit of tube has to give.",
+    "pause_es": "Mientras más se acerca el aire a la temperatura de los tubos, menos puede dar cada pedazo extra de tubo.",
     "sections": [
         {
             "id": "sec-question",
@@ -792,7 +794,7 @@ ESSAY: dict = {
         },
     ],
     "boundary_en": "This page studies formulas. It is not design advice. Size real equipment with a qualified engineer and the maker's data.",
-    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con una persona ingeniera calificada y los datos del fabricante.",
+    "boundary_es": "Esta página estudia fórmulas. No es una guía de diseño. Dimensiona equipo real con un ingeniero o una ingeniera y los datos del fabricante.",
     "sidenotes": [
         {
             "label_en": "Size, or NTU",

@@ -653,7 +653,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 self.assertNotEqual(f["headline"], f["title"], f["slug"])
         self.assertEqual(seen, 69)
 
-    def test_small_type_for_the_technical_title_and_a_serif_eyebrow(self) -> None:
+    def test_small_type_for_the_technical_title_and_a_large_plain_headline(self) -> None:
         css = " ".join((SRC / "informatico.css").read_text(encoding="utf-8").split())
 
         def rule(selector: str) -> str:
@@ -675,8 +675,8 @@ class HeadlineSurfaceTests(unittest.TestCase):
         self.assertIn("display: block", rule(".tp-front-item .tp-front-tech {"))
         # Smaller than the headline it sits under, on a card and on a front.
         self.assertIn("font-size: 1.05rem", rule(".tp-front-link {"))
-        eyebrow = rule(".tp-headline-eyebrow {")
-        self.assertIn("font-family: var(--font-serif", eyebrow)
+        eyebrow = css[css.index(".tp-hero .tp-headline-eyebrow {"):].split("}", 1)[0]  # the magazine look: large and plain
+        self.assertIn("font-family: var(--tp-font-ui", eyebrow)
         self.assertNotIn("display: none", eyebrow)
         for selector in (".tp-this-week .tp-spotlight-tech {", ".tp-coming-tech {", ".tp-bounty-tech {"):
             self.assertIn("color: var(--tp-slate)", rule(selector), selector)

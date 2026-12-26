@@ -101,11 +101,7 @@ def _collect_bilingual_pairs(essay: dict) -> list[tuple[str, str, str]]:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    for idx, ch in enumerate(essay["predict"]["choices"]):
-        pairs.append((f"predict.choice[{idx}]", ch["en"], ch["es"]))
     for s_idx, sec in enumerate(essay["sections"]):
         pairs.append((f"section[{s_idx}].h2", sec["h2_en"], sec["h2_es"]))
         pairs.append((f"section[{s_idx}].short", sec["short_en"], sec["short_es"]))
@@ -144,7 +140,7 @@ def verify_metadata_and_parity() -> dict:
         "code", "slug", "plate_slug", "date", "seo",
         "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
         "title_en", "title_es", "standfirst_en", "standfirst_es",
-        "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+        "card_dek_en", "card_dek_es", "instrument_kind",
         "sections", "sidenotes", "sources", "skill_path", "verifier_path",
         "ai_line_en", "ai_line_es",
     }

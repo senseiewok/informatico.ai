@@ -336,10 +336,10 @@
         <p>Automated geometry deduction has followed two main routes. Algebraic methods, developed by Wu Wen-Tsun and detailed by Chou, Gao, and Zhang (1994), turn geometric statements into polynomial equations. Synthetic methods apply step-by-step rules closer to human arguments. AlphaGeometry keeps deductions inside a symbolic engine while delegating auxiliary point proposals to a neural model, producing human-readable steps that can be checked line by line.</p>
         <blockquote class="tp-pullquote"><p>Symbolic deduction can only use objects that are already in the diagram; a neural model proposes an auxiliary point, and the symbolic engine then checks whether it helps.</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
-        
+        <span id="ch-i-1-m05"></span>
         
 
-        <h3 data-en="&sect; I.1 &middot; Historical Turning Points" data-es="&sect; I.1 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.1 &middot; Historical Turning Points</h3>
+        <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Folio M.05">
             <thead>
@@ -416,7 +416,7 @@
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m05" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
-          Inside AlphaGeometry, the symbolic engine tracks collinearities, concyclic points, and angle or ratio relations by forward chaining. When premise rules saturate at an incomplete fixed point, the neural model proposes an auxiliary construction X_aux—such as a point or circle—and symbolic deduction resumes. The counts 14 and 47 shown here are fixed illustrative values for a closure before and after adding one point, not figures from Trinh et al. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-prime" class="tp-scrub">k_aux = 3</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
+          Inside AlphaGeometry, the symbolic engine tracks collinearities, concyclic points, and angle or ratio relations by forward chaining. When premise rules saturate at an incomplete fixed point, the neural model proposes an auxiliary construction X_aux—such as a point or circle—and symbolic deduction resumes. The counts 14 and 47 shown here are fixed illustrative values for a closure before and after adding one point, not figures from Trinh et al. <span data-en="Drag this number:" data-es="Arrastra este número:">Drag this number:</span> <span id="tp-inline-prime" class="tp-scrub">k_aux = 3</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m05">DD+AR Closure · Cayley-Menger det(B_5) = 0</button><span id="tp-eq-gloss-m05" class="tp-eq-gloss" data-en=" — in plain words: deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space" data-es=" — en palabras simples: el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones"> — in plain words: deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space</span>.
         </p>
         <p>Within DD+AR, the Deductive Database applies incidence rules while Algebraic Rules handle linear angle, ratio, and distance relations. Separately, classical distance geometry uses the Cayley–Menger determinant (Cayley 1841; Menger 1928): five points in three-dimensional Euclidean space satisfy det(B_5) = 0 for their pairwise squared distances. Here det(B_5) = 0 serves only as a textbook rigidity illustration, not an AlphaGeometry calculation.</p>
@@ -848,7 +848,7 @@ The reference values above are stated in the essay. No script in this repository
         <span class="tp-next-text">
           <span class="tp-next-kicker" data-en="Next in Mathematics" data-es="Sigue en Matemáticas">Next in Mathematics</span>
           <strong class="tp-next-title" data-en="The shortest route between every pair of towns" data-es="La ruta más corta entre cada par de ciudades">The shortest route between every pair of towns</strong>
-          
+          <span class="tp-next-line" data-en="Everyday analogy: Imagine planning connecting flights across four thousand regional airports during a holiday storm." data-es="En vez de verificar uno por uno todos los vuelos de conexión entre 4,000 aeropuertos (O(n³)), agrupas los centros regionales en paquetes algebraicos y descartas rutas dominadas en bloque.">Everyday analogy: Imagine planning connecting flights across four thousand regional airports during a holiday storm.</span>
           <span class="tp-next-action"><span data-en="Read" data-es="Leer">Read</span> <span aria-hidden="true">&rarr;</span></span>
         </span>
       </a>

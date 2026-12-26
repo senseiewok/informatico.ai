@@ -3750,6 +3750,8 @@ def render_sections(essay: dict) -> str:
 {blocks}
         </section>"""
         )
+    if essay.get("pause_en"):  # one fact from the essay, large and alone, after the second section
+        out.insert(2, f'        <blockquote class="tp-pullquote">{bi("p", essay["pause_en"], essay["pause_es"])}</blockquote>')
     return "\n".join(out)
 
 
@@ -3922,10 +3924,9 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     if essay.get("plate_credit_en"):
         plate_credit = "\n        " + bi("figcaption", essay["plate_credit_en"], essay["plate_credit_es"], "tp-plate-credit")
 
-    lt_depth = lt_gloss = lt_json = ""
+    lt_gloss = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
         if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
             lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
@@ -3956,7 +3957,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">
 {jump_html}
       </nav>
-{lt_depth}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
         <header class="tp-pg-head">
           <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
           <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>

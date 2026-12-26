@@ -3937,16 +3937,15 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         instrument = holonomy_soft_instrument(page)
     else:
         instrument = slope_instrument(page, rel_res)
-    lt_depth = lt_gloss = lt_json = ""
+    lt_gloss = lt_json = ""
     if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
-        lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
         if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
             lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
-        instrument = f"""{lt_depth}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        instrument = f"""    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(pg['title_en'])}" data-es="{a(pg['title_es'])}">{t(pg['title_es'] if es else pg['title_en'])}</h3>

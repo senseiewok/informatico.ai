@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
             "code", "slug", "plate_slug", "date", "seo",
             "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
             "title_en", "title_es", "standfirst_en", "standfirst_es",
-            "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+            "card_dek_en", "card_dek_es", "instrument_kind",
             "sections", "sidenotes", "sources", "skill_path", "verifier_path",
             "ai_line_en", "ai_line_es",
         )
@@ -161,13 +161,6 @@ def main(argv: list[str] | None = None) -> int:
                 assert last_word not in DANGLING_WORDS, f"SEO desc_{lang_tag} ends on dangling word {last_word!r}"
 
             # Predict block check
-            pred = essay["predict"]
-            assert pred["answer"] in ("a", "b")
-            assert len(pred["choices"]) == 2 and {c["id"] for c in pred["choices"]} == {"a", "b"}
-            _assert_parity(mod, "predict.question", pred["question_en"], pred["question_es"])
-            _assert_parity(mod, "predict.explain", pred["explain_en"], pred["explain_es"])
-            for ch in pred["choices"]:
-                _assert_parity(mod, f"predict.choice.{ch['id']}", ch["en"], ch["es"])
 
             _assert_parity(mod, "reading_time", essay["reading_time_en"], essay["reading_time_es"])
             _assert_parity(mod, "standfirst", essay["standfirst_en"], essay["standfirst_es"])

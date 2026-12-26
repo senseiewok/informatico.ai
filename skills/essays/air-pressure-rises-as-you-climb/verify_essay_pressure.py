@@ -114,7 +114,7 @@ def run_verification(planted_defect: bool = False) -> dict:
     _require(0.22 < 1 - pressure(2303, 20) / sea < 0.28 and 0.30 < pressure_package(2303, 20) / sea - 1 < 0.37, "a quarter down, a third up")
     if IN_REPO:
         _said("It falls by about a quarter.", "Baja cerca de una cuarta parte.")
-        _said("It rises by about a third.", "Sube cerca de un tercio.")
+        _said("it rises by about a third.", "sube cerca de un tercio.")
     _require(0.28 < 1 - pressure(3000, 20) / sea < 0.36 and 0.45 < pressure_package(3000, 20) / sea - 1 < 0.5, "3000 m prediction")
     ups = list(range(0, 4401, 100))
     for lo, hi in zip(ups, ups[1:]):

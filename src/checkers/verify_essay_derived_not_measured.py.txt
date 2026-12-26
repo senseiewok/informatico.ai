@@ -706,7 +706,7 @@ def main(argv: list[str] | None = None) -> int:
             "code", "slug", "plate_slug", "date", "seo",
             "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
             "title_en", "title_es", "standfirst_en", "standfirst_es",
-            "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+            "card_dek_en", "card_dek_es", "instrument_kind",
             "sections", "sidenotes", "sources", "skill_path", "verifier_path",
             "ai_line_en", "ai_line_es",
         )
@@ -829,7 +829,9 @@ def report() -> int:
     for p in problems if isinstance(problems, list) else [problems]:
         print(f"Problem: {str(p)[:400]}")
     good = code == 0 and same == len(EXPECTED)
-    if planted:
+    if planted and (result.get("error") or not result):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
         print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
               else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
     elif good:

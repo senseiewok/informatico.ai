@@ -358,7 +358,7 @@ ES_TRANSLATION = {'title_es': 'Dinámica Estructural No Lineal, Espectros Inelá
                 'reducir el movimiento del suelo que llega a un edificio. Una explicación, no un '
                 'método de diseño.',
  'why_es': 'Viajar de pie con las rodillas rígidas en el metro te derriba al primer frenazo, '
-           'mientras que flexionar las piernas sobre rodamientos permite que el piso se mueva '
+           'mientras que flexionar las piernas, o ir sobre patines, permite que el piso se mueva '
            'debajo de ti manteniendo estable el torso.',
  'plain_es': 'En 1932 Maurice Biot introdujo el espectro de respuesta sísmica: una curva que '
              'muestra cuánto responden estructuras sencillas con distintos periodos naturales a '

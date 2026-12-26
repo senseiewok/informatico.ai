@@ -162,7 +162,11 @@ class PhoneReadingBrowserTests(unittest.TestCase):
                 with self.subTest(route + href):
                     self.page.goto("about:blank")
                     self.page.goto(self.base + route)
-                    self.page.wait_for_selector(".tp-depth-btn")
+                    if "essays" in route:  # nothing folds there: no switch, and the links still open the closed data lab
+                        self.page.wait_for_selector(".tp-pg-bar button")
+                        self.assertEqual(self.page.locator(".tp-depth-btn").count(), 0)
+                    else:
+                        self.page.wait_for_selector(".tp-depth-btn")
                     link = self.page.locator(f'[class*=jump-bar] a[href="{href}"]')
                     link.scroll_into_view_if_needed()
                     link.tap()
@@ -176,9 +180,8 @@ class PhoneReadingBrowserTests(unittest.TestCase):
         minutes = "() => Number(document.querySelector('.tp-kicker').textContent.match(/(\\d+) min/)[1])"
         hint = self.page.locator(".tp-depth-hint")
         for route, full in (
-            ("engineering/e05/", "Everything: the story, the toy, the proof and the data lab."),
-            ("es-mx/engineering/e05/", "Todo: la historia, el juguete, la prueba y el laboratorio de datos."),
-            ("essays/mesoscopic-floor/", "Everything: the story, the toy and the data lab."),
+            ("engineering/e05/", "Everything: the story, the model, the proof and the data lab."),
+            ("es-mx/engineering/e05/", "Todo: la historia, el modelo, la demostración y el laboratorio de datos."),
         ):
             with self.subTest(route):
                 self.page.goto(self.base + route)
@@ -186,11 +189,7 @@ class PhoneReadingBrowserTests(unittest.TestCase):
                 self.assertEqual(hint.inner_text(), full)
                 published = self.page.evaluate(minutes)
                 self.page.locator(".tp-depth-btn").first.tap()
-                if "essays" in route:  # nothing is folded there, so both modes are the same article
-                    self.assertEqual(self.page.evaluate(minutes), published)
-                    self.assertNotIn("folded below", hint.inner_text())
-                else:
-                    self.assertLess(self.page.evaluate(minutes), published)
+                self.assertLess(self.page.evaluate(minutes), published)
                 self.page.locator(".tp-depth-btn").last.tap()
                 self.assertEqual(self.page.evaluate(minutes), published)
 

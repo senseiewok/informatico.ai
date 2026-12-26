@@ -19,7 +19,7 @@ def _bi(tag: str, cls: str, en: str, es: str) -> str:
     return f'<{tag} class="{cls}" data-en="{_e(en)}" data-es="{_e(es)}">{_e(en)}</{tag}>'
 
 
-def first_sentence(text: str, limit: int = 190) -> str:
+def first_sentence(text: str, limit: int = 300) -> str:
     """The text up to its first full stop, as a sentence: a capital first letter. Longer than `limit`, or not a
     full sentence: nothing."""
     if not isinstance(text, str):

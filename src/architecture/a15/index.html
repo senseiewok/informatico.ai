@@ -336,10 +336,10 @@
         <p>A linear shape-finding step solves directly for any bar-and-node graph. It finds equilibrium geometry for chosen forces, without saying whether real cables, clamps or masts could carry them or how stretch, wind, snow or ponding might move the net—caveats that require project-specific engineering and testing.</p>
         <blockquote class="tp-pullquote"><p>Fix how hard each cable pulls per meter of its length, and the hanging shape of the whole net falls out of one set of linear equations.</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
-        
+        <span id="ch-i-1-a15"></span>
         
 
-        <h3 data-en="&sect; I.1 &middot; Historical Turning Points" data-es="&sect; I.1 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.1 &middot; Historical Turning Points</h3>
+        <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Folio A.15">
             <thead>
@@ -415,7 +415,7 @@
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="a15" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
-          At free node i joined by bars j to neighbors k, bar pulls and load p_i balance along each axis: Σ s_j (x_k − x_i) / l_j + p_i = 0. Because bar lengths l_j depend on the unknown coordinates, that balance is nonlinear. Defining force density q_j = s_j / l_j turns it into Σ q_j (x_k − x_i) + p_i = 0: once every q_j is chosen, lengths cancel out and the system becomes linear. Using the branch–node incidence matrix C (+1 and −1 at bar ends) and diagonal matrix Q, D = Cᵀ Q C gives D x = p − D_f x_f, where D_f couples free to fixed nodes. Positive q_j ensures s_j = q_j l_j &gt; 0 in every bar. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> <span id="tp-inline-rise" class="tp-scrub">Force Density in Every Bar = 10.0 kN/m</span> <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
+          At free node i joined by bars j to neighbors k, bar pulls and load p_i balance along each axis: Σ s_j (x_k − x_i) / l_j + p_i = 0. Because bar lengths l_j depend on the unknown coordinates, that balance is nonlinear. Defining force density q_j = s_j / l_j turns it into Σ q_j (x_k − x_i) + p_i = 0: once every q_j is chosen, lengths cancel out and the system becomes linear. Using the branch–node incidence matrix C (+1 and −1 at bar ends) and diagonal matrix Q, D = Cᵀ Q C gives D x = p − D_f x_f, where D_f couples free to fixed nodes. Positive q_j ensures s_j = q_j l_j &gt; 0 in every bar. <span data-en="Drag this number:" data-es="Arrastra este número:">Drag this number:</span> <span id="tp-inline-rise" class="tp-scrub">Force Density in Every Bar = 10.0 kN/m</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-a15">q_j = s_j / l_j · D x = p − D_f x_f · D = Cᵀ Q C · s_j = q_j l_j · ∇²z = −w / q (z = sag measured downward, continuous limit)</button><span id="tp-eq-gloss-a15" class="tp-eq-gloss" data-en=" — in plain words: fixing each cable&#x27;s force divided by its length makes every knot&#x27;s balance linear, so the hanging shape of the whole net comes from one set of linear equations" data-es=" — en palabras simples: al fijar la fuerza de cada cable dividida entre su longitud, el equilibrio de cada nudo se vuelve lineal y la forma colgante de toda la red sale de un solo sistema de ecuaciones lineales"> — in plain words: fixing each cable&#x27;s force divided by its length makes every knot&#x27;s balance linear, so the hanging shape of the whole net comes from one set of linear equations</span>.
         </p>
         <p>The worked model is a 30.0 m square split into 10 × 10 bays (a = 3.0 m): 121 nodes, 220 bars, 40 fixed edge nodes at height zero and 81 free nodes. With q = 10 kN/m everywhere and w = 0.30 kN/m² lumped as p = w a² = 2.7 kN downward per free node, the unloaded x and y equations hold the square plan (zero plan drift), while downward sag z obeys q (4 z_i − Σ z_k) = w a². Solving gives center sag 1.974 m (1/15.2 of span) and bar tensions from 30.00 kN along fixed edges (about 30.01 kN near the center) to 30.99 kN in the steepest edge-adjacent bars. Dividing by a² gives the continuous membrane limit ∇²z = −w / q with center sag z_c = k w L² / q = 1.989 m (double-Fourier Poisson constant k = 0.07367). The 10-bay net reaches 0.992 of z_c; 20 and 40 bays reach 0.99804 and 0.99951, shrinking the gap by about four per halving (3.961, then 3.990).</p>
@@ -849,7 +849,7 @@ python skills/architecture/a15/verify_a15_force_density_net.py --planted-defect
         <span class="tp-next-text">
           <span class="tp-next-kicker" data-en="Next in Architecture" data-es="Sigue en Arquitectura">Next in Architecture</span>
           <strong class="tp-next-title" data-en="Let a hanging net settle on its own" data-es="Dejar que una red colgante se acomode sola">Let a hanging net settle on its own</strong>
-          
+          <span class="tp-next-line" data-en="Relaxing the net is like rolling a ball down into a bowl: the ball overshoots and rocks from side to side until friction wins." data-es="Relajar la red se parece a dejar rodar una bola hacia el fondo de un tazón: la bola se pasa, se mece de un lado a otro hasta que la fricción gana.">Relaxing the net is like rolling a ball down into a bowl: the ball overshoots and rocks from side to side until friction wins.</span>
           <span class="tp-next-action"><span data-en="Read" data-es="Leer">Read</span> <span aria-hidden="true">&rarr;</span></span>
         </span>
       </a>

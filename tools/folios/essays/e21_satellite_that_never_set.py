@@ -106,6 +106,8 @@ ESSAY: dict = {
     "plate_credit_es": "Imagen: dibujada por nosotros con datos de la red NOAA CORS del 10 de diciembre de 2026. Puedes reutilizarla si das crédito, CC BY 4.0.",
     "plate_caption_en": "The same moment over Maryland. Left, the GPS satellites above the horizon. Right, the sky the package's formula draws.",
     "plate_caption_es": "El mismo momento sobre Maryland. A la izquierda, los satélites GPS sobre el horizonte. A la derecha, el cielo que dibuja la fórmula del paquete.",
+    "pause_en": "The Space Station circles the Earth about every hour and a half. Seen from Madrid, on the day we checked, it was up for 65 of 1441 readings, one per minute.",
+    "pause_es": "La Estación Espacial le da la vuelta a la Tierra más o menos cada hora y media. Vista desde Madrid, el día que revisamos, estuvo arriba en 65 de 1441 lecturas, una por minuto.",
     "sections": [
         {
             "id": "sec-question",

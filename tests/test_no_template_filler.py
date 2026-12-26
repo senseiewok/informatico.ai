@@ -64,6 +64,7 @@ SHARED_ON_PURPOSE = (
     r"Inspirado en los crucigramas de los grandes diarios.*?independiente del inglés\.",
     r"Give any AI agent or engineering pipeline the governing equations.*?(?:in this repository|telemetry as JSON)\.",
     r"Entrega a cualquier agente de IA o flujo de ingeniería.*?(?:en este repositorio|telemetría en vivo en JSON)\.",
+    r"The verifier is one file and runs on its own: C\.?", r"El verificador es un solo archivo y corre por sí mismo: C\.?",
     r"These counts describe that one paper, not this folio\.",
     r"Decorative relief\. Not a plot of this page's model\.", r"Relieve decorativo\. No es una gráfica del modelo de esta página\.",
 )

@@ -336,10 +336,10 @@
         <p>La deducción automática en geometría ha seguido dos vías principales. Los métodos algebraicos, desarrollados por Wu Wen-Tsun y expuestos por Chou, Gao y Zhang (1994), traducen enunciados geométricos a ecuaciones polinómicas. Los métodos sintéticos aplican reglas paso a paso cercanas a un argumento humano. AlphaGeometry mantiene cada deducción en el motor simbólico y delega al modelo neuronal las propuestas auxiliares, generando pasos legibles y verificables línea por línea.</p>
         <blockquote class="tp-pullquote"><p>La deducción simbólica solo puede usar objetos que ya estén en el diagrama; un modelo neuronal propone un punto auxiliar y luego el motor simbólico verifica si este ayuda.</p></blockquote>
         <div class="tp-depth-deep-block" data-depth-tier="deep">
-        
+        <span id="ch-i-1-m05"></span>
         
 
-        <h3 data-en="&sect; I.1 &middot; Historical Turning Points" data-es="&sect; I.1 &middot; Momentos Hist&oacute;ricos Decisivos">§ I.1 · Momentos Históricos Decisivos</h3>
+        <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">§ I.2 · Momentos Históricos Decisivos</h3>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Folio M.05">
             <thead>
@@ -349,11 +349,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">300 BCE</th><td>Euclid&#x27;s Elements uses auxiliary constructions in Book I, Proposition 47 (&#x27;Bride&#x27;s Chair&#x27;).</td></tr>
-<tr><th scope="row">1841 and 1928</th><td>Arthur Cayley (1841) and Karl Menger (1928) give determinant criteria for realizing pairwise distances in Euclidean space.</td></tr>
-<tr><th scope="row">Late 1970s</th><td>Wu Wen-Tsun develops algebraic methods for automated geometry deductions via characteristic sets.</td></tr>
-<tr><th scope="row">2024</th><td>Trinh et al. publish AlphaGeometry in Nature (<a class="tp-cite-link" href="https://doi.org/10.1038/s41586-023-06747-5" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41586-023-06747-5</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1038/s41586-023-06747-5" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1038/s41586-023-06747-5">[Scite &#8599;]</a>), reporting 25 of 30 olympiad-level problems solved.</td></tr>
-<tr><th scope="row">2025</th><td>Chervonyi et al. report AlphaGeometry2 solving 84% of IMO geometry problems from 2000 to 2024, against 54% for the first version (<a class="tp-cite-link" href="https://arxiv.org/abs/2502.03544" target="_blank" rel="noopener noreferrer">arXiv:2502.03544</a>).</td></tr>
+              <tr><th scope="row">300 BCE</th><td>Los Elementos de Euclides usan construcciones auxiliares en el Libro I, Proposición 47 (&#x27;la silla de la novia&#x27;).</td></tr>
+<tr><th scope="row">1841 and 1928</th><td>Arthur Cayley (1841) y Karl Menger (1928) dan criterios con determinantes para realizar distancias entre pares en el espacio euclidiano.</td></tr>
+<tr><th scope="row">Late 1970s</th><td>Wu Wen-Tsun desarrolla métodos algebraicos para deducciones geométricas automatizadas mediante conjuntos característicos.</td></tr>
+<tr><th scope="row">2024</th><td>Trinh et al. publican AlphaGeometry en Nature (<a class="tp-cite-link" href="https://doi.org/10.1038/s41586-023-06747-5" target="_blank" rel="noopener noreferrer">DOI 10.1038/s41586-023-06747-5</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1038/s41586-023-06747-5" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1038/s41586-023-06747-5">[Scite &#8599;]</a>) y reportan 25 de 30 problemas de nivel olímpico resueltos.</td></tr>
+<tr><th scope="row">2025</th><td>Chervonyi et al. reportan que AlphaGeometry2 resuelve 84% de los problemas de geometría de la IMO de 2000 a 2024, frente a 54% de la primera versión (<a class="tp-cite-link" href="https://arxiv.org/abs/2502.03544" target="_blank" rel="noopener noreferrer">arXiv:2502.03544</a>).</td></tr>
             </tbody>
           </table>
         </div>
@@ -416,7 +416,7 @@
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="m05" aria-label="Glosario de ideas clave" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
         <p>
-          Dentro de AlphaGeometry, el motor simbólico registra colinealidades, puntos concíclicos y relaciones de ángulos o razones mediante encadenamiento hacia adelante. Cuando las reglas sobre las premisas se saturan en un punto fijo incompleto, el modelo neuronal propone una construcción auxiliar X_aux —como un punto o círculo— y la deducción simbólica continúa. Las cifras 14 y 47 de esta página son valores ilustrativos fijos antes y después de añadir un punto, no datos de Trinh et al. <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Acoplamiento en vivo:</span> <span id="tp-inline-prime" class="tp-scrub">k_aux = 3</span> <span data-en="under governing law" data-es="bajo la ley gobernante">bajo la ley gobernante</span>
+          Dentro de AlphaGeometry, el motor simbólico registra colinealidades, puntos concíclicos y relaciones de ángulos o razones mediante encadenamiento hacia adelante. Cuando las reglas sobre las premisas se saturan en un punto fijo incompleto, el modelo neuronal propone una construcción auxiliar X_aux —como un punto o círculo— y la deducción simbólica continúa. Las cifras 14 y 47 de esta página son valores ilustrativos fijos antes y después de añadir un punto, no datos de Trinh et al. <span data-en="Drag this number:" data-es="Arrastra este número:">Arrastra este número:</span> <span id="tp-inline-prime" class="tp-scrub">k_aux = 3</span>
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1" aria-describedby="tp-eq-gloss-m05">DD+AR Closure · Cayley-Menger det(B_5) = 0</button><span id="tp-eq-gloss-m05" class="tp-eq-gloss" data-en=" — in plain words: deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space" data-es=" — en palabras simples: el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones"> — en palabras simples: el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones</span>.
         </p>
         <p>En DD+AR, la Base de Datos Deductiva aplica reglas de incidencia mientras que las Reglas Algebraicas manejan relaciones lineales de ángulos, razones y distancias. Aparte, la geometría de distancias usa el determinante de Cayley–Menger (Cayley 1841; Menger 1928): cinco puntos en el espacio euclidiano tridimensional cumplen det(B_5) = 0 para sus distancias al cuadrado. Aquí det(B_5) = 0 ilustra una condición clásica de rigidez y no un cálculo de AlphaGeometry.</p>
@@ -848,7 +848,7 @@ The reference values above are stated in the essay. No script in this repository
         <span class="tp-next-text">
           <span class="tp-next-kicker" data-en="Next in Mathematics" data-es="Sigue en Matemáticas">Sigue en Matemáticas</span>
           <strong class="tp-next-title" data-en="The shortest route between every pair of towns" data-es="La ruta más corta entre cada par de ciudades">La ruta más corta entre cada par de ciudades</strong>
-          
+          <span class="tp-next-line" data-en="Everyday analogy: Imagine planning connecting flights across four thousand regional airports during a holiday storm." data-es="En vez de verificar uno por uno todos los vuelos de conexión entre 4,000 aeropuertos (O(n³)), agrupas los centros regionales en paquetes algebraicos y descartas rutas dominadas en bloque.">En vez de verificar uno por uno todos los vuelos de conexión entre 4,000 aeropuertos (O(n³)), agrupas los centros regionales en paquetes algebraicos y descartas rutas dominadas en bloque.</span>
           <span class="tp-next-action"><span data-en="Read" data-es="Leer">Leer</span> <span aria-hidden="true">&rarr;</span></span>
         </span>
       </a>

@@ -1279,7 +1279,7 @@ def render_multi_chapter_monograph_sections(
         return f"<p>\n              {text}\n            </p>" if text else ""
 
     # 1. Act I Sub-Chapter: § I.1, printed only for a folio with its own words
-    act1_subchapter_html = ""
+    act1_subchapter_html = f'<span id="ch-i-1-{esc(slug)}"></span>'  # the old section address still works
     if plain:
         act1_p1, act1_p2 = (esc(p) for p in plain["i1"])
         act1_subchapter_html = f"""
@@ -1744,13 +1744,13 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     vol_code = get_folio_volume(slug)[1]
     pillar_en, pillar_es = PILLAR_SHORT_TITLES.get(pillar, pillar), PILLAR_SHORT_TITLES_ES.get(pillar, pillar)
     chron_rows_c = "\n".join(
-        f'<tr><th scope="row">{esc(row[0])}</th><td>{linkify_citations(esc(decf(" — ".join(row[1:]))))}</td></tr>'
+        f'<tr><th scope="row">{esc(row[0])}</th><td>{linkify_citations(esc(decf(chron_text(slug, " — ".join(row[1:]), es))))}</td></tr>'
         for row in lf["chronology"]
         if decf(" — ".join(row[1:]))
     )
     walk_src = (es_meta.get("walkthrough_es") if es else None) or lf["walkthrough"]
     walk_items_c = "\n".join(f"<li>{esc(decf(w))}</li>" for w in walk_src if decf(w))
-    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(pullquote_c.strip("\"“”"))}</p></blockquote>' if pullquote_c else ""
+    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(plain_quote(pullquote_c))}</p></blockquote>' if pullquote_c else ""
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
           <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
@@ -1995,7 +1995,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {"" if early_toy_html else pilot_playground_html}
         {lt_gloss_html}
         <p>
-          {linkify_citations(esc(act2_intuition_c))} <span data-en="Live parameter coupling:" data-es="Acoplamiento en vivo:">Live parameter coupling:</span> {inline_scrub} <span data-en="under governing law" data-es="bajo la ley gobernante">under governing law</span>
+          {linkify_citations(esc(act2_intuition_c))} <span data-en="Drag this number:" data-es="Arrastra este número:">Drag this number:</span> {inline_scrub}
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
         {act2_deepening_html}
@@ -2640,6 +2640,20 @@ def next_plate(rel_res: str, slug: str) -> str:
     return f'<img class="tp-next-img" src="{plate_src(rel_res + "/plates/", slug)}" width="1280" height="720" alt="" loading="lazy" decoding="async">' if plate_exists(slug) else ""
 
 
+CHRONOLOGY_ES = json.loads((ROOT / "data" / "chronology-es.json").read_text(encoding="utf-8"))
+
+
+def chron_text(slug: str, en: str, es: bool) -> str:
+    """One timeline line, in Spanish when the page is. A line whose English changed since it was translated stays English
+    until data/chronology-es.json is updated; tests/test_reading_page.py names it."""
+    return CHRONOLOGY_ES.get(slug, {}).get(en, en) if es else en
+
+
+def plain_quote(text: str) -> str:
+    """The large pause line without the quote marks around it (Spanish puts the full stop after the closing mark)."""
+    return re.sub(r'^\s*["“”]|["“”](?=[.…]?\s*$)', "", text)
+
+
 def next_item(rel_res: str, path: str, slug: str, title_en: str, title_es: str, why: tuple[str, str]) -> dict:
     """A neighbour as its plain headline and the first sentence of its own "Why it matters", in both languages or not at all."""
     line = {"line_en": first_sentence(decf(why[0])), "line_es": first_sentence(decf(why[1]))}
@@ -2662,7 +2676,7 @@ def render_pager(rel_res: str, pillar: str, folios: list[dict], active: dict) ->
         f = folios[i]
         es_meta = get_folio_es_meta(f["slug"], f, f["colophon"])
         return next_item(rel_res, f"{pillar}/{f['slug']}/", f["slug"], decf_title(f["title"]), decf_title(es_meta["title_es"]),
-                         (LONGFORM[f["slug"]].get("why_it_matters", ""), es_meta["why_es"]))
+                         (LONGFORM[f["slug"]].get("why_it_matters") or LONGFORM[f["slug"]].get("act2_analogy", ""), es_meta["why_es"]))
 
     return next_nav(section_en=en, section_es=es, index_href=_href(rel_res, pillar + "/"),
                     all_en=f"All {len(folios)} {en} essays", all_es=f"Los {len(folios)} ensayos de {es}",
@@ -4144,7 +4158,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     chron_rows = []
     for row in bounty["chronology"]:
         yr = row[0]
-        m_txt = " — ".join(row[1:])
+        m_txt = chron_text(slug, " — ".join(row[1:]), es)
         chron_rows.append(
             f'<tr><th scope="row">{esc(yr)}</th><td>{linkify_citations(esc(m_txt))}</td></tr>'
         )
@@ -4379,9 +4393,9 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     act2_intuition_html = (
         f"""<p>
           <span data-en="{esc(bounty['act2_intuition'])}" data-es="{esc(act2_intuition_es)}">{linkify_citations(esc(bounty['act2_intuition']))}</span>
-          <span data-en="Live parameter coupling: " data-es="Acoplamiento de parámetros en vivo: ">Live parameter coupling: </span>{scrub0_html}
+          <span data-en="Drag these numbers: " data-es="Arrastra estos números: ">Drag these numbers: </span>{scrub0_html}
           <span data-en=" and " data-es=" y "> and </span>{scrub1_html}
-          <span data-en=" under governing law " data-es=" bajo la ley gobernante "> under governing law </span><code>{esc(bounty['governing_law'])}</code>.
+          <span data-en=" to move the model: " data-es=" para mover el modelo: "> to move the model: </span><code>{esc(bounty['governing_law'])}</code>.
         </p>"""
     )
 
@@ -4527,7 +4541,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           {(f"Resolver el régimen de referencia del Reto <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) exige pasar de afirmaciones cualitativas sin comprobar a una formulación determinista de operador anclada en <code>{esc(verifier_rel)}</code>. En concreto, la trayectoria del sistema queda regida por {sliders_prose}. Dentro de este espacio de estados, toda verificación o síntesis de ingeniería válida debe cumplir simultáneamente leyes de conservación locales, compatibilidad de frontera global y compuertas estrictas de falsación, preparando la derivación formal en cuatro capítulos del Acto II." if es else f"Resolving the benchmark regime of Bounty <strong>{esc(fid)}</strong> (<code>{esc(bid)}</code>) requires shifting from unverified qualitative hand-waving to a deterministic operator formulation anchored in <code>{esc(verifier_rel)}</code>. Specifically, the system trajectory is governed by {sliders_prose}. Within this state space, any valid proof verification or engineering synthesis must simultaneously satisfy local conservation laws, global boundary compatibility, and strict falsification gates—setting the stage for our four-chapter formal derivation in Act II.")}
         </p>
 
-        <blockquote class="tp-pullquote"><p data-en="{esc(bounty['pullquote'])}" data-es="{esc(bounty.get('pullquote_es', bounty['pullquote']))}">{esc(bounty['pullquote'])}</p></blockquote>
+        <blockquote class="tp-pullquote"><p data-en="{esc(plain_quote(bounty['pullquote']))}" data-es="{esc(plain_quote(bounty.get('pullquote_es', bounty['pullquote'])))}">{esc(plain_quote(bounty['pullquote']))}</p></blockquote>
 
         <h3 data-en="&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points" data-es="&sect; I.2 &middot; Premio Oficial, Registro e Hitos Históricos">&sect; I.2 &middot; Official Prize, Registry &amp; Historical Turning Points</h3>
         <div class="tp-table-wrap">
@@ -5512,7 +5526,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     chron_rows = []
     for row in tool["chronology"]:
         yr = row[0]
-        m_txt = " — ".join(row[1:])
+        m_txt = chron_text(slug, " — ".join(row[1:]), es)
         chron_rows.append(
             f'<tr><th scope="row">{esc(yr)}</th><td>{linkify_citations(esc(m_txt))}</td></tr>'
         )
@@ -5857,7 +5871,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </tbody>
           </table>
         </div>
-        <blockquote class="tp-pullquote"><p>{esc(pullquote_c.strip("\"“”"))}</p></blockquote>
+        <blockquote class="tp-pullquote"><p>{esc(plain_quote(pullquote_c))}</p></blockquote>
 
         <h2 id="act2-heading-{esc(slug)}" data-en="Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})" data-es="Acto II — Síntesis Geométrica en 4 Etapas y Verificación a Nivel de Bytes ({esc(fid)})">Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})</h2>
         {analogy_box_html}

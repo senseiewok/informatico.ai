@@ -75,11 +75,6 @@ def _check_bilingual_parity() -> dict[str, int]:
     _pair(ESSAY["standfirst_en"], ESSAY["standfirst_es"], "standfirst")
     _pair(ESSAY["plate_caption_en"], ESSAY["plate_caption_es"], "plate_caption")
     _pair(ESSAY["ai_line_en"], ESSAY["ai_line_es"], "ai_line")
-    pred = ESSAY["predict"]
-    _pair(pred["question_en"], pred["question_es"], "predict.question")
-    _pair(pred["explain_en"], pred["explain_es"], "predict.explain")
-    for ch in pred["choices"]:
-        _pair(ch["en"], ch["es"], f"predict.choice.{ch['id']}")
 
     for sec in ESSAY["sections"]:
         _pair(sec["h2_en"], sec["h2_es"], f"section.{sec['id']}.h2")

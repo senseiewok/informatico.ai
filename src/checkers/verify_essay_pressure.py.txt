@@ -277,7 +277,9 @@ def report() -> int:
     for p in problems if isinstance(problems, list) else [problems]:
         print(f"Problem: {str(p)[:400]}")
     good = code == 0 and same == len(EXPECTED)
-    if planted:
+    if planted and (result.get("error") or not result):
+        print("BROKEN: the checker stopped before it could judge the planted formula.")
+    elif planted:
         print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
               else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
     elif good:

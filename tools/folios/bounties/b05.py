@@ -101,8 +101,7 @@ FOLIO = {'slug': 'b05',
                  '10.1103/PhysRevResearch.2.023068) and Brian de Silva et al. release PySINDy (DOI '
                  '10.21105/joss.02104).'),
                 ('2023–2026',
-                 'Miles Cranmer releases PySR multi-population symbolic regression '
-                 '(arXiv:2305.01582), uniting evolutionary tree search with deep neural priors.')],
+                 'Miles Cranmer releases PySR multi-population symbolic regression (arXiv:2305.01582).')],
  'act2_intuition': 'In the presence of sensor noise σ, ordinary least squares assigns '
                    'small non-zero weights ξ_k ≈ σ·d_k to every candidate operator in the library '
                    '[1, u, u_x, u·u_x, u_xx, u³], producing an overfitted polynomial that degrades '

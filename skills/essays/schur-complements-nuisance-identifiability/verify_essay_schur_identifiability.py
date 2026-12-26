@@ -123,11 +123,7 @@ def _collect_bilingual_pairs(essay: dict) -> list[tuple[str, str, str]]:
         ("standfirst", essay["standfirst_en"], essay["standfirst_es"]),
         ("card_dek", essay["card_dek_en"], essay["card_dek_es"]),
         ("ai_line", essay["ai_line_en"], essay["ai_line_es"]),
-        ("predict.question", essay["predict"]["question_en"], essay["predict"]["question_es"]),
-        ("predict.explain", essay["predict"]["explain_en"], essay["predict"]["explain_es"]),
     ]
-    for idx, ch in enumerate(essay["predict"]["choices"]):
-        pairs.append((f"predict.choice[{idx}]", ch["en"], ch["es"]))
     for s_idx, sec in enumerate(essay["sections"]):
         pairs.append((f"section[{s_idx}].h2", sec["h2_en"], sec["h2_es"]))
         pairs.append((f"section[{s_idx}].short", sec["short_en"], sec["short_es"]))
@@ -240,7 +236,7 @@ def run_verification(planted_defect: bool = False) -> dict:
         assert ESSAY["code"] == "ES.08" and ESSAY["slug"] == "schur-complements-nuisance-identifiability"
         assert ESSAY["plate_slug"] == "essay08" and ESSAY["date"] == "2026-11-11"
         assert ESSAY["instrument"] == {"kind": "schur_recast"} and ESSAY["instrument_kind"] == "schur_recast"
-        assert len(ESSAY["sections"]) == 5 and len(ESSAY["sidenotes"]) == 4 and len(ESSAY["predict"]["choices"]) == 3
+        assert len(ESSAY["sections"]) == 5 and len(ESSAY["sidenotes"]) == 4
 
         t_en, d_en, t_es, d_es = ESSAY["seo"]
         for t_str in (t_en, t_es):

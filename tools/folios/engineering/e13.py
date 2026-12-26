@@ -283,8 +283,7 @@ LONGFORM_DATA = {
         ),
         (
             '1976',
-            'James R. Rice and Michael P. Cleary publish exact stress-diffusion solutions and express Skempton B in '
-            'terms of constituent compressibilities K_d, K_s, and K_f (Reviews of Geophysics, DOI 10.1029/RG014i002p00227).'
+            'James R. Rice and Michael P. Cleary publish exact stress-diffusion solutions and express Skempton B in terms of the bulk moduli K_d, K_s, and K_f (Reviews of Geophysics, DOI 10.1029/RG014i002p00227).'
         ),
         (
             '2012–2013',

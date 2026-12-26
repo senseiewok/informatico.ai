@@ -119,10 +119,9 @@ function depthHint(mount, t, isStory) {
 }
 
 function initDepthSwitcher(mount, switcherHost) {
-  if (!mount || !switcherHost || !mount.querySelector(FOLDED)) return; // nothing to fold: no switch
-  const saved = safeGet(DEPTH_KEY);
-  const initial = saved === "story" ? "story" : "full";
-  mount.setAttribute("data-reader-depth", initial);
+  if (!mount) return;
+  const folds = Boolean(switcherHost && mount.querySelector(FOLDED)); // nothing to fold: no switch, links still open closed parts
+  if (folds) mount.setAttribute("data-reader-depth", safeGet(DEPTH_KEY) === "story" ? "story" : "full");
 
   // The published time in the kicker is for the whole article, so the shorter mode counts its own.
   const timeLabel = Array.from(mount.querySelectorAll(".tp-kicker [data-en]")).find((n) => /^\d+ min read$/i.test(n.dataset.en));
@@ -215,9 +214,14 @@ function initDepthSwitcher(mount, switcherHost) {
     });
   };
 
-  renderBar();
-  syncFoldCtas();
-  syncReadingTime();
+  const drawSwitch = () => {
+    if (!folds || !switcherHost.isConnected) return;
+    renderBar();
+    syncFoldCtas();
+    syncReadingTime();
+  };
+
+  drawSwitch();
   mount.addEventListener("click", (ev) => {
     const link = ev.target.closest && ev.target.closest('a[href^="#"]');
     if (link) reveal(link.getAttribute("href")); // then the browser follows the link to a section that is now there
@@ -227,12 +231,7 @@ function initDepthSwitcher(mount, switcherHost) {
   };
   window.addEventListener("hashchange", onHash);
   onHash();
-  window.addEventListener("tp-lang-change", () => {
-    if (!switcherHost.isConnected) return;
-    renderBar();
-    syncFoldCtas();
-    syncReadingTime();
-  });
+  window.addEventListener("tp-lang-change", drawSwitch);
 }
 
 function renderGlossaryBar(host, data, slug) {

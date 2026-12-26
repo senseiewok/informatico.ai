@@ -1381,7 +1381,7 @@ function e06(pg) {
     const isoDriftMm = Math.round(g * 22);
     pg.setInsight(
       `At ${g.toFixed(2)}g: Fixed-base hospital whips (~${fixDriftMm} mm peak roof drift, ~2.1× floor acceleration) while Base-Isolated hospital glides softly on lead-rubber bearings (~${isoDriftMm} mm peak drift).`,
-      `A ${g.toFixed(2)}g: El hospital de base fija se azota (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
+      `A ${g.toFixed(2)}g: El hospital de base fija se sacude (~${fixDriftMm} mm de deriva pico), mientras el hospital con aislamiento sísmico se desliza con calma (~${isoDriftMm} mm pico).`
     );
   }
 

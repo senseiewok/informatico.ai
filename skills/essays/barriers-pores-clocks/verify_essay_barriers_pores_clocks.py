@@ -198,7 +198,7 @@ def verify_essay_contract() -> dict:
         "code", "slug", "plate_slug", "date", "seo",
         "kicker_en", "kicker_es", "reading_time_en", "reading_time_es",
         "title_en", "title_es", "standfirst_en", "standfirst_es",
-        "card_dek_en", "card_dek_es", "instrument_kind", "predict",
+        "card_dek_en", "card_dek_es", "instrument_kind",
         "sections", "sidenotes", "sources", "skill_path", "verifier_path",
         "ai_line_en", "ai_line_es",
     }
@@ -234,7 +234,7 @@ def verify_essay_contract() -> dict:
     en_total_section_words = 0
     all_en_blobs: list[str] = [
         t_en, d_en, e["kicker_en"], e["title_en"], e["standfirst_en"], e["card_dek_en"],
-        e["predict"]["question_en"], e["predict"]["explain_en"], e["ai_line_en"],
+        e["ai_line_en"],
     ]
 
     parity_pairs: list[tuple[str, str, str]] = [
@@ -243,13 +243,8 @@ def verify_essay_contract() -> dict:
         ("title", e["title_en"], e["title_es"]),
         ("standfirst", e["standfirst_en"], e["standfirst_es"]),
         ("card_dek", e["card_dek_en"], e["card_dek_es"]),
-        ("predict.question", e["predict"]["question_en"], e["predict"]["question_es"]),
-        ("predict.explain", e["predict"]["explain_en"], e["predict"]["explain_es"]),
         ("ai_line", e["ai_line_en"], e["ai_line_es"]),
     ]
-    for ch in e["predict"]["choices"]:
-        parity_pairs.append((f"predict.choice.{ch['id']}", ch["en"], ch["es"]))
-        all_en_blobs.append(ch["en"])
 
     for idx, sec in enumerate(e["sections"]):
         assert sec["h2_en"].startswith(roman_prefixes[idx]), f"Section {idx+1} h2_en missing prefix"
