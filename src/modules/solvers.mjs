@@ -1623,16 +1623,95 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "a07") {
-        const thetaSun = v0;
-        const ks = v1;
-        const f12 = 0.61; // folio assumption
-        if (riseLabel) riseLabel.textContent = `${thetaSun.toFixed(1)}°`;
-        if (loadLabel) loadLabel.textContent = `K/S = ${ks.toFixed(2)}`;
-        if (inlineRise) inlineRise.textContent = `θ_sun = ${thetaSun.toFixed(1)}°`;
-        const rInf = Math.max(0.05, 1.0 + ks - Math.sqrt(ks * ks + 2.0 * ks));
-        const bGain = 1.0 / Math.max(0.15, 1.0 - rInf * f12);
-        if (thrustOut) thrustOut.textContent = `${rInf.toFixed(3)} (at K/S = ${ks.toFixed(2)})`;
-        if (kernOut) kernOut.textContent = `+${((bGain - 1.0) * 100.0).toFixed(1)}% (assumed F_12 = 0.61)`;
+        // Folio A.07 Kubelka-Munk infinite-thickness reflectance R_inf = 1 / (1 + x + sqrt(x^2 + 2x))
+        // + collapsed 1-parameter diffuse radiosity multiplier 1 / (1 - R_inf * 0.61) + direct cot(theta_sun).
+        const rawTheta = parseFloat(archSpanInput.value);
+        const rawKs = parseFloat(archLoadInput.value);
+        const thetaSun =
+          Number.isFinite(rawTheta) && rawTheta > 0.0
+            ? Math.min(75.0, Math.max(15.0, rawTheta))
+            : 42.0;
+        const ks =
+          Number.isFinite(rawKs) && rawKs > 0.0
+            ? Math.min(2.5, Math.max(0.05, rawKs))
+            : 0.48;
+        const docLang = (document.documentElement?.getAttribute("lang") || "en").toLowerCase();
+        const isEs = docLang.startsWith("es");
+        const thetaStr = thetaSun.toFixed(1);
+        const ksStr = ks.toFixed(2);
+        const thetaRad = (thetaSun * Math.PI) / 180.0;
+        const cotTheta = Math.cos(thetaRad) / Math.sin(thetaRad);
+        const cotStr = cotTheta.toFixed(2);
+        const rInf = 1.0 / (1.0 + ks + Math.sqrt(ks * ks + 2.0 * ks));
+        const bGainPct = (1.0 / (1.0 - rInf * 0.61) - 1.0) * 100.0;
+        const rInfStr = rInf.toFixed(3);
+        const gainStr = bGainPct.toFixed(1);
+
+        if (riseLabel) riseLabel.textContent = `${thetaStr}°`;
+        if (loadLabel) loadLabel.textContent = `K/S = ${ksStr}`;
+        if (inlineRise) {
+          inlineRise.textContent = isEs
+            ? `Elevación Solar Incidente = ${thetaStr}°`
+            : `Incident Solar Elevation = ${thetaStr}°`;
+          inlineRise.setAttribute("aria-valuenow", thetaStr);
+          inlineRise.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Elevación solar incidente igual a ${thetaStr} grados`
+              : `Incident solar elevation equals ${thetaStr} degrees`
+          );
+        }
+
+        const r0Txt = isEs
+          ? `${rInfStr} (con K/S = ${ksStr}, modelo)`
+          : `${rInfStr} (at K/S = ${ksStr}, model)`;
+        const r1Txt = isEs
+          ? `+${gainStr}% (F_12 = 0.61 supuesto, modelo)`
+          : `+${gainStr}% (assumed F_12 = 0.61, model)`;
+        const r2Txt = isEs
+          ? `cot ${thetaStr}° = ${cotStr} (615 · 465 nm fijos)`
+          : `cot ${thetaStr}° = ${cotStr} (615 · 465 nm fixed)`;
+        const r3Txt = isEs
+          ? "MODELO LAMBERTIANO · NO ES ESPECIFICACIÓN (TEXTO FIJO)"
+          : "LAMBERTIAN MODEL · NOT A DESIGN SPEC (FIXED TEXT)";
+
+        if (thrustOut) thrustOut.textContent = r0Txt;
+        if (kernOut) kernOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (statusOut) statusOut.textContent = r3Txt;
+        if (statusBox) statusBox.setAttribute("data-alert", "false");
+
+        const sunShaft = document.getElementById("tp-a07-sun-shaft");
+        const wallLbl = document.getElementById("tp-a07-wall-label");
+        const kmCurve = document.getElementById("tp-a07-km-curve");
+        if (sunShaft) {
+          const dx = Math.floor(63.0 * cotTheta + 0.5);
+          const xBotL = Math.min(342, Math.max(165, 185 + dx));
+          const xBotR = Math.min(392, Math.max(215, 235 + dx));
+          sunShaft.setAttribute("points", `185,24 235,24 ${xBotR},142 ${xBotL},142`);
+        }
+        if (wallLbl) {
+          wallLbl.textContent = isEs
+            ? `θ_sun = ${thetaStr}° · R_∞ = ${rInfStr} · Rebote +${gainStr}% (modelo)`
+            : `θ_sun = ${thetaStr}° · R_∞ = ${rInfStr} · Gain +${gainStr}% (model)`;
+        }
+        if (kmCurve) {
+          const stations = [
+            [435, 4.0],
+            [488, 3.2],
+            [540, 1.8],
+            [592, 1.0],
+            [645, 0.75],
+          ];
+          const knots = stations.map(([xPx, multK]) => {
+            const xEff = ks * multK;
+            const rSt = 1.0 / (1.0 + xEff + Math.sqrt(xEff * xEff + 2.0 * xEff));
+            const yPx = (170.0 - 128.0 * rSt).toFixed(1);
+            return `${xPx} ${yPx}`;
+          });
+          kmCurve.setAttribute("d", `M ${knots.join(" L ")}`);
+        }
+        syncSvgStageTelemetry("a07", r0Txt);
         return;
       }
       if (slug === "a08") {
@@ -2759,7 +2838,7 @@ export function initPlateSolvers(scope = document) {
     if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
       window.addEventListener("tp-lang-change", () => {
         const active = getActiveSlug() || "a01";
-        if (active === "a13" || active === "a18" || active === "a19") updateArch();
+        if (active === "a07" || active === "a13" || active === "a18" || active === "a19") updateArch();
       });
     }
     const initArchSlug = getActiveSlug() || "a01";
@@ -2769,6 +2848,7 @@ export function initPlateSolvers(scope = document) {
       initArchSlug === "a04" ||
       initArchSlug === "a05" ||
       initArchSlug === "a06" ||
+      initArchSlug === "a07" ||
       initArchSlug === "a08" ||
       initArchSlug === "a10" ||
       initArchSlug === "a13" ||

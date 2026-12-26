@@ -6104,6 +6104,20 @@
     "unclassified": 0,
     "year": 2016
   },
+  "scite:10.1016/j.cemconres.2004.12.012": {
+    "citing_publications": 220,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Cement and Concrete Research",
+    "mentioning": 79,
+    "retracted": false,
+    "supporting": 5,
+    "title": "Forced and natural carbonation of lime-based mortars with and without additives: Mineralogical and textural changes",
+    "total_smart_citations": 87,
+    "unclassified": 3,
+    "year": 2005
+  },
   "scite:10.1016/j.cemconres.2007.01.006": {
     "citing_publications": 381,
     "classification_provenance": "Scite ML citation classification",
@@ -8476,6 +8490,20 @@
     "total_smart_citations": 202,
     "unclassified": 3
   },
+  "scite:10.1111/j.1531-314x.2008.00234.x": {
+    "citing_publications": 4,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Journal of Architectural Education",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Modeling the Void",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2008
+  },
   "scite:10.1112/mtk.70138": {
     "citing_publications": 10,
     "classification_provenance": "Scite ML citation classification",
@@ -8880,6 +8908,20 @@
     "total_smart_citations": 24,
     "unclassified": 0
   },
+  "scite:10.1145/325165.325171": {
+    "citing_publications": 551,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Acm Siggraph Computer Graphics",
+    "mentioning": 14,
+    "retracted": false,
+    "supporting": 0,
+    "title": "The hemi-cube",
+    "total_smart_citations": 16,
+    "unclassified": 2,
+    "year": 1985
+  },
   "scite:10.1145/3372885.3373824": {
     "citing_publications": 458,
     "contrasting": 0,
@@ -8921,6 +8963,20 @@
     "total_smart_citations": 413,
     "unclassified": 4,
     "year": 1982
+  },
+  "scite:10.1145/800031.808601": {
+    "citing_publications": 600,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Proceedings of the 11th Annual Conference on Computer Graphics and Interactive Techniques",
+    "mentioning": 156,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Modeling the interaction of light between diffuse surfaces",
+    "total_smart_citations": 160,
+    "unclassified": 4,
+    "year": 1984
   },
   "scite:10.1146/annurev-biochem-051710-133623": {
     "citing_publications": 492,
@@ -9115,30 +9171,44 @@
   "scite:10.1364/josa.32.000247": {
     "citing_publications": 1279,
     "contrasting": 1,
-    "fetched": "2026-12-25",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of the Optical Society of America",
-    "mentioning": 568,
+    "mentioning": 567,
     "retracted": false,
     "supporting": 21,
     "title": "Visual Sensitivities to Color Differences in Daylight*",
-    "total_smart_citations": 602,
+    "total_smart_citations": 601,
     "unclassified": 12,
     "year": 1942
   },
   "scite:10.1364/josa.38.000448": {
-    "citing_publications": 2805,
+    "citing_publications": 2962,
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of the Optical Society of America",
-    "mentioning": 1209,
+    "mentioning": 1211,
     "retracted": false,
     "supporting": 15,
     "title": "New Contributions to the Optics of Intensely Light-Scattering Materials Part I",
-    "total_smart_citations": 1232,
+    "total_smart_citations": 1237,
     "unclassified": 11,
     "year": 1948
+  },
+  "scite:10.1364/josa.44.000330": {
+    "citing_publications": 626,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Journal of the Optical Society of America",
+    "mentioning": 289,
+    "retracted": false,
+    "supporting": 4,
+    "title": "New Contributions to the Optics of Intensely Light-Scattering Materials Part II: Nonhomogeneous Layers*",
+    "total_smart_citations": 300,
+    "unclassified": 7,
+    "year": 1954
   },
   "scite:10.1515/crll.1989.399.1": {
     "citing_publications": 324,
@@ -9168,6 +9238,20 @@
     "total_smart_citations": 2735,
     "unclassified": 4,
     "year": 2019
+  },
+  "scite:10.1617/s11527-016-0829-1": {
+    "citing_publications": 10,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Materials and Structures",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "An empirical method for the estimation of permeability in natural hydraulic lime mortars",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2016
   },
   "scite:10.1680/geot.1993.43.2.315": {
     "citing_publications": 575,
@@ -9377,6 +9461,48 @@
     "supporting": 0,
     "total_smart_citations": 9,
     "unclassified": 0
+  },
+  "scite:10.3758/brm.40.1.304": {
+    "citing_publications": 29,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Behavior Research Methods",
+    "mentioning": 17,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Creating physically accurate visual stimuli for free: Spectral rendering with RADIANCE",
+    "total_smart_citations": 17,
+    "unclassified": 0,
+    "year": 2008
+  },
+  "scite:10.3989/mc.2025.379124": {
+    "citing_publications": 6,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Materiales De Construcción",
+    "mentioning": 0,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Petrographic and petrophysical characterization of the main aerial and hydraulic mortars used in the construction and rehabilitation sectors",
+    "total_smart_citations": 0,
+    "unclassified": 0,
+    "year": 2025
+  },
+  "scite:10.4000/ambiances.606": {
+    "citing_publications": 6,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "Ambiances",
+    "mentioning": 3,
+    "retracted": false,
+    "supporting": 0,
+    "title": "The Living Experience as a design content: from concept to appropriation",
+    "total_smart_citations": 3,
+    "unclassified": 0,
+    "year": 2015
   },
   "scite:10.4007/annals.2003.157.689": {
     "citing_publications": 377,

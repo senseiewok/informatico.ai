@@ -2963,19 +2963,21 @@
         "pillar": "architecture",
         "category_code": "A",
         "title": "Luis Barragán's Chromatic Tectonics, Kubelka–Munk Pigment Radiosity & Emotional Spatial Wavefields",
-        "subtitle": "How Luis Barragán and Jesús 'Chucho' Reyes Ferreira worked with saturated color (Rosa Mexicano, cobalt blue, ochre) and Mexican daylight (Zanco 2001), alongside Josef Albers's color relativity (1963)—modeled here via Kubelka–Munk scattering (DOI 10.1364/JOSA.38.000448) and diffuse radiosity (Goral et al. 1984, DOI 10.1145/800031.808601).",
+        "subtitle": "An architectural-optics explanation, not a specification or lighting design method: how Luis Barragán, Jesús 'Chucho' Reyes Ferreira (Zanco 2001), and Josef Albers (1963) connect to Kubelka–Munk scattering (DOI 10.1364/JOSA.38.000448) and diffuse radiosity (DOI 10.1145/800031.808601).",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.1",
         "status_badge": "CHROMATIC ARCHITECTURE · REV 1.1",
-        "primary_kernel": "tools/tectonic_verify.py",
+        "primary_kernel": "skills/architecture/a07/verify_a07_kubelka_munk_radiosity.py",
+        "kernel_verdict": "Checked against stdlib Kubelka–Munk & radiosity script",
+        "kernel_verdict_es": "Comprobado con el script stdlib de Kubelka–Munk y radiosidad",
         "governing_law": "K/S = (1 − R_∞)² / (2 R_∞) · B(x,λ) = E(x,λ) + ρ(x,λ) ∫ B(y,λ) F(x,y) dA_y · CSI 09 24 00",
         "governing_law_latex": "\\frac{K}{S} = \\frac{(1 - R_\\infty)^2}{2 R_\\infty}, \\\\ B(x,\\lambda) = E(x,\\lambda) \\\\ + \\rho(x,\\lambda)\\int B(y,\\lambda) F(x,y)\\,dA_y, \\\\ \\mathrm{CSI\\;09\\;24\\;00}",
         "colophon": {
-          "identifier": "A.07 · Barragán Chromatic Tectonics & Radiosity · CSI 09 24 00",
-          "kernels": "Kubelka–Munk Two-Flux Law · Fredholm Diffuse Radiosity",
-          "benchmarks": "Model values: R_∞ = 0.389 at K/S = 0.48 · +31.1% bounce gain at F_12 = 0.61 (illustrative)",
-          "bridge": "Barragán Mineral Stucco Radiosity ↔ P.08 Thin-Film Car Paint & M.08 Color Geodesics"
+          "identifier": "A.07 · Barragán Chromatic Tectonics & Radiosity · Teaching Model",
+          "kernels": "Kubelka–Munk Two-Flux Reflectance · Collapsed Diffuse Radiosity Series",
+          "benchmarks": "Model values: R_∞ = 0.389 at K/S = 0.48 · +31.1% gain at F_12 = 0.61 · cot 42.0° = 1.11",
+          "bridge": "Mineral Stucco Radiosity ↔ P.08 Thin-Film Optics & M.08 Color Geodesics"
         },
         "sliders": [
           {
@@ -2996,51 +2998,51 @@
           }
         ],
         "steps": [
-          "Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1976; Coelho 2015, DOI 10.4000/ambiances.606), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.",
-          "Stage 2 (Kubelka–Munk Scattering): For K/S = 0.48, Kubelka's infinite-thickness equation (1948, DOI 10.1364/JOSA.38.000448) gives R_∞ = 1 + K/S − √((K/S)² + 2 K/S) = 0.389, assuming a matte Lambertian layer.",
-          "Stage 3 (Enclosure Inter-Reflection): Following the diffuse radiosity balance (Goral et al. 1984, DOI 10.1145/800031.808601), a one-parameter enclosure series with effective return factor F_12 = 0.61 gives gain 1 / (1 − R_∞ F_12) − 1 ≈ +31.1% (multiplier 1.311) at R_∞ = 0.389—an illustrative model value, not a measured color shift.",
-          "Stage 4 (Torres de Satélite Parallax & Albers Contrast): Built by Barragán and Mathias Goeritz (1957–58; Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x), the towers—the tallest about 52 m—shift silhouette from moving cars while juxtaposed planes illustrate relational contrast (Albers 1963)."
+          "Stage 1 (Corridor Filtering, Coelho 2015, DOI 10.4000/ambiances.606): In Casa Gilardi (1976), yellow corridor glass filters short-wave blue daylight; 582 nm is an unmeasured model choice.",
+          "Stage 2 (Kubelka–Munk Reflectance, DOI 10.1364/JOSA.38.000448): At K/S = 0.48, thick matte reflectance R_∞ = 1 / (1 + K/S + √((K/S)² + 2 K/S)) = 0.3889 (0.389 rounded).",
+          "Stage 3 (Collapsed Radiosity Series, cf. Goral et al. 1984, DOI 10.1145/800031.808601): With assumed return F_12 = 0.61, 1 / (1 − R_∞ F_12) − 1 gives +31.1% (illustrative model).",
+          "Stage 4 (Direct Beam Tilt & Parallax): Collimated rays at θ_sun = 42.0° give vertical-to-horizontal irradiance ratio cot θ_sun = 1.11; Torres de Satélite rise to ~52 m (DOI 10.1111/j.1531-314X.2008.00234.x)."
         ],
         "readouts": [
           {
             "label": "Kubelka–Munk Reflectance (R_∞, Model)",
-            "value": "0.389 (at K/S = 0.48)"
+            "value": "0.389 (at K/S = 0.48, model)"
           },
           {
             "label": "Inter-Reflection Gain (Illustrative)",
-            "value": "+31.1% (assumed F_12 = 0.61)"
+            "value": "+31.1% (assumed F_12 = 0.61, model)"
           },
           {
-            "label": "Dominant Wavelength Pair (Illustrative)",
-            "value": "615 nm Rosa · 465 nm Cobalt"
+            "label": "Direct Wall / Pool Ratio (cot θ_sun, Model)",
+            "value": "cot 42.0° = 1.11 (615 · 465 nm fixed)"
           },
           {
-            "label": "Surface Assumption (Model)",
-            "value": "LAMBERTIAN SURFACES ASSUMED"
+            "label": "Surface & Scope Boundary (Fixed Text)",
+            "value": "LAMBERTIAN MODEL · NOT A DESIGN SPEC (FIXED TEXT)"
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 09 24 00 / 09 91 00",
-          "title": "Slaked Lime Stucco & Mineral Pigment Wash (Design Proposal)",
-          "body": "Three-coat slaked calcium-hydroxide lime plaster (Ca(OH)2 carbonating to CaCO3 calcite; Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012) with porous vapor permeability (Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124; hydraulic lime permeability in Isebaert et al. 2016, DOI 10.1617/s11527-016-0829-1) and mineral oxide pigments.",
-          "meta": "Design proposal · K/S = 0.48 and 85° gloss < 2 GU are targets, not measurements"
+          "division": "EXPLANATORY OPTICS MODEL · CSI 09 24 00 / 09 91 00 (NOT A DESIGN SPEC)",
+          "title": "Illustrative Concept: Carbonated Lime Plaster & Mineral Pigment Scattering",
+          "body": "Explanatory note, not a plaster or coating specification: slaked lime carbonates to porous calcite (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012) with vapor permeability (Isebaert et al. 2016, DOI 10.1617/s11527-016-0829-1; Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124). None of these model numbers may be used on a real building.",
+          "meta": "Explanatory model, not a specification · K/S = 0.48 and 85° gloss < 2 GU are unmeasured assumptions"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.07-A · BARRAGÁN, CHUCHO REYES & TORRES DE SATÉLITE",
-          "body": "Painter and collector Jesús 'Chucho' Reyes Ferreira influenced Luis Barragán's palette (Zanco 2001). Torres de Satélite (1957–58), by Barragán and Mathias Goeritz, stands beside a highway for moving viewers; the tallest tower rises about 52 m (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x)."
+          "body": "Painter Jesús 'Chucho' Reyes Ferreira shaped Luis Barragán's palette (Zanco 2001). Torres de Satélite (1957–58), with Mathias Goeritz, rises to about 52 m beside a highway (Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x)."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE A.07-B · SPECIFICATION PLATE · CSI 09 24 00 / CARBONATED LIME",
-          "body": "Unlike film-forming acrylic paints, carbonated lime plaster builds a porous CaCO3 calcite network (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012) that transmits water vapor (Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124) and scatters light isotropically via Kubelka–Munk transfer (DOI 10.1364/JOSA.38.000448)."
+          "kicker": "SIDENOTE A.07-B · CARBONATED LIME CONCEPT (NOT A SPEC)",
+          "body": "Carbonated lime plaster forms porous calcite (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012) that transmits water vapor (Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124) and scatters light diffusely (Kubelka 1948, DOI 10.1364/JOSA.38.000448)."
         },
         "skill": {
           "filename": "barragan-kubelka-munk-radiosity-SKILL.md",
           "name": "barragan-kubelka-munk-radiosity",
-          "description": "AI-agnostic architectural daylighting and color-physics skill for Luis Barragan chromatic tectonics, Kubelka-Munk pigment reflectance, and Fredholm diffuse radiosity.",
+          "description": "Explanatory architectural-optics companion for Kubelka-Munk two-flux pigment reflectance and simplified diffuse enclosure radiosity. Explanation only, not a building specification or design method.",
           "rules": [
-            "Compute infinite-thickness Kubelka-Munk diffuse reflectance R_inf = 1 + (K/S) - sqrt((K/S)^2 + 2*(K/S)) from absorption K and scattering S (Kubelka 1948, DOI 10.1364/JOSA.38.000448).",
-            "Solve wavelength-resolved diffuse radiosity B_i(lambda) = E_i(lambda) + rho_i(lambda) * sum_j F_ij * B_j(lambda) across 380-780 nm (Goral et al. 1984, DOI 10.1145/800031.808601; Ruppertsberg & Bloj 2008, DOI 10.3758/BRM.40.1.304).",
-            "Specify matte, vapor-permeable lime plaster (Cultrone et al. 2005, DOI 10.1016/j.cemconres.2004.12.012; Parra-Fernández & Varas-Muriel 2025, DOI 10.3989/mc.2025.379124) with an unmeasured 85-degree gloss < 2 GU target so diffuse bounce dominates over specular glare."
+            "Scope boundary — explanation only, not an architectural, plaster, or daylighting design method; none of its assumed numbers (K/S = 0.48, F_12 = 0.61, 615/465/582 nm) may be used on a real building.",
+            "Kubelka-Munk reflectance — compute thick-layer diffuse reflectance R_inf = 1 / (1 + x + sqrt(x^2 + 2x)) for x = K/S > 0 (Kubelka 1948, DOI 10.1364/JOSA.38.000448), giving 0.389 at K/S = 0.48.",
+            "Collapsed radiosity & fixed text — 1 / (1 - R_inf * F_12) - 1 (+31.1% at F_12 = 0.61) idealizes matte surfaces (cf. Goral et al. 1984, DOI 10.1145/800031.808601); cot(theta_sun) tilts the beam while 615/465 nm and Readout 4 stay fixed text."
           ]
         },
         "revisions": [
@@ -3059,17 +3061,19 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "20 MIN READ",
-        "word_count": "4,330 WORDS",
+        "reading_time": "19 MIN READ",
+        "word_count": "4,280 WORDS",
         "scite": {
           "doi": "10.1364/JOSA.38.000448",
-          "fetched_on": "2026-11-21",
-          "citing_publications": 2805,
+          "fetched_on": "2026-12-26",
+          "citing_publications": 2962,
+          "total_smart_citations": 1237,
           "supporting": 15,
-          "mentioning": 1209,
+          "mentioning": 1211,
           "contrasting": 0,
+          "unclassified": 11,
           "retracted": false,
-          "summary": "Scite index entry for Kubelka, New contributions to the optics of intensely light-scattering materials, Part I (DOI 10.1364/JOSA.38.000448), checked 2026-11-21: 2,805 citing publications (15 supporting, 1,209 mentioning, 0 contrasting) and no retraction notice. The paper is about scattering layers; it says nothing about architecture or this folio's numbers."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-26; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for Kubelka, New Contributions to the Optics of Intensely Light-Scattering Materials Part I (DOI 10.1364/JOSA.38.000448): 2,962 citing publications (distinct from 1,237 indexed citation statements: 15 supporting, 1,211 mentioning, 0 contrasting, 11 unclassified) and no retraction notice. Counts describe that 1948 optics paper, not architecture or this folio's model numbers."
         },
         "headline": "Can two walls lend each other color?",
         "headline_es": "¿Pueden dos muros prestarse el color?"
