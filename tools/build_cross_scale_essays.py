@@ -1836,26 +1836,6 @@ def plate_hash(plate_slug: str) -> str:
 # Interactive SVG Instruments for ES.01, ES.02, ES.03
 # ---------------------------------------------------------------------------
 
-def render_predict_box(essay: dict, is_es: bool = False) -> str:
-    pred = essay["predict"]
-    btns = []
-    for ch in pred["choices"]:
-        btns.append(
-            f'          <button type="button" class="tp-cta" data-choice="{a(ch["id"])}" aria-pressed="false" '
-            f'data-en="{a(ch["en"])}" data-es="{a(ch["es"])}">{t(ch["en"])}</button>'
-        )
-    btns_html = "\n".join(btns)
-    aria_pred = "Predice antes de revelar" if is_es else "Predict before reveal"
-    return f"""    <section class="tp-essay-predict" data-cs-predict data-answer="{a(pred['answer'])}" data-explain-en="{a(pred['explain_en'])}" data-explain-es="{a(pred['explain_es'])}" aria-label="{aria_pred}">
-      <p class="tp-kicker" data-en="Predict Before You Reveal · Active Intuition Check" data-es="Predice Antes de Revelar · Prueba de Intuición">Predict Before You Reveal · Active Intuition Check</p>
-      {bi("p", pred["question_en"], pred["question_es"], "tp-essay-predict-q")}
-      <div class="tp-essay-predict-btns">
-{btns_html}
-      </div>
-      <p class="tp-essay-predict-verdict" data-cs-verdict hidden role="status"></p>
-    </section>"""
-
-
 def render_instrument(essay: dict, is_es: bool = False) -> str:
     kind = _instrument_kind(essay)
     if kind == "mesoscopic":
@@ -3904,8 +3884,14 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     )
 
     idx = next(i for i, e in enumerate(essays) if e["slug"] == slug)
-    prev_e = essays[(idx - 1) % len(essays)]
-    next_e = essays[(idx + 1) % len(essays)]
+    def near(i: int) -> dict | None:
+        if not 0 <= i < len(essays):
+            return None
+        e = essays[i]
+        img = f'<img class="tp-next-img" src="{rel_res}/plates/{_plate_slug(e)}.png" width="1200" height="630" alt="" loading="lazy" decoding="async">'
+        return {"href": f"../{a(e['slug'])}/", "title_en": e["title_en"], "title_es": e["title_es"],
+                "line_en": e["card_dek_en"], "line_es": e["card_dek_es"], "image": img}
+
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
     aria_jump = "Secciones del ensayo" if is_es else "Sections of this essay"
     if "boundary_en" in essay:  # an essay's own limits, where the shared notice does not fit its subject
@@ -3919,7 +3905,6 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
                       + bi("span", BOUNDARY_BANNER_EN, BOUNDARY_BANNER_ES))
     aria_essay = "Ensayo" if is_es else "Essay"
     aria_rail = f"Notas al margen de {essay['code']}" if is_es else f"{essay['code']} margin notes"
-    aria_pager = "Navegación de ensayos entre escalas" if is_es else "Cross-Scale Essay navigation"
     plate_alt = essay.get("plate_alt_es" if is_es else "plate_alt_en") or (
         f"Lámina esquemática de {essay['title_es']}" if is_es else f"{essay['title_en']} schematic diagram"
     )
@@ -3928,14 +3913,11 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     if essay.get("plate_credit_en"):
         plate_credit = "\n        " + bi("figcaption", essay["plate_credit_en"], essay["plate_credit_es"], "tp-plate-credit")
 
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    lt_depth = lt_gloss = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_poe = f'      <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
         lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'      <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'      <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
@@ -3964,8 +3946,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       <nav class="tp-essay-jump-bar" aria-label="{aria_jump}">
 {jump_html}
       </nav>
-{render_predict_box(essay, is_es=is_es)}
-{lt_depth}{lt_poe}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+{lt_depth}      <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="essays" data-playground-archetype="{a(ESSAYS_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
         <header class="tp-pg-head">
           <span class="tp-pg-kicker" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['kicker_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['kicker_en'])}</span>
           <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}" data-es="{a(ESSAYS_PLAYGROUNDS_META[slug]['title_es'])}">{t(ESSAYS_PLAYGROUNDS_META[slug]['title_es'] if is_es else ESSAYS_PLAYGROUNDS_META[slug]['title_en'])}</h3>
@@ -3977,7 +3958,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if is_es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
         <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
       </section>
-{lt_gloss}{lt_checks}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
+{lt_gloss}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
         <summary class="tp-deep-lab-summary">
           <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
           <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
@@ -3986,7 +3967,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 {render_instrument(essay, is_es=is_es)}
         </div>
       </details>
-{lt_worked}{lt_json}
+{lt_json}
       <section class="tp-folio-layout" aria-label="{aria_essay}">
         <div class="tp-prose">
 {render_sections(essay)}
@@ -3999,20 +3980,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         </aside>
       </section>
     </div>
-    <nav class="tp-pager" aria-label="{aria_pager}">
-      <a class="tp-pager-link tp-pager-prev" href="../{a(prev_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="← Companion Essay · {a(prev_e['code'])}" data-es="← Ensayo Compañero · {a(prev_e['code'])}">← Companion Essay · {t(prev_e['code'])}</span>
-        <strong class="tp-pager-title" data-en="{a(prev_e['title_en'])}" data-es="{a(prev_e['title_es'])}">{t(prev_e['title_en'])}</strong>
-      </a>
-      <a class="tp-pager-link tp-pager-next" href="../{a(next_e['slug'])}/">
-        <span class="tp-pager-dir" data-en="Next Essay · {a(next_e['code'])} →" data-es="Siguiente Ensayo · {a(next_e['code'])} →">Next Essay · {t(next_e['code'])} →</span>
-        <strong class="tp-pager-title" data-en="{a(next_e['title_en'])}" data-es="{a(next_e['title_es'])}">{t(next_e['title_en'])}</strong>
-      </a>
-    </nav>
-    <p class="tp-pager-all">
-      <a href="../" data-en="All {len(essays)} essays across scales →" data-es="Los {len(essays)} ensayos entre escalas →">All {len(essays)} essays across scales →</a> ·
-      <a href="../../timegravity/" data-en="Time &amp; Gravity (T.00–T.13) →" data-es="Tiempo y Gravedad (T.00–T.13) →">Time &amp; Gravity (T.00–T.13) →</a>
-    </p>
+{B.next_nav(section_en="the essays", section_es="los ensayos", next_en="Next essay", next_es="Siguiente ensayo", index_href="../", all_en=f"All {len(essays)} essays", all_es=f"Los {len(essays)} ensayos", nxt=near(idx + 1), prev=near(idx - 1))}
 {B.render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>

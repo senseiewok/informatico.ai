@@ -566,48 +566,6 @@ ESSAY: dict = {
         "idénticos pero cambio 9:1 en masa almacenada al invertirlo. Derecha abajo: supervivencia 1/cosh(φ) debajo de su "
         "cota racional de Taylor de cuarto orden 24/(24 + 12φ² + φ⁴)."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: two flat linear barriers—a porous sponge (resistance 1, capacity 9) and a tight skin "
-            "(resistance 9, capacity 1)—are stacked in series. If you flip their order so the tight skin faces the "
-            "incoming source first, what happens to steady flux, arrival time lag, and steady stored mass?"
-        ),
-        "question_es": (
-            "Antes de bajar: dos barreras lineales planas —una esponja porosa (resistencia 1, capacidad 9) y una piel "
-            "densa (resistencia 9, capacidad 1)— se apilan en serie. Si invierte su orden para que la piel densa reciba "
-            "primero la fuente, ¿qué ocurre con el flujo estacionario, el rezago de llegada y la masa almacenada?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Flux and lag stay identical (1/10 and 6), while stored mass drops 9 to 1 (from 9 to 1).",
-                "es": "Flujo y rezago siguen iguales (1/10 y 6), mientras la masa almacenada cae 9 a 1 (de 9 a 1).",
-            },
-            {
-                "id": "b",
-                "en": "Putting the tight skin first cuts steady flux in half and doubles the arrival time lag.",
-                "es": "Poner la piel densa al frente reduce a la mitad el flujo estacionario y duplica el rezago.",
-            },
-            {
-                "id": "c",
-                "en": "Reversing a linear laminate leaves steady flux, time lag, and stored mass unchanged.",
-                "es": "Invertir un laminado lineal deja sin cambio el flujo estacionario, el rezago y la masa almacenada.",
-            },
-        ],
-        "answer": "a",
-        "explain_en": (
-            "In this 1D linear laminate model, total resistance R₁ + R₂ = 10 and the composite time lag "
-            "t_L = 6 are symmetric under layer reversal. Steady stored mass is not: placing the sponge upstream "
-            "holds it near unit source activity (M_eq = 9), whereas placing the tight skin first drops activity "
-            "across the front face and leaves the sponge nearly drained (M_eq = 1)."
-        ),
-        "explain_es": (
-            "En este modelo lineal 1D, la resistencia total R₁ + R₂ = 10 y el rezago compuesto t_L = 6 son "
-            "simétricos al invertir capas. La masa almacenada no lo es: poner la esponja aguas arriba la mantiene "
-            "cerca de actividad unitaria (M_eq = 9), mientras poner la piel densa primero hace caer la actividad "
-            "en la cara frontal y deja la esponja casi vacía (M_eq = 1)."
-        ),
-    },
     "sections": [
         {
             "id": "why-steady-flow-misses-arrival-time",

@@ -34,81 +34,9 @@ def _mk(
     return {
         "slug": slug,
         "folio_id": fid,
-        "poe": {
-            "kicker_en": "Predict Before You Play · 1-Click Intuition Check",
-            "kicker_es": "Predice Antes de Jugar · Prueba Tu Intuición",
-            "question_en": q_en,
-            "question_es": q_es,
-            "choices": [
-                {"id": "a", "label_en": c_wrong1[0], "label_es": c_wrong1[1], "correct": False},
-                {"id": "b", "label_en": c_right[0], "label_es": c_right[1], "correct": True},
-                {"id": "c", "label_en": c_wrong2[0], "label_es": c_wrong2[1], "correct": False},
-            ],
-            "explain_en": ex_en,
-            "explain_es": ex_es,
-            "try_cta_en": "Now test your prediction in the interactive playground right below.",
-            "try_cta_es": "Ahora pon a prueba tu predicción en el simulador de abajo.",
-        },
         "glossary": [
             {"id": f"{slug}-g{i+1}", "symbol": sym, "term_en": te, "term_es": ts, "plain_en": pe, "plain_es": ps}
             for i, (sym, te, ts, pe, ps) in enumerate(gloss)
-        ],
-        "worked_example": {
-            "kicker_en": "Faded Worked Example · Full → Partial → Your Turn",
-            "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno",
-            "title_en": we_title[0],
-            "title_es": we_title[1],
-            "intro_en": "Follow the concrete step, notice the pattern, then check your own judgment.",
-            "intro_es": "Sigue el paso concreto, nota el patrón y luego prueba tu criterio.",
-            "step1_label_en": "Step 1 · Full Example",
-            "step1_label_es": "Paso 1 · Ejemplo Completo",
-            "step1_body_en": we_s1[0],
-            "step1_body_es": we_s1[1],
-            "step2_label_en": "Step 2 · Your Turn, With Help",
-            "step2_label_es": "Paso 2 · Te Toca, con Ayuda",
-            "step2_body_en": we_s2[0],
-            "step2_body_es": we_s2[1],
-            "step3_label_en": "Step 3 · Your Turn",
-            "step3_label_es": "Paso 3 · Tu Turno",
-            "step3_question_en": we_q[0],
-            "step3_question_es": we_q[1],
-            "step3_choices": [
-                {"id": "a", "label_en": we_w1[0], "label_es": we_w1[1], "correct": False},
-                {"id": "b", "label_en": we_right[0], "label_es": we_right[1], "correct": True},
-                {"id": "c", "label_en": we_w2[0], "label_es": we_w2[1], "correct": False},
-            ],
-            "step3_explain_en": we_ex[0],
-            "step3_explain_es": we_ex[1],
-        },
-        "micro_checks": [
-            {
-                "id": f"{slug}-c1",
-                "kicker_en": "What Breaks If…? · Retrieval Check 1",
-                "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1",
-                "question_en": mc1[0],
-                "question_es": mc1[1],
-                "choices": [
-                    {"id": "a", "label_en": mc1[2], "label_es": mc1[3], "correct": True},
-                    {"id": "b", "label_en": mc1[4], "label_es": mc1[5], "correct": False},
-                    {"id": "c", "label_en": mc1[6], "label_es": mc1[7], "correct": False},
-                ],
-                "explain_en": mc1[8],
-                "explain_es": mc1[9],
-            },
-            {
-                "id": f"{slug}-c2",
-                "kicker_en": "What Breaks If…? · Retrieval Check 2",
-                "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2",
-                "question_en": mc2[0],
-                "question_es": mc2[1],
-                "choices": [
-                    {"id": "a", "label_en": mc2[2], "label_es": mc2[3], "correct": False},
-                    {"id": "b", "label_en": mc2[4], "label_es": mc2[5], "correct": True},
-                    {"id": "c", "label_en": mc2[6], "label_es": mc2[7], "correct": False},
-                ],
-                "explain_en": mc2[8],
-                "explain_es": mc2[9],
-            },
         ],
     }
 

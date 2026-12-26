@@ -112,26 +112,6 @@ ESSAY: dict = {
     ),
     "plate_caption_en": "A tube passing through four rows, and two curves that should have been one.",
     "plate_caption_es": "Un tubo que cruza cuatro filas y dos curvas que debieron ser una sola.",
-    "predict": {
-        "question_en": (
-            "Air blows across four rows of hot tubes that carry plenty of heat. You keep adding tube and change nothing else. How close does the air get to the temperature of the tubes?"
-        ),
-        "question_es": (
-            "El aire sopla sobre cuatro filas de tubos calientes que llevan mucho calor. Sigues agregando tubo y no cambias nada más. ¿Qué tanto se acerca el aire a la temperatura de los tubos?"
-        ),
-        "answer": "a",
-        "choices": [
-            {"id": "a", "en": "Closer and closer, then it levels off.", "es": "Cada vez más cerca, y luego se aplana."},
-            {"id": "b", "en": "Closer at first, then farther away again.", "es": "Más cerca al principio y luego otra vez más lejos."},
-            {"id": "c", "en": "Past it: the air ends up hotter than the tubes.", "es": "Se pasa: el aire acaba más caliente que los tubos."},
-        ],
-        "explain_en": (
-            "The closer the air gets to the temperature of the tubes, the less each extra bit of tube has to give. We solved this arrangement over a wide range of sizes, and the curve flattened without turning back. The package formula drew the second answer instead."
-        ),
-        "explain_es": (
-            "Mientras más se acerca el aire a la temperatura de los tubos, menos tiene que dar cada tramo extra. Resolvimos este arreglo en una amplia gama de tamaños y la curva se aplanó sin regresarse. La fórmula del paquete dibujaba la segunda respuesta."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",

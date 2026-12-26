@@ -671,46 +671,6 @@ ESSAY: dict = {
         "debajo de la línea 1 − ξ. Derecha abajo: carga del arco somero q(u) = u(u − 1)(u − 2) saltando de u_* = 1 − 1/√3 "
         "a u_land = 1 + 2/√3 con liberación sombreada de energía ΔΠ = 3/4."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: suppose a slender bar's material crush strength P_y and its Euler buckling load P_E are "
-            "both equal to 1. Under the empirical Rankine–Gordon interaction rule 1/P_RG = 1/P_y + 1/P_E, what load "
-            "does the blended curve predict?"
-        ),
-        "question_es": (
-            "Antes de bajar: supón que la resistencia al aplastamiento P_y de una barra esbelta y su carga de pandeo "
-            "de Euler P_E valen ambas 1. Bajo la regla empírica de interacción de Rankine–Gordon 1/P_RG = 1/P_y + 1/P_E, "
-            "¿qué carga predice la curva combinada?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "1.0, because both individual limits equal 1 and min(P_y, P_E) = 1.",
-                "es": "1.0, porque ambos límites individuales valen 1 y min(P_y, P_E) = 1.",
-            },
-            {
-                "id": "b",
-                "en": "0.5 (1/2), because reciprocals add: 1/P_RG = 1/1 + 1/1 = 2, cutting the crossover cap in half.",
-                "es": "0.5 (1/2), porque se suman los recíprocos: 1/P_RG = 1/1 + 1/1 = 2, reduciendo el cruce a la mitad.",
-            },
-            {
-                "id": "c",
-                "en": "0.75 (3/4), halfway between the elastic branch and material crush.",
-                "es": "0.75 (3/4), a medio camino entre la rama elástica y el aplastamiento del material.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Adding reciprocals gives P_RG = (P_y P_E) / (P_y + P_E). When P_y = P_E = 1, P_RG = 1/2 = 0.50—strictly "
-            "half of naive min(P_y, P_E) = 1. Checking crush strength and Euler buckling separately without interaction "
-            "overstates this empirical blended cap by a factor of 2 right at the crossover."
-        ),
-        "explain_es": (
-            "Sumar recíprocos da P_RG = (P_y P_E) / (P_y + P_E). Cuando P_y = P_E = 1, P_RG = 1/2 = 0.50, justo la "
-            "mitad del mínimo ingenuo min(P_y, P_E) = 1. Revisar aplastamiento y pandeo por separado sin interacción "
-            "sobrestima este límite empírico por un factor de 2 justo en el cruce."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",

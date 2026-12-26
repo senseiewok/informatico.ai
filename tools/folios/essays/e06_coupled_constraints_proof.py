@@ -710,43 +710,6 @@ ESSAY: dict = {
         "3.31 × 10¹⁶×, ecos bilaterales X_A ⊗ X_B y 10 teoremas sin sorry en Lean 4."
     ),
     "instrument_kind": "wdw_clock",
-    "predict": {
-        "question_en": (
-            "Two superposed masses interact gravitationally via −J_grav Z_A Z_B while experiencing quasistatic stray "
-            "force gradients g_A Z_A + g_B Z_B and memoryless white Markovian gas collisions at rate γ_white. If you "
-            "apply unilateral π-pulses (X_A ⊗ I) on mass A alone—or switch to synchronous bilateral π-pulses (X_A ⊗ X_B)—what happens?"
-        ),
-        "question_es": (
-            "Dos masas en superposición interactúan gravitatoriamente mediante −J_grav Z_A Z_B bajo gradientes parásitos "
-            "cuasiestáticos g_A Z_A + g_B Z_B y colisiones markovianas blancas sin memoria a tasa γ_white. Si aplicas "
-            "pulsos π unilaterales (X_A ⊗ I) solo en A —o pulsos π bilaterales síncronos (X_A ⊗ X_B)—, ¿qué ocurre?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Unilateral X_A ⊗ I pulses protect the gravitational phase and suppress both quasistatic gradients and white Markovian collisions.",
-                "es": "Los pulsos unilaterales X_A ⊗ I protegen la fase gravitatoria y suprimen tanto gradientes cuasiestáticos como colisiones markovianas blancas.",
-            },
-            {
-                "id": "b",
-                "en": "Unilateral X_A ⊗ I flips Z_A Z_B → −Z_A Z_B and erases gravitational entanglement to 0; bilateral X_A ⊗ X_B preserves +Z_A Z_B and suppresses quasistatic gradients as 1 / N_dd², while leaving white Markovian γ_white unchanged (1×).",
-                "es": "El pulso unilateral X_A ⊗ I invierte Z_A Z_B → −Z_A Z_B y borra el entrelazamiento gravitatorio a 0; el bilateral X_A ⊗ X_B conserva +Z_A Z_B y suprime gradientes cuasiestáticos como 1 / N_dd², dejando intacto γ_white (1×).",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Flipping only mass A sends Z_A Z_B to (−Z_A)(+Z_B) = −Z_A Z_B, refocusing the desired gravitational cross-phase "
-            "to 0 across equal half-periods. Synchronous bilateral pulses X_A ⊗ X_B map (−Z_A)(−Z_B) = +Z_A Z_B, preserving "
-            "100% of J_grav while canceling static local gradients g_A Z_A + g_B Z_B and cutting slow drift rates by 1 / N_dd². "
-            "Memoryless Lindblad collisions have zero temporal correlation across pulses and remain 1× invariant."
-        ),
-        "explain_es": (
-            "Invertir solo la masa A envía Z_A Z_B a (−Z_A)(+Z_B) = −Z_A Z_B, cancelando la fase gravitatoria cruzada a 0 "
-            "en semiperíodos iguales. Los pulsos bilaterales síncronos X_A ⊗ X_B aplican (−Z_A)(−Z_B) = +Z_A Z_B, conservando "
-            "el 100% de J_grav mientras anulan gradientes locales g_A Z_A + g_B Z_B y reducen derivas lentas como 1 / N_dd². "
-            "Las colisiones markovianas de Lindblad carecen de memoria entre pulsos y permanecen invariantes en 1×."
-        ),
-    },
     "sections": [
         {
             "id": "wdw-nullspace",

@@ -100,18 +100,6 @@ PAGE: dict = {
             "Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you check the readout: if a passing dark-matter mass couples only through Einstein's metric (zero scalar portal coupling, d_e = 0), what differential frequency shift do two co-located clocks at the exact same position (baseline d_c = 0) record?",
-        "q_es": "Antes de mirar la lectura: si una masa de materia oscura en tránsito se acopla solo mediante la métrica de Einstein (acoplamiento escalar nulo, d_e = 0), ¿qué corrimiento diferencial de frecuencia registran dos relojes colocalizados exactamente en el mismo punto (línea base d_c = 0)?",
-        "options": [
-            ("A large shift proportional to the atomic number Z of each clock", "Un gran corrimiento proporcional al número atómico Z de cada reloj"),
-            ("Exactly zero: by the Equivalence Principle, pure gravity shifts co-located clocks identically, so a spatial baseline d_c > 0 is required", "Exactamente cero: por el Principio de Equivalencia, la gravedad pura desplaza igual a dos relojes colocalizados, por lo que se requiere una línea base d_c > 0"),
-            ("An infinite shift at closest approach", "Un corrimiento infinito en el punto de máximo acercamiento"),
-        ],
-        "answer": 1,
-        "reveal_en": "Exactly zero at d_c = 0: pure gravity curves proper time universally (dτ = (1 + Φ/c²) dt), so two clocks at the same point tick together; sensing a purely gravitational transit requires comparing clocks across a spatial baseline d_c > 0 where ΔΦ ≠ 0.",
-        "reveal_es": "Exactamente cero en d_c = 0: la gravedad pura curva el tiempo propio de manera universal (dτ = (1 + Φ/c²) dt), así que dos relojes en el mismo punto marcan el mismo paso; detectar un tránsito puramente gravitacional exige comparar relojes a través de una línea base espacial d_c > 0 donde ΔΦ ≠ 0.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Five-sixths of gravitating matter is unseen in light, and gravity is universal", "es": "I · Cinco sextas partes de la materia gravitante no se ven en luz, y la gravedad es universal", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

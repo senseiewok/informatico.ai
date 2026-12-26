@@ -52,7 +52,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left panel: Quantum Darwinism mutual-information curve `I(S : E_k) / H(S)` across fragment size `k / N` alongside system off-diagonal coherence `|ρ_{S,01}(k)| / |ρ_{S,01}(0)| = γ^k`. Right panel: Joos–Zeh thermal photon coherence time `τ_sc = 1 / (Λ_sc Δx²)` across `T_e` (`2.725 K` CMB vs `300 K`) for `R = 10 µm` vs `R = 1 µm` vs an electromagnetically uncoupled test mass (`α_EM = 0`).
 - Knockout: turn off pointer-commuting bath imprinting (`θ = 0`); the classical redundancy plateau flattens to `I(S : E_k) = 0`.
-- Predict before you reveal: whether observing `2` out of `6` scattered photon modes already delivers nearly the entire `1 bit` of pointer position information without touching the system itself.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

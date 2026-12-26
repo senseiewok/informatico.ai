@@ -99,18 +99,6 @@ PAGE: dict = {
             "continua radial de Leaver fallan, y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the spin slider: if you hold a black hole's mass M fixed and spin it up from χ = 0 to χ = 0.90, what happens to its horizon area A and its fundamental ringdown pitch f₂₂₀?",
-        "q_es": "Antes de mover el deslizador de espín: si mantienes fija la masa M de un agujero negro y aumentas su espín de χ = 0 a χ = 0.90, ¿qué pasa con el área de su horizonte A y su frecuencia fundamental de resonancia f₂₂₀?",
-        "options": [
-            ("Area grows and pitch drops", "El área crece y el tono baja"),
-            ("Area shrinks and pitch rises (it rings faster and longer)", "El área se encoge y el tono sube (resuena más rápido y por más tiempo)"),
-            ("Both stay unchanged because mass is fixed", "Ambos permanecen iguales porque la masa está fija"),
-        ],
-        "answer": 1,
-        "reveal_en": "Area shrinks as 1 + √(1 − χ²) while the co-rotating (ℓ=m=2) frequency rises by 80 % from χ = 0 to χ = 0.90 and its quality factor more than doubles.",
-        "reveal_es": "El área se encoge como 1 + √(1 − χ²) mientras la frecuencia corrotante (ℓ=m=2) sube un 80 % de χ = 0 a χ = 0.90 y su factor de calidad se multiplica por más de dos.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · What gravitational-wave detectors have measured", "es": "I · Lo que han medido los detectores de ondas gravitacionales", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

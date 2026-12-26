@@ -49,7 +49,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - A light clock at rest and in motion; the speed slider sets v/c and the tick stretches by γ.
 - Earth, a satellite on its orbit, and the three clock-budget bars; the orbit slider moves the satellite; the knockout leaves its clock uncorrected and shows the pseudorange error after one day (about 11.5 km); the sign flip corrects it the wrong way.
-- Predict before you reveal: the reader commits to an answer before pressing the knockout.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

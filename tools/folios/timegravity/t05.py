@@ -124,14 +124,6 @@ PAGE: dict = {
             "que el verificador rechaza. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the sliders: the 2017 geometry, held for 2.5 s, if the mediator is quantum. How entangled are the two masses, on a scale where 0 is none and 1 is maximal?",
-        "q_es": "Antes de mover los deslizadores: la geometría de 2017, sostenida 2.5 s, si el mediador es cuántico. ¿Qué tan entrelazadas quedan las dos masas, en una escala donde 0 es nada y 1 es máximo?",
-        "options": [("About 0.16", "Alrededor de 0.16"), ("About 0.9", "Alrededor de 0.9"), ("Exactly zero: gravity is too weak", "Exactamente cero: la gravedad es demasiado débil")],
-        "answer": 0,
-        "reveal_en": "Concurrence 0.16, from an entanglement phase of 0.31 rad. The same geometry held for 25 s would reach 1. Weak is not zero; what the proposal needs is isolation, not strength.",
-        "reveal_es": "Concurrencia 0.16, por una fase de entrelazamiento de 0.31 rad. La misma geometría sostenida 25 s llegaría a 1. Débil no es cero; lo que la propuesta necesita es aislamiento, no fuerza.",
-    },
     "sections": [
         {"type": "h2", "id": "proposal", "en": "I · The proposal, and the phase it predicts", "es": "I · La propuesta, y la fase que predice", "short_en": "I · Proposal", "short_es": "I · Propuesta"},
         P(

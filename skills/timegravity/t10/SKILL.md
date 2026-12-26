@@ -48,7 +48,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Hawking's straight line and Page's curve for a chosen N, with the 10-qubit toy's dots; the N slider redraws both.
 - Knockout: non-unitary evaporation, the line only rises. Second button: Page's formula without its `−(m−1)/2n` correction, to show the naive count's miss.
-- Predict before you reveal: where the radiation entropy peaks.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

@@ -501,16 +501,13 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     lbl_crumb = "Ruta de navegación" if es else "Breadcrumb"
 
     pg = TOOLCHAIN_PLAYGROUNDS_META[slug]
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    lt_depth = lt_gloss = lt_json = ""
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{B.esc(slug)}"></div>\n'
-        lt_poe = f'    <section class="tp-lt-card tp-lt-poe" data-lt-poe="{B.esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
         lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{B.esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'    <section class="tp-lt-card tp-lt-checks" data-lt-checks="{B.esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'    <section class="tp-lt-card tp-lt-worked" data-lt-worked="{B.esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
         lt_json = f'    <script type="application/json" data-learning-tools="{B.esc(slug)}">{_lt_j}</script>\n'
-    pg_html = f"""{lt_depth}{lt_poe}    <section class="tp-playground" data-playground-slug="{B.esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{B.esc(pg['archetype'])}" aria-labelledby="tp-pg-title-{B.esc(slug)}">
+    pg_html = f"""{lt_depth}    <section class="tp-playground" data-playground-slug="{B.esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{B.esc(pg['archetype'])}" aria-labelledby="tp-pg-title-{B.esc(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{B.esc(pg['kicker_en'])}" data-es="{B.esc(pg['kicker_es'])}">{B.esc(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{B.esc(slug)}" class="tp-pg-title" data-en="{B.esc(pg['title_en'])}" data-es="{B.esc(pg['title_es'])}">{B.esc(pg['title_es'] if es else pg['title_en'])}</h3>
@@ -522,7 +519,7 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
       <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
       <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
-{lt_gloss}{lt_checks}{lt_worked}{lt_json}"""
+{lt_gloss}{lt_json}"""
     return f"""{head}
 <body class="tp-body tp-page-folio">
 {B.render_masthead(rel_res, "toolchain", lang)}

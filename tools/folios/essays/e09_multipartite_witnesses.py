@@ -733,49 +733,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "multipartite_witness",
     "instrument": {"kind": "multipartite_witness"},
-    "predict": {
-        "question_en": (
-            "Three 10⁻¹⁴ kg interferometers (Δx = 250 µm) sit at the vertices of a D = 75 µm equilateral prism at "
-            "T = 2.0 K (η = 0.9442 at t_π = 2.6120 s). How do environmental dephasing on the Mermin witness "
-            "M₃ = X₁X₂X₃ − X₁Z₂Z₃ − Z₁X₂Z₃ − Z₁Z₂X₃ and swapping ¹²C diamond for ¹⁷³Yb at fixed total mass M behave?"
-        ),
-        "question_es": (
-            "Tres interferómetros de 10⁻¹⁴ kg (Δx = 250 µm) ocupan un prisma equilátero de lado D = 75 µm a "
-            "T = 2.0 K (η = 0.9442 en t_π = 2.6120 s). ¿Cómo actúan el desfase ambiental sobre el testigo de Mermin "
-            "M₃ = X₁X₂X₃ − X₁Z₂Z₃ − Z₁X₂Z₃ − Z₁Z₂X₃ y el cambio de diamante ¹²C a ¹⁷³Yb a masa total M fija?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Every 3-qubit Mermin term decays as η³, pulling ⟨M₃⟩ below the 2.0 local bound, while Newtonian phase shifts with atomic mass m_atom.",
-                "es": "Todo término de 3 qubits decae como η³, bajando ⟨M₃⟩ por debajo del límite local de 2.0, mientras la fase newtoniana cambia con la masa atómica m_atom.",
-            },
-            {
-                "id": "b",
-                "en": "⟨M₃⟩ exceeds 2.0, which already suffices to witness genuine tripartite entanglement, and Aziz–Howl classical-gravity coupling is composition-independent.",
-                "es": "⟨M₃⟩ supera 2.0, lo cual ya basta para atestiguar entrelazamiento tripartito genuino, y el acoplamiento clásico de Aziz–Howl es independiente de la composición.",
-            },
-            {
-                "id": "c",
-                "en": "Spatial pointers Z_j commute with localization so −X_iZ_jZ_k decays only as η¹, giving ⟨M₃⟩ = 3.6741 > 2√2 = 2.8284 (GTE), while ¹⁷³Yb leaves Δφ_Q invariant (1.0000×) and boosts Aziz–Howl ϑ_AH by 27,500×.",
-                "es": "Los punteros espaciales Z_j conmutan con la localización y −X_iZ_jZ_k solo decae como η¹, dando ⟨M₃⟩ = 3.6741 > 2√2 = 2.8284 (GTE), mientras ¹⁷³Yb deja Δφ_Q invariante (1.0000×) y eleva ϑ_AH de Aziz–Howl por 27,500×.",
-            },
-        ],
-        "answer": "c",
-        "explain_en": (
-            "Because localization acts in the Z spatial-branch basis, Z_j Z_k suffers zero dephasing and −X_i Z_j Z_k "
-            "decays linearly as η¹ rather than η³, yielding ⟨M₃(t_π)⟩ = η³ + 3η = 3.6741—clearing not merely the 2.0 "
-            "local bound (which biseparable 2-body entanglement can violate up to 2√2 = 2.8284) but witnessing Genuine "
-            "Tripartite Entanglement. Meanwhile, replacing ¹²C with ¹⁷³Yb at fixed M = 10⁻¹⁴ kg preserves passive "
-            "Newtonian phase identically (1.0000×) while amplifying Aziz–Howl √ϑ_AH by 165.8× and ϑ_AH by 27,500×."
-        ),
-        "explain_es": (
-            "Como la localización actúa en la base espacial Z, Z_j Z_k no sufre desfase y −X_i Z_j Z_k decae "
-            "linealmente como η¹ en vez de η³, entregando ⟨M₃(t_π)⟩ = η³ + 3η = 3.6741, por encima no solo de 2.0 sino "
-            "del umbral biseparable de 2 cuerpos 2√2 = 2.8284. A la vez, cambiar ¹²C por ¹⁷³Yb con M = 10⁻¹⁴ kg fijo "
-            "preserva la fase newtoniana (1.0000×) y amplifica √ϑ_AH de Aziz–Howl por 165.8× y ϑ_AH por 27,500×."
-        ),
-    },
     "sections": [
         {
             "id": "tripartite-prism-witness",

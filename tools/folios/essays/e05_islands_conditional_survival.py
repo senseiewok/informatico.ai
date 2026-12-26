@@ -535,45 +535,6 @@ ESSAY: dict = {
         "y supervivencia condicional de Doob (1.726 nats de costo KL, 82.20% descarte) en una cadena de N = 6."
     ),
     "instrument_kind": "island_page",
-    "predict": {
-        "question_en": (
-            "On an N = 6-step evaporation or checkpoint chain, compare an asymptotic observer restricted to an "
-            "undressed radiation subalgebra ('detector blinders', Geng et al. 2026) against a Doob h-transformed "
-            "absorbing chain with per-step hazard gamma = 0.25. Which regime discards trajectories, and what are "
-            "their respective endpoint information figures at k = 6 in nats?"
-        ),
-        "question_es": (
-            "En una cadena de evaporación o control de N = 6 pasos, compara un observador asintótico restringido a una "
-            "subálgebra de radiación sin vestido ('anteojeras detectoras', Geng et al. 2026) frente a una cadena absorbente "
-            "con transformada h de Doob y riesgo por paso gamma = 0.25. ¿Cuál régimen descarta trayectorias y cuáles son "
-            "sus cifras finales en k = 6 medidas en nats?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Both discard 82.20% of runs; detector blinders are a post-selection filter paying 1.726 nats to reach 0 nats at k = 6.",
-                "es": "Ambos descartan 82.20% de las corridas; las anteojeras son un filtro de postselección que paga 1.726 nats para llegar a 0 nats en k = 6.",
-            },
-            {
-                "id": "b",
-                "en": "Blinders are trace-preserving (0% discard, V_Doob = 0 nats) with coarse-grained entropy 4.159 nats at k = 6; Doob conditioning discards 82.20% of runs at V_Doob = 1.726 nats.",
-                "es": "Las anteojeras preservan la traza (0% descarte, V_Doob = 0 nats) con entropía gruesa de 4.159 nats en k = 6; el condicionamiento de Doob descarta 82.20% pagando V_Doob = 1.726 nats.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Restricting a pure 12-qubit state to an undressed 6-qubit radiation subalgebra is a completely positive, "
-            "trace-preserving partial trace: 0% of runs are rejected and V_Doob = 0 nats, yet hiding interior partners "
-            "raises the subalgebra's von Neumann entropy to 6 ln 2 = 4.159 nats. Conversely, conditioning an absorbing "
-            "chain (gamma = 0.25) on survival discards 1 - (3/4)⁶ = 82.20% of runs and pays V_Doob = -6 ln(0.75) = 1.726 nats."
-        ),
-        "explain_es": (
-            "Restringir un estado puro de 12 qubits a una subálgebra de radiación sin vestido de 6 qubits es una traza "
-            "parcial completamente positiva que preserva la traza: se rechaza 0% de las corridas y V_Doob = 0 nats, pero "
-            "ocultar las parejas interiores eleva la entropía de von Neumann a 6 ln 2 = 4.159 nats. En cambio, condicionar "
-            "una cadena absorbente (gamma = 0.25) descarta 1 - (3/4)⁶ = 82.20% de las corridas y paga V_Doob = -6 ln(0.75) = 1.726 nats."
-        ),
-    },
     "sections": [
         {
             "id": "three-curves-six-steps",

@@ -93,14 +93,6 @@ PAGE: dict = {
             "Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you press the knockout: if you read the clock in its energy basis instead of its time basis, what does the qubit do?",
-        "q_es": "Antes de pulsar el apagado: si lees el reloj en su base de energía en vez de su base de tiempo, ¿qué hace el qubit?",
-        "options": [("The same cos² motion", "El mismo movimiento cos²"), ("Nothing: a flat 1/2 for every reading", "Nada: un 1/2 plano para cada lectura"), ("It runs backward", "Corre hacia atrás")],
-        "answer": 1,
-        "reveal_en": "In the energy split every conditional state is an energy eigenstate: P(+x) = 1/2 for each reading. Same state, different clock, no time.",
-        "reveal_es": "En la partición de energía cada estado condicional es un autoestado de energía: P(+x) = 1/2 para cada lectura. Mismo estado, otro reloj, ningún tiempo.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · What a two-level system does, measured since 1938", "es": "I · Lo que hace un sistema de dos niveles, medido desde 1938", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

@@ -402,25 +402,6 @@ def worldline_instrument(page: dict) -> str:
     </section>"""
 
 
-def predict_block(page: dict) -> str:
-    """Pedagogy: predict before reveal. A static question without scripts; with scripts, the chosen answer gets a verdict."""
-    pr = page.get("predict")
-    if not pr:
-        return ""
-    slug = plate_slug(page)
-    opts = "\n".join(
-        f'          <button type="button" class="tp-step-btn" data-tg-option="{i}" aria-pressed="false" data-en="{a(en)}" data-es="{a(es)}">{t(en)}</button>'
-        for i, (en, es) in enumerate(pr["options"])
-    )
-    return f"""      <div class="tg-predict" data-tg-predict data-tg-answer="{pr['answer']}" role="group" aria-labelledby="tg-predict-q-{slug}">
-        <p id="tg-predict-q-{slug}" class="tg-predict-q"><span class="tg-predict-kicker" data-en="Predict before you reveal" data-es="Predice antes de revelar">Predict before you reveal</span> {bi("span", pr["q_en"], pr["q_es"])}</p>
-        <div class="tg-btn-row">
-{opts}
-        </div>
-        <p class="tg-predict-verdict" data-tg-verdict hidden aria-live="polite" data-tg-reveal-en="{a(pr['reveal_en'])}" data-tg-reveal-es="{a(pr['reveal_es'])}"></p>
-      </div>"""
-
-
 def gps_instrument(page: dict) -> str:
     ins = page["instrument"]
     beta0 = 0.6
@@ -439,7 +420,6 @@ def gps_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="gps" data-tg-gm="{GM_EARTH}" data-tg-rearth="{R_EARTH}" aria-labelledby="tg-instrument-heading-t02">
       <h2 id="tg-instrument-heading-t02" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 440" role="img" aria-labelledby="tg-stage-title-t02 tg-stage-desc-t02">
           <title id="tg-stage-title-t02">A light clock at rest and in motion, and the GPS clock budget computed from three constants</title>
           <desc id="tg-stage-desc-t02">Left: two mirrors with a photon bouncing between them; at rest the path is vertical, in motion it is a longer zigzag, so the tick takes longer by the Lorentz factor. Right: Earth, a satellite on its orbit, and three bars: the gravitational gain of the satellite clock, its velocity loss and the net, in microseconds per day; a fourth bar shows the pseudorange error after one uncorrected day.</desc>
@@ -541,7 +521,6 @@ def poisson_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="poisson" data-tg-gm="{GM_EARTH}" data-tg-rearth="{R_EARTH}" data-tg-gnewton="{G_NEWTON}" aria-labelledby="tg-instrument-heading-t03">
       <h2 id="tg-instrument-heading-t03" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 440" role="img" aria-labelledby="tg-stage-title-t03 tg-stage-desc-t03">
           <title id="tg-stage-title-t03">A mass and the clock-rate map around it from Poisson's equation, and two bodies of different composition falling together</title>
           <desc id="tg-stage-desc-t03">Left: a disc for the mass with concentric rings, darker and thicker where the potential is deeper and clocks run slower, and a small curve of the potential against radius below. Right: two bodies released from the same height above a ground line fall together; a readout gives their separation.</desc>
@@ -639,7 +618,6 @@ def pw_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="pw" data-tg-d="{d}" data-tg-k="1" aria-labelledby="tg-instrument-heading-t07">
       <h2 id="tg-instrument-heading-t07" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t07 tg-stage-desc-t07" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-ty0="{ty0}" data-th="{th}">
           <title id="tg-stage-title-t07">A stationary Page–Wootters state as a grid, and the Schrödinger curve its conditional probabilities trace</title>
           <desc id="tg-stage-desc-t07">Left: a grid with one row per clock reading and two columns for the qubit's plus-x and minus-x components; the shading does not change because the global state is stationary. Right: the probability of plus-x given each clock reading, dots on a cosine-squared curve. A different clock basis gives a flat line at one half.</desc>
@@ -706,7 +684,6 @@ def zych_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="zych" data-tg-g="{G0}" aria-labelledby="tg-instrument-heading-t04">
       <h2 id="tg-instrument-heading-t04" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t04 tg-stage-desc-t04" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}">
           <title id="tg-stage-title-t04">Two interferometer arms at different heights with a clock on each, and the visibility against height difference</title>
           <desc id="tg-stage-desc-t04">Left: two horizontal arms one above the other, each with a clock face; the lower clock accumulates less proper time. Right: the interferometric visibility from one down to zero against the height difference from zero to ten metres, with a marker at the chosen setting.</desc>
@@ -785,7 +762,6 @@ def dp_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="dp" aria-labelledby="tg-instrument-heading-t06">
       <h2 id="tg-instrument-heading-t06" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t06 tg-stage-desc-t06" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-bx0="{bx0}" data-bx1="{bx1}">
           <title id="tg-stage-title-t06">The Diósi–Penrose collapse time against mass, and the exclusion bar for the nuclear density size R0</title>
           <desc id="tg-stage-desc-t06">Left: a curve of the model's collapse time against mass on log scales, falling steeply as mass grows. Right: a horizontal bar for R0 from one picometre to one nanometre; the region below the Gran Sasso bound is shaded as excluded, the XENONnT bound sits further right, and the parameter-free value sits deep in the excluded region.</desc>
@@ -902,7 +878,6 @@ def bmv_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="bmv" aria-labelledby="tg-instrument-heading-t05">
       <h2 id="tg-instrument-heading-t05" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t05 tg-stage-desc-t05" data-lx0="{lx0}" data-lx1="{lx1}" data-ya="{ya}" data-yb="{yb}" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-tmax="{T_MAX}">
           <title id="tg-stage-title-t05">Two masses each in two places with four branch lines, and entanglement against hold time for three channels</title>
           <desc id="tg-stage-desc-t05">Left: mass A in two positions on an upper row and mass B in two positions on a lower row, joined by four lines labelled with their separations in micrometres. Right: entanglement from zero to one against hold time from zero to thirty seconds, with a rising curve for the quantum channel, a dashed flat line at zero for the classical LOCC channel, and a hatched band between them for the disputed classical non-LOCC channel; a marker sits on the followed channel at the chosen hold time.</desc>
@@ -1027,7 +1002,6 @@ def page_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="page" data-tg-toyn="{N}" aria-labelledby="tg-instrument-heading-t10">
       <h2 id="tg-instrument-heading-t10" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t10 tg-stage-desc-t10" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-ymax="{ymax}">
           <title id="tg-stage-title-t10">Hawking's rising line against Page's curve, with dots from a ten-qubit toy</title>
           <desc id="tg-stage-desc-t10">Entropy of the radiation against the number of emitted qubits. A straight line rises without end. A hill-shaped curve rises with it, peaks at half the qubits and falls back to zero. Dots from random ten-qubit states lie on the hill.</desc>
@@ -1107,7 +1081,6 @@ def horizon_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="horizon" data-tg-xi="{XI_DEFAULT}" data-tg-fockd="{FOCK_D}" aria-labelledby="tg-instrument-heading-t08">
       <h2 id="tg-instrument-heading-t08" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t08 tg-stage-desc-t08" data-px0="{px0}" data-px1="{px1}" data-py0="{py0}" data-py1="{py1}" data-cx="{cx}" data-cy="{cy}">
           <title id="tg-stage-title-t08">Rindler causal horizon and accelerated worldline beside the Planck thermal occupation spectrum of the right wedge</title>
           <desc id="tg-stage-desc-t08">Left: spacetime diagram with null horizons X = ±cT, the accelerated clock hyperbola in the right wedge, and entangled mode partners across the horizon. Right: Fock occupation probabilities p_n of the reduced density matrix matching the Planck curve.</desc>
@@ -1205,7 +1178,6 @@ def kerr_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="kerr" data-tg-qnm="{qnm_json}" aria-labelledby="tg-instrument-heading-t09">
       <h2 id="tg-instrument-heading-t09" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t09 tg-stage-desc-t09" data-lx0="{lx0}" data-lx1="{lx1}" data-lyc="{lyc}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t09">Kerr ringdown damped sinusoid for the fundamental (2,2,0) mode and first overtone (2,2,1), beside the frequency–damping trajectory</title>
           <desc id="tg-stage-desc-t09">Left: ringdown strain h(t) over 18 milliseconds showing the fundamental tone and faster-decaying first overtone. Right: the Kerr spin trajectory in frequency versus damping time from chi = 0 to chi = 0.90.</desc>
@@ -1296,7 +1268,6 @@ def einselection_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="einselection" data-tg-n="{N}" aria-labelledby="tg-instrument-heading-t11">
       <h2 id="tg-instrument-heading-t11" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t11 tg-stage-desc-t11" data-ly0="{ly0}" data-ly1="{ly1}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t11">Clock reduced density matrix coherences beside the Quantum Darwinism mutual-information plateau across six environmental modes</title>
           <desc id="tg-stage-desc-t11">Left: four vertical bars for the clock's reduced density matrix elements; the two pointer diagonal populations stay at 0.5 while the two off-diagonal coherences shrink as gamma to the sixth power. Right: mutual information I(S:E_k) rising to the one-bit classical plateau at small k and jumping to two bits at k = N.</desc>
@@ -1381,7 +1352,6 @@ def dark_clock_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="dark_clock" aria-labelledby="tg-instrument-heading-t12">
       <h2 id="tg-instrument-heading-t12" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t12 tg-stage-desc-t12" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}">
           <title id="tg-stage-title-t12">An electromagnetically transparent mass flying past two optical clocks and the accumulated gravitational proper-time step</title>
           <desc id="tg-stage-desc-t12">Left: a dark subhalo trajectory passing clock 1 at impact parameter b_1 and clock 2 at b_2 with zero photon scattering. Right: the accumulated proper-time step Delta tau(t) approaching the logarithmic plateau -(2GM/c^2 v_0) ln(b_2/b_1).</desc>
@@ -1485,7 +1455,6 @@ def holonomy_soft_instrument(page: dict) -> str:
     return f"""    <section class="tg-instrument" id="instrument" data-tg-instrument="holonomy_soft" aria-labelledby="tg-instrument-heading-t13">
       <h2 id="tg-instrument-heading-t13" class="tp-h2" data-en="{a(ins['title_en'])}" data-es="{a(ins['title_es'])}">{t(ins['title_en'])}</h2>
       {bi("p", ins["how_en"], ins["how_es"], "tg-how")}
-{predict_block(page)}
         <svg class="tg-stage" viewBox="0 0 920 420" role="img" aria-labelledby="tg-stage-title-t13 tg-stage-desc-t13" data-lx0="{lx0}" data-lx1="{lx1}" data-ly0="{ly0}" data-ly1="{ly1}" data-rx0="{rx0}" data-rx1="{rx1}" data-ry0="{ry0}" data-ry1="{ry1}" data-rymid="{ry_mid}">
           <title id="tg-stage-title-t13">Gravitational-wave displacement memory step and infrared gauge-gravity Ward and anomaly residuals</title>
           <desc id="tg-stage-desc-t13">Left: oscillatory merger wave plus permanent DC memory strain step Delta h_char = G E_rad / (c^4 D_L). Right: Weinberg s=2 soft Ward residual and the Standard Model chiral and mixed gravitational anomaly traces vanishing together at N_c = 3.</desc>
@@ -3877,44 +3846,25 @@ def open_question(page: dict, rel_res: str) -> str:
 
 
 def pager(page: dict, rel_res: str) -> str:
+    """The next published page of the series. A page still in preparation is named in the small label, never drawn as a link."""
     pv, nx = neighbours(page)
-    if pv is None:
-        prev = '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-    else:
-        prev_href = "timegravity/" + (f"{pv['slug']}/" if pv["slug"] else "")
-        prev_lbl_en = "&larr; Hub" if not pv["slug"] else "&larr; Previous"
-        prev_lbl_es = "&larr; Inicio" if not pv["slug"] else "&larr; Anterior"
-        prev = (f'<a class="tp-pager-link tp-pager-prev" href="{B._href(rel_res, prev_href)}" rel="prev"><span class="tp-pager-dir">'
-                f'<span data-en="{prev_lbl_en}" data-es="{prev_lbl_es}">{prev_lbl_en}</span> · {pv["code"]}</span>'
-                f'<strong data-en="{a(pv["title_en"])}" data-es="{a(pv["title_es"])}">{t(pv["title_en"])}</strong></a>')
-    next_live = None
-    if nx is not None and not nx.get("built"):
-        idx = next((i for i, m in enumerate(TRACK_MAP) if m["code"] == page["code"]), -1)
-        for m in (TRACK_MAP[idx + 1:] if idx >= 0 else []):
-            if m["built"] and m["slug"]:
-                next_live = m
-                break
-    if nx is not None and nx.get("built"):
-        nxt = (f'<a class="tp-pager-link tp-pager-next" href="{B._href(rel_res, "timegravity/" + nx["slug"] + "/")}" rel="next"><span class="tp-pager-dir">'
-               f'<span data-en="Next &rarr;" data-es="Siguiente &rarr;">Next &rarr;</span> · {nx["code"]}</span>'
-               f'<strong data-en="{a(nx["title_en"])}" data-es="{a(nx["title_es"])}">{t(nx["title_en"])}</strong></a>')
-    elif next_live is not None and nx is not None:
-        nxt = (f'<a class="tp-pager-link tp-pager-next" href="{B._href(rel_res, "timegravity/" + next_live["slug"] + "/")}" rel="next"><span class="tp-pager-dir">'
-               f'<span data-en="Next live page &rarr; ({nx["code"]} in preparation)" data-es="Siguiente publicada &rarr; ({nx["code"]} en preparación)">Next live page &rarr; ({nx["code"]} in preparation)</span> · {next_live["code"]}</span>'
-               f'<strong data-en="{a(next_live["title_en"])}" data-es="{a(next_live["title_es"])}">{t(next_live["title_en"])}</strong></a>')
-    elif nx is not None:
-        nxt = (f'<span class="tp-pager-link tp-pager-next" aria-disabled="true"><span class="tp-pager-dir">'
-               f'<span data-en="Next (in preparation)" data-es="Siguiente (en preparación)">Next (in preparation)</span> · {nx["code"]}</span>'
-               f'<strong data-en="{a(nx["title_en"])}" data-es="{a(nx["title_es"])}">{t(nx["title_en"])}</strong></span>')
-    else:
-        nxt = '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-    all_link = (f'<p class="tp-pager-all"><a href="{B._href(rel_res, "timegravity/")}" data-en="All Time &amp; Gravity pages &rarr;" '
-                f'data-es="Todas las páginas de Tiempo y Gravedad &rarr;">All Time &amp; Gravity pages &rarr;</a></p>')
-    return f"""    <nav class="tp-pager" aria-label="More in Time and Gravity">
-      {prev}
-      {nxt}
-    </nav>
-    {all_link}"""
+    codes = [m["code"] for m in TRACK_MAP]
+    after = TRACK_MAP[codes.index(page["code"]) + 1:] if page["code"] in codes else []
+    live = next((m for m in after if m["built"] and m["slug"]), None) if nx is not None else None
+
+    def item(m: dict) -> dict:
+        plate = B.ROOT / "src" / "plates" / f"{m['code'].replace('.', '').lower()}.png"
+        img = (f'<img class="tp-next-img" src="{rel_res}/plates/{plate.name}" width="1200" height="630" alt="" loading="lazy" decoding="async">'
+               if m["slug"] and plate.is_file() else "")
+        return {"href": B._href(rel_res, "timegravity/" + (f"{m['slug']}/" if m["slug"] else "")),
+                "title_en": m["title_en"], "title_es": m["title_es"], "line_en": m["q_en"], "line_es": m["q_es"], "image": img}
+
+    nxt = item(live) if live else None
+    if nxt and live["code"] != nx["code"]:
+        nxt |= {"note_en": f"{nx['code']} is in preparation", "note_es": f"{nx['code']} está en preparación"}
+    return B.next_nav(section_en="Time & Gravity", section_es="Tiempo y Gravedad", index_href=B._href(rel_res, "timegravity/"),
+                      all_en="All Time & Gravity pages", all_es="Todas las páginas de Tiempo y Gravedad",
+                      nxt=nxt, prev=item(pv) if pv else None)
 
 
 def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
@@ -3984,18 +3934,15 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         instrument = holonomy_soft_instrument(page)
     else:
         instrument = slope_instrument(page, rel_res)
-    lt_depth = lt_poe = lt_gloss = lt_checks = lt_worked = lt_json = ""
+    lt_depth = lt_gloss = lt_json = ""
     if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_poe = f'    <section class="tp-lt-card tp-lt-poe" data-lt-poe="{a(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>\n'
         lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
-        lt_checks = f'    <section class="tp-lt-card tp-lt-checks" data-lt-checks="{a(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>\n'
-        lt_worked = f'    <section class="tp-lt-card tp-lt-worked" data-lt-worked="{a(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>\n'
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
-        instrument = f"""{lt_depth}{lt_poe}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
+        instrument = f"""{lt_depth}    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
         <h3 id="tp-pg-title-{a(slug)}" class="tp-pg-title" data-en="{a(pg['title_en'])}" data-es="{a(pg['title_es'])}">{t(pg['title_es'] if es else pg['title_en'])}</h3>
@@ -4007,7 +3954,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-pg-bar" role="group" aria-label="{'Controles del simulador interactivo' if es else 'Interactive playground controls'}" data-aria-en="Interactive playground controls" data-aria-es="Controles del simulador interactivo"></div>
       <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
     </section>
-{lt_gloss}{lt_checks}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
+{lt_gloss}    <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
       <summary class="tp-deep-lab-summary">
         <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness" data-es="Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas">{'Laboratorio Profundo · Instrumento Técnico, Deslizadores y Pruebas' if es else 'Deep Lab · Technical Instrument, Sliders &amp; Knockout Harness'}</span>
         <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">{'Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría' if es else 'For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry'}</span>
@@ -4016,7 +3963,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
 {instrument}
       </div>
     </details>
-{lt_worked}{lt_json}"""
+{lt_json}"""
     ai_line = bi("p", page["ai_line_en"], page["ai_line_es"], "tg-ai-line") if page.get("ai_line_en") else ""
     order = bi("span", page["order_label_en"], page["order_label_es"])
     rt = bi("span", page["reading_time_en"], page["reading_time_es"])

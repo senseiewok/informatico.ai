@@ -99,14 +99,6 @@ PAGE: dict = {
             "Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the slider: for a black hole made of N qubits that evaporates as ordinary quantum mechanics, when does the radiation's entropy peak?",
-        "q_es": "Antes de mover el deslizador: para un agujero negro hecho de N qubits que se evapora como mecánica cuántica ordinaria, ¿cuándo alcanza su máximo la entropía de la radiación?",
-        "options": [("After a quarter of the qubits", "Tras un cuarto de los qubits"), ("Halfway, at N/2", "A la mitad, en N/2"), ("Only at the very end", "Solo al final")],
-        "answer": 1,
-        "reveal_en": "Halfway. Page's counting says the smaller half of a random pure state is almost maximally entangled with the larger, so the entropy tracks the smaller side and peaks when the two halves are equal.",
-        "reveal_es": "A la mitad. El conteo de Page dice que la mitad más pequeña de un estado puro aleatorio está casi máximamente entrelazada con la mayor, así que la entropía sigue al lado pequeño y alcanza su máximo cuando las dos mitades son iguales.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · What has been observed", "es": "I · Lo que se ha observado", "short_en": "I · Observed", "short_es": "I · Observado"},
         P(

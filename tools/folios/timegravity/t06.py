@@ -101,14 +101,6 @@ PAGE: dict = {
             "verificador rechaza esa orientación. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you look at the right-hand panel: with the model's own parameter-free value R0 = 0.05 × 10⁻¹⁰ m, how many spontaneous photons should Gran Sasso have counted above background in 62 days?",
-        "q_es": "Antes de mirar el panel derecho: con el valor sin parámetros del propio modelo, R0 = 0.05 × 10⁻¹⁰ m, ¿cuántos fotones espontáneos debió contar Gran Sasso por encima del fondo en 62 días?",
-        "options": [("About 70", "Unos 70"), ("About a thousand", "Como mil"), ("About 140,000", "Unos 140,000")],
-        "answer": 2,
-        "reveal_en": "About 1.4 × 10⁵. The detector saw 576 counts against 506 expected, an excess of 70 ± 24. That is why the parameter-free model is excluded, by three orders of magnitude.",
-        "reveal_es": "Unos 1.4 × 10⁵. El detector vio 576 conteos frente a 506 esperados, un exceso de 70 ± 24. Por eso el modelo sin parámetros queda excluido, por tres órdenes de magnitud.",
-    },
     "sections": [
         {"type": "h2", "id": "proposal", "en": "I · The proposal", "es": "I · La propuesta", "short_en": "I · Proposal", "short_es": "I · Propuesta"},
         P(

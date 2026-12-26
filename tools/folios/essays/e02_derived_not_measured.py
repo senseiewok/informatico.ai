@@ -675,43 +675,6 @@ ESSAY: dict = {
         "de una fila madre medida—verificadas por una retícula epistémica de 8 mutantes."
     ),
     "instrument_kind": "epistemic",
-    "predict": {
-        "question_en": (
-            "Suppose a deterministic script combines Newton's gravitational constant measured between 90 mg gold "
-            "spheres in 2021 with Wootters's 1998 concurrence theorem, computing concurrence 0.16 to 10^-12 for two "
-            "10^-14 kg masses held for 2.5 s in an interferometer that no laboratory has yet built. Which label "
-            "does that 0.16 earn?"
-        ),
-        "question_es": (
-            "Supón que un script determinista combina la constante gravitatoria de Newton medida entre esferas de "
-            "oro de 90 mg en 2021 con el teorema de concurrencia de Wootters de 1998, calculando una concurrencia de "
-            "0.16 a 10^-12 para dos masas de 10^-14 kg sostenidas durante 2.5 s en un interferómetro que ningún "
-            "laboratorio ha construido todavía. ¿Qué etiqueta merece ese 0.16?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "DERIVED (NOT MEASURED), tied to its 2021 MEASURED parent row while the unbuilt interferometer stays PROPOSED",
-                "es": "DERIVADO (NO MEDIDO), ligado a su fila madre MEDIDA de 2021 mientras el interferómetro no construido permanece en PROPUESTO",
-            },
-            {
-                "id": "b",
-                "en": "MEASURED, because both the 2021 gravitational constant and the 10^-12 numerical check are verified",
-                "es": "MEDIDO, porque tanto la constante gravitatoria de 2021 como la verificación numérica a 10^-12 están comprobadas",
-            },
-        ],
-        "answer": "a",
-        "explain_en": (
-            "Numerical precision audits the algebra, never the apparatus. Because the Newtonian pull was measured "
-            "in 2021 at 90 mg while spatial superposition at 10^-14 kg for 2.5 s remains unbuilt, the computed 0.16 "
-            "concurrence is DERIVED (NOT MEASURED) from its 2021 parent, and the witness experiment itself remains PROPOSED."
-        ),
-        "explain_es": (
-            "La precisión numérica audita el álgebra, jamás el aparato. Como la atracción newtoniana se midió en "
-            "2021 a 90 mg mientras la superposición espacial a 10^-14 kg por 2.5 s sigue sin construirse, la concurrencia "
-            "calculada de 0.16 es DERIVADO (NO MEDIDO) desde su fila madre de 2021, y el experimento testigo permanece en PROPUESTO."
-        ),
-    },
     "sections": [
         {
             "id": "twelve-digit-illusion",

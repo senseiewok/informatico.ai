@@ -95,14 +95,6 @@ PAGE: dict = {
             "cambiarlo. Con movimiento reducido, el fotón se dibuja como trayectoria en lugar de animarse."
         ),
     },
-    "predict": {
-        "q_en": "Before you press the knockout: if the satellite clock is left uncorrected for one day, how far off will the measured distance to it drift?",
-        "q_es": "Antes de pulsar el apagado: si el reloj satelital se deja sin corregir un día, ¿cuánto se desviará la distancia medida hasta él?",
-        "options": [("About 11 metres", "Unos 11 metros"), ("About 11 kilometres", "Unos 11 kilómetros"), ("Nothing: the receiver cancels it", "Nada: el receptor lo cancela")],
-        "answer": 1,
-        "reveal_en": "The instrument shows about 11.5 km per day: 38.4 µs of clock offset multiplied by c.",
-        "reveal_es": "El instrumento muestra unos 11.5 km por día: 38.4 µs de desfase de reloj multiplicados por c.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Moving clocks tick slower, and it has been measured for ninety years", "es": "I · Los relojes en movimiento avanzan más lento, y se ha medido durante noventa años", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

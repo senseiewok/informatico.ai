@@ -56,6 +56,7 @@ from folios.city_tools import (  # noqa: E402  (the Toolbox's second kind of ent
 )
 from folios.seo_copy import BOUNTY_SEO, BRAND, FOLIO_SEO, HUB_SEO, PILLAR_SEO, TOOLCHAIN_SEO  # noqa: E402
 from folios.headlines import HEADLINES  # noqa: E402
+from folios.next_card import first_sentence, next_nav
 from folios.timegravity import PAGES as TIMEGRAVITY_PAGES, TRACK_DATE as TIMEGRAVITY_DATE, TRACK_MAP as TIMEGRAVITY_TRACK_MAP  # noqa: E402
 from toolchain_uga import BOUNDARY_EN, BOUNDARY_ES, generate_folio_assets  # noqa: E402
 
@@ -97,6 +98,7 @@ def plate_src(prefix: str, slug: str) -> str:
 PLATE_VARIANT_WIDTHS = (640, 960, 1280)
 PLATE_SIZES = {
     "tp-editorial-img": "(min-width: 1350px) 1280px, 95vw",
+    "tp-next-img": "(min-width: 641px) 42vw, 94vw",
     "tp-rack-thumb": "(min-width: 641px) 350px, 94vw",
 }
 _IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
@@ -2031,7 +2033,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     )
     walk_src = (es_meta.get("walkthrough_es") if es else None) or lf["walkthrough"]
     walk_items_c = "\n".join(f"<li>{esc(decf(w))}</li>" for w in walk_src if decf(w))
-    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>' if pullquote_c else ""
+    pullquote_html = f'<blockquote class="tp-pullquote"><p>{esc(pullquote_c.strip("\"“”"))}</p></blockquote>' if pullquote_c else ""
     plain_bridge_html = (
         f"""<div class="tp-plain-bridge-box" role="note" aria-label="In plain words">
           <span class="tp-plain-bridge-kicker" data-en="In Plain Words &middot; Extra-Easy Explanation" data-es="En Palabras Sencillas &middot; Explicaci&oacute;n Accesible">In Plain Words &middot; Extra-Easy Explanation</span>
@@ -2150,25 +2152,10 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         _lt_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth_block = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_json_script_block = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_json}</script>'
-        lt_poe_html = (
-            f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" '
-            f'aria-label="Predict before you play" data-aria-en="Predict before you play" '
-            f'data-aria-es="Predice antes de jugar"></section>'
-        )
         lt_gloss_html = (
             f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" '
             f'aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" '
             f'data-aria-es="Glosario de ideas clave"></section>'
-        )
-        lt_checks_html = (
-            f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" '
-            f'aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" '
-            f'data-aria-es="Retos de memoria activa"></section>'
-        )
-        lt_worked_html = (
-            f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" '
-            f'aria-label="Faded worked example" data-aria-en="Faded worked example" '
-            f'data-aria-es="Ejemplo resuelto progresivo"></section>'
         )
         lt_fold_cta_html = (
             '<div class="tp-depth-fold-banner">'
@@ -2184,17 +2171,14 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         act3_plate_html = plate_html
         lt_depth_block = ""
         lt_json_script_block = ""
-        lt_poe_html = ""
         lt_gloss_html = ""
-        lt_checks_html = ""
-        lt_worked_html = ""
         es_dossier_attr = ""
         act1_deep_open = act1_deep_close = ""
         proof_deep_open = proof_deep_close = ""
         worked_deep_open = worked_deep_close = ""
 
     # A folio can ask for its toy right after the plain-words box instead of in Act II.
-    early_toy_html = f"{lt_poe_html}\n        {pilot_playground_html}" if lf.get("toy_after_bridge") and pilot_playground_html else ""
+    early_toy_html = pilot_playground_html if lf.get("toy_after_bridge") and pilot_playground_html else ""
 
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
@@ -2295,7 +2279,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <h2 id="act2-heading-{esc(slug)}" data-en="{esc(decf_act_title(act2_title))}" data-es="Acto II — C&oacute;mo funciona: de la intuici&oacute;n a la ley gobernante ({esc(fid)})">{esc(decf_act_title(act2_title))}</h2>
         {analogy_box_html}
         {distill_svg_html}
-        {"" if early_toy_html else lt_poe_html}
         {"" if early_toy_html else pilot_playground_html}
         {lt_gloss_html}
         <p>
@@ -2303,7 +2286,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           <button type="button" class="tp-eq-chip" data-eq-target="tp-svg-stage-1"{eq_aria_attr}>{esc(folio["governing_law"])}</button>{eq_gloss_inline_html}.
         </p>
         {act2_deepening_html}
-        {lt_checks_html}
         {proof_deep_open}
         {act2_proof_spine_html}
         {proof_deep_close}
@@ -2331,7 +2313,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         </div>
 
         {act3_plate_html}
-        {lt_worked_html}
         {worked_deep_open}
         {act3_worked_verification_html}
         {worked_deep_close}
@@ -2416,8 +2397,6 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
             <p class="tp-rev-opus" data-rev-opus-out>{esc(decf(first_rev["opus"]))}</p>
           </div>
           <div class="tp-council-grid">
-            <div class="tp-council-seat"><span class="tp-council-role" data-en="Formal &amp; physical review" data-es="Revisión formal y física">Formal &amp; physical review</span><span class="tp-council-model">Gemini 4 Argon + Gemma 4 31B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
-            <div class="tp-council-seat"><span class="tp-council-role" data-en="Synthesis review" data-es="Revisión de síntesis">Synthesis review</span><span class="tp-council-model">Qwen 3.8 27B + Ornith 1.5 35B</span><span class="tp-council-verdict" data-en="Approved" data-es="Aprobado">Approved</span></div>
             <div class="tp-council-seat"><span class="tp-council-role" data-en="Citation audit" data-es="Auditoría de citas">Citation audit</span><span class="tp-council-model">tools/check_folio_citations.py</span><span class="tp-council-verdict" data-en="Verified" data-es="Verificado">Verified</span></div>
             <div class="tp-council-seat"><span class="tp-council-role" data-en="Deterministic kernel" data-es="Núcleo determinista">Deterministic kernel</span><span class="tp-council-model">{esc(folio["primary_kernel"])}</span>{kernel_verdict_html(folio)}</div>
           </div>
@@ -2943,31 +2922,38 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
     return "\n".join(cards)
 
 
+def next_plate(rel_res: str, slug: str) -> str:
+    """The next article's picture; decorative, because the title beside it says what it is."""
+    return f'<img class="tp-next-img" src="{plate_src(rel_res + "/plates/", slug)}" width="1280" height="720" alt="" loading="lazy" decoding="async">' if plate_exists(slug) else ""
+
+
+def next_item(rel_res: str, path: str, slug: str, title_en: str, title_es: str, why: tuple[str, str]) -> dict:
+    """A neighbour as its plain headline and the first sentence of its own "Why it matters", in both languages or not at all."""
+    line = {"line_en": first_sentence(decf(why[0])), "line_es": first_sentence(decf(why[1]))}
+    entry = HEADLINES.get(slug)
+    if not entry:
+        return {"href": _href(rel_res, path), "title_en": title_en, "title_es": title_es, "image": next_plate(rel_res, slug), **line}
+    return {"href": _href(rel_res, path), "title_en": entry["headline_en"], "title_es": entry["headline_es"],
+            "image": next_plate(rel_res, slug), **line}
+
+
 def render_pager(rel_res: str, pillar: str, folios: list[dict], active: dict) -> str:
-    """Prev / Next inside the pillar, no wrap-around; the ends point back to the pillar."""
+    """The next article of the same pillar, no wrap-around; the last one points back to the pillar."""
     slugs = [f["slug"] for f in folios]
     idx = slugs.index(active["slug"]) if active["slug"] in slugs else 0
     en, es = PILLAR_SHORT_TITLES[pillar], PILLAR_SHORT_TITLES_ES[pillar]
 
-    def card(f: dict | None, direction: str) -> str:
-        if f is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
+    def item(i: int) -> dict | None:
+        if not 0 <= i < len(folios):
+            return None
+        f = folios[i]
         es_meta = get_folio_es_meta(f["slug"], f, f["colophon"])
-        t_en, t_es = decf_title(f["title"]), decf_title(es_meta["title_es"])
-        d_en, d_es = ("&larr; Previous", "&larr; Anterior") if direction == "prev" else ("Next &rarr;", "Siguiente &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, pillar + "/" + f["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(f["folio_id"])}</span>'
-            f'<strong data-en="{esc(t_en)}" data-es="{esc(t_es)}">{esc(t_en)}</strong></a>'
-        )
+        return next_item(rel_res, f"{pillar}/{f['slug']}/", f["slug"], decf_title(f["title"]), decf_title(es_meta["title_es"]),
+                         ((f.get("longform") or f).get("why_it_matters", ""), es_meta["why_es"]))
 
-    prev_f = folios[idx - 1] if idx > 0 else None
-    next_f = folios[idx + 1] if idx + 1 < len(folios) else None
-    return f"""    <nav class="tp-pager" aria-label="More in {esc(en)}">
-      {card(prev_f, "prev")}
-      {card(next_f, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, pillar + "/")}" data-en="All {len(folios)} {esc(en)} essays &rarr;" data-es="Los {len(folios)} ensayos de {esc(es)} &rarr;">All {len(folios)} {esc(en)} essays &rarr;</a></p>"""
+    return next_nav(section_en=en, section_es=es, index_href=_href(rel_res, pillar + "/"),
+                    all_en=f"All {len(folios)} {en} essays", all_es=f"Los {len(folios)} ensayos de {es}",
+                    nxt=item(idx + 1), prev=item(idx - 1))
 
 
 def build_folio_seo_meta(pillar: str, active_folio: dict, is_standalone: bool, lang: str = "en") -> tuple[str, str, str]:
@@ -4572,18 +4558,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     # Prev / Next pager across BOUNTY_FOLIOS
     b_slugs = [b["slug"] for b in BOUNTY_FOLIOS]
     b_idx = b_slugs.index(slug)
-    prev_b = BOUNTY_FOLIOS[b_idx - 1] if b_idx > 0 else None
-    next_b = BOUNTY_FOLIOS[b_idx + 1] if b_idx + 1 < len(BOUNTY_FOLIOS) else None
-
-    def _b_pager_card(item: dict | None, direction: str) -> str:
-        if item is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-        d_en, d_es = ("&larr; Previous Bounty", "&larr; Reto Anterior") if direction == "prev" else ("Next Bounty &rarr;", "Siguiente Reto &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, "bounties/" + item["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(item["folio_id"])} ({esc(item["bounty_id"])})</span>'
-            f'<strong data-en="{esc(item["title"])}" data-es="{esc(item["title_es"])}">{esc(item["title"])}</strong></a>'
-        )
+    b_near = [next_item(rel_res, f"bounties/{x['slug']}/", x["slug"], x["title"], x["title_es"], (x["why_en"], x["why_es"])) if x else None
+              for x in (BOUNTY_FOLIOS[b_idx - 1] if b_idx > 0 else None, BOUNTY_FOLIOS[b_idx + 1] if b_idx + 1 < len(BOUNTY_FOLIOS) else None)]
 
     plate_info = PLATE_CAPTIONS.get(plate_slug, {
         "alt": f"Editorial illustration for Bounty {fid}: {bounty['title']}",
@@ -4707,15 +4683,12 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         _lt_b_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_b_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_b_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_b_json}</script>'
-        lt_b_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
         lt_b_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
-        lt_b_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
-        lt_b_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
         lt_b_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
         lt_b_es_attr = ' data-no-auto-open="true"'
         lt_b_proof_open, lt_b_proof_close = f'{lt_b_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
     else:
-        lt_b_depth = lt_b_json = lt_b_poe = lt_b_gloss = lt_b_checks = lt_b_worked = lt_b_es_attr = lt_b_proof_open = lt_b_proof_close = ""
+        lt_b_depth = lt_b_json = lt_b_gloss = lt_b_es_attr = lt_b_proof_open = lt_b_proof_close = ""
 
     bounty_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="bounties" data-playground-archetype="{esc(BOUNTY_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
           <header class="tp-pg-head">
@@ -4861,10 +4834,8 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
         {analogy_box_html}
         {toy_model_html}
         {distill_svg_html}
-        {lt_b_poe}
         {bounty_pg_html if is_lt_b else ""}
         {lt_b_gloss}
-        {lt_b_checks}
         {act2_intuition_html}
         {act2_deepening_html}
         <p data-en="{esc(bounty['why_en'])}" data-es="{esc(bounty['why_es'])}">{linkify_citations(esc(bounty['why_en']))}</p>
@@ -4973,7 +4944,6 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
           </div>
         </details>
 
-        {lt_b_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificación Numérica Paso a Paso y Telemetría de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
@@ -5085,11 +5055,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
       </aside>
     </section>{lt_b_json}
 </div>
-    <nav class="tp-pager" aria-label="More in Grand-Challenge Folios">
-      {_b_pager_card(prev_b, "prev")}
-      {_b_pager_card(next_b, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, 'bounties/')}" data-en="All 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06) &rarr;" data-es="Los 6 Folios de Grandes Retos y Problemas Abiertos (B.01–B.06) &rarr;">All 6 Grand-Challenge &amp; Open-Problem Folios (B.01–B.06) &rarr;</a></p>
+{next_nav(section_en="Open problems", section_es="Problemas abiertos", index_href=_href(rel_res, "bounties/"), all_en="All 6 open problems", all_es="Los 6 problemas abiertos", nxt=b_near[1], prev=b_near[0])}
 {render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>
@@ -5957,18 +5923,8 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
 
     t_slugs = [t["slug"] for t in TOOLCHAIN_FOLIOS]
     t_idx = t_slugs.index(slug)
-    prev_t = TOOLCHAIN_FOLIOS[t_idx - 1] if t_idx > 0 else None
-    next_t = TOOLCHAIN_FOLIOS[t_idx + 1] if t_idx + 1 < len(TOOLCHAIN_FOLIOS) else None
-
-    def _t_pager_card(item: dict | None, direction: str) -> str:
-        if item is None:
-            return '<span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>'
-        d_en, d_es = ("&larr; Previous Tool", "&larr; Herramienta Anterior") if direction == "prev" else ("Next Tool &rarr;", "Siguiente Herramienta &rarr;")
-        return (
-            f'<a class="tp-pager-link tp-pager-{direction}" href="{_href(rel_res, "toolchain/" + item["slug"] + "/")}" rel="{direction}">'
-            f'<span class="tp-pager-dir"><span data-en="{d_en}" data-es="{d_es}">{d_en}</span> · {esc(item["folio_id"])} ({esc(item["tool_id"])})</span>'
-            f'<strong data-en="{esc(item["title"])}" data-es="{esc(item["title_es"])}">{esc(item["title"])}</strong></a>'
-        )
+    t_near = [next_item(rel_res, f"toolchain/{x['slug']}/", x["slug"], x["title"], x["title_es"], (x["why_en"], x["why_es"])) if x else None
+              for x in (TOOLCHAIN_FOLIOS[t_idx - 1] if t_idx > 0 else None, TOOLCHAIN_FOLIOS[t_idx + 1] if t_idx + 1 < len(TOOLCHAIN_FOLIOS) else None)]
 
     plate_info = PLATE_CAPTIONS.get(plate_slug, {
         "alt": f"Editorial illustration for Toolbox {fid}: {tool['title']}",
@@ -6036,15 +5992,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         _lt_t_json = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_t_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{esc(slug)}"></div>'
         lt_t_json = f'\n    <script type="application/json" data-learning-tools="{esc(slug)}">{_lt_t_json}</script>'
-        lt_t_poe = f'<section class="tp-lt-card tp-lt-poe" data-lt-poe="{esc(slug)}" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>'
         lt_t_gloss = f'<section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>'
-        lt_t_checks = f'<section class="tp-lt-card tp-lt-checks" data-lt-checks="{esc(slug)}" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>'
-        lt_t_worked = f'<section class="tp-lt-card tp-lt-worked" data-lt-worked="{esc(slug)}" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>'
         lt_t_fold = '<div class="tp-depth-fold-banner"><button type="button" class="tp-depth-fold-btn" data-depth-expand-cta="true">Show formal proof &amp; technical section &darr;</button></div>'
         lt_t_es_attr = ' data-no-auto-open="true"'
         lt_t_proof_open, lt_t_proof_close = f'{lt_t_fold}\n        <div class="tp-depth-deep-block" data-depth-tier="deep">', "</div>"
     else:
-        lt_t_depth = lt_t_json = lt_t_poe = lt_t_gloss = lt_t_checks = lt_t_worked = lt_t_es_attr = lt_t_proof_open = lt_t_proof_close = ""
+        lt_t_depth = lt_t_json = lt_t_gloss = lt_t_es_attr = lt_t_proof_open = lt_t_proof_close = ""
 
     tc_pg_html = f"""        <section class="tp-playground" data-playground-slug="{esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{esc(TOOLCHAIN_PLAYGROUNDS_META[slug]['archetype'])}" aria-labelledby="tp-pg-title-{esc(slug)}">
           <header class="tp-pg-head">
@@ -6189,15 +6142,13 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
             </tbody>
           </table>
         </div>
-        <blockquote class="tp-pullquote"><p>{esc(pullquote_c)}</p></blockquote>
+        <blockquote class="tp-pullquote"><p>{esc(pullquote_c.strip("\"“”"))}</p></blockquote>
 
         <h2 id="act2-heading-{esc(slug)}" data-en="Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})" data-es="Acto II — Síntesis Geométrica en 4 Etapas y Verificación a Nivel de Bytes ({esc(fid)})">Act II — 4-Stage Geometry Synthesis &amp; Byte-Level Verification Spine ({esc(fid)})</h2>
         {analogy_box_html}
         {distill_svg_html}
-        {lt_t_poe}
         {tc_pg_html if is_lt_t else ""}
         {lt_t_gloss}
-        {lt_t_checks}
         <p>{linkify_citations(esc(act2_intuition_c))}</p>
         {act2_deepening_html}
 
@@ -6323,7 +6274,6 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           </div>
         </details>
 
-        {lt_t_worked}
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-{esc(slug)}" aria-labelledby="ch-iii-3-heading-{esc(slug)}">
           <h3 id="ch-iii-3-heading-{esc(slug)}" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
@@ -6440,11 +6390,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
       </aside>
     </section>{lt_t_json}
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      {_t_pager_card(prev_t, "prev")}
-      {_t_pager_card(next_t, "next")}
-    </nav>
-    <p class="tp-pager-all"><a href="{_href(rel_res, 'toolchain/')}" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;</a></p>
+{next_nav(section_en="Toolbox", section_es="Herramientas", index_href=_href(rel_res, "toolchain/"), all_en="All 8 toolbox pieces", all_es="Las 8 piezas de herramientas", nxt=t_near[1], prev=t_near[0])}
 {render_site_footer(rel_res)}
   </main>
   <script type="module" src="{rel_res}/modules/main.mjs"></script>

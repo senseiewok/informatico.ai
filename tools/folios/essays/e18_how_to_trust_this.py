@@ -298,46 +298,6 @@ ESSAY: dict = {
         "del drenaje coda. Centro: corte rígido de Renkin frente a obstrucción suave de Amsden según el diámetro. "
         "Derecha: frontera de Pareto que separa esferas de comparación que pasan de las que se detienen."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: suppose a 120 nm neutral bead approaches an assumed 110 nm mucus mesh pore. Under "
-            "Amsden's smooth exponential obstruction formula, D_steric / D_0 is still positive (~0.40), whereas a "
-            "rigid-throat cutoff gives exactly 0. What happens if a visualization hides that distinction?"
-        ),
-        "question_es": (
-            "Antes de bajar: supón que una esfera neutra de 120 nm llega a un poro supuesto de moco de 110 nm. Bajo "
-            "la exponencial suave de Amsden, D_steric / D_0 sigue siendo positivo (~0.40), mientras un corte de "
-            "garganta rígida da exactamente 0. ¿Qué ocurre si una visualización oculta esa diferencia?"
-        ),
-        "answer": "b",
-        "choices": [
-            {
-                "id": "a",
-                "en": "Both formulas predict identical arrest, so the choice of formula never matters.",
-                "es": "Ambas fórmulas predicen la misma detención, así que elegir una u otra no cambia nada.",
-            },
-            {
-                "id": "b",
-                "en": "A smooth exponential tail alone can make a pore-caged bead look mobile unless a separate rigid-throat gate is disclosed.",
-                "es": "Una cola exponencial suave sola puede hacer parecer móvil una esfera atrapada si no declaras aparte la compuerta de garganta rígida.",
-            },
-            {
-                "id": "c",
-                "en": "Lean 4 decides which formula matches human cystic fibrosis sputum in vivo.",
-                "es": "Lean 4 decide qué fórmula coincide in vivo con el esputo humano en fibrosis quística.",
-            },
-        ],
-        "explain_en": (
-            "Choice B is right. Amsden's exponential stays strictly positive for every diameter, whereas Renkin's "
-            "(pore - d)^2 factor hits 0 at d = pore. Lean 4 checks the algebra of the Renkin cutoff and conservation "
-            "laws; it never decides which hydrogel model describes real patient sputum."
-        ),
-        "explain_es": (
-            "La opción B es correcta. La exponencial de Amsden sigue siendo positiva para todo diámetro, mientras el "
-            "factor (poro - d)^2 de Renkin llega a 0 en d = poro. Lean 4 comprueba el álgebra del corte de Renkin y "
-            "la conservación; nunca decide qué modelo de hidrogel describe el esputo real de una persona."
-        ),
-    },
     "sections": [
         {
             "id": "sec-intuition",

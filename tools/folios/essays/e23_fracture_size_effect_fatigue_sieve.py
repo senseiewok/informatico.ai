@@ -512,49 +512,6 @@ ESSAY: dict[str, object] = {
         "Paris en m = 4 (40.96% en s = 5/4) y ajuste de ancho finito de Feddersen."
     ),
     "instrument_kind": "fracture_fatigue_sieve",
-    "predict": {
-        "kicker_en": "Predict First · 10-Second Intuition Check",
-        "kicker_es": "Predice Primero · Prueba de Intuición de 10 Segundos",
-        "answer": "b",
-        "question_en": (
-            "In a Stage-II Paris-Erdogan fatigue model with exponent m = 4 (from a_i = 0.10 to a_c = 1.00), "
-            "you increase the repeated stress range by +25% (s = 5/4). Roughly how much cycle life remains?"
-        ),
-        "question_es": (
-            "En un modelo de fatiga de Paris-Erdogan en Etapa II con exponente m = 4 (de a_i = 0.10 a "
-            "a_c = 1.00), subes el rango de esfuerzo repetido en +25% (s = 5/4). ¿Cuánta vida queda?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "About 80% — a 25% load increase should cut life by roughly one fifth.",
-                "es": "Cerca de 80% — subir la carga 25% debería quitar alrededor de un quinto de vida.",
-                "correct": False,
-            },
-            {
-                "id": "b",
-                "en": "Exactly 256/625 = 40.96% — a 59.04% loss from the fourth-power stress cliff.",
-                "es": "Exactamente 256/625 = 40.96% — una pérdida de 59.04% por el precipicio de cuarta potencia.",
-                "correct": True,
-            },
-            {
-                "id": "c",
-                "en": "Exactly 50% — fatigue life scales inversely with the square of stress.",
-                "es": "Exactamente 50% — la vida por fatiga escala con el inverso del cuadrado del esfuerzo.",
-                "correct": False,
-            },
-        ],
-        "explain_en": (
-            "In the infinite-plate Stage-II Paris model with m = 4, cycle life scales as 1 / s⁴. Raising "
-            "stress to s = 5/4 gives (4/5)⁴ = 256/625 = 40.96%, a 59.04% drop—more than double the "
-            "loss predicted by linear 1/s = 80.00%."
-        ),
-        "explain_es": (
-            "En el modelo de Paris de placa infinita en Etapa II con m = 4, la vida escala como 1 / s⁴. "
-            "Subir el esfuerzo a s = 5/4 da (4/5)⁴ = 256/625 = 40.96%, una caída de 59.04%, más del "
-            "doble de la pérdida lineal 1/s = 80.00%."
-        ),
-    },
     "sections": [
         {
             "id": "sec-story",

@@ -286,41 +286,6 @@ ESSAY: dict = {
         "ℓ_B = √κ y exp(3) = 20.09 enlazan el mortero civil con poros nanométricos."
     ),
     "instrument_kind": "tur_pores",
-    "predict": {
-        "question_en": (
-            "Before inspecting the instrument: can an autonomous classical thermal clock operating via Markovian jumps at room "
-            "temperature achieve 1 % tick-timing uncertainty (Var(N) / <N>^2 = 0.0001) while dissipating less than 20,000 k_B "
-            "of entropy?"
-        ),
-        "question_es": (
-            "Antes de mirar el instrumento: ¿puede un reloj térmico clásico autónomo que opera mediante saltos markovianos a "
-            "temperatura ambiente lograr una incertidumbre de tiempo de 1 % (Var(N) / <N>^2 = 0.0001) disipando menos de "
-            "20,000 k_B de entropía?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Yes — adding enough reversible internal gear states lets precision grow without raising entropy dissipation.",
-                "es": "Sí — añadir suficientes estados internos reversibles permite aumentar la precisión sin elevar la disipación de entropía.",
-            },
-            {
-                "id": "b",
-                "en": "No — Barato and Seifert's bound Q_TUR >= 2 forces Delta_S / k_B >= 2 / 0.0001 = 20,000 regardless of ring size.",
-                "es": "No — la cota Q_TUR >= 2 de Barato y Seifert obliga a Delta_S / k_B >= 2 / 0.0001 = 20,000 sin importar el tamaño del anillo.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "For any continuous-time classical Markovian steady state, Q_TUR = (Var(N) / <N>^2) * (Delta_S / k_B) = (A / N) coth(A / (2N)) >= 2. "
-            "Adding more states N helps approach the floor 2 at high affinity, cleanly preventing waste, yet never drops below 2: "
-            "reaching Var(N) / <N>^2 = 0.0001 (1 % relative error) unconditionally costs at least 2 / 0.0001 = 20,000 k_B of entropy."
-        ),
-        "explain_es": (
-            "Para cualquier estado estacionario markoviano clásico en tiempo continuo, Q_TUR = (Var(N) / <N>^2) * (Delta_S / k_B) = (A / N) coth(A / (2N)) >= 2. "
-            "Añadir más estados N acerca el producto al piso 2 a alta afinidad y reduce el desperdicio, pero jamás baja de 2: "
-            "alcanzar Var(N) / <N>^2 = 0.0001 (1 % de error relativo) exige sin excepción al menos 2 / 0.0001 = 20,000 k_B de entropía."
-        ),
-    },
     "sections": [
         {
             "id": "tur-clocks",

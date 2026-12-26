@@ -106,18 +106,6 @@ ESSAY: dict = {
     "plate_credit_es": "Imagen: dibujada por nosotros con datos de la red NOAA CORS del 10 de diciembre de 2026. Puedes reutilizarla si das crédito, CC BY 4.0.",
     "plate_caption_en": "The same moment over Maryland. Left, the GPS satellites above the horizon. Right, the sky the package's formula draws.",
     "plate_caption_es": "El mismo momento sobre Maryland. A la izquierda, los satélites GPS sobre el horizonte. A la derecha, el cielo que dibuja la fórmula del paquete.",
-    "predict": {
-        "question_en": "The International Space Station circles the Earth about every hour and a half. In a whole day, how long is it above the horizon in Madrid?",
-        "question_es": "La Estación Espacial Internacional le da la vuelta a la Tierra más o menos cada hora y media. En un día entero, ¿cuánto tiempo pasa sobre el horizonte de Madrid?",
-        "answer": "a",
-        "choices": [
-            {"id": "a", "en": "About one hour in total.", "es": "Cerca de una hora en total."},
-            {"id": "b", "en": "About half the day.", "es": "Cerca de medio día."},
-            {"id": "c", "en": "All day.", "es": "Todo el día."},
-        ],
-        "explain_en": "It flies so low that only a small patch of the Earth can see it at any moment. On the day we checked, it was up for 65 of 1441 readings, one per minute. The formula in this story gives the third answer.",
-        "explain_es": "Vuela tan bajo que en cada momento solo un pedazo pequeño de la Tierra puede verla. El día que revisamos estuvo arriba en 65 de 1441 lecturas, una por minuto. La fórmula de esta historia da la tercera respuesta.",
-    },
     "sections": [
         {
             "id": "sec-question",

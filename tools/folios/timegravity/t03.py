@@ -87,14 +87,6 @@ PAGE: dict = {
             "cuerpos se separan; el verificador lo rechaza. Teclado: Tab hasta un control y flechas para cambiarlo. Con movimiento reducido, la caída se dibuja de una vez."
         ),
     },
-    "predict": {
-        "q_en": "Before you press the planted defect: in the best measurement so far, how different are the falls of titanium and platinum?",
-        "q_es": "Antes de pulsar el defecto plantado: en la mejor medición hasta ahora, ¿qué tan distintas son las caídas de titanio y platino?",
-        "options": [("About one part in a thousand", "Como una parte en mil"), ("About one part in a million", "Como una parte en un millón"), ("Indistinguishable to one part in 10¹⁵", "Indistinguibles a una parte en 10¹⁵")],
-        "answer": 2,
-        "reveal_en": "MICROSCOPE 2022: η(Ti, Pt) = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵, consistent with zero. The instrument's η = 10⁻³ is a trillion times larger, so that you can see it.",
-        "reveal_es": "MICROSCOPE 2022: η(Ti, Pt) = (−1.5 ± 2.3 ± 1.5) × 10⁻¹⁵, consistente con cero. El η = 10⁻³ del instrumento es un billón de veces mayor, para que puedas verlo.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Every composition falls alike, to a part in 10¹⁵", "es": "I · Toda composición cae igual, a una parte en 10¹⁵", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

@@ -122,18 +122,6 @@ PAGE: dict = {
             "la cancelación de anomalías quirales, y el verificador sale con código 1. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you toggle the readout: in relativistic 2 → 2 electron–proton scattering, if the electron coupled to soft massless spin-2 gravitons by even 10 parts per million more strongly than the proton (κ_e / κ_p = 1 + 10⁻⁵) while 4-momentum is conserved, what happens to the scattering amplitude under a longitudinal graviton gauge shift?",
-        "q_es": "Antes de activar la lectura: en una dispersión relativista 2 → 2 electrón-protón, si el electrón se acoplara a gravitones blandos sin masa de espín 2 apenas 10 partes por millón más fuerte que el protón (κ_e / κ_p = 1 + 10⁻⁵) conservando el cuadrimpulso, ¿qué le ocurre a la amplitud de dispersión bajo una transformación gauge longitudinal del gravitón?",
-        "options": [
-            ("Nothing changes: each particle species can pick its own gravitational constant without affecting Lorentz invariance", "No cambia nada: cada especie de partícula puede elegir su propia constante gravitacional sin afectar la invariancia de Lorentz"),
-            ("The longitudinal Ward residual W^μ = (κ_p − κ_e)(p₁^μ − p₃^μ) becomes non-zero, so unphysical longitudinal graviton polarizations fail to decouple and violate Lorentz invariance", "El residuo longitudinal de Ward W^μ = (κ_p − κ_e)(p₁^μ − p₃^μ) deja de anularse, por lo que las polarizaciones longitudinales no físicas no se desacoplan y violan la invariancia de Lorentz"),
-            ("Only spin-3 bosons are affected; spin-2 gravitons do not have gauge redundancy", "Solo se afectan los bosones de espín 3; los gravitones de espín 2 no tienen redundancia gauge"),
-        ],
-        "answer": 1,
-        "reveal_en": "Because four-momentum conservation gives p₄^μ = p₁^μ + p₂^μ − p₃^μ, the soft-graviton gauge shift produces W^μ = (κ_p − κ_e)(p₁^μ − p₃^μ). For any non-forward scattering (p₁ ≠ p₃), W^μ vanishes if and only if κ_e = κ_p: Lorentz invariance of massless spin-2 particles forces universal free fall.",
-        "reveal_es": "Como la conservación del cuadrimpulso fija p₄^μ = p₁^μ + p₂^μ − p₃^μ, la variación gauge del gravitón blando produce W^μ = (κ_p − κ_e)(p₁^μ − p₃^μ). Para cualquier dispersión no frontal (p₁ ≠ p₃), W^μ se anula si y solo si κ_e = κ_p: la invariancia de Lorentz para partículas sin masa de espín 2 exige la caída libre universal.",
-    },
     "sections": [
         {"type": "h2", "id": "soft", "en": "I · Universal free fall from the infrared S-matrix", "es": "I · Caída libre universal desde la matriz S infrarroja", "short_en": "I · Soft Theorems", "short_es": "I · Teoremas Blandos"},
         P(

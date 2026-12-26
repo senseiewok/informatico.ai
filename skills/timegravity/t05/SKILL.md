@@ -70,7 +70,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - Left: two masses each in two places and the four branch lines with their separations. Right: entanglement against hold time; the three channels drawn at equal weight (quantum curve, LOCC flat line, disputed hatched band).
 - Knockout: switch the channel. Planted defect: a classical LOCC channel that entangles.
-- Predict before you reveal: the concurrence after 2.5 s in the 2017 geometry.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

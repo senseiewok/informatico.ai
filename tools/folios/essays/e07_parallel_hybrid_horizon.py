@@ -551,44 +551,6 @@ ESSAY: dict = {
         "la isla cuántica en D = 75 µm, valles criogénicos a 2.04 K, control nulo a 90° y 9 teoremas en Lean 4."
     ),
     "instrument_kind": "parallel_horizon",
-    "predict": {
-        "question_en": (
-            "Under the 33.08 µm Eöt-Wash recast, the parallel Diósi–Penrose hybrid horizon sits at 51.18 µm for small "
-            "splits (1.5471 σ). If an experimenter increases the superposition split to Δx = 250 µm at gap D = 60 µm—"
-            "or steps out to D = 75 µm and rotates one interferometer arm by θ = 90° about its midpoint—what happens?"
-        ),
-        "question_es": (
-            "Bajo el recast de Eöt-Wash de 33.08 µm, el horizonte híbrido paralelo de Diósi–Penrose vale 51.18 µm para "
-            "divisiones pequeñas (1.5471 σ). Si aumentas la división a Δx = 250 µm en D = 60 µm —o pasas a D = 75 µm "
-            "y giras un brazo θ = 90° respecto a su punto medio—, ¿qué ocurre?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "The 51.18 µm parallel horizon holds for all splits, so D = 60 µm already eliminates hybrid entanglement, while a 90° rotation keeps half the Newtonian phase.",
-                "es": "El horizonte paralelo de 51.18 µm vale para toda división, de modo que D = 60 µm ya elimina el entrelazamiento híbrido y girar 90° conserva la mitad de la fase newtoniana.",
-            },
-            {
-                "id": "b",
-                "en": "Large splits widen the parallel horizon up to 2.2109 σ = 73.14 µm, so D = 60 µm still leaks hybrid entanglement (σ_c = 31.65 µm), whereas D = 75 µm (σ_c = 41.12 µm) forces N_hyb = 0 at all times and midpoint θ = 90° nulls all multipoles to 0.",
-                "es": "Las divisiones grandes amplían el horizonte paralelo hasta 2.2109 σ = 73.14 µm, por lo que D = 60 µm aún filtra entrelazamiento híbrido (σ_c = 31.65 µm), mientras D = 75 µm (σ_c = 41.12 µm) fuerza N_hyb = 0 siempre y θ = 90° anula todos los multipolos a 0.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "In parallel geometry, increasing Δx suppresses intra-particle cross-coherence f(Δx) faster than inter-particle "
-            "phase asymmetry, expanding D_c / σ from 1.5471 to 2.2109 (73.14 µm at σ_95 = 33.08 µm). Thus D = 60 µm at "
-            "Δx = 250 µm requires only σ_c = 31.65 µm and still entangles classically; stepping to D = 75 µm pushes σ_c to "
-            "41.12 µm > 33.08 µm so N_hyb(t) = 0 for all t ≥ 0, and rotating by θ = 90° about the midpoint sets "
-            "r_same = r_diff = 192.03 µm, cancelling gravitational cross-phase to every multipole order."
-        ),
-        "explain_es": (
-            "En geometría paralela, aumentar Δx reduce f(Δx) y amplía D_c / σ de 1.5471 a 2.2109 (73.14 µm para "
-            "σ_95 = 33.08 µm). Por ello D = 60 µm con Δx = 250 µm solo exige σ_c = 31.65 µm y aún entrelaza clásicamente; "
-            "pasar a D = 75 µm eleva σ_c a 41.12 µm > 33.08 µm fijando N_hyb(t) = 0 para todo t ≥ 0, y girar θ = 90° "
-            "sobre el punto medio iguala r_same = r_diff = 192.03 µm, anulando la fase gravitatoria en todo orden multipolar."
-        ),
-    },
     "sections": [
         {
             "id": "closed-form-parallel",

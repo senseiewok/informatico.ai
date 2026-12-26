@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 from .build_shadow import BUILD_SHADOW_CSS  # noqa: E402
+from .magazine_css import MAGAZINE_CSS  # noqa: E402
 
 REVAMP_CSS = r"""
 /* Informatico.ai navigation & declutter revamp (2026-11): one slim header, Contents dialog, pager, quiet metadata. */
@@ -988,72 +989,15 @@ REVAMP_CSS = r"""
     gap: 1.25rem;
   }
 
-  /* Pager */
-  .tp-pager {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2.5rem 0 0.75rem;
-  }
 
-  .tp-pager-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.1rem 1.25rem;
-    min-height: 5.5rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 12px;
-    background-color: var(--tp-vellum);
-    color: var(--tp-ink);
-    text-decoration: none;
-  }
 
-  .tp-pager-link:hover {
-    border-color: var(--tp-ink);
-  }
 
-  .tp-pager-next {
-    text-align: right;
-  }
 
-  .tp-pager-empty {
-    visibility: hidden;
-  }
 
-  .tp-pager-dir {
-    font-size: 0.82rem;
-    color: var(--tp-slate);
-  }
 
-  .tp-pager-link strong {
-    font-family: var(--font-display, Georgia, serif);
-    font-size: 1.08rem;
-    line-height: 1.3;
-  }
 
-  .tp-pager-all {
-    margin: 0 0 2rem;
-  }
 
-  .tp-pager-all a {
-    color: var(--tp-ink);
-    font-weight: 600;
-  }
 
-  @media (max-width: 640px) {
-    .tp-pager {
-      grid-template-columns: 1fr;
-    }
-
-    .tp-pager-next {
-      text-align: left;
-    }
-
-    .tp-pager-empty {
-      display: none;
-    }
-  }
 
   /* One footer */
   .tp-site-footer {
@@ -2908,47 +2852,6 @@ REVAMP_CSS = r"""
   .tp-essay-jump-pill:focus-visible {
     border-color: var(--tp-prussian);
     background-color: var(--tp-prussian-soft);
-  }
-  .tp-essay-predict {
-    margin: 1.25rem 0 1.6rem;
-    padding: 1.25rem 1.4rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-left: 4px solid var(--tp-prussian);
-    border-radius: 0 10px 10px 0;
-    background-color: var(--tp-vellum);
-  }
-  .tp-essay-predict-q {
-    margin: 0.35rem 0 0.85rem;
-    font-size: 1.02rem;
-    line-height: 1.58;
-    max-width: 72ch;
-  }
-  .tp-essay-predict-btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-  .tp-essay-predict-btns .tp-cta {
-    min-height: 44px;
-    cursor: pointer;
-    text-align: left;
-  }
-  .tp-essay-predict-btns .tp-cta[aria-pressed="true"] {
-    background-color: var(--tp-prussian);
-    color: var(--tp-vellum);
-    border-color: var(--tp-prussian);
-  }
-  .tp-essay-predict-verdict {
-    margin: 0.85rem 0 0;
-    padding: 0.75rem 0.95rem;
-    border-radius: 8px;
-    border-left: 3px solid var(--tp-verdigris);
-    background-color: var(--tp-stone);
-    font-size: 0.94rem;
-    line-height: 1.55;
-  }
-  .tp-essay-predict-verdict[data-correct="false"] {
-    border-left-color: var(--tp-minium);
   }
   .tp-essay-observatory {
     margin: 1.5rem 0 2rem;
@@ -7294,7 +7197,7 @@ def update_informatico_css() -> None:
     box-shadow: 0 0 0 2px var(--tp-vellum);
   }}
 
-  /* Law 25: Cognitive-Science Learning Architecture (Depth Switcher, POE, Tap-to-Gloss, Worked Example, Retrieval Checks) */
+  /* Law 25: short or full view, and the word list */
   .tp-lt-depth-host {{
     margin: 0.75rem 0 1rem;
   }}
@@ -7388,9 +7291,6 @@ def update_informatico_css() -> None:
     background-color: var(--tp-vellum);
   }}
 
-  .tp-lt-poe {{
-    border-left-color: var(--tp-minium);
-  }}
 
   .tp-lt-gloss {{
     border-left-color: var(--tp-verdigris);
@@ -7406,20 +7306,10 @@ def update_informatico_css() -> None:
     margin-bottom: 0.4rem;
   }}
 
-  .tp-lt-gloss .tp-lt-kicker,
-  .tp-lt-worked .tp-lt-kicker,
-  .tp-lt-checks .tp-lt-kicker {{
+  .tp-lt-gloss .tp-lt-kicker {{
     color: var(--tp-prussian);
   }}
 
-  .tp-lt-title,
-  .tp-lt-check-q {{
-    font-family: var(--tp-font-editorial, Georgia, serif);
-    font-size: 1.12rem;
-    line-height: 1.42;
-    margin: 0 0 0.75rem;
-    color: var(--tp-ink);
-  }}
 
   .tp-lt-subhint {{
     font-family: var(--tp-font-ui, system-ui, sans-serif);
@@ -7429,79 +7319,16 @@ def update_informatico_css() -> None:
     margin-bottom: 0.75rem;
   }}
 
-  .tp-lt-choices {{
-    display: grid;
-    gap: 0.5rem;
-  }}
 
-  .tp-lt-choice-btn {{
-    text-align: left;
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.92rem;
-    line-height: 1.45;
-    padding: 0.68rem 0.95rem;
-    min-height: 2.75rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-    color: var(--tp-ink);
-    cursor: pointer;
-  }}
 
-  .tp-lt-choice-btn:hover {{
-    border-color: var(--tp-prussian);
-  }}
 
-  .tp-lt-choice-btn.is-correct,
-  .tp-lt-choice-btn.is-reveal-correct {{
-    border-color: var(--tp-verdigris);
-    background-color: var(--tp-stone-deep);
-    font-weight: 600;
-  }}
 
-  .tp-lt-choice-btn.is-wrong {{
-    border-color: var(--tp-minium);
-    background-color: var(--tp-stone-deep);
-  }}
 
-  .tp-lt-feedback {{
-    display: none;
-    margin-top: 0.8rem;
-    padding: 0.8rem 0.95rem;
-    border-radius: 8px;
-    border: 1px solid var(--tp-rule-strong);
-    background-color: var(--tp-stone);
-    color: var(--tp-ink);
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.9rem;
-    line-height: 1.54;
-  }}
 
-  .tp-lt-feedback.is-visible {{
-    display: block;
-  }}
 
-  .tp-lt-feedback.is-correct {{
-    border-left: 4px solid var(--tp-verdigris);
-  }}
 
-  .tp-lt-feedback.is-wrong {{
-    border-left: 4px solid var(--tp-minium);
-  }}
 
-  .tp-lt-verdict {{
-    display: block;
-    margin-bottom: 0.3rem;
-    color: var(--tp-ink);
-  }}
 
-  .tp-lt-cta-note,
-  .tp-lt-leitner-note {{
-    margin-top: 0.45rem;
-    font-family: var(--tp-font-mono);
-    font-size: 0.76rem;
-    color: var(--tp-slate);
-  }}
 
   .tp-lt-gloss-row {{
     display: flex;
@@ -7581,78 +7408,20 @@ def update_informatico_css() -> None:
     color: var(--tp-graphite);
   }}
 
-  .tp-lt-worked-steps {{
-    display: grid;
-    gap: 0.8rem;
-  }}
 
-  .tp-lt-worked-card {{
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-worked-card.is-turn {{
-    border-color: var(--tp-prussian);
-    background-color: var(--tp-stone-deep);
-  }}
 
-  .tp-lt-step-badge {{
-    font-family: var(--tp-font-mono);
-    font-size: 0.74rem;
-    font-weight: 700;
-    color: var(--tp-prussian);
-    margin-bottom: 0.35rem;
-  }}
 
-  .tp-lt-step-body {{
-    font-family: var(--tp-font-ui, system-ui, sans-serif);
-    font-size: 0.91rem;
-    line-height: 1.55;
-    color: var(--tp-ink);
-    margin-bottom: 0.55rem;
-  }}
 
-  .tp-lt-checks-grid {{
-    display: grid;
-    gap: 1rem;
-  }}
 
-  .tp-lt-check-card {{
-    padding: 0.9rem 1rem;
-    border: 1px solid var(--tp-rule-strong);
-    border-radius: 8px;
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-study-summary {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-    font-family: var(--tp-font-mono);
-    font-size: 0.76rem;
-    color: var(--tp-slate);
-  }}
 
-  .tp-lt-study-pill,
-  .tp-lt-study-due {{
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    border: 1px solid var(--tp-rule-strong);
-    background-color: var(--tp-stone);
-  }}
 
-  .tp-lt-study-due {{
-    border-color: var(--tp-minium);
-    color: var(--tp-minium);
-  }}
 }}
 """
     css = css.rstrip()
     if css.endswith("}"):
         css = css[:-1].rstrip() + "\n\n" + addition
-    css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS
+    css = css.rstrip() + "\n" + REVAMP_CSS + BUILD_SHADOW_CSS + MAGAZINE_CSS
     css_path.write_text(css, encoding="utf-8", newline="\n")
 

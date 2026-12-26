@@ -98,18 +98,6 @@ PAGE: dict = {
             "permanece en 1, la meseta de redundancia cae a 0 bits y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the slider: at strong photon scattering (θ = 1.35 rad across N = 6 environment modes), how many modes must an observer intercept to learn over 99% of the pointer's 1 bit of classical position information?",
-        "q_es": "Antes de mover el deslizador: con dispersión fotónica fuerte (θ = 1.35 rad en N = 6 modos del entorno), ¿cuántos modos debe interceptar un observador para conocer más del 99% del bit clásico de posición del puntero?",
-        "options": [
-            ("All 6 modes: without the entire bath, no position information is available", "Los 6 modos: sin todo el baño, no hay información de posición disponible"),
-            ("Just 2 modes (k = 2): redundant copies form a plateau at 0.998 bits", "Solo 2 modos (k = 2): las copias redundantes forman una meseta en 0.998 bits"),
-            ("Exactly 0 modes: decoherence erases information without recording it anywhere", "Exactamente 0 modos: la decoherencia borra la información sin registrarla en ningún lado"),
-        ],
-        "answer": 1,
-        "reveal_en": "Just 2 out of 6 modes already carry 0.9983 bits: each scattered photon mode records the pointer eigenvalue independently, so many observers can read the same classical position from small, non-overlapping fractions of the light field.",
-        "reveal_es": "Solo 2 de los 6 modos ya portan 0.9983 bits: cada modo fotónico dispersado registra de manera independiente el autovalor del puntero, de modo que muchos observadores pueden leer la misma posición clásica a partir de fracciones pequeñas y disjuntas del campo de luz.",
-    },
     "sections": [
         {"type": "h2", "id": "measured", "en": "I · Measured decoherence in cavities and molecular beams", "es": "I · Decoherencia medida en cavidades y haces moleculares", "short_en": "I · Measured", "short_es": "I · Medido"},
         P(

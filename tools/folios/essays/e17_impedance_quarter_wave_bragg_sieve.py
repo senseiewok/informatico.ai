@@ -682,46 +682,6 @@ ESSAY: dict = {
         "de Floquet τ(δ) bajando de −1 en la banda cos²δ < R_single. Derecha abajo: espectros Bragg N = 1, 2, 4 cayendo "
         "a T₄ = 1024/66049 ≈ 0.0155 en δ = π/2 mientras el modelo incoherente de Stokes queda en 0.50."
     ),
-    "predict": {
-        "question_en": (
-            "Before scrolling: a wave travels from medium Z₁ = 1 into medium Z₂ = 9, where a bare boundary reflects "
-            "64% and transmits 36%. You add a lossless quarter-wave layer right between them. Which choice of layer "
-            "impedance Z_m pushes transmission all the way to 100%?"
-        ),
-        "question_es": (
-            "Antes de bajar: una onda viaja de un medio Z₁ = 1 a otro Z₂ = 9, donde la frontera desnuda refleja 64% y "
-            "transmite 36%. Agregas una capa sin pérdidas de cuarto de onda entre ambos. ¿Qué impedancia Z_m de esa "
-            "capa lleva la transmisión hasta 100%?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "The arithmetic midpoint Z_m = 5, halfway between 1 and 9.",
-                "es": "El punto medio aritmético Z_m = 5, justo a la mitad entre 1 y 9.",
-            },
-            {
-                "id": "b",
-                "en": "The geometric mean Z_m = 3, where Z_m² = Z₁ Z₂ = 9 makes both reflections equal in size and opposite in phase.",
-                "es": "La media geométrica Z_m = 3, donde Z_m² = Z₁ Z₂ = 9 iguala ambas reflexiones en tamaño con fase opuesta.",
-            },
-            {
-                "id": "c",
-                "en": "No single layer can raise transmission above 36% because every extra boundary adds another reflection.",
-                "es": "Ninguna capa puede subir la transmisión arriba de 36% porque cada frontera extra suma otro reflejo.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "At quarter-wave phase (δ = π/2), R_λ/4 = [(Z_m² − Z₁ Z₂) / (Z_m² + Z₁ Z₂)]². Setting Z_m = √(1 × 9) = 3 "
-            "gives equal impedance ratios 3/1 = 9/3 = 3 at both faces, so the two reflected waves cancel completely "
-            "(R = 0, T = 1). The arithmetic midpoint Z_m = 5 still reflects 64/289 ≈ 22.15% (T ≈ 77.85%)."
-        ),
-        "explain_es": (
-            "En fase de cuarto de onda (δ = π/2), R_λ/4 = [(Z_m² − Z₁ Z₂) / (Z_m² + Z₁ Z₂)]². Fijar Z_m = √(1 × 9) = 3 "
-            "iguala las razones 3/1 = 9/3 = 3 en ambas caras, de modo que las dos ondas reflejadas se cancelan "
-            "(R = 0, T = 1). La media aritmética Z_m = 5 todavía refleja 64/289 ≈ 22.15% (T ≈ 77.85%)."
-        ),
-    },
     "sections": [
         {
             "id": "sec-question",

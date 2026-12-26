@@ -86,18 +86,6 @@ ESSAY: dict = {
     "plate_alt_es": "Un mapa satelital del agua que la tierra y las plantas le dan al aire en las Rocosas de Colorado, partido a la mitad. La mitad izquierda, tal como se publicó, es más oscura que la derecha, con el código corregido",
     "plate_credit_en": "Map: made by us from NASA ECOSTRESS data. Contains modified Copernicus Sentinel data 2026.",
     "plate_credit_es": "Mapa: hecho por nosotros con datos ECOSTRESS de la NASA. Contiene datos modificados de Copernicus Sentinel (Contains modified Copernicus Sentinel data 2026).",
-    "predict": {
-        "question_en": "You climb from a beach to a weather station in Mexico City, 2303 meters up. What happens to the air pressure?",
-        "question_es": "Subes de una playa a una estación meteorológica en la Ciudad de México, a 2303 metros de altura. ¿Qué le pasa a la presión del aire?",
-        "answer": "b",
-        "choices": [
-            {"id": "a", "en": "It rises by about a third.", "es": "Sube cerca de un tercio."},
-            {"id": "b", "en": "It falls by about a quarter.", "es": "Baja cerca de una cuarta parte."},
-            {"id": "c", "en": "It stays the same.", "es": "Se queda igual."},
-        ],
-        "explain_en": "There is less air above you, so it presses less. The code in this story gives the first answer.",
-        "explain_es": "Hay menos aire encima de ti, así que aprieta menos. El código de esta historia da la primera respuesta.",
-    },
     "sections": [
         {
             "id": "sec-line",

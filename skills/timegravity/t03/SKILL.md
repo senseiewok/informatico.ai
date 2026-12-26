@@ -48,7 +48,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 ## 5. What the instrument shows (reader side)
 - A mass and the clock-rate map around it, solved live on a grid; the mass slider reshapes the rings and the Φ(r) curve.
 - Two bodies of different composition released together; the knockout removes the source (M → 0) and nothing falls; the planted defect sets η = 10⁻³ and they separate.
-- Predict before you reveal: the reader guesses the MICROSCOPE bound before pressing the defect.
 
 ## 6. Exact T0–T3 truth boundary
 ### In the repository today (T0/T1)

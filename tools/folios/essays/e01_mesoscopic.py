@@ -414,44 +414,6 @@ ESSAY: dict = {
         "con el tamizado estérico de Ogston–Amsden de sondas de 100 nm en hidrogeles a 310.15 K."
     ),
     "instrument_kind": "mesoscopic",
-    "predict": {
-        "question_en": (
-            "A 10⁻¹⁴ kg diamond sphere (radius 0.879 µm) falls at 4.0 K through 10⁻¹⁵ Pa helium gas. "
-            "If you double its spatial superposition split Δx from 100 µm to 200 µm, what happens to the "
-            "collisional decoherence rate caused by helium atoms—and how do 4.0 K thermal photons compare?"
-        ),
-        "question_es": (
-            "Una esfera de diamante de 10⁻¹⁴ kg (radio 0.879 µm) cae a 4.0 K en gas helio a 10⁻¹⁵ Pa. "
-            "Si duplicas su separación espacial Δx de 100 µm a 200 µm, ¿qué ocurre con la tasa de decoherencia "
-            "colisional por átomos de helio y cómo se comportan en cambio los fotones térmicos a 4.0 K?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Both rates quadruple (4×), because wider splits always expose superpositions as Δx².",
-                "es": "Ambas tasas se cuadruplican (4×), porque una división mayor siempre expone la superposición como Δx².",
-            },
-            {
-                "id": "b",
-                "en": "Helium gas decoherence stays unchanged (1×, already single-hit saturated), while photon decoherence quadruples (4×).",
-                "es": "La decoherencia por helio no cambia (1×, ya saturada a un solo impacto), mientras la fotónica se cuadruplica (4×).",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "At 4.0 K, helium's thermal de Broglie wavelength is 0.436 nm—more than 200000 times smaller than a "
-            "100 µm split. A single colliding atom already resolves which branch the diamond occupies, saturating "
-            "the kinetic rate at 6.40 × 10⁻³ s⁻¹ regardless of whether Δx is 100 µm or 200 µm (1×). Thermal photons "
-            "at 4.0 K have a 1228 µm wavelength, far wider than Δx, so their dipole localization rate scales as Δx² "
-            "and quadruples (4×)."
-        ),
-        "explain_es": (
-            "A 4.0 K, la longitud de onda térmica de de Broglie del helio es 0.436 nm, más de 200000 veces menor que "
-            "una división de 100 µm. Un solo átomo que choca ya resuelve qué rama ocupa el diamante, saturando la tasa "
-            "cinética en 6.40 × 10⁻³ s⁻¹ tanto en Δx de 100 µm como de 200 µm (1×). Los fotones térmicos a 4.0 K tienen "
-            "longitud de onda de 1228 µm, mucho mayor que Δx, por lo que su localización dipolar escala como Δx² y sube 4×."
-        ),
-    },
     "sections": [
         {
             "id": "thermal-floor",

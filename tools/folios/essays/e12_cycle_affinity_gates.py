@@ -416,46 +416,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "cycle_affinity",
     "instrument": {"kind": "cycle_affinity"},
-    "predict": {
-        "question_en": (
-            "Suppose two 3-state cyclic channels share the identical stationary open probability P_o = 0.40, one at thermal "
-            "equilibrium (J = 0) and one driven by cycle flux J = 4.0 s⁻¹. Which observable distinguishes them?"
-        ),
-        "question_es": (
-            "Suponga que dos canales cíclicos de 3 estados comparten la misma probabilidad abierta estacionaria P_o = 0.40, "
-            "uno en equilibrio térmico (J = 0) y otro impulsado con flujo J = 4.0 s⁻¹. ¿Qué observable los separa?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Steady-state P_o shifts upward in proportion to cycle affinity A whenever detailed balance is broken.",
-                "es": "La probabilidad estacionaria P_o sube en proporción a la afinidad cíclica A al romperse el balance detallado.",
-            },
-            {
-                "id": "b",
-                "en": "Scalar P_o can stay identically flat at 0.40 across all J ≥ 0; only directional cycle-flux asymmetry (or a rising burst peak when ≥ 2 open states couple irreversibly) detects broken detailed balance.",
-                "es": "El escalar P_o puede permanecer plano en 0.40 para todo J ≥ 0; solo la asimetría direccional de flujo (o un pico creciente con ≥ 2 estados abiertos acoplados) detecta la ruptura del balance detallado.",
-            },
-            {
-                "id": "c",
-                "en": "A single open state O already produces a peaked dwell-time histogram as soon as cycle affinity A exceeds 2 k_B T.",
-                "es": "Un único estado abierto O ya produce un histograma con pico en cuanto la afinidad A supera 2 k_B T.",
-            },
-        ],
-        "answer": "b",
-        "explain_en": (
-            "Adding a divergence-free cycle flux +J to forward edges keeps Kirchhoff balance zero at every node, so P_o = 0.40 "
-            "remains flat while cycle affinity A = 4.0073 k_B T and dissipation σ/k_B = 16.0293 s⁻¹ grow. A single open state O "
-            "still has exponential dwell slope f'(0) = −e² ≤ 0; either path-reversal asymmetry (55.0× here) or ≥ 2 coupled open "
-            "states (O₁ → O₂, giving f'(0) = +31.0 s⁻² and a 94 ms peak) is required to reveal driving."
-        ),
-        "explain_es": (
-            "Sumar un flujo cíclico +J sin divergencia a las aristas directas mantiene nulo el balance de Kirchhoff en cada nodo, "
-            "así que P_o = 0.40 permanece plano mientras crecen A = 4.0073 k_B T y σ/k_B = 16.0293 s⁻¹. Un solo estado abierto O "
-            "conserva pendiente exponencial f'(0) = −e² ≤ 0; se requiere asimetría de trayectoria (55.0× aquí) o ≥ 2 estados abiertos "
-            "acoplados (O₁ → O₂, con f'(0) = +31.0 s⁻² y pico en 94 ms) para detectar el impulso."
-        ),
-    },
     "sections": [
         {
             "id": "the-quiet-valve-paradox",

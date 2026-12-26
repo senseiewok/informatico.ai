@@ -549,46 +549,6 @@ ESSAY: dict = {
     ),
     "instrument_kind": "conductance_sieve",
     "instrument": {"kind": "conductance_sieve"},
-    "predict": {
-        "question_en": (
-            "Consider an idealized laminar circular pipe of length 10 units and baseline radius r₁ = 2 (normalized conductance "
-            "g₁ = r₁⁴ = 16). Narrow a 1-unit segment (10% of the length) to half radius r₂ = 1 (g₂ = 1). What happens to total "
-            "open volume versus steady series conductance G_ser?"
-        ),
-        "question_es": (
-            "Considere un tubo circular laminar idealizado de longitud 10 unidades y radio base r₁ = 2 (conductancia normalizada "
-            "g₁ = r₁⁴ = 16). Estreche un tramo de 1 unidad (10% del largo) a la mitad del radio r₂ = 1 (g₂ = 1). ¿Qué ocurre con "
-            "el volumen abierto total frente a la conductancia en serie G_ser?"
-        ),
-        "choices": [
-            {
-                "id": "a",
-                "en": "Flow drops by roughly 7.5%, tracking the 7.5% drop in open void volume (from 1.000 to 0.925).",
-                "es": "El flujo cae cerca de 7.5%, siguiendo la baja de 7.5% en el volumen vacío abierto (de 1.000 a 0.925).",
-            },
-            {
-                "id": "b",
-                "en": "Flow drops by 9.4% to the arithmetic mean G_par = 14.5 (from 16.0), because 90% of the pipe stays wide.",
-                "es": "El flujo cae un 9.4% hasta el promedio aritmético G_par = 14.5 (desde 16.0), pues 90% del tubo sigue ancho.",
-            },
-            {
-                "id": "c",
-                "en": "Open void volume stays 37/40 (92.5%), yet steady series conductance falls by 60.0% from 16.0 to 32/5 = 6.4 because harmonic resistance weights the 16-fold constriction.",
-                "es": "El volumen vacío sigue en 37/40 (92.5%), pero la conductancia en serie cae un 60.0% de 16.0 a 32/5 = 6.4 porque la resistencia armónica pesa el estrangulamiento de 16 veces.",
-            },
-        ],
-        "answer": "c",
-        "explain_en": (
-            "Because cross-sectional area scales as r² while idealized laminar conductance scales as r⁴, halving the radius over "
-            "10% of the tube removes only 3/40 (7.5%) of the void volume yet multiplies local resistance by 16. The harmonic "
-            "series conductance becomes (9/160 + 1/10)⁻¹ = 32/5 = 6.4, a 60.0% drop from 16.0 and 2.266× lower than G_par = 14.5."
-        ),
-        "explain_es": (
-            "Como el área transversal escala con r² mientras la conductancia laminar idealizada escala con r⁴, partir el radio a "
-            "la mitad en 10% del tubo quita solo 3/40 (7.5%) del volumen pero multiplica la resistencia local por 16. La "
-            "conductancia armónica en serie da (9/160 + 1/10)⁻¹ = 32/5 = 6.4, una caída de 60.0% frente a 16.0 y 2.266× menor que G_par = 14.5."
-        ),
-    },
     "sections": [
         {
             "id": "why-porosity-is-not-flow",

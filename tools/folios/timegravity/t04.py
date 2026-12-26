@@ -89,14 +89,6 @@ PAGE: dict = {
             "visibilidad llegue a cero para un reloj real. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
-    "predict": {
-        "q_en": "Before you move the sliders: an optical clock held 1 m above its other copy for 1 s. How much interference visibility is lost?",
-        "q_es": "Antes de mover los deslizadores: un reloj óptico sostenido 1 m arriba de su otra copia durante 1 s. ¿Cuánta visibilidad de interferencia se pierde?",
-        "options": [("About 1 percent", "Alrededor de 1 por ciento"), ("About half", "Alrededor de la mitad"), ("None at all", "Nada en absoluto")],
-        "answer": 0,
-        "reveal_en": "V = 0.989: about 1.1 percent, from a proper-time difference of 1.1 × 10⁻¹⁶ s read by a clock ticking at 429 THz. Ten metre-seconds kills it completely.",
-        "reveal_es": "V = 0.989: alrededor de 1.1 por ciento, por una diferencia de tiempo propio de 1.1 × 10⁻¹⁶ s leída por un reloj que marcha a 429 THz. Diez metro-segundos la eliminan por completo.",
-    },
     "sections": [
         {"type": "h2", "id": "proposal", "en": "I · The proposal, and the number it predicts", "es": "I · La propuesta, y el número que predice", "short_en": "I · Proposal", "short_es": "I · Propuesta"},
         P(
