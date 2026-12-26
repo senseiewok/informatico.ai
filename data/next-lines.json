@@ -248,12 +248,12 @@
   "es": "Seis revisiones breves te permiten poner a prueba una demostración verificada por computadora sin leer cada línea."
  },
  "m13": {
-  "en": "With five letters in a ring, sending pairs gives five safe messages; with seven, the best possible sending rate is still unknown.",
-  "es": "Con cinco letras en círculo, enviar pares da cinco mensajes seguros; con siete, aún no se conoce el mejor ritmo de envío."
+  "en": "With five letters in a ring, sending pairs gives five safe messages; with seven, the limit on the sending rate is still unknown.",
+  "es": "Con cinco letras en círculo, enviar pares da cinco mensajes seguros; con siete, aún no se conoce el límite del ritmo de envío."
  },
  "m14": {
-  "en": "Marbles stacked like grocery-store oranges fill about 74 percent of the space; in four dimensions, the best arrangement is still unknown.",
-  "es": "Las canicas apiladas como naranjas llenan cerca del 74 por ciento del espacio; en cuatro dimensiones, aún se desconoce el mejor acomodo."
+  "en": "Marbles stacked like grocery-store oranges fill about 74 percent of the space; in four dimensions, the densest arrangement is still unknown.",
+  "es": "Las canicas apiladas como naranjas llenan cerca del 74 por ciento del espacio; en cuatro dimensiones, aún se desconoce el acomodo más denso."
  },
  "m15": {
   "en": "Among any six people, there are always three who all know each other or three who are all strangers.",
