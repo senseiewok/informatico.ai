@@ -2173,7 +2173,7 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'intro_en': "This example uses Pucher's flat-projection model to find the "
                                         'internal forces of a 40 mm concrete shell.',
                             'intro_es': 'Este ejemplo usa el modelo de proyección plana de Pucher para '
-                                        'hallar las fuerzas internas de una cascarón de concreto de 40 mm.',
+                                        'hallar las fuerzas internas de un cascarón de concreto de 40 mm.',
                             'step1_label_en': 'Step 1 · Full Example (Baseline)',
                             'step1_label_es': 'Paso 1 · Ejemplo Completo (Base)',
                             'step1_body_en': 'For a = b = 12.0 m, h = 4.0 m, and q₀ = 1.741 kN/m², the shear '
@@ -2242,7 +2242,7 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                          'edges and thin-shell buckling govern the failure of physical hypar '
                                          'umbrellas.',
                            'explain_es': 'El modelo idealizado ignora los momentos flectores. En la '
-                                         'realidad, los bordes libres y el pandeo de la cascarón delgada '
+                                         'realidad, los bordes libres y el pandeo del cascarón delgado '
                                          'gobiernan la falla de las sombrillas hypar físicas.'},
                           {'id': 'a14-c2',
                            'kicker_en': 'What Breaks If…? · Retrieval Check 2',
@@ -2250,7 +2250,7 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                            'question_en': 'Compared to a standard 200 mm solid flat slab, how much concrete '
                                           'volume does the 40 mm shell field save in the model?',
                            'question_es': 'Comparado con una losa plana sólida estándar de 200 mm, ¿cuánto '
-                                          'volumen de concreto ahorra el campo de la cascarón de 40 mm en el '
+                                          'volumen de concreto ahorra el campo del cascarón de 40 mm en el '
                                           'modelo?',
                            'choices': [{'id': 'a', 'label_en': '80.0%', 'label_es': '80.0%', 'correct': True},
                                        {'id': 'b',
@@ -2263,7 +2263,7 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                                         'correct': False}],
                            'explain_en': 'The 40 mm shell thickness represents an 80.0% reduction in '
                                          'concrete volume compared to a 200 mm solid slab.',
-                           'explain_es': 'El espesor de 40 mm de la cascarón representa una reducción del '
+                           'explain_es': 'El espesor de 40 mm del cascarón representa una reducción del '
                                          '80.0% en el volumen de concreto comparado con una losa sólida de '
                                          '200 mm.'}]},
  'a15': {'slug': 'a15',
@@ -2499,9 +2499,9 @@ LEARNING_TOOLS_ARCHITECTURE: dict[str, dict] = {'a01': {'slug': 'a01',
                             'step1_label_en': 'Step 1 · Full Example (Standard Model)',
                             'step1_label_es': 'Paso 1 · Ejemplo Completo (Modelo Estándar)',
                             'step1_body_en': 'Given m = 1 t and λ_max = 78.042 kN/m: Δt_max = 2 √(1 / '
-                                             '78.042) = 2 × 0.1131 = 0.2264 s.',
+                                             '78.042) = 2 × 0.1132 = 0.2264 s.',
                             'step1_body_es': 'Dados m = 1 t y λ_max = 78.042 kN/m: Δt_max = 2 √(1 / 78.042) '
-                                             '= 2 × 0.1131 = 0.2264 s.',
+                                             '= 2 × 0.1132 = 0.2264 s.',
                             'step2_label_en': 'Step 2 · Your Turn, With Help (Increased Mass)',
                             'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Masa Aumentada)',
                             'step2_body_en': 'If we increase mass to m = 4 t, the limit becomes: Δt_max = 2 '

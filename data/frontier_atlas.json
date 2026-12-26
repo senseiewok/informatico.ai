@@ -410,26 +410,26 @@
       "title_es": "Fluctuación-Disipación Fuera del Equilibrio y Jarzynski",
       "short_en": "Non-Eq FDT",
       "short_es": "FDT No Equil.",
-      "summary_en": "Exact work relations tested in single-molecule optical-tweezers folding experiments bridge statistical mechanics to dissipative gating.",
-      "summary_es": "Relaciones exactas de trabajo comprobadas con pinzas ópticas en moléculas individuales conectan la mecánica estadística con compuertas disipativas.",
+      "summary_en": "Harada–Sasa dissipation and Jarzynski–Seifert stochastic fluctuation relations connect broken detailed balance to active channel gating.",
+      "summary_es": "La disipación de Harada–Sasa y las relaciones de fluctuación de Jarzynski–Seifert ligan el balance detallado roto con compuertas activas.",
       "href": "physics/p01/",
       "primary_doi": "10.1103/PhysRevLett.95.130602",
-      "source_ref": "Collin et al. (PRL 2005)",
+      "source_ref": "Harada & Sasa (PRL 2005) · Csanády et al. (2006) · Seifert (2012)",
       "checks": [
         {
           "type": "replicated_measurement",
-          "ref": "Single-molecule optical tweezers (PRL 2005)"
+          "ref": "Single-channel irreversible gating thermodynamics (Csanády et al. 2006, DOI 10.1085/jgp.200609558) & single-molecule fluctuation tests surveyed in Seifert (2012, DOI 10.1088/0034-4885/75/12/126001)"
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.1103/PhysRevLett.95.130602"
+          "ref": "Harada & Sasa (PRL 2005), DOI 10.1103/PhysRevLett.95.130602"
         }
       ],
       "verifier_gap": {
         "search_signal": 25,
         "checker_coverage": 92,
-        "note_en": "Crooks fluctuation theorem is both derived mathematically and measured across repeated pulling trajectories.",
-        "note_es": "El teorema de fluctuación de Crooks está derivado matemáticamente y medido en trayectorias repetidas."
+        "note_en": "Harada–Sasa and Jarzynski–Crooks relations are derived analytically; P.01 coupling efficiencies (0.88 vs 0.08) are model parameters, not measured open probabilities.",
+        "note_es": "Las relaciones de Harada–Sasa y Jarzynski–Crooks están derivadas; las eficiencias de P.01 (0.88 vs 0.08) son parámetros del modelo, no probabilidades medidas."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -826,11 +826,11 @@
       "title_es": "Puente: Continuo Poroso de Stokes–Brinkman y Percolación",
       "short_en": "E.01 Flow",
       "short_es": "Flujo E.01",
-      "summary_en": "Cross-scale bridge applying percolation thresholds (phi_c = 0.5927) and Brinkman screening length to concrete, soil, and airway mucus gels.",
-      "summary_es": "Puente entre escalas que aplica umbrales de percolación (phi_c = 0.5927) y longitud de Brinkman a concreto, suelos y moco bronquial.",
+      "summary_en": "Cross-scale model pairing square-lattice percolation (phi_c = 0.5927) and Brinkman screening length for porous stone and lime mortar.",
+      "summary_es": "Modelo entre escalas que une percolación en red cuadrada (phi_c = 0.5927) y longitud de Brinkman en piedra porosa y mortero de cal.",
       "href": "engineering/e01/",
       "primary_doi": "10.1103/PhysRevLett.85.4104",
-      "source_ref": "Folio E.01 · Martys et al.",
+      "source_ref": "Folio E.01 · Newman & Ziff (PRL 2000)",
       "checks": [
         {
           "type": "own_script",
@@ -838,14 +838,14 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.1103/PhysRevLett.85.4104"
+          "ref": "Newman & Ziff (PRL 2000), DOI 10.1103/PhysRevLett.85.4104"
         }
       ],
       "verifier_gap": {
         "search_signal": 45,
         "checker_coverage": 84,
-        "note_en": "JS and Python solvers match on the Brinkman equation; biological gel parameters come from measured literature.",
-        "note_es": "Los solucionadores JS y Python coinciden en la ecuación de Brinkman; los parámetros biológicos vienen de literatura medida."
+        "note_en": "JS and Python solvers match on the idealized 2D lattice and Brinkman formula; real 3D stone and mortar need micro-CT tests.",
+        "note_es": "Los solucionadores JS y Python coinciden en la red 2D idealizada y Brinkman; piedra y mortero 3D reales exigen micro-CT."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -863,10 +863,10 @@
       "barrier_es": "Las ecuaciones continuas de Darcy–Brinkman fallan cuando el poro iguala el tamaño de la partícula.",
       "failures": [
         {
-          "label_en": "Stokes-to-electrostatic limit",
-          "label_es": "Límite electrostático fuera de Stokes",
-          "detail_en": "Pure geometric tortuosity omits electrostatic binding in charged mucin polymers.",
-          "detail_es": "La tortuosidad geométrica pura omite el atrapamiento electrostático en mucinas cargadas."
+          "label_en": "2D lattice & c_K = 1 assumptions",
+          "label_es": "Supuestos de red 2D y c_K = 1",
+          "detail_en": "Assuming c_K = 1 omits packing geometry (Jackson & James 1986), and 3D cubic percolation connects down to 0.3116 vs. 0.5927 in 2D.",
+          "detail_es": "Asumir c_K = 1 omite la geometría de empaque (Jackson y James 1986), y en 3D la percolación baja a 0.3116 frente a 0.5927 en 2D."
         }
       ],
       "territory": "analysis_dynamics",
@@ -1034,15 +1034,15 @@
       "title_es": "Prepublicación Kakeya 3D y Densidad de Ceros Guth–Maynard",
       "short_en": "Kakeya 30/13",
       "short_es": "Kakeya 30/13",
-      "summary_en": "Tracks Guth–Maynard's 30/13 zero-density advance (beating Ingham's 12/5) and Wang–Zahl's 3D Kakeya preprint while marking preprint status explicitly.",
-      "summary_es": "Registra el avance 30/13 de Guth–Maynard (mejor que 12/5 de Ingham) y la prepublicación Kakeya 3D de Wang–Zahl marcando explícitamente su estado.",
+      "summary_en": "Tracks Guth–Maynard's 30/13 zero-density bound (below Huxley's 12/5 and Ingham at σ = 3/4) beside Wang–Zahl's 3D Kakeya preprint.",
+      "summary_es": "Registra la cota 30/13 de Guth–Maynard (bajo 12/5 de Huxley e Ingham en σ = 3/4) junto a la prepublicación Kakeya 3D de Wang–Zahl.",
       "href": "math/m11/",
-      "primary_doi": "10.4007/annals.2015.182.1.9",
-      "source_ref": "Guth–Maynard (arXiv:2405.20552) · Wang–Zahl (arXiv:2502.17655)",
+      "primary_doi": "10.4007/annals.2026.203.2.6",
+      "source_ref": "Guth–Maynard (Annals 2026, arXiv:2405.20552) · Wang–Zahl (arXiv:2502.17655)",
       "checks": [
         {
           "type": "source_quote",
-          "ref": "Guth 2015 DOI 10.4007/annals.2015.182.1.9 + arXiv:2405.20552"
+          "ref": "Guth & Maynard 2026 DOI 10.4007/annals.2026.203.2.6 · Wang & Zahl arXiv:2502.17655"
         },
         {
           "type": "own_script",
@@ -1066,8 +1066,8 @@
         "scale_min": 1.9,
         "scale_max": 2.5,
         "closed": false,
-        "note_en": "Guth–Maynard lowered the leading exponent at σ = 3/4 from Ingham's 12/5 = 2.4000 to 30/13 ≈ 2.3077; the Density Hypothesis aims for 2.0.",
-        "note_es": "Guth–Maynard bajó el coeficiente en σ = 3/4 de 12/5 = 2.4000 (Ingham) a 30/13 ≈ 2.3077; la Hipótesis de Densidad apunta a 2.0."
+        "note_en": "At σ = 3/4, Guth–Maynard lowered the leading slope from Ingham/Huxley 12/5 = 2.4000 to 30/13 ≈ 2.3077; the Density Hypothesis aims for 2.0.",
+        "note_es": "En σ = 3/4, Guth–Maynard bajó la pendiente de 12/5 = 2.4000 (Ingham/Huxley) a 30/13 ≈ 2.3077; la Hipótesis de Densidad apunta a 2.0."
       },
       "boundary_poke": {
         "title_en": "Promote a preprint to PROVED_MEASURED",
@@ -1181,8 +1181,8 @@
       "summary_en": "Estimates logical qubit footprints (2d^2 physical qubits) needed to tackle strongly correlated nitrogenase chemistry below 1.0 kcal/mol.",
       "summary_es": "Estima la huella de qubits lógicos (2d^2 físicos) necesaria para abordar la química de nitrogenasa bajo 1.0 kcal/mol.",
       "href": "physics/p11/",
-      "primary_doi": "10.1103/PhysRevLett.100.013904",
-      "source_ref": "Haldane–Raghu / Fowler surface-code estimates",
+      "primary_doi": "10.1103/PhysRevA.86.032324",
+      "source_ref": "Fowler et al. (PRA 2012) surface-code estimates",
       "checks": [
         {
           "type": "own_script",
@@ -1190,7 +1190,7 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.1103/PhysRevLett.100.013904"
+          "ref": "DOI 10.1103/PhysRevA.86.032324"
         }
       ],
       "verifier_gap": {
@@ -1468,7 +1468,7 @@
       "summary_es": "El huso de Moser descartó 3 colores, de Grey asistido por SAT subió el piso a 5 y los mosaicos hexagonales fijan el techo en 7.",
       "href": "math/m17/",
       "primary_doi": "10.1007/s00454-019-00058-1",
-      "source_ref": "Moser · de Grey (2018) · Hexagonal Tiling",
+      "source_ref": "Exoo & Ismailescu (2019/2020) · Moser · de Grey (2018)",
       "checks": [
         {
           "type": "sat_checker",
@@ -1546,8 +1546,8 @@
       "summary_en": "Pairs an active $1,000 open question on the error term of h(N) ≈ √N with exact collision-free B₂ set checks and Lean 4 formalization targets.",
       "summary_es": "Une una pregunta abierta de $1,000 sobre el término de error de h(N) ≈ √N con verificación exacta sin colisiones y metas en Lean 4.",
       "href": "bounties/b01/",
-      "primary_doi": "10.4007/annals.2015.182.1.9",
-      "source_ref": "Erdős–Turán · Carter–Hunter–O'Bryant",
+      "primary_doi": "10.1112/jlms/s1-16.4.212",
+      "source_ref": "Erdős–Turán (1941) · Carter–Hunter–O'Bryant",
       "checks": [
         {
           "type": "evaluator_verified",
@@ -1555,7 +1555,7 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.4007/annals.2015.182.1.9"
+          "ref": "DOI 10.1112/jlms/s1-16.4.212"
         }
       ],
       "verifier_gap": {
@@ -1883,16 +1883,16 @@
       "summary_en": "Tabletop witness protocols test whether Newtonian coupling between two mesoscopic masses can generate entanglement or admits classical-hybrid models.",
       "summary_es": "Protocolos de mesa prueban si el acoplamiento gravitacional entre dos masas mesoscópicas genera entrelazamiento o admite híbridos clásicos.",
       "href": "timegravity/t05/",
-      "primary_doi": "10.1038/s41567-020-1008-4",
-      "source_ref": "Marletto–Vedral · Bose et al. · T.05",
+      "primary_doi": "10.1103/PhysRevLett.119.240401",
+      "source_ref": "Bose et al. (PRL 2017) · Marletto–Vedral (PRL 2017) · T.05",
       "checks": [
         {
           "type": "source_quote",
-          "ref": "DOI 10.1038/s41567-020-1008-4"
+          "ref": "DOI 10.1103/PhysRevLett.119.240401 · DOI 10.1103/PhysRevLett.119.240402"
         },
         {
           "type": "own_script",
-          "ref": "tools/check_timegravity_labels.py"
+          "ref": "skills/timegravity/t05/verify_t05_entanglement_channels.py"
         }
       ],
       "verifier_gap": {
@@ -1949,7 +1949,7 @@
       "summary_es": "Traza la frontera abierta entre teoremas blandos y memoria gravitacional, simetrías asintóticas y restricciones formales gauge.",
       "href": "timegravity/t13/",
       "primary_doi": "10.1016/j.cpc.2024.109457",
-      "source_ref": "Strominger (2016) · PhysLean · T.13",
+      "source_ref": "Tooby-Smith (2025, HepLean/PhysLean) · Strominger–Zhiboedov (2016) · T.13",
       "checks": [
         {
           "type": "source_quote",
@@ -2049,8 +2049,8 @@
         {
           "label_en": "Halász–Montgomery plateau",
           "label_es": "Meseta de Halász–Montgomery",
-          "detail_en": "Ingham's 12/5 exponent stood for decades before Guth–Maynard's 30/13 advance.",
-          "detail_es": "El exponente 12/5 de Ingham resistió décadas antes del avance 30/13 de Guth–Maynard."
+          "detail_en": "Ingham's 3/(2−σ) (12/5 at σ = 3/4) and Huxley's 12/5 stood for decades before Guth–Maynard's 30/13 advance.",
+          "detail_es": "Las cotas 3/(2−σ) de Ingham (12/5 en σ = 3/4) y 12/5 de Huxley resistieron décadas antes del 30/13 de Guth–Maynard."
         }
       ],
       "territory": "foundations_logic",
@@ -2603,13 +2603,17 @@
         {
           "type": "source_quote",
           "ref": "DOI 10.1002/andp.19203682202"
+        },
+        {
+          "type": "own_script",
+          "ref": "skills/math/m08/verify_m08_riemannian_color_geodesic.py"
         }
       ],
       "verifier_gap": {
         "search_signal": 34,
-        "checker_coverage": 22,
-        "note_en": "No executable solver script lives in the repo yet; published perceptual color metrics depart from strict Riemannian additivity at large intervals.",
-        "note_es": "Aún no existe un script verificador ejecutable en el repositorio; las métricas perceptuales se apartan de la aditividad riemanniana en pasos grandes."
+        "checker_coverage": 64,
+        "note_en": "An offline script checks 3D cone-response Weber–Fechner geodesics and 81-band metamer projection; large color steps depart from Riemannian additivity.",
+        "note_es": "Un script local revisa geodésicas 3D de Weber–Fechner y proyección metamérica de 81 bandas; los pasos grandes se apartan de la aditividad riemanniana."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -2618,19 +2622,19 @@
         "shallow_claim_en": "Linear interpolation in raw tristimulus space tracks constant perceived hue without curvature distortion.",
         "shallow_claim_es": "La interpolación lineal en espacio triestímulo conserva el tono percibido sin distorsión por curvatura.",
         "defect_kind": "metric-curvature mismatch",
-        "verifier_catches_en": "Large-interval perceptual tests violate Riemannian shortest-path additivity, leaving exact global color geometry open.",
-        "verifier_catches_es": "Las pruebas en intervalos amplios violan la aditividad riemanniana, dejando abierta la geometría global exacta.",
-        "cli_command": "python tools/check_frontier_atlas.py"
+        "verifier_catches_en": "verify_m08_riemannian_color_geodesic.py flags the +9.40° flat-chord hue shift against the 3D Weber–Fechner geodesic.",
+        "verifier_catches_es": "verify_m08_riemannian_color_geodesic.py detecta el desvío de tono de +9.40° de la cuerda plana frente a la geodésica 3D.",
+        "cli_command": "python skills/math/m08/verify_m08_riemannian_color_geodesic.py --planted-defect"
       },
       "waits_on": "MODEL",
       "barrier_en": "Perceptual diminishing returns at large color differences break strict Riemannian metric additivity across the full gamut.",
       "barrier_es": "Los rendimientos decrecientes en diferencias amplias de color rompen la aditividad métrica riemanniana estricta en todo el gamut.",
       "failures": [
         {
-          "label_en": "Illustrative figures, no repo solver",
-          "label_es": "Cifras ilustrativas, sin script en repo",
-          "detail_en": "Reference values in M.08 are fixed illustrative teaching figures without an independent executable verification harness yet.",
-          "detail_es": "Los valores de referencia en M.08 son cifras didácticas ilustrativas sin un verificador ejecutable independiente todavía."
+          "label_en": "Idealized 3D Weber–Fechner metric vs. large-step gamut",
+          "label_es": "Métrica 3D idealizada de Weber–Fechner frente a saltos amplios",
+          "detail_en": "The repo verifier checks 3D cone-response Weber–Fechner geodesics; Bujack et al. (2022) report non-Riemannian diminishing returns across large color intervals.",
+          "detail_es": "El verificador local revisa geodésicas 3D de Weber–Fechner; Bujack et al. (2022) reportan rendimientos no riemannianos en intervalos amplios."
         }
       ],
       "territory": "geometry_topology",
@@ -3049,7 +3053,7 @@
       "summary_es": "Examina la decoherencia ambiental y la selección de estados clásicos que apagan la interferencia fuera de la diagonal.",
       "href": "timegravity/t11/",
       "primary_doi": "10.1038/nature02276",
-      "source_ref": "Zurek (2003) · RMP / Hornberger et al. · Nature",
+      "source_ref": "Hackermüller et al. (Nature 2004) · Zurek (2009) · T.11",
       "checks": [
         {
           "type": "source_quote",

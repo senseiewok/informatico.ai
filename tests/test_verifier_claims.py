@@ -127,6 +127,36 @@ class VerifierClaimTests(unittest.TestCase):
         self.assertNotIn("hands you a live model, Python verifier, and AI SKILL.md", home)
         self.assertNotIn("hands you a live model, Python verifier, and AI SKILL.md", about)
 
+    def test_pillar_skill_frontmatter_roundtrips_without_yaml_truncation(self) -> None:
+        import json
+        import build_longform_folios as builder
+        from folios import FOLIOS_BY_PILLAR
+
+        try:
+            import yaml  # type: ignore
+        except ImportError:
+            yaml = None
+
+        for pillar, items in FOLIOS_BY_PILLAR.items():
+            for f in items:
+                slug = f["slug"]
+                expected = builder.decf_title(f["skill"]["description"])
+                md = (SKILLS / pillar / slug / "SKILL.md").read_text(encoding="utf-8")
+                fm = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+                self.assertIsNotNone(fm, f"{pillar}/{slug}: missing frontmatter")
+                desc_lines = [ln for ln in fm.group(1).splitlines() if ln.startswith("description:")]
+                self.assertEqual(len(desc_lines), 1, f"{pillar}/{slug}")
+                raw_val = desc_lines[0].split("description:", 1)[1].strip()
+                if raw_val.startswith('"') and raw_val.endswith('"'):
+                    parsed_val = json.loads(raw_val)
+                else:
+                    self.assertNotIn(": ", raw_val, f"{pillar}/{slug}: unquoted ': '")
+                    self.assertIsNone(re.search(r"(?:^|\s)#", raw_val), f"{pillar}/{slug}: unquoted '#'")
+                    parsed_val = raw_val
+                self.assertEqual(parsed_val, expected, f"{pillar}/{slug}")
+                if yaml is not None:
+                    self.assertEqual(yaml.safe_load(fm.group(1))["description"], expected, f"{pillar}/{slug}")
+
 
 if __name__ == "__main__":
     unittest.main()

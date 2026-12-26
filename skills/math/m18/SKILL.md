@@ -1,6 +1,6 @@
 ---
 name: planar-distinct-distances
-description: AI-agnostic skill for Erdős distinct distances in the plane: integer norms on square grids and clipped Eisenstein hexagons, Cauchy–Schwarz quadruple bounds, crossing-number density guards, and rational 3D rigid-motion line lifts.
+description: "AI-agnostic skill for Erdős distinct distances in the plane: integer norms on square grids and clipped Eisenstein hexagons, Cauchy–Schwarz quadruple bounds, crossing-number density guards, and rational 3D rigid-motion line lifts."
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

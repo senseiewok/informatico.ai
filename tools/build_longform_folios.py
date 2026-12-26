@@ -1179,8 +1179,8 @@ def render_folio_crossword_section(slug: str, folio_id: str) -> str:
         <div class="tp-puzzle-header-right">
           <span class="tp-cw-edition-badge" data-en="EN · INDEPENDENT ENGLISH EDITION (10×10)" data-es="ES-MX · EDICIÓN INDEPENDIENTE EN ESPAÑOL (10×10)">EN · INDEPENDENT ENGLISH EDITION (10×10)</span>
           <div class="tp-passport-bar" role="region" aria-label="Collector's Passport Crossword Progress">
-            <span class="tp-passport-count" data-en="0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sealed (EN: 0 · ES-MX: 0)" data-es="0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sellados (EN: 0 · ES-MX: 0)">0 / {sum(len(v) for v in NEW_FOLIOS.values())} Folios Sealed (EN: 0 · ES-MX: 0)</span>
-            <progress class="tp-passport-progress" max="{2 * sum(len(v) for v in NEW_FOLIOS.values())}" value="0" aria-label="Total bilingual crosswords solved across Informatico.ai"></progress>
+            <span class="tp-passport-count" data-en="0 / {len(FOLIO_PUZZLES)} Folios Sealed (EN: 0 · ES-MX: 0)" data-es="0 / {len(FOLIO_PUZZLES)} Folios Sellados (EN: 0 · ES-MX: 0)">0 / {len(FOLIO_PUZZLES)} Folios Sealed (EN: 0 · ES-MX: 0)</span>
+            <progress class="tp-passport-progress" max="{2 * len(FOLIO_PUZZLES)}" value="0" aria-label="Total bilingual crosswords solved across Informatico.ai"></progress>
           </div>
         </div>
       </div>
@@ -1866,9 +1866,22 @@ def _build_pillar_skill_and_verifier(pillar: str, folio: dict) -> tuple[str, str
         f"- https://doi.org/{primary_doi} (Scite report: https://scite.ai/reports/{primary_doi})\n" if primary_doi
         else "- See the source list in the essay.\n"
     )
+    _raw_desc = decf_title(skill["description"])
+    _yaml_reserved = {"true", "false", "null", "yes", "no", "on", "off", "~"}
+    _needs_yaml_quote = (
+        ": " in _raw_desc
+        or _raw_desc.endswith(":")
+        or bool(re.search(r"(?:^|\s)#", _raw_desc))
+        or "\n" in _raw_desc
+        or "\r" in _raw_desc
+        or _raw_desc != _raw_desc.strip()
+        or _raw_desc.strip().lower() in _yaml_reserved
+        or bool(_raw_desc and (_raw_desc[0] in "[{*&!|>%@`\"'" or _raw_desc.startswith(("- ", "? "))))
+    )
+    _yaml_desc = json.dumps(_raw_desc, ensure_ascii=False) if _needs_yaml_quote else _raw_desc
     skill_md = (
         f"---\nname: {skill['name']}\n"
-        f"description: {decf_title(skill['description'])}\n"
+        f"description: {_yaml_desc}\n"
         f"license: MIT\n"
         f"compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)\n"
         f"---\n# {decf_title(folio['title'])} (Folio {fid})\n\n"
@@ -2729,9 +2742,12 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             f'<span class="tp-contents-title" data-en="{esc(tg["title_en"])}" data-es="{esc(tg["title_es"])}">{esc(tg["title_en"])}</span></a></li>'
         )
     tg_items_html = "\n            ".join(tg_items)
+    _tg_valid = [tg for tg in TIMEGRAVITY_PAGES if tg is not None]
+    _tg_count = len(_tg_valid)
+    _tg_span = f"{_tg_valid[0]['code']}–{_tg_valid[-1]['code']}" if _tg_valid else "T.00–T.13"
     tg_series_html = f"""
           <section class="tp-contents-series" aria-label="Time and Gravity track pages">
-            <h3><a href="{_href(rel_res, 'timegravity/')}" data-en="Series · Time &amp; Gravity · 14 steps (T.00–T.13)" data-es="Serie · Tiempo y Gravedad · 14 pasos (T.00–T.13)">Series · Time &amp; Gravity · 14 steps (T.00–T.13)</a></h3>
+            <h3><a href="{_href(rel_res, 'timegravity/')}" data-en="Series · Time &amp; Gravity · {_tg_count} steps ({esc(_tg_span)})" data-es="Serie · Tiempo y Gravedad · {_tg_count} pasos ({esc(_tg_span)})">Series · Time &amp; Gravity · {_tg_count} steps ({esc(_tg_span)})</a></h3>
             <ol>
             {tg_items_html}
             </ol>
@@ -2838,11 +2854,17 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
         )
     essay_items_html = "\n            ".join(essay_items)
     total = sum(len(v) for v in catalog["pillars"].values())
+    _b_count = len(BOUNTY_FOLIOS)
+    _b_span = f"{BOUNTY_FOLIOS[0]['folio_id']}–{BOUNTY_FOLIOS[-1]['folio_id']}" if BOUNTY_FOLIOS else "B.01–B.06"
+    _x_count = len(TOOLCHAIN_FOLIOS)
+    _x_span = f"{TOOLCHAIN_FOLIOS[0]['folio_id']}–{TOOLCHAIN_FOLIOS[-1]['folio_id']}" if TOOLCHAIN_FOLIOS else "X.01–X.08"
+    _es_count = len(CROSS_SCALE_ESSAYS)
+    _es_span = f"{CROSS_SCALE_ESSAYS[0]['code']}–{CROSS_SCALE_ESSAYS[-1]['code']}" if CROSS_SCALE_ESSAYS else "ES.01–ES.23"
     return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
         <h2 id="tp-contents-title" tabindex="-1" autofocus data-en="Contents" data-es="Contenido">Contents</h2>
-        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, 6 bounties, {tools_total} tools &amp; {len(CROSS_SCALE_ESSAYS)} syntheses" aria-label="Search essays, bounties and tools">
+        <input id="tp-contents-search" class="tp-contents-search" type="search" autocomplete="off" placeholder="Search {total} essays, {_b_count} bounties, {tools_total} tools &amp; {_es_count} syntheses" aria-label="Search essays, bounties and tools">
         <button type="button" class="tp-tool-btn tp-contents-close" data-close-contents aria-label="Close contents" data-aria-en="Close contents" data-aria-es="Cerrar contenido" data-en="Close" data-es="Cerrar">Close</button>
       </div>
 {render_contents_sections(rel_res, active_pillar)}
@@ -2851,19 +2873,19 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
 {cols_html}
       </div>
       <section class="tp-contents-bounties" aria-label="Grand Challenge and Open-Problem Folios">
-        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)" data-es="Grandes Retos y Problemas Abiertos · 6 Folios Dedicados (B.01–B.06)">Grand Challenges &amp; Open Problems · 6 Dedicated Problem Folios (B.01–B.06)</a></h3>
+        <h3><a href="{_href(rel_res, 'bounties/')}" data-en="Grand Challenges &amp; Open Problems · {_b_count} Dedicated Problem Folios ({esc(_b_span)})" data-es="Grandes Retos y Problemas Abiertos · {_b_count} Folios Dedicados ({esc(_b_span)})">Grand Challenges &amp; Open Problems · {_b_count} Dedicated Problem Folios ({esc(_b_span)})</a></h3>
         <ol>
             {bounty_items_html}
         </ol>
       </section>
       <section class="tp-contents-bounties" aria-label="Tech and Tools Toolbox Folios">
-        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)" data-es="Tecnología y Herramientas · Caja de Herramientas 3D y CAD Abierto (X.01–X.08)">Tech &amp; Tools · The Toolbox · 8 Open 3D CAD &amp; Studio Folios (X.01–X.08)</a></h3>
+        <h3><a href="{_href(rel_res, 'toolchain/')}" data-en="Tech &amp; Tools · The Toolbox · {_x_count} Open 3D CAD &amp; Studio Folios ({esc(_x_span)})" data-es="Tecnología y Herramientas · {_x_count} Folios de Herramientas 3D y CAD ({esc(_x_span)})">Tech &amp; Tools · The Toolbox · {_x_count} Open 3D CAD &amp; Studio Folios ({esc(_x_span)})</a></h3>
         <ol>
             {tool_items_html}
         </ol>
       </section>{city_section_html}
       <section class="tp-contents-bounties" aria-label="Cross-Scale Featured Essays">
-        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)" data-es="Ensayos Destacados entre Escalas · 23 Síntesis Independientes (ES.01–ES.23)">Cross-Scale Featured Essays · 23 Standalone Syntheses (ES.01–ES.23)</a></h3>
+        <h3><a href="{_href(rel_res, 'essays/')}" data-en="Cross-Scale Featured Essays · {_es_count} Standalone Syntheses ({esc(_es_span)})" data-es="Ensayos Destacados entre Escalas · {_es_count} Síntesis Independientes ({esc(_es_span)})">Cross-Scale Featured Essays · {_es_count} Standalone Syntheses ({esc(_es_span)})</a></h3>
         <ol>
             {essay_items_html}
         </ol>
@@ -3244,14 +3266,14 @@ def render_frontier_atlas_callout(rel_res: str) -> str:
         _n_edges = len(_ad.get("edges", []))
         _n_quests = len(_ad.get("quests", []))
     except (OSError, json.JSONDecodeError):
-        _n_nodes, _n_edges, _n_quests = 43, 39, 5
+        _n_nodes, _n_edges, _n_quests = 47, 43, 5
     dek_en = (
-        f"Switch across Field Territories, Discovery × Applications, and Epistemic Elevation to trace "
-        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} grounded Math & Physics landmarks."
+        f"Explore Field Territories, Discovery × Applications, and Epistemic Elevation: "
+        f"{_n_edges} typed dependencies, Squeeze Bars, and {_n_quests} guided quests across {_n_nodes} Math & Physics landmarks and open frontiers."
     )
     dek_es = (
-        f"Alterna entre Territorios temáticos, Descubrimiento × Aplicaciones y Elevación epistémica para explorar "
-        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos de matemáticas y física."
+        f"Explora Territorios, Descubrimiento × Aplicaciones y Elevación epistémica: "
+        f"{_n_edges} dependencias tipadas, barras de acotación y {_n_quests} rutas guiadas en {_n_nodes} hitos y fronteras abiertas de matemáticas y física."
     )
     return f"""    <aside class="fa-hub-callout" aria-labelledby="fa-hub-callout-title">
       <div class="fa-hub-callout-copy">

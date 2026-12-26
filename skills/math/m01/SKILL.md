@@ -1,6 +1,6 @@
 ---
 name: formal-math-modularity
-description: AI-agnostic formal mathematics skill for Fermat exponent reduction, Taylor-Wiles modularity lifting (R=T), Shimura weight-2 cusp-space dimension dim S_2(Gamma_0(N)), and worst-case #3-SAT sparsification.
+description: "AI-agnostic formal mathematics skill for Fermat exponent reduction, Taylor-Wiles modularity lifting (R=T), Shimura weight-2 cusp-space dimension dim S_2(Gamma_0(N)), and worst-case #3-SAT sparsification."
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

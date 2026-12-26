@@ -1,6 +1,6 @@
 ---
 name: dynamic-relaxation-cable-net
-description: AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net: fictitious masses, an explicit update, a closed-form time-step limit from the largest eigenvalue, and a check against a direct solve. An explanation, not a design method.
+description: AI-agnostic skill for dynamic relaxation with kinetic damping on a cable net; fictitious masses, an explicit update, a closed-form time-step limit from the largest eigenvalue, and a check against a direct solve. An explanation, not a design method.
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---

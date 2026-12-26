@@ -1,6 +1,6 @@
 ---
 name: plane-chromatic-number
-description: AI-agnostic skill for Hadwiger–Nelson unit-distance bounds: Moser spindle and Golomb graph backtracking, 7-color hexagonal tiling boundary gaps, and separating ordinary χ(ℝ²) from measurable density bounds.
+description: "AI-agnostic skill for Hadwiger–Nelson unit-distance bounds: Moser spindle and Golomb graph backtracking, 7-color hexagonal tiling boundary gaps, and separating ordinary χ(ℝ²) from measurable density bounds."
 license: MIT
 compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI Codex, Ollama (Qwen 3.8 / Gemma 4)
 ---
