@@ -183,14 +183,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,800 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '3,080 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,800 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '3,080 WORDS',
     'parent_folios': ['M.03', 'M.06'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Combinatorial Packing & M.06 Graph Complexity Bounds',
     'scite': dict(_SCITE),

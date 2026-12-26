@@ -213,14 +213,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,750 WORDS',
+    'reading_time': '16 MIN READ',
+    'word_count': '3,970 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,750 WORDS',
+    'reading_time': '16 MIN READ',
+    'word_count': '3,970 WORDS',
     'parent_folios': ['E.05', 'E.07', 'E.14'],
     'lineage_mode': 'CONTINUATION · Continues E.05 Deep Piling, E.07 Bridge Dynamics & E.14 Rainfall Slope Mechanics',
     'scite': dict(_SCITE),
@@ -370,10 +370,9 @@ LONGFORM_DATA = {
             '(212.0 h), K_t clamps cleanly at 1.0000 for t_d = 240.0 h, holding y_s = y_s,SM,eq = 0.608 m while the base HEC-18 CSU equation sits 2.682× higher at 1.629 m.'
         ),
         (
-            'Experiment 3 (Incipient Live-Bed Peak at V_1 / V_c = 1.00 & 4-Lens Observatory): Raise Clear-Water Flow '
+            'Experiment 3 (Incipient Live-Bed Peak at V_1 / V_c = 1.00): Raise Clear-Water Flow '
             'Intensity to 1.00 (V_1 = V_c = 0.860 m/s, f_2 = 1.0000) at 24.0 h to inspect the clear-water equilibrium '
-            'ceiling (y_s,SM,eq = 2.587 m, t_e = 47.70 days, K_t = 0.7703, y_s = 1.993 m), then switch across the '
-            '4-Lens Observatory (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar).'
+            'ceiling (y_s,SM,eq = 2.587 m, t_e = 47.70 days, K_t = 0.7703, y_s = 1.993 m).'
         ),
     ],
     'act4_title': 'Act IV — Sustaining Infrastructure Under Unsteady Floods: Hydrograph Memory & Armored Beds',
@@ -562,7 +561,7 @@ ES_TRANSLATION = {
  'walkthrough_es': [
      'Experimento 1 (Inundación Repentina vs. Tormenta de Varios Días a V_1 / V_c = 0.85): Mantén la Intensidad del Flujo en Agua Clara en 0.85 (V_1 = 0.731 m/s, t_e = 42.09 días) y varía la Duración Máxima de la Inundación desde 2.0 h hasta 24.0 h y hasta 120.0 h. Observa cómo el factor de tiempo K_t sube de 0.4841 (y_s = 1.213 m) a 0.7254 (y_s = 1.817 m) y 0.8777 (y_s = 2.199 m), superando la línea estática de CSU (2.142 m) después de unos cuatro días, aunque todavía por debajo del equilibrio de S/M (2.505 m).',
      'Experimento 2 (Cruce Cerca del Umbral a V_1 / V_c = 0.45): Arrastra la Intensidad del Flujo en Agua Clara hacia abajo hasta 0.45 y varía la Duración Máxima de la Inundación hasta 240.0 h. Debido a que el tiempo de equilibrio se reduce a t_e = 8.83 días (212.0 h), K_t se limita limpiamente en 1.0000 para t_d = 240.0 h, manteniendo y_s = y_s,SM,eq = 0.608 m mientras que la ecuación base HEC-18 CSU se sitúa 2.682 veces más arriba, en 1.629 m.',
-     'Experimento 3 (Pico Incipiente de Lecho Activo a V_1 / V_c = 1.00 y Observatorio de 4 Lentes): Aumenta la Intensidad del Flujo en Agua Clara a 1.00 (V_1 = V_c = 0.860 m/s, f_2 = 1.0000) a las 24.0 h para inspeccionar el techo de equilibrio de agua clara (y_s,SM,eq = 2.587 m, t_e = 47.70 días, K_t = 0.7703, y_s = 1.993 m), y luego cambia a través del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar).',
+     'Experimento 3 (Pico Incipiente de Lecho Activo a V_1 / V_c = 1.00): Aumenta la Intensidad del Flujo en Agua Clara a 1.00 (V_1 = V_c = 0.860 m/s, f_2 = 1.0000) a las 24.0 h para inspeccionar el techo de equilibrio de agua clara (y_s,SM,eq = 2.587 m, t_e = 47.70 días, K_t = 0.7703, y_s = 1.993 m).',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Excavación del Vórtice en Herradura vs. Reloj de la Tormenta',

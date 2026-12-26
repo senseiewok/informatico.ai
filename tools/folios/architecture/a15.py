@@ -161,8 +161,8 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     # Counted from #tp-folio-mount <p> paragraphs on the built page (2026-12-18): ~5,275 words across 69 <p> paragraphs; 23 minutes at ~230 wpm.
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'scite': {
         'doi': '10.1016/0045-7825(74)90045-0',
         'fetched_on': '2026-11-28',
@@ -181,8 +181,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '23 MIN READ',
-    'word_count': '5,300 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,910 WORDS',
     'parent_folios': ['A.01', 'A.12', 'A.13'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces, A.12 Tensegrity Domes & A.13 Isler Shells',
     'scite': FOLIO['scite'],

@@ -231,8 +231,8 @@ FOLIO = {
     ),
     'volume': 1,
     'volume_code': 'VOL. 01',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,750 WORDS',
     'scite': {
         'doi': '10.1515/crll.1989.399.1',
         'fetched_on': '2026-12-22',
@@ -254,7 +254,7 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
+    'reading_time': '11 MIN READ',
     'act1_dropcap': (
         'In 1859, upon his election to the Berlin Academy of Sciences, Bernhard Riemann '
         'submitted an eight-page memoir on how many primes fall below a given magnitude. '
@@ -545,7 +545,7 @@ LONGFORM_DATA = {
             'that one paper, not this folio.'
         ),
     },
-    'word_count': '4,550 WORDS',
+    'word_count': '2,750 WORDS',
 }
 
 PLATE_CAPTION = {

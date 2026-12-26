@@ -205,13 +205,13 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     'reading_time': '16 MIN READ',
-    'word_count': '3,400 WORDS',
+    'word_count': '3,930 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
     'reading_time': '16 MIN READ',
-    'word_count': '3,400 WORDS',
+    'word_count': '3,930 WORDS',
     'parent_folios': ['M.13', 'M.14', 'M.15', 'M.16'],
     'lineage_mode': 'CONTINUATION · Extends M.13 Graph Capacity, M.14 Sphere Packing & M.15 Ramsey Bounds',
     'scite': _SCITE,

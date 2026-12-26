@@ -131,8 +131,8 @@ FOLIO = {'folio_id': 'E.11',
                         '1.1: no FE run or measurement backed the headline numbers.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '24 MIN READ',
- 'word_count': '5,350 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,500 WORDS',
  'scite': {'doi': '10.1007/s001580050176',
            'fetched_on': '2026-11-24',
            'citing_publications': 2786,
@@ -146,8 +146,8 @@ FOLIO = {'folio_id': 'E.11',
                       'statements) and no retraction notice. Citing publications count distinct '
                       'papers, not statement sums, and describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '24 MIN READ',
- 'word_count': '5,350 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,500 WORDS',
  'parent_folios': ['E.10', 'A.01'],
  'lineage_mode': 'CONTINUATION · Continues E.10 3DCP Additive Construction & A.01 Funicular Shell '
                  'Geometry',

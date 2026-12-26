@@ -227,14 +227,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,650 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,200 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
-    'word_count': '4,650 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,200 WORDS',
     'parent_folios': ['E.01', 'E.09', 'E.15', 'E.16'],
     'lineage_mode': 'CONTINUATION · Continues E.01 Porous Transport, E.09 Crack Mineralization, E.15 Concrete Fracture & E.16 Bridge Substructures',
     'scite': dict(_SCITE),

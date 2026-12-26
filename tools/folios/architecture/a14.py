@@ -180,8 +180,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,820 WORDS',
+    'reading_time': '13 MIN READ',
+    'word_count': '3,280 WORDS',
     'scite': {
         'doi': '10.14359/8024',
         'fetched_on': '2026-11-21',
@@ -199,8 +199,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,820 WORDS',
+    'reading_time': '13 MIN READ',
+    'word_count': '3,280 WORDS',
     'parent_folios': ['A.01', 'A.13'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces & A.13 Heinz Isler Thin Shells',
     'scite': FOLIO['scite'],

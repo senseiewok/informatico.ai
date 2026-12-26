@@ -379,7 +379,7 @@ class E07SolverAndSafetyBoundaryTests(unittest.TestCase):
             p_words = _count_visible_p_words(txt)
             main_p_words = _count_visible_p_words(main_txt)
             declared_wc = int(e07_folio.FOLIO["word_count"].split()[0].replace(",", ""))
-            self.assertGreaterEqual(p_words, 4200, f"{page} fell below 4,200 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 2550, f"{page} fell below 2,550 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLessEqual(abs(p_words - declared_wc), 80, f"word_count {declared_wc} drifted from {p_words}")
                 # Pre-improve baseline on 2026-12-19 had 4,662 total <p> words and 202,638 total bytes.

@@ -117,8 +117,8 @@ FOLIO = {'folio_id': 'A.09',
                         'needed ply ratios that were not stated, and nothing was measured.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,770 WORDS',
  'scite': {'doi': '10.1364/JOSA.11.000233',
            'fetched_on': '2026-11-24',
            'citing_publications': 2504,
@@ -132,8 +132,8 @@ FOLIO = {'folio_id': 'A.09',
                       'tallies: 48 supporting, 1,478 mentioning, 0 contrasting) and no retraction '
                       'notice. Counts describe that 1925 paper, not this wood model.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,770 WORDS',
  'parent_folios': ['A.02', 'E.04', 'A.08'],
  'lineage_mode': 'REFERENCE_COMPLETION · Completes A.02 Timber Gridshells, E.04 Moisture Sorption '
                  '& A.08 Zero-Energy Envelopes',

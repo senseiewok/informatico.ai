@@ -139,12 +139,12 @@ FOLIO = {'folio_id': 'M.08',
                         'wording is withdrawn; no measurement or independent check was run.)'}],
  'volume': 4,
  'volume_code': 'VOL. 04',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,100 WORDS',
+ 'reading_time': '9 MIN READ',
+ 'word_count': '2,320 WORDS',
  'scite': _SCITE}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,100 WORDS',
+LONGFORM_DATA = {'reading_time': '9 MIN READ',
+ 'word_count': '2,320 WORDS',
  'scite': _SCITE,
  'act1_title': "Act I — From Hermann Grassmann's Laws of Color Mixing to Erwin Schrödinger's "
                'Riemannian Color Metrics',

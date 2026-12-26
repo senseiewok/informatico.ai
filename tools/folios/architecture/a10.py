@@ -222,14 +222,14 @@ FOLIO = {
     ],
     'volume': 5,
     'volume_code': 'VOL. 05',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,640 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,640 WORDS',
     'parent_folios': ['A.04', 'A.03', 'M.05'],
     'lineage_mode': (
         'REFERENCE_COMPLETION · Completes A.04 High-Tech Exoskeletons, A.03 Daylighting & '

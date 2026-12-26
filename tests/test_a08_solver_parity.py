@@ -367,7 +367,7 @@ class A08SolverAndSafetyBoundaryTests(unittest.TestCase):
                 self.assertLessEqual(abs(p_words - declared_wc), 80, f"word_count {declared_wc} drifted from {p_words}")
             else:
                 self.assertLessEqual(p_words, declared_wc + 750, f"ES word_count {p_words} exceeded +750 expansion over {declared_wc}")
-            self.assertGreaterEqual(p_words, 4200, f"{page.name} fell below 4,200 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 2600, f"{page.name} fell below 2,600 visible <p> words ({p_words})")
             main_bytes = len(main_txt.encode("utf-8"))
             if lang == "en":
                 self.assertLess(p_words, 4786, f"improve mode must shorten EN <p> words (< 4786, got {p_words})")

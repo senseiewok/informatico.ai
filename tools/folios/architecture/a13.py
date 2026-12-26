@@ -168,8 +168,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,980 WORDS',
     'scite': {
         'doi': '10.1016/0141-0296(91)90050-M',
         'fetched_on': '2026-11-20',
@@ -190,8 +190,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
-    'word_count': '4,550 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '2,980 WORDS',
     'parent_folios': ['A.01', 'A.11'],
     'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Thrust Surfaces & A.11 3D Polyhedral Graphic Statics',
     'scite': FOLIO['scite'],

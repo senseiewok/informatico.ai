@@ -240,14 +240,14 @@ FOLIO = {
     ],
     'volume': 3,
     'volume_code': 'VOL. 03',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,400 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,400 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': dict(_SCITE_RECORD),
     'act1_title': (
         'Act I — From Käthe Seidel’s Reed Troughs to Separate Outdoor Wetland & Indoor Water Models'

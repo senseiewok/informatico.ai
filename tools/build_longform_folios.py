@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "tools"))
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
 from folios.build_shadow import build_shadow_attr  # noqa: E402
 from folios import (  # noqa: E402
-    FOLIO_3D_META,
     FOLIO_ES_TRANSLATIONS,
     FOLIOS_BY_PILLAR as NEW_FOLIOS,
     FRONTIER_DISCOVERY_DISPATCHES,
@@ -911,10 +910,6 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
             </div>
           </div>"""
 
-    surf_title, axes_hud = FOLIO_3D_META.get(
-        slug,
-        ("Multi-Lens Continuum & Proof Surface", "X: Primary State · Z: Secondary Coupling · Y: Governing Potential"),
-    )
     svg_block = f"""
           <div class="tp-svg-wrap" role="region" aria-label="2D Interactive Mechanism &amp; Governing Curve ({fid})">
             <div class="tp-plate-head">
@@ -928,21 +923,13 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>"""
 
     webgl_block = f"""
-          <div class="tp-webgl-wrap" role="region" aria-label="3D WebGL2 {esc(surf_title)} Observatory ({fid})">
+          <div class="tp-webgl-wrap" role="region" aria-label="Decorative 3D relief ({fid})" data-aria-en="Decorative 3D relief ({fid})" data-aria-es="Relieve 3D decorativo ({fid})">
             <div class="tp-plate-head">
-              <span>Plate {fid}-B · 3D {esc(surf_title)} (Drag to Orbit 360&deg;)</span>
-              <div class="tp-lens-bar" role="group" aria-label="Select 4-Lens Visualization Mode for Folio {fid}">
-                <button type="button" class="tp-lens-btn" data-lens-mode="0" aria-pressed="true">1 · 3D Surface</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="1" aria-pressed="false">2 · Phase Portraits</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="2" aria-pressed="false">3 · Kirchhoff Ribbon</button>
-                <button type="button" class="tp-lens-btn" data-lens-mode="3" aria-pressed="false">4 · Polar Radar</button>
-              </div>
+              <span data-en="Plate {fid}-B · Decorative 3D relief" data-es="Lámina {fid}-B · Relieve 3D decorativo">Plate {fid}-B · Decorative 3D relief</span>
+              <div class="tp-lens-bar" role="group" aria-label="3D view controls" data-aria-en="3D view controls" data-aria-es="Controles de la vista 3D"></div>
             </div>
-            <canvas class="tp-webgl-canvas" width="680" height="260" data-webgl-type="energy-landscape" data-folio-webgl="{esc(slug)}" data-pillar-webgl="{esc(pillar)}" aria-label="Interactive 3D WebGL2 {esc(surf_title)} for Folio {fid}"></canvas>
-            <svg class="tp-lens-svg" viewBox="0 0 680 230" role="img" aria-label="Interactive Multi-Lens Phase, Kirchhoff Alluvial, and Polar Radar Diagram for Folio {fid}" hidden></svg>
-            <div class="tp-stage-axis-hud" data-webgl-axis-hud="{esc(slug)}">
-              <span><strong>3D Surface Axes:</strong> {esc(axes_hud)}</span>
-            </div>
+            <canvas class="tp-webgl-canvas" width="680" height="260" data-webgl-type="energy-landscape" data-folio-webgl="{esc(slug)}" data-pillar-webgl="{esc(pillar)}" aria-label="Decorative 3D relief for Folio {fid}, not a plot of this page&#x27;s model" data-aria-en="Decorative 3D relief for Folio {fid}, not a plot of this page&#x27;s model" data-aria-es="Relieve 3D decorativo del Folio {fid}, no es una gráfica del modelo de esta página"></canvas>
+            <p class="tp-stage-axis-hud" data-relief-note="true" data-en="Decorative relief. Not a plot of this page&#x27;s model." data-es="Relieve decorativo. No es una gráfica del modelo de esta página.">Decorative relief. Not a plot of this page&#x27;s model.</p>
           </div>"""
 
     _plate_ver_name, _ = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
@@ -1000,8 +987,8 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
     return f"""{playground_html}
         <details class="tp-deep-lab-drawer" data-deep-lab-slug="{esc(slug)}">
           <summary class="tp-deep-lab-summary">
-            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel" data-es="Laboratorio Profundo · Observatorio Técnico, Deslizadores y Panel de 4 Lentes">Deep Lab · Technical Observatory, Sliders &amp; 4-Lens Instrument Panel</span>
-            <span class="tp-deep-lab-hint" data-en="For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry" data-es="Para ingeniería e investigación: esquema 2D, superficie 3D, retrato de fase, deslizadores y telemetría">For engineers &amp; researchers: 2D schematic, 3D surface, phase portrait, sliders &amp; live telemetry</span>
+            <span class="tp-deep-lab-title" data-en="Deep Lab · Technical Observatory &amp; Sliders" data-es="Laboratorio Profundo · Observatorio Técnico y Deslizadores">Deep Lab · Technical Observatory &amp; Sliders</span>
+            <span class="tp-deep-lab-hint" data-en="For engineers &amp; researchers: 2D schematic, sliders &amp; live telemetry" data-es="Para ingeniería e investigación: esquema 2D, deslizadores y telemetría">For engineers &amp; researchers: 2D schematic, sliders &amp; live telemetry</span>
           </summary>
           <div class="tp-deep-lab-body">
             {plate_div_html}
@@ -1021,10 +1008,7 @@ def get_folio_es_meta(slug: str, folio: dict, col: dict) -> dict:
         "why_es": base.get("why_es") or seo_es_desc or folio["subtitle"],
         "plain_es": base.get("plain_es", ""),
         "deep_es": base.get("deep_es", ""),
-        "bridge_es": base.get(
-            "bridge_es",
-            f"Este monográfico conecta el invariante {folio['governing_law']} ({col['bridge']}) con nuestros modelos de transporte, estructura y verificación formal para física multiescala.",
-        ),
+        "bridge_es": base.get("bridge_es", ""),
     })
     return out
 
@@ -1086,6 +1070,12 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
         else f"<strong>Plate {esc(fid)}-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III."
     )
 
+    # The caption was one shared sentence; it is printed only for a folio that rewrites it to fit.
+    caption_html = f"""
+          <figcaption class="tp-distill-caption">
+            {cap_html}
+          </figcaption>""" if lf.get("plain_spine") else ""
+
     return f"""        <figure class="tp-distill-figure" role="group" aria-label="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-en="Plate {esc(fid)}-D Visual Intuition Bridge" data-aria-es="Lámina {esc(fid)}-D · Puente de intuición visual">
           <div class="tp-distill-grid">
             <section class="tp-distill-card tp-distill-card--analogy">
@@ -1121,10 +1111,7 @@ def render_inline_distillation_svg(fid: str, slug: str, folio: dict, lf: dict, l
               </div>
             </section>
           </div>
-          <p class="tp-distill-foot">{foot_txt}</p>
-          <figcaption class="tp-distill-caption">
-            {cap_html}
-          </figcaption>
+          <p class="tp-distill-foot">{foot_txt}</p>{caption_html}
         </figure>"""
 
 
@@ -1270,81 +1257,31 @@ def render_multi_chapter_monograph_sections(
     lang: str = "en",
     es_meta: dict | None = None,
 ) -> tuple[str, str, str, str]:
-    """Build the Multi-Chapter Proof & Derivation Spine (Chapters I.1, II.1-II.4, III.2, IV.3) for Folio `fid`."""
+    """Build the Multi-Chapter Proof & Derivation Spine (Chapters I.1, II.1-II.4, III.2, IV.3) for Folio `fid`.
+
+    Every sentence printed here belongs to the folio: its own plain chapters (`plain_spine`), stages, rules,
+    side notes, readouts and bridge note. A chapter with nothing of its own is left out. Shared sentences that
+    only swap a name were removed on 2026-12-25; tests/test_no_template_filler.py keeps them out.
+    """
     es = lang == "es"
     gov_law = esc(folio["governing_law"])
     kernels_c = esc(decf_title(col.get("kernels", "")))
     bench_c = esc(decf_title(col.get("benchmarks", "")))
-    bridge_c = esc(decf(col.get("bridge", "")))
-    cf_bridge_c = linkify_citations(esc(decf(lf.get("cf_bridge", ""))))
-    bridge_es_c = linkify_citations(esc(decf((es_meta or {}).get("bridge_es", ""))))
-    cf_bridge_tail = f": {cf_bridge_c}" if cf_bridge_c else "."  # a folio may carry no bridge note
-    cf_bridge_tail_es = f": {bridge_es_c}" if bridge_es_c else (f": {cf_bridge_c}" if cf_bridge_c else ".")
+    bridge_note = decf(col.get("bridge", ""))
+    transfer_note = decf((es_meta or {}).get("bridge_es", "") if es else lf.get("cf_bridge", ""))
     doi_str = esc(scite.get("doi", ""))
-    scite_sum_c = esc(decf(scite.get("summary", "")))
     _ver_name, _ver_src = _existing_skill_verifier(ROOT / "skills" / pillar / slug)
     py_ver_rel = f"skills/{pillar}/{slug}/{_ver_name}" if _ver_name else ""
-    folio_title_disp = esc(decf_title((es_meta or {}).get("title_es") or folio["title"])) if es else esc(decf_title(folio["title"]))
-
-    chron = lf.get("chronology", [])
-    first_era = f"{chron[0][0]} ({decf(' — '.join(chron[0][1:]))})" if chron else ("análisis clásico fundacional" if es else "classical foundational analysis")
-    last_era = f"{chron[-1][0]} ({decf(' — '.join(chron[-1][1:]))})" if len(chron) > 1 else ("verificación formal contemporánea" if es else "contemporary formal verification")
-
-    sliders = folio.get("sliders", [])
-    slider_specs = []
-    for idx, s in enumerate(sliders, 1):
-        lbl = esc(decf_title(s.get("label", f"Parámetro {idx}" if es else f"Parameter {idx}")))
-        raw_unit = str(s.get("unit", ""))
-        s_min, s_max, s_val, s_step = s.get("min", 0), s.get("max", 1), s.get("value", 0), s.get("step", 0.1)
-        op_pt = esc(f"{raw_unit}{s_val}" if raw_unit.rstrip().endswith("=") else f"{s_val}{raw_unit}")
-        if es:
-            slider_specs.append(
-                f"el parámetro de control <code>P_{idx}</code> (<em>{lbl}</em>) en el intervalo admisible "
-                f"<code>[{s_min}, {s_max}]</code> con paso <code>&Delta; = {s_step}</code> y punto de referencia "
-                f"<code>{op_pt}</code>"
-            )
-        else:
-            slider_specs.append(
-                f"control parameter <code>P_{idx}</code> (<em>{lbl}</em>) spanning the admissible interval "
-                f"<code>[{s_min}, {s_max}]</code> with step resolution <code>&Delta; = {s_step}</code> and reference operating point "
-                f"<code>{op_pt}</code>"
-            )
-    sliders_prose = "; ".join(slider_specs) if slider_specs else ("coordenadas adimensionales del espacio de estados" if es else "dimensionless state-space coordinates")
-
-    # 1. Act I Sub-Chapter: § I.1 Classical Obstruction & Structural Boundary
-    if es:
-        act1_p1 = (
-            f"Toda ecuación duradera comienza con una pregunta humana: un ejercicio de curiosidad paciente ante una frontera que parecía opaca. "
-            f"Recorrer el arco intelectual del Folio <strong>{esc(fid)}</strong> desde su hito inicial en {linkify_citations(esc(first_era))} "
-            f"hasta su formulación moderna en {linkify_citations(esc(last_era))} muestra por qué las aproximaciones clásicas desacopladas se estancaban ante un límite analítico duro. "
-            f"Cada vez que se intentaba tratar la relación gobernante <code>{gov_law}</code> como una perturbación puramente local o linealizada, "
-            f"los términos acoplados entre los núcleos (<code>{kernels_c}</code>) amplificaban el error de truncamiento en lugar de amortiguarlo. "
-            f"Lo que durante décadas pareció una anomalía computacional o experimental era, en realidad, una frontera de fase incrustada en el propio dominio del operador."
-        )
-        act1_p2 = (
-            f"Superar ese estancamiento exigió pasar de ajustes empíricos aislados a una formulación de operador en varias etapas anclada en <code>{bench_c}</code>. "
-            f"En concreto, la trayectoria del sistema queda regida por {sliders_prose}. "
-            f"Dentro de este espacio de estados, toda demostración o diseño físico válido debe satisfacer simultáneamente leyes de conservación locales, "
-            f"condiciones de frontera globales y escalamiento asintótico estricto, preparando el terreno para la derivación formal en cuatro capítulos del Acto II."
-        )
-    else:
-        act1_p1 = (
-            f"Every enduring equation begins as a human question—an act of patient curiosity by investigators who refused to accept an opaque boundary as the final word. "
-            f"Tracing the intellectual arc of Folio <strong>{esc(fid)}</strong> from its earliest formulation in {linkify_citations(esc(first_era))} to its modern resolution in {linkify_citations(esc(last_era))} "
-            f"reveals why un-coupled classical approximations repeatedly stalled at a hard analytical barrier. Whenever investigators attempted to treat the governing relation <code>{gov_law}</code> "
-            f"as a purely local or linearized perturbation, higher-order coupling terms across the kernel triad (<code>{kernels_c}</code>) amplified truncation error rather than damping it. "
-            f"What appeared for decades to be an intractable computational or experimental pathology was, in reality, a structural phase boundary embedded in the operator domain itself."
-        )
-        act1_p2 = (
-            f"Resolving that impasse required shifting from ad-hoc empirical curve fitting to a rigorous, multi-stage operator formulation anchored in <code>{bench_c}</code>. "
-            f"Specifically, the system&rsquo;s trajectory is governed by {sliders_prose}. Within this state space, any valid proof or physical design must simultaneously satisfy local conservation laws, "
-            f"global boundary conditions, and strict asymptotic scaling—setting the stage for the four-chapter formal derivation in Act II."
-        )
-
     plain = (lf.get("plain_spine") or {}).get(lang)  # a folio may bring its own plain chapters
+
+    def para(text: str) -> str:
+        return f"<p>\n              {text}\n            </p>" if text else ""
+
+    # 1. Act I Sub-Chapter: § I.1, printed only for a folio with its own words
+    act1_subchapter_html = ""
     if plain:
         act1_p1, act1_p2 = (esc(p) for p in plain["i1"])
-    act1_subchapter_html = f"""
+        act1_subchapter_html = f"""
         <h3 id="ch-i-1-{esc(slug)}" data-en="&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary" data-es="&sect; I.1 &middot; Obstrucci&oacute;n Cl&aacute;sica y Frontera Estructural">&sect; I.1 &middot; Classical Obstruction &amp; Structural Boundary</h3>
         <p>
           {act1_p1}
@@ -1357,34 +1294,16 @@ def render_multi_chapter_monograph_sections(
     steps = (es_meta.get("steps_es") if (es and es_meta) else None) or folio.get("steps", [])
     rules_list = (es_meta.get("rules_es") if (es and es_meta) else None) or skill.get("rules", [])
     stage_cards = []
-    live_solver_ver = "" if folio.get("reference_only_verifier") else py_ver_rel
-    for idx, raw_step in enumerate(steps, 1):
+    stage_notes = plain["stage"] if plain else [""] * len(steps)
+    for idx, (raw_step, note) in enumerate(zip(steps, stage_notes, strict=True), 1):
         step_c = linkify_citations(esc(decf(raw_step)))
-        rule_idx = (idx - 1) % max(1, len(rules_list or ["Verify conservation and stability bounds."]))
-        matched_rule = linkify_citations(esc(decf((rules_list or ["Verify conservation and stability bounds."])[rule_idx])))
-        if es:
-            stage_cards.append(
-                f"""          <div class="tp-proof-stage-block">
+        note_html = f"\n            <p>{esc(note)}</p>" if note else ""
+        stage_cards.append(
+            f"""          <div class="tp-proof-stage-block">
             <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
-            <p><strong>Mecanismo formal de la etapa:</strong> {step_c}</p>
-            <p>
-              <strong>Acoplamiento del operador y clausura de invariantes:</strong> En la Etapa {idx} de la cadena de derivaci&oacute;n del Folio {esc(fid)}, el estado intermedio se proyecta directamente sobre la ley gobernante <code>{gov_law}</code> bajo el r&eacute;gimen de referencia <code>{bench_c}</code>. Para asegurar que el flujo deductivo o f&iacute;sico se conserve sin supuestos ocultos al avanzar desde la Etapa {idx} hacia la convergencia terminal, el operador de transici&oacute;n exige la restricci&oacute;n de verificaci&oacute;n complementaria: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
-            </p>
+            <p>{step_c}</p>{note_html}
           </div>"""
-            )
-        else:
-            stage_cards.append(
-                f"""          <div class="tp-proof-stage-block">
-            <h4><span data-en="Stage {idx} Derivation &amp; State Transition" data-es="Derivaci&oacute;n y Transici&oacute;n de Estado &middot; Etapa {idx}">Stage {idx} Derivation &amp; State Transition</span></h4>
-            <p><strong>Formal Stage Mechanism:</strong> {step_c}</p>
-            <p>
-              <strong>Operator Coupling &amp; Invariant Closure:</strong> At Stage {idx} of the Folio {esc(fid)} derivation chain, the intermediate state maps directly onto the governing law <code>{gov_law}</code> under benchmark regime <code>{bench_c}</code>. To ensure that deductive or physical flux is conserved without unverified hand-waving as the system advances from Stage {idx} toward terminal convergence, the transition operator enforces the companion verification constraint: <em>{matched_rule}</em> {_ii2_stage_tail(live_solver_ver, fid, lang)}
-            </p>
-          </div>"""
-            )
-    if plain:
-        stage_cards = [re.sub(r"<p>\s*<strong>(?:Operator Coupling|Acoplamiento del operador).*?</p>", lambda _m, note=note: f"<p>{esc(note)}</p>", card, count=1, flags=re.S)
-                       for card, note in zip(stage_cards, plain["stage"], strict=True)]
+        )
     stages_html = "\n".join(stage_cards)
 
     rules_items = []
@@ -1394,15 +1313,16 @@ def render_multi_chapter_monograph_sections(
         rules_items.append(
             f"""          <li>
             <strong>{inv_lbl}</strong> {rule_c}
-            {"" if plain else _stage_note(py_ver_rel, doi_str, lang)}
           </li>"""
         )
     rules_list_html = "\n".join(rules_items)
 
     sn1_kicker = esc(decf_title(folio.get("sidenote_1", {}).get("kicker", f"SIDENOTE {fid}-A")))
     sn2_kicker = esc(decf_title(sn2.get("kicker", f"SIDENOTE {fid}-B")))
-    sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
-    sn2_hdr = f"Acoplamiento secundario y frontera de r&eacute;gimen ({sn2_kicker}):" if es else f"Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):"
+    sn1_hdr, sn2_hdr = f"{sn1_kicker}:", f"{sn2_kicker}:"
+    if plain:  # the folio's own labels rename these two
+        sn1_hdr = f"Supresi&oacute;n contrafactual primaria ({sn1_kicker}):" if es else f"Primary Counterfactual Knockout ({sn1_kicker}):"
+        sn2_hdr = f"Acoplamiento secundario y frontera de r&eacute;gimen ({sn2_kicker}):" if es else f"Secondary Coupling &amp; Regime Boundary ({sn2_kicker}):"
     sn1_knockout_html = (  # omitted when a folio has no first side note
         f"""              <p>
                 <strong>{sn1_hdr}</strong> {linkify_citations(esc(sn1_body_c))}
@@ -1412,92 +1332,21 @@ def render_multi_chapter_monograph_sections(
         else ""
     )
 
-    if es:
-        if live_solver_ver:
-            ii1_lead_html = (
-                f"Para elevar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"de un resumen cualitativo a un tratado matem&aacute;tico y f&iacute;sico ejecutable, definimos primero "
-                f"la variedad exacta del espacio de estados sobre la que act&uacute;a el operador <code>{gov_law}</code>. "
-                f"Parametrizamos el estado del sistema mediante {sliders_prose}. Sobre este dominio acotado, los n&uacute;cleos acoplados "
-                f"(<code>{kernels_c}</code>) asignan a cada configuraci&oacute;n admisible un equilibrio determinista o punto fijo deductivo{_ii1_tail(py_ver_rel, lang)}."
-            )
-        else:
-            ii1_lead_html = (
-                f"Para enmarcar el Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"como una exposici&oacute;n matem&aacute;tica y f&iacute;sica estructurada, escribimos primero el dominio de estados "
-                f"donde se plantea la relaci&oacute;n <code>{gov_law}</code>. Los controles interactivos recorren {sliders_prose}. "
-                f"En esta caja de par&aacute;metros, las formulaciones citadas (<code>{kernels_c}</code>) fijan el balance gobernante y sus supuestos expl&iacute;citos"
-                f"{_ii1_tail(py_ver_rel, lang)}."
-            )
-        theorem_meta_html = (
-            f'<p class="tp-theorem-meta"><strong>N&uacute;cleos:</strong> {kernels_c} &middot; '
-            f'<strong>Referencias:</strong> {bench_c} &middot; '
-            f'<strong>Ancla primaria:</strong> <code>DOI {doi_str}</code></p>'
-        )
-        ii1_wellposed_html = (
-            f"De manera decisiva, la buena posici&oacute;n en el r&eacute;gimen <code>{bench_c}</code> exige que el operador gobernante "
-            f"preserve homogeneidad dimensional, no negatividad de funcionales de energ&iacute;a o entrop&iacute;a y monoton&iacute;a estricta a lo largo de la coordenada principal de reacci&oacute;n o demostraci&oacute;n. "
-            f"Cuando un modelo simplificado omite alguno de los t&eacute;rminos acoplados en <code>{gov_law}</code>, la aproximaci&oacute;n resultante viola la compatibilidad de frontera y diverge de la evidencia primaria revisada por pares (<code>{scite_sum_c}</code>)."
-        )
-        ii2_intro_html = (
-            f"En lugar de tratar <code>{gov_law}</code> como una caja negra opaca, descomponemos la demostraci&oacute;n y el mecanismo f&iacute;sico del Folio <strong>{esc(fid)}</strong> "
-            f"en cuatro etapas claras y verificables. Las herramientas cient&iacute;ficas serias no piden fe ciega; invitan a inspeccionar cada paso. "
-            f"Cada etapa representa una transformaci&oacute;n rigurosa del vector de estado, en correspondencia uno a uno con el selector de 4 etapas del Acto III{_ii2_tail(py_ver_rel, lang)}:"
-        )
-        ii3_close_html = (
-            f"En conjunto, los Invariantes <strong>{esc(fid)}-R1</strong> a <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
-            f"cierran el ciclo epist&eacute;mico entre la derivaci&oacute;n simb&oacute;lica y la ejecuci&oacute;n num&eacute;rica. {_ii3_gate(py_ver_rel, lang)}"
-        )
-        ii4_nec_html = (
-            f"<strong>Necesidad matem&aacute;tica y f&iacute;sica del operador completo:</strong> Poner a prueba un teorema o una ley f&iacute;sica suprimiendo su hip&oacute;tesis central "
-            f"es una de las formas m&aacute;s directas de construir intuici&oacute;n. Este an&aacute;lisis contrafactual muestra <em>por qu&eacute;</em> cada t&eacute;rmino acoplado en <code>{gov_law}</code> es indispensable: {_ii4_tail(live_solver_ver, lang)}"
-        )
-    else:
-        if live_solver_ver:
-            ii1_lead_html = (
-                f"To elevate Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"from a qualitative summary to an executable mathematical and physical treatise, we first define the exact "
-                f"state-space manifold on which the operator <code>{gov_law}</code> acts. Let the system state be parameterized by "
-                f"{sliders_prose}. Over this bounded domain, the coupled kernels (<code>{kernels_c}</code>) map every admissible "
-                f"input configuration to a unique, deterministic equilibrium or deductive fixed point{_ii1_tail(py_ver_rel, lang)}."
-            )
-        else:
-            ii1_lead_html = (
-                f"To frame Folio <strong>{esc(fid)}</strong> (<em>{folio_title_disp}</em>) "
-                f"as a structured mathematical and physical exposition, we first write the state-space domain on which the "
-                f"relation <code>{gov_law}</code> is posed. Let the display controls span {sliders_prose}. Across this parameter "
-                f"box, the cited formulations (<code>{kernels_c}</code>) frame the governing balance and its stated assumptions"
-                f"{_ii1_tail(py_ver_rel, lang)}."
-            )
-        theorem_meta_html = (
-            f'<p class="tp-theorem-meta"><strong>Kernels:</strong> {kernels_c} &middot; '
-            f'<strong>Benchmarks:</strong> {bench_c} &middot; '
-            f'<strong>Primary Anchor:</strong> <code>DOI {doi_str}</code></p>'
-        )
-        ii1_wellposed_html = (
-            f"Crucially, well-posedness across the <code>{bench_c}</code> regime requires that the governing operator preserve dimensional homogeneity, "
-            f"non-negativity of physical energy/entropy functionals, and strict monotony along the primary reaction or proof coordinate. "
-            f"Whenever a simplified model omits one of the coupled terms in <code>{gov_law}</code>, the resulting approximation violates boundary compatibility "
-            f"and diverges from the primary peer-reviewed evidence (<code>{scite_sum_c}</code>)."
-        )
-        ii2_intro_html = (
-            f"Rather than treating <code>{gov_law}</code> as an opaque black-box formula, we decompose the proof and physical mechanism of Folio <strong>{esc(fid)}</strong> "
-            f"into four clear, verifiable stages. True scientific tools do not ask for blind trust; they invite inspection. Each stage represents a rigorous transformation of the state vector—corresponding one-to-one with the 4-stage interactive stepper in Act III{_ii2_tail(py_ver_rel, lang)}:"
-        )
-        ii3_close_html = (
-            f"Together, Invariants <strong>{esc(fid)}-R1</strong> through <strong>{esc(fid)}-R{len(skill.get('rules', []))}</strong> "
-            f"close the epistemic loop between symbolic derivation and numerical execution. {_ii3_gate(py_ver_rel, lang)}"
-        )
-        ii4_nec_html = (
-            f"<strong>Mathematical &amp; Physical Necessity of the Full Operator:</strong> Testing a theorem or physical law by knocking out its core hypothesis is one of the sharpest ways a human mind builds intuition. "
-            f"This counterfactual analysis shows <em>why</em> every coupling term in <code>{gov_law}</code> is indispensable: {_ii4_tail(live_solver_ver, lang)}"
-        )
-
+    kernels_lbl, bench_lbl, anchor_lbl = (
+        ("N&uacute;cleos", "Referencias", "Ancla primaria") if es else ("Kernels", "Benchmarks", "Primary Anchor")
+    )
+    theorem_meta_html = (
+        f'<p class="tp-theorem-meta"><strong>{kernels_lbl}:</strong> {kernels_c} &middot; '
+        f'<strong>{bench_lbl}:</strong> {bench_c} &middot; '
+        f'<strong>{anchor_lbl}:</strong> <code>DOI {doi_str}</code></p>'
+    )
+    ii1_lead_html = ii1_wellposed_html = ii2_intro_html = ii3_close_html = ii4_nec_html = iii2_intro_html = ""
     ii3_intro_html = _ii3_intro(py_ver_rel, fid, skill.get("filename", "SKILL.md"), len(skill.get("rules", [])), lang)
     if plain:
         ii1_lead_html, ii1_wellposed_html = (esc(p) for p in plain["ii1"])
         ii2_intro_html, ii4_nec_html = esc(plain["ii2"]), plain["ii4"]
         ii3_intro_html, ii3_close_html = (esc(p) for p in plain["ii3"])
+        iii2_intro_html = esc(plain["iii2"])
 
     gov_law_block_html = _render_theorem_eq_and_gloss(slug, folio, gov_law_fallback=gov_law)
 
@@ -1510,19 +1359,13 @@ def render_multi_chapter_monograph_sections(
               {gov_law_block_html}
               {theorem_meta_html}
             </div>
-            <p>
-              {ii1_lead_html}
-            </p>
-            <p>
-              {ii1_wellposed_html}
-            </p>
+            {para(ii1_lead_html)}
+            {para(ii1_wellposed_html)}
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-2-{esc(slug)}">
             <h3 data-en="&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)" data-es="&sect; II.2 &middot; Descomposici&oacute;n Demostrativa y Mecanismo en Cuatro Etapas (Etapas 1&ndash;4)">&sect; II.2 &middot; Four-Stage Proof &amp; Mechanism Decomposition (Stages 1&ndash;4)</h3>
-            <p>
-              {ii2_intro_html}
-            </p>
+            {para(ii2_intro_html)}
 {stages_html}
           </article>
 
@@ -1534,9 +1377,7 @@ def render_multi_chapter_monograph_sections(
             <ol class="tp-invariant-list">
 {rules_list_html}
             </ol>
-            <p>
-              {ii3_close_html}
-            </p>
+            {para(ii3_close_html)}
           </article>
 
           <article class="tp-proof-chapter" id="ch-ii-4-{esc(slug)}">
@@ -1545,9 +1386,7 @@ def render_multi_chapter_monograph_sections(
 {sn1_knockout_html}              <p>
                 <strong>{sn2_hdr}</strong> {linkify_citations(esc(sn2_body_c))}
               </p>
-              <p>
-                {ii4_nec_html}
-              </p>
+              {para(ii4_nec_html)}
             </div>
           </article>
         </section>"""
@@ -1555,39 +1394,15 @@ def render_multi_chapter_monograph_sections(
     # 3. Act III Sub-Chapter: § III.2 Worked Numerical Verification & Reference Telemetry Benchmark
     readouts = folio.get("readouts", [])
     readout_rows = []
-    readout_prose_bits = []
     for ro in readouts:
         r_lbl = esc(decf_title(ro.get("label", "")))
         r_val = esc(decf(ro.get("value", "")))
         readout_rows.append(f'<tr><th scope="row">{r_lbl}</th><td><code>{r_val}</code></td>{_readout_source_cell(py_ver_rel)}</tr>')
-        if py_ver_rel:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'converge a' if es else 'converges to'} <code>{r_val}</code>")
-        else:
-            readout_prose_bits.append(f"<strong>{r_lbl}</strong> {'registra' if es else 'lists'} <code>{r_val}</code>")
     readouts_table_rows = "\n".join(readout_rows)
-    readouts_summary_prose = "; ".join(readout_prose_bits)
-
-    if es:
-        iii2_intro_html = (
-            f"Para verificar a mano o en un cuaderno independiente el observatorio interactivo superior, evaluamos la ley gobernante "
-            f"<code>{gov_law}</code> en la configuraci&oacute;n de referencia can&oacute;nica (<code>{bench_c}</code>). "
-            f"Sustituir {sliders_prose} en las ecuaciones acopladas de las Etapas 1&ndash;4 produce {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
-        )
-    else:
-        iii2_intro_html = (
-            f"To verify the interactive observatory above by hand or inside an independent computational notebook, we evaluate the governing law "
-            f"<code>{gov_law}</code> at the canonical benchmark configuration (<code>{bench_c}</code>). "
-            f"Substituting {sliders_prose} into the coupled Stage 1&ndash;4 equations yields {_iii2_values(py_ver_rel, lang)}: {readouts_summary_prose}."
-        )
-
-    if plain:
-        iii2_intro_html = esc(plain["iii2"])
     act3_worked_verification_html = f"""
         <section class="tp-worked-verification-chapter" id="ch-iii-2-{esc(slug)}" aria-labelledby="ch-iii-2-heading-{esc(slug)}">
           <h3 id="ch-iii-2-heading-{esc(slug)}" data-en="&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark" data-es="&sect; III.2 &middot; Verificaci&oacute;n Num&eacute;rica Paso a Paso y Telemetr&iacute;a de Referencia">&sect; III.2 &middot; Worked Numerical Verification &amp; Reference Telemetry Benchmark</h3>
-          <p>
-            {iii2_intro_html}
-          </p>
+          {para(iii2_intro_html)}
           <div class="tp-table-wrap">
             <table class="tp-table tp-telemetry-benchmark-table" aria-label="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-en="Reference numerical verification benchmark for Folio {esc(fid)}" data-aria-es="Tabla de verificación numérica de referencia para el Folio {esc(fid)}">
               <thead>
@@ -1612,41 +1427,18 @@ def render_multi_chapter_monograph_sections(
     latest_rev_summary = linkify_citations(esc(decf(revs[0].get("summary", "")))) if revs else ""
     latest_rev_opus = linkify_citations(esc(decf(revs[0].get("opus", "")))) if revs else ""
 
-    if es:
-        iv3_p1 = (
-            f"<strong>Isomorfismo estructural y matem&aacute;tico (<code>{bridge_c}</code>):</strong> Uno de los principios centrales de <em>Informatico.ai</em> "
-            f"es que los operadores gobernantes profundos trascienden las fronteras entre disciplinas. La estructura matem&aacute;tica exacta del Folio <strong>{esc(fid)}</strong> "
-            f"(<code>{gov_law}</code>) reaparece en sistemas acoplados multiescala{cf_bridge_tail_es}"
-        )
-        iv3_p2 = (
-            f"<strong>Edici&oacute;n viva y procedencia de revisiones (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
-            f"Al combinar derivaciones matem&aacute;ticas y f&iacute;sicas en varios cap&iacute;tulos con observatorios interactivos WebGL2/SVG y compa&ntilde;eros descargables <code>SKILL.md</code>, "
-            f"el Folio <strong>{esc(fid)}</strong> ofrece a ingenieros, matem&aacute;ticos, f&iacute;sicos y agentes de IA una pieza permanente y falsable para el descubrimiento abierto."
-        )
-    else:
-        iv3_p1 = (
-            f"<strong>Structural &amp; Mathematical Isomorphism (<code>{bridge_c}</code>):</strong> One of the defining principles of <em>Informatico.ai</em> "
-            f"is that deep governing operators transcend disciplinary silos. The exact mathematical structure of Folio <strong>{esc(fid)}</strong> "
-            f"(<code>{gov_law}</code>) reappears across coupled multiscale systems{cf_bridge_tail}"
-        )
-        iv3_p2 = (
-            f"<strong>Living Edition &amp; Revision Provenance (<code>{esc(folio.get('current_edition', 'REV 1.0'))}</code>):</strong> {latest_rev_summary} {latest_rev_opus} "
-            f"By pairing multi-chapter mathematical and physical derivations with interactive WebGL2/SVG observatories and downloadable <code>SKILL.md</code> companions, "
-            f"Folio <strong>{esc(fid)}</strong> equips engineers, mathematicians, physicists, and AI agents with a permanent, falsifiable building block for frontier discovery."
-        )
-
     if plain:
-        iv3_p1, iv3_p2 = plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")
+        iv3_paras = [plain["iv3"][0], plain["iv3"][1].replace("{rev}", f"{latest_rev_summary} {latest_rev_opus}")]
+    elif transfer_note and transfer_note not in bridge_note:
+        iv3_paras = [f"<strong>{esc(bridge_note)}:</strong> {linkify_citations(esc(transfer_note))}" if bridge_note else linkify_citations(esc(transfer_note))]
+    else:
+        iv3_paras = [esc(bridge_note)] if bridge_note else []
+    iv3_html = "\n          ".join(para(p) for p in iv3_paras)
     act4_transfer_html = f"""
         <section class="tp-transfer-chapter" id="ch-iv-3-{esc(slug)}" aria-labelledby="ch-iv-3-heading-{esc(slug)}">
           <h3 id="ch-iv-3-heading-{esc(slug)}" data-en="&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer" data-es="&sect; IV.3 &middot; Transferencia Interdisciplinaria de Sistemas y Continuo">&sect; IV.3 &middot; Cross-Disciplinary Continuum &amp; Systems Transfer</h3>
-          <p>
-            {iv3_p1}
-          </p>
-          <p>
-            {iv3_p2}
-          </p>
-        </section>"""
+          {iv3_html}
+        </section>""" if iv3_paras else ""
 
     chapters = (act1_subchapter_html, act2_proof_spine_html, act3_worked_verification_html, act4_transfer_html)
     if plain:
@@ -1678,58 +1470,6 @@ def _verifier_count() -> int:
     return len(list((ROOT / "skills").glob("*/*/verify_*.py")))
 
 
-def _ii1_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if not py_ver_rel:
-        return ""
-    if lang == "es":
-        return f" recalculado por <code>{esc(py_ver_rel)}</code>"
-    return f" recomputed by <code>{esc(py_ver_rel)}</code>"
-
-
-def _ii3_gate(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return "Si un cambio en el código viola estas cotas, el verificador falla."
-        return "Estas cotas se declaran para la persona lectora. Todavía no existe una compuerta automática que las verifique."
-    if py_ver_rel:
-        return "If a code edit violates these bounds, the verifier fails."
-    return "These bounds are stated for the reader. No automated gate enforces them yet."
-
-
-def _stage_note(py_ver_rel: str, doi_str: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return f"<span>Recalculado fuera de línea por <code>{esc(py_ver_rel)}</code>; ancla primaria <code>DOI {doi_str}</code>.</span>"
-        return (f"<span>Declarado en el ensayo; ancla primaria <code>DOI {doi_str}</code>. "
-                f"Aún no recalculado por un script en este repositorio.</span>")
-    if py_ver_rel:
-        return f"<span>Recomputed offline by <code>{esc(py_ver_rel)}</code>; primary anchor <code>DOI {doi_str}</code>.</span>"
-    return (f"<span>Stated in the essay; primary anchor <code>DOI {doi_str}</code>. "
-            f"Not yet recomputed by a script in this repository.</span>")
-
-
-def _ii2_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if not py_ver_rel:
-        return ""
-    if lang == "es":
-        return f" y con el verificador independiente en <code>{esc(py_ver_rel)}</code>"
-    return f" and the standalone verifier in <code>{esc(py_ver_rel)}</code>"
-
-
-def _ii2_stage_tail(py_ver_rel: str, fid: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return (f"Cada trayectoria numérica y proyección geométrica en la Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B "
-                    f"evalúa en tiempo real esta función de transferencia de etapa.")
-        return (f"La Lámina {esc(fid)}-A y la Lámina {esc(fid)}-B emparejan esta relación de etapa con los controles "
-                f"interactivos y cifras de referencia fijas.")
-    if py_ver_rel:
-        return (f"Every numerical trajectory and geometric projection in Plate {esc(fid)}-A and Plate {esc(fid)}-B "
-                f"below evaluates this exact stage transfer function in real time.")
-    return (f"Plate {esc(fid)}-A and Plate {esc(fid)}-B below pair this stage relation with the interactive "
-            f"controls and fixed reference figures.")
-
-
 _RULE_COUNT_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
 _RULE_COUNT_WORDS_ES = {1: "una", 2: "dos", 3: "tres", 4: "cuatro", 5: "cinco", 6: "seis"}
 
@@ -1756,32 +1496,10 @@ def _ii3_intro(py_ver_rel: str, fid: str, skill_filename: str, n_rules: int = 3,
             f"No script in this repository executes them yet:")
 
 
-def _ii4_tail(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        if py_ver_rel:
-            return ("Cuando se arrastra el parámetro de control primario hasta su frontera degenerada en el observatorio del Acto III, "
-                    "el término estabilizador desaparece, reproduciendo el colapso clásico predicho por la teoría y mostrando que el "
-                    "solucionador es un modelo computacional interactivo y no una animación estática.")
-        return ("En la frontera degenerada del intervalo de parámetros del Acto III, omitir ese término acoplado "
-                "recupera la ruptura clásica descrita en la literatura citada en lugar de un equilibrio interior.")
-    if py_ver_rel:
-        return ("When the primary control parameter is dragged to its degenerate boundary in the Act III observatory "
-                "below, the stabilizing restorative term vanishes, reproducing the classical collapse predicted by "
-                "theory and illustrating that our solver is an interactive computational model rather than a static animation.")
-    return ("At the degenerate boundary of the Act III parameter interval below, omitting that coupling term "
-            "recovers the classical breakdown described in the cited literature rather than an interior balance.")
-
-
 def _readout_source_cell(py_ver_rel: str) -> str:
     if py_ver_rel:
         return f'<td><code>{esc(py_ver_rel)}</code> &middot; <span data-en="recomputed" data-es="recalculado">recomputed</span></td>'
     return '<td data-en="Stated in the essay" data-es="Declarado en el ensayo">Stated in the essay</td>'
-
-
-def _iii2_values(py_ver_rel: str, lang: str = "en") -> str:
-    if lang == "es":
-        return "los valores de referencia recalculados por el verificador" if py_ver_rel else "los valores de referencia declarados en el ensayo"
-    return "the reference values recomputed by the verifier" if py_ver_rel else "the reference values stated in the essay"
 
 
 def _iii2_run(py_ver_rel: str, lang: str = "en") -> str:
@@ -1996,7 +1714,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           <img class="tp-editorial-img" src="{plate_src(rel_res + '/plates/', 'utopian-city-future')}" data-plate-slug="utopian-city-future" width="1280" height="720" alt="{esc(PLATE_ALTS['utopian-city-future'])}" loading="lazy" decoding="async">
           <figcaption class="tp-editorial-caption">
             <strong>Speculative Horizon &mdash; Imagining a Plug-In Exoskeleton Frame:</strong> Conceptual visualization imagining what Ron Herron&rsquo;s <em>Walking City</em> and Peter Cook&rsquo;s <em>Plug-In City</em> (Beslioglu 2014, <a class="tp-cite-link" href="https://doi.org/10.4995/vlc.2014.1829" target="_blank" rel="noopener noreferrer"><code>DOI 10.4995/vlc.2014.1829</code></a>) might look like as an exposed perimeter lattice with detachable service modules.
-            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A and Plate A.04-B below come from <code>tools/folios/architecture/a04.py</code>.</span>
+            <span class="tp-drawn-note"><strong>Visual Boundary:</strong> Artistic impression only (audited for zero baked-in text), not a measured or engineered structure; the lever balance and reference figures in Plate A.04-A below come from <code>tools/folios/architecture/a04.py</code>.</span>
           </figcaption>
         </figure>"""
 
@@ -2081,6 +1799,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         )
     )
 
+    timeline_no = "I.2" if act1_subchapter_html else "I.1"  # the timeline leads Act I when the folio has no § I.1
+
     try:
         from tools.law_glosses import resolve_law_gloss
     except ImportError:
@@ -2110,16 +1830,8 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         (f' data-audio-src="{rel_res}/audio/{esc(slug)}-en.mp3"' if has_en_audio else "")
         + (f' data-audio-src-es="{rel_res}/audio/{esc(slug)}-es.mp3"' if has_es_audio else "")
     )
-    es_gov_clause = (
-        f'Este monográfico interactivo verifica la ley gobernante <code>{esc(folio["governing_law"])}</code>.'
-        if py_filename
-        else f'Este monográfico educativo expone la relación gobernante <code>{esc(folio["governing_law"])}</code>.'
-    )
-    es_act3_clause = (
-        "permiten explorar los umbrales críticos directamente en el navegador."
-        if py_filename
-        else "permiten inspeccionar los controles y las cifras de referencia directamente en el navegador."
-    )
+    es_act3 = (lf.get("plain_spine") or {}).get("act3_es", "")  # a folio's own Act III summary, when it has one
+    es_act3_html = f"<p>{es_act3}</p>" if es_act3 else ""
     # A folio without a plate on disk (A.15, 2026-11-28) gets no lead figure, rather than a broken image
     # with a note calling it an AI-generated illustration.
     lead_figure_html = (
@@ -2129,7 +1841,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {esc(plate_caption_c)}
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en las Láminas deterministas {esc(fid)}-A y {esc(fid)}-B.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A and Plate {esc(fid)}-B below.</span>
+          <span class="tp-drawn-note" data-en="This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A below." data-es="Esta ilustración generada con IA imagina cómo se vería el concepto: es una impresión artística, no una estructura medida ni una especificación. La geometría exacta, las especificaciones y las ecuaciones gobernantes permanecen intactas sin interpretación artística en la Lámina determinista {esc(fid)}-A.">This AI-generated illustration is imagining what the concept would look like: an artistic impression, not a measured structure or specification. Exact geometry, specifications and governing equations are kept strictly intact with zero artistic interpretation in deterministic Plate {esc(fid)}-A below.</span>
         </details>
       </figcaption>
     </figure>"""
@@ -2197,7 +1909,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia de Fermat, recorrido de la solución e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa:</strong> {esc(hero_why_es)}</p>
+        <p><strong>Actos I y II — Historia de Fermat, recorrido de la solución e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} <strong>Por qué importa:</strong> {esc(hero_why_es)}</p>
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
@@ -2221,11 +1933,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <span><strong>Sinopsis Ejecutiva en Español · Folio {esc(fid)}</strong></span>
       </summary>
       <div class="tp-es-body">
-        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} {es_gov_clause} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
+        <p><strong>Actos I y II — Historia, ley gobernante e intuición cotidiana:</strong> <em>{esc(title_es_c)}</em> — {esc(sub_es_c)} <strong>Por qué importa en la vida real:</strong> {esc(why_es_c)}</p>
         {es_plain_html}
         {es_deep_html}
-        <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
+        {es_act3_html}
+        <p><em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
@@ -2260,7 +1972,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {act1_subchapter_html}
         {"" if is_law25 else pullquote_html}
 
-        <h3 data-en="&sect; I.2 &middot; Historical Turning Points" data-es="&sect; I.2 &middot; Momentos Hist&oacute;ricos Decisivos">&sect; I.2 &middot; Historical Turning Points</h3>
+        <h3 data-en="&sect; {timeline_no} &middot; Historical Turning Points" data-es="&sect; {timeline_no} &middot; Momentos Hist&oacute;ricos Decisivos">&sect; {timeline_no} &middot; Historical Turning Points</h3>
         <div class="tp-table-wrap">
           <table class="tp-table tp-chronology" aria-label="Historical chronology for Folio {esc(fid)}">
             <thead>

@@ -129,8 +129,8 @@ FOLIO = {'folio_id': 'M.09',
                         'wording is withdrawn; no independent check was run.)'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,550 WORDS',
+ 'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'scite': {'doi': '10.1007/s002110050002',
            'fetched_on': '2026-11-22',
            'citing_publications': 2137,
@@ -143,8 +143,8 @@ FOLIO = {'folio_id': 'M.09',
                       'mentioning, 0 contrasting citation statements) for Benamou & Brenier 2000 '
                       '(DOI 10.1007/s002110050002). Counts describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,550 WORDS',
+LONGFORM_DATA = {'reading_time': '10 MIN READ',
+ 'word_count': '2,610 WORDS',
  'parent_folios': ['M.04', 'M.07', 'M.08'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes M.04 PFR Entropic Distance, M.07 Pontryagin '
                  'Control & M.08 Riemannian Geodesics',

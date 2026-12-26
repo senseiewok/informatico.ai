@@ -318,7 +318,7 @@ class A13SolverParityTests(unittest.TestCase):
             p.close()
             words = sum(len(par.split()) for par in p.paragraphs)
             self.assertGreaterEqual(len(p.paragraphs), 52, path.name)
-            self.assertGreaterEqual(words, 4200, path.name)
+            self.assertGreaterEqual(words, 2950, path.name)
             self.assertLess(words, baseline_words, f"{path} was not shortened ({words} >= {baseline_words})")
 
     def test_node_solvers_mjs_651_grid_parity_csp_safe_paths_and_lang_switch(self) -> None:

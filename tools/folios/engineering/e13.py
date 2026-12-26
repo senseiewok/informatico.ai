@@ -197,14 +197,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,500 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,500 WORDS',
     'parent_folios': ['E.01', 'E.05'],
     'lineage_mode': 'CONTINUATION · Continues E.01 Porous Continuum & E.05 Terzaghi Effective Stress',
     'scite': dict(_SCITE),
@@ -366,9 +366,8 @@ LONGFORM_DATA = {
             '(above 0.60), reproducing the Zoback & Gorelick / Ellsworth sensitivity to critically stressed basement faults.'
         ),
         (
-            'Experiment 3 (Reverse-Faulting Regime k_0 > 1.0 & Overlays): Drag k_0 above 1.00 toward 1.20 to inspect '
-            'the thrust-faulting regime where σ_3 = min(σ_v, σ_h) switches to σ_v = 50.0 MPa, and toggle the 4-Lens '
-            'Observatory tabs (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar) to inspect parameter margins.'
+            'Experiment 3 (Reverse-Faulting Regime k_0 > 1.0): Drag k_0 above 1.00 toward 1.20 to inspect '
+            'the thrust-faulting regime where σ_3 = min(σ_v, σ_h) switches to σ_v = 50.0 MPa.'
         ),
     ],
     'act4_title': 'Act IV — Imagining Humanity\'s Future: Falsifiable Subsurface Screening & Open Geomechanics',
@@ -554,7 +553,7 @@ ES_TRANSLATION = {
  'walkthrough_es': [
      "Experimento 1 (Margen de almacenamiento sedimentario vs. sobrepresión Δp_inj): Mantén k_0 = 0.72 y varía Δp_inj desde 4.5 MPa hacia arriba, superando los 9.40 MPa. Observa cómo la tendencia al deslizamiento de la falla |τ|/σ'_n sube de 0.404 hasta pasar el umbral de μ_f = 0.60 en Δp_crit = 9.40 MPa, y luego entra en apertura tensil hidráulica (σ'_n ≤ 0) por encima de 19.50 MPa o σ_h − p = 0 en Δp_inj = 16.0 MPa.",
      'Experimento 2 (Basamento críticamente estresado k_0 = 0.60): Regresa Δp_inj a 4.5 MPa y arrastra k_0 hacia abajo de 0.72 a 0.60. Observa cómo Δp_crit colapsa de 9.40 MPa a 0.57 MPa y la tendencia al deslizamiento salta a 0.825 (por encima de 0.60), reproduciendo la sensibilidad de Zoback & Gorelick / Ellsworth a las fallas del basamento críticamente estresadas.',
-     'Experimento 3 (Régimen de falla inversa k_0 > 1.0 y superposiciones): Arrastra k_0 por encima de 1.00 hacia 1.20 para inspeccionar el régimen de falla inversa donde σ_3 = min(σ_v, σ_h) cambia a σ_v = 50.0 MPa, y cambia las pestañas del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar) para inspeccionar los márgenes de los parámetros.',
+     'Experimento 3 (Régimen de falla inversa k_0 > 1.0): Arrastra k_0 por encima de 1.00 hacia 1.20 para inspeccionar el régimen de falla inversa donde σ_3 = min(σ_v, σ_h) cambia a σ_v = 50.0 MPa.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Esponja de arenisca saturada y falla cerrada',

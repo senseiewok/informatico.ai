@@ -235,14 +235,14 @@ FOLIO = {
     'governing_law': 'FunSearch Cap Set (512 in F_3^8) · AlphaEvolve 48 products',
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,500 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,320 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,500 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,320 WORDS',
     'scite': _SCITE,
     'act1_dropcap': (
         'In 1970, Italian mathematician Giuseppe Pellegrino studied a deck-sized grid of '

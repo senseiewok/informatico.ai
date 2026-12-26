@@ -157,8 +157,8 @@ FOLIO = {
             'opus': 'Earlier verified wording withdrawn in REV 1.3.',
         },
     ],
-    'reading_time': '22 MIN READ',
-    'word_count': '3,960 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,210 WORDS',
     'scite': dict(_SCITE_RECORD),
     'volume': 1,
     'volume_code': 'VOL. 01',
@@ -227,7 +227,7 @@ _HUMAN_AI = (
 )
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
+    'reading_time': '9 MIN READ',
     'history_lead': _DROPCAP,
     'history_body': _ACT1_BODY,
     'pullquote': (
@@ -317,7 +317,7 @@ LONGFORM_DATA = {
         '          </svg>'
     ),
     'scite': dict(_SCITE_RECORD),
-    'word_count': '3,960 WORDS',
+    'word_count': '2,210 WORDS',
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': (
         'Timber builders apply the same weave to roof halls with short boards instead of giant tree trunks. '

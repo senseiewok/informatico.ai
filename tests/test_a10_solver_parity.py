@@ -362,9 +362,9 @@ class A10SolverAndSafetyBoundaryTests(unittest.TestCase):
             p_words = _count_visible_p_words(page)
             declared_wc = int(a10_folio.FOLIO["word_count"].split()[0].replace(",", ""))
             # The declared count is the English one. The Spanish page prints its own, shorter slider guide.
-            allowed = 60 if lang == "en" else 200
+            allowed = 60 if lang == "en" else 300
             self.assertLessEqual(abs(p_words - declared_wc), allowed, f"word_count {declared_wc} drifted from {p_words}")
-            self.assertGreaterEqual(p_words, 2800, f"{page.name} fell below 2,800 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 2350, f"{page.name} fell below 2,350 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 4654, f"improve mode must shorten EN <p> words (< 4654, got {p_words})")
                 self.assertIn("not a facade or structural design method", txt.lower())

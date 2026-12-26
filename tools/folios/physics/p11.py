@@ -110,8 +110,8 @@ FOLIO = {'folio_id': 'P.11',
                         'FeMoCo active-space QPE bounds.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '12 MIN READ',
+ 'word_count': '3,070 WORDS',
  'scite': {'doi': '10.1103/PhysRevA.86.032324',
            'fetched_on': '2026-11-08',
            'citing_publications': 4235,
@@ -126,8 +126,8 @@ FOLIO = {'folio_id': 'P.11',
                       'Löwdin quantum tunneling DOI 10.1103/revmodphys.35.724) extended to '
                       'fault-tolerant quantum stabilizers.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '3,070 WORDS',
  'parent_folios': ['P.05', 'P.10'],
  'lineage_mode': 'CONTINUATION · Continues P.05 WKB Quantum Tunneling & P.10 Topological Chern '
                  'Invariants',

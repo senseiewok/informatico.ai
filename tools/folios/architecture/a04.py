@@ -189,14 +189,14 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '21 MIN READ',
-    'word_count': '~4,530 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,410 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '21 MIN READ',
-    'word_count': '~4,530 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,410 WORDS',
     'scite': _SCITE_RECORD,
     'history_lead': (
         'In London in 1961, Peter Cook, David Greene, and Michael Webb published the first '

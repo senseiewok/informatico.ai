@@ -258,13 +258,13 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     'reading_time': '19 MIN READ',
-    'word_count': '3,950 WORDS',
+    'word_count': '4,750 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
     'reading_time': '19 MIN READ',
-    'word_count': '3,950 WORDS',
+    'word_count': '4,750 WORDS',
     'parent_folios': ['A.02', 'A.17', 'E.06'],
     'lineage_mode': (
         'CONTINUATION · Continues A.02 Reciprocal Timber Joinery, A.17 Elastic Timber Gridshells '

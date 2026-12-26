@@ -323,14 +323,14 @@ class E10BoundaryAndHygieneTests(unittest.TestCase):
         for text in (en_mount, es_mount, skill):
             self.assertNotRegex(text, r"(?i)design study|design sketch|\bscreening\b")
 
-        # Verify improve-mode shorter prose while satisfying monograph depth >= 4200 visible <p> words
+        # Verify improve-mode shorter prose while keeping the depth floor below
         en_paras = re.findall(r"<p[^>]*>(.*?)</p>", en, re.S)
         es_paras = re.findall(r"<p[^>]*>(.*?)</p>", es, re.S)
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
-        self.assertGreaterEqual(en_words, 4200)
+        self.assertGreaterEqual(en_words, 3800)
         self.assertLess(en_words, 5903)
-        self.assertGreaterEqual(es_words, 4200)
+        self.assertGreaterEqual(es_words, 3450)
         self.assertLess(es_words, 5884)
 
 

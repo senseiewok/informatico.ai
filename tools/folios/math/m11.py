@@ -244,14 +244,14 @@ FOLIO = {
     ],
     'volume': 6,
     'volume_code': 'VOL. 06',
-    'reading_time': '18 MIN READ',
-    'word_count': '4,200 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,470 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '18 MIN READ',
-    'word_count': '4,200 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,470 WORDS',
     'parent_folios': ['M.02', 'P.08'],
     'lineage_mode': 'CONTINUATION · Continues M.02 Riemann Zeta Zero-Density in Lean 4 & P.08 Wave Interference',
     'scite': _SCITE,

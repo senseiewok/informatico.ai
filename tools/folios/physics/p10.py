@@ -27,7 +27,7 @@ FOLIO = {'category_code': 'P',
  'parent_folios': ['E.03', 'A.05', 'A.08', 'P.08'],
  'pillar': 'physics',
  'primary_kernel': 'tools/physics_kernel.py',
- 'reading_time': '22 MIN READ',
+ 'reading_time': '12 MIN READ',
  'readouts': [{'label': 'Topological Chern Invariant', 'value': 'C = +1 (Topological Phase)'},
               {'label': 'Relative Bandgap (Δω / ω_0)', 'value': '14.2% (|m_T − m_P| Gap)'},
               {'label': 'Forward Defect Transmission', 'value': '99.8% (illustrative model)'},
@@ -111,10 +111,10 @@ FOLIO = {'category_code': 'P',
           'Backscatter-Free Chiral Edge Waveguides',
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'word_count': '4,650 WORDS'}
+ 'word_count': '2,940 WORDS'}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '2,940 WORDS',
  'parent_folios': ['E.03', 'A.05', 'A.08', 'P.08'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Synthesizes E.03/A.05 Acoustic Metamaterials & A.08/P.08 '
                  'Photonic Interference',

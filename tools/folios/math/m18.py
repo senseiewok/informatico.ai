@@ -256,14 +256,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '16 MIN READ',
-    'word_count': '3,500 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,300 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '16 MIN READ',
-    'word_count': '3,500 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,300 WORDS',
     'parent_folios': ['M.11', 'M.14', 'M.16', 'M.17'],
     'lineage_mode': 'CONTINUATION · Extends M.11 Polynomial Partitioning, M.14 Lattice Norms & M.17 Planar Distance Graphs',
     'scite': _SCITE,

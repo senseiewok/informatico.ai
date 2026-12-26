@@ -235,14 +235,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '24 MIN READ',
-    'word_count': '5,100 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,280 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '24 MIN READ',
-    'word_count': '5,100 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,280 WORDS',
     'parent_folios': ['M.03', 'M.04', 'M.15'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Cap Sets, M.04 Additive Entropy & M.15 Extremal Thresholds',
     'scite': dict(_SCITE),

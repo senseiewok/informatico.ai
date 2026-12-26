@@ -1,14 +1,11 @@
 /**
  * @file webgl-observatory.mjs
- * @description Zero-build WebGL2 4-Lens Continuum, Tectonic & Biophysical Surface Observatory
- * for the Informatico.ai 30-Folio Living Monograph Platform.
+ * @description Decorative WebGL2 relief beside each folio's Plate A. It is not a plot of the page's model, and the
+ * page says so under the canvas. The phase, ribbon and radar views were removed on 2026-12-25: they drew invented
+ * numbers under real-sounding axis names.
  *
- * Upgraded per Frontier Council Mandate:
- * 1. 30 Distinct 3D Geometries (`potentialSurface(vec2 xz)` branches for every Pillar 0..4 × Folio 0..5).
- * 2. Folio-differentiated mineral colormaps, grid scales, and camera perspectives.
- * 3. True Y-Up 3D Turntable Spherical Camera + 5-Step Binary Bisection Raymarcher.
- * 4. Folio-Specific Lens 3 (Noether-Kirchhoff 4-Stage Alluvial Ribbon reading the Folio's actual 4 stepper stages)
- *    and Lens 4 (6-Axis Polar Performance Radar reading the Folio's actual 2 sliders + 4 readout metrics).
+ * A Y-up turntable camera and a raymarcher draw one height field per folio (`potentialSurface`), with
+ * folio-specific colors, grid scales and starting angles.
  */
 
 const VERTEX_SHADER_SRC = `#version 300 es
@@ -34,7 +31,6 @@ uniform float u_bias;      // secondary folio slider driver (-60..+40)
 uniform float u_theme;     // 0.0 = Limestone Paper (light), 1.0 = Blueprint Plate (dark)
 uniform float u_pillar;    // 0 = engineering, 1 = architecture, 2 = physics, 3 = math, 4 = cf
 uniform float u_folio;     // 0..5 = folio index within pillar (e.g. e01=0 .. e06=5)
-uniform float u_mode;      // 0.0 = 3D Turntable Slab, 1.0 = 2D Phase-Space Streamlines
 uniform float u_zoom;      // camera radius (default 3.05)
 
 // Evaluate 30 distinct folio-specific 3D surfaces y = f(x, z) over domain (x, z) in [-1.15, 1.15]^2
@@ -362,37 +358,7 @@ void main() {
   vec3 colPrussian = mix(colLowL, vec3(0.50, 0.78, 1.0), u_theme);
   vec3 colGold = mix(vec3(0.76, 0.53, 0.12), vec3(0.98, 0.82, 0.36), u_theme);
 
-  // Lens Mode 1: 2D Symplectic Phase-Space Vector Field, Iso-Potential Contours & Advected Streamlines
-  if (u_mode > 0.5) {
-    vec2 p = coord * 1.55;
-    float pot = potentialSurface(p);
-    vec3 n = computeSurfaceNormal(p);
-    vec2 grad = vec2(-n.x, -n.z);
-    vec2 vel = vec2(grad.y, -grad.x) * 0.68 + grad * 0.32;
-
-    float contour = abs(fract(pot * (5.0 + 0.4 * u_folio)) - 0.5);
-    float contourLine = smoothstep(0.055, 0.0, contour);
-
-    float streamPhase = fract(dot(p, normalize(vel + vec2(0.001))) * 5.0 - u_time * 0.95);
-    float streamPulse = smoothstep(0.20, 0.0, abs(streamPhase - 0.5));
-
-    vec2 cell = fract(p * (5.5 + 0.35 * u_folio)) - 0.5;
-    float dotCore = smoothstep(0.13, 0.04, length(cell));
-
-    vec2 eqPos = vec2(0.45 * cos(u_time * 0.9 + u_folio), 0.35 * sin(u_time * 1.2 + u_pillar));
-    float eqGlow = smoothstep(0.14, 0.02, length(p - eqPos));
-
-    vec3 baseCol = mix(bgStone, colPrussian, 0.12);
-    vec3 fieldCol = mix(colMinium, colVerdigris, clamp(pot * 0.65 + 0.5, 0.0, 1.0));
-    vec3 outCol = mix(baseCol, fieldCol, 0.32 + 0.38 * streamPulse);
-    outCol = mix(outCol, colPrussian, contourLine * 0.55);
-    outCol = mix(outCol, colVerdigris, dotCore * 0.65);
-    outCol = mix(outCol, colGold, eqGlow * 0.92);
-    fragColor = vec4(outCol, 1.0);
-    return;
-  }
-
-  // Lens Mode 0: True Y-Up 3D Turntable Spherical Camera + Solid Slab Raymarcher
+  // True Y-Up 3D Turntable Spherical Camera + Solid Slab Raymarcher
   float pitch = clamp(u_rotation.x, 0.26, 1.28);
   float yaw = u_rotation.y;
   float camDist = clamp(u_zoom, 2.15, 4.40);
@@ -557,286 +523,6 @@ function createProgram(gl, vsSrc, fsSrc) {
   return program;
 }
 
-const SVG_NS = "http://www.w3.org/2000/svg";
-
-function svgEl(tag, attrs = {}, text = "") {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    el.setAttribute(k, String(v));
-  }
-  if (text) el.textContent = text;
-  return el;
-}
-
-const PILLAR_STAGE_LABELS = {
-  engineering: ["1. Surcharge / Head", "2. Pore / Yield Stress", "3. Shear Mobilization", "4. Resilient Pass"],
-  architecture: ["1. Applied Load q(x)", "2. Exoskeleton / Thrust", "3. Kern / Gerberette", "4. Adaptable Bay"],
-  physics: ["1. ATP Affinity Drive", "2. Allosteric Bridge", "3. Open Conductance", "4. Airway Hydration"],
-  math: ["1. Human Conjecture", "2. Galois / Sieve Map", "3. Taylor-Wiles Bridge", "4. Verified QED"],
-  cf: ["1. Genetic / Mucus Defect", "2. Allosteric / LNP Delivery", "3. Channel / Editing Rescue", "4. Clinical Clearance"],
-};
-
-const PILLAR_RADAR_AXES = {
-  engineering: ["Bearing FS", "Permeability κ", "Seismic Damping", "Ductility μ", "Serviceability", "Code Margin"],
-  architecture: ["Funicular Kern", "Buckling λ_cr", "Daylight UDI", "Sabine STI", "Shearing Pods", "Tectonic Stiffness"],
-  physics: ["ATP Coupling", "Open Prob P_o", "Kramers Rate", "Mucus Mesh ξ", "Ciliary Clearance", "Allosteric ΔΔG"],
-  math: ["Axiom Purity", "Lemma Conservation", "Bridge Speedup", "Zero Simplicity", "Word-RAM Bound", "Human+AI Guard"],
-  cf: ["Band C / Editing", "Open Prob P_o", "PCL Brush 7 μm", "Mucosal Slip", "NMD / Off-Target", "Registry Equity"],
-};
-
-function shortLabel(raw, maxLen = 22) {
-  const cleaned = String(raw || "")
-    .replace(/^\d+\s*\(/, "")
-    .replace(/\)$/, "")
-    .split("(")[0]
-    .trim();
-  return cleaned.length > maxLen ? `${cleaned.slice(0, maxLen - 1)}…` : cleaned;
-}
-
-function getFolioDynamicStages(plateRoot, pillarName) {
-  if (plateRoot) {
-    const btns = Array.from(plateRoot.querySelectorAll(".tp-step-btn"));
-    if (btns.length >= 4) {
-      return btns.slice(0, 4).map((b, i) => `${i + 1}. ${shortLabel(b.textContent, 19)}`);
-    }
-  }
-  return PILLAR_STAGE_LABELS[pillarName] || PILLAR_STAGE_LABELS.engineering;
-}
-
-function getFolioDynamicRadarAxes(plateRoot, pillarName) {
-  if (plateRoot) {
-    const readouts = Array.from(plateRoot.querySelectorAll(".tp-readout-k")).map((el) => shortLabel(el.textContent, 18));
-    const sliders = Array.from(plateRoot.querySelectorAll(".tp-control-group label span:first-child")).map((el) => shortLabel(el.textContent, 18));
-    const combined = [...readouts.slice(0, 4), ...sliders.slice(0, 2)].filter(Boolean);
-    if (combined.length === 6) return combined;
-  }
-  return PILLAR_RADAR_AXES[pillarName] || PILLAR_RADAR_AXES.engineering;
-}
-
-function getFolioReadoutSummary(plateRoot) {
-  if (!plateRoot) return [];
-  const boxes = Array.from(plateRoot.querySelectorAll(".tp-readout-box")).slice(0, 4);
-  return boxes.map((box) => {
-    const k = box.querySelector(".tp-readout-k")?.textContent?.trim() || "";
-    const v = box.querySelector(".tp-readout-v")?.textContent?.trim() || "";
-    return `${shortLabel(k, 16)}: ${shortLabel(v, 18)}`;
-  });
-}
-
-function renderMultiLensSvg(svg, mode, pillarName, affinity, bias, plateRoot = null, folioSlug = "e01") {
-  if (!svg) return;
-  while (svg.firstChild) svg.removeChild(svg.firstChild);
-
-  const aNorm = Math.max(0.08, Math.min(1.0, (affinity - 1.0) / 24.0));
-  const bNorm = Math.max(0.08, Math.min(1.0, (bias + 60.0) / 100.0));
-  const folioUpper = String(folioSlug || "e01").toUpperCase();
-
-  svg.appendChild(svgEl("title", {}, mode === 2
-    ? `Folio ${folioUpper} Noether-Kirchhoff 4-Stage Alluvial Conservation Ribbon`
-    : `Folio ${folioUpper} 6-Axis Polar Structural & Biophysical Performance Radar`));
-
-  if (mode === 2) {
-    // Lens 3: Folio-Specific 4-Stage Noether-Kirchhoff Conservation Ribbon
-    const stages = getFolioDynamicStages(plateRoot, pillarName);
-    const xCoords = [82, 250, 422, 592];
-    const ret1 = 1.0;
-    const ret2 = Math.max(0.32, Math.min(0.96, 0.52 + 0.42 * aNorm));
-    const ret3 = Math.max(0.24, Math.min(0.92, ret2 * (0.66 + 0.30 * bNorm)));
-    const ret4 = Math.max(0.18, Math.min(0.90, ret3 * (0.72 + 0.24 * aNorm)));
-    const retained = [ret1, ret2, ret3, ret4];
-    const baseH = 112;
-    const topY = 40;
-
-    for (let i = 0; i < 3; i++) {
-      const x0 = xCoords[i] + 18;
-      const x1 = xCoords[i + 1] - 18;
-      const cx = (x0 + x1) * 0.5;
-      const h0 = retained[i] * baseH;
-      const h1 = retained[i + 1] * baseH;
-      const y0Bot = topY + h0;
-      const y1Bot = topY + h1;
-
-      const dMain = `M ${x0} ${topY} C ${cx} ${topY}, ${cx} ${topY}, ${x1} ${topY} L ${x1} ${y1Bot.toFixed(1)} C ${cx} ${y1Bot.toFixed(1)}, ${cx} ${y0Bot.toFixed(1)}, ${x0} ${y0Bot.toFixed(1)} Z`;
-      svg.appendChild(svgEl("path", {
-        d: dMain,
-        fill: "var(--tp-verdigris)",
-        "fill-opacity": "0.30",
-        stroke: "var(--tp-verdigris)",
-        "stroke-width": "1.6",
-      }));
-
-      const yMid0 = topY + h0 * 0.5;
-      const yMid1 = topY + h1 * 0.5;
-      svg.appendChild(svgEl("path", {
-        d: `M ${x0} ${yMid0.toFixed(1)} C ${cx} ${yMid0.toFixed(1)}, ${cx} ${yMid1.toFixed(1)}, ${x1} ${yMid1.toFixed(1)}`,
-        fill: "none",
-        stroke: "var(--tp-verdigris)",
-        "stroke-width": "2.2",
-        "stroke-dasharray": "6 6",
-        class: "tp-svg-flow-line",
-      }));
-
-      const leakH = Math.max(4, h0 - h1);
-      const leakStartTop = y1Bot;
-      const leakStartBot = y0Bot;
-      const leakEndTop = 168;
-      const leakEndBot = Math.min(196, 168 + leakH + 6);
-      const dLeak = `M ${x0} ${leakStartTop.toFixed(1)} C ${cx} ${leakStartTop.toFixed(1)}, ${cx} ${leakEndTop}, ${x1 - 8} ${leakEndTop} L ${x1 - 8} ${leakEndBot.toFixed(1)} C ${cx} ${leakEndBot.toFixed(1)}, ${cx} ${leakStartBot.toFixed(1)}, ${x0} ${leakStartBot.toFixed(1)} Z`;
-      svg.appendChild(svgEl("path", {
-        d: dLeak,
-        fill: "var(--tp-minium)",
-        "fill-opacity": "0.22",
-        stroke: "var(--tp-minium)",
-        "stroke-width": "1.1",
-        "stroke-dasharray": "3,2",
-      }));
-    }
-
-    xCoords.forEach((x, idx) => {
-      const h = retained[idx] * baseH;
-      svg.appendChild(svgEl("rect", {
-        x: x - 16,
-        y: topY,
-        width: 32,
-        height: h.toFixed(1),
-        fill: idx === 3 ? "var(--tp-verdigris)" : "var(--tp-prussian)",
-        rx: "2",
-      }));
-      svg.appendChild(svgEl("text", {
-        x,
-        y: 24,
-        "text-anchor": "middle",
-        "font-size": "10",
-        "font-weight": "700",
-        fill: "currentColor",
-      }, stages[idx]));
-      svg.appendChild(svgEl("text", {
-        x,
-        y: topY + h + 15,
-        "text-anchor": "middle",
-        "font-size": "10",
-        fill: "var(--tp-prussian)",
-      }, `${(retained[idx] * 100).toFixed(1)}% flux`));
-    });
-
-    svg.appendChild(svgEl("text", {
-      x: 340,
-      y: 210,
-      "text-anchor": "middle",
-      "font-size": "10.5",
-      fill: "currentColor",
-    }, `Folio ${folioUpper} Conservation: J_in (100%) = J_transmitted (${(ret4 * 100).toFixed(1)}%) + Σ D_dissipated (${((1 - ret4) * 100).toFixed(1)}%)`));
-  } else {
-    // Lens 4: Folio-Specific 6-Axis Polar Structural & Biophysical Envelope Radar
-    const axes = getFolioDynamicRadarAxes(plateRoot, pillarName);
-    const liveReadouts = getFolioReadoutSummary(plateRoot);
-    const cx = 220;
-    const cy = 114;
-    const maxR = 76;
-
-    [0.35, 0.68, 1.0].forEach((frac, rIdx) => {
-      const pts = [];
-      for (let i = 0; i < 6; i++) {
-        const ang = -Math.PI / 2 + (i * Math.PI) / 3;
-        pts.push(`${(cx + Math.cos(ang) * maxR * frac).toFixed(1)},${(cy + Math.sin(ang) * maxR * frac).toFixed(1)}`);
-      }
-      svg.appendChild(svgEl("polygon", {
-        points: pts.join(" "),
-        fill: "none",
-        stroke: rIdx === 1 ? "var(--tp-minium)" : "currentColor",
-        "stroke-opacity": rIdx === 1 ? "0.55" : "0.22",
-        "stroke-dasharray": rIdx === 1 ? "4,3" : "none",
-        "stroke-width": rIdx === 1 ? "1.4" : "1",
-      }));
-    });
-
-    const seed = (parseInt(folioSlug.replace(/\D+/g, ""), 10) || 1) * 0.04;
-    const ratios = [
-      Math.min(0.98, 0.42 + 0.52 * aNorm + seed * 0.3),
-      Math.min(0.98, 0.38 + 0.54 * bNorm),
-      Math.min(0.98, 0.46 + 0.46 * (0.65 * aNorm + 0.35 * bNorm)),
-      Math.min(0.98, 0.36 + 0.56 * (0.35 * aNorm + 0.65 * bNorm)),
-      Math.min(0.98, 0.48 + 0.46 * aNorm),
-      Math.min(0.98, 0.40 + 0.52 * Math.sqrt(aNorm * bNorm)),
-    ];
-
-    const polyPts = [];
-    const vertexCoords = [];
-    for (let i = 0; i < 6; i++) {
-      const ang = -Math.PI / 2 + (i * Math.PI) / 3;
-      const xEdge = cx + Math.cos(ang) * maxR;
-      const yEdge = cy + Math.sin(ang) * maxR;
-      svg.appendChild(svgEl("line", {
-        x1: cx,
-        y1: cy,
-        x2: xEdge.toFixed(1),
-        y2: yEdge.toFixed(1),
-        stroke: "currentColor",
-        "stroke-opacity": "0.25",
-      }));
-
-      const lx = cx + Math.cos(ang) * (maxR + 20);
-      const ly = cy + Math.sin(ang) * (maxR + 13) + 3;
-      svg.appendChild(svgEl("text", {
-        x: lx.toFixed(1),
-        y: ly.toFixed(1),
-        "text-anchor": Math.abs(Math.cos(ang)) < 0.2 ? "middle" : (Math.cos(ang) > 0 ? "start" : "end"),
-        "font-size": "9.5",
-        "font-weight": "600",
-        fill: "currentColor",
-      }, axes[i]));
-
-      const rVal = Math.min(1.0, Math.max(0.22, ratios[i]));
-      const vx = cx + Math.cos(ang) * maxR * rVal;
-      const vy = cy + Math.sin(ang) * maxR * rVal;
-      polyPts.push(`${vx.toFixed(1)},${vy.toFixed(1)}`);
-      vertexCoords.push([vx, vy]);
-    }
-
-    svg.appendChild(svgEl("polygon", {
-      points: polyPts.join(" "),
-      fill: "var(--tp-verdigris)",
-      "fill-opacity": "0.28",
-      stroke: "var(--tp-verdigris)",
-      "stroke-width": "2.2",
-      class: "tp-svg-morph-target",
-    }));
-
-    vertexCoords.forEach(([vx, vy]) => {
-      svg.appendChild(svgEl("circle", {
-        cx: vx.toFixed(1),
-        cy: vy.toFixed(1),
-        r: "3.5",
-        fill: "var(--tp-prussian)",
-      }));
-    });
-
-    const avgScore = (ratios.reduce((a, b) => a + b, 0) / ratios.length) * 100;
-    svg.appendChild(svgEl("text", {
-      x: 410,
-      y: 44,
-      "font-size": "11",
-      "font-weight": "700",
-      fill: "var(--tp-prussian)",
-    }, `FOLIO ${folioUpper} · 6-AXIS ENVELOPE`));
-    svg.appendChild(svgEl("text", {
-      x: 410,
-      y: 64,
-      "font-size": "10",
-      fill: "currentColor",
-    }, `Composite Score: ${avgScore.toFixed(1)}% vs Benchmark (68%)`));
-    axes.forEach((ax, i) => {
-      const roLine = liveReadouts[i] ? `${liveReadouts[i]} (${(ratios[i] * 100).toFixed(0)}%)` : `${ax}: ${(ratios[i] * 100).toFixed(0)}%`;
-      svg.appendChild(svgEl("text", {
-        x: 410,
-        y: 88 + i * 18,
-        "font-size": "9.8",
-        fill: "currentColor",
-      }, `· ${roLine}`));
-    });
-  }
-}
-
 export function initPlateWebGL(scope = document) {
   const canvases = scope.querySelectorAll(".tp-webgl-canvas");
   canvases.forEach((canvas) => {
@@ -845,8 +531,6 @@ export function initPlateWebGL(scope = document) {
 
     const wrap = canvas.closest(".tp-webgl-wrap");
     const plateRoot = canvas.closest(".tp-plate") || scope;
-    const lensSvg = wrap ? wrap.querySelector(".tp-lens-svg") : null;
-    const lensBtns = wrap ? wrap.querySelectorAll(".tp-lens-btn[data-lens-mode]") : [];
     const pillarAttr = (canvas.getAttribute("data-pillar-webgl") || "engineering").toLowerCase();
     const folioAttr = (canvas.getAttribute("data-folio-webgl") || "e01").toLowerCase();
     const folioCap = pillarAttr === "math" ? 15 : 13;   // index 15 is the M.16 surface; other pillars keep their last view
@@ -857,7 +541,6 @@ export function initPlateWebGL(scope = document) {
       : pillarAttr === "math" ? 3.0
       : 4.0;
 
-    let currentMode = 0; // 0 = 3D Turntable Slab, 1 = Phase Portraits, 2 = Kirchhoff Alluvial, 3 = Polar Radar
     const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let isSpinPaused = prefersReducedMotion;
 
@@ -921,60 +604,9 @@ export function initPlateWebGL(scope = document) {
       return -60.0 + n1 * 100.0;
     }
 
-    function refreshSvgLensIfActive() {
-      if (currentMode >= 2 && lensSvg) {
-        renderMultiLensSvg(lensSvg, currentMode, pillarAttr, getAffinity(), getBias(), plateRoot, folioAttr);
-      }
-    }
-
-    lensBtns.forEach((btn) => {
-      if (btn.dataset.bound === "true") return;
-      btn.dataset.bound = "true";
-      btn.addEventListener("click", () => {
-        currentMode = parseInt(btn.getAttribute("data-lens-mode") || "0", 10) || 0;
-        lensBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        if (currentMode <= 1) {
-          canvas.hidden = false;
-          canvas.removeAttribute("hidden");
-          canvas.style.display = "block";
-          if (lensSvg) {
-            lensSvg.hidden = true;
-            lensSvg.setAttribute("hidden", "");
-            lensSvg.style.display = "none";
-          }
-        } else {
-          canvas.hidden = true;
-          canvas.setAttribute("hidden", "");
-          canvas.style.display = "none";
-          if (lensSvg) {
-            lensSvg.hidden = false;
-            lensSvg.removeAttribute("hidden");
-            lensSvg.style.display = "block";
-            renderMultiLensSvg(lensSvg, currentMode, pillarAttr, getAffinity(), getBias(), plateRoot, folioAttr);
-            if (!prefersReducedMotion && lensSvg.animate) {
-              lensSvg.animate(
-                [{ opacity: 0.35, transform: "scale(0.985)" }, { opacity: 1, transform: "scale(1)" }],
-                { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-              );
-            }
-          }
-        }
-      });
-    });
-
-    plateRoot.querySelectorAll('input[type="range"]').forEach((slider) => {
-      slider.addEventListener("input", refreshSvgLensIfActive);
-    });
-
     let gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
     if (!gl) {
-      console.warn("[webgl-observatory] WebGL2 not supported, falling back to SVG lens.");
-      if (lensSvg) {
-        canvas.hidden = true;
-        lensSvg.hidden = false;
-        currentMode = 2;
-        renderMultiLensSvg(lensSvg, 2, pillarAttr, getAffinity(), getBias(), plateRoot, folioAttr);
-      }
+      if (wrap) wrap.remove(); // decoration only: without WebGL2 there is nothing to show
       return;
     }
 
@@ -1005,7 +637,6 @@ export function initPlateWebGL(scope = document) {
     let uThemeLoc = gl.getUniformLocation(program, "u_theme");
     let uPillarLoc = gl.getUniformLocation(program, "u_pillar");
     let uFolioLoc = gl.getUniformLocation(program, "u_folio");
-    let uModeLoc = gl.getUniformLocation(program, "u_mode");
     let uZoomLoc = gl.getUniformLocation(program, "u_zoom");
 
     let isDragging = false;
@@ -1088,7 +719,6 @@ export function initPlateWebGL(scope = document) {
     }
 
     function drawCurrentFrame() {
-      if (currentMode > 1) return;
       resize();
       gl.useProgram(program);
 
@@ -1104,7 +734,6 @@ export function initPlateWebGL(scope = document) {
       gl.uniform1f(uThemeLoc, getTheme());
       if (uPillarLoc !== null) gl.uniform1f(uPillarLoc, pillarIndex);
       if (uFolioLoc !== null) gl.uniform1f(uFolioLoc, folioNum);
-      if (uModeLoc !== null) gl.uniform1f(uModeLoc, currentMode === 1 ? 1.0 : 0.0);
       if (uZoomLoc !== null) gl.uniform1f(uZoomLoc, camZoom);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1130,7 +759,7 @@ export function initPlateWebGL(scope = document) {
     }
 
     const syncViewportAndTheme = () => {
-      if (currentMode <= 1 && canvas.clientWidth > 0 && canvas.clientHeight > 0) {
+      if (canvas.clientWidth > 0 && canvas.clientHeight > 0) {
         drawCurrentFrame();
         if (isIntersecting && !animId) {
           lastNow = performance.now();
@@ -1190,7 +819,6 @@ export function initPlateWebGL(scope = document) {
       uThemeLoc = gl.getUniformLocation(program, "u_theme");
       uPillarLoc = gl.getUniformLocation(program, "u_pillar");
       uFolioLoc = gl.getUniformLocation(program, "u_folio");
-      uModeLoc = gl.getUniformLocation(program, "u_mode");
       uZoomLoc = gl.getUniformLocation(program, "u_zoom");
       if (isIntersecting) {
         lastNow = performance.now();

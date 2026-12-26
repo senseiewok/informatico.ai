@@ -273,14 +273,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,200 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '17 MIN READ',
+    'word_count': '4,200 WORDS',
     'parent_folios': ['A.02', 'A.09', 'A.13', 'A.16'],
     'lineage_mode': (
         'CONTINUATION · Continues A.02 Reciprocal Timber Gridshells, A.09 Bending-Active Timber, '

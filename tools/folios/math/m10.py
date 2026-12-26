@@ -149,8 +149,8 @@ FOLIO = {'folio_id': 'M.10',
                         'throat threshold is a synthetic model value.)'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,400 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,670 WORDS',
  'scite': {'doi': '10.1007/s00454-002-2885-2',
            'fetched_on': '2026-11-24',
            'citing_publications': 2459,
@@ -164,8 +164,8 @@ FOLIO = {'folio_id': 'M.10',
                       'Edelsbrunner, Letscher & Zomorodian 2002 (DOI '
                       '10.1007/s00454-002-2885-2). Counts describe that paper, not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,400 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,670 WORDS',
  'parent_folios': ['E.01', 'P.03', 'M.05'],
  'lineage_mode': 'TRIAD_SYNTHESIS · Completes the Circle to E.01 Percolation, P.03 Mucin '
                  'Meshes & M.05 Simplicial Geometry',

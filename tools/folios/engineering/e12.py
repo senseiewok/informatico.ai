@@ -208,14 +208,14 @@ FOLIO = {
     ],
     'volume': 6,
     'volume_code': 'VOL. 06',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,560 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,780 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,560 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,780 WORDS',
     'parent_folios': ['E.06', 'P.02', 'M.07'],
     'lineage_mode': (
         'SYNTHESIS · Synthesizes E.06 Infrastructure Resilience, P.02 Kuramoto Synchronization '

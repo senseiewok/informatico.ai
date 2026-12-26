@@ -264,14 +264,14 @@ FOLIO = {
     'governing_law_latex': r"a^p + b^p = c^p \;(p \ge 3) \;\Longrightarrow\; R_{\mathbb{Q}} \cong \mathbb{T}_{\mathbb{Q}}, \\ \dim\,S_2(\Gamma_0(2)) = 0",
     'volume': 1,
     'volume_code': 'VOL. 01',
-    'reading_time': '19 MIN READ',
-    'word_count': '4,350 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '3,100 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '4,350 WORDS',
+    'reading_time': '12 MIN READ',
+    'word_count': '3,100 WORDS',
     'why_it_matters': (
         'In this folio\'s metaphor, Taylor–Wiles patching acts like temporary algebraic '
         'scaffolding across a deformation gap, while Shimura\'s genus formula shows why '

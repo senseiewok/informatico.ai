@@ -140,8 +140,8 @@ FOLIO = {
             'opus': "Cross-model check of the model text (Gemini 4 Argon + Qwen 3.8 27B). Its earlier 'verified' wording is withdrawn in REV 1.3.",
         },
     ],
-    'reading_time': '22 MIN READ',
-    'word_count': '4,650 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,670 WORDS',
     'scite': {
         'doi': '10.1016/j.enbuild.2006.03.013',
         'fetched_on': '2026-11-08',
@@ -217,7 +217,7 @@ _ACT2_INTUITION = (
 )
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
+    'reading_time': '11 MIN READ',
     'history_lead': _ACT1_DROPCAP,
     'history_body': _ACT1_BODY,
     'pullquote': (
@@ -293,7 +293,7 @@ LONGFORM_DATA = {
         '          </svg>'
     ),
     'scite': FOLIO['scite'],
-    'word_count': '4,650 WORDS',
+    'word_count': '2,670 WORDS',
     'act1_dropcap': _ACT1_DROPCAP,
     'act1_plain_bridge': (
         'Summer sun turns a parked car into an oven. Clear glass welcomes daylight indoors, yet it traps solar warmth '

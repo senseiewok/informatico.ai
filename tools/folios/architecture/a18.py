@@ -274,14 +274,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,950 WORDS',
+    'reading_time': '20 MIN READ',
+    'word_count': '4,990 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,950 WORDS',
+    'reading_time': '20 MIN READ',
+    'word_count': '4,990 WORDS',
     'parent_folios': ['A.03', 'A.07', 'A.08', 'A.12'],
     'lineage_mode': (
         'CONTINUATION · Continues A.03 Ventilated Facades, A.07 Courtyard Radiosity, '

@@ -145,8 +145,8 @@ FOLIO = {'folio_id': 'A.11',
                         'was computed.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,100 WORDS',
+ 'reading_time': '12 MIN READ',
+ 'word_count': '3,050 WORDS',
  'scite': {'doi': '10.1016/j.cad.2015.01.006',
            'fetched_on': '2026-11-08',
            'citing_publications': 93,
@@ -160,8 +160,8 @@ FOLIO = {'folio_id': 'A.11',
                       'supporting, 55 mentioning, 0 contrasting) and no retraction notice. The '
                       "counts describe that paper, not this folio's model."}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,100 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '3,050 WORDS',
  'parent_folios': ['A.01', 'A.02'],
  'lineage_mode': 'CONTINUATION · Continues A.01 Funicular Masonry Vaults & A.02 Reciprocal '
                  'Gridshells',

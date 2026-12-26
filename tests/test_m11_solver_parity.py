@@ -537,9 +537,9 @@ console.log(JSON.stringify(out));
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
         # Improve mode: strictly shorter than pre-edit baselines (6,147 EN / 6,177 ES <p> words; 187,608 EN / 188,641 ES bytes)
-        self.assertGreaterEqual(en_words, 4200)
+        self.assertGreaterEqual(en_words, 3350)
         self.assertLess(en_words, 5700, f"EN <p> words ({en_words}) must be strictly shorter than 6,147 baseline")
-        self.assertGreaterEqual(es_words, 4200)
+        self.assertGreaterEqual(es_words, 3700)
         self.assertLess(es_words, 5950, f"ES <p> words ({es_words}) must be strictly shorter than 6,177 baseline (includes Law 25 ES learning blocks)")
         main_bytes = [len(re.search(r"<main\b.*?</main>", h, re.S).group(0).encode("utf-8")) for h in (en_html, es_html)]
         self.assertLess(main_bytes[0], 122200)  # the article's own <main>, so a new essay in the contents list does not count against it

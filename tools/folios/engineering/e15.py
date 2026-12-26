@@ -200,14 +200,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,400 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,400 WORDS',
     'parent_folios': ['E.02', 'E.09', 'E.11'],
     'lineage_mode': 'CONTINUATION · Continues E.02 Concrete Rheology, E.09 Self-Healing & E.11 Compliance',
     'scite': dict(_SCITE),
@@ -358,9 +358,8 @@ LONGFORM_DATA = {
             '(59.6%) to 3.040 MPa (72.4%) as the beam shifts back toward the ductile crossover.'
         ),
         (
-            'Experiment 3 (Asymptotic Slope & 4-Lens Observatory): Drag D toward 2,400 mm at D_0 = 80 mm (β_B = 30.0) '
-            'to inspect the LEFM brittle asymptote (σ_N = 0.754 MPa, slope s = −0.484 close to −0.500), and explore '
-            'the 4-Lens Observatory tabs (3D Surface, Phase Portraits, Kirchhoff Ribbon, Polar Radar).'
+            'Experiment 3 (Asymptotic Slope): Drag D toward 2,400 mm at D_0 = 80 mm (β_B = 30.0) '
+            'to inspect the LEFM brittle asymptote (σ_N = 0.754 MPa, slope s = −0.484 close to −0.500).'
         ),
     ],
     'act4_title': 'Act IV — Imagining Humanity\'s Future: Dam Safety, Mesoscale Digital Twins & Falsifiable Scaling',
@@ -532,7 +531,7 @@ ES_TRANSLATION = {
  'walkthrough_es': [
      "Experimento 1 (Viga de Lab vs. Trabe a Escala Real con D_0 = 220 mm): Mantén el Tamaño de Transición D_0 = 220 mm y varía la Profundidad Estructural D desde 100 mm hasta 2,000 mm. Observa cómo la fragilidad β_B sube de 0.455 a 9.091 mientras la resistencia nominal σ_N cae de 3.482 MPa (82.9% de B f'_t) pasando por 2.502 MPa en D = 400 mm hasta llegar a 1.322 MPa (retención del 31.5%), con la pendiente log-log volviéndose más pronunciada de −0.156 a −0.450.",
      'Experimento 2 (Tenacidad del Agregado y Transición D_0): Mantén la Profundidad Estructural D = 400 mm y aumenta el Tamaño de Transición D_0 de 220 mm a 440 mm. Observa cómo la energía de fractura inicial G_f se duplica de 127.84 N/m a 255.68 N/m y la longitud de la FPZ c_f se duplica de 64.84 mm a 129.68 mm, elevando la resistencia modelada de 2.502 MPa (59.6%) a 3.040 MPa (72.4%) a medida que la viga se desplaza de vuelta hacia la transición dúctil.',
-     'Experimento 3 (Pendiente Asintótica y Observatorio de 4 Lentes): Arrastra D hacia 2,400 mm con D_0 = 80 mm (β_B = 30.0) para inspeccionar la asíntota frágil de la LEFM (σ_N = 0.754 MPa, pendiente s = −0.484 cercana a −0.500), y explora las pestañas del Observatorio de 4 Lentes (Superficie 3D, Retratos de Fase, Cinta de Kirchhoff, Radar Polar).',
+     'Experimento 3 (Pendiente Asintótica): Arrastra D hacia 2,400 mm con D_0 = 80 mm (β_B = 30.0) para inspeccionar la asíntota frágil de la LEFM (σ_N = 0.754 MPa, pendiente s = −0.484 cercana a −0.500).',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Zona de Proceso Deshilachada vs. Profundidad Estructural',

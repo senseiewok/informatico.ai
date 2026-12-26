@@ -175,8 +175,8 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '13 MIN READ',
+    'word_count': '3,180 WORDS',
     'scite': {
         'doi': '10.2136/sssaj1980.03615995004400050002x',
         'fetched_on': '2026-12-24',
@@ -198,8 +198,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,700 WORDS',
+    'reading_time': '13 MIN READ',
+    'word_count': '3,180 WORDS',
     'parent_folios': ['E.05', 'E.13'],
     'lineage_mode': 'CONTINUATION · Continues E.05 Terzaghi Effective Stress & E.13 Biot Poroelasticity',
     'scite': {
@@ -355,9 +355,9 @@ LONGFORM_DATA = {
             'and observe FS = 1.336 (> 1.2) even at zero suction.'
         ),
         (
-            'Experiment 3 (Fixed Clean-Sand Reference n > 2 & 4-Lens Observatory): Compare live silty loam (n = 1.60, '
+            'Experiment 3 (Fixed Clean-Sand Reference n > 2): Compare live silty loam (n = 1.60, '
             'monotonic |σ^s|) against the static clean-sand reference curve on Plate E.14-A (n = 2.68, peak |σ^s| = 4.52 kPa '
-            'at ψ = 7.964 kPa, dropping to 2.08 kPa at ψ = 40.0 kPa), then explore the 4-Lens Observatory tabs.'
+            'at ψ = 7.964 kPa, dropping to 2.08 kPa at ψ = 40.0 kPa).'
         ),
     ],
     'act4_title': 'Act IV — Imagining Humanity\'s Future: Falsifiable Hillslope Mechanics & Open Geotechnics',
@@ -643,9 +643,9 @@ ES_TRANSLATION = {
             'hasta 24.0° y comprueba FS = 1.336 (> 1.2) con succión cero.'
         ),
         (
-            'Experimento 3 (Referencia Fija de Arena Limpia n > 2 y Observatorio de 4 Lentes): Compara el franco limoso '
+            'Experimento 3 (Referencia Fija de Arena Limpia n > 2): Compara el franco limoso '
             'interactivo (n = 1.60) con la curva fija de arena limpia en la Lámina E.14-A (n = 2.68, pico |σ^s| = 4.52 kPa '
-            'en ψ = 7.964 kPa y 2.08 kPa en ψ = 40.0 kPa), y explora las cuatro lentes del Observatorio.'
+            'en ψ = 7.964 kPa y 2.08 kPa en ψ = 40.0 kPa).'
         ),
     ],
     'distill_diagram_es': {

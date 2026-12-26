@@ -192,8 +192,8 @@ FOLIO = {
             ),
         },
     ],
-    'reading_time': '22 MIN READ',
-    'word_count': '4,350 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,380 WORDS',
     'scite': dict(_SCITE_RECORD),
     'volume': 1,
     'volume_code': 'VOL. 01',
@@ -262,7 +262,7 @@ _HUMAN_AI = (
 )
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
+    'reading_time': '10 MIN READ',
     'why_it_matters': (
         'A hanging chain droops into tension under its own weight; invert that curve in cut '
         'stone, and each block presses its neighbor in compression without steel reinforcement. '
@@ -330,7 +330,7 @@ LONGFORM_DATA = {
         'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the context of citations and classifies their intent using deep learning (https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: 10.1162/qss_a_00146.',
     ],
     'scite': dict(_SCITE_RECORD),
-    'word_count': '4,350 WORDS',
+    'word_count': '2,380 WORDS',
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': (
         'To picture how an arch stands, lean two heavy hardback books together on a smooth '

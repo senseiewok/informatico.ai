@@ -139,8 +139,8 @@ FOLIO = {'folio_id': 'A.12',
                         'cooling figures are model values.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+ 'reading_time': '12 MIN READ',
+ 'word_count': '2,910 WORDS',
  'scite': {'doi': '10.1126/science.aat9513',
            'fetched_on': '2026-11-21',
            'citing_publications': 2339,
@@ -155,8 +155,8 @@ FOLIO = {'folio_id': 'A.12',
                       'tallies: 24 supporting, 1,653 mentioning, 4 contrasting) and no retraction '
                       "notice. Those counts describe that paper, not this folio's untested pairing."}}
 
-LONGFORM_DATA = {'reading_time': '19 MIN READ',
- 'word_count': '4,300 WORDS',
+LONGFORM_DATA = {'reading_time': '12 MIN READ',
+ 'word_count': '2,910 WORDS',
  'parent_folios': ['A.04', 'A.08', 'A.10'],
  'lineage_mode': 'SYNTHESIS · Synthesizes A.04 Lightweight Exoskeletons, A.08 Radiative '
                  'Sky-Cooling & A.10 Deployable Skins',

@@ -919,11 +919,12 @@ PLAIN_SPINE['page'] = [('Frontier discovery', 'What this page shows'),
  ('under governing law', 'It feeds this rule:'),
  ('bajo la ley gobernante', 'Alimenta esta regla:'),
  ('Mecanismo T&eacute;cnico, Fuerzas en Competencia y Umbral Cr&iacute;tico:', 'Los números:'),
- ('no asesoría médica', 'no es asesoría profesional'),
- ('<strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de '
-  'conservación y radar polar) permiten explorar los umbrales críticos directamente en el navegador.',
-  '<strong>Acto III — Laboratorio:</strong> dos deslizadores, el del agua y el del aire exterior, muestran la electricidad, el piso y cuál pérdida queda primero en cada '
-  'orden.')]
+ ('no asesoría médica', 'no es asesoría profesional')]
+# The folio's own Act III line in the Spanish summary.
+PLAIN_SPINE['act3_es'] = (
+    '<strong>Acto III — Laboratorio:</strong> dos deslizadores, el del agua y el del aire exterior, muestran la electricidad, el piso y cuál '
+    'pérdida queda primero en cada orden.'
+)
 PLAIN_SPINE['headline_es'] = 'La misma bomba de calor tiene dos pérdidas mayores, según cuál arregles primero'
 
 LONGFORM_DATA['plain_spine'] = PLAIN_SPINE

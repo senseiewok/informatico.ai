@@ -164,8 +164,8 @@ FOLIO = {
     'volume': 7,
     'volume_code': 'VOL. 07',
     # Counted from the built page on 2026-11-29: 5,635 words in 71 <p> paragraphs; 24 minutes at about 230 words a minute.
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'scite': {
         'doi': '10.1260/0266351991494722',
         'fetched_on': '2026-11-29',
@@ -184,8 +184,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '24 MIN READ',
-    'word_count': '5,600 WORDS',
+    'reading_time': '14 MIN READ',
+    'word_count': '3,590 WORDS',
     'parent_folios': ['A.15', 'A.01'],
     'lineage_mode': 'CONTINUATION · Continues A.15 Cable Nets & the Force Density Method and A.01 Funicular Thrust Surfaces',
     'scite': FOLIO['scite'],

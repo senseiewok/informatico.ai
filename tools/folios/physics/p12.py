@@ -118,8 +118,8 @@ FOLIO = {'folio_id': 'P.12',
                         'long-time cluster expansion, and Chapman-Enskog projection.'}],
  'volume': 6,
  'volume_code': 'VOL. 06',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+ 'reading_time': '13 MIN READ',
+ 'word_count': '3,150 WORDS',
  'scite': {'doi': '10.1007/s00222-003-0316-5',
            'fetched_on': '2026-11-08',
            'citing_publications': 363,
@@ -134,8 +134,8 @@ FOLIO = {'folio_id': 'P.12',
                       'aerodynamics DOI 10.1146/annurev.fluid.38.050304.092016) united with '
                       'Deng–Hani–Ma (arXiv:2503.01800).'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,650 WORDS',
+LONGFORM_DATA = {'reading_time': '13 MIN READ',
+ 'word_count': '3,150 WORDS',
  'parent_folios': ['P.01', 'P.07', 'M.09'],
  'lineage_mode': 'SYNTHESIS · Synthesizes P.01 Non-Equilibrium Fluctuations, P.07 High-Re '
                  'Aerodynamics & M.09 Continuum Transport',

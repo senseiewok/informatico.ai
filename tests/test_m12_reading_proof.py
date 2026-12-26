@@ -1520,7 +1520,7 @@ class BrowserLogicUnderNode(unittest.TestCase):
         self.assertEqual([x[1:] for x in mo["tourDeepLink"]], [[False, None], [False, None], [False, None], [True, "location"]])
         # Round-2 self-description, Spanish completeness, and accuracy regressions
         for lang, page in (("en", PAGES["en"].read_text(encoding="utf-8")), ("es", PAGES["es"].read_text(encoding="utf-8"))):
-            self.assertIn("28 min", page.lower(), lang)
+            self.assertIn("26 min", page.lower(), lang)
             self.assertIn('data-m12-tour-nav', page, lang)
             self.assertNotIn('class="tp-audio-scope', page, lang)
             self.assertNotIn("II.4 · ML-KEM Counterfactual", page, lang)

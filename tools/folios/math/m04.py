@@ -210,14 +210,14 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,970 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,270 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,970 WORDS',
+    'reading_time': '9 MIN READ',
+    'word_count': '2,270 WORDS',
     'scite': _SCITE,
     'act1_dropcap': (
         'Timothy Gowers, Ben Green, Freddie Manners, and Terence Tao posted a short manuscript in '

@@ -218,14 +218,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '23 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '15 MIN READ',
+    'word_count': '3,770 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '23 MIN READ',
-    'word_count': '4,900 WORDS',
+    'reading_time': '15 MIN READ',
+    'word_count': '3,770 WORDS',
     'parent_folios': ['M.03', 'M.13'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Extremal Combinatorics & M.13 Graph Packing Bounds',
     'scite': dict(_SCITE),

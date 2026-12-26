@@ -190,14 +190,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '22 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,800 WORDS',
     'scite': dict(_SCITE),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '22 MIN READ',
-    'word_count': '4,600 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,800 WORDS',
     'parent_folios': ['M.03', 'M.09'],
     'lineage_mode': 'SYNTHESIS · Synthesizes M.03 Discrete Geometry & M.09 Energy Transport',
     'scite': dict(_SCITE),

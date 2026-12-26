@@ -238,14 +238,14 @@ FOLIO = {
     ],
     'volume': 2,
     'volume_code': 'VOL. 02',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,220 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,460 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,220 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,460 WORDS',
     'scite': _SCITE_RECORD,
     'why_it_matters': (
         'Low-frequency hum from fans and ducts passes through thin walls unless narrow internal '

@@ -155,7 +155,8 @@ class PublicInformaticoRepoTests(unittest.TestCase):
                     txt = html_file.read_text(encoding="utf-8")
                     paras = re.findall(r"<p[^>]*>(.*?)</p>", txt, re.S)
                     words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in paras)
-                    self.assertGreaterEqual(words, 4200, f"{html_file} has only {words} visible <p> words (< 4200)")
+                    # 4200 until 2026-12-25, when about a third of every folio's words were shared filler; see test_no_template_filler.py
+                    self.assertGreaterEqual(words, 2700, f"{html_file} has only {words} visible <p> words (< 2700)")
                     self.assertGreaterEqual(len(paras), 52, f"{html_file} has only {len(paras)} <p> paragraphs (< 52)")
                     self.assertIn('class="tp-proof-spine"', txt, html_file)
                     self.assertEqual(txt.count('class="tp-proof-chapter"'), 4, html_file)

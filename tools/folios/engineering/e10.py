@@ -143,12 +143,12 @@ FOLIO = {'folio_id': 'E.10',
                         'formula.'}],
  'volume': 5,
  'volume_code': 'VOL. 05',
- 'reading_time': '20 MIN READ',
- 'word_count': '4,350 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,840 WORDS',
  'scite': dict(_SCITE)}
 
-LONGFORM_DATA = {'reading_time': '20 MIN READ',
- 'word_count': '4,350 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,840 WORDS',
  'parent_folios': ['E.02', 'A.01'],
  'lineage_mode': 'CONTINUATION · Continues E.02 Herschel–Bulkley Pumping & A.01 Funicular Shell '
                  'Geometry',

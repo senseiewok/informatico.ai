@@ -197,8 +197,8 @@ FOLIO = {
     ],
     'volume': 4,
     'volume_code': 'VOL. 04',
-    'reading_time': '19 MIN READ',
-    'word_count': '4,350 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,580 WORDS',
     'scite': {
         'doi': '10.1080/00207179.2014.900705',
         'fetched_on': '2026-11-25',
@@ -217,8 +217,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '4,350 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,580 WORDS',
     'scite': FOLIO['scite'],
     'act1_title': (
         "Act I — From Lev Pontryagin's Maximum Principle to Hybrid Race-Car Pacing "

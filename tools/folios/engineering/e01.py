@@ -203,8 +203,8 @@ FOLIO = {
     ],
     'volume': 1,
     'volume_code': 'VOL. 01',
-    'reading_time': '19 MIN READ',
-    'word_count': '4,300 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': {
         'doi': '10.1007/BF02120313',
         'fetched_on': '2026-11-30',
@@ -223,8 +223,8 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '4,300 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,540 WORDS',
     'scite': dict(FOLIO['scite']),
     'act1_title': 'Act I — From the Fountains of Dijon to Percolating Pore Networks in Stone and Mortar',
     'act1_dropcap': (

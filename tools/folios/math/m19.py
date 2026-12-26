@@ -110,8 +110,8 @@ FOLIO = {'folio_id': 'M.19',
                         'from the prior M.12 ML-KEM chapters.'}],
  'volume': 7,
  'volume_code': 'VOL. 07',
- 'reading_time': '22 MIN READ',
- 'word_count': '4,800 WORDS',
+ 'reading_time': '11 MIN READ',
+ 'word_count': '2,630 WORDS',
  'scite': {'doi': '10.1145/1568318.1568324',
            'fetched_on': '2026-11-08',
            'citing_publications': 2512,
@@ -125,8 +125,8 @@ FOLIO = {'folio_id': 'M.19',
                       '0 contrasting) and 0 retractions. These counts describe that one paper, '
                       'not this folio.'}}
 
-LONGFORM_DATA = {'reading_time': '22 MIN READ',
- 'word_count': '4,800 WORDS',
+LONGFORM_DATA = {'reading_time': '11 MIN READ',
+ 'word_count': '2,630 WORDS',
  'parent_folios': ['M.03', 'M.14'],
  'lineage_mode': 'CONTINUATION · Extends M.03 Bilinear Algebra & M.14 High-Dimensional Lattice Geometry',
  'why_it_matters': 'A 768-dimensional grid wrapped in small noise hides a private key; as far as '

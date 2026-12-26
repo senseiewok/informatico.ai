@@ -4949,8 +4949,7 @@ def update_informatico_css() -> None:
   }}
 
   .tp-svg-wrap .tp-svg-stage,
-  .tp-webgl-wrap .tp-webgl-canvas,
-  .tp-webgl-wrap .tp-lens-svg {{
+  .tp-webgl-wrap .tp-webgl-canvas {{
     width: 100%;
     height: 265px;
     margin-top: 0;
@@ -4959,12 +4958,10 @@ def update_informatico_css() -> None:
     box-sizing: border-box;
   }}
 
-  .tp-lens-svg:not([hidden]),
   .tp-webgl-canvas:not([hidden]) {{
     display: block;
   }}
 
-  .tp-lens-svg[hidden],
   .tp-webgl-canvas[hidden] {{
     display: none;
   }}

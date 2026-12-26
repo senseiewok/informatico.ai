@@ -201,14 +201,14 @@ FOLIO = {
     ],
     'volume': 7,
     'volume_code': 'VOL. 07',
-    'reading_time': '20 MIN READ',
-    'word_count': '3,850 WORDS',
+    'reading_time': '16 MIN READ',
+    'word_count': '4,090 WORDS',
     'scite': _SCITE,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '3,850 WORDS',
+    'reading_time': '16 MIN READ',
+    'word_count': '4,090 WORDS',
     'parent_folios': ['P.07', 'P.12', 'M.09'],
     'lineage_mode': (
         'CONTINUATION · Continues P.12 Boltzmann–Navier–Stokes Limits, P.07 Aerodynamic Vortices & '

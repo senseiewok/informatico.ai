@@ -237,14 +237,14 @@ FOLIO = {
     ],
     'volume': 4,
     'volume_code': 'VOL. 04',
-    'reading_time': '19 MIN READ',
-    'word_count': '4,320 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,570 WORDS',
     'scite': dict(_SCITE_RECORD),
 }
 
 LONGFORM_DATA = {
-    'reading_time': '19 MIN READ',
-    'word_count': '4,320 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,570 WORDS',
     'scite': dict(_SCITE_RECORD),
     'act1_title': (
         'Act I — From Tacoma Narrows to Twin-Box Girders & Proposed Virtual Sensing'

@@ -205,14 +205,14 @@ FOLIO = {
     ],
     'volume': 4,
     'volume_code': 'VOL. 04',
-    'reading_time': '20 MIN READ',
-    'word_count': '4,525 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,640 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '20 MIN READ',
-    'word_count': '4,525 WORDS',
+    'reading_time': '11 MIN READ',
+    'word_count': '2,640 WORDS',
     'scite': _SCITE_RECORD,
     'act1_title': 'Act I — Nocturnal Ice Domes, Daytime Sky Windows & Passive Envelope Limits',
     'act1_dropcap': _DROPCAP,
