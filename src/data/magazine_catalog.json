@@ -5158,26 +5158,26 @@
         "readouts": [
           {
             "label": "Reptation Coupling Efficiency",
-            "value": "0.88 (WT-Coupled)"
+            "value": "0.88 (assumed reference, not computed)"
           },
           {
             "label": "Tube Disengagement Ratio",
-            "value": "1.12 (D_rep ~ N^-2)"
+            "value": "1.12 (assumed reference, not computed)"
           },
           {
             "label": "Confining Tube Diameter",
-            "value": "85.0 nm (N > N_e)"
+            "value": "85.0 nm (assumed model tube, N > N_e)"
           },
           {
             "label": "Transport Regime",
-            "value": "STABLE_COUPLED_CYCLE"
+            "value": "ASSUMED MODEL REGIME (NOT COMPUTED)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Doi-Edwards odd-mode Fourier sum psi(0) = 1.0, contour-length fluctuation exponent 3.4, and CSI 11 53 43 / 23 41 33 cleanroom aerosol containment.",
+            "opus": "Revision note: Checked Doi-Edwards odd-mode Fourier sum psi(0) = 1.0 and Milner-McLeish contour-length fluctuation exponent 3.4; cleanroom plate is an illustrative concept, not verified containment.",
             "summary": "REV 1.1 (Redated 2026-11-02): Verified de Gennes polymer reptation (D_rep ~ N^-2, tau_d ~ N^3) and Doi-Edwards topological tube disengagement dynamics for 4.5 kb CFTR mRNA and prime-editing ribonucleoprotein polyplex mucosal transit."
           },
           {
@@ -5258,7 +5258,7 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "−C_p,peak = 2.84 · −C_L = 3.38 (Z-Mode) · −40% Drag (X-Mode)",
+          "benchmarks": "Model reference: −C_p,peak = 2.84 (at U/U_∞ = 1.96) · −C_L = 3.38 · −38% Drag (assumed Straight/X-Mode)",
           "bridge": "F1 Lamb–Oseen Vortex Sealing ↔ M.07 FNO Surrogates & Bronchial Dean Vortices",
           "identifier": "P.07 · Formula 1 Ground-Effect & 2026 Active Aero · FIA Art. 3",
           "kernels": "Venturi Bernoulli–Euler Suction · Lamb–Oseen Vortex · Hopf Porpoising"
@@ -5277,26 +5277,26 @@
         "readouts": [
           {
             "label": "Underfloor Suction Peak (−C_p)",
-            "value": "2.84 (at h_ride = 26 mm)"
+            "value": "2.84 (from U/U_∞ = 1.96 at h_ride = 26 mm, model)"
           },
           {
             "label": "Total Downforce Coefficient (−C_L)",
-            "value": "3.38 (L/D = 3.92 Z-Mode)"
+            "value": "3.38 (L/D = 3.92, assumed Corner/Z-Mode reference)"
           },
           {
             "label": "Edge Vortex Circulation (Γ_v)",
-            "value": "4.65 m²/s (Vortex Sealed)"
+            "value": "4.65 m²/s (assumed model circulation, not computed)"
           },
           {
             "label": "Aero-Elastic Stability Verdict",
-            "value": "ATTACHED · ZERO PORPOISING"
+            "value": "ATTACHED IN MODEL (h_ride > 19 mm ASSUMED)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified -C_p = 2.84 throat suction, -C_L = 3.38 Z-mode downforce, and h_crit = 19.0 mm Hopf stall boundary.",
+            "opus": "Revision note: Recomputed -C_p = 2.84 from 1 - 1.96^2; -C_L = 3.38, Gamma_v = 4.65 m^2/s, and h_crit = 19.0 mm are illustrative model assumptions, not computed or measured.",
             "summary": "REV 1.0 (Published 2026-11-02): Inaugural Volume IV Formula 1 fluid physics monograph uniting Zhang-Toet-Zerihan ground-effect aerodynamics (DOI 10.1115/1.2110263) with 2026 FIA Active X/Z-mode wings and porpoising Hopf stability."
           }
         ],
@@ -5348,17 +5348,17 @@
         ],
         "slug": "p07",
         "spec_plate": {
-          "body": "T1100G intermediate-modulus carbon-fiber/Rohacell sandwich underfloor diffuser with titanium skid blocks, floor-edge vortex vanes, and electro-hydraulic 40 ms X/Z-mode active flap actuators.",
+          "body": "Illustrative concept (not a tested F1 assembly): carbon-fiber sandwich floor and rear diffuser with Ti6Al4V or 17-4PH metallic skids and ECU-commanded Corner/Straight-Mode wing flap actuators (<= 400 ms maximum transition time under FIA 2026 Articles C3.10.10 and C3.11.6).",
           "division": "FIA 2026 ARTICLE 3 / CARBON AUTOCLAVE AERODYNAMICS",
-          "meta": "Zhang-Toet-Zerihan (2006) ground-effect verified · Stokes UV flo-vis calibrated",
+          "meta": "Illustrative specification; not wind-tunnel verified or calibrated",
           "title": "Formula 1 Autoclaved Carbon-Prepreg Venturi Floor & Dual-Element Active Wing Actuator"
         },
         "status_badge": "F1 FLUID PHYSICS · REV 1.0",
         "steps": [
           "Stage 1 (Front-Wing Outwash & Tire Squirt Control): Counter-rotating wingtip and floor-strake vortices deflect turbulent front-tire wake outboard, feeding clean total pressure into the floor.",
-          "Stage 2 (Underfloor Venturi Throat Acceleration, h_ride = 26 mm): Flow accelerates to 1.96 U_∞ at the minimum throat, generating peak suction −C_p = 2.84 and downforce −C_L = 3.38.",
-          "Stage 3 (2026 Active Aero Z-Mode vs. X-Mode Transition): Flattening front and rear flaps to δ_wing = 6° on straights (X-Mode) sheds 38% aerodynamic drag and prevents floor bottoming.",
-          "Stage 4 (Stratford Separation & Porpoising Hopf Bifurcation, h_ride < 19 mm): Choking the throat below 19 mm bursts the Lamb–Oseen sealing vortex, triggering 5.8 Hz aero-elastic porpoising."
+          "Stage 2 (Underfloor Venturi Throat Acceleration, h_ride = 26 mm model): Assumed throat flow of 1.96 U_∞ gives inviscid suction −C_p = 2.84 alongside an illustrative model downforce −C_L = 3.38.",
+          "Stage 3 (2026 Active Aero Corner/Z-Mode vs. Straight/X-Mode): In this illustrative model, flattening front and rear flaps to δ_wing = 6° on straights (Straight Mode, formerly X-Mode) sheds 38% drag and unloads the floor.",
+          "Stage 4 (Stratford Separation & Porpoising Hopf Bifurcation, h_ride < 19 mm model): In this model, choking the throat below 19 mm disrupts vortex sealing and triggers an illustrative ~6 Hz (5–7 Hz) porpoising oscillation."
         ],
         "subtitle": "How underfloor converging–diverging Venturi tunnels, Lamb–Oseen edge vortices, and 2026 FIA Active Aerodynamics (Z-Mode cornering vs. X-Mode drag shedding) balance −C_p suction against Hopf porpoising stall.",
         "title": "Formula 1 Ground-Effect Venturi Aerodynamics, 2026 Active X/Z-Mode Wings, Outwash Vortex Sealing & Porpoising Limit Cycles",
@@ -5427,7 +5427,7 @@
           "mentioning": 405,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,524 citing publications (4 supporting, 405 mentioning, 0 contrasting) on Robert Cook & Kenneth Torrance's physical microfacet reflectance model for wavelength-dependent Fresnel and interference color shifts."
+          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 1,524 citing publications (4 supporting, 405 mentioning, 0 contrasting) on Robert Cook & Kenneth Torrance's physical microfacet reflectance model for directional roughness and wavelength-dependent Fresnel color shifts."
         },
         "sidenote_1": {
           "body": "A sports car's compound-curved fender sweeps surface normals n(x) through 90° in a single glance, turning the sin²θ_i term of the interference condition into a living sculpture of shifting wavelengths. A flat 12-meter wall by Luis Barragán has constant surface normal—so it relies on Kubelka–Munk diffuse cavity bounces instead.",
@@ -5467,7 +5467,7 @@
         ],
         "slug": "p08",
         "spec_plate": {
-          "body": "Three-stage OEM/motorsport basecoat-pearlescent-clearcoat system (synthetic fluorophlogopite mica platelets encapsulated in 240 nm rutile TiO2) benchmarked at 15°, 45°, and 110° aspecular angles per ASTM E2539.",
+          "body": "Illustrative three-stage basecoat-pearlescent-clearcoat model scenario (synthetic fluorophlogopite mica platelets coated with 240 nm rutile TiO2); ASTM E2539 specifies multiangle viewing geometries including 15°, 45°, and 110° aspecular angles.",
           "division": "ASTM E2539 / AUTOMOTIVE & ARCHITECTURAL SPECTROPHOTOMETRY",
           "meta": "Cook-Torrance BRDF (DOI 10.1145/357290.357293) · simplified thin-film condition (model)",
           "title": "Multi-Angle (15° / 45° / 110°) Gonioapparent Pearlescent Clearcoat vs. Mineral Matte Standard"
@@ -5615,7 +5615,7 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% · T_forward = 99.8% (illustrative model)",
+          "benchmarks": "m_T = 0.55 > m_P = 0.25 ⇒ C = +1 · Δω/ω_0 = 14.2% (illustrative model) · T_forward = 99.8% (illustrative model)",
           "bridge": "Synthesizes E.03/A.05/P.08 · Topological Ring Biosensor ↔ Single-LNP Sizing",
           "identifier": "P.10 · Haldane–Raghu Topological Photonics & Berry Curvature",
           "kernels": "Berry Curvature Ω_n(k) · First Chern Invariant C_n ∈ ℤ · Bulk-Boundary Edge Mode"
@@ -5687,7 +5687,7 @@
           "filename": "topological-photonics-haldane-chern-SKILL.md",
           "name": "topological-photonics-haldane-chern",
           "rules": [
-            "Evaluate valley Dirac masses M_K = m_P - m_T and M_K' = m_P + m_T and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
+            "Evaluate valley Dirac masses M_K = m_P + m_T and M_K' = m_P - m_T (so m_T > m_P > 0 inverts M_K') and compute First Chern Number C = (sgn(m_P + m_T) - sgn(m_P - m_T)) / 2.",
             "Verify topological phase condition |m_T| > |m_P| (|C| = 1) and relative bandgap width Delta_omega / omega_0 proportional to ||m_T| - |m_P||.",
             "Invoke bulk-boundary correspondence Delta_C = C_bulk - C_clad to count the number of unidirectional chiral edge modes immune to Anderson backscattering."
           ]
@@ -5712,19 +5712,19 @@
         ],
         "slug": "p10",
         "spec_plate": {
-          "body": "Silicon-on-insulator (SOI) honeycomb topological photonic crystal waveguide with broken inversion/gyromagnetic symmetry, routing 1550 nm optical modes around 60°/90° bends with < 0.05 dB bend loss.",
+          "body": "Target specification, not a tested device: conceptual topological photonic crystal waveguide routing 1550 nm optical modes around sharp 60°/90° bends with suppressed back-reflection.",
           "division": "INTEGRATED PHOTONICS & ACOUSTIC METAMATERIALS / IEEE",
-          "meta": "Haldane & Raghu (2008) DOI 10.1103/PhysRevLett.100.013904 & Wang et al. (2009) verified",
+          "meta": "Illustrative targets; Haldane & Raghu (2008) theory & Wang et al. (2009) microwave experiment",
           "title": "Valley-Hall & Chern Topological Photonic Waveguide / Micro-Ring Biosensor"
         },
         "status_badge": "TOPOLOGICAL PHOTONICS · REV 1.0",
         "steps": [
           "Stage 1 (Honeycomb Dirac Degeneracy, Continuing P.08 Bragg Optics): Time-reversal & inversion-symmetric honeycomb photonic crystal exhibits gapless Dirac cones at K and K'.",
-          "Stage 2 (Haldane–Raghu Gyromagnetic Gap Opening, DOI 10.1103/PhysRevLett.100.013904): Breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K' valley mass and opens a 14.2% topological bandgap.",
+          "Stage 2 (Haldane–Raghu Faraday Gap Opening, DOI 10.1103/PhysRevLett.100.013904): In the folio's illustrative model, breaking T-symmetry with m_T = 0.55 > m_P = 0.25 inverts the K' valley mass and opens a 14.2% model topological bandgap.",
           "Stage 3 (Quantized Berry Flux & Chern Number C = +1): Integrating Berry curvature Ω_-(k) across the Brillouin zone yields C = +1, which implies a chiral gapless boundary state.",
           "Stage 4 (Backscatter-Free 90° Bend & Defect Bypass): In the folio's illustrative model, with disorder σ_def = 0.30 the one-way edge wave keeps 99.8% forward transmission; the figure is not taken from an experiment."
         ],
-        "subtitle": "Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu's non-zero Berry curvature Ω_n(k) and integer Chern numbers route waves around sharp defects with zero reflection.",
+        "subtitle": "Synthesizing the wave-physics archive of Folios E.03, A.05, A.08, and P.08: how Haldane & Raghu's non-zero Berry curvature and integer Chern numbers route electromagnetic edge waves around sharp defects while suppressing elastic backscattering.",
         "title": "Topological Photonics, Haldane–Raghu Photonic Chern Insulators, Berry Curvature & Backscatter-Free Chiral Edge Waveguides",
         "volume": 5,
         "volume_code": "VOL. 05",
@@ -5753,7 +5753,7 @@
         "governing_law_latex": "p_L \\approx 0.03 \\left(\\frac{p}{p_{\\mathrm{th}}}\\right)^{(d+1)/2}, \\quad [A_s, B_p] = 0, \\\\ H_{\\mathrm{FeMoCo}} |\\Psi_0\\rangle = E_0 |\\Psi_0\\rangle",
         "colophon": {
           "identifier": "P.11 · Surface-Code Quantum Error Correction & FeMoCo Catalysis · Stim / PySCF",
-          "kernels": "Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 · Fowler Threshold p_th ≈ 1% · FeMoCo [Fe7MoS9C]",
+          "kernels": "Kitaev Surface-Code Stabilizers [A_s, B_p] = 0 · Model Threshold p_th ≈ 1% (Fowler 2012: 0.57%) · FeMoCo [Fe7MoS9C]",
           "benchmarks": "d = 27 · p_phys = 0.001 ⇒ p_L = 3.0 × 10⁻¹⁶/cycle · ΔE_FeMoCo ≤ 1.0 kcal/mol",
           "bridge": "Continues P.05/P.10 · Choir Harmony Error Detection & Celtic Braid Topology ↔ Clean Nitrogen Fixation"
         },
@@ -5779,7 +5779,7 @@
           "Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.",
           "Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.",
           "Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.",
-          "Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol)."
+          "Stage 4 (Proposed Quantum Phase Estimation Target for FeMoCo): Resource estimates ask how fault-tolerant T-gate factories and QPE circuits paired with open tools such as PennyLane and PySCF could one day target FeMoCo active-space energies within chemical accuracy (≤ 1.0 kcal/mol); no such simulation has been run."
         ],
         "readouts": [
           {
@@ -5792,7 +5792,7 @@
           },
           {
             "label": "FeMoCo Active-Space Precision",
-            "value": "±0.82 kcal/mol (< 1.0 Limit)"
+            "value": "≤ 1.0 kcal/mol (Target, Not Run)"
           },
           {
             "label": "WEF Clean Fertilizer Verdict",
@@ -5874,7 +5874,7 @@
           "identifier": "P.12 · Hilbert's 6th & TUR Bridge: Markov Jumps → Boltzmann → Navier–Stokes · arXiv:2503.01800",
           "kernels": "Barato–Seifert TUR (Q_TUR ≥ 2) · Boltzmann–Grad (N ε^(d−1) = 1/Kn) · Deng–Hani–Ma Trees · Chapman–Enskog σ_visc",
           "benchmarks": "Q_TUR = 2.3617 ≥ 2 (A = 1.5) · Kn = 10⁻⁴ ⇒ ||f_N − M_u||_L² ≤ C Kn · σ_visc = (2μ/T)S_ij S_ij > 0",
-          "bridge": "Synthesizes P.01/P.07/M.09/M.11 · Mesoscopic Markovian TUR Precision Floor ↔ Continuum Viscous Entropy"
+          "bridge": "Synthesizes P.01/P.07/M.09 · Mesoscopic Markovian TUR Precision Floor ↔ Continuum Viscous Entropy"
         },
         "sliders": [
           {
@@ -5897,7 +5897,7 @@
         "steps": [
           "Stage 1 (Level 1 — Mesoscopic Markovian TUR & Newtonian Hard Spheres): On non-equilibrium steady-state Markovian jump cycles (Barato & Seifert 2015, DOI 10.1103/PhysRevLett.114.158101), current precision obeys Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 while N hard spheres evolve under Boltzmann–Grad scaling N ε^(d−1) = 1/Kn.",
           "Stage 2 (Level 2 — Deng–Hani–Ma Long-Time Boltzmann Kinetic Limit, arXiv:2408.07818 and arXiv:2503.01800): Cutting cumulant recollision loops via layered Feynman interaction trees suppresses pathological memory correlations, which, as the authors' first paper (accepted by the Annals of Mathematics in 2025) shows, gives convergence to the Boltzmann equation over long times; their 2025 preprint builds on it to reach the fluid equations.",
-          "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07, M.09 & M.11): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
+          "Stage 3 (Level 3 — Chapman–Enskog Viscous Entropy Production Kn → 0, Continuing P.07 & M.09): As Kn → 0, local Maxwellian projection yields incompressible Navier–Stokes flow with strictly non-negative viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
           "Stage 4 (Thermodynamically Consistent Neural Climate Operators): Physics-informed neural networks (DOI 10.1016/j.jcp.2018.10.045) and neural operators can be constrained by conservation laws and positive dissipation; faster, trustworthy cyclone and flash-flood forecasts are this folio's outlook, not a reported result."
         ],
         "readouts": [
@@ -5930,14 +5930,14 @@
         },
         "sidenote_2": {
           "kicker": "SIDENOTE P.12-B · BARATO–SEIFERT TUR SCOPE & CONTINUUM VISCOUS BRIDGE",
-          "body": "For time-homogeneous non-equilibrium steady-state Markovian jump networks (DOI 10.1103/PhysRevLett.114.158101), Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 bounds current precision by entropy production; this folio's own bridge, not a theorem of either paper, is that under Kn → 0 coarse-graining (arXiv:2503.01800) microscopic irreversibility projects onto continuum viscous dissipation σ_visc = (2μ/T) S_ij S_ij ≥ 0."
+          "body": "For time-homogeneous non-equilibrium steady-state Markovian jump networks (DOI 10.1103/PhysRevLett.114.158101), Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 bounds current precision by entropy production; this folio's own conceptual bridge, not a theorem of either paper, juxtaposes that mesoscopic bound with the Kn → 0 hydrodynamic limit examined in the arXiv:2503.01800 preprint and continuum viscous dissipation σ_visc = (2μ/T) S_ij S_ij ≥ 0."
         },
         "skill": {
           "filename": "hilbert-sixth-boltzmann-navier-stokes-SKILL.md",
           "name": "hilbert-sixth-boltzmann-navier-stokes",
           "description": "AI-agnostic mathematical physics skill for Hilbert's Sixth Problem and Thermodynamic Uncertainty Relations (TUR): NESS Markovian jump bound Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2, Boltzmann-Grad scaling (N * eps^(d-1) = 1/Kn), Deng-Hani-Ma cumulant pruning, and Chapman-Enskog Navier-Stokes viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.",
           "rules": [
-            "Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 = A * coth(A / 2) >= 2 within its time-homogeneous NESS Markovian jump network scope (rejecting sub-TUR Q_TUR < 2).",
+            "Enforce Barato-Seifert TUR Q_TUR = (Delta S / k_B) * Var(J) / <J>^2 >= 2 within its time-homogeneous NESS Markovian jump network scope (equaling A * coth(A / 2) for a single biased Poisson jump transition, and rejecting sub-TUR Q_TUR < 2).",
             "Enforce Boltzmann-Grad kinetic scaling N * epsilon^(d - 1) = 1 / Kn and conserved elastic hard-sphere collision invariants (Delta m = 0, Delta p = 0, Delta E = 0 to < 1e-14).",
             "Require positive Chapman-Enskog viscous entropy production sigma_visc = (2 * mu / T) * S_ij * S_ij >= 0 with mu > 0 as Kn -> 0 across all continuum and neural operator rollouts."
           ]
@@ -5946,13 +5946,13 @@
           {
             "edition": "REV 1.4",
             "date": "2026-11-10",
-            "summary": "REV 1.4 (Redated 2026-11-10): Synthesized Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Thermodynamic Uncertainty Relation (Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² = A·coth(A/2) ≥ 2 for NESS Markovian jump networks, bridged to Folio M.11) across the Boltzmann–Grad hard-sphere limit (Kn → 0) into Chapman–Enskog Navier–Stokes viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5), with its reference values stated in the essay.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Verified Markovian steady-state TUR scope (Q_TUR = 2.3617 > 2 at A = 1.5), hard-sphere collision invariants (< 1e-14), and positive Couette viscous dissipation σ_visc > 0."
+            "summary": "REV 1.4 (Redated 2026-11-10): Juxtaposed Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Thermodynamic Uncertainty Relation (Q_TUR = (ΔS/k_B)·Var(J)/⟨J⟩² ≥ 2 for NESS Markovian jump networks, with Q_TUR = A·coth(A/2) on a single biased jump transition) alongside the Boltzmann–Grad kinetic limit (N ε^(d−1) = 1/Kn fixed) and the Kn → 0 hydrodynamic limit into Chapman–Enskog Navier–Stokes viscous entropy production σ_visc = (2μ/T) S_ij S_ij ≥ 0 (DOI 10.1007/s00222-003-0316-5).",
+            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Checked single-transition Markovian TUR evaluation (Q_TUR = 1.5·coth(0.75) = 2.3617 > 2 at A = 1.5) and O(Kn) slider scaling; collision invariants and σ_visc remain fixed illustrative text."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-07",
-            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematical Physics monograph synthesizing Folios P.01 (DOI 10.1103/physrev.37.405), P.07 (DOI 10.1146/annurev.fluid.38.050304.092016), and M.09 (DOI 10.1007/s002110050002) via Deng–Hani–Ma's resolution of Hilbert's Sixth Problem (arXiv:2503.01800).",
+            "summary": "REV 1.0 (Published 2026-11-07): Volume VI Mathematical Physics monograph synthesizing Folios P.01 (DOI 10.1103/physrev.37.405), P.07 (DOI 10.1146/annurev.fluid.38.050304.092016), and M.09 (DOI 10.1007/s002110050002) alongside Deng, Hani, and Ma's 2025 preprint proposing a derivation of fluid equations from hard-sphere dynamics (arXiv:2503.01800, preprint).",
             "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B + Gemma 4 31B): Verified Boltzmann-Grad scaling, Lanford short-time vs. Deng-Hani-Ma long-time cluster expansion, and Chapman-Enskog projection."
           }
         ],
@@ -5996,7 +5996,7 @@
         "colophon": {
           "identifier": "P.13 · Neural Weather Surrogates & Conservation Drift · DOI 10.1126/science.adi2336 · REV 1.0",
           "kernels": "1.5-Layer QG Potential Vorticity Dispersion · Unitary Cayley Core vs. Physical-Space DFT+RK4 · Dual Energy–Enstrophy Guard & Energy-Only Rescaling Trap",
-          "benchmarks": "Model values (1D linear QG channel, T = 10.0 d, 40 × 6 h steps, β_s = 0.35): Classical & Hybrid E/E_0 = 1.000, Z/Z_0 = 1.000 (< 1e-12 Cayley, < 1e-9 RK4) · Unconstrained surrogate E/E_0 = 0.859, Z/Z_0 = 0.715, fine Z (k=4..8) = 0.131, NRMSE = 0.428, crest lag = 773 km · Energy-only rescale E/E_0 = 1.000 yet Z/Z_0 = 0.833",
+          "benchmarks": "Model values (1D linear QG channel, T = 10.0 d, 40 × 6 h steps, β_s = 0.35): Classical & Hybrid E/E_0 = 1.000, Z/Z_0 = 1.000 (< 1e-12 Cayley, < 1e-9 RK4) · Unconstrained surrogate E/E_0 = 0.859, Z/Z_0 = 0.715, fine Z/Z_0 (k=4..8) = 0.131, NRMSE = 0.428, crest lag = 773 km · Energy-only rescale E/E_0 = 1.000 yet Z/Z_0 = 0.833",
           "bridge": "Continues P.12/P.07/M.09 · Idealized 1D QG pedagogy alongside published 3D global weather papers, not an operational forecast tool"
         },
         "sliders": [
@@ -6018,9 +6018,9 @@
           }
         ],
         "steps": [
-          "Stage 1 (SINGLE RESULT · Published Fast Global Surrogates): Traditional numerical weather prediction marches fluid equations across global grids for hours on supercomputers. Trained on historical ERA5 reanalysis (Hersbach et al. 2020, DOI 10.1002/qj.3803), GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) generates a 10-day global forecast at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 ERA5 verification targets. Pangu-Weather (Bi et al. 2023, DOI 10.1038/s41586-023-06185-3) uses hierarchical temporal steps to limit compounding rollout error.",
+          "Stage 1 (SINGLE RESULT · Published Fast Global Surrogates): Traditional numerical weather prediction marches fluid equations across global grids for hours on supercomputers. Trained on historical ERA5 reanalysis (Hersbach et al. 2020, DOI 10.1002/qj.3803), GraphCast (Lam et al. 2023, DOI 10.1126/science.adi2336) generates a 10-day global forecast at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 verification targets. Pangu-Weather (Bi et al. 2023, DOI 10.1038/s41586-023-06185-3) uses hierarchical temporal steps to limit compounding rollout error.",
           "Stage 2 (DERIVED · 1.5-Layer Quasigeostrophic Potential Vorticity Core): To inspect conservation drift cleanly without a black box, we build a pedagogical 1.5-layer quasigeostrophic channel of length scale L_0 = 4.5 × 10⁶ m, westerly jet U_0 = 15.0 m/s, planetary gradient β_phys = 1.6 × 10⁻¹¹ m⁻¹ s⁻¹, and Rossby deformation scale L_d = 1.5 × 10⁶ m (k_d = 3.0). Each potential vorticity mode q_k = −(k² + k_d²) ψ_k obeys ω_k = k U_* − β_* k / (k² + k_d²): planetary modes k = 1..3 retrograde westward (ω_2 = −0.381 rad/day) while storm modes k = 4..8 march eastward (ω_5 = +0.525 rad/day). The unitary Cayley step |g_CN| = 1 holds both total energy E = Σ |q_k|²/(k² + k_d²) and potential enstrophy Z = Σ |q_k|² within 10⁻¹² over 10 days, cross-checked within 10⁻⁹ by an independent 32-point physical-space DFT + RK4 solver.",
-          "Stage 3 (MODEL VALUE & BOUND · Autoregressive Blur, Drift, and the Energy-Only Rescaling Trap): In our hand-parameterized pedagogical surrogate (not fitted to GraphCast weights), each 6-hour step combines mean-squared-error smoothing (−γ_2 k²), biharmonic scale-selective hyperdiffusion (−γ_4 k⁴), low-mode secular drift (+ε_drift), and a small phase bias. At T = 10.0 days (40 steps, β_s = 0.35), total energy drops to E/E_0 = 0.859, potential enstrophy drops to Z/Z_0 = 0.715, fine-scale storm enstrophy (k = 4..8) falls to 0.131, peak amplitude falls to 55.6%, and the storm crest lags by 773 km. Crucially, applying naive global energy rescaling restores E/E_0 = 1.000 yet still leaves enstrophy depleted at Z/Z_0 = 0.833: global energy conservation is necessary, not sufficient, to keep storm peaks sharp.",
+          "Stage 3 (MODEL VALUE & BOUND · Autoregressive Blur, Drift, and the Energy-Only Rescaling Trap): In our hand-parameterized pedagogical surrogate (not fitted to GraphCast weights), each 6-hour step combines mean-squared-error smoothing (−γ_2 k²), biharmonic scale-selective hyperdiffusion (−γ_4 k⁴), low-mode secular drift (+ε_drift), and a small phase bias. At T = 10.0 days (40 steps, β_s = 0.35), total energy drops to E/E_0 = 0.859, potential enstrophy drops to Z/Z_0 = 0.715, fine-scale storm enstrophy (k = 4..8) falls to 13.1% of its initial value (ratio 0.131), peak amplitude falls to 55.6%, and the storm crest lags by 773 km. Crucially, applying naive global energy rescaling restores E/E_0 = 1.000 yet still leaves enstrophy depleted at Z/Z_0 = 0.833: global energy conservation is necessary, not sufficient, to keep storm peaks sharp.",
           "Stage 4 (SINGLE RESULT & CONJECTURE · Differentiable Dynamical-Core Hybrids & Open Limits): NeuralGCM (Kochkov et al. 2024, DOI 10.1038/s41586-024-07744-y) pairs a differentiable spectral dynamical core for resolved flow with neural subgrid physics for clouds and radiation, reporting stable multi-decade climate trajectories under prescribed sea surface temperatures. In our 1D QG benchmark, keeping resolved waves inside the unitary dynamical core holds both E/E_0 = 1.000 and Z/Z_0 = 1.000. CONJECTURE / OPEN BOUNDARY: This linear 1D channel excludes 3D nonlinear triad cascades, baroclinic instability, and moist convection; transferring dual invariants into operational multi-decade climate forecasting remains an active research frontier."
         ],
         "readouts": [
@@ -8520,7 +8520,7 @@
       "roman": "Volume VI",
       "kicker": "VOLUME VI (VOL. 06) · QUANTUM ERROR CORRECTION, HILBERT'S 6TH PROBLEM, 3D KAKEYA, READING A MACHINE-CHECKED PROOF, 3D GRAPHIC STATICS, TENSEGRITY SKY-COOLING, SIMP TOPOLOGY & CONTROL-BARRIER GRIDS · 8 FOLIOS",
       "title": "Fault-Tolerant Quantum Computing, Hilbert's Sixth Problem, 3D Kakeya & Guth–Maynard 30/13, Reading a Machine-Checked Proof, 3D Graphic Statics, Tensegrity Sky-Cooling, SIMP Topology & Control-Barrier Renewable Grids",
-      "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's resolution of Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
+      "subtitle": "Eight Volume VI monographs (E.11–E.12, A.11–A.12, P.11–P.12, M.11–M.12) selected by a 3-seat cross-lineage review panel to explain humanity's highest-value scientific breakthroughs and WEF grand challenges through vivid cross-field analogies, open-source software, and formal AI verification: Bendsøe–Sigmund SIMP topology optimization & Formula 1 inerter dampers (E.11), Control Barrier Functions, firefly-synchronized renewable grids & the published precedents for verified RISC-V processors (E.12), Maxwell 3D polyhedral graphic statics & zero-rebar stone/tile vaults (A.11), Pellegrino tensegrity cable domes & 8–13 μm radiative sky-cooling canopies (A.12), Kitaev surface-code quantum error correction & FeMoCo clean nitrogen catalysis (P.11), Deng–Hani–Ma's preprint on Hilbert's 6th Problem from Newton to Navier–Stokes (P.12), Wang–Zahl's 3D Kakeya proof & Guth–Maynard's 30/13 Riemann zero-density bound (M.11), and Reading a Machine-Checked Proof: a walkthrough of Fermat's Last Theorem in Lean 4 and six concrete reading moves (M.12).",
       "cadence": "Hourly Zero-Token Sentinel Gate + 12h Deep-Craft Atelier Heartbeat (:05 Math, :15 Arch, :20 Civil Eng, :40 Phys)",
       "folios": [
         "e11",

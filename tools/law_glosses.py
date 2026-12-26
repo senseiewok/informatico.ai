@@ -177,8 +177,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el flujo iónico combina difusión con arrastre eléctrico, mientras la altura del líquido periciliar cambia según la permeabilidad hidráulica por el balance osmótico e hidrostático",
     },
     "p05": {
-        "en": "quantum tunneling probability drops exponentially with barrier width and height, producing a measurable kinetic isotope ratio between hydrogen and deuterium transfer",
-        "es": "la probabilidad de tunelamiento cuántico cae exponencialmente con el ancho y la altura de la barrera, generando una relación isotópica medible entre hidrógeno y deuterio",
+        "en": "quantum tunneling transmission decays exponentially with barrier width and the square root of barrier height, while Bell\'s curvature factor weights lighter hydrogen over deuterium near the crest",
+        "es": "la transmisión por tunelamiento cuántico decae exponencialmente con el ancho y la raíz cuadrada de la altura de la barrera, mientras el factor de Bell pondera al hidrógeno ligero sobre el deuterio cerca de la cresta",
     },
     "p06": {
         "en": "long polymer chains escape their entangled tubes in a disengagement time growing with chain length cubed, so reptation diffusivity drops with length squared",

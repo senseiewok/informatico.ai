@@ -419,15 +419,11 @@ PAGE: dict = {
             T(" The proposal the letter took its geometry from screens the Casimir force with a conducting plate 1 µm wide and demands that the Casimir pull of "
               "each mass toward the plate stay below a tenth of the magnetic pull that closes the interferometer; on that condition, with its own "
               "numbers, the inner states must keep 8 µm from the plate at 10⁻¹⁵ kg, so the nearest separation cannot fall below 17 µm (27 µm at "
-              "10⁻¹⁴ kg; the proposal's own 24 µm clears the floor). Under that floor the window for the letter's 23 µm split, 15 µm, is closed; "
-              "for splits of 10 µm and less it stays open, between 17 and 27 µm, with a negativity peaking at 0.01 to 0.04 after five hours to "
-              "five weeks at 10⁻¹⁵ kg.",
+              "10⁻¹⁴ kg; the proposal's own 24 µm clears the floor). Under that floor the window for the letter\'s 23 µm split, below 6 µm, is closed; for splits of 10 µm and less it stays open, between 17 and 27 µm, with a negativity peaking from 0.002 after under an hour (at a 10 µm split) up to 0.04 after five weeks (0.02 to 0.04 over five hours to five weeks for splits of 5 µm down to 0.5 µm) at 10⁻¹⁵ kg.",
               " La propuesta de la que la carta tomó su geometría apantalla la fuerza de Casimir con una placa conductora de 1 µm de ancho y exige que la "
               "atracción de Casimir de cada masa hacia la placa quede por debajo de una décima de la atracción magnética que cierra el "
               "interferómetro; con esa condición, y sus propios números, los estados interiores deben quedar a 8 µm de la placa a 10⁻¹⁵ kg, así "
-              "que la separación más cercana no puede bajar de 17 µm (27 µm a 10⁻¹⁴ kg; los 24 µm propios de la propuesta libran el piso). Bajo ese "
-              "piso la ventana para la división de 23 µm de la carta, 15 µm, está cerrada; para divisiones de 10 µm o menos sigue abierta, entre "
-              "17 y 27 µm, con una negatividad que alcanza 0.01 a 0.04 tras cinco horas a cinco semanas a 10⁻¹⁵ kg."),
+              "que la separación más cercana no puede bajar de 17 µm (27 µm a 10⁻¹⁴ kg; los 24 µm propios de la propuesta libran el piso). Bajo ese piso la ventana para la división de 23 µm de la carta, por debajo de 6 µm, está cerrada; para divisiones de 10 µm o menos sigue abierta, entre 17 y 27 µm, con una negatividad máxima desde 0.002 en menos de una hora (con división de 10 µm) hasta 0.04 tras cinco semanas (0.02 a 0.04 entre cinco horas y cinco semanas para divisiones de 5 µm a 0.5 µm) a 10⁻¹⁵ kg."),
             C("OPEN", [TRILLO, LEE, TAN],
               "Whether the published analysis, run on its own data, would reject the smeared shape is for the experiment to say, and the second group's bound "
               "at 48 µm is stated as published because its geometry is not in the open text; the letter calls the entangling range of σ 'previously untested' "
@@ -524,12 +520,10 @@ PAGE: dict = {
             C("PROPOSED", [TRILLO, BOSE, MV],
               "Inside that region, in that layout, time does the separating. For a 10⁻¹⁵ kg pair at the 17 µm floor with a split a thirtieth of the gap, the quantum "
               "channel reaches full entanglement in 14 hours; at that moment the hybrid dynamics at σ = 33 µm shows a negativity of 0.0013, and its own "
-              "peak of 0.037 comes after about five weeks. At the 10⁻¹⁴ kg floor, where 33 µm barely clears the hybrid threshold of 32 µm, the quantum "
-              "channel takes 13 minutes and the hybrid dynamics shows 0.0004 then and never exceeds 0.001.",
+              "peak of 0.037 comes after about five weeks. At the 10⁻¹⁴ kg floor, where 33 µm barely clears the hybrid threshold of 32 µm, the quantum channel takes 13 minutes and the hybrid dynamics shows 0.0004 then and peaks near 0.0013 (staying below 0.002).",
               "Dentro de esa región, en esa disposición, el tiempo es lo que separa. Para un par de 10⁻¹⁵ kg en el piso de 17 µm con una división de un treintavo de la "
               "separación, el canal cuántico alcanza el entrelazamiento completo en 14 horas; en ese momento la dinámica híbrida a σ = 33 µm muestra una "
-              "negatividad de 0.0013, y su propio máximo de 0.037 llega tras unas cinco semanas. En el piso de 10⁻¹⁴ kg, donde 33 µm apenas supera el umbral "
-              "híbrido de 32 µm, el canal cuántico tarda 13 minutos y la dinámica híbrida muestra 0.0004 entonces y nunca pasa de 0.001."),
+              "negatividad de 0.0013, y su propio máximo de 0.037 llega tras unas cinco semanas. En el piso de 10⁻¹⁴ kg, donde 33 µm apenas supera el umbral híbrido de 32 µm, el canal cuántico tarda 13 minutos y la dinámica híbrida muestra 0.0004 entonces y alcanza un máximo cercano a 0.0013 (por debajo de 0.002)."),
             T(" Across the region the hybrid peak arrives roughly four to sixty times later than the quantum channel's full entanglement and stays well "
               "under a tenth of it. So the hybrid dynamics does not predict a witness of the quantum channel's size on the quantum channel's "
               "timescale, and the quantum channel does not predict a peak of a few hundredths after days of coherence; the page states the two "
@@ -548,9 +542,7 @@ PAGE: dict = {
               "the nearest approach; read as the centre distance, as the 2025 letter reads it, the nearest approach is 24 µm and the threshold 55 µm, a 6 % "
               "deficit, so the table carries both readings. Side by side the threshold drops: with the two superpositions parallel rather than in line, "
               "the hybrid dynamics entangles above 0.65 times the gap at small splits and down to 0.45 times the gap in the large-split limit (putting the parallel hybrid reach at 51.2 µm to 73.2 µm for the 33.1 µm recast, derived in Essay ES.07), while the pure-collapse witness survives "
-              "above 0.44 to 0.47 times it. So the 2024 proposal of micrometre superpositions of 10⁻¹⁴ kg diamonds beside a screening plate, 1.7 µm "
-              "splits 21 µm apart, needs only σ above 13.6 µm, a smearing that leaves the 2020 torque untouched: among the geometries mapped here it is "
-              "the only one the hybrid dynamics could entangle without contradicting the inverse-square data. Its 21 µm gap sits below the 26.5 µm "
+              "above 0.44 to 0.47 times it. So the 2024 proposal of micrometre superpositions of 10⁻¹⁴ kg diamonds beside a screening plate, 1.7 µm splits 21 µm apart, needs only σ above 13.6 µm (and 7.1 µm at its closer 11 µm gap), a smearing that leaves the 2020 torque untouched: among the proposals mapped here, only this 2024 side-by-side scheme (in its four z ≤ 10 µm geometries below) can be entangled by the hybrid dynamics without contradicting the inverse-square data. Its 21 µm gap sits below the 26.5 µm "
               "floor this page computes from the free-fall formula; the 2024 scheme traps and screens instead, and the page takes its geometry as published.",
               "El mapa y los datos, aplicados a las geometrías que la literatura ha propuesto de verdad. En la disposición colineal la propuesta de 2017 "
               "necesita de la dinámica híbrida σ por encima de 525 µm y un refinamiento de 2020 con las masas a 100 µm en su mayor acercamiento necesita "
@@ -558,10 +550,7 @@ PAGE: dict = {
               "placa de 1 µm, necesita 82 µm, un déficit de 22 % frente a un borde publicado de 2.5 %. Ese artículo llama a los 47 µm una separación inicial sin "
               "decir si es la distancia entre centros o la aproximación más cercana; leída como distancia entre centros, como la lee la carta de 2025, la "
               "aproximación más cercana es de 24 µm y el umbral de 55 µm, un déficit de 6 %, así que la tabla lleva ambas lecturas. Lado a lado el umbral baja: con las dos "
-              "superposiciones paralelas en vez de en línea, la dinámica híbrida entrelaza por encima de 0.65 veces la separación a divisiones pequeñas y hasta 0.45 veces la separación en el límite de gran división (situando el alcance híbrido paralelo entre 51.2 µm y 73.2 µm para el recast de 33.1 µm, derivado en el Ensayo ES.07), mientras el testigo de colapso puro sobrevive por encima de 0.44 a 0.47 veces ella. Así que la propuesta de 2024 de "
-              "superposiciones micrométricas de diamantes de 10⁻¹⁴ kg junto a una placa de apantallamiento, divisiones de 1.7 µm a 21 µm de distancia, "
-              "necesita solo σ por encima de 13.6 µm, un suavizado que deja intacto el par de 2020: entre las geometrías mapeadas aquí es la única que la "
-              "dinámica híbrida podría entrelazar sin contradecir los datos del inverso del cuadrado. Su separación de 21 µm queda por debajo del piso de "
+              "superposiciones paralelas en vez de en línea, la dinámica híbrida entrelaza por encima de 0.65 veces la separación a divisiones pequeñas y hasta 0.45 veces la separación en el límite de gran división (situando el alcance híbrido paralelo entre 51.2 µm y 73.2 µm para el recast de 33.1 µm, derivado en el Ensayo ES.07), mientras el testigo de colapso puro sobrevive por encima de 0.44 a 0.47 veces ella. Así que la propuesta de 2024 de superposiciones micrométricas de diamantes de 10⁻¹⁴ kg junto a una placa de apantallamiento, divisiones de 1.7 µm a 21 µm de distancia, necesita solo σ por encima de 13.6 µm (y de 7.1 µm en su separación menor de 11 µm), un suavizado que deja intacto el par de 2020: entre las propuestas mapeadas aquí, solo este esquema lado a lado de 2024 (en sus cuatro geometrías con z ≤ 10 µm abajo) puede ser entrelazado por la dinámica híbrida sin contradecir los datos del inverso del cuadrado. Su separación de 21 µm queda por debajo del piso de "
               "26.5 µm que esta página calcula con la fórmula de caída libre; el esquema de 2024 atrapa y apantalla en su lugar, y la página toma su "
               "geometría tal como se publicó.",
               parent=LEE,
@@ -586,13 +575,9 @@ PAGE: dict = {
               "cinco y ciento veinticinco veces menos.",
               parent=LEE),
             T(" At a thousandth per second, ten times below the rate the proposal budgets for gas and black-body scattering, the hybrid dynamics shows no "
-              "entanglement at any time in that geometry while the quantum channel still reaches 0.34. So within the one geometry the data leave it, the "
-              "hybrid dynamics shows entanglement only at decoherence rates fifty to a hundred and thirty times below the proposal's own budget; the page "
-              "computes the two thresholds and measures neither.",
+              "entanglement at any time in that geometry while the quantum channel still reaches 0.34. So in this 21 µm-gap benchmark of the one proposal the data leave it, the hybrid dynamics shows entanglement only at decoherence rates fifty to a hundred and thirty times below the proposal\'s own budget; the page computes the two thresholds and measures neither.",
               " A una milésima por segundo, diez veces por debajo de la tasa que la propuesta presupuesta para la dispersión por gas y por radiación de cuerpo "
-              "negro, la dinámica híbrida no muestra entrelazamiento en ningún momento en esa geometría mientras el canal cuántico aún alcanza 0.34. Así que, "
-              "dentro de la única geometría que los datos le dejan, la dinámica híbrida muestra entrelazamiento solo a tasas de decoherencia entre cincuenta y "
-              "ciento treinta veces por debajo del propio presupuesto de la propuesta; la página calcula los dos umbrales y no mide ninguno."),
+              "negro, la dinámica híbrida no muestra entrelazamiento en ningún momento en esa geometría mientras el canal cuántico aún alcanza 0.34. Así que, en esta geometría de referencia con separación de 21 µm de la única propuesta que los datos le dejan, la dinámica híbrida muestra entrelazamiento solo a tasas de decoherencia entre cincuenta y ciento treinta veces por debajo del propio presupuesto de la propuesta; la página calcula los dos umbrales y no mide ninguno."),
         ),
         P(
             C("DERIVED", [HORN, ROMERO, RIJAVEC, VDK],
@@ -925,7 +910,7 @@ PAGE: dict = {
         ("Tilloy, A., & Diósi, L. (2016). Sourcing semiclassical gravity from spontaneously localized quantum matter. Physical Review D, 93, 024026.", "10.1103/PhysRevD.93.024026"),
         ("van de Kamp, T. W., Marshman, R. J., Bose, S., & Mazumdar, A. (2020). Quantum gravity witness via entanglement of masses: Casimir screening. Physical Review A, 102, 062807.", "10.1103/PhysRevA.102.062807"),
         ("Lee, J. G., Adelberger, E. G., Cook, T. S., Fleischer, S. M., & Heckel, B. R. (2020). New test of the gravitational 1/r² law at separations down to 52 µm. Physical Review Letters, 124, 101101.", "10.1103/PhysRevLett.124.101101"),
-        ("Lee, J. G., Adelberger, E. G., Fleming, D., Heckel, B. R., & Shaw, E. A. (2021). The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions. Classical and Quantum Gravity, 38, 085020.", "10.1088/1361-6382/abebf2"),
+        ("Lee, J. G., Adelberger, E. G., Marcoline, F. V., Terrano, W. A., & Heckel, B. R. (2021). The Fourier–Bessel expansion: application to experimental probes of gravity and feeble short-range interactions. Classical and Quantum Gravity, 38, 085020.", "10.1088/1361-6382/abebf2"),
         ("Tan, W.-H., et al. (2020). Improvement for testing the gravitational inverse-square law at the submillimeter range. Physical Review Letters, 124, 051301.", "10.1103/PhysRevLett.124.051301"),
         ("Diósi, L. (1987). A universal master equation for the gravitational violation of quantum mechanics. Physics Letters A, 120(8), 377–381.", "10.1016/0375-9601(87)90681-5"),
         ("Penrose, R. (1996). On gravity's role in quantum state reduction. General Relativity and Gravitation, 28(5), 581–600.", "10.1007/BF02105068"),

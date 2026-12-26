@@ -822,7 +822,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
             ("VENTURI", "Converging-diverging underfloor tunnel; in the folio's model the flow reaches 1.96 times freestream speed at the throat at 26 mm ride height", "Act III"),
             ("VORTEX", "Lamb-Oseen edge vortex that seals the floor edge in the model; choking the throat below 19 mm bursts it", "Act III"),
             ("WING", "Wing element; in the folio's account of the 2026 rules, flattening the flaps to 6 degrees (X-mode) sheds 38 percent of the drag", "Act III"),
-            ("STALL", "Separation in a choked throat; below 19 mm ride height the folio's model triggers 5.8 Hz aero-elastic porpoising", "Act III"),
+            ("STALL", "Separation in a choked throat; below 19 mm ride height the folio's model triggers porpoising at about 6 Hz", "Act III"),
             ("DRAG", "Aerodynamic resistance; the folio's model sheds 38 percent of it on straights in X-mode", "Act III"),
             ("DOWN", "Direction of the aerodynamic load; the folio's model gives a total downforce coefficient of 3.38 at its default ride height", "Act III"),
         ],

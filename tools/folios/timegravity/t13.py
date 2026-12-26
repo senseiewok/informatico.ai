@@ -87,8 +87,8 @@ PAGE: dict = {
     ),
     "reading_time_en": "16 min read",
     "reading_time_es": "16 min de lectura",
-    "central_number_en": "Weinberg s=2 Ward residual ||W^μ||/E_cm = 0 iff κ_e = κ_p (η = 0); GW150914 fiducial memory step Δh_char = 3.50×10⁻²² (ΔL_char = 7.00×10⁻¹⁹ m on 4 km, GL5 quadrature within 1.3e-16); all 4 SM chiral & mixed gravitational anomaly traces vanish iff N_c = 3 (12 Lean 4 Prelude theorems)",
-    "central_number_es": "Residuo de Ward s=2 de Weinberg ||W^μ||/E_cm = 0 sii κ_e = κ_p (η = 0); escalón fiducial de memoria en GW150914 Δh_char = 3.50×10⁻²² (ΔL_char = 7.00×10⁻¹⁹ m en 4 km, cuadratura GL5 dentro de 1.3e-16); las 4 trazas de anomalías quirales y gravitacionales del Modelo Estándar se anulan sii N_c = 3 (12 teoremas en Lean 4 Prelude)",
+    "central_number_en": "Weinberg s=2 Ward residual ||W^μ||/E_cm = 0 iff κ_e = κ_p (η = 0); GW150914 fiducial memory step Δh_char = 3.50×10⁻²² (ΔL_char = 7.00×10⁻¹⁹ m on 4 km, GL5 quadrature within 1.3e-16); for fixed observed SM hypercharges, all 4 chiral & mixed gravitational anomaly traces vanish together iff N_c = 3 (12 Lean 4 Prelude theorems)",
+    "central_number_es": "Residuo de Ward s=2 de Weinberg ||W^μ||/E_cm = 0 sii κ_e = κ_p (η = 0); escalón fiducial de memoria en GW150914 Δh_char = 3.50×10⁻²² (ΔL_char = 7.00×10⁻¹⁹ m en 4 km, cuadratura GL5 dentro de 1.3e-16); con las hipercargas observadas fijas del Modelo Estándar, las 4 trazas de anomalías quirales y gravitacionales se anulan juntas sii N_c = 3 (12 teoremas en Lean 4 Prelude)",
     "verifier": "skills/timegravity/t13/verify_t13_holonomy_soft.py",
     "generator": "skills/timegravity/t13/make_t13.py",
     "skill": "skills/timegravity/t13/SKILL.md",
@@ -206,14 +206,8 @@ PAGE: dict = {
                  "oscilan de ida y vuelta; en una onda lineal ordinaria vuelven a su separación inicial, mientras que en la gravedad no lineal de "
                  "Einstein la propia energía transportada por el tren de ondas desplaza de forma permanente la línea base entre dos espejos en caída "
                  "libre, dejando un pequeño escalón grabado en la distancia propia cuando cesa la vibración.")),
-             P(T("How the controls work in plain words: the first two sliders set the radiated merger energy E_rad (in solar-mass energy units M_⊙ c²) "
-                 "and luminosity distance D_L (in megaparsecs), updating the permanent gravitational-wave memory strain Δh and arm shift ΔL on 4 km "
-                 "LIGO and 2.5 million km LISA baselines. The third slider varies the integer number of quark colours N_c from 1 to 5 in the anomaly "
-                 "ledger; at N_c = 3 all four gauge and gravitational traces hit 0. The knockout button activates κ_e ≠ κ_p and N_c = 2 simultaneously.",
-                 "Cómo funcionan los controles en palabras sencillas: los dos primeros deslizadores fijan la energía radiada en la fusión E_rad (en "
-                 "unidades de masa solar M_⊙ c²) y la distancia de luminosidad D_L (en megapársecs), actualizando el escalón permanente de memoria Δh "
-                 "y el corrimiento ΔL en líneas base de 4 km (LIGO) y 2.5 millones de km (LISA). El tercer deslizador cambia el entero de colores de "
-                 "quarks N_c de 1 a 5; en N_c = 3 las cuatro trazas gauge y gravitacionales caen en 0. El botón de apagado activa κ_e ≠ κ_p y N_c = 2.")),
+             P(T("How the controls work in plain words: the first two sliders set the radiated merger energy E_rad (in solar-mass energy units M_⊙ c²) and luminosity distance D_L (in megaparsecs), updating the permanent gravitational-wave memory strain Δh and arm shift ΔL on a 4 km LIGO baseline. The third slider varies the integer number of quark colours N_c from 1 to 5 in the anomaly ledger; at N_c = 3 all four gauge and gravitational traces hit 0. The knockout button activates κ_e ≠ κ_p and N_c = 2 simultaneously.",
+                 "Cómo funcionan los controles en palabras sencillas: los dos primeros deslizadores fijan la energía radiada en la fusión E_rad (en unidades de masa solar M_⊙ c²) y la distancia de luminosidad D_L (en megapársecs), actualizando el escalón permanente de memoria Δh y el corrimiento ΔL en una línea base de 4 km (LIGO). El tercer deslizador cambia el entero de colores de quarks N_c de 1 a 5; en N_c = 3 las cuatro trazas gauge y gravitacionales caen en 0. El botón de apagado activa κ_e ≠ κ_p y N_c = 2.")),
          ]},
         {"type": "plate_d"},
         {"type": "h2", "id": "memory", "en": "II · Gravitational-wave memory and permanent baseline holonomy", "es": "II · Memoria de ondas gravitacionales y holonomía permanente de línea base", "short_en": "II · Memory Step", "short_es": "II · Escalón de Memoria"},
@@ -223,9 +217,7 @@ PAGE: dict = {
               "In September 2015 the twin 4000 m LIGO interferometers observed GW150914 from the inspiral and merger of two black holes at luminosity "
               "distance D_L ≈ 410 Mpc, radiating E_rad ≈ 3.0 M_⊙ c² into gravitational waves and settling into a 62 M_⊙ Kerr remnant whose pre- and "
               "post-merger horizon areas satisfy Hawking's area increase theorem in time-domain overtone analyses.",
-              "En septiembre de 2015 los dos interferómetros gemelos de 4000 m de LIGO observaron GW150914 por la inspiración y fusión de dos agujeros "
-              "negros a una distancia de luminosidad D_L ≈ 410 Mpc, radiando E_rad ≈ 3.0 M_⊙ c² en ondas gravitacionales y asentándose en un remanente "
-              "de Kerr de 62 M_⊙ cuyas áreas de horizonte antes y después de la fusión cumplen el teorema del área de Hawking en análisis temporales.",
+              "En septiembre de 2015 los dos interferómetros gemelos de 4000 m de LIGO observaron GW150914 por la caída en espiral y fusión de dos agujeros negros a una distancia de luminosidad D_L ≈ 410 Mpc, radiando E_rad ≈ 3.0 M_⊙ c² en ondas gravitacionales y asentándose en un remanente de Kerr de 62 M_⊙ cuyas áreas de horizonte antes y después de la fusión cumplen el teorema del área de Hawking en análisis temporales con sobretonos.",
               scope=EMP_SCOPE),
             T(" ", " "),
             C("SINGLE RESULT", [LVK25],
@@ -318,9 +310,7 @@ PAGE: dict = {
               "Walking back across the fourteen-step track shows both the reach and the strict boundary of infrared consistency: at sub-millimetre "
               "distances, precision torsion pendulums at Seattle Eöt-Wash (52 µm gap, 38.6 µm unit-strength Yukawa limit) and Wuhan HUST (48 µm scale) "
               "match Newton's inverse-square attraction without deviation down to tens of micrometres.",
-              "Recorrer de vuelta los catorce pasos de la serie muestra tanto el alcance como la frontera estricta de la consistencia infrarroja: en "
-              "distancias submilimétricas, los péndulos de torsión de precisión en Eöt-Wash de Seattle (brecha de 52 µm, límite de Yukawa de intensidad "
-              "unitaria en 38.6 µm) y HUST en Wuhan (escala de 48 µm) miden la atracción de inverso del cuadrado sin desviaciones hasta decenas de micrómetros.",
+              "Recorrer de vuelta los catorce pasos de la serie muestra tanto el alcance como la frontera estricta de la consistencia infrarroja: en distancias submilimétricas, los péndulos de torsión de precisión en Eöt-Wash de Seattle (brecha de 52 µm, límite de Yukawa de intensidad unitaria en 38.6 µm) y HUST en Wuhan (escala de 48 µm) concuerdan con la atracción de inverso del cuadrado de Newton sin desviaciones hasta decenas de micrómetros.",
               scope=EMP_SCOPE),
             T(" ", " "),
             C("DERIVED", [LEE21, DIOSI87, PENROSE96, LEE20, SCH24],
@@ -383,7 +373,7 @@ PAGE: dict = {
     "stages": [
         ("Stage 1 · Weinberg s = 1, 2, 3 soft Ward solver", "Etapa 1 · Solucionador de identidades blandas de Ward s = 1, 2, 3",
          "On relativistic non-collinear e⁻ p⁺ → e⁻ p⁺ kinematics (E_cm = 5.17 GeV), the kernel verifies ||∑ η_a p_a^μ|| = 0, spin-1 charge residual 0, spin-2 Ward residual ||W^μ||/E_cm = 0 at κ_e = κ_p (Gram det = 464.4 > 0), and spin-3 rank-4 quadratic obstruction norm 0.367 > 0.",
-         "Sobre cinemática relativista no colineal e⁻ p⁺ → e⁻ p⁺ (E_cm = 5.17 GeV), el kernel verifica ||∑ η_a p_a^μ|| = 0, residuo de carga de espín 1 igual a 0, residuo de Ward de espín 2 ||W^μ||/E_cm = 0 en κ_e = κ_p (det de Gram = 464.4 > 0) y norma de obstrucción cuadrática de espín 3 igual a 0.367 > 0."),
+         "Sobre cinemática relativista no colineal e⁻ p⁺ → e⁻ p⁺ (E_cm = 5.17 GeV), el kernel verifica ||∑ η_a p_a^μ|| = 0, residuo de carga de espín 1 igual a 0, residuo de Ward de espín 2 ||W^μ||/E_cm = 0 en κ_e = κ_p (det de Gram = 464.4 > 0) y norma de obstrucción cuadrática de rango 4 de espín 3 igual a 0.367 > 0."),
         ("Stage 2 · Christodoulou memory step vs GL5 quadrature", "Etapa 2 · Escalón de memoria de Christodoulou frente a cuadratura GL5",
          "Composite 5-point Gauss–Legendre integration of d(Δh)/dt = (G/c⁴D_L) dE_rad/dt across [-22τ_m, +22τ_m] matches the closed-form step Δh_char = 3.502×10⁻²² (ΔL_char = 7.003×10⁻¹⁹ m on 4 km) within 1.34×10⁻¹⁶.",
          "La integración compuesta de Gauss y Legendre de 5 puntos de d(Δh)/dt = (G/c⁴D_L) dE_rad/dt en [-22τ_m, +22τ_m] coincide con el escalón cerrado Δh_char = 3.502×10⁻²² (ΔL_char = 7.003×10⁻¹⁹ m en 4 km) dentro de 1.34×10⁻¹⁶."),

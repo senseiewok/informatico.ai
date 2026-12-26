@@ -20,12 +20,12 @@ A plain-text companion to the essay at https://informatico.ai/physics/p11/ (`P.1
 - Stage 1 (The Classical Wall at 50 Entangled Electrons): Nitrogenase's iron-molybdenum cofactor FeMoCo ([Fe7MoS9C]) has strongly correlated d-orbital electrons whose 2^N Hilbert space is too large for any classical supercomputer to store whole.
 - Stage 2 (Choir-Harmony Parity Stabilizers in Stim, Continuing P.10): A rotated surface code of distance d = 27 measures commuting star A_s = ∏ X_i and plaquette B_p = ∏ Z_i parity checks ([A_s, B_p] = 0) in open-source quantumlib/Stim without collapsing the logical superposition.
 - Stage 3 (Exponential Suppression Below Threshold p_th ≈ 1%): When physical gate error p = 0.001 sits 10× below threshold p_th = 0.01, each +2 increase in code distance slashes logical error rate p_L ≈ 0.03 (p / p_th)^((d+1)/2) by another factor of 10, reaching 3 × 10⁻¹⁶.
-- Stage 4 (Quantum Phase Estimation for Ambient-Pressure Ammonia): Fault-tolerant T-gate factories and Qubitization/QPE circuits compiled with PennyLane and PySCF resolve the FeMoCo N≡N triple-bond transition state to chemical accuracy (≤ 1.0 kcal/mol).
+- Stage 4 (Proposed Quantum Phase Estimation Target for FeMoCo): Resource estimates ask how fault-tolerant T-gate factories and QPE circuits paired with open tools such as PennyLane and PySCF could one day target FeMoCo active-space energies within chemical accuracy (≤ 1.0 kcal/mol); no such simulation has been run.
 
 ## Reference values stated in the essay
 - **Logical Error per Cycle (p_L)**: `3.0 × 10⁻¹⁶ (Fault-Tolerant)`
 - **Physical Qubits per Logical (2d²)**: `1,458 Physical / Logical`
-- **FeMoCo Active-Space Precision**: `±0.82 kcal/mol (< 1.0 Limit)`
+- **FeMoCo Active-Space Precision**: `≤ 1.0 kcal/mol (Target, Not Run)`
 - **WEF Clean Fertilizer Verdict**: `RESOURCE ESTIMATE ONLY`
 
 ## What is and is not checked
@@ -36,4 +36,4 @@ The reference values above are stated in the essay. No script in this repository
 - What the essay compares against: d = 27 · p_phys = 0.001 ⇒ p_L = 3.0 × 10⁻¹⁶/cycle · ΔE_FeMoCo ≤ 1.0 kcal/mol
 
 ## Recent research context
-- **Below-Threshold Surface-Code Stabilizers & Open-Source Quantum Chemistry Unlock Clean Nitrogen Catalysis**: Synthesizing topological protection (DOI 10.1103/PhysRevLett.100.013904) and quantum tunneling (DOI 10.1103/revmodphys.35.724) with open-source quantumlib/Stim stabilizer circuits and pyscf/pyscf active-space Hamiltonians frames the resource question for simulating FeMoCo to chemical accuracy on a fault-tolerant machine; no such simulation has been run.
+- **Below-Threshold Surface-Code Stabilizers & Open-Source Quantum Chemistry Frame FeMoCo Resource Estimates**: Synthesizing topological protection (DOI 10.1103/PhysRevLett.100.013904) and quantum tunneling (DOI 10.1103/revmodphys.35.724) with open-source quantumlib/Stim stabilizer circuits and pyscf/pyscf active-space Hamiltonians frames the resource question for simulating FeMoCo to chemical accuracy on a fault-tolerant machine; no such simulation has been run.

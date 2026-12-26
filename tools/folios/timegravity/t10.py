@@ -103,12 +103,8 @@ PAGE: dict = {
         {"type": "h2", "id": "measured", "en": "I · What has been observed", "es": "I · Lo que se ha observado", "short_en": "I · Observed", "short_es": "I · Observado"},
         P(
             C("MEASURED", [ABBOTT, ISI],
-              "Pairs of black holes merge, and the signals, including the remnant's ringdown, are consistent with general relativity: the first gravitational-wave "
-              "signal, GW150914, was observed in 2015 by the LIGO and Virgo collaborations, and the same public data were reanalysed "
-              "independently in 2021 to test the area theorem.",
-              "Pares de agujeros negros se fusionan, y las señales, incluida la resonancia del remanente, son consistentes con la relatividad general: la primera señal de "
-              "ondas gravitacionales, GW150914, fue observada en 2015 por las colaboraciones LIGO y Virgo, y los mismos datos públicos fueron "
-              "reanalizados de forma independiente en 2021 para poner a prueba el teorema del área."),
+              "Pairs of black holes merge, and the signals, including the remnant\'s ringdown, are consistent with general relativity: the first direct gravitational-wave detection, GW150914, was observed in 2015 by the twin LIGO detectors and reported by the LIGO and Virgo collaborations, and the same public data were reanalysed independently in 2021 to test the area theorem.",
+              "Pares de agujeros negros se fusionan, y las señales, incluida la resonancia del remanente, son consistentes con la relatividad general: la primera detección directa de ondas gravitacionales, GW150914, fue observada en 2015 por los detectores gemelos de LIGO y reportada por las colaboraciones LIGO y Virgo, y los mismos datos públicos fueron reanalizados de forma independiente en 2021 para poner a prueba el teorema del área."),
             T(" Those two rows are what every DERIVED statement on this page is about: the black holes we have actually seen.",
               " Esas dos filas son de lo que trata cada afirmación DERIVADA de esta página: los agujeros negros que realmente hemos visto."),
         ),

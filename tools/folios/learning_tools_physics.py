@@ -223,7 +223,7 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                        'plain_es': 'Una forma de piso convergente-divergente que acelera el aire para crear '
                                    'una zona de baja presión que succiona el coche hacia abajo.'},
                       {'id': 'porpoising-cycle',
-                       'symbol': '5.8 Hz',
+                       'symbol': '~6 Hz',
                        'term_en': 'Porpoising',
                        'term_es': 'Porpoising (Rebote)',
                        'plain_en': 'A rapid bouncing motion caused by the sudden loss and recovery of '

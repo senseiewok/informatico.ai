@@ -1178,8 +1178,8 @@
       "title_es": "Códigos de Superficie y Catálisis FeMoCo",
       "short_en": "FeMoCo QEC",
       "short_es": "QEC FeMoCo",
-      "summary_en": "Estimates logical qubit footprints (2d^2 physical qubits) needed to tackle strongly correlated nitrogenase chemistry below 1.0 kcal/mol.",
-      "summary_es": "Estima la huella de qubits lógicos (2d^2 físicos) necesaria para abordar la química de nitrogenasa bajo 1.0 kcal/mol.",
+      "summary_en": "Models per-tile rotated surface-code overhead (2d^2 physical qubits per logical tile, before routing and magic-state factories) alongside Reiher et al. (2017) nitrogenase QPE resource estimates.",
+      "summary_es": "Modela el costo por tesela lógica en código de superficie rotado (2d^2 qubits físicos, antes de ruteo y fábricas de estados mágicos) junto a estimaciones QPE de nitrogenasa (Reiher et al. 2017).",
       "href": "physics/p11/",
       "primary_doi": "10.1103/PhysRevA.86.032324",
       "source_ref": "Fowler et al. (Phys. Rev. A 2012) surface-code estimates",
@@ -1196,8 +1196,8 @@
       "verifier_gap": {
         "search_signal": 52,
         "checker_coverage": 48,
-        "note_en": "Threshold scaling formulas are exact for assumed depolarizing noise; hardware error correlation remains an open experimental barrier.",
-        "note_es": "Las fórmulas de umbral son exactas para ruido despolarizante asumido; el ruido correlacionado real sigue abierto."
+        "note_en": "Threshold scaling formulas are empirical power-law approximations below threshold under assumed independent noise; hardware error correlation remains an open experimental barrier.",
+        "note_es": "Las fórmulas de escalamiento bajo umbral son aproximaciones empíricas de ley de potencias bajo ruido independiente asumido; el ruido correlacionado real sigue abierto."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -1639,8 +1639,8 @@
       "verifier_gap": {
         "search_signal": 68,
         "checker_coverage": 46,
-        "note_en": "Local kernel checks verify TUR inequalities on sample runs, not a machine-checked proof of Hilbert's 6th problem.",
-        "note_es": "El núcleo revisa desigualdades TUR en muestras, no una demostración formal del sexto problema de Hilbert."
+        "note_en": "P.12 evaluates O(Kn) slider scaling and displays a fixed single-edge TUR value (Q_TUR = 2.3617 at A = 1.5), not a local TUR verifier or a machine-checked proof of Hilbert's 6th problem.",
+        "note_es": "P.12 evalúa el escalado O(Kn) en el deslizador y muestra un valor fijo de TUR (Q_TUR = 2.3617 en A = 1.5), sin un verificador local de TUR ni una demostración formal del sexto problema de Hilbert."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -1769,8 +1769,8 @@
       "verifier_gap": {
         "search_signal": 15,
         "checker_coverage": 88,
-        "note_en": "Every sentence carries a ledger label (MEASURED, DERIVED, BOUND, SINGLE RESULT, PROPOSED, OPEN); preprints never rise above PROPOSED.",
-        "note_es": "Cada oración lleva etiqueta del registro (MEDIDO, DERIVADO, COTA, RESULTADO ÚNICO, PROPUESTO, ABIERTO)."
+        "note_en": "Every claim on T.01–T.13 carries a ledger label (MEASURED, DERIVED, BOUND, SINGLE RESULT, PROPOSED, OPEN), while T.00 carries zero claims; preprints never rise above PROPOSED.",
+        "note_es": "Cada afirmación en T.01–T.13 lleva etiqueta del registro (MEDIDO, DERIVADO, COTA, RESULTADO ÚNICO, PROPUESTO, ABIERTO), mientras T.00 no lleva ninguna; las prepublicaciones nunca suben de PROPUESTO."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -1843,8 +1843,8 @@
         "shallow_claim_en": "A two-qubit conditional state matches Schrödinger evolution locally without solving diffeomorphism constraints.",
         "shallow_claim_es": "Un estado condicional de dos qubits imita evolución local sin resolver restricciones difeomórficas.",
         "defect_kind": "toy-model extrapolation",
-        "verifier_catches_en": "T.07 and ES.06 keep coupled finite constraints strictly labeled PROPOSED / MODEL.",
-        "verifier_catches_es": "T.07 y ES.06 mantienen las restricciones acopladas finitas estrictamente como PROPUESTO / MODELO.",
+        "verifier_catches_en": "T.07 labels finite Page–Wootters toy derivations DERIVED while check_timegravity_labels.py fences unreviewed or open gravity claims as PROPOSED or OPEN.",
+        "verifier_catches_es": "T.07 etiqueta las derivaciones finitas de Page–Wootters como DERIVADO mientras check_timegravity_labels.py acota afirmaciones abiertas o prepublicaciones como PROPUESTO o ABIERTO.",
         "cli_command": "python tools/check_timegravity_labels.py"
       },
       "waits_on": "THEORY",
@@ -1880,8 +1880,8 @@
       "title_es": "¿La Gravedad Entrelaza Masas?",
       "short_en": "Entangle?",
       "short_es": "¿Entrelaza?",
-      "summary_en": "Tabletop witness protocols test whether Newtonian coupling between two mesoscopic masses can generate entanglement or admits classical-hybrid models.",
-      "summary_es": "Protocolos de mesa prueban si el acoplamiento gravitacional entre dos masas mesoscópicas genera entrelazamiento o admite híbridos clásicos.",
+      "summary_en": "Proposed tabletop witness protocols ask whether Newtonian coupling between two mesoscopic masses would generate entanglement or admit classical-hybrid models.",
+      "summary_es": "Protocolos de mesa propuestos plantean si el acoplamiento gravitacional entre dos masas mesoscópicas generaría entrelazamiento o admitiría híbridos clásicos.",
       "href": "timegravity/t05/",
       "primary_doi": "10.1103/PhysRevLett.119.240401",
       "source_ref": "Marletto–Vedral · Bose et al. · T.05",
@@ -1949,7 +1949,7 @@
       "summary_es": "Traza la frontera abierta entre teoremas blandos y memoria gravitacional, simetrías asintóticas y restricciones formales gauge.",
       "href": "timegravity/t13/",
       "primary_doi": "10.1016/j.cpc.2024.109457",
-      "source_ref": "Strominger (2016) · PhysLean · T.13",
+      "source_ref": "Tooby-Smith (2025) · CPC (HepLean) / Strominger & Zhiboedov (2016) · JHEP",
       "checks": [
         {
           "type": "source_quote",
@@ -1957,7 +1957,7 @@
         },
         {
           "type": "own_script",
-          "ref": "tools/check_timegravity_labels.py"
+          "ref": "skills/timegravity/t13/verify_t13_holonomy_soft.py"
         }
       ],
       "verifier_gap": {
@@ -1973,9 +1973,9 @@
         "shallow_claim_en": "Asymptotic BMS symmetries look like a full UV resolution if short-distance poles are skipped.",
         "shallow_claim_es": "Las simetrías asintóticas BMS parecen resolver el ultravioleta si se omiten polos de corta distancia.",
         "defect_kind": "UV-IR scale conflation",
-        "verifier_catches_en": "ES.11 seven-gate crown sieve tracks 88.11 µm short-distance vacuum length bounds and flags ghost poles separately from IR theorems.",
-        "verifier_catches_es": "La criba corona ES.11 separa cotas de vacío a escala corta de 88.11 µm y polos fantasma de los teoremas infrarrojos.",
-        "cli_command": "python tools/check_timegravity_labels.py"
+        "verifier_catches_en": "Perturbing kappa_e / kappa_p = 1 + 1e-5 and N_c = 2 produces a non-zero spin-2 soft Ward residual and non-zero chiral anomaly traces.",
+        "verifier_catches_es": "Perturbar kappa_e / kappa_p = 1 + 1e-5 y N_c = 2 produce un residuo blando de Ward de espín 2 y trazas quirales no nulos.",
+        "cli_command": "python skills/timegravity/t13/verify_t13_holonomy_soft.py --planted-defect"
       },
       "waits_on": "THEORY",
       "barrier_en": "Celestial holography and BMS infrared triangles leave non-perturbative bulk dynamics and UV ghosts unresolved.",
@@ -2309,8 +2309,8 @@
         {
           "label_en": "Autoregressive fine-scale smoothing",
           "label_es": "Suavizado autorregresivo de escala fina",
-          "detail_en": "In the hand-parameterized 10-day surrogate rollout, fine-scale storm enstrophy (k=4..8) drops to 0.131 and the storm crest lags by 773 km.",
-          "detail_es": "En el modelo pedagógico de 10 días, la enstrofía de tormenta (k=4..8) cae a 0.131 y la cresta se atrasa 773 km."
+          "detail_en": "In the hand-parameterized 10-day surrogate rollout, fine-scale storm enstrophy (k=4..8) drops to 13.1% of its initial value (ratio 0.131) and the storm crest lags by 773 km.",
+          "detail_es": "En el modelo pedagógico de 10 días, la enstrofía de tormenta (k=4..8) cae al 13.1% de su valor inicial (razón 0.131) y la cresta se atrasa 773 km."
         }
       ],
       "territory": "analysis_dynamics",
@@ -2473,7 +2473,7 @@
       "checks": [
         {
           "type": "replicated_measurement",
-          "ref": "DOI 10.1038/s41586-021-04349-7 (optical clock redshift)"
+          "ref": "DOI 10.1103/PhysRevLett.4.337 & DOI 10.1126/science.1192720 (gravitational redshift)"
         },
         {
           "type": "own_script",
@@ -2530,8 +2530,8 @@
       "title_es": "Todos avanzan al mismo ritmo: relojes, GPS y c",
       "short_en": "GPS & c",
       "short_es": "GPS y c",
-      "summary_en": "Balances special-relativistic speed dilation (-7 us/day) against gravitational redshift (+45 us/day) on GPS orbits (+38 us/day net), anchored to relativistic ion-clock tests.",
-      "summary_es": "Equilibra la dilatación por velocidad (-7 us/día) con el corrimiento gravitacional (+45 us/día) en órbitas GPS (+38 us/día neto), anclado a pruebas con relojes de iones.",
+      "summary_en": "Balances special-relativistic speed dilation (-7.2 us/day) against gravitational redshift (+45.7 us/day) on GPS orbits (+38.4 us/day net), anchored to relativistic ion-clock tests.",
+      "summary_es": "Equilibra la dilatación por velocidad (-7.2 us/día) con el corrimiento gravitacional (+45.7 us/día) en órbitas GPS (+38.4 us/día neto), anclado a pruebas con relojes de iones.",
       "href": "timegravity/t02/",
       "primary_doi": "10.1103/PhysRevLett.113.120405",
       "source_ref": "Botermann et al. (2014) · PRL",
@@ -2553,13 +2553,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Drop gravitational offset in GPS budget",
-        "title_es": "Omitir el término gravitacional en GPS",
+        "title_en": "Flip sign of gravitational offset in GPS budget",
+        "title_es": "Invertir el signo del término gravitacional en GPS",
         "shallow_claim_en": "Velocity dilation alone accounts for satellite clock drift.",
         "shallow_claim_es": "Solo la dilatación por velocidad explica la deriva de los relojes satelitales.",
         "defect_kind": "missing GR redshift term",
-        "verifier_catches_en": "Omitting +45 us/day flips the net rate offset wrong-sign relative to the +38 us/day orbital budget.",
-        "verifier_catches_es": "Omitir +45 us/día invierte el signo neto frente al presupuesto orbital de +38 us/día.",
+        "verifier_catches_en": "Flipping +45.7 us/day to -45.7 us/day drives the net offset to -52.9 us/day and fails the +38.4 us/day budget check.",
+        "verifier_catches_es": "Invertir +45.7 us/día a -45.7 us/día lleva el neto a -52.9 us/día y falla la prueba frente a +38.4 us/día.",
         "cli_command": "python skills/timegravity/t02/verify_t02_gps_one_rate.py --planted-defect"
       },
       "waits_on": null,
@@ -2663,7 +2663,7 @@
       "checks": [
         {
           "type": "replicated_measurement",
-          "ref": "DOI 10.1038/s41586-023-06527-1 (ALPHA-g antimatter free fall)"
+          "ref": "DOI 10.1103/PhysRevLett.129.121102 & DOI 10.1103/PhysRevLett.100.041101 (MICROSCOPE & Eöt-Wash equivalence tests)"
         },
         {
           "type": "own_script",
@@ -2678,13 +2678,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Flip equivalence ratio for antimatter",
-        "title_es": "Invertir la razón de equivalencia para antimateria",
-        "shallow_claim_en": "Antimatter falls upward with g_bar = -g under gravitational repulsion.",
-        "shallow_claim_es": "La antimateria caería hacia arriba con g_bar = -g bajo repulsión gravitacional.",
+        "title_en": "Inject composition-dependent fall (eta = 1e-3)",
+        "title_es": "Inyectar caída dependiente de la composición (eta = 1e-3)",
+        "shallow_claim_en": "Two test bodies of different composition fall at different rates with Eötvös parameter eta = 1e-3.",
+        "shallow_claim_es": "Dos cuerpos de prueba de distinta composición caerían a distinto ritmo con parámetro de Eötvös eta = 1e-3.",
         "defect_kind": "equivalence-sign violation",
-        "verifier_catches_en": "Flipping the sign contradicts ALPHA-g downward escape measurements and fails the verifier bound check.",
-        "verifier_catches_es": "Invertir el signo contradice las mediciones de caída de ALPHA-g y falla la cota del verificador.",
+        "verifier_catches_en": "Setting eta = 1e-3 separates the two released bodies by 4.9 mm after 1 s, failing the < 1e-12 m equivalence check.",
+        "verifier_catches_es": "Fijar eta = 1e-3 separa los dos cuerpos 4.9 mm tras 1 s y falla la prueba de equivalencia (< 1e-12 m).",
         "cli_command": "python skills/timegravity/t03/verify_t03_poisson_equivalence.py --planted-defect"
       },
       "waits_on": null,
@@ -2748,8 +2748,8 @@
         "shallow_claim_en": "Superposed internal clock states stay fully coherent regardless of differential proper time.",
         "shallow_claim_es": "Los estados internos del reloj siguen totalmente coherentes sin importar el desfase de tiempo propio.",
         "defect_kind": "missing proper-time decoherence",
-        "verifier_catches_en": "Setting Delta tau = 0 keeps visibility V = 1.0 even when path height separation predicts exact revivals and dips.",
-        "verifier_catches_es": "Poner Delta tau = 0 mantiene V = 1.0 aunque la diferencia de altura predice caídas y reapariciones exactas.",
+        "verifier_catches_en": "Setting clock frequency omega = 0 keeps visibility V = 1.0 across height separations and fails the first-zero check at 10.7 m*s.",
+        "verifier_catches_es": "Poner la frecuencia del reloj omega = 0 mantiene V = 1.0 en toda separación vertical y falla la prueba del primer cero en 10.7 m*s.",
         "cli_command": "python skills/timegravity/t04/verify_t04_clock_visibility.py --planted-defect"
       },
       "waits_on": "EXPERIMENT",
@@ -2789,7 +2789,7 @@
       "summary_es": "Compara la hipótesis de colapso gravitacional Diósi–Penrose frente a las cotas subterráneas de exclusión de radiación espontánea.",
       "href": "timegravity/t06/",
       "primary_doi": "10.1007/BF02105068",
-      "source_ref": "Diósi (1989) · Phys. Rev. A / Penrose (1996) · Gen. Relativ. Gravit.",
+      "source_ref": "Diósi (1987) · Phys. Lett. A / Penrose (1996) · Gen. Relativ. Gravit.",
       "checks": [
         {
           "type": "source_quote",
@@ -2813,13 +2813,13 @@
         "shallow_claim_en": "Zero-free-parameter DP collapse agrees with quiet underground detectors.",
         "shallow_claim_es": "El colapso DP sin parámetros coincide con detectores subterráneos silenciosos.",
         "defect_kind": "excluded parameter window",
-        "verifier_catches_en": "Predicted heating rate exceeds the underground exclusion upper bound.",
-        "verifier_catches_es": "La tasa de calentamiento predicha supera la cota superior de exclusión.",
+        "verifier_catches_en": "Parameter-free R0 predicts ~1.4 × 10⁵ spontaneous photons vs 111-photon 95% bound; verifier rejects inverted bound orientation.",
+        "verifier_catches_es": "El R0 sin parámetros predice ~1.4 × 10⁵ fotones espontáneos frente a la cota de 111 fotones; el verificador rechaza invertir la cota.",
         "cli_command": "python skills/timegravity/t06/verify_t06_collapse_bound.py --planted-defect"
       },
       "waits_on": "EXPERIMENT",
-      "barrier_en": "Direct detection of spontaneous collapse heating remains out of reach below current underground noise floors.",
-      "barrier_es": "La detección directa del calentamiento por colapso sigue fuera de alcance bajo el piso de ruido actual.",
+      "barrier_en": "Direct detection of gravitational collapse in matter-wave superpositions or spontaneous collapse radiation above R0 > 4.9 Å remains below current laboratory sensitivity.",
+      "barrier_es": "La detección directa del colapso gravitacional en superposiciones o de su radiación espontánea por encima de R0 > 4.9 Å sigue fuera del alcance experimental actual.",
       "failures": [
         {
           "label_en": "Parameter-free version constrained",
@@ -2873,13 +2873,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Make temperature grow with mass",
-        "title_es": "Hacer crecer la temperatura con la masa",
-        "shallow_claim_en": "Larger black holes radiate hotter than smaller ones.",
-        "shallow_claim_es": "Los agujeros negros más grandes irradian más calor.",
+        "title_en": "Sever cross-horizon vacuum entanglement",
+        "title_es": "Cortar el entrelazamiento de vacío en el horizonte",
+        "shallow_claim_en": "A product vacuum across a causal horizon still yields a Planck thermal state on one wedge.",
+        "shallow_claim_es": "Un vacío producto a través del horizonte aún produce un estado térmico de Planck en una cuña.",
         "defect_kind": "inverted 1/M scaling",
-        "verifier_catches_en": "Reversing the mass exponent violates surface gravity κ = 1/(4M).",
-        "verifier_catches_es": "Invertir el exponente viola la gravedad superficial κ = 1/(4M).",
+        "verifier_catches_en": "Product state |0_L⟩ ⊗ |0_R⟩ collapses wedge entropy S(ρ_R) to 0 and fails the Planck spectrum check (deviation 0.082).",
+        "verifier_catches_es": "El estado producto |0_L⟩ ⊗ |0_R⟩ colapsa la entropía S(ρ_R) a 0 y falla la prueba de Planck (desviación 0.082).",
         "cli_command": "python skills/timegravity/t08/verify_t08_horizon_thermodynamics.py --planted-defect"
       },
       "waits_on": "EXPERIMENT",
@@ -2938,13 +2938,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Drop damping term from ringdown",
-        "title_es": "Omitir el amortiguamiento del eco",
-        "shallow_claim_en": "A perturbed horizon rings forever without losing energy.",
-        "shallow_claim_es": "Un horizonte perturbado vibra para siempre sin perder energía.",
-        "defect_kind": "zero imaginary frequency",
-        "verifier_catches_en": "Zero damping breaks outgoing-wave boundary conditions and energy decay.",
-        "verifier_catches_es": "Amortiguamiento cero rompe la disipación de energía saliente.",
+        "title_en": "Flip spin sign under the Kerr horizon radical",
+        "title_es": "Invertir el signo del espín bajo el radical de Kerr",
+        "shallow_claim_en": "Replacing √(1 − χ²) with √(1 + χ²) expands the horizon with spin instead of shrinking it.",
+        "shallow_claim_es": "Reemplazar √(1 − χ²) por √(1 + χ²) agranda el horizonte con el espín en vez de encogerlo.",
+        "defect_kind": "corrupted Kerr spin radical",
+        "verifier_catches_en": "Corrupting √(1 − χ²) to √(1 + χ²) violates Smarr's identity by 69.1% and jumps Leaver's radial residual to 2.14.",
+        "verifier_catches_es": "Corromper √(1 − χ²) a √(1 + χ²) viola la identidad de Smarr un 69.1% y eleva el residuo radial de Leaver a 2.14.",
         "cli_command": "python skills/timegravity/t09/verify_t09_kerr_ringdown.py --planted-defect"
       },
       "waits_on": null,
@@ -3049,7 +3049,7 @@
       "summary_es": "Examina la decoherencia ambiental y la selección de estados clásicos que apagan la interferencia fuera de la diagonal.",
       "href": "timegravity/t11/",
       "primary_doi": "10.1038/nature02276",
-      "source_ref": "Zurek (2003) · RMP / Hornberger et al. · Nature",
+      "source_ref": "Hackermüller et al. (2004) · Nature / Zurek (2009) · Nat. Phys.",
       "checks": [
         {
           "type": "source_quote",
@@ -3133,13 +3133,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Assume correlated drift from uncorrelated noise",
-        "title_es": "Suponer deriva correlacionada desde ruido independiente",
-        "shallow_claim_en": "Two independent random walks show persistent zero-lag cross-correlation.",
-        "shallow_claim_es": "Dos caminatas aleatorias independientes muestran correlación persistente.",
-        "defect_kind": "spurious correlation",
-        "verifier_catches_en": "Independent noise baselines average cross-correlation toward zero.",
-        "verifier_catches_es": "Las bases independientes promedian la correlación cruzada a cero.",
+        "title_en": "Sever gravitational coupling of the dark transit",
+        "title_es": "Anular el acoplamiento gravitacional del tránsito oscuro",
+        "shallow_claim_en": "An electromagnetically uncoupled mass produces zero proper-time shift across separated clocks.",
+        "shallow_claim_es": "Una masa sin acoplamiento electromagnético produce corrimiento nulo de tiempo propio entre relojes separados.",
+        "defect_kind": "severed dark-sector gravity (G_dark = 0)",
+        "verifier_catches_en": "Setting G_dark = 0 zeroes Δτ across d_c > 0 and fails the Gauss–Legendre trajectory quadrature gate with relative error 1.0.",
+        "verifier_catches_es": "Fijar G_dark = 0 anula Δτ en d_c > 0 y falla la cuadratura de Gauss–Legendre de la trayectoria con error relativo 1.0.",
         "cli_command": "python skills/timegravity/t12/verify_t12_dark_clock.py --planted-defect"
       },
       "waits_on": "EXPERIMENT",
@@ -3310,8 +3310,8 @@
       "from": "p01",
       "to": "p12",
       "edge_type": "BOUNDS",
-      "note_en": "Thermodynamic uncertainty inequalities bound entropy production in coarse-grained kinetic fluid models.",
-      "note_es": "Las desigualdades de incertidumbre termodinámica acotan la producción de entropía en modelos cinéticos.",
+      "note_en": "Thermodynamic uncertainty inequalities bound entropy production in stationary Markovian jump models juxtaposed with P.12's kinetic-to-continuum discussion.",
+      "note_es": "Las desigualdades de incertidumbre termodinámica acotan la producción de entropía en redes de saltos markovianos estacionarios contrapuestas con el puente cinético de P.12.",
       "citation_ref": "DOI 10.1103/PhysRevLett.114.158101"
     },
     {
@@ -3463,7 +3463,7 @@
       "from": "t00",
       "to": "t02",
       "edge_type": "FORMALIZES",
-      "citation_ref": "DOI 10.1103/PhysRevLett.113.120405",
+      "citation_ref": "DOI 10.12942/lrr-2003-1",
       "note_en": "Combines relativistic velocity dilation and gravitational redshift into the operational GPS clock-rate budget.",
       "note_es": "Combina dilatación por velocidad y corrimiento gravitacional en el presupuesto operativo de relojes GPS."
     },

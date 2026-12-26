@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Time & Gravity · T.00 — The hub.
 
-Poses the intuition once, in the third person, as a question; maps the thirteen pages; carries no claims.
+Poses the intuition once, in the third person, as a question; maps the fourteen pages; carries no claims.
 tools/check_timegravity_labels.py asserts that this page has zero claim spans.
 """
 from __future__ import annotations

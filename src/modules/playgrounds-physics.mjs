@@ -2079,8 +2079,8 @@ function p10(pg) {
   function updateInsight() {
     if (topoMode === "topo") {
       syncInsight(
-        "Topological Edge (Chern C = +1): backward reflection is forbidden, so light glides cleanly around the boulder with zero backscatter!",
-        "Borde Topológico (Chern C = +1): el rebote hacia atrás está prohibido, así que la luz rodea el obstáculo sin retrodispersión."
+        "Topological Edge (Chern C = +1): in this ideal model backward reflection is forbidden, so light glides around the boulder.",
+        "Borde Topológico (Chern C = +1): en este modelo ideal el rebote hacia atrás está prohibido, así que la luz rodea el obstáculo."
       );
     } else {
       syncInsight(

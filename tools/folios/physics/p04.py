@@ -310,7 +310,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
              'stabilized dispersions. Macromolecules, 23(21), 4581–4590.',
              'Schoenholz, S. S., & Cubuk, E. D. (2021). JAX, M.D.: A framework for differentiable '
              'physics (jax-md/jax-md, https://github.com/jax-md/jax-md). Journal of Statistical '
-             'Mechanics: Theory and Experiment, 2021(12), 124006. DOI: 10.1088/1742-5468/ac3ae9.',
+             'Mechanics: Theory and Experiment, 2021(12), 124016. DOI: 10.1088/1742-5468/ac3ae9.',
              'Nicholson, J. M., et al. (2021). scite: A smart citation index that displays the '
              'context of citations and classifies their intent using deep learning '
              '(https://scite.ai). Quantitative Science Studies, 2(3), 882–898. DOI: '

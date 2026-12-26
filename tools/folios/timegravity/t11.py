@@ -80,22 +80,10 @@ PAGE: dict = {
         "title_en": "Instrument · Pointer-state decoherence and the Quantum Darwinism redundancy plateau",
         "title_es": "Instrumento · Decoherencia de estados puntero y la meseta de redundancia del darwinismo cuántico",
         "how_en": (
-            "Left: the mutual information I(S : E_k) (in bits) between a superposed pointer qubit S and a captured fragment E_k of k out of "
-            "N = 6 environment photon modes, plotted alongside the decaying off-diagonal coherence |ρ_{S,01}(k)| / |ρ_{S,01}(0)| = cos^k(θ). "
-            "Right: the Joos–Zeh / Romero-Isart thermal photon dipole localization time τ_sc = 1 / (Λ_sc Δx²) at Δx = 10 µm from the 2.725 K "
-            "cosmic microwave background to 300 K for a 10 µm dust grain, a 1 µm microsphere (10⁶ times slower by R⁶), and an electromagnetically "
-            "uncoupled mass (ε = 1, Λ_EM = 0). The sliders set the photon scattering angle θ per mode and the ambient temperature T_e. "
-            "The knockout sets θ = 0 (no pointer-commuting bath imprinting): off-diagonal coherence stays at 1, the redundancy plateau "
-            "collapses to 0 bits, and the verifier rejects the run. Keyboard: Tab and arrows. With reduced motion on, nothing animates."
+            "Left: four vertical bars for the clock\'s 2 × 2 reduced density matrix ρ_S after N = 6 bath modes scatter, holding pointer diagonal populations |ρ₀₀| and |ρ₁₁| at 0.5 while off-diagonal coherences |ρ₀₁| and |ρ₁₀| shrink as (1/2) cos⁶(θ). Right: the Quantum Darwinism mutual-information curve I(S : E_k) (in bits) across captured bath fragments k = 0 … 6, rising to the 1-bit classical redundancy plateau before jumping to 2 bits at k = 6. The sliders set the single-mode scattering angle θ (0 to 1.57 rad) and the dielectric sphere radius R (1 to 20 µm), scaling the readout strip\'s Joos–Zeh localization times τ_loc at 2.725 K and 300 K (Δx = 10 µm) as R⁻⁶. The knockout sets θ = 0 (ε = 1, Λ_EM = 0): off-diagonal coherence stays at 1, the redundancy plateau collapses to 0 bits, and the verifier rejects the run. Keyboard: Tab and arrows. With reduced motion on, nothing animates."
         ),
         "how_es": (
-            "Izquierda: la información mutua I(S : E_k) (en bits) entre un qubit puntero en superposición S y un fragmento capturado E_k de k "
-            "entre N = 6 modos fotónicos del entorno, graficada junto a la coherencia fuera de la diagonal |ρ_{S,01}(k)| / |ρ_{S,01}(0)| = cos^k(θ). "
-            "Derecha: el tiempo de localización dipolar por fotones térmicos de Joos–Zeh y Romero-Isart τ_sc = 1 / (Λ_sc Δx²) en Δx = 10 µm "
-            "desde el fondo cósmico de microondas de 2.725 K hasta 300 K para un grano de polvo de 10 µm, una microesfera de 1 µm (10⁶ veces "
-            "más lenta por R⁶) y una masa sin acoplamiento electromagnético (ε = 1, Λ_EM = 0). Los deslizadores fijan el ángulo de dispersión θ "
-            "por modo y la temperatura ambiental T_e. El apagado fija θ = 0 (sin impresión en el baño que conmute con el puntero): la coherencia "
-            "permanece en 1, la meseta de redundancia cae a 0 bits y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
+            "Izquierda: cuatro barras verticales para la matriz de densidad reducida 2 × 2 del reloj ρ_S tras dispersarse N = 6 modos del baño, manteniendo las poblaciones diagonales |ρ₀₀| y |ρ₁₁| en 0.5 mientras las coherencias fuera de la diagonal |ρ₀₁| y |ρ₁₀| caen como (1/2) cos⁶(θ). Derecha: la curva de información mutua del darwinismo cuántico I(S : E_k) (en bits) en fragmentos capturados k = 0 … 6, que sube hasta la meseta clásica de 1 bit antes de saltar a 2 bits en k = 6. Los deslizadores fijan el ángulo de dispersión por modo θ (0 a 1.57 rad) y el radio de la esfera dieléctrica R (1 a 20 µm), escalando como R⁻⁶ los tiempos de localización de Joos–Zeh τ_loc a 2.725 K y 300 K (Δx = 10 µm) en las lecturas. El apagado fija θ = 0 (ε = 1, Λ_EM = 0): la coherencia permanece en 1, la meseta de redundancia cae a 0 bits y el verificador rechaza la corrida. Teclado: Tab y flechas. Con movimiento reducido, nada se anima."
         ),
     },
     "sections": [
@@ -148,16 +136,8 @@ PAGE: dict = {
                  "así que veinte observadores en distintos acantilados coinciden en la posición del barco tras captar una fracción mínima de la luz "
                  "dispersada. Algo completamente transparente a la luz deja la niebla intacta: no porque esté en otro universo, sino porque los "
                  "fotones lo atraviesan sin llevarse una huella.")),
-             P(T("How the controls work in plain words: the first slider sets θ, how strongly each scattered photon mode distinguishes left from "
-                 "right. As θ grows, the orange coherence curve cos^k(θ) drops toward zero while the blue mutual-information curve I(S : E_k) rises "
-                 "into a flat plateau near 1 bit. The second slider changes the ambient photon temperature from the 2.725 K cosmic microwave "
-                 "background to 300 K room temperature, scaling the dipole scattering rate as T⁹. The knockout sets θ = 0 (an electromagnetically "
-                 "transparent coupling): coherence stays at 1 and the classical plateau vanishes.",
-                 "Cómo funcionan los controles en palabras sencillas: el primer deslizador fija θ, qué tanto distingue cada modo fotónico dispersado "
-                 "la izquierda de la derecha. Al crecer θ, la curva naranja de coherencia cos^k(θ) cae hacia cero mientras la curva azul de "
-                 "información mutua I(S : E_k) sube hasta una meseta plana cercana a 1 bit. El segundo deslizador cambia la temperatura ambiental de "
-                 "fotones desde los 2.725 K del fondo cósmico hasta 300 K, escalando la tasa dipolar como T⁹. El apagado fija θ = 0 (un acoplamiento "
-                 "transparente a la luz): la coherencia permanece en 1 y la meseta clásica desaparece.")),
+             P(T("How the controls work in plain words: the first slider sets θ, how strongly each scattered photon mode distinguishes left from right. As θ grows, the two off-diagonal coherence bars |ρ₀₁| and |ρ₁₀| on the left shrink as (1/2) cos⁶(θ) while the mutual-information curve I(S : E_k) on the right rises into a flat plateau near 1 bit. The second slider changes the sphere radius R from 1 µm to 20 µm, scaling the dipole photon-scattering rate as R⁶ (and shortening the 2.725 K CMB and 300 K localization times as R⁻⁶). The knockout sets θ = 0 (an electromagnetically transparent coupling): coherence stays at 1 and the classical plateau vanishes.",
+                 "Cómo funcionan los controles en palabras sencillas: el primer deslizador fija θ, qué tanto distingue cada modo fotónico dispersado la izquierda de la derecha. Al crecer θ, las dos barras de coherencia fuera de la diagonal |ρ₀₁| y |ρ₁₀| a la izquierda se encogen como (1/2) cos⁶(θ) mientras la curva de información mutua I(S : E_k) a la derecha sube hasta una meseta plana cercana a 1 bit. El segundo deslizador cambia el radio de la esfera R de 1 µm a 20 µm, escalando la tasa dipolar como R⁶ (y acortando como R⁻⁶ los tiempos de localización a 2.725 K y 300 K). El apagado fija θ = 0 (un acoplamiento transparente a la luz): la coherencia permanece en 1 y la meseta clásica desaparece.")),
          ]},
         {"type": "plate_d"},
         {"type": "h2", "id": "derived", "en": "II · Pointer states, the redundancy plateau, and the R⁶ T⁹ photon bath", "es": "II · Estados puntero, la meseta de redundancia y el baño fotónico R⁶ T⁹", "short_en": "II · Derived", "short_es": "II · Derivado"},
@@ -306,6 +286,6 @@ PAGE: dict = {
         ("Everett, H. (1957). 'Relative state' formulation of quantum mechanics. Reviews of Modern Physics, 29(3), 454–462.", "10.1103/RevModPhys.29.454"),
         ("Diósi, L. (1987). A universal master equation for the gravitational violation of quantum mechanics. Physics Letters A, 120(8), 377–381.", "10.1016/0375-9601(87)90681-5"),
         ("Penrose, R. (1996). On gravity's role in quantum state reduction. General Relativity and Gravitation, 28(5), 581–600.", "10.1007/BF02105068"),
-        ("Donadi, S., Piscicchia, K., Curceanu, C., Diósi, L., Laubenstein, M., & Bassi, A. (2020). Underground test of gravity-related wave function collapse. Nature Physics, 17, 74–78.", "10.1038/s41567-020-1008-4"),
+        ("Donadi, S., Piscicchia, K., Curceanu, C., Diósi, L., Laubenstein, M., & Bassi, A. (2021). Underground test of gravity-related wave function collapse. Nature Physics, 17, 74–78.", "10.1038/s41567-020-1008-4"),
     ],
 }

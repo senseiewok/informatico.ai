@@ -13,7 +13,7 @@
   "claims": [
     {
       "id": "graphcast-medium-range",
-      "statement": "Lam et al. (2023) report that GraphCast produces 10-day global forecasts at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 ERA5 verification targets.",
+      "statement": "Lam et al. (2023) report that GraphCast produces 10-day global forecasts at 0.25-degree resolution in 6-hour autoregressive steps in under 1 minute on a single TPU and outperforms ECMWF HRES on 90% of 1,380 verification targets.",
       "kind": "measured",
       "origin": "external",
       "attributed_to": "Remi Lam et al., Science 382(6677), 1416-1421 (2023)",
