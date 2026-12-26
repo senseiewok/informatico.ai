@@ -3898,6 +3898,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
     )
 
     jump = [("#instrument" if slug else "#question", "Instrument", "Instrumento")]
+    if slug:  # the hub has no toy
+        jump.insert(0, (f"#tp-pg-title-{slug}", "Play", "Jugar"))
     for block in page["sections"]:
         if block["type"] == "h2":
             jump.append((f"#{block['id']}", block.get("short_en", block["en"]), block.get("short_es", block["es"])))
@@ -3938,7 +3940,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
     if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        if LEARNING_TOOLS_META[slug].get('glossary'):  # a page without its own words gets no list
+            lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]

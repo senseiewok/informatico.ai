@@ -1894,6 +1894,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 
     if slug == "m12":
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay" data-aria-en="Sections of this essay" data-aria-es="Secciones de este ensayo">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · How It Works" data-es="II · C&oacute;mo funciona">II · How It Works</a>
       <a class="tp-act-pill tp-act-pill-highlight" href="#act3-heading-{esc(slug)}" data-en="III · Guided Lab" data-es="III · Laboratorio">III · Guided Lab</a>
@@ -1918,6 +1919,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
     </details>"""
     else:
         jump_nav_html = f"""    <nav class="tp-act-jump-bar" aria-label="Sections of this essay">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostraci&oacute;n">II · Proof &amp; Derivation</a>
       <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -4485,6 +4487,7 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this bounty monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Derivation" data-es="II · Demostración">II · Proof &amp; Derivation</a>
       <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -5797,6 +5800,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-{esc(slug)}" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-{esc(slug)}" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-{esc(slug)}" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Proof &amp; Geometry</a>
       <a class="tp-act-pill" href="#ch-ii-2-{esc(slug)}" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>

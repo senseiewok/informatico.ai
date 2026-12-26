@@ -13,7 +13,10 @@ const UI_STRINGS = {
     depthStory: "Short",
     depthFull: "Full",
     depthHintStory: "The story, the model to try and the word list.",
-    depthHintFull: "Everything, with the derivations and proofs.",
+    depthHintFull: "Everything: ",
+    depthParts: ["the story", "the model", "the proof", "the data lab"],
+    depthAnd: " and ",
+    minRead: (n) => `${n} min read`,
     expandDeep: "Show the proof and technical part ↓",
     collapseDeep: "Back to the short view ↑",
     glossKicker: "Tap a word for its meaning",
@@ -24,7 +27,10 @@ const UI_STRINGS = {
     depthStory: "Corta",
     depthFull: "Completa",
     depthHintStory: "La historia, el modelo para probar y la lista de palabras.",
-    depthHintFull: "Todo, con las derivaciones y demostraciones.",
+    depthHintFull: "Todo: ",
+    depthParts: ["la historia", "el modelo", "la demostración", "el laboratorio de datos"],
+    depthAnd: " y ",
+    minRead: (n) => `${n} min de lectura`,
     expandDeep: "Ver la demostración y la parte técnica ↓",
     collapseDeep: "Volver a la vista corta ↑",
     glossKicker: "Toca una palabra para ver qué significa",
@@ -77,11 +83,88 @@ function pick(obj, baseKey, lang) {
   return obj[`${baseKey}_${lang}`] || obj[`${baseKey}_en`] || "";
 }
 
+const FOLDED = '[data-depth-tier="deep"]';
+const WORDS_PER_MINUTE = 250; // the pace the published times use
+// Not reading text: controls, the toy, the cards, the crossword, the source list and the data lab.
+const NOT_READING =
+  "script, style, nav, button, svg, tp-article-audio, .tp-playground, .tp-lt-card, .tp-lt-depth-host, " +
+  ".tp-depth-fold-banner, .tp-puzzle-atelier, .tp-sources-list, .tp-deep-lab-drawer, .tp-es-dossier";
+
+/** Minutes to read the text a reader can see now: folded blocks and closed <details> do not count. */
+export function visibleReadingMinutes(mount) {
+  const readable = new Map();
+  const isReadable = (node) => {
+    if (!node || node === mount) return true;
+    if (!readable.has(node)) {
+      const shut = node.parentElement && node.parentElement.matches("details:not([open])") && node.tagName !== "SUMMARY";
+      readable.set(node, !shut && !node.matches(NOT_READING) && getComputedStyle(node).display !== "none" && isReadable(node.parentElement));
+    }
+    return readable.get(node);
+  };
+  let words = 0;
+  const walker = document.createTreeWalker(mount, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const found = walker.currentNode.data.match(/[\p{L}\p{N}][^\s]*/gu);
+    if (found && isReadable(walker.currentNode.parentElement)) words += found.length;
+  }
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
+function depthHint(mount, t, isStory) {
+  if (isStory) return t.depthHintStory;
+  const present = [true, mount.querySelector(".tp-playground"), true, mount.querySelector(".tp-deep-lab-drawer")];
+  const parts = t.depthParts.filter((_part, i) => present[i]);
+  const last = parts.pop();
+  return `${t.depthHintFull}${parts.length ? parts.join(", ") + t.depthAnd : ""}${last}.`;
+}
+
 function initDepthSwitcher(mount, switcherHost) {
-  if (!mount || !switcherHost) return;
+  if (!mount || !switcherHost || !mount.querySelector(FOLDED)) return; // nothing to fold: no switch
   const saved = safeGet(DEPTH_KEY);
   const initial = saved === "story" ? "story" : "full";
   mount.setAttribute("data-reader-depth", initial);
+
+  // The published time in the kicker is for the whole article, so the shorter mode counts its own.
+  const timeLabel = Array.from(mount.querySelectorAll(".tp-kicker [data-en]")).find((n) => /^\d+ min read$/i.test(n.dataset.en));
+  const published = timeLabel && { en: timeLabel.dataset.en, es: timeLabel.dataset.es };
+  const syncReadingTime = () => {
+    if (!timeLabel) return;
+    const isStory = mount.getAttribute("data-reader-depth") === "story";
+    const n = isStory ? visibleReadingMinutes(mount) : 0;
+    timeLabel.dataset.en = isStory ? UI_STRINGS.en.minRead(n) : published.en;
+    timeLabel.dataset.es = isStory ? UI_STRINGS.es.minRead(n) : published.es;
+    timeLabel.textContent = timeLabel.dataset[getLang()];
+  };
+
+  const setDepth = (mode, remember = true) => {
+    mount.setAttribute("data-reader-depth", mode);
+    if (remember) safeSet(DEPTH_KEY, mode);
+    renderBar();
+    syncFoldCtas();
+    syncReadingTime();
+  };
+
+  /** A link to a section that Story mode folds away opens the full article first; true if the target was hidden. */
+  const reveal = (hash) => {
+    if (!mount.isConnected || !hash || hash.length < 2) return false;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch (_err) {
+      return false;
+    }
+    if (!target || !mount.contains(target)) return false;
+    let hidden = false;
+    if (mount.getAttribute("data-reader-depth") === "story" && target.closest(FOLDED)) {
+      setDepth("full", false); // this page only: the reader's choice for other articles stays
+      hidden = true;
+    }
+    for (let box = target.closest("details:not([open])"); box; box = box.parentElement.closest("details:not([open])")) {
+      box.open = true;
+      hidden = true;
+    }
+    return hidden;
+  };
 
   const renderBar = () => {
     const lang = getLang();
@@ -103,10 +186,7 @@ function initDepthSwitcher(mount, switcherHost) {
       btn.setAttribute("aria-pressed", current === mode ? "true" : "false");
       if (current === mode) btn.classList.add("is-active");
       btn.addEventListener("click", () => {
-        mount.setAttribute("data-reader-depth", mode);
-        safeSet(DEPTH_KEY, mode);
-        renderBar();
-        syncFoldCtas();
+        setDepth(mode);
       });
       return btn;
     };
@@ -114,7 +194,7 @@ function initDepthSwitcher(mount, switcherHost) {
     pills.appendChild(mkBtn("full", t.depthFull));
     wrap.appendChild(pills);
 
-    const hint = el("span", "tp-depth-hint", current === "story" ? t.depthHintStory : t.depthHintFull);
+    const hint = el("span", "tp-depth-hint", depthHint(mount, t, current === "story"));
     wrap.appendChild(hint);
     switcherHost.appendChild(wrap);
   };
@@ -129,11 +209,7 @@ function initDepthSwitcher(mount, switcherHost) {
       if (btn.dataset.depthBound !== "true") {
         btn.dataset.depthBound = "true";
         btn.addEventListener("click", () => {
-          const next = mount.getAttribute("data-reader-depth") === "story" ? "full" : "story";
-          mount.setAttribute("data-reader-depth", next);
-          safeSet(DEPTH_KEY, next);
-          renderBar();
-          syncFoldCtas();
+          setDepth(mount.getAttribute("data-reader-depth") === "story" ? "full" : "story");
         });
       }
     });
@@ -141,10 +217,21 @@ function initDepthSwitcher(mount, switcherHost) {
 
   renderBar();
   syncFoldCtas();
+  syncReadingTime();
+  mount.addEventListener("click", (ev) => {
+    const link = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (link) reveal(link.getAttribute("href")); // then the browser follows the link to a section that is now there
+  });
+  const onHash = () => {
+    if (reveal(window.location.hash)) document.getElementById(decodeURIComponent(window.location.hash.slice(1))).scrollIntoView();
+  };
+  window.addEventListener("hashchange", onHash);
+  onHash();
   window.addEventListener("tp-lang-change", () => {
     if (!switcherHost.isConnected) return;
     renderBar();
     syncFoldCtas();
+    syncReadingTime();
   });
 }
 

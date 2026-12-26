@@ -1291,7 +1291,7 @@ class ActPillTests(unittest.TestCase):
 
     def test_every_pill_names_the_section_it_opens(self) -> None:
         bars = 0
-        eight = 0
+        nine = 0  # Play and the eight sections
         for section in PILLARS + ("bounties", "toolchain"):
             for prefix, lang in (("", "en"), ("es-mx/", "es")):
                 for folio_page in sorted((SRC / prefix / section).glob("*/index.html")):
@@ -1301,7 +1301,7 @@ class ActPillTests(unittest.TestCase):
                     for bar in root.find_all("nav", "tp-act-jump-bar"):
                         bars += 1
                         pills = bar.find_all("a", "tp-act-pill")
-                        eight += len(pills) == 8
+                        nine += len(pills) == 9
                         labels = [p.attrs["data-en"] for p in pills]
                         self.assertEqual(len(set(labels)), len(labels), f"{rel}: a label is on two pills: {labels}")
                         self.assertEqual(len({p.attrs["href"] for p in pills}), len(pills), rel)
@@ -1319,7 +1319,7 @@ class ActPillTests(unittest.TestCase):
                             if "Sources" in pill.attrs["data-en"]:
                                 self.assertEqual(href, f"#act5-heading-{slug}", rel)
         self.assertGreaterEqual(bars, 2 * (sum(len(v) for v in B.NEW_FOLIOS.values()) + len(B.BOUNTY_FOLIOS) + len(B.TOOLCHAIN_FOLIOS)))
-        self.assertGreaterEqual(eight, 2 * sum(len(v) for v in B.NEW_FOLIOS.values()), "the eight-pill essay bar is the case that broke")
+        self.assertGreaterEqual(nine, 2 * sum(len(v) for v in B.NEW_FOLIOS.values()), "the full essay bar is the case that broke")
 
 
 PHONE = {"width": 390, "height": 844}

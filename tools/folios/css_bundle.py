@@ -697,7 +697,7 @@ REVAMP_CSS = r"""
     border: 1px solid var(--tp-rule);
     background-color: var(--tp-vellum);
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page */
   }
 
   .tp-glb-canvas:active {
@@ -4229,7 +4229,7 @@ REVAMP_CSS = r"""
     height: auto;
     aspect-ratio: 760 / 400;
     display: block;
-    touch-action: none;
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page (playground-host.mjs onPointer) */
     cursor: pointer;
     user-select: none;
   }
@@ -4328,6 +4328,24 @@ REVAMP_CSS = r"""
       font-size: 1.45rem;
       font-weight: 700;
       color: var(--tp-ink);
+    }
+
+    .tp-pg-readout:has(> :nth-child(3)) dd {
+      font-size: 1.05rem; /* three numbers or more: keep the controls on the screen */
+    }
+
+    .tp-pg-range-wrap {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    .tp-pg-range-label {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .tp-pg-range {
+      flex: 1 0 6.5rem;
     }
 
     .tp-pg-readout .tp-pg-readout-good {
@@ -4959,6 +4977,7 @@ def update_informatico_css() -> None:
   }}
 
   .tp-webgl-canvas:not([hidden]) {{
+    touch-action: pan-y pinch-zoom; /* a finger going up or down scrolls the page */
     display: block;
   }}
 

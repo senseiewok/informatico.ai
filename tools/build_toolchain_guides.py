@@ -225,6 +225,7 @@ def render_proof_observatory_body(lang: str = "en") -> str:
     </div>
 
     <nav class="tp-essay-jump-bar" aria-label="{B.esc(lbl_jump)}">
+      <a class="tp-essay-jump-pill" href="#tp-pg-title-proof-observatory" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-essay-jump-pill" href="#proof-act1" data-en="I · Trusted Kernel" data-es="I · Núcleo Confiable">I · Trusted Kernel</a>
       <a class="tp-essay-jump-pill" href="#proof-act2" data-en="II · Public Repositories" data-es="II · Repositorios Públicos">II · Public Repositories</a>
       <a class="tp-essay-jump-pill" href="#proof-act3" data-en="III · 3 Human Audit Checks" data-es="III · 3 Revisiones Humanas">III · 3 Human Audit Checks</a>
@@ -350,6 +351,7 @@ def render_ai_loop_body(lang: str = "en") -> str:
     </div>
 
     <nav class="tp-essay-jump-bar" aria-label="{B.esc(lbl_jump)}">
+      <a class="tp-essay-jump-pill" href="#tp-pg-title-ai-loop" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-essay-jump-pill" href="#loop-act1" data-en="I · Roles, Not Models" data-es="I · Roles, No Modelos">I · Roles, Not Models</a>
       <a class="tp-essay-jump-pill" href="#loop-act2" data-en="II · 4 Compute Tiers" data-es="II · 4 Niveles de Cómputo">II · 4 Compute Tiers</a>
       <a class="tp-essay-jump-pill" href="#loop-act3" data-en="III · Planted-Defect &amp; Security Gates" data-es="III · Defecto Plantado y Seguridad">III · Planted-Defect &amp; Security Gates</a>
@@ -505,7 +507,8 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{B.esc(slug)}"></div>\n'
-        lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{B.esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        if LEARNING_TOOLS_META[slug].get('glossary'):  # a page without its own words gets no list
+            lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{B.esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'    <script type="application/json" data-learning-tools="{B.esc(slug)}">{_lt_j}</script>\n'
     pg_html = f"""{lt_depth}    <section class="tp-playground" data-playground-slug="{B.esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{B.esc(pg['archetype'])}" aria-labelledby="tp-pg-title-{B.esc(slug)}">
       <header class="tp-pg-head">

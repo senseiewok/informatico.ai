@@ -41,14 +41,14 @@ function drawWithAlpha(c2d, alpha, fn) {
   c2d.restore();
 }
 
-function drawMeter(pg, x, y, w, h, ratio, fillColor, label, valText) {
+function drawMeter(pg, x, y, w, h, ratio, fillColor, label, valText, readout = false) {
   const pal = pg.pal;
   const r = clamp(ratio, 0, 1);
   if (label) {
     pg.text(label, x, y - 7, { size: 11, color: pal.slate });
   }
   if (valText) {
-    pg.text(valText, x + w, y - 7, { size: 11, align: "right", font: "mono", color: pal.ink });
+    pg.text(valText, x + w, y - 7, { readout: readout ? [label, label] : null, size: 11, align: "right", font: "mono", color: pal.ink });
   }
   pg.roundRect(x, y, w, h, h / 2, pal.deep, pal.ruleStrong, 1.2);
   if (r > 0.01) {
@@ -973,8 +973,8 @@ function p04(pg) {
     const osmPush = collapsed
       ? clamp(Math.round(52 - (loadKpa - 58) * 0.65), 18, 52)
       : clamp(Math.round(Math.max(loadKpa + 6, 58)), 58, 62);
-    drawMeter(pg, rx + 16, ly + 138, rw - 32, 12, osmPush / 100, pal.sienna, pg.L("Internal Salt Push", "Presión Salina"), `${osmPush} kPa`);
-    drawMeter(pg, rx + 16, ly + 190, rw - 32, 12, loadKpa / 100, pal.minium, pg.L("External Load", "Carga Externa"), `${loadKpa} kPa`);
+    drawMeter(pg, rx + 16, ly + 138, rw - 32, 12, osmPush / 100, pal.sienna, pg.L("Internal Salt Push", "Presión Salina"), `${osmPush} kPa`, true);
+    drawMeter(pg, rx + 16, ly + 190, rw - 32, 12, loadKpa / 100, pal.minium, pg.L("External Load", "Carga Externa"), `${loadKpa} kPa`, true);
 
     pg.text(pg.L("Collapse threshold:", "Umbral de colapso:"), rx + 16, ly + 250, { size: 11, color: pal.slate });
     pg.text("58 kPa", rx + rw - 16, ly + 250, { size: 12, align: "right", font: "mono", color: pal.ink });
@@ -1395,8 +1395,8 @@ function p06(pg) {
 
     const pShort = clamp((sShort - 135) / (exitArc + 65 - 135), 0, 1);
     const pLong = clamp((sLong - 340) / (exitArc + 260 - 340), 0, 1);
-    drawMeter(pg, 34, 356, 326, 12, pShort, pal.verdigris, pg.L("Short Progress", "Avance Corta"), `${Math.round(pShort * 100)}%`);
-    drawMeter(pg, 398, 356, 326, 12, pLong, pal.minium, pg.L("Long Progress", "Avance Larga"), `${Math.round(pLong * 100)}%`);
+    drawMeter(pg, 34, 356, 326, 12, pShort, pal.verdigris, pg.L("Short Progress", "Avance Corta"), `${Math.round(pShort * 100)}%`, true);
+    drawMeter(pg, 398, 356, 326, 12, pLong, pal.minium, pg.L("Long Progress", "Avance Larga"), `${Math.round(pLong * 100)}%`, true);
   });
 }
 
@@ -1605,8 +1605,8 @@ function p07(pg) {
     pg.roundRect(rx, ly, rw, lh, 12, pal.card, pal.ruleStrong, 1.5);
     pg.text(pg.L("WIND TUNNEL", "TÚNEL DE VIENTO"), rx + rw / 2, ly + 26, { align: "center", size: 11, color: pal.slate });
 
-    drawMeter(pg, rx + 14, ly + 74, rw - 28, 14, aero.totalKn / 28, aero.stalling ? pal.minium : pal.verdigris, pg.L("Downforce", "Carga Aero."), `${aero.totalKn.toFixed(1)} kN`);
-    drawMeter(pg, rx + 14, ly + 128, rw - 28, 12, (aero.throatSpeed - 1) / 2.2, pal.prussian, pg.L("Floor Speed", "Velocidad Piso"), `${aero.throatSpeed.toFixed(2)}×`);
+    drawMeter(pg, rx + 14, ly + 74, rw - 28, 14, aero.totalKn / 28, aero.stalling ? pal.minium : pal.verdigris, pg.L("Downforce", "Carga Aero."), `${aero.totalKn.toFixed(1)} kN`, true);
+    drawMeter(pg, rx + 14, ly + 128, rw - 28, 12, (aero.throatSpeed - 1) / 2.2, pal.prussian, pg.L("Floor Speed", "Velocidad Piso"), `${aero.throatSpeed.toFixed(2)}×`, true);
     drawMeter(pg, rx + 14, ly + 182, rw - 28, 12, rideMm / 85, aero.stalling ? pal.minium : pal.sienna, pg.L("Ride Height", "Altura"), `${rideMm} mm`);
 
     pg.pill(
@@ -2054,7 +2054,7 @@ function p09(pg) {
     pg.line(rx + 18, 222, rx + rw - 18, 222, pal.rule, 1);
     const angleTxt = isCone ? "49.3° (P₁/₂ = 0)" : `${Math.round(lerp(90, 56, stretch))}°`;
     pg.text(pg.L("Tip Half-Angle:", "Semiángulo:"), rx + 18, 250, { size: 11, color: pal.slate });
-    pg.text(angleTxt, rx + rw - 18, 250, { size: 12, align: "right", font: "mono", color: isCone ? pal.minium : pal.ink });
+    pg.text(angleTxt, rx + rw - 18, 250, { readout: ["Tip half-angle", "Semiángulo de la punta"], size: 12, align: "right", font: "mono", color: isCone ? pal.minium : pal.ink });
 
     pg.text(pg.L("Spray Output:", "Chorro:"), rx + 18, 282, { size: 11, color: pal.slate });
     pg.text(
@@ -2253,8 +2253,8 @@ function p10(pg) {
 
     const transPct = isTopo ? 100 : hitsCenter ? 18 : 76;
     const backPct = 100 - transPct;
-    drawMeter(pg, 34, 354, 326, 13, transPct / 100, pal.verdigris, pg.L("Forward Transmission", "Transmisión Directa"), `${transPct}%`);
-    drawMeter(pg, 398, 354, 326, 13, backPct / 100, pal.minium, pg.L("Backscatter Loss", "Retrodispersión"), `${backPct}%`);
+    drawMeter(pg, 34, 354, 326, 13, transPct / 100, pal.verdigris, pg.L("Forward Transmission", "Transmisión Directa"), `${transPct}%`, true);
+    drawMeter(pg, 398, 354, 326, 13, backPct / 100, pal.minium, pg.L("Backscatter Loss", "Retrodispersión"), `${backPct}%`, true);
   });
 }
 
@@ -3176,13 +3176,13 @@ function p13(pg) {
       pg.L(`Storm Peak: ${peakPct}%`, `Pico Tormenta: ${peakPct}%`),
       36,
       359,
-      { size: 11.5, font: "mono", color: pal.ink }
+      { readout: true, size: 11.5, font: "mono", color: pal.ink }
     );
     pg.text(
       pg.L(`Crest Lag: ${lagKm} km`, `Desfase Cresta: ${lagKm} km`),
       260,
       359,
-      { size: 11.5, font: "mono", color: lagKm > 150 ? pal.minium : pal.verdigris }
+      { readout: true, size: 11.5, font: "mono", color: lagKm > 150 ? pal.minium : pal.verdigris }
     );
     pg.text(statusText, 724, 359, {
       align: "right",

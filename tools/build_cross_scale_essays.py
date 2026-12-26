@@ -3873,7 +3873,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     )
     head = B.render_head(full_title, seo_d, path, "article", image, rel_root, rel_res, ld, lang)
 
-    jumps = [("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
+    jumps = [(f"#tp-pg-title-{slug}", "Play", "Jugar"), ("#instrument", "Interactive Observatory", "Observatorio Interactivo")]
     for sec in essay["sections"]:
         jumps.append((f"#{sec['id']}", sec["short_en"], sec["short_es"]))
     jumps.append(("#sources", "Sources", "Fuentes"))
@@ -3917,7 +3917,8 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'      <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
+        if LEARNING_TOOLS_META[slug].get('glossary'):  # a page without its own words gets no list
+            lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
