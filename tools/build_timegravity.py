@@ -34,7 +34,7 @@ from folios.timegravity import (  # noqa: E402
 )
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_timegravity_meta import TIMEGRAVITY_PLAYGROUNDS_META  # noqa: E402
-from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META, has_cards  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 from timegravity_kernel import (  # noqa: E402
     A_GPS, G0, G_NEWTON, GM_EARTH, R_EARTH, fall_two_bodies, gps_position_error_per_day_m, gps_schwarzschild_net, gps_terms,
     gps_uncertainty_budget, integrate, light_clock_dilation, poisson_radial,
@@ -3941,7 +3941,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
     if slug and slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{a(slug)}"></div>\n'
-        if LEARNING_TOOLS_META[slug].get('glossary'):  # a page without its own words gets no list
+        if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
             lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:

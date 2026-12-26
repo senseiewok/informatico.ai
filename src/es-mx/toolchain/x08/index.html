@@ -338,6 +338,7 @@
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-x08" data-en="Play" data-es="Jugar">Jugar</a>
       <a class="tp-act-pill" href="#act1-heading-x08" data-en="I · Story" data-es="I · Historia">I · Historia</a>
       <a class="tp-act-pill" href="#act2-heading-x08" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Geometría</a>
       <a class="tp-act-pill" href="#ch-ii-2-x08" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Etapas</a>
@@ -447,11 +448,7 @@
             </section>
           </div>
           <p class="tp-distill-foot">LÁMINA X.08-D · PUENTE DE INTUICIÓN VISUAL → OPERADOR GOBERNANTE: r_cm = (1/V) ∑ V_f c_f · I_geom = tr(S_cm) I_3 − S_cm · I_1 + I_2 ≥ I_3 · m_tip &gt; 0</p>
-          <figcaption class="tp-distill-caption">
-            <strong>Lámina X.08-D · Puente de intuición visual:</strong> Antes de pasar a las ecuaciones formales, sigue cómo la analogía cotidiana (izquierda) pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente con los dos deslizadores en el Acto III.
-          </figcaption>
         </figure>
-        <section class="tp-lt-card tp-lt-poe" data-lt-poe="x08" aria-label="Predice antes de jugar" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
                 <section class="tp-playground" data-playground-slug="x08" data-playground-pillar="toolchain" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-x08">
           <header class="tp-pg-head">
             <span class="tp-pg-kicker" data-en="Balance Challenge · Center of Mass &amp; Tip-Over" data-es="Reto de Equilibrio · Centro de Masa y Vuelco">Reto de Equilibrio · Centro de Masa y Vuelco</span>
@@ -465,7 +462,6 @@
           <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="x08" aria-label="Glosario de ideas clave" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
-        <section class="tp-lt-card tp-lt-checks" data-lt-checks="x08" aria-label="Retos de memoria activa" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
         <p>Nuestro propio solver de la stdlib combina la integración de símplex de superficie con dos comprobaciones de coordenadas geométricas bajo dimensiones asumidas del modelo b = 24 mm, W = 30 mm y h_stem = 36 mm, factorizando la densidad de masa uniforme ρ para que la inercia geométrica I_geom = I / ρ conserve unidades puras de mm⁵. Cada triángulo de frontera orientado f = (a, b, c) abarca un tetraedro con signo T_f con el origen de volumen con signo V_f = (1/6) a · (b × c). La suma de V_f da el volumen total V, y la ponderación del centroide de cada tetraedro (a + b + c) / 4 da el centro de masa r_cm = (1/V) ∑_f V_f (a + b + c) / 4. Utilizando la forma cuadrática canónica del símplex sobre T_f, la matriz de segundo momento respecto al origen es S^(O)_{pq} = ∑_f (V_f / 20) ((a_p + b_p + c_p)(a_q + b_q + c_q) + a_p a_q + b_p b_q + c_p c_q). El desplazamiento hacia r_cm mediante la identidad del eje paralelo de Huygens–Steiner S^(cm)_{pq} = S^(O)_{pq} − V r_{cm,p} r_{cm,q} produce el tensor de inercia geométrica central I^(cm)_{pq} = tr(S^(cm)) δ_{pq} − S^(cm)_{pq}, el cual una rotación de Jacobi 3×3 cíclica diagonaliza en momentos principales I_1 ≤ I_2 ≤ I_3.</p>
         <p>Pregunta abierta, hipótesis (Nivel T0/T1) y límite de falsación: ¿puede una auditoría de la librería estándar fuera de línea separar el cierre topológico de la malla de la realizabilidad física de cuerpo rígido y el vuelco estático en archivos GLB, STEP y 3MF? En nuestro sólido en voladizo de referencia (L_c = 18 mm, t_cap = 18 mm; computación de modelo Nivel T0), la integración de símplex de superficie y un cálculo independiente de eje paralelo de tres cuboides mediante fractions.Fraction coinciden con una precisión de 0.00e+00 mm⁵ en los nueve componentes de inercia: V = 48,600.0 mm³, r_cm = (16.2000, 0.0000, 30.6000) mm, I_1 = 8,092,688.82 mm⁵, I_2 = 16,984,911.18 mm⁵, I_3 = 17,787,600.00 mm⁵, holgura de la desigualdad triangular I_1 + I_2 − I_3 = 2 S^(cm)_{yy} = 7,290,000.00 mm⁵ &gt; 0, y la distancia con signo hacia adentro desde (x_cm, y_cm) hasta el casco de la base con normal hacia abajo [0, 24] × [−15, 15] mm es m_tip = +7.8000 mm (ángulo de inclinación estática θ_tip = atan2(7.8, 30.6) = 14.3003°). El equilibrio de los momentos del pilar y del brazo respecto a x = b da el alcance de vuelco de forma cerrada L_{c,crit}(t_cap) = b √(1 + h_stem / t_cap) = 24 √(1 + 36 / t_cap), o 41.5692 mm para t_cap = 18 mm y 37.9473 mm para t_cap = 24 mm. Hipótesis (prueba de modelo Nivel T0): extender (L_c, t_cap) a (48, 24) mm preserva el cierre estanco de Euler (V = 16, E = 42, F = 28, χ = 2, V = 77,760.0 mm³) mientras desplaza r_cm a (28.0, 0.0, 38.0) mm y cambia m_tip a −4.0000 mm (θ_tip = −6.0090°). Cualquier malla con m_tip ≤ 0 mm falsifica el equilibrio estático en plano plano, y cualquier tensor con I_1 ≤ 0 o I_1 + I_2 &lt; I_3 falsifica la realizabilidad de un cuerpo rígido de masa positiva.</p>
 
@@ -679,7 +675,6 @@
           </div>
         </details>
 
-        <section class="tp-lt-card tp-lt-worked" data-lt-worked="x08" aria-label="Ejemplo resuelto progresivo" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x08" aria-labelledby="ch-iii-3-heading-x08">
           <h3 id="ch-iii-3-heading-x08" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">§ III.3 · Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia</h3>
@@ -756,7 +751,7 @@
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x08/make_x08.py) &amp; Verifier (skills/toolchain/x08/verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)" data-es="&sect; V.1 &middot; Generador Fuente de Verdad (skills/toolchain/x08/make_x08.py) y Verificador (skills/toolchain/x08/verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)">§ V.1 · Generador Fuente de Verdad (skills/toolchain/x08/make_x08.py) y Verificador (skills/toolchain/x08/verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)</h3>
           <p>
-            Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>X.08</strong> (<code>TOOL-PHYS-MATH-2</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente:
+            Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>X.08</strong> (<code>TOOL-PHYS-MATH-2</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente. El generador necesita el repositorio completo; el verificador que se descarga más abajo corre por sí mismo:
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/skills/toolchain/x08/make_x08.py" target="_blank" rel="noopener noreferrer">GitHub: skills/toolchain/x08/make_x08.py &#8599;</a>
@@ -854,7 +849,7 @@ if __name__ == &quot;__main__&quot;:
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="toolchain-x08-polyhedral-inertia-tipover-SKILL.md" data-en="Download SKILL.md (toolchain-x08-polyhedral-inertia-tipover-SKILL.md)" data-es="Descargar SKILL.md (toolchain-x08-polyhedral-inertia-tipover-SKILL.md)">Descargar SKILL.md (toolchain-x08-polyhedral-inertia-tipover-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copiar SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_x08_toolchain_x08_polyhedral_inertia_tipover.py" data-en="Download Python Verifier (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)" data-es="Descargar verificador Python (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)">Descargar verificador Python (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../../checkers/verify_x08_toolchain_x08_polyhedral_inertia_tipover.py.txt" download="verify_x08_toolchain_x08_polyhedral_inertia_tipover.py" data-en="Download Python Verifier (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)" data-es="Descargar verificador en Python (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)">Descargar verificador en Python (verify_x08_toolchain_x08_polyhedral_inertia_tipover.py)</a>
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Mostrar el código fuente de SKILL.md</summary>
@@ -918,46 +913,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Future Edition 2 Extensions: Multi-material density fields, frictional inclined-plane sliding envelopes, and internal void optimization remain outside this uniform-density static check.
 </code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>#!/usr/bin/env python3
-&quot;&quot;&quot;Standalone Stdlib Byte-Level Verifier &amp; Planted-Defect Knockout for X.08 (TOOL-PHYS-MATH-2): Polyhedral Mass Properties, Principal Inertia &amp; Static Tip-Over Audit.
-Canonical URL: https://informatico.ai/toolchain/x08/
-Governing Law: r_cm = (1/V) ∑ V_f c_f · I_geom = tr(S_cm) I_3 − S_cm · I_1 + I_2 ≥ I_3 · m_tip &gt; 0
-Boundary: Every file on this page is an educational artifact generated by the script beside it. Nothing here is certified as load-bearing, printable, safe, or fit for any purpose. The verifier checks geometry, not fitness.
-&quot;&quot;&quot;
-from __future__ import annotations
-
-import json
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / &quot;tools&quot;))
-
-from toolchain_uga import verify_folio_assets  # noqa: E402
-
-
-def main(argv: list[str] | None = None) -&gt; int:
-    args = argv if argv is not None else sys.argv[1:]
-    planted_only = &quot;--planted-defect&quot; in args
-    files_dir = ROOT / &quot;src&quot; / &quot;toolchain&quot; / &quot;x08&quot; / &quot;files&quot;
-    make_script = Path(__file__).resolve().parent / &quot;make_x08.py&quot;
-    try:
-        result = verify_folio_assets(
-            slug=&quot;x08&quot;,
-            files_dir=files_dir,
-            script_path=make_script,
-            planted_defect_only=planted_only,
-        )
-    except AssertionError as exc:
-        print(json.dumps({&quot;status&quot;: &quot;FAIL&quot;, &quot;folio_id&quot;: &quot;X.08&quot;, &quot;error&quot;: str(exc)}), file=sys.stderr)
-        return 1
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
-
-
-if __name__ == &quot;__main__&quot;:
-    raise SystemExit(main())
-</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">§ V.2 · Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas</h3>
@@ -980,13 +935,19 @@ if __name__ == &quot;__main__&quot;:
         </div>
       </aside>
     </section>
-    <script type="application/json" data-learning-tools="x08">{"slug": "x08", "folio_id": "X.08", "poe": {"kicker_en": "Predict Before You Play · 1-Click Intuition Check", "kicker_es": "Predice Antes de Jugar · Prueba Tu Intuición", "question_en": "If you increase the Cantilever Reach (L_c) while keeping the base dimensions the same, what happens to the Tip-Over Margin (m_tip)?", "question_es": "Si aumentas el alcance del voladizo (L_c) manteniendo las dimensiones de la base iguales, ¿qué pasa con el margen de volcamiento (m_tip)?", "choices": [{"id": "a", "label_en": "It increases, making the object more stable", "label_es": "Aumenta, haciendo que el objeto sea más estable", "correct": false}, {"id": "b", "label_en": "It decreases, moving the center of mass closer to the edge", "label_es": "Disminuye, moviendo el centro de masa más cerca del borde", "correct": true}, {"id": "c", "label_en": "It remains constant as long as the cap thickness is fixed", "label_es": "Se mantiene constante siempre que el grosor de la tapa sea fijo", "correct": false}], "explain_en": "Increasing the cantilever reach shifts the center of mass further from the base center, reducing the distance to the tipping edge.", "explain_es": "Aumentar el alcance del voladizo desplaza el centro de masa lejos del centro de la base, reduciendo la distancia hacia el borde de volcamiento.", "try_cta_en": "Test this by adjusting the L_c slider in the workbench below!", "try_cta_es": "¡Prueba esto ajustando el deslizador L_c en el banco de trabajo de abajo!"}, "glossary": [{"id": "com", "symbol": "r_cm", "term_en": "Center of Mass", "term_es": "Centro de Masa", "plain_en": "The average position of all the mass in the object.", "plain_es": "La posición promedio de toda la masa del objeto."}, {"id": "m-tip", "symbol": "m_tip", "term_en": "Tip-Over Margin", "term_es": "Margen de Volcamiento", "plain_en": "The distance from the center of mass projection to the edge of the support base.", "plain_es": "La distancia desde la proyección del centro de masa hasta el borde de la base de apoyo."}, {"id": "i-geom", "symbol": "I_geom", "term_en": "Geometric Inertia", "term_es": "Inercia Geométrica", "plain_en": "A measure of how mass is distributed relative to an axis, independent of density.", "plain_es": "Una medida de cómo se distribuye la masa respecto a un eje, independientemente de la densidad."}, {"id": "hull", "symbol": "Hull", "term_en": "Convex Hull", "term_es": "Envolvente Convexa", "plain_en": "The smallest convex shape that encloses all the contact points on the base.", "plain_es": "La forma convexa más pequeña que encierra todos los puntos de contacto en la base."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Stability Audit Calculation", "title_es": "Cálculo de Auditoría de Estabilidad", "intro_en": "Let's determine if a part stands or tips based on the center of mass (x_cm) and the base boundary.", "intro_es": "Vamos a determinar si una pieza se mantiene en pie o se vuelca basándonos en el centro de masa (x_cm) y el límite de la base.", "step1_label_en": "Step 1 · Full Example (Calculating m_tip)", "step1_label_es": "Paso 1 · Ejemplo Completo (Calculando m_tip)", "step1_body_en": "Given x_cm = 16.20 mm and a base edge at 24.00 mm, the margin m_tip = 24.00 - 16.20 = +7.80 mm. Since m_tip > 0, the object stands.", "step1_body_es": "Dado x_cm = 16.20 mm y un borde de base en 24.00 mm, el margen m_tip = 24.00 - 16.20 = +7.80 mm. Como m_tip > 0, el objeto se mantiene en pie.", "step2_label_en": "Step 2 · Your Turn, With Help (Analyzing Overhang)", "step2_label_es": "Paso 2 · Te Toca, con Ayuda (Analizando el Voladizo)", "step2_body_en": "If the cantilever reach increases such that x_cm becomes 28.00 mm, and the base edge remains at 24.00 mm, then m_tip = 24.00 - 28.00 = [Calculate this value].", "step2_body_es": "Si el alcance del voladizo aumenta tal que x_cm sea 28.00 mm, y el borde de la base sigue en 24.00 mm, entonces m_tip = 24.00 - 28.00 = [Calcula este valor].", "step3_label_en": "Step 3 · Your Turn (Predicting Failure)", "step3_label_es": "Paso 3 · Tu Turno (Prediciendo la Falla)", "step3_question_en": "Based on the folio data, what happens to the equilibrium status if the tip margin m_tip is -4.00 mm?", "step3_question_es": "Según los datos del folio, ¿qué pasa con el estado de equilibrio si el margen de volcamiento m_tip es -4.00 mm?", "step3_choices": [{"id": "a", "label_en": "It remains stable", "label_es": "Se mantiene estable", "correct": false}, {"id": "b", "label_en": "It fails the knockout gate and tips over", "label_es": "Falla la compuerta de descarte y se vuelca", "correct": true}, {"id": "c", "label_en": "It enters a neutral equilibrium", "label_es": "Entra en un equilibrio neutro", "correct": false}], "step3_explain_en": "A negative tip margin (m_tip < 0) means the center of mass projection falls outside the support hull, causing the object to tip.", "step3_explain_es": "Un margen de volcamiento negativo (m_tip < 0) significa que la proyección del centro de masa cae fuera de la envolvente de soporte, provocando que el objeto se vuelque."}, "micro_checks": [{"id": "x08-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "Which condition must the principal moments of inertia satisfy to be physically realizable?", "question_es": "¿Qué condición deben cumplir los momentos principales de inercia para ser físicamente realizables?", "choices": [{"id": "a", "label_en": "I_1 + I_2 - I_3 must be exactly zero", "label_es": "I_1 + I_2 - I_3 debe ser exactamente cero", "correct": false}, {"id": "b", "label_en": "I_1 must be negative", "label_es": "I_1 debe ser negativo", "correct": false}, {"id": "c", "label_en": "I_1 > 0 and I_1 + I_2 - I_3 >= 0", "label_es": "I_1 > 0 y I_1 + I_2 - I_3 >= 0", "correct": true}], "explain_en": "The triangle inequality for principal moments (I_1 + I_2 >= I_3) and the requirement that moments be positive are fundamental invariants for any real rigid body.", "explain_es": "La desigualdad triangular para los momentos principales (I_1 + I_2 >= I_3) y el requisito de que los momentos sean positivos son invariantes fundamentales para cualquier cuerpo rígido real."}, {"id": "x08-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "How does the tool identify which vertices belong to the support hull?", "question_es": "¿Cómo identifica la herramienta qué vértices pertenecen a la envolvente de soporte?", "choices": [{"id": "a", "label_en": "By selecting vertices from downward-oriented faces (n_z <= -1 + 1e-7)", "label_es": "Seleccionando vértices de caras orientadas hacia abajo (n_z <= -1 + 1e-7)", "correct": true}, {"id": "b", "label_en": "By taking all vertices with the lowest Z coordinate regardless of face normal", "label_es": "Tomando todos los vértices con la coordenada Z más baja sin importar la normal de la cara", "correct": false}, {"id": "c", "label_en": "By calculating the average of all boundary vertices", "label_es": "Calculando el promedio de todos los vértices del límite", "correct": false}], "explain_en": "The tool strictly extracts contact vertices from triangles with downward-facing normals to ensure only the bottom surface is considered for support.", "explain_es": "La herramienta extrae estrictamente los vértices de contacto de triángulos con normales orientadas hacia abajo para asegurar que solo la superficie inferior se considere para el soporte."}]}</script>
+    <script type="application/json" data-learning-tools="x08">{"slug": "x08", "folio_id": "X.08", "glossary": [{"id": "com", "symbol": "r_cm", "term_en": "Center of Mass", "term_es": "Centro de Masa", "plain_en": "The average position of all the mass in the object.", "plain_es": "La posición promedio de toda la masa del objeto."}, {"id": "m-tip", "symbol": "m_tip", "term_en": "Tip-Over Margin", "term_es": "Margen de Volcamiento", "plain_en": "The distance from the center of mass projection to the edge of the support base.", "plain_es": "La distancia desde la proyección del centro de masa hasta el borde de la base de apoyo."}, {"id": "i-geom", "symbol": "I_geom", "term_en": "Geometric Inertia", "term_es": "Inercia Geométrica", "plain_en": "A measure of how mass is distributed relative to an axis, independent of density.", "plain_es": "Una medida de cómo se distribuye la masa respecto a un eje, independientemente de la densidad."}, {"id": "hull", "symbol": "Hull", "term_en": "Convex Hull", "term_es": "Envolvente Convexa", "plain_en": "The smallest convex shape that encloses all the contact points on the base.", "plain_es": "La forma convexa más pequeña que encierra todos los puntos de contacto en la base."}]}</script>
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      <a class="tp-pager-link tp-pager-prev" href="../../toolchain/x07/" rel="prev"><span class="tp-pager-dir"><span data-en="&larr; Previous Tool" data-es="&larr; Herramienta Anterior">← Herramienta Anterior</span> · X.07 (TOOL-CORE-2)</span><strong data-en="Discrete Gauss–Bonnet Curvature &amp; Cotangent-Laplacian Mesh Quality Audit" data-es="Auditoría de Curvatura Discreta de Gauss–Bonnet y Laplaciano Cotangente en Mallas">Auditoría de Curvatura Discreta de Gauss–Bonnet y Laplaciano Cotangente en Mallas</strong></a>
-      <span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>
+    <nav class="tp-next" aria-label="Sigue leyendo" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
+      <a class="tp-next-card" href="../../toolchain/" data-no-picture>
+        <span class="tp-next-text">
+          <span class="tp-next-kicker" data-en="End of Toolbox" data-es="Fin de Herramientas">Fin de Herramientas</span>
+          <strong class="tp-next-title" data-en="All 8 toolbox pieces" data-es="Las 8 piezas de herramientas">Las 8 piezas de herramientas</strong>
+          
+          <span class="tp-next-action"><span data-en="See them all" data-es="Míralos todos">Míralos todos</span> <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+      <p class="tp-next-minor"><a class="tp-next-prev" rel="prev" href="../../toolchain/x07/"><span data-en="&larr; Previous:" data-es="&larr; Anterior:">← Anterior:</span> <span data-en="Wrapping a basketball in flat paper triangles" data-es="Envolver un balón con triángulos planos de papel">Envolver un balón con triángulos planos de papel</span></a></p>
     </nav>
-    <p class="tp-pager-all"><a href="../../toolchain/" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">Las 8 Herramientas y Folios CAD 3D (X.01–X.08) →</a></p>
     <footer class="tp-footer tp-site-footer">
       <nav aria-label="Pie de página" data-aria-en="Footer" data-aria-es="Pie de página"><a href="../../">Informatico.ai</a> · <a href="../../engineering/" data-en="Engineering" data-es="Ingeniería">Ingeniería</a> · <a href="../../architecture/" data-en="Architecture" data-es="Arquitectura">Arquitectura</a> · <a href="../../physics/" data-en="Physics" data-es="Física">Física</a> · <a href="../../math/" data-en="Mathematics" data-es="Matemáticas">Matemáticas</a> · <a href="../../latest/" data-en="Latest" data-es="Lo nuevo">Lo nuevo</a> · <a href="../../bounties/" data-en="Bounties" data-es="Retos">Retos</a> · <a href="../../toolchain/" data-en="Toolbox" data-es="Herramientas">Herramientas</a> · <a href="../../timegravity/" data-en="Time &amp; Gravity" data-es="Tiempo y Gravedad">Tiempo y Gravedad</a> · <a href="../../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Ensayos entre escalas</a> · <a href="../../atlas/" data-en="Frontier Atlas" data-es="Atlas de Fronteras">Atlas de Fronteras</a> · <a href="../../about/" data-en="About" data-es="Acerca de">Acerca de</a> · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.</p>

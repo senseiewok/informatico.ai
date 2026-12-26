@@ -1,0 +1,1065 @@
+#!/usr/bin/env python3
+"""Where Infrared Gravity Meets Gauge Theory
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t13_holonomy_soft.py                    compare the article's numbers with numbers computed here
+    python verify_t13_holonomy_soft.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t13_holonomy_soft.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t13/verify_t13_holonomy_soft.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.13
+(Where Infrared Gravity Meets Gauge Theory).
+Canonical URL: https://informatico.ai/timegravity/t13/
+Verifies:
+  1. Weinberg (1964, 1965) soft Ward identities for s = 1 (charge conservation), s = 2 (universal gravitational
+     coupling kappa_e = kappa_p, eta_WEP = 0), and s = 3 (full rank-4 quadratic obstruction forcing g_a = 0).
+  2. Christodoulou (1991) / Strominger-Zhiboedov (2016) gravitational-wave memory strain step
+     Delta h_char = G E_rad / (c^4 D_L) and proper separation holonomy Delta L / L_0 = (1/2) Delta h_+^mem
+     checked against 5-point Gauss-Legendre flux quadrature to < 1e-12 on GW150914 and GW250114 fiducial benchmarks.
+  3. Chiral and mixed gauge-gravitational anomaly cancellation (Adler 1969; Delbourgo-Salam 1972; Tooby-Smith 2025)
+     for one Standard Model Weyl generation (6Y integer scaling): all four traces vanish iff N_c = 3.
+  4. Pure Core Lean 4 Prelude companion `HolonomySoftAnomaly.lean` invariants (`0` imports, `0` sorry/admit/axiom,
+     `>= 9` theorems).
+  5. Planted-defect knockout (`--planted-defect`): perturbing kappa_e / kappa_p = 1 + 1e-5 violates the s = 2
+     soft-graviton Ward identity AND setting N_c = 2 != 3 breaks SU(2)_L^2 U(1)_Y and U(1)_Y^3 anomaly cancellation;
+     prints FAIL to stderr and exits 1.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import math
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+C = 299792458.0          # m/s, exact
+
+# ---- from tools/timegravity_kernel_horizon.py ----
+
+HBAR = 1.054571817e-34              # J·s (exact SI 2019)
+
+G_NEWTON = 6.67430e-11              # m³ kg⁻¹ s⁻² (CODATA)
+
+M_SUN = 1.98847e30                  # kg (nominal solar mass)
+
+# ---- from tools/timegravity_kernel_holonomy_soft.py ----
+
+PARSEC_M = 3.0856775814913673e16          # m (IAU 2012 exact SI parsec)
+
+MPC_M = 1.0e6 * PARSEC_M                  # m (megaparsec)
+
+# Universal Einstein gravitational coupling kappa = sqrt(32 pi G / c^4) in SI [J^-1/2 m^1/2]
+KAPPA_SI = math.sqrt(32.0 * math.pi * G_NEWTON / (C ** 4))
+
+# Fiducial binary-merger memory benchmarks (aligned with T.09 / T.10 ledger conventions)
+GW150914_E_RAD_SOLAR = 3.0                # M_sun c^2 radiated energy (LIGO/Virgo 2016 fiducial scale)
+
+GW150914_DL_MPC = 410.0                   # Mpc luminosity distance (LIGO/Virgo 2016 fiducial median)
+
+GW250114_E_RAD_SOLAR = 3.0                # M_sun c^2 fiducial radiated energy for high-SNR O4 benchmark
+
+GW250114_DL_MPC = 400.0                   # Mpc fiducial luminosity distance for GW250114-scale comparison
+
+LIGO_ARM_M = 4000.0                       # m (4 km Fabry-Perot arm baseline)
+
+LISA_ARM_M = 2.5e9                        # m (2.5 million km space-interferometer arm baseline)
+
+# 5-point Gauss-Legendre nodes and weights on [-1, 1]
+_GL5_X = (
+    -0.9061798459386640,
+    -0.5384693101056831,
+    0.0,
+    0.5384693101056831,
+    0.9061798459386640,
+)
+
+_GL5_W = (
+    0.2369268850561891,
+    0.4786286704993665,
+    0.5688888888888889,
+    0.4786286704993665,
+    0.2369268850561891,
+)
+
+
+
+def elastic_2to2_kinematics(
+    m1_gev: float = 0.00051099895,
+    m2_gev: float = 0.938272088,
+    p_cm_gev: float = 2.5,
+    theta_rad: float = 0.73,
+    phi_rad: float = 0.41,
+) -> tuple[list[tuple[float, float, float, float]], tuple[int, int, int, int]]:
+    """Construct exact relativistic 2 -> 2 scattering 4-momenta (E, px, py, pz) in GeV.
+
+    Incoming: a = 0 (species 1, eta = -1), a = 1 (species 2, eta = -1).
+    Outgoing: a = 2 (species 1, eta = +1), a = 3 (species 2, eta = +1).
+    Satisfies sum_a eta_a p_a^mu = 0 to machine precision with rank 3 for {p_0, p_1, p_2}.
+    """
+    e1 = math.sqrt(m1_gev * m1_gev + p_cm_gev * p_cm_gev)
+    e2 = math.sqrt(m2_gev * m2_gev + p_cm_gev * p_cm_gev)
+    p1_in = (e1, 0.0, 0.0, p_cm_gev)
+    p2_in = (e2, 0.0, 0.0, -p_cm_gev)
+
+    kx = p_cm_gev * math.sin(theta_rad) * math.cos(phi_rad)
+    ky = p_cm_gev * math.sin(theta_rad) * math.sin(phi_rad)
+    kz = p_cm_gev * math.cos(theta_rad)
+    p3_out = (e1, kx, ky, kz)
+    p4_out = (e2, -kx, -ky, -kz)
+    etas = (-1, -1, +1, +1)
+    return [p1_in, p2_in, p3_out, p4_out], etas
+
+
+
+def _gram_det(cols: list[list[float]]) -> float:
+    """Exact Bareiss/Gaussian determinant of the Gram matrix G_{ij} = cols[i] . cols[j]."""
+    k = len(cols)
+    mat = [
+        [sum(cols[i][m] * cols[j][m] for m in range(len(cols[0]))) for j in range(k)]
+        for i in range(k)
+    ]
+    det = 1.0
+    for i in range(k):
+        piv = max(range(i, k), key=lambda r: abs(mat[r][i]))
+        if abs(mat[piv][i]) < 1e-30:
+            return 0.0
+        if piv != i:
+            mat[i], mat[piv] = mat[piv], mat[i]
+            det = -det
+        det *= mat[i][i]
+        inv = 1.0 / mat[i][i]
+        for r in range(i + 1, k):
+            fac = mat[r][i] * inv
+            for c in range(i, k):
+                mat[r][c] -= fac * mat[i][c]
+    return det
+
+
+
+def soft_ward_identities(
+    kappa_ratio_e_over_p: float = 1.0,
+    charge_imbalance: float = 0.0,
+    spin3_coupling_g: float = 0.0,
+) -> dict:
+    """Evaluate Weinberg's s = 1, 2, 3 soft gauge Ward residuals on conserved 2 -> 2 kinematics."""
+    momenta, etas = elastic_2to2_kinematics()
+    e_cm = momenta[0][0] + momenta[1][0]
+
+    # Momentum conservation residual ||sum_a eta_a p_a^mu||
+    p_cons_vec = [sum(etas[a] * momenta[a][mu] for a in range(4)) for mu in range(4)]
+    p_cons_norm = math.sqrt(sum(x * x for x in p_cons_vec))
+
+    # Spin s = 1 (soft photon): q_1 = -1, q_2 = +1, q_3 = -1 + charge_imbalance, q_4 = +1
+    charges = (-1.0, +1.0, -1.0 + charge_imbalance, +1.0)
+    ward_s1_charge = sum(etas[a] * charges[a] for a in range(4))
+
+    # Spin s = 2 (soft graviton): species 1 (electron) has kappa_1 = kappa_3 = kappa_ratio, species 2 (proton) = 1.0
+    kappas = (kappa_ratio_e_over_p, 1.0, kappa_ratio_e_over_p, 1.0)
+    ward_s2_vec = [sum(etas[a] * kappas[a] * momenta[a][mu] for a in range(4)) for mu in range(4)]
+    ward_s2_norm = math.sqrt(sum(x * x for x in ward_s2_vec)) / e_cm
+    eta_wep_implied = abs(kappa_ratio_e_over_p - 1.0)
+
+    # Linear independence of {p_0, p_1, p_2} in R^4 proves kappa_a = const is unique for s = 2
+    gram_det_s2_three_momenta = _gram_det([list(momenta[0]), list(momenta[1]), list(momenta[2])])
+
+    # Spin s = 3 (massless spin-3): 10 symmetric components p_a^mu p_a^nu (0 <= mu <= nu < 4)
+    sym_cols: list[list[float]] = []
+    for a in range(4):
+        p = momenta[a]
+        col = [etas[a] * p[mu] * p[nu] for mu in range(4) for nu in range(mu, 4)]
+        sym_cols.append(col)
+    gram_det_s3_four_tensors = _gram_det(sym_cols)
+
+    # If a hypothetical spin-3 charge g_a = spin3_coupling_g were non-zero (even universal!), W^{mu nu} != 0:
+    gs = (spin3_coupling_g, spin3_coupling_g, spin3_coupling_g, spin3_coupling_g)
+    ward_s3_sym = [sum(gs[a] * sym_cols[a][idx] for a in range(4)) for idx in range(10)]
+    ward_s3_norm = math.sqrt(sum(x * x for x in ward_s3_sym)) / (e_cm * e_cm)
+    # Unit-coupling obstruction norm (proves even universal g_a = 1 fails for s = 3!)
+    unit_s3_sym = [sum(sym_cols[a][idx] for a in range(4)) for idx in range(10)]
+    unit_s3_obstruction_norm = math.sqrt(sum(x * x for x in unit_s3_sym)) / (e_cm * e_cm)
+
+    return {
+        "e_cm_gev": e_cm,
+        "momentum_conservation_norm_gev": p_cons_norm,
+        "s1_charge_ward_residual": ward_s1_charge,
+        "s2_kappa_ratio_e_over_p": kappa_ratio_e_over_p,
+        "s2_ward_vector_rel_norm": ward_s2_norm,
+        "s2_eta_wep_implied": eta_wep_implied,
+        "s2_three_momenta_gram_det": gram_det_s2_three_momenta,
+        "s3_four_tensor_gram_det": gram_det_s3_four_tensors,
+        "s3_ward_tensor_rel_norm": ward_s3_norm,
+        "s3_universal_unit_obstruction_norm": unit_s3_obstruction_norm,
+    }
+
+
+
+def memory_inclination_factor(iota_rad: float) -> float:
+    """Leading quadrupole DC memory angular factor Phi(iota) = sin^2(iota) * (17 + cos^2(iota)) / 24."""
+    s = math.sin(iota_rad)
+    c = math.cos(iota_rad)
+    return (s * s) * (17.0 + c * c) / 24.0
+
+
+
+def memory_strain_step(
+    e_rad_solar: float = GW150914_E_RAD_SOLAR,
+    d_l_mpc: float = GW150914_DL_MPC,
+    iota_rad: float = math.pi / 2.0,
+    arm_length_m: float = LIGO_ARM_M,
+) -> dict:
+    """Compute Christodoulou / Strominger-Zhiboedov gravitational-wave memory strain and arm shift."""
+    e_rad_j = e_rad_solar * M_SUN * (C ** 2)
+    d_l_m = d_l_mpc * MPC_M
+    # Characteristic infrared memory scale: Delta h_char = G E_rad / (c^4 D_L)
+    # Favata 2009 (ApJL 696, L159), Eq. (5), with the l = m = 2 energy flux: Delta h_+ = dh_char * sin^2(i) (17 + cos^2(i)) / 24
+    dh_char = G_NEWTON * e_rad_j / ((C ** 4) * d_l_m)
+    phi_inc = memory_inclination_factor(iota_rad)
+    dh_plus_inclined = dh_char * phi_inc
+
+    # Proper separation step Delta L = (1/2) L_0 Delta h
+    dl_char_m = 0.5 * arm_length_m * dh_char
+    dl_inclined_m = 0.5 * arm_length_m * dh_plus_inclined
+
+    return {
+        "e_rad_solar": e_rad_solar,
+        "e_rad_j": e_rad_j,
+        "d_l_mpc": d_l_mpc,
+        "d_l_m": d_l_m,
+        "iota_rad": iota_rad,
+        "inclination_factor": phi_inc,
+        "arm_length_m": arm_length_m,
+        "delta_h_char": dh_char,
+        "delta_h_plus_inclined": dh_plus_inclined,
+        "delta_l_char_m": dl_char_m,
+        "delta_l_inclined_m": dl_inclined_m,
+    }
+
+
+
+def memory_flux_quadrature_check(
+    e_rad_solar: float = GW150914_E_RAD_SOLAR,
+    d_l_mpc: float = GW150914_DL_MPC,
+    tau_merger_s: float = 0.005,
+    n_panels: int = 400,
+) -> dict:
+    """Double-entry check: integrate d(Delta h)/dt = (2G / c^4 D_L) dE_rad/dt via 5-point Gauss-Legendre.
+
+    Uses smooth burst flux profile dE_rad/dt = E_rad / (2 tau_m cosh^2(t / tau_m)) over [-22 tau_m, +22 tau_m],
+    where sech^2(22) < 3.2e-19, and compares against closed-form step Delta h_char * (tanh(T/tau_m) - tanh(-T_max/tau_m))/2.
+    """
+    step_info = memory_strain_step(e_rad_solar=e_rad_solar, d_l_mpc=d_l_mpc, iota_rad=math.pi / 2.0)
+    dh_char = step_info["delta_h_char"]
+    t_max = 22.0 * tau_merger_s
+    panel_w = (2.0 * t_max) / n_panels
+
+    total = 0.0
+    for k in range(n_panels):
+        a = -t_max + k * panel_w
+        b = a + panel_w
+        mid = 0.5 * (a + b)
+        half = 0.5 * (b - a)
+        acc = 0.0
+        for x_i, w_i in zip(_GL5_X, _GL5_W):
+            u = (mid + half * x_i) / tau_merger_s
+            # sech^2(u) = 4 / (exp(u) + exp(-u))^2 avoids overflow
+            eu = math.exp(-abs(u))
+            sech2 = 4.0 * (eu * eu) / ((1.0 + eu * eu) ** 2)
+            rate = dh_char * sech2 / (2.0 * tau_merger_s)
+            acc += w_i * rate
+        total += half * acc
+
+    exact_window = 0.5 * dh_char * (math.tanh(22.0) - math.tanh(-22.0))
+    rel_err_window = abs(total - exact_window) / dh_char
+    rel_err_asymptotic = abs(total - dh_char) / dh_char
+    return {
+        "dh_quadrature": total,
+        "dh_closed_form": dh_char,
+        "quadrature_rel_err": rel_err_asymptotic,
+        "quadrature_window_rel_err": rel_err_window,
+    }
+
+
+
+def anomaly_traces_6y(n_c: int = 3, include_right_electron: bool = True) -> dict:
+    """Exact integer chiral and mixed gauge-gravitational anomaly traces for one SM Weyl generation."""
+    # Q_L: 2 * N_c * (+1); u_R^c: N_c * (-4); d_R^c: N_c * (+2); L_L: 2 * (-3); e_R^c: 1 * (+6)
+    e_mult = 1 if include_right_electron else 0
+
+    tr_grav = 2 * n_c * 1 + n_c * (-4) + n_c * 2 + 2 * (-3) + e_mult * 6
+    tr_su3 = 2 * 1 + 1 * (-4) + 1 * 2
+    tr_su2 = n_c * 1 + 1 * (-3)
+    tr_cubic = (
+        2 * n_c * (1 ** 3)
+        + n_c * ((-4) ** 3)
+        + n_c * (2 ** 3)
+        + 2 * ((-3) ** 3)
+        + e_mult * (6 ** 3)
+    )
+    all_zero = (tr_grav == 0) and (tr_su3 == 0) and (tr_su2 == 0) and (tr_cubic == 0)
+    return {
+        "n_c": int(n_c),
+        "include_right_electron": bool(include_right_electron),
+        "tr_grav_6y": int(tr_grav),
+        "tr_su3_sq_6y": int(tr_su3),
+        "tr_su2_sq_6y": int(tr_su2),
+        "tr_u1_cubic_6y": int(tr_cubic),
+        "all_anomalies_cancel": bool(all_zero),
+    }
+
+
+
+def anomaly_nc_scan(nc_values: tuple[int, ...] = (1, 2, 3, 4, 5)) -> list[dict]:
+    """Scan quark colour multiplicity N_c across positive integers to demonstrate N_c = 3 uniqueness."""
+    return [anomaly_traces_6y(n_c=nc, include_right_electron=True) for nc in nc_values]
+
+
+
+def build_reference(planted_defect: bool = False) -> dict:
+    """Build complete T.13 reference payload for make_t13.py and verify_t13_holonomy_soft.py."""
+    kappa_ratio = 1.0 + 1.0e-5 if planted_defect else 1.0
+    n_c = 2 if planted_defect else 3
+
+    soft = soft_ward_identities(kappa_ratio_e_over_p=kappa_ratio, charge_imbalance=0.0, spin3_coupling_g=0.0)
+    gw150914 = memory_strain_step(
+        e_rad_solar=GW150914_E_RAD_SOLAR,
+        d_l_mpc=GW150914_DL_MPC,
+        iota_rad=math.pi / 2.0,
+        arm_length_m=LIGO_ARM_M,
+    )
+    gw250114_fid = memory_strain_step(
+        e_rad_solar=GW250114_E_RAD_SOLAR,
+        d_l_mpc=GW250114_DL_MPC,
+        iota_rad=math.pi / 2.0,
+        arm_length_m=LIGO_ARM_M,
+    )
+    lisa_fid = memory_strain_step(
+        e_rad_solar=GW150914_E_RAD_SOLAR,
+        d_l_mpc=GW150914_DL_MPC,
+        iota_rad=math.pi / 2.0,
+        arm_length_m=LISA_ARM_M,
+    )
+    quad = memory_flux_quadrature_check(
+        e_rad_solar=GW150914_E_RAD_SOLAR,
+        d_l_mpc=GW150914_DL_MPC,
+    )
+    anom = anomaly_traces_6y(n_c=n_c, include_right_electron=True)
+    anom_no_er = anomaly_traces_6y(n_c=3, include_right_electron=False)
+    nc_table = anomaly_nc_scan((1, 2, 3, 4, 5))
+
+    return {
+        "step": "T.13",
+        "planted_defect": bool(planted_defect),
+        "constants": {
+            "c_m_s": C,
+            "g_si": G_NEWTON,
+            "hbar_j_s": HBAR,
+            "m_sun_kg": M_SUN,
+            "mpc_m": MPC_M,
+            "kappa_si": KAPPA_SI,
+        },
+        "soft_theorems": soft,
+        "memory_benchmarks": {
+            "gw150914_fiducial": gw150914,
+            "gw250114_fiducial": gw250114_fid,
+            "gw150914_on_lisa_arm": lisa_fid,
+            "flux_quadrature": quad,
+        },
+        "anomaly_cancellation": {
+            "active_generation": anom,
+            "without_right_electron_knockout": anom_no_er,
+            "nc_scan": nc_table,
+        },
+    }
+
+# ---- from skills/timegravity/t13/verify_t13_holonomy_soft.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t13/verify_t13_holonomy_soft.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t13" / "files"
+
+LEAN_FILE = ROOT / "skills" / "timegravity" / "t13" / "HolonomySoftAnomaly.lean"
+
+HOLONOMY_TOL = 1.0e-12
+
+
+
+def verify_lean_prelude() -> dict:
+    assert LEAN_FILE.is_file(), f"missing Lean 4 formalization {LEAN_FILE}"
+    raw = LEAN_FILE.read_text(encoding="utf-8")
+    # Strip block comments /- ... -/ and line comments -- ...
+    no_block = re.sub(r"/-.*?-/", "", raw, flags=re.S)
+    code_lines = [ re.sub(r"--.*$", "", ln) for ln in no_block.splitlines() ]
+    code = "\n".join(code_lines)
+    imports = re.findall(r"^\s*import\b", code, flags=re.M)
+    assert len(imports) == 0, f"Lean file must have 0 imports, found {len(imports)}"
+    forbid = re.findall(r"\b(sorry|admit|axiom)\b", code)
+    assert len(forbid) == 0, f"Lean file contains forbidden token(s): {forbid}"
+    assert "^" not in code, "Lean file must avoid HPow (`^`) for pure Prelude portability"
+    theorems = re.findall(r"^\s*theorem\s+([A-Za-z0-9_']+)", code, flags=re.M)
+    assert len(theorems) >= 9, f"Lean file must contain >= 9 theorems, found {len(theorems)}"
+    return {"theorem_count": len(theorems), "theorems": theorems}
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t13_reference.json").read_text(encoding="utf-8"))
+    assert ref["clean"]["memory_benchmarks"]["flux_quadrature"]["quadrature_rel_err"] < HOLONOMY_TOL
+    assert ref["clean"]["anomaly_cancellation"]["active_generation"]["all_anomalies_cancel"] is True
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = build_reference(planted_defect=planted)
+        soft = res["soft_theorems"]
+        mem = res["memory_benchmarks"]
+        anom = res["anomaly_cancellation"]["active_generation"]
+
+        assert soft["momentum_conservation_norm_gev"] < HOLONOMY_TOL, "external 4-momentum conservation violated"
+        assert abs(soft["s1_charge_ward_residual"]) < HOLONOMY_TOL, "spin-1 charge conservation Ward identity violated"
+        assert soft["s2_three_momenta_gram_det"] > 1.0, "3-momenta not linearly independent"
+        assert soft["s2_ward_vector_rel_norm"] < HOLONOMY_TOL, (
+            f"spin-2 soft-graviton Ward identity violated (||W^mu||/E_cm = {soft['s2_ward_vector_rel_norm']:.3e}); "
+            "species-dependent coupling kappa_e != kappa_p breaks Lorentz gauge invariance"
+        )
+        assert soft["s3_four_tensor_gram_det"] > 1.0 and soft["s3_universal_unit_obstruction_norm"] > 0.1, (
+            "spin-3 quadratic momentum tensor failed full-rank obstruction check"
+        )
+        assert mem["flux_quadrature"]["quadrature_rel_err"] < HOLONOMY_TOL, (
+            f"memory flux quadrature error {mem['flux_quadrature']['quadrature_rel_err']:.3e} exceeds tolerance"
+        )
+        gw15 = mem["gw150914_fiducial"]
+        assert abs(gw15["delta_l_char_m"] / gw15["arm_length_m"] - 0.5 * gw15["delta_h_char"]) < 1e-30, (
+            "proper arm separation holonomy identity Delta L / L_0 = (1/2) Delta h violated"
+        )
+        assert anom["all_anomalies_cancel"] is True, (
+            f"chiral / mixed gauge-gravitational anomaly cancellation failed at N_c = {anom['n_c']}: "
+            f"Tr[SU(2)^2 6Y] = {anom['tr_su2_sq_6y']}, Tr[(6Y)^3] = {anom['tr_u1_cubic_6y']}"
+        )
+
+        # Internal knockout self-check when running clean mode
+        bad = build_reference(planted_defect=True)
+        defect_rejected = (
+            bad["soft_theorems"]["s2_ward_vector_rel_norm"] > 1.0e-6
+            and bad["anomaly_cancellation"]["active_generation"]["all_anomalies_cancel"] is False
+            and bad["anomaly_cancellation"]["active_generation"]["tr_su2_sq_6y"] == -1
+            and bad["anomaly_cancellation"]["active_generation"]["tr_u1_cubic_6y"] == 54
+        )
+        assert defect_rejected, "internal planted-defect knockout failed to trigger"
+
+        lean_info = verify_lean_prelude()
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.13", "error": str(exc)}), file=sys.stderr)
+        return 1
+
+    gw15 = res["memory_benchmarks"]["gw150914_fiducial"]
+    gw25 = res["memory_benchmarks"]["gw250114_fiducial"]
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.13",
+        "canonical_url": "https://informatico.ai/timegravity/t13/",
+        "central_number": {
+            "s2_ward_vector_rel_norm": soft["s2_ward_vector_rel_norm"],
+            "s3_universal_unit_obstruction_norm": soft["s3_universal_unit_obstruction_norm"],
+            "gw150914_delta_h_char": gw15["delta_h_char"],
+            "gw150914_delta_l_char_m": gw15["delta_l_char_m"],
+            "gw250114_delta_h_char": gw25["delta_h_char"],
+            "memory_quadrature_rel_err": res["memory_benchmarks"]["flux_quadrature"]["quadrature_rel_err"],
+            "sm_nc_unique": 3,
+            "lean_theorem_count": lean_info["theorem_count"],
+            "tolerance": HOLONOMY_TOL,
+        },
+        "geometry_checks": {
+            "weinberg_s1_charge_conservation": "PASS",
+            "weinberg_s2_universal_equivalence": "PASS",
+            "weinberg_s3_higher_spin_obstruction": "PASS",
+            "christodoulou_memory_gl5_quadrature": "PASS",
+            "delbourgo_salam_sm_anomaly_bridge": "PASS",
+            "lean4_prelude_formalization": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+            "planted_s2_ward_rel_norm": bad["soft_theorems"]["s2_ward_vector_rel_norm"],
+            "planted_nc2_cubic_trace": bad["anomaly_cancellation"]["active_generation"]["tr_u1_cubic_6y"],
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Where Infrared Gravity Meets Gauge Theory'
+PAGE = 'https://informatico.ai/timegravity/t13/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('obstruction for spin 3', '0.367', 'central_number.s3_universal_unit_obstruction_norm', '{:.3f}'),
+    ('characteristic memory step', '3.50e-22', 'central_number.gw150914_delta_h_char', '{:.2e}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t13/files/manifest.json': """\
+{
+  "folio_id": "T.13",
+  "generator": "skills/timegravity/t13/make_t13.py",
+  "verifier": "skills/timegravity/t13/verify_t13_holonomy_soft.py",
+  "lean_formalization": "skills/timegravity/t13/HolonomySoftAnomaly.lean",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t13_reference.json",
+      "bytes": 5242,
+      "sha256": "c751a7e892d42d31aab4150ee7e2673f509c54fc3ea0b4281c60dd1d22618ba1"
+    }
+  ]
+}
+""",
+    'src/timegravity/t13/files/t13_reference.json': """\
+{
+  "folio_id": "T.13",
+  "title": "Where Infrared Gravity Meets Gauge Theory",
+  "construction": "Weinberg soft theorems: sum_a eta_a q_a = 0 (s=1), sum_a eta_a kappa_a p_a^mu = 0 => kappa_a = kappa (s=2), sum_a eta_a g_a p_a^mu p_a^nu = 0 => g_a = 0 (s>=3); Memory holonomy: Delta h_char = G E_rad / (c^4 D_L), Delta L / L_0 = (1/2) Delta h_+^mem; Anomaly cancellation (6Y): Tr[6Y] = 0, Tr[SU(3)^2(6Y)] = 0, Tr[SU(2)^2(6Y)] = N_c - 3, Tr[(6Y)^3] = -54(N_c - 3)",
+  "clean": {
+    "step": "T.13",
+    "planted_defect": false,
+    "constants": {
+      "c_m_s": 299792458.0,
+      "g_si": 6.6743e-11,
+      "hbar_j_s": 1.054571817e-34,
+      "m_sun_kg": 1.98847e+30,
+      "mpc_m": 3.08567758149e+22,
+      "kappa_si": 9.11404946847e-22
+    },
+    "soft_theorems": {
+      "e_cm_gev": 5.17027241869,
+      "momentum_conservation_norm_gev": 0.0,
+      "s1_charge_ward_residual": 0.0,
+      "s2_kappa_ratio_e_over_p": 1.0,
+      "s2_ward_vector_rel_norm": 0.0,
+      "s2_eta_wep_implied": 0.0,
+      "s2_three_momenta_gram_det": 464.374938154,
+      "s3_four_tensor_gram_det": 21277795.6704,
+      "s3_ward_tensor_rel_norm": 0.0,
+      "s3_universal_unit_obstruction_norm": 0.367198923483
+    },
+    "memory_benchmarks": {
+      "gw150914_fiducial": {
+        "e_rad_solar": 3.0,
+        "e_rad_j": 5.36144313079e+47,
+        "d_l_mpc": 410.0,
+        "d_l_m": 1.26512780841e+25,
+        "iota_rad": 1.57079632679,
+        "inclination_factor": 0.708333333333,
+        "arm_length_m": 4000.0,
+        "delta_h_char": 3.50162967223e-22,
+        "delta_h_plus_inclined": 2.48032101783e-22,
+        "delta_l_char_m": 7.00325934447e-19,
+        "delta_l_inclined_m": 4.96064203566e-19
+      },
+      "gw250114_fiducial": {
+        "e_rad_solar": 3.0,
+        "e_rad_j": 5.36144313079e+47,
+        "d_l_mpc": 400.0,
+        "d_l_m": 1.2342710326e+25,
+        "iota_rad": 1.57079632679,
+        "inclination_factor": 0.708333333333,
+        "arm_length_m": 4000.0,
+        "delta_h_char": 3.58917041404e-22,
+        "delta_h_plus_inclined": 2.54232904328e-22,
+        "delta_l_char_m": 7.17834082808e-19,
+        "delta_l_inclined_m": 5.08465808655e-19
+      },
+      "gw150914_on_lisa_arm": {
+        "e_rad_solar": 3.0,
+        "e_rad_j": 5.36144313079e+47,
+        "d_l_mpc": 410.0,
+        "d_l_m": 1.26512780841e+25,
+        "iota_rad": 1.57079632679,
+        "inclination_factor": 0.708333333333,
+        "arm_length_m": 2500000000.0,
+        "delta_h_char": 3.50162967223e-22,
+        "delta_h_plus_inclined": 2.48032101783e-22,
+        "delta_l_char_m": 4.37703709029e-13,
+        "delta_l_inclined_m": 3.10040127229e-13
+      },
+      "flux_quadrature": {
+        "dh_quadrature": 3.50162967223e-22,
+        "dh_closed_form": 3.50162967223e-22,
+        "quadrature_rel_err": 1.34279688129e-16,
+        "quadrature_window_rel_err": 1.34279688129e-16
+      }
+    },
+    "anomaly_cancellation": {
+      "active_generation": {
+        "n_c": 3,
+        "include_right_electron": true,
+        "tr_grav_6y": 0,
+        "tr_su3_sq_6y": 0,
+        "tr_su2_sq_6y": 0,
+        "tr_u1_cubic_6y": 0,
+        "all_anomalies_cancel": true
+      },
+      "without_right_electron_knockout": {
+        "n_c": 3,
+        "include_right_electron": false,
+        "tr_grav_6y": -6,
+        "tr_su3_sq_6y": 0,
+        "tr_su2_sq_6y": 0,
+        "tr_u1_cubic_6y": -216,
+        "all_anomalies_cancel": false
+      },
+      "nc_scan": [
+        {
+          "n_c": 1,
+          "include_right_electron": true,
+          "tr_grav_6y": 0,
+          "tr_su3_sq_6y": 0,
+          "tr_su2_sq_6y": -2,
+          "tr_u1_cubic_6y": 108,
+          "all_anomalies_cancel": false
+        },
+        {
+          "n_c": 2,
+          "include_right_electron": true,
+          "tr_grav_6y": 0,
+          "tr_su3_sq_6y": 0,
+          "tr_su2_sq_6y": -1,
+          "tr_u1_cubic_6y": 54,
+          "all_anomalies_cancel": false
+        },
+        {
+          "n_c": 3,
+          "include_right_electron": true,
+          "tr_grav_6y": 0,
+          "tr_su3_sq_6y": 0,
+          "tr_su2_sq_6y": 0,
+          "tr_u1_cubic_6y": 0,
+          "all_anomalies_cancel": true
+        },
+        {
+          "n_c": 4,
+          "include_right_electron": true,
+          "tr_grav_6y": 0,
+          "tr_su3_sq_6y": 0,
+          "tr_su2_sq_6y": 1,
+          "tr_u1_cubic_6y": -54,
+          "all_anomalies_cancel": false
+        },
+        {
+          "n_c": 5,
+          "include_right_electron": true,
+          "tr_grav_6y": 0,
+          "tr_su3_sq_6y": 0,
+          "tr_su2_sq_6y": 2,
+          "tr_u1_cubic_6y": -108,
+          "all_anomalies_cancel": false
+        }
+      ]
+    }
+  },
+  "planted_defect_snapshot": {
+    "s2_ward_vector_rel_norm": 3.45193894608e-06,
+    "tr_su2_sq_6y": -1,
+    "tr_u1_cubic_6y": 54,
+    "all_anomalies_cancel": false
+  },
+  "lean_companion": "skills/timegravity/t13/HolonomySoftAnomaly.lean",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+    'skills/timegravity/t13/HolonomySoftAnomaly.lean': """\
+/-
+  Informatico.ai · Track Time & Gravity · Step T.13 (Step 14 of 14)
+  Pure Core Lean 4 Prelude Formalization: HolonomySoftAnomaly.lean
+  Zero external imports (`0` `import`s) · Zero `sorry` / `admit` / `axiom` · Zero `HPow` (`^`).
+
+  EPISTEMIC SCOPE BOUNDARY (IR / ALGEBRAIC CONSISTENCY vs. OPEN UV QUANTUM GRAVITY):
+    What is machine-verified here:
+      1. Exact SI dimensional homogeneity (`SIDim`, `Int^3` exponent lattice) of the universal
+         gravitational coupling `κ² = 32πG/c⁴`, the Christodoulou / Strominger-Zhiboedov
+         gravitational-wave memory strain step `Δh^mem = G E_rad / (c⁴ D_L)`, and the proper
+         interferometer / clock-baseline separation shift `ΔL = (1/2) L₀ Δh^mem`.
+      2. Weinberg (1964, 1965) infrared soft Ward identities over exact integer-scaled kinematics:
+         - Spin `s = 1` soft-photon gauge invariance forces total charge conservation `q₁ + q₂ = q₃ + q₄`.
+         - Spin `s = 2` soft-graviton gauge invariance under `p₄ = p₁ + p₂ - p₃` factors identically
+           as `(κ₂ - κ₁)(p₁ - p₃)` across all `(κ₁, κ₂, p₁, p₂, p₃ : Int)`, vanishing universally when
+           `κ₁ = κ₂` (Weak Equivalence Principle `η = 0`) and forcing `κ₁ = κ₂` for every non-forward
+           scattering witness (`p₁ ≠ p₃`).
+         - Spin `s = 3` quadratic momentum-tensor Ward residual `Σ_a η_a g p_a²` is non-vanishing for
+           conserved non-collinear kinematics unless `g = 0` (higher-spin long-range obstruction).
+      3. Exact one-loop chiral and mixed gauge-gravitational anomaly cancellation (`Adler 1969`,
+         `Delbourgo & Salam 1972`, `Tooby-Smith 2025` `PhysLean`) for one left-handed Weyl Standard
+         Model generation with integer-scaled hypercharges `6Y`:
+         `tr_grav_6y Nc = 0`, `tr_su3_6y = 0`, `tr_su2_6y Nc = Nc - 3`, and
+         `tr_cubic_6y Nc = -54 * (Nc - 3)`, proving `tr_su2_6y Nc = 0 ↔ Nc = 3` and
+         `tr_cubic_6y Nc = 0 ↔ Nc = 3`, plus planted-defect witnesses (`κ_e ≠ κ_p`, `Nc = 2`, and
+         omitted `e_R^c`).
+
+    What remains OPEN (NOT proved by infrared Ward identities or anomaly algebra):
+      Infrared S-matrix consistency and one-loop anomaly cancellation constrain any low-energy
+      effective field theory coupled to gravity, but they do NOT uniquely select or complete
+      ultraviolet quantum gravity at the Planck scale `E ~ M_P c²`, nor do they decide tabletop
+      superposition vs. objective-collapse dynamics (`73.14 µm` parallel Diósi-Penrose horizon in
+      `T.05`/`ES.07`, sub-millimetre Eöt-Wash bounds, or multipartite gravitational entanglement).
+-/
+
+/-- Helper square over `Int` avoiding `HPow` (`^ 2`). -/
+def sq (x : Int) : Int :=
+  x * x
+
+/-- Helper cube over `Int` avoiding `HPow` (`^ 3`). -/
+def cube (x : Int) : Int :=
+  x * (x * x)
+
+/-- 1. Exact `Int^3` SI Dimensional Homogeneity Lattice `(Mass, Length, Time)`. -/
+structure SIDim where
+  m : Int
+  l : Int
+  t : Int
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero : SIDim := { m := 0, l := 0, t := 0 }
+
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t }
+
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t }
+
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t }
+
+def Mass     : SIDim := { m := 1,  l := 0,  t := 0 }
+def Length   : SIDim := { m := 0,  l := 1,  t := 0 }
+def Time     : SIDim := { m := 0,  l := 0,  t := 1 }
+def Velocity : SIDim := { m := 0,  l := 1,  t := -1 }
+def Energy   : SIDim := { m := 1,  l := 2,  t := -2 }
+def Action   : SIDim := { m := 1,  l := 2,  t := -1 }
+def GravG    : SIDim := { m := -1, l := 3,  t := -2 }
+def KappaSq  : SIDim := sub GravG (smul 4 Velocity)
+
+/-- Theorem 1 (`t13_si_homogeneity`):
+    Kernel-verified (`rfl`) SI dimensional homogeneity of:
+      (1) Universal squared Einstein coupling `[G / c⁴] = M⁻¹ L⁻¹ T²`;
+      (2) Memory strain step `[G E_rad / (c⁴ D_L)] = zero` (dimensionless strain);
+      (3) Proper baseline memory shift `[(1/2) L₀ Δh^mem] = Length`;
+      (4) Squared Planck length `[ħ G / c³] = L²`. -/
+theorem t13_si_homogeneity :
+    KappaSq = { m := -1, l := -1, t := 2 } ∧
+    sub (add GravG Energy) (add (smul 4 Velocity) Length) = zero ∧
+    add Length (sub (add GravG Energy) (add (smul 4 Velocity) Length)) = Length ∧
+    sub (add Action GravG) (smul 3 Velocity) = smul 2 Length := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- 2. Weinberg (1964, 1965) Soft-Photon (`s = 1`), Soft-Graviton (`s = 2`), and Higher-Spin (`s = 3`)
+    Longitudinal Gauge Ward Residuals on Conserved `2 → 2` Scattering (`p₄ = p₁ + p₂ - p₃`). -/
+def softPhotonWard (q1 q2 q3 q4 : Int) : Int :=
+  -q1 - q2 + q3 + q4
+
+/-- Theorem 2 (`weinberg_soft_photon_charge_conservation`):
+    Spin `s = 1` soft gauge invariance (`softPhotonWard = 0`) is equivalent to exact additive
+    charge conservation `q1 + q2 = q3 + q4`. -/
+theorem weinberg_soft_photon_charge_conservation :
+    ∀ q1 q2 q3 q4 : Int, softPhotonWard q1 q2 q3 q4 = 0 ↔ q1 + q2 = q3 + q4 := by
+  intro q1 q2 q3 q4
+  unfold softPhotonWard
+  omega
+
+/-- Spin `s = 2` soft-graviton Ward residual for elastic `2 → 2` scattering of species 1 (coupling `k1`,
+    incoming momentum `p1`, outgoing `p3`) and species 2 (coupling `k2`, incoming `p2`, outgoing
+    `p4 = (p1 + p2) + (-p3)` by exact momentum conservation). -/
+def softGravitonWard (k1 k2 p1 p2 p3 : Int) : Int :=
+  -(k1 * p1) - (k2 * p2) + (k1 * p3) + k2 * ((p1 + p2) + (-p3))
+
+/-- Theorem 3 (`weinberg_soft_graviton_ward_factorization`):
+    Across all integers `(k1, k2, p1, p2, p3)`, the conserved `2 → 2` soft-graviton Ward residual
+    factors identically into `(k2 - k1) * (p1 - p3)`. -/
+theorem weinberg_soft_graviton_ward_factorization :
+    ∀ k1 k2 p1 p2 p3 : Int,
+      softGravitonWard k1 k2 p1 p2 p3 = (k2 + (-k1)) * (p1 + (-p3)) := by
+  intro k1 k2 p1 p2 p3
+  unfold softGravitonWard
+  have hL : k2 * ((p1 + p2) + (-p3)) = (k2 * p1 + k2 * p2) + -(k2 * p3) := by
+    rw [Int.mul_add k2 (p1 + p2) (-p3), Int.mul_add k2 p1 p2, Int.mul_neg k2 p3]
+  have hR : (k2 + (-k1)) * (p1 + (-p3)) = (k2 * p1 + -(k2 * p3)) + -(k1 * p1 + -(k1 * p3)) := by
+    rw [Int.add_mul k2 (-k1) (p1 + (-p3)),
+        Int.mul_add k2 p1 (-p3), Int.mul_neg k2 p3,
+        Int.neg_mul k1 (p1 + (-p3)), Int.mul_add k1 p1 (-p3), Int.mul_neg k1 p3]
+  rw [hL, hR]
+  omega
+
+/-- Theorem 4 (`weinberg_universal_coupling_vanishes`):
+    Universal gravitational coupling `k1 = k2 = k` (`η_WEP = 0`) satisfies the soft-graviton Ward
+    identity identically for all momenta `(p1, p2, p3 : Int)`. -/
+theorem weinberg_universal_coupling_vanishes :
+    ∀ k p1 p2 p3 : Int, softGravitonWard k k p1 p2 p3 = 0 := by
+  intro k p1 p2 p3
+  rw [weinberg_soft_graviton_ward_factorization k k p1 p2 p3]
+  have hz : k + (-k) = 0 := by omega
+  rw [hz, Int.zero_mul]
+
+/-- Linear-momentum-conserving witness `(p1, p2, p3, p4) = (5, 7, 2, 10)` with non-zero momentum
+    transfer `p1 - p3 = 3 ≠ 0`. -/
+def softGravitonWitness (k1 k2 : Int) : Int :=
+  (-5) * k1 - 7 * k2 + 2 * k1 + 10 * k2
+
+/-- Theorem 5 (`weinberg_wep_forced_on_nonforward_kinematics`):
+    On conserved non-forward scattering kinematics `(5, 7) → (2, 10)`, `softGravitonWard k1 k2 5 7 2`
+    equals `3 * (k2 - k1)` and vanishes if and only if `k1 = k2` (Weak Equivalence Principle). -/
+theorem weinberg_wep_forced_on_nonforward_kinematics :
+    (∀ k1 k2 : Int, softGravitonWard k1 k2 5 7 2 = 3 * (k2 - k1)) ∧
+    (∀ k1 k2 : Int, softGravitonWard k1 k2 5 7 2 = 0 ↔ k1 = k2) := by
+  constructor
+  · intro k1 k2
+    rw [weinberg_soft_graviton_ward_factorization k1 k2 5 7 2]
+    have hp : (5 : Int) + (-(2 : Int)) = 3 := rfl
+    rw [hp, Int.mul_comm (k2 + (-k1)) 3]
+    omega
+  · intro k1 k2
+    rw [weinberg_soft_graviton_ward_factorization k1 k2 5 7 2]
+    have hp : (5 : Int) + (-(2 : Int)) = 3 := rfl
+    rw [hp, Int.mul_comm (k2 + (-k1)) 3]
+    omega
+
+/-- Spin `s = 3` quadratic momentum Ward residual on conserved kinematics `(5, 7) → (2, 10)`
+    even when all external legs share a universal spin-3 coupling `g`. -/
+def spin3UniversalWard (g : Int) : Int :=
+  (-(sq 5)) * g + (-(sq 7)) * g + (sq 2) * g + (sq 10) * g
+
+/-- Theorem 6 (`weinberg_spin3_obstruction`):
+    For conserved kinematics `5 + 7 = 2 + 10`, the quadratic `s = 3` symmetric Ward residual equals
+    `30 * g` and vanishes if and only if `g = 0` (forbidding macroscopic long-range `s ≥ 3` forces). -/
+theorem weinberg_spin3_obstruction :
+    (∀ g : Int, spin3UniversalWard g = 30 * g) ∧
+    (∀ g : Int, spin3UniversalWard g = 0 ↔ g = 0) := by
+  have hs5 : -(sq 5) = -25 := rfl
+  have hs7 : -(sq 7) = -49 := rfl
+  have hs2 : sq 2 = 4 := rfl
+  have hs10 : sq 10 = 100 := rfl
+  constructor
+  · intro g
+    unfold spin3UniversalWard
+    rw [hs5, hs7, hs2, hs10]
+    omega
+  · intro g
+    unfold spin3UniversalWard
+    rw [hs5, hs7, hs2, hs10]
+    omega
+
+/-- 3. Standard Model Chiral & Mixed Gauge-Gravitational Anomaly Traces (`6Y` integer scaling).
+    One left-handed Weyl generation parameterized by colour multiplicity `Nc`:
+      `Q_L`:   `2 * Nc` components at `6Y = +1`
+      `u_R^c`: `1 * Nc` components at `6Y = -4`
+      `d_R^c`: `1 * Nc` components at `6Y = +2`
+      `L_L`:   `2`      components at `6Y = -3`
+      `e_R^c`: `1`      component  at `6Y = +6` -/
+def tr_grav_6y (Nc : Int) : Int :=
+  (2 * 1) * Nc + (-4) * Nc + 2 * Nc + 2 * (-3) + 1 * 6
+
+def tr_su3_6y : Int :=
+  2 * 1 + 1 * (-4) + 1 * 2
+
+def tr_su2_6y (Nc : Int) : Int :=
+  1 * Nc + 1 * (-3)
+
+def tr_cubic_6y (Nc : Int) : Int :=
+  (2 * cube 1) * Nc + (cube (-4)) * Nc + (cube 2) * Nc + 2 * cube (-3) + 1 * cube 6
+
+/-- Theorem 7 (`tr_grav_6y_vanishes`):
+    The Delbourgo-Salam mixed gravitational-hypercharge triangle `Tr[grav² · (6Y)]` vanishes
+    identically when quark and lepton Weyl sectors both carry their Standard Model hypercharges. -/
+theorem tr_grav_6y_vanishes :
+    ∀ Nc : Int, tr_grav_6y Nc = 0 := by
+  intro Nc
+  unfold tr_grav_6y
+  have hq1 : (2 : Int) * 1 = 2 := rfl
+  have hl : (2 : Int) * (-3) + 1 * 6 = 0 := rfl
+  rw [hq1]
+  omega
+
+/-- Theorem 8 (`tr_su3_6y_vanishes`):
+    The `SU(3)_c² × U(1)_Y` chiral anomaly trace vanishes (`2(+1) + (-4) + (+2) = 0`). -/
+theorem tr_su3_6y_vanishes :
+    tr_su3_6y = 0 :=
+  rfl
+
+/-- Theorem 9 (`nc_forced_su2`):
+    The `SU(2)_L² × U(1)_Y` chiral anomaly trace `tr_su2_6y Nc = Nc - 3` vanishes if and only if
+    quark colour multiplicity is `Nc = 3`. -/
+theorem nc_forced_su2 :
+    ∀ Nc : Int, tr_su2_6y Nc = 0 ↔ Nc = 3 := by
+  intro Nc
+  unfold tr_su2_6y
+  omega
+
+/-- Theorem 10 (`nc_forced_cubic`):
+    The cubic `U(1)_Y³` chiral anomaly trace reduces to `-54 * (Nc - 3)` and vanishes if and only
+    if quark colour multiplicity is `Nc = 3`. -/
+theorem nc_forced_cubic :
+    (∀ Nc : Int, tr_cubic_6y Nc = -54 * (Nc - 3)) ∧
+    (∀ Nc : Int, tr_cubic_6y Nc = 0 ↔ Nc = 3) := by
+  have hc1 : 2 * cube 1 = 2 := rfl
+  have hc2 : cube (-4) = -64 := rfl
+  have hc3 : cube 2 = 8 := rfl
+  have hc4 : 2 * cube (-3) = -54 := rfl
+  have hc5 : 1 * cube 6 = 216 := rfl
+  constructor
+  · intro Nc
+    unfold tr_cubic_6y
+    rw [hc1, hc2, hc3, hc4, hc5]
+    omega
+  · intro Nc
+    unfold tr_cubic_6y
+    rw [hc1, hc2, hc3, hc4, hc5]
+    omega
+
+/-- Theorem 11 (`sm_gauge_gravity_anomaly_bridge`):
+    Joint cancellation of all four gauge and mixed gravitational anomalies holds if and only if
+    `Nc = 3`. -/
+theorem sm_gauge_gravity_anomaly_bridge :
+    ∀ Nc : Int,
+      (tr_grav_6y Nc = 0 ∧ tr_su3_6y = 0 ∧ tr_su2_6y Nc = 0 ∧ tr_cubic_6y Nc = 0) ↔ Nc = 3 := by
+  intro Nc
+  rw [nc_forced_su2 Nc, (nc_forced_cubic).2 Nc]
+  have hg : tr_grav_6y Nc = 0 := tr_grav_6y_vanishes Nc
+  have hs3 : tr_su3_6y = 0 := tr_su3_6y_vanishes
+  omega
+
+/-- Theorem 12 (`planted_defect_knockout_witnesses`):
+    Deterministic knockout witnesses matching `verify_t13_holonomy_soft.py --planted-defect`:
+      (1) Perturbing species couplings (`k1 = 100001 ≠ k2 = 100000`, `1 + 10⁻⁵`) breaks the
+          soft-graviton Ward identity (`softGravitonWard = -3 ≠ 0`);
+      (2) Setting `Nc = 2 ≠ 3` breaks `SU(2)_L² U(1)_Y` (`-1 ≠ 0`) and `U(1)_Y³` (`54 ≠ 0`);
+      (3) Omitting `e_R^c` breaks mixed gravitational-hypercharge cancellation (`-6 ≠ 0`). -/
+theorem planted_defect_knockout_witnesses :
+    softGravitonWard 100001 100000 5 7 2 = -3 ∧
+    tr_su2_6y 2 = -1 ∧
+    tr_cubic_6y 2 = 54 ∧
+    (2 * 3 * 1 + 3 * (-4) + 3 * 2 + 2 * (-3) : Int) = -6 := by
+  refine ⟨?_, rfl, rfl, rfl⟩
+  rw [weinberg_soft_graviton_ward_factorization 100001 100000 5 7 2]
+  rfl
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

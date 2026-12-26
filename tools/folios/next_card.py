@@ -56,7 +56,7 @@ def next_nav(*, section_en: str, section_es: str, index_href: str, all_en: str, 
     foot = f'\n      <p class="tp-next-minor">{" ".join(small)}</p>' if small else ""
     rel = "" if end else ' rel="next"'
     return f"""    <nav class="tp-next" aria-label="Keep reading" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
-      <a class="tp-next-card{'' if image else ' tp-next-card--plain'}"{rel} href="{nxt['href']}">{media}
+      <a class="tp-next-card"{rel} href="{nxt['href']}"{'' if image else ' data-no-picture'}>{media}
         <span class="tp-next-text">
           {_bi("span", "tp-next-kicker", *kicker)}
           {_bi("strong", "tp-next-title", nxt["title_en"], nxt["title_es"])}

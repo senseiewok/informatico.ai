@@ -1,0 +1,2277 @@
+#!/usr/bin/env python3
+"""Does Gravity Collapse the Wave?
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t06_collapse_bound.py                    compare the article's numbers with numbers computed here
+    python verify_t06_collapse_bound.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t06_collapse_bound.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t06/verify_t06_collapse_bound.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.06 (Does Gravity Collapse the Wave?).
+Canonical URL: https://informatico.ai/timegravity/t06/
+Central number: from the Gran Sasso counts (576 measured, 506 background, 62 days) and the paper's rate constant
+z_s = a/R0³, a ≈ 1.8e-29 m³, the 95 % lower bound on R0 recomputes to 0.545e-10 m, within 20 % (actually 2 %) of the
+published 0.54e-10 m; the parameter-free R0 = 0.05e-10 m would have produced about 1.4e5 photons and is excluded;
+E_G for two displaced uniform spheres agrees with a direct numerical integration within 1e-3. Planted defect: the
+bound drawn on the wrong side (small R0 treated as allowed); `--planted-defect` must exit non-zero with FAIL on stderr.
+The σ ladder (tools/timegravity_kernel_ladder.py): one tubulin a nucleon radius apart lives 6.5e8 s at σ = 1e-14 m (2.6e10 tubulins for
+25 ms) and 2.3e37 s at 33 µm, T.05's recast limit; the Casimir floor of Van De Kamp et al. is 17.1 µm at 1e-15 kg; the σ³ law holds between the top rungs;
+its planted defect (the small-displacement series dropped) breaks that law and `--planted-defect` must exit non-zero.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import cmath
+import contextlib
+import hashlib
+import io
+import json
+import math
+import pathlib
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+C = 299792458.0          # m/s, exact
+
+# T.03 constants
+G_NEWTON = 6.67430e-11        # m³ kg⁻¹ s⁻², CODATA 2018
+
+# ---- from tools/timegravity_kernel_quantum.py ----
+
+def jacobi_eigen(a: list[list[float]], tol: float = 1e-12, max_sweeps: int = 60) -> tuple[list[float], list[list[float]]]:
+    """Cyclic Jacobi eigensolver for a real symmetric matrix. Returns eigenvalues and eigenvectors (as columns)."""
+    n = len(a)
+    a = [row[:] for row in a]
+    v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for _ in range(max_sweeps):
+        off = math.sqrt(sum(a[i][j] ** 2 for i in range(n) for j in range(n) if i != j))
+        if off < tol:
+            break
+        for p in range(n - 1):
+            for q in range(p + 1, n):
+                if abs(a[p][q]) < 1e-300:
+                    continue
+                theta = (a[q][q] - a[p][p]) / (2.0 * a[p][q])
+                t = (1.0 if theta >= 0 else -1.0) / (abs(theta) + math.sqrt(theta * theta + 1.0))
+                c = 1.0 / math.sqrt(t * t + 1.0)
+                s = t * c
+                for k_ in range(n):
+                    akp, akq = a[k_][p], a[k_][q]
+                    a[k_][p], a[k_][q] = c * akp - s * akq, s * akp + c * akq
+                for k_ in range(n):
+                    apk, aqk = a[p][k_], a[q][k_]
+                    a[p][k_], a[q][k_] = c * apk - s * aqk, s * apk + c * aqk
+                for k_ in range(n):
+                    vkp, vkq = v[k_][p], v[k_][q]
+                    v[k_][p], v[k_][q] = c * vkp - s * vkq, s * vkp + c * vkq
+    return [a[i][i] for i in range(n)], v
+
+# ---- from tools/timegravity_kernel_bounds.py ----
+
+HBAR = 1.054571817e-34        # J s
+
+E_CHARGE = 1.602176634e-19    # C
+
+EPS0 = 8.8541878128e-12       # F/m
+
+# Gran Sasso (Donadi et al. 2021) numbers, from the paper
+GS_MEASURED = 576
+
+GS_BACKGROUND = 506
+
+GS_DAYS = 62.0
+
+GS_A_M3 = 1.8e-29              # z_s(R0) = a / R0³ with a ≈ 1.8e-29 m³ (paper, Eq. 5)
+
+GS_R0_BOUND_M = 0.54e-10       # 95 % lower bound
+
+GS_R0_PARAMFREE_M = 0.05e-10   # Penrose's parameter-free value for the Ge crystal (Debye–Waller)
+
+GS_ROI_KEV = (1000.0, 3800.0)
+
+GE_Z = 32
+
+GE_DENSITY_G_CM3 = 5.323
+
+GE_ATOMIC_MASS_U = 72.63
+
+GE_VOLUME_CM3 = 375.0
+
+XENONNT_R0_95 = 4.5e-10        # XENONnT 2026, 95 % C.L.
+
+DP_TOL = 1e-3
+
+
+
+# ------------------------------------------------------------------------------------------------------- T.06
+def sphere_interaction_energy(m: float, R: float, d: float) -> float:
+    """Magnitude of the Newtonian interaction energy of two identical uniform spheres (mass m, radius R) a distance d apart."""
+    if d >= 2.0 * R:
+        return G_NEWTON * m * m / d
+    lam = d / (2.0 * R)
+    return (G_NEWTON * m * m / R) * (6.0 / 5.0 - 2.0 * lam**2 + 1.5 * lam**3 - 0.2 * lam**5)
+
+
+
+def dp_self_energy_difference(m: float, R: float, d: float) -> float:
+    """E_G for a sphere displaced by d: the self-energy of (ρ₁ − ρ₂) = U_self(ρ₁) + U_self(ρ₂) − ∫ρ₁Φ₂ = 2 U_self − U_int,
+    with U_self = (3/5) G m²/R and U_int the full interaction energy (→ G m²/d far apart, → 2 U_self when coincident)."""
+    return 2.0 * (0.6 * G_NEWTON * m * m / R) - sphere_interaction_energy(m, R, d)
+
+
+
+def dp_collapse_time(m: float, R: float, d: float) -> float:
+    e = dp_self_energy_difference(m, R, d)
+    return float("inf") if e <= 0 else HBAR / e
+
+
+
+def sphere_potential(m: float, R: float, r: float) -> float:
+    """Gravitational potential of a uniform sphere (positive magnitude): G m (3R² − r²)/(2R³) inside, G m / r outside."""
+    if r >= R:
+        return G_NEWTON * m / r
+    return G_NEWTON * m * (3.0 * R * R - r * r) / (2.0 * R**3)
+
+
+
+def sphere_interaction_energy_numeric(m: float, R: float, d: float, n: int = 48) -> float:
+    """Double entry: integrate the potential of sphere 1 over the volume of sphere 2 (midpoint rule, cylindrical symmetry).
+    Sphere 2 is centred at (0, 0, d); the integral runs over (ρ, z) with weight 2πρ."""
+    rho_density = m / (4.0 / 3.0 * math.pi * R**3)
+    h = 2.0 * R / n
+    total = 0.0
+    for i in range(n):
+        z = d - R + (i + 0.5) * h
+        rmax = math.sqrt(max(0.0, R * R - (z - d) ** 2))
+        if rmax <= 0:
+            continue
+        nr = max(2, int(n * rmax / R))
+        hr = rmax / nr
+        for j in range(nr):
+            rho = (j + 0.5) * hr
+            r = math.sqrt(rho * rho + z * z)
+            total += sphere_potential(m, R, r) * 2.0 * math.pi * rho * hr * h
+    return rho_density * total
+
+
+
+def gran_sasso_signal_counts(R0: float, a: float = GS_A_M3) -> float:
+    """Expected spontaneous-radiation counts in the Gran Sasso ROI for a given R0: z_s = a / R0³ (paper, Eq. 5)."""
+    return a / R0**3
+
+
+
+def poisson_upper_limit(measured: int, background: float, cl: float = 0.95) -> float:
+    """Classical upper limit on a Poisson signal s given n measured counts and known background b: the largest s with
+    P(N ≤ n | b + s) ≥ 1 − cl, found by bisection with a direct Poisson CDF sum."""
+    def cdf(n: int, mu: float) -> float:
+        term = math.exp(-mu)
+        total = term
+        for k in range(1, n + 1):
+            term *= mu / k
+            total += term
+        return total
+    lo, hi = 0.0, 10.0 * math.sqrt(measured) + 50.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if cdf(measured, background + mid) >= 1.0 - cl:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+
+def gran_sasso_r0_bound(cl: float = 0.95) -> float:
+    """R0 lower bound from the counts: z_s(R0) ≤ upper limit on the signal ⇒ R0 ≥ (a / limit)^(1/3)."""
+    limit = poisson_upper_limit(GS_MEASURED, GS_BACKGROUND, cl)
+    return (GS_A_M3 / limit) ** (1.0 / 3.0)
+
+
+
+def dp_rate_prefactor_order_of_magnitude(days: float = GS_DAYS) -> float:
+    """Order-of-magnitude recomputation of a (m³) from Donadi et al. Eq. 4, dΓ/dω = (2/3) G e² N² N_a / (π^{3/2} ε0 c³ R0³ ω),
+    integrated over the ROI and the acquisition time, with no detection efficiency (so it overestimates a)."""
+    atoms = GE_DENSITY_G_CM3 * GE_VOLUME_CM3 / (GE_ATOMIC_MASS_U * 1.66053906660e-24)
+    pref = (2.0 / 3.0) * G_NEWTON * E_CHARGE**2 * GE_Z**2 * atoms / (math.pi**1.5 * EPS0 * C**3)
+    return pref * math.log(GS_ROI_KEV[1] / GS_ROI_KEV[0]) * days * 86400.0
+
+
+
+def check_dp(planted_defect: bool = False) -> dict:
+    """The T.06 verifier. Planted defect: the bound drawn on the wrong side (R0 < bound treated as allowed)."""
+    # Double entry on E_G for a 1 µm sphere of 1e-14 kg displaced by 0.5, 2 and 5 radii.
+    m, R = 1e-14, 1e-6
+    max_rel = 0.0
+    for d in (0.5 * R, 2.0 * R, 5.0 * R):
+        closed = sphere_interaction_energy(m, R, d)
+        numeric = sphere_interaction_energy_numeric(m, R, d)
+        max_rel = max(max_rel, abs(closed - numeric) / closed)
+    far = 1.2 * G_NEWTON * m * m / R
+    limits_ok = abs(dp_self_energy_difference(m, R, 1e8 * R) - far) / far < 1e-6 \
+        and abs(dp_self_energy_difference(m, R, 0.0)) < 1e-12 * far
+    tau = dp_collapse_time(m, R, 2.0 * R)
+    r0_bound = gran_sasso_r0_bound(0.95)
+    bound_ok = abs(r0_bound - GS_R0_BOUND_M) / GS_R0_BOUND_M < 0.2   # within 20 % of the paper's 0.54e-10 m
+    counts_paramfree = gran_sasso_signal_counts(GS_R0_PARAMFREE_M)
+    excess_limit = poisson_upper_limit(GS_MEASURED, GS_BACKGROUND, 0.95)
+    # Which side is allowed? Correct: R0 >= bound allowed, R0 < bound excluded. Planted: inverted.
+    def allowed(r0: float) -> bool:
+        return (r0 < r0_bound) if planted_defect else (r0 >= r0_bound)
+    paramfree_excluded = not allowed(GS_R0_PARAMFREE_M)
+    xenonnt_consistent = allowed(XENONNT_R0_95) and XENONNT_R0_95 > GS_R0_BOUND_M
+    a_order = dp_rate_prefactor_order_of_magnitude()
+    a_within_decade = 0.1 < a_order / GS_A_M3 < 10.0
+    # The planted inversion would call the parameter-free value "allowed"; the correct side excludes it.
+    defect_rejected = GS_R0_PARAMFREE_M < r0_bound
+    return {"max_rel_err_interaction_energy": max_rel, "limits_ok": limits_ok, "tau_1um_1e-14kg_2R_s": tau,
+            "r0_bound_recomputed_m": r0_bound, "r0_bound_paper_m": GS_R0_BOUND_M, "excess_upper_limit_counts": excess_limit,
+            "counts_at_paramfree_r0": counts_paramfree, "a_recomputed_no_efficiency_m3": a_order, "a_paper_m3": GS_A_M3,
+            "double_entry_ok": max_rel < DP_TOL, "bound_ok": bound_ok, "paramfree_excluded": paramfree_excluded,
+            "xenonnt_consistent": xenonnt_consistent, "a_within_decade": a_within_decade, "defect_rejected": defect_rejected,
+            "ok": max_rel < DP_TOL and limits_ok and bound_ok and paramfree_excluded and xenonnt_consistent and a_within_decade and defect_rejected}
+
+# ---- from tools/timegravity_kernel_entangle.py ----
+
+def partial_transpose_b(rho: list[list[complex]]) -> list[list[complex]]:
+    out = [[0j] * 4 for _ in range(4)]
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for l in range(2):
+                    out[2 * i + j][2 * k + l] = rho[2 * i + l][2 * k + j]
+    return out
+
+
+
+def hermitian_eigenvalues(h: list[list[complex]]) -> list[float]:
+    """Eigenvalues of a Hermitian n×n matrix through the real symmetric 2n×2n embedding [[A, −B], [B, A]], whose spectrum
+    is that of H with every eigenvalue doubled; the Jacobi solver of the track does the rest."""
+    n = len(h)
+    big = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for r in range(n):
+        for c in range(n):
+            big[r][c] = h[r][c].real
+            big[r + n][c + n] = h[r][c].real
+            big[r][c + n] = -h[r][c].imag
+            big[r + n][c] = h[r][c].imag
+    vals, _ = jacobi_eigen(big)
+    vals = sorted(vals)
+    return [0.5 * (vals[2 * k] + vals[2 * k + 1]) for k in range(n)]
+
+
+
+def negativity(rho: list[list[complex]]) -> float:
+    """Peres–Horodecki: the sum of the negative eigenvalues of the partial transpose, in magnitude."""
+    return sum(-v for v in hermitian_eigenvalues(partial_transpose_b(rho)) if v < 0.0)
+
+# ---- from tools/timegravity_kernel_dispute.py ----
+
+# Trillo & Navascués 2025, Fig. 3 (lengths and masses from Van De Kamp et al. 2020)
+TN_M_KG = 1e-15
+
+TN_L_M = 23e-6            # superposition size (their L)
+
+TN_D_M = 24e-6            # nearest separation (their d)
+
+
+
+# ------------------------------------------------------------------------------------------------- Trillo–Navascués
+def f_tilde(z: float, sigma: float) -> float:
+    """erf(z/2σ)/z, with the finite limit 1/(σ√π) at z = 0 (their Eq. 14)."""
+    return math.erf(z / (2.0 * sigma)) / z if z > 0.0 else 1.0 / (sigma * math.sqrt(math.pi))
+
+
+
+def tn_g(x: tuple[float, float], y: tuple[float, float], masses: tuple[float, float], sigma: float, planted_defect: bool = False) -> complex:
+    """g(x,y) of their Eqs. 12–14 for two particles at 1-D positions x = (x₁, x₂) in the ket branch and y in the bra branch."""
+    total = 0j
+    for j in range(2):
+        for k in range(2):
+            mm = masses[j] * masses[k]
+            total += mm * ((1j - 1.0) * f_tilde(abs(x[j] - x[k]), sigma)
+                           + (-1j - 1.0) * f_tilde(abs(y[j] - y[k]), sigma)
+                           + 2.0 * f_tilde(abs(x[j] - y[k]), sigma))
+    if planted_defect:
+        total = complex(0.0, total.imag)   # decoherence dropped: a channel that keeps the phases and forgets its own noise
+    return total
+
+
+
+def collinear_branches(split: float, nearest: float) -> list[tuple[float, float]]:
+    """Mass A at {−L, 0}, mass B at {d, d + L}: nearest separation d, farthest d + 2L; branch order LL, LR, RL, RR."""
+    a_pos = (-split, 0.0)
+    b_pos = (nearest, nearest + split)
+    return [(a, b) for a in a_pos for b in b_pos]
+
+
+
+def tn_state(split: float, nearest: float, masses: tuple[float, float], sigma: float, t: float,
+             planted_defect: bool = False, part: str = "full") -> list[list[complex]]:
+    """ρ(t) on the four branches from an equal superposition at t = 0, H = 0 (their Eq. 24). `part` keeps the whole generator
+    ("full"), only its imaginary part ("interaction": the commutator with the smeared pair potential, a pure unitary), or only its
+    real part ("noise": the model's own decoherence, a dephasing channel)."""
+    br = collinear_branches(split, nearest)
+    rho = [[0j] * 4 for _ in range(4)]
+    for r in range(4):
+        for c in range(4):
+            g = tn_g(br[r], br[c], masses, sigma, planted_defect)
+            if part == "interaction":
+                g = complex(0.0, g.imag)
+            elif part == "noise":
+                g = complex(g.real, 0.0)
+            elif part != "full":
+                raise ValueError(part)
+            rho[r][c] = 0.25 * cmath.exp((G_NEWTON / (2.0 * HBAR)) * g * t)
+    return rho
+
+
+
+def tn_negativity(split: float, nearest: float, m: float, sigma: float, t: float, planted_defect: bool = False, part: str = "full") -> float:
+    return negativity(tn_state(split, nearest, (m, m), sigma, t, planted_defect, part))
+
+
+
+def tn_e_minus(m: float, split: float, nearest: float, sigma: float) -> float:
+    """Their Eq. 20: the dynamics is entangling when E_− < 0."""
+    L, d, s = split, nearest, sigma
+    return (G_NEWTON * m * m / (2.0 * HBAR)) * (
+        1.0 / (math.sqrt(math.pi) * s) - f_tilde(L, s)
+        - (1.0 / math.sqrt(2.0)) * abs(f_tilde(d + 2.0 * L, s) + f_tilde(d, s) - 2.0 * f_tilde(L + d, s))
+    )
+
+
+
+def tn_critical_separation_from_e_minus(sigma: float, split: float, m: float = TN_M_KG) -> float | None:
+    """Largest nearest separation with E_− < 0 (bisection); None when the dynamics never entangles."""
+    lo, hi = 1e-12, 20.0 * sigma
+    if tn_e_minus(m, split, lo, sigma) >= 0.0:
+        return None
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if tn_e_minus(m, split, mid, sigma) < 0.0:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def tn_survival(split: float, nearest: float, m: float, sigma: float, planted_defect: bool = False) -> dict:
+    """Negativity against time on a log grid: peak, its time, and the last time with N > 0 (None when never entangled)."""
+    best_t, best_n, last_t = None, 0.0, None
+    for k in range(-12, 44):
+        t = 10.0 ** (k / 4.0)
+        n = tn_negativity(split, nearest, m, sigma, t, planted_defect)
+        if n > best_n:
+            best_t, best_n = t, n
+        if n > 1e-9:
+            last_t = t
+    return {"peak_negativity": best_n, "peak_time_s": best_t, "last_entangled_time_s": last_t}
+
+# ---- from tools/timegravity_kernel_isl.py ----
+
+EW_T_DETECTOR_M = 54e-6
+
+EW_T_ATTRACTOR_M = 99e-6
+
+EW_YUKAWA_EDGE_LAMBDA_M = 38.6e-6   # α = −1 excluded beyond this range at 95 %
+
+
+
+def gauss_legendre(n: int) -> tuple[list[float], list[float]]:
+    """Nodes and weights on [−1, 1] by Newton iteration on the Legendre recurrence."""
+    xs, ws = [], []
+    for i in range(1, n + 1):
+        x = math.cos(math.pi * (i - 0.25) / (n + 0.5))
+        dp = 1.0
+        for _ in range(100):
+            p0, p1 = 1.0, x
+            for k in range(2, n + 1):
+                p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1.0)
+            dx = p1 / dp
+            x -= dx
+            if abs(dx) < 1e-15:
+                break
+        xs.append(x)
+        ws.append(2.0 / ((1.0 - x * x) * dp * dp))
+    return xs, ws
+
+# ---- from tools/timegravity_kernel_wedge.py ----
+
+# Lee 2020 dissertation, Tables 4.3 (radii, mm), 4.5 (subtended angles, degrees), 4.8 (glue density)
+EW_WEDGES = {
+    120: {"r_inner_m": 13.004e-3, "r_outer_m": 22.998e-3, "wedge_deg": 1.490},
+    18: {"r_inner_m": 23.505e-3, "r_outer_m": 26.000e-3, "wedge_deg": 9.984},
+}
+
+RHO_PLATINUM = 21450.0
+
+RHO_GLUE = 1162.0
+
+RHO_CONTRAST = RHO_PLATINUM - RHO_GLUE
+
+K_MIN = 1.0
+
+K_MAX = 4.0e5
+
+K_PANELS_PER_DECADE = 6
+
+_GL16 = gauss_legendre(16)
+
+_GL24 = gauss_legendre(24)
+
+
+
+# ---- Bessel functions of the first kind, integer order
+def bessel_j0_j1(x: float) -> tuple[float, float]:
+    """J₀(x), J₁(x) for x > 0: power series below 12, Hankel asymptotic expansion above (error about 1e-9)."""
+    if x < 12.0:
+        s0 = s1 = 0.0
+        t0, t1 = 1.0, x / 2.0
+        for k in range(60):
+            s0 += t0
+            s1 += t1
+            t0 *= -(x * x / 4.0) / ((k + 1) ** 2)
+            t1 *= -(x * x / 4.0) / ((k + 1) * (k + 2))
+            if abs(t0) < 1e-18 and abs(t1) < 1e-18:
+                break
+        return s0, s1
+    out = []
+    for nu in (0.0, 1.0):
+        mu = 4.0 * nu * nu
+        a = [1.0]
+        for k in range(1, 12):
+            a.append(a[-1] * (mu - (2 * k - 1) ** 2) / (k * 8.0 * x))
+        p = sum(((-1) ** (k // 2)) * a[k] for k in range(0, 12, 2))
+        q = sum(((-1) ** ((k - 1) // 2)) * a[k] for k in range(1, 12, 2))
+        chi = x - (nu / 2.0 + 0.25) * math.pi
+        out.append(math.sqrt(2.0 / (math.pi * x)) * (p * math.cos(chi) - q * math.sin(chi)))
+    return out[0], out[1]
+
+
+
+def bessel_j_all(nmax: int, x: float) -> list[float]:
+    """J₀(x) … J_nmax(x) for x > 0: forward recurrence from J₀, J₁ where it is stable (x well above the order), otherwise
+    Miller's backward recurrence normalised with J₀ + 2 Σ J₂ₖ = 1."""
+    if x > nmax + 20:
+        j0, j1 = bessel_j0_j1(x)
+        out = [j0, j1]
+        for n in range(1, nmax):
+            out.append(2.0 * n / x * out[-1] - out[-2])
+        return out[:nmax + 1]
+    start = int(max(nmax, x) + 15 + 2 * math.sqrt(max(nmax, x)))
+    if start % 2:
+        start += 1
+    vals = [0.0] * (start + 1)
+    jp1, j = 0.0, 1e-300
+    vals[start] = j
+    for n in range(start, 0, -1):
+        jm1 = 2.0 * n / x * j - jp1
+        jp1, j = j, jm1
+        vals[n - 1] = j
+        if abs(j) > 1e250:
+            vals = [v * 1e-250 for v in vals]
+            j *= 1e-250
+            jp1 *= 1e-250
+    norm = vals[0] + 2.0 * sum(vals[2:start + 1:2])
+    return [v / norm for v in vals[:nmax + 1]]
+
+
+
+# ---- radial pattern function
+def wedge_radial_series(m: int, r0: float, r1: float, k: float, planted_defect: bool = False) -> float:
+    """R(m, k) = ∫_{r₀}^{r₁} ρ J_m(kρ) dρ by the Bessel series (CQG 2021 Eq. 16); the truncation grows with k·r₁ unless the
+    defect is planted (fixed 250 terms)."""
+    jmax = 250 if planted_defect else max(250, int((k * r1 - m) / 2) + 40)
+    nmax = m + 2 * jmax + 1
+    b1 = bessel_j_all(nmax, k * r1)
+    b0 = bessel_j_all(nmax, k * r0)
+    total = 0.0
+    for j in range(jmax + 1):
+        n = m + 2 * j + 1
+        total += n / ((n - 1.0) * (n + 1.0)) * (r1 * b1[n] - r0 * b0[n])
+    return 2.0 * m * total / k
+
+
+
+# ---- vertical factors and the k integral
+def z_newton(k: float, s: float, t1: float, t2: float) -> float:
+    return math.exp(-k * s) * (1.0 - math.exp(-k * t1)) * (1.0 - math.exp(-k * t2)) / (k * k)
+
+
+
+def z_yukawa(k: float, s: float, t1: float, t2: float, lam: float) -> float:
+    g = math.sqrt(k * k + 1.0 / (lam * lam))
+    return (k / g) * math.exp(-g * s) * (1.0 - math.exp(-g * t1)) * (1.0 - math.exp(-g * t2)) / (g * g)
+
+
+
+def z_smeared(k: float, s: float, t1: float, t2: float, sigma: float) -> float:
+    """Vertical factor ∫₀^{t₁} dz₁ ∫₀^{t₂} dz₂ e^{−k(s+z₁+z₂)} R_σ(k, s+z₁+z₂). The change of variables
+    u = z₁ + z₂ turns it, exactly, into a 1D integral with a trapezoid-shaped weight, evaluated here by Gauss–Legendre
+    on [0, min(t₁,t₂)], [min(t₁,t₂), max(t₁,t₂)], and [max(t₁,t₂), t₁+t₂]. It is the same integral as the earlier
+    24×24 rule, by a different quadrature, so the two agree to quadrature error and not digit for digit."""
+    if k * s > 745.0:
+        return 0.0
+    a_k = k * sigma
+    inv_2sig = 0.5 / sigma
+    if s * inv_2sig - a_k > 7.0:
+        # For every gap >= s, b - a > 7 => erfc(a - b) = 2 and exp(2k·gap)erfc(a + b) < exp(-49) < 6e-22, so R_σ == 1 in float64.
+        return math.exp(-k * s) * (-math.expm1(-k * t1)) * (-math.expm1(-k * t2)) / (k * k)
+    ta, tb = (t1, t2) if t1 <= t2 else (t2, t1)
+    xs, ws = _GL24
+    erfc = math.erfc
+    exp = math.exp
+    log = math.log
+    sqrt_pi = math.sqrt(math.pi)
+    total = 0.0
+    for lo, hi, mode in ((0.0, ta, 0), (ta, tb, 1), (tb, ta + tb, 2)):
+        half = 0.5 * (hi - lo)
+        if half == 0.0:
+            continue
+        mid = 0.5 * (hi + lo)
+        seg = 0.0
+        for xi, wi in zip(xs, ws):
+            u = mid + half * xi
+            wu = u if mode == 0 else (ta if mode == 1 else (ta + tb - u))
+            gap = s + u
+            b = gap * inv_2sig
+            apb = a_k + b
+            if apb > 25.0:
+                x2 = apb * apb
+                lerfc = -x2 - log(apb * sqrt_pi) + log(1.0 - 0.5 / x2 + 0.75 / (x2 * x2))
+            else:
+                lerfc = log(erfc(apb))
+            kg = k * gap
+            seg += wi * wu * 0.5 * (exp(-kg) * erfc(a_k - b) + exp(kg + lerfc))
+        total += half * seg
+    return total
+
+
+
+def k_nodes(kmin: float = K_MIN, kmax: float = K_MAX, per_decade: int = K_PANELS_PER_DECADE) -> list[tuple[float, float]]:
+    """Gauss–Legendre nodes and weights on log-spaced panels of k."""
+    xs, ws = _GL16
+    npan = int(math.log10(kmax / kmin) * per_decade) + 1
+    edges = [kmin * (kmax / kmin) ** (i / npan) for i in range(npan + 1)]
+    nodes = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        for xi, wi in zip(xs, ws):
+            nodes.append((0.5 * (b - a) * xi + 0.5 * (a + b), 0.5 * (b - a) * wi))
+    return nodes
+
+
+
+_K_NODES = k_nodes()
+
+_R_CACHE: dict[tuple[int, bool], list[float]] = {}
+
+
+
+def radial_table(n_fold: int, planted_defect: bool = False) -> list[float]:
+    """R(N, k) at every k node for the N-fold pattern (same radii on detector and attractor), cached."""
+    key = (n_fold, planted_defect)
+    if key not in _R_CACHE:
+        w = EW_WEDGES[n_fold]
+        _R_CACHE[key] = [wedge_radial_series(n_fold, w["r_inner_m"], w["r_outer_m"], k, planted_defect) for k, _ in _K_NODES]
+    return _R_CACHE[key]
+
+
+
+def wedge_torque(n_fold: int, s: float, kind: str = "newton", sigma: float | None = None, lam: float | None = None,
+                 alpha: float = 0.0, t1: float = EW_T_DETECTOR_M, t2: float = EW_T_ATTRACTOR_M, planted_defect: bool = False) -> float:
+    """Torque amplitude (N·m) of the N-fold harmonic at facing-surface separation s under Newton, the smeared potential, or
+    Newton plus a Yukawa α e^{−r/λ}."""
+    w = EW_WEDGES[n_fold]
+    beta = math.radians(w["wedge_deg"] / 2.0)
+    pref = 8.0 * n_fold * G_NEWTON * RHO_CONTRAST * RHO_CONTRAST * math.sin(n_fold * beta) ** 2
+    table = radial_table(n_fold, planted_defect)
+    total = 0.0
+    for (k, wk), r in zip(_K_NODES, table):
+        if r == 0.0:
+            continue
+        if kind == "newton":
+            z = z_newton(k, s, t1, t2)
+        elif kind == "smeared":
+            z = z_smeared(k, s, t1, t2, sigma)
+        elif kind == "yukawa":
+            z = z_newton(k, s, t1, t2) + alpha * z_yukawa(k, s, t1, t2, lam)
+        else:
+            raise ValueError(kind)
+        total += wk * r * r * z
+    return pref * total
+
+
+
+def wedge_deficit(sigma: float, n_fold: int = 120, s: float = 52e-6, planted_defect: bool = False) -> float:
+    """Fraction of the N-fold Newtonian torque the smeared potential removes at separation s, on the full wedge pattern."""
+    return 1.0 - wedge_torque(n_fold, s, "smeared", sigma=sigma, planted_defect=planted_defect) / wedge_torque(n_fold, s, planted_defect=planted_defect)
+
+
+
+def wedge_yukawa_edge_deficit(n_fold: int = 120, s: float = 52e-6, alpha: float = -1.0, lam: float = EW_YUKAWA_EDGE_LAMBDA_M) -> float:
+    return 1.0 - wedge_torque(n_fold, s, "yukawa", lam=lam, alpha=alpha) / wedge_torque(n_fold, s)
+
+
+
+def wedge_sigma_matching_edge(n_fold: int = 120, s: float = 52e-6) -> float:
+    target = wedge_yukawa_edge_deficit(n_fold, s)
+    lo, hi = 1e-5, 2e-4
+    for _ in range(80):
+        mid = math.sqrt(lo * hi)
+        if wedge_deficit(mid, n_fold, s) > target:
+            hi = mid
+        else:
+            lo = mid
+        if hi / lo < 1.0 + 1e-9:
+            break
+    return math.sqrt(lo * hi)
+
+# ---- from tools/timegravity_kernel_ladder.py ----
+
+HBAR_C = 3.1615267734966903e-26          # J·m
+
+MU_B = 9.2740100783e-24                   # J/T
+
+LANDE_G = 2.0
+
+AMU = 1.66053906660e-27
+
+TUBULIN_KG = 55000.0 * AMU                # a tubulin monomer, about 55 kDa
+
+TUBULIN_SIZE_M = 8e-9                     # the protein's own size
+
+NUCLEON_RADIUS_M = 2.5e-15
+
+ORCH_OR_TAU_S = 0.025                     # the 25 ms the Orch-OR literature works with (40 Hz)
+
+UNIVERSE_AGE_S = 13.8e9 * 365.25 * 86400.0
+
+LADDER_RUNGS = [
+    # (key, sigma_m, kind, ledger_id, en, es)
+    ("natural", 1e-14, "proposed", "T05-TILLOY2016", "authors' natural cut-off", "corte natural de los autores"),
+    ("lisa", 40.1e-15, "bound", "T06-HELOU2017", "LISA Pathfinder ≥ 40 fm", "LISA Pathfinder ≥ 40 fm"),
+    ("gransasso", 0.54e-10, "bound", "T06-DONADI2021", "Gran Sasso > 0.54 Å", "Gran Sasso > 0.54 Å"),
+    ("xenonnt", 4.9e-10, "single", "T06-XENONNT2026", "XENONnT > 4.9 Å", "XENONnT > 4.9 Å"),
+    ("eotwash", 33.1e-6, "estimate", "T05-LEE2021", "T.05 recast of the published limits: σ > 33 µm excluded (DERIVED)", "recast T.05 de los límites publicados: σ > 33 µm excluida (DERIVADO)"),
+    ("letter_lo", 50e-6, "proposed", "T05-TRILLO2025", "2025 letter: 50 µm", "carta de 2025: 50 µm"),
+    ("letter_hi", 250e-6, "proposed", "T05-TRILLO2025", "2025 letter: 250 µm", "carta de 2025: 250 µm"),
+]
+
+EW_MATCH_SIGMA_M = 33.1e-6  # recast of the published limits (timegravity_kernel_recast); the retired edge match was 44.07 µm
+
+# Van De Kamp et al. 2020 numbers
+VDK_MASS_KG = 1e-15
+
+VDK_RHO = 3500.0
+
+VDK_EPS = 5.7
+
+VDK_DB_T_PER_M = 1e4
+
+VDK_PLATE_W_M = 1e-6
+
+VDK_INNER_SEPARATION_M = 24e-6            # their N = 57 with R ≈ 0.42 µm: d − Δx = N R
+
+
+
+def dp_point_gap(dx: float, sigma: float, planted_defect: bool = False) -> float:
+    """f̃(0) − f̃(Δx) for the point-mass kernel, with the small-Δx series where the direct difference would cancel."""
+    z = dx / sigma
+    if z < 1e-2 and not planted_defect:
+        return (dx * dx / (12.0 * math.sqrt(math.pi) * sigma ** 3)) * (1.0 - 3.0 * z * z / 40.0)
+    return f_tilde(0.0, sigma) - f_tilde(dx, sigma)
+
+
+
+def dp_point_rate(m: float, dx: float, sigma: float, planted_defect: bool = False) -> float:
+    return G_NEWTON * m * m / HBAR * dp_point_gap(dx, sigma, planted_defect)
+
+
+
+def dp_point_lifetime(m: float, dx: float, sigma: float, planted_defect: bool = False) -> float:
+    r = dp_point_rate(m, dx, sigma, planted_defect)
+    return 1.0 / r if r > 0 else float("inf") if r == 0 else -1.0 / abs(r)
+
+
+
+def tubulin_table(planted_defect: bool = False) -> dict:
+    """Lifetime of one tubulin in two places, and how many would have to collapse together for 25 ms, at every rung."""
+    out = {}
+    for key, sigma, *_ in LADDER_RUNGS:
+        row = {"sigma_m": sigma}
+        for dname, dx in (("protein_size", TUBULIN_SIZE_M), ("nucleon_radius", NUCLEON_RADIUS_M)):
+            tau = dp_point_lifetime(TUBULIN_KG, dx, sigma, planted_defect)
+            row[dname] = {"lifetime_s": tau, "tubulins_for_25ms": tau / ORCH_OR_TAU_S if tau > 0 else None,
+                          "lifetime_over_universe_age": tau / UNIVERSE_AGE_S if tau > 0 else None}
+        out[key] = row
+    return out
+
+
+
+def casimir_floor_gap(m: float = VDK_MASS_KG, rho: float = VDK_RHO, eps: float = VDK_EPS, db: float = VDK_DB_T_PER_M) -> float:
+    """Van De Kamp et al. 2020, Eq. 14: the smallest mass-to-plate gap at which the Casimir pull stays below a tenth of the magnetic one."""
+    return (90.0 * HBAR_C / (8.0 * rho * math.pi ** 2) * (eps - 1.0) / (eps + 2.0) * m / (LANDE_G * MU_B * db)) ** 0.2
+
+
+
+def casimir_floor_separation(m: float = VDK_MASS_KG, plate_w: float = VDK_PLATE_W_M, **kw) -> float:
+    """The smallest nearest separation of the two inner states: a gap on each side of the plate plus its width."""
+    return 2.0 * casimir_floor_gap(m, **kw) + plate_w
+
+
+
+def window_vs_floor(sigma: float = EW_MATCH_SIGMA_M, masses: tuple[float, ...] = (1e-15, 1e-14), splits: tuple[float, ...] = (TN_L_M, 10e-6, 5e-6, 1e-6)) -> dict:
+    """For each mass: the Casimir floor and, for each split, the model's critical separation at σ; open when d_c exceeds the floor."""
+    out = {"sigma_m": sigma, "by_mass": {}}
+    for m in masses:
+        floor = casimir_floor_separation(m)
+        rows = {}
+        for L in splits:
+            dc = tn_critical_separation_from_e_minus(sigma, L)
+            entry = {"split_m": L, "d_c_m": dc, "floor_m": floor, "open": bool(dc and dc > floor)}
+            if dc and dc > floor:
+                d = 0.5 * (dc + floor)      # a separation inside the open window
+                entry["example_separation_m"] = d
+                entry["example"] = tn_survival(L, d, m, sigma)
+            rows[f"split_{L * 1e6:.0f}um"] = entry
+        out["by_mass"][f"{m:.0e}"] = {"mass_kg": m, "casimir_gap_m": casimir_floor_gap(m), "floor_separation_m": floor, "splits": rows}
+    return out
+
+
+
+# ---- Oppenheim et al. 2023, Appendix F: the diffusion ceiling of the Diósi–Penrose-kernel class, with Eöt-Wash inputs
+# Their Eq. F16 (as printed, the bound is on l_P² D2 in kg² s m⁻¹): l_P² D2 ≤ T σ_a² N r_N³ / G², from the variance of the
+# time-averaged force on a composite mass of N atoms, dominated by the nuclear-scale self terms (Var F_total = N Var F_atom:
+# the atomic forces are incoherent, and that is where the factor N comes from). Their inputs: Cavendish-type torsion balances,
+# σ_a ∼ 10⁻⁷ m/s², T ∼ 10² s, N ∼ 10²⁶, r_N ∼ 10⁻¹⁵ m, printed as 10⁻⁹ kg² s m⁻¹; the interferometry floor is 10⁻⁴⁰.
+OPP_CAVENDISH = {"sigma_a": 1e-7, "T_s": 1e2, "N": 1e26, "r_N_m": 1e-15, "printed_ceiling": 1e-9, "interferometry_floor": 1e-40}
+
+# Eöt-Wash 2020 inputs (Lee et al.): a torque uncertainty of 0.0054 fN·m at s = 72 µm (the magnetic-correction uncertainty, Fig. 4),
+# read as the torque residual of one averaged point; the pendulum's platinum foil, 54 µm thick, 5.5 cm across, with a quarter of
+# its area removed in the hole patterns (about 2 g of platinum, 6 × 10²¹ atoms); a lever arm of 18 mm (the 120-fold pattern's mean
+# radius); the averaging time of a point is not stated and is carried as an assumption, 10³ to 10⁴ s.
+EW_TORQUE_RESIDUAL_NM = 0.0054e-15
+
+EW_LEVER_M = 18e-3
+
+EW_FOIL_MASS_KG = 21450.0 * 54e-6 * math.pi * (27.5e-3) ** 2 * 0.75
+
+EW_N_ATOMS = EW_FOIL_MASS_KG / (195.08 * AMU)
+
+EW_T_ASSUMED_S = (1e3, 1e4)
+
+PT_NUCLEAR_RADIUS_M = 7e-15
+
+
+
+def diffusion_ceiling(T: float, sigma_a: float, n_atoms: float, r_n: float) -> float:
+    """l_P² D2 ≤ T σ_a² N r_N³ / G² (Oppenheim et al. 2023, Eq. F16), in kg² s m⁻¹."""
+    return T * sigma_a * sigma_a * n_atoms * r_n ** 3 / (G_NEWTON * G_NEWTON)
+
+
+
+def eotwash_sigma_a(torque_residual: float = EW_TORQUE_RESIDUAL_NM, lever: float = EW_LEVER_M, mass: float = EW_FOIL_MASS_KG) -> float:
+    """Torque residual → force residual by the lever arm → acceleration of the foil: a heuristic at the same level as their Cavendish
+    estimate (random forces on the atoms add in variance; a torque weights them by radius, which the single lever arm stands for)."""
+    return torque_residual / lever / mass
+
+
+
+def diffusion_table() -> dict:
+    """Their inputs reproduced, then the Eöt-Wash inputs under the stated assumptions."""
+    opp = diffusion_ceiling(OPP_CAVENDISH["T_s"], OPP_CAVENDISH["sigma_a"], OPP_CAVENDISH["N"], OPP_CAVENDISH["r_N_m"])
+    out = {"oppenheim_inputs_ceiling": opp, "oppenheim_printed_ceiling": OPP_CAVENDISH["printed_ceiling"],
+           "orders_between_recomputed_and_printed": math.log10(OPP_CAVENDISH["printed_ceiling"] / opp),
+           "interferometry_floor": OPP_CAVENDISH["interferometry_floor"], "eotwash_sigma_a": eotwash_sigma_a(), "eotwash_n_atoms": EW_N_ATOMS, "eotwash": {}}
+    for T in EW_T_ASSUMED_S:
+        for r_n, rname in ((1e-15, "r_N_1fm"), (PT_NUCLEAR_RADIUS_M, "r_N_7fm_platinum")):
+            c = diffusion_ceiling(T, eotwash_sigma_a(), EW_N_ATOMS, r_n)
+            out["eotwash"][f"T_{T:.0e}_{rname}"] = {"ceiling": c, "orders_below_printed": math.log10(OPP_CAVENDISH["printed_ceiling"] / c),
+                                                     "orders_above_floor": math.log10(c / OPP_CAVENDISH["interferometry_floor"])}
+    return out
+
+
+
+def check_ladder(planted_defect: bool = False) -> dict:
+    # 1. The two branches of the point-mass gap agree where both are accurate (Δx/σ around 1e-2 … 3e-2).
+    branch = []
+    for sigma in (1e-10, 1e-6, 44e-6):
+        for z in (0.01, 0.02, 0.03):
+            dx = z * sigma
+            series = (dx * dx / (12.0 * math.sqrt(math.pi) * sigma ** 3)) * (1.0 - 3.0 * z * z / 40.0)
+            direct = f_tilde(0.0, sigma) - f_tilde(dx, sigma)
+            branch.append({"sigma_m": sigma, "z": z, "series": series, "direct": direct, "rel_diff": abs(series - direct) / direct})
+    branch_ok = all(b["rel_diff"] < 1e-5 for b in branch)
+    # 2. Tubulin lifetimes: positive, monotone in σ, 25 ms count at the natural cut-off, and the span to the laboratory rungs.
+    tub = tubulin_table(planted_defect)
+    order = [k for k, *_ in LADDER_RUNGS]
+    lifetimes = [tub[k]["nucleon_radius"]["lifetime_s"] for k in order]
+    positive_ok = all(t > 0 for t in lifetimes) and all(tub[k]["protein_size"]["lifetime_s"] > 0 for k in order)
+    monotone_ok = all(lifetimes[i] < lifetimes[i + 1] for i in range(len(lifetimes) - 1))
+    n25 = tub["natural"]["nucleon_radius"]["tubulins_for_25ms"]
+    count_ok = n25 is not None and 1e10 < n25 < 1e11
+    span = tub["eotwash"]["nucleon_radius"]["lifetime_s"] / tub["natural"]["nucleon_radius"]["lifetime_s"] if positive_ok else None
+    span_ok = span is not None and span > 1e20
+    # 3. The ladder's Eöt-Wash rung is the recast kernel's σ_95 (cross-check against the live computation, quick configuration), and the
+    #    retired single-separation edge match stays reproducible above it.
+    pass
+    pass
+    live = Recast(120, "log52-3000", n_sep=12, lam_min=10e-6, lam_max=100e-6).sigma_95()
+    rung_ok = abs(live - EW_MATCH_SIGMA_M) / EW_MATCH_SIGMA_M < 1e-2 and abs(wedge_sigma_matching_edge(120) - EDGE_MATCH_SIGMA_M) / EDGE_MATCH_SIGMA_M < 1e-2
+    # 4. The Casimir floor on the proposal's own condition, and the window set beside it.
+    floor15 = casimir_floor_separation(1e-15)
+    floor14 = casimir_floor_separation(1e-14)
+    window = window_vs_floor()
+    w15 = window["by_mass"]["1e-15"]["splits"]
+    floor_ok = 15e-6 < floor15 < 20e-6 and floor14 > floor15 and VDK_INNER_SEPARATION_M > floor15
+    window_ok = (not w15["split_23um"]["open"]) and w15["split_10um"]["open"] and w15["split_1um"]["open"] and tn_critical_separation_from_e_minus(EW_MATCH_SIGMA_M, TN_L_M) < TN_D_M
+    # 4b. Oppenheim et al.'s Eq. F16 reproduced with their inputs (within two orders of their printed 1e-9) and read with Eöt-Wash inputs.
+    diffusion = diffusion_table()
+    diffusion_ok = (abs(diffusion["orders_between_recomputed_and_printed"]) < 2.5 and all(12.0 < v["orders_below_printed"] < 18.0 for v in diffusion["eotwash"].values())
+                    and all(v["ceiling"] > diffusion["interferometry_floor"] for v in diffusion["eotwash"].values()))
+    # 5. The σ³ law between the two laboratory rungs (Δx ≪ σ): τ(250 µm)/τ(33 µm) = (250/33.1)³ within 1 %.
+    ratio = tub["letter_hi"]["nucleon_radius"]["lifetime_s"] / tub["eotwash"]["nucleon_radius"]["lifetime_s"]
+    ratio_expected = (250e-6 / EW_MATCH_SIGMA_M) ** 3
+    scaling_ok = abs(ratio / ratio_expected - 1.0) < 1e-2
+    # 6. The planted defect (series dropped) returns rounding noise at the laboratory rungs: off the series by orders of magnitude
+    #    and off the σ³ law; either check rejects it.
+    bad = tubulin_table(planted_defect=True)
+    bad_gap = dp_point_gap(NUCLEON_RADIUS_M, EW_MATCH_SIGMA_M, planted_defect=True)
+    good_gap = dp_point_gap(NUCLEON_RADIUS_M, EW_MATCH_SIGMA_M)
+    bad_ratio = bad["letter_hi"]["nucleon_radius"]["lifetime_s"] / bad["eotwash"]["nucleon_radius"]["lifetime_s"]
+    defect_rejected = abs(bad_gap - good_gap) / good_gap > 1e-2 and abs(bad_ratio / ratio_expected - 1.0) > 1e-2
+    return {
+        "rungs": [{"key": k, "sigma_m": s, "kind": kind, "ledger_id": lid, "en": en, "es": es} for k, s, kind, lid, en, es in LADDER_RUNGS],
+        "branch_probes": branch, "branch_ok": branch_ok, "tubulin": tub, "positive_ok": positive_ok, "monotone_ok": monotone_ok,
+        "tubulins_for_25ms_at_natural_cutoff": n25, "count_ok": count_ok, "lifetime_span_eotwash_over_natural": span, "span_ok": span_ok,
+        "eotwash_matching_sigma_live_m": live, "rung_ok": rung_ok,
+        "casimir": {"gap_1e-15_m": casimir_floor_gap(1e-15), "floor_1e-15_m": floor15, "floor_1e-14_m": floor14, "vdk_inner_separation_m": VDK_INNER_SEPARATION_M,
+                    "rho": VDK_RHO, "eps": VDK_EPS, "db_T_per_m": VDK_DB_T_PER_M, "plate_w_m": VDK_PLATE_W_M},
+        "floor_ok": floor_ok, "window": window, "window_ok": window_ok,
+        "sigma_cubed_ratio": ratio, "sigma_cubed_ratio_expected": ratio_expected, "scaling_ok": scaling_ok, "defect_rejected": defect_rejected,
+        "diffusion": diffusion, "diffusion_ok": diffusion_ok,
+        "ok": branch_ok and positive_ok and monotone_ok and count_ok and span_ok and rung_ok and floor_ok and window_ok and scaling_ok and diffusion_ok and defect_rejected,
+    }
+
+# ---- from tools/timegravity_kernel_recast.py ----
+
+DATA_PATH = pathlib.Path((_HOME / "tools/timegravity_kernel_recast.py")).resolve().parents[1] / "data" / "eotwash2020_table11_4.json"
+
+EW_S_MIN_M = 52e-6
+
+EW_S_MAX_M = 3.0e-3
+
+EDGE_LAMBDA_M = 38.6e-6     # the published gravitational-strength (|α| = 1) exclusion edge
+
+EDGE_MATCH_SIGMA_M = 44.07e-6  # the retired single-separation edge match (T.05's earlier estimate)
+
+
+
+def load_table() -> dict:
+    return json.loads(DATA_PATH.read_text(encoding="utf-8"))
+
+
+
+def separation_grid(kind: str = "log52-3000", n: int | None = None) -> list[float]:
+    """Separation grids standing in for the experiment's 95 runs (their weighting is not public)."""
+    if kind == "log52-3000":
+        n = n or 30; return [EW_S_MIN_M * (EW_S_MAX_M / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    if kind == "lin52-3000":
+        n = n or 30; return [EW_S_MIN_M + (EW_S_MAX_M - EW_S_MIN_M) * i / (n - 1) for i in range(n)]
+    if kind == "log52-200":
+        n = n or 20; return [EW_S_MIN_M * (200e-6 / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    if kind == "log52-100":
+        n = n or 15; return [EW_S_MIN_M * (100e-6 / EW_S_MIN_M) ** (i / (n - 1)) for i in range(n)]
+    raise ValueError(kind)
+
+
+
+def unit_yukawa_shapes(n_fold: int, seps: list[float], lams: list[float], t_newton: list[float]) -> dict[float, list[float]]:
+    """y_λ(s) = T_Yukawa(α = 1, λ)(s) / T_Newton(s) − 1 on the wedge pattern."""
+    return {lam: [wedge_torque(n_fold, s, "yukawa", lam=lam, alpha=1.0) / t_newton[i] - 1.0 for i, s in enumerate(seps)] for lam in lams}
+
+
+
+def smeared_deficit(n_fold: int, seps: list[float], sigma: float, t_newton: list[float]) -> list[float]:
+    """d(s) = 1 − T_smeared(s) / T_Newton(s): the fraction of the Newtonian torque the smeared pull removes."""
+    return [1.0 - wedge_torque(n_fold, s, "smeared", sigma=sigma) / t_newton[i] for i, s in enumerate(seps)]
+
+
+
+def project(deficit: list[float], shape: list[float], weights: list[float] | None = None) -> tuple[float, float]:
+    """Least-squares strength α_eff with T ≈ T_N (1 + α_eff y) ≈ T_N (1 − d), and the relative shape residual; optional weights
+    (equal by default; w = T_N² is the weighting a constant absolute torque noise implies)."""
+    w = weights or [1.0] * len(deficit)
+    den = sum(wi * y * y for wi, y in zip(w, shape))
+    a_eff = -sum(wi * d * y for wi, d, y in zip(w, deficit, shape)) / den
+    resid = math.sqrt(sum(wi * (d + a_eff * y) ** 2 for wi, d, y in zip(w, deficit, shape)) / max(sum(wi * d * d for wi, d in zip(w, deficit)), 1e-300))
+    return a_eff, resid
+
+
+
+def _w_dot(u: list[float], v: list[float], weights: list[float] | None = None) -> float:
+    if weights is None:
+        return sum(ui * vi for ui, vi in zip(u, v))
+    return sum(wi * ui * vi for wi, ui, vi in zip(weights, u, v))
+
+
+
+def nuisance_orthonormal_basis(n_fold: int, seps: list[float], t_newton: list[float],
+                               weights: list[float] | None = None, step_m: float = 1e-8) -> tuple[list[float], list[float]]:
+    """Modified Gram–Schmidt W-orthonormal basis (q1, q2) for the linearized floating calibration tangent space
+    N = span{ 1, s_ref * d/ds ln T_N(s) } corresponding to floating Newtonian scale γ and separation offset s0."""
+    s_ref = seps[0]
+    v1 = [1.0 for _ in seps]
+    v2 = [
+        s_ref * (wedge_torque(n_fold, s + step_m, "newton") - wedge_torque(n_fold, s - step_m, "newton")) / (2.0 * step_m * tn)
+        for s, tn in zip(seps, t_newton)
+    ]
+    n1 = math.sqrt(max(_w_dot(v1, v1, weights), 1e-300))
+    q1 = [x / n1 for x in v1]
+    c12 = _w_dot(v2, q1, weights)
+    u2 = [x - c12 * q1_i for x, q1_i in zip(v2, q1)]
+    n2 = math.sqrt(max(_w_dot(u2, u2, weights), 1e-300))
+    q2 = [x / n2 for x in u2]
+    return q1, q2
+
+
+
+def project_out_nuisance(vec: list[float], q1: list[float], q2: list[float], weights: list[float] | None = None) -> list[float]:
+    """Apply the Fisher Schur-complement orthogonal projector P_perp = I - Q Q^T W to `vec`."""
+    a1 = _w_dot(vec, q1, weights)
+    a2 = _w_dot(vec, q2, weights)
+    return [v - a1 * q1_i - a2 * q2_i for v, q1_i, q2_i in zip(vec, q1, q2)]
+
+
+
+_DEFICIT_CACHE: dict = {}
+
+
+
+class Recast:
+    """One recast configuration (harmonic, separation grid, λ window) with the Yukawa shapes computed once.
+    When `nuisance_orthogonal=True`, applies exact Fisher Schur-complement projection out of span{1, s_min d/ds ln T_N(s)}."""
+
+    def __init__(self, n_fold: int = 120, grid: str = "log52-3000", n_sep: int | None = None, lam_min: float = 10e-6, lam_max: float = 400e-6,
+                 weighting: str = "equal", nuisance_orthogonal: bool = False):
+        self.table = load_table()
+        self.rows = {r["lambda_m"]: r for r in self.table["rows"]}
+        self.lams = [r["lambda_m"] for r in self.table["rows"] if lam_min <= r["lambda_m"] <= lam_max]
+        self.n_fold, self.grid = n_fold, grid
+        self.seps = separation_grid(grid, n_sep)
+        self.t_newton = [wedge_torque(n_fold, s, "newton") for s in self.seps]
+        self.raw_shapes = unit_yukawa_shapes(n_fold, self.seps, self.lams, self.t_newton)
+        self.weighting = weighting
+        self.weights = [t * t for t in self.t_newton] if weighting == "abs_torque" else None
+        self.nuisance_orthogonal = nuisance_orthogonal
+        if nuisance_orthogonal:
+            self.q1, self.q2 = nuisance_orthonormal_basis(n_fold, self.seps, self.t_newton, self.weights)
+            self.shapes = {
+                lam: project_out_nuisance(sh, self.q1, self.q2, self.weights)
+                for lam, sh in self.raw_shapes.items()
+            }
+        else:
+            self.q1, self.q2 = [], []
+            self.shapes = self.raw_shapes
+
+    def at_sigma(self, sigma: float, planted_defect: bool = False) -> dict:
+        """Best-mimic λ, effective strength, shape residual, the published signed limit there and the verdict."""
+        if planted_defect:
+            # The retired reading: compare the deficit at the single 52 µm separation with the |α| = 1 edge there (no shapes, no limits table).
+            d52 = 1.0 - wedge_torque(self.n_fold, EW_S_MIN_M, "smeared", sigma=sigma) / wedge_torque(self.n_fold, EW_S_MIN_M)
+            edge = 1.0 - wedge_torque(self.n_fold, EW_S_MIN_M, "yukawa", lam=EDGE_LAMBDA_M, alpha=-1.0) / wedge_torque(self.n_fold, EW_S_MIN_M)
+            return {"sigma_m": sigma, "lambda_m": EDGE_LAMBDA_M, "alpha_eff": -d52 / edge, "shape_residual": float("nan"),
+                    "alpha95_minus": -1.0, "excluded": d52 > edge, "gaussian_z2": float("nan")}
+        key = (self.n_fold, tuple(self.seps), sigma)  # the deficits do not depend on the weighting, so the variants share them
+        d_raw = _DEFICIT_CACHE.get(key)
+        if d_raw is None:
+            d_raw = _DEFICIT_CACHE[key] = smeared_deficit(self.n_fold, self.seps, sigma, self.t_newton)
+        d = project_out_nuisance(d_raw, self.q1, self.q2, self.weights) if self.nuisance_orthogonal else d_raw
+        best = None
+        for lam in self.lams:
+            a_eff, resid = project(d, self.shapes[lam], self.weights)
+            if best is None or resid < best[1]:
+                best = (lam, resid, a_eff)
+        lam, resid, a_eff = best
+        row = self.rows[lam]
+        out = {"sigma_m": sigma, "lambda_m": lam, "alpha_eff": a_eff, "shape_residual": resid, "alpha_star": row["alpha_star"],
+               "sigma_alpha": row["sigma_alpha"], "alpha95_minus": row["alpha95_minus"], "excluded": a_eff < row["alpha95_minus"],
+               # a reading aid only: the thesis' signed limit encodes the exact, asymmetric Δχ² = 6.17 boundary; this is the Gaussian z² about α*
+               "gaussian_z2": ((a_eff - row["alpha_star"]) / row["sigma_alpha"]) ** 2}
+        if self.nuisance_orthogonal:
+            d_norm2 = max(_w_dot(d, d, self.weights), 1e-300)
+            raw_norm2 = max(_w_dot(d_raw, d_raw, self.weights), 1e-300)
+            y_norm2 = max(_w_dot(self.shapes[lam], self.shapes[lam], self.weights), 1e-300)
+            out["retained_norm_fraction"] = math.sqrt(d_norm2 / raw_norm2)
+            out["fisher_retention_ratio"] = d_norm2 / raw_norm2
+            out["cos_theta_perp"] = abs(_w_dot(d, self.shapes[lam], self.weights)) / math.sqrt(d_norm2 * y_norm2)
+        return out
+
+    def sigma_95(self, lo: float = 20e-6, hi: float = 60e-6, steps: int = 9, planted_defect: bool = False) -> float:
+        """Smallest σ excluded at 95 % (log bisection; 9 steps give 0.2 % resolution over 20–60 µm)."""
+        if not self.at_sigma(hi, planted_defect)["excluded"]:
+            return float("inf")
+        for _ in range(steps):
+            mid = math.sqrt(lo * hi)
+            if self.at_sigma(mid, planted_defect)["excluded"]:
+                hi = mid
+            else:
+                lo = mid
+        return math.sqrt(lo * hi)
+
+# ---- from skills/timegravity/t06/verify_t06_collapse_bound.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t06/verify_t06_collapse_bound.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t06" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t06_reference.json").read_text(encoding="utf-8"))
+    assert abs(ref["gran_sasso"]["r0_bound_recomputed_m"] - GS_R0_BOUND_M) / GS_R0_BOUND_M < 0.2, "reference bound off"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = check_dp(planted_defect=planted)
+        assert res["double_entry_ok"], f"E_G closed form vs quadrature differ by {res['max_rel_err_interaction_energy']:.2e} (> {DP_TOL})"
+        assert res["limits_ok"], "E_G limits (6/5 G M^2/R at large d, 0 at d = 0) not recovered"
+        assert res["bound_ok"], f"recomputed R0 bound {res['r0_bound_recomputed_m']:.3e} m is not within 20% of {GS_R0_BOUND_M:.2e} m"
+        assert res["a_within_decade"], f"rate prefactor {res['a_recomputed_no_efficiency_m3']:.2e} not within a decade of the paper's {res['a_paper_m3']:.2e}"
+        assert res["paramfree_excluded"], (
+            "the parameter-free R0 = 0.05e-10 m is treated as allowed: the bound is drawn on the wrong side "
+            f"(it would have produced {res['counts_at_paramfree_r0']:.2e} photons against an excess limit of {res['excess_upper_limit_counts']:.0f})"
+        )
+        assert res["xenonnt_consistent"], "the XENONnT bound does not sit on the allowed side above Gran Sasso's"
+        assert res["defect_rejected"], "planted bound inversion was accepted"
+        lad = check_ladder(planted_defect=planted)
+        assert lad["branch_ok"], "the point-mass gap series disagrees with the direct difference where both are accurate"
+        assert lad["positive_ok"] and lad["monotone_ok"], "tubulin lifetimes are not positive and increasing along the ladder"
+        assert lad["count_ok"], f"tubulins for 25 ms at the natural cut-off, {lad['tubulins_for_25ms_at_natural_cutoff']:.2e}, not within 1e10 … 1e11"
+        assert lad["span_ok"], "the lifetime span from the natural cut-off to the laboratory rung is not above 1e20"
+        assert lad["rung_ok"], f"the ladder's Eöt-Wash rung {lad['eotwash_matching_sigma_live_m']:.3e} m does not match the wedge kernel within 1 %"
+        assert lad["floor_ok"], f"the Casimir floor {lad['casimir']['floor_1e-15_m'] * 1e6:.1f} µm is not between 15 and 20 µm or the proposal's 24 µm does not clear it"
+        assert lad["window_ok"], "the window at the matching σ is not closed for the 23 µm split and open for 10 and 1 µm"
+        assert lad["scaling_ok"], f"the σ³ law between the top rungs fails: ratio {lad['sigma_cubed_ratio']:.4g} vs {lad['sigma_cubed_ratio_expected']:.4g} (the small-displacement series dropped returns rounding noise)"
+        assert lad["defect_rejected"], "the planted series-dropped defect was not detectable"
+        assert lad["diffusion_ok"], "the Oppenheim Eq. F16 table does not reproduce: their inputs must land within two orders of their printed 1e-9 and the Eöt-Wash inputs 12 to 18 orders below it, above the interferometry floor"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.06", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.06",
+        "canonical_url": "https://informatico.ai/timegravity/t06/",
+        "central_number": {"ladder_tubulins_for_25ms_at_natural_cutoff": lad["tubulins_for_25ms_at_natural_cutoff"], "ladder_tubulin_lifetime_at_recast_rung_s": lad["tubulin"]["eotwash"]["nucleon_radius"]["lifetime_s"], "ladder_casimir_floor_1e-15_m": lad["casimir"]["floor_1e-15_m"], "ladder_casimir_floor_1e-14_m": lad["casimir"]["floor_1e-14_m"], "ladder_window_23um_split_open": lad["window"]["by_mass"]["1e-15"]["splits"]["split_23um"]["open"], "ladder_window_10um_split_open": lad["window"]["by_mass"]["1e-15"]["splits"]["split_10um"]["open"], "ladder_sigma_cubed_ratio": lad["sigma_cubed_ratio"], "diffusion_ceiling_oppenheim_inputs": lad["diffusion"]["oppenheim_inputs_ceiling"], "diffusion_ceiling_eotwash": {k: v["ceiling"] for k, v in lad["diffusion"]["eotwash"].items()}, "diffusion_orders_below_printed": {k: v["orders_below_printed"] for k, v in lad["diffusion"]["eotwash"].items()}, "r0_bound_recomputed_m": res["r0_bound_recomputed_m"], "r0_bound_paper_m": res["r0_bound_paper_m"],
+                           "excess_upper_limit_counts_95": res["excess_upper_limit_counts"], "counts_at_paramfree_r0": res["counts_at_paramfree_r0"],
+                           "tau_1um_1e-14kg_2R_s": res["tau_1um_1e-14kg_2R_s"], "max_rel_err_E_G": res["max_rel_err_interaction_energy"]},
+        "geometry_checks": {"sigma_ladder_tubulin_and_casimir_floor": "PASS", "sigma_cubed_law": "PASS", "oppenheim_f16_with_eotwash_inputs": "PASS", 
+            "E_G_closed_form_vs_quadrature": "PASS",
+            "bound_recomputed_from_counts": "PASS",
+            "paramfree_value_excluded": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Does Gravity Collapse the Wave?'
+PAGE = 'https://informatico.ai/timegravity/t06/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('model collapse time (s)', '0.0226', 'central_number.tau_1um_1e-14kg_2R_s', '{:.4f}'),
+    ('upper limit on the excess photons', '111', 'central_number.excess_upper_limit_counts_95', '{:.0f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t06/files/manifest.json': """\
+{
+  "folio_id": "T.06",
+  "generator": "skills/timegravity/t06/make_t06.py",
+  "verifier": "skills/timegravity/t06/verify_t06_collapse_bound.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t06_reference.json",
+      "bytes": 12452,
+      "sha256": "3ff5696c723fa6581edbaa1cf4b2702ce641f7ff73a125f38905e0f50f6ca548"
+    }
+  ]
+}
+""",
+    'src/timegravity/t06/files/t06_reference.json': """\
+{
+  "folio_id": "T.06",
+  "title": "Does Gravity Collapse the Wave?",
+  "model": "Diosi-Penrose: tau = hbar / E_G; E_G = 2 U_self - U_int for two displaced uniform spheres (proposal, not a derivation)",
+  "gran_sasso": {
+    "measured": 576,
+    "background": 506,
+    "days": 62.0,
+    "a_m3": 1.8e-29,
+    "excess_upper_limit_95": 111.071033587,
+    "r0_bound_recomputed_m": 5.45201736741e-11,
+    "r0_bound_paper_m": 5.4e-11,
+    "r0_paramfree_m": 5e-12,
+    "counts_at_paramfree": 144000.0,
+    "a_recomputed_no_efficiency_m3": 1.04209952509e-28
+  },
+  "xenonnt": {
+    "r0_bound_90_m": 4.9e-10,
+    "r0_bound_95_m": 4.5e-10
+  },
+  "sigma_ladder": {
+    "rungs": [
+      {
+        "key": "natural",
+        "sigma_m": 1e-14,
+        "kind": "proposed",
+        "ledger_id": "T05-TILLOY2016",
+        "en": "authors' natural cut-off",
+        "es": "corte natural de los autores"
+      },
+      {
+        "key": "lisa",
+        "sigma_m": 4.01e-14,
+        "kind": "bound",
+        "ledger_id": "T06-HELOU2017",
+        "en": "LISA Pathfinder ≥ 40 fm",
+        "es": "LISA Pathfinder ≥ 40 fm"
+      },
+      {
+        "key": "gransasso",
+        "sigma_m": 5.4e-11,
+        "kind": "bound",
+        "ledger_id": "T06-DONADI2021",
+        "en": "Gran Sasso > 0.54 Å",
+        "es": "Gran Sasso > 0.54 Å"
+      },
+      {
+        "key": "xenonnt",
+        "sigma_m": 4.9e-10,
+        "kind": "single",
+        "ledger_id": "T06-XENONNT2026",
+        "en": "XENONnT > 4.9 Å",
+        "es": "XENONnT > 4.9 Å"
+      },
+      {
+        "key": "eotwash",
+        "sigma_m": 3.31e-05,
+        "kind": "estimate",
+        "ledger_id": "T05-LEE2021",
+        "en": "T.05 recast of the published limits: σ > 33 µm excluded (DERIVED)",
+        "es": "recast T.05 de los límites publicados: σ > 33 µm excluida (DERIVADO)"
+      },
+      {
+        "key": "letter_lo",
+        "sigma_m": 5e-05,
+        "kind": "proposed",
+        "ledger_id": "T05-TRILLO2025",
+        "en": "2025 letter: 50 µm",
+        "es": "carta de 2025: 50 µm"
+      },
+      {
+        "key": "letter_hi",
+        "sigma_m": 0.00025,
+        "kind": "proposed",
+        "ledger_id": "T05-TRILLO2025",
+        "en": "2025 letter: 250 µm",
+        "es": "carta de 2025: 250 µm"
+      }
+    ],
+    "branch_ok": true,
+    "tubulin": {
+      "natural": {
+        "sigma_m": 1e-14,
+        "protein_size": {
+          "lifetime_s": 3357552.110336327,
+          "tubulins_for_25ms": 134302084.41345307,
+          "lifetime_over_universe_age": 7.709739573370707e-12
+        },
+        "nucleon_radius": {
+          "lifetime_s": 647673285.1448734,
+          "tubulins_for_25ms": 25906931405.794933,
+          "lifetime_over_universe_age": 1.4872121691645912e-09
+        }
+      },
+      "lisa": {
+        "sigma_m": 4.01e-14,
+        "protein_size": {
+          "lifetime_s": 13463873.751304582,
+          "tubulins_for_25ms": 538554950.0521833,
+          "lifetime_over_universe_age": 3.0916261865821665e-11
+        },
+        "nucleon_radius": {
+          "lifetime_s": 41579832570.22742,
+          "tubulins_for_25ms": 1663193302809.0967,
+          "lifetime_over_universe_age": 9.547720186797011e-08
+        }
+      },
+      "gransasso": {
+        "sigma_m": 5.4e-11,
+        "protein_size": {
+          "lifetime_s": 18350285203.145863,
+          "tubulins_for_25ms": 734011408125.8345,
+          "lifetime_over_universe_age": 4.213662673404074e-08
+        },
+        "nucleon_radius": {
+          "lifetime_s": 1.0150894353230597e+20,
+          "tubulins_for_25ms": 4.0603577412922387e+21,
+          "lifetime_over_universe_age": 233.0887185913781
+        }
+      },
+      "xenonnt": {
+        "sigma_m": 4.9e-10,
+        "protein_size": {
+          "lifetime_s": 184555556577.65427,
+          "tubulins_for_25ms": 7382222263106.17,
+          "lifetime_over_universe_age": 4.237835277825867e-07
+        },
+        "nucleon_radius": {
+          "lifetime_s": 7.584226042610261e+22,
+          "tubulins_for_25ms": 3.0336904170441043e+24,
+          "lifetime_over_universe_age": 174151.89915918783
+        }
+      },
+      "eotwash": {
+        "sigma_m": 3.31e-05,
+        "protein_size": {
+          "lifetime_s": 2.283006010545162e+24,
+          "tubulins_for_25ms": 9.132024042180647e+25,
+          "lifetime_over_universe_age": 5242325.720442826
+        },
+        "nucleon_radius": {
+          "lifetime_s": 2.33779814455607e+37,
+          "tubulins_for_25ms": 9.351192578224279e+38,
+          "lifetime_over_universe_age": 5.3681415142149775e+19
+        }
+      },
+      "letter_lo": {
+        "sigma_m": 5e-05,
+        "protein_size": {
+          "lifetime_s": 7.869245338828368e+24,
+          "tubulins_for_25ms": 3.1476981355313467e+26,
+          "lifetime_over_universe_age": 18069662.12513995
+        },
+        "nucleon_radius": {
+          "lifetime_s": 8.0581072114886825e+37,
+          "tubulins_for_25ms": 3.223242884595473e+39,
+          "lifetime_over_universe_age": 1.8503333980616907e+20
+        }
+      },
+      "letter_hi": {
+        "sigma_m": 0.00025,
+        "protein_size": {
+          "lifetime_s": 9.836556655404719e+26,
+          "tubulins_for_25ms": 3.9346226621618874e+28,
+          "lifetime_over_universe_age": 2258707761.4792438
+        },
+        "nucleon_radius": {
+          "lifetime_s": 1.0072634014360855e+40,
+          "tubulins_for_25ms": 4.029053605744342e+41,
+          "lifetime_over_universe_age": 2.312916747577114e+22
+        }
+      }
+    },
+    "positive_ok": true,
+    "monotone_ok": true,
+    "tubulins_for_25ms_at_natural_cutoff": 25906931405.794933,
+    "count_ok": true,
+    "lifetime_span_eotwash_over_natural": 3.6095330750490114e+28,
+    "span_ok": true,
+    "eotwash_matching_sigma_live_m": 3.3079219801423074e-05,
+    "rung_ok": true,
+    "casimir": {
+      "gap_1e-15_m": 8.053751663509764e-06,
+      "floor_1e-15_m": 1.710750332701953e-05,
+      "floor_1e-14_m": 2.652867237053799e-05,
+      "vdk_inner_separation_m": 2.4e-05,
+      "rho": 3500.0,
+      "eps": 5.7,
+      "db_T_per_m": 10000.0,
+      "plate_w_m": 1e-06
+    },
+    "floor_ok": true,
+    "window": {
+      "sigma_m": 3.31e-05,
+      "by_mass": {
+        "1e-15": {
+          "mass_kg": 1e-15,
+          "casimir_gap_m": 8.053751663509764e-06,
+          "floor_separation_m": 1.710750332701953e-05,
+          "splits": {
+            "split_23um": {
+              "split_m": 2.3e-05,
+              "d_c_m": 5.663817216633548e-06,
+              "floor_m": 1.710750332701953e-05,
+              "open": false
+            },
+            "split_10um": {
+              "split_m": 1e-05,
+              "d_c_m": 1.8258171166070142e-05,
+              "floor_m": 1.710750332701953e-05,
+              "open": true,
+              "example_separation_m": 1.7682837246544837e-05,
+              "example": {
+                "peak_negativity": 0.0007703554421065992,
+                "peak_time_s": 1778.2794100389228,
+                "last_entangled_time_s": 3162.2776601683795
+              }
+            },
+            "split_5um": {
+              "split_m": 5e-06,
+              "d_c_m": 2.3187436875159062e-05,
+              "floor_m": 1.710750332701953e-05,
+              "open": true,
+              "example_separation_m": 2.0147470101089297e-05,
+              "example": {
+                "peak_negativity": 0.008120016814586625,
+                "peak_time_s": 17782.794100389227,
+                "last_entangled_time_s": 31622.776601683792
+              }
+            },
+            "split_1um": {
+              "split_m": 1e-06,
+              "d_c_m": 2.7164814164601933e-05,
+              "floor_m": 1.710750332701953e-05,
+              "open": true,
+              "example_separation_m": 2.2136158745810733e-05,
+              "example": {
+                "peak_negativity": 0.015681539654851133,
+                "peak_time_s": 562341.3251903491,
+                "last_entangled_time_s": 1000000.0
+              }
+            }
+          }
+        },
+        "1e-14": {
+          "mass_kg": 1e-14,
+          "casimir_gap_m": 1.2764336185268995e-05,
+          "floor_separation_m": 2.652867237053799e-05,
+          "splits": {
+            "split_23um": {
+              "split_m": 2.3e-05,
+              "d_c_m": 5.663817216633548e-06,
+              "floor_m": 2.652867237053799e-05,
+              "open": false
+            },
+            "split_10um": {
+              "split_m": 1e-05,
+              "d_c_m": 1.8258171166070142e-05,
+              "floor_m": 2.652867237053799e-05,
+              "open": false
+            },
+            "split_5um": {
+              "split_m": 5e-06,
+              "d_c_m": 2.3187436875159062e-05,
+              "floor_m": 2.652867237053799e-05,
+              "open": false
+            },
+            "split_1um": {
+              "split_m": 1e-06,
+              "d_c_m": 2.7164814164601933e-05,
+              "floor_m": 2.652867237053799e-05,
+              "open": true,
+              "example_separation_m": 2.6846743267569962e-05,
+              "example": {
+                "peak_negativity": 0.0003229791107129096,
+                "peak_time_s": 1778.2794100389228,
+                "last_entangled_time_s": 1778.2794100389228
+              }
+            }
+          }
+        }
+      }
+    },
+    "window_ok": true,
+    "sigma_cubed_ratio": 430.85986862538005,
+    "sigma_cubed_ratio_expected": 430.8598686253801,
+    "scaling_ok": true,
+    "defect_rejected": true,
+    "diffusion": {
+      "oppenheim_inputs_ceiling": 2.2448563359279477e-11,
+      "oppenheim_printed_ceiling": 1e-09,
+      "orders_between_recomputed_and_printed": 1.6488114473155198,
+      "interferometry_floor": 1e-40,
+      "eotwash_sigma_a": 1.4535289117610096e-13,
+      "eotwash_n_atoms": 6.371412683134387e+21,
+      "eotwash": {
+        "T_1e+03_r_N_1fm": {
+          "ceiling": 3.0218411968300005e-26,
+          "orders_below_printed": 16.519728362350595,
+          "orders_above_floor": 14.480271637649404
+        },
+        "T_1e+03_r_N_7fm_platinum": {
+          "ceiling": 1.03649153051269e-23,
+          "orders_below_printed": 13.984434242307826,
+          "orders_above_floor": 17.015565757692176
+        },
+        "T_1e+04_r_N_1fm": {
+          "ceiling": 3.0218411968300005e-25,
+          "orders_below_printed": 15.519728362350596,
+          "orders_above_floor": 15.480271637649404
+        },
+        "T_1e+04_r_N_7fm_platinum": {
+          "ceiling": 1.03649153051269e-22,
+          "orders_below_printed": 12.984434242307826,
+          "orders_above_floor": 18.015565757692176
+        }
+      }
+    },
+    "diffusion_ok": true,
+    "ok": true
+  },
+  "table_log10m_kg__log10R_m__E_G_J__tau_s": [
+    [
+      -20,
+      -9,
+      4.67201e-42,
+      22572122.427
+    ],
+    [
+      -20,
+      -7,
+      4.67201e-44,
+      2257212242.7
+    ],
+    [
+      -20,
+      -6,
+      4.67201e-45,
+      22572122427.0
+    ],
+    [
+      -20,
+      -5,
+      4.67201e-46,
+      225721224270.0
+    ],
+    [
+      -18,
+      -9,
+      4.67201e-38,
+      2257.2122427
+    ],
+    [
+      -18,
+      -7,
+      4.67201e-40,
+      225721.22427
+    ],
+    [
+      -18,
+      -6,
+      4.67201e-41,
+      2257212.2427
+    ],
+    [
+      -18,
+      -5,
+      4.67201e-42,
+      22572122.427
+    ],
+    [
+      -16,
+      -9,
+      4.67201e-34,
+      0.22572122427
+    ],
+    [
+      -16,
+      -7,
+      4.67201e-36,
+      22.572122427
+    ],
+    [
+      -16,
+      -6,
+      4.67201e-37,
+      225.72122427
+    ],
+    [
+      -16,
+      -5,
+      4.67201e-38,
+      2257.2122427
+    ],
+    [
+      -14,
+      -9,
+      4.67201e-30,
+      2.2572122427e-05
+    ],
+    [
+      -14,
+      -7,
+      4.67201e-32,
+      0.0022572122427
+    ],
+    [
+      -14,
+      -6,
+      4.67201e-33,
+      0.022572122427
+    ],
+    [
+      -14,
+      -5,
+      4.67201e-34,
+      0.22572122427
+    ],
+    [
+      -12,
+      -9,
+      4.67201e-26,
+      2.2572122427e-09
+    ],
+    [
+      -12,
+      -7,
+      4.67201e-28,
+      2.2572122427e-07
+    ],
+    [
+      -12,
+      -6,
+      4.67201e-29,
+      2.2572122427e-06
+    ],
+    [
+      -12,
+      -5,
+      4.67201e-30,
+      2.2572122427e-05
+    ]
+  ],
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+    'data/eotwash2020_table11_4.json': """\
+{
+ "source": "J. G. Lee, 'New Test of the Gravitational 1/r^2 Law at Separations down to 52 µm', Ph.D. dissertation, University of Washington, 2020; Table 11.4 ('The full set of limits over the range of λ tested'), Chapter 11 'Analysis', PDF pages 147-148. The thesis behind Lee, Adelberger, Cook, Fleischer & Heckel, Phys. Rev. Lett. 124, 101101 (2020), DOI 10.1103/PhysRevLett.124.101101.",
+ "columns": "lambda_m: Yukawa range (the thesis prints λ in mm); alpha_star: best-fit strength; sigma_alpha: its 1σ uncertainty; alpha95_plus / alpha95_minus: the signed 95 % exclusion limits the thesis derives from the Δχ² = 6.17 surface; alpha95_abs: the thesis' |α95|, the 2σ limit on |α| from the normal distribution of the fit; chi2: the fit χ²; fits include free Newtonian offset s0 and scale γ (thesis Sec. 11.3-11.4).",
+ "transcription": "Read from the thesis PDF text layer on 2026-11-10 (66 rows, 5 µm to 8.9 mm, all seven printed columns). Values are reproduced as printed, including the thesis' own rounding.",
+ "checks": "|α95| crosses 1 between λ = 35 and 40 µm, matching the thesis' statement that gravitational-strength Yukawa interactions are excluded for λ > 39 µm.",
+ "rows": [
+  {
+   "lambda_m": 5e-06,
+   "alpha_star": 4090000.0,
+   "sigma_alpha": 2580000.0,
+   "alpha95_plus": 11800000.0,
+   "alpha95_minus": -1630000.0,
+   "alpha95_abs": 8450000.0,
+   "chi2": 271.89
+  },
+  {
+   "lambda_m": 5.6e-06,
+   "alpha_star": 860000.0,
+   "sigma_alpha": 529000.0,
+   "alpha95_plus": 2400000.0,
+   "alpha95_minus": -335000.0,
+   "alpha95_abs": 1750000.0,
+   "chi2": 271.78
+  },
+  {
+   "lambda_m": 6.3e-06,
+   "alpha_star": 193000.0,
+   "sigma_alpha": 117000.0,
+   "alpha95_plus": 531000.0,
+   "alpha95_minus": -61800.0,
+   "alpha95_abs": 390000.0,
+   "chi2": 271.72
+  },
+  {
+   "lambda_m": 7.100000000000001e-06,
+   "alpha_star": 47600.0,
+   "sigma_alpha": 28600.0,
+   "alpha95_plus": 129000.0,
+   "alpha95_minus": -15300.0,
+   "alpha95_abs": 95800.0,
+   "chi2": 271.71
+  },
+  {
+   "lambda_m": 7.9e-06,
+   "alpha_star": 15000.0,
+   "sigma_alpha": 8960.0,
+   "alpha95_plus": 39900.0,
+   "alpha95_minus": -4880.0,
+   "alpha95_abs": 30100.0,
+   "chi2": 271.73
+  },
+  {
+   "lambda_m": 8.9e-06,
+   "alpha_star": 4520.0,
+   "sigma_alpha": 2710.0,
+   "alpha95_plus": 11900.0,
+   "alpha95_minus": -1500.0,
+   "alpha95_abs": 9100.0,
+   "chi2": 271.79
+  },
+  {
+   "lambda_m": 1e-05,
+   "alpha_star": 1530.0,
+   "sigma_alpha": 923.0,
+   "alpha95_plus": 3990.0,
+   "alpha95_minus": -520.0,
+   "alpha95_abs": 3090.0,
+   "chi2": 271.86
+  },
+  {
+   "lambda_m": 1.1e-05,
+   "alpha_star": 668.0,
+   "sigma_alpha": 406.0,
+   "alpha95_plus": 1730.0,
+   "alpha95_minus": -232.0,
+   "alpha95_abs": 1350.0,
+   "chi2": 271.92
+  },
+  {
+   "lambda_m": 1.3e-05,
+   "alpha_star": 176.0,
+   "sigma_alpha": 108.0,
+   "alpha95_plus": 465.0,
+   "alpha95_minus": -63.5,
+   "alpha95_abs": 359.0,
+   "chi2": 272.04
+  },
+  {
+   "lambda_m": 1.4e-05,
+   "alpha_star": 102.0,
+   "sigma_alpha": 63.0,
+   "alpha95_plus": 268.0,
+   "alpha95_minus": -37.3,
+   "alpha95_abs": 208.0,
+   "chi2": 272.09
+  },
+  {
+   "lambda_m": 1.6e-05,
+   "alpha_star": 40.3,
+   "sigma_alpha": 25.3,
+   "alpha95_plus": 106.0,
+   "alpha95_minus": -15.2,
+   "alpha95_abs": 83.0,
+   "chi2": 272.19
+  },
+  {
+   "lambda_m": 1.8e-05,
+   "alpha_star": 18.9,
+   "sigma_alpha": 12.0,
+   "alpha95_plus": 49.4,
+   "alpha95_minus": -7.36,
+   "alpha95_abs": 39.2,
+   "chi2": 272.27
+  },
+  {
+   "lambda_m": 2e-05,
+   "alpha_star": 10.1,
+   "sigma_alpha": 6.47,
+   "alpha95_plus": 26.3,
+   "alpha95_minus": -4.02,
+   "alpha95_abs": 21.0,
+   "chi2": 272.34
+  },
+  {
+   "lambda_m": 2.2e-05,
+   "alpha_star": 5.91,
+   "sigma_alpha": 3.83,
+   "alpha95_plus": 15.4,
+   "alpha95_minus": -2.41,
+   "alpha95_abs": 12.4,
+   "chi2": 272.41
+  },
+  {
+   "lambda_m": 2.5e-05,
+   "alpha_star": 3.03,
+   "sigma_alpha": 2.0,
+   "alpha95_plus": 7.9,
+   "alpha95_minus": -1.27,
+   "alpha95_abs": 6.4,
+   "chi2": 272.5
+  },
+  {
+   "lambda_m": 2.8e-05,
+   "alpha_star": 1.75,
+   "sigma_alpha": 1.17,
+   "alpha95_plus": 4.51,
+   "alpha95_minus": -0.886,
+   "alpha95_abs": 3.73,
+   "chi2": 272.59
+  },
+  {
+   "lambda_m": 3.2e-05,
+   "alpha_star": 0.963,
+   "sigma_alpha": 0.661,
+   "alpha95_plus": 2.56,
+   "alpha95_minus": -0.507,
+   "alpha95_abs": 2.08,
+   "chi2": 272.71
+  },
+  {
+   "lambda_m": 3.5000000000000004e-05,
+   "alpha_star": 0.663,
+   "sigma_alpha": 0.464,
+   "alpha95_plus": 1.77,
+   "alpha95_minus": -0.36,
+   "alpha95_abs": 1.45,
+   "chi2": 272.81
+  },
+  {
+   "lambda_m": 4e-05,
+   "alpha_star": 0.394,
+   "sigma_alpha": 0.286,
+   "alpha95_plus": 1.06,
+   "alpha95_minus": -0.226,
+   "alpha95_abs": 0.877,
+   "chi2": 272.97
+  },
+  {
+   "lambda_m": 4.4999999999999996e-05,
+   "alpha_star": 0.257,
+   "sigma_alpha": 0.194,
+   "alpha95_plus": 0.699,
+   "alpha95_minus": -0.157,
+   "alpha95_abs": 0.585,
+   "chi2": 273.13
+  },
+  {
+   "lambda_m": 5e-05,
+   "alpha_star": 0.179,
+   "sigma_alpha": 0.142,
+   "alpha95_plus": 0.494,
+   "alpha95_minus": -0.117,
+   "alpha95_abs": 0.419,
+   "chi2": 273.3
+  },
+  {
+   "lambda_m": 5.6e-05,
+   "alpha_star": 0.124,
+   "sigma_alpha": 0.104,
+   "alpha95_plus": 0.35,
+   "alpha95_minus": -0.0884,
+   "alpha95_abs": 0.3,
+   "chi2": 273.49
+  },
+  {
+   "lambda_m": 6.3e-05,
+   "alpha_star": 0.0862,
+   "sigma_alpha": 0.078,
+   "alpha95_plus": 0.251,
+   "alpha95_minus": -0.0685,
+   "alpha95_abs": 0.218,
+   "chi2": 273.71
+  },
+  {
+   "lambda_m": 7.099999999999999e-05,
+   "alpha_star": 0.0601,
+   "sigma_alpha": 0.06,
+   "alpha95_plus": 0.183,
+   "alpha95_minus": -0.055,
+   "alpha95_abs": 0.162,
+   "chi2": 273.94
+  },
+  {
+   "lambda_m": 7.9e-05,
+   "alpha_star": 0.0437,
+   "sigma_alpha": 0.0485,
+   "alpha95_plus": 0.14,
+   "alpha95_minus": -0.0469,
+   "alpha95_abs": 0.126,
+   "chi2": 274.14
+  },
+  {
+   "lambda_m": 8.9e-05,
+   "alpha_star": 0.0304,
+   "sigma_alpha": 0.0393,
+   "alpha95_plus": 0.106,
+   "alpha95_minus": -0.0407,
+   "alpha95_abs": 0.097,
+   "chi2": 274.36
+  },
+  {
+   "lambda_m": 0.0001,
+   "alpha_star": 0.021,
+   "sigma_alpha": 0.0326,
+   "alpha95_plus": 0.0813,
+   "alpha95_minus": -0.0365,
+   "alpha95_abs": 0.0766,
+   "chi2": 274.56
+  },
+  {
+   "lambda_m": 0.00011,
+   "alpha_star": 0.0151,
+   "sigma_alpha": 0.0285,
+   "alpha95_plus": 0.0666,
+   "alpha95_minus": -0.034,
+   "alpha95_abs": 0.0641,
+   "chi2": 274.7
+  },
+  {
+   "lambda_m": 0.00013000000000000002,
+   "alpha_star": 0.0076,
+   "sigma_alpha": 0.0231,
+   "alpha95_plus": 0.048,
+   "alpha95_minus": -0.0312,
+   "alpha95_abs": 0.0487,
+   "chi2": 274.88
+  },
+  {
+   "lambda_m": 0.00014000000000000001,
+   "alpha_star": 0.00511,
+   "sigma_alpha": 0.0213,
+   "alpha95_plus": 0.042,
+   "alpha95_minus": -0.0304,
+   "alpha95_abs": 0.0439,
+   "chi2": 274.93
+  },
+  {
+   "lambda_m": 0.00016,
+   "alpha_star": 0.00157,
+   "sigma_alpha": 0.0187,
+   "alpha95_plus": 0.0336,
+   "alpha95_minus": -0.0293,
+   "alpha95_abs": 0.0376,
+   "chi2": 274.98
+  },
+  {
+   "lambda_m": 0.00017999999999999998,
+   "alpha_star": -0.000748,
+   "sigma_alpha": 0.0169,
+   "alpha95_plus": 0.0282,
+   "alpha95_minus": -0.0287,
+   "alpha95_abs": 0.0339,
+   "chi2": 274.99
+  },
+  {
+   "lambda_m": 0.0002,
+   "alpha_star": -0.00235,
+   "sigma_alpha": 0.0157,
+   "alpha95_plus": 0.0245,
+   "alpha95_minus": -0.0284,
+   "alpha95_abs": 0.0317,
+   "chi2": 274.97
+  },
+  {
+   "lambda_m": 0.00022,
+   "alpha_star": -0.00351,
+   "sigma_alpha": 0.0147,
+   "alpha95_plus": 0.0219,
+   "alpha95_minus": -0.0281,
+   "alpha95_abs": 0.0303,
+   "chi2": 274.94
+  },
+  {
+   "lambda_m": 0.00025,
+   "alpha_star": -0.00471,
+   "sigma_alpha": 0.0137,
+   "alpha95_plus": 0.0192,
+   "alpha95_minus": -0.0279,
+   "alpha95_abs": 0.029,
+   "chi2": 274.88
+  },
+  {
+   "lambda_m": 0.00028000000000000003,
+   "alpha_star": -0.00552,
+   "sigma_alpha": 0.013,
+   "alpha95_plus": 0.0174,
+   "alpha95_minus": -0.0278,
+   "alpha95_abs": 0.0282,
+   "chi2": 274.81
+  },
+  {
+   "lambda_m": 0.00032,
+   "alpha_star": -0.00624,
+   "sigma_alpha": 0.0123,
+   "alpha95_plus": 0.0157,
+   "alpha95_minus": -0.0276,
+   "alpha95_abs": 0.0275,
+   "chi2": 274.74
+  },
+  {
+   "lambda_m": 0.00035,
+   "alpha_star": -0.00661,
+   "sigma_alpha": 0.0119,
+   "alpha95_plus": 0.0148,
+   "alpha95_minus": -0.0275,
+   "alpha95_abs": 0.0271,
+   "chi2": 274.69
+  },
+  {
+   "lambda_m": 0.0004,
+   "alpha_star": -0.00701,
+   "sigma_alpha": 0.0114,
+   "alpha95_plus": 0.0137,
+   "alpha95_minus": -0.0273,
+   "alpha95_abs": 0.0265,
+   "chi2": 274.62
+  },
+  {
+   "lambda_m": 0.00045000000000000004,
+   "alpha_star": -0.00723,
+   "sigma_alpha": 0.011,
+   "alpha95_plus": 0.0129,
+   "alpha95_minus": -0.0269,
+   "alpha95_abs": 0.026,
+   "chi2": 274.57
+  },
+  {
+   "lambda_m": 0.0005,
+   "alpha_star": -0.00731,
+   "sigma_alpha": 0.0107,
+   "alpha95_plus": 0.0123,
+   "alpha95_minus": -0.0265,
+   "alpha95_abs": 0.0254,
+   "chi2": 274.53
+  },
+  {
+   "lambda_m": 0.0005600000000000001,
+   "alpha_star": -0.00728,
+   "sigma_alpha": 0.0103,
+   "alpha95_plus": 0.0117,
+   "alpha95_minus": -0.0259,
+   "alpha95_abs": 0.0247,
+   "chi2": 274.49
+  },
+  {
+   "lambda_m": 0.00063,
+   "alpha_star": -0.00713,
+   "sigma_alpha": 0.00982,
+   "alpha95_plus": 0.0111,
+   "alpha95_minus": -0.025,
+   "alpha95_abs": 0.0238,
+   "chi2": 274.47
+  },
+  {
+   "lambda_m": 0.00071,
+   "alpha_star": -0.00685,
+   "sigma_alpha": 0.00936,
+   "alpha95_plus": 0.0105,
+   "alpha95_minus": -0.0239,
+   "alpha95_abs": 0.0227,
+   "chi2": 274.46
+  },
+  {
+   "lambda_m": 0.00079,
+   "alpha_star": -0.00653,
+   "sigma_alpha": 0.00893,
+   "alpha95_plus": 0.01,
+   "alpha95_minus": -0.0228,
+   "alpha95_abs": 0.0217,
+   "chi2": 274.46
+  },
+  {
+   "lambda_m": 0.0008900000000000001,
+   "alpha_star": -0.00612,
+   "sigma_alpha": 0.00845,
+   "alpha95_plus": 0.00953,
+   "alpha95_minus": -0.0215,
+   "alpha95_abs": 0.0205,
+   "chi2": 274.47
+  },
+  {
+   "lambda_m": 0.001,
+   "alpha_star": -0.00569,
+   "sigma_alpha": 0.00796,
+   "alpha95_plus": 0.00903,
+   "alpha95_minus": -0.0201,
+   "alpha95_abs": 0.0192,
+   "chi2": 274.49
+  },
+  {
+   "lambda_m": 0.0011,
+   "alpha_star": -0.00534,
+   "sigma_alpha": 0.00763,
+   "alpha95_plus": 0.00872,
+   "alpha95_minus": -0.0192,
+   "alpha95_abs": 0.0183,
+   "chi2": 274.5
+  },
+  {
+   "lambda_m": 0.0013000000000000002,
+   "alpha_star": -0.00478,
+   "sigma_alpha": 0.00706,
+   "alpha95_plus": 0.00816,
+   "alpha95_minus": -0.0175,
+   "alpha95_abs": 0.0168,
+   "chi2": 274.53
+  },
+  {
+   "lambda_m": 0.0014,
+   "alpha_star": -0.00456,
+   "sigma_alpha": 0.00683,
+   "alpha95_plus": 0.00795,
+   "alpha95_minus": -0.0169,
+   "alpha95_abs": 0.0162,
+   "chi2": 274.55
+  },
+  {
+   "lambda_m": 0.0016,
+   "alpha_star": -0.00421,
+   "sigma_alpha": 0.00648,
+   "alpha95_plus": 0.0076,
+   "alpha95_minus": -0.0158,
+   "alpha95_abs": 0.0152,
+   "chi2": 274.57
+  },
+  {
+   "lambda_m": 0.0018000000000000002,
+   "alpha_star": -0.00395,
+   "sigma_alpha": 0.00621,
+   "alpha95_plus": 0.00734,
+   "alpha95_minus": -0.015,
+   "alpha95_abs": 0.0145,
+   "chi2": 274.59
+  },
+  {
+   "lambda_m": 0.002,
+   "alpha_star": -0.00375,
+   "sigma_alpha": 0.00599,
+   "alpha95_plus": 0.00712,
+   "alpha95_minus": -0.0144,
+   "alpha95_abs": 0.014,
+   "chi2": 274.6
+  },
+  {
+   "lambda_m": 0.0022,
+   "alpha_star": -0.0036,
+   "sigma_alpha": 0.00585,
+   "alpha95_plus": 0.00699,
+   "alpha95_minus": -0.014,
+   "alpha95_abs": 0.0136,
+   "chi2": 274.61
+  },
+  {
+   "lambda_m": 0.0025,
+   "alpha_star": -0.00344,
+   "sigma_alpha": 0.00567,
+   "alpha95_plus": 0.00682,
+   "alpha95_minus": -0.0135,
+   "alpha95_abs": 0.0131,
+   "chi2": 274.63
+  },
+  {
+   "lambda_m": 0.0028,
+   "alpha_star": -0.00332,
+   "sigma_alpha": 0.00555,
+   "alpha95_plus": 0.00669,
+   "alpha95_minus": -0.0132,
+   "alpha95_abs": 0.0128,
+   "chi2": 274.64
+  },
+  {
+   "lambda_m": 0.0032,
+   "alpha_star": -0.0032,
+   "sigma_alpha": 0.00543,
+   "alpha95_plus": 0.00657,
+   "alpha95_minus": -0.0128,
+   "alpha95_abs": 0.0125,
+   "chi2": 274.64
+  },
+  {
+   "lambda_m": 0.0035,
+   "alpha_star": -0.00314,
+   "sigma_alpha": 0.00536,
+   "alpha95_plus": 0.00651,
+   "alpha95_minus": -0.0126,
+   "alpha95_abs": 0.0123,
+   "chi2": 274.65
+  },
+  {
+   "lambda_m": 0.004,
+   "alpha_star": -0.00307,
+   "sigma_alpha": 0.00526,
+   "alpha95_plus": 0.0064,
+   "alpha95_minus": -0.0124,
+   "alpha95_abs": 0.0121,
+   "chi2": 274.65
+  },
+  {
+   "lambda_m": 0.0045000000000000005,
+   "alpha_star": -0.00303,
+   "sigma_alpha": 0.00523,
+   "alpha95_plus": 0.00637,
+   "alpha95_minus": -0.0123,
+   "alpha95_abs": 0.012,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.005,
+   "alpha_star": -0.00299,
+   "sigma_alpha": 0.00517,
+   "alpha95_plus": 0.0063,
+   "alpha95_minus": -0.0121,
+   "alpha95_abs": 0.0118,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.0056,
+   "alpha_star": -0.00295,
+   "sigma_alpha": 0.00515,
+   "alpha95_plus": 0.0063,
+   "alpha95_minus": -0.012,
+   "alpha95_abs": 0.0118,
+   "chi2": 274.66
+  },
+  {
+   "lambda_m": 0.0063,
+   "alpha_star": -0.00293,
+   "sigma_alpha": 0.00512,
+   "alpha95_plus": 0.00627,
+   "alpha95_minus": -0.012,
+   "alpha95_abs": 0.0117,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0070999999999999995,
+   "alpha_star": -0.0029,
+   "sigma_alpha": 0.0051,
+   "alpha95_plus": 0.00625,
+   "alpha95_minus": -0.0119,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0079,
+   "alpha_star": -0.00289,
+   "sigma_alpha": 0.00508,
+   "alpha95_plus": 0.00623,
+   "alpha95_minus": -0.0119,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  },
+  {
+   "lambda_m": 0.0089,
+   "alpha_star": -0.00288,
+   "sigma_alpha": 0.00507,
+   "alpha95_plus": 0.00621,
+   "alpha95_minus": -0.0118,
+   "alpha95_abs": 0.0116,
+   "chi2": 274.67
+  }
+ ]
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

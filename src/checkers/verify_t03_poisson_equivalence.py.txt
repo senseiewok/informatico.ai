@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+"""What Sets the Slope
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t03_poisson_equivalence.py                    compare the article's numbers with numbers computed here
+    python verify_t03_poisson_equivalence.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t03_poisson_equivalence.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t03/verify_t03_poisson_equivalence.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.03 (What Sets the Slope).
+Canonical URL: https://informatico.ai/timegravity/t03/
+Central number: the weak-field Einstein equation reduced to Poisson's equation, solved on a 2,000-point radial grid
+for an Earth-mass uniform sphere, recovers Φ = −GM/r outside the body within 2e-3 relative and Φ(0) = −3GM/2R at the
+centre; two bodies of different composition released together separate by less than 1e-12 m after one second
+(η = 0). Planted defect: a composition-dependent fall (η = 1e-3) separates them by about 5 mm; `--planted-defect`
+must exit non-zero with FAIL on stderr.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import math
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+G0 = 9.80665             # m/s², standard gravity
+
+# T.02 constants (IERS 2010 / GPS ICD values; the uncertainty budget below says how much each matters)
+GM_EARTH = 3.986004418e14     # m³ s⁻², IERS 2010 (geocentric, including atmosphere)
+
+R_EARTH = 6378137.0           # m, equatorial radius (ground clock placed on the equator)
+
+# T.03 constants
+G_NEWTON = 6.67430e-11        # m³ kg⁻¹ s⁻², CODATA 2018
+
+POISSON_REL_TOL = 2e-3        # grid solution against GM/r outside the body
+
+EP_SEP_TOL = 1e-12            # m, allowed separation of two bodies released together (η = 0)
+
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# T.03 — what sets the slope: Poisson on a grid, and two bodies released together
+# ----------------------------------------------------------------------------------------------------------------
+def poisson_radial(mass: float, radius: float, r_max: float, n: int = 2000) -> dict:
+    """Solve (1/r²) d/dr (r² dΦ/dr) = 4πGρ for a uniform sphere on a radial grid (Thomas algorithm).
+
+    Boundary conditions: dΦ/dr = 0 at r = 0 (regularity) and Φ(r_max) = −GM/r_max (the exterior solution the
+    field equation must reproduce). Returns the grid, Φ, g = −dΦ/dr and the worst relative error against the
+    analytic exterior −GM/r for r > radius.
+    """
+    h = r_max / n
+    rho = mass / (4.0 / 3.0 * math.pi * radius**3)
+    r = [i * h for i in range(n + 1)]
+    # Conservative finite-volume form: (r_{i+1/2}² (Φ_{i+1}-Φ_i) − r_{i-1/2}² (Φ_i-Φ_{i-1})) / (h² r_i²) = 4πGρ_i
+    a = [0.0] * (n + 1)
+    b = [0.0] * (n + 1)
+    cc = [0.0] * (n + 1)
+    d = [0.0] * (n + 1)
+    def cell_density(ri: float) -> float:
+        """Volume-weighted density of the shell [ri−h/2, ri+h/2]: exact at the surface cell, so no half-cell of mass is invented."""
+        lo, hi = max(0.0, ri - 0.5 * h), ri + 0.5 * h
+        inside_hi = min(hi, radius)
+        if inside_hi <= lo:
+            return 0.0
+        return rho * (inside_hi**3 - lo**3) / (hi**3 - lo**3)
+
+    for i in range(1, n):
+        rm = (r[i] - 0.5 * h) ** 2
+        rp = (r[i] + 0.5 * h) ** 2
+        a[i] = rm / (h * h * r[i] ** 2)
+        cc[i] = rp / (h * h * r[i] ** 2)
+        b[i] = -(a[i] + cc[i])
+        d[i] = 4.0 * math.pi * G_NEWTON * cell_density(r[i])
+    # i = 0: regularity, Φ_1 − Φ_0 = 0 to second order (dΦ/dr = 0); use the half-cell balance: 3(Φ_1-Φ_0)/h² = 4πGρ_0
+    b[0], cc[0], d[0] = -3.0 / (h * h), 3.0 / (h * h), 4.0 * math.pi * G_NEWTON * rho
+    b[n], a[n], d[n] = 1.0, 0.0, -G_NEWTON * mass / r_max
+    # Thomas algorithm
+    cp = [0.0] * (n + 1)
+    dp = [0.0] * (n + 1)
+    cp[0] = cc[0] / b[0]
+    dp[0] = d[0] / b[0]
+    for i in range(1, n + 1):
+        den = b[i] - a[i] * cp[i - 1]
+        cp[i] = cc[i] / den if i < n else 0.0
+        dp[i] = (d[i] - a[i] * dp[i - 1]) / den
+    phi = [0.0] * (n + 1)
+    phi[n] = dp[n]
+    for i in range(n - 1, -1, -1):
+        phi[i] = dp[i] - cp[i] * phi[i + 1]
+    g = [0.0] * (n + 1)  # |g| = dΦ/dr (inward pull, reported as a positive magnitude)
+    for i in range(1, n):
+        g[i] = (phi[i + 1] - phi[i - 1]) / (2.0 * h)
+    g[n] = (phi[n] - phi[n - 1]) / h
+    worst = 0.0
+    for i in range(n + 1):
+        if r[i] > 1.05 * radius:
+            worst = max(worst, abs(phi[i] + G_NEWTON * mass / r[i]) / (G_NEWTON * mass / r[i]))
+    # Exterior acceleration against GM/r² at the surface and at 2R
+    i_s = min(n, int(round(1.1 * radius / h)))
+    g_s = g[i_s]
+    g_ref = G_NEWTON * mass / r[i_s] ** 2
+    return {"r": r, "phi": phi, "g": g, "rho": rho, "worst_rel_err_exterior": worst,
+            "g_surface_rel_err": abs(g_s - g_ref) / g_ref, "phi_center": phi[0],
+            "phi_center_analytic": -1.5 * G_NEWTON * mass / radius}
+
+
+
+def fall_two_bodies(eta: float = 0.0, g: float = G0, T: float = 1.0) -> dict:
+    """Two bodies released together; η is the Eötvös parameter 2(a₁ − a₂)/(a₁ + a₂). Separation after T seconds."""
+    a1 = g * (1.0 + 0.5 * eta)
+    a2 = g * (1.0 - 0.5 * eta)
+    z1 = -0.5 * a1 * T * T
+    z2 = -0.5 * a2 * T * T
+    return {"a1": a1, "a2": a2, "z1": z1, "z2": z2, "separation_m": abs(z1 - z2)}
+
+
+
+def check_poisson_ep(planted_defect: bool = False, n: int = 2000) -> dict:
+    """The T.03 verifier: the grid solution recovers GM/r outside the sphere; two compositions fall together."""
+    # Earth-like numbers: a uniform sphere with Earth's mass and radius, grid out to 4 R.
+    mass = GM_EARTH / G_NEWTON
+    sol = poisson_radial(mass, R_EARTH, 4.0 * R_EARTH, n)
+    poisson_ok = sol["worst_rel_err_exterior"] < POISSON_REL_TOL and sol["g_surface_rel_err"] < POISSON_REL_TOL
+    center_ok = abs(sol["phi_center"] - sol["phi_center_analytic"]) / abs(sol["phi_center_analytic"]) < POISSON_REL_TOL
+    eta = 1e-3 if planted_defect else 0.0
+    fall = fall_two_bodies(eta)
+    ep_ok = fall["separation_m"] < EP_SEP_TOL
+    planted = fall_two_bodies(1e-3)
+    flip_rejected = not (planted["separation_m"] < EP_SEP_TOL)
+    g_surface = G_NEWTON * mass / R_EARTH**2
+    return {
+        "poisson_worst_rel_err_exterior": sol["worst_rel_err_exterior"],
+        "poisson_g_surface_rel_err": sol["g_surface_rel_err"],
+        "phi_center_rel_err": abs(sol["phi_center"] - sol["phi_center_analytic"]) / abs(sol["phi_center_analytic"]),
+        "g_surface_m_s2": g_surface,
+        "separation_m": fall["separation_m"],
+        "planted_separation_m": planted["separation_m"],
+        "poisson_ok": poisson_ok, "center_ok": center_ok, "ep_ok": ep_ok, "flip_rejected": flip_rejected,
+        "ok": poisson_ok and center_ok and ep_ok and flip_rejected,
+    }
+
+# ---- from skills/timegravity/t03/verify_t03_poisson_equivalence.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t03/verify_t03_poisson_equivalence.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t03" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t03_reference.json").read_text(encoding="utf-8"))
+    assert ref["poisson_worst_rel_err_exterior"] < POISSON_REL_TOL, "reference Poisson solution off"
+    assert ref["two_bodies_eta_0_separation_m"] < EP_SEP_TOL, "reference two-body fall separates"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = check_poisson_ep(planted_defect=planted)
+        assert res["poisson_ok"], f"grid solution misses GM/r outside the body: worst rel err {res['poisson_worst_rel_err_exterior']:.2e}"
+        assert res["center_ok"], f"central potential misses -3GM/2R: rel err {res['phi_center_rel_err']:.2e}"
+        assert res["ep_ok"], (
+            f"two compositions released together separated by {res['separation_m']:.3e} m after 1 s "
+            f"(> {EP_SEP_TOL:g}); a composition-dependent fall violates the equivalence principle"
+        )
+        assert res["flip_rejected"], "planted composition-dependent fall was accepted"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.03", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.03",
+        "canonical_url": "https://informatico.ai/timegravity/t03/",
+        "central_number": {"poisson_worst_rel_err_exterior": res["poisson_worst_rel_err_exterior"],
+                           "poisson_g_surface_rel_err": res["poisson_g_surface_rel_err"],
+                           "phi_center_rel_err": res["phi_center_rel_err"],
+                           "g_surface_m_s2": res["g_surface_m_s2"],
+                           "two_body_separation_m": res["separation_m"], "rel_tol": POISSON_REL_TOL},
+        "geometry_checks": {
+            "poisson_recovers_GM_over_r": "PASS",
+            "equivalence_principle_eta_0": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+            "planted_separation_m": res["planted_separation_m"],
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'What Sets the Slope'
+PAGE = 'https://informatico.ai/timegravity/t03/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('surface acceleration (m/s²)', '9.798', 'central_number.g_surface_m_s2', '{:.3f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t03/files/manifest.json': """\
+{
+  "folio_id": "T.03",
+  "generator": "skills/timegravity/t03/make_t03.py",
+  "verifier": "skills/timegravity/t03/verify_t03_poisson_equivalence.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t03_reference.json",
+      "bytes": 3889,
+      "sha256": "576054d0982294a88aeec4a37b4aa54ebf6318e3ead7318dbb57ef656e00023c"
+    }
+  ]
+}
+""",
+    'src/timegravity/t03/files/t03_reference.json': """\
+{
+  "folio_id": "T.03",
+  "title": "What Sets the Slope",
+  "equation": "nabla^2 Phi = 4 pi G rho (weak-field, static limit of G_00 = 8 pi G T_00 / c^4)",
+  "constants": {
+    "G_m3_kg_s2": 6.6743e-11,
+    "GM_m3_s2": 398600441800000.0,
+    "R_m": 6378137.0,
+    "mass_kg": 5.97216849407e+24,
+    "grid_points": 2000,
+    "r_max_over_R": 4.0
+  },
+  "tolerances": {
+    "poisson_rel_tol": 0.002,
+    "ep_separation_tol_m": 1e-12
+  },
+  "poisson_worst_rel_err_exterior": 1.03123972409e-06,
+  "poisson_g_surface_rel_err": 1.48134100843e-06,
+  "phi_center_over_GM_R": -1.49999567806,
+  "phi_center_analytic_over_GM_R": -1.5,
+  "samples_r_over_R__phi_over_GM_R__g_over_GM_R2": [
+    [
+      0.0,
+      -1.49999567806,
+      0.0
+    ],
+    [
+      0.1,
+      -1.49499663881,
+      0.0999901990603
+    ],
+    [
+      0.2,
+      -1.47999732194,
+      0.199995049879
+    ],
+    [
+      0.3,
+      -1.45499772407,
+      0.299996688853
+    ],
+    [
+      0.4,
+      -1.41999801009,
+      0.399997512485
+    ],
+    [
+      0.5,
+      -1.37499823223,
+      0.499998007992
+    ],
+    [
+      0.6,
+      -1.31999841388,
+      0.599998338885
+    ],
+    [
+      0.7,
+      -1.25499856756,
+      0.699998575507
+    ],
+    [
+      0.8,
+      -1.17999870073,
+      0.799998753123
+    ],
+    [
+      0.9,
+      -1.09499881824,
+      0.899998891357
+    ],
+    [
+      1.0,
+      -0.999998923377,
+      0.998500500501
+    ],
+    [
+      1.1,
+      -0.90909000609,
+      0.826447505241
+    ],
+    [
+      1.2,
+      -0.833332563475,
+      0.694445198149
+    ],
+    [
+      1.3,
+      -0.769230104526,
+      0.591716436183
+    ],
+    [
+      1.4,
+      -0.714285134661,
+      0.510204353374
+    ],
+    [
+      1.5,
+      -0.666666157277,
+      0.444444593482
+    ],
+    [
+      1.6,
+      -0.624999549579,
+      0.39062506792
+    ],
+    [
+      1.7,
+      -0.588234893921,
+      0.346020775108
+    ],
+    [
+      1.8,
+      -0.555555198664,
+      0.308641953064
+    ],
+    [
+      1.9,
+      -0.526315470321,
+      0.277008263996
+    ],
+    [
+      2.0,
+      -0.499999714042,
+      0.249999938
+    ],
+    [
+      2.1,
+      -0.476190219668,
+      0.226757297568
+    ],
+    [
+      2.2,
+      -0.454545224313,
+      0.206611492115
+    ],
+    [
+      2.3,
+      -0.434782402095,
+      0.18903583537
+    ],
+    [
+      2.4,
+      -0.416666481429,
+      0.17361102827
+    ],
+    [
+      2.5,
+      -0.399999834175,
+      0.15999991712
+    ],
+    [
+      2.6,
+      -0.384615236513,
+      0.147928912099
+    ],
+    [
+      2.7,
+      -0.370370238514,
+      0.137174130799
+    ],
+    [
+      2.8,
+      -0.357142740238,
+      0.12755094192
+    ],
+    [
+      2.9,
+      -0.34482748311,
+      0.118905987957
+    ],
+    [
+      3.0,
+      -0.33333324303,
+      0.111111037259
+    ],
+    [
+      3.1,
+      -0.322580566745,
+      0.104058201267
+    ],
+    [
+      3.2,
+      -0.312499932661,
+      0.0976561811495
+    ],
+    [
+      3.3,
+      -0.303030246039,
+      0.0918272982079
+    ],
+    [
+      3.4,
+      -0.294117599757,
+      0.0865051264289
+    ],
+    [
+      3.5,
+      -0.285714247505,
+      0.0816325915837
+    ],
+    [
+      3.6,
+      -0.277777748119,
+      0.0771604346824
+    ],
+    [
+      3.7,
+      -0.270270248668,
+      0.0730459620993
+    ],
+    [
+      3.8,
+      -0.263157880739,
+      0.0692520228364
+    ],
+    [
+      3.9,
+      -0.256410249602,
+      0.0657461669455
+    ],
+    [
+      4.0,
+      -0.25,
+      0.0625311993166
+    ]
+  ],
+  "two_bodies_eta_0_separation_m": 0.0,
+  "two_bodies_eta_1e-3_separation_m": 0.004903325,
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

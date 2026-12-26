@@ -18,7 +18,6 @@ if str(ROOT / "tools") not in sys.path:
 
 from folios.engineering import e14  # noqa: E402
 from folios.headlines import HEADLINES  # noqa: E402
-from folios.learning_tools_engineering import LEARNING_TOOLS_ENGINEERING  # noqa: E402
 
 E14_PY = ROOT / "tools" / "folios" / "engineering" / "e14.py"
 VERIFIER = ROOT / "skills" / "engineering" / "e14" / "verify_e14_unsaturated_suction.py"
@@ -284,13 +283,6 @@ class E14ImproveParityTests(unittest.TestCase):
         ):
             self.assertIn(token, pg_body)
         self.assertNotIn("innerHTML", pg_body)
-
-        poe = LEARNING_TOOLS_ENGINEERING["e14"]["poe"]
-        self.assertIn("Monsoon Rain", poe["try_cta_en"])
-        self.assertIn("Deep Lab", poe["try_cta_en"])
-        self.assertNotIn("slider to 2.0 kPa in the playground", poe["try_cta_en"])
-        self.assertIn("Lluvia Monzónica", poe["try_cta_es"])
-        self.assertIn("Laboratorio Profundo", poe["try_cta_es"])
 
         node = shutil.which("node")
         if not node:

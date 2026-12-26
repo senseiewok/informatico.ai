@@ -1,0 +1,412 @@
+#!/usr/bin/env python3
+"""Gravity as a Slope in the Rate of Time
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t01_time_slope_geodesic.py                    compare the article's numbers with numbers computed here
+    python verify_t01_time_slope_geodesic.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t01_time_slope_geodesic.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t01/verify_t01_time_slope_geodesic.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.01 (Gravity as a Slope in the Rate of Time).
+Canonical URL: https://informatico.ai/timegravity/t01/
+Central number: a body released at rest in ds² = −A(z)c²dt² + dz², A(z) = 1 + 2gz/c², falls at a = −g with no force
+term; recomputed by RK4 and required within 1e-6 relative. Knockout: flatten A'(z) to zero and nothing falls (|a| < 1e-12).
+Planted defect: a sign flip of A'(z) makes the body rise; the check must reject it. `--planted-defect` runs the flipped
+slope as if it were the real one and must exit non-zero with FAIL on stderr.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+C = 299792458.0          # m/s, exact
+
+G0 = 9.80665             # m/s², standard gravity
+
+T_PROPER = 1.0           # s of proper time integrated (T.01)
+
+N_STEPS = 20000
+
+REL_TOL = 1e-6           # |a + g| / g
+
+FLAT_TOL = 1e-12         # |a| with the gradient flattened
+
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# T.01 — fall from a slope in the rate of time
+# ----------------------------------------------------------------------------------------------------------------
+def integrate(slope_on: bool = True, sign: float = +1.0, g: float = G0, T: float = T_PROPER, n: int = N_STEPS,
+              sample_every: int = 0) -> dict:
+    """RK4 integration from rest. Returns the effective acceleration 2 z(T) / T² and optional samples."""
+    Ap = (2.0 * g / C**2) * sign if slope_on else 0.0
+    z, t, dz, dt = 0.0, 0.0, 0.0, 1.0  # dt/dτ = 1/√A(0) = 1
+    h = T / n
+    samples: list[tuple[float, float, float]] = []
+
+    def acc(z_: float, dz_: float, dt_: float) -> tuple[float, float]:
+        A = 1.0 + Ap * z_
+        return -(Ap / 2.0) * (C * dt_) ** 2, -(Ap / A) * dt_ * dz_
+
+    for i in range(n):
+        if sample_every and i % sample_every == 0:
+            samples.append((i * h, t, z))
+        ddz1, ddt1 = acc(z, dz, dt)
+        z2, dz2, dt2 = z + 0.5 * h * dz, dz + 0.5 * h * ddz1, dt + 0.5 * h * ddt1
+        ddz2, ddt2 = acc(z2, dz2, dt2)
+        z3, dz3, dt3 = z + 0.5 * h * dz2, dz + 0.5 * h * ddz2, dt + 0.5 * h * ddt2
+        ddz3, ddt3 = acc(z3, dz3, dt3)
+        z4, dz4, dt4 = z + h * dz3, dz + h * ddz3, dt + h * ddt3
+        ddz4, ddt4 = acc(z4, dz4, dt4)
+        z += h * (dz + 2 * dz2 + 2 * dz3 + dz4) / 6
+        dz += h * (ddz1 + 2 * ddz2 + 2 * ddz3 + ddz4) / 6
+        dt += h * (ddt1 + 2 * ddt2 + 2 * ddt3 + ddt4) / 6
+        t += h * (dt + 2 * dt2 + 2 * dt3 + dt4) / 6
+    if sample_every:
+        samples.append((T, t, z))
+    return {"a_eff": 2.0 * z / T**2, "z_T": z, "t_T": t, "slope_Ap": Ap, "samples": samples}
+
+
+
+def run_checks(g: float = G0, T: float = T_PROPER, n: int = N_STEPS, planted_defect: bool = False) -> dict:
+    """The T.01 verifier's three checks. With planted_defect the 'real' run uses a flipped slope and must fail."""
+    main = integrate(True, -1.0 if planted_defect else +1.0, g, T, n)
+    flat = integrate(False, +1.0, g, T, n)
+    flip = integrate(True, -1.0, g, T, n)
+    a, a_flat, a_flip = main["a_eff"], flat["a_eff"], flip["a_eff"]
+    falls_at_g = abs(a + g) / g < REL_TOL
+    knockout_still = abs(a_flat) < FLAT_TOL
+    flip_rejected = not (abs(a_flip + g) / g < REL_TOL)
+    return {
+        "a_eff": a,
+        "a_flat": a_flat,
+        "a_flip": a_flip,
+        "rel_err": abs(a + g) / g,
+        "falls_at_g": falls_at_g,
+        "knockout_still": knockout_still,
+        "flip_rejected": flip_rejected,
+        "ok": falls_at_g and knockout_still and flip_rejected,
+    }
+
+# ---- from skills/timegravity/t01/verify_t01_time_slope_geodesic.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t01/verify_t01_time_slope_geodesic.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t01" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    """The committed reference artefact must match its manifest and the kernel's own numbers."""
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count {len(raw)} != manifest {entry['bytes']}"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t01_reference.json").read_text(encoding="utf-8"))
+    assert abs(ref["a_eff_m_per_s2"] + G0) / G0 < REL_TOL, "reference a_eff does not fall at g"
+    assert abs(ref["a_flat_m_per_s2"]) < FLAT_TOL, "reference a_flat is not zero"
+    assert ref["a_flip_m_per_s2"] > 0, "reference a_flip should rise"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = run_checks(planted_defect=planted)
+        assert res["falls_at_g"], (
+            f"a = {res['a_eff']:+.9f} m/s^2 is not -g within {REL_TOL:g} relative (rel err {res['rel_err']:.3e}); "
+            "a flipped slope makes the body rise"
+        )
+        assert res["knockout_still"], f"flattened gradient still moves the body: a = {res['a_flat']:.3e}"
+        assert res["flip_rejected"], "sign-flip defect was accepted"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.01", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.01",
+        "canonical_url": "https://informatico.ai/timegravity/t01/",
+        "central_number": {"a_eff_m_per_s2": res["a_eff"], "g_m_per_s2": G0, "rel_err": res["rel_err"], "rel_tol": REL_TOL},
+        "geometry_checks": {
+            "falls_at_g_no_force_term": "PASS",
+            "flattened_gradient_nothing_falls": "PASS",
+            "a_flat_m_per_s2": res["a_flat"],
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+            "a_flip_m_per_s2": res["a_flip"],
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Gravity as a Slope in the Rate of Time'
+PAGE = 'https://informatico.ai/timegravity/t01/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('acceleration from the slope of time (m/s²)', '-9.80665', 'central_number.a_eff_m_per_s2', '{:.5f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t01/files/manifest.json': """\
+{
+  "folio_id": "T.01",
+  "generator": "skills/timegravity/t01/make_t01.py",
+  "verifier": "skills/timegravity/t01/verify_t01_time_slope_geodesic.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t01_reference.json",
+      "bytes": 2045,
+      "sha256": "f2092ef10695281dac99fb721f8ab41f2c4e74f92ddb90343398b78da337ba02"
+    }
+  ]
+}
+""",
+    'src/timegravity/t01/files/t01_reference.json': """\
+{
+  "folio_id": "T.01",
+  "title": "Gravity as a Slope in the Rate of Time",
+  "metric": "ds^2 = -A(z) c^2 dt^2 + dz^2, A(z) = 1 + 2 g z / c^2 (only g_tt varies with height; no force term)",
+  "constants": {
+    "c_m_per_s": 299792458.0,
+    "g_m_per_s2": 9.80665,
+    "T_proper_s": 1.0,
+    "rk4_steps": 20000
+  },
+  "tolerances": {
+    "rel_tol_a_vs_g": 1e-06,
+    "flat_abs_tol": 1e-12
+  },
+  "slope_Ap_per_m": 2.18227393444e-16,
+  "a_eff_m_per_s2": -9.80665,
+  "a_flat_m_per_s2": 0.0,
+  "a_flip_m_per_s2": 9.80665,
+  "samples_tau_t_z": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.05,
+      0.05,
+      -0.0122583125
+    ],
+    [
+      0.1,
+      0.1,
+      -0.04903325
+    ],
+    [
+      0.15,
+      0.15,
+      -0.1103248125
+    ],
+    [
+      0.2,
+      0.2,
+      -0.196133
+    ],
+    [
+      0.25,
+      0.25,
+      -0.3064578125
+    ],
+    [
+      0.3,
+      0.3,
+      -0.44129925
+    ],
+    [
+      0.35,
+      0.35,
+      -0.6006573125
+    ],
+    [
+      0.4,
+      0.4,
+      -0.784532
+    ],
+    [
+      0.45,
+      0.45,
+      -0.9929233125
+    ],
+    [
+      0.5,
+      0.5,
+      -1.22583125
+    ],
+    [
+      0.55,
+      0.55,
+      -1.4832558125
+    ],
+    [
+      0.6,
+      0.6,
+      -1.765197
+    ],
+    [
+      0.65,
+      0.65,
+      -2.0716548125
+    ],
+    [
+      0.7,
+      0.7,
+      -2.40262925
+    ],
+    [
+      0.75,
+      0.75,
+      -2.7581203125
+    ],
+    [
+      0.8,
+      0.8,
+      -3.138128
+    ],
+    [
+      0.85,
+      0.85,
+      -3.5426523125
+    ],
+    [
+      0.9,
+      0.9,
+      -3.97169325
+    ],
+    [
+      0.95,
+      0.95,
+      -4.4252508125
+    ],
+    [
+      1.0,
+      1.0,
+      -4.903325
+    ]
+  ],
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

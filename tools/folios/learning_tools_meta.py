@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Law 25: Cognitive-Science Learning Architecture metadata for Informatico.ai.
+"""Reading tools of each article (Law 25): the word list a reader can open, in English and Mexican Spanish.
 
-Backed by primary, Scite-verified cognitive psychology & education science:
-- Narrative science communication: Dahlstrom 2014 PNAS (DOI 10.1073/pnas.1320645111)
-- Concreteness fading: Fyfe, McNeil, Son & Goldstone 2014 (DOI 10.1007/s10648-014-9249-3)
-- Pre-testing / POE prediction: Richland, Kornell & Kao 2009 (DOI 10.1037/a0016736)
-- ICAP framework: Chi & Wylie 2014 (DOI 10.1080/00461520.2014.965823)
-- Retrieval practice & self-explanation: Roediger & Karpicke 2006 (DOI 10.1111/j.1467-9280.2006.01693.x),
-  Chi et al. 1994 (DOI 10.1207/s15516709cog1803_3), Dunlosky et al. 2013 (DOI 10.1177/1529100612453266)
-- Anti-myth guardrail (debunking VARK learning styles): Pashler et al. 2009 (DOI 10.1111/j.1539-6053.2009.01038.x)
-
-All Spanish (`es`) prompts strictly use natural Mexico City `tú`-form Spanish (`es-MX`).
+There are no quizzes. Pages listed in `NO_WORD_LIST` have no list of their own and print none.
 """
 from __future__ import annotations
 
@@ -147,7 +138,3 @@ LEARNING_TOOLS_META.update(LEARNING_TOOLS_REMAINING)
 
 LAW25_PILOT_SLUGS: frozenset[str] = frozenset(LEARNING_TOOLS_META.keys())
 
-
-def has_cards(slug: str) -> bool:
-    """True when the page has a prediction card, glossary, checks and worked example written for it."""
-    return "poe" in LEARNING_TOOLS_META.get(slug, {})

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""The reading page (Law 25): play before proof, no quizzes, word lists only where written, one real next-article link."""
+from __future__ import annotations
+
+import html
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src"
+sys.path.insert(0, str(ROOT / "tools"))
+
+from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
+from folios.learning_tools_meta import LEARNING_TOOLS_META  # noqa: E402
+from folios.learning_tools_remaining import NO_WORD_LIST  # noqa: E402
+from folios.magazine_css import MAGAZINE_CSS  # noqa: E402
+from folios.next_card import first_sentence, next_nav  # noqa: E402
+
+QUIZ = re.compile(
+    r"data-(?:lt-(?:poe|checks|worked)|cs-predict|tg-predict)|tp-essay-predict|tp-lt-(?:poe|checks|worked|choice|verdict|study|leitner)"
+    r"|tg-predict|initPredict|Predict before you|Predice antes de", re.I)
+USTED = re.compile(r"\b(usted|ustedes|vosotros|vuestro|vuestra|ordenador|fichero|grifo)\b", re.I)
+SECTIONS = {"e": "engineering", "a": "architecture", "p": "physics", "m": "math", "b": "bounties", "x": "toolchain"}
+TOY_FIRST = {"e18"}
+
+
+def quiz_marks(text: str) -> list[str]:
+    return sorted({m.group(0) for m in QUIZ.finditer(text)})
+
+
+def order_errors(text: str, slug: str) -> list[str]:
+    """The drawing, then the toy, then the words, then the proof, then the data lab."""
+    marks = ["tp-distill-figure", f'data-playground-slug="{slug}"', f'data-lt-gloss="{slug}"', "tp-proof-spine",
+             f'id="act3-heading-{slug}"', f'data-deep-lab-slug="{slug}"']
+    if slug in TOY_FIRST:
+        marks[0], marks[1] = marks[1], marks[0]
+    at = [text.find(m) for m in marks]
+    return [f"missing {m}" for m, i in zip(marks, at) if i < 0] + [
+        f"{marks[i]} must come before {marks[i + 1]}" for i in range(len(marks) - 1) if at[i] > at[i + 1] >= 0]
+
+
+class ReadingPageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.pages = {p.relative_to(SRC).as_posix(): p.read_text(encoding="utf-8") for p in SRC.rglob("index.html")}
+        cls.articles = {k: v for k, v in cls.pages.items() if 'class="tp-next"' in v}
+
+    def test_no_quiz_is_left_anywhere(self) -> None:
+        self.assertEqual({k: q for k, v in self.pages.items() if (q := quiz_marks(v))}, {})
+        for path in [*SRC.glob("*.css"), *(SRC / "modules").glob("*.mjs"), *(ROOT / "skills").rglob("SKILL.md")]:
+            self.assertEqual(quiz_marks(path.read_text(encoding="utf-8")), [], path)
+        for slug, entry in LEARNING_TOOLS_META.items():
+            self.assertLessEqual(set(entry), {"slug", "folio_id", "glossary"}, slug)
+        self.assertTrue(quiz_marks('<section data-lt-poe="e01">'))  # the check can fail
+
+    def test_word_lists_are_the_pages_own_and_name_the_right_article(self) -> None:
+        self.assertLessEqual(len(NO_WORD_LIST), 35)  # may only go down
+        for slug, entry in LEARNING_TOOLS_META.items():
+            if slug in NO_WORD_LIST:
+                self.assertEqual(entry, {"slug": slug})
+                continue
+            self.assertGreaterEqual(len(entry["glossary"]), 4, slug)
+            for word in entry["glossary"]:
+                self.assertTrue(word["plain_en"] and word["plain_es"], slug)
+                self.assertIsNone(USTED.search(word["term_es"] + " " + word["plain_es"]), f"{slug}: {word['plain_es']}")
+        seen = set()
+        for path, text in self.pages.items():
+            m = re.search(r'data-learning-tools="([^"]+)">(.*?)</script>', text, re.S)
+            if not m:
+                continue
+            slug, data = m.group(1), json.loads(m.group(2))
+            seen.add(slug)
+            self.assertEqual(f'data-lt-gloss="{slug}"' in text, slug not in NO_WORD_LIST, path)
+            if "folio_id" in data:
+                header = re.sub(r"<[^>]+>", " ", text.split("<main", 1)[1].split("<h1", 1)[0])
+                self.assertEqual(re.findall(r"\b(?:ES|[EAPMTBXG])\.\d\d\b", header)[-1], data["folio_id"], path)
+        self.assertEqual(seen, set(LEARNING_TOOLS_META))
+
+    def test_play_comes_before_proof(self) -> None:
+        checked = 0
+        for slug in LEARNING_TOOLS_META:
+            if re.fullmatch(r"[eapmbx]\d\d", slug):
+                for lang in ("", "es-mx/"):
+                    self.assertEqual(order_errors(self.pages[f"{lang}{SECTIONS[slug[0]]}/{slug}/index.html"], slug), [], lang + slug)
+                    checked += 1
+        self.assertEqual(checked, 2 * 83)
+        self.assertTrue(order_errors('tp-proof-spine tp-distill-figure data-playground-slug="e01"', "e01"))
+
+    def test_one_next_link_that_says_what_it_opens(self) -> None:
+        self.assertGreaterEqual(len(self.articles), 2 * 119)
+        for path, text in self.articles.items():
+            nav = re.search(r'<nav class="tp-next".*?</nav>', text, re.S).group(0)
+            self.assertEqual(text.count('class="tp-next-card"'), 1, path)
+            self.assertNotIn("aria-disabled", nav, path)
+            card = re.search(r'<a class="tp-next-card"[^>]*href="([^"]+)".*?</a>', nav, re.S)
+            target = ((SRC / path).parent / card.group(1).split("?")[0] / "index.html").resolve()
+            self.assertTrue(target.is_file(), f"{path}: {card.group(1)}")
+            self.assertNotEqual(target, (SRC / path).resolve(), path)
+            title = re.search(r'tp-next-title"[^>]*>([^<]+)<', nav).group(1)
+            self.assertGreater(len(title.strip()), 3, path)
+            for word in ("('", "None", "&#x27;,"):
+                self.assertNotIn(word, nav, path)
+            for src in re.findall(r'<img[^>]* src="([^"?]+)', nav):
+                self.assertTrue(((SRC / path).parent / src).is_file(), f"{path}: {src}")
+                self.assertIn('alt=""', nav, path)
+            if path.startswith("es-mx/"):
+                self.assertRegex(html.unescape(nav), r"Sigue en|Siguiente ensayo|Fin de", path)
+
+    def test_the_last_article_points_to_the_section_page(self) -> None:
+        nav = next_nav(section_en="Physics", section_es="Física", index_href="../", all_en="All", all_es="Todos", nxt=None, prev=None)
+        self.assertNotIn('rel="next"', nav)
+        self.assertEqual(nav.count("<a "), 1)
+        self.assertEqual(first_sentence("a tall flue pulls smoke up. It needs no fan."), "A tall flue pulls smoke up.")
+        self.assertEqual(first_sentence("only a fragment"), "")
+        self.assertEqual(first_sentence(("two", "parts")), "")
+
+    def test_the_look_has_no_force_and_no_round_boxes(self) -> None:
+        self.assertNotIn("!important", MAGAZINE_CSS)
+        self.assertNotRegex(MAGAZINE_CSS, r"border-radius: (?!0;)")
+        shadows = re.findall(r"box-shadow: ([^;]+);", MAGAZINE_CSS)
+        self.assertEqual({s for s in shadows if s != "none" and not s.startswith("inset 0 -2px 0")}, set())
+        layers = re.search(r"@layer ([^;{]+);", (SRC / "styles.css").read_text(encoding="utf-8")).group(1)
+        self.assertEqual(layers.split(", ")[-1], "magazine")
+        self.assertIn(MAGAZINE_CSS.strip()[:200], (SRC / "informatico.css").read_text(encoding="utf-8"))
+
+    def test_no_review_is_claimed_that_the_page_cannot_show(self) -> None:
+        for path, text in self.pages.items():
+            self.assertNotRegex(text, r'tp-council-verdict"[^>]*>(?:Approved|Aprobado por)', path)
+
+    def test_the_script_is_safe_and_loaded(self) -> None:
+        js = (SRC / "modules" / "learning-tools.mjs").read_text(encoding="utf-8")
+        self.assertNotRegex(js, r"\.(?:innerHTML|outerHTML|style\.)|insertAdjacentHTML|document\.write")
+        self.assertIn("initLearningTools(scope);", (SRC / "modules" / "main.mjs").read_text(encoding="utf-8"))
+        self.assertIn(f"TOTAL_PUZZLE_TARGETS = {len(FOLIO_PUZZLES)}", (SRC / "modules" / "folio-puzzle.mjs").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()

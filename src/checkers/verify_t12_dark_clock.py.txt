@@ -1,0 +1,677 @@
+#!/usr/bin/env python3
+"""Two Clocks That Only Meet in Gravity
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t12_dark_clock.py                    compare the article's numbers with numbers computed here
+    python verify_t12_dark_clock.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t12_dark_clock.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t12/verify_t12_dark_clock.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.12 (Two Clocks That Only Meet in Gravity).
+Canonical URL: https://informatico.ai/timegravity/t12/
+Central number: Planck 2018 cosmic microwave background power spectra fix the dark-to-baryonic matter ratio at
+Omega_c / Omega_b = 0.1200 / 0.02237 = 5.3643 (84.29 % of non-relativistic matter); for an electromagnetically
+transparent mass M_DM flying past a two-clock network (b_1 = 1 m, baseline d_c = 1000 m, v_0 = 220 km/s),
+composite Gauss-Legendre quadrature of the gravitational redshift integral matches the closed-form arsinh expression
+-(2 G M_DM / c^2 v_0) [arsinh(v_0 T / b_1) - arsinh(v_0 T / b_2)] within 1e-11 and satisfies the transverse impulse
+identity +c^2 d(Delta tau_inf)/db_1 = 2 G M_DM / (b_1 v_0) within 1e-9, while co-located clocks (d_c = 0) see zero
+shift under pure gravity (d_e = 0). Planted defect: setting G_dark = 0 for the electromagnetically transparent mass
+violates the Equivalence Principle and fails the quadrature check; `--planted-defect` exits non-zero.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import math
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+C = 299792458.0          # m/s, exact
+
+# ---- from tools/timegravity_kernel_horizon.py ----
+
+HBAR = 1.054571817e-34              # J·s (exact SI 2019)
+
+G_NEWTON = 6.67430e-11              # m³ kg⁻¹ s⁻² (CODATA)
+
+# 5-point Gauss-Legendre nodes and weights on [-1, 1] (exact for polynomials up to degree 9)
+_GL5_NODES = (
+    -0.9061798459386640,
+    -0.5384693101056831,
+    0.0,
+    0.5384693101056831,
+    0.9061798459386640,
+)
+
+_GL5_WEIGHTS = (
+    0.2369268850561891,
+    0.4786286704993665,
+    0.5688888888888889,
+    0.4786286704993665,
+    0.2369268850561891,
+)
+
+# ---- from tools/timegravity_kernel_dark_clock.py ----
+
+EV_JOULE = 1.602176634e-19                  # J (exact SI 2019)
+
+GEV_PER_CM3_TO_J_M3 = 1e9 * EV_JOULE * 1e6  # 1 GeV/cm³ = 1.602176634e-4 J/m³
+
+RHO_DM_LOCAL_GEV_CM3 = 0.4                  # Standard halo model local dark-matter energy density (GeV/cm³)
+
+RHO_DM_LOCAL_J_M3 = RHO_DM_LOCAL_GEV_CM3 * GEV_PER_CM3_TO_J_M3
+
+# Planck 2018 VI (Aghanim et al. 2020, Astron. Astrophys. 641, A6, Table 2 TT,TE,EE+lowE+lensing)
+OMEGA_C_H2 = 0.1200
+
+OMEGA_C_H2_ERR = 0.0012
+
+OMEGA_B_H2 = 0.02237
+
+OMEGA_B_H2_ERR = 0.00015
+
+# Default galactic virial transit geometry for the clock-network double-entry check
+V_VIRIAL_M_S = 220_000.0                    # 220 km/s galactic rotation speed
+
+M_TRANSIT_DEFAULT_KG = 1.0e6                # 10^6 kg compact non-luminous test transit
+
+B_IMPACT_DEFAULT_M = 1.0                    # 1 m closest approach to Clock 1
+
+BASELINE_DEFAULT_M = 1000.0                 # 1 km clock-network baseline (b_2 = b_1 + d_c = 1001 m)
+
+T_HALF_WINDOW_S = 10.0                      # [-10 s, +10 s] integration window (v_0 T = 2.2e6 m ≫ b_2)
+
+DARK_CLOCK_TOL = 1e-12
+
+
+
+def cosmological_matter_budget() -> dict:
+    """Planck 2018 VI dark-to-baryonic matter ratio and dark fraction, with uncertainty propagation verified by
+    central finite differences."""
+    ratio = OMEGA_C_H2 / OMEGA_B_H2
+    f_dark = OMEGA_C_H2 / (OMEGA_C_H2 + OMEGA_B_H2)
+    f_baryon = OMEGA_B_H2 / (OMEGA_C_H2 + OMEGA_B_H2)
+
+    # Analytic first-order error propagation for ratio R = x / y
+    dr_dx_ana = 1.0 / OMEGA_B_H2
+    dr_dy_ana = -OMEGA_C_H2 / (OMEGA_B_H2 ** 2)
+    ratio_err_ana = math.hypot(dr_dx_ana * OMEGA_C_H2_ERR, dr_dy_ana * OMEGA_B_H2_ERR)
+
+    # Central finite-difference check of partial derivatives
+    eps = 1e-8
+    dr_dx_num = ((OMEGA_C_H2 + eps) / OMEGA_B_H2 - (OMEGA_C_H2 - eps) / OMEGA_B_H2) / (2.0 * eps)
+    dr_dy_num = (OMEGA_C_H2 / (OMEGA_B_H2 + eps) - OMEGA_C_H2 / (OMEGA_B_H2 - eps)) / (2.0 * eps)
+    ratio_err_num = math.hypot(dr_dx_num * OMEGA_C_H2_ERR, dr_dy_num * OMEGA_B_H2_ERR)
+    err_propagation_rel_diff = abs(ratio_err_ana - ratio_err_num) / ratio_err_ana
+
+    return {
+        "omega_c_h2": OMEGA_C_H2,
+        "omega_c_h2_err": OMEGA_C_H2_ERR,
+        "omega_b_h2": OMEGA_B_H2,
+        "omega_b_h2_err": OMEGA_B_H2_ERR,
+        "dark_to_baryon_ratio": ratio,
+        "dark_to_baryon_ratio_err": ratio_err_ana,
+        "dark_fraction_of_matter": f_dark,
+        "baryon_fraction_of_matter": f_baryon,
+        "err_propagation_rel_diff": err_propagation_rel_diff,
+    }
+
+
+
+def _composite_gl5_integral(fn, a: float, b: float, n_sub: int = 64) -> float:
+    """Composite 5-point Gauss-Legendre quadrature of fn(t) on [a, b] divided into n_sub subintervals."""
+    step = (b - a) / n_sub
+    total = 0.0
+    for i in range(n_sub):
+        x0 = a + i * step
+        half = 0.5 * step
+        mid = x0 + half
+        sub = 0.0
+        for node, weight in zip(_GL5_NODES, _GL5_WEIGHTS):
+            sub += weight * fn(mid + half * node)
+        total += half * sub
+    return total
+
+
+
+def dark_transit_clock_shift(
+    mass_kg: float = M_TRANSIT_DEFAULT_KG,
+    b1_m: float = B_IMPACT_DEFAULT_M,
+    baseline_m: float = BASELINE_DEFAULT_M,
+    v_m_s: float = V_VIRIAL_M_S,
+    t_half_s: float = T_HALF_WINDOW_S,
+    planted_defect: bool = False,
+) -> dict:
+    """Differential proper-time shift Δτ(T) and asymptotic step Δτ_∞ between two clocks at impact parameters
+    b_1 and b_2 = b_1 + d_c during the flyby of an electromagnetically transparent mass M_DM."""
+    b2_m = b1_m + baseline_m
+    g_eff = 0.0 if planted_defect else G_NEWTON
+    prefactor = (g_eff * mass_kg) / ((C ** 2) * v_m_s)
+
+    # Exact closed-form integral on [-T, +T]:
+    # Δτ(T) = ∫_{-T}^{+T} (Φ_1(t) - Φ_2(t))/c² dt = -2 (G M / c² v) [arsinh(v T / b_1) - arsinh(v T / b_2)]
+    delta_tau_analytic = -2.0 * prefactor * (
+        math.asinh(v_m_s * t_half_s / b1_m) - math.asinh(v_m_s * t_half_s / b2_m)
+    )
+    delta_tau_asymptotic = -2.0 * prefactor * math.log(b2_m / b1_m)
+
+    # Numerical quadrature of the exact integrand (always using true G_NEWTON for reference comparison)
+    def integrand_true(t: float) -> float:
+        r1 = math.hypot(b1_m, v_m_s * t)
+        r2 = math.hypot(b2_m, v_m_s * t)
+        return -(G_NEWTON * mass_kg / (C ** 2)) * (1.0 / r1 - 1.0 / r2)
+
+    # Split integral at t = 0 with geometric knots anchored at the flyby scale t_char = b_1 / v_0
+    t_char = b1_m / v_m_s
+    knots = [0.0]
+    scale = 0.25 * t_char
+    while scale < t_half_s:
+        knots.append(scale)
+        scale *= 2.5
+    knots.append(t_half_s)
+    half_quad = 0.0
+    for k_idx in range(len(knots) - 1):
+        half_quad += _composite_gl5_integral(integrand_true, knots[k_idx], knots[k_idx + 1], n_sub=16)
+    delta_tau_quad_true = 2.0 * half_quad
+
+    quad_rel_err = abs(delta_tau_analytic - delta_tau_quad_true) / abs(delta_tau_quad_true)
+
+    # Transverse velocity impulse identity: Δv_⊥ = 2 G M / (b_1 v) = +c² ∂(Δτ_∞)/∂b_1 (holding b_2 fixed)
+    eps_b = 1e-6 * b1_m
+    dtau_plus = -2.0 * ((g_eff * mass_kg) / ((C ** 2) * v_m_s)) * math.log(b2_m / (b1_m + eps_b))
+    dtau_minus = -2.0 * ((g_eff * mass_kg) / ((C ** 2) * v_m_s)) * math.log(b2_m / (b1_m - eps_b))
+    dv_perp_from_clock = (C ** 2) * (dtau_plus - dtau_minus) / (2.0 * eps_b)
+    dv_perp_exact = (2.0 * G_NEWTON * mass_kg) / (b1_m * v_m_s)
+    impulse_rel_err = abs(dv_perp_from_clock - dv_perp_exact) / dv_perp_exact
+
+    # Zero-baseline equivalence-principle check (d_c = 0 => b_2 = b_1 => Δτ = 0 identically)
+    zero_baseline_shift = -2.0 * prefactor * math.log(b1_m / b1_m)
+
+    # Sampled redshift profile Δν(t)/ν across t ∈ [-5 b_1/v, +5 b_1/v] for the interactive instrument
+    t_char = b1_m / v_m_s
+    profile = []
+    for i in range(-20, 21, 2):
+        tau_norm = i / 4.0  # v t / b_1 ∈ [-5, 5]
+        t_val = tau_norm * t_char
+        df_over_f = integrand_true(t_val) if not planted_defect else 0.0
+        profile.append({
+            "vt_over_b1": tau_norm,
+            "t_s": t_val,
+            "delta_nu_over_nu": df_over_f,
+        })
+
+    return {
+        "mass_kg": mass_kg,
+        "b1_m": b1_m,
+        "b2_m": b2_m,
+        "baseline_m": baseline_m,
+        "v_m_s": v_m_s,
+        "t_half_s": t_half_s,
+        "delta_tau_analytic_s": delta_tau_analytic,
+        "delta_tau_quadrature_s": delta_tau_quad_true,
+        "delta_tau_asymptotic_s": delta_tau_asymptotic,
+        "quadrature_rel_err": quad_rel_err,
+        "dv_perp_m_s": dv_perp_exact,
+        "dv_perp_from_clock_gradient_m_s": dv_perp_from_clock,
+        "impulse_rel_err": impulse_rel_err,
+        "zero_baseline_shift_s": zero_baseline_shift,
+        "em_scattering_rate_s": 0.0,
+        "profile": profile,
+    }
+
+
+
+def ultralight_scalar_clock_bound(
+    m_phi_ev: float = 1.0e-15,
+    d_e: float = 0.0,
+    delta_k_alpha: float = 1.06,
+) -> dict:
+    """Ultralight scalar dark-matter clock modulation amplitude δ(ν_A/ν_B)/(ν_A/ν_B) = ΔK_α d_e Φ_Pl (Kennedy et al. 2020;
+    Filzinger et al. 2023) and round-trip energy-density verification."""
+    m_phi_j = m_phi_ev * EV_JOULE
+    omega_phi_rad_s = m_phi_j / HBAR
+    freq_hz = omega_phi_rad_s / (2.0 * math.pi)
+
+    # Dimensionless Planck-normalised field amplitude Φ_Pl = ħ √(8π G ρ_DM) / (m_φ c³)
+    phi_planck = (HBAR * math.sqrt(8.0 * math.pi * G_NEWTON * RHO_DM_LOCAL_J_M3)) / (m_phi_j * C)
+
+    # Round-trip check: ρ_DM = (c² / 8πG) ω_φ² Φ_Pl²
+    rho_reconstructed = ((C ** 2) / (8.0 * math.pi * G_NEWTON)) * (omega_phi_rad_s ** 2) * (phi_planck ** 2)
+    rho_rel_err = abs(rho_reconstructed - RHO_DM_LOCAL_J_M3) / RHO_DM_LOCAL_J_M3
+
+    fractional_mod_amp = abs(delta_k_alpha * d_e * phi_planck)
+
+    return {
+        "m_phi_ev": m_phi_ev,
+        "compton_freq_hz": freq_hz,
+        "rho_dm_gev_cm3": RHO_DM_LOCAL_GEV_CM3,
+        "rho_dm_j_m3": RHO_DM_LOCAL_J_M3,
+        "phi_planck_dimensionless": phi_planck,
+        "rho_roundtrip_rel_err": rho_rel_err,
+        "d_e": d_e,
+        "delta_k_alpha": delta_k_alpha,
+        "fractional_freq_modulation": fractional_mod_amp,
+    }
+
+
+
+def check_dark_clock(planted_defect: bool = False) -> dict:
+    """Acceptance gate for T.12."""
+    cosmo = cosmological_matter_budget()
+    transit = dark_transit_clock_shift(planted_defect=planted_defect)
+    bad_transit = dark_transit_clock_shift(planted_defect=True)
+    uldm_pure_grav = ultralight_scalar_clock_bound(1.0e-15, d_e=0.0)
+    uldm_portal = ultralight_scalar_clock_bound(1.0e-15, d_e=1.0e-4)
+
+    # Sweep across baseline ratios b_2 / b_1 to confirm quadrature vs. arsinh match everywhere
+    sweep_quad_max_err = max(
+        dark_transit_clock_shift(
+            mass_kg=M_TRANSIT_DEFAULT_KG,
+            b1_m=1.0,
+            baseline_m=bl,
+            v_m_s=V_VIRIAL_M_S,
+            t_half_s=T_HALF_WINDOW_S,
+            planted_defect=planted_defect,
+        )["quadrature_rel_err"]
+        for bl in (1.0, 10.0, 100.0, 1000.0)
+    )
+
+    cosmo_ok = (
+        abs(cosmo["dark_to_baryon_ratio"] - (0.1200 / 0.02237)) < DARK_CLOCK_TOL
+        and cosmo["err_propagation_rel_diff"] < 1e-9
+        and 0.84 < cosmo["dark_fraction_of_matter"] < 0.85
+    )
+    transit_ok = (
+        transit["quadrature_rel_err"] < 1e-11
+        and sweep_quad_max_err < 1e-11
+        and transit["impulse_rel_err"] < 1e-9
+        and transit["zero_baseline_shift_s"] == 0.0
+    )
+    uldm_ok = (
+        uldm_pure_grav["rho_roundtrip_rel_err"] < DARK_CLOCK_TOL
+        and uldm_pure_grav["fractional_freq_modulation"] == 0.0
+        and uldm_portal["fractional_freq_modulation"] > 0.0
+    )
+    defect_rejected = not (bad_transit["quadrature_rel_err"] < 1e-11 and bad_transit["impulse_rel_err"] < 1e-9)
+
+    return {
+        "dark_to_baryon_ratio": cosmo["dark_to_baryon_ratio"],
+        "dark_to_baryon_ratio_err": cosmo["dark_to_baryon_ratio_err"],
+        "dark_fraction_of_matter": cosmo["dark_fraction_of_matter"],
+        "cosmo_err_propagation_rel_diff": cosmo["err_propagation_rel_diff"],
+        "delta_tau_analytic_s": transit["delta_tau_analytic_s"],
+        "delta_tau_quadrature_s": transit["delta_tau_quadrature_s"],
+        "delta_tau_asymptotic_s": transit["delta_tau_asymptotic_s"],
+        "quadrature_rel_err": transit["quadrature_rel_err"],
+        "sweep_quad_max_err": sweep_quad_max_err,
+        "dv_perp_m_s": transit["dv_perp_m_s"],
+        "impulse_rel_err": transit["impulse_rel_err"],
+        "uldm_1e15ev_phi_planck": uldm_pure_grav["phi_planck_dimensionless"],
+        "uldm_rho_roundtrip_rel_err": uldm_pure_grav["rho_roundtrip_rel_err"],
+        "uldm_pure_gravity_colocated_mod": uldm_pure_grav["fractional_freq_modulation"],
+        "uldm_portal_de1e4_mod": uldm_portal["fractional_freq_modulation"],
+        "planted_delta_tau_s": bad_transit["delta_tau_analytic_s"],
+        "planted_quadrature_rel_err": bad_transit["quadrature_rel_err"],
+        "cosmo_ok": cosmo_ok,
+        "transit_ok": transit_ok,
+        "uldm_ok": uldm_ok,
+        "defect_rejected": defect_rejected,
+        "ok": bool(cosmo_ok and transit_ok and uldm_ok and defect_rejected),
+    }
+
+# ---- from skills/timegravity/t12/verify_t12_dark_clock.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t12/verify_t12_dark_clock.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t12" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t12_reference.json").read_text(encoding="utf-8"))
+    assert ref["gravitational_transit"]["quadrature_rel_err"] < 1e-11, "reference dark-transit quadrature error too large"
+    assert ref["ultralight_scalar_bound"]["rho_roundtrip_rel_err"] < DARK_CLOCK_TOL, "reference ULDM energy-density round-trip error"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = check_dark_clock(planted_defect=planted)
+        assert res["cosmo_ok"], f"cosmological dark-to-baryon budget error {res['cosmo_err_propagation_rel_diff']:.3e}"
+        assert res["transit_ok"], (
+            f"dark-transit proper-time shift misses gravitational trajectory integral (rel_err = {res['quadrature_rel_err']:.3e}); "
+            "an electromagnetically transparent mass still curves proper time via G_N"
+        )
+        assert res["uldm_ok"], f"ultralight scalar clock round-trip error {res['uldm_rho_roundtrip_rel_err']:.3e}"
+        assert res["defect_rejected"], "planted zero-gravity dark transit was accepted"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.12", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.12",
+        "canonical_url": "https://informatico.ai/timegravity/t12/",
+        "central_number": {
+            "dark_to_baryon_ratio": res["dark_to_baryon_ratio"],
+            "dark_fraction_of_matter": res["dark_fraction_of_matter"],
+            "delta_tau_analytic_s": res["delta_tau_analytic_s"],
+            "quadrature_rel_err": res["quadrature_rel_err"],
+            "impulse_rel_err": res["impulse_rel_err"],
+            "uldm_1e15ev_phi_planck": res["uldm_1e15ev_phi_planck"],
+            "tolerance": DARK_CLOCK_TOL,
+        },
+        "geometry_checks": {
+            "planck_dark_baryon_budget": "PASS",
+            "arsinh_matches_gl5_quadrature": "PASS",
+            "transverse_impulse_from_clock_gradient": "PASS",
+            "equivalence_principle_zero_baseline": "PASS",
+            "uldm_energy_density_roundtrip": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+            "planted_delta_tau_s": res["planted_delta_tau_s"],
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Two Clocks That Only Meet in Gravity'
+PAGE = 'https://informatico.ai/timegravity/t12/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('dark matter over ordinary matter', '5.3643', 'central_number.dark_to_baryon_ratio', '{:.4f}'),
+    ('dark share of matter', '84.3%', 'central_number.dark_fraction_of_matter', '{:.1%}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t12/files/manifest.json': """\
+{
+  "folio_id": "T.12",
+  "generator": "skills/timegravity/t12/make_t12.py",
+  "verifier": "skills/timegravity/t12/verify_t12_dark_clock.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t12_reference.json",
+      "bytes": 3763,
+      "sha256": "eebda50c27019ede93d8aed9a6b1e83bbdb90ad85507e5a4e9cb576484dd5069"
+    }
+  ]
+}
+""",
+    'src/timegravity/t12/files/t12_reference.json': """\
+{
+  "folio_id": "T.12",
+  "title": "Two Clocks That Only Meet in Gravity",
+  "construction": "Omega_c / Omega_b = 0.1200 / 0.02237; Delta tau(T) = -(2 G M_DM / c^2 v_0) [arsinh(v_0 T / b_1) - arsinh(v_0 T / b_2)] -> -(2 G M_DM / c^2 v_0) ln(b_2 / b_1); Phi_Pl = hbar sqrt(8 pi G rho_DM) / (m_phi c^3)",
+  "parameters": {
+    "transit_mass_kg": 1000000.0,
+    "b1_m": 1.0,
+    "baseline_m": 1000.0,
+    "v_virial_m_s": 220000.0,
+    "t_half_window_s": 10.0,
+    "tolerance": 1e-12
+  },
+  "cosmological_budget": {
+    "omega_c_h2": 0.12,
+    "omega_b_h2": 0.02237,
+    "dark_to_baryon_ratio": 5.36432722396,
+    "dark_to_baryon_ratio_err": 0.0645867025555,
+    "dark_fraction_of_matter": 0.842874201025,
+    "err_propagation_rel_diff": 1.56055407988e-10
+  },
+  "gravitational_transit": {
+    "delta_tau_analytic_s": -4.66413816972e-26,
+    "delta_tau_quadrature_s": -4.66413816972e-26,
+    "delta_tau_asymptotic_s": -4.66413820466e-26,
+    "quadrature_rel_err": 3.69181934648e-16,
+    "sweep_quad_max_err": 6.13286640958e-16,
+    "dv_perp_m_s": 6.06754545455e-10,
+    "impulse_rel_err": 5.63559007725e-11,
+    "zero_baseline_shift_s": -0.0,
+    "em_scattering_rate_s": 0.0,
+    "vt_over_b1__t_s__delta_nu_over_nu": [
+      [
+        -5.0,
+        -2.27272727273e-05,
+        -1.44897120192e-22
+      ],
+      [
+        -4.5,
+        -2.04545454545e-05,
+        -1.60354168045e-22
+      ],
+      [
+        -4.0,
+        -1.81818181818e-05,
+        -1.79368974019e-22
+      ],
+      [
+        -3.5,
+        -1.59090909091e-05,
+        -2.0327044289e-22
+      ],
+      [
+        -3.0,
+        -1.36363636364e-05,
+        -2.34093936378e-22
+      ],
+      [
+        -2.5,
+        -1.13636363636e-05,
+        -2.75058796667e-22
+      ],
+      [
+        -2.0,
+        -9.09090909091e-06,
+        -3.31366110799e-22
+      ],
+      [
+        -1.5,
+        -6.81818181818e-06,
+        -4.11187382528e-22
+      ],
+      [
+        -1.0,
+        -4.54545454545e-06,
+        -5.24366954665e-22
+      ],
+      [
+        -0.5,
+        -2.27272727273e-06,
+        -6.63474092882e-22
+      ],
+      [
+        0.0,
+        0.0,
+        -7.41874152759e-22
+      ],
+      [
+        0.5,
+        2.27272727273e-06,
+        -6.63474092882e-22
+      ],
+      [
+        1.0,
+        4.54545454545e-06,
+        -5.24366954665e-22
+      ],
+      [
+        1.5,
+        6.81818181818e-06,
+        -4.11187382528e-22
+      ],
+      [
+        2.0,
+        9.09090909091e-06,
+        -3.31366110799e-22
+      ],
+      [
+        2.5,
+        1.13636363636e-05,
+        -2.75058796667e-22
+      ],
+      [
+        3.0,
+        1.36363636364e-05,
+        -2.34093936378e-22
+      ],
+      [
+        3.5,
+        1.59090909091e-05,
+        -2.0327044289e-22
+      ],
+      [
+        4.0,
+        1.81818181818e-05,
+        -1.79368974019e-22
+      ],
+      [
+        4.5,
+        2.04545454545e-05,
+        -1.60354168045e-22
+      ],
+      [
+        5.0,
+        2.27272727273e-05,
+        -1.44897120192e-22
+      ]
+    ]
+  },
+  "ultralight_scalar_bound": {
+    "m_phi_ev": 1e-15,
+    "compton_freq_hz": 0.241798924357,
+    "rho_dm_gev_cm3": 0.4,
+    "phi_planck_dimensionless": 7.19868298148e-16,
+    "rho_roundtrip_rel_err": 2.11470553066e-16,
+    "pure_gravity_colocated_mod": 0.0,
+    "portal_de1e4_colocated_mod": 7.63060396037e-20
+  },
+  "planted_defect": {
+    "delta_tau_analytic_s": -0.0,
+    "quadrature_rel_err": 1.0
+  },
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

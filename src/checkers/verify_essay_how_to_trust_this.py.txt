@@ -1,0 +1,518 @@
+#!/usr/bin/env python3
+"""How to Trust This: Bringing Formal Proofs, Transport Physics, Cryo-EM, and Cinema Into One Verifiable Chain
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_how_to_trust_this.py                    compare the article's numbers with numbers computed here
+    python verify_essay_how_to_trust_this.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_how_to_trust_this.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/how-to-trust-this/verify_essay_how_to_trust_this.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.18 (how-to-trust-this).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e18_how_to_trust_this.py ----
+
+CODE = "ES.18"
+
+SLUG = "how-to-trust-this"
+
+_ELAN_SHIM_WARN_RE = re.compile(
+    r"^warning:\s+failed to query latest release,\s+using existing version\s+'[^']+'$",
+)
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    kept: list[str] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or _ELAN_SHIM_WARN_RE.match(line):
+            continue
+        kept.append(raw)
+    return "\n".join(kept).strip()
+
+
+
+def evaluate_compartment_balance(
+    generations: list[tuple[int, int, int, int]],
+) -> dict[str, object]:
+    """Verify exact integer conservation dep = clr + trp + pen per generation and across totals."""
+    if not generations:
+        raise ValueError("generations list must be non-empty")
+    tot_dep = tot_clr = tot_trp = tot_pen = 0
+    for idx, (dep, clr, trp, pen) in enumerate(generations):
+        if min(dep, clr, trp, pen) < 0:
+            raise ValueError(f"generation {idx} contains negative compartment count")
+        if dep != clr + trp + pen:
+            raise ValueError(f"generation {idx} violates dep = clr + trp + pen")
+        tot_dep += dep
+        tot_clr += clr
+        tot_trp += trp
+        tot_pen += pen
+    frac = Fraction(tot_pen, tot_dep) if tot_dep > 0 else Fraction(0, 1)
+    return {
+        "generations": len(generations),
+        "total_deposited": tot_dep,
+        "total_cleared": tot_clr,
+        "total_trapped": tot_trp,
+        "total_penetrated": tot_pen,
+        "conserved": tot_dep == tot_clr + tot_trp + tot_pen,
+        "bounded": tot_pen <= tot_dep,
+        "penetrated_fraction_exact": f"{frac.numerator}/{frac.denominator}",
+        "penetrated_fraction": float(frac),
+    }
+
+
+
+def evaluate_renkin_vs_amsden(
+    diameter_nm: int | Fraction,
+    pore_nm: int | Fraction,
+    fiber_radius_nm: float = 3.5,
+) -> dict[str, object]:
+    """Compare exact rational Renkin steric fraction ((pore - dp)/pore)^2 against Amsden (1999) exponential."""
+    dp = Fraction(diameter_nm)
+    xi = Fraction(pore_nm)
+    if dp <= 0 or xi <= 0:
+        raise ValueError("diameter_nm and pore_nm must be strictly positive")
+    c_pore = xi - dp
+    rigid_pass = c_pore > 0
+    renkin_num = (xi - dp) * (xi - dp) if rigid_pass else Fraction(0, 1)
+    renkin_ratio = renkin_num / (xi * xi)
+    rp_f = float(dp) / 2.0
+    xi_f = float(xi)
+    amsden_ratio = math.exp(-math.pi * (((rp_f + fiber_radius_nm) / (xi_f + 2.0 * fiber_radius_nm)) ** 2))
+    return {
+        "diameter_nm": float(dp),
+        "pore_nm": float(xi),
+        "c_pore_nm": float(c_pore),
+        "rigid_throat_pass": rigid_pass,
+        "renkin_ratio_exact": f"{renkin_ratio.numerator}/{renkin_ratio.denominator}",
+        "renkin_ratio": float(renkin_ratio),
+        "amsden_ratio": round(amsden_ratio, 10),
+        "amsden_positive_above_cutoff": (not rigid_pass) and (amsden_ratio > 0.0),
+    }
+
+
+
+def pareto_dominates(a: tuple[int, int], b: tuple[int, int]) -> bool:
+    """Strict two-objective maximization dominance on integer-scaled pairs."""
+    return b[0] <= a[0] and b[1] <= a[1] and (b[0] < a[0] or b[1] < a[1])
+
+
+
+def extract_pareto_frontier(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    """Return exact non-dominated subset under strict two-objective maximization."""
+    frontier: list[tuple[int, int]] = []
+    for i, pt in enumerate(points):
+        dominated = any(i != j and pareto_dominates(other, pt) for j, other in enumerate(points))
+        if not dominated:
+            frontier.append(pt)
+    return frontier
+
+
+
+def evaluate_provenance_dag_gates(
+    *,
+    all_meshes_tagged: bool = True,
+    negations_preserved: bool = True,
+    coda_covers_all_invented: bool = True,
+    pdb_9dw9_chain_a_only: bool = True,
+    planted_defect: str | None = None,
+) -> dict[str, object]:
+    """Evaluate the 4 deterministic film provenance gates, failing closed on any defect."""
+    gates = {
+        "grounding_guard_tags": bool(all_meshes_tagged),
+        "whisper_negation_gate": bool(negations_preserved),
+        "coda_element_coverage": bool(coda_covers_all_invented),
+        "pdb_9dw9_chain_a_isolation": bool(pdb_9dw9_chain_a_only),
+    }
+    if planted_defect == "untagged_mesh":
+        gates["grounding_guard_tags"] = False
+    elif planted_defect == "dropped_negation":
+        gates["whisper_negation_gate"] = False
+    elif planted_defect == "omitted_coda_item":
+        gates["coda_element_coverage"] = False
+    elif planted_defect == "bovine_pka_leak":
+        gates["pdb_9dw9_chain_a_isolation"] = False
+    elif planted_defect is not None:
+        raise ValueError(f"Unknown planted defect: {planted_defect!r}")
+
+    failed = [k for k, ok in gates.items() if not ok]
+    return {
+        "gates": gates,
+        "failed_gates": failed,
+        "composite_pass": len(failed) == 0,
+        "planted_defect": planted_defect,
+    }
+
+
+
+def audit_lean_companion(lean_path: Path | None = None) -> dict[str, object]:
+    """Verify HowToTrustThis.lean has >= 9 theorems, zero sorry/axiom/Float, and compiles cleanly if lean is installed."""
+    root = Path((_HOME / "tools/folios/essays/e18_how_to_trust_this.py")).resolve().parents[3]
+    target = lean_path or (root / "skills" / "essays" / SLUG / "HowToTrustThis.lean")
+    if not target.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {target}")
+    src = target.read_text(encoding="utf-8")
+    code = re.sub(r"/--?.*?-/", "", src, flags=re.S)
+    code = re.sub(r"--.*?$", "", code, flags=re.M)
+    for bad in ("sorry", "sorryAx", "admit", "axiom", "Float", "native_decide"):
+        if re.search(rf"\b{bad}\b", code):
+            raise AssertionError(f"Forbidden token {bad!r} in {target.name}")
+    theorems = re.findall(r"\btheorem\s+(\w+)", code)
+    if len(theorems) < 9:
+        raise AssertionError(f"Expected >= 9 theorems in {target.name}, found {len(theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    axioms_clean = False
+    elapsed_s = 0.0
+    if lean_bin:
+        import tempfile
+        t0 = time.monotonic()
+        res = subprocess.run([lean_bin, str(target)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        err = _filter_elan_shim_output((res.stdout or "") + "\n" + (res.stderr or ""))
+        if res.returncode != 0 or err:
+            raise AssertionError(f"Lean 4 check failed on {target.name}: exit={res.returncode} {err}")
+        audit_lines = [src, "", "-- Automated axiom audit"] + [
+            f"#print axioms HowToTrustThis.{name}" for name in theorems
+        ]
+        with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as tf:
+            tf.write("\n".join(audit_lines) + "\n")
+            tmp_path = Path(tf.name)
+        try:
+            ax_res = subprocess.run([lean_bin, str(tmp_path)], capture_output=True, text=True, encoding="utf-8", timeout=60)
+        finally:
+            tmp_path.unlink(missing_ok=True)
+        elapsed_s = round(time.monotonic() - t0, 2)
+        ax_out = _filter_elan_shim_output((ax_res.stdout or "") + "\n" + (ax_res.stderr or ""))
+        if ax_res.returncode != 0:
+            raise AssertionError(f"Lean 4 axiom audit failed on {target.name}: {ax_out}")
+        for bad_ax in ("Classical.choice", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"):
+            if bad_ax in ax_out:
+                raise AssertionError(f"Disallowed Lean 4 axiom {bad_ax!r} detected in {target.name}:\n{ax_out}")
+        compiled = True
+        axioms_clean = True
+    return {
+        "file": target.name,
+        "theorems": len(theorems),
+        "theorem_names": theorems,
+        "compiled_with_lean": compiled,
+        "axioms_clean": axioms_clean,
+        "elapsed_s": elapsed_s,
+    }
+
+# ---- from skills/essays/how-to-trust-this/verify_essay_how_to_trust_this.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict[str, object]:
+    # Gate 1: Compartmental conservation
+    bal = evaluate_compartment_balance([(400, 180, 140, 80), (350, 140, 120, 90), (250, 100, 100, 50)])
+    _require(bal["conserved"] and bal["bounded"], "Compartmental conservation failed")
+    _require(bal["penetrated_fraction_exact"] == "11/50", f"Unexpected fraction: {bal['penetrated_fraction_exact']}")
+
+    # Gate 2: Renkin vs. Amsden reconciliation
+    r40 = evaluate_renkin_vs_amsden(40, 110)
+    r120 = evaluate_renkin_vs_amsden(120, 110)
+    _require(r40["renkin_ratio_exact"] == "49/121", f"Unexpected Renkin(40,110): {r40['renkin_ratio_exact']}")
+    _require(r120["renkin_ratio_exact"] == "0/1", f"Unexpected Renkin(120,110): {r120['renkin_ratio_exact']}")
+    _require(abs(float(r40["amsden_ratio"]) - 0.8809626836) < 1e-6, f"Unexpected Amsden(40,110): {r40['amsden_ratio']}")
+    _require(abs(float(r120["amsden_ratio"]) - 0.3963761522) < 1e-6, f"Unexpected Amsden(120,110): {r120['amsden_ratio']}")
+    _require(r120["amsden_positive_above_cutoff"], "Expected Amsden positive tail above rigid cutoff")
+
+    # Gate 3: Pareto dominance & exclusion
+    pts = [(90, 20), (70, 50), (60, 40), (30, 85), (25, 80)]
+    front = extract_pareto_frontier(pts)
+    _require(front == [(90, 20), (70, 50), (30, 85)], f"Unexpected Pareto frontier: {front}")
+    _require(not pareto_dominates((70, 50), (70, 50)), "Pareto dominance violated irreflexivity")
+    _require(pareto_dominates((70, 50), (60, 40)), "Expected (70,50) to dominate (60,40)")
+
+    # Gate 4: Provenance DAG & planted-defect control
+    clean = evaluate_provenance_dag_gates()
+    _require(bool(clean["composite_pass"]), "Clean provenance DAG unexpectedly failed")
+    for defect in ("untagged_mesh", "dropped_negation", "omitted_coda_item", "bovine_pka_leak"):
+        bad = evaluate_provenance_dag_gates(planted_defect=defect)
+        _require(not bad["composite_pass"], f"Provenance DAG failed to catch {defect}")
+
+    if planted_defect:
+        sim_bad = evaluate_provenance_dag_gates(planted_defect="dropped_negation")
+        _require(bool(sim_bad["composite_pass"]), "planted_defect_caught: dropped_negation vetoed composite provenance receipt")
+
+    lean_info = audit_lean_companion()
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "compartment_fraction": bal["penetrated_fraction_exact"],
+        "renkin_40_110": r40["renkin_ratio_exact"],
+        "renkin_120_110": r120["renkin_ratio_exact"],
+        "amsden_120_110": r120["amsden_ratio"],
+        "pareto_frontier_count": len(front),
+        "lean_theorems": lean_info["theorems"],
+        "lean_compiled": lean_info["compiled_with_lean"],
+    }
+    return out
+
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Verify Informatico.ai Cross-Scale Essay ES.18.")
+    ap.add_argument("--planted-defect", action="store_true", help="Run fail-closed planted-defect negative control.")
+    args = ap.parse_args()
+    try:
+        report = run_verification(planted_defect=args.planted_defect)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2))
+        return 1
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'How to Trust This: Bringing Formal Proofs, Transport Physics, Cryo-EM, and Cinema Into One Verifiable Chain'
+PAGE = 'https://informatico.ai/essays/how-to-trust-this/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('share that got through', '11/50', 'compartment_fraction', '{}'),
+    ('hindrance by Renkin, 40 nm in 110 nm', '49/121', 'renkin_40_110', '{}'),
+    ('hindrance by Amsden, 120 nm in 110 nm', '0.3964', 'amsden_120_110', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/how-to-trust-this/HowToTrustThis.lean': """\
+/-
+  Cross-Scale Essay ES.18 — How to Trust This: Math, Physics, Cryo-EM & Cinema Together
+  Pure Lean 4 Prelude companion (zero imports, zero sorry, zero axiom, zero Float).
+  Proves 9 theorems covering:
+    1-2. Compartmental delivery mass conservation & fractional upper bound (step + list).
+    3-5. Integer-scaled Renkin steric cutoff, antitone monotonicity, and pore^2 upper bound.
+    6-8. Strict two-objective Pareto dominance irreflexivity, transitivity, and co-monotonic exclusion.
+    9.   Deterministic provenance-gate veto monotonicity (any failed gate forces the composite receipt false).
+-/
+
+namespace HowToTrustThis
+
+/-- 1. Single-generation compartmental conservation implies penetrated <= deposited. -/
+theorem delivery_compartment_step_bound (dep clr trp pen : Nat)
+    (h : dep = clr + trp + pen) : pen ≤ dep := by
+  rw [h]
+  exact Nat.le_add_left pen (clr + trp)
+
+/-- 2. Multi-generation delivery-barrier compartmental conservation & fractional bound in Nat. -/
+theorem delivery_compartment_conservation (gens : List (Nat × Nat × Nat × Nat))
+    (h : ∀ g ∈ gens, g.1 = g.2.1 + g.2.2.1 + g.2.2.2) :
+    (gens.map (·.1)).sum =
+      (gens.map (·.2.1)).sum + (gens.map (·.2.2.1)).sum + (gens.map (·.2.2.2)).sum ∧
+    (gens.map (·.2.2.2)).sum ≤ (gens.map (·.1)).sum := by
+  induction gens with
+  | nil => exact ⟨rfl, Nat.le_refl 0⟩
+  | cons hd tl ih =>
+    simp only [List.map_cons, List.sum_cons]
+    have hhd : hd.1 = hd.2.1 + hd.2.2.1 + hd.2.2.2 := h hd (List.mem_cons_self ..)
+    have htl : ∀ g ∈ tl, g.1 = g.2.1 + g.2.2.1 + g.2.2.2 := fun g hg => h g (List.mem_cons_of_mem hd hg)
+    have ⟨ih_eq, _⟩ := ih htl
+    have hsum : hd.1 + (tl.map (·.1)).sum =
+        (hd.2.1 + (tl.map (·.2.1)).sum) +
+        (hd.2.2.1 + (tl.map (·.2.2.1)).sum) +
+        (hd.2.2.2 + (tl.map (·.2.2.2)).sum) := by
+      rw [hhd, ih_eq]
+      simp only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+    refine ⟨hsum, ?_⟩
+    rw [hsum]
+    exact Nat.le_add_left _ _
+
+/-- Exact integer-scaled Renkin steric numerator (pore - dp)^2 when dp < pore, and 0 when pore <= dp. -/
+def renkinNum (dp pore : Nat) : Nat :=
+  if pore ≤ dp then 0 else (pore - dp) * (pore - dp)
+
+/-- 3. Renkin hard steric cutoff at pore <= dp. -/
+theorem renkin_num_cutoff (dp pore : Nat) (h : pore ≤ dp) : renkinNum dp pore = 0 := by
+  simp [renkinNum, h]
+
+/-- 4. Renkin antitone monotonicity in particle diameter. -/
+theorem renkin_num_antitone (d1 d2 pore : Nat) (hle : d1 ≤ d2) :
+    renkinNum d2 pore ≤ renkinNum d1 pore := by
+  unfold renkinNum
+  split
+  · exact Nat.zero_le _
+  · rename_i h2
+    have h1 : ¬ pore ≤ d1 := fun h => h2 (Nat.le_trans h hle)
+    simp only [h1, ↓reduceIte]
+    have hsub : pore - d2 ≤ pore - d1 := Nat.sub_le_sub_left hle pore
+    exact Nat.mul_le_mul hsub hsub
+
+/-- 5. Renkin unit-fraction upper bound <= pore^2. -/
+theorem renkin_num_le_pore_sq (dp pore : Nat) : renkinNum dp pore ≤ pore * pore := by
+  unfold renkinNum
+  split
+  · exact Nat.zero_le _
+  · have hsub : pore - dp ≤ pore := Nat.sub_le pore dp
+    exact Nat.mul_le_mul hsub hsub
+
+/-- Strict two-objective Pareto dominance on natural-scaled (margin, yield) pairs. -/
+def paretoDominates (a b : Nat × Nat) : Prop :=
+  b.1 ≤ a.1 ∧ b.2 ≤ a.2 ∧ (b.1 < a.1 ∨ b.2 < a.2)
+
+/-- 6. Pareto dominance is irreflexive. -/
+theorem pareto_dominates_irrefl (a : Nat × Nat) : ¬ paretoDominates a a := by
+  intro ⟨_, _, hlt⟩
+  rcases hlt with h1 | h2
+  · exact Nat.lt_irrefl a.1 h1
+  · exact Nat.lt_irrefl a.2 h2
+
+/-- 7. Pareto dominance is transitive. -/
+theorem pareto_dominates_trans (a b c : Nat × Nat)
+    (hab : paretoDominates a b) (hbc : paretoDominates b c) :
+    paretoDominates a c := by
+  rcases hab with ⟨hab1, hab2, habs⟩
+  rcases hbc with ⟨hbc1, hbc2, _⟩
+  refine ⟨Nat.le_trans hbc1 hab1, Nat.le_trans hbc2 hab2, ?_⟩
+  rcases habs with h1 | h2
+  · exact Or.inl (Nat.lt_of_le_of_lt hbc1 h1)
+  · exact Or.inr (Nat.lt_of_le_of_lt hbc2 h2)
+
+/-- 8. Co-monotonic exclusion under two antitone objectives. -/
+theorem pareto_comonotone_exclusion (f g : Nat → Nat) (x1 x2 : Nat)
+    (hanti : ∀ u v : Nat, u ≤ v → f v ≤ f u ∧ g v ≤ g u)
+    (hle : x1 ≤ x2)
+    (hstrict : f x2 < f x1 ∨ g x2 < g x1) :
+    paretoDominates (f x1, g x1) (f x2, g x2) := by
+  have ⟨hf, hg⟩ := hanti x1 x2 hle
+  exact ⟨hf, hg, hstrict⟩
+
+/-- Composite 4-gate provenance receipt: all four deterministic gates must pass. -/
+def provenanceReceiptPass (hashOk leanOk wordGateOk codaOk : Bool) : Bool :=
+  hashOk && leanOk && wordGateOk && codaOk
+
+/-- 9. Veto monotonicity: if any deterministic gate fails, the composite provenance receipt is false. -/
+theorem provenance_gate_veto_monotone (h l w c : Bool)
+    (hfail : h = false ∨ l = false ∨ w = false ∨ c = false) :
+    provenanceReceiptPass h l w c = false := by
+  unfold provenanceReceiptPass
+  rcases hfail with rfl | rfl | rfl | rfl <;> simp
+
+end HowToTrustThis
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

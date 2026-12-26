@@ -1,0 +1,1681 @@
+#!/usr/bin/env python3
+"""The Cooler That Got Worse as It Got Bigger
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_bigger_cooler.py                    compare the article's numbers with numbers computed here
+    python verify_essay_bigger_cooler.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_bigger_cooler.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/bigger-cooler-cools-less/verify_essay_bigger_cooler.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Offline checks for Informatico.ai essay ES.20 (/essays/bigger-cooler-cools-less/). Standard library only.
+
+The corrected formula must agree with a direct row-by-row solution, must never fall as the cooler grows over
+the range on the page, and every number in the essay must be reproduced. `--planted-defect` swaps in the
+formula from ht 1.2.0 and must fail.
+
+This script does not run Lean. It checks that the proof file is the one whose output is saved beside it.
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import math
+import re
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e20_bigger_cooler_cools_less.py ----
+
+CODE = "ES.20"
+
+SLUG = "bigger-cooler-cools-less"
+
+
+
+def _check(ntu: float, r: float) -> None:
+    if not (ntu > 0 and r > 0 and math.isfinite(ntu) and math.isfinite(r)):
+        raise ValueError("size and capacity ratio must be positive and finite")
+
+
+
+def xi_corrected(ntu: float, r: float) -> float:
+    """Tube inlet over tube outlet temperature (both above the air inlet), corrected formula."""
+    _check(ntu, r)
+    k = -math.expm1(-ntu / 4)
+    u = 1 - k / 2
+    return (k / 2 * (1 - k / 2 + k * k / 4)
+            + k * u * (1 - 2 * r * k * u) * math.exp(2 * k * r)
+            + math.exp(4 * k * r) * u ** 3)
+
+
+
+def xi_package(ntu: float, r: float) -> float:
+    """The same quantity as coded in ht 1.2.0 for 4 rows and 4 passes. Wrong; kept as the planted defect."""
+    _check(ntu, r)
+    k = -math.expm1(-ntu / 4)
+    u = 1 - k / 2
+    return (k / 2 * (1 - k / 2 + k * k / 4)
+            + k * u * (1 - r / 8 * k * u * math.exp(2 * k * r))
+            + math.exp(4 * k * r) * u ** 3)
+
+
+
+def effectiveness(xi: float, r: float) -> float:
+    """Share of the starting temperature gap that the air closes."""
+    return (1 - 1 / xi) / r
+
+
+
+def solve_rows(ntu: float, r: float, rows: int = 4, steps: int = 800) -> float:
+    """Effectiveness from the heat balance alone, marching against the tube flow. No formula is used."""
+    _check(ntu, r)
+    k = -math.expm1(-ntu / rows)
+    a = r * k / steps
+    air = [0.0] * (steps + 1)
+    t = 1.0  # tube outlet temperature; the air enters at 0
+    for row in range(rows):
+        order = range(steps + 1) if row % 2 == 0 else range(steps, -1, -1)
+        tube = [0.0] * (steps + 1)
+        prev = None
+        for i in order:
+            if prev is not None:
+                t = (t * (1 + a / 2) - a * (air[prev] + air[i]) / 2) / (1 - a / 2)
+            tube[i] = t
+            prev = i
+        air = [(1 - k) * g + k * w for g, w in zip(air, tube)]
+    mean = (sum(air) - (air[0] + air[-1]) / 2) / steps
+    return mean / t
+
+# ---- from skills/essays/bigger-cooler-cools-less/verify_essay_bigger_cooler.py ----
+
+HERE = Path((_HOME / "skills/essays/bigger-cooler-cools-less/verify_essay_bigger_cooler.py")).resolve().parent
+
+SATELLITE = HERE.parent / "satellite-that-never-set"  # proof and station data are shared with ES.21
+
+LEAN_SHA256 = "b0f9ee76bbbe40586762d7f5654d76bf73c2771089f6799828c288e73cd9eba7"
+
+ONE_PASS_SHA256 = "aa155a7e094eeba82df21afbcee3195a422467e19f49306a2bd164dfdca2581c"
+
+SATELLITE_SHA256 = "e9c02e6b1ea3eaf66f4f0e79f159e776ad4f9182d87faf52dd9a73c95ef5ba30"
+
+FIN_SHA256 = "be9e6ce3a2894c31a309f5167a14d12464066254b0199e29a919b64c29a3d8f2"
+
+
+
+def _require(ok: bool, msg: str) -> None:
+    if not ok:
+        raise AssertionError(msg)
+
+
+
+def same_side_share(ntu: float, r: float, steps: int = 400) -> float:
+    """Air-side share if the tube fluid entered at the row the air meets first (four rows, four passes)."""
+    k = 1 - math.exp(-ntu / 4)
+    a = r * k / steps
+    air, tube = [0.0] * steps, 1.0
+    for row in range(4):
+        for i in range(steps) if row % 2 == 0 else range(steps - 1, -1, -1):
+            middle = (tube + a / 2 * air[i]) / (1 + a / 2)
+            tube -= a * (middle - air[i])
+            air[i] += k * (middle - air[i])
+    return sum(air) / steps
+
+
+
+def larger_mixed_share(ntu: float, c: float, steps: int = 20000) -> float:
+    """Share the smaller, unmixed stream closes while it crosses a larger stream that mixes. No formula is used."""
+    k = 1 - math.exp(-ntu)
+    a = c * k / steps
+    mixed, total = 1.0, 0.0
+    for _ in range(steps):
+        middle = mixed / (1 + a / 2)
+        total += k * middle
+        mixed -= a * middle
+    return total / steps
+
+
+
+def one_pass_share(ntu: float, r: float, steps: int = 400) -> float:
+    """Air-side share when the tube fluid crosses once, split evenly among the four rows. No formula is used."""
+    k = 1 - math.exp(-ntu / 4)
+    a = 4 * r * k / steps
+    tube, total = [1.0] * 4, 0.0
+    for _ in range(steps):
+        air = 0.0
+        for j in range(4):
+            middle = (tube[j] + a / 2 * air) / (1 + a / 2)
+            tube[j] -= a * (middle - air)
+            air += k * (middle - air)
+        total += air
+    return total / steps
+
+
+
+def _fit(share: float, model) -> float:
+    """Size below 3 at which a rising model reaches the share."""
+    lo, hi = 0.01, 3.0
+    for _ in range(45):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if model(mid) < share else (lo, mid)
+    return hi
+
+
+
+def _size_for(target: float, r: float, formula, top: float) -> float | None:
+    """Smallest size that reaches the target share, or None if no size up to `top` does."""
+    n = 0.01
+    while n < top and effectiveness(formula(n, r), r) < target:
+        n += 0.01
+    if n >= top:
+        return None
+    lo, hi = n - 0.01, n
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if effectiveness(formula(mid, r), r) < target else (lo, mid)
+    return hi
+
+
+
+def run_verification(planted_defect: bool = False) -> dict[str, object]:
+    formula = xi_package if planted_defect else xi_corrected
+
+    worst = 0.0
+    for r in (0.05, 0.2, 0.5, 1.0, 1.5):
+        for n in (0.5, 1.0, 2.0, 4.0, 8.0):
+            worst = max(worst, abs(effectiveness(formula(n, r), r) - solve_rows(n, r)))
+    _require(worst < 1e-6, f"formula_disagrees_with_row_by_row_solution: largest gap {worst:.4f}")
+
+    for r in (i / 20 for i in range(1, 31)):
+        curve = [effectiveness(formula(n / 10, r), r) for n in range(1, 81)]
+        _require(all(b > a for a, b in zip(curve, curve[1:])), f"bigger cooler closes less at R={r}")
+
+    shares = {str(n): [f"{100 * v:.1f}%" for v in (solve_rows(n, 0.2), effectiveness(xi_corrected(n, 0.2), 0.2), effectiveness(xi_package(n, 0.2), 0.2))]
+              for n in (2, 4, 6, 8)}
+    peak = max(effectiveness(xi_package(n / 100, 0.2), 0.2) for n in range(1, 2001))
+    _require(f"{100 * peak:.0f}%" == "85%", f"package peak {peak}")
+    right80, pack80 = _size_for(0.8, 0.2, xi_corrected, 20), _size_for(0.8, 0.2, xi_package, 20)
+    _require(right80 is not None and pack80 is not None and round(100 * (pack80 / right80 - 1)) == 14, f"80% design: {right80} vs {pack80}")
+    _require(f"{_size_for(0.9, 0.2, xi_corrected, 20):.2f}" == "2.67", "90% design size")
+    _require(_size_for(0.9, 0.2, xi_package, 200) is None, "package formula reaches 90%")
+    similar = max(abs(effectiveness(xi_package(n / 4, r / 10), r / 10) / effectiveness(xi_corrected(n / 4, r / 10), r / 10) - 1)
+                  for r in range(8, 16) for n in range(1, 33))
+    _require(similar < 0.01, f"similar flows differ by {similar:.4f}")
+    _require(effectiveness(xi_corrected(60, 1e-5), 1e-5) > 0.999, "corrected formula misses the large-size limit")
+    _require(effectiveness(xi_package(60, 1e-5), 1e-5) < 0.6, "package formula meets the large-size limit")
+
+    size90 = _size_for(0.9, 0.2, xi_corrected, 20)
+
+    # The real cooler: rated temperatures from Vaddi, Jia & Wang (2026), Table 2
+    air_in, air_out, water_in, water_out = 61.3, 28.7, 25.0, 31.3
+    share, ratio = (air_in - air_out) / (air_in - water_in), (water_out - water_in) / (air_in - air_out)
+    ceiling = max(effectiveness(xi_package(n / 100, ratio), ratio) for n in range(1, 6001))
+    fit = _size_for(share, ratio, xi_corrected, 20)
+    _require(ceiling < share - 0.04, "the package formula can reach the rated share")
+    _require(fit is not None, "the corrected formula cannot reach the rated share")
+    same_side = max(same_side_share(n / 2, ratio) for n in range(1, 61))
+    _require(f"{100 * same_side:.1f}" == "83.8" and same_side < share, f"same-side limit is {same_side:.4f}")
+    want = [f"{air_in} → {air_out} °C", f"{water_in} → {water_out} °C", f"{100 * share:.1f}%", f"{100 * ceiling:.1f}%",
+            f"{air_in - ceiling * (air_in - water_in):.1f} °C", f"{fit:.2f}"]
+
+    # The same rating with the tube fluid as the formula's stream, as the package's help text says: the formulas nearly agree
+    tube_share, tube_ratio = (water_out - water_in) / (air_in - water_in), (air_in - air_out) / (water_out - water_in)
+    sizes = [_size_for(tube_share, tube_ratio, x, 20) for x in (xi_corrected, xi_package)]
+    _require(None not in sizes and 0 < sizes[0] / sizes[1] - 1 < 0.01, f"tube-side sizes {sizes}")
+
+    # Plant sensor ranges (same paper, Table 9, first window): both formulas fit, so they cannot decide
+    north, south = ((9.40, 9.82), (21.88, 22.29)), ((10.24, 10.44), (24.16, 24.37))
+    plant = [("HX1", (55.76, 56.80), (24.78, 25.20), north), ("HX4", (54.51, 55.55), (24.99, 25.20), north),
+             ("HX7", (56.80, 57.84), (24.16, 24.58), south), ("HX10", (53.06, 54.10), (24.99, 25.20), south)]
+    rows = []
+    for name, hot, cool, (cold, warm) in plant:
+        a_in, a_out, w_in, w_out = (sum(x) / 2 for x in (hot, cool, cold, warm))
+        got, r = (a_in - a_out) / (a_in - w_in), (w_out - w_in) / (a_in - a_out)
+        lo, hi = 0.01, 3.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if effectiveness(xi_corrected(mid, r), r) < got else (lo, mid)
+        pkg = effectiveness(xi_package(hi, r), r)
+        ends = [(x - y) / (x - z) for x in hot for y in cool for z in cold]
+        _require(0 < got - pkg < 0.01 < max(ends) - min(ends), f"{name}: the readings should not separate the formulas")
+        _require(max(effectiveness(xi_package(n / 50, r), r) for n in range(1, 1001)) < 0.91, f"{name}: package ceiling")
+        rows.append([f"{name}: {a_in:.1f} → {a_out:.1f} °C", f"{100 * got:.1f}%", f"{100 * pkg:.1f}%"])
+    reads = [float(row[1][:-1]) for row in rows]
+
+    # The laboratory cooler in Morelos (Zezatti Flores 2019, Table 4.2, copper): air in, air out, water in, water out
+    lab = [(58.571, 39.212, 20.515, 21.349), (59.795, 35.036, 19.134, 20.733), (58.094, 34.416, 19.808, 20.623),
+           (56.979, 35.623, 19.731, 20.318), (58.462, 37.476, 19.339, 19.973), (59.229, 35.780, 20.440, 20.930),
+           (60.847, 34.285, 19.656, 20.168), (58.954, 34.849, 21.252, 21.361), (58.598, 34.159, 19.465, 19.613)]
+    seen, gains = [], []
+    for a_in, a_out, w_in, w_out in lab:
+        got, r = (a_in - a_out) / (a_in - w_in), (w_out - w_in) / (a_in - a_out)
+        n = _fit(got, lambda x: one_pass_share(x, r))
+        right, pack = effectiveness(formula(n, r), r), effectiveness(xi_package(n, r), r)
+        _require(pack < got <= right + 1e-6 < got + 0.003 and got - pack < 0.02, f"laboratory test at {a_in}: {got:.4f} {right:.4f} {pack:.4f}")
+        seen.append(got)
+        gains.append((right - got, got - pack))
+    _require(all(-1e-6 <= up < 0.003 and 0 < down < 0.02 for up, down in gains), f"laboratory gains: {gains}")
+    for n in range(1, 17):
+        for r in (0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 1.5):
+            _require(solve_rows(n / 2, r) >= one_pass_share(n / 2, r) - 1e-6, f"four passes close less at size {n / 2}, R={r}")
+
+    # Working coolers: Rocky Reach (above), Morelos, and two generators in Siniscalchi (2009)
+    brazil = []
+    for a_in, a_out, w_in, w_out in ((66.43, 49.92, 27.92, 31.80), (53.52, 35.08, 24.92, 29.75)):
+        got, r = (a_in - a_out) / (a_in - w_in), (w_out - w_in) / (a_in - a_out)
+        _require(max(effectiveness(xi_package(n / 50, r), r) for n in range(1, 1001)) > got, "package formula cannot reach the Brazilian values")
+        brazil.append(f"{100 * got:.1f}%")
+
+    # Korean coil (Kim & Byun 2015, Table 2, first row), with air at 1.2 kg/m3 and 1006 J/(kg K)
+    per_degree = 0.5 * 0.6096 * 0.8 * 1.2 * 1006
+    printed, implied = (4152 * ratio / per_degree / (27 - 13) for ratio in (0.93, 0.78 / (1 - 0.057)))
+    for r in (0.05, 0.10):
+        top = max(effectiveness(xi_package(n / 50, r), r) for n in range(1, 1001))
+        _require(implied - 0.01 < top < printed, f"Korean coil against the package ceiling {top:.4f}")
+
+    # The package formula and the row solver agree with recorded output of the package itself
+    rec = json.loads((HERE / "package-output.json").read_text(encoding="utf-8"))
+    _require(rec["version"] == "1.2.0" and len(rec["values"]) == 24, "recorded package output")
+    for v in rec["values"]:
+        n, r, rows, got = v["NTU"], v["R"], v["rows"], v["effectiveness"]
+        want = effectiveness(xi_package(n, r), r) if rows == 4 else solve_rows(n, r, rows=rows)
+        _require(abs(want - got) < 1e-6, f"recorded package output differs at rows={rows}, NTU={n}, R={r}")
+
+    # EnergyPlus 26.2.0: recorded output of its own function, the expression it codes, and direct solutions
+    rec = json.loads((HERE / "energyplus-output.json").read_text(encoding="utf-8"))
+    _require(rec["version"] == "26.2.0" and len(rec["larger_stream_mixed"]) == 25 and len(rec["balanced_counterflow"]) == 5, "EnergyPlus output")
+    for v in rec["larger_stream_mixed"]:
+        n, c, got = v["NTU"], v["R"], v["effectiveness"]
+        _require(abs(min(1.0, (1 - math.exp(c * math.exp(-n) - 1)) / c) - got) < 1e-5, f"EnergyPlus expression at {n}, {c}")
+        solved = larger_mixed_share(n, c)
+        _require(abs(solved - (1 - math.exp(c * (math.exp(-n) - 1))) / c) < 1e-6, f"manual's equation at {n}, {c}")
+        _require(abs(solved - got) < 1e-5 if c == 1 else got > solved + 0.05, f"EnergyPlus against the solution at {n}, {c}")
+    for v in rec["balanced_counterflow"]:
+        n, got = v["NTU"], v["effectiveness"]
+        _require(abs(got - (1 - math.exp(-n))) < 1e-5 and got > n / (1 + n), f"balanced counterflow at {n}")
+    half = {v["NTU"]: v["effectiveness"] for v in rec["larger_stream_mixed"] if v["R"] == 0.5}
+    want = [[f"{n:g}", f"{100 * larger_mixed_share(n, 0.5):.1f}%", f"{100 * half[n]:.1f}%"] for n in (0.01, 0.5, 1.0, 2.0)]
+
+    for v in rec["very_large_sizes"]:
+        n, c, got = v["NTU"], v["R"], v["effectiveness"]
+        true = (1 / (1 / (1 - math.exp(-n)) + c / (1 - math.exp(-c * n)) - 1 / n) if v["case"] == "both streams mixed"
+                else 1 - math.exp(-(1 - math.exp(-c * n)) / c))
+        _require(got == 1.0 and true < 0.9 if v["past_guard"] else abs(got - true) < 1e-5, f"very large size {v}")
+
+    # A year of weather for every shipped example with this exchanger, without and with the corrections
+    ran = [r for r in rec["annual_runs"]["examples"] if r["completed"]]
+    changed = [r for r in ran if any(x["changed"] for x in r["exchangers"])]
+    _require(len(ran) == 23 and len(changed) == 7, f"annual runs {len(ran)}, changed {len(changed)}")
+    office = next(r for r in changed if r["example"] == "FourPipeBeamLargeOffice")
+    cw = next(x for x in office["exchangers"] if x["name"].endswith("CW HX"))
+    _require(round(100 * cw["steps_at_exactly_1"][0] / cw["steps"][0]) == 77 and [round(100 * x) for x in cw["mean_effectiveness"]] == [93, 69], f"office {cw}")
+    _require(abs(office["facility_change_percent"]["Electricity:Facility"]) < 0.01, "office electricity")
+    top = max((abs(v), v, k) for r in changed for k, v in r["facility_change_percent"].items())
+    _require(round(top[1], 1) == 3.3 and top[2].startswith("DistrictHeating"), f"largest change {top}")
+
+    # The whole program, 26.1.0, on one of its own example models
+    full = rec["full_program"]
+    ours = [larger_mixed_share(full["UA_W_per_K"] / (demand * 4186), demand / supply, 2000) for supply, demand, _ in full["steps"]]
+    _require(all(demand < supply and got == 1.0 for supply, demand, got in full["steps"]), "full program did not report 100%")
+    _require(0.81 < min(ours) and max(ours) < 0.82, f"full program: {min(ours):.4f} to {max(ours):.4f}")
+
+    # Rockets and satellites: recorded package output against calculations made here
+    rec = json.loads((HERE / "other-programs-output.json").read_text(encoding="utf-8"))
+    steps = 20000
+    angles = [(i + 0.5) * math.pi / 2 / steps for i in range(steps)]  # height sin(t), width cos(t), strip cos(t) dt
+    balance = sum(math.sin(t) * math.cos(t) ** 2 for t in angles) / sum(math.cos(t) ** 2 for t in angles)
+    fin = rec["rocketpy"]
+    shortcut = math.sqrt(1 - (8 / (3 * math.pi)) ** 2)
+    _require(abs(balance - 4 / (3 * math.pi)) < 1e-7 and abs(fin["Yma"] / fin["span"] - shortcut) < 1e-5, "fin points")
+    before, after = fin["flight"]["peak_roll_rate_rad_s"]
+    _require(before > after + 1, "the spin did not change")
+    _require(fin["flight"]["apogee_m"][0] == fin["flight"]["apogee_m"][1], "the climb changed")
+    radius, far = 6371.0, 6371.0 + rec["itur"]["satellite_height_km"]
+    for gap, got in rec["itur"]["elevation_by_longitude_gap"].items():
+        g = math.radians(float(gap))
+        true = math.degrees(math.atan2(math.cos(g) - radius / far, math.sin(g)))
+        _require(abs(abs(true) - got) < 0.02 and (true < 0) == (float(gap) > 81.3), f"satellite height at {gap}: {true}")
+
+    lean = (HERE / "FourRowCooler.lean").read_bytes().replace(b"\r\n", b"\n")
+    _require(hashlib.sha256(lean).hexdigest() == LEAN_SHA256, "proof file changed since lean-output.txt was recorded")
+    code = re.sub(r"--.*?$", "", re.sub(r"/-.*?-/", "", lean.decode("utf-8"), flags=re.S), flags=re.M)
+    _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", code), "unfinished step in the proof file")
+    out = (HERE / "lean-output.txt").read_text(encoding="utf-8").strip().splitlines()
+    names = ("four_row_four_pass", "package_ne", "package_counterexample", "exists_exchanger")
+    _require(out == [f"'FourRowCooler.{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in names], "saved Lean output")
+
+    for name, digest, saved, count in (("OnePassExchanger", ONE_PASS_SHA256, "one-pass-lean-output.txt", 11),
+                                       ("EllipticalFin", FIN_SHA256, "elliptical-fin-lean-output.txt", 4),
+                                       ("SatelliteElevation", SATELLITE_SHA256, "satellite-elevation-lean-output.txt", 5)):
+        folder = SATELLITE if name == "SatelliteElevation" else HERE
+        raw = (folder / f"{name}.lean").read_bytes().replace(b"\r\n", b"\n")
+        _require(hashlib.sha256(raw).hexdigest() == digest, f"{name}.lean changed since its output was recorded")
+        body = re.sub(r"/-.*?-/", "", raw.decode("utf-8"), flags=re.S)
+        _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), f"unfinished step in {name}.lean")
+        out = (folder / saved).read_text(encoding="utf-8").strip().splitlines()
+        printed = re.findall(r"#print axioms (\S+)", body)
+        _require(len(printed) == count and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], f"saved output of {name}")
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "solved_corrected_package_by_size": shares,
+        "largest_gap_to_solution": worst,
+        "lean_theorems": len(re.findall(r"\btheorem\s+\w+", code)),
+        "lean": "recorded output, not rerun",
+    }
+    return out
+
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--planted-defect", action="store_true", help="use the formula from ht 1.2.0; must fail")
+    args = ap.parse_args()
+    try:
+        report = run_verification(args.planted_defect)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "reason": str(exc)}, ensure_ascii=False))
+        return 1
+    print(json.dumps(report, ensure_ascii=False))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Cooler That Got Worse as It Got Bigger'
+PAGE = 'https://informatico.ai/essays/bigger-cooler-cools-less/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('gap closed at size 8, solved row by row', '99.7%', 'solved_corrected_package_by_size.8.0', '{}'),
+    ('the same by the corrected formula', '99.7%', 'solved_corrected_package_by_size.8.1', '{}'),
+    ('the same by the package formula', '74.1%', 'solved_corrected_package_by_size.8.2', '{}'),
+    ('package formula at size 4, a smaller cooler', '84.9%', 'solved_corrected_package_by_size.4.2', '{}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/bigger-cooler-cools-less/EllipticalFin.lean': """\
+import Mathlib
+
+/-!
+Where the lift of an elliptical fin acts.
+
+Each strip of a canted fin, at distance `y` from the root, pushes with a force proportional to its chord `c y`.
+`r` is the body radius, `s` the span and `C` the root chord.
+-/
+
+open Real MeasureTheory intervalIntegral
+
+namespace EllipticalFin
+
+/-- Chord of an elliptical fin at distance `y` from the root. -/
+noncomputable def chord (C s y : ℝ) : ℝ := C * √(1 - (y / s) ^ 2)
+
+/-- For any fin shape, the turning effect of the strips equals the whole area placed at the area's balance point. -/
+theorem moment_eq {c : ℝ → ℝ} {r s : ℝ} (hc : Continuous c) (hA : (∫ y in (0:ℝ)..s, c y) ≠ 0) :
+    (∫ y in (0:ℝ)..s, (r + y) * c y)
+      = (∫ y in (0:ℝ)..s, c y) * (r + (∫ y in (0:ℝ)..s, y * c y) / ∫ y in (0:ℝ)..s, c y) := by
+  have h : (fun y => (r + y) * c y) = fun y => r * c y + y * c y := by ext y; ring
+  have i1 : IntervalIntegrable (fun y => r * c y) volume 0 s := (continuous_const.mul hc).intervalIntegrable _ _
+  have i2 : IntervalIntegrable (fun y => y * c y) volume 0 s := (continuous_id.mul hc).intervalIntegrable _ _
+  rw [h, integral_add i1 i2, intervalIntegral.integral_const_mul]
+  field_simp
+
+theorem unit_area : (∫ x in (0:ℝ)..1, √(1 - x ^ 2)) = π / 4 := by
+  have hc : Continuous fun x : ℝ => √(1 - x ^ 2) := by fun_prop
+  have h1 := integral_sqrt_one_sub_sq
+  have h2 := integral_add_adjacent_intervals (hc.intervalIntegrable (-1) 0) (hc.intervalIntegrable (μ := volume) 0 1)
+  have h3 : (∫ x in (-1:ℝ)..0, √(1 - x ^ 2)) = ∫ x in (0:ℝ)..1, √(1 - x ^ 2) := by
+    have := integral_comp_neg (a := (0:ℝ)) (b := 1) (fun x : ℝ => √(1 - x ^ 2))
+    simpa using this.symm
+  linarith
+
+theorem unit_moment : (∫ x in (0:ℝ)..1, x * √(1 - x ^ 2)) = 1 / 3 := by
+  have hd : ∀ x ∈ Set.Ioo (0:ℝ) 1,
+      HasDerivAt (fun x : ℝ => -(1 / 3) * (√(1 - x ^ 2)) ^ 3) (x * √(1 - x ^ 2)) x := by
+    intro x hx
+    have hp : 0 < 1 - x ^ 2 := by nlinarith [hx.1, hx.2]
+    have h1 : HasDerivAt (fun x : ℝ => 1 - x ^ 2) (-(2 * x)) x := by
+      simpa using (hasDerivAt_pow 2 x).const_sub 1
+    have h2 := ((h1.sqrt hp.ne').pow 3).const_mul (-(1 / 3))
+    convert h2 using 1
+    have hs : √(1 - x ^ 2) ≠ 0 := (sqrt_pos.2 hp).ne'
+    field_simp
+    push_cast
+    ring
+  rw [integral_eq_sub_of_hasDerivAt_of_le zero_le_one (by fun_prop) hd
+    ((by fun_prop : Continuous fun x : ℝ => x * √(1 - x ^ 2)).intervalIntegrable _ _)]
+  norm_num
+
+theorem area {C s : ℝ} (hs : 0 < s) : (∫ y in (0:ℝ)..s, chord C s y) = π * C * s / 4 := by
+  have h := integral_comp_div (a := (0:ℝ)) (b := s) (fun x : ℝ => C * √(1 - x ^ 2)) hs.ne'
+  simp only [chord, zero_div, div_self hs.ne', smul_eq_mul] at h ⊢
+  rw [h, intervalIntegral.integral_const_mul, unit_area]; ring
+
+theorem moment {C s : ℝ} (hs : 0 < s) : (∫ y in (0:ℝ)..s, y * chord C s y) = C * s ^ 2 / 3 := by
+  have h := integral_comp_div (a := (0:ℝ)) (b := s) (fun x : ℝ => s * C * (x * √(1 - x ^ 2))) hs.ne'
+  have e : (fun y => y * chord C s y) = fun y => s * C * (y / s * √(1 - (y / s) ^ 2)) := by
+    ext y; unfold chord; field_simp
+  simp only [zero_div, div_self hs.ne', smul_eq_mul] at h
+  rw [e, h, intervalIntegral.integral_const_mul, unit_moment]; ring
+
+/-- The balance point of the elliptical fin is at `4 s / (3 π)`, about 0.424 of the span. -/
+theorem balance_point {C s : ℝ} (hC : C ≠ 0) (hs : 0 < s) :
+    (∫ y in (0:ℝ)..s, y * chord C s y) / (∫ y in (0:ℝ)..s, chord C s y) = 4 * s / (3 * π) := by
+  rw [moment hs, area hs]
+  have := pi_pos.ne'
+  field_simp
+
+/-- The point coded in RocketPy 1.14.0. The chord there equals the mean aerodynamic chord, `8 C / (3 π)`. -/
+noncomputable def coded (s : ℝ) : ℝ := s / (3 * π) * √(9 * π ^ 2 - 64)
+
+theorem chord_at_coded {C s : ℝ} (hs : 0 < s) : chord C s (coded s) = 8 * C / (3 * π) := by
+  have hp := pi_gt_three
+  have h0 : (0:ℝ) ≤ 9 * π ^ 2 - 64 := by nlinarith
+  have e : 1 - (coded s / s) ^ 2 = (8 / (3 * π)) ^ 2 := by
+    unfold coded
+    have : s / (3 * π) * √(9 * π ^ 2 - 64) / s = √(9 * π ^ 2 - 64) / (3 * π) := by field_simp
+    rw [this, div_pow, sq_sqrt h0]; field_simp; ring
+  rw [chord, e, sqrt_sq (by positivity)]; ring
+
+/-- The coded point is always farther out than the balance point. -/
+theorem coded_too_far {s : ℝ} (hs : 0 < s) : 4 * s / (3 * π) < coded s := by
+  have hp := pi_gt_three
+  have h : (4:ℝ) < √(9 * π ^ 2 - 64) := by
+    rw [lt_sqrt (by norm_num)]; nlinarith
+  have e : 4 * s / (3 * π) = s / (3 * π) * 4 := by ring
+  rw [e, coded]
+  exact mul_lt_mul_of_pos_left h (by positivity)
+
+end EllipticalFin
+
+#print axioms EllipticalFin.moment_eq
+#print axioms EllipticalFin.balance_point
+#print axioms EllipticalFin.chord_at_coded
+#print axioms EllipticalFin.coded_too_far
+""",
+    'skills/essays/bigger-cooler-cools-less/FourRowCooler.lean': """\
+import Mathlib
+/-! # Four tube rows, four passes: the effectiveness formula follows from the heat balance
+
+Air crosses four rows of tubes in turn. The tube fluid runs through the rows one after another,
+starting at the row the air reaches last, and changes direction in each row.
+
+`K` is the share of the temperature gap that the air closes in one row, `K = 1 - exp (-NTU/4)`.
+`R` is the heat capacity rate of the air divided by that of the tube fluid.
+Temperatures are measured from the air inlet, so the air enters at 0.
+`Tk s` is the tube temperature in row `k` (counted from the air inlet), followed *against* the
+tube flow from `s = 0` to `s = 1`. Rows 1 and 3 have `x = s`; rows 2 and 4 have `x = 1 - s`. -/
+open Real Set
+namespace FourRowCooler
+
+/-- Air temperature after each row, at position `x` along the tubes. -/
+def air1 (K : ℝ) (T1 : ℝ → ℝ) (x : ℝ) : ℝ := K * T1 x
+def air2 (K : ℝ) (T1 T2 : ℝ → ℝ) (x : ℝ) : ℝ := (1 - K) * air1 K T1 x + K * T2 (1 - x)
+def air3 (K : ℝ) (T1 T2 T3 : ℝ → ℝ) (x : ℝ) : ℝ := (1 - K) * air2 K T1 T2 x + K * T3 x
+def air4 (K : ℝ) (T1 T2 T3 T4 : ℝ → ℝ) (x : ℝ) : ℝ :=
+  (1 - K) * air3 K T1 T2 T3 x + K * T4 (1 - x)
+
+/-- The heat balance in every row, and the tube fluid passing unchanged from row to row. -/
+structure Exchanger (K R : ℝ) (T1 T2 T3 T4 : ℝ → ℝ) : Prop where
+  row1 : ∀ s ∈ Icc (0:ℝ) 1, HasDerivWithinAt T1 (R * K * (T1 s - 0)) (Icc 0 1) s
+  row2 : ∀ s ∈ Icc (0:ℝ) 1, HasDerivWithinAt T2 (R * K * (T2 s - air1 K T1 (1 - s))) (Icc 0 1) s
+  row3 : ∀ s ∈ Icc (0:ℝ) 1, HasDerivWithinAt T3 (R * K * (T3 s - air2 K T1 T2 s)) (Icc 0 1) s
+  row4 : ∀ s ∈ Icc (0:ℝ) 1,
+    HasDerivWithinAt T4 (R * K * (T4 s - air3 K T1 T2 T3 (1 - s))) (Icc 0 1) s
+  join12 : T2 0 = T1 1
+  join23 : T3 0 = T2 1
+  join34 : T4 0 = T3 1
+
+/-- Tube inlet temperature over tube outlet temperature, corrected formula. -/
+noncomputable def xi (K R : ℝ) : ℝ :=
+  K / 2 * (1 - K / 2 + K ^ 2 / 4) + K * (1 - K / 2) * (1 - 2 * R * K * (1 - K / 2)) * exp (2 * K * R)
+    + exp (4 * K * R) * (1 - K / 2) ^ 3
+
+/-- The formula in `ht` 1.2.0 (`temperature_effectiveness_air_cooler`, 4 rows, 4 passes). -/
+noncomputable def xiPackage (K R : ℝ) : ℝ :=
+  K / 2 * (1 - K / 2 + K ^ 2 / 4) + K * (1 - K / 2) * (1 - R / 8 * K * (1 - K / 2) * exp (2 * K * R))
+    + exp (4 * K * R) * (1 - K / 2) ^ 3
+
+/-! ### The temperatures, written out -/
+noncomputable def S1 (a : ℝ) (s : ℝ) : ℝ := exp (a * s)
+noncomputable def S2 (K a : ℝ) (s : ℝ) : ℝ :=
+  K / 2 * exp (a * (1 - s)) + (1 - K / 2) * exp a * exp (a * s)
+noncomputable def S3 (K a : ℝ) (s : ℝ) : ℝ :=
+  (K / 2 - K ^ 2 / 4) * exp a * exp (a * (1 - s))
+    + (a * s * (K ^ 2 / 2 - K) + K / 2 + (1 - K + K ^ 2 / 4) * exp a ^ 2) * exp (a * s)
+noncomputable def S4 (K a : ℝ) (s : ℝ) : ℝ :=
+  (a * s * (K ^ 2 / 2 - K ^ 3 / 4) + (K ^ 3 * a / 4 + K ^ 3 * exp a ^ 2 / 8 + K ^ 3 / 8 - K ^ 2 * a / 2
+      - K ^ 2 * exp a ^ 2 / 2 - K ^ 2 / 4 + K * exp a ^ 2 / 2 + K / 2)) * exp (a * (1 - s))
+    + exp a * (a * s * (K ^ 2 - K - K ^ 3 / 4) + (-K ^ 3 * a / 4 - K ^ 3 * exp a ^ 2 / 8 - K ^ 3 / 8
+      + K ^ 2 * a + 3 * K ^ 2 * exp a ^ 2 / 4 - K * a - 3 * K * exp a ^ 2 / 2 + K / 2 + exp a ^ 2))
+      * exp (a * s)
+
+theorem dp (a s : ℝ) : HasDerivAt (fun s => exp (a * s)) (a * exp (a * s)) s := by
+  have h := ((hasDerivAt_id s).const_mul a).exp
+  simpa [mul_comm] using h
+theorem dr (a s : ℝ) : HasDerivAt (fun s => exp (a * (1 - s))) (-(a * exp (a * (1 - s)))) s := by
+  have h := (((hasDerivAt_id s).const_sub 1).const_mul a).exp
+  simpa [mul_comm] using h
+/-- Derivative of `(b s + c) exp(a(1-s)) + (d s + f) exp(a s)`. -/
+theorem dgen (a b c d f s : ℝ) :
+    HasDerivAt (fun s => (b * s + c) * exp (a * (1 - s)) + (d * s + f) * exp (a * s))
+      ((b - a * (b * s + c)) * exp (a * (1 - s)) + (d + a * (d * s + f)) * exp (a * s)) s := by
+  have hb : HasDerivAt (fun s : ℝ => b * s + c) b s := by
+    simpa using ((hasDerivAt_id s).const_mul b).add_const c
+  have hd : HasDerivAt (fun s : ℝ => d * s + f) d s := by
+    simpa using ((hasDerivAt_id s).const_mul d).add_const f
+  refine ((hb.mul (dr a s)).add (hd.mul (dp a s))).congr_deriv ?_
+  ring
+
+theorem S1_deriv (a s : ℝ) : HasDerivAt (S1 a) (a * S1 a s) s := dp a s
+theorem S2_deriv (K a s : ℝ) :
+    HasDerivAt (S2 K a) (a * (S2 K a s - K * S1 a (1 - s))) s := by
+  have h := dgen a 0 (K / 2) 0 ((1 - K / 2) * exp a) s
+  have e : S2 K a = fun s => (0 * s + K / 2) * exp (a * (1 - s))
+      + (0 * s + (1 - K / 2) * exp a) * exp (a * s) := by funext t; simp only [S2]; ring
+  rw [e]; refine h.congr_deriv ?_
+  simp only [S1]; ring
+theorem S3_deriv (K a s : ℝ) :
+    HasDerivAt (S3 K a) (a * (S3 K a s - air2 K (S1 a) (S2 K a) s)) s := by
+  have h := dgen a 0 ((K / 2 - K ^ 2 / 4) * exp a) (a * (K ^ 2 / 2 - K))
+    (K / 2 + (1 - K + K ^ 2 / 4) * exp a ^ 2) s
+  have e : S3 K a = fun s => (0 * s + (K / 2 - K ^ 2 / 4) * exp a) * exp (a * (1 - s))
+      + (a * (K ^ 2 / 2 - K) * s + (K / 2 + (1 - K + K ^ 2 / 4) * exp a ^ 2)) * exp (a * s) := by
+    funext t; simp only [S3]; ring
+  rw [e]; refine h.congr_deriv ?_
+  simp only [S1, S2, air1, air2, sub_sub_cancel]; ring
+theorem S4_deriv (K a s : ℝ) :
+    HasDerivAt (S4 K a) (a * (S4 K a s - air3 K (S1 a) (S2 K a) (S3 K a) (1 - s))) s := by
+  have h := dgen a (a * (K ^ 2 / 2 - K ^ 3 / 4)) (K ^ 3 * a / 4 + K ^ 3 * exp a ^ 2 / 8 + K ^ 3 / 8
+      - K ^ 2 * a / 2 - K ^ 2 * exp a ^ 2 / 2 - K ^ 2 / 4 + K * exp a ^ 2 / 2 + K / 2)
+    (exp a * (a * (K ^ 2 - K - K ^ 3 / 4))) (exp a * (-K ^ 3 * a / 4 - K ^ 3 * exp a ^ 2 / 8 - K ^ 3 / 8
+      + K ^ 2 * a + 3 * K ^ 2 * exp a ^ 2 / 4 - K * a - 3 * K * exp a ^ 2 / 2 + K / 2 + exp a ^ 2)) s
+  refine (h.congr_of_eventuallyEq (Filter.Eventually.of_forall fun t => ?_)).congr_deriv ?_
+  · simp only [S4]; ring
+  · simp only [S4, S1, S2, S3, air1, air2, air3, sub_sub_cancel]; ring
+
+/-- Two solutions of one row that agree where the row starts agree along the whole row. -/
+theorem row_unique {a : ℝ} {f h g : ℝ → ℝ}
+    (hf : ∀ s ∈ Icc (0:ℝ) 1, HasDerivWithinAt f (a * (f s - g s)) (Icc 0 1) s)
+    (hh : ∀ s ∈ Icc (0:ℝ) 1, HasDerivWithinAt h (a * (h s - g s)) (Icc 0 1) s)
+    (h0 : f 0 = h 0) : ∀ s ∈ Icc (0:ℝ) 1, f s = h s := by
+  have hd : ∀ s ∈ Icc (0:ℝ) 1,
+      HasDerivWithinAt (fun s => (f s - h s) * exp (-a * s)) 0 (Icc 0 1) s := by
+    intro s hs
+    refine (((hf s hs).sub (hh s hs)).mul (dp (-a) s).hasDerivWithinAt).congr_deriv ?_
+    simp only [Pi.sub_apply]; ring
+  intro s hs
+  have hc := constant_of_derivWithin_zero (fun t ht => (hd t ht).differentiableWithinAt)
+    (fun t ht => (hd t (Ico_subset_Icc_self ht)).derivWithin
+      (uniqueDiffOn_Icc one_pos t (Ico_subset_Icc_self ht))) s hs
+  simp only [h0, sub_self, zero_mul] at hc
+  exact sub_eq_zero.mp ((mul_eq_zero.mp hc).resolve_right (exp_pos _).ne')
+
+theorem mem_flip {s : ℝ} (hs : s ∈ Icc (0:ℝ) 1) : 1 - s ∈ Icc (0:ℝ) 1 :=
+  ⟨by linarith [hs.2], by linarith [hs.1]⟩
+
+theorem xi_eq (K R : ℝ) : S4 K (R * K) 1 = xi K R := by
+  have h2 : exp (2 * K * R) = exp (R * K) ^ 2 := by rw [← exp_nat_mul]; congr 1; push_cast; ring
+  have h4 : exp (4 * K * R) = exp (R * K) ^ 4 := by rw [← exp_nat_mul]; congr 1; push_cast; ring
+  simp only [S4, xi, h2, h4, sub_self, mul_zero, exp_zero, mul_one]; ring
+
+/-- **The tube fluid.** Whatever temperatures obey the heat balance, the tube inlet temperature is
+`xi` times the tube outlet temperature. -/
+theorem inlet_eq_xi_mul_outlet {K R : ℝ} {T1 T2 T3 T4 : ℝ → ℝ} (h : Exchanger K R T1 T2 T3 T4) :
+    T4 1 = xi K R * T1 0 := by
+  have z : (0:ℝ) ∈ Icc (0:ℝ) 1 := by simp
+  have o : (1:ℝ) ∈ Icc (0:ℝ) 1 := by simp
+  have e1 : ∀ s ∈ Icc (0:ℝ) 1, T1 s = T1 0 * S1 (R * K) s := by
+    refine row_unique (g := fun _ => 0) h.row1 (fun s _ => ?_) (by simp [S1])
+    exact ((S1_deriv (R * K) s).const_mul (T1 0)).hasDerivWithinAt.congr_deriv (by ring)
+  have e2 : ∀ s ∈ Icc (0:ℝ) 1, T2 s = T1 0 * S2 K (R * K) s := by
+    refine row_unique (g := fun s => air1 K T1 (1 - s)) h.row2 (fun s hs => ?_) ?_
+    · refine ((S2_deriv K (R * K) s).const_mul (T1 0)).hasDerivWithinAt.congr_deriv ?_
+      simp only [air1, e1 _ (mem_flip hs)]; ring
+    · rw [h.join12, e1 1 o]; simp only [S1, S2, mul_zero, sub_zero, mul_one, exp_zero]; ring
+  have a2 : ∀ x ∈ Icc (0:ℝ) 1, air2 K T1 T2 x = T1 0 * air2 K (S1 (R * K)) (S2 K (R * K)) x := by
+    intro x hx; simp only [air2, air1, e1 x hx, e2 _ (mem_flip hx)]; ring
+  have e3 : ∀ s ∈ Icc (0:ℝ) 1, T3 s = T1 0 * S3 K (R * K) s := by
+    refine row_unique (g := fun s => air2 K T1 T2 s) h.row3 (fun s hs => ?_) ?_
+    · refine ((S3_deriv K (R * K) s).const_mul (T1 0)).hasDerivWithinAt.congr_deriv ?_
+      simp only [a2 s hs]; ring
+    · rw [h.join23, e2 1 o]; simp only [S2, S3, mul_zero, sub_zero, sub_self, mul_one, zero_mul, exp_zero]; ring
+  have e4 : ∀ s ∈ Icc (0:ℝ) 1, T4 s = T1 0 * S4 K (R * K) s := by
+    refine row_unique (g := fun s => air3 K T1 T2 T3 (1 - s)) h.row4 (fun s hs => ?_) ?_
+    · refine ((S4_deriv K (R * K) s).const_mul (T1 0)).hasDerivWithinAt.congr_deriv ?_
+      simp only [air3, a2 _ (mem_flip hs), e3 _ (mem_flip hs)]; ring
+    · rw [h.join34, e3 1 o]; simp only [S3, S4, mul_zero, sub_zero, sub_self, mul_one, zero_mul, exp_zero]; ring
+  rw [e4 1 o, xi_eq, mul_comm]
+
+/-- **The air.** The mean air outlet temperature over the tube inlet temperature is `(1 - 1/xi)/R`. -/
+theorem effectiveness {K R : ℝ} {T1 T2 T3 T4 : ℝ → ℝ} (h : Exchanger K R T1 T2 T3 T4)
+    (hR : R ≠ 0) (h0 : T1 0 ≠ 0) (hxi : xi K R ≠ 0) :
+    (∫ x in (0:ℝ)..1, air4 K T1 T2 T3 T4 x) / T4 1 = (1 - 1 / xi K R) / R := by
+  have c1 : ContinuousOn T1 (Icc 0 1) := fun s hs => (h.row1 s hs).continuousWithinAt
+  have c2 : ContinuousOn T2 (Icc 0 1) := fun s hs => (h.row2 s hs).continuousWithinAt
+  have c3 : ContinuousOn T3 (Icc 0 1) := fun s hs => (h.row3 s hs).continuousWithinAt
+  have c4 : ContinuousOn T4 (Icc 0 1) := fun s hs => (h.row4 s hs).continuousWithinAt
+  have flip : ContinuousOn (fun x : ℝ => 1 - x) (Icc 0 1) := by fun_prop
+  have f2 := c2.comp flip (fun x hx => mem_flip hx)
+  have f4 := c4.comp flip (fun x hx => mem_flip hx)
+  have ca : ContinuousOn (air4 K T1 T2 T3 T4) (Icc 0 1) := by
+    refine ContinuousOn.add (continuousOn_const.mul ?_) (continuousOn_const.mul f4)
+    refine ContinuousOn.add (continuousOn_const.mul ?_) (continuousOn_const.mul c3)
+    exact (continuousOn_const.mul (continuousOn_const.mul c1)).add (continuousOn_const.mul f2)
+  have key : ∫ x in (0:ℝ)..1, R * air4 K T1 T2 T3 T4 x
+      = (T1 1 - T2 (1 - 1) + T3 1 - T4 (1 - 1)) - (T1 0 - T2 (1 - 0) + T3 0 - T4 (1 - 0)) := by
+    refine intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le zero_le_one
+      (f := fun x => T1 x - T2 (1 - x) + T3 x - T4 (1 - x))
+      (((c1.sub f2).add c3).sub f4) (fun x hx => ?_) ?_
+    · have hx' := Ioo_subset_Icc_self hx
+      have hy : 1 - x ∈ Ioo (0:ℝ) 1 := ⟨by linarith [hx.2], by linarith [hx.1]⟩
+      have nx := Icc_mem_nhds hx.1 hx.2
+      have ny := Icc_mem_nhds hy.1 hy.2
+      have d1 := (h.row1 x hx').hasDerivAt nx
+      have d3 := (h.row3 x hx').hasDerivAt nx
+      have sub : HasDerivAt (fun x : ℝ => 1 - x) (-1) x := by
+        simpa using (hasDerivAt_id x).const_sub 1
+      have d2 := ((h.row2 _ (mem_flip hx')).hasDerivAt ny).comp x sub
+      have d4 := ((h.row4 _ (mem_flip hx')).hasDerivAt ny).comp x sub
+      refine (((d1.sub d2).add d3).sub d4).congr_deriv ?_
+      simp only [air4, air3, air2, air1, sub_sub_cancel]; ring
+    · exact (ContinuousOn.intervalIntegrable_of_Icc zero_le_one (continuousOn_const.mul ca))
+  rw [intervalIntegral.integral_const_mul] at key
+  have hT := inlet_eq_xi_mul_outlet h
+  have hI : ∫ x in (0:ℝ)..1, air4 K T1 T2 T3 T4 x = (T4 1 - T1 0) / R := by
+    rw [eq_div_iff hR, mul_comm, key]
+    simp only [sub_self, sub_zero, h.join12, h.join23, h.join34]; ring
+  rw [hI, hT]
+  field_simp
+
+/-- The heat balance has a solution, so the theorems above are not empty. -/
+theorem exists_exchanger (K R : ℝ) : Exchanger K R (S1 (R * K)) (S2 K (R * K)) (S3 K (R * K)) (S4 K (R * K)) where
+  row1 s _ := (S1_deriv (R * K) s).hasDerivWithinAt.congr_deriv (by ring)
+  row2 s _ := (S2_deriv K (R * K) s).hasDerivWithinAt
+  row3 s _ := (S3_deriv K (R * K) s).hasDerivWithinAt
+  row4 s _ := (S4_deriv K (R * K) s).hasDerivWithinAt
+  join12 := by simp only [S1, S2, mul_zero, sub_zero, mul_one, exp_zero]; ring
+  join23 := by simp only [S2, S3, mul_zero, sub_zero, sub_self, mul_one, zero_mul, exp_zero]; ring
+  join34 := by simp only [S3, S4, mul_zero, sub_zero, sub_self, mul_one, zero_mul, exp_zero]; ring
+
+/-- `xi` is positive for a real exchanger, so `effectiveness` always applies to one. -/
+theorem xi_pos {K R : ℝ} (hK0 : 0 < K) (hK1 : K < 1) (hR : 0 < R) : 0 < xi K R := by
+  have ht : 0 ≤ 2 * K * R := by positivity
+  have h4 : exp (4 * K * R) = exp (2 * K * R) ^ 2 := by
+    rw [← exp_nat_mul]; congr 1; push_cast; ring
+  have hE := quadratic_le_exp_of_nonneg ht
+  have hE0 := exp_pos (2 * K * R)
+  unfold xi; rw [h4]
+  generalize exp (2 * K * R) = E at hE hE0
+  obtain ⟨u, hu⟩ : ∃ u, u = 1 - K / 2 := ⟨_, rfl⟩
+  obtain ⟨t, htd⟩ : ∃ t, t = 2 * K * R := ⟨_, rfl⟩
+  have hu0 : 0 < u := by linarith
+  have hu1 : u < 1 := by linarith
+  have hKu : K = 2 - 2 * u := by linarith
+  rw [← htd] at hE
+  have hb : 0 < K - t * K * u + u ^ 2 * E := by
+    have h1 : u ^ 2 * (1 + t + t ^ 2 / 2) ≤ u ^ 2 * E := mul_le_mul_of_nonneg_left hE (by positivity)
+    have h2 : K - t * K * u + u ^ 2 * (1 + t + t ^ 2 / 2)
+        = (u * t + (3 * u - 2)) ^ 2 / 2 + u * (4 - 7 / 2 * u) := by rw [hKu]; ring
+    have h3 : 0 < u * (4 - 7 / 2 * u) := mul_pos hu0 (by linarith)
+    have h4 := sq_nonneg (u * t + (3 * u - 2))
+    linarith
+  have hc : 0 < K / 2 * (1 - K / 2 + K ^ 2 / 4) := by
+    have : 0 < 1 - K / 2 := by linarith
+    positivity
+  have e : K / 2 * (1 - K / 2 + K ^ 2 / 4) + K * (1 - K / 2) * (1 - 2 * R * K * (1 - K / 2)) * E
+      + E ^ 2 * (1 - K / 2) ^ 3
+      = K / 2 * (1 - K / 2 + K ^ 2 / 4) + u * E * (K - t * K * u + u ^ 2 * E) := by
+    rw [htd, hu]; ring
+  rw [e]
+  have := mul_pos (mul_pos hu0 hE0) hb
+  linarith
+
+/-- **Four rows, four passes.** For any size `N > 0` and any heat capacity ratio `R > 0`, every
+exchanger that obeys the heat balance has the corrected effectiveness. -/
+theorem four_row_four_pass {N R : ℝ} {T1 T2 T3 T4 : ℝ → ℝ} (hN : 0 < N) (hR : 0 < R)
+    (h : Exchanger (1 - exp (-N / 4)) R T1 T2 T3 T4) (h0 : T1 0 ≠ 0) :
+    (∫ x in (0:ℝ)..1, air4 (1 - exp (-N / 4)) T1 T2 T3 T4 x) / T4 1
+      = (1 - 1 / xi (1 - exp (-N / 4)) R) / R := by
+  have h1 : exp (-N / 4) < 1 := by
+    simpa using exp_lt_exp.mpr (show -N / 4 < 0 by linarith)
+  exact effectiveness h hR.ne' h0
+    (xi_pos (by linarith) (by linarith [exp_pos (-N / 4)]) hR).ne'
+
+/-- How far the package formula is from the derived one, for every `K` and `R`. -/
+theorem package_error (K R : ℝ) :
+    xiPackage K R - xi K R
+      = K * (1 - K / 2) * ((1 - exp (2 * K * R))
+        + 15 / 8 * R * K * (1 - K / 2) * exp (2 * K * R)) := by
+  unfold xi xiPackage; ring
+
+/-- The two are not the same formula. -/
+theorem package_ne : xiPackage (1 / 2) (1 / 5) ≠ xi (1 / 2) (1 / 5) := by
+  intro h
+  have e := package_error (1 / 2) (1 / 5)
+  rw [h, sub_self] at e
+  have hE : 2 * (1 / 2) * (1 / 5) + 1 ≤ exp (2 * (1 / 2) * (1 / 5) : ℝ) := add_one_le_exp _
+  norm_num at e hE
+  linarith
+
+/-- **The package formula fails.** Here is an exchanger that obeys the heat balance and whose
+effectiveness is not the one the package formula gives. -/
+theorem package_counterexample : ∃ T1 T2 T3 T4 : ℝ → ℝ,
+    Exchanger (1 / 2) (1 / 5) T1 T2 T3 T4 ∧ T1 0 ≠ 0 ∧
+    (∫ x in (0:ℝ)..1, air4 (1 / 2) T1 T2 T3 T4 x) / T4 1
+      ≠ (1 - 1 / xiPackage (1 / 2) (1 / 5)) / (1 / 5) := by
+  have hE := exists_exchanger (1 / 2) (1 / 5)
+  have h0 : S1 (1 / 5 * (1 / 2)) 0 ≠ 0 := (exp_pos _).ne'
+  refine ⟨_, _, _, _, hE, h0, fun e => package_ne ?_⟩
+  rw [effectiveness hE (by norm_num) h0
+    (xi_pos (by norm_num) (by norm_num) (by norm_num)).ne'] at e
+  have e' : (xi (1 / 2) (1 / 5))⁻¹ = (xiPackage (1 / 2) (1 / 5))⁻¹ := by
+    have h5 := (div_left_inj' (show (1 / 5 : ℝ) ≠ 0 by norm_num)).mp e
+    rw [← one_div, ← one_div]; exact sub_right_injective h5
+  exact (inv_injective e').symm
+
+end FourRowCooler
+#print axioms FourRowCooler.four_row_four_pass
+#print axioms FourRowCooler.package_ne
+#print axioms FourRowCooler.package_counterexample
+#print axioms FourRowCooler.exists_exchanger
+""",
+    'skills/essays/bigger-cooler-cools-less/OnePassExchanger.lean': """\
+import Mathlib
+
+/-!
+Two textbook heat exchangers, from the heat balance.
+
+`OnePass`: a mixed stream (the larger heat capacity) crosses an unmixed one. `N` is the size (NTU), `c` the ratio of the
+smaller heat capacity rate to the larger. Temperatures are measured from the unmixed stream's inlet. At each place the
+unmixed stream closes the share `1 - exp (-N)` of its gap to the mixed stream, and the mixed stream gives up that heat.
+
+`Balanced`: counterflow with equal heat capacity rates.
+
+`Shortcut`: the two arrangements where EnergyPlus 26.2.0 returns 1 for a large exchanger.
+-/
+
+open Real MeasureTheory intervalIntegral
+
+namespace OnePass
+
+/-- Heat balance of the mixed stream along the exchanger. -/
+def Exchanger (N c : ℝ) (T : ℝ → ℝ) : Prop :=
+  ∀ x, HasDerivAt T (-(c * (1 - exp (-N))) * T x) x
+
+/-- The expression coded in EnergyPlus 26.2.0 for this arrangement, before it is capped at 1. -/
+noncomputable def coded (N c : ℝ) : ℝ := 1 / c * (1 - exp (c * exp (-N) - 1))
+
+/-- The expression in the EnergyPlus Engineering Reference. -/
+noncomputable def documented (N c : ℝ) : ℝ := 1 / c * (1 - exp (c * (exp (-N) - 1)))
+
+theorem profile {N c : ℝ} {T : ℝ → ℝ} (h : Exchanger N c T) (x : ℝ) :
+    T x = T 0 * exp (-(c * (1 - exp (-N))) * x) := by
+  set a := -(c * (1 - exp (-N))) with ha
+  have hd : ∀ y, HasDerivAt (fun y => T y * exp (-a * y)) 0 y := by
+    intro y
+    have h1 : HasDerivAt (fun y : ℝ => -a * y) (-a) y := by
+      simpa using (hasDerivAt_id y).const_mul (-a)
+    have h2 := (h y).mul h1.exp
+    convert h2 using 1
+    ring
+  have hc := is_const_of_deriv_eq_zero (fun y => (hd y).differentiableAt) (fun y => (hd y).deriv) x 0
+  simp only [mul_zero, exp_zero, mul_one] at hc
+  rw [← hc, mul_assoc, ← exp_add]
+  simp
+
+/-- The share of the gap the unmixed stream closes, for every exchanger that obeys the heat balance. -/
+theorem effectiveness {N c : ℝ} {T : ℝ → ℝ} (hc : 0 < c) (h : Exchanger N c T) (h0 : T 0 ≠ 0) :
+    (∫ x in (0:ℝ)..1, (1 - exp (-N)) * T x) / T 0 = documented N c := by
+  have hF : ∀ x ∈ Set.uIcc (0:ℝ) 1,
+      HasDerivAt (fun x => -(1 / c) * T x) ((1 - exp (-N)) * T x) x := by
+    intro x _
+    convert (h x).const_mul (-(1 / c)) using 1
+    field_simp
+  have hcont : Continuous T := continuous_iff_continuousAt.2 fun x => (h x).continuousAt
+  rw [integral_eq_sub_of_hasDerivAt hF ((continuous_const.mul hcont).intervalIntegrable _ _), profile h 1, documented]
+  have : c * (exp (-N) - 1) = -(c * (1 - exp (-N))) * 1 := by ring
+  rw [this]
+  field_simp
+  ring
+
+/-- Such an exchanger exists, so the theorem is about something. -/
+theorem exists_exchanger (N c : ℝ) : ∃ T, Exchanger N c T ∧ T 0 ≠ 0 := by
+  refine ⟨fun x => exp (-(c * (1 - exp (-N))) * x), fun x => ?_, by simp⟩
+  have h1 : HasDerivAt (fun y : ℝ => -(c * (1 - exp (-N))) * y) (-(c * (1 - exp (-N)))) x := by
+    simpa using (hasDerivAt_id x).const_mul (-(c * (1 - exp (-N))))
+  convert h1.exp using 1
+  ring
+
+/-- With no surface at all the documented expression gives nothing. -/
+theorem documented_zero (c : ℝ) : documented 0 c = 0 := by simp [documented]
+
+/-- With no surface at all the coded expression still gives heat, unless the two streams are balanced. -/
+theorem coded_zero_pos {c : ℝ} (hc : 0 < c) (h1 : c < 1) : 0 < coded 0 c := by
+  have : exp (c - 1) < 1 := by rw [exp_lt_one_iff]; linarith
+  simp only [coded, neg_zero, exp_zero, mul_one]
+  exact mul_pos (by positivity) (by linarith)
+
+/-- The two expressions agree exactly when the streams are balanced. -/
+theorem coded_eq_iff {N c : ℝ} (hc : 0 < c) : coded N c = documented N c ↔ c = 1 := by
+  have hne : (1 / c) ≠ 0 := by positivity
+  unfold coded documented
+  rw [mul_right_inj' hne, sub_right_inj, exp_eq_exp]
+  constructor <;> intro h <;> linarith [h, mul_sub c (exp (-N)) 1]
+
+end OnePass
+
+namespace Balanced
+
+/-- Counterflow with equal heat capacity rates: both temperatures fall at the same rate along the hot stream. -/
+def Exchanger (N : ℝ) (H C : ℝ → ℝ) : Prop :=
+  ∀ x, HasDerivAt H (-N * (H x - C x)) x ∧ HasDerivAt C (-N * (H x - C x)) x
+
+/-- The hot stream enters at 0, the cold one at 1. The share of the gap closed is `N / (1 + N)`. -/
+theorem effectiveness {N : ℝ} {H C : ℝ → ℝ} (hN : 0 < N) (h : Exchanger N H C) (h0 : H 0 ≠ C 1) :
+    (H 0 - H 1) / (H 0 - C 1) = N / (1 + N) := by
+  have hd : ∀ x, H x - C x = H 0 - C 0 := fun x =>
+    is_const_of_deriv_eq_zero (f := fun x => H x - C x)
+      (fun y => ((h y).1.sub (h y).2).differentiableAt)
+      (fun y => by simpa using ((h y).1.sub (h y).2).deriv) x 0
+  have hl : ∀ x, HasDerivAt (fun x => H x + N * (H 0 - C 0) * x) 0 x := by
+    intro x
+    have h1 : HasDerivAt (fun y : ℝ => N * (H 0 - C 0) * y) (N * (H 0 - C 0)) x := by
+      simpa using (hasDerivAt_id x).const_mul (N * (H 0 - C 0))
+    convert (h x).1.add h1 using 1
+    rw [hd x]; ring
+  have he := is_const_of_deriv_eq_zero (fun y => (hl y).differentiableAt) (fun y => (hl y).deriv) 1 0
+  simp only [mul_one, mul_zero, add_zero] at he
+  have h1 := hd 1
+  have hs : H 0 - C 1 ≠ 0 := sub_ne_zero.2 h0
+  have hN' : 1 + N ≠ 0 := by positivity
+  rw [div_eq_div_iff hs hN']
+  have e1 : H 0 - H 1 = N * (H 0 - C 0) := by linarith
+  have e2 : H 0 - C 1 = (1 + N) * (H 0 - C 0) := by linarith
+  rw [e1, e2]; ring
+
+/-- Such an exchanger exists for every size, so the theorem is about something. -/
+theorem exists_exchanger {N : ℝ} (hN : 0 < N) : ∃ H C, Exchanger N H C ∧ H 0 ≠ C 1 := by
+  have h1 : ∀ x : ℝ, HasDerivAt (fun y : ℝ => -N * y) (-N) x := fun x => by
+    simpa using (hasDerivAt_id x).const_mul (-N)
+  refine ⟨fun x => -N * x, fun x => -N * x - 1, fun x => ⟨?_, ?_⟩, ?_⟩
+  · convert h1 x using 1; ring
+  · convert (h1 x).sub_const 1 using 1; ring
+  · simp only [mul_zero, mul_one]; intro h; linarith
+
+/-- The value coded in EnergyPlus 26.2.0 for this case is `1 - exp (-N)`. It is always too high. -/
+theorem coded_too_high {N : ℝ} (hN : 0 < N) : N / (1 + N) < 1 - exp (-N) := by
+  have h1 : 1 + N < exp N := by linarith [add_one_lt_exp hN.ne']
+  have h2 : exp (-N) < 1 / (1 + N) := by
+    rw [exp_neg, ← one_div]; exact one_div_lt_one_div_of_lt (by positivity) h1
+  have h3 : N / (1 + N) = 1 - 1 / (1 + N) := by field_simp; ring
+  linarith
+
+end Balanced
+
+namespace Shortcut
+
+/-- The mixed stream is now the smaller one. It meets the same heat balance with `N` replaced by `c * N` and `c` by `1 / c`.
+The share of the gap it closes is the expression in the EnergyPlus Engineering Reference. -/
+theorem mixed_min_effectiveness {N c : ℝ} {T : ℝ → ℝ} (h : OnePass.Exchanger (c * N) (1 / c) T) (h0 : T 0 ≠ 0) :
+    (T 0 - T 1) / T 0 = 1 - exp (-(1 / c * (1 - exp (-(c * N))))) := by
+  rw [OnePass.profile h 1, mul_one]
+  field_simp
+
+/-- However large the exchanger, that share stays below `1 - exp (-1 / c)`. The program returned 1. -/
+theorem mixed_min_bound {N c : ℝ} (hc : 0 < c) :
+    1 - exp (-(1 / c * (1 - exp (-(c * N))))) < 1 - exp (-(1 / c)) := by
+  have h1 : 1 / c * (1 - exp (-(c * N))) < 1 / c := by
+    have : 0 < 1 / c * exp (-(c * N)) := by positivity
+    linarith [mul_sub (1 / c) 1 (exp (-(c * N)))]
+  have h2 : exp (-(1 / c)) < exp (-(1 / c * (1 - exp (-(c * N))))) := exp_lt_exp.2 (by linarith)
+  linarith
+
+/-- Both streams mixed: the expression in the Engineering Reference. It is taken from there, not derived here. -/
+noncomputable def bothMixed (N c : ℝ) : ℝ := 1 / (1 / (1 - exp (-N)) + c / (1 - exp (-(c * N))) - 1 / N)
+
+/-- With both streams mixed the share is below 1 for every size. The program returned 1 past size 20. -/
+theorem both_mixed_lt_one {N c : ℝ} (hN : 0 < N) (hc : 0 < c) : bothMixed N c < 1 := by
+  have a1 : 0 < 1 - exp (-N) := by have := exp_lt_one_iff.2 (neg_lt_zero.2 hN); linarith
+  have a2 : 1 < 1 / (1 - exp (-N)) := by rw [lt_div_iff₀ a1]; linarith [exp_pos (-N)]
+  have hcN : 0 < c * N := by positivity
+  have b1 : 0 < 1 - exp (-(c * N)) := by have := exp_lt_one_iff.2 (neg_lt_zero.2 hcN); linarith
+  have b2 : 1 - exp (-(c * N)) < c * N := by linarith [add_one_lt_exp (neg_ne_zero.2 hcN.ne')]
+  have b3 : 1 / N < c / (1 - exp (-(c * N))) := by
+    rw [div_lt_div_iff₀ hN b1]; linarith
+  have d : 1 < 1 / (1 - exp (-N)) + c / (1 - exp (-(c * N))) - 1 / N := by linarith
+  rw [bothMixed, div_lt_one (by linarith)]; exact d
+
+/-- As the size grows without end, the share tends to `1 / (1 + c)`: one half when the streams are balanced. -/
+theorem both_mixed_limit {c : ℝ} (hc : 0 < c) :
+    Filter.Tendsto (fun N => bothMixed N c) Filter.atTop (nhds (1 / (1 + c))) := by
+  have e1 : Filter.Tendsto (fun N : ℝ => exp (-N)) Filter.atTop (nhds 0) := tendsto_exp_neg_atTop_nhds_zero
+  have e2 : Filter.Tendsto (fun N : ℝ => exp (-(c * N))) Filter.atTop (nhds 0) :=
+    e1.comp (Filter.tendsto_id.const_mul_atTop hc)
+  have e3 : Filter.Tendsto (fun N : ℝ => 1 / N) Filter.atTop (nhds 0) := by
+    simpa using tendsto_inv_atTop_zero (𝕜 := ℝ)
+  have f1 := (tendsto_const_nhds (x := (1:ℝ))).div (e1.const_sub 1) (by norm_num)
+  have f2 := (tendsto_const_nhds (x := c)).div (e2.const_sub 1) (by norm_num)
+  have g := (tendsto_const_nhds (x := (1:ℝ))).div ((f1.add f2).sub e3) (by simp; positivity)
+  refine Filter.Tendsto.congr (fun N => rfl) (?_ : Filter.Tendsto _ _ _)
+  convert g using 2
+  norm_num
+
+end Shortcut
+
+#print axioms OnePass.effectiveness
+#print axioms OnePass.exists_exchanger
+#print axioms OnePass.coded_zero_pos
+#print axioms OnePass.coded_eq_iff
+#print axioms Balanced.effectiveness
+#print axioms Balanced.exists_exchanger
+#print axioms Balanced.coded_too_high
+#print axioms Shortcut.mixed_min_effectiveness
+#print axioms Shortcut.mixed_min_bound
+#print axioms Shortcut.both_mixed_lt_one
+#print axioms Shortcut.both_mixed_limit
+""",
+    'skills/essays/bigger-cooler-cools-less/energyplus-output.json': """\
+{
+ "program": "EnergyPlus",
+ "version": "26.2.0",
+ "file": "src/EnergyPlus/PlantHeatExchangerFluidToFluid.cc",
+ "how": "The switch statement of HeatExchangerStruct::calculate was compiled on its own and run. A run of the full program is under full_program.",
+ "larger_stream_mixed": [
+  {
+   "R": 0.1,
+   "NTU": 0.01,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.1,
+   "NTU": 0.5,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.1,
+   "NTU": 1.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.1,
+   "NTU": 2.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.1,
+   "NTU": 4.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.2,
+   "NTU": 0.01,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.2,
+   "NTU": 0.5,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.2,
+   "NTU": 1.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.2,
+   "NTU": 2.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.2,
+   "NTU": 4.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.5,
+   "NTU": 0.01,
+   "effectiveness": 0.792959
+  },
+  {
+   "R": 0.5,
+   "NTU": 0.5,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.5,
+   "NTU": 1.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.5,
+   "NTU": 2.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.5,
+   "NTU": 4.0,
+   "effectiveness": 1.0
+  },
+  {
+   "R": 0.8,
+   "NTU": 0.01,
+   "effectiveness": 0.234701
+  },
+  {
+   "R": 0.8,
+   "NTU": 0.5,
+   "effectiveness": 0.502957
+  },
+  {
+   "R": 0.8,
+   "NTU": 1.0,
+   "effectiveness": 0.632794
+  },
+  {
+   "R": 0.8,
+   "NTU": 2.0,
+   "effectiveness": 0.737568
+  },
+  {
+   "R": 0.8,
+   "NTU": 4.0,
+   "effectiveness": 0.783363
+  },
+  {
+   "R": 1.0,
+   "NTU": 0.01,
+   "effectiveness": 0.009901
+  },
+  {
+   "R": 1.0,
+   "NTU": 0.5,
+   "effectiveness": 0.325288
+  },
+  {
+   "R": 1.0,
+   "NTU": 1.0,
+   "effectiveness": 0.468536
+  },
+  {
+   "R": 1.0,
+   "NTU": 2.0,
+   "effectiveness": 0.578807
+  },
+  {
+   "R": 1.0,
+   "NTU": 4.0,
+   "effectiveness": 0.625321
+  }
+ ],
+ "balanced_counterflow": [
+  {
+   "R": 1.0,
+   "NTU": 0.01,
+   "effectiveness": 0.00995
+  },
+  {
+   "R": 1.0,
+   "NTU": 0.5,
+   "effectiveness": 0.393469
+  },
+  {
+   "R": 1.0,
+   "NTU": 1.0,
+   "effectiveness": 0.632121
+  },
+  {
+   "R": 1.0,
+   "NTU": 2.0,
+   "effectiveness": 0.864665
+  },
+  {
+   "R": 1.0,
+   "NTU": 4.0,
+   "effectiveness": 0.981684
+  }
+ ],
+ "very_large_sizes": [
+  {"case": "both streams mixed", "R": 1.0, "NTU": 19.9, "effectiveness": 0.512887, "past_guard": false},
+  {"case": "both streams mixed", "R": 1.0, "NTU": 20.1, "effectiveness": 1.0, "past_guard": true},
+  {"case": "both streams mixed", "R": 0.5, "NTU": 19.9, "effectiveness": 0.689763, "past_guard": false},
+  {"case": "both streams mixed", "R": 0.5, "NTU": 20.1, "effectiveness": 1.0, "past_guard": true},
+  {"case": "smaller stream mixed", "R": 0.9, "NTU": 22.0, "effectiveness": 0.670807, "past_guard": false},
+  {"case": "smaller stream mixed", "R": 0.9, "NTU": 22.3, "effectiveness": 1.0, "past_guard": true},
+  {"case": "smaller stream mixed", "R": 0.5, "NTU": 39.9, "effectiveness": 0.864665, "past_guard": false},
+  {"case": "smaller stream mixed", "R": 0.5, "NTU": 40.1, "effectiveness": 1.0, "past_guard": true}
+ ],
+ "full_program": {
+   "version": "26.1.0",
+   "package": "pyenergyplus-lbnl 26.1.0",
+   "model": "testfiles/PlantLoopChainHeating.idf",
+   "exchanger": "SOURCE to TRANSFER HX",
+   "UA_W_per_K": 1500,
+   "note": "Every step with flow and heat transfer on the model's two sizing days. Columns: supply flow (mixed side), demand flow, both kg/s, and the effectiveness reported. The supply outlet was 75.00 C throughout, the setpoint.",
+   "steps": [
+    [0.101251, 0.042577, 1.0], [0.100612, 0.042514, 1.0], [0.081633, 0.034632, 1.0], [0.07334, 0.03124, 1.0], [0.070412, 0.030103, 1.0],
+    [0.093847, 0.040176, 1.0], [0.078089, 0.033464, 1.0], [0.092389, 0.039643, 1.0], [0.077515, 0.033282, 1.0], [0.091325, 0.039248, 1.0],
+    [0.076954, 0.033083, 1.0], [0.09074, 0.039037, 1.0], [0.076588, 0.032953, 1.0], [0.090324, 0.038884, 1.0], [0.090002, 0.038731, 1.0],
+    [0.091382, 0.039313, 1.0], [0.091483, 0.039343, 1.0], [0.091975, 0.039543, 1.0], [0.092204, 0.039631, 1.0], [0.092448, 0.039727, 1.0],
+    [0.09261, 0.039789, 1.0], [0.092746, 0.03984, 1.0], [0.092847, 0.039878, 1.0], [0.092927, 0.039908, 1.0], [0.069073, 0.029686, 1.0],
+    [0.068265, 0.029375, 1.0], [0.051793, 0.022302, 1.0], [0.043942, 0.018926, 1.0], [0.039655, 0.017079, 1.0], [0.037356, 0.016087, 1.0],
+    [0.036118, 0.015552, 1.0], [0.035213, 0.01516, 1.0], [0.034547, 0.014871, 1.0], [0.034031, 0.014647, 1.0], [0.033612, 0.014465, 1.0],
+    [0.03326, 0.014312, 1.0], [0.032958, 0.01418, 1.0], [0.032696, 0.014066, 1.0], [0.032466, 0.013966, 1.0], [0.032264, 0.013878, 1.0],
+    [0.032085, 0.0138, 1.0], [0.031927, 0.013731, 1.0], [0.031787, 0.01367, 1.0], [0.031662, 0.013615, 1.0], [0.03155, 0.013567, 1.0],
+    [0.031451, 0.013523, 1.0], [0.031362, 0.013484, 1.0], [0.031282, 0.01345, 1.0], [0.127723, 0.054663, 1.0], [0.11595, 0.049373, 1.0],
+    [0.119187, 0.050645, 1.0], [0.120788, 0.051215, 1.0], [0.123367, 0.052202, 1.0], [0.12478, 0.0527, 1.0], [0.126032, 0.053143, 1.0],
+    [0.1269, 0.053438, 1.0], [0.127548, 0.053656, 1.0], [0.128073, 0.053835, 1.0], [0.128455, 0.053961, 1.0], [0.128738, 0.054052, 1.0],
+    [0.128943, 0.054117, 1.0], [0.129092, 0.054164, 1.0], [0.1292, 0.054196, 1.0], [0.129278, 0.05422, 1.0], [0.129335, 0.054236, 1.0],
+    [0.129376, 0.054248, 1.0], [0.129406, 0.054257, 1.0], [0.129427, 0.054263, 1.0], [0.129443, 0.054267, 1.0], [0.129455, 0.054271, 1.0],
+    [0.129463, 0.054273, 1.0], [0.129469, 0.054274, 1.0], [0.129474, 0.054276, 1.0], [0.129477, 0.054277, 1.0], [0.129479, 0.054277, 1.0],
+    [0.129481, 0.054278, 1.0], [0.129482, 0.054278, 1.0], [0.129483, 0.054278, 1.0], [0.129484, 0.054278, 1.0], [0.129484, 0.054279, 1.0],
+    [0.129484, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.101251, 0.042577, 1.0], [0.100612, 0.042514, 1.0], [0.081633, 0.034632, 1.0], [0.07334, 0.03124, 1.0], [0.070412, 0.030103, 1.0],
+    [0.093847, 0.040176, 1.0], [0.078089, 0.033464, 1.0], [0.092389, 0.039643, 1.0], [0.077515, 0.033282, 1.0], [0.091325, 0.039248, 1.0],
+    [0.076954, 0.033083, 1.0], [0.09074, 0.039037, 1.0], [0.076588, 0.032953, 1.0], [0.090324, 0.038884, 1.0], [0.090002, 0.038731, 1.0],
+    [0.091382, 0.039313, 1.0], [0.091483, 0.039343, 1.0], [0.091975, 0.039543, 1.0], [0.092204, 0.039631, 1.0], [0.092448, 0.039727, 1.0],
+    [0.09261, 0.039789, 1.0], [0.092746, 0.03984, 1.0], [0.092847, 0.039878, 1.0], [0.092927, 0.039908, 1.0], [0.069073, 0.029686, 1.0],
+    [0.068265, 0.029375, 1.0], [0.051793, 0.022302, 1.0], [0.043942, 0.018926, 1.0], [0.039655, 0.017079, 1.0], [0.037356, 0.016087, 1.0],
+    [0.036118, 0.015552, 1.0], [0.035213, 0.01516, 1.0], [0.034547, 0.014871, 1.0], [0.034031, 0.014647, 1.0], [0.033612, 0.014465, 1.0],
+    [0.03326, 0.014312, 1.0], [0.032958, 0.01418, 1.0], [0.032696, 0.014066, 1.0], [0.032466, 0.013966, 1.0], [0.032264, 0.013878, 1.0],
+    [0.032085, 0.0138, 1.0], [0.031927, 0.013731, 1.0], [0.031787, 0.01367, 1.0], [0.031662, 0.013615, 1.0], [0.03155, 0.013567, 1.0],
+    [0.031451, 0.013523, 1.0], [0.031362, 0.013484, 1.0], [0.031282, 0.01345, 1.0], [0.127723, 0.054663, 1.0], [0.11595, 0.049373, 1.0],
+    [0.119187, 0.050645, 1.0], [0.120788, 0.051215, 1.0], [0.123367, 0.052202, 1.0], [0.12478, 0.0527, 1.0], [0.126032, 0.053143, 1.0],
+    [0.1269, 0.053438, 1.0], [0.127548, 0.053656, 1.0], [0.128073, 0.053835, 1.0], [0.128455, 0.053961, 1.0], [0.128738, 0.054052, 1.0],
+    [0.128943, 0.054117, 1.0], [0.129092, 0.054164, 1.0], [0.1292, 0.054196, 1.0], [0.129278, 0.05422, 1.0], [0.129335, 0.054236, 1.0],
+    [0.129376, 0.054248, 1.0], [0.129406, 0.054257, 1.0], [0.129427, 0.054263, 1.0], [0.129443, 0.054267, 1.0], [0.129455, 0.054271, 1.0],
+    [0.129463, 0.054273, 1.0], [0.129469, 0.054274, 1.0], [0.129474, 0.054276, 1.0], [0.129477, 0.054277, 1.0], [0.129479, 0.054277, 1.0],
+    [0.129481, 0.054278, 1.0], [0.129482, 0.054278, 1.0], [0.129483, 0.054278, 1.0], [0.129484, 0.054278, 1.0], [0.129484, 0.054279, 1.0],
+    [0.129484, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0],
+    [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0], [0.129485, 0.054279, 1.0]
+   ]
+  },
+ "annual_runs": {
+  "source": "EnergyPlus develop 37a55e095704cdb4fd862b398e85e983e35a2764, built without and with the corrections; values are [without, with]",
+  "weather": "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
+  "examples": [
+   {"example": "5ZoneCoolBeam", "completed": true, "exchangers": [{"name": "PRIMARY TO SECONDARY HX", "steps": [7698, 7698], "steps_at_exactly_1": [594, 0], "mean_effectiveness": [0.6153, 0.5969], "changed": true}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "ASHRAE901_Hospital_STD2019_Denver", "completed": true, "exchangers": [{"name": "BYPASS HEAT EXCHANGER", "steps": [40896, 40896], "steps_at_exactly_1": [40896, 40896], "mean_effectiveness": [1.0, 1.0], "changed": false}, {"name": "HEAT RECOVERY CHILLER BYPASS HEAT EXCHANGER", "steps": [40896, 40896], "steps_at_exactly_1": [40896, 40896], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "ASHRAE901_OfficeLarge_STD2019_Denver", "completed": true, "exchangers": [{"name": "BYPASS HEAT EXCHANGER", "steps": [15322, 15322], "steps_at_exactly_1": [15322, 15322], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "ASHRAE901_OfficeLarge_STD2019_Denver_Chiller205", "completed": false, "exchangers": [], "facility_change_percent": {}},
+   {"example": "ASHRAE901_OfficeLarge_STD2019_Denver_Chiller205_Detailed", "completed": false, "exchangers": [], "facility_change_percent": {}},
+   {"example": "ASHRAE901_OfficeLarge_STD2019_Denver_ChillerEIR", "completed": true, "exchangers": [{"name": "BYPASS HEAT EXCHANGER", "steps": [15332, 15332], "steps_at_exactly_1": [15332, 15332], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "FourPipeBeamLargeOffice", "completed": true, "exchangers": [{"name": "PRIMARY TO SECONDARY HW HX", "steps": [21154, 21154], "steps_at_exactly_1": [17484, 0], "mean_effectiveness": [0.9699, 0.845], "changed": true}, {"name": "PRIMARY TO SECONDARY CW HX", "steps": [3379, 3379], "steps_at_exactly_1": [2613, 0], "mean_effectiveness": [0.9285, 0.6949], "changed": true}], "facility_change_percent": {"Electricity:Facility": 0.003, "NaturalGas:Facility": -0.014}},
+   {"example": "FreeCoolingChiller", "completed": true, "exchangers": [{"name": "FREE COOLER", "steps": [3665, 3665], "steps_at_exactly_1": [3615, 3615], "mean_effectiveness": [0.9992, 0.9992], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "DistrictHeatingWater:Facility": 0.0}},
+   {"example": "FreeCoolingChiller_wWaterSideEconomizer", "completed": true, "exchangers": [{"name": "WATER SIDE ECONOMIZER", "steps": [8058, 8058], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.3729, 0.3729], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "DistrictHeatingWater:Facility": 0.0}},
+   {"example": "HospitalLowEnergy", "completed": true, "exchangers": [{"name": "CONDENSERLOOP HX", "steps": [74720, 74720], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.9435, 0.9435], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "PCMThermalStorage", "completed": true, "exchangers": [{"name": "HX-PCM", "steps": [61831, 61831], "steps_at_exactly_1": [61831, 61831], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "ElectricityProduced:Facility": 0.0, "ElectricitySurplusSold:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "PlantApplicationsGuide_Example3", "completed": true, "exchangers": [{"name": "PLATE HEAT EXCHANGER", "steps": [8018, 8018], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.1211, 0.1211], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "DistrictHeatingWater:Facility": 0.0}},
+   {"example": "PlantLiquidITECooling_Parallel_VariableFlowMinimumFlow", "completed": true, "exchangers": [{"name": "CDUHX", "steps": [26772, 26772], "steps_at_exactly_1": [26772, 26772], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0}},
+   {"example": "PlantLiquidITECooling_Parallel_VariableFlow", "completed": true, "exchangers": [{"name": "CDUHX", "steps": [26772, 26772], "steps_at_exactly_1": [26772, 26772], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0}},
+   {"example": "PlantLiquidITECooling_Series_ConstantFlow_VariableFlow", "completed": true, "exchangers": [{"name": "CDUHX", "steps": [27431, 27431], "steps_at_exactly_1": [27431, 27431], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0}},
+   {"example": "PlantLoopChainCooling", "completed": true, "exchangers": [{"name": "TRANSFER TO USE HX", "steps": [61320, 61320], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.9533, 0.9533], "changed": true}, {"name": "SOURCE TO TRANSFER HX", "steps": [61320, 61320], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.6688, 0.6689], "changed": true}], "facility_change_percent": {"DistrictCooling:Facility": -0.143, "Electricity:Facility": -0.068}},
+   {"example": "PlantLoopChainDeadband", "completed": true, "exchangers": [{"name": "TRANSFER TO USE HEAT HX", "steps": [36500, 36135], "steps_at_exactly_1": [9125, 8030], "mean_effectiveness": [0.9372, 0.9233], "changed": true}, {"name": "TRANSFER TO USE COOL HX", "steps": [37230, 36865], "steps_at_exactly_1": [8760, 8760], "mean_effectiveness": [0.9469, 0.945], "changed": true}, {"name": "SOURCE TO TRANSFER HEAT HX", "steps": [28470, 27740], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.5592, 0.5579], "changed": true}, {"name": "SOURCE TO TRANSFER COOLING HX", "steps": [29200, 29200], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.5694, 0.5626], "changed": true}], "facility_change_percent": {"DistrictCooling:Facility": -2.828, "DistrictHeatingWater:Facility": -1.893, "Electricity:Facility": -0.434}},
+   {"example": "PlantLoopChainDualDeadband", "completed": true, "exchangers": [{"name": "TRANSFER TO USE HEAT HX", "steps": [36137, 36137], "steps_at_exactly_1": [8761, 8761], "mean_effectiveness": [0.9402, 0.9402], "changed": false}, {"name": "TRANSFER TO USE COOL HX", "steps": [37230, 37230], "steps_at_exactly_1": [9126, 9126], "mean_effectiveness": [0.9467, 0.9467], "changed": false}, {"name": "SOURCE TO TRANSFER HX", "steps": [56572, 56572], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.9363, 0.9363], "changed": false}], "facility_change_percent": {"DistrictCooling:Facility": 0.0, "DistrictHeatingWater:Facility": 0.0, "Electricity:Facility": 0.0}},
+   {"example": "PlantLoopChainHeating", "completed": true, "exchangers": [{"name": "TRANSFER TO USE HX", "steps": [49275, 49640], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.9449, 0.9422], "changed": true}, {"name": "SOURCE TO TRANSFER HX", "steps": [49275, 49640], "steps_at_exactly_1": [48910, 0], "mean_effectiveness": [0.9938, 0.7603], "changed": true}], "facility_change_percent": {"DistrictHeatingWater:Facility": 3.318, "Electricity:Facility": 0.737}},
+   {"example": "PlantLoopHeatPump_EIR_AirSource_Hospital_wSixPipeHeatRecovery", "completed": true, "exchangers": [{"name": "PRIMARY TO HR LOOP HW-HX", "steps": [24083, 24083], "steps_at_exactly_1": [24083, 24083], "mean_effectiveness": [1.0, 1.0], "changed": false}, {"name": "PRIMARY TO MAIN SWH LOOP HW-HX", "steps": [27553, 27553], "steps_at_exactly_1": [27553, 27553], "mean_effectiveness": [1.0, 1.0], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "PlantLoopHeatPump_EIR_Large-Office-2-AWHP-DedHR-AuxBoiler-Pri-Sec-HW", "completed": true, "exchangers": [{"name": "PRIMARY TO SECONDARY HW HX", "steps": [61151, 61111], "steps_at_exactly_1": [20744, 0], "mean_effectiveness": [0.8835, 0.7868], "changed": true}, {"name": "PRIMARY TO SECONDARY CW HX", "steps": [3069, 3124], "steps_at_exactly_1": [1937, 0], "mean_effectiveness": [0.8324, 0.615], "changed": true}], "facility_change_percent": {"Electricity:Facility": -1.308, "NaturalGas:Facility": -0.0}},
+   {"example": "PlantLoopHeatPump_EIR_LargeOffice-2-AWHP-AuxBoiler-Pri-Sec-4PipeBeam", "completed": true, "exchangers": [{"name": "PRIMARY TO SECONDARY HW HX", "steps": [44181, 44191], "steps_at_exactly_1": [16635, 0], "mean_effectiveness": [0.8317, 0.7324], "changed": true}, {"name": "PRIMARY TO SECONDARY CW HX", "steps": [3608, 3615], "steps_at_exactly_1": [3102, 0], "mean_effectiveness": [0.9249, 0.6399], "changed": true}], "facility_change_percent": {"Electricity:Facility": 0.002}},
+   {"example": "PlateHeatExchanger", "completed": true, "exchangers": [{"name": "PLATE HEAT EXCHANGER", "steps": [53402, 53402], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.2329, 0.2329], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0}},
+   {"example": "WaterSideEconomizer_Integrated", "completed": true, "exchangers": [{"name": "INTEGRATED ECONOMIZER HX", "steps": [73, 73], "steps_at_exactly_1": [64, 64], "mean_effectiveness": [0.9486, 0.9486], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}},
+   {"example": "WaterSideEconomizer_NonIntegrated", "completed": true, "exchangers": [{"name": "INTEGRATED ECONOMIZER HX", "steps": [36, 36], "steps_at_exactly_1": [0, 0], "mean_effectiveness": [0.9026, 0.9026], "changed": false}], "facility_change_percent": {"Electricity:Facility": 0.0, "NaturalGas:Facility": 0.0}}
+  ]
+ }
+}
+""",
+    'skills/essays/bigger-cooler-cools-less/other-programs-output.json': """\
+{
+  "note": "Recorded output of the packages, 2026-12-24. Angles in degrees.",
+  "rocketpy": {
+    "version": "1.14.0",
+    "span": 0.1,
+    "Yma": 0.0528671,
+    "develop_commit": "051e9e8",
+    "free_form_Yma_over_span": 0.41665,
+    "flight": {
+      "cant_deg": 0.5,
+      "peak_roll_rate_rad_s": [
+        23.769,
+        21.639
+      ],
+      "apogee_m": [
+        3049.1,
+        3049.1
+      ]
+    },
+    "downloads_last_month": 11411
+  },
+  "itur": {
+    "version": "0.5.1",
+    "satellite_height_km": 35786,
+    "elevation_by_longitude_gap": {
+      "0": 90.0,
+      "85": 3.67,
+      "100": 18.25,
+      "180": 90.0
+    },
+    "downloads_last_month": 25324
+  }
+}
+""",
+    'skills/essays/bigger-cooler-cools-less/package-output.json': """\
+{
+ "package": "ht",
+ "version": "1.2.0",
+ "function": "ht.hx.temperature_effectiveness_air_cooler",
+ "recorded": "2026-12-24",
+ "downloads_last_month": 102501,
+ "downloads_source": "pypistats.org, read 2026-12-24; includes automated installs",
+ "help_text": "calculated with respect to stream 1 (process fluid side) [-]",
+ "values": [
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.3900933630660175
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8220568143832135
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9499993081000119
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.9835224517373287
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7246849622271849
+  },
+  {
+   "rows": 2,
+   "passes": 2,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6011194379714827
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.39018023001171853
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8275038661272899
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9602776208778074
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.994621273078472
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7604842833162706
+  },
+  {
+   "rows": 3,
+   "passes": 3,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6314074113736698
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.38738534472346764
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.794152728993115
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.8490409140188426
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.7406915004858761
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7829621749714596
+  },
+  {
+   "rows": 4,
+   "passes": 4,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6464502630236271
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 0.5,
+   "R": 0.05,
+   "effectiveness": 0.39022454405677864
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 2,
+   "R": 0.2,
+   "effectiveness": 0.8301862077561362
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 4,
+   "R": 0.2,
+   "effectiveness": 0.9647845950576112
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 8,
+   "R": 0.2,
+   "effectiveness": 0.9977126771580391
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 4,
+   "R": 1.0,
+   "effectiveness": 0.7841072515804923
+  },
+  {
+   "rows": 5,
+   "passes": 5,
+   "NTU": 8,
+   "R": 1.5,
+   "effectiveness": 0.6509349500963804
+  }
+ ]
+}
+""",
+    'skills/essays/bigger-cooler-cools-less/elliptical-fin-lean-output.txt': """\
+'EllipticalFin.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.balance_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.chord_at_coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EllipticalFin.coded_too_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+""",
+    'skills/essays/bigger-cooler-cools-less/lean-output.txt': """\
+'FourRowCooler.four_row_four_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowCooler.package_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowCooler.package_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourRowCooler.exists_exchanger' depends on axioms: [propext, Classical.choice, Quot.sound]
+""",
+    'skills/essays/bigger-cooler-cools-less/one-pass-lean-output.txt': """\
+'OnePass.effectiveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePass.exists_exchanger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePass.coded_zero_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnePass.coded_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.effectiveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.exists_exchanger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Balanced.coded_too_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shortcut.mixed_min_effectiveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shortcut.mixed_min_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shortcut.both_mixed_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shortcut.both_mixed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+""",
+    'skills/essays/satellite-that-never-set/SatelliteElevation.lean': """\
+import Mathlib
+
+/-!
+# How high is a satellite in the sky?
+
+`g` is the angle at the Earth's center between you and the point under the satellite, and `k` is the Earth's
+radius divided by the satellite's distance from the center, so `0 < k < 1`. In units of that distance you stand
+at `(k, 0)` and the satellite is at `(cos g, sin g)`: `cos g - k` is its height above your horizon plane and
+`sin g` its distance along the ground plane.
+The program itur 0.5.1 computed `arccos (sin g / range)`. We show that this is always the size of the true
+elevation, so the sign is lost: a satellite below the horizon seems to be above it. We also show that the
+correction, `arctan2 (cos g - k) (sin g)`, is the true elevation everywhere.
+-/
+
+open Real
+
+namespace SatelliteElevation
+
+/-- Straight-line distance to the satellite. -/
+noncomputable def range (k g : ℝ) : ℝ := √(1 + k ^ 2 - 2 * k * cos g)
+
+/-- The true elevation: the sine is height over distance. -/
+noncomputable def elevation (k g : ℝ) : ℝ := arcsin ((cos g - k) / range k g)
+
+/-- The formula in the program. -/
+noncomputable def coded (k g : ℝ) : ℝ := arccos (sin g / range k g)
+
+theorem inside_pos {k : ℝ} (g : ℝ) (h0 : 0 < k) (h1 : k < 1) : 0 < 1 + k ^ 2 - 2 * k * cos g := by
+  nlinarith [cos_le_one g, sq_pos_of_pos (sub_pos.2 h1)]
+
+/-- The distance really is the length of the line from you to the satellite. -/
+theorem range_sq {k : ℝ} (g : ℝ) (h0 : 0 < k) (h1 : k < 1) :
+    range k g ^ 2 = (cos g - k) ^ 2 + sin g ^ 2 := by
+  rw [range, sq_sqrt (inside_pos g h0 h1).le]
+  nlinarith [sin_sq_add_cos_sq g]
+
+/-- The program returns the size of the true elevation, without its sign. -/
+theorem coded_eq_abs {k g : ℝ} (h0 : 0 < k) (h1 : k < 1) (hg0 : 0 ≤ g) (hg1 : g ≤ π) :
+    coded k g = |elevation k g| := by
+  have hr : 0 < range k g := sqrt_pos.2 (inside_pos g h0 h1)
+  have hs : 0 ≤ sin g / range k g := div_nonneg (sin_nonneg_of_nonneg_of_le_pi hg0 hg1) hr.le
+  have key : 1 - ((cos g - k) / range k g) ^ 2 = (sin g / range k g) ^ 2 := by
+    rw [div_pow, div_pow, eq_div_iff (pow_pos hr 2).ne', sub_mul, div_mul_cancel₀ _ (pow_pos hr 2).ne',
+      range_sq g h0 h1]
+    ring
+  have hc : cos (elevation k g) = sin g / range k g := by
+    rw [elevation, cos_arcsin, key, sqrt_sq hs]
+  rw [coded, ← hc, ← cos_abs]
+  refine arccos_cos (abs_nonneg _) ?_
+  have : |elevation k g| ≤ π / 2 := abs_le.2 ⟨neg_pi_div_two_le_arcsin _, arcsin_le_pi_div_two _⟩
+  linarith [pi_pos]
+
+/-- Beyond the horizon the true elevation is negative. -/
+theorem below_horizon {k g : ℝ} (h0 : 0 < k) (h1 : k < 1) (h : cos g < k) : elevation k g < 0 :=
+  arcsin_lt_zero.2 (div_neg_of_neg_of_pos (sub_neg.2 h) (sqrt_pos.2 (inside_pos g h0 h1)))
+
+/-- So there the program is wrong, and shows the mirror image of the true angle above the horizon. -/
+theorem coded_wrong {k g : ℝ} (h0 : 0 < k) (h1 : k < 1) (hg0 : 0 ≤ g) (hg1 : g ≤ π) (h : cos g < k) :
+    coded k g = -elevation k g ∧ 0 < coded k g := by
+  have hn := below_horizon h0 h1 h
+  rw [coded_eq_abs h0 h1 hg0 hg1, abs_of_neg hn]
+  exact ⟨rfl, neg_pos.2 hn⟩
+
+/-- From the opposite side of the Earth the satellite is straight down. -/
+theorem opposite_side {k : ℝ} (h0 : 0 < k) (h1 : k < 1) : elevation k π = -(π / 2) := by
+  have hr : range k π = 1 + k := by
+    rw [range, cos_pi, show 1 + k ^ 2 - 2 * k * -1 = (1 + k) ^ 2 by ring, sqrt_sq (by linarith)]
+  rw [elevation, hr, cos_pi, show (-1 - k) / (1 + k) = -1 by field_simp; ring, arcsin_neg_one]
+
+/-- The correction, `arctan2 (cos g - k) (sin g)`, written as the angle of the point `(sin g, cos g - k)`. -/
+noncomputable def corrected (k g : ℝ) : ℝ := Complex.arg ⟨sin g, cos g - k⟩
+
+/-- The correction is the true elevation, above and below the horizon. -/
+theorem corrected_eq {k g : ℝ} (h0 : 0 < k) (h1 : k < 1) (hg0 : 0 ≤ g) (hg1 : g ≤ π) :
+    corrected k g = elevation k g := by
+  have hn : ‖(⟨sin g, cos g - k⟩ : ℂ)‖ = range k g := by
+    have hr : 0 ≤ range k g := sqrt_nonneg _
+    rw [← sqrt_sq hr, range_sq g h0 h1, Complex.norm_def, Complex.normSq_mk]
+    congr 1
+    ring
+  have hs : 0 ≤ (⟨sin g, cos g - k⟩ : ℂ).re := sin_nonneg_of_nonneg_of_le_pi hg0 hg1
+  rw [corrected, Complex.arg_of_re_nonneg hs, hn, elevation]
+
+end SatelliteElevation
+
+#print axioms SatelliteElevation.range_sq
+#print axioms SatelliteElevation.coded_eq_abs
+#print axioms SatelliteElevation.coded_wrong
+#print axioms SatelliteElevation.opposite_side
+#print axioms SatelliteElevation.corrected_eq
+""",
+    'skills/essays/satellite-that-never-set/satellite-elevation-lean-output.txt': """\
+'SatelliteElevation.range_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.coded_eq_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.coded_wrong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.opposite_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatelliteElevation.corrected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

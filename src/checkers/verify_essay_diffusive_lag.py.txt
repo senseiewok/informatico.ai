@@ -1,0 +1,1017 @@
+#!/usr/bin/env python3
+"""Steady Resistance Is Not Arrival Time: Square-Length Lag, Two-Layer Storage Asymmetry, and Reaction–Diffusion Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_diffusive_lag.py                    compare the article's numbers with numbers computed here
+    python verify_essay_diffusive_lag.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_diffusive_lag.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/diffusive-lag-penetration-sieve/verify_essay_diffusive_lag.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.15 (diffusive-lag-penetration-sieve).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+Checks:
+  1. Rational 1D parabolic slab scaling t_L = L^2 / (6 D) vs. linear thickness proxy & Fourier series.
+  2. Rational two-layer composite laminate time lag, layer-reversal invariance, strict super-additivity,
+     and 9:1 stored-inventory asymmetry under unit boundary activity drop (Delta p = 1).
+  3. Independent 1D activity-based Crank–Nicolson finite-volume transient PDE cross-check
+     (Rannacher startup damping) matching t_L = 6 and M_eq = 9 vs. 1 directly from the PDE.
+  4. Steady 1D reaction–diffusion Thiele penetration sieve (1/cosh(phi), tanh(phi)/phi, 4th-order
+     Taylor rational upper bound) cross-checked against an independent 2nd-order ghost-point
+     Thomas tridiagonal finite-difference solver.
+  5. Bilingual EN / es-MX prose & table numeric parity, zero es-MX decimal commas, and offline DOI cache.
+  6. Pure Lean 4 Prelude companion DiffusiveLagSieve.lean (>= 11 theorems, 0 imports, 0 sorry/axiom).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e15_diffusive_lag_sieve.py ----
+
+CODE = "ES.15"
+
+SLUG = "diffusive-lag-penetration-sieve"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def fourier_cumulative_flux(fo: float, n_terms: int = 80) -> float:
+    """Evaluate normalized 1D slab cumulative downstream flux Q(Fo) / (C_0 * L) via Fourier series.
+
+    Boundary conditions: C(0, t) = C_0, C(L, t) = 0, initial condition C(x, 0) = 0, constant D > 0.
+    """
+    if not math.isfinite(fo) or fo < 0.0:
+        raise ValueError("Fourier number Fo must be finite and non-negative")
+    if n_terms < 1:
+        raise ValueError("n_terms must be at least 1")
+    if fo == 0.0:
+        return 0.0
+    pi2 = math.pi * math.pi
+    series = 0.0
+    for n in range(1, n_terms + 1):
+        sign = -1.0 if (n % 2 == 1) else 1.0
+        exponent = -(n * n) * pi2 * fo
+        if exponent < -700.0:
+            break
+        series += (sign / (n * n)) * math.exp(exponent)
+    return fo - (1.0 / 6.0) - (2.0 / pi2) * series
+
+
+
+def evaluate_parabolic_slab(
+    length: Fraction | int,
+    diffusivity: Fraction | int = 1,
+    ref_length: Fraction | int = 2,
+    t_req: Fraction | int = Fraction(1, 4),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate 1D homogeneous Fickian slab time lag t_L = L^2 / (6 D) vs. linear thickness proxy.
+
+    Assumes constant diffusivity D > 0, rigid slab of thickness L > 0, C(0, t) = C_0, C(L, t) = 0,
+    and C(x, 0) = 0. Raises ValueError on non-positive inputs.
+    """
+    fl = Fraction(length)
+    fd = Fraction(diffusivity)
+    fl0 = Fraction(ref_length)
+    freq = Fraction(t_req)
+    if fl <= 0 or fd <= 0 or fl0 <= 0 or freq <= 0:
+        raise ValueError("length, diffusivity, ref_length, and t_req must be strictly positive")
+
+    t_ref = (fl0 * fl0) / (6 * fd)
+    t_lag = (fl * fl) / (6 * fd)
+    t_linear = (fl / fl0) * t_ref
+    ratio_lin_to_lag = t_linear / t_lag  # Equals L_0 / L
+    lag_fraction_of_ref = t_lag / t_ref  # Equals (L / L_0)^2
+
+    if planted_defect:
+        # Defective linear-scaling proxy assumes lag scales proportionally with thickness L / L_0
+        reported_lag = t_linear
+        lag_pass = t_linear >= freq
+    else:
+        reported_lag = t_lag
+        lag_pass = t_lag >= freq
+
+    return {
+        "length": float(fl),
+        "length_exact": f"{fl.numerator}/{fl.denominator}",
+        "ref_length_exact": f"{fl0.numerator}/{fl0.denominator}",
+        "t_ref": float(t_ref),
+        "t_ref_exact": f"{t_ref.numerator}/{t_ref.denominator}",
+        "t_lag": float(t_lag),
+        "t_lag_exact": f"{t_lag.numerator}/{t_lag.denominator}",
+        "t_linear": float(t_linear),
+        "t_linear_exact": f"{t_linear.numerator}/{t_linear.denominator}",
+        "reported_lag": float(reported_lag),
+        "ratio_lin_to_lag": float(ratio_lin_to_lag),
+        "ratio_lin_to_lag_exact": f"{ratio_lin_to_lag.numerator}/{ratio_lin_to_lag.denominator}",
+        "lag_fraction_of_ref": float(lag_fraction_of_ref),
+        "lag_fraction_of_ref_exact": f"{lag_fraction_of_ref.numerator}/{lag_fraction_of_ref.denominator}",
+        "t_req": float(freq),
+        "lag_pass": lag_pass,
+        "fourier_at_lag": fourier_cumulative_flux(1.0 / 6.0),
+        "fourier_at_half": fourier_cumulative_flux(0.5),
+    }
+
+
+
+def evaluate_two_layer_laminate(
+    r1: Fraction | int,
+    c1: Fraction | int,
+    r2: Fraction | int,
+    c2: Fraction | int,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate 1D two-layer linear Fickian laminate under unit activity drop (Delta p = 1).
+
+    Layer i has series resistance R_i = L_i / (D_i * S_i) > 0 and storage capacity C_i = L_i * S_i > 0,
+    with continuous activity p = c / S across the interface, p(0) = 1, p(L) = 0, and p(x, 0) = 0.
+    """
+    fr1, fc1 = Fraction(r1), Fraction(c1)
+    fr2, fc2 = Fraction(r2), Fraction(c2)
+    if fr1 <= 0 or fc1 <= 0 or fr2 <= 0 or fc2 <= 0:
+        raise ValueError("Layer resistances r1, r2 and capacities c1, c2 must be strictly positive")
+
+    r_tot = fr1 + fr2
+    j_inf = Fraction(1, 1) / r_tot
+    t_l1 = (fr1 * fc1) / 6
+    t_l2 = (fr2 * fc2) / 6
+    t_naive_sum = t_l1 + t_l2
+    coupling_excess = (fr1 * fr2 * (fc1 + fc2)) / (3 * r_tot)
+    t_lag = (fr1 * fr1 * fc1 + 3 * fr1 * fr2 * (fc1 + fc2) + fr2 * fr2 * fc2) / (6 * r_tot)
+
+    if t_lag != t_naive_sum + coupling_excess:
+        raise RuntimeError("Internal two-layer laminate decomposition mismatch")
+
+    p_interface = fr2 / r_tot
+    m_eq = (fc1 * (fr1 + 2 * fr2) + fc2 * fr2) / (2 * r_tot)
+    m_eq_reversed = (fc2 * (fr2 + 2 * fr1) + fc1 * fr1) / (2 * r_tot)
+    m_diff = m_eq - m_eq_reversed
+    expected_diff = (fc1 * fr2 - fc2 * fr1) / r_tot
+    if m_diff != expected_diff:
+        raise RuntimeError("Internal stored-mass asymmetry identity mismatch")
+    m_ratio = m_eq / m_eq_reversed
+
+    if planted_defect:
+        # Defective proxy sums individual layer lags and assumes reversal leaves stored mass unchanged
+        reported_lag = t_naive_sum
+        reported_m_ratio = Fraction(1, 1)
+    else:
+        reported_lag = t_lag
+        reported_m_ratio = m_ratio
+
+    return {
+        "r_tot": float(r_tot),
+        "r_tot_exact": f"{r_tot.numerator}/{r_tot.denominator}",
+        "j_inf": float(j_inf),
+        "j_inf_exact": f"{j_inf.numerator}/{j_inf.denominator}",
+        "p_interface": float(p_interface),
+        "p_interface_exact": f"{p_interface.numerator}/{p_interface.denominator}",
+        "t_l1_exact": f"{t_l1.numerator}/{t_l1.denominator}",
+        "t_l2_exact": f"{t_l2.numerator}/{t_l2.denominator}",
+        "t_naive_sum": float(t_naive_sum),
+        "t_naive_sum_exact": f"{t_naive_sum.numerator}/{t_naive_sum.denominator}",
+        "coupling_excess": float(coupling_excess),
+        "coupling_excess_exact": f"{coupling_excess.numerator}/{coupling_excess.denominator}",
+        "t_lag": float(t_lag),
+        "t_lag_exact": f"{t_lag.numerator}/{t_lag.denominator}",
+        "reported_lag": float(reported_lag),
+        "m_eq": float(m_eq),
+        "m_eq_exact": f"{m_eq.numerator}/{m_eq.denominator}",
+        "m_eq_reversed": float(m_eq_reversed),
+        "m_eq_reversed_exact": f"{m_eq_reversed.numerator}/{m_eq_reversed.denominator}",
+        "m_diff_exact": f"{m_diff.numerator}/{m_diff.denominator}",
+        "m_ratio": float(m_ratio),
+        "m_ratio_exact": f"{m_ratio.numerator}/{m_ratio.denominator}",
+        "reported_m_ratio": float(reported_m_ratio),
+    }
+
+
+
+def _solve_tridiagonal_thomas(
+    lower: list[float],
+    diag: list[float],
+    upper: list[float],
+    rhs: list[float],
+) -> list[float]:
+    """Solve an n x n strictly diagonally dominant tridiagonal system via the Thomas algorithm."""
+    n = len(diag)
+    if n == 0:
+        return []
+    c_star = [0.0] * n
+    d_star = [0.0] * n
+
+    denom = diag[0]
+    if abs(denom) < 1e-18:
+        raise ValueError("Zero pivot encountered in Thomas tridiagonal solver")
+    c_star[0] = upper[0] / denom if n > 1 else 0.0
+    d_star[0] = rhs[0] / denom
+
+    for i in range(1, n):
+        denom = diag[i] - lower[i] * c_star[i - 1]
+        if abs(denom) < 1e-18:
+            raise ValueError("Zero pivot encountered in Thomas tridiagonal solver")
+        c_star[i] = upper[i] / denom if i < n - 1 else 0.0
+        d_star[i] = (rhs[i] - lower[i] * d_star[i - 1]) / denom
+
+    x = [0.0] * n
+    x[n - 1] = d_star[n - 1]
+    for i in range(n - 2, -1, -1):
+        x[i] = d_star[i] - c_star[i] * x[i + 1]
+    return x
+
+
+
+def solve_laminate_crank_nicolson(
+    r1: float,
+    c1: float,
+    r2: float,
+    c2: float,
+    n_per_layer: int = 32,
+    t_end_mult: float = 14.0,
+    dt: float = 0.05,
+) -> dict[str, float]:
+    """Independent 1D finite-volume transient PDE solver in chemical activity p(x, t).
+
+    Solves S(x) dp/dt = d/dx (D(x) S(x) dp/dx) with p(0, t) = 1, p(L, t) = 0, p(x, 0) = 0,
+    using exact harmonic face transmissibilities across the layer interface and 4 Rannacher
+    Backward-Euler quarter-steps before Crank–Nicolson time stepping.
+    """
+    if not all(math.isfinite(v) and v > 0.0 for v in (r1, c1, r2, c2)):
+        raise ValueError("r1, c1, r2, c2 must be finite and strictly positive")
+    if n_per_layer < 4 or not math.isfinite(dt) or dt <= 0.0 or not math.isfinite(t_end_mult) or t_end_mult <= 0.0:
+        raise ValueError("Invalid finite-volume grid or time-step parameters")
+
+    n = 2 * n_per_layer
+    cell_r = [r1 / n_per_layer] * n_per_layer + [r2 / n_per_layer] * n_per_layer
+    cell_c = [c1 / n_per_layer] * n_per_layer + [c2 / n_per_layer] * n_per_layer
+
+    # Face transmissibilities: face 0 is left boundary, face n is right boundary
+    trans = [0.0] * (n + 1)
+    trans[0] = 2.0 / cell_r[0]
+    for i in range(1, n):
+        trans[i] = 2.0 / (cell_r[i - 1] + cell_r[i])
+    trans[n] = 2.0 / cell_r[n - 1]
+
+    r_tot = r1 + r2
+    t_lag_ref = (r1 * r1 * c1 + 3.0 * r1 * r2 * (c1 + c2) + r2 * r2 * c2) / (6.0 * r_tot)
+    t_target = max(t_end_mult * t_lag_ref, 4.0)
+
+    def _step(p_old: list[float], step_dt: float, theta: float) -> list[float]:
+        lower = [0.0] * n
+        diag = [0.0] * n
+        upper = [0.0] * n
+        rhs = [0.0] * n
+        for i in range(n):
+            tl = trans[i]
+            tr = trans[i + 1]
+            cap = cell_c[i] / step_dt
+            diag[i] = cap + theta * (tl + tr)
+            if i > 0:
+                lower[i] = -theta * tl
+            if i < n - 1:
+                upper[i] = -theta * tr
+
+            # Explicit side (1 - theta)
+            p_l = 1.0 if i == 0 else p_old[i - 1]
+            p_r = 0.0 if i == n - 1 else p_old[i + 1]
+            flux_old = tl * (p_l - p_old[i]) + tr * (p_r - p_old[i])
+            rhs[i] = cap * p_old[i] + (1.0 - theta) * flux_old
+            if i == 0:
+                rhs[i] += theta * tl * 1.0
+        return _solve_tridiagonal_thomas(lower, diag, upper, rhs)
+
+    p = [0.0] * n
+    t_cur = 0.0
+    q_cum = 0.0
+
+    # 4 Rannacher Backward-Euler startup quarter-steps suppress step-IC Crank-Nicolson oscillations
+    q_dt = dt * 0.25
+    for _ in range(4):
+        p = _step(p, q_dt, 1.0)
+        j_out = trans[n] * p[n - 1]
+        q_cum += q_dt * j_out
+        t_cur += q_dt
+
+    n_steps = max(1, int(math.ceil((t_target - t_cur) / dt)))
+    j_prev = trans[n] * p[n - 1]
+    for _ in range(n_steps):
+        p = _step(p, dt, 0.5)
+        j_new = trans[n] * p[n - 1]
+        q_cum += 0.5 * dt * (j_prev + j_new)
+        j_prev = j_new
+        t_cur += dt
+
+    t_lag_pde = t_cur - r_tot * q_cum
+    m_eq_pde = sum(cell_c[i] * p[i] for i in range(n))
+    j_end_pde = j_prev
+    return {
+        "t_end": t_cur,
+        "q_cum": q_cum,
+        "t_lag_pde": t_lag_pde,
+        "m_eq_pde": m_eq_pde,
+        "j_end_pde": j_end_pde,
+    }
+
+
+
+def evaluate_thiele_sieve(
+    phi: float,
+    survival_floor: float = 0.10,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate steady 1D reaction–diffusion penetration C'' - phi^2 C = 0 on [0, 1].
+
+    Boundary conditions: C(0) = 1, C'(1) = 0 (zero-flux inner wall).
+    Back-wall survival f_wall = 1 / cosh(phi), effectiveness eta = tanh(phi) / phi.
+    Unconditional 4th-order Taylor bound for cosh(phi) >= 1 + phi^2/2 + phi^4/24 yields
+    f_wall(phi) <= 24 / (24 + 12*phi^2 + phi^4) for all phi >= 0.
+    """
+    fphi = float(phi)
+    ffloor = float(survival_floor)
+    if fphi < 0.0 or not math.isfinite(fphi):
+        raise ValueError("Thiele modulus phi must be finite and non-negative")
+    if not math.isfinite(ffloor) or ffloor <= 0.0 or ffloor > 1.0:
+        raise ValueError("survival_floor must be finite and lie in (0, 1]")
+
+    f_wall = 0.0 if fphi > 709.0 else 1.0 / math.cosh(fphi)
+    if fphi == 0.0:
+        eta = 1.0
+    elif fphi < 1e-6:
+        p2 = fphi * fphi
+        eta = 1.0 - p2 / 3.0 + (2.0 * p2 * p2) / 15.0
+    else:
+        eta = math.tanh(fphi) / fphi
+
+    if fphi > 1e70:
+        p2 = math.inf
+        f_wall_taylor_upper = 0.0
+    else:
+        p2 = fphi * fphi
+        taylor_den = 24.0 + 12.0 * p2 + p2 * p2
+        f_wall_taylor_upper = 24.0 / taylor_den
+
+    if f_wall > f_wall_taylor_upper + 1e-15:
+        raise RuntimeError("Internal Thiele Taylor upper bound violated")
+
+    if planted_defect:
+        # Defective zero-reaction proxy ignores first-order consumption (assumes phi = 0)
+        reported_f_wall = 1.0
+        reported_eta = 1.0
+        reaches_back_wall = True
+    else:
+        reported_f_wall = f_wall
+        reported_eta = eta
+        reaches_back_wall = f_wall >= ffloor
+
+    return {
+        "phi": fphi,
+        "damkohler": p2,
+        "f_wall": f_wall,
+        "eta": eta,
+        "f_wall_taylor_upper": f_wall_taylor_upper,
+        "reported_f_wall": reported_f_wall,
+        "reported_eta": reported_eta,
+        "survival_floor": ffloor,
+        "reaches_back_wall": reaches_back_wall,
+    }
+
+
+
+def solve_thiele_thomas_fd(phi: float, n_intervals: int = 400) -> dict[str, float]:
+    """Independent 2nd-order finite-difference solver for C'' - phi^2 C = 0 on [0, 1].
+
+    Uses Dirichlet C_0 = 1 and a 2nd-order ghost-point Neumann boundary C_{N+1} = C_{N-1} at x = 1.
+    """
+    fphi = float(phi)
+    if fphi < 0.0 or not math.isfinite(fphi):
+        raise ValueError("Thiele modulus phi must be finite and non-negative")
+    if n_intervals < 10:
+        raise ValueError("n_intervals must be at least 10")
+
+    h = 1.0 / n_intervals
+    alpha = fphi * fphi * h * h
+    # Unknowns are C_1, C_2, ..., C_N (N unknowns)
+    n = n_intervals
+    lower = [-1.0] * n
+    diag = [2.0 + alpha] * n
+    upper = [-1.0] * n
+    rhs = [0.0] * n
+
+    lower[0] = 0.0
+    rhs[0] = 1.0  # Known C_0 = 1 moved to RHS
+    # Ghost-point Neumann at i = N: (-C_{N-1} + (2 + alpha) C_N - C_{N+1}) = 0 with C_{N+1} = C_{N-1}
+    lower[n - 1] = -2.0
+    upper[n - 1] = 0.0
+
+    sol = _solve_tridiagonal_thomas(lower, diag, upper, rhs)
+    c_nodes = [1.0] + sol
+    f_wall_fd = c_nodes[-1]
+    # Composite trapezoidal rule for effectiveness factor eta = integral_0^1 C(x) dx
+    eta_fd = h * (0.5 * c_nodes[0] + sum(c_nodes[1:-1]) + 0.5 * c_nodes[-1])
+    return {
+        "f_wall_fd": f_wall_fd,
+        "eta_fd": eta_fd,
+        "n_intervals": float(n_intervals),
+    }
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    no_block = re.sub(r"/--?.*?-/", "", src, flags=re.S)
+    return re.sub(r"--.*?$", "", no_block, flags=re.M)
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    """Filter elan offline release-query warning lines while preserving every Lean compiler message."""
+    kept: list[str] = []
+    for line in (text or "").splitlines():
+        if re.fullmatch(
+            r"\s*warning:\s+failed to query latest release, using existing version '[^']+'\s*",
+            line,
+        ):
+            continue
+        if line.strip():
+            kept.append(line)
+    return "\n".join(kept)
+
+
+
+def audit_lean_companion(lean_path: Path) -> dict[str, object]:
+    """Audit DiffusiveLagSieve.lean for zero imports, zero sorry/axiom, >= 11 theorems, and clean compile."""
+    if not lean_path.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {lean_path}")
+    raw = lean_path.read_text(encoding="utf-8")
+    code = _strip_lean_comments(raw)
+    if re.search(r"^\s*import\s+", code, flags=re.M):
+        raise AssertionError("DiffusiveLagSieve.lean must have zero external imports (pure Prelude)")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom)\b", code):
+        raise AssertionError("Forbidden sorry/sorryAx/admit/axiom found in DiffusiveLagSieve.lean")
+    theorems = re.findall(r"\btheorem\s+(\w+)", code)
+    if len(theorems) < 11:
+        raise AssertionError(f"Expected >= 11 theorems in DiffusiveLagSieve.lean, found {len(theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    lean_version = "unavailable"
+    if lean_bin:
+        t0 = time.perf_counter()
+        ver = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, encoding="utf-8", timeout=20)
+        lean_version = (ver.stdout or ver.stderr).strip().splitlines()[0] if (ver.stdout or ver.stderr) else "unknown"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            olean_out = Path(tmpdir) / "DiffusiveLagSieve.olean"
+            res = subprocess.run(
+                [lean_bin, "-o", str(olean_out), lean_path.name],
+                cwd=str(lean_path.parent),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=60,
+            )
+        _LEAN_SECONDS[0] = round(time.perf_counter() - t0, 4)
+        stderr_clean = _filter_elan_shim_output(res.stderr)
+        stdout_clean = _filter_elan_shim_output(res.stdout)
+        if res.returncode != 0:
+            raise AssertionError(f"Lean compile failed (rc={res.returncode}): {stdout_clean}\n{stderr_clean}")
+        if stderr_clean or stdout_clean:
+            raise AssertionError(f"Lean compiler emitted warnings: {stdout_clean}\n{stderr_clean}")
+        compiled = True
+
+    return {
+        "lean_path": str(lean_path),
+        "theorem_count": len(theorems),
+        "theorems": theorems,
+        "compiled": compiled,
+        "lean_version": lean_version,
+        "lean_seconds": _LEAN_SECONDS[0],
+    }
+
+# ---- from skills/essays/diffusive-lag-penetration-sieve/verify_essay_diffusive_lag.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    """Fail-closed check that survives `python -O` (never stripped like bare `assert`)."""
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict[str, object]:
+    t0 = time.perf_counter()
+
+    # 1. Parabolic slab scaling vs. linear proxy + Fourier cumulative flux cross-check
+    s_ref = evaluate_parabolic_slab(length=2, diffusivity=1, ref_length=2, t_req=Fraction(1, 4), planted_defect=planted_defect)
+    s_half = evaluate_parabolic_slab(length=1, diffusivity=1, ref_length=2, t_req=Fraction(1, 4), planted_defect=planted_defect)
+    s_qtr = evaluate_parabolic_slab(length=Fraction(1, 2), diffusivity=1, ref_length=2, t_req=Fraction(1, 4), planted_defect=planted_defect)
+    s_dbl = evaluate_parabolic_slab(length=4, diffusivity=1, ref_length=2, t_req=Fraction(1, 4), planted_defect=planted_defect)
+
+    _require(s_ref["t_lag_exact"] == "2/3" and s_ref["lag_pass"] is True, "Reference slab L=2 must yield t_L=2/3 and pass")
+    _require(s_half["t_lag_exact"] == "1/6" and s_half["t_linear_exact"] == "1/3", "Half-thickness slab L=1 exact rational mismatch")
+    _require(s_half["ratio_lin_to_lag_exact"] == "2/1", "Half-thickness linear/parabolic ratio must be 2/1")
+    _require(
+        s_half["lag_pass"] is False,
+        "slab_half false-passed lag floor: linear thickness proxy reported 1/3 >= 1/4 while parabolic t_L = 1/6 < 1/4",
+    )
+    _require(s_qtr["t_lag_exact"] == "1/24" and s_qtr["ratio_lin_to_lag_exact"] == "4/1", "Quarter-thickness slab mismatch")
+    _require(s_qtr["lag_pass"] is False, "slab_quarter must fail 1/4 lag floor")
+    _require(s_dbl["t_lag_exact"] == "8/3" and s_dbl["lag_fraction_of_ref_exact"] == "4/1", "Double-thickness slab must scale 4x")
+
+    q_at_lag = fourier_cumulative_flux(1.0 / 6.0)
+    q_at_half = fourier_cumulative_flux(0.5)
+    _require(abs(q_at_lag - 0.03904478) < 1e-5, f"Fourier Q(Fo=1/6) unexpected: {q_at_lag}")
+    _require(abs(q_at_half - (0.5 - 1.0 / 6.0)) < 2e-3, f"Fourier Q(Fo=1/2) asymptotic deviation too large: {q_at_half}")
+
+    # 2. Two-layer composite laminate: super-additive lag, reversal invariance & 9:1 stored-mass flip
+    lam_sb = evaluate_two_layer_laminate(1, 9, 9, 1, planted_defect=planted_defect)
+    lam_bs = evaluate_two_layer_laminate(9, 1, 1, 9, planted_defect=planted_defect)
+
+    _require(lam_sb["r_tot_exact"] == "10/1" and lam_bs["r_tot_exact"] == "10/1", "Laminate total resistance must equal 10")
+    _require(lam_sb["j_inf_exact"] == "1/10" and lam_bs["j_inf_exact"] == "1/10", "Laminate steady flux must equal 1/10")
+    _require(lam_sb["t_naive_sum_exact"] == "3/1" and lam_sb["coupling_excess_exact"] == "3/1", "Naive lag sum and excess must both equal 3")
+    _require(lam_sb["t_lag_exact"] == "6/1" and lam_bs["t_lag_exact"] == "6/1", "Composite lag must equal 6 in both orders")
+    _require(abs(float(lam_sb["reported_lag"]) - 6.0) < 1e-12, "laminate_sb dropped coupling lag excess")
+    _require(lam_sb["m_eq_exact"] == "9/1" and lam_bs["m_eq_exact"] == "1/1", "Stored mass must flip 9 vs. 1 on reversal")
+    _require(lam_sb["m_ratio_exact"] == "9/1" and abs(float(lam_sb["reported_m_ratio"]) - 9.0) < 1e-12, "Stored mass 9:1 ratio mismatch")
+
+    # 3. Independent activity-based Crank–Nicolson finite-volume transient PDE cross-check
+    pde_sb = solve_laminate_crank_nicolson(1.0, 9.0, 9.0, 1.0, n_per_layer=32, t_end_mult=14.0, dt=0.05)
+    pde_bs = solve_laminate_crank_nicolson(9.0, 1.0, 1.0, 9.0, n_per_layer=32, t_end_mult=14.0, dt=0.05)
+
+    _require(abs(pde_sb["t_lag_pde"] - 6.0) < 0.02, f"Crank-Nicolson sponge->barrier t_L drift: {pde_sb['t_lag_pde']}")
+    _require(abs(pde_bs["t_lag_pde"] - 6.0) < 0.02, f"Crank-Nicolson barrier->sponge t_L drift: {pde_bs['t_lag_pde']}")
+    _require(abs(pde_sb["t_lag_pde"] - pde_bs["t_lag_pde"]) < 1e-3, "Crank-Nicolson reversal invariance failed")
+    _require(abs(pde_sb["m_eq_pde"] - 9.0) < 1e-3, f"Crank-Nicolson sponge->barrier M_eq drift: {pde_sb['m_eq_pde']}")
+    _require(abs(pde_bs["m_eq_pde"] - 1.0) < 1e-3, f"Crank-Nicolson barrier->sponge M_eq drift: {pde_bs['m_eq_pde']}")
+    _require(abs(pde_sb["j_end_pde"] - 0.1) < 1e-4 and abs(pde_bs["j_end_pde"] - 0.1) < 1e-4, "Steady PDE flux drift")
+
+    # 4. Reaction–diffusion Thiele sieve & independent 2nd-order ghost-point Thomas FD solver
+    th0 = evaluate_thiele_sieve(0.0, planted_defect=planted_defect)
+    th1 = evaluate_thiele_sieve(1.0, planted_defect=planted_defect)
+    th2 = evaluate_thiele_sieve(2.0, planted_defect=planted_defect)
+    th4 = evaluate_thiele_sieve(4.0, planted_defect=planted_defect)
+
+    _require(th0["f_wall"] == 1.0 and th0["eta"] == 1.0 and th0["f_wall_taylor_upper"] == 1.0, "phi=0 unity mismatch")
+    _require(abs(float(th1["f_wall"]) - 1.0 / math.cosh(1.0)) < 1e-12, "phi=1 cosh mismatch")
+    _require(abs(float(th2["f_wall"]) - 1.0 / math.cosh(2.0)) < 1e-12, "phi=2 cosh mismatch")
+    _require(float(th4["f_wall"]) < float(th4["f_wall_taylor_upper"]) < 0.10, "phi=4 screening bound mismatch")
+    _require(th4["reaches_back_wall"] is False, "thiele_phi4 false-passed 0.10 back-wall survival floor")
+
+    fd2 = solve_thiele_thomas_fd(2.0, n_intervals=400)
+    fd4 = solve_thiele_thomas_fd(4.0, n_intervals=400)
+    _require(abs(fd2["f_wall_fd"] - float(th2["f_wall"])) < 1e-5, f"Thomas FD phi=2 f_wall drift: {fd2['f_wall_fd']}")
+    _require(abs(fd4["f_wall_fd"] - float(th4["f_wall"])) < 1e-5, f"Thomas FD phi=4 f_wall drift: {fd4['f_wall_fd']}")
+    _require(abs(fd4["eta_fd"] - float(th4["eta"])) < 5e-5, f"Thomas FD phi=4 eta drift: {fd4['eta_fd']}")
+
+
+    # 6. Lean 4 Prelude companion audit
+    lean_path = Path((_HOME / "skills/essays/diffusive-lag-penetration-sieve/verify_essay_diffusive_lag.py")).resolve().parent / "DiffusiveLagSieve.lean"
+    lean_audit = audit_lean_companion(lean_path)
+
+    elapsed = round(time.perf_counter() - t0, 4)
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "kernel_seconds": elapsed,
+        "slab_half_lag": s_half["t_lag_exact"],
+        "laminate_lag": lam_sb["t_lag_exact"],
+        "laminate_m_ratio": lam_sb["m_ratio_exact"],
+        "pde_t_lag_sb": round(pde_sb["t_lag_pde"], 5),
+        "pde_t_lag_bs": round(pde_bs["t_lag_pde"], 5),
+        "pde_m_eq_sb": round(pde_sb["m_eq_pde"], 5),
+        "pde_m_eq_bs": round(pde_bs["m_eq_pde"], 5),
+        "thiele_phi4_f_wall": round(float(th4["f_wall"]), 6),
+        "thiele_phi4_fd": round(fd4["f_wall_fd"], 6),
+        "lean_theorems": lean_audit["theorem_count"],
+        "lean_compiled": lean_audit["compiled"],
+        "lean_version": lean_audit["lean_version"],
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.15 (diffusive-lag-penetration-sieve).")
+    ap.add_argument("--planted-defect", action="store_true", help="Activate defective linear/zero-reaction proxies (must fail).")
+    args = ap.parse_args(argv)
+    try:
+        report = run_verification(planted_defect=args.planted_defect)
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2))
+        return 1
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Steady Resistance Is Not Arrival Time: Square-Length Lag, Two-Layer Storage Asymmetry, and Reaction–Diffusion Sieves'
+PAGE = 'https://informatico.ai/essays/diffusive-lag-penetration-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('lag of half the slab', '1/6', 'slab_half_lag', '{}'),
+    ('share of the flux that reaches the wall at φ = 4', '0.0366', 'thiele_phi4_f_wall', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/diffusive-lag-penetration-sieve/DiffusiveLagSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.15).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.15 (`diffusive-lag-penetration-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.15):
+  DiffusiveLagSieve.lean checks ONLY discrete integer and natural-number algebraic identities,
+  cleared-denominator rational bounds, and regime classifications (`DERIVED, NOT MEASURED`):
+    (1) SI base-dimension exponent homogeneity for length `L`, time `T`, diffusivity `L^2 / T`,
+        first-order reaction rate `1 / T`, diffusive lag `L^2 / D = T`, Fourier number
+        `D * t / L^2 = 1`, and squared Thiele modulus `k * L^2 / D = 1`;
+    (2) Quadratic scaling `(k * L)^2 = k^2 * L^2` and canonical half/double/quarter witnesses;
+    (3) Linear-scaling fallacy ratios: half-thickness `2x` overprediction, quarter-thickness
+        `4x` overprediction, and double-thickness `2x` underprediction;
+    (4) Cleared-denominator two-layer composite lag decomposition for all integers:
+        `laminateLagNum r1 c1 r2 c2 - (r1 + r2) * (r1 * c1 + r2 * c2) = 2 * r1 * r2 * (c1 + c2)`;
+    (5) Layer-reversal invariance of total resistance and composite time lag:
+        `laminateLagNum r1 c1 r2 c2 = laminateLagNum r2 c2 r1 c1`;
+    (6) Strict super-additivity of two-layer composite time lag for `r1 > 0, r2 > 0, c1 + c2 > 0`;
+    (7) Cleared-denominator steady stored-mass reversal asymmetry identity:
+        `storedMassNum r1 c1 r2 c2 - storedMassNum r2 c2 r1 c1 = 2 * (c1 * r2 - c2 * r1)`;
+    (8) Canonical sponge-barrier `(1, 9) <-> (9, 1)` witness: identical resistance `10`,
+        identical composite lag `6` (double the naive sum `3`), and `9:1` stored inventory
+        (`180/20 = 9` upstream sponge vs. `20/20 = 1` upstream barrier);
+    (9) Natural-number monotonicity and `phi = 0` unity of the 4th-order Taylor denominator
+        `24 + 12 * phi^2 + phi^4` for `cosh(phi)`;
+   (10) Rational Thiele screening witnesses at `phi = 1` (`24/37`), `phi = 2` (`24/88 < 3/10`),
+        and `phi = 4` (`24/472 = 3/59 < 1/10`);
+   (11) Five-regime diagnostic sieve separation on canonical integer witnesses.
+  What this file does NOT cover: transcendental `cosh`/`tanh`/`erfc` convergence, Fourier series
+  truncation, Crank-Nicolson finite-volume PDE stepping, Thomas tridiagonal finite-difference
+  solvers, browser SVG/DOM parity, or physical durability/clinical measurements.
+-/
+
+namespace Informatico.Essays.ES15
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Length      : SIDim := { l := 1 }
+def Time        : SIDim := { t := 1 }
+def Area        : SIDim := smul 2 Length
+def Diffusivity : SIDim := sub Area Time
+def Rate        : SIDim := sub zero Time
+
+/-- Theorem 1 (`si_diffusive_lag_homogeneity`):
+    Diffusive time scale `L^2 / D` has dimension `Time`, Fourier number `D * t / L^2` is
+    dimensionless, and squared Thiele modulus `k * L^2 / D` is dimensionless. -/
+theorem si_diffusive_lag_homogeneity :
+    sub Area Diffusivity = Time ∧
+    sub (add Diffusivity Time) Area = zero ∧
+    sub (add Rate Area) Diffusivity = zero := by
+  refine ⟨rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Theorem 2 (`parabolic_lag_quadratic_scaling`):
+    Scaling slab thickness by `k` scales the diffusive lag numerator `L^2` by `k^2`,
+    with canonical half (`1` vs `2`), double (`4` vs `2`), and quarter (`1` vs `4`) witnesses. -/
+theorem parabolic_lag_quadratic_scaling (k L : Int) :
+    (k * L) * (k * L) = (k * k) * (L * L) ∧
+    4 * (1 * 1 : Int) = 2 * 2 ∧
+    4 * (2 * 2 : Int) = 4 * 4 ∧
+    16 * (1 * 1 : Int) = 4 * 4 := by
+  refine ⟨?_, rfl, rfl, rfl⟩
+  calc
+    (k * L) * (k * L) = k * (L * (k * L)) := Int.mul_assoc k L (k * L)
+    _ = k * ((L * k) * L) := by rw [Int.mul_assoc L k L]
+    _ = k * ((k * L) * L) := by rw [Int.mul_comm L k]
+    _ = k * (k * (L * L)) := by rw [Int.mul_assoc k L L]
+    _ = (k * k) * (L * L) := (Int.mul_assoc k k (L * L)).symm
+
+/-- Theorem 3 (`linear_proxy_overprediction_half_and_quarter`):
+    For a homogeneous 1D slab with reference thickness `L0`:
+    halving thickness makes the linear proxy `L0 * L` exceed parabolic `L^2` by `2x`,
+    quartering makes it exceed by `4x`, and doubling makes the linear proxy underpredict by `2x`. -/
+theorem linear_proxy_overprediction_half_and_quarter :
+    (2 * 1 : Int) = 2 * (1 * 1) ∧
+    (4 * 1 : Int) = 4 * (1 * 1) ∧
+    (4 * 4 : Int) = 2 * (2 * 4) := by
+  refine ⟨rfl, rfl, rfl⟩
+
+/-- Cleared-denominator composite two-layer time-lag numerator over `6 * (r1 + r2)`:
+    `t_L(1, 2) = (r1^2 * c1 + 3 * r1 * r2 * (c1 + c2) + r2^2 * c2) / (6 * (r1 + r2))`. -/
+def laminateLagNum (r1 c1 r2 c2 : Int) : Int :=
+  r1 * r1 * c1 + 3 * r1 * r2 * (c1 + c2) + r2 * r2 * c2
+
+/-- Cleared-denominator naive sum of individual layer lags over `6 * (r1 + r2)`:
+    `t_L1 + t_L2 = (r1 + r2) * (r1 * c1 + r2 * c2) / (6 * (r1 + r2))`. -/
+def naiveLagSumNum (r1 c1 r2 c2 : Int) : Int :=
+  (r1 + r2) * (r1 * c1 + r2 * c2)
+
+/-- Theorem 4 (`laminate_lag_coupling_decomposition`):
+    For all integers `r1, c1, r2, c2`, the composite time-lag numerator exceeds the naive
+    sum of individual layer lags by `2 * r1 * r2 * (c1 + c2)` (which over `6*(r1+r2)` equals
+    `r1 * r2 * (c1 + c2) / (3 * (r1 + r2))`). -/
+theorem laminate_lag_coupling_decomposition (r1 c1 r2 c2 : Int) :
+    laminateLagNum r1 c1 r2 c2 - naiveLagSumNum r1 c1 r2 c2 = 2 * r1 * r2 * (c1 + c2) := by
+  unfold laminateLagNum naiveLagSumNum
+  have hexp :
+      (r1 + r2) * (r1 * c1 + r2 * c2) =
+      r1 * r1 * c1 + r1 * r2 * (c1 + c2) + r2 * r2 * c2 := by
+    have h1 : (r1 + r2) * (r1 * c1 + r2 * c2) =
+        r1 * (r1 * c1) + r1 * (r2 * c2) + (r2 * (r1 * c1) + r2 * (r2 * c2)) := by
+      rw [Int.add_mul, Int.mul_add, Int.mul_add]
+    have h2 : r1 * (r1 * c1) = r1 * r1 * c1 := (Int.mul_assoc r1 r1 c1).symm
+    have h3 : r2 * (r2 * c2) = r2 * r2 * c2 := (Int.mul_assoc r2 r2 c2).symm
+    have h4 : r1 * (r2 * c2) = r1 * r2 * c2 := (Int.mul_assoc r1 r2 c2).symm
+    have h5 : r2 * (r1 * c1) = r1 * r2 * c1 := by
+      rw [← Int.mul_assoc r2 r1 c1, Int.mul_comm r2 r1]
+    have h6 : r1 * r2 * (c1 + c2) = r1 * r2 * c1 + r1 * r2 * c2 := Int.mul_add (r1 * r2) c1 c2
+    rw [h1, h2, h3, h4, h5, h6]
+    omega
+  have h3 : 3 * r1 * r2 * (c1 + c2) = 3 * (r1 * r2 * (c1 + c2)) := by
+    rw [Int.mul_assoc 3 r1 r2, Int.mul_assoc 3 (r1 * r2) (c1 + c2)]
+  have h2 : 2 * r1 * r2 * (c1 + c2) = 2 * (r1 * r2 * (c1 + c2)) := by
+    rw [Int.mul_assoc 2 r1 r2, Int.mul_assoc 2 (r1 * r2) (c1 + c2)]
+  rw [hexp, h3, h2]
+  omega
+
+/-- Theorem 5 (`laminate_lag_reversal_invariance`):
+    Reversing the order of two flat linear Fickian layers leaves both total resistance
+    `r1 + r2` and the composite time-lag numerator identically invariant. -/
+theorem laminate_lag_reversal_invariance (r1 c1 r2 c2 : Int) :
+    laminateLagNum r1 c1 r2 c2 = laminateLagNum r2 c2 r1 c1 ∧
+    r1 + r2 = r2 + r1 := by
+  unfold laminateLagNum
+  constructor
+  · have h1 : r1 * r2 = r2 * r1 := Int.mul_comm r1 r2
+    have h2 : c1 + c2 = c2 + c1 := Int.add_comm c1 c2
+    have h3 : 3 * r1 * r2 * (c1 + c2) = 3 * r2 * r1 * (c2 + c1) := by
+      rw [Int.mul_assoc 3 r1 r2, h1, ← Int.mul_assoc 3 r2 r1, h2]
+    rw [h3]
+    omega
+  · exact Int.add_comm r1 r2
+
+/-- Theorem 6 (`laminate_lag_strict_superadditivity`):
+    Whenever both layers have positive resistance (`r1 > 0, r2 > 0`) and positive combined
+    storage (`c1 + c2 > 0`), the composite time lag strictly exceeds the sum of individual lags. -/
+theorem laminate_lag_strict_superadditivity (r1 c1 r2 c2 : Int)
+    (hr1 : 0 < r1) (hr2 : 0 < r2) (hc : 0 < c1 + c2) :
+    naiveLagSumNum r1 c1 r2 c2 < laminateLagNum r1 c1 r2 c2 := by
+  have hdiff := laminate_lag_coupling_decomposition r1 c1 r2 c2
+  have h12 : 0 < r1 * r2 := Int.mul_pos hr1 hr2
+  have h212 : 0 < 2 * r1 * r2 := by
+    rw [Int.mul_assoc]
+    exact Int.mul_pos (by decide : (0 : Int) < 2) h12
+  have hpos : 0 < 2 * r1 * r2 * (c1 + c2) := Int.mul_pos h212 hc
+  omega
+
+/-- Cleared-denominator steady stored mass numerator over `2 * (r1 + r2)` for `1 -> 2`
+    under unit boundary activity drop (`p(0) = 1, p(L) = 0`):
+    `M_eq(1 -> 2) = (c1 * (r1 + 2 * r2) + c2 * r2) / (2 * (r1 + r2))`. -/
+def storedMassNum (r1 c1 r2 c2 : Int) : Int :=
+  c1 * (r1 + 2 * r2) + c2 * r2
+
+/-- Theorem 7 (`stored_mass_reversal_asymmetry`):
+    Reversing the two layers changes the cleared-denominator steady stored mass numerator by
+    `2 * (c1 * r2 - c2 * r1)`, which is non-zero whenever `c1 * r2 != c2 * r1`. -/
+theorem stored_mass_reversal_asymmetry (r1 c1 r2 c2 : Int) :
+    storedMassNum r1 c1 r2 c2 - storedMassNum r2 c2 r1 c1 = 2 * (c1 * r2 - c2 * r1) := by
+  unfold storedMassNum
+  have h1 : c1 * (r1 + 2 * r2) = c1 * r1 + 2 * (c1 * r2) := by
+    rw [Int.mul_add, ← Int.mul_assoc, Int.mul_comm c1 2, Int.mul_assoc]
+  have h2 : c2 * (r2 + 2 * r1) = c2 * r2 + 2 * (c2 * r1) := by
+    rw [Int.mul_add, ← Int.mul_assoc, Int.mul_comm c2 2, Int.mul_assoc]
+  rw [h1, h2]
+  omega
+
+/-- Theorem 8 (`sponge_barrier_nine_to_one_witness`):
+    For porous sponge `(r1 = 1, c1 = 9)` and tight barrier `(r2 = 9, c2 = 1)`:
+    both orientations share resistance `10`, naive lag sum `3` (`18/6`), and coupled lag `6`
+    (`360/60`, `2x` naive sum), yet stored steady inventory flips `9:1` (`180/20 = 9` vs `20/20 = 1`). -/
+theorem sponge_barrier_nine_to_one_witness :
+    (1 + 9 : Int) = 10 ∧
+    laminateLagNum 1 9 9 1 = 360 ∧
+    laminateLagNum 9 1 1 9 = 360 ∧
+    naiveLagSumNum 1 9 9 1 = 180 ∧
+    laminateLagNum 1 9 9 1 = 2 * naiveLagSumNum 1 9 9 1 ∧
+    storedMassNum 1 9 9 1 = 180 ∧
+    storedMassNum 9 1 1 9 = 20 ∧
+    storedMassNum 1 9 9 1 = 9 * storedMassNum 9 1 1 9 := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- 4th-order Taylor lower-bound denominator for `24 * cosh(phi)` on non-negative integer `phi`:
+    `thieleDen phi = 24 + 12 * phi^2 + phi^4`. -/
+def thieleDen (phi : Nat) : Nat :=
+  24 + 12 * (phi * phi) + (phi * phi) * (phi * phi)
+
+/-- Theorem 9 (`thiele_taylor_denom_monotone`):
+    On `Nat`, `thieleDen 0 = 24` (unity bound `24/24 = 1`) and `thieleDen` is monotone
+    non-decreasing (`p1 <= p2 -> thieleDen p1 <= thieleDen p2`) and strictly increasing
+    for `p1 < p2`. -/
+theorem thiele_taylor_denom_monotone (p1 p2 : Nat) :
+    thieleDen 0 = 24 ∧
+    (p1 ≤ p2 → thieleDen p1 ≤ thieleDen p2) ∧
+    (p1 < p2 → thieleDen p1 < thieleDen p2) := by
+  refine ⟨rfl, ?_, ?_⟩
+  · intro hle
+    unfold thieleDen
+    have hsq : p1 * p1 ≤ p2 * p2 := Nat.mul_le_mul hle hle
+    have hq : (p1 * p1) * (p1 * p1) ≤ (p2 * p2) * (p2 * p2) := Nat.mul_le_mul hsq hsq
+    have h12 : 12 * (p1 * p1) ≤ 12 * (p2 * p2) := Nat.mul_le_mul_left 12 hsq
+    omega
+  · intro hlt
+    unfold thieleDen
+    have hle : p1 ≤ p2 := Nat.le_of_lt hlt
+    have hsq : p1 * p1 < p2 * p2 := by
+      have h1 : p1 * p1 ≤ p1 * p2 := Nat.mul_le_mul_left p1 hle
+      have h2 : p1 * p2 < p2 * p2 := Nat.mul_lt_mul_of_pos_right hlt (by omega)
+      omega
+    have hq : (p1 * p1) * (p1 * p1) ≤ (p2 * p2) * (p2 * p2) :=
+      Nat.mul_le_mul (Nat.le_of_lt hsq) (Nat.le_of_lt hsq)
+    have h12 : 12 * (p1 * p1) < 12 * (p2 * p2) := Nat.mul_lt_mul_of_pos_left hsq (by decide)
+    omega
+
+/-- Theorem 10 (`thiele_screening_witnesses`):
+    Rational Taylor upper-bound denominators at `phi = 1, 2, 4`:
+    `24/37` at `phi = 1`, `24/88 < 3/10` at `phi = 2`, and `24/472 = 3/59 < 1/10` at `phi = 4`. -/
+theorem thiele_screening_witnesses :
+    thieleDen 1 = 37 ∧
+    thieleDen 2 = 88 ∧
+    24 * 10 < 3 * thieleDen 2 ∧
+    thieleDen 4 = 472 ∧
+    24 * 10 < thieleDen 4 := by
+  refine ⟨rfl, rfl, by decide, rfl, by decide⟩
+
+/-- Five-regime transient transport classifier. -/
+inductive LagRegime where
+  | parabolicPass
+  | thinCoverBreach
+  | couplingLagExcess
+  | storageAsymmetry
+  | reactionScreened
+  deriving DecidableEq, Repr
+
+/-- Arithmetic 5-regime diagnostic classifier on integer inputs
+    `(L_scaled, L_min, r1, c1, r2, c2, phi_int)`:
+    (1) `thieleDen phi_int > 240` (`24/den < 1/10`) -> `reactionScreened`;
+    (2) `L_scaled < L_min` -> `thinCoverBreach`;
+    (3) `c1 * r2 > c2 * r1` (high-capacity sponge upstream of tight barrier) -> `storageAsymmetry`;
+    (4) `r1 > 0 && r2 > 0 && c1 + c2 > 0 && r1 != r2` -> `couplingLagExcess`;
+    (5) otherwise -> `parabolicPass`. -/
+def classifyLagRegime (L_scaled L_min r1 c1 r2 c2 : Int) (phi_int : Nat) : LagRegime :=
+  if 240 < thieleDen phi_int then
+    LagRegime.reactionScreened
+  else if L_scaled < L_min then
+    LagRegime.thinCoverBreach
+  else if c2 * r1 < c1 * r2 then
+    LagRegime.storageAsymmetry
+  else if 0 < r1 && 0 < r2 && 0 < c1 + c2 && r1 != r2 then
+    LagRegime.couplingLagExcess
+  else
+    LagRegime.parabolicPass
+
+/-- Theorem 11 (`five_regime_sieve_separation`):
+    Canonical witnesses land in five pairwise-distinct transient transport regimes. -/
+theorem five_regime_sieve_separation :
+    classifyLagRegime 2 2 1 1 1 1 0 = LagRegime.parabolicPass ∧
+    classifyLagRegime 1 2 1 1 1 1 0 = LagRegime.thinCoverBreach ∧
+    classifyLagRegime 2 2 9 1 1 9 0 = LagRegime.couplingLagExcess ∧
+    classifyLagRegime 2 2 1 9 9 1 0 = LagRegime.storageAsymmetry ∧
+    classifyLagRegime 2 2 1 1 1 1 4 = LagRegime.reactionScreened := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+end Informatico.Essays.ES15
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

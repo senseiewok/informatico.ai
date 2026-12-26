@@ -339,6 +339,7 @@
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-x03" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-x03" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-x03" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Proof &amp; Geometry</a>
       <a class="tp-act-pill" href="#ch-ii-2-x03" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -447,11 +448,7 @@
             </section>
           </div>
           <p class="tp-distill-foot">PLATE X.03-D · VISUAL INTUITION BRIDGE → GOVERNING OPERATOR: H = q L² / (8 f) = 27.0 kN (q = 12 kN/m) · |e(x)| ≤ t / 6 = 66.67 mm · χ = 2 N_v = 14 · q_net(8–13 μm) ≥ 80 W/m²</p>
-          <figcaption class="tp-distill-caption">
-            <strong>Plate X.03-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
-          </figcaption>
         </figure>
-        <section class="tp-lt-card tp-lt-poe" data-lt-poe="x03" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
                 <section class="tp-playground" data-playground-slug="x03" data-playground-pillar="toolchain" data-playground-archetype="toy" aria-labelledby="tp-pg-title-x03">
           <header class="tp-pg-head">
             <span class="tp-pg-kicker" data-en="Vault Core Toy · Middle-Third Rule (|e| ≤ t/6)" data-es="Juguete de Bóveda · Regla del Tercio Central (|e| ≤ t/6)">Vault Core Toy · Middle-Third Rule (|e| ≤ t/6)</span>
@@ -465,7 +462,6 @@
           <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="x03" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
-        <section class="tp-lt-card tp-lt-checks" data-lt-checks="x03" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
         <p>Across span L = 6000 mm, crown rise f = 2000 mm, thickness t = 400 mm, and width b = 600 mm, centerline height follows z(x) = f(1 − (2x / L)²), funicular for an assumed uniform horizontal-projection load q = 12.0 kN/m. Mid-span moment balance gives horizontal thrust H = q L² / (8 f) = 27.0 kN, and keeping linear no-tension joint stress non-negative requires |e| ≤ t / 6 = 66.67 mm (baseline assumed |e| = 18.0 mm). Each block is a closed hexahedron (V = 8, E = 18, F = 12, χ = 2), giving aggregate V = 56, E = 126, F = 84, β_0 = 7, and χ = 14 across GLB, 3MF, and Part-21 STEP, with divergence volume 1.7724 × 10⁹ mm³ (Mirtich, 1996, <a class="tp-cite-link" href="https://doi.org/10.1080/10867651.1996.10487458" target="_blank" rel="noopener noreferrer">DOI 10.1080/10867651.1996.10487458</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1080/10867651.1996.10487458" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1080/10867651.1996.10487458">[Scite &#8599;]</a>; float32 GLB quantization delta 7.3 × 10⁻⁸) matching DXF shoelace area × 600 mm. An illustrative two-band Planck balance (8–13 μm and complement; assumed T_a = 303.15 K, q_solar = 890 W/m², R_solar = 0.96, ε_{8–13 μm} = 0.95, ε_out = 0.90, ε_{atm,win} = 0.25, ε_{atm,out} = 0.92, h_c = 8.3 W/(m²·K)) gives q_net = 98.43 W/m² (461.8 W over 4.6918 m², vs assumed 80.0 W/m² floor) and ΔT_eq = −7.08 °C (vs assumed −4.5 °C ceiling).</p>
         <p>While Akbarzadeh et al. (2015, <a class="tp-cite-link" href="https://doi.org/10.1016/j.cad.2015.01.006" target="_blank" rel="noopener noreferrer">DOI 10.1016/j.cad.2015.01.006</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1016/j.cad.2015.01.006" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1016/j.cad.2015.01.006">[Scite &#8599;]</a>) build 3D equilibrium via reciprocal force polyhedra, make_x03.py evaluates planar normals n(x_k) = (−dz/dx, 1) / √(1 + (dz/dx)²) at eight x-stations and extrudes seven disjoint hexahedra. Because global V − E + F = 14 could be spoofed by merged shells, run_x03_vault_checks partitions the mesh into β_0 = 7 components and checks single-umbrella closure (3F = 2E, χ = 2) and positive volume on each block across GLB, millimeter 3MF, and the single-CLOSED_SHELL Part-21 POLY_LOOP STEP sketch, then audits the 28 CUT and 7 MOUNTAIN DXF R2000 LINEs.</p>
 
@@ -684,7 +680,6 @@
           </div>
         </details>
 
-        <section class="tp-lt-card tp-lt-worked" data-lt-worked="x03" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x03" aria-labelledby="ch-iii-3-heading-x03">
           <h3 id="ch-iii-3-heading-x03" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
@@ -761,7 +756,7 @@
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x03/make_x03.py) &amp; Verifier (skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py)" data-es="&sect; V.1 &middot; Generador Fuente de Verdad (skills/toolchain/x03/make_x03.py) y Verificador (skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py)">&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x03/make_x03.py) &amp; Verifier (skills/toolchain/x03/verify_x03_toolchain_x03_small_architect_vault_kit.py)</h3>
           <p>
-            Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>X.03</strong> (<code>TOOL-ARCH-1</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:
+            Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>X.03</strong> (<code>TOOL-ARCH-1</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine. The generator needs the full repository; the verifier download below runs on its own:
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/skills/toolchain/x03/make_x03.py" target="_blank" rel="noopener noreferrer">GitHub: skills/toolchain/x03/make_x03.py &#8599;</a>
@@ -859,7 +854,7 @@ if __name__ == &quot;__main__&quot;:
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="toolchain-x03-small-architect-vault-kit-SKILL.md" data-en="Download SKILL.md (toolchain-x03-small-architect-vault-kit-SKILL.md)" data-es="Descargar SKILL.md (toolchain-x03-small-architect-vault-kit-SKILL.md)">Download SKILL.md (toolchain-x03-small-architect-vault-kit-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_x03_toolchain_x03_small_architect_vault_kit.py" data-en="Download Python Verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py)" data-es="Descargar verificador Python (verify_x03_toolchain_x03_small_architect_vault_kit.py)">Download Python Verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py)</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../checkers/verify_x03_toolchain_x03_small_architect_vault_kit.py.txt" download="verify_x03_toolchain_x03_small_architect_vault_kit.py" data-en="Download Python Verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py)" data-es="Descargar verificador en Python (verify_x03_toolchain_x03_small_architect_vault_kit.py)">Download Python Verifier (verify_x03_toolchain_x03_small_architect_vault_kit.py)</a>
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
@@ -923,46 +918,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Open-Toolchain Horizon: 3D polyhedral graphic-statics vaults via COMPAS, OpenCascade EDGE_LOOP STEP AP242 solids, dew-point coupling, and IFC 4.3 exchange.
 </code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>#!/usr/bin/env python3
-&quot;&quot;&quot;Standalone Stdlib Byte-Level Verifier &amp; Planted-Defect Knockout for X.03 (TOOL-ARCH-1): The Small Architecture Studio&#x27;s Vault, Timber &amp; Reciprocal Frame Kit: Equilibrium to Open CAD.
-Canonical URL: https://informatico.ai/toolchain/x03/
-Governing Law: H = q L² / (8 f) = 27.0 kN (q = 12 kN/m) · |e(x)| ≤ t / 6 = 66.67 mm · χ = 2 N_v = 14 · q_net(8–13 μm) ≥ 80 W/m²
-Boundary: Every file on this page is an educational artifact generated by the script beside it. Nothing here is certified as load-bearing, printable, safe, or fit for any purpose. The verifier checks geometry, not fitness.
-&quot;&quot;&quot;
-from __future__ import annotations
-
-import json
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / &quot;tools&quot;))
-
-from toolchain_uga import verify_folio_assets  # noqa: E402
-
-
-def main(argv: list[str] | None = None) -&gt; int:
-    args = argv if argv is not None else sys.argv[1:]
-    planted_only = &quot;--planted-defect&quot; in args
-    files_dir = ROOT / &quot;src&quot; / &quot;toolchain&quot; / &quot;x03&quot; / &quot;files&quot;
-    make_script = Path(__file__).resolve().parent / &quot;make_x03.py&quot;
-    try:
-        result = verify_folio_assets(
-            slug=&quot;x03&quot;,
-            files_dir=files_dir,
-            script_path=make_script,
-            planted_defect_only=planted_only,
-        )
-    except AssertionError as exc:
-        print(json.dumps({&quot;status&quot;: &quot;FAIL&quot;, &quot;folio_id&quot;: &quot;X.03&quot;, &quot;error&quot;: str(exc)}), file=sys.stderr)
-        return 1
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
-
-
-if __name__ == &quot;__main__&quot;:
-    raise SystemExit(main())
-</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors</h3>
@@ -988,13 +943,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
       </aside>
     </section>
-    <script type="application/json" data-learning-tools="x03">{"slug": "x03", "folio_id": "X.03", "poe": {"kicker_en": "Predict Before You Play · 1-Click Intuition Check", "kicker_es": "Predice Antes de Jugar · Prueba Tu Intuición", "question_en": "If you increase the Vault Crown Rise (f), what happens to the horizontal thrust (H) acting on the supports?", "question_es": "Si aumentas la altura de la corona de la bóveda (f), ¿qué pasa con el empuje horizontal (H) que actúa sobre los soportes?", "choices": [{"id": "a", "label_en": "The thrust H increases", "label_es": "El empuje H aumenta", "correct": false}, {"id": "b", "label_en": "The thrust H decreases", "label_es": "El empuje H disminuye", "correct": true}, {"id": "c", "label_en": "The thrust H remains constant", "label_es": "El empuje H se mantiene constante", "correct": false}], "explain_en": "Based on the law H = q L² / (8 f), the thrust is inversely proportional to the rise; a taller arch reduces the horizontal force.", "explain_es": "Según la ley H = q L² / (8 f), el empuje es inversamente proporcional a la altura; un arco más alto reduce la fuerza horizontal.", "try_cta_en": "Adjust the Crown Rise slider in the workbench to see the thrust update in real-time.", "try_cta_es": "Ajusta el deslizador de Vault Crown Rise en el banco de trabajo para ver cómo cambia el empuje en tiempo real."}, "glossary": [{"id": "kern", "symbol": "t/6", "term_en": "Middle-Third Kern", "term_es": "Núcleo del Tercio Medio", "plain_en": "The central zone of a section where the thrust must stay to avoid tension in the joints.", "plain_es": "La zona central de una sección donde debe permanecer el empuje para evitar tensiones en las juntas."}, {"id": "voussoir", "symbol": "β_0", "term_en": "Voussoir", "term_es": "Dovela", "plain_en": "A wedge-shaped stone or block used to construct an arch.", "plain_es": "Un bloque o piedra en forma de cuña utilizado para construir un arco."}, {"id": "euler", "symbol": "χ", "term_en": "Euler Characteristic", "term_es": "Característica de Euler", "plain_en": "A topological invariant that describes a shape's structure regardless of how it is bent.", "plain_es": "Un invariante topológico que describe la estructura de una forma sin importar cómo se doble."}, {"id": "q_net", "symbol": "q_net", "term_en": "Net Radiative Flux", "term_es": "Flujo Radiativo Neto", "plain_en": "The balance of heat exchange between the surface and the sky across specific spectral bands.", "plain_es": "El balance de intercambio de calor entre la superficie y el cielo en bandas espectrales específicas."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Verifying Arch Stability", "title_es": "Verificación de Estabilidad del Arco", "intro_en": "Let's check if the thrust line stays within the safe zone (Kern) to prevent the arch from opening.", "intro_es": "Vamos a revisar si la línea de empuje se mantiene dentro de la zona segura (Kern) para evitar que el arco se abra.", "step1_label_en": "Step 1 · Full Example (Calculating Kern)", "step1_label_es": "Paso 1 · Ejemplo Completo (Cálculo del Kern)", "step1_body_en": "For a block thickness t = 400 mm, the Kern limit is t / 6. Calculation: 400 / 6 = 66.67 mm. Any eccentricity |e| ≤ 66.67 mm is stable.", "step1_body_es": "Para un espesor de bloque t = 400 mm, el límite del Kern es t / 6. Cálculo: 400 / 6 = 66.67 mm. Cualquier excentricidad |e| ≤ 66.67 mm es estable.", "step2_label_en": "Step 2 · Your Turn, With Help (Checking Eccentricity)", "step2_label_es": "Paso 2 · Te Toca, con Ayuda (Revisión de Excentricidad)", "step2_body_en": "If the current thrust eccentricity |e| is 18 mm, we compare it to the limit: 18 mm ≤ 66.67 mm. Since this is true, the joint remains in compression.", "step2_body_es": "Si la excentricidad actual del empuje |e| es de 18 mm, la comparamos con el límite: 18 mm ≤ 66.67 mm. Como esto es cierto, la junta permanece en compresión.", "step3_label_en": "Step 3 · Your Turn (Stability Test)", "step3_label_es": "Paso 3 · Tu Turno (Prueba de Estabilidad)", "step3_question_en": "If the eccentricity |e| increases to 85 mm, does the arch still satisfy the Heyman Kern bound?", "step3_question_es": "Si la excentricidad |e| aumenta a 85 mm, ¿sigue cumpliendo el arco con el límite del Kern de Heyman?", "step3_choices": [{"id": "a", "label_en": "Yes, it is still stable", "label_es": "Sí, sigue siendo estable", "correct": false}, {"id": "b", "label_en": "No, it exceeds the 66.67 mm limit", "label_es": "No, excede el límite de 66.67 mm", "correct": true}, {"id": "c", "label_en": "Yes, because the rise f compensates", "label_es": "Sí, porque la altura f lo compensa", "correct": false}], "step3_explain_en": "The limit is strictly 66.67 mm; 85 mm exceeds this, meaning the thrust line has left the middle third and tension occurs.", "step3_explain_es": "El límite es estrictamente 66.67 mm; 85 mm excede este valor, lo que significa que la línea de empuje salió del tercio medio y ocurre tensión."}, "micro_checks": [{"id": "x03-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "What is the total Euler Characteristic (χ) for the complete 7-voussoir assembly in the GLB/STEP files?", "question_es": "¿Cuál es la Característica de Euler (χ) total para el ensamblaje completo de 7 dovelas en los archivos GLB/STEP?", "choices": [{"id": "a", "label_en": "χ = 2", "label_es": "χ = 2", "correct": false}, {"id": "b", "label_en": "χ = 7", "label_es": "χ = 7", "correct": false}, {"id": "c", "label_en": "χ = 14", "label_es": "χ = 14", "correct": true}], "explain_en": "Each of the 7 hexahedral blocks has χ = 2, resulting in a total aggregate χ = 14.", "explain_es": "Cada uno de los 7 bloques hexaédricos tiene χ = 2, lo que resulta en un total agregado de χ = 14."}, {"id": "x03-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "To pass the radiative balance audit, the net flux q_net must be at least what value?", "question_es": "Para pasar la auditoría de balance radiativo, ¿cuál debe ser el valor mínimo del flujo neto q_net?", "choices": [{"id": "a", "label_en": "80 W/m²", "label_es": "80 W/m²", "correct": true}, {"id": "b", "label_en": "98.4 W/m²", "label_es": "98.4 W/m²", "correct": false}, {"id": "c", "label_en": "4.5 W/m²", "label_es": "4.5 W/m²", "correct": false}], "explain_en": "The governing rules specify that the two-band radiative balance must satisfy q_net ≥ 80 W/m².", "explain_es": "Las reglas gobernantes especifican que el balance radiativo de dos bandas debe cumplir con q_net ≥ 80 W/m²."}]}</script>
+    <script type="application/json" data-learning-tools="x03">{"slug": "x03", "folio_id": "X.03", "glossary": [{"id": "kern", "symbol": "t/6", "term_en": "Middle-Third Kern", "term_es": "Núcleo del Tercio Medio", "plain_en": "The central zone of a section where the thrust must stay to avoid tension in the joints.", "plain_es": "La zona central de una sección donde debe permanecer el empuje para evitar tensiones en las juntas."}, {"id": "voussoir", "symbol": "β_0", "term_en": "Voussoir", "term_es": "Dovela", "plain_en": "A wedge-shaped stone or block used to construct an arch.", "plain_es": "Un bloque o piedra en forma de cuña utilizado para construir un arco."}, {"id": "euler", "symbol": "χ", "term_en": "Euler Characteristic", "term_es": "Característica de Euler", "plain_en": "A topological invariant that describes a shape's structure regardless of how it is bent.", "plain_es": "Un invariante topológico que describe la estructura de una forma sin importar cómo se doble."}, {"id": "q_net", "symbol": "q_net", "term_en": "Net Radiative Flux", "term_es": "Flujo Radiativo Neto", "plain_en": "The balance of heat exchange between the surface and the sky across specific spectral bands.", "plain_es": "El balance de intercambio de calor entre la superficie y el cielo en bandas espectrales específicas."}]}</script>
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      <a class="tp-pager-link tp-pager-prev" href="../../toolchain/x02/" rel="prev"><span class="tp-pager-dir"><span data-en="&larr; Previous Tool" data-es="&larr; Herramienta Anterior">&larr; Previous Tool</span> · X.02 (TOOL-ENG-1)</span><strong data-en="Code-First Parametric Solids &amp; Measured STEP AP242, 3MF, and GLB Round-Trip Fidelity" data-es="Sólidos Paramétricos en Código y Fidelidad Medida entre STEP AP242, 3MF y GLB">Code-First Parametric Solids &amp; Measured STEP AP242, 3MF, and GLB Round-Trip Fidelity</strong></a>
-      <a class="tp-pager-link tp-pager-next" href="../../toolchain/x04/" rel="next"><span class="tp-pager-dir"><span data-en="Next Tool &rarr;" data-es="Siguiente Herramienta &rarr;">Next Tool &rarr;</span> · X.04 (TOOL-ARCH-2)</span><strong data-en="Miura-Ori Deployable Solar Screens: From 3D Folding Kinematics (GLB) to Flat-Pattern DXF" data-es="Pantallas Solares Desplegables Miura-Ori: De la Cinemática 3D (GLB) al Patrón Plano DXF">Miura-Ori Deployable Solar Screens: From 3D Folding Kinematics (GLB) to Flat-Pattern DXF</strong></a>
+    <nav class="tp-next" aria-label="Keep reading" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
+      <a class="tp-next-card" rel="next" href="../../toolchain/x04/">
+        <span class="tp-next-media"><picture><source type="image/avif" srcset="../../plates/x04-640.avif?v=30cc0aa3 640w, ../../plates/x04-960.avif?v=01c8aff9 960w, ../../plates/x04-1280.avif?v=9b9b6a6a 1280w" sizes="(min-width: 641px) 42vw, 94vw"><img class="tp-next-img" src="../../plates/x04.jpg?v=82750954" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></span>
+        <span class="tp-next-text">
+          <span class="tp-next-kicker" data-en="Next in Toolbox" data-es="Sigue en Herramientas">Next in Toolbox</span>
+          <strong class="tp-next-title" data-en="How simple creases turn a sheet into a facade" data-es="Pliegues que convierten una hoja en una celosía rígida">How simple creases turn a sheet into a facade</strong>
+          <span class="tp-next-line" data-en="Small architectural studios and makers study folded screens, acoustic baffles, and corrugated canopies with 2D plotters, laser cutters, and 3D viewers." data-es="Los estudios pequeños de arquitectura y talleres de fabricación digital estudian celosías plegadas, paneles acústicos y cubiertas corrugadas con cortadoras láser y visores 3D.">Small architectural studios and makers study folded screens, acoustic baffles, and corrugated canopies with 2D plotters, laser cutters, and 3D viewers.</span>
+          <span class="tp-next-action"><span data-en="Read" data-es="Leer">Read</span> <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+      <p class="tp-next-minor"><a class="tp-next-prev" rel="prev" href="../../toolchain/x02/"><span data-en="&larr; Previous:" data-es="&larr; Anterior:">&larr; Previous:</span> <span data-en="Designing a bracket like writing a recipe" data-es="Diseñar un soporte como quien escribe una receta">Designing a bracket like writing a recipe</span></a> <a class="tp-next-all" href="../../toolchain/" data-en="All 8 toolbox pieces &rarr;" data-es="Las 8 piezas de herramientas &rarr;">All 8 toolbox pieces &rarr;</a></p>
     </nav>
-    <p class="tp-pager-all"><a href="../../toolchain/" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;</a></p>
     <footer class="tp-footer tp-site-footer">
       <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="../../">Informatico.ai</a> · <a href="../../engineering/" data-en="Engineering" data-es="Ingeniería">Engineering</a> · <a href="../../architecture/" data-en="Architecture" data-es="Arquitectura">Architecture</a> · <a href="../../physics/" data-en="Physics" data-es="Física">Physics</a> · <a href="../../math/" data-en="Mathematics" data-es="Matemáticas">Mathematics</a> · <a href="../../latest/" data-en="Latest" data-es="Lo nuevo">Latest</a> · <a href="../../bounties/" data-en="Bounties" data-es="Retos">Bounties</a> · <a href="../../toolchain/" data-en="Toolbox" data-es="Herramientas">Toolbox</a> · <a href="../../timegravity/" data-en="Time &amp; Gravity" data-es="Tiempo y Gravedad">Time &amp; Gravity</a> · <a href="../../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a> · <a href="../../atlas/" data-en="Frontier Atlas" data-es="Atlas de Fronteras">Frontier Atlas</a> · <a href="../../about/" data-en="About" data-es="Acerca de">About</a> · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice.</p>

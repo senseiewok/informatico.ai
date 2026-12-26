@@ -1,0 +1,1102 @@
+#!/usr/bin/env python3
+"""Tensegrity, Microcausality, and Zero Modes: How Constraint Rank Locks Space Frames and Quantum Subsystems
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. 
+    python verify_essay_tensegrity_microcausality.py                    compare the article's numbers with numbers computed here
+    python verify_essay_tensegrity_microcausality.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_tensegrity_microcausality.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/tensegrity-microcausality-zero-modes/verify_essay_tensegrity_microcausality.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.04 · Tensegrity, Microcausality & Zero Modes.
+
+Verifies:
+  1. Map A — Pure-Python Gaussian elimination on the 3D internal rigidity matrix R in R^{E x (3V - 6)}:
+     - Regular convex octahedron (V = 6, E = 12, D = 12): rank = 12, N_floppy = 0, N_self_stress = 0.
+     - V = 8 cubic truss bracing sequence (D = 18): E = 12 -> 18 collapses N_floppy: 6 -> 0 with
+       N_self_stress = 0; 7th diagonal brace (E = 19) yields rank = 18, N_floppy = 0, N_self_stress = 1;
+       coplanar misplaced 6th brace (E = 18) drops rank = 17, N_floppy = 1, N_self_stress = 1.
+     - 3-prism tensegrity simplex (Calladine 1978, V = 6, E = 12): rank = 11 (N_floppy = 1,
+       N_self_stress = 1) at 30 deg twist vs rank = 12 at generic 0.7 rad twist.
+  2. Map B — Explicit 54 x 15 real normalizer-commutator matrix C_loc on su(4):
+     - Exact rank = 9, nullity = 6 (su(2)_A + su(2)_B), cokernel = 45 (index 6 - 45 = 15 - 54 = -39),
+       collapsing all 9 continuous Cartan-Weyl non-local refactorization modes (9 -> 0).
+     - Exact 2-mass BMV entanglement negativity N = 0.078162 (M = 10^-14 kg, d = 450 um,
+       Delta_x = 250 um, T = 2.5 s), cross-checked against tools/timegravity_kernel_entangle.py,
+       invariant to < 10^-13 across connected local SU(2)_A x SU(2)_B unitaries and discrete SWAP_AB,
+       while unconstrained exp(i (Delta_phi/4) sigma_z x sigma_z) erases N to 0.
+  3. ESSAY schema, SEO bounds, scope caveats (PROPOSED preprint ceiling on arXiv:2608.16732 and
+     discrete SWAP_AB), proportional CF framing (<= 3 mentions, < 12% of <p> blocks), cached DOIs,
+     companion SKILL.md frontmatter (license: CC0-1.0), and 100% EN / es-MX numeric token parity.
+
+Supports `--planted-defect`, which activates naive scalar Maxwell counting (missing rank drops)
+and drops the 54 x 15 microcausality constraint (unleashing 9 non-local zero modes that erase
+BMV negativity to 0), and must exit non-zero (1).
+"""
+from __future__ import annotations
+import cmath
+import contextlib
+import io
+import json
+import math
+import sys
+
+# ---- from tools/folios/essays/e04_tensegrity_microcausality.py ----
+
+# Exact SI & gravitational constants aligned with tools/timegravity_kernel.py
+# and tools/timegravity_kernel_entangle.py
+G_NEWTON = 6.67430e-11
+
+HBAR = 1.054571817e-34
+
+BMV_MASS_KG = 1.0e-14
+
+BMV_SEP_M = 450.0e-6
+
+BMV_SPLIT_M = 250.0e-6
+
+BMV_HOLD_S = 2.5
+
+RANK_TOL = 1.0e-9
+
+
+def gaussian_elimination_rank(matrix: list[list[float]], tol: float = RANK_TOL) -> int:
+    """Compute exact numerical rank of a real matrix via partial-pivoting Gaussian elimination."""
+    if not matrix or not matrix[0]:
+        return 0
+    work = [[float(v) for v in row] for row in matrix]
+    n_rows = len(work)
+    n_cols = len(work[0])
+    rank = 0
+    for col in range(n_cols):
+        if rank >= n_rows:
+            break
+        piv = max(range(rank, n_rows), key=lambda r: abs(work[r][col]))
+        if abs(work[piv][col]) <= tol:
+            continue
+        if piv != rank:
+            work[rank], work[piv] = work[piv], work[rank]
+        piv_val = work[rank][col]
+        for j in range(col, n_cols):
+            work[rank][j] /= piv_val
+        for i in range(n_rows):
+            if i != rank and abs(work[i][col]) > tol:
+                factor = work[i][col]
+                for j in range(col, n_cols):
+                    work[i][j] -= factor * work[rank][j]
+        rank += 1
+    return rank
+
+
+def rank_nullity_audit(matrix: list[list[float]], domain_dim: int | None = None, tol: float = RANK_TOL) -> dict:
+    """Audit any linear constraint map C : R^D -> R^E against dim ker(C) - dim coker(C) = D - E."""
+    n_rows = len(matrix)
+    n_cols = domain_dim if domain_dim is not None else (len(matrix[0]) if n_rows > 0 else 0)
+    rk = gaussian_elimination_rank(matrix, tol=tol) if (n_rows > 0 and n_cols > 0) else 0
+    nullity = n_cols - rk
+    cokernel = n_rows - rk
+    index_lhs = nullity - cokernel
+    index_rhs = n_cols - n_rows
+    return {
+        "rows_E": n_rows,
+        "cols_D": n_cols,
+        "rank": rk,
+        "nullity": nullity,
+        "cokernel": cokernel,
+        "index_lhs": index_lhs,
+        "index_rhs": index_rhs,
+        "index_exact": index_lhs == index_rhs,
+    }
+
+
+def _gram_schmidt_columns(vectors: list[list[float]], tol: float = 1.0e-11) -> list[list[float]]:
+    """Orthonormalize a list of vectors in R^N via modified Gram-Schmidt."""
+    basis: list[list[float]] = []
+    for vec in vectors:
+        v = [float(x) for x in vec]
+        for b in basis:
+            proj = sum(v[k] * b[k] for k in range(len(v)))
+            for k in range(len(v)):
+                v[k] -= proj * b[k]
+        norm = math.sqrt(sum(x * x for x in v))
+        if norm > tol:
+            basis.append([x / norm for x in v])
+    return basis
+
+
+def rigid_body_se3_basis(vertices: list[tuple[float, float, float]]) -> list[list[float]]:
+    """Construct an orthonormal basis for the 6-dimensional Euclidean rigid-body subspace se(3) in R^{3V}."""
+    n_verts = len(vertices)
+    dim_3v = 3 * n_verts
+    cx = sum(p[0] for p in vertices) / n_verts
+    cy = sum(p[1] for p in vertices) / n_verts
+    cz = sum(p[2] for p in vertices) / n_verts
+
+    generators: list[list[float]] = []
+    # 3 uniform translations
+    for axis in range(3):
+        vec = [0.0] * dim_3v
+        for idx in range(n_verts):
+            vec[3 * idx + axis] = 1.0
+        generators.append(vec)
+    # 3 infinitesimal rotations omega x (p_i - c)
+    for rot_axis in ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)):
+        ox, oy, oz = rot_axis
+        vec = [0.0] * dim_3v
+        for idx, (px, py, pz) in enumerate(vertices):
+            rx, ry, rz = px - cx, py - cy, pz - cz
+            vec[3 * idx + 0] = oy * rz - oz * ry
+            vec[3 * idx + 1] = oz * rx - ox * rz
+            vec[3 * idx + 2] = ox * ry - oy * rx
+        generators.append(vec)
+
+    basis = _gram_schmidt_columns(generators)
+    if len(basis) != 6:
+        raise ValueError(f"Non-generic vertex set: expected 6 rigid-body modes, got {len(basis)}")
+    return basis
+
+
+def internal_deformation_complement(vertices: list[tuple[float, float, float]]) -> list[list[float]]:
+    """Return 3V - 6 orthonormal vectors spanning the internal deformation quotient R^{3V} / se(3)."""
+    dim_3v = 3 * len(vertices)
+    se3 = rigid_body_se3_basis(vertices)
+    candidates = list(se3)
+    for k in range(dim_3v):
+        e_k = [0.0] * dim_3v
+        e_k[k] = 1.0
+        candidates.append(e_k)
+    full_onb = _gram_schmidt_columns(candidates)
+    return full_onb[6:]
+
+
+def build_nodal_rigidity_matrix(
+    vertices: list[tuple[float, float, float]],
+    edges: list[tuple[int, int]],
+) -> list[list[float]]:
+    """Full compatibility matrix R_nodal in R^{E x 3V} mapping nodal velocities to axial bar extensions."""
+    dim_3v = 3 * len(vertices)
+    rows: list[list[float]] = []
+    for i, j in edges:
+        dx = vertices[i][0] - vertices[j][0]
+        dy = vertices[i][1] - vertices[j][1]
+        dz = vertices[i][2] - vertices[j][2]
+        length = math.sqrt(dx * dx + dy * dy + dz * dz)
+        if length <= 0.0:
+            raise ValueError(f"Zero-length bar ({i}, {j})")
+        row = [0.0] * dim_3v
+        row[3 * i + 0] = dx / length
+        row[3 * i + 1] = dy / length
+        row[3 * i + 2] = dz / length
+        row[3 * j + 0] = -dx / length
+        row[3 * j + 1] = -dy / length
+        row[3 * j + 2] = -dz / length
+        rows.append(row)
+    return rows
+
+
+def build_internal_rigidity_matrix(
+    vertices: list[tuple[float, float, float]],
+    edges: list[tuple[int, int]],
+) -> list[list[float]]:
+    """Quotient rigidity matrix R in R^{E x (3V - 6)} acting strictly on internal deformations."""
+    r_nodal = build_nodal_rigidity_matrix(vertices, edges)
+    q_int = internal_deformation_complement(vertices)  # list of (3V - 6) vectors in R^{3V}
+    dim_3v = 3 * len(vertices)
+    out: list[list[float]] = []
+    for r_row in r_nodal:
+        out.append([sum(r_row[k] * q_col[k] for k in range(dim_3v)) for q_col in q_int])
+    return out
+
+
+def analyze_space_frame(
+    vertices: list[tuple[float, float, float]],
+    edges: list[tuple[int, int]],
+    planted_defect: bool = False,
+) -> dict:
+    """Compute Maxwell-Calladine counts for a 3D pin-jointed space frame.
+
+    When planted_defect=True, skips Gaussian elimination and applies naive scalar Maxwell
+    counting N_floppy = max(0, (3V - 6) - E), N_self_stress = max(0, E - (3V - 6)), which
+    fails whenever coplanar redundancy or tensegrity geometry drops rank(R) below min(D, E).
+    """
+    n_verts = len(vertices)
+    n_edges = len(edges)
+    d_internal = 3 * n_verts - 6
+    r_nodal = build_nodal_rigidity_matrix(vertices, edges)
+    r_internal = build_internal_rigidity_matrix(vertices, edges)
+
+    if planted_defect:
+        n_floppy = max(0, d_internal - n_edges)
+        n_self_stress = max(0, n_edges - d_internal)
+        rk = d_internal - n_floppy
+    else:
+        rk_nodal = gaussian_elimination_rank(r_nodal)
+        rk = gaussian_elimination_rank(r_internal)
+        assert rk == rk_nodal, f"Quotient rank mismatch: internal {rk} vs nodal {rk_nodal}"
+        n_floppy = d_internal - rk
+        n_self_stress = n_edges - rk
+
+    return {
+        "vertices_V": n_verts,
+        "edges_E": n_edges,
+        "internal_dof_D": d_internal,
+        "matrix_shape": (len(r_internal), len(r_internal[0]) if r_internal else d_internal),
+        "rank": rk,
+        "n_floppy": n_floppy,
+        "n_self_stress": n_self_stress,
+        "maxwell_index": n_floppy - n_self_stress,
+        "expected_index": d_internal - n_edges,
+        "calladine_identity_holds": (n_floppy - n_self_stress) == (d_internal - n_edges),
+    }
+
+
+def cube_vertices() -> list[tuple[float, float, float]]:
+    """Vertices of the unit 3D cube [0, 1]^3 indexed by 4*x + 2*y + z."""
+    return [(float(x), float(y), float(z)) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
+
+
+def cube_frame_edges() -> list[tuple[int, int]]:
+    """The 12 axial edge bars of the unit 3D cube."""
+    verts = cube_vertices()
+    edges: list[tuple[int, int]] = []
+    for i in range(8):
+        for j in range(i + 1, 8):
+            dist_sq = sum((verts[i][k] - verts[j][k]) ** 2 for k in range(3))
+            if abs(dist_sq - 1.0) < 1.0e-12:
+                edges.append((i, j))
+    return edges
+
+
+# One diagonal brace across each of the 6 faces (x=0, x=1, y=0, y=1, z=0, z=1), plus a 7th space diagonal
+CUBE_SIX_FACE_BRACES: tuple[tuple[int, int], ...] = (
+    (0, 3),  # face x = 0: (0,0,0)-(0,1,1)
+    (4, 7),  # face x = 1: (1,0,0)-(1,1,1)
+    (0, 5),  # face y = 0: (0,0,0)-(1,0,1)
+    (2, 7),  # face y = 1: (0,1,0)-(1,1,1)
+    (0, 6),  # face z = 0: (0,0,0)-(1,1,0)
+    (1, 7),  # face z = 1: (0,0,1)-(1,1,1)
+)
+
+CUBE_SEVENTH_BRACE: tuple[int, int] = (0, 7)  # body diagonal (0,0,0)-(1,1,1)
+
+
+def evaluate_cubic_bracing_sequence(planted_defect: bool = False) -> dict:
+    """Evaluate the V = 8 cubic truss across 0..7 braces plus a coplanar misplaced-brace trap."""
+    verts = cube_vertices()
+    base_edges = cube_frame_edges()
+    steps: list[dict] = []
+    for k in range(8):
+        braces = list(CUBE_SIX_FACE_BRACES[: min(k, 6)])
+        if k == 7:
+            braces.append(CUBE_SEVENTH_BRACE)
+        res = analyze_space_frame(verts, base_edges + braces, planted_defect=planted_defect)
+        res["added_braces"] = k
+        steps.append(res)
+
+    # Misplaced 6-brace configuration (E = 18): double-brace face z = 0 with (0,6) and (2,4),
+    # leaving face z = 1 unbraced -> rank = 17, N_floppy = 1, N_self_stress = 1!
+    misplaced_braces = list(CUBE_SIX_FACE_BRACES[:5]) + [(2, 4)]
+    misplaced = analyze_space_frame(verts, base_edges + misplaced_braces, planted_defect=planted_defect)
+
+    # Regular convex octahedron (V = 6, E = 12, D = 12 -> rank = 12, N_floppy = 0, N_self_stress = 0)
+    oct_verts = [
+        (1.0, 0.0, 0.0), (-1.0, 0.0, 0.0),
+        (0.0, 1.0, 0.0), (0.0, -1.0, 0.0),
+        (0.0, 0.0, 1.0), (0.0, 0.0, -1.0),
+    ]
+    oct_edges = [(i, j) for i in range(6) for j in range(i + 1, 6) if (i // 2) != (j // 2)]
+    octahedron = analyze_space_frame(oct_verts, oct_edges, planted_defect=planted_defect)
+
+    # Fuller-Snelson 3-prism tensegrity simplex (Calladine 1978): V = 6, E = 12 (9 cables + 3 struts)
+    def _prism_verts(twist_rad: float) -> list[tuple[float, float, float]]:
+        bot = [(math.cos(2.0 * math.pi * m / 3.0), math.sin(2.0 * math.pi * m / 3.0), 0.0) for m in range(3)]
+        top = [
+            (math.cos(2.0 * math.pi * m / 3.0 + twist_rad), math.sin(2.0 * math.pi * m / 3.0 + twist_rad), 1.0)
+            for m in range(3)
+        ]
+        return bot + top
+
+    prism_edges = [
+        (0, 1), (1, 2), (2, 0),  # bottom cable triangle
+        (3, 4), (4, 5), (5, 3),  # top cable triangle
+        (0, 3), (1, 4), (2, 5),  # 3 lateral cables
+        (0, 4), (1, 5), (2, 3),  # 3 compression struts
+    ]
+    tensegrity_30deg = analyze_space_frame(_prism_verts(math.pi / 6.0), prism_edges, planted_defect=planted_defect)
+    tensegrity_generic = analyze_space_frame(_prism_verts(0.7), prism_edges, planted_defect=planted_defect)
+
+    return {
+        "steps": steps,
+        "misplaced_18bar_cube": misplaced,
+        "regular_octahedron": octahedron,
+        "tensegrity_simplex_30deg": tensegrity_30deg,
+        "tensegrity_simplex_generic": tensegrity_generic,
+    }
+
+
+Matrix4C = list[list[complex]]
+
+_I2: list[list[complex]] = [[1.0 + 0.0j, 0.0j], [0.0j, 1.0 + 0.0j]]
+
+_SX: list[list[complex]] = [[0.0j, 1.0 + 0.0j], [1.0 + 0.0j, 0.0j]]
+
+_SY: list[list[complex]] = [[0.0j, -1.0j], [1.0j, 0.0j]]
+
+_SZ: list[list[complex]] = [[1.0 + 0.0j, 0.0j], [0.0j, -1.0 + 0.0j]]
+
+_PAULI_NAMED: tuple[tuple[str, list[list[complex]]], ...] = (("X", _SX), ("Y", _SY), ("Z", _SZ))
+
+
+def _kron2(a: list[list[complex]], b: list[list[complex]]) -> Matrix4C:
+    return [[a[r // 2][c // 2] * b[r % 2][c % 2] for c in range(4)] for r in range(4)]
+
+
+def _matmul4(a: Matrix4C, b: Matrix4C) -> Matrix4C:
+    return [[sum(a[r][k] * b[k][c] for k in range(4)) for c in range(4)] for r in range(4)]
+
+
+def _dagger4(a: Matrix4C) -> Matrix4C:
+    return [[a[c][r].conjugate() for c in range(4)] for r in range(4)]
+
+
+def _commutator_minus_i(x_mat: Matrix4C, y_mat: Matrix4C) -> Matrix4C:
+    """Hermitian adjoint action -i [X, Y] for traceless Hermitian generators X, Y in su(4)."""
+    xy = _matmul4(x_mat, y_mat)
+    yx = _matmul4(y_mat, x_mat)
+    return [[-1.0j * (xy[r][c] - yx[r][c]) for c in range(4)] for r in range(4)]
+
+
+def _hs_inner(a: Matrix4C, b: Matrix4C) -> complex:
+    """Normalized Hilbert-Schmidt inner product (1/4) Tr(A^dagger B), orthonormal on Pauli pairs."""
+    return 0.25 * sum(a[r][c].conjugate() * b[r][c] for r in range(4) for c in range(4))
+
+
+def su4_pauli_basis() -> tuple[list[str], list[Matrix4C]]:
+    """Construct the 15 traceless Hermitian Pauli-pair generators of su(4).
+
+    Ordering:
+      0..2  : sigma_x x I, sigma_y x I, sigma_z x I   (3 local subsystem A generators)
+      3..5  : I x sigma_x, I x sigma_y, I x sigma_z   (3 local subsystem B generators)
+      6..14 : sigma_a x sigma_b for a, b in {x, y, z} (9 non-local Cartan-Weyl generators)
+    """
+    labels: list[str] = []
+    mats: list[Matrix4C] = []
+    for name, p in _PAULI_NAMED:
+        labels.append(f"sigma_{name} x I")
+        mats.append(_kron2(p, _I2))
+    for name, p in _PAULI_NAMED:
+        labels.append(f"I x sigma_{name}")
+        mats.append(_kron2(_I2, p))
+    for na, pa in _PAULI_NAMED:
+        for nb, pb in _PAULI_NAMED:
+            labels.append(f"sigma_{na} x sigma_{nb}")
+            mats.append(_kron2(pa, pb))
+    return labels, mats
+
+
+def build_su4_normalizer_matrix(planted_defect: bool = False) -> list[list[float]]:
+    """Construct the explicit 54 x 15 real normalizer-commutator constraint matrix C_loc on su(4).
+
+    For X = sum_{nu=1}^{15} x_nu B_nu, microcausality pins the local subsystem algebras
+    A_A = span{sigma_k x I} and A_B = span{I x sigma_k}, requiring that each of the 6
+    commutators -i[X, L_m] (m = 1..6) have zero projection onto all 9 non-local Pauli-pair
+    generators N_q = sigma_a x sigma_b (q = 1..9), yielding 6 * 9 = 54 real linear equations
+    in 15 real unknowns.
+
+    When planted_defect=True, omits the microcausality constraint (returns a 54 x 15 zero
+    matrix), leaving all 15 su(4) directions—including the 9 non-local refactorization modes—free.
+    """
+    if planted_defect:
+        return [[0.0] * 15 for _ in range(54)]
+
+    _, basis = su4_pauli_basis()
+    local_6 = basis[:6]
+    nonlocal_9 = basis[6:]
+    c_loc: list[list[float]] = []
+    for l_m in local_6:
+        for n_q in nonlocal_9:
+            row: list[float] = []
+            for b_nu in basis:
+                comm = _commutator_minus_i(b_nu, l_m)
+                proj = _hs_inner(n_q, comm)
+                assert abs(proj.imag) < 1.0e-14, f"Expected real structure constant, got imag={proj.imag}"
+                row.append(proj.real)
+            c_loc.append(row)
+    return c_loc
+
+
+def _unitary_su2(axis: tuple[float, float, float], angle_rad: float) -> list[list[complex]]:
+    """Exact SU(2) exponential exp(i * angle * (n . sigma)) = cos(angle) I + i sin(angle) (n . sigma)."""
+    nx, ny, nz = axis
+    norm = math.sqrt(nx * nx + ny * ny + nz * nz)
+    nx, ny, nz = nx / norm, ny / norm, nz / norm
+    c = math.cos(angle_rad)
+    s = math.sin(angle_rad)
+    return [
+        [complex(c, s * nz), complex(s * ny, s * nx)],
+        [complex(-s * ny, s * nx), complex(c, -s * nz)],
+    ]
+
+
+def _jacobi_real_symmetric(sym: list[list[float]], max_sweeps: int = 80, tol: float = 1.0e-14) -> list[float]:
+    """Pure-Python cyclic Jacobi eigenvalue solver for an n x n real symmetric matrix."""
+    n = len(sym)
+    a = [[float(sym[r][c]) for c in range(n)] for r in range(n)]
+    for _ in range(max_sweeps):
+        off_max = 0.0
+        for p in range(n):
+            for q in range(p + 1, n):
+                if abs(a[p][q]) > off_max:
+                    off_max = abs(a[p][q])
+        if off_max <= tol:
+            break
+        for p in range(n):
+            for q in range(p + 1, n):
+                apq = a[p][q]
+                if abs(apq) <= tol:
+                    continue
+                tau = (a[q][q] - a[p][p]) / (2.0 * apq)
+                t = (1.0 / (tau + math.hypot(1.0, tau))) if tau >= 0.0 else (-1.0 / (-tau + math.hypot(1.0, tau)))
+                c = 1.0 / math.hypot(1.0, t)
+                s = t * c
+                app = a[p][p]
+                aqq = a[q][q]
+                a[p][p] = app - t * apq
+                a[q][q] = aqq + t * apq
+                a[p][q] = 0.0
+                a[q][p] = 0.0
+                for k in range(n):
+                    if k != p and k != q:
+                        akp = a[k][p]
+                        akq = a[k][q]
+                        a[k][p] = c * akp - s * akq
+                        a[p][k] = a[k][p]
+                        a[k][q] = s * akp + c * akq
+                        a[q][k] = a[k][q]
+    return sorted(a[k][k] for k in range(n))
+
+
+def partial_transpose_negativity(rho: Matrix4C) -> float:
+    """Peres-Horodecki partial-transpose negativity N(rho) = sum_{lambda_i(rho^{T_B}) < 0} |lambda_i|."""
+    pt: Matrix4C = [[0.0j] * 4 for _ in range(4)]
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for m in range(2):
+                    pt[2 * i + j][2 * k + m] = rho[2 * i + m][2 * k + j]
+    # Real 8x8 symmetric embedding [[Re H, -Im H], [Im H, Re H]] doubles each Hermitian eigenvalue
+    big = [[0.0] * 8 for _ in range(8)]
+    for r in range(4):
+        for c in range(4):
+            re_val = pt[r][c].real
+            im_val = pt[r][c].imag
+            big[r][c] = re_val
+            big[r + 4][c + 4] = re_val
+            big[r][c + 4] = -im_val
+            big[r + 4][c] = im_val
+    vals = _jacobi_real_symmetric(big)
+    eigs = [0.5 * (vals[2 * idx] + vals[2 * idx + 1]) for idx in range(4)]
+    return sum(-ev for ev in eigs if ev < -1.0e-15)
+
+
+def bmv_four_branch_density_matrix(
+    mass_kg: float = BMV_MASS_KG,
+    sep_m: float = BMV_SEP_M,
+    split_m: float = BMV_SPLIT_M,
+    hold_s: float = BMV_HOLD_S,
+) -> tuple[Matrix4C, dict]:
+    """Construct the pure 4-branch BMV density matrix rho_BMV and phase telemetry."""
+    seps = {
+        "LL": sep_m,
+        "LR": sep_m + split_m,
+        "RL": sep_m - split_m,
+        "RR": sep_m,
+    }
+    pref = G_NEWTON * (mass_kg ** 2) * hold_s / HBAR
+    phases = {br: pref / dist for br, dist in seps.items()}
+    delta_phi = phases["LR"] + phases["RL"] - phases["LL"] - phases["RR"]
+    order = ("LL", "LR", "RL", "RR")
+    amps = [0.5 * cmath.exp(1.0j * phases[br]) for br in order]
+    rho = [[amps[r] * amps[c].conjugate() for c in range(4)] for r in range(4)]
+    concurrence_closed = abs(math.sin(0.5 * delta_phi))
+    neg_closed = 0.5 * concurrence_closed
+    return rho, {
+        "phases_rad": phases,
+        "delta_phi_rad": delta_phi,
+        "concurrence_closed": concurrence_closed,
+        "negativity_closed": neg_closed,
+    }
+
+
+def apply_nonlocal_zz_refactorization(rho: Matrix4C, theta_rad: float) -> Matrix4C:
+    """Apply U_nl(theta) = exp(i * theta * (sigma_z x sigma_z)) in SU(4) generated by B_15."""
+    # sigma_z x sigma_z = diag(+1, -1, -1, +1)
+    phases = (
+        cmath.exp(1.0j * theta_rad),
+        cmath.exp(-1.0j * theta_rad),
+        cmath.exp(-1.0j * theta_rad),
+        cmath.exp(1.0j * theta_rad),
+    )
+    return [[phases[r] * rho[r][c] * phases[c].conjugate() for c in range(4)] for r in range(4)]
+
+
+def su4_swap_operator() -> Matrix4C:
+    """Disconnected normalizer element e^{i pi/4} SWAP_{AB} in SU(4) (det = +1)."""
+    phase = cmath.exp(1.0j * math.pi / 4.0)
+    raw = [
+        [1, 0, 0, 0],
+        [0, 0, 1, 0],
+        [0, 1, 0, 0],
+        [0, 0, 0, 1],
+    ]
+    return [[phase * raw[r][c] for c in range(4)] for r in range(4)]
+
+
+def evaluate_microcausality_and_bmv(planted_defect: bool = False) -> dict:
+    """Audit the 54 x 15 su(4) normalizer matrix, local gauge invariance, SWAP_AB, and BMV negativity."""
+    labels, basis = su4_pauli_basis()
+    # Verify Hilbert-Schmidt orthonormality of all 15 traceless Hermitian Pauli-pair generators
+    max_gram_err = 0.0
+    for i in range(15):
+        for j in range(15):
+            target = 1.0 if i == j else 0.0
+            err = abs(_hs_inner(basis[i], basis[j]) - target)
+            if err > max_gram_err:
+                max_gram_err = err
+
+    c_loc = build_su4_normalizer_matrix(planted_defect=planted_defect)
+    audit = rank_nullity_audit(c_loc, domain_dim=15)
+
+    # Local subalgebra columns (0..5) vs non-local Cartan-Weyl columns (6..14)
+    local_block_max = max(abs(c_loc[r][c]) for r in range(54) for c in range(6))
+    nonlocal_submatrix = [row[6:] for row in c_loc]
+    nonlocal_rank = gaussian_elimination_rank(nonlocal_submatrix)
+    free_nonlocal_modes = 9 - nonlocal_rank
+
+    rho_bmv, info = bmv_four_branch_density_matrix()
+    neg_bmv = partial_transpose_negativity(rho_bmv)
+
+    # Test invariance across deterministic connected local gauge transformations U_A x U_B in SU(2)_A x SU(2)_B
+    local_axes = (
+        ((1.0, 0.0, 0.0), 0.73, (0.0, 1.0, 0.0), -1.19),
+        ((0.0, 0.0, 1.0), 1.41, (1.0, 1.0, 0.0), 0.58),
+        ((1.0, -2.0, 0.5), -0.94, (-0.4, 0.7, 1.3), 1.87),
+        ((0.3, 0.9, -1.1), 2.31, (1.2, -0.5, 0.8), -2.05),
+    )
+    max_local_gauge_drift = 0.0
+    for ax_a, ang_a, ax_b, ang_b in local_axes:
+        u_loc = _kron2(_unitary_su2(ax_a, ang_a), _unitary_su2(ax_b, ang_b))
+        rho_rot = _matmul4(_matmul4(u_loc, rho_bmv), _dagger4(u_loc))
+        drift = abs(partial_transpose_negativity(rho_rot) - neg_bmv)
+        if drift > max_local_gauge_drift:
+            max_local_gauge_drift = drift
+
+    # Discrete SWAP_AB coset check: normalizes su(2)_A + su(2)_B by exchanging A <-> B, preserves negativity
+    u_swap = su4_swap_operator()
+    rho_swapped = _matmul4(_matmul4(u_swap, rho_bmv), _dagger4(u_swap))
+    swap_neg_drift = abs(partial_transpose_negativity(rho_swapped) - neg_bmv)
+
+    # Non-local refactorization U_nl(theta) = exp(i theta sigma_z x sigma_z):
+    # Forbidden when microcausality holds (||C_loc e_15||_2 = 4.0 > 0), allowed when planted_defect=True!
+    zz_col_norm = math.sqrt(sum(c_loc[r][14] ** 2 for r in range(54)))
+    theta_disentangle = 0.25 * info["delta_phi_rad"]
+    rho_disentangled = apply_nonlocal_zz_refactorization(rho_bmv, theta_disentangle)
+    neg_if_unconstrained = partial_transpose_negativity(rho_disentangled)
+    effective_witness_min_negativity = neg_if_unconstrained if free_nonlocal_modes > 0 else neg_bmv
+
+    return {
+        "basis_count": len(labels),
+        "max_gram_orthonormality_err": max_gram_err,
+        "c_loc_audit": audit,
+        "local_columns_max_residual": local_block_max,
+        "nonlocal_submatrix_rank": nonlocal_rank,
+        "free_nonlocal_modes": free_nonlocal_modes,
+        "zz_constraint_norm": zz_col_norm,
+        "bmv_delta_phi_rad": info["delta_phi_rad"],
+        "bmv_concurrence": info["concurrence_closed"],
+        "bmv_negativity": neg_bmv,
+        "bmv_negativity_closed_diff": abs(neg_bmv - info["negativity_closed"]),
+        "max_local_gauge_negativity_drift": max_local_gauge_drift,
+        "swap_ab_negativity_drift": swap_neg_drift,
+        "unconstrained_refactorized_negativity": neg_if_unconstrained,
+        "effective_witness_min_negativity": effective_witness_min_negativity,
+    }
+
+
+def evaluate_essay_es04(planted_defect: bool = False) -> dict:
+    """Run both Map A (3D space-frame rigidity) and Map B (54 x 15 su(4) microcausality) audits."""
+    return {
+        "truss": evaluate_cubic_bracing_sequence(planted_defect=planted_defect),
+        "quantum": evaluate_microcausality_and_bmv(planted_defect=planted_defect),
+    }
+
+# ---- from tools/timegravity_kernel_quantum.py ----
+
+def jacobi_eigen(a: list[list[float]], tol: float = 1e-12, max_sweeps: int = 60) -> tuple[list[float], list[list[float]]]:
+    """Cyclic Jacobi eigensolver for a real symmetric matrix. Returns eigenvalues and eigenvectors (as columns)."""
+    n = len(a)
+    a = [row[:] for row in a]
+    v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for _ in range(max_sweeps):
+        off = math.sqrt(sum(a[i][j] ** 2 for i in range(n) for j in range(n) if i != j))
+        if off < tol:
+            break
+        for p in range(n - 1):
+            for q in range(p + 1, n):
+                if abs(a[p][q]) < 1e-300:
+                    continue
+                theta = (a[q][q] - a[p][p]) / (2.0 * a[p][q])
+                t = (1.0 if theta >= 0 else -1.0) / (abs(theta) + math.sqrt(theta * theta + 1.0))
+                c = 1.0 / math.sqrt(t * t + 1.0)
+                s = t * c
+                for k_ in range(n):
+                    akp, akq = a[k_][p], a[k_][q]
+                    a[k_][p], a[k_][q] = c * akp - s * akq, s * akp + c * akq
+                for k_ in range(n):
+                    apk, aqk = a[p][k_], a[q][k_]
+                    a[p][k_], a[q][k_] = c * apk - s * aqk, s * apk + c * aqk
+                for k_ in range(n):
+                    vkp, vkq = v[k_][p], v[k_][q]
+                    v[k_][p], v[k_][q] = c * vkp - s * vkq, s * vkp + c * vkq
+    return [a[i][i] for i in range(n)], v
+
+# ---- from tools/timegravity_kernel_entangle.py ----
+
+# Bose et al. 2017, illustrative geometry (their Fig. 1 scheme): m ~ 1e-14 kg, d ~ 450 µm, Δx ~ 250 µm, τ ~ 2.5 s,
+# closest approach d − Δx ≈ 200 µm (Casimir–Polder a tenth of gravity), P = 1e-15 Pa, internal temperature 0.15 K.
+BMV_M_KG = 1e-14
+
+BMV_D_M = 450e-6
+
+BMV_DX_M = 250e-6
+
+BMV_T_S = 2.5
+
+BMV_PAPER_PHASES = (0.7, -0.2)  # Δφ_RL and Δφ_LR as the paper quotes them ("~")
+
+BRANCHES = ("LL", "LR", "RL", "RR")
+
+ENT_TOL = 1e-12
+
+NEG_TOL = 1e-9
+
+
+# ------------------------------------------------------------------------------------------------- geometry
+def branch_separations(d: float, dx: float) -> dict[str, float]:
+    """Mass A sits at ∓dx/2 (L/R), mass B at d ∓ dx/2 (L/R); the four centre separations."""
+    return {"LL": d, "LR": d + dx, "RL": d - dx, "RR": d}
+
+
+def newton_phase(m: float, sep: float, t: float, G: float = G_NEWTON) -> float:
+    """Phase accumulated by two point masses m a distance sep apart for a time t: G m² t / (ħ sep)."""
+    return G * m * m * t / (HBAR * sep)
+
+
+def branch_phases(m: float, d: float, dx: float, t: float, channel: str = "quantum",
+                  G: float = G_NEWTON, planted_defect: bool = False) -> dict[str, float]:
+    """The four branch phases for a channel. 'disputed' has no single prediction and raises; callers use the interval."""
+    seps = branch_separations(d, dx)
+    q = {b: newton_phase(m, seps[b], t, G) for b in BRANCHES}
+    if channel == "quantum":
+        return q
+    if channel == "locc":
+        if planted_defect:
+            return dict(q)    # the planted defect: a classical channel that carries the quantum phases, and so entangles
+        # Mean field: mass A on branch i feels the average of B's two positions, and vice versa; α_i + β_j is a product.
+        alpha = {"L": 0.5 * (q["LL"] + q["LR"]), "R": 0.5 * (q["RL"] + q["RR"])}
+        beta = {"L": 0.5 * (q["LL"] + q["RL"]), "R": 0.5 * (q["LR"] + q["RR"])}
+        return {i + j: 0.5 * (alpha[i] + beta[j]) for i in "LR" for j in "LR"}
+    if channel == "disputed":
+        raise ValueError("the disputed channel has no single prediction; use disputed_interval()")
+    raise ValueError(f"unknown channel {channel!r}")
+
+
+def entanglement_phase(phases: dict[str, float]) -> float:
+    """Δφ = φ_LR + φ_RL − φ_LL − φ_RR, the paper's Δφ_LR + Δφ_RL; zero exactly when the state is a product."""
+    return phases["LR"] + phases["RL"] - phases["LL"] - phases["RR"]
+
+
+def concurrence_closed(dphi: float) -> float:
+    """Wootters concurrence of the pure four-branch state: 2|ad − bc| = |sin(Δφ/2)|."""
+    return abs(math.sin(0.5 * dphi))
+
+
+def disputed_interval(m: float, d: float, dx: float, t: float, G: float = G_NEWTON) -> tuple[float, float]:
+    """The published answers for a classical non-LOCC channel disagree: no entanglement (Marletto–Vedral, Diósi, Schneider
+    et al.) against entanglement (Aziz–Howl, Trillo–Navascués). The kernel reports the interval, never a point."""
+    return 0.0, concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "quantum", G)))
+
+
+# ------------------------------------------------------------------------------------------------- states
+def four_branch_state(phases: dict[str, float], gamma_t: float = 0.0) -> list[list[complex]]:
+    """Density matrix of (1/2) Σ e^{iφ_ij} |ij⟩ after local dephasing by e^{−γt} on each mass (off-diagonals in that
+    mass's L/R basis shrink by η = e^{−γt})."""
+    eta = math.exp(-gamma_t)
+    amp = {b: 0.5 * cmath.exp(1j * phases[b]) for b in BRANCHES}
+    rho = [[0j] * 4 for _ in range(4)]
+    for r, br in enumerate(BRANCHES):
+        for c, bc in enumerate(BRANCHES):
+            damp = (eta if br[0] != bc[0] else 1.0) * (eta if br[1] != bc[1] else 1.0)
+            rho[r][c] = amp[br] * amp[bc].conjugate() * damp
+    return rho
+
+
+def reduced_a(rho: list[list[complex]]) -> list[list[complex]]:
+    """Partial trace over mass B: index (i, j) = 2i + j."""
+    out = [[0j, 0j], [0j, 0j]]
+    for i in range(2):
+        for k in range(2):
+            out[i][k] = sum(rho[2 * i + j][2 * k + j] for j in range(2))
+    return out
+
+
+def concurrence_from_purity(rho: list[list[complex]]) -> float:
+    """Double entry for a pure two-qubit state: C = sqrt(2 (1 − Tr ρ_A²))."""
+    ra = reduced_a(rho)
+    purity = sum((ra[i][k] * ra[k][i]).real for i in range(2) for k in range(2))
+    return math.sqrt(max(0.0, 2.0 * (1.0 - purity)))
+
+
+def partial_transpose_b(rho: list[list[complex]]) -> list[list[complex]]:
+    out = [[0j] * 4 for _ in range(4)]
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for l in range(2):
+                    out[2 * i + j][2 * k + l] = rho[2 * i + l][2 * k + j]
+    return out
+
+
+def hermitian_eigenvalues(h: list[list[complex]]) -> list[float]:
+    """Eigenvalues of a Hermitian n×n matrix through the real symmetric 2n×2n embedding [[A, −B], [B, A]], whose spectrum
+    is that of H with every eigenvalue doubled; the Jacobi solver of the track does the rest."""
+    n = len(h)
+    big = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for r in range(n):
+        for c in range(n):
+            big[r][c] = h[r][c].real
+            big[r + n][c + n] = h[r][c].real
+            big[r][c + n] = -h[r][c].imag
+            big[r + n][c] = h[r][c].imag
+    vals, _ = jacobi_eigen(big)
+    vals = sorted(vals)
+    return [0.5 * (vals[2 * k] + vals[2 * k + 1]) for k in range(n)]
+
+
+def negativity(rho: list[list[complex]]) -> float:
+    """Peres–Horodecki: the sum of the negative eigenvalues of the partial transpose, in magnitude."""
+    return sum(-v for v in hermitian_eigenvalues(partial_transpose_b(rho)) if v < 0.0)
+
+
+def negativity_threshold_gamma_t(phases: dict[str, float], hi: float = 20.0) -> float:
+    """The dephasing budget γt at which the negativity reaches zero (bisection); ∞ if it never does within hi."""
+    if negativity(four_branch_state(phases, 0.0)) <= NEG_TOL:
+        return 0.0
+    if negativity(four_branch_state(phases, hi)) > NEG_TOL:
+        return float("inf")
+    lo = 0.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if negativity(four_branch_state(phases, mid)) > NEG_TOL:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def time_to_full_entanglement(m: float, d: float, dx: float, G: float = G_NEWTON) -> float:
+    """The hold time at which Δφ = π and the concurrence reaches 1 for this geometry."""
+    rate = abs(entanglement_phase(branch_phases(m, d, dx, 1.0, "quantum", G)))
+    return float("inf") if rate <= 0 else math.pi / rate
+
+
+# ------------------------------------------------------------------------------------------------- verifier
+def check_bmv(planted_defect: bool = False) -> dict:
+    """The T.05 verifier. Planted defect: a LOCC channel that entangles."""
+    m, d, dx, t = BMV_M_KG, BMV_D_M, BMV_DX_M, BMV_T_S
+    q = branch_phases(m, d, dx, t, "quantum")
+    dphi = entanglement_phase(q)
+    c_closed = concurrence_closed(dphi)
+    rho = four_branch_state(q)
+    c_purity = concurrence_from_purity(rho)
+    neg0 = negativity(rho)
+    double_entry_ok = abs(c_closed - c_purity) < ENT_TOL
+    negativity_ok = abs(neg0 - 0.5 * c_closed) < NEG_TOL
+    # The paper's own order-of-magnitude phases, relative to the LL/RR branches.
+    paper_rl, paper_lr = BMV_PAPER_PHASES
+    ours_rl, ours_lr = q["RL"] - q["LL"], q["LR"] - q["LL"]
+    paper_consistent = 0.25 < ours_rl / paper_rl < 4.0 and 0.25 < ours_lr / paper_lr < 4.0 \
+        and 0.25 < dphi / (paper_rl + paper_lr) < 4.0
+    # Full entanglement at Δφ = π; and nothing at all without gravity.
+    t_pi = time_to_full_entanglement(m, d, dx)
+    c_at_pi = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t_pi, "quantum")))
+    full_ok = abs(c_at_pi - 1.0) < 1e-9
+    knockout_ok = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "quantum", G=0.0))) == 0.0
+    # The classical LOCC channel must entangle nothing, on a grid of geometries and times.
+    worst_locc = 0.0
+    for dd in (300e-6, 450e-6, 900e-6):
+        for ddx in (50e-6, 150e-6, 250e-6):
+            for tt in (0.5, 2.5, 25.0):
+                ph = branch_phases(m, dd, ddx, tt, "locc", planted_defect=planted_defect)
+                worst_locc = max(worst_locc, concurrence_closed(entanglement_phase(ph)),
+                                 2.0 * negativity(four_branch_state(ph)))
+    locc_ok = worst_locc < ENT_TOL
+    # The honest LOCC channel still reproduces the mean Newtonian phase of each mass (it is a classical force, not nothing).
+    locc_honest = branch_phases(m, d, dx, t, "locc")
+    mean_ok = abs(sum(locc_honest.values()) - sum(q.values())) < 1e-9 * sum(q.values())
+    # Decoherence budget: the dephasing γt at which the negativity vanishes for this geometry.
+    gamma_t_zero = negativity_threshold_gamma_t(q)
+    budget_ok = 0.0 < gamma_t_zero < float("inf")
+    lo, hi = disputed_interval(m, d, dx, t)
+    disputed_ok = lo == 0.0 and abs(hi - c_closed) < ENT_TOL
+    defect_rejected = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "locc", planted_defect=True))) > 0.1
+    return {
+        "phases_rad": q, "entanglement_phase_rad": dphi, "concurrence_closed": c_closed, "concurrence_from_purity": c_purity,
+        "negativity": neg0, "paper_phase_rl_rad": ours_rl, "paper_phase_lr_rad": ours_lr, "paper_phases_quoted": list(BMV_PAPER_PHASES),
+        "time_to_full_entanglement_s": t_pi, "concurrence_at_pi": c_at_pi, "worst_locc_entanglement": worst_locc,
+        "gamma_t_negativity_zero": gamma_t_zero, "disputed_interval": [lo, hi],
+        "double_entry_ok": double_entry_ok, "negativity_ok": negativity_ok, "paper_consistent": paper_consistent, "full_ok": full_ok,
+        "knockout_ok": knockout_ok, "locc_ok": locc_ok, "mean_ok": mean_ok, "budget_ok": budget_ok, "disputed_ok": disputed_ok,
+        "defect_rejected": defect_rejected,
+        "ok": double_entry_ok and negativity_ok and paper_consistent and full_ok and knockout_ok and locc_ok and mean_ok
+        and budget_ok and disputed_ok and defect_rejected,
+    }
+
+# ---- from skills/essays/tensegrity-microcausality-zero-modes/verify_essay_tensegrity_microcausality.py ----
+
+def verify_physics_and_algebra(planted_defect: bool = False) -> dict:
+    res = evaluate_essay_es04(planted_defect=planted_defect)
+    truss = res["truss"]
+    q = res["quantum"]
+
+    # 1. Map A: 3D Space-Frame Rigidity Matrix R in R^{E x (3V - 6)}
+    octa = truss["regular_octahedron"]
+    assert octa["matrix_shape"] == (12, 12)
+    assert octa["rank"] == 12 and octa["n_floppy"] == 0 and octa["n_self_stress"] == 0
+
+    steps = truss["steps"]
+    assert len(steps) == 8
+    for k in range(7):
+        st = steps[k]
+        assert st["matrix_shape"] == (12 + k, 18)
+        assert st["rank"] == 12 + k
+        assert st["n_floppy"] == 6 - k
+        assert st["n_self_stress"] == 0
+        assert st["calladine_identity_holds"] is True
+
+    st7 = steps[7]
+    assert st7["matrix_shape"] == (19, 18)
+    assert st7["rank"] == 18 and st7["n_floppy"] == 0 and st7["n_self_stress"] == 1
+    assert st7["maxwell_index"] == -1 and st7["calladine_identity_holds"] is True
+
+    # Planted-defect gate 1: coplanar double-brace on V=8, E=18 cube & 30 deg tensegrity 3-prism
+    misplaced = truss["misplaced_18bar_cube"]
+    assert misplaced["rank"] == 17 and misplaced["n_floppy"] == 1 and misplaced["n_self_stress"] == 1, (
+        f"Coplanar misplaced 18-bar cube failed rank check: got rank={misplaced['rank']}, "
+        f"N_floppy={misplaced['n_floppy']}, N_self_stress={misplaced['n_self_stress']} (scalar Maxwell defect active)"
+    )
+    tens30 = truss["tensegrity_simplex_30deg"]
+    tens_gen = truss["tensegrity_simplex_generic"]
+    assert tens_gen["rank"] == 12 and tens_gen["n_self_stress"] == 0
+    assert tens30["rank"] == 11 and tens30["n_floppy"] == 1 and tens30["n_self_stress"] == 1, (
+        f"30 deg tensegrity simplex failed Calladine prestress rank drop: got rank={tens30['rank']}"
+    )
+
+    # 2. Map B: Explicit 54 x 15 su(4) Normalizer-Commutator Matrix & BMV Witness
+    assert q["basis_count"] == 15
+    assert q["max_gram_orthonormality_err"] < 1.0e-14
+
+    c_audit = q["c_loc_audit"]
+    assert c_audit["rows_E"] == 54 and c_audit["cols_D"] == 15
+    assert c_audit["index_exact"] is True and c_audit["index_lhs"] == -39
+
+    # Planted-defect gate 2: microcausality must lock all 9 non-local Cartan-Weyl modes (rank = 9, nullity = 6)
+    assert c_audit["rank"] == 9 and c_audit["nullity"] == 6 and c_audit["cokernel"] == 45, (
+        f"su(4) normalizer matrix C_loc failed rank-9 locality lock: rank={c_audit['rank']}, "
+        f"nullity={c_audit['nullity']} (missing microcausality constraint defect active)"
+    )
+    assert q["local_columns_max_residual"] < 1.0e-14
+    assert q["nonlocal_submatrix_rank"] == 9 and q["free_nonlocal_modes"] == 0
+    assert math.isclose(q["zz_constraint_norm"], 4.0, rel_tol=1.0e-12)
+
+    # Cross-check BMV negativity against tools/timegravity_kernel_entangle.py
+    tg_bmv = check_bmv()
+    assert abs(q["bmv_delta_phi_rad"] - tg_bmv["entanglement_phase_rad"]) < 1.0e-12
+    assert abs(q["bmv_concurrence"] - tg_bmv["concurrence_closed"]) < 1.0e-12
+    assert abs(q["bmv_negativity"] - tg_bmv["negativity"]) < 1.0e-12
+    assert round(q["bmv_negativity"], 6) == 0.078162
+    assert q["bmv_negativity_closed_diff"] < 1.0e-14
+    assert q["max_local_gauge_negativity_drift"] < 1.0e-13
+    assert q["swap_ab_negativity_drift"] < 1.0e-14
+    assert q["unconstrained_refactorized_negativity"] < 1.0e-14
+    assert abs(q["effective_witness_min_negativity"] - q["bmv_negativity"]) < 1.0e-14
+
+    return res
+
+
+def main() -> int:
+    planted = "--planted-defect" in sys.argv
+    try:
+        phys = verify_physics_and_algebra(planted_defect=planted)
+
+        # Internal self-check on normal runs confirming planted_defect=True is deterministically rejected
+        defect_caught = False
+        try:
+            verify_physics_and_algebra(planted_defect=True)
+        except AssertionError:
+            defect_caught = True
+        assert defect_caught, "Internal self-check failed: planted_defect=True was not rejected"
+
+        truss = phys["truss"]
+        q = phys["quantum"]
+        payload = {
+            "status": "PASS",
+            "folio_id": "ES.04",
+            "essay": "ES.04",
+            "slug": "tensegrity-microcausality-zero-modes",
+            "verified_benchmarks": {
+                "cube_unbraced_12bars": {
+                    "shape": list(truss["steps"][0]["matrix_shape"]),
+                    "rank": truss["steps"][0]["rank"],
+                    "n_floppy": truss["steps"][0]["n_floppy"],
+                    "n_self_stress": truss["steps"][0]["n_self_stress"],
+                },
+                "cube_isostatic_18bars": {
+                    "shape": list(truss["steps"][6]["matrix_shape"]),
+                    "rank": truss["steps"][6]["rank"],
+                    "n_floppy": truss["steps"][6]["n_floppy"],
+                    "n_self_stress": truss["steps"][6]["n_self_stress"],
+                },
+                "cube_overconstrained_19bars": {
+                    "shape": list(truss["steps"][7]["matrix_shape"]),
+                    "rank": truss["steps"][7]["rank"],
+                    "n_floppy": truss["steps"][7]["n_floppy"],
+                    "n_self_stress": truss["steps"][7]["n_self_stress"],
+                },
+                "cube_misplaced_18bars_rank": truss["misplaced_18bar_cube"]["rank"],
+                "tensegrity_3prism_30deg_rank": truss["tensegrity_simplex_30deg"]["rank"],
+                "octahedron_12bars_rank": truss["regular_octahedron"]["rank"],
+                "su4_normalizer_shape": [q["c_loc_audit"]["rows_E"], q["c_loc_audit"]["cols_D"]],
+                "su4_normalizer_rank": q["c_loc_audit"]["rank"],
+                "su4_normalizer_nullity": q["c_loc_audit"]["nullity"],
+                "su4_normalizer_cokernel": q["c_loc_audit"]["cokernel"],
+                "free_nonlocal_modes_after_microcausality": q["free_nonlocal_modes"],
+                "bmv_delta_phi_rad": round(q["bmv_delta_phi_rad"], 6),
+                "bmv_concurrence": round(q["bmv_concurrence"], 6),
+                "bmv_negativity": round(q["bmv_negativity"], 6),
+                "max_local_gauge_negativity_drift": q["max_local_gauge_negativity_drift"],
+                "swap_ab_negativity_drift": q["swap_ab_negativity_drift"],
+            },
+            "planted_defect_self_test": "REJECTED_AS_EXPECTED",
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    except AssertionError as exc:
+        print(
+            json.dumps(
+                {
+                    "status": "FAIL",
+                    "folio_id": "ES.04",
+                    "essay": "ES.04",
+                    "slug": "tensegrity-microcausality-zero-modes",
+                    "planted_defect": planted,
+                    "error": str(exc),
+                },
+                ensure_ascii=False,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Tensegrity, Microcausality, and Zero Modes: How Constraint Rank Locks Space Frames and Quantum Subsystems'
+PAGE = 'https://informatico.ai/essays/tensegrity-microcausality-zero-modes/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('rank with misplaced bars', '17', 'verified_benchmarks.cube_misplaced_18bars_rank', '{}'),
+    ('rank of the twisted prism', '11', 'verified_benchmarks.tensegrity_3prism_30deg_rank', '{}'),
+    ('negativity', '0.078', 'verified_benchmarks.bmv_negativity', '{:.3f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(report())

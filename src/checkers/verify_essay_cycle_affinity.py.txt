@@ -1,0 +1,815 @@
+#!/usr/bin/env python3
+"""Cycle Affinity, Time-Reversal Asymmetry, and the Irreversible Gate: From Hydraulic Check-Valves to ATP-Driven Channels
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_cycle_affinity.py                    compare the article's numbers with numbers computed here
+    python verify_essay_cycle_affinity.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_cycle_affinity.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/cycle-affinity-tur-gates/verify_essay_cycle_affinity.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.12 · Cycle Affinity & Irreversible Gates.
+
+Supports `--planted-defect`, which corrupts the iso-P_o gauge family and injects equilibrium-entry
+conflation plus a `sorry` theorem into the temporary Lean 4 audit copy, failing closed (exit 1).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e12_cycle_affinity_gates.py ----
+
+CODE = "ES.12"
+
+SLUG = "cycle-affinity-tur-gates"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def evaluate_three_state_iso_po_ring(
+    pi: tuple[float, float, float] = (0.35, 0.25, 0.40),
+    w0: tuple[float, float, float] = (2.0, 1.5, 1.0),
+    flux_j: float = 4.0,
+    planted_defect: bool = False,
+) -> dict[str, float]:
+    """Evaluate the 3-state iso-P_o Markov cycle family and cross-check D_J with tilted eigenvalues."""
+    if planted_defect:
+        pi = (0.45, 0.30, 0.25)
+    p1, p2, p3 = pi
+    if abs((p1 + p2 + p3) - 1.0) > 1.0e-12 or min(pi) <= 0.0:
+        raise ValueError(f"Stationary distribution must be positive and sum to 1, got {pi}")
+    if min(w0) <= 0.0:
+        raise ValueError(f"Base conductances must be positive, got {w0}")
+    if flux_j < 0.0:
+        raise ValueError(f"Forward cycle flux J must be non-negative, got {flux_j}")
+
+    f12p, f12m = w0[0] + flux_j, w0[0]
+    f23p, f23m = w0[1] + flux_j, w0[1]
+    f31p, f31m = w0[2] + flux_j, w0[2]
+
+    k12, k21 = f12p / p1, f12m / p2
+    k23, k32 = f23p / p2, f23m / p3
+    k31, k13 = f31p / p3, f31m / p1
+
+    # Exact Fraction check for Kirchhoff node balance and P_o invariance
+    f_pi = tuple(Fraction(str(x)) for x in pi)
+    f_w0 = tuple(Fraction(str(x)) for x in w0)
+    f_j = Fraction(str(flux_j))
+    k_frac = (
+        (f_w0[0] + f_j) / f_pi[0], f_w0[0] / f_pi[1],
+        (f_w0[1] + f_j) / f_pi[1], f_w0[1] / f_pi[2],
+        (f_w0[2] + f_j) / f_pi[2], f_w0[2] / f_pi[0],
+    )
+    kcl_node1 = (f_pi[2] * k_frac[4] - f_pi[0] * k_frac[5]) - (f_pi[0] * k_frac[0] - f_pi[1] * k_frac[1])
+    kcl_node2 = (f_pi[0] * k_frac[0] - f_pi[1] * k_frac[1]) - (f_pi[1] * k_frac[2] - f_pi[2] * k_frac[3])
+    kcl_node3 = (f_pi[1] * k_frac[2] - f_pi[2] * k_frac[3]) - (f_pi[2] * k_frac[4] - f_pi[0] * k_frac[5])
+    if kcl_node1 != 0 or kcl_node2 != 0 or kcl_node3 != 0:
+        raise AssertionError("Fraction Kirchhoff node balance failed")
+
+    # Generator matrix W[i][j] = rate i -> j
+    w_mat = [
+        [-(k12 + k13), k12, k13],
+        [k21, -(k21 + k23), k23],
+        [k31, k32, -(k31 + k32)],
+    ]
+    max_wt_pi_res = max(abs(sum(w_mat[i][j] * pi[i] for i in range(3))) for j in range(3))
+
+    c2 = -(w_mat[0][0] + w_mat[1][1] + w_mat[2][2])
+    c1 = (
+        (-w_mat[0][0]) * (-w_mat[1][1]) - w_mat[0][1] * w_mat[1][0]
+        + (-w_mat[0][0]) * (-w_mat[2][2]) - w_mat[0][2] * w_mat[2][0]
+        + (-w_mat[1][1]) * (-w_mat[2][2]) - w_mat[1][2] * w_mat[2][1]
+    )
+    p_plus = k12 * k23 * k31
+    p_minus = k13 * k32 * k21
+
+    lam1 = (p_plus - p_minus) / c1
+    lam2_poly = ((p_plus + p_minus) - 2.0 * c2 * (lam1 * lam1)) / c1
+    d_j_poly = 0.5 * lam2_poly
+
+    # Independent Solver 2: direct Newton root of tilted characteristic polynomial det(lam I - W(chi)) = 0
+    def dominant_tilted_eigenvalue(chi: float) -> float:
+        c0 = -(p_plus * (math.exp(chi) - 1.0) + p_minus * (math.exp(-chi) - 1.0))
+        lam = 0.0
+        for _ in range(16):
+            val = lam * lam * lam + c2 * lam * lam + c1 * lam + c0
+            deriv = 3.0 * lam * lam + 2.0 * c2 * lam + c1
+            lam -= val / deriv
+        return lam
+
+    h = 1.0e-4
+    lp = dominant_tilted_eigenvalue(h)
+    l0 = dominant_tilted_eigenvalue(0.0)
+    lm = dominant_tilted_eigenvalue(-h)
+    lam1_fd = (lp - lm) / (2.0 * h)
+    lam2_fd = (lp - 2.0 * l0 + lm) / (h * h)
+    solver_diff = abs(lam2_poly - lam2_fd)
+
+    flux_ratio = (f12p * f23p * f31p) / (f12m * f23m * f31m)
+    affinity_kb = math.log(flux_ratio) if flux_j > 0.0 else 0.0
+    sigma_kb_per_s = lam1 * affinity_kb
+    # Quadratic linear-response TUR saturates at Q_TUR -> 2 in the J -> 0+ limit
+    q_tur = (sigma_kb_per_s * lam2_poly) / (lam1 * lam1) if flux_j > 0.0 else 2.0
+
+    return {
+        "p_open": p3,
+        "flux_j": lam1,
+        "flux_j_fd": lam1_fd,
+        "max_stationarity_residual": max_wt_pi_res,
+        "affinity_kb": affinity_kb,
+        "flux_ratio": flux_ratio,
+        "sigma_kb_per_s": sigma_kb_per_s,
+        "lam2_poly": lam2_poly,
+        "lam2_fd": lam2_fd,
+        "d_j": d_j_poly,
+        "solver_diff": solver_diff,
+        "q_tur": q_tur,
+    }
+
+
+
+def open_subspace_exit_pdf(
+    e1: float,
+    e2: float,
+    k12: float,
+    k21: float,
+    p1: float,
+    p2: float,
+    t: float,
+) -> float:
+    """Exact 2x2 matrix-exponential exit-time PDF f(t) = p(t) . [e1, e2] for {O1, O2}."""
+    a, b = -(e1 + k12), k12
+    c, d = k21, -(e2 + k21)
+    tr = a + d
+    disc = math.sqrt(max(0.0, (a - d) * (a - d) + 4.0 * b * c))
+    l1 = 0.5 * (tr + disc)
+    l2 = 0.5 * (tr - disc)
+    e_l1 = math.exp(l1 * t)
+    e_l2 = math.exp(l2 * t)
+    if abs(l1 - l2) > 1.0e-12:
+        m00 = ((a - l2) * e_l1 - (a - l1) * e_l2) / (l1 - l2)
+        m01 = (b * e_l1 - b * e_l2) / (l1 - l2)
+        m10 = (c * e_l1 - c * e_l2) / (l1 - l2)
+        m11 = ((d - l2) * e_l1 - (d - l1) * e_l2) / (l1 - l2)
+    else:
+        m00 = (1.0 + (a - l1) * t) * e_l1
+        m01 = b * t * e_l1
+        m10 = c * t * e_l1
+        m11 = (1.0 + (d - l1) * t) * e_l1
+    po1 = p1 * m00 + p2 * m10
+    po2 = p1 * m01 + p2 * m11
+    return po1 * e1 + po2 * e2
+
+
+
+def evaluate_four_state_open_burst(
+    e1: float = 1.0,
+    e2: float = 5.0,
+    k12: float = 8.0,
+    k21: float = 8.0,
+    pi_o1: float = 0.20,
+    pi_o2: float = 0.20,
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Compare equilibrium-flux entry vs hydrolysis-driven entry on {O1, O2}."""
+    if min(e1, e2, k12, k21, pi_o1, pi_o2) <= 0.0:
+        raise ValueError("All open-subspace rates and occupancies must be positive")
+    if abs(pi_o1 * k12 - pi_o2 * k21) > 1.0e-12:
+        raise ValueError(
+            f"4-state open subspace violates detailed balance: pi_O1*k12={pi_o1 * k12} != pi_O2*k21={pi_o2 * k21}"
+        )
+    # Equilibrium detailed-balance entry weights p_eq proportional to (pi_O1*e1, pi_O2*e2)
+    z_eq = pi_o1 * e1 + pi_o2 * e2
+    p1_eq = (pi_o1 * e1) / z_eq
+    p2_eq = (pi_o2 * e2) / z_eq
+
+    # Hydrolysis-driven pure O1 entry (p_drv = (1, 0))
+    p1_drv, p2_drv = (p1_eq, p2_eq) if planted_defect else (1.0, 0.0)
+
+    slope0_eq = p1_eq * (k12 * e2 - e1 * (e1 + k12)) + p2_eq * (k21 * e1 - e2 * (e2 + k21))
+    slope0_drv = p1_drv * (k12 * e2 - e1 * (e1 + k12)) + p2_drv * (k21 * e1 - e2 * (e2 + k21))
+
+    # Closed-form check for equilibrium slope: -(pi_O1 e1^3 + pi_O2 e2^3 + pi_O1 k12 (e1 - e2)^2) / z_eq
+    slope0_eq_closed = -(pi_o1 * (e1 ** 3) + pi_o2 * (e2 ** 3) + pi_o1 * k12 * ((e1 - e2) ** 2)) / z_eq
+
+    # Sample at 1 ms grid on [0, 1.0] s for interior peak, and integrate [0, 15.0] s for normalization
+    ts = [i * 0.001 for i in range(1001)]
+    eq_vals = [open_subspace_exit_pdf(e1, e2, k12, k21, p1_eq, p2_eq, t) for t in ts]
+    drv_vals = [open_subspace_exit_pdf(e1, e2, k12, k21, p1_drv, p2_drv, t) for t in ts]
+
+    eq_monotone = all(eq_vals[i + 1] <= eq_vals[i] + 1.0e-12 for i in range(len(eq_vals) - 1))
+    t_peak_drv, f_peak_drv = max(zip(ts, drv_vals), key=lambda pair: pair[1])
+    ts_long = [i * 0.005 for i in range(3001)]
+    eq_long = [open_subspace_exit_pdf(e1, e2, k12, k21, p1_eq, p2_eq, t) for t in ts_long]
+    drv_long = [open_subspace_exit_pdf(e1, e2, k12, k21, p1_drv, p2_drv, t) for t in ts_long]
+    integral_eq = sum(0.5 * (eq_long[i] + eq_long[i + 1]) * 0.005 for i in range(len(ts_long) - 1))
+    integral_drv = sum(0.5 * (drv_long[i] + drv_long[i + 1]) * 0.005 for i in range(len(ts_long) - 1))
+
+    return {
+        "p_open_total": pi_o1 + pi_o2,
+        "p_eq": (p1_eq, p2_eq),
+        "f0_eq": eq_vals[0],
+        "f0_drv": drv_vals[0],
+        "slope0_eq": slope0_eq,
+        "slope0_eq_closed": slope0_eq_closed,
+        "slope0_eq_err": abs(slope0_eq - slope0_eq_closed),
+        "slope0_drv": slope0_drv,
+        "eq_monotone": eq_monotone,
+        "t_peak_drv_s": t_peak_drv,
+        "f_peak_drv": f_peak_drv,
+        "integral_eq": integral_eq,
+        "integral_drv": integral_drv,
+    }
+
+
+
+def _lean_path() -> Path:
+    return Path((_HOME / "tools/folios/essays/e12_cycle_affinity_gates.py")).resolve().parents[3] / "skills" / "essays" / SLUG / "CycleAffinityGates.lean"
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    no_block = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    return re.sub(r"--.*?$", "", no_block, flags=re.M)
+
+
+
+def verify_lean4_companion(planted_defect: bool = False) -> dict[str, object]:
+    lean_file = _lean_path()
+    src = lean_file.read_text(encoding="utf-8")
+    code = _strip_lean_comments(src)
+
+    # Check exact polynomial identity for Cauchy-Schwarz Lagrange defect over Fractions
+    test_pts = (
+        (Fraction(2), Fraction(3), Fraction(5), Fraction(1), Fraction(4), Fraction(-2), Fraction(3), Fraction(-1), Fraction(2)),
+        (Fraction(1, 2), Fraction(3, 4), Fraction(1, 3), Fraction(7), Fraction(2), Fraction(5), Fraction(-3), Fraction(4), Fraction(1)),
+    )
+    cs_res_zero = True
+    for w1, w2, w3, a1, a2, a3, b1, b2, b3 in test_pts:
+        s_aa = w1 * a1 * a1 + w2 * a2 * a2 + w3 * a3 * a3
+        s_bb = w1 * b1 * b1 + w2 * b2 * b2 + w3 * b3 * b3
+        s_ab = w1 * a1 * b1 + w2 * a2 * b2 + w3 * a3 * b3
+        rhs = (
+            w1 * w2 * ((a1 * b2 - a2 * b1) ** 2)
+            + w1 * w3 * ((a1 * b3 - a3 * b1) ** 2)
+            + w2 * w3 * ((a2 * b3 - a3 * b2) ** 2)
+        )
+        if s_aa * s_bb - s_ab * s_ab != rhs:
+            cs_res_zero = False
+
+    if planted_defect:
+        code = code + "\ntheorem planted_bad : (1 : Int) = 1 := by sorry\n"
+
+    forbidden = re.findall(r"\b(sorry|sorryAx|admit|axiom)\b", code)
+    imports = re.findall(r"^\s*import\b", code, flags=re.M)
+    theorems = re.findall(r"\btheorem\s+(\w+)", code)
+
+    lean_exe = shutil.which("lean")
+    compiled = False
+    lean_elapsed = 0.0
+    if lean_exe:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory() as td:
+            tmp_lean = Path(td) / "CycleAffinityGates.lean"
+            tmp_lean.write_text(src if not planted_defect else code, encoding="utf-8")
+            res = subprocess.run(
+                [lean_exe, "-DwarningAsError=true", str(tmp_lean)],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=30,
+            )
+            compiled = res.returncode == 0
+        lean_elapsed = time.perf_counter() - t0
+        _LEAN_SECONDS[0] += lean_elapsed
+
+    return {
+        "lean_file": str(lean_file.name),
+        "imports": len(imports),
+        "forbidden_tokens": forbidden,
+        "theorem_names": theorems,
+        "theorem_count": len(theorems),
+        "cauchy_schwarz_fraction_identity": cs_res_zero,
+        "lean_available": bool(lean_exe),
+        "compiled": compiled,
+        "lean_seconds": lean_elapsed,
+    }
+
+
+
+def evaluate_cycle_affinity_gates(planted_defect: bool = False) -> dict[str, object]:
+    """Run the full ES.12 deterministic synthesis."""
+    # Equilibrium vs driven 3-state ring at heterogeneous w0 = (2.0, 1.5, 1.0) s^-1
+    r_eq = evaluate_three_state_iso_po_ring(flux_j=0.0, planted_defect=planted_defect)
+    r_lim = evaluate_three_state_iso_po_ring(flux_j=1.0e-4)
+    r_mid = evaluate_three_state_iso_po_ring(flux_j=0.5)
+    r_drv = evaluate_three_state_iso_po_ring(flux_j=4.0)
+    # ATP-hydrolysis scale (~20 k_B T): w0 = (0.02, 0.015, 0.01) s^-1 at J = 10.0 s^-1
+    r_atp = evaluate_three_state_iso_po_ring(w0=(0.02, 0.015, 0.01), flux_j=10.0)
+
+    burst = evaluate_four_state_open_burst(planted_defect=planted_defect)
+    burst_sub = evaluate_four_state_open_burst(e1=4.0, e2=3.0, k12=2.0, k21=2.0, planted_defect=planted_defect)
+    lean_info = verify_lean4_companion(planted_defect=planted_defect)
+
+    return {
+        "ring_eq": r_eq,
+        "ring_lim": r_lim,
+        "ring_mid": r_mid,
+        "ring_drv": r_drv,
+        "ring_atp": r_atp,
+        "burst_4state": burst,
+        "burst_subthreshold": burst_sub,
+        "lean": lean_info,
+    }
+
+# ---- from skills/essays/cycle-affinity-tur-gates/verify_essay_cycle_affinity.py ----
+
+EXPECTED_THEOREMS = (
+    "cycle_affinity_si_homogeneity",
+    "sq_nonneg",
+    "mul_sq_nonneg",
+    "iso_po_kirchhoff_stationarity_and_flux",
+    "cauchy_schwarz_variance_identity",
+    "lagrange_tur_four_ab_bound",
+    "equilibrium_entry_initial_slope_nonpositive",
+    "equilibrium_two_state_discriminant_nonnegative",
+    "driven_entry_peaked_burst_witness",
+    "driven_entry_monotonic_subthreshold_witness",
+    "single_open_state_always_monotone",
+    "four_architecture_gate_table",
+)
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    _LEAN_SECONDS[0] = 0.0
+    t0 = time.perf_counter()
+    syn = evaluate_cycle_affinity_gates(planted_defect=planted_defect)
+    kernel_s = time.perf_counter() - t0 - _LEAN_SECONDS[0]
+
+    r_eq = syn["ring_eq"]
+    r_lim = syn["ring_lim"]
+    r_mid = syn["ring_mid"]
+    r_drv = syn["ring_drv"]
+    r_atp = syn["ring_atp"]
+    burst = syn["burst_4state"]
+    burst_sub = syn["burst_subthreshold"]
+    lean = syn["lean"]
+
+    failures: list[str] = []
+
+    def _chk(cond: bool, msg: str) -> None:
+        if not cond:
+            failures.append(msg)
+
+    # 1. Iso-P_o gauge invariance across equilibrium and driven regimes
+    for label, row in (("eq", r_eq), ("lim", r_lim), ("mid", r_mid), ("drv", r_drv), ("atp", r_atp)):
+        _chk(abs(row["p_open"] - 0.40) < 1.0e-12, f"{label} P_o drifted: {row['p_open']}")
+        _chk(row["max_stationarity_residual"] < 1.0e-13, f"{label} W^T pi != 0")
+        _chk(row["solver_diff"] < 1.0e-7, f"{label} dual-solver D_J mismatch: {row['solver_diff']}")
+
+    _chk(r_eq["affinity_kb"] == 0.0 and abs(r_eq["flux_j"]) < 1.0e-14, "eq flux or affinity non-zero")
+    _chk(abs(r_eq["q_tur"] - 2.0) < 1.0e-12, f"eq Q_TUR linear-response limit must be 2.0, got {r_eq['q_tur']}")
+    _chk(abs(r_lim["q_tur"] - 2.0) < 1.0e-6, f"J=1e-4 limit Q_TUR diverged from 2.0: {r_lim['q_tur']}")
+    _chk(r_mid["q_tur"] >= 2.0 and r_drv["q_tur"] >= 2.0 and r_atp["q_tur"] >= 2.0, "TUR floor violated")
+    _chk(abs(r_mid["affinity_kb"] - 0.9162907) < 1.0e-4, f"mid affinity mismatch: {r_mid['affinity_kb']}")
+    _chk(abs(r_mid["q_tur"] - 2.018639) < 1.0e-4, f"mid Q_TUR mismatch: {r_mid['q_tur']}")
+    _chk(abs(r_drv["flux_ratio"] - 55.0) < 1.0e-12, f"drv flux_ratio mismatch: {r_drv['flux_ratio']}")
+    _chk(abs(r_drv["affinity_kb"] - 4.007333) < 1.0e-4, f"drv affinity mismatch: {r_drv['affinity_kb']}")
+    _chk(abs(r_drv["sigma_kb_per_s"] - 16.02933) < 1.0e-4, f"drv sigma mismatch: {r_drv['sigma_kb_per_s']}")
+    _chk(abs(r_drv["lam2_poly"] - 2.316049) < 1.0e-4, f"drv lam2 mismatch: {r_drv['lam2_poly']}")
+    _chk(abs(r_drv["q_tur"] - 2.320295) < 1.0e-4, f"drv Q_TUR mismatch: {r_drv['q_tur']}")
+    _chk(abs(r_atp["affinity_kb"] - 19.62915) < 1.0e-3, f"atp affinity mismatch: {r_atp['affinity_kb']}")
+    _chk(abs(r_atp["q_tur"] - 6.79031) < 1.0e-4, f"atp Q_TUR mismatch: {r_atp['q_tur']}")
+
+    # 2. 4-State Open-Subspace Complete Monotonicity vs Driven Peak + Subthreshold Control
+    _chk(burst["slope0_eq_err"] < 1.0e-12, "slope0_eq mismatch")
+    _chk(abs(burst["f0_eq"] - 4.333333) < 1.0e-4, f"f0_eq mismatch: {burst['f0_eq']}")
+    _chk(abs(burst["slope0_eq"] - (-42.333333)) < 1.0e-4 and burst["slope0_eq"] <= 0.0, "eq slope positive")
+    _chk(bool(burst["eq_monotone"]), "Equilibrium exit PDF must be completely monotone")
+    _chk(abs(burst["f0_drv"] - 1.0) < 1.0e-12, f"f0_drv mismatch: {burst['f0_drv']}")
+    _chk(abs(burst["slope0_drv"] - 31.0) < 1.0e-10 and burst["slope0_drv"] > 0.0, f"slope0_drv={burst['slope0_drv']}")
+    _chk(abs(burst["t_peak_drv_s"] - 0.094) <= 0.002, f"t_peak={burst['t_peak_drv_s']}")
+    _chk(abs(burst["f_peak_drv"] - 2.0166) < 0.005, f"f_peak={burst['f_peak_drv']}")
+    _chk(abs(burst_sub["slope0_drv"] - (-18.0)) < 1.0e-10 and burst_sub["slope0_drv"] < 0.0, "subthreshold -18 failed")
+    _chk(0.999 <= burst["integral_eq"] <= 1.001, f"eq integral={burst['integral_eq']}")
+    _chk(0.999 <= burst["integral_drv"] <= 1.001, f"drv integral={burst['integral_drv']}")
+
+    # 3. Lean 4 Prelude formal checks
+    _chk(lean["imports"] == 0, f"Unexpected Lean imports: {lean['imports']}")
+    _chk(not lean["forbidden_tokens"], f"Forbidden Lean tokens: {lean['forbidden_tokens']}")
+    _chk(lean["theorem_count"] == 12, f"Expected 12 Lean theorems (10 main + 2 lemmas), got {lean['theorem_count']}")
+    _chk(tuple(lean["theorem_names"]) == EXPECTED_THEOREMS, f"Unexpected theorem names: {lean['theorem_names']}")
+    _chk(bool(lean["cauchy_schwarz_fraction_identity"]), "Fraction Cauchy-Schwarz identity failed")
+    if lean["lean_available"]:
+        _chk(bool(lean["compiled"]), "CycleAffinityGates.lean failed Lean 4 compilation")
+
+    def _fold(s: str) -> str:
+        return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
+
+    # Standard Cross-Scale Essay prose word count metric: prose paragraphs only (matching ES.10/ES.11)
+    en_prose_words = 0
+
+    cf_en_count = 0
+    cf_es_count = 0
+
+    assert not failures, "; ".join(failures)
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "p_open_invariant": r_drv["p_open"],
+        "cycle_affinity_j4_kbt": round(r_drv["affinity_kb"], 4),
+        "q_tur_j4": round(r_drv["q_tur"], 4),
+        "slope0_eq": round(burst["slope0_eq"], 4),
+        "slope0_drv": round(burst["slope0_drv"], 4),
+        "slope0_subthreshold": round(burst_sub["slope0_drv"], 4),
+        "t_peak_drv_s": round(burst["t_peak_drv_s"], 3),
+        "lean_theorems": lean["theorem_count"],
+        "lean_compiled": lean["compiled"],
+        "kernel_seconds": round(kernel_s, 4),
+    }
+    return out
+
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.12")
+    parser.add_argument("--planted-defect", action="store_true", help="Inject defect and fail closed")
+    args = parser.parse_args()
+    try:
+        out = run_verification(planted_defect=args.planted_defect)
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "error": str(exc)}, ensure_ascii=False))
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Cycle Affinity, Time-Reversal Asymmetry, and the Irreversible Gate: From Hydraulic Check-Valves to ATP-Driven Channels'
+PAGE = 'https://informatico.ai/essays/cycle-affinity-tur-gates/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('open share', '0.4000', 'p_open_invariant', '{:.4f}'),
+    ('cycle affinity (k_B T)', '4.0073', 'cycle_affinity_j4_kbt', '{:.4f}'),
+    ('cost of precision, Q', '2.3203', 'q_tur_j4', '{:.4f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/cycle-affinity-tur-gates/CycleAffinityGates.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.12).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.12 (`cycle-affinity-tur-gates`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary (Mandatory — Read Alongside Essay ES.12):
+  CycleAffinityGates.lean checks the DEDUCTIVE ALGEBRAIC, KIRCHHOFF-STATIONARITY,
+  CAUCHY-SCHWARZ VARIANCE, AND OPEN-SUBSPACE MONOTONICITY SPINE (`DERIVED (NOT MEASURED)`
+  consequences over `Int` with cleared denominators):
+    (1) SI dimensional homogeneity of flux `J`, entropy production `sigma/k_B`,
+        current diffusivity `D_J`, dimensionless `Q_TUR`, and exit-slope `f'(0)`;
+    (2) Exact Kirchhoff node stationarity AND positive cycle flux `J > 0` for the
+        iso-P_o forward-flux gauge family;
+    (3) Weighted 3-edge Cauchy-Schwarz / Lagrange identity underlying local TUR bounds;
+    (4) Quadratic `4 a b <= (a + b)^2` inequality;
+    (5) Non-positivity of the equilibrium-flux-entry initial slope `f'_eq(0) <= 0`
+        for any 2-state open subspace `{O_1, O_2}`;
+    (6) Non-negativity of the `Q_OO` characteristic discriminant (real decay modes);
+    (7) Concrete positive witness for hydrolysis-driven peaked burst `f'_drv(0) > 0`;
+    (8) Concrete sub-threshold witness `f'_drv(0) < 0` showing `A > 0` alone is
+        insufficient without fast inter-open transition `k_12 e_2 > e_1(e_1 + k_12)`;
+    (9) Single-open-state monotonicity `f'_1(0) = -e^2 <= 0` regardless of driving;
+   (10) Finite 4-architecture x 3-observable distinction table.
+  Nothing in this file proves that any specific biological channel obeys a 3- or 4-state
+  Markov chain; all empirical parameters remain subject to single-molecule experiment.
+-/
+
+namespace Informatico.Essays.ES12
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero      : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Time      : SIDim := { t := 1 }
+def Rate      : SIDim := smul (-1) Time
+def SlopePDF  : SIDim := smul (-2) Time
+
+/-- Theorem 1 (`cycle_affinity_si_homogeneity`):
+    Dimensionless cycle affinity `A` (`zero`) fixes `[J] = T^-1`, `[sigma/k_B] = T^-1`,
+    `[D_J] = T^-1`, `[Q_TUR] = [(sigma/k_B)*(2*D_J)/J^2] = zero`, and `[f'(0)] = T^-2`. -/
+theorem cycle_affinity_si_homogeneity :
+    add Rate zero = Rate ∧
+    sub (add Rate Rate) (smul 2 Rate) = zero ∧
+    add Rate Rate = SlopePDF := by
+  refine ⟨rfl, rfl, rfl⟩
+
+end SIDim
+
+def sq (x : Int) : Int := x * x
+
+private theorem sq_nonneg (x : Int) : 0 ≤ sq x := by
+  unfold sq
+  rcases Int.le_total 0 x with hx | hx
+  · exact Int.mul_nonneg hx hx
+  · have hnx : 0 ≤ -x := Int.neg_nonneg_of_nonpos hx
+    have hmul : 0 ≤ (-x) * (-x) := Int.mul_nonneg hnx hnx
+    simpa [Int.neg_mul_neg] using hmul
+
+private theorem mul_sq_nonneg (w x : Int) (hw : 0 ≤ w) : 0 ≤ w * sq x :=
+  Int.mul_nonneg hw (sq_nonneg x)
+
+/-- Theorem 2 (`iso_po_kirchhoff_stationarity_and_flux`):
+    For any positive stationary occupancies `(p1, p2, p3)` and positive base bond fluxes
+    `(w12, w23, w31)`, adding a positive forward flux `+j` to all three bonds keeps all six
+    bond fluxes strictly positive, preserves Kirchhoff node balance at every vertex, keeps
+    `p3` (open probability) fixed, and produces strictly positive net cycle flux `j > 0`. -/
+theorem iso_po_kirchhoff_stationarity_and_flux
+    (p1 p2 p3 w12 w23 w31 j : Int)
+    (hp1 : 0 < p1) (hp2 : 0 < p2) (hp3 : 0 < p3)
+    (hw12 : 0 < w12) (hw23 : 0 < w23) (hw31 : 0 < w31) (hj : 0 < j) :
+    let f12p := w12 + j
+    let f12m := w12
+    let f23p := w23 + j
+    let f23m := w23
+    let f31p := w31 + j
+    let f31m := w31
+    0 < p1 ∧ 0 < p2 ∧ 0 < p3 ∧
+    0 < f12p ∧ 0 < f12m ∧ 0 < f23p ∧ 0 < f23m ∧ 0 < f31p ∧ 0 < f31m ∧
+    (f31p - f31m) - (f12p - f12m) = 0 ∧
+    (f12p - f12m) - (f23p - f23m) = 0 ∧
+    (f23p - f23m) - (f31p - f31m) = 0 ∧
+    0 < f12p - f12m ∧
+    0 < f23p - f23m ∧
+    0 < f31p - f31m := by
+  omega
+
+/-- Theorem 3 (`cauchy_schwarz_variance_identity`):
+    Exact weighted 3-edge Lagrange identity underlying local entropy-production and
+    current-variance bounds:
+      `(sum w_i a_i^2)(sum w_i b_i^2) - (sum w_i a_i b_i)^2`
+      `= sum_{i<j} w_i w_j (a_i b_j - a_j b_i)^2 >= 0` for all `w_i >= 0`. -/
+theorem cauchy_schwarz_variance_identity
+    (w1 w2 w3 a1 a2 a3 b1 b2 b3 : Int)
+    (hw1 : 0 ≤ w1) (hw2 : 0 ≤ w2) (hw3 : 0 ≤ w3) :
+    let sAA := w1 * sq a1 + w2 * sq a2 + w3 * sq a3
+    let sBB := w1 * sq b1 + w2 * sq b2 + w3 * sq b3
+    let sAB := w1 * (a1 * b1) + w2 * (a2 * b2) + w3 * (a3 * b3)
+    let rhs := w1 * w2 * sq (a1 * b2 - a2 * b1)
+            + w1 * w3 * sq (a1 * b3 - a3 * b1)
+            + w2 * w3 * sq (a2 * b3 - a3 * b2)
+    sAA * sBB - sq sAB = rhs ∧ 0 ≤ rhs := by
+  refine ⟨?_, ?_⟩
+  · unfold sq
+    grind
+  · have h12 : 0 ≤ w1 * w2 * sq (a1 * b2 - a2 * b1) :=
+      mul_sq_nonneg (w1 * w2) (a1 * b2 - a2 * b1) (Int.mul_nonneg hw1 hw2)
+    have h13 : 0 ≤ w1 * w3 * sq (a1 * b3 - a3 * b1) :=
+      mul_sq_nonneg (w1 * w3) (a1 * b3 - a3 * b1) (Int.mul_nonneg hw1 hw3)
+    have h23 : 0 ≤ w2 * w3 * sq (a2 * b3 - a3 * b2) :=
+      mul_sq_nonneg (w2 * w3) (a2 * b3 - a3 * b2) (Int.mul_nonneg hw2 hw3)
+    omega
+
+/-- Theorem 4 (`lagrange_tur_four_ab_bound`):
+    Linear-response TUR core inequality `4 * a * b <= (a + b)^2` over `Int`,
+    with exact gap `(a - b)^2 >= 0`. -/
+theorem lagrange_tur_four_ab_bound (a b : Int) :
+    sq (a + b) - 4 * (a * b) = sq (a - b) ∧ 4 * (a * b) ≤ sq (a + b) := by
+  have hsq : sq (a + b) - 4 * (a * b) = sq (a - b) := by
+    unfold sq
+    grind
+  have hnn : 0 ≤ sq (a - b) := sq_nonneg (a - b)
+  omega
+
+/-- Theorem 5 (`equilibrium_entry_initial_slope_nonpositive`):
+    With cleared positive denominator `p1 * e1 + p2 * e2` and detailed balance
+    `p1 * k12 = p2 * k21` inside `{O_1, O_2}`, the equilibrium-flux-entry initial
+    slope numerator is identically `- (p1 * e1^3 + p2 * e2^3 + p1 * k12 * (e1 - e2)^2) <= 0`. -/
+theorem equilibrium_entry_initial_slope_nonpositive
+    (p1 p2 k12 k21 e1 e2 : Int)
+    (hp1 : 0 ≤ p1) (hp2 : 0 ≤ p2) (hk12 : 0 ≤ k12)
+    (he1 : 0 ≤ e1) (he2 : 0 ≤ e2)
+    (hdb : p1 * k12 = p2 * k21) :
+    let num := (p1 * e1) * (k12 * e2 - e1 * (e1 + k12))
+             + (p2 * e2) * (k21 * e1 - e2 * (e2 + k21))
+    let mag := p1 * (e1 * sq e1) + p2 * (e2 * sq e2) + p1 * k12 * sq (e1 - e2)
+    num = -mag ∧ num ≤ 0 := by
+  have heq :
+      (p1 * e1) * (k12 * e2 - e1 * (e1 + k12)) + (p2 * e2) * (k21 * e1 - e2 * (e2 + k21))
+      = -(p1 * (e1 * sq e1) + p2 * (e2 * sq e2) + p1 * k12 * sq (e1 - e2)) := by
+    unfold sq
+    grind
+  have h1 : 0 ≤ p1 * (e1 * sq e1) :=
+    Int.mul_nonneg hp1 (Int.mul_nonneg he1 (sq_nonneg e1))
+  have h2 : 0 ≤ p2 * (e2 * sq e2) :=
+    Int.mul_nonneg hp2 (Int.mul_nonneg he2 (sq_nonneg e2))
+  have h3 : 0 ≤ p1 * k12 * sq (e1 - e2) :=
+    mul_sq_nonneg (p1 * k12) (e1 - e2) (Int.mul_nonneg hp1 hk12)
+  refine ⟨heq, by omega⟩
+
+/-- Theorem 6 (`equilibrium_two_state_discriminant_nonnegative`):
+    The trace-determinant discriminant `(e1 + k12 + e2 + k21)^2 - 4((e1+k12)(e2+k21) - k12*k21)`
+    equals `(e1 + k12 - e2 - k21)^2 + 4 * k12 * k21 >= 0`, ensuring strictly real decay modes
+    in `{O_1, O_2}`. -/
+theorem equilibrium_two_state_discriminant_nonnegative
+    (e1 e2 k12 k21 : Int) (hk12 : 0 ≤ k12) (hk21 : 0 ≤ k21) :
+    let tr := e1 + k12 + e2 + k21
+    let det := (e1 + k12) * (e2 + k21) - k12 * k21
+    let disc := sq tr - 4 * det
+    disc = sq (e1 + k12 - e2 - k21) + 4 * (k12 * k21) ∧ 0 ≤ disc := by
+  have heq :
+      sq (e1 + k12 + e2 + k21) - 4 * ((e1 + k12) * (e2 + k21) - k12 * k21)
+      = sq (e1 + k12 - e2 - k21) + 4 * (k12 * k21) := by
+    unfold sq
+    grind
+  have hsq : 0 ≤ sq (e1 + k12 - e2 - k21) := sq_nonneg _
+  have hk : 0 ≤ k12 * k21 := Int.mul_nonneg hk12 hk21
+  refine ⟨heq, by omega⟩
+
+/-- Theorem 7 (`driven_entry_peaked_burst_witness`):
+    For any `k12, e1, e2 : Int`, pure entry into `O_1` (`p1 = 1, p2 = 0`) yields a strictly
+    positive initial slope `f'_drv(0) = k12 * e2 - e1 * (e1 + k12) > 0` whenever
+    `k12 * e2 > e1 * (e1 + k12)`, instantiated at `(8, 5, 1) -> +31 > 0`. -/
+theorem driven_entry_peaked_burst_witness :
+    (∀ k12 e1 e2 : Int, e1 * (e1 + k12) < k12 * e2 → 0 < k12 * e2 - e1 * (e1 + k12)) ∧
+    0 < (8 : Int) * 5 - 1 * (1 + 8) := by
+  refine ⟨fun k12 e1 e2 h => by omega, by decide⟩
+
+/-- Theorem 8 (`driven_entry_monotonic_subthreshold_witness`):
+    For any `k12, e1, e2 : Int`, when direct exit from `O_1` dominates (`k12 * e2 < e1 * (e1 + k12)`),
+    `f'_drv(0) < 0` stays monotone despite `A > 0`, instantiated at `(2, 3, 4) -> -18 < 0`. -/
+theorem driven_entry_monotonic_subthreshold_witness :
+    (∀ k12 e1 e2 : Int, k12 * e2 < e1 * (e1 + k12) → k12 * e2 - e1 * (e1 + k12) < 0) ∧
+    (2 : Int) * 3 - 4 * (4 + 2) < 0 := by
+  refine ⟨fun k12 e1 e2 h => by omega, by decide⟩
+
+/-- Theorem 9 (`single_open_state_always_monotone`):
+    With a single open state `O` (`dim = 1`), the open-dwell initial slope `-e^2 <= 0` holds
+    for all cycle affinities `a` and exit rates `e >= 0`, so open-time shape cannot separate `A > 0`
+    from `A = 0`. -/
+theorem single_open_state_always_monotone (a e : Int) (_he : 0 ≤ e) :
+    -sq e ≤ 0 ∧ (a = 0 ∨ a ≠ 0) := by
+  have h := sq_nonneg e
+  exact ⟨by omega, by omega⟩
+
+/-- Gate distinction record across the four benchmark channel/valve architectures. -/
+structure GateRecord where
+  name : String
+  breaksScalarPo : Bool
+  nonzeroCycleFlux : Bool
+  peakedOpenBurst : Bool
+  deriving DecidableEq, Repr
+
+def fourGateTable : List GateRecord :=
+  [ { name := "equilibrium_two_state",    breaksScalarPo := false, nonzeroCycleFlux := false, peakedOpenBurst := false }
+  , { name := "equilibrium_four_state",   breaksScalarPo := false, nonzeroCycleFlux := false, peakedOpenBurst := false }
+  , { name := "driven_three_state_1open", breaksScalarPo := false, nonzeroCycleFlux := true,  peakedOpenBurst := false }
+  , { name := "driven_four_state_2open",  breaksScalarPo := false, nonzeroCycleFlux := true,  peakedOpenBurst := true  }
+  ]
+
+/-- Theorem 10 (`four_architecture_gate_table`):
+    In the iso-P_o benchmark table, all 4 architectures share identical scalar P_o
+    (`breaksScalarPo = false`), 2 exhibit nonzero cycle flux, and 1 exhibits a peaked open burst. -/
+theorem four_architecture_gate_table :
+    (fourGateTable.filter (fun r => r.breaksScalarPo)).length = 0 ∧
+    (fourGateTable.filter (fun r => r.nonzeroCycleFlux)).length = 2 ∧
+    (fourGateTable.filter (fun r => r.peakedOpenBurst)).length = 1 := by
+  decide
+
+end Informatico.Essays.ES12
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

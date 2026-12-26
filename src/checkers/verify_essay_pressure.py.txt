@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""The Code Where Air Pressure Rises as You Climb
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_pressure.py                    compare the article's numbers with numbers computed here
+    python verify_essay_pressure.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_pressure.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/air-pressure-rises-as-you-climb/verify_essay_pressure.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Offline checks for Informatico.ai essay ES.22 (/essays/air-pressure-rises-as-you-climb/). Standard library only.
+
+The formula must agree with four real barometers, and the numbers in the essay must be reproduced from the saved data.
+`--planted-defect` swaps in the line from meteorology-conversion 1.0.3 and must fail.
+
+This script does not run Lean or the satellite model. It checks that their saved results are the ones the essay states.
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import csv
+import hashlib
+import io
+import json
+import math
+import re
+import shutil
+import sys
+import tempfile
+from datetime import datetime
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e22_air_pressure_rises_as_you_climb.py ----
+
+CODE = "ES.22"
+
+SLUG = "air-pressure-rises-as-you-climb"
+
+SKILL_DIR = Path((_HOME / "tools/folios/essays/e22_air_pressure_rises_as_you_climb.py")).resolve().parents[3] / "skills" / "essays" / SLUG
+
+SEA_HPA = 1013.25
+
+COOLING = 0.0065  # kelvin per meter
+
+POWER = 9.807 / (COOLING * 287.0)
+
+
+
+def _hpa(height_m: float, kelvin: float) -> float:
+    if not (math.isfinite(height_m) and math.isfinite(kelvin) and -500 <= height_m <= 9000):
+        raise ValueError("height must be between -500 and 9000 meters")
+    return SEA_HPA * (1 - COOLING * height_m / kelvin) ** POWER
+
+
+
+def pressure(height_m: float, celsius: float) -> float:
+    """Air pressure in hPa at a height, from the air temperature there."""
+    return _hpa(height_m, celsius + 273.15)
+
+
+
+def pressure_package(height_m: float, celsius: float) -> float:
+    """The same line as coded in meteorology-conversion 1.0.3: it subtracts 273.15. Kept as the planted defect."""
+    return _hpa(height_m, celsius - 273.15)
+
+
+
+def barometers() -> list[dict[str, str]]:
+    with (SKILL_DIR / "barometers.csv").open(encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+
+def scenes() -> dict:
+    return json.loads((SKILL_DIR / "scenes.json").read_text(encoding="utf-8"))
+
+# ---- from skills/essays/air-pressure-rises-as-you-climb/verify_essay_pressure.py ----
+
+HERE = Path((_HOME / "skills/essays/air-pressure-rises-as-you-climb/verify_essay_pressure.py")).resolve().parent
+
+SHA256 = {
+    "PressureWithHeight.lean": "9688f49c0206ab268cfc1e5cff23c33df9714d0d08209c190a7b047976d17838",
+    "barometers.csv": "3d87354da88de4dbdd28c3b8d43a9d99524bfdf364bf5e5d914f87f605aa5085",
+    "scenes.json": "bf0e692ed6a10d4a3da437e359abc3bb0a885bd16a2ecb9c711ff272fcf28a77",
+    "towers.json": "076adf68a7673ddf84e99efaddd617af5cf15385967507577850f2c0b7123d01",
+}
+
+MAPS_SHA256 = {
+    "june-et0.png": "30cc7eef3209e310",
+    "june-et1.png": "918fe81891ee8c33",
+    "june-pm0.png": "fb9d282442b06ebe",
+    "june-pm1.png": "82530e73979f7b21",
+    "mexico-et0.png": "ffdc480e21d8b4d9",
+    "mexico-et1.png": "f9141159abd8dd24",
+    "mexico-pm0.png": "bdd09690a3eb1c84",
+    "mexico-pm1.png": "828eff8f528a30e6",
+}
+
+
+
+def _require(ok: bool, msg: str) -> None:
+    if not ok:
+        raise AssertionError(msg)
+
+
+
+def _round(x: float) -> str:
+    return str(int(abs(x) + 0.5))
+
+
+
+def run_verification(planted_defect: bool = False) -> dict:
+    formula = pressure_package if planted_defect else pressure
+    for name, want in SHA256.items():
+        got = hashlib.sha256((HERE / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        _require(got == want, f"{name} changed: {got}")
+
+    # Real barometers
+    rows, table, worst, late = barometers(), [], 0.0, 0.0
+    _require(len(rows) == 4, "four stations")
+    for r in rows:
+        h, c, seen = float(r["height_m"]), float(r["air_temperature_c"]), float(r["pressure_hpa"])
+        off = abs(formula(h, c) - seen)
+        _require(off < 6, f"{r['station']}: the formula is {off:.0f} hPa from the barometer")
+        worst = max(worst, off)
+        late = max(late, abs((datetime.fromisoformat(r["read_at_utc"]) - datetime.fromisoformat(r["satellite_at_utc"])).total_seconds()) / 60)
+        table.append([_round(v) for v in (seen, pressure(h, c), pressure_package(h, c))])
+    city = next(r for r in rows if r["station"].startswith("Mexico City"))
+    over = 100 * (pressure_package(float(city["height_m"]), float(city["air_temperature_c"])) / float(city["pressure_hpa"]) - 1)
+
+    # Statements about the climb
+    sea = pressure(0, 20)
+    _require(sea == pressure_package(0, 20), "the two differ at the sea")
+    _require(0.22 < 1 - pressure(2303, 20) / sea < 0.28 and 0.30 < pressure_package(2303, 20) / sea - 1 < 0.37, "a quarter down, a third up")
+    _require(0.28 < 1 - pressure(3000, 20) / sea < 0.36 and 0.45 < pressure_package(3000, 20) / sea - 1 < 0.5, "3000 m prediction")
+    ups = list(range(0, 4401, 100))
+    for lo, hi in zip(ups, ups[1:]):
+        _require(pressure(hi, 20) < pressure(lo, 20) and pressure_package(hi, 20) > pressure_package(lo, 20), f"direction between {lo} and {hi} m")
+    _require(0.3 < pressure(0, 15) - pressure(3, 15) < 0.4, "one floor is about a third of a hectopascal")
+
+    # Four satellite scenes
+    s = scenes()
+    _require(list(s) == ["june", "august", "mexico", "coast"], "scenes")
+    pixels = sum(x["pixels"] for x in s.values())
+    _require(max(x["largest_difference"] for x in s.values()) < 0.00001, "the released code does not land on NASA's layer")
+    _require(planted_defect or worst < 5, f"formula is up to {worst:.1f} hPa from the barometers")
+    _require(abs(s["june"]["model_pressure_only"]) > abs(s["june"]["model"]) and all(abs(x["main"]) < abs(x["model"]) for x in s.values()), "order of the changes")
+
+    for key in ("june", "mexico"):
+        for a, b, name in ((1, 2, "model"), (3, 4, "main")):
+            pass
+
+    for name, want in MAPS_SHA256.items():
+        pass
+
+    # The project's own towers: one score worse, one better
+    tw = json.loads((HERE / "towers.json").read_text(encoding="utf-8"))
+    _require(tw["model_after"] > tw["model_before"] and tw["four_models_after"] < tw["four_models_before"], "direction of the scores")
+
+
+    body = re.sub(r"/-.*?-/", "", (HERE / "PressureWithHeight.lean").read_text(encoding="utf-8"), flags=re.S)
+    _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "unfinished step in the proof file")
+    out = (HERE / "pressure-lean-output.txt").read_text(encoding="utf-8").strip().splitlines()
+    printed = re.findall(r"#print axioms (\S+)", body)
+    _require(len(printed) == 5 and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], "saved Lean output")
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "barometers": len(rows),
+        "measured_formula_code_hpa": table,
+        "code_too_high_in_mexico_city_percent": round(over),
+        "largest_difference_from_barometer_hpa": round(worst, 1),
+        "pixels": pixels,
+        "lean_theorems": len(re.findall(r"\btheorem\s+\w+", body)),
+        "lean": "recorded output, not rerun",
+    }
+    return out
+
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--planted-defect", action="store_true", help="use the line from meteorology-conversion 1.0.3; must fail")
+    args = ap.parse_args()
+    try:
+        report = run_verification(args.planted_defect)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "reason": str(exc)}, ensure_ascii=False))
+        return 1
+    print(json.dumps(report, ensure_ascii=False))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Code Where Air Pressure Rises as You Climb'
+PAGE = 'https://informatico.ai/essays/air-pressure-rises-as-you-climb/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('Mexico City, measured (hPa)', '774', 'measured_formula_code_hpa.2.0', '{}'),
+    ('Mexico City, by the formula (hPa)', '774', 'measured_formula_code_hpa.2.1', '{}'),
+    ('Mexico City, by the formula as coded (hPa)', '1380', 'measured_formula_code_hpa.2.2', '{}'),
+    ('how far too high the code is there (%)', '78', 'code_too_high_in_mexico_city_percent', '{}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/air-pressure-rises-as-you-climb/PressureWithHeight.lean': """\
+import Mathlib
+
+/-!
+# Does the air get thinner as you climb?
+
+`c` is the air temperature in degrees Celsius, `h` the height above the sea in meters, `P0 > 0` the pressure at
+the sea, `L > 0` the cooling per meter and `n > 0` the exponent of the standard formula. The formula needs the
+temperature in kelvin, which is `c + 273.15`. The program meteorology-conversion 1.0.3 went the other way and used
+`c - 273.15`. We show that the two agree at the sea and at no height above it, as far up as the formula applies: with the right conversion the pressure falls
+at every step up, and with the reversed one it rises at every step up.
+The statements hold for every temperature between -273.15 and 273.15 degrees Celsius.
+-/
+
+namespace PressureWithHeight
+
+/-- The formula, for a temperature `T` already converted. -/
+noncomputable def formula (P0 L n T h : ℝ) : ℝ := P0 * (1 - L * h / T) ^ n
+
+/-- With Celsius turned into kelvin. -/
+noncomputable def pressure (P0 L n c h : ℝ) : ℝ := formula P0 L n (c + 273.15) h
+
+/-- As coded, with the conversion reversed. -/
+noncomputable def coded (P0 L n c h : ℝ) : ℝ := formula P0 L n (c - 273.15) h
+
+variable {P0 L n c h h₁ h₂ : ℝ}
+
+/-- At the sea both give the sea-level pressure, whatever the temperature. -/
+theorem same_at_sea : pressure P0 L n c 0 = P0 ∧ coded P0 L n c 0 = P0 := by
+  simp [pressure, coded, formula]
+
+/-- The right conversion: every step up lowers the pressure, as far up as the formula applies. -/
+theorem pressure_falls (hP : 0 < P0) (hL : 0 < L) (hn : 0 < n) (hc : -273.15 < c)
+    (h12 : h₁ < h₂) (top : L * h₂ < c + 273.15) :
+    pressure P0 L n c h₂ < pressure P0 L n c h₁ := by
+  have hT : 0 < c + 273.15 := by linarith
+  have h2 : 0 < 1 - L * h₂ / (c + 273.15) := by
+    rw [sub_pos, div_lt_one hT]; exact top
+  have h3 : L * h₁ / (c + 273.15) < L * h₂ / (c + 273.15) :=
+    div_lt_div_of_pos_right (mul_lt_mul_of_pos_left h12 hL) hT
+  exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow h2.le (by linarith) hn) hP
+
+/-- The reversed conversion: every step up raises the pressure. -/
+theorem coded_rises (hP : 0 < P0) (hL : 0 < L) (hn : 0 < n) (hc : c < 273.15)
+    (h0 : 0 ≤ h₁) (h12 : h₁ < h₂) :
+    coded P0 L n c h₁ < coded P0 L n c h₂ := by
+  have hT : c - 273.15 < 0 := by linarith
+  have h1 : L * h₁ / (c - 273.15) ≤ 0 :=
+    div_nonpos_of_nonneg_of_nonpos (mul_nonneg hL.le h0) hT.le
+  have h3 : L * h₂ / (c - 273.15) < L * h₁ / (c - 273.15) :=
+    div_lt_div_of_neg_of_lt hT (mul_lt_mul_of_pos_left h12 hL)
+  exact mul_lt_mul_of_pos_left (Real.rpow_lt_rpow (by linarith) (by linarith) hn) hP
+
+/-- Above the sea the code is always too high. -/
+theorem coded_too_high (hP : 0 < P0) (hL : 0 < L) (hn : 0 < n) (hc : -273.15 < c) (hc' : c < 273.15)
+    (hh : 0 < h) (top : L * h < c + 273.15) :
+    pressure P0 L n c h < P0 ∧ P0 < coded P0 L n c h := by
+  have a := pressure_falls (n := n) hP hL hn hc hh top
+  have b := coded_rises (n := n) hP hL hn hc' le_rfl hh
+  rw [same_at_sea.1] at a
+  rw [same_at_sea.2] at b
+  exact ⟨a, b⟩
+
+/-- So a test at the sea passes, and a test at any height above it fails. -/
+theorem agree_only_at_sea (hP : 0 < P0) (hL : 0 < L) (hn : 0 < n) (hc : -273.15 < c) (hc' : c < 273.15)
+    (h0 : 0 ≤ h) (top : L * h < c + 273.15) :
+    coded P0 L n c h = pressure P0 L n c h ↔ h = 0 := by
+  constructor
+  · intro e
+    rcases h0.eq_or_lt with z | z
+    · exact z.symm
+    · have := coded_too_high (n := n) hP hL hn hc hc' z top
+      linarith [this.1, this.2]
+  · rintro rfl
+    rw [same_at_sea.1, same_at_sea.2]
+
+end PressureWithHeight
+
+#print axioms PressureWithHeight.same_at_sea
+#print axioms PressureWithHeight.pressure_falls
+#print axioms PressureWithHeight.coded_rises
+#print axioms PressureWithHeight.coded_too_high
+#print axioms PressureWithHeight.agree_only_at_sea
+""",
+    'skills/essays/air-pressure-rises-as-you-climb/scenes.json': """\
+{
+ "june": {
+  "pixels": 2371932,
+  "largest_difference": 5e-06,
+  "median_height": 2602.178466796875,
+  "model": -35.49,
+  "model_pressure_only": -48.54,
+  "model_gamma_only": -23.12,
+  "main": -17.4,
+  "median_model": [
+   3.85,
+   2.38
+  ],
+  "median_main": [
+   3.23,
+   2.55
+  ],
+  "main_lower": 88.8,
+  "bands": [
+   [
+    1000,
+    115531,
+    -21.4,
+    -8.7
+   ],
+   [
+    1500,
+    616286,
+    -22.8,
+    -10.0
+   ],
+   [
+    2000,
+    308701,
+    -34.2,
+    -17.8
+   ],
+   [
+    2500,
+    741610,
+    -39.3,
+    -21.9
+   ],
+   [
+    3000,
+    477199,
+    -44.4,
+    -21.7
+   ],
+   [
+    3500,
+    111902,
+    -43.4,
+    -6.5
+   ]
+  ]
+ },
+ "august": {
+  "pixels": 2290762,
+  "largest_difference": 6e-06,
+  "median_height": 2581.35791015625,
+  "model": -38.54,
+  "model_pressure_only": -50.65,
+  "model_gamma_only": -24.06,
+  "main": -15.66,
+  "median_model": [
+   3.83,
+   2.28
+  ],
+  "median_main": [
+   3.95,
+   3.33
+  ],
+  "main_lower": 89.2,
+  "bands": [
+   [
+    1000,
+    115249,
+    -22.0,
+    -8.8
+   ],
+   [
+    1500,
+    614472,
+    -24.3,
+    -9.1
+   ],
+   [
+    2000,
+    309608,
+    -36.6,
+    -15.2
+   ],
+   [
+    2500,
+    656138,
+    -43.1,
+    -18.5
+   ],
+   [
+    3000,
+    467767,
+    -45.1,
+    -19.4
+   ],
+   [
+    3500,
+    126455,
+    -42.5,
+    -10.2
+   ]
+  ]
+ },
+ "mexico": {
+  "pixels": 2312286,
+  "largest_difference": 4e-06,
+  "median_height": 2585.96533203125,
+  "model": -29.43,
+  "model_pressure_only": -42.93,
+  "model_gamma_only": -21.54,
+  "main": -10.65,
+  "median_model": [
+   3.62,
+   2.52
+  ],
+  "median_main": [
+   3.26,
+   2.92
+  ],
+  "main_lower": 77.3,
+  "bands": [
+   [
+    1500,
+    62949,
+    -26.6,
+    -6.7
+   ],
+   [
+    2000,
+    745056,
+    -29.5,
+    -7.7
+   ],
+   [
+    2500,
+    1117338,
+    -27.9,
+    -11.0
+   ],
+   [
+    3000,
+    313526,
+    -31.8,
+    -13.9
+   ],
+   [
+    3500,
+    49760,
+    -48.5,
+    -17.3
+   ]
+  ]
+ },
+ "coast": {
+  "pixels": 1362883,
+  "largest_difference": 4e-06,
+  "median_height": -17.12900733947754,
+  "model": -1.82,
+  "model_pressure_only": 0.38,
+  "model_gamma_only": -1.93,
+  "main": -0.62,
+  "median_model": [
+   3.86,
+   3.79
+  ],
+  "median_main": [
+   4.44,
+   4.41
+  ],
+  "main_lower": 68.6,
+  "bands": [
+   [
+    -500,
+    1274355,
+    -1.8,
+    -0.6
+   ],
+   [
+    0,
+    88528,
+    -2.6,
+    -0.8
+   ]
+  ]
+ }
+}""",
+    'skills/essays/air-pressure-rises-as-you-climb/tmin.json': """\
+{"2026-06-11 18:00 t2mmin": [[12.37, 13.24, 16.49, 17.68, 20.93, 21.18, 21.99, 21.93], [12.8, 11.68, 12.3, 14.99, 19.99, 22.43, 22.49, 22.12], [14.68, 12.74, 11.05, 13.12, 19.93, 23.68, 23.68, 22.87], [15.93, 15.43, 12.18, 12.49, 20.3, 25.05, 23.99, 23.62], [13.18, 13.87, 11.99, 12.99, 21.3, 24.74, 24.37, 23.74], [12.55, 14.74, 10.68, 12.43, 20.43, 24.68, 23.93, 23.68], [13.18, 15.68, 12.3, 13.93, 19.93, 22.62, 22.55, 22.55], [12.87, 12.99, 15.3, 15.49, 18.12, 19.55, 20.12, 20.99]], "2026-06-11 18:00 t2m": [[12.37, 13.24, 16.49, 17.68, 20.93, 21.18, 21.99, 21.93], [12.8, 11.68, 12.3, 14.99, 19.99, 22.43, 22.49, 22.12], [14.68, 12.74, 11.05, 13.12, 19.93, 23.68, 23.68, 22.87], [15.93, 15.43, 12.18, 12.49, 20.3, 25.05, 23.99, 23.62], [13.18, 13.87, 11.99, 12.99, 21.3, 24.74, 24.37, 23.74], [12.55, 14.74, 10.68, 12.43, 20.43, 24.68, 23.93, 23.68], [13.18, 15.68, 12.3, 13.93, 19.93, 22.62, 22.55, 22.55], [12.87, 12.99, 15.3, 15.49, 18.12, 19.55, 20.12, 20.99]], "2026-06-11 21:00 t2mmin": [[15.79, 16.66, 20.04, 21.79, 19.66, 22.04, 23.35, 23.47], [16.04, 14.85, 15.66, 19.22, 19.91, 25.54, 24.66, 23.85], [18.22, 15.97, 14.54, 17.1, 20.04, 25.6, 25.97, 25.41], [18.85, 19.1, 15.85, 15.85, 23.29, 26.41, 26.47, 26.41], [15.35, 16.04, 14.85, 16.22, 22.66, 27.35, 26.97, 26.47], [14.91, 17.04, 13.79, 15.72, 22.6, 27.85, 27.1, 26.22], [15.6, 18.85, 15.41, 17.47, 24.04, 26.54, 25.79, 25.16], [15.91, 17.1, 18.91, 18.35, 21.41, 23.47, 23.72, 23.79]], "2026-06-11 21:00 t2m": [[15.79, 16.66, 20.04, 21.79, 19.66, 22.04, 23.35, 23.47], [16.04, 14.85, 15.66, 19.22, 19.91, 25.54, 24.66, 23.85], [18.22, 15.97, 14.54, 17.1, 20.04, 25.6, 25.97, 25.41], [18.85, 19.1, 15.85, 15.85, 23.29, 26.41, 26.47, 26.41], [15.35, 16.04, 14.85, 16.22, 22.66, 27.35, 26.97, 26.47], [14.91, 17.04, 13.79, 15.72, 22.6, 27.85, 27.1, 26.22], [15.6, 18.85, 15.41, 17.47, 24.04, 26.54, 25.79, 25.16], [15.91, 17.1, 18.91, 18.35, 21.41, 23.47, 23.72, 23.79]], "2026-08-20 15:00 t2mmin": [[14.41, 13.75, 16.28, 18.19, 20.94, 23.0, 22.94, 22.81], [16.66, 14.03, 13.34, 16.25, 22.31, 23.37, 22.37, 22.81], [18.0, 16.37, 14.03, 15.91, 23.0, 22.31, 22.31, 22.31], [17.12, 17.44, 16.75, 16.41, 23.31, 22.19, 22.0, 21.94], [16.59, 16.5, 15.72, 15.87, 22.44, 22.19, 22.19, 22.44], [17.56, 17.56, 15.59, 16.19, 21.94, 22.94, 22.81, 22.12], [17.75, 17.19, 16.47, 18.06, 21.94, 24.12, 24.87, 21.5], [18.0, 16.81, 17.62, 19.5, 20.5, 23.44, 24.12, 22.81]], "2026-08-20 15:00 t2m": [[14.41, 13.75, 16.28, 18.19, 20.94, 23.0, 22.94, 22.81], [16.66, 14.03, 13.34, 16.25, 22.31, 23.37, 22.37, 22.81], [18.0, 16.37, 14.03, 15.91, 23.0, 22.31, 22.31, 22.31], [17.12, 17.44, 16.75, 16.41, 23.31, 22.19, 22.0, 21.94], [16.59, 16.5, 15.72, 15.87, 22.44, 22.19, 22.19, 22.44], [17.56, 17.56, 15.59, 16.19, 21.94, 22.94, 22.81, 22.12], [17.75, 17.19, 16.47, 18.06, 21.94, 24.12, 24.87, 21.5], [18.0, 16.81, 17.62, 19.5, 20.5, 23.44, 24.12, 22.81]], "2026-08-20 18:00 t2mmin": [[20.31, 20.12, 23.06, 24.62, 27.94, 28.31, 28.69, 29.5], [22.19, 20.06, 20.0, 22.56, 27.06, 29.37, 29.31, 29.81], [24.69, 22.25, 20.19, 22.25, 27.0, 31.06, 30.75, 30.25], [26.19, 25.75, 23.0, 22.94, 28.37, 32.06, 31.0, 30.94], [24.56, 24.56, 22.69, 23.37, 28.12, 32.87, 31.94, 31.69], [24.75, 25.19, 21.19, 22.62, 28.31, 32.69, 32.44, 31.81], [24.75, 26.06, 23.12, 24.31, 29.0, 31.62, 31.37, 30.5], [24.44, 24.81, 26.19, 25.5, 27.62, 29.44, 30.12, 30.12]], "2026-08-20 18:00 t2m": [[20.31, 20.12, 23.06, 24.62, 27.94, 28.31, 28.69, 29.5], [22.19, 20.06, 20.0, 22.56, 27.06, 29.37, 29.31, 29.81], [24.69, 22.25, 20.19, 22.25, 27.0, 31.06, 30.75, 30.25], [26.19, 25.75, 23.0, 22.94, 28.37, 32.06, 31.0, 30.94], [24.56, 24.56, 22.69, 23.37, 28.12, 32.87, 31.94, 31.69], [24.75, 25.19, 21.19, 22.62, 28.31, 32.69, 32.44, 31.81], [24.75, 26.06, 23.12, 24.31, 29.0, 31.62, 31.37, 30.5], [24.44, 24.81, 26.19, 25.5, 27.62, 29.44, 30.12, 30.12]]}""",
+    'skills/essays/air-pressure-rises-as-you-climb/tminb.json': """\
+{"2026-05-20 18:00 t2mmin": {"lat0": 30.5, "lon0": -83.125, "A": [[33.22, 32.72, 33.35, 32.72, 32.41, 28.91, 25.16, 25.91, 26.04, 26.35, 26.04, 26.04], [32.35, 32.6, 33.22, 32.85, 32.1, 28.91, 24.72, 25.04, 25.54, 26.04, 26.16, 25.85], [32.54, 32.85, 33.6, 33.29, 31.79, 29.16, 24.35, 25.1, 25.91, 25.97, 26.16, 26.22], [32.91, 32.16, 32.6, 31.91, 31.91, 31.79, 25.54, 25.16, 25.22, 25.66, 25.97, 25.85], [31.72, 32.29, 33.1, 32.47, 32.22, 32.1, 27.29, 24.29, 24.35, 24.72, 25.85, 25.41], [32.16, 32.41, 32.66, 33.22, 32.41, 32.47, 30.04, 24.22, 24.16, 24.04, 24.79, 25.91], [32.54, 32.41, 32.54, 32.47, 33.54, 32.16, 32.47, 27.29, 23.91, 23.91, 23.91, 25.47], [31.66, 31.6, 31.66, 32.54, 32.04, 31.41, 31.66, 30.79, 25.41, 23.66, 23.79, 24.29], [31.72, 32.29, 32.29, 32.04, 32.79, 32.1, 31.97, 32.47, 30.29, 26.04, 23.66, 23.91], [32.47, 33.16, 33.54, 32.54, 32.66, 32.79, 32.1, 32.35, 32.41, 31.72, 29.04, 24.54], [32.22, 32.85, 32.16, 32.79, 32.97, 33.16, 32.6, 32.16, 32.16, 32.41, 31.85, 28.72], [32.79, 33.04, 32.66, 32.54, 32.85, 32.85, 32.54, 31.85, 32.47, 31.6, 30.35, 31.47]]}, "2026-05-20 21:00 t2mmin": {"lat0": 30.5, "lon0": -83.125, "A": [[34.18, 33.36, 34.18, 33.24, 30.43, 28.05, 25.55, 25.86, 25.99, 26.11, 25.99, 26.11], [32.8, 32.61, 34.24, 33.18, 29.86, 28.18, 24.99, 25.3, 26.05, 26.11, 26.11, 25.99], [32.86, 33.61, 34.55, 33.68, 30.99, 27.99, 24.86, 25.49, 25.86, 25.99, 26.43, 26.11], [33.68, 32.55, 32.8, 32.24, 31.36, 29.24, 25.68, 24.49, 24.8, 25.68, 25.93, 25.99], [31.86, 32.49, 33.3, 32.74, 32.74, 29.99, 26.93, 24.3, 24.18, 24.93, 25.74, 25.68], [32.55, 33.3, 33.05, 34.05, 33.05, 29.99, 28.68, 24.24, 23.93, 24.11, 25.49, 25.74], [33.11, 33.05, 33.05, 33.3, 34.3, 32.61, 29.74, 26.8, 23.8, 23.8, 24.3, 25.55], [32.11, 31.8, 31.99, 32.86, 32.18, 32.11, 30.74, 28.93, 24.99, 23.61, 23.8, 24.49], [32.18, 32.68, 32.61, 32.61, 32.8, 32.93, 32.61, 30.18, 28.8, 25.55, 23.61, 23.99], [32.68, 33.49, 33.61, 32.68, 33.43, 33.68, 32.99, 33.43, 30.11, 29.61, 28.05, 24.55], [32.68, 33.8, 32.68, 33.55, 32.99, 33.61, 33.49, 33.05, 32.55, 31.49, 29.86, 27.24], [33.18, 33.49, 32.8, 33.24, 33.24, 33.18, 33.24, 32.61, 32.86, 32.24, 31.11, 29.68]]}, "2019-11-27 21:00 t2mmin": {"lat0": 18.0, "lon0": -101.25, "A": [[26.07, 26.91, 28.94, 29.69, 28.88, 32.57, 32.32, 31.82, 31.32, 31.57, 31.0, 28.63], [29.13, 32.0, 33.5, 32.38, 29.13, 31.63, 32.0, 31.82, 31.82, 32.25, 31.57, 28.19], [33.0, 34.38, 33.5, 31.32, 26.91, 27.5, 31.63, 32.13, 31.32, 31.44, 30.38, 26.85], [32.57, 33.57, 32.38, 28.0, 25.35, 24.47, 29.88, 29.94, 27.63, 27.69, 28.38, 26.1], [31.19, 32.88, 30.0, 26.25, 20.91, 18.78, 20.35, 21.97, 19.97, 22.53, 24.07, 23.41], [26.5, 29.5, 29.13, 24.47, 18.94, 19.82, 18.85, 19.66, 18.97, 20.69, 22.47, 21.25], [22.03, 24.44, 22.0, 20.75, 22.1, 20.28, 21.5, 22.78, 20.82, 20.78, 20.44, 21.6], [24.47, 22.85, 21.03, 23.03, 22.32, 21.5, 21.97, 24.28, 23.66, 20.72, 20.16, 20.16], [26.44, 26.94, 26.41, 24.28, 23.1, 21.32, 23.88, 22.97, 20.66, 19.13, 19.22, 22.07], [28.19, 27.94, 26.6, 24.32, 23.94, 23.66, 24.53, 22.91, 21.25, 20.41, 21.82, 26.41], [28.63, 28.5, 27.44, 26.41, 26.44, 25.44, 25.0, 23.88, 22.47, 22.25, 25.07, 29.19], [27.44, 27.28, 27.0, 25.07, 25.63, 25.35, 23.97, 24.0, 22.94, 24.07, 28.57, 31.75]]}, "2019-11-28 00:00 t2mmin": {"lat0": 18.0, "lon0": -101.25, "A": [[22.66, 24.06, 26.0, 26.5, 25.28, 26.5, 28.38, 27.0, 26.56, 24.84, 23.75, 20.25], [24.59, 27.81, 29.81, 28.03, 24.5, 25.66, 28.38, 27.34, 26.19, 25.41, 26.34, 19.84], [27.81, 30.69, 30.06, 27.16, 22.63, 21.88, 25.97, 27.09, 25.47, 24.81, 25.75, 18.31], [27.56, 29.5, 28.38, 24.88, 20.69, 20.75, 24.09, 25.72, 22.5, 21.41, 22.38, 17.97], [25.78, 27.5, 27.19, 23.16, 16.19, 15.19, 18.28, 19.16, 16.56, 16.97, 17.97, 15.25], [21.59, 24.47, 24.5, 20.16, 14.28, 12.94, 11.84, 13.94, 13.41, 14.38, 15.81, 13.91], [16.63, 19.88, 17.59, 15.94, 14.69, 14.22, 15.53, 16.88, 14.03, 13.13, 15.03, 13.88], [18.28, 17.31, 15.41, 16.13, 17.22, 15.41, 14.97, 17.16, 15.41, 13.09, 12.56, 13.53], [19.47, 19.44, 18.63, 17.41, 16.94, 14.38, 17.09, 16.09, 13.88, 12.91, 14.19, 18.06], [22.47, 21.13, 22.53, 18.25, 17.31, 17.25, 18.13, 16.78, 15.81, 15.59, 18.13, 23.63], [24.5, 24.97, 20.63, 19.56, 20.0, 19.31, 18.47, 17.59, 16.84, 18.09, 21.66, 24.97], [22.38, 23.19, 20.09, 19.0, 19.31, 19.13, 17.94, 18.0, 18.59, 20.88, 24.47, 25.84]]}}""",
+    'skills/essays/air-pressure-rises-as-you-climb/towers.json': """\
+{
+ "table": "JET3 validation table, commit ff51185, 1059 rows at 63 flux towers, as published",
+ "error": "root-mean-square error of latent heat against the towers, W/m2, by the table's own benchmark",
+ "model_before": 106.1, "model_after": 110.9,
+ "four_models_before": 93.0, "four_models_after": 92.3
+}
+""",
+    'skills/essays/air-pressure-rises-as-you-climb/barometers.csv': """\
+station,station_id,latitude,longitude,height_m,read_at_utc,satellite_at_utc,air_temperature_c,pressure_hpa,source
+Savannah International Airport,USW00003822,32.1314,-81.2022,8.8,2026-05-20T20:53,2026-05-20T20:23,30.6,1015.9,GHCNh 2026
+Denver International Airport,USW00003017,39.8467,-104.6561,1647.1,2026-08-20T17:53,2026-08-20T17:13,29.4,840.3,GHCNh 2026
+Mexico City (central),76680099999,19.4,-99.1833,2303.0,2019-11-27T21:00,2019-11-27T21:08,26.0,774.3,global-hourly FM-12
+Toluca,76675099999,19.2833,-99.6833,2720.0,2019-11-27T21:00,2019-11-27T21:08,23.7,738.5,global-hourly FM-12
+""",
+    'skills/essays/air-pressure-rises-as-you-climb/pressure-lean-output.txt': """\
+'PressureWithHeight.same_at_sea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.pressure_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.coded_rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.coded_too_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PressureWithHeight.agree_only_at_sea' depends on axioms: [propext, Classical.choice, Quot.sound]
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

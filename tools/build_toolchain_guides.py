@@ -22,7 +22,7 @@ import build_longform_folios as B  # noqa: E402
 from folios.plate_alts import PLATE_ALTS  # noqa: E402
 import json
 from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
-from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META, has_cards  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
 
 GUIDE_DATE_PUBLISHED = "2026-11-22"
 GUIDE_DATE_MODIFIED = "2026-11-22"
@@ -507,7 +507,7 @@ def render_guide_page(slug: str, catalog: dict, lang: str = "en") -> str:
     if slug in LAW25_PILOT_SLUGS and slug in LEARNING_TOOLS_META:
         _lt_j = json.dumps(LEARNING_TOOLS_META[slug], ensure_ascii=False).replace("</", "<\\/")
         lt_depth = f'    <div class="tp-lt-depth-host" data-lt-depth="{B.esc(slug)}"></div>\n'
-        if LEARNING_TOOLS_META[slug].get('glossary'):  # a page without its own words gets no list
+        if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
             lt_gloss = f'    <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{B.esc(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'    <script type="application/json" data-learning-tools="{B.esc(slug)}">{_lt_j}</script>\n'
     pg_html = f"""{lt_depth}    <section class="tp-playground" data-playground-slug="{B.esc(slug)}" data-playground-pillar="toolchain" data-playground-archetype="{B.esc(pg['archetype'])}" aria-labelledby="tp-pg-title-{B.esc(slug)}">

@@ -338,6 +338,7 @@
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-x04" data-en="Play" data-es="Jugar">Play</a>
       <a class="tp-act-pill" href="#act1-heading-x04" data-en="I · Story" data-es="I · Historia">I · Story</a>
       <a class="tp-act-pill" href="#act2-heading-x04" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Proof &amp; Geometry</a>
       <a class="tp-act-pill" href="#ch-ii-2-x04" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Stages</a>
@@ -445,11 +446,7 @@
             </section>
           </div>
           <p class="tp-distill-foot">PLATE X.04-D · VISUAL INTUITION BRIDGE → GOVERNING OPERATOR: ∑_{i=1}^4 (−1)^{i−1} α_i = 78° − 102° + 102° − 78° = 0° · |M − V| = 2 · V = A_xy · h = 144,000 mm³</p>
-          <figcaption class="tp-distill-caption">
-            <strong>Plate X.04-D · Visual Intuition Bridge:</strong> Before diving into the formal equations, follow how the everyday physical analogy (left) sets two competing mechanisms in tension (center) around a sharp tipping point (right) that you can test directly with the two sliders in Act III.
-          </figcaption>
         </figure>
-        <section class="tp-lt-card tp-lt-poe" data-lt-poe="x04" aria-label="Predict before you play" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
                 <section class="tp-playground" data-playground-slug="x04" data-playground-pillar="toolchain" data-playground-archetype="toy" aria-labelledby="tp-pg-title-x04">
           <header class="tp-pg-head">
             <span class="tp-pg-kicker" data-en="Origami Kinematics · Miura-Ori Deployable Sheet" data-es="Cinemática Origami · Lámina Desplegable Miura-Ori">Origami Kinematics · Miura-Ori Deployable Sheet</span>
@@ -463,7 +460,6 @@
           <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="x04" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
-        <section class="tp-lt-card tp-lt-checks" data-lt-checks="x04" aria-label="Active retrieval checks" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
         <p>In the flat DXF pattern (x04_artifact.dxf), four creases meet at one interior vertex (95.94174, 75.0) mm with sector angles 102°, 78°, 78°, and 102° in cyclic order, giving Kawasaki sum ∑_{i=1}^4 (−1)^{i−1} α_i = 0° and Maekawa parity |M − V| = |3 − 1| = 2 (three MOUNTAIN lines and one VALLEY line). For the 3D tile (x04_artifact.glb and x04_artifact.3mf), build_x04_geometry() constructs a 2×2 corrugated grid (dx = 80 mm, dy = 75 mm, fold height 22 mm, horizontal zigzag shift 18.0 mm, corresponding to a 76.50° projected slant and 178 × 150 × 28 mm bounding box) and offsets all 9 top vertices vertically along +Z by h = 6.0 mm. Because vertical Z-offset preserves projected area A_xy = 24,000.0 mm², Cavalieri’s principle gives V = A_xy · h = 144,000.0 mm³ across 18 vertices, 48 edges, and 32 triangles (Euler characteristic χ = 2). Note that the 3D shell uses zigzag_x = 18.0 mm while the 2D DXF uses 75·cot(78°) ≈ 15.94 mm (width 175.94 mm); they are companion educational artifacts, not a rigid kinematic match.</p>
         <p>Both artifacts are built inside tools/toolchain_uga.py (build_x04_geometry) with zero external dependencies. For the 3D shell, a 3×3 top grid (dx = 80 mm, dy = 75 mm, zigzag_x = 18.0 mm, fold_z = 22.0 mm) is duplicated 6.0 mm lower along Z and stitched along all 8 perimeter edges into a watertight 18-vertex, 48-edge, 32-triangle genus-0 solid (χ = 2, V = 144,000.0 mm³). This is a pure vertical Z-offset rather than Chen, Peng, and You’s (2015, <a class="tp-cite-link" href="https://doi.org/10.1126/science.aab2870" target="_blank" rel="noopener noreferrer">DOI 10.1126/science.aab2870</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1126/science.aab2870" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1126/science.aab2870">[Scite &#8599;]</a>) thick-panel offset hinge geometry. Separately, the 2D DXF writes 12 LINE entities in millimeters ($ACADVER = AC1015, $INSUNITS = 4) with zigzag shift 75·cot(78°) ≈ 15.94 mm onto three named layers: CUT (ACI 7, CONTINUOUS, 8 lines), MOUNTAIN (ACI 1, DASHED, 3 lines), and VALLEY (ACI 5, DASHDOT, 1 line). No laser power or speed settings are written into the DXF header.</p>
 
@@ -681,7 +677,6 @@
           </div>
         </details>
 
-        <section class="tp-lt-card tp-lt-worked" data-lt-worked="x04" aria-label="Faded worked example" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x04" aria-labelledby="ch-iii-3-heading-x04">
           <h3 id="ch-iii-3-heading-x04" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table</h3>
@@ -758,7 +753,7 @@
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x04/make_x04.py) &amp; Verifier (skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)" data-es="&sect; V.1 &middot; Generador Fuente de Verdad (skills/toolchain/x04/make_x04.py) y Verificador (skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)">&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x04/make_x04.py) &amp; Verifier (skills/toolchain/x04/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)</h3>
           <p>
-            Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>X.04</strong> (<code>TOOL-ARCH-2</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:
+            Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>X.04</strong> (<code>TOOL-ARCH-2</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine. The generator needs the full repository; the verifier download below runs on its own:
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/skills/toolchain/x04/make_x04.py" target="_blank" rel="noopener noreferrer">GitHub: skills/toolchain/x04/make_x04.py &#8599;</a>
@@ -856,7 +851,7 @@ if __name__ == &quot;__main__&quot;:
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="toolchain-x04-miura-ori-dxf-fabricator-SKILL.md" data-en="Download SKILL.md (toolchain-x04-miura-ori-dxf-fabricator-SKILL.md)" data-es="Descargar SKILL.md (toolchain-x04-miura-ori-dxf-fabricator-SKILL.md)">Download SKILL.md (toolchain-x04-miura-ori-dxf-fabricator-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py" data-en="Download Python Verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)" data-es="Descargar verificador Python (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)">Download Python Verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../checkers/verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py.txt" download="verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py" data-en="Download Python Verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)" data-es="Descargar verificador en Python (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)">Download Python Verifier (verify_x04_toolchain_x04_miura_ori_dxf_fabricator.py)</a>
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
@@ -921,46 +916,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Future Edition 2 Extensions: Synchronizing the 3D zigzag angle with the 2D DXF sector angle and modeling thick-panel offset hinges.
 </code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>#!/usr/bin/env python3
-&quot;&quot;&quot;Standalone Stdlib Byte-Level Verifier &amp; Planted-Defect Knockout for X.04 (TOOL-ARCH-2): Miura-Ori Deployable Solar Screens: From 3D Folding Kinematics (GLB) to Flat-Pattern DXF.
-Canonical URL: https://informatico.ai/toolchain/x04/
-Governing Law: ∑_{i=1}^4 (−1)^{i−1} α_i = 78° − 102° + 102° − 78° = 0° · |M − V| = 2 · V = A_xy · h = 144,000 mm³
-Boundary: Every file on this page is an educational artifact generated by the script beside it. Nothing here is certified as load-bearing, printable, safe, or fit for any purpose. The verifier checks geometry, not fitness.
-&quot;&quot;&quot;
-from __future__ import annotations
-
-import json
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / &quot;tools&quot;))
-
-from toolchain_uga import verify_folio_assets  # noqa: E402
-
-
-def main(argv: list[str] | None = None) -&gt; int:
-    args = argv if argv is not None else sys.argv[1:]
-    planted_only = &quot;--planted-defect&quot; in args
-    files_dir = ROOT / &quot;src&quot; / &quot;toolchain&quot; / &quot;x04&quot; / &quot;files&quot;
-    make_script = Path(__file__).resolve().parent / &quot;make_x04.py&quot;
-    try:
-        result = verify_folio_assets(
-            slug=&quot;x04&quot;,
-            files_dir=files_dir,
-            script_path=make_script,
-            planted_defect_only=planted_only,
-        )
-    except AssertionError as exc:
-        print(json.dumps({&quot;status&quot;: &quot;FAIL&quot;, &quot;folio_id&quot;: &quot;X.04&quot;, &quot;error&quot;: str(exc)}), file=sys.stderr)
-        return 1
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
-
-
-if __name__ == &quot;__main__&quot;:
-    raise SystemExit(main())
-</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors</h3>
@@ -982,13 +937,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
       </aside>
     </section>
-    <script type="application/json" data-learning-tools="x04">{"slug": "x04", "folio_id": "X.04", "poe": {"kicker_en": "Predict Before You Play · 1-Click Intuition Check", "kicker_es": "Predice Antes de Jugar · Prueba Tu Intuición", "question_en": "If you change the sector angles of a Miura-ori vertex to 78° and 102°, what must happen to the alternating sum of these angles for the screen to fold completely flat?", "question_es": "Si cambias los ángulos de sector de un vértice Miura-ori a 78° y 102°, ¿qué debe pasar con la suma alternada de estos ángulos para que la pantalla se pliegue completamente plana?", "choices": [{"id": "a", "label_en": "It must equal 180°", "label_es": "Debe ser igual a 180°", "correct": false}, {"id": "b", "label_en": "It must equal 0°", "label_es": "Debe ser igual a 0°", "correct": true}, {"id": "c", "label_en": "It must equal 360°", "label_es": "Debe ser igual a 360°", "correct": false}], "explain_en": "According to the Kawasaki-Justin theorem, flat-foldability requires the alternating sum of sector angles around an interior vertex to vanish (equal 0°).", "explain_es": "Según el teorema de Kawasaki-Justin, para que el plegado sea plano, la suma alternada de los ángulos de sector alrededor de un vértice interior debe anularse (ser igual a 0°).", "try_cta_en": "Test the angle invariants in the workbench below!", "try_cta_es": "¡Prueba los invariantes de ángulo en el banco de trabajo de abajo!"}, "glossary": [{"id": "kawasaki", "symbol": "∑(-1)^i α_i", "term_en": "Kawasaki-Justin Theorem", "term_es": "Teorema de Kawasaki-Justin", "plain_en": "A rule stating that a vertex folds flat if the alternating sum of its angles is zero.", "plain_es": "Una regla que indica que un vértice se pliega plano si la suma alternada de sus ángulos es cero."}, {"id": "maekawa", "symbol": "|M - V| = 2", "term_en": "Maekawa Parity", "term_es": "Paridad de Maekawa", "plain_en": "The requirement that the difference between mountain and valley creases at a vertex must be exactly two.", "plain_es": "El requisito de que la diferencia entre los pliegues de montaña y valle en un vértice sea exactamente dos."}, {"id": "dxf", "symbol": "DXF", "term_en": "Drawing Exchange Format", "term_es": "Formato de Intercambio de Dibujo", "plain_en": "A standard file format for 2D vector data used in laser cutting and CNC fabrication.", "plain_es": "Un formato de archivo estándar para datos vectoriales 2D usado en corte láser y fabricación CNC."}, {"id": "cavalieri", "symbol": "V = A_xy · h", "term_en": "Cavalieri Volume Identity", "term_es": "Identidad de Volumen de Cavalieri", "plain_en": "The principle that the volume of a thickened shell equals its projected area times its thickness.", "plain_es": "El principio de que el volumen de una carcasa engrosada es igual a su área proyectada multiplicada por su espesor."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Verifying Flat-Foldability", "title_es": "Verificación de Plegado Plano", "intro_en": "Let's verify if a vertex with sector angles 78° and 102° is physically foldable.", "intro_es": "Vamos a verificar si un vértice con ángulos de sector de 78° y 102° es físicamente plegable.", "step1_label_en": "Step 1 · Full Example (Kawasaki Sum)", "step1_label_es": "Paso 1 · Ejemplo Completo (Suma de Kawasaki)", "step1_body_en": "We calculate the alternating sum: 78° - 102° + 102° - 78° = 0°. Since the result is 0°, the vertex satisfies the Kawasaki-Justin theorem.", "step1_body_es": "Calculamos la suma alternada: 78° - 102° + 102° - 78° = 0°. Como el resultado es 0°, el vértice cumple con el teorema de Kawasaki-Justin.", "step2_label_en": "Step 2 · Your Turn, With Help (Maekawa Parity)", "step2_label_es": "Paso 2 · Te Toca, con Ayuda (Paridad de Maekawa)", "step2_body_en": "With 3 Mountain (M) and 1 Valley (V) creases, we check the parity: |3 - 1| = __. This equals 2, confirming it is flat-foldable.", "step2_body_es": "Con 3 pliegues de Montaña (M) y 1 de Valle (V), revisamos la paridad: |3 - 1| = __. Esto es igual a 2, confirmando que es plegable plano.", "step3_label_en": "Step 3 · Your Turn (Volume Calculation)", "step3_label_es": "Paso 3 · Tu Turno (Cálculo de Volumen)", "step3_question_en": "If the projected area A_xy is 24,000 mm² and the thickness h is 6 mm, what is the total volume V?", "step3_question_es": "Si el área proyectada A_xy es 24,000 mm² y el espesor h es 6 mm, ¿cuál es el volumen total V?", "step3_choices": [{"id": "a", "label_en": "120,000 mm³", "label_es": "120,000 mm³", "correct": false}, {"id": "b", "label_en": "144,000 mm³", "label_es": "144,000 mm³", "correct": true}, {"id": "c", "label_en": "156,000 mm³", "label_es": "156,000 mm³", "correct": false}], "step3_explain_en": "The volume is calculated as V = A_xy * h, so 24,000 * 6 = 144,000 mm³.", "step3_explain_es": "El volumen se calcula como V = A_xy * h, por lo que 24,000 * 6 = 144,000 mm³."}, "micro_checks": [{"id": "x04-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "What happens to the Miura-ori screen if the Maekawa parity |M - V| equals 0 instead of 2?", "question_es": "¿Qué pasa con la pantalla Miura-ori si la paridad de Maekawa |M - V| es igual a 0 en lugar de 2?", "choices": [{"id": "a", "label_en": "It becomes flat-foldable", "label_es": "Se vuelve plegable plano", "correct": false}, {"id": "b", "label_en": "The volume increases", "label_es": "El volumen aumenta", "correct": false}, {"id": "c", "label_en": "It loses flat-foldability", "label_es": "Pierde la capacidad de plegado plano", "correct": true}], "explain_en": "Maekawa's theorem requires |M - V| = 2 for a vertex to be flat-foldable; a value of 0 would violate this topological requirement.", "explain_es": "El teorema de Maekawa requiere que |M - V| = 2 para que un vértice sea plegable plano; un valor de 0 violaría este requisito topológico."}, {"id": "x04-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "In the DXF fabrication file, which layer should be used for the creases that fold 'downward' (valleys)?", "question_es": "En el archivo de fabricación DXF, ¿qué capa se debe usar para los pliegues que van hacia 'abajo' (valles)?", "choices": [{"id": "a", "label_en": "VALLEY", "label_es": "VALLEY", "correct": true}, {"id": "b", "label_en": "MOUNTAIN", "label_es": "MOUNTAIN", "correct": false}, {"id": "c", "label_en": "CUT", "label_es": "CUT", "correct": false}], "explain_en": "The DXF is structured into three specific layers: CUT for the perimeter, MOUNTAIN for ridges, and VALLEY for valleys.", "explain_es": "El DXF está estructurado en tres capas específicas: CUT para el perímetro, MOUNTAIN para las crestas y VALLEY para los valles."}]}</script>
+    <script type="application/json" data-learning-tools="x04">{"slug": "x04", "folio_id": "X.04", "glossary": [{"id": "kawasaki", "symbol": "∑(-1)^i α_i", "term_en": "Kawasaki-Justin Theorem", "term_es": "Teorema de Kawasaki-Justin", "plain_en": "A rule stating that a vertex folds flat if the alternating sum of its angles is zero.", "plain_es": "Una regla que indica que un vértice se pliega plano si la suma alternada de sus ángulos es cero."}, {"id": "maekawa", "symbol": "|M - V| = 2", "term_en": "Maekawa Parity", "term_es": "Paridad de Maekawa", "plain_en": "The requirement that the difference between mountain and valley creases at a vertex must be exactly two.", "plain_es": "El requisito de que la diferencia entre los pliegues de montaña y valle en un vértice sea exactamente dos."}, {"id": "dxf", "symbol": "DXF", "term_en": "Drawing Exchange Format", "term_es": "Formato de Intercambio de Dibujo", "plain_en": "A standard file format for 2D vector data used in laser cutting and CNC fabrication.", "plain_es": "Un formato de archivo estándar para datos vectoriales 2D usado en corte láser y fabricación CNC."}, {"id": "cavalieri", "symbol": "V = A_xy · h", "term_en": "Cavalieri Volume Identity", "term_es": "Identidad de Volumen de Cavalieri", "plain_en": "The principle that the volume of a thickened shell equals its projected area times its thickness.", "plain_es": "El principio de que el volumen de una carcasa engrosada es igual a su área proyectada multiplicada por su espesor."}]}</script>
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      <a class="tp-pager-link tp-pager-prev" href="../../toolchain/x03/" rel="prev"><span class="tp-pager-dir"><span data-en="&larr; Previous Tool" data-es="&larr; Herramienta Anterior">&larr; Previous Tool</span> · X.03 (TOOL-ARCH-1)</span><strong data-en="The Small Architecture Studio&#x27;s Vault, Timber &amp; Reciprocal Frame Kit: Equilibrium to Open CAD" data-es="El Kit de Bóvedas, Madera y Marcos Recíprocos para Pequeños Estudios de Arquitectura">The Small Architecture Studio&#x27;s Vault, Timber &amp; Reciprocal Frame Kit: Equilibrium to Open CAD</strong></a>
-      <a class="tp-pager-link tp-pager-next" href="../../toolchain/x05/" rel="next"><span class="tp-pager-dir"><span data-en="Next Tool &rarr;" data-es="Siguiente Herramienta &rarr;">Next Tool &rarr;</span> · X.05 (TOOL-FAB-1)</span><strong data-en="Topology-Optimized Structural Struts to Watertight 3MF &amp; Build-Plate Overhang Audit" data-es="Puntales Estructurales Optimizados por Topología a 3MF Hermético y Auditoría de Voladizo">Topology-Optimized Structural Struts to Watertight 3MF &amp; Build-Plate Overhang Audit</strong></a>
+    <nav class="tp-next" aria-label="Keep reading" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
+      <a class="tp-next-card" rel="next" href="../../toolchain/x05/">
+        <span class="tp-next-media"><picture><source type="image/avif" srcset="../../plates/x05-640.avif?v=16ce441a 640w, ../../plates/x05-960.avif?v=2c57608c 960w, ../../plates/x05-1280.avif?v=e1074a6d 1280w" sizes="(min-width: 641px) 42vw, 94vw"><img class="tp-next-img" src="../../plates/x05.jpg?v=80c67f4f" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></span>
+        <span class="tp-next-text">
+          <span class="tp-next-kicker" data-en="Next in Toolbox" data-es="Sigue en Herramientas">Next in Toolbox</span>
+          <strong class="tp-next-title" data-en="Why a 3D print needs every seam closed" data-es="Por qué una impresión 3D necesita cada arista sellada">Why a 3D print needs every seam closed</strong>
+          <span class="tp-next-line" data-en="Thresholding a voxel topology-optimization grid into triangles can leave open seams, inverted normals, or steep overhangs that stall desktop slicers." data-es="Convertir una malla de vóxeles de optimización topológica en triángulos puede dejar bordes abiertos, normales invertidas o voladizos pronunciados que detienen los laminadores.">Thresholding a voxel topology-optimization grid into triangles can leave open seams, inverted normals, or steep overhangs that stall desktop slicers.</span>
+          <span class="tp-next-action"><span data-en="Read" data-es="Leer">Read</span> <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+      <p class="tp-next-minor"><a class="tp-next-prev" rel="prev" href="../../toolchain/x03/"><span data-en="&larr; Previous:" data-es="&larr; Anterior:">&larr; Previous:</span> <span data-en="A vault kit for the small architecture studio" data-es="Un kit de bóvedas para pequeños estudios de arquitectura">A vault kit for the small architecture studio</span></a> <a class="tp-next-all" href="../../toolchain/" data-en="All 8 toolbox pieces &rarr;" data-es="Las 8 piezas de herramientas &rarr;">All 8 toolbox pieces &rarr;</a></p>
     </nav>
-    <p class="tp-pager-all"><a href="../../toolchain/" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;</a></p>
     <footer class="tp-footer tp-site-footer">
       <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="../../">Informatico.ai</a> · <a href="../../engineering/" data-en="Engineering" data-es="Ingeniería">Engineering</a> · <a href="../../architecture/" data-en="Architecture" data-es="Arquitectura">Architecture</a> · <a href="../../physics/" data-en="Physics" data-es="Física">Physics</a> · <a href="../../math/" data-en="Mathematics" data-es="Matemáticas">Mathematics</a> · <a href="../../latest/" data-en="Latest" data-es="Lo nuevo">Latest</a> · <a href="../../bounties/" data-en="Bounties" data-es="Retos">Bounties</a> · <a href="../../toolchain/" data-en="Toolbox" data-es="Herramientas">Toolbox</a> · <a href="../../timegravity/" data-en="Time &amp; Gravity" data-es="Tiempo y Gravedad">Time &amp; Gravity</a> · <a href="../../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Essays across scales</a> · <a href="../../atlas/" data-en="Frontier Atlas" data-es="Atlas de Fronteras">Frontier Atlas</a> · <a href="../../about/" data-en="About" data-es="Acerca de">About</a> · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice.</p>

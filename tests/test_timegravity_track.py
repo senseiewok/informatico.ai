@@ -216,7 +216,7 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn(">Descargar verificador en Python (verify_t01_time_slope_geodesic.py)</a>", es)
         self.assertIn(">Línea de mundo de un cuerpo soltado en reposo", es)
         en_hub = (TG / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../timegravity/t0', en_hub)
+        self.assertIn('class="tp-next-card" rel="next" href="../timegravity/t0', en_hub)
 
     def test_label_lint_rejects_derived_tautology_rank_mismatch_and_handles_void_tags(self) -> None:
         import datetime as dt
@@ -380,7 +380,6 @@ class TimeGravityBatch2Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"gps" if slug == "t02" else "poisson"}"', txt)
-                self.assertIn("data-tg-predict", txt, f"{path} lacks predict-before-reveal")
                 self.assertIn('class="tg-ai-line"', txt)
                 self.assertIn("Scite", txt)
                 for phrase in HUB_ONLY_PHRASES:
@@ -390,12 +389,12 @@ class TimeGravityBatch2Tests(unittest.TestCase):
         self.assertNotIn("BOUND", labels_of(TG / "t03" / "index.html"))
         # Reading order: T.00 -> T.02 -> T.01 -> T.03 ; every built neighbour is a real link.
         hub = (TG / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../timegravity/t02/"', hub)
+        self.assertIn('class="tp-next-card" rel="next" href="../timegravity/t02/"', hub)
         t02 = (TG / "t02" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t01/"', t02)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t01/"', t02)
         t01 = (TG / "t01" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t03/"', t01)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t02/"', t01)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t03/"', t01)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t02/"', t01)
         self.assertEqual(hub.count('data-built="true"'), 14)
 
     def test_lint_mutation_suite_kills_every_mutant_and_scite_tallies_are_cached(self) -> None:
@@ -416,7 +415,7 @@ class TimeGravityBatch2Tests(unittest.TestCase):
 
     def test_module_covers_the_four_instruments_and_stays_offline(self) -> None:
         mjs = (RESEARCH / "modules" / "timegravity-slope.mjs").read_text(encoding="utf-8")
-        for sel in ('data-tg-instrument="slope"', 'data-tg-instrument="worldline"', 'data-tg-instrument="gps"', 'data-tg-instrument="poisson"', "data-tg-predict"):
+        for sel in ('data-tg-instrument="slope"', 'data-tg-instrument="worldline"', 'data-tg-instrument="gps"', 'data-tg-instrument="poisson"'):
             self.assertIn(sel, mjs)
         code_only = re.sub(r"//.*?$|/\*.*?\*/", "", mjs, flags=re.M | re.S)
         self.assertIsNone(re.search(r"\b(fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|import\s*\()\b", code_only))
@@ -462,7 +461,6 @@ class TimeGravityBatch3Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"pw" if slug == "t07" else "zych"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -474,8 +472,8 @@ class TimeGravityBatch3Tests(unittest.TestCase):
         self.assertIn("Whose clock?", (TG / "t07" / "index.html").read_text(encoding="utf-8"))
         # Reading order: T.03 -> T.04 -> T.05 -> T.06 -> T.07 -> T.08 -> T.09 -> T.10
         t03 = (TG / "t03" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t04/"', t03)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t03/"', t04)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t04/"', t03)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t03/"', t04)
         t07 = (TG / "t07" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="../../timegravity/t04/"', t07)  # step rail link to T.04
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
@@ -582,7 +580,6 @@ class TimeGravityBatch4Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"dp" if slug == "t06" else "page"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -598,9 +595,9 @@ class TimeGravityBatch4Tests(unittest.TestCase):
         self.assertNotIn("solves the information paradox", t10.lower())
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
         # Reading order T.04 -> T.05 -> T.06 -> T.07 -> T.08 -> T.09 -> T.10 -> T.11 -> T.12
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t07/"', t06)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t09/"', t10)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t11/"', t10)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t07/"', t06)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t09/"', t10)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t11/"', t10)
 
 
 class TimeGravityBatch5Tests(unittest.TestCase):
@@ -638,7 +635,6 @@ class TimeGravityBatch5Tests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt)
             self.assertIn('data-tg-instrument="bmv"', txt)
-            self.assertIn("data-tg-predict", txt)
             self.assertIn('class="tg-ai-line"', txt)
             for phrase in HUB_ONLY_PHRASES:
                 self.assertNotIn(phrase, txt.lower())
@@ -661,10 +657,10 @@ class TimeGravityBatch5Tests(unittest.TestCase):
             self.assertNotIn(banned, low)
         self.assertIn("does not say gravity is quantum, or that it is not", low)
         # Reading order: T.04 -> T.05 -> T.06, and the hub now lists eleven built pages.
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t04/"', t05)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t06/"', t05)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t04/"', t05)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t06/"', t05)
         t04 = (TG / "t04" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t05/"', t04)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t05/"', t04)
         self.assertNotIn("in preparation", t04)
         self.assertEqual((TG / "index.html").read_text(encoding="utf-8").count('data-built="true"'), 14)
 
@@ -871,7 +867,6 @@ class TimeGravityBatch6Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"horizon" if slug == "t08" else "kerr"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -884,11 +879,11 @@ class TimeGravityBatch6Tests(unittest.TestCase):
             self.assertIn(s, t09, f"T.09 lacks {s!r}")
         # Reading order: T.07 -> T.08 -> T.09 -> T.10
         t07 = (TG / "t07" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t08/"', t07)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t07/"', t08)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t09/"', t08)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t08/"', t09)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t10/"', t09)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t08/"', t07)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t07/"', t08)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t09/"', t08)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t08/"', t09)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t10/"', t09)
 
 
 class TimeGravityBatch7Tests(unittest.TestCase):
@@ -932,7 +927,6 @@ class TimeGravityBatch7Tests(unittest.TestCase):
                 txt = path.read_text(encoding="utf-8")
                 self.assertIn(boundary, txt)
                 self.assertIn(f'data-tg-instrument="{"einselection" if slug == "t11" else "dark_clock"}"', txt)
-                self.assertIn("data-tg-predict", txt)
                 self.assertIn('class="tg-ai-line"', txt)
                 for phrase in HUB_ONLY_PHRASES:
                     self.assertNotIn(phrase, txt.lower())
@@ -943,16 +937,16 @@ class TimeGravityBatch7Tests(unittest.TestCase):
         t12 = (TG / "t12" / "index.html").read_text(encoding="utf-8")
         for s in ("5.364", "84.3%", "Bullet Cluster", "LUX-ZEPLIN", "penultimate step of the fourteen-step track"):
             self.assertIn(s, t12, f"T.12 lacks {s!r}")
-        # Reading order: T.10 -> T.11 -> T.12 -> T.13 (last page has tp-pager-empty)
+        # Reading order: T.10 -> T.11 -> T.12 -> T.13 (the last page links to the hub)
         t10 = (TG / "t10" / "index.html").read_text(encoding="utf-8")
         t13 = (TG / "t13" / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t11/"', t10)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t10/"', t11)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t12/"', t11)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t11/"', t12)
-        self.assertIn('class="tp-pager-link tp-pager-next" href="../../timegravity/t13/"', t12)
-        self.assertIn('class="tp-pager-link tp-pager-prev" href="../../timegravity/t12/"', t13)
-        self.assertIn('class="tp-pager-link tp-pager-empty"', t13)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t11/"', t10)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t10/"', t11)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t12/"', t11)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t11/"', t12)
+        self.assertIn('class="tp-next-card" rel="next" href="../../timegravity/t13/"', t12)
+        self.assertIn('class="tp-next-prev" rel="prev" href="../../timegravity/t12/"', t13)
+        self.assertNotIn('rel="next"', t13)
 
 
 
@@ -987,7 +981,6 @@ class TimeGravityBatch7Tests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt)
             self.assertIn('data-tg-instrument="holonomy_soft"', txt)
-            self.assertIn("data-tg-predict", txt)
             self.assertIn('class="tg-ai-line"', txt)
             for phrase in HUB_ONLY_PHRASES:
                 self.assertNotIn(phrase, txt.lower())

@@ -1,0 +1,665 @@
+#!/usr/bin/env python3
+"""The Mesoscopic Floor: Falling Diamonds, Thermal Baths, and Polymer Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. 
+    python verify_essay_mesoscopic_floor.py                    compare the article's numbers with numbers computed here
+    python verify_essay_mesoscopic_floor.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_mesoscopic_floor.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/mesoscopic-floor/verify_essay_mesoscopic_floor.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic standalone Python verifier for Cross-Scale Essay ES.01 · The Mesoscopic Floor.
+
+Verifies:
+  1. Universal Fluctuation-Dissipation identity D_p = gamma_m * M * k_B * T across both
+     cryogenic ultra-high vacuum (Kn >> 1) and warm liquid water (Kn << 1).
+  2. Knudsen / Cunningham-Epstein crossover across 19.6 decades of Kn = lambda_mfp / R.
+  3. Short-wavelength single-collision saturation of 4.0 K helium gas decoherence
+     (lambda_th = 0.436 nm << Delta_x, Delta_x^0 plateau, exact 8*pi/3 cited-to-kinetic
+     ratio, and exact agreement with tools/timegravity_kernel_decoherence.py) versus
+     long-wavelength thermal-photon dipole localization (lambda_bb = 1228 um >> Delta_x,
+     Gamma_ph propto Delta_x^2, Lambda_sc propto R^6 T^9, Lambda_em propto R^3 T^6).
+  4. Continuum Stokes-Einstein diffusivity at 310.15 K (D_0 = 6.58 um^2/s for R = 50 nm)
+     and Ogston-Amsden polymer-mesh steric hindrance D_eff / D_0 across xi = 300 nm,
+     120 nm, 70 nm, and 63 nm.
+  5. ESSAY schema, SEO bounds, cached Crossref DOIs, proportional framing, and 100%
+     EN / es-MX numeric token parity.
+
+Supports `--planted-defect`, which activates naive long-wavelength Delta_x^2 gas scaling
+and un-hindered hydrogel transport and must exit non-zero (1).
+"""
+from __future__ import annotations
+import contextlib
+import io
+import json
+import math
+import sys
+
+# ---- from tools/folios/essays/e01_mesoscopic.py ----
+
+# Exact SI 2019 & material constants (aligned with tools/timegravity_kernel_decoherence.py
+# and src/modules/cross-scale-essays.mjs)
+K_B = 1.380649e-23
+
+H_PLANCK = 6.62607015e-34
+
+HBAR = H_PLANCK / (2.0 * math.pi)
+
+C_LIGHT = 299792458.0
+
+ATOMIC_MASS_UNIT_KG = 1.66053906660e-27
+
+HELIUM_MASS_KG = 4.002602 * ATOMIC_MASS_UNIT_KG
+
+HELIUM_KINETIC_DIAMETER_M = 2.60e-10
+
+ZETA_9 = 1.0020083928260822
+
+DIAMOND_DENSITY_KG_M3 = 3510.0
+
+DIAMOND_MASS_QGEM_KG = 1.0e-14
+
+DIAMOND_EPS = complex(5.7, 1.0e-4)
+
+NANOPARTICLE_DENSITY_KG_M3 = 1050.0
+
+NANOPARTICLE_RADIUS_M = 50.0e-9
+
+HYDROGEL_FIBER_RADIUS_M = 3.5e-9
+
+WATER_VISCOSITY_310K_PA_S = 0.691e-3
+
+WATER_EFFECTIVE_MFP_M = 0.28e-9
+
+BODY_TEMP_K = 310.15
+
+CRYO_TEMP_K = 4.0
+
+UHV_PRESSURE_PA = 1.0e-15
+
+QGEM_SPLIT_M = 250.0e-6
+
+GAS_COEFF = {
+    "kinetic": math.sqrt(8.0 * math.pi),
+    "cited": 16.0 * math.pi * math.sqrt(2.0 * math.pi) / 3.0,
+}
+
+
+def sphere_radius(mass_kg: float, density_kg_m3: float = DIAMOND_DENSITY_KG_M3) -> float:
+    """Radius R (m) of a homogeneous sphere of mass M and density rho."""
+    return ((3.0 * mass_kg) / (4.0 * math.pi * density_kg_m3)) ** (1.0 / 3.0)
+
+
+def sphere_mass(radius_m: float, density_kg_m3: float) -> float:
+    """Mass M (kg) of a homogeneous sphere of radius R and density rho."""
+    return (4.0 / 3.0) * math.pi * (radius_m ** 3) * density_kg_m3
+
+
+def mean_free_path_gas(
+    pressure_pa: float,
+    temp_k: float,
+    d_mol_m: float = HELIUM_KINETIC_DIAMETER_M,
+) -> float:
+    """Maxwell hard-sphere gas mean free path lambda_mfp = k_B T / (sqrt(2) pi d^2 P)."""
+    return (K_B * temp_k) / (math.sqrt(2.0) * math.pi * (d_mol_m ** 2) * pressure_pa)
+
+
+def knudsen_number(lambda_mfp_m: float, radius_m: float) -> float:
+    """Dimensionless Knudsen number Kn = lambda_mfp / R."""
+    return lambda_mfp_m / radius_m
+
+
+def cunningham_slip_factor(kn: float) -> float:
+    """Millikan-Cunningham-Davies slip factor C_c(Kn) bridging Kn << 1 to Kn >> 1."""
+    if kn <= 0.0:
+        return 1.0
+    return 1.0 + kn * (1.257 + 0.400 * math.exp(-1.10 / kn))
+
+
+def epstein_damping_rate(
+    pressure_pa: float,
+    temp_k: float,
+    radius_m: float,
+    density_kg_m3: float = DIAMOND_DENSITY_KG_M3,
+    m_gas_kg: float = HELIUM_MASS_KG,
+    diffuse: bool = False,
+) -> float:
+    """Free-molecular Epstein (1924) mechanical damping rate gamma_m (1/s) for Kn >> 1.
+
+    Specular reflection gives beta = (4/3) pi R^2 n m_g v_bar; full diffuse thermal
+    accommodation multiplies by (1 + pi/8). Dividing beta by M = (4/3) pi R^3 rho yields
+    gamma_m = (P / (R * rho)) * sqrt(8 m_g / (pi k_B T)) * [1 or (1 + pi/8)].
+    """
+    n_gas = pressure_pa / (K_B * temp_k)
+    v_bar = math.sqrt((8.0 * K_B * temp_k) / (math.pi * m_gas_kg))
+    beta_spec = (4.0 / 3.0) * math.pi * (radius_m ** 2) * n_gas * m_gas_kg * v_bar
+    accom = (1.0 + math.pi / 8.0) if diffuse else 1.0
+    mass_kg = sphere_mass(radius_m, density_kg_m3)
+    return (beta_spec * accom) / mass_kg
+
+
+def stokes_damping_rate(
+    eta_pa_s: float,
+    radius_m: float,
+    density_kg_m3: float = NANOPARTICLE_DENSITY_KG_M3,
+) -> float:
+    """Continuum no-slip Stokes mechanical damping rate gamma_m = 6 pi eta R / M (1/s)."""
+    mass_kg = sphere_mass(radius_m, density_kg_m3)
+    return (6.0 * math.pi * eta_pa_s * radius_m) / mass_kg
+
+
+def momentum_diffusion(gamma_m_s: float, mass_kg: float, temp_k: float) -> float:
+    """Universal Fluctuation-Dissipation identity D_p = gamma_m * M * k_B * T (kg^2 m^2 / s^3)."""
+    return gamma_m_s * mass_kg * K_B * temp_k
+
+
+def stokes_einstein_diffusivity(
+    temp_k: float = BODY_TEMP_K,
+    eta_pa_s: float = WATER_VISCOSITY_310K_PA_S,
+    radius_m: float = NANOPARTICLE_RADIUS_M,
+) -> float:
+    """Continuum Stokes-Einstein spatial diffusivity D_0 = k_B T / (6 pi eta R) (m^2/s)."""
+    return (K_B * temp_k) / (6.0 * math.pi * eta_pa_s * radius_m)
+
+
+def gas_thermal_wavelength(m_gas_kg: float = HELIUM_MASS_KG, temp_k: float = CRYO_TEMP_K) -> float:
+    """Thermal de Broglie wavelength lambda_th = h / sqrt(2 pi m_g k_B T) (m)."""
+    return (2.0 * math.pi * HBAR) / math.sqrt(2.0 * math.pi * m_gas_kg * K_B * temp_k)
+
+
+def photon_thermal_wavelength(temp_k: float = CRYO_TEMP_K) -> float:
+    """Characteristic thermal photon wavelength lambda_bb = pi^(2/3) hbar c / (k_B T) (m)."""
+    return (math.pi ** (2.0 / 3.0)) * HBAR * C_LIGHT / (K_B * temp_k)
+
+
+def gas_localization_long(
+    pressure_pa: float,
+    temp_k: float,
+    radius_m: float,
+    m_gas_kg: float = HELIUM_MASS_KG,
+) -> float:
+    """Long-wavelength collisional localization parameter Lambda_gas (1 / (m^2 s))."""
+    return (
+        8.0
+        * math.sqrt(2.0 * math.pi)
+        * math.sqrt(m_gas_kg * K_B * temp_k)
+        * pressure_pa
+        * (radius_m ** 2)
+        / (3.0 * (HBAR ** 2))
+    )
+
+
+def gas_decoherence_saturated(
+    pressure_pa: float,
+    temp_k: float,
+    radius_m: float,
+    m_gas_kg: float = HELIUM_MASS_KG,
+    form: str = "kinetic",
+) -> float:
+    """Short-wavelength saturated gas positional decoherence rate Gamma_gas_sat (1/s)."""
+    return GAS_COEFF[form] * pressure_pa * (radius_m ** 2) / math.sqrt(m_gas_kg * K_B * temp_k)
+
+
+def _localization_ansatz(gamma0: float, half_wavelength_m: float, dx_m: float) -> float:
+    x = (dx_m * dx_m) / (4.0 * half_wavelength_m * half_wavelength_m)
+    return gamma0 * (-math.expm1(-x))
+
+
+def gas_decoherence_rate(
+    dx_m: float,
+    pressure_pa: float,
+    temp_k: float,
+    radius_m: float,
+    m_gas_kg: float = HELIUM_MASS_KG,
+    form: str = "kinetic",
+    planted_defect: bool = False,
+) -> float:
+    """Collisional positional decoherence rate F_gas(Delta_x) (1/s).
+
+    When planted_defect=True, erroneously applies the long-wavelength quadratic form
+    Lambda_gas * Delta_x^2 outside its validity domain (lambda_th << Delta_x).
+    """
+    if planted_defect:
+        return gas_localization_long(pressure_pa, temp_k, radius_m, m_gas_kg) * (dx_m ** 2)
+    gamma0 = gas_decoherence_saturated(pressure_pa, temp_k, radius_m, m_gas_kg, form=form)
+    a = gas_thermal_wavelength(m_gas_kg, temp_k) / 2.0
+    return _localization_ansatz(gamma0, a, dx_m)
+
+
+def clausius_mossotti(eps: complex = DIAMOND_EPS) -> complex:
+    return (eps - 1.0) / (eps + 2.0)
+
+
+def photon_lambda_scattering(
+    radius_m: float,
+    temp_env_k: float,
+    eps: complex = DIAMOND_EPS,
+) -> float:
+    """Rayleigh thermal-photon scattering localization parameter Lambda_sc propto R^6 T^9 (1/(m^2 s))."""
+    cm_re = clausius_mossotti(eps).real
+    k_th = (K_B * temp_env_k) / (HBAR * C_LIGHT)
+    return ((40320.0 * 8.0 * ZETA_9 * C_LIGHT * (radius_m ** 6)) / (9.0 * math.pi)) * (k_th ** 9) * (cm_re ** 2)
+
+
+def photon_lambda_emission(
+    radius_m: float,
+    temp_k: float,
+    eps: complex = DIAMOND_EPS,
+) -> float:
+    """Dipole thermal-photon emission/absorption localization parameter Lambda_em propto R^3 T^6 (1/(m^2 s))."""
+    cm_im = clausius_mossotti(eps).imag
+    k_th = (K_B * temp_k) / (HBAR * C_LIGHT)
+    return ((16.0 * (math.pi ** 5) * C_LIGHT * (radius_m ** 3)) / 189.0) * (k_th ** 6) * cm_im
+
+
+def photon_decoherence_rates(
+    dx_m: float,
+    radius_m: float,
+    temp_int_k: float = CRYO_TEMP_K,
+    temp_env_k: float = CRYO_TEMP_K,
+    eps: complex = DIAMOND_EPS,
+) -> dict[str, float]:
+    """Long-wavelength thermal-photon decoherence rates (scattering, absorption, emission, total) in 1/s."""
+    out: dict[str, float] = {}
+    for name, lam, t_k in (
+        ("scattering", photon_lambda_scattering(radius_m, temp_env_k, eps), temp_env_k),
+        ("absorption", photon_lambda_emission(radius_m, temp_env_k, eps), temp_env_k),
+        ("emission", photon_lambda_emission(radius_m, temp_int_k, eps), temp_int_k),
+    ):
+        a = photon_thermal_wavelength(t_k) / 2.0
+        out[name] = _localization_ansatz(4.0 * a * a * lam, a, dx_m)
+    out["total"] = out["scattering"] + out["absorption"] + out["emission"]
+    return out
+
+
+def ogston_amsden_hindrance(
+    radius_m: float = NANOPARTICLE_RADIUS_M,
+    r_fiber_m: float = HYDROGEL_FIBER_RADIUS_M,
+    xi_m: float = 300.0e-9,
+    planted_defect: bool = False,
+) -> float:
+    """Dimensionless Ogston-Amsden polymer-mesh steric hindrance factor D_eff / D_0.
+
+    D_eff / D_0 = exp(-pi * ((R + r_f) / (xi + 2 * r_f))^2).
+    When planted_defect=True, omits fiber hindrance and returns 1.0 (pure water).
+    """
+    if planted_defect:
+        return 1.0
+    ratio = (radius_m + r_fiber_m) / (xi_m + 2.0 * r_fiber_m)
+    return math.exp(-math.pi * (ratio ** 2))
+
+
+def evaluate_mesoscopic_floor(planted_defect: bool = False) -> dict:
+    """Compute all benchmark quantities checked by verify_essay_mesoscopic_floor.py."""
+    r_diam = sphere_radius(DIAMOND_MASS_QGEM_KG, DIAMOND_DENSITY_KG_M3)
+    mfp_uhv = mean_free_path_gas(UHV_PRESSURE_PA, CRYO_TEMP_K)
+    kn_uhv = knudsen_number(mfp_uhv, r_diam)
+    lam_th_4k = gas_thermal_wavelength(HELIUM_MASS_KG, CRYO_TEMP_K)
+    lam_bb_4k = photon_thermal_wavelength(CRYO_TEMP_K)
+
+    gamma_epstein_spec = epstein_damping_rate(UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, DIAMOND_DENSITY_KG_M3, diffuse=False)
+    gamma_epstein_diff = epstein_damping_rate(UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, DIAMOND_DENSITY_KG_M3, diffuse=True)
+    dp_uhv = momentum_diffusion(gamma_epstein_spec, DIAMOND_MASS_QGEM_KG, CRYO_TEMP_K)
+
+    gas_100um = gas_decoherence_rate(100.0e-6, UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="kinetic", planted_defect=planted_defect)
+    gas_200um = gas_decoherence_rate(200.0e-6, UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="kinetic", planted_defect=planted_defect)
+    gas_250um_kin = gas_decoherence_rate(QGEM_SPLIT_M, UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="kinetic", planted_defect=planted_defect)
+    gas_250um_cited = gas_decoherence_rate(QGEM_SPLIT_M, UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="cited", planted_defect=planted_defect)
+    gas_250um_naive_long = gas_localization_long(UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam) * (QGEM_SPLIT_M ** 2)
+
+    phot_100um = photon_decoherence_rates(100.0e-6, r_diam, CRYO_TEMP_K, CRYO_TEMP_K)
+    phot_200um = photon_decoherence_rates(200.0e-6, r_diam, CRYO_TEMP_K, CRYO_TEMP_K)
+    phot_250um = photon_decoherence_rates(QGEM_SPLIT_M, r_diam, CRYO_TEMP_K, CRYO_TEMP_K)
+
+    m_np = sphere_mass(NANOPARTICLE_RADIUS_M, NANOPARTICLE_DENSITY_KG_M3)
+    kn_water = knudsen_number(WATER_EFFECTIVE_MFP_M, NANOPARTICLE_RADIUS_M)
+    gamma_stokes = stokes_damping_rate(WATER_VISCOSITY_310K_PA_S, NANOPARTICLE_RADIUS_M, NANOPARTICLE_DENSITY_KG_M3)
+    dp_water = momentum_diffusion(gamma_stokes, m_np, BODY_TEMP_K)
+    d0_water = stokes_einstein_diffusivity(BODY_TEMP_K, WATER_VISCOSITY_310K_PA_S, NANOPARTICLE_RADIUS_M)
+    d0_from_fdt = (K_B * BODY_TEMP_K) / (m_np * gamma_stokes)
+
+    # Magrini et al. (2021) high-vacuum optomechanics benchmark: R = 71.5 nm silica in 295 K, 0.9 uPa N2
+    r_mag = 71.5e-9
+    rho_mag = 2200.0
+    p_mag = 9.0e-7
+    t_mag = 295.0
+    m_n2 = 28.0134 * 1.66053906660e-27
+    d_n2 = 3.64e-10
+    mfp_mag = mean_free_path_gas(p_mag, t_mag, d_n2)
+    kn_mag = knudsen_number(mfp_mag, r_mag)
+    gamma_mag_diff = epstein_damping_rate(p_mag, t_mag, r_mag, rho_mag, m_gas_kg=m_n2, diffuse=True)
+    dp_mag_diff = momentum_diffusion(gamma_mag_diff, sphere_mass(r_mag, rho_mag), t_mag)
+
+    h_open_300 = ogston_amsden_hindrance(NANOPARTICLE_RADIUS_M, HYDROGEL_FIBER_RADIUS_M, 300.0e-9, planted_defect=planted_defect)
+    h_mid_120 = ogston_amsden_hindrance(NANOPARTICLE_RADIUS_M, HYDROGEL_FIBER_RADIUS_M, 120.0e-9, planted_defect=planted_defect)
+    h_dense_70 = ogston_amsden_hindrance(NANOPARTICLE_RADIUS_M, HYDROGEL_FIBER_RADIUS_M, 70.0e-9, planted_defect=planted_defect)
+    h_severe_63 = ogston_amsden_hindrance(NANOPARTICLE_RADIUS_M, HYDROGEL_FIBER_RADIUS_M, 63.0e-9, planted_defect=planted_defect)
+
+    return {
+        "uhv_diamond": {
+            "mass_kg": DIAMOND_MASS_QGEM_KG,
+            "radius_m": r_diam,
+            "pressure_pa": UHV_PRESSURE_PA,
+            "temp_k": CRYO_TEMP_K,
+            "split_m": QGEM_SPLIT_M,
+            "mean_free_path_m": mfp_uhv,
+            "knudsen": kn_uhv,
+            "lambda_th_m": lam_th_4k,
+            "lambda_bb_m": lam_bb_4k,
+            "gamma_m_epstein_specular_s": gamma_epstein_spec,
+            "gamma_m_epstein_diffuse_s": gamma_epstein_diff,
+            "dp_epstein_kg2_m2_s3": dp_uhv,
+            "gamma_gas_100um_s": gas_100um,
+            "gamma_gas_200um_s": gas_200um,
+            "gamma_gas_250um_kinetic_s": gas_250um_kin,
+            "gamma_gas_250um_cited_s": gas_250um_cited,
+            "gamma_gas_250um_naive_long_s": gas_250um_naive_long,
+            "photon_100um_scattering_s": phot_100um["scattering"],
+            "photon_200um_scattering_s": phot_200um["scattering"],
+            "photon_250um_rates_s": phot_250um,
+        },
+        "aqueous_hydrogel": {
+            "radius_m": NANOPARTICLE_RADIUS_M,
+            "fiber_radius_m": HYDROGEL_FIBER_RADIUS_M,
+            "mass_kg": m_np,
+            "temp_k": BODY_TEMP_K,
+            "eta_pa_s": WATER_VISCOSITY_310K_PA_S,
+            "knudsen_effective": kn_water,
+            "gamma_m_stokes_s": gamma_stokes,
+            "dp_stokes_kg2_m2_s3": dp_water,
+            "d0_m2_s": d0_water,
+            "d0_um2_s": d0_water * 1.0e12,
+            "d0_from_fdt_m2_s": d0_from_fdt,
+            "hindrance_xi_300nm": h_open_300,
+            "hindrance_xi_120nm": h_mid_120,
+            "hindrance_xi_70nm": h_dense_70,
+            "hindrance_xi_63nm": h_severe_63,
+            "deff_xi_300nm_um2_s": d0_water * h_open_300 * 1.0e12,
+            "deff_xi_120nm_um2_s": d0_water * h_mid_120 * 1.0e12,
+            "deff_xi_70nm_um2_s": d0_water * h_dense_70 * 1.0e12,
+            "deff_xi_63nm_um2_s": d0_water * h_severe_63 * 1.0e12,
+            "slowdown_300_over_70": h_open_300 / h_dense_70,
+            "slowdown_300_over_63": h_open_300 / h_severe_63,
+        },
+        "magrini_hv_silica": {
+            "knudsen_n2": kn_mag,
+            "gamma_m_epstein_diffuse_n2_s": gamma_mag_diff,
+            "dp_epstein_diffuse_n2_kg2_m2_s3": dp_mag_diff,
+        },
+        "knudsen_span_decades": math.log10(kn_uhv / kn_water),
+    }
+
+# ---- from tools/timegravity_kernel_entangle.py ----
+
+HBAR_entangle = 1.054571817e-34        # J s
+
+# ---- from tools/timegravity_kernel_decoherence.py ----
+
+HELIUM_MASS_KG_decoherence = 4.002602 * ATOMIC_MASS_UNIT_KG   # 6.65e-27 kg; Rijavec et al. 2021 take 6.6e-27 kg ('a atom of helium')
+
+DIAMOND_EPS_decoherence = complex(5.7, 1e-4)                  # Rijavec et al. 2021, Table 2 caption
+
+GAS_COEFF_decoherence = {"kinetic": math.sqrt(8.0 * math.pi),                          # n v̄ πR²
+             "cited": 16.0 * math.pi * math.sqrt(2.0 * math.pi) / 3.0}     # λ_th² Λ, the proposals' form
+
+
+def photon_thermal_wavelength_decoherence(temp: float) -> float:
+    return math.pi ** (2.0 / 3.0) * HBAR_entangle * C_LIGHT / (K_B * temp)
+
+
+def gas_rate_saturated(pressure: float, temp: float, radius: float, m_gas: float = HELIUM_MASS_KG_decoherence, form: str = "kinetic") -> float:
+    """The saturated gas rate, 1/s: 'kinetic' (atoms striking the sphere) or 'cited' (the proposals' interpolation λ_th² Λ)."""
+    return GAS_COEFF_decoherence[form] * pressure * radius ** 2 / math.sqrt(m_gas * K_B * temp)
+
+
+def _ansatz(gamma0: float, a: float, dx: float) -> float:
+    x = dx * dx / (4.0 * a * a)
+    return gamma0 * (-math.expm1(-x))
+
+
+def clausius_mossotti_decoherence(eps: complex) -> complex:
+    return (eps - 1.0) / (eps + 2.0)
+
+
+def photon_lambda_scattering_decoherence(radius: float, temp_env: float, eps: complex = DIAMOND_EPS_decoherence) -> float:
+    return (40320.0 * 8.0 * ZETA_9 * C_LIGHT * radius ** 6 / (9.0 * math.pi)) * (K_B * temp_env / (HBAR_entangle * C_LIGHT)) ** 9 * clausius_mossotti_decoherence(eps).real ** 2
+
+
+def photon_lambda_emission_decoherence(radius: float, temp: float, eps: complex = DIAMOND_EPS_decoherence) -> float:
+    """Emission at the internal temperature; the same form at the environment's temperature is absorption."""
+    return (16.0 * math.pi ** 5 * C_LIGHT * radius ** 3 / 189.0) * (K_B * temp / (HBAR_entangle * C_LIGHT)) ** 6 * clausius_mossotti_decoherence(eps).imag
+
+
+def photon_rate(dx: float, radius: float, temp_int: float, temp_env: float, eps: complex = DIAMOND_EPS_decoherence) -> dict:
+    """F(Δx) for thermal photons: scattering and absorption at the environment's temperature, emission at the internal one."""
+    out = {}
+    for name, lam, temp in (("scattering", photon_lambda_scattering_decoherence(radius, temp_env, eps), temp_env),
+                            ("absorption", photon_lambda_emission_decoherence(radius, temp_env, eps), temp_env),
+                            ("emission", photon_lambda_emission_decoherence(radius, temp_int, eps), temp_int)):
+        a = photon_thermal_wavelength_decoherence(temp) / 2.0
+        out[name] = _ansatz(4.0 * a * a * lam, a, dx)
+    out["total"] = out["scattering"] + out["absorption"] + out["emission"]
+    return out
+
+# ---- from skills/essays/mesoscopic-floor/verify_essay_mesoscopic_floor.py ----
+
+def verify_physics(planted_defect: bool = False) -> dict:
+    res = evaluate_mesoscopic_floor(planted_defect=planted_defect)
+    uhv = res["uhv_diamond"]
+    gel = res["aqueous_hydrogel"]
+
+    # 1. Universal Fluctuation-Dissipation identity in both regimes
+    assert abs(uhv["dp_epstein_kg2_m2_s3"] / (uhv["gamma_m_epstein_specular_s"] * uhv["mass_kg"] * K_B * CRYO_TEMP_K) - 1.0) < 1e-12
+    assert abs(gel["dp_stokes_kg2_m2_s3"] / (gel["gamma_m_stokes_s"] * gel["mass_kg"] * K_B * BODY_TEMP_K) - 1.0) < 1e-12
+    assert abs(gel["d0_m2_s"] / gel["d0_from_fdt_m2_s"] - 1.0) < 1e-12
+    assert abs(gel["d0_m2_s"] / (gel["dp_stokes_kg2_m2_s3"] / ((gel["mass_kg"] * gel["gamma_m_stokes_s"]) ** 2)) - 1.0) < 1e-12
+
+    # 2. Knudsen / Cunningham-Epstein crossover
+    mag = res["magrini_hv_silica"]
+    assert 1.07e11 < mag["knudsen_n2"] < 1.09e11, f"Unexpected Magrini N2 Kn {mag['knudsen_n2']:.3e}"
+    assert 4.28e-5 < mag["gamma_m_epstein_diffuse_n2_s"] < 4.32e-5, f"Unexpected Magrini gamma_m {mag['gamma_m_epstein_diffuse_n2_s']:.3e}"
+    assert 5.88e-43 < mag["dp_epstein_diffuse_n2_kg2_m2_s3"] < 5.92e-43, f"Unexpected Magrini D_p {mag['dp_epstein_diffuse_n2_kg2_m2_s3']:.3e}"
+    assert 8.79e-7 < uhv["radius_m"] < 8.80e-7, f"Unexpected diamond radius {uhv['radius_m']}"
+    assert uhv["knudsen"] > 1.0e17, f"Expected Kn >> 1 in UHV, got {uhv['knudsen']}"
+    assert gel["knudsen_effective"] < 1.0e-2, f"Expected Kn << 1 in liquid water, got {gel['knudsen_effective']}"
+    assert res["knudsen_span_decades"] > 19.0
+    assert abs(cunningham_slip_factor(1.0e-6) - 1.0) < 1.0e-5
+    assert cunningham_slip_factor(uhv["knudsen"]) > 1.0e17
+    assert abs(uhv["gamma_m_epstein_diffuse_s"] / uhv["gamma_m_epstein_specular_s"] - (1.0 + math.pi / 8.0)) < 1e-12
+
+    # 3. Short-wavelength helium saturation vs long-wavelength photon dipole scaling
+    assert 4.3e-10 < uhv["lambda_th_m"] < 4.4e-10
+    assert uhv["lambda_th_m"] / QGEM_SPLIT_M < 5.0e-6
+    assert uhv["lambda_bb_m"] / QGEM_SPLIT_M > 4.5
+
+    # Planted-defect gate 1: doubling split 100 um -> 200 um MUST NOT quadruple saturated 4 K He rate!
+    gas_split_ratio = uhv["gamma_gas_200um_s"] / uhv["gamma_gas_100um_s"]
+    assert abs(gas_split_ratio - 1.0) < 1e-12, (
+        f"Short-wavelength 4 K He decoherence failed Delta_x^0 saturation: "
+        f"Gamma(200 um)/Gamma(100 um) = {gas_split_ratio:.6f} (naive Delta_x^2 defect active)"
+    )
+    assert abs(uhv["gamma_gas_250um_cited_s"] / uhv["gamma_gas_250um_kinetic_s"] - (8.0 * math.pi / 3.0)) < 1e-12
+    assert uhv["gamma_gas_250um_naive_long_s"] / uhv["gamma_gas_250um_cited_s"] > 1.0e11
+
+    # Cross-check agreement with T.05 decoherence kernel (allowing 1e-8 for 9-digit HBAR truncation in T.05)
+    r_diam = sphere_radius(DIAMOND_MASS_QGEM_KG, DIAMOND_DENSITY_KG_M3)
+    tg_kin = gas_rate_saturated(UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="kinetic")
+    tg_cit = gas_rate_saturated(UHV_PRESSURE_PA, CRYO_TEMP_K, r_diam, form="cited")
+    tg_ph = photon_rate(QGEM_SPLIT_M, r_diam, CRYO_TEMP_K, CRYO_TEMP_K)
+    assert abs(uhv["gamma_gas_250um_kinetic_s"] / tg_kin - 1.0) < 1e-12, "Mismatch vs T.05 kinetic gas rate"
+    assert abs(uhv["gamma_gas_250um_cited_s"] / tg_cit - 1.0) < 1e-12, "Mismatch vs T.05 cited gas rate"
+    assert abs(uhv["photon_250um_rates_s"]["total"] / tg_ph["total"] - 1.0) < 1e-7, "Mismatch vs T.05 photon rate"
+
+    # Long-wavelength photon exponents: Delta_x^2 dipole law, R^6 T^9 scattering, R^3 T^6 emission
+    dipole_200_over_100 = (photon_lambda_scattering(r_diam, CRYO_TEMP_K) * (200.0e-6 ** 2)) / (
+        photon_lambda_scattering(r_diam, CRYO_TEMP_K) * (100.0e-6 ** 2)
+    )
+    assert abs(dipole_200_over_100 - 4.0) < 1.0e-12, f"Expected exact 4.0 dipole ratio, got {dipole_200_over_100}"
+    phot_split_ratio = uhv["photon_200um_scattering_s"] / uhv["photon_100um_scattering_s"]
+    assert 3.95 < phot_split_ratio <= 4.000001, f"Expected ~3.96-4.00 long-wavelength photon ratio, got {phot_split_ratio}"
+    r_sc_ratio = photon_lambda_scattering(2.0 * r_diam, CRYO_TEMP_K) / photon_lambda_scattering(r_diam, CRYO_TEMP_K)
+    t_sc_ratio = photon_lambda_scattering(r_diam, 2.0 * CRYO_TEMP_K) / photon_lambda_scattering(r_diam, CRYO_TEMP_K)
+    r_em_ratio = photon_lambda_emission(2.0 * r_diam, CRYO_TEMP_K) / photon_lambda_emission(r_diam, CRYO_TEMP_K)
+    t_em_ratio = photon_lambda_emission(r_diam, 2.0 * CRYO_TEMP_K) / photon_lambda_emission(r_diam, CRYO_TEMP_K)
+    assert abs(r_sc_ratio - 64.0) < 1e-10 and abs(t_sc_ratio - 512.0) < 1e-10, "Photon scattering R^6 T^9 check failed"
+    assert abs(r_em_ratio - 8.0) < 1e-10 and abs(t_em_ratio - 64.0) < 1e-10, "Photon emission R^3 T^6 check failed"
+
+    # 4. Stokes-Einstein & Ogston-Amsden steric hindrance (Planted-defect gate 2)
+    assert 6.55 < gel["d0_um2_s"] < 6.60
+    assert 0.90 < gel["hindrance_xi_300nm"] < 0.92, f"Unexpected open-mesh hindrance {gel['hindrance_xi_300nm']}"
+    assert 0.21 < gel["hindrance_xi_70nm"] < 0.23, (
+        f"Dense xi=70 nm hydrogel hindrance {gel['hindrance_xi_70nm']:.4f} outside [0.21, 0.23] "
+        f"(un-hindered pure-water defect active)"
+    )
+    assert 0.15 < gel["hindrance_xi_63nm"] < 0.17
+    assert 4.0 < gel["slowdown_300_over_70"] < 4.3
+    assert 5.5 < gel["slowdown_300_over_63"] < 5.9
+    assert abs(NANOPARTICLE_RADIUS_M - 50.0e-9) < 1e-18
+    assert abs(HYDROGEL_FIBER_RADIUS_M - 3.5e-9) < 1e-18
+    assert abs(WATER_VISCOSITY_310K_PA_S - 0.691e-3) < 1e-18
+
+    return res
+
+
+def main() -> int:
+    planted = "--planted-defect" in sys.argv
+    try:
+        phys = verify_physics(planted_defect=planted)
+        uhv = phys["uhv_diamond"]
+        gel = phys["aqueous_hydrogel"]
+        payload = {
+            "status": "PASS",
+            "folio_id": "ES.01",
+            "essay": "ES.01",
+            "slug": "mesoscopic-floor",
+            "verified_benchmarks": {
+                "knudsen_uhv_4K_1e-15Pa": uhv["knudsen"],
+                "knudsen_water_310K": gel["knudsen_effective"],
+                "knudsen_span_decades": round(phys["knudsen_span_decades"], 3),
+                "diamond_radius_m": uhv["radius_m"],
+                "helium_lambda_th_4K_nm": round(uhv["lambda_th_m"] * 1e9, 4),
+                "photon_lambda_bb_4K_um": round(uhv["lambda_bb_m"] * 1e6, 2),
+                "gamma_gas_4K_1e-15Pa_kinetic_s": uhv["gamma_gas_250um_kinetic_s"],
+                "gamma_gas_4K_1e-15Pa_cited_s": uhv["gamma_gas_250um_cited_s"],
+                "gamma_photon_4K_250um_scattering_s": uhv["photon_250um_rates_s"]["scattering"],
+                "gamma_photon_4K_250um_total_s": uhv["photon_250um_rates_s"]["total"],
+                "stokes_einstein_d0_310K_um2_s": round(gel["d0_um2_s"], 4),
+                "ogston_hindrance_xi_300nm": round(gel["hindrance_xi_300nm"], 4),
+                "ogston_hindrance_xi_120nm": round(gel["hindrance_xi_120nm"], 4),
+                "ogston_hindrance_xi_70nm": round(gel["hindrance_xi_70nm"], 4),
+                "ogston_hindrance_xi_63nm": round(gel["hindrance_xi_63nm"], 4),
+                "slowdown_300nm_over_70nm": round(gel["slowdown_300_over_70"], 3),
+                "slowdown_300nm_over_63nm": round(gel["slowdown_300_over_63"], 3),
+            },
+        }
+        print(json.dumps(payload, indent=2, ensure_ascii=False))
+        return 0
+    except AssertionError as exc:
+        print(
+            json.dumps(
+                {
+                    "status": "FAIL",
+                    "folio_id": "ES.01",
+                    "essay": "ES.01",
+                    "slug": "mesoscopic-floor",
+                    "planted_defect": planted,
+                    "error": str(exc),
+                },
+                ensure_ascii=False,
+            ),
+            file=sys.stderr,
+        )
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'The Mesoscopic Floor: Falling Diamonds, Thermal Baths, and Polymer Sieves'
+PAGE = 'https://informatico.ai/essays/mesoscopic-floor/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('free diffusion in water (µm²/s)', '6.58', 'verified_benchmarks.stokes_einstein_d0_310K_um2_s', '{:.2f}'),
+    ('diffusion left with a 300 nm mesh', '0.909', 'verified_benchmarks.ogston_hindrance_xi_300nm', '{:.3f}'),
+    ('diffusion left with a 70 nm mesh', '0.220', 'verified_benchmarks.ogston_hindrance_xi_70nm', '{:.3f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(report())

@@ -512,7 +512,7 @@ MAGAZINE_CSS = """
     text-decoration: none;
   }
 
-  .tp-next-card--plain {
+  .tp-next-card[data-no-picture] {
     grid-template-columns: minmax(0, 1fr);
   }
 

@@ -1,0 +1,1798 @@
+#!/usr/bin/env python3
+"""Does Gravity Entangle, and Would That Settle It?
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t05_entanglement_channels.py                    compare the article's numbers with numbers computed here
+    python verify_t05_entanglement_channels.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t05_entanglement_channels.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t05/verify_t05_entanglement_channels.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.05 (Does Gravity Entangle, and Would That Settle It?).
+Canonical URL: https://informatico.ai/timegravity/t05/
+Central number: for the 2017 proposal's own geometry (1e-14 kg, 450 µm apart, each split by 250 µm, held 2.5 s) the four
+Newtonian branch phases give an entanglement phase Δφ = 0.314 rad, concurrence |sin(Δφ/2)| = 0.156, recomputed from the
+reduced-state purity within 1e-12, and a Peres negativity of 0.078 (= C/2) from the partial transpose through the track's Jacobi
+solver; full entanglement at 25.0 s; a classical mean-field (LOCC) channel entangles nothing (< 1e-12) on a grid of geometries,
+and the disputed classical non-LOCC channel is carried as an interval, never a point. Planted defect: a LOCC channel that
+entangles (its phases copied from the quantum channel); `--planted-defect` must exit non-zero with FAIL on stderr.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import cmath
+import contextlib
+import hashlib
+import io
+import json
+import math
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+# T.03 constants
+G_NEWTON = 6.67430e-11        # m³ kg⁻¹ s⁻², CODATA 2018
+
+# ---- from tools/timegravity_kernel_quantum.py ----
+
+def jacobi_eigen(a: list[list[float]], tol: float = 1e-12, max_sweeps: int = 60) -> tuple[list[float], list[list[float]]]:
+    """Cyclic Jacobi eigensolver for a real symmetric matrix. Returns eigenvalues and eigenvectors (as columns)."""
+    n = len(a)
+    a = [row[:] for row in a]
+    v = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    for _ in range(max_sweeps):
+        off = math.sqrt(sum(a[i][j] ** 2 for i in range(n) for j in range(n) if i != j))
+        if off < tol:
+            break
+        for p in range(n - 1):
+            for q in range(p + 1, n):
+                if abs(a[p][q]) < 1e-300:
+                    continue
+                theta = (a[q][q] - a[p][p]) / (2.0 * a[p][q])
+                t = (1.0 if theta >= 0 else -1.0) / (abs(theta) + math.sqrt(theta * theta + 1.0))
+                c = 1.0 / math.sqrt(t * t + 1.0)
+                s = t * c
+                for k_ in range(n):
+                    akp, akq = a[k_][p], a[k_][q]
+                    a[k_][p], a[k_][q] = c * akp - s * akq, s * akp + c * akq
+                for k_ in range(n):
+                    apk, aqk = a[p][k_], a[q][k_]
+                    a[p][k_], a[q][k_] = c * apk - s * aqk, s * apk + c * aqk
+                for k_ in range(n):
+                    vkp, vkq = v[k_][p], v[k_][q]
+                    v[k_][p], v[k_][q] = c * vkp - s * vkq, s * vkp + c * vkq
+    return [a[i][i] for i in range(n)], v
+
+# ---- from tools/timegravity_kernel_entangle.py ----
+
+HBAR = 1.054571817e-34        # J s
+
+# Bose et al. 2017, illustrative geometry (their Fig. 1 scheme): m ~ 1e-14 kg, d ~ 450 µm, Δx ~ 250 µm, τ ~ 2.5 s,
+# closest approach d − Δx ≈ 200 µm (Casimir–Polder a tenth of gravity), P = 1e-15 Pa, internal temperature 0.15 K.
+BMV_M_KG = 1e-14
+
+BMV_D_M = 450e-6
+
+BMV_DX_M = 250e-6
+
+BMV_T_S = 2.5
+
+BMV_PAPER_PHASES = (0.7, -0.2)  # Δφ_RL and Δφ_LR as the paper quotes them ("~")
+
+BRANCHES = ("LL", "LR", "RL", "RR")
+
+ENT_TOL = 1e-12
+
+NEG_TOL = 1e-9
+
+
+
+# ------------------------------------------------------------------------------------------------- geometry
+def branch_separations(d: float, dx: float) -> dict[str, float]:
+    """Mass A sits at ∓dx/2 (L/R), mass B at d ∓ dx/2 (L/R); the four centre separations."""
+    return {"LL": d, "LR": d + dx, "RL": d - dx, "RR": d}
+
+
+
+def newton_phase(m: float, sep: float, t: float, G: float = G_NEWTON) -> float:
+    """Phase accumulated by two point masses m a distance sep apart for a time t: G m² t / (ħ sep)."""
+    return G * m * m * t / (HBAR * sep)
+
+
+
+def branch_phases(m: float, d: float, dx: float, t: float, channel: str = "quantum",
+                  G: float = G_NEWTON, planted_defect: bool = False) -> dict[str, float]:
+    """The four branch phases for a channel. 'disputed' has no single prediction and raises; callers use the interval."""
+    seps = branch_separations(d, dx)
+    q = {b: newton_phase(m, seps[b], t, G) for b in BRANCHES}
+    if channel == "quantum":
+        return q
+    if channel == "locc":
+        if planted_defect:
+            return dict(q)    # the planted defect: a classical channel that carries the quantum phases, and so entangles
+        # Mean field: mass A on branch i feels the average of B's two positions, and vice versa; α_i + β_j is a product.
+        alpha = {"L": 0.5 * (q["LL"] + q["LR"]), "R": 0.5 * (q["RL"] + q["RR"])}
+        beta = {"L": 0.5 * (q["LL"] + q["RL"]), "R": 0.5 * (q["LR"] + q["RR"])}
+        return {i + j: 0.5 * (alpha[i] + beta[j]) for i in "LR" for j in "LR"}
+    if channel == "disputed":
+        raise ValueError("the disputed channel has no single prediction; use disputed_interval()")
+    raise ValueError(f"unknown channel {channel!r}")
+
+
+
+def entanglement_phase(phases: dict[str, float]) -> float:
+    """Δφ = φ_LR + φ_RL − φ_LL − φ_RR, the paper's Δφ_LR + Δφ_RL; zero exactly when the state is a product."""
+    return phases["LR"] + phases["RL"] - phases["LL"] - phases["RR"]
+
+
+
+def concurrence_closed(dphi: float) -> float:
+    """Wootters concurrence of the pure four-branch state: 2|ad − bc| = |sin(Δφ/2)|."""
+    return abs(math.sin(0.5 * dphi))
+
+
+
+def disputed_interval(m: float, d: float, dx: float, t: float, G: float = G_NEWTON) -> tuple[float, float]:
+    """The published answers for a classical non-LOCC channel disagree: no entanglement (Marletto–Vedral, Diósi, Schneider
+    et al.) against entanglement (Aziz–Howl, Trillo–Navascués). The kernel reports the interval, never a point."""
+    return 0.0, concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "quantum", G)))
+
+
+
+# ------------------------------------------------------------------------------------------------- states
+def four_branch_state(phases: dict[str, float], gamma_t: float = 0.0) -> list[list[complex]]:
+    """Density matrix of (1/2) Σ e^{iφ_ij} |ij⟩ after local dephasing by e^{−γt} on each mass (off-diagonals in that
+    mass's L/R basis shrink by η = e^{−γt})."""
+    eta = math.exp(-gamma_t)
+    amp = {b: 0.5 * cmath.exp(1j * phases[b]) for b in BRANCHES}
+    rho = [[0j] * 4 for _ in range(4)]
+    for r, br in enumerate(BRANCHES):
+        for c, bc in enumerate(BRANCHES):
+            damp = (eta if br[0] != bc[0] else 1.0) * (eta if br[1] != bc[1] else 1.0)
+            rho[r][c] = amp[br] * amp[bc].conjugate() * damp
+    return rho
+
+
+
+def reduced_a(rho: list[list[complex]]) -> list[list[complex]]:
+    """Partial trace over mass B: index (i, j) = 2i + j."""
+    out = [[0j, 0j], [0j, 0j]]
+    for i in range(2):
+        for k in range(2):
+            out[i][k] = sum(rho[2 * i + j][2 * k + j] for j in range(2))
+    return out
+
+
+
+def concurrence_from_purity(rho: list[list[complex]]) -> float:
+    """Double entry for a pure two-qubit state: C = sqrt(2 (1 − Tr ρ_A²))."""
+    ra = reduced_a(rho)
+    purity = sum((ra[i][k] * ra[k][i]).real for i in range(2) for k in range(2))
+    return math.sqrt(max(0.0, 2.0 * (1.0 - purity)))
+
+
+
+def partial_transpose_b(rho: list[list[complex]]) -> list[list[complex]]:
+    out = [[0j] * 4 for _ in range(4)]
+    for i in range(2):
+        for j in range(2):
+            for k in range(2):
+                for l in range(2):
+                    out[2 * i + j][2 * k + l] = rho[2 * i + l][2 * k + j]
+    return out
+
+
+
+def hermitian_eigenvalues(h: list[list[complex]]) -> list[float]:
+    """Eigenvalues of a Hermitian n×n matrix through the real symmetric 2n×2n embedding [[A, −B], [B, A]], whose spectrum
+    is that of H with every eigenvalue doubled; the Jacobi solver of the track does the rest."""
+    n = len(h)
+    big = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for r in range(n):
+        for c in range(n):
+            big[r][c] = h[r][c].real
+            big[r + n][c + n] = h[r][c].real
+            big[r][c + n] = -h[r][c].imag
+            big[r + n][c] = h[r][c].imag
+    vals, _ = jacobi_eigen(big)
+    vals = sorted(vals)
+    return [0.5 * (vals[2 * k] + vals[2 * k + 1]) for k in range(n)]
+
+
+
+def negativity(rho: list[list[complex]]) -> float:
+    """Peres–Horodecki: the sum of the negative eigenvalues of the partial transpose, in magnitude."""
+    return sum(-v for v in hermitian_eigenvalues(partial_transpose_b(rho)) if v < 0.0)
+
+
+
+def negativity_threshold_gamma_t(phases: dict[str, float], hi: float = 20.0) -> float:
+    """The dephasing budget γt at which the negativity reaches zero (bisection); ∞ if it never does within hi."""
+    if negativity(four_branch_state(phases, 0.0)) <= NEG_TOL:
+        return 0.0
+    if negativity(four_branch_state(phases, hi)) > NEG_TOL:
+        return float("inf")
+    lo = 0.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if negativity(four_branch_state(phases, mid)) > NEG_TOL:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+
+def time_to_full_entanglement(m: float, d: float, dx: float, G: float = G_NEWTON) -> float:
+    """The hold time at which Δφ = π and the concurrence reaches 1 for this geometry."""
+    rate = abs(entanglement_phase(branch_phases(m, d, dx, 1.0, "quantum", G)))
+    return float("inf") if rate <= 0 else math.pi / rate
+
+
+
+# ------------------------------------------------------------------------------------------------- verifier
+def check_bmv(planted_defect: bool = False) -> dict:
+    """The T.05 verifier. Planted defect: a LOCC channel that entangles."""
+    m, d, dx, t = BMV_M_KG, BMV_D_M, BMV_DX_M, BMV_T_S
+    q = branch_phases(m, d, dx, t, "quantum")
+    dphi = entanglement_phase(q)
+    c_closed = concurrence_closed(dphi)
+    rho = four_branch_state(q)
+    c_purity = concurrence_from_purity(rho)
+    neg0 = negativity(rho)
+    double_entry_ok = abs(c_closed - c_purity) < ENT_TOL
+    negativity_ok = abs(neg0 - 0.5 * c_closed) < NEG_TOL
+    # The paper's own order-of-magnitude phases, relative to the LL/RR branches.
+    paper_rl, paper_lr = BMV_PAPER_PHASES
+    ours_rl, ours_lr = q["RL"] - q["LL"], q["LR"] - q["LL"]
+    paper_consistent = 0.25 < ours_rl / paper_rl < 4.0 and 0.25 < ours_lr / paper_lr < 4.0 \
+        and 0.25 < dphi / (paper_rl + paper_lr) < 4.0
+    # Full entanglement at Δφ = π; and nothing at all without gravity.
+    t_pi = time_to_full_entanglement(m, d, dx)
+    c_at_pi = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t_pi, "quantum")))
+    full_ok = abs(c_at_pi - 1.0) < 1e-9
+    knockout_ok = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "quantum", G=0.0))) == 0.0
+    # The classical LOCC channel must entangle nothing, on a grid of geometries and times.
+    worst_locc = 0.0
+    for dd in (300e-6, 450e-6, 900e-6):
+        for ddx in (50e-6, 150e-6, 250e-6):
+            for tt in (0.5, 2.5, 25.0):
+                ph = branch_phases(m, dd, ddx, tt, "locc", planted_defect=planted_defect)
+                worst_locc = max(worst_locc, concurrence_closed(entanglement_phase(ph)),
+                                 2.0 * negativity(four_branch_state(ph)))
+    locc_ok = worst_locc < ENT_TOL
+    # The honest LOCC channel still reproduces the mean Newtonian phase of each mass (it is a classical force, not nothing).
+    locc_honest = branch_phases(m, d, dx, t, "locc")
+    mean_ok = abs(sum(locc_honest.values()) - sum(q.values())) < 1e-9 * sum(q.values())
+    # Decoherence budget: the dephasing γt at which the negativity vanishes for this geometry.
+    gamma_t_zero = negativity_threshold_gamma_t(q)
+    budget_ok = 0.0 < gamma_t_zero < float("inf")
+    lo, hi = disputed_interval(m, d, dx, t)
+    disputed_ok = lo == 0.0 and abs(hi - c_closed) < ENT_TOL
+    defect_rejected = concurrence_closed(entanglement_phase(branch_phases(m, d, dx, t, "locc", planted_defect=True))) > 0.1
+    return {
+        "phases_rad": q, "entanglement_phase_rad": dphi, "concurrence_closed": c_closed, "concurrence_from_purity": c_purity,
+        "negativity": neg0, "paper_phase_rl_rad": ours_rl, "paper_phase_lr_rad": ours_lr, "paper_phases_quoted": list(BMV_PAPER_PHASES),
+        "time_to_full_entanglement_s": t_pi, "concurrence_at_pi": c_at_pi, "worst_locc_entanglement": worst_locc,
+        "gamma_t_negativity_zero": gamma_t_zero, "disputed_interval": [lo, hi],
+        "double_entry_ok": double_entry_ok, "negativity_ok": negativity_ok, "paper_consistent": paper_consistent, "full_ok": full_ok,
+        "knockout_ok": knockout_ok, "locc_ok": locc_ok, "mean_ok": mean_ok, "budget_ok": budget_ok, "disputed_ok": disputed_ok,
+        "defect_rejected": defect_rejected,
+        "ok": double_entry_ok and negativity_ok and paper_consistent and full_ok and knockout_ok and locc_ok and mean_ok
+        and budget_ok and disputed_ok and defect_rejected,
+    }
+
+# ---- from skills/timegravity/t05/verify_t05_entanglement_channels.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t05/verify_t05_entanglement_channels.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t05" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t05_reference.json").read_text(encoding="utf-8"))
+    assert abs(ref["quantum_channel"]["concurrence"] - 0.1563) < 1e-3, "reference concurrence off"
+    assert ref["locc_channel"]["concurrence"] < ENT_TOL, "reference LOCC channel entangles"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = check_bmv(planted_defect=planted)
+        assert res["double_entry_ok"], f"concurrence closed form {res['concurrence_closed']:.12f} vs purity {res['concurrence_from_purity']:.12f} differ by more than {ENT_TOL}"
+        assert res["negativity_ok"], f"negativity {res['negativity']:.9f} is not C/2 within {NEG_TOL}"
+        assert res["paper_consistent"], "the recomputed phases are not within a factor of 4 of the proposal's order-of-magnitude values (0.7, -0.2)"
+        assert res["full_ok"], f"concurrence at Δφ = π is {res['concurrence_at_pi']}, not 1"
+        assert res["knockout_ok"], "with G = 0 the state is still entangled"
+        assert res["locc_ok"], (
+            "the classical LOCC channel entangles: worst concurrence/negativity "
+            f"{res['worst_locc_entanglement']:.3e} (> {ENT_TOL}); a channel of local operations and classical communication cannot create entanglement"
+        )
+        assert res["mean_ok"], "the LOCC channel does not reproduce the mean Newtonian phase"
+        assert res["budget_ok"], "no finite dephasing budget found"
+        assert res["disputed_ok"], "the disputed channel is not carried as the interval [0, C_quantum]"
+        assert res["defect_rejected"], "the planted entangling LOCC channel was not detectable"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.05", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.05",
+        "canonical_url": "https://informatico.ai/timegravity/t05/",
+        "central_number": {"entanglement_phase_rad": res["entanglement_phase_rad"], "concurrence": res["concurrence_closed"],
+                           "negativity": res["negativity"], "time_to_full_entanglement_s": res["time_to_full_entanglement_s"],
+                           "gamma_t_negativity_zero": res["gamma_t_negativity_zero"], "worst_locc_entanglement": res["worst_locc_entanglement"],
+                           "disputed_interval": res["disputed_interval"], "phase_rl_rad": res["paper_phase_rl_rad"], "phase_lr_rad": res["paper_phase_lr_rad"]},
+        "geometry_checks": {
+            "concurrence_closed_form_vs_purity": "PASS",
+            "negativity_is_half_concurrence": "PASS",
+            "locc_channel_entangles_nothing": "PASS",
+            "disputed_channel_carried_as_interval": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Does Gravity Entangle, and Would That Settle It?'
+PAGE = 'https://informatico.ai/timegravity/t05/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('entanglement phase (rad)', '0.314', 'central_number.entanglement_phase_rad', '{:.3f}'),
+    ('concurrence', '0.156', 'central_number.concurrence', '{:.3f}'),
+    ('time to full entanglement (s)', '25.0', 'central_number.time_to_full_entanglement_s', '{:.1f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t05/files/manifest.json': """\
+{
+  "folio_id": "T.05",
+  "generator": "skills/timegravity/t05/make_t05.py",
+  "verifier": "skills/timegravity/t05/verify_t05_entanglement_channels.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t05_reference.json",
+      "bytes": 37455,
+      "sha256": "ebd2663d0365c1957ae68866e00ddf4cf45b04665dfc92066117bdbbec02209e"
+    }
+  ]
+}
+""",
+    'src/timegravity/t05/files/t05_reference.json': """\
+{
+  "folio_id": "T.05",
+  "title": "Does Gravity Entangle, and Would That Settle It?",
+  "model": "Bose-Marletto-Vedral four-branch phases phi_ij = G m^2 t / (hbar d_ij); delta phi = phi_LR + phi_RL - phi_LL - phi_RR; concurrence |sin(delta phi / 2)|; Peres negativity under local dephasing exp(-gamma t); three channels at equal weight",
+  "geometry_2017": {
+    "m_kg": 1e-14,
+    "d_m": 0.00045,
+    "dx_m": 0.00025,
+    "t_s": 2.5,
+    "pressure_pa": 1e-15,
+    "internal_temperature_k": 0.15
+  },
+  "quantum_channel": {
+    "phases_rad": {
+      "LL": 0.351606631684,
+      "LR": 0.226032834654,
+      "RL": 0.791114921289,
+      "RR": 0.351606631684
+    },
+    "entanglement_phase_rad": 0.313934492575,
+    "concurrence": 0.156323461324,
+    "negativity": 0.0781617306618,
+    "time_to_full_entanglement_s": 25.0178996565,
+    "gamma_t_at_which_negativity_vanishes": 0.155693680149
+  },
+  "locc_channel": {
+    "phases_rad": {
+      "LL": 0.430090254828,
+      "LR": 0.288819733169,
+      "RL": 0.571360776487,
+      "RR": 0.430090254828
+    },
+    "entanglement_phase_rad": 0.0,
+    "concurrence": 0.0
+  },
+  "disputed_channel": {
+    "concurrence_interval": [
+      0.0,
+      0.156323461324
+    ],
+    "note": "no single prediction: the 2025 literature disagrees; the page carries the interval and the label OPEN"
+  },
+  "grid_log10m_kg__d_um__t_s__dphi_rad__C_quantum__C_locc": [
+    [
+      -15,
+      300,
+      0.5,
+      0.0047946358866,
+      0.00239731564702,
+      0.0
+    ],
+    [
+      -15,
+      300,
+      2.5,
+      0.023973179433,
+      0.011986302683,
+      0.0
+    ],
+    [
+      -15,
+      300,
+      25.0,
+      0.23973179433,
+      0.11957906776,
+      0.0
+    ],
+    [
+      -15,
+      450,
+      0.5,
+      0.00062786898515,
+      0.000313934487419,
+      0.0
+    ],
+    [
+      -15,
+      450,
+      2.5,
+      0.00313934492575,
+      0.0015696718183,
+      0.0
+    ],
+    [
+      -15,
+      450,
+      25.0,
+      0.0313934492575,
+      0.0156960800581,
+      0.0
+    ],
+    [
+      -15,
+      900,
+      0.5,
+      5.87970955994e-05,
+      2.93985477954e-05,
+      0.0
+    ],
+    [
+      -15,
+      900,
+      2.5,
+      0.000293985477997,
+      0.000146992738469,
+      0.0
+    ],
+    [
+      -15,
+      900,
+      25.0,
+      0.00293985477997,
+      0.00146992686064,
+      0.0
+    ],
+    [
+      -14,
+      300,
+      0.5,
+      0.47946358866,
+      0.237442099529,
+      0.0
+    ],
+    [
+      -14,
+      300,
+      2.5,
+      2.3973179433,
+      0.931552316022,
+      0.0
+    ],
+    [
+      -14,
+      300,
+      25.0,
+      23.973179433,
+      0.547840652876,
+      0.0
+    ],
+    [
+      -14,
+      450,
+      0.5,
+      0.062786898515,
+      0.031388292883,
+      0.0
+    ],
+    [
+      -14,
+      450,
+      2.5,
+      0.313934492575,
+      0.156323461324,
+      0.0
+    ],
+    [
+      -14,
+      450,
+      25.0,
+      3.13934492575,
+      0.999999368465,
+      0.0
+    ],
+    [
+      -14,
+      900,
+      0.5,
+      0.00587970955994,
+      0.00293985054523,
+      0.0
+    ],
+    [
+      -14,
+      900,
+      2.5,
+      0.0293985477997,
+      0.0146987445635,
+      0.0
+    ],
+    [
+      -14,
+      900,
+      25.0,
+      0.293985477997,
+      0.146463968523,
+      0.0
+    ],
+    [
+      -13,
+      300,
+      0.5,
+      47.946358866,
+      0.916628028457,
+      0.0
+    ],
+    [
+      -13,
+      300,
+      2.5,
+      239.73179433,
+      0.466541254959,
+      0.0
+    ],
+    [
+      -13,
+      300,
+      25.0,
+      2397.3179433,
+      0.990023286195,
+      0.0
+    ],
+    [
+      -13,
+      450,
+      0.5,
+      6.2786898515,
+      0.00224772594542,
+      0.0
+    ],
+    [
+      -13,
+      450,
+      2.5,
+      31.3934492575,
+      0.0112384026056,
+      0.0
+    ],
+    [
+      -13,
+      450,
+      25.0,
+      313.934492575,
+      0.112149954786,
+      0.0
+    ],
+    [
+      -13,
+      900,
+      0.5,
+      0.587970955994,
+      0.289769003841,
+      0.0
+    ],
+    [
+      -13,
+      900,
+      2.5,
+      2.93985477997,
+      0.994917040719,
+      0.0
+    ],
+    [
+      -13,
+      900,
+      25.0,
+      29.3985477997,
+      0.846134043869,
+      0.0
+    ]
+  ],
+  "dispute_kernel": {
+    "note": "Trillo-Navascues DP master equation (sigma-smeared, H = 0) and the Kafri-Taylor-Milburn classical channel; every number is a model's prediction, labelled PROPOSED on the page; the page picks no side",
+    "tn_dc_over_sigma": 0.850771985512,
+    "tn_dc_paper_text": 0.8501,
+    "tn_dc_paper_appendix": 0.850872,
+    "tn_fig3": {
+      "50um": {
+        "peak_negativity": 0.0,
+        "peak_time_s": null,
+        "last_entangled_time_s": null,
+        "e_minus_J_per_s": 4.53331784446e-06
+      },
+      "75um": {
+        "peak_negativity": 0.0237502254965,
+        "peak_time_s": 10000.0,
+        "last_entangled_time_s": 17782.7941004,
+        "e_minus_J_per_s": -3.33306446165e-06
+      },
+      "100um": {
+        "peak_negativity": 0.0450664210475,
+        "peak_time_s": 31622.7766017,
+        "last_entangled_time_s": 56234.132519,
+        "e_minus_J_per_s": -2.18462186898e-06
+      },
+      "250um": {
+        "peak_negativity": 0.0718380387664,
+        "peak_time_s": 562341.32519,
+        "last_entangled_time_s": 1778279.41004,
+        "e_minus_J_per_s": -1.9725413709e-07
+      }
+    },
+    "tn_potential_ratio_fig3": {
+      "50um": 0.265700058954,
+      "75um": 0.179011813198,
+      "100um": 0.13475835182,
+      "250um": 0.0541206321868
+    },
+    "tn_2017_nearest_m": 0.0002,
+    "tn_2017_sigma_c_m": 0.000524494263106,
+    "tn_2017_by_sigma": {
+      "half_sigma_c": {
+        "peak_negativity": 0.0,
+        "peak_time_s": null,
+        "last_entangled_time_s": null,
+        "sigma_m": 0.000262247131553,
+        "negativity_at_2p5_s": 0
+      },
+      "twice_sigma_c": {
+        "peak_negativity": 0.0498671234604,
+        "peak_time_s": 3162.27766017,
+        "last_entangled_time_s": 5623.4132519,
+        "sigma_m": 0.00104898852621,
+        "negativity_at_2p5_s": 6.0297468505e-05
+      },
+      "ten_sigma_c": {
+        "peak_negativity": 0.0799380008864,
+        "peak_time_s": 562341.32519,
+        "last_entangled_time_s": 1778279.41004,
+        "sigma_m": 0.00524494263106,
+        "negativity_at_2p5_s": 6.59717006187e-07
+      }
+    },
+    "tn_phase_tiny_sigma_rad": 0.313934492575,
+    "newton_phase_rad": 0.313934492575,
+    "ktm_threshold_ratios": [
+      {
+        "dx_um": 250.0,
+        "gamma_t_zero": 0.155693680149,
+        "gamma_t_ktm": 0.108520565335,
+        "ratio": 1.43469285908
+      },
+      {
+        "dx_um": 50.0,
+        "gamma_t_zero": 0.00439505258796,
+        "gamma_t_ktm": 0.00434082261339,
+        "ratio": 1.01249301789
+      },
+      {
+        "dx_um": 10.0,
+        "gamma_t_zero": 0.000173716689449,
+        "gamma_t_ktm": 0.000173632904535,
+        "ratio": 1.00048254053
+      },
+      {
+        "dx_um": 2.0,
+        "gamma_t_zero": 6.94345336156e-06,
+        "gamma_t_ktm": 6.94531618142e-06,
+        "ratio": 0.999731787609
+      }
+    ],
+    "ktm_2017": {
+      "gamma_t": 0.108520565335,
+      "linear_model_entanglement_phase_rad": 0.217041130669,
+      "exact_entanglement_phase_rad": 0.313934492575,
+      "linear_model_negativity": 0,
+      "linear_model_negativity_small_split": 0,
+      "exact_phases_with_ktm_dephasing_negativity": 0.0213478286711
+    },
+    "entangling_parts": {
+      "fig3_sigma_75um_1e4s": {
+        "full": 0.0237502254965,
+        "interaction": 0.152110142034,
+        "noise": 0
+      },
+      "fig3_sigma_50um_1e4s": {
+        "full": 0,
+        "interaction": 0.36296060279,
+        "noise": 0
+      },
+      "geometry_2017_sigma_1mm_2p5s": {
+        "full": 6.70235628343e-05,
+        "interaction": 0.000211012724284,
+        "noise": 0
+      },
+      "geometry_2017_sigma_1nm_2p5s": {
+        "full": 0,
+        "interaction": 0.0781617306618,
+        "noise": 0
+      }
+    },
+    "quantum_channel_negativity_2017": 0.0781617306618,
+    "pure_collapse": {
+      "geometry_2017_2p5s": {
+        "quantum_negativity": 0.0781617306615,
+        "critical_sigma_m": 0.000129871577935,
+        "half_sigma_m": 0.000176769285333,
+        "negativity_by_sigma": {
+          "44um": 0,
+          "100um": 0,
+          "200um": 0.0496089042819,
+          "500um": 0.0760710262423,
+          "1000um": 0.077894666502
+        }
+      },
+      "letter_geometry_2p5s": {
+        "quantum_negativity": 0.00530005009952,
+        "critical_sigma_m": 1.43194213906e-05,
+        "half_sigma_m": 1.87896617146e-05,
+        "negativity_by_sigma": {
+          "44um": 0.00507304319782,
+          "100um": 0.00528027509227,
+          "200um": 0.0052975675446,
+          "500um": 0.00529989104982,
+          "1000um": 0.00530003021568
+        }
+      },
+      "letter_geometry_1s": {
+        "quantum_negativity": 0.00212005339086,
+        "critical_sigma_m": 1.43192302794e-05,
+        "half_sigma_m": 1.87675696581e-05,
+        "negativity_by_sigma": {
+          "44um": 0.00202979409997,
+          "100um": 0.00211219291016,
+          "200um": 0.002119066614,
+          "500um": 0.00211999017134,
+          "1000um": 0.00212004548738
+        }
+      }
+    },
+    "collapse_scaling": {
+      "base_m": 0.000129871577935,
+      "by_mass_at_2p5s": {
+        "1e-15": 0.000129397555231,
+        "1e-14": 0.000129871577935
+      },
+      "by_hold_time_1e-14kg": {
+        "1s": 0.000129473874857,
+        "2.5s": 0.000129871577935
+      },
+      "by_geometry_scale": {
+        "x0.5": 6.56233668062e-05,
+        "x1": 0.000129871577935,
+        "x2": 0.000259033544303
+      }
+    },
+    "threshold_map": [
+      {
+        "ratio": 0.03,
+        "hybrid_over_nearest": 1.21049522791,
+        "hybrid_over_nearest_1e-14": 1.21049522791,
+        "collapse_over_nearest": 0.368390095355,
+        "collapse_over_nearest_1e-15": 0.366356798505
+      },
+      {
+        "ratio": 0.1,
+        "hybrid_over_nearest": 1.29250733331,
+        "hybrid_over_nearest_1e-14": 1.29250733331,
+        "collapse_over_nearest": 0.389888002932,
+        "collapse_over_nearest_1e-15": 0.389654164898
+      },
+      {
+        "ratio": 0.25,
+        "hybrid_over_nearest": 1.46751895391,
+        "hybrid_over_nearest_1e-14": 1.46751895391,
+        "collapse_over_nearest": 0.435042288198,
+        "collapse_over_nearest_1e-15": 0.434982282182
+      },
+      {
+        "ratio": 0.5,
+        "hybrid_over_nearest": 1.7576795178,
+        "hybrid_over_nearest_1e-14": 1.7576795178,
+        "collapse_over_nearest": 0.500145091972,
+        "collapse_over_nearest_1e-15": 0.50011674139
+      },
+      {
+        "ratio": 0.96,
+        "hybrid_over_nearest": 2.28873986021,
+        "hybrid_over_nearest_1e-14": 2.28873986021,
+        "collapse_over_nearest": 0.596961166744,
+        "collapse_over_nearest_1e-15": 0.596942864765
+      },
+      {
+        "ratio": 1.25,
+        "hybrid_over_nearest": 2.62247131553,
+        "hybrid_over_nearest_1e-14": 2.62247131553,
+        "collapse_over_nearest": 0.647004756742,
+        "collapse_over_nearest_1e-15": 0.646988318081
+      },
+      {
+        "ratio": 2.0,
+        "hybrid_over_nearest": 3.4836144437,
+        "hybrid_over_nearest_1e-14": 3.4836144437,
+        "collapse_over_nearest": 0.748285624792,
+        "collapse_over_nearest_1e-15": 0.748270902302
+      },
+      {
+        "ratio": 4.0,
+        "hybrid_over_nearest": 5.77445595935,
+        "hybrid_over_nearest_1e-14": 5.77445595935,
+        "collapse_over_nearest": 0.892292032644,
+        "collapse_over_nearest_1e-15": 0.892278097669
+      },
+      {
+        "ratio": 8.0,
+        "hybrid_over_nearest": 10.3499055154,
+        "hybrid_over_nearest_1e-14": 10.3499055154,
+        "collapse_over_nearest": 0.968322059843,
+        "collapse_over_nearest_1e-15": 0.968310583827
+      },
+      {
+        "ratio": 16.0,
+        "hybrid_over_nearest": 19.4962751366,
+        "hybrid_over_nearest_1e-14": 19.4962751366,
+        "collapse_over_nearest": 0.992789164552,
+        "collapse_over_nearest_1e-15": 0.992781347285
+      },
+      {
+        "ratio": 32.0,
+        "hybrid_over_nearest": 37.7862146371,
+        "hybrid_over_nearest_1e-14": 37.7862146371,
+        "collapse_over_nearest": 0.999326932479,
+        "collapse_over_nearest_1e-15": 0.999321851168
+      }
+    ],
+    "map_with_isl": {
+      "sigma_estimate_m": 3.31e-05,
+      "hybrid_threshold_m": {
+        "geometry_2017": 0.000524494263106,
+        "letter_geometry": 5.4883680462e-05
+      },
+      "torque_deficit_at_threshold": {
+        "geometry_2017": 0.999965930838,
+        "letter_geometry": 0.062002970946,
+        "estimate": 0.00606873882493
+      },
+      "published_edge_deficit": 0.0253746768787,
+      "widest_entangling_nearest_m": {
+        "r0.03": 2.73441804947e-05,
+        "r0.1": 2.56091390331e-05,
+        "r0.25": 2.25550749527e-05,
+        "r0.5": 1.88316468758e-05,
+        "r0.96": 1.44621066707e-05,
+        "r1.25": 1.26216823818e-05,
+        "r2": 9.50162554867e-06,
+        "r4": 5.73214173474e-06,
+        "r8": 3.1980968281e-06,
+        "r16": 1.69776020128e-06,
+        "r32": 8.75980838987e-07
+      },
+      "casimir_floor_m": {
+        "1e-15": 1.7107503327e-05,
+        "1e-14": 2.65286723705e-05,
+        "1e-13": 4.14602190526e-05
+      },
+      "hybrid_sigma_at_floor_m": {
+        "1e-15_r0.03": 2.07085511391e-05,
+        "1e-15_r1": 3.99427519758e-05,
+        "1e-14_r0.03": 3.21128313076e-05,
+        "1e-14_r1": 6.19393818308e-05
+      }
+    },
+    "open_region_timing": [
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 1.7107503327e-05,
+        "ratio": 0.03,
+        "sigma_m": 3.31e-05,
+        "hybrid_critical_sigma_m": 2.07085511391e-05,
+        "quantum_t_full_s": 51508.3369265,
+        "hybrid_negativity_at_t_full": 0.00133711318001,
+        "hybrid_negativity_at_10_t_full": 0.0126942660564,
+        "hybrid_peak_negativity": 0.037276965592,
+        "hybrid_peak_time_s": 3162277.66017,
+        "hybrid_last_time_s": 5623413.2519
+      },
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 1.7107503327e-05,
+        "ratio": 0.03,
+        "sigma_m": 3e-05,
+        "hybrid_critical_sigma_m": 2.07085511391e-05,
+        "quantum_t_full_s": 51508.3369265,
+        "hybrid_negativity_at_t_full": 0.00152747129872,
+        "hybrid_negativity_at_10_t_full": 0.0140874119205,
+        "hybrid_peak_negativity": 0.0309071938482,
+        "hybrid_peak_time_s": 1778279.41004,
+        "hybrid_last_time_s": 3162277.66017
+      },
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 1.7107503327e-05,
+        "ratio": 0.25,
+        "sigma_m": 3.31e-05,
+        "hybrid_critical_sigma_m": 2.51055853865e-05,
+        "quantum_t_full_s": 1273.79107622,
+        "hybrid_negativity_at_t_full": 0.00155973255362,
+        "hybrid_negativity_at_10_t_full": 0.0137855476242,
+        "hybrid_peak_negativity": 0.0228991581299,
+        "hybrid_peak_time_s": 31622.7766017,
+        "hybrid_last_time_s": 56234.132519
+      },
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 1.7107503327e-05,
+        "ratio": 0.25,
+        "sigma_m": 3e-05,
+        "hybrid_critical_sigma_m": 2.51055853865e-05,
+        "quantum_t_full_s": 1273.79107622,
+        "hybrid_negativity_at_t_full": 0.00145115402837,
+        "hybrid_negativity_at_10_t_full": 0.0115753091345,
+        "hybrid_peak_negativity": 0.0136085712905,
+        "hybrid_peak_time_s": 17782.7941004,
+        "hybrid_last_time_s": 31622.7766017
+      },
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 3e-05,
+        "ratio": 0.03,
+        "sigma_m": 3.31e-05,
+        "hybrid_critical_sigma_m": 3.63148568376e-05,
+        "quantum_t_full_s": 90325.8691965,
+        "hybrid_negativity_at_t_full": 0,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 3.14448900844e-17,
+        "hybrid_peak_time_s": 0.00177827941004,
+        "hybrid_last_time_s": null
+      },
+      {
+        "m_kg": 1e-15,
+        "nearest_m": 3e-05,
+        "ratio": 0.03,
+        "sigma_m": 3e-05,
+        "hybrid_critical_sigma_m": 3.63148568376e-05,
+        "quantum_t_full_s": 90325.8691965,
+        "hybrid_negativity_at_t_full": 0,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 4.17825446382e-17,
+        "hybrid_peak_time_s": 0.00316227766017,
+        "hybrid_last_time_s": null
+      },
+      {
+        "m_kg": 1e-14,
+        "nearest_m": 2.65286723705e-05,
+        "ratio": 0.03,
+        "sigma_m": 3.31e-05,
+        "hybrid_critical_sigma_m": 3.21128313076e-05,
+        "quantum_t_full_s": 798.741796832,
+        "hybrid_negativity_at_t_full": 0.000439661908023,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 0.0013077754065,
+        "hybrid_peak_time_s": 3162.27766017,
+        "hybrid_last_time_s": 5623.4132519
+      },
+      {
+        "m_kg": 1e-14,
+        "nearest_m": 2.65286723705e-05,
+        "ratio": 0.03,
+        "sigma_m": 3e-05,
+        "hybrid_critical_sigma_m": 3.21128313076e-05,
+        "quantum_t_full_s": 798.741796832,
+        "hybrid_negativity_at_t_full": 0,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 0.0,
+        "hybrid_peak_time_s": null,
+        "hybrid_last_time_s": null
+      },
+      {
+        "m_kg": 1e-14,
+        "nearest_m": 2.65286723705e-05,
+        "ratio": 0.25,
+        "sigma_m": 3.31e-05,
+        "hybrid_critical_sigma_m": 3.89313295259e-05,
+        "quantum_t_full_s": 19.752728077,
+        "hybrid_negativity_at_t_full": 0,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 0.0,
+        "hybrid_peak_time_s": null,
+        "hybrid_last_time_s": null
+      },
+      {
+        "m_kg": 1e-14,
+        "nearest_m": 2.65286723705e-05,
+        "ratio": 0.25,
+        "sigma_m": 3e-05,
+        "hybrid_critical_sigma_m": 3.89313295259e-05,
+        "quantum_t_full_s": 19.752728077,
+        "hybrid_negativity_at_t_full": 0,
+        "hybrid_negativity_at_10_t_full": 0,
+        "hybrid_peak_negativity": 0.0,
+        "hybrid_peak_time_s": null,
+        "hybrid_last_time_s": null
+      }
+    ],
+    "parallel_map": [
+      {
+        "ratio": 0.03,
+        "hybrid_over_gap": 0.646347105579,
+        "collapse_over_gap": 0.439391601257
+      },
+      {
+        "ratio": 0.1,
+        "hybrid_over_gap": 0.646236555303,
+        "collapse_over_gap": 0.435967411947
+      },
+      {
+        "ratio": 0.25,
+        "hybrid_over_gap": 0.645598594304,
+        "collapse_over_gap": 0.437810923426
+      },
+      {
+        "ratio": 0.5,
+        "hybrid_over_gap": 0.643318102588,
+        "collapse_over_gap": 0.444469101688
+      },
+      {
+        "ratio": 1.0,
+        "hybrid_over_gap": 0.634195589705,
+        "collapse_over_gap": 0.46118944016
+      },
+      {
+        "ratio": 2.0,
+        "hybrid_over_gap": 0.599706986082,
+        "collapse_over_gap": 0.473513613926
+      }
+    ],
+    "parallel_dc0_over_sigma": 1.54713396421,
+    "parallel_dc_inf_over_sigma": 2.21092762065,
+    "proposals": [
+      {
+        "key": "bose2017",
+        "layout": "collinear",
+        "m_kg": 1e-14,
+        "split_m": 0.00025,
+        "nearest_m": 0.0002,
+        "hybrid_sigma_c_m": 0.000524495511171,
+        "torque_deficit_at_hybrid_sigma_c": 0.999965932287,
+        "collapse_sigma_c_at_t_full_m": 0.000163722841284,
+        "quantum_t_full_s": 25.0178996565,
+        "at_sigma": {
+          "33um": {
+            "entangles": false
+          },
+          "30um": {
+            "entangles": false
+          }
+        }
+      },
+      {
+        "key": "chevalier2020_d350",
+        "layout": "collinear",
+        "m_kg": 1e-14,
+        "split_m": 0.00025,
+        "nearest_m": 0.0001,
+        "hybrid_sigma_c_m": 0.000405682676783,
+        "torque_deficit_at_hybrid_sigma_c": 0.998630395146,
+        "collapse_sigma_c_at_t_full_m": 0.000105597151488,
+        "quantum_t_full_s": 8.33929988552,
+        "at_sigma": {
+          "33um": {
+            "entangles": false
+          },
+          "30um": {
+            "entangles": false
+          }
+        }
+      },
+      {
+        "key": "vandekamp2020",
+        "layout": "collinear",
+        "m_kg": 1e-15,
+        "split_m": 2.3e-05,
+        "nearest_m": 4.7e-05,
+        "hybrid_sigma_c_m": 8.20321610089e-05,
+        "torque_deficit_at_hybrid_sigma_c": 0.215603780014,
+        "collapse_sigma_c_at_t_full_m": 2.89241363389e-05,
+        "quantum_t_full_s": 1435.53401857,
+        "at_sigma": {
+          "33um": {
+            "entangles": false
+          },
+          "30um": {
+            "entangles": false
+          }
+        }
+      },
+      {
+        "key": "vandekamp2020_letter_reading",
+        "layout": "collinear",
+        "m_kg": 1e-15,
+        "split_m": 2.3e-05,
+        "nearest_m": 2.4e-05,
+        "hybrid_sigma_c_m": 5.4883805191e-05,
+        "torque_deficit_at_hybrid_sigma_c": 0.0620034928455,
+        "collapse_sigma_c_at_t_full_m": 1.7950610271e-05,
+        "quantum_t_full_s": 370.46039189,
+        "at_sigma": {
+          "33um": {
+            "entangles": false
+          },
+          "30um": {
+            "entangles": false
+          }
+        }
+      },
+      {
+        "key": "schut2024_z30",
+        "layout": "parallel",
+        "m_kg": 1e-14,
+        "split_m": 8.5e-06,
+        "nearest_m": 6.1e-05,
+        "hybrid_sigma_c_m": 3.94134505611e-05,
+        "torque_deficit_at_hybrid_sigma_c": 0.0150909164754,
+        "collapse_sigma_c_at_t_full_m": 3.22409358148e-05,
+        "quantum_t_full_s": 158.212513395,
+        "at_sigma": {
+          "33um": {
+            "entangles": false
+          },
+          "30um": {
+            "entangles": false
+          }
+        }
+      },
+      {
+        "key": "schut2024_z10",
+        "layout": "parallel",
+        "m_kg": 1e-14,
+        "split_m": 1.7e-06,
+        "nearest_m": 2.1e-05,
+        "hybrid_sigma_c_m": 1.3571846997e-05,
+        "torque_deficit_at_hybrid_sigma_c": 3.04766195003e-06,
+        "collapse_sigma_c_at_t_full_m": 1.1079379449e-05,
+        "quantum_t_full_s": 159.848479373,
+        "at_sigma": {
+          "33um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.00619961770458,
+            "peak_negativity": 0.0587061453654,
+            "peak_time_s": 3162.27766017,
+            "last_entangled_time_s": 5623.4132519
+          },
+          "30um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.00784942813627,
+            "peak_negativity": 0.0544363808876,
+            "peak_time_s": 1778.27941004,
+            "last_entangled_time_s": 3162.27766017
+          }
+        }
+      },
+      {
+        "key": "schut2024_z5",
+        "layout": "parallel",
+        "m_kg": 1e-14,
+        "split_m": 6.5e-07,
+        "nearest_m": 1.1e-05,
+        "hybrid_sigma_c_m": 7.10947190542e-06,
+        "torque_deficit_at_hybrid_sigma_c": 3.54727358598e-12,
+        "collapse_sigma_c_at_t_full_m": 5.80097827636e-06,
+        "quantum_t_full_s": 156.785959094,
+        "at_sigma": {
+          "33um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.0010608239203,
+            "peak_negativity": 0.0734106122377,
+            "peak_time_s": 17782.7941004,
+            "last_entangled_time_s": 56234.132519
+          },
+          "30um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.00140581312561,
+            "peak_negativity": 0.0721663984513,
+            "peak_time_s": 17782.7941004,
+            "last_entangled_time_s": 31622.7766017
+          }
+        }
+      },
+      {
+        "key": "schut2024_z10_1e-13",
+        "layout": "parallel",
+        "m_kg": 1e-13,
+        "split_m": 1.7e-07,
+        "nearest_m": 2.1e-05,
+        "hybrid_sigma_c_m": 1.35735022081e-05,
+        "torque_deficit_at_hybrid_sigma_c": 3.05252903776e-06,
+        "collapse_sigma_c_at_t_full_m": 1.10692246767e-05,
+        "quantum_t_full_s": 159.074913618,
+        "at_sigma": {
+          "33um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.00617121155396,
+            "peak_negativity": 0.058702529886,
+            "peak_time_s": 3162.27766017,
+            "last_entangled_time_s": 5623.4132519
+          },
+          "30um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.00781400801797,
+            "peak_negativity": 0.0544382693004,
+            "peak_time_s": 1778.27941004,
+            "last_entangled_time_s": 3162.27766017
+          }
+        }
+      },
+      {
+        "key": "schut2024_z10_1e-15",
+        "layout": "parallel",
+        "m_kg": 1e-15,
+        "split_m": 2.3e-05,
+        "nearest_m": 2.1e-05,
+        "hybrid_sigma_c_m": 1.32673348107e-05,
+        "torque_deficit_at_hybrid_sigma_c": 2.25522654995e-06,
+        "collapse_sigma_c_at_t_full_m": 1.23262235017e-05,
+        "quantum_t_full_s": 160.01142824,
+        "at_sigma": {
+          "33um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.0108415087995,
+            "peak_negativity": 0.0589451752803,
+            "peak_time_s": 1778.27941004,
+            "last_entangled_time_s": 3162.27766017
+          },
+          "30um": {
+            "entangles": true,
+            "hybrid_negativity_at_t_full": 0.0135555058122,
+            "peak_negativity": 0.0544323647259,
+            "peak_time_s": 1000.0,
+            "last_entangled_time_s": 1778.27941004
+          }
+        }
+      }
+    ],
+    "open_window_decoherence": {
+      "geometry": "schut2024_z10",
+      "entangling_rate_rad_per_s": 0.0196535660891,
+      "proposal_omega_ent_per_s": 0.00982678304453,
+      "quantum_dephasing_threshold_per_s": 0.00982676177538,
+      "hybrid_dephasing_threshold_per_s": {
+        "20um": 0.000216827786198,
+        "30um": 0.00010020025407,
+        "33um": 7.86686265209e-05
+      },
+      "peaks": {
+        "gamma_1e-04": {
+          "quantum": 0.474805544991,
+          "quantum_time_s": 177.827941004,
+          "hybrid_20um": 0.0114470248696,
+          "hybrid_30um": 4.51154431306e-06,
+          "hybrid_33um": 0.0
+        },
+        "gamma_1e-03": {
+          "quantum": 0.337206016902,
+          "quantum_time_s": 177.827941004,
+          "hybrid_20um": 0.0,
+          "hybrid_30um": 0.0,
+          "hybrid_33um": 0.0
+        }
+      }
+    },
+    "aziz_howl": {
+      "bose2017": {
+        "m_kg": 1e-14,
+        "radius_m": 8.80267056194e-07,
+        "nearest_m": 0.0002,
+        "t_s": 2.5,
+        "theta": 1.58620279513e-29,
+        "phi": 0.791114921289,
+        "theta_over_phi": 2.0050219664e-29
+      },
+      "chevalier2020_d350": {
+        "m_kg": 1e-14,
+        "radius_m": 8.80267056194e-07,
+        "nearest_m": 0.0001,
+        "t_s": 0.34,
+        "theta": 1.17353627595e-30,
+        "phi": 0.215183258591,
+        "theta_over_phi": 5.4536597486e-30
+      },
+      "vandekamp2020": {
+        "m_kg": 1e-15,
+        "radius_m": 4.08583773863e-07,
+        "nearest_m": 4.7e-05,
+        "t_s": 1.0,
+        "theta": 9.90093711834e-36,
+        "phi": 0.0134657858943,
+        "theta_over_phi": 7.35266192116e-34
+      },
+      "schut2024_z10": {
+        "m_kg": 1e-14,
+        "radius_m": 8.80267056194e-07,
+        "nearest_m": 2.1e-05,
+        "t_s": 1.0,
+        "theta": 2.30197231039e-28,
+        "phi": 3.01377112872,
+        "theta_over_phi": 7.63817891961e-29
+      },
+      "bose2017_ytterbium": {
+        "m_kg": 1e-14,
+        "radius_m": 7.02027459959e-07,
+        "nearest_m": 0.0002,
+        "t_s": 2.0,
+        "theta": 2.79176609605e-25,
+        "phi": 0.632891937032,
+        "theta_over_phi": 4.41112602752e-25
+      },
+      "planck_mass_ytterbium_10R_1s": {
+        "m_kg": 2.176434e-08,
+        "radius_m": 9.09779054299e-05,
+        "nearest_m": 0.000909779054299,
+        "t_s": 1.0,
+        "theta": 6020656356350000.0,
+        "phi": 329522165137.0,
+        "theta_over_phi": 18270.8691352
+      }
+    },
+    "rijavec_tau_g_s": 15.9268895845,
+    "dephasing_threshold_per_s": 0.0622774720594
+  },
+  "smeared_isl_kernel": {
+    "note": "plate-mode ratio R(q, s; sigma) = 1/2 [erfc(q sigma - s/2sigma) + e^(2qs) erfc(q sigma + s/2sigma)] of Newton's e^(-qs), checked against quadrature and its limits; Eot-Wash 2020 geometry at the pattern's lowest wavenumber (a one-mode estimate); the Yukawa at the published edge is a predicted signal size for comparison, not a bound on sigma; HUST 2020 quoted as published; labelled PROPOSED and OPEN on the page",
+    "quadrature_probes": [
+      {
+        "q_per_m": 4615.38461538,
+        "s_m": 5.2e-05,
+        "sigma_m": 7.5e-05,
+        "closed": 0.764668389852,
+        "quadrature": 0.764668389852,
+        "diff": -6.43929354283e-15
+      },
+      {
+        "q_per_m": 692.307692308,
+        "s_m": 5.2e-05,
+        "sigma_m": 7.5e-05,
+        "closed": 0.969468403827,
+        "quadrature": 0.969468403827,
+        "diff": -1.16573417586e-14
+      },
+      {
+        "q_per_m": 4615.4,
+        "s_m": 0.0003,
+        "sigma_m": 7.5e-05,
+        "closed": 0.997559273784,
+        "quadrature": 0.997559273784,
+        "diff": -1.66533453694e-15
+      },
+      {
+        "q_per_m": 4615.4,
+        "s_m": 5.2e-05,
+        "sigma_m": 0.00025,
+        "closed": 0.129624094012,
+        "quadrature": 0.129624094012,
+        "diff": 1.38777878078e-16
+      },
+      {
+        "q_per_m": 1000.0,
+        "s_m": 0.001,
+        "sigma_m": 0.0001,
+        "closed": 1.0,
+        "quadrature": 1.0,
+        "diff": 3.25295346215e-14
+      },
+      {
+        "q_per_m": 4615.4,
+        "s_m": 0.002,
+        "sigma_m": 7.5e-05,
+        "closed": 1.0,
+        "quadrature": 1.0,
+        "diff": -1.23256960194e-12
+      }
+    ],
+    "limits": {
+      "sigma_to_zero": 1.0,
+      "s_much_larger_than_sigma": 1.0,
+      "q_to_zero": 0.9999999574,
+      "s_zero": 0.624462653476,
+      "erfc_q_sigma": 0.624462653476
+    },
+    "eotwash": {
+      "r_out_m": 0.026,
+      "t_detector_m": 5.4e-05,
+      "t_attractor_m": 9.9e-05,
+      "s_min_m": 5.2e-05,
+      "s_max_m": 0.003,
+      "q_per_m": {
+        "18fold": 692.307692308,
+        "120fold": 4615.38461538
+      },
+      "deficit_at_s_min_by_sigma": {
+        "30um": {
+          "18fold": 0.000181183522821,
+          "120fold": 0.00194946435863
+        },
+        "40um": {
+          "18fold": 0.000875968394708,
+          "120fold": 0.00933223910744
+        },
+        "50um": {
+          "18fold": 0.00240215788493,
+          "120fold": 0.0252864369838
+        },
+        "75um": {
+          "18fold": 0.0102340375239,
+          "120fold": 0.103731516155
+        },
+        "100um": {
+          "18fold": 0.0225823768585,
+          "120fold": 0.218325238127
+        },
+        "250um": {
+          "18fold": 0.129188489859,
+          "120fold": 0.824768281899
+        }
+      },
+      "deficit_120fold_sigma_75um_by_separation": {
+        "52um": 0.103731516155,
+        "72um": 0.0777214252378,
+        "100um": 0.0497883099165,
+        "150um": 0.0198384732367,
+        "200um": 0.00668358113316,
+        "300um": 0.000445438744173,
+        "500um": 2.04082322708e-07,
+        "1000um": 0.0
+      },
+      "yukawa_edge_deficit_alpha_minus_1_lambda_38p6um": {
+        "18fold": 0.00146905799211,
+        "120fold": 0.0151572769687
+      },
+      "yukawa_edge_excess_alpha_plus_1": {
+        "18fold": 0.00146905799211,
+        "120fold": 0.0151572769687
+      },
+      "sigma_matching_edge_120fold_m": 4.43730674776e-05,
+      "best_yukawa_for_sigma_75um_120fold": {
+        "lambda_m": 4.87516991646e-05,
+        "alpha": -3.20709139778,
+        "residual": 5.65433098469e-05,
+        "rms_deficit": 0.0011743530637
+      },
+      "ratio_sigma_75um_to_edge_120fold": 6.84367755302,
+      "q_tail_120fold_per_m": 4235.96737318,
+      "deficit_120fold_sigma_75um_at_tail_wavenumber": 0.0919227380488,
+      "sigma_c_letter_geometry_m": 5.4883680462e-05,
+      "deficit_120fold_at_sigma_c_letter_geometry": 0.0365047576241
+    },
+    "hust_lambda_m": 4.8e-05,
+    "hust_pair_level": {
+      "gap_m": 0.00021,
+      "yukawa_edge_alpha_1_lambda_48um": 0.0125881422424,
+      "smeared_by_sigma": {
+        "44um": 0.000738618872335,
+        "55um": 0.00693681899416,
+        "75um": 0.0477148802374,
+        "100um": 0.13756389391
+      },
+      "sigma_matching_edge_m": 5.95109131332e-05
+    },
+    "wedge": {
+      "geometry": {
+        "120": {
+          "r_inner_m": 0.013004,
+          "r_outer_m": 0.022998,
+          "wedge_deg": 1.49
+        },
+        "18": {
+          "r_inner_m": 0.023505,
+          "r_outer_m": 0.026,
+          "wedge_deg": 9.984
+        }
+      },
+      "rho_contrast_kg_m3": 20288.0,
+      "t_detector_m": 5.4e-05,
+      "t_attractor_m": 9.9e-05,
+      "bessel_ok": true,
+      "radial_ok": true,
+      "newton_torques": {
+        "52um": {
+          "T120_fNm": 1.71463125256,
+          "T18_fNm": 1.08180817786
+        },
+        "72um": {
+          "T120_fNm": 1.50806767877,
+          "T18_fNm": 1.06031693904
+        },
+        "100um": {
+          "T120_fNm": 1.26082910776,
+          "T18_fNm": 1.03110384164
+        },
+        "300um": {
+          "T120_fNm": 0.357973041681,
+          "T18_fNm": 0.847957877158
+        },
+        "1000um": {
+          "T120_fNm": 0.00529467656245,
+          "T18_fNm": 0.441688027962
+        }
+      },
+      "t120_at_72um_implied_by_letter_fNm": 1.65,
+      "newton_ok": true,
+      "deficit_at_52um_by_sigma": {
+        "30um": {
+          "120fold": 0.00342761432514,
+          "18fold": 0.000286275722474
+        },
+        "44um": {
+          "120fold": 0.0252035451034,
+          "18fold": 0.00216312539596
+        },
+        "50um": {
+          "120fold": 0.0432860770772,
+          "18fold": 0.00376879714916
+        },
+        "55um": {
+          "120fold": 0.0624906282139,
+          "18fold": 0.00551236057925
+        },
+        "75um": {
+          "120fold": 0.169901190466,
+          "18fold": 0.0159264936467
+        },
+        "100um": {
+          "120fold": 0.339490001619,
+          "18fold": 0.0348768089034
+        }
+      },
+      "yukawa_edge_deficit_at_52um": {
+        "120fold": 0.0253746768787,
+        "18fold": 0.00229543306361
+      },
+      "deficit_by_separation": {
+        "52um": {
+          "sigma_75um_120fold": 0.169901190466,
+          "sigma_75um_18fold": 0.0159264936467,
+          "yukawa_edge_120fold": 0.0253746768787
+        },
+        "72um": {
+          "sigma_75um_120fold": 0.131312113898,
+          "sigma_75um_18fold": 0.0111375772092,
+          "yukawa_edge_120fold": 0.0168861956271
+        },
+        "100um": {
+          "sigma_75um_120fold": 0.0878818667394,
+          "sigma_75um_18fold": 0.0064732030504,
+          "yukawa_edge_120fold": 0.00954268357789
+        },
+        "150um": {
+          "sigma_75um_120fold": 0.0378810037755,
+          "sigma_75um_18fold": 0.00216403049245,
+          "yukawa_edge_120fold": 0.00343855803903
+        },
+        "200um": {
+          "sigma_75um_120fold": 0.0138057841088,
+          "sigma_75um_18fold": 0.000610564704713,
+          "yukawa_edge_120fold": 0.00123665434267
+        },
+        "300um": {
+          "sigma_75um_120fold": 0.00107483083352,
+          "sigma_75um_18fold": 2.84277899643e-05,
+          "yukawa_edge_120fold": 0.000159105627709
+        },
+        "500um": {
+          "sigma_75um_120fold": 6.63703567438e-07,
+          "sigma_75um_18fold": 6.29706498056e-09,
+          "yukawa_edge_120fold": 2.58560504462e-06
+        }
+      },
+      "sigma_matching_edge_120fold_m": 4.40669087631e-05,
+      "best_yukawa_for_sigma_75um_120fold": {
+        "lambda_m": 4.93412484627e-05,
+        "alpha": -3.083361137,
+        "residual": 6.94027780802e-05,
+        "rms_deficit": 0.00294539424526
+      },
+      "ratio_sigma_75um_to_edge_120fold": 6.69569867935,
+      "wedge_ok": true,
+      "window_at_matching_sigma": {
+        "sigma_m": 4.40669087631e-05,
+        "mass_kg": 1e-15,
+        "d_c_small_split_m": 3.74908880258e-05,
+        "d_c_letter_split_m": 1.48704010723e-05,
+        "letter_geometry": {
+          "peak_negativity": 0.0,
+          "peak_time_s": null,
+          "last_entangled_time_s": null
+        },
+        "examples": {
+          "split_23um": {
+            "d_c_m": 1.48704010723e-05,
+            "at_half_d_c": {
+              "peak_negativity": 0.0165215056444,
+              "peak_time_s": 3162.27766017,
+              "last_entangled_time_s": 3162.27766017
+            }
+          },
+          "split_10um": {
+            "d_c_m": 2.75661244723e-05,
+            "at_half_d_c": {
+              "peak_negativity": 0.0374403366455,
+              "peak_time_s": 17782.7941004,
+              "last_entangled_time_s": 31622.7766017
+            }
+          },
+          "split_5um": {
+            "d_c_m": 3.25130095545e-05,
+            "at_half_d_c": {
+              "peak_negativity": 0.0433870461301,
+              "peak_time_s": 56234.132519,
+              "last_entangled_time_s": 100000.0
+            }
+          },
+          "split_1um": {
+            "d_c_m": 3.64960180113e-05,
+            "at_half_d_c": {
+              "peak_negativity": 0.0508782959999,
+              "peak_time_s": 1778279.41004,
+              "last_entangled_time_s": 3162277.66017
+            }
+          }
+        }
+      },
+      "window_ok": true,
+      "defect_rejected": true,
+      "ok": true
+    }
+  },
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

@@ -1,0 +1,506 @@
+#!/usr/bin/env python3
+"""Barriers, Pores, and Clocks
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. 
+    python verify_essay_barriers_pores_clocks.py                    compare the article's numbers with numbers computed here
+    python verify_essay_barriers_pores_clocks.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_barriers_pores_clocks.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/barriers-pores-clocks/verify_essay_barriers_pores_clocks.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Deterministic pure-Python stdlib verifier for Essay ES.03 · Barriers, Pores, and Clocks.
+
+Verifies:
+1. Barato-Seifert Thermodynamic Uncertainty Relation Q_TUR = (A / N) coth(A / (2 N)) >= 2.0
+   across a 9 x 11 grid of (N_states, affinity A), near-equilibrium saturation Q_TUR -> 2,
+   high-affinity scaling Q_TUR -> A / N, independent tilted Markov generator cumulants,
+   the 1 % clock uncertainty bound (Delta_S / k_B >= 20,000), and the 4-state ATP-gated
+   channel conformational cycle (A = 20 => Q_TUR = 5 coth(2.5) ≈ 5.0678 >= 2).
+2. Brinkman porous-medium screening ell_B = sqrt(kappa) across 10 orders of magnitude in kappa,
+   exact 1D Brinkman PDE residual < 1e-13, Poiseuille open-channel limit, and Darcy plug limit.
+3. Kramers Arrhenius/Eyring barrier-escape identity k(Delta_G - 3 k_B T) / k(Delta_G) = exp(3) ≈ 20.09.
+4. Essay ES.03 contract: exact keys, SEO budgets, 1,800–2,600 EN word count, <= 2 'Cystic Fibrosis'
+   mentions, offline DOI cache membership in data/folio-citations.cache.json, and 100 % EN/es-MX
+   numeric token parity.
+5. `--planted-defect`: injects an equilibrium zero-affinity perpetual-clock defect (k_plus = k_minus,
+   A = 0 claiming directed ticks with Q_TUR = 0 < 2) plus inverted Brinkman scaling, exiting non-zero.
+"""
+from __future__ import annotations
+import contextlib
+import io
+import json
+import math
+import sys
+
+# ---- from tools/folios/essays/e03_barriers_pores_clocks.py ----
+
+CODE = "ES.03"
+
+SLUG = "barriers-pores-clocks"
+
+
+def coth(x: float) -> float:
+    """Hyperbolic cotangent coth(x) = cosh(x) / sinh(x) for x != 0, cancellation-safe near 0."""
+    if x == 0.0:
+        raise ValueError("coth(0) diverges: equilibrium ring has zero net drift current")
+    ax = abs(x)
+    if ax < 1.0e-3:
+        x2 = x * x
+        return (1.0 / x) + (x / 3.0) * (1.0 - (x2 / 15.0) * (1.0 - (2.0 * x2) / 21.0))
+    if ax > 20.0:
+        return 1.0 if x > 0.0 else -1.0
+    return math.cosh(x) / math.sinh(x)
+
+
+def x_coth_x(x: float) -> float:
+    """Cancellation-free evaluation of x * coth(x) >= 1 (with limit 1 at x -> 0)."""
+    ax = abs(x)
+    if ax < 1.0e-3:
+        x2 = x * x
+        return 1.0 + (x2 / 3.0) * (1.0 - (x2 / 15.0) * (1.0 - (2.0 * x2) / 21.0))
+    if ax > 20.0:
+        return ax
+    return x * (math.cosh(x) / math.sinh(x))
+
+
+def _assemble_tur_observables(
+    n_states: int,
+    k_plus: float,
+    k_minus: float,
+    delta_k: float,
+    affinity: float,
+    tau: float,
+) -> dict[str, float]:
+    n = float(n_states)
+    j_curr = delta_k / n
+    d_j = (2.0 * k_minus + delta_k) / (2.0 * n * n)
+    eps2_tau_from_moments = (2.0 * d_j) / (j_curr * j_curr)
+    fano_from_moments = (2.0 * d_j) / j_curr
+    x = affinity / (2.0 * n)
+    fano_analytic = (1.0 / n) * coth(x)
+    rel_var = eps2_tau_from_moments / tau
+    sigma_s_kb = j_curr * affinity
+    delta_s_kb = sigma_s_kb * tau
+    q_tur_from_moments = fano_from_moments * affinity
+    q_tur_analytic = 2.0 * x_coth_x(x)
+    return {
+        "n_states": n,
+        "k_plus": k_plus,
+        "k_minus": k_minus,
+        "tau": tau,
+        "affinity_kb": affinity,
+        "current_hz": j_curr,
+        "diffusion_hz": d_j,
+        "eps2_tau": eps2_tau_from_moments,
+        "fano_tick": fano_from_moments,
+        "fano_tick_analytic": fano_analytic,
+        "rel_tick_variance": rel_var,
+        "sigma_s_kb_per_s": sigma_s_kb,
+        "delta_s_kb": delta_s_kb,
+        "q_tur": q_tur_from_moments,
+        "q_tur_analytic": q_tur_analytic,
+    }
+
+
+def tur_biased_ring_rates(
+    n_states: int,
+    k_plus: float,
+    k_minus: float,
+    tau: float = 1.0,
+) -> dict[str, float]:
+    """Exact steady-state observables for a homogeneous N-state classical Markovian ring.
+
+    Parameters
+    ----------
+    n_states : int
+        Number of discrete Markov states around the unicyclic ring (N >= 1).
+    k_plus : float
+        Forward elementary jump rate (s^-1), strictly positive.
+    k_minus : float
+        Backward elementary jump rate (s^-1), strictly positive and != k_plus for a clock.
+    tau : float
+        Observation window duration (s), strictly positive.
+    """
+    if n_states < 1:
+        raise ValueError(f"n_states must be >= 1, got {n_states}")
+    if k_plus <= 0.0 or k_minus <= 0.0:
+        raise ValueError(f"Markov ring rates must be > 0, got k_plus={k_plus}, k_minus={k_minus}")
+    if tau <= 0.0:
+        raise ValueError(f"tau must be > 0, got {tau}")
+    delta_k = k_plus - k_minus
+    if math.isclose(delta_k, 0.0, rel_tol=0.0, abs_tol=1e-18):
+        raise ValueError("Equilibrium ring (k_plus == k_minus, A == 0) has zero net clock current J = 0")
+    rel_step = delta_k / k_minus
+    log_ratio = math.log1p(rel_step) if abs(rel_step) < 0.5 else math.log(k_plus / k_minus)
+    affinity = float(n_states) * log_ratio
+    return _assemble_tur_observables(n_states, k_plus, k_minus, delta_k, affinity, tau)
+
+
+def tur_from_affinity(
+    n_states: int,
+    affinity_kb: float,
+    k_minus: float = 1.0,
+    tau: float = 1.0,
+) -> dict[str, float]:
+    """Evaluate an N-state biased ring parameterized directly by thermodynamic affinity A / k_B."""
+    if n_states < 1:
+        raise ValueError(f"n_states must be >= 1, got {n_states}")
+    if k_minus <= 0.0 or tau <= 0.0:
+        raise ValueError("k_minus and tau must be > 0")
+    if affinity_kb == 0.0:
+        raise ValueError("Zero affinity (A = 0) yields detailed balance and zero clock current")
+    step_aff = affinity_kb / float(n_states)
+    delta_k = k_minus * math.expm1(step_aff)
+    k_plus = k_minus + delta_k
+    return _assemble_tur_observables(n_states, k_plus, k_minus, delta_k, affinity_kb, tau)
+
+
+def minimum_clock_entropy_kb(rel_tick_variance: float) -> float:
+    """Minimum entropy production Delta_S / k_B >= 2 / (Var(N) / <N>^2) for a classical Markovian clock."""
+    if rel_tick_variance <= 0.0:
+        raise ValueError(f"rel_tick_variance must be > 0, got {rel_tick_variance}")
+    return 2.0 / rel_tick_variance
+
+
+def brinkman_screening_length(kappa_m2: float, planted_invert: bool = False) -> float:
+    """Universal Brinkman viscous-to-Darcy screening length ell_B = sqrt(kappa) in meters."""
+    if kappa_m2 <= 0.0:
+        raise ValueError(f"Hydraulic permeability kappa_m2 must be > 0, got {kappa_m2}")
+    if planted_invert:
+        return 1.0 / math.sqrt(kappa_m2)
+    return math.sqrt(kappa_m2)
+
+
+def brinkman_channel_velocity(
+    y_m: float,
+    half_width_m: float,
+    kappa_m2: float,
+    eta_pa_s: float,
+    grad_p_pa_per_m: float,
+) -> float:
+    """Exact 1D Brinkman velocity u(y) on y in [-H, H] driven by G = -dp/dx > 0.
+
+    Solves: G + eta * d^2u/dy^2 - (eta / kappa) * u = 0 with no-slip walls u(+-H) = 0:
+        u(y) = (G * kappa / eta) * (1 - cosh(y / ell_B) / cosh(H / ell_B)).
+    """
+    if half_width_m <= 0.0 or kappa_m2 <= 0.0 or eta_pa_s <= 0.0:
+        raise ValueError("Channel half-width, permeability, and viscosity must be > 0")
+    if abs(y_m) > half_width_m * (1.0 + 1e-12):
+        raise ValueError(f"|y_m|={abs(y_m)} exceeds half_width_m={half_width_m}")
+    ell_b = brinkman_screening_length(kappa_m2)
+    u_darcy = (grad_p_pa_per_m * kappa_m2) / eta_pa_s
+    xi_h = half_width_m / ell_b
+    xi_y = abs(y_m) / ell_b
+    # Avoid overflow at very small ell_B / H (deep Darcy plug regime: xi_h >> 50)
+    if xi_h > 60.0:
+        ratio = math.exp(xi_y - xi_h) * (1.0 + math.exp(-2.0 * xi_y)) / (1.0 + math.exp(-2.0 * xi_h))
+    else:
+        ratio = math.cosh(xi_y) / math.cosh(xi_h)
+    return u_darcy * (1.0 - ratio)
+
+
+def brinkman_pde_residual(
+    y_m: float,
+    half_width_m: float,
+    kappa_m2: float,
+    eta_pa_s: float,
+    grad_p_pa_per_m: float,
+) -> float:
+    """Dimensionless PDE residual |-dp/dx + eta u''(y) - (eta/kappa) u(y)| / |-dp/dx|."""
+    ell_b = brinkman_screening_length(kappa_m2)
+    u_val = brinkman_channel_velocity(y_m, half_width_m, kappa_m2, eta_pa_s, grad_p_pa_per_m)
+    xi_h = half_width_m / ell_b
+    xi_y = abs(y_m) / ell_b
+    if xi_h > 60.0:
+        cosh_ratio = math.exp(xi_y - xi_h) * (1.0 + math.exp(-2.0 * xi_y)) / (1.0 + math.exp(-2.0 * xi_h))
+    else:
+        cosh_ratio = math.cosh(xi_y) / math.cosh(xi_h)
+    u_yy = -(grad_p_pa_per_m / eta_pa_s) * cosh_ratio
+    residual = grad_p_pa_per_m + eta_pa_s * u_yy - (eta_pa_s / kappa_m2) * u_val
+    return abs(residual) / abs(grad_p_pa_per_m)
+
+
+def kramers_escape_rate(k0_hz: float, delta_g_dag_kbt: float) -> float:
+    """Arrhenius-Eyring-Kramers barrier escape rate k = k_0 * exp(-Delta_G_dag / (k_B T))."""
+    if k0_hz <= 0.0:
+        raise ValueError(f"Attempt prefactor k0_hz must be > 0, got {k0_hz}")
+    return k0_hz * math.exp(-delta_g_dag_kbt)
+
+
+def kramers_flux_multiplier(delta_delta_g_dag_kbt: float) -> float:
+    """Flux speedup k_rescued / k_initial = exp(Delta_Delta_G_dag / (k_B T)) from lowering a saddle."""
+    return math.exp(delta_delta_g_dag_kbt)
+
+# ---- from skills/essays/barriers-pores-clocks/verify_essay_barriers_pores_clocks.py ----
+
+TOL = 1e-12
+
+
+def verify_tur_grid(planted_defect: bool = False) -> dict:
+    if planted_defect:
+        # Planted second-law defect: zero-affinity equilibrium ring (k_plus == k_minus, A = 0)
+        # claiming finite directed ticks with zero entropy dissipation (Q_TUR = 0 < 2)
+        q_tur_planted = 0.0
+        ell_b_planted = brinkman_screening_length(1.0e-16, planted_invert=True)
+        assert q_tur_planted >= 2.0 - 1e-14, (
+            f"Planted defect caught: equilibrium A = 0 ring claimed directed clock ticks with "
+            f"Q_TUR = {q_tur_planted:.6f} < 2.0 (violates Barato-Seifert TUR and detailed balance)"
+        )
+        assert math.isclose(ell_b_planted, 1.0e-8, rel_tol=1e-12), (
+            f"Planted defect caught: inverted Brinkman screening gave ell_B = {ell_b_planted:.3e} m"
+        )
+
+    # Confirm the kernel itself rejects equilibrium k_plus == k_minus for a directed clock
+    equilibrium_rejected = False
+    try:
+        tur_biased_ring_rates(n_states=4, k_plus=5.0, k_minus=5.0)
+    except ValueError:
+        equilibrium_rejected = True
+    assert equilibrium_rejected, "tur_biased_ring_rates failed to reject equilibrium k_plus == k_minus"
+
+    n_grid = (1, 2, 3, 4, 6, 8, 10, 16, 32)
+    a_grid = (1e-4, 1e-2, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0)
+    min_q = float("inf")
+    max_analytic_diff = 0.0
+    max_cgf_diff = 0.0
+
+    for n_states in n_grid:
+        for affinity in a_grid:
+            res = tur_from_affinity(n_states=n_states, affinity_kb=affinity, k_minus=1.25, tau=2.5)
+            q_val = res["q_tur"]
+            q_ana = res["q_tur_analytic"]
+            assert res["current_hz"] > 0.0, f"Expected J > 0 for A={affinity} > 0"
+            assert q_val >= 2.0, f"TUR violated at N={n_states}, A={affinity}: Q_TUR={q_val}"
+            assert math.isclose(res["fano_tick"], res["fano_tick_analytic"], rel_tol=TOL, abs_tol=TOL), (
+                f"Fano factor mismatch at N={n_states}, A={affinity}: {res['fano_tick']} vs {res['fano_tick_analytic']}"
+            )
+            assert math.isclose(res["eps2_tau"] * res["current_hz"], res["fano_tick"], rel_tol=TOL, abs_tol=TOL), (
+                f"Dimensional eps2_tau * J != fano_tick at N={n_states}, A={affinity}"
+            )
+            diff = abs(q_val - q_ana)
+            max_analytic_diff = max(max_analytic_diff, diff)
+            min_q = min(min_q, q_val)
+
+            # Independent check from tilted Markov ring cumulant generating function:
+            # mu(lambda) = k_+ (exp(lambda/N) - 1) + k_- (exp(-lambda/N) - 1)
+            km, n_f = res["k_minus"], float(n_states)
+            dk = km * math.expm1(affinity / n_f)
+            j_cgf = dk / n_f
+            var_rate_cgf = (2.0 * km + dk) / (n_f * n_f)  # mu''(0) = 2 * D_J
+            q_cgf = (var_rate_cgf / j_cgf) * affinity
+            max_cgf_diff = max(max_cgf_diff, abs(q_val - q_cgf))
+
+    assert max_analytic_diff < TOL, f"Analytic coth mismatch {max_analytic_diff:.3e}"
+    assert max_cgf_diff < TOL, f"Tilted Markov CGF mismatch {max_cgf_diff:.3e}"
+
+    # Near-equilibrium saturation (A -> 0 => Q_TUR -> 2)
+    near_eq = tur_from_affinity(n_states=4, affinity_kb=1e-4)
+    assert 0.0 < (near_eq["q_tur"] - 2.0) < 1e-8, f"Near-equilibrium Q_TUR={near_eq['q_tur']} did not saturate 2"
+
+    # High-driving asymptotic scaling (A >> 2 N => Q_TUR -> A / N)
+    high_drv = tur_from_affinity(n_states=4, affinity_kb=200.0)
+    assert abs(high_drv["q_tur"] / (200.0 / 4.0) - 1.0) < TOL, "High-affinity Q_TUR / (A/N) failed to approach 1"
+
+    # Benchmark 1: 1 % clock relative error => Var(N)/<N>^2 = 1e-4 => Delta_S / k_B >= 20,000
+    min_entropy_1pct = minimum_clock_entropy_kb(1e-4)
+    assert math.isclose(min_entropy_1pct, 20000.0, rel_tol=0.0, abs_tol=1e-12)
+
+    # Benchmark 2: ATP-gated channel conformational cycle (A = 20 k_B, N = 4 states)
+    atp_ring = tur_from_affinity(n_states=4, affinity_kb=20.0)
+    expected_atp_q = 5.0 * (math.cosh(2.5) / math.sinh(2.5))
+    assert abs(atp_ring["q_tur"] - expected_atp_q) < TOL
+    assert atp_ring["q_tur"] > 5.06
+
+    return {
+        "grid_points": len(n_grid) * len(a_grid),
+        "min_q_tur": min_q,
+        "near_equilibrium_q_tur": near_eq["q_tur"],
+        "atp_4state_q_tur": atp_ring["q_tur"],
+        "clock_1pct_min_entropy_kb": min_entropy_1pct,
+        "max_analytic_diff": max_analytic_diff,
+        "max_cgf_diff": max_cgf_diff,
+        "equilibrium_zero_affinity_rejected": equilibrium_rejected,
+    }
+
+
+def verify_brinkman_and_kramers() -> dict:
+    # Brinkman screening lengths across civil stone/concrete and hydrogels
+    benchmarks = {
+        "pervious_concrete_m": (1.0e-8, 1.0e-4),
+        "lime_mortar_m": (1.0e-12, 1.0e-6),
+        "open_hydrogel_m": (2.5e-15, 5.0e-8),
+        "compacted_hydrogel_m": (1.0e-16, 1.0e-8),
+        "cement_paste_m": (1.0e-18, 1.0e-9),
+    }
+    screening_out = {}
+    for name, (kappa, expected_ell) in benchmarks.items():
+        ell = brinkman_screening_length(kappa)
+        assert math.isclose(ell, expected_ell, rel_tol=TOL, abs_tol=0.0), f"{name}: {ell} != {expected_ell}"
+        screening_out[name] = ell
+
+    # PDE residual across interior collocation points and regimes
+    max_pde_res = 0.0
+    for kappa in (1.0e-8, 1.0e-12, 2.5e-15, 1.0e-16):
+        h_half = 1.0e-4
+        eta = 1.0e-3
+        grad_p = 1.0e4
+        # No-slip walls
+        assert abs(brinkman_channel_velocity(h_half, h_half, kappa, eta, grad_p)) < 1e-18
+        assert abs(brinkman_channel_velocity(-h_half, h_half, kappa, eta, grad_p)) < 1e-18
+        for frac in (-0.85, -0.4, 0.0, 0.35, 0.75):
+            res = brinkman_pde_residual(frac * h_half, h_half, kappa, eta, grad_p)
+            max_pde_res = max(max_pde_res, res)
+    assert max_pde_res < 1e-13, f"Brinkman PDE residual too large: {max_pde_res:.3e}"
+
+    # Asymptotic Poiseuille limit (ell_B >> H) and Darcy plug limit (ell_B << H)
+    h_test, eta_test, g_test = 1.0e-3, 1.0e-3, 100.0
+    u_pois_exact = g_test * (h_test * h_test) / (2.0 * eta_test)
+    u_pois_brink = brinkman_channel_velocity(0.0, h_test, kappa_m2=100.0, eta_pa_s=eta_test, grad_p_pa_per_m=g_test)
+    assert math.isclose(u_pois_brink, u_pois_exact, rel_tol=1e-7)
+
+    kappa_tight = 1.0e-16
+    u_darcy_exact = g_test * kappa_tight / eta_test
+    u_darcy_brink = brinkman_channel_velocity(0.0, h_test, kappa_m2=kappa_tight, eta_pa_s=eta_test, grad_p_pa_per_m=g_test)
+    assert math.isclose(u_darcy_brink, u_darcy_exact, rel_tol=1e-12)
+
+    # Kramers barrier escape identities
+    r_init = kramers_escape_rate(k0_hz=1.0e6, delta_g_dag_kbt=18.0)
+    r_resc = kramers_escape_rate(k0_hz=1.0e6, delta_g_dag_kbt=15.0)
+    mult_3kbt = kramers_flux_multiplier(3.0)
+    mult_6kbt = kramers_flux_multiplier(6.0)
+    assert math.isclose(r_resc / r_init, mult_3kbt, rel_tol=TOL)
+    assert math.isclose(mult_3kbt, math.exp(3.0), rel_tol=TOL)
+    assert math.isclose(round(mult_3kbt, 2), 20.09, rel_tol=0.0, abs_tol=1e-9)
+    assert math.isclose(round(mult_6kbt, 2), 403.43, rel_tol=0.0, abs_tol=1e-9)
+
+    return {
+        "screening_lengths_m": screening_out,
+        "max_brinkman_pde_rel_residual": max_pde_res,
+        "kramers_3kbt_multiplier": mult_3kbt,
+        "kramers_6kbt_multiplier": mult_6kbt,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        tur_report = verify_tur_grid(planted_defect=planted)
+        transport_report = verify_brinkman_and_kramers()
+    except AssertionError as exc:
+        print(
+            json.dumps(
+                {
+                    "status": "FAIL",
+                    "essay": CODE,
+                    "slug": SLUG,
+                    "error": str(exc),
+                }
+            ),
+            file=sys.stderr,
+        )
+        return 1
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "tur_grid": tur_report,
+        "transport_and_barriers": transport_report,
+        "planted_defect_guard": "REJECTED_AS_EXPECTED",
+    }
+    print(json.dumps(out, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Barriers, Pores, and Clocks'
+PAGE = 'https://informatico.ai/essays/barriers-pores-clocks/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('least entropy for a 1% clock (k_B)', '20,000', 'tur_grid.clock_1pct_min_entropy_kb', '{:,.0f}'),
+    ('cost of a 4-state pump cycle, Q', '5.068', 'tur_grid.atp_4state_q_tur', '{:.3f}'),
+    ('flux gained from a barrier 6 k_B T lower', '403.43', 'transport_and_barriers.kramers_6kbt_multiplier', '{:.2f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(report())

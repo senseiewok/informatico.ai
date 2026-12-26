@@ -178,8 +178,6 @@ class M08ImproveParityTests(unittest.TestCase):
         lt_blob = json.dumps(lt, ensure_ascii=False)
         self.assertIsNone(re.search(r"\b(?:demuestra|demostr)\w*", lt_blob, re.I))
         self.assertIsNone(re.search(r"\bdemonstrat\w*", lt_blob, re.I))
-        self.assertIn("t_geo", lt["poe"]["try_cta_en"])
-        self.assertIn("t_geo", lt["poe"]["try_cta_es"])
         self.assertIn("MacAdam", PLAYGROUNDS_META["m08"]["kicker_en"])
 
         en_txt = EN_HTML.read_text(encoding="utf-8")

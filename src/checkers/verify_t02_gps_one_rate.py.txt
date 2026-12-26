@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Everyone Moves at One Rate
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_t02_gps_one_rate.py                    compare the article's numbers with numbers computed here
+    python verify_t02_gps_one_rate.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_t02_gps_one_rate.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/timegravity/t02/verify_t02_gps_one_rate.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone stdlib verifier and planted-defect knockout for Time & Gravity · T.02 (Everyone Moves at One Rate).
+Canonical URL: https://informatico.ai/timegravity/t02/
+Central number: the GPS satellite clock gains about +45.7 µs/day from the weaker potential and loses about −7.2 µs/day
+from its speed, net about +38.4 µs/day (first-order terms, Ashby 2003), recomputed from GM, the orbit radius and c. Double entry: the
+same net gain from the Schwarzschild rate ratio dτ/dt of each clock must agree within 0.3 µs/day. Planted defect: a
+sign flip of the gravitational term; `--planted-defect` must exit non-zero with FAIL on stderr.
+Boundary: Nothing on this page is a theory of everything, and this site proposes none.
+"""
+from __future__ import annotations
+import atexit
+import base64
+import contextlib
+import hashlib
+import io
+import json
+import math
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/timegravity_kernel.py ----
+
+C = 299792458.0          # m/s, exact
+
+# T.02 constants (IERS 2010 / GPS ICD values; the uncertainty budget below says how much each matters)
+GM_EARTH = 3.986004418e14     # m³ s⁻², IERS 2010 (geocentric, including atmosphere)
+
+R_EARTH = 6378137.0           # m, equatorial radius (ground clock placed on the equator)
+
+A_GPS = 26561750.0            # m, GPS semi-major axis (period 11 h 58 min)
+
+OMEGA_EARTH = 7.2921150e-5    # rad/s
+
+DAY = 86400.0
+
+GPS_TOL_US = 0.7              # µs/day, acceptance window around the reference net value
+
+GPS_DOUBLE_ENTRY_TOL_US = 0.3  # µs/day, the two calculation paths must agree this closely
+
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# T.02 — everyone moves at one rate: the GPS correction two ways, with an uncertainty budget
+# ----------------------------------------------------------------------------------------------------------------
+def gps_terms(a: float = A_GPS, gm: float = GM_EARTH, r_ground: float = R_EARTH, sign: float = +1.0) -> dict:
+    """First-order terms (Ashby 2003): gravitational (satellite clock runs fast) and velocity (runs slow), µs/day."""
+    grav = sign * (gm / C**2) * (1.0 / r_ground - 1.0 / a)
+    vel = -(gm / a) / (2.0 * C**2)
+    return {"grav_us": grav * DAY * 1e6, "vel_us": vel * DAY * 1e6, "net_us": (grav + vel) * DAY * 1e6}
+
+
+
+def gps_schwarzschild_net(a: float = A_GPS, gm: float = GM_EARTH, r_ground: float = R_EARTH,
+                          omega: float = OMEGA_EARTH) -> float:
+    """Double-entry counter-calculation: the rate ratio from dτ/dt of each clock in the Schwarzschild metric.
+
+    Circular orbit: dτ/dt = √(1 − 3GM/(a c²)) (the 3 folds the orbital speed in). Ground clock on the rotating
+    equator: dτ/dt = √(1 − 2GM/(R c²) − (ΩR)²/c²). Returns the net satellite gain in µs per day of ground time.
+    """
+    sat = math.sqrt(1.0 - 3.0 * gm / (a * C**2))
+    ground = math.sqrt(1.0 - 2.0 * gm / (r_ground * C**2) - (omega * r_ground) ** 2 / C**2)
+    return (sat / ground - 1.0) * DAY * 1e6
+
+
+
+def gps_position_error_per_day_m(net_us: float) -> float:
+    """What an uncorrected clock would do to a pseudorange after one day: c × Δt."""
+    return C * net_us * 1e-6
+
+
+
+def check_gps(planted_defect: bool = False) -> dict:
+    """The T.02 verifier. Reference: about +45.65, −7.21 and +38.4 µs/day (first-order terms, Ashby 2003); planted defect: a sign flip."""
+    main = gps_terms(sign=-1.0 if planted_defect else +1.0)
+    ref = gps_terms()
+    counter = gps_schwarzschild_net()
+    g_ok = abs(main["grav_us"] - 45.7) < 0.6
+    v_ok = abs(main["vel_us"] - (-7.2)) < 0.2
+    net_ok = abs(main["net_us"] - 38.5) < GPS_TOL_US
+    double_entry_ok = abs(ref["net_us"] - counter) < GPS_DOUBLE_ENTRY_TOL_US
+    flipped = gps_terms(sign=-1.0)
+    flip_rejected = not (abs(flipped["grav_us"] - 45.7) < 0.6 and abs(flipped["net_us"] - 38.5) < GPS_TOL_US)
+    return {
+        **main,
+        "net_schwarzschild_us": counter,
+        "double_entry_diff_us": ref["net_us"] - counter,
+        "position_error_per_day_m": gps_position_error_per_day_m(ref["net_us"]),
+        "grav_ok": g_ok, "vel_ok": v_ok, "net_ok": net_ok, "double_entry_ok": double_entry_ok,
+        "flip_rejected": flip_rejected,
+        "ok": g_ok and v_ok and net_ok and double_entry_ok and flip_rejected,
+    }
+
+# ---- from skills/timegravity/t02/verify_t02_gps_one_rate.py ----
+
+ROOT = Path((_HOME / "skills/timegravity/t02/verify_t02_gps_one_rate.py")).resolve().parents[3]
+
+FILES_DIR = ROOT / "src" / "timegravity" / "t02" / "files"
+
+
+
+def verify_reference_files() -> dict:
+    manifest = json.loads((FILES_DIR / "manifest.json").read_text(encoding="utf-8"))
+    out = {}
+    for entry in manifest["files"]:
+        raw = (FILES_DIR / entry["filename"]).read_bytes()
+        assert len(raw) == entry["bytes"], f"{entry['filename']}: byte count mismatch"
+        digest = hashlib.sha256(raw).hexdigest()
+        assert digest == entry["sha256"], f"{entry['filename']}: sha256 mismatch"
+        out[entry["filename"]] = digest[:12]
+    ref = json.loads((FILES_DIR / "t02_reference.json").read_text(encoding="utf-8"))
+    assert abs(ref["gps_first_order_us_per_day"]["net_us"] - 38.5) < GPS_TOL_US, "reference net offset off"
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    planted = "--planted-defect" in args
+    try:
+        res = check_gps(planted_defect=planted)
+        assert res["grav_ok"], f"gravitational term {res['grav_us']:+.2f} µs/day is not about +45.7 (a flipped sign makes the satellite clock run slow)"
+        assert res["vel_ok"], f"velocity term {res['vel_us']:+.2f} µs/day is not about -7.2"
+        assert res["net_ok"], f"net {res['net_us']:+.2f} µs/day is not within ±{GPS_TOL_US} of +38.5"
+        assert res["double_entry_ok"], f"double entry disagrees by {res['double_entry_diff_us']:.3f} µs/day (> {GPS_DOUBLE_ENTRY_TOL_US})"
+        assert res["flip_rejected"], "sign-flip defect was accepted"
+        files = verify_reference_files()
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "folio_id": "T.02", "error": str(exc)}), file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "status": "PASS",
+        "folio_id": "T.02",
+        "canonical_url": "https://informatico.ai/timegravity/t02/",
+        "central_number": {"grav_us_per_day": res["grav_us"], "vel_us_per_day": res["vel_us"], "net_us_per_day": res["net_us"],
+                           "net_schwarzschild_us_per_day": res["net_schwarzschild_us"], "double_entry_diff_us": res["double_entry_diff_us"],
+                           "position_error_per_day_m": res["position_error_per_day_m"], "window_us": GPS_TOL_US},
+        "geometry_checks": {
+            "first_order_terms": "PASS",
+            "double_entry_schwarzschild": "PASS",
+            "planted_defect_knockout": "REJECTED_AS_EXPECTED",
+        },
+        "reference_files_sha256_12": files,
+    }, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Everyone Moves at One Rate'
+PAGE = 'https://informatico.ai/timegravity/t02/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ("gravity's effect on the clock (µs/day)", '45.65', 'central_number.grav_us_per_day', '{:.2f}'),
+    ("speed's effect on the clock (µs/day)", '-7.21', 'central_number.vel_us_per_day', '{:.2f}'),
+    ('net (µs/day)', '38.44', 'central_number.net_us_per_day', '{:.2f}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'src/timegravity/t02/files/manifest.json': """\
+{
+  "folio_id": "T.02",
+  "generator": "skills/timegravity/t02/make_t02.py",
+  "verifier": "skills/timegravity/t02/verify_t02_gps_one_rate.py",
+  "license": "CC0-1.0 / CC-BY-4.0",
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "files": [
+    {
+      "filename": "t02_reference.json",
+      "bytes": 2064,
+      "sha256": "6241d07e452f0cb45c5914f0fe6093c4470166dbe986e31c404b211c1d6e9fdf"
+    }
+  ]
+}
+""",
+    'src/timegravity/t02/files/t02_reference.json': """\
+{
+  "folio_id": "T.02",
+  "title": "Everyone Moves at One Rate",
+  "constants": {
+    "c_m_per_s": 299792458.0,
+    "GM_m3_s2": 398600441800000.0,
+    "a_gps_m": 26561750.0,
+    "R_ground_m": 6378137.0
+  },
+  "tolerances": {
+    "net_window_us_per_day": 0.7,
+    "double_entry_us_per_day": 0.3
+  },
+  "gps_first_order_us_per_day": {
+    "grav_us": 45.6518618669,
+    "vel_us": -7.21312456031,
+    "net_us": 38.4387373066
+  },
+  "gps_schwarzschild_net_us_per_day": 38.5427178173,
+  "position_error_per_day_m": 11523.6435396,
+  "uncertainty_budget": {
+    "combined_sigma_us_per_day": 0.0942820907627,
+    "ground_rotation_effect_us_per_day": 0.103980823951,
+    "rows": [
+      {
+        "input": "GM (IERS 2010)",
+        "value": 398600441800000.0,
+        "sigma": 800000.0,
+        "contribution_us_per_day": 7.71474084615e-08
+      },
+      {
+        "input": "orbit semi-major axis a",
+        "value": 26561750.0,
+        "sigma": 5000.0,
+        "contribution_us_per_day": 0.00407340902759
+      },
+      {
+        "input": "ground clock radius R",
+        "value": 6378137.0,
+        "sigma": 10000.0,
+        "contribution_us_per_day": 0.0941940548945
+      }
+    ],
+    "note": "c is exact by definition; eccentricity (periodic, zero mean) and the geoid-vs-equator potential are not in the budget and are the reason the acceptance window is ±0.7 µs/day."
+  },
+  "light_clock_gamma": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.1,
+      1.00503781526
+    ],
+    [
+      0.3,
+      1.04828483672
+    ],
+    [
+      0.5,
+      1.15470053838
+    ],
+    [
+      0.7,
+      1.40028008403
+    ],
+    [
+      0.9,
+      2.29415733871
+    ],
+    [
+      0.99,
+      7.08881205008
+    ]
+  ],
+  "boundary_en": "Nothing on this page is a theory of everything, and this site proposes none. Every claim carries one of six labels, each tied to a ledger row: MEASURED, DERIVED, BOUND, PROPOSED, OPEN, or SINGLE RESULT. Preprints never rise above PROPOSED. Each page ends with one open question that the next page takes up.",
+  "license": "CC0-1.0 / CC-BY-4.0"
+}
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

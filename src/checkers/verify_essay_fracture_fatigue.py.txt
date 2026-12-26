@@ -1,0 +1,1015 @@
+#!/usr/bin/env python3
+"""Fracture, Size Effect & Fatigue-Life Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_fracture_fatigue.py                    compare the article's numbers with numbers computed here
+    python verify_essay_fracture_fatigue.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_fracture_fatigue.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/fracture-size-effect-fatigue-sieve/verify_essay_fracture_fatigue.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.23 (fracture-size-effect-fatigue-sieve).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+Checks:
+  1. Gate 1: Rational Inglis-Kirsch uniaxial elliptical stress concentration K_t = 1 + 2*r
+     (circular Kirsch hole r = 1 -> 3, slender notches r = 2, 4, 8, 16 -> 5, 9, 17, 33,
+     nominal 1/5 load failing at r = 4 where peak = 9/5 > 1; planted defect K_t = 1).
+  2. Gate 2: Griffith dimensionless energy release G/G_c = (sigma/sigma_0)^2 * (a/a_0)
+     and Bažant Type-2 quasibrittle size effect (sigma_N/f_0)^2 = 1 / (1 + D/D_0)
+     across beta in {1/4, 1, 3, 8, 15}, proving strict harmonic ceiling below both asymptotes
+     and crossover 1/sqrt(2) (~0.7071 < 0.80) at beta = 1 (planted defect: naive min(1, 1/sqrt(beta))).
+  3. Gate 3: Stage-II Paris-Erdogan fatigue life at m = 4 (exact rational stress cliff
+     s = 5/4 -> 256/625 = 40.96%, s = 2 -> 1/16, initial-flaw dominance 19 vs 19/2 at a_i = 1/10,
+     a_c = 1), log-space (x = ln a) composite Simpson vs midpoint quadrature across m in {2, 3, 4}
+     (including exact logarithmic m = 2 branch, < 1e-12 vs closed form at Y = 1), and empirical
+     Feddersen finite-width secant correction Y(2a/W) = sqrt(sec(pi*a/W)) across
+     2*a_c/W in {0.00, 0.20, 0.40, 0.60, 0.70} (planted defect: linear 1/s stress scaling).
+  4. Litster (1975) 2D fluid lipid-bilayer pore nucleation r_c = gamma / sigma (1/sigma scaling).
+  5. Bilingual EN / es-MX prose & table numeric parity, zero es-MX decimal commas, and 11 cached DOIs.
+  6. Pure Lean 4 Prelude companion FractureSizeFatigueSieve.lean (>= 15 theorems, 0 imports, 0 sorry/axiom).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e23_fracture_size_effect_fatigue_sieve.py ----
+
+CODE = "ES.23"
+
+SLUG = "fracture-size-effect-fatigue-sieve"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def _reject_bool(val: object, name: str) -> None:
+    """Reject Python bools (which subclass int) at every numeric solver entry point."""
+    if isinstance(val, bool):
+        raise TypeError(f"{name} must be numeric, not bool")
+
+
+
+def _require_finite_float(val: object, name: str) -> float:
+    """Reject bools and non-finite floats (NaN, +/-Inf)."""
+    _reject_bool(val, name)
+    fval = float(val)  # type: ignore[arg-type]
+    if not math.isfinite(fval):
+        raise ValueError(f"{name} must be a finite real number")
+    return fval
+
+
+
+def _require_fraction(val: object, name: str) -> Fraction:
+    """Reject bools and non-finite floats before converting to exact Fraction."""
+    _reject_bool(val, name)
+    if isinstance(val, float) and not math.isfinite(val):
+        raise ValueError(f"{name} must be finite")
+    return Fraction(val)  # type: ignore[arg-type]
+
+
+
+def evaluate_inglis_notch(
+    aspect_ratio: Fraction | int,
+    nominal_stress_ratio: Fraction | int = Fraction(1, 5),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational Inglis-Kirsch uniaxial elliptical stress concentration K_t = 1 + 2*r.
+
+    Assumes an infinite linear-elastic isotropic plate under uniaxial remote tension
+    perpendicular to semi-axis `a`, with ellipse aspect ratio `r = a / b = sqrt(a / rho) > 0`.
+    (Equibiaxial remote tension around a circular hole gives K_t = 2, not 3.)
+    If planted_defect=True, ignores stress concentration (sets K_t = 1).
+    """
+    fr = _require_fraction(aspect_ratio, "aspect_ratio")
+    fnom = _require_fraction(nominal_stress_ratio, "nominal_stress_ratio")
+    if fr <= 0:
+        raise ValueError("aspect_ratio must be strictly positive")
+    if fnom <= 0:
+        raise ValueError("nominal_stress_ratio must be strictly positive")
+
+    kt_exact = Fraction(1, 1) + 2 * fr
+    kt_reported = Fraction(1, 1) if planted_defect else kt_exact
+    peak_exact = kt_exact * fnom
+    peak_reported = kt_reported * fnom
+    return {
+        "aspect_ratio": float(fr),
+        "aspect_ratio_exact": f"{fr.numerator}/{fr.denominator}",
+        "nominal_stress_ratio": float(fnom),
+        "nominal_stress_ratio_exact": f"{fnom.numerator}/{fnom.denominator}",
+        "kt": float(kt_exact),
+        "kt_exact": f"{kt_exact.numerator}/{kt_exact.denominator}",
+        "reported_kt": float(kt_reported),
+        "peak_stress_ratio": float(peak_exact),
+        "peak_stress_ratio_exact": f"{peak_exact.numerator}/{peak_exact.denominator}",
+        "reported_peak_ratio": float(peak_reported),
+        "elastic_ceiling_pass": peak_reported <= Fraction(1, 1),
+    }
+
+
+
+def evaluate_griffith_balance(
+    stress_ratio: Fraction | int,
+    crack_ratio: Fraction | int,
+) -> dict[str, object]:
+    """Exact rational dimensionless Griffith energy release ratio G/G_c = (sigma/sigma_0)^2 * (a/a_0).
+
+    Uses effective modulus E' = E (plane stress) or E/(1 - nu^2) (plane strain) and critical
+    energy release G_c = 2*gamma (ideal brittle two-surface cost) or effective fracture energy.
+    """
+    fs = _require_fraction(stress_ratio, "stress_ratio")
+    fa = _require_fraction(crack_ratio, "crack_ratio")
+    if fs <= 0 or fa <= 0:
+        raise ValueError("stress_ratio and crack_ratio must be strictly positive")
+
+    g_ratio = fs * fs * fa
+    crit_stress_sq = Fraction(1, 1) / fa
+    return {
+        "stress_ratio": float(fs),
+        "crack_ratio": float(fa),
+        "g_ratio": float(g_ratio),
+        "g_ratio_exact": f"{g_ratio.numerator}/{g_ratio.denominator}",
+        "critical_stress_sq_exact": f"{crit_stress_sq.numerator}/{crit_stress_sq.denominator}",
+        "critical_stress_ratio": math.sqrt(float(crit_stress_sq)),
+        "fracture_arrested": g_ratio < Fraction(1, 1),
+    }
+
+
+
+def evaluate_bazant_size_effect(
+    beta: Fraction | int,
+    strength_floor: Fraction | int = Fraction(4, 5),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational Bažant Type-2 size-effect law (sigma_N / f_0)^2 = 1 / (1 + beta).
+
+    Applies strictly to geometrically similar notched/cracked bodies (a_0 / D = const)
+    with brittleness ratio beta = D / D_0 > 0.
+    If planted_defect=True, replaces the smooth transitional curve with naive piecewise
+    asymptotes min(1, 1/sqrt(beta)), which returns 1.0000 at D = D_0 instead of 1/sqrt(2).
+    """
+    fb = _require_fraction(beta, "beta")
+    ffloor = _require_fraction(strength_floor, "strength_floor")
+    if fb <= 0:
+        raise ValueError("beta (D/D_0) must be strictly positive")
+    if ffloor <= 0 or ffloor > 1:
+        raise ValueError("strength_floor must lie in (0, 1]")
+
+    sq_bazant = Fraction(1, 1) / (Fraction(1, 1) + fb)
+    sq_lefm = Fraction(1, 1) / fb
+    sq_naive = min(Fraction(1, 1), sq_lefm)
+    if not (sq_bazant < Fraction(1, 1) and sq_bazant < sq_lefm):
+        raise RuntimeError("Bažant harmonic ceiling identity violated")
+
+    sq_reported = sq_naive if planted_defect else sq_bazant
+    amp_bazant = math.sqrt(float(sq_bazant))
+    amp_naive = math.sqrt(float(sq_naive))
+    amp_reported = math.sqrt(float(sq_reported))
+    floor_sq = ffloor * ffloor
+    return {
+        "beta": float(fb),
+        "beta_exact": f"{fb.numerator}/{fb.denominator}",
+        "sigma_sq_exact": f"{sq_bazant.numerator}/{sq_bazant.denominator}",
+        "sigma_sq": float(sq_bazant),
+        "sigma_amp": amp_bazant,
+        "naive_sq_exact": f"{sq_naive.numerator}/{sq_naive.denominator}",
+        "naive_amp": amp_naive,
+        "knockdown_vs_naive_pct": (amp_bazant / amp_naive - 1.0) * 100.0,
+        "reported_amp": amp_reported,
+        "floor_pass": sq_reported >= floor_sq,
+    }
+
+
+
+def evaluate_paris_m4_rational(
+    stress_scale: Fraction | int,
+    a_initial: Fraction | int = Fraction(1, 10),
+    a_critical: Fraction | int = Fraction(1, 1),
+    life_floor_ratio: Fraction | int = Fraction(1, 2),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Exact rational Stage-II Paris-Erdogan m = 4 infinite-plate fatigue life kernel.
+
+    Normalized to m-specific N_ref,4 = 1 / (C_4 * pi^2 * Delta_sigma_0^4 * a_ref) under
+    constant-amplitude Mode-I loading in Stage II (Delta K_th < Delta K < K_c, R >= 0):
+      N_f / N_ref,4 = (1 / s^4) * (1 / a_i - 1 / a_c).
+    Relative life ratio vs baseline s = 1 at the same (a_i, a_c) is 1 / s^4.
+    If planted_defect=True, substitutes naive linear stress scaling 1 / s instead of 1 / s^4.
+    """
+    fs = _require_fraction(stress_scale, "stress_scale")
+    fai = _require_fraction(a_initial, "a_initial")
+    fac = _require_fraction(a_critical, "a_critical")
+    ffloor = _require_fraction(life_floor_ratio, "life_floor_ratio")
+    if fs <= 0:
+        raise ValueError("stress_scale must be strictly positive")
+    if fai <= 0 or fac <= 0:
+        raise ValueError("a_initial and a_critical must be strictly positive")
+    if fai >= fac:
+        raise ValueError("a_critical must be strictly greater than a_initial")
+    if ffloor <= 0 or ffloor > 1:
+        raise ValueError("life_floor_ratio must lie in (0, 1]")
+
+    geom_factor = (Fraction(1, 1) / fai) - (Fraction(1, 1) / fac)
+    stress_factor_exact = Fraction(1, 1) / (fs ** 4)
+    stress_factor_linear = Fraction(1, 1) / fs
+    nf_exact = stress_factor_exact * geom_factor
+    rel_exact = stress_factor_exact
+    rel_reported = stress_factor_linear if planted_defect else stress_factor_exact
+    return {
+        "stress_scale": float(fs),
+        "stress_scale_exact": f"{fs.numerator}/{fs.denominator}",
+        "a_initial_exact": f"{fai.numerator}/{fai.denominator}",
+        "a_critical_exact": f"{fac.numerator}/{fac.denominator}",
+        "geom_factor_exact": f"{geom_factor.numerator}/{geom_factor.denominator}",
+        "nf_exact": f"{nf_exact.numerator}/{nf_exact.denominator}",
+        "nf_float": float(nf_exact),
+        "relative_life_exact": f"{rel_exact.numerator}/{rel_exact.denominator}",
+        "relative_life_float": float(rel_exact),
+        "linear_life_exact": f"{stress_factor_linear.numerator}/{stress_factor_linear.denominator}",
+        "reported_relative_life": float(rel_reported),
+        "life_floor_pass": rel_reported >= ffloor,
+    }
+
+
+
+def feddersen_geometry_factor(u_width_ratio: float) -> float:
+    """Empirical Feddersen (1966) secant finite-width factor for a center-cracked panel.
+
+    With half-crack `a` and total panel width `W`, the dimensionless crack-to-width ratio is
+    `u = 2*a / W`. Empirical validity is restricted strictly to `0 <= u <= 0.70`
+    (`Y(u) = sqrt(sec(pi * u / 2)) = sqrt(sec(pi * a / W))`).
+    """
+    u = _require_finite_float(u_width_ratio, "u_width_ratio")
+    if u < 0.0 or u > 0.70 + 1e-12:
+        raise ValueError("u_width_ratio (2*a/W) must lie in [0, 0.70] for Feddersen validity")
+    if u == 0.0:
+        return 1.0
+    c = math.cos(0.5 * math.pi * u)
+    if c <= 0.0:
+        raise ValueError("secant singularity reached as 2*a/W -> 1")
+    return math.sqrt(1.0 / c)
+
+
+
+def solve_paris_closed_form_infinite(
+    a_initial: float,
+    a_critical: float,
+    m_exp: float,
+    stress_scale: float = 1.0,
+) -> float:
+    """Exact infinite-plate (Y = 1) dimensionless Paris integral with explicit m = 2 log branch."""
+    ai = _require_finite_float(a_initial, "a_initial")
+    ac = _require_finite_float(a_critical, "a_critical")
+    m = _require_finite_float(m_exp, "m_exp")
+    s = _require_finite_float(stress_scale, "stress_scale")
+    if ai <= 0.0 or ac <= ai:
+        raise ValueError("Require 0 < a_initial < a_critical")
+    if m <= 0.0 or s <= 0.0:
+        raise ValueError("m_exp and stress_scale must be strictly positive")
+
+    if abs(m - 2.0) < 1e-12:
+        integral = math.log(ac / ai)
+    else:
+        p = 1.0 - 0.5 * m
+        integral = (ac ** p - ai ** p) / p
+    return integral / (s ** m)
+
+
+
+def integrate_paris_logspace(
+    a_initial: float,
+    a_critical: float,
+    m_exp: float,
+    stress_scale: float = 1.0,
+    u_max_ratio: float = 0.0,
+    steps: int = 4000,
+) -> dict[str, float]:
+    """Independent log-space (x = ln a) composite Simpson and midpoint quadrature of Paris life.
+
+    Change of variables `a = exp(x)`, `da = exp(x) dx` transforms
+      int_{a_i}^{a_c} da / (Y(2a/W) * sqrt(a))^m
+    into
+      int_{ln a_i}^{ln a_c} exp(x * (1 - m/2)) / Y(u_max * exp(x) / a_c)^m dx,
+    eliminating uniform-grid accuracy loss near small initial flaws `a_i`.
+    `u_max_ratio = 2 * a_c / W` is enforced to lie in `[0.0, 0.70]`.
+    """
+    ai = _require_finite_float(a_initial, "a_initial")
+    ac = _require_finite_float(a_critical, "a_critical")
+    m = _require_finite_float(m_exp, "m_exp")
+    s = _require_finite_float(stress_scale, "stress_scale")
+    umax = _require_finite_float(u_max_ratio, "u_max_ratio")
+    _reject_bool(steps, "steps")
+    n = int(steps)
+    if ai <= 0.0 or ac <= ai:
+        raise ValueError("Require 0 < a_initial < a_critical")
+    if m <= 0.0 or s <= 0.0:
+        raise ValueError("m_exp and stress_scale must be strictly positive")
+    if umax < 0.0 or umax > 0.70 + 1e-12:
+        raise ValueError("u_max_ratio (2*a_c/W) must lie in [0, 0.70] for Feddersen validity")
+    if n < 20 or n % 2 != 0:
+        raise ValueError("steps must be an even integer >= 20")
+
+    x0 = math.log(ai)
+    x1 = math.log(ac)
+    h = (x1 - x0) / n
+    pow_x = 1.0 - 0.5 * m
+
+    def integrand(x: float) -> float:
+        a_val = math.exp(x)
+        u_val = umax * (a_val / ac) if umax > 0.0 else 0.0
+        y_val = feddersen_geometry_factor(u_val)
+        return math.exp(x * pow_x) / (y_val ** m)
+
+    simp = integrand(x0) + integrand(x1)
+    for k in range(1, n):
+        simp += (4.0 if k % 2 == 1 else 2.0) * integrand(x0 + k * h)
+    simp = (simp * h / 3.0) / (s ** m)
+
+    mid = 0.0
+    for k in range(n):
+        mid += integrand(x0 + (k + 0.5) * h)
+    mid = (mid * h) / (s ** m)
+
+    inf_val = solve_paris_closed_form_infinite(ai, ac, m, s)
+    y_end = feddersen_geometry_factor(umax)
+    return {
+        "u_max_ratio": umax,
+        "y_at_ac": y_end,
+        "nf_simpson": simp,
+        "nf_midpoint": mid,
+        "nf_infinite": inf_val,
+        "quadrature_diff": abs(simp - mid),
+        "shift_vs_infinite_pct": (simp / inf_val - 1.0) * 100.0,
+    }
+
+
+
+def evaluate_litster_2d_pore(
+    edge_tension: Fraction | int,
+    membrane_tension: Fraction | int,
+) -> dict[str, object]:
+    """Exact rational Litster (1975) 2D fluid lipid-bilayer pore barrier r_c = gamma / sigma.
+
+    E(r) / pi = 2*gamma*r - sigma*r^2 yields critical radius r_c = gamma / sigma (scaling as
+    1/sigma, in contrast to Griffith's 1/sigma^2 in 3D elastic solids) and E(r_c)/pi = gamma^2/sigma.
+    """
+    fg = _require_fraction(edge_tension, "edge_tension")
+    fs = _require_fraction(membrane_tension, "membrane_tension")
+    if fg <= 0 or fs <= 0:
+        raise ValueError("edge_tension and membrane_tension must be strictly positive")
+    rc = fg / fs
+    barrier_over_pi = (fg * fg) / fs
+    return {
+        "r_c_exact": f"{rc.numerator}/{rc.denominator}",
+        "r_c": float(rc),
+        "barrier_over_pi_exact": f"{barrier_over_pi.numerator}/{barrier_over_pi.denominator}",
+        "second_deriv_over_pi_exact": f"{(-2 * fs).numerator}/{(-2 * fs).denominator}",
+    }
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    """Strip benign elan release-check chatter while preserving genuine Lean compiler diagnostics."""
+    kept: list[str] = []
+    for line in text.splitlines():
+        low = line.strip().lower()
+        if not low:
+            continue
+        if "failed to query latest release" in low or "using existing version" in low:
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
+
+def audit_lean_companion(lean_path: Path, require_lean: bool = False) -> dict[str, object]:
+    """Audit FractureSizeFatigueSieve.lean for zero imports, zero sorry/axiom, >= 15 public theorems."""
+    if not lean_path.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {lean_path}")
+    raw = lean_path.read_text(encoding="utf-8")
+    code = re.sub(r"/-.*?-/", "", raw, flags=re.S)
+    code = re.sub(r"--.*?$", "", code, flags=re.M)
+
+    if re.search(r"^\s*import\s+", code, flags=re.M):
+        raise AssertionError(f"{lean_path.name} must have zero external imports")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom)\b", code):
+        raise AssertionError(f"{lean_path.name} contains forbidden sorry/admit/axiom")
+
+    public_theorems = re.findall(r"(?m)^\s*theorem\s+([A-Za-z_][A-Za-z0-9_']*)\b", code)
+    if len(public_theorems) < 15:
+        raise AssertionError(f"Expected >= 15 public theorems in {lean_path.name}, found {len(public_theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    lean_elapsed = 0.0
+    if lean_bin:
+        t0 = time.perf_counter()
+        with tempfile.TemporaryDirectory() as td:
+            out_olean = Path(td) / "FractureSizeFatigueSieve.olean"
+            res = subprocess.run(
+                [lean_bin, "-o", str(out_olean), lean_path.name],
+                cwd=str(lean_path.parent),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=120,
+            )
+            lean_elapsed = time.perf_counter() - t0
+            _LEAN_SECONDS[0] = lean_elapsed
+            diag = _filter_elan_shim_output((res.stdout or "") + "\n" + (res.stderr or ""))
+            if res.returncode != 0:
+                raise AssertionError(f"Lean compilation failed ({res.returncode}): {diag}")
+            if diag:
+                raise AssertionError(f"Unexpected Lean compiler diagnostics: {diag}")
+            compiled = True
+    elif require_lean:
+        raise RuntimeError("`lean` executable not found on PATH while --require-lean was set")
+
+    return {
+        "file": str(lean_path.name),
+        "public_theorem_count": len(public_theorems),
+        "public_theorems": public_theorems,
+        "compiled": compiled,
+        "lean_seconds": round(lean_elapsed, 4),
+    }
+
+# ---- from skills/essays/fracture-size-effect-fatigue-sieve/verify_essay_fracture_fatigue.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    """Fail-closed check that survives `python -O` (never stripped like bare `assert`)."""
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(
+    planted_defect: bool = False,
+    require_lean: bool = False,
+    defect_gate: str = "all",
+) -> dict[str, object]:
+    if defect_gate not in ("all", "gate1", "gate2", "gate3"):
+        raise ValueError("defect_gate must be one of: all, gate1, gate2, gate3")
+    t0 = time.perf_counter()
+    d1 = planted_defect and defect_gate in ("all", "gate1")
+    d2 = planted_defect and defect_gate in ("all", "gate2")
+    d3 = planted_defect and defect_gate in ("all", "gate3")
+
+    # 1. Gate 1: Inglis-Kirsch uniaxial stress concentration
+    g1_circle = evaluate_inglis_notch(1, Fraction(1, 5), planted_defect=d1)
+    g1_2to1 = evaluate_inglis_notch(2, Fraction(1, 5), planted_defect=d1)
+    g1_4to1 = evaluate_inglis_notch(4, Fraction(1, 5), planted_defect=d1)
+    g1_8to1 = evaluate_inglis_notch(8, Fraction(1, 5), planted_defect=d1)
+    g1_16to1 = evaluate_inglis_notch(16, Fraction(1, 5), planted_defect=d1)
+    _require(g1_circle["kt_exact"] == "3/1" and g1_circle["peak_stress_ratio_exact"] == "3/5", "Gate 1 circle mismatch")
+    _require(g1_2to1["kt_exact"] == "5/1" and g1_2to1["peak_stress_ratio_exact"] == "1/1", "Gate 1 2:1 mismatch")
+    _require(g1_4to1["kt_exact"] == "9/1" and g1_4to1["peak_stress_ratio_exact"] == "9/5", "Gate 1 4:1 mismatch")
+    _require(g1_8to1["kt_exact"] == "17/1" and g1_16to1["kt_exact"] == "33/1", "Gate 1 slender notch mismatch")
+    _require(bool(g1_circle["elastic_ceiling_pass"]), "Gate 1 circle should pass nominal 1/5")
+    _require(not bool(g1_4to1["elastic_ceiling_pass"]), "gate1_notch_4to1 false-passed under nominal K_t=1 defect")
+
+    # 2. Gate 2: Griffith balance & Bažant Type-2 size effect
+    gr_base = evaluate_griffith_balance(1, 1)
+    gr_quad = evaluate_griffith_balance(Fraction(1, 2), 4)
+    gr_double_s = evaluate_griffith_balance(2, 1)
+    _require(gr_base["g_ratio_exact"] == "1/1", "Griffith unit baseline mismatch")
+    _require(gr_quad["g_ratio_exact"] == "1/1" and abs(float(gr_quad["critical_stress_ratio"]) - 0.5) < 1e-12, "Griffith 4a -> 1/2 stress mismatch")
+    _require(gr_double_s["g_ratio_exact"] == "4/1", "Griffith 2*sigma -> 4*G mismatch")
+
+    b_small = evaluate_bazant_size_effect(Fraction(1, 4), planted_defect=d2)
+    b_cross = evaluate_bazant_size_effect(1, planted_defect=d2)
+    b_mid = evaluate_bazant_size_effect(3, planted_defect=d2)
+    b_large = evaluate_bazant_size_effect(8, planted_defect=d2)
+    b_vlarge = evaluate_bazant_size_effect(15, planted_defect=d2)
+    _require(b_small["sigma_sq_exact"] == "4/5" and bool(b_small["floor_pass"]), "Gate 2 beta=1/4 mismatch")
+    _require(b_cross["sigma_sq_exact"] == "1/2" and abs(float(b_cross["sigma_amp"]) - math.sqrt(0.5)) < 1e-12, "Gate 2 beta=1 mismatch")
+    _require(b_mid["sigma_sq_exact"] == "1/4" and abs(float(b_mid["sigma_amp"]) - 0.5) < 1e-12, "Gate 2 beta=3 mismatch")
+    _require(b_large["sigma_sq_exact"] == "1/9" and abs(float(b_large["sigma_amp"]) - 1.0 / 3.0) < 1e-12, "Gate 2 beta=8 mismatch")
+    _require(b_vlarge["sigma_sq_exact"] == "1/16" and abs(float(b_vlarge["sigma_amp"]) - 0.25) < 1e-12, "Gate 2 beta=15 mismatch")
+    _require(not bool(b_cross["floor_pass"]), "gate2_bazant_crossover false-passed under naive min(1, 1/sqrt(beta)) defect")
+
+    # 3. Gate 3: Stage-II Paris-Erdogan m = 4 rational cliff, flaw dominance & log-space Feddersen quadrature
+    p_base = evaluate_paris_m4_rational(1, Fraction(1, 10), 1, planted_defect=d3)
+    p_125 = evaluate_paris_m4_rational(Fraction(5, 4), Fraction(1, 10), 1, planted_defect=d3)
+    p_200 = evaluate_paris_m4_rational(2, Fraction(1, 10), 1, planted_defect=d3)
+    p_2ac = evaluate_paris_m4_rational(1, Fraction(1, 10), 2, planted_defect=d3)
+    p_half_ai = evaluate_paris_m4_rational(1, Fraction(1, 20), 1, planted_defect=d3)
+    _require(p_base["nf_exact"] == "9/1" and bool(p_base["life_floor_pass"]), "Gate 3 baseline mismatch")
+    _require(p_125["nf_exact"] == "2304/625" and p_125["relative_life_exact"] == "256/625", "Gate 3 s=5/4 exact mismatch")
+    _require(p_200["nf_exact"] == "9/16" and p_200["relative_life_exact"] == "1/16", "Gate 3 s=2 exact mismatch")
+    _require(p_2ac["nf_exact"] == "19/2" and p_half_ai["nf_exact"] == "19/1", "Gate 3 initial-flaw dominance mismatch")
+    _require(not bool(p_125["life_floor_pass"]), "gate3_paris_s125 false-passed under linear 1/s stress defect")
+
+    # Cross-check infinite-plate closed forms against log-space Simpson for m in {2, 3, 4}
+    for m_val in (2.0, 3.0, 4.0):
+        cf = solve_paris_closed_form_infinite(0.1, 1.0, m_val, 1.0)
+        q = integrate_paris_logspace(0.1, 1.0, m_val, 1.0, u_max_ratio=0.0, steps=4000)
+        _require(abs(q["nf_simpson"] - cf) < 1e-11, f"Log-Simpson vs closed-form drift at m={m_val}")
+
+    # Finite-width Feddersen quadrature (strictly decreasing below infinite-plate 9.0)
+    expected_fed = (
+        (0.00, 1.00000, 9.00000, 0.00),
+        (0.20, 1.02541, 8.91225, -0.98),
+        (0.40, 1.11179, 8.66146, -3.76),
+        (0.60, 1.30434, 8.28219, -7.98),
+        (0.70, 1.48415, 8.05935, -10.45),
+    )
+    prev_nf = 10.0
+    for umax, y_exp, nf_exp, pct_exp in expected_fed:
+        res_f = integrate_paris_logspace(0.1, 1.0, 4.0, 1.0, u_max_ratio=umax, steps=4000)
+        _require(abs(res_f["y_at_ac"] - y_exp) < 1e-4, f"Feddersen Y({umax}) mismatch")
+        _require(abs(res_f["nf_simpson"] - nf_exp) < 1e-4, f"Feddersen N_f({umax}) mismatch")
+        _require(abs(res_f["shift_vs_infinite_pct"] - pct_exp) < 0.02, f"Feddersen shift({umax}) mismatch")
+        _require(res_f["quadrature_diff"] < 1e-6, f"Simpson vs midpoint drift at u={umax}")
+        _require(res_f["nf_simpson"] < prev_nf, f"Finite-width life not strictly decreasing at u={umax}")
+        prev_nf = res_f["nf_simpson"]
+
+    # 4. Litster (1975) 2D pore scaling (1/sigma vs Griffith 1/sigma^2)
+    lit1 = evaluate_litster_2d_pore(1, 1)
+    lit2 = evaluate_litster_2d_pore(1, 2)
+    _require(lit1["r_c_exact"] == "1/1" and lit2["r_c_exact"] == "1/2", "Litster 2D pore 1/sigma mismatch")
+
+
+    # 6. Lean 4 companion
+    lean_path = Path((_HOME / "skills/essays/fracture-size-effect-fatigue-sieve/verify_essay_fracture_fatigue.py")).resolve().parent / "FractureSizeFatigueSieve.lean"
+    lean_info = audit_lean_companion(lean_path, require_lean=require_lean)
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "gate1_kt_4to1": g1_4to1["kt_exact"],
+        "gate2_bazant_crossover_sq": b_cross["sigma_sq_exact"],
+        "gate3_paris_s125_rel": p_125["relative_life_exact"],
+        "feddersen_cases": len(expected_fed),
+        "lean_theorems": lean_info["public_theorem_count"],
+        "lean_compiled": lean_info["compiled"],
+        "elapsed_seconds": round(time.perf_counter() - t0, 4),
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Verify Cross-Scale Essay ES.23 (fracture-size-effect-fatigue-sieve).")
+    ap.add_argument("--planted-defect", action="store_true", help="Inject planted defects and fail closed.")
+    ap.add_argument(
+        "--defect-gate",
+        choices=("all", "gate1", "gate2", "gate3"),
+        default="all",
+        help="Select which gate receives a planted defect.",
+    )
+    ap.add_argument("--require-lean", action="store_true", help="Fail if `lean` executable is not available.")
+    args = ap.parse_args(argv)
+    try:
+        report = run_verification(
+            planted_defect=args.planted_defect,
+            require_lean=args.require_lean,
+            defect_gate=args.defect_gate,
+        )
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2, ensure_ascii=False))
+        return 1
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Fracture, Size Effect & Fatigue-Life Sieves'
+PAGE = 'https://informatico.ai/essays/fracture-size-effect-fatigue-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('life left at 1.25 times the stress', '256/625', 'gate3_paris_s125_rel', '{}'),
+    ('strength squared at the crossover size', '1/2', 'gate2_bazant_crossover_sq', '{}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/fracture-size-effect-fatigue-sieve/FractureSizeFatigueSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.23).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.23 (`fracture-size-effect-fatigue-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.23):
+  FractureSizeFatigueSieve.lean checks ONLY discrete integer algebraic identities,
+  cleared-denominator rational bounds, and exact ring identities in `Z[sqrt(2)]`
+  (`ZSqrt2`, `DERIVED, NOT MEASURED`) for idealized linear-elastic fracture,
+  Bažant Type-2 quasibrittle size effect, and Stage-II Paris-Erdogan fatigue scaling:
+    (1) SI base-dimension exponent homogeneity in squared form (integer exponents):
+        `Stress = M L^-1 T^-2`, `EnergyReleaseRate G = Energy / Area = M T^-2`,
+        and `K_I^2 = Stress^2 * Length = G * E'` (`M^2 L^-1 T^-4`), where `E'` is
+        the effective elastic modulus (`E` in plane stress, `E/(1 - nu^2)` in plane strain);
+    (2) Inglis-Kirsch uniaxial elliptical stress concentration `K_t(r) = 1 + 2*r`:
+        circular hole (`r = 1 -> K_t = 3`), strict monotonicity in aspect ratio `r`,
+        and exact canonical benchmarks (`r = 2 -> 5`, `r = 4 -> 9`, `r = 8 -> 17`, `r = 16 -> 33`),
+        showing that nominal load `1/5` exceeds `1` at `r = 4` (`9 > 5`);
+    (3) Griffith energy-release scaling `G/G_c = s^2 * a`: doubling stress quadruples `G`,
+        and quadrupling crack length halves critical stress (`(1/2)^2 * 4 = 1`);
+    (4) Bažant Type-2 size effect squared law `(sigma_N / f_0)^2 = 1 / (1 + beta)`
+        for geometrically similar notched bodies (`beta = D / D_0 > 0`):
+        strict ceiling below both the strength asymptote (`1`) and the LEFM asymptote (`1 / beta`),
+        strict monotonicity in size `beta`, exact crossover `1/2` at `beta = 1`, and exact
+        rational amplitude witnesses at `beta = 3 -> 1/2`, `beta = 8 -> 1/3`, `beta = 15 -> 1/4`;
+    (5) Non-vacuous algebraic crossover amplitude `sigma_N(D_0) / f_0 = 1 / sqrt(2)`
+        in the pure-Prelude ring `ZSqrt2` (`a + b * sqrt(2)`) at the positive witness
+        `s = ofInt 2`, `d = sqrt2` (`2 * d^2 = s^2`, `d = sqrt(2) > 0`, `0 < d < s` via
+        positive integer square witnesses `0 < 2 < 4`), proving `2 * (d/s)^2 = 1`
+        (cleared: `2 * d^2 = s^2`) and the exact knockdown gap `sigma_N(D_0) < 4/5`
+        (`(4/5)^2 = 16/25 > 1/2`, cleared: `25 < 32`);
+    (6) Paris-Erdogan Stage-II `m = 4` exact rational life `N_f / N_ref = (1/s^4) * (1/a_i - 1/a_c)`:
+        exact 4th-power stress cliff (`(5/4)^4 = 625/256`, `256 / 625 < 1/2`, `2^4 = 16`),
+        strict positivity for `0 < a_i < a_c`, and the initial-flaw dominance theorem
+        showing that at `(a_i, a_c) = (1/10, 1)` halving `a_i` (`19`) beats doubling `a_c` (`19/2`)
+        by an exact factor of 2 in total life and 20x in added life (`10` vs `1/2`);
+    (7) 2D fluid-membrane pore nucleation (Litster 1975 perimeter-vs-area analog):
+        for `E(r) = 2*pi*gamma*r - pi*sigma*r^2`, clearing `pi` gives the exact stationary
+        identity `2*gamma - 2*sigma*r_c = 0` (`r_c = gamma / sigma`, scaling as `1/sigma`
+        rather than Griffith's `1/sigma^2`) and strictly negative second derivative `-2*sigma < 0`.
+  What this file does NOT cover: real-number completeness, transcendental logarithms (`m = 2`)
+  or Feddersen secant quadrature, crack-tip plasticity, R-curve toughening, variable-amplitude
+  load spectra, threshold `Delta K_th`, residual stresses, fatigue design codes, or clinical advice.
+-/
+
+namespace Informatico.Essays.ES23
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Mass        : SIDim := { m := 1 }
+def Length      : SIDim := { l := 1 }
+def Time        : SIDim := { t := 1 }
+def Force       : SIDim := sub (add Mass Length) (smul 2 Time)
+def Area        : SIDim := smul 2 Length
+def Stress      : SIDim := sub Force Area
+def Energy      : SIDim := add Force Length
+def EnergyRelG  : SIDim := sub Energy Area
+def EffModulus  : SIDim := Stress
+def KISquared   : SIDim := add (smul 2 Stress) Length
+
+/-- Theorem 1 (`si_fracture_homogeneity`):
+    Energy release rate `G = Energy / Area` has exponents `M / T^2`, and Irwin's squared
+    stress-intensity identity `K_I^2 = Stress^2 * Length = G * E'` holds identically in SI
+    base exponents (`M^2 L^-1 T^-4`), with dimensionless ratio `K_I^2 / (G * E') = zero`. -/
+theorem si_fracture_homogeneity :
+    EnergyRelG = { m := 1, l := 0, t := -2 } ∧
+    KISquared = { m := 2, l := -1, t := -4 } ∧
+    KISquared = add EnergyRelG EffModulus ∧
+    sub KISquared (add EnergyRelG EffModulus) = zero := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Inglis-Kirsch uniaxial elliptical stress concentration factor `K_t(r) = 1 + 2 * r`. -/
+def inglisKt (r : Int) : Int := 1 + 2 * r
+
+/-- Theorem 2 (`inglis_kirsch_circular_and_benchmarks`):
+    Circular Kirsch hole (`r = 1`) yields `K_t = 3`, and elliptical aspect ratios
+    `r = 2, 4, 8, 16` yield exact `K_t = 5, 9, 17, 33`. -/
+theorem inglis_kirsch_circular_and_benchmarks :
+    inglisKt 1 = 3 ∧
+    inglisKt 2 = 5 ∧
+    inglisKt 4 = 9 ∧
+    inglisKt 8 = 17 ∧
+    inglisKt 16 = 33 := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Theorem 3 (`inglis_strict_monotone_and_notch_trap`):
+    For any `r1 < r2`, `K_t(r1) < K_t(r2)` strictly, and at nominal load `1/5`
+    the circular hole stays below yield (`3 < 5`) while a `4:1` notch breaches yield
+    (`9 > 5`), exposing the `K_t = 1` nominal-stress defect. -/
+theorem inglis_strict_monotone_and_notch_trap (r1 r2 : Int) (h : r1 < r2) :
+    inglisKt r1 < inglisKt r2 ∧ inglisKt 1 < 5 ∧ 5 < inglisKt 4 := by
+  unfold inglisKt
+  omega
+
+/-- Theorem 4 (`griffith_energy_release_scaling`):
+    In `G / G_c = s^2 * a`, doubling stress (`2 * s`) quadruples energy release `G`,
+    and quadrupling crack length (`4 * a`) is balanced by halving stress (`(1/2)^2 * 4 = 1`,
+    cleared as `s^2 * (4 * a) = (2 * s)^2 * a`). -/
+theorem griffith_energy_release_scaling (s a : Int) :
+    ((2 * s) * (2 * s)) * a = 4 * ((s * s) * a) ∧
+    (s * s) * (4 * a) = ((2 * s) * (2 * s)) * a := by
+  have hsq : (2 * s) * (2 * s) = 4 * (s * s) := by
+    calc
+      (2 * s) * (2 * s) = 2 * (s * (2 * s)) := Int.mul_assoc 2 s (2 * s)
+      _ = 2 * (2 * (s * s)) := by
+            have h1 : s * (2 * s) = 2 * (s * s) := by
+              rw [← Int.mul_assoc, Int.mul_comm s 2, Int.mul_assoc]
+            rw [h1]
+      _ = 4 * (s * s) := by omega
+  constructor
+  · rw [hsq, Int.mul_assoc]
+  · rw [hsq]
+    calc
+      (s * s) * (4 * a) = ((s * s) * 4) * a := (Int.mul_assoc (s * s) 4 a).symm
+      _ = (4 * (s * s)) * a := by rw [Int.mul_comm (s * s) 4]
+
+/-- Theorem 5 (`bazant_strictly_below_both_asymptotes`):
+    For geometrically similar notched bodies with `beta = p / q > 0` (`p > 0, q > 0`),
+    the Bažant Type-2 squared nominal strength `q / (q + p)` lies strictly below both
+    the plastic strength ceiling `1` (`q < q + p`) and the LEFM asymptote `q / p`
+    (`q * p < q * (q + p)`). -/
+theorem bazant_strictly_below_both_asymptotes (p q : Int) (hp : 0 < p) (hq : 0 < q) :
+    q < q + p ∧ q * p < q * (q + p) := by
+  constructor
+  · omega
+  · have hpos : 0 < q * q := Int.mul_pos hq hq
+    have hexp : q * (q + p) = q * q + q * p := Int.mul_add q q p
+    omega
+
+/-- Theorem 6 (`bazant_strictly_decreasing_with_size`):
+    For positive size ratios `beta1 = p1/q1 < beta2 = p2/q2` (`p1*q2 < p2*q1`, `q1, q2 > 0`),
+    Bažant squared nominal strength strictly decreases:
+    `q2 / (q2 + p2) < q1 / (q1 + p1)` (cleared: `q2 * (q1 + p1) < q1 * (q2 + p2)`). -/
+theorem bazant_strictly_decreasing_with_size
+    (p1 q1 p2 q2 : Int) (hlt : p1 * q2 < p2 * q1) :
+    q2 * (q1 + p1) < q1 * (q2 + p2) := by
+  have hL : q2 * (q1 + p1) = q2 * q1 + q2 * p1 := Int.mul_add q2 q1 p1
+  have hR : q1 * (q2 + p2) = q1 * q2 + q1 * p2 := Int.mul_add q1 q2 p2
+  have hc1 : q2 * q1 = q1 * q2 := Int.mul_comm q2 q1
+  have hc2 : q2 * p1 = p1 * q2 := Int.mul_comm q2 p1
+  have hc3 : q1 * p2 = p2 * q1 := Int.mul_comm q1 p2
+  omega
+
+/-- Theorem 7 (`bazant_rational_amplitude_benchmarks`):
+    Exact squared-strength benchmarks:
+    `beta = 1/4 -> 4/5` (`4/5 > 16/25 = (4/5)^2`),
+    `beta = 1 -> 1/2` (`1/2 < 16/25`, failing the `0.80` floor),
+    `beta = 3 -> 1/4 = (1/2)^2`, `beta = 8 -> 1/9 = (1/3)^2`, `beta = 15 -> 1/16 = (1/4)^2`. -/
+theorem bazant_rational_amplitude_benchmarks :
+    4 * 25 > 16 * 5 ∧
+    1 * 25 < 16 * 2 ∧
+    (1 + 3) = 2 * 2 ∧
+    (1 + 8) = 3 * 3 ∧
+    (1 + 15) = 4 * 4 := by
+  omega
+
+/-- Pure-Prelude commutative ring `Z[sqrt(2)] = { a + b * sqrt(2) | a, b in Int }`
+    used to verify the exact algebraic Bažant crossover amplitude `1 / sqrt(2) = sqrt(2) / 2`
+    non-vacuously without importing real-number axioms. -/
+structure ZSqrt2 where
+  a : Int
+  b : Int
+  deriving DecidableEq, Repr
+
+namespace ZSqrt2
+
+def ofInt (n : Int) : ZSqrt2 := { a := n, b := 0 }
+def sqrt2 : ZSqrt2 := { a := 0, b := 1 }
+def add (x y : ZSqrt2) : ZSqrt2 := { a := x.a + y.a, b := x.b + y.b }
+def sub (x y : ZSqrt2) : ZSqrt2 := { a := x.a - y.a, b := x.b - y.b }
+def mul (x y : ZSqrt2) : ZSqrt2 :=
+  { a := x.a * y.a + 2 * x.b * y.b, b := x.a * y.b + x.b * y.a }
+def sq (x : ZSqrt2) : ZSqrt2 := mul x x
+
+/-- Theorem 8 (`zsqrt2_crossover_inverse_nonvacuous`):
+    At the concrete positive witness `s = 2`, `d = sqrt(2)` (representing `d / s = 1 / sqrt(2)`):
+    `s != 0`, `d != 0`, `2 * d^2 = s^2`, and the positive square-ordering witness `0 < 2 < 4`
+    confirms `0 < sqrt(2) < 2` (ruling out `-sqrt(2)`). -/
+theorem zsqrt2_crossover_inverse_nonvacuous :
+    ofInt 2 ≠ ofInt 0 ∧
+    sqrt2 ≠ ofInt 0 ∧
+    mul (ofInt 2) (sq sqrt2) = sq (ofInt 2) ∧
+    (0 : Int) < 2 ∧ (2 : Int) < 4 := by
+  refine ⟨by decide, by decide, by decide, by omega, by omega⟩
+
+/-- Theorem 9 (`zsqrt2_bazant_crossover_below_four_fifths`):
+    Clearing denominators on `1 / sqrt(2) < 4 / 5` (`5 * sqrt(2) < 8`) via positive integer
+    squares gives `(5 * sqrt(2))^2 = 50 < 64 = 8^2`, and the exact rationalized inverse
+    identity `(2 * sqrt(2)) * sqrt(2) = 4` confirms `1 / sqrt(2) = sqrt(2) / 2`. -/
+theorem zsqrt2_bazant_crossover_below_four_fifths :
+    sq (mul (ofInt 5) sqrt2) = ofInt 50 ∧
+    sq (ofInt 8) = ofInt 64 ∧
+    (50 : Int) < 64 ∧
+    mul (mul (ofInt 2) sqrt2) sqrt2 = ofInt 4 := by
+  refine ⟨by decide, by decide, by omega, by decide⟩
+
+end ZSqrt2
+
+/-- Theorem 10 (`paris_m4_fourth_power_stress_cliff`):
+    For Stage-II Paris-Erdogan fatigue with exponent `m = 4`:
+    raising cyclic stress range by `+25%` (`s = 5/4`) multiplies `s^4` to `625/256`
+    (cutting life to `256/625 < 1/2`, whereas linear `1/s = 4/5 > 1/2` false-passes);
+    raising stress by `+50%` (`s = 3/2`) gives `s^4 = 81/16`;
+    doubling stress (`s = 2`) cuts fatigue life by an exact factor of `16`. -/
+theorem paris_m4_fourth_power_stress_cliff :
+    (5 : Int) ^ 4 = 625 ∧
+    (4 : Int) ^ 4 = 256 ∧
+    256 * 2 < 625 ∧
+    4 * 2 > 5 ∧
+    (3 : Int) ^ 4 = 81 ∧
+    (2 : Int) ^ 4 = 16 := by
+  omega
+
+/-- Theorem 11 (`paris_m4_life_positive_iff_growing`):
+    For positive initial and final crack lengths (`0 < ai`, `0 < ac`), the cleared-denominator
+    Paris `m = 4` life numerator `ac - ai` and denominator `ai * ac` are both strictly positive
+    if and only if `ai < ac`. -/
+theorem paris_m4_life_positive_iff_growing (ai ac : Int) (hai : 0 < ai) (hac : 0 < ac) :
+    (0 < ac - ai ∧ 0 < ai * ac) ↔ ai < ac := by
+  constructor
+  · intro h
+    omega
+  · intro hlt
+    exact ⟨by omega, Int.mul_pos hai hac⟩
+
+/-- Theorem 12 (`paris_m4_initial_flaw_dominance`):
+    Starting from `(a_i, a_c) = (1/10, 1)` where `1/a_i - 1/a_c = 10 - 1 = 9`:
+    doubling `a_c` to `2` gives `10 - 1/2 = (2*10 - 1)/2 = 19/2` (`+1/2` added life), while halving
+    `a_i` to `1/20` gives `20 - 1 = 19` (`+10` added life). Halving `a_i` yields exactly `2x`
+    the total life (`2 * (20 - 1) = 2 * (2 * 10 - 1)`) and `20x` the added life (`10` vs `1/2`). -/
+theorem paris_m4_initial_flaw_dominance :
+    (10 - 1 : Int) = 9 ∧
+    (20 - 1 : Int) = 19 ∧
+    (2 * 10 - 1 : Int) = 2 * 9 + 1 ∧
+    2 * (20 - 1) = 2 * (2 * 10 - 1) ∧
+    (10 : Int) * 2 = 20 * 1 := by
+  omega
+
+/-- Theorem 13 (`paris_m4_general_flaw_dominance_bound`):
+    For any `0 < ai` and `ac = k * ai` with `k >= 2`, the added life from halving `a_i`
+    (`DeltaN_i = 1 / a_i`) exceeds the added life from doubling `a_c` (`DeltaN_c = 1 / (2 * a_c)`)
+    by an exact factor of `2 * k` (cleared: `2 * ac = 2 * k * ai`). -/
+theorem paris_m4_general_flaw_dominance_bound (ai k : Int) (hai : 0 < ai) (hk : 2 ≤ k) :
+    2 * (k * ai) = (2 * k) * ai ∧ 4 * ai ≤ 2 * (k * ai) := by
+  constructor
+  · exact (Int.mul_assoc 2 k ai).symm
+  · have h1 : 2 * ai ≤ k * ai := Int.mul_le_mul_of_nonneg_right hk (by omega)
+    omega
+
+/-- Theorem 14 (`feddersen_strict_width_reduction_sign`):
+    Whenever a finite-width geometry factor satisfies `Y > 1` (represented as cleared integer
+    ratio `p > q > 0` for `Y = p / q`), `Y^4 > 1` strictly (`p^4 > q^4`), proving that
+    every finite-width magnification factor strictly reduces Paris `m = 4` fatigue life below
+    the infinite-plate closed form. -/
+theorem feddersen_strict_width_reduction_sign (p q : Int) (hq : 0 < q) (hgt : q < p) :
+    q * q < p * p ∧ (q * q) * (q * q) < (p * p) * (p * p) := by
+  have hp : 0 < p := by omega
+  have h2 : q * q < p * p := by
+    have hq_le : q * q < q * p := Int.mul_lt_mul_of_pos_left hgt hq
+    have hp_le : q * p < p * p := Int.mul_lt_mul_of_pos_right hgt hp
+    omega
+  have hq2 : 0 < q * q := Int.mul_pos hq hq
+  have hp2 : 0 < p * p := Int.mul_pos hp hp
+  have h4 : (q * q) * (q * q) < (p * p) * (p * p) := by
+    have ha : (q * q) * (q * q) < (q * q) * (p * p) := Int.mul_lt_mul_of_pos_left h2 hq2
+    have hb : (q * q) * (p * p) < (p * p) * (p * p) := Int.mul_lt_mul_of_pos_right h2 hp2
+    omega
+  exact ⟨h2, h4⟩
+
+/-- Theorem 15 (`litster_2d_membrane_pore_linear_tension_scaling`):
+    In Litster's (1975) 2D fluid lipid-bilayer pore-nucleation energy
+    `E(r) / pi = 2 * gamma * r - sigma * r^2`, the stationary radius `r_c = gamma / sigma`
+    (cleared: `sigma * rc = gamma`) satisfies `2 * gamma - 2 * sigma * rc = 0`, has strictly
+    negative second derivative `-2 * sigma < 0` (unstable energy barrier, not a minimum),
+    and scales linearly as `1 / sigma`: doubling tension (`2 * sigma`) is balanced by halving
+    the critical pore radius (`2 * rc_half = rc -> (2 * sigma) * rc_half = gamma`). -/
+theorem litster_2d_membrane_pore_linear_tension_scaling
+    (gamma sigma rc rc_half : Int)
+    (hsigma : 0 < sigma)
+    (hrc : sigma * rc = gamma)
+    (hhalf : 2 * rc_half = rc) :
+    2 * gamma - 2 * (sigma * rc) = 0 ∧
+    -2 * sigma < 0 ∧
+    (2 * sigma) * rc_half = gamma := by
+  refine ⟨by omega, by omega, ?_⟩
+  calc
+    (2 * sigma) * rc_half = (sigma * 2) * rc_half := by rw [Int.mul_comm 2 sigma]
+    _ = sigma * (2 * rc_half) := Int.mul_assoc sigma 2 rc_half
+    _ = sigma * rc := by rw [hhalf]
+    _ = gamma := hrc
+
+end Informatico.Essays.ES23
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())

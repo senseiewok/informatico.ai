@@ -338,6 +338,7 @@
     </figure>
 
     <nav class="tp-act-jump-bar" aria-label="Sections of this toolbox monograph">
+      <a class="tp-act-pill" href="#tp-pg-title-x01" data-en="Play" data-es="Jugar">Jugar</a>
       <a class="tp-act-pill" href="#act1-heading-x01" data-en="I · Story" data-es="I · Historia">I · Historia</a>
       <a class="tp-act-pill" href="#act2-heading-x01" data-en="II · Proof &amp; Geometry" data-es="II · Geometría">II · Geometría</a>
       <a class="tp-act-pill" href="#ch-ii-2-x01" data-en="II.2 · 4 Stages" data-es="II.2 · 4 Etapas">II.2 · 4 Etapas</a>
@@ -447,11 +448,7 @@
             </section>
           </div>
           <p class="tp-distill-foot">LÁMINA X.01-D · PUENTE DE INTUICIÓN VISUAL → OPERADOR GOBERNANTE: V = (1/6) ∑_{f ∈ F} v_0 · (v_1 × v_2) · χ = V − E + F = 2 − 2g · 3F = 2E</p>
-          <figcaption class="tp-distill-caption">
-            <strong>Lámina X.01-D · Puente de intuición visual:</strong> Antes de pasar a las ecuaciones formales, sigue cómo la analogía cotidiana (izquierda) pone en tensión dos mecanismos en competencia (centro) alrededor de un umbral crítico (derecha) que puedes probar directamente con los dos deslizadores en el Acto III.
-          </figcaption>
         </figure>
-        <section class="tp-lt-card tp-lt-poe" data-lt-poe="x01" aria-label="Predice antes de jugar" data-aria-en="Predict before you play" data-aria-es="Predice antes de jugar"></section>
                 <section class="tp-playground" data-playground-slug="x01" data-playground-pillar="toolchain" data-playground-archetype="challenge" aria-labelledby="tp-pg-title-x01">
           <header class="tp-pg-head">
             <span class="tp-pg-kicker" data-en="Manifold Toy · Euler Characteristic V − E + F = 2" data-es="Juguete Topológico · Característica de Euler V − E + F = 2">Juguete Topológico · Característica de Euler V − E + F = 2</span>
@@ -465,7 +462,6 @@
           <div class="tp-pg-insight" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
         <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="x01" aria-label="Glosario de ideas clave" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>
-        <section class="tp-lt-card tp-lt-checks" data-lt-checks="x01" aria-label="Retos de memoria activa" data-aria-en="Active retrieval checks" data-aria-es="Retos de memoria activa"></section>
         <p>¿Por qué una malla de frontera puede revelar el volumen que encierra sin necesidad de voxelizar el interior? Bajo el teorema de la divergencia de Gauss–Ostrogradsky, el campo de posición F(x) = x tiene una divergencia constante ∇ · x = 3, por lo que la integral interior es igual a un tercio del flujo superficial hacia el exterior (Mirtich, 1996, <a class="tp-cite-link" href="https://doi.org/10.1080/10867651.1996.10487458" target="_blank" rel="noopener noreferrer">DOI 10.1080/10867651.1996.10487458</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1080/10867651.1996.10487458" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1080/10867651.1996.10487458">[Scite &#8599;]</a>). En triángulos planos (v_0, v_1, v_2), dicho flujo se reduce a una suma de tetraedros con signo anclados al origen, V = (1/6) ∑ v_0 · (v_1 × v_2). Combinatoriamente, una variedad 2-dimensional orientable y sin frontera requiere que cada semi-arista dirigida (u, v) se empareje con un gemelo inverso (v, u), imponiendo que 3F = 2E y la cancelación de la frontera de la frontera ∂² = 0 (Crane, de Goes, Desbrun, &amp; Schröder, 2013, <a class="tp-cite-link" href="https://doi.org/10.1145/2504435.2504442" target="_blank" rel="noopener noreferrer">DOI 10.1145/2504435.2504442</a> <a class="tp-scite-badge-link" href="https://scite.ai/reports/10.1145/2504435.2504442" target="_blank" rel="noopener noreferrer" title="Inspect Scite Smart Citation report for 10.1145/2504435.2504442">[Scite &#8599;]</a>). En una sola capa conectada (β_0 = 1), la ecuación V − E + F = 2 identifica el género cero.</p>
         <p>Dentro de tools/toolchain_uga.py y tools/toolchain_x01_checks.py, la verificación a nivel de bytes se realiza sin librerías de CAD externas. Para x01_artifact.glb (2,716 bytes), el analizador verifica el encabezado de doce bytes, la alineación de cuatro bytes de los fragmentos JSON de 1,896 bytes y BIN de 792 bytes, los cuatro bufferViews contiguos ([0:168] POSITION, [168:336] unit NORMAL, [336:504] COLOR_0, [504:792] uint32 indices) y los flotantes IEEE-754 finitos. Posteriormente, construye el mapa de semi-aristas dirigidas a través de 14 vértices, 36 aristas y 24 caras, verifica la conectividad de la capa cara-arista dual y los enlaces de vértice de paraguas único (β_0 = 1), y comprueba que x01_artifact.step (tras eliminar comentarios y literales de cadena) y x01_artifact.3mf (con transformación de construcción de identidad) reconstruyan la variedad congruente de 24,000.0 mm³. Invertir el Triángulo 0 revierte un tetraedro con signo de 1,000.0 mm³ de +1,000.0 a −1,000.0 mm³, reduciendo el volumen total con signo a 22,000.0 mm³.</p>
 
@@ -679,7 +675,6 @@
           </div>
         </details>
 
-        <section class="tp-lt-card tp-lt-worked" data-lt-worked="x01" aria-label="Ejemplo resuelto progresivo" data-aria-en="Faded worked example" data-aria-es="Ejemplo resuelto progresivo"></section>
 
         <section class="tp-worked-verification-chapter" id="ch-iii-3-x01" aria-labelledby="ch-iii-3-heading-x01">
           <h3 id="ch-iii-3-heading-x01" data-en="&sect; III.3 &middot; Worked Byte-Level Verification &amp; Reference Telemetry Table" data-es="&sect; III.3 &middot; Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia">§ III.3 · Verificación a Nivel de Bytes y Tabla de Telemetría de Referencia</h3>
@@ -756,7 +751,7 @@
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator (skills/toolchain/x01/make_x01.py) &amp; Verifier (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py)" data-es="&sect; V.1 &middot; Generador Fuente de Verdad (skills/toolchain/x01/make_x01.py) y Verificador (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py)">§ V.1 · Generador Fuente de Verdad (skills/toolchain/x01/make_x01.py) y Verificador (skills/toolchain/x01/verify_x01_toolchain_x01_glb_inspector_validator.py)</h3>
           <p>
-            Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>X.01</strong> (<code>TOOL-CORE-1</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente:
+            Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>X.01</strong> (<code>TOOL-CORE-1</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente. El generador necesita el repositorio completo; el verificador que se descarga más abajo corre por sí mismo:
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/skills/toolchain/x01/make_x01.py" target="_blank" rel="noopener noreferrer">GitHub: skills/toolchain/x01/make_x01.py &#8599;</a>
@@ -854,7 +849,7 @@ if __name__ == &quot;__main__&quot;:
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="toolchain-x01-glb-inspector-validator-SKILL.md" data-en="Download SKILL.md (toolchain-x01-glb-inspector-validator-SKILL.md)" data-es="Descargar SKILL.md (toolchain-x01-glb-inspector-validator-SKILL.md)">Descargar SKILL.md (toolchain-x01-glb-inspector-validator-SKILL.md)</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copiar SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="verify_x01_toolchain_x01_glb_inspector_validator.py" data-en="Download Python Verifier (verify_x01_toolchain_x01_glb_inspector_validator.py)" data-es="Descargar verificador Python (verify_x01_toolchain_x01_glb_inspector_validator.py)">Descargar verificador Python (verify_x01_toolchain_x01_glb_inspector_validator.py)</button>
+            <a class="tp-skill-btn tp-skill-btn-secondary" href="../../../checkers/verify_x01_toolchain_x01_glb_inspector_validator.py.txt" download="verify_x01_toolchain_x01_glb_inspector_validator.py" data-en="Download Python Verifier (verify_x01_toolchain_x01_glb_inspector_validator.py)" data-es="Descargar verificador en Python (verify_x01_toolchain_x01_glb_inspector_validator.py)">Descargar verificador en Python (verify_x01_toolchain_x01_glb_inspector_validator.py)</a>
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Mostrar el código fuente de SKILL.md</summary>
@@ -918,46 +913,6 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - Future Edition 2 Extensions: Analytic NURBS EDGE_LOOP STEP AP242 surfaces, Draco/Meshopt buffer compression, and KTX2 GPU textures remain outside this v1 static-mesh subset.
 </code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>#!/usr/bin/env python3
-&quot;&quot;&quot;Standalone Stdlib Byte-Level Verifier &amp; Planted-Defect Knockout for X.01 (TOOL-CORE-1): Zero-Build WebGL2 GLB Inspector &amp; Byte-Level 2-Manifold Geometry Verifier.
-Canonical URL: https://informatico.ai/toolchain/x01/
-Governing Law: V = (1/6) ∑_{f ∈ F} v_0 · (v_1 × v_2) · χ = V − E + F = 2 − 2g · 3F = 2E
-Boundary: Every file on this page is an educational artifact generated by the script beside it. Nothing here is certified as load-bearing, printable, safe, or fit for any purpose. The verifier checks geometry, not fitness.
-&quot;&quot;&quot;
-from __future__ import annotations
-
-import json
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / &quot;tools&quot;))
-
-from toolchain_uga import verify_folio_assets  # noqa: E402
-
-
-def main(argv: list[str] | None = None) -&gt; int:
-    args = argv if argv is not None else sys.argv[1:]
-    planted_only = &quot;--planted-defect&quot; in args
-    files_dir = ROOT / &quot;src&quot; / &quot;toolchain&quot; / &quot;x01&quot; / &quot;files&quot;
-    make_script = Path(__file__).resolve().parent / &quot;make_x01.py&quot;
-    try:
-        result = verify_folio_assets(
-            slug=&quot;x01&quot;,
-            files_dir=files_dir,
-            script_path=make_script,
-            planted_defect_only=planted_only,
-        )
-    except AssertionError as exc:
-        print(json.dumps({&quot;status&quot;: &quot;FAIL&quot;, &quot;folio_id&quot;: &quot;X.01&quot;, &quot;error&quot;: str(exc)}), file=sys.stderr)
-        return 1
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
-
-
-if __name__ == &quot;__main__&quot;:
-    raise SystemExit(main())
-</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">§ V.2 · Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas</h3>
@@ -986,13 +941,20 @@ if __name__ == &quot;__main__&quot;:
         </div>
       </aside>
     </section>
-    <script type="application/json" data-learning-tools="x01">{"slug": "x01", "folio_id": "X.01", "poe": {"kicker_en": "Predict Before You Play · 1-Click Intuition Check", "kicker_es": "Predice Antes de Jugar · Prueba Tu Intuición", "question_en": "If you flip the winding order of a single triangle in a watertight mesh, what happens to the signed volume calculation?", "question_es": "Si inviertes el orden de los vértices de un solo triángulo en una malla cerrada, ¿qué pasa con el cálculo del volumen firmado?", "choices": [{"id": "a", "label_en": "The volume remains identical because the area is the same", "label_es": "El volumen sigue siendo idéntico porque el área es la misma", "correct": false}, {"id": "b", "label_en": "The volume changes because the triangle's flux contribution flips sign", "label_es": "El volumen cambia porque la contribución del flujo del triángulo cambia de signo", "correct": true}, {"id": "c", "label_en": "The volume becomes zero immediately", "label_es": "El volumen se vuelve cero inmediatamente", "correct": false}], "explain_en": "Flipping a triangle's normal changes its signed volume contribution, which reduces the total volume (e.g., from 24,000 to 22,000 mm³).", "explain_es": "Invertir la normal de un triángulo cambia el signo de su contribución al volumen, lo que reduce el volumen total (por ejemplo, de 24,000 a 22,000 mm³).", "try_cta_en": "Test this sensitivity in the live workbench below.", "try_cta_es": "Prueba esta sensibilidad en el workbench de abajo."}, "glossary": [{"id": "glb-bin", "symbol": "GLB", "term_en": "Binary glTF", "term_es": "glTF Binario", "plain_en": "A binary file format for 3D models that packs JSON and binary data into chunks.", "plain_es": "Un formato de archivo binario para modelos 3D que empaqueta datos JSON y binarios en bloques."}, {"id": "manifold-2", "symbol": "2-Manifold", "term_en": "2-Manifold", "term_es": "2-Variedad", "plain_en": "A surface where every point has a neighborhood homeomorphic to a disk; essentially, a watertight surface.", "plain_es": "Una superficie donde cada punto tiene un entorno homeomorfo a un disco; básicamente, una superficie estanca."}, {"id": "euler-char", "symbol": "χ", "term_en": "Euler Characteristic", "term_es": "Característica de Euler", "plain_en": "A topological invariant calculated as V - E + F; for a sphere-like object, it equals 2.", "plain_es": "Un invariante topológico calculado como V - E + F; para un objeto similar a una esfera, es igual a 2."}, {"id": "half-edge", "symbol": "{(u, v)}", "term_en": "Half-Edge", "term_es": "Media-Arista", "plain_en": "A directed edge that represents one side of an edge between two vertices.", "plain_es": "Una arista dirigida que representa un lado de una arista entre dos vértices."}], "worked_example": {"kicker_en": "Faded Worked Example · Full → Partial → Your Turn", "kicker_es": "Ejemplo Resuelto Progresivo · Completo → Parcial → Tu Turno", "title_en": "Verifying Mesh Integrity", "title_es": "Verificación de Integridad de Malla", "intro_en": "Let's verify if a mesh is a watertight 2-manifold using the provided invariants.", "intro_es": "Vamos a verificar si una malla es una 2-variedad estanca usando los invariantes proporcionados.", "step1_label_en": "Step 1 · Full Example (Topology Check)", "step1_label_es": "Paso 1 · Ejemplo Completo (Chequeo Topológico)", "step1_body_en": "Given V=14, E=36, and F=24: Calculate χ = 14 - 36 + 24 = 2. Since χ=2 and 3F=2E (3*24=72, 2*36=72), the mesh is a closed genus-zero manifold.", "step1_body_es": "Dados V=14, E=36 y F=24: Calcula χ = 14 - 36 + 24 = 2. Como χ=2 y 3F=2E (3*24=72, 2*36=72), la malla es una variedad cerrada de género cero.", "step2_label_en": "Step 2 · Your Turn, With Help (Volume Calculation)", "step2_label_es": "Paso 2 · Te Toca, con Ayuda (Cálculo de Volumen)", "step2_body_en": "To find the volume, we sum the signed tetrahedra: V = (1/6) ∑ v_0 · (v_1 × v_2). For the x01 artifact, this sum results in 24,000.0 mm³.", "step2_body_es": "Para hallar el volumen, sumamos los tetraedros firmados: V = (1/6) ∑ v_0 · (v_1 × v_2). Para el artefacto x01, esta suma resulta en 24,000.0 mm³.", "step3_label_en": "Step 3 · Your Turn (Defect Analysis)", "step3_label_es": "Paso 3 · Tu Turno (Análisis de Defectos)", "step3_question_en": "If you flip Triangle 0 from (0, 3, 8) to (0, 8, 3), what happens to the half-edge pairing?", "step3_question_es": "Si inviertes el Triángulo 0 de (0, 3, 8) a (0, 8, 3), ¿qué pasa con el emparejamiento de medias-aristas?", "step3_choices": [{"id": "a", "label_en": "The pairing remains perfect", "label_es": "El emparejamiento sigue siendo perfecto", "correct": false}, {"id": "b", "label_en": "It creates 3 duplicate and 3 unpaired half-edges", "label_es": "Crea 3 medias-aristas duplicadas y 3 no emparejadas", "correct": true}, {"id": "c", "label_en": "The number of vertices (V) increases", "label_es": "El número de vértices (V) aumenta", "correct": false}], "step3_explain_en": "Flipping the winding order breaks the reverse twin pairing (v, u) for the three edges of that triangle.", "step3_explain_es": "Invertir el orden de enrollado rompe el emparejamiento de gemelo inverso (v, u) para las tres aristas de ese triángulo."}, "micro_checks": [{"id": "x01-c1", "kicker_en": "What Breaks If…? · Retrieval Check 1", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 1", "question_en": "Which of these is a requirement for the Binary Chunk Containment Invariant?", "question_es": "¿Cuál de estos es un requisito para el Invariante de Contención de Bloques Binarios?", "choices": [{"id": "a", "label_en": "JSON and BIN chunks must be 4-byte aligned", "label_es": "Los bloques JSON y BIN deben estar alineados a 4 bytes", "correct": true}, {"id": "b", "label_en": "The header must be exactly 2,716 bytes", "label_es": "El encabezado debe medir exactamente 2,716 bytes", "correct": false}, {"id": "c", "label_en": "The mesh must have exactly 14 vertices", "label_es": "La malla debe tener exactamente 14 vértices", "correct": false}], "explain_en": "The governing rule for GLB binary structure requires 4-byte alignment for both JSON and BIN chunks.", "explain_es": "La regla gobernante para la estructura binaria de GLB requiere alineación de 4 bytes tanto para los bloques JSON como para los BIN."}, {"id": "x01-c2", "kicker_en": "What Breaks If…? · Retrieval Check 2", "kicker_es": "¿Qué Se Rompe Si…? · Reto de Memoria 2", "question_en": "In a single-shell 2-manifold, what is the relationship between Faces (F) and Edges (E)?", "question_es": "En una 2-variedad de una sola capa, ¿cuál es la relación entre Caras (F) y Aristas (E)?", "choices": [{"id": "a", "label_en": "F = 2E", "label_es": "F = 2E", "correct": false}, {"id": "b", "label_en": "V + F = E", "label_es": "V + F = E", "correct": false}, {"id": "c", "label_en": "3F = 2E", "label_es": "3F = 2E", "correct": true}], "explain_en": "For a closed triangular mesh, every face has 3 edges and every edge is shared by 2 faces, leading to 3F = 2E.", "explain_es": "Para una malla triangular cerrada, cada cara tiene 3 aristas y cada arista es compartida por 2 caras, lo que resulta en 3F = 2E."}]}</script>
+    <script type="application/json" data-learning-tools="x01">{"slug": "x01", "folio_id": "X.01", "glossary": [{"id": "glb-bin", "symbol": "GLB", "term_en": "Binary glTF", "term_es": "glTF Binario", "plain_en": "A binary file format for 3D models that packs JSON and binary data into chunks.", "plain_es": "Un formato de archivo binario para modelos 3D que empaqueta datos JSON y binarios en bloques."}, {"id": "manifold-2", "symbol": "2-Manifold", "term_en": "2-Manifold", "term_es": "2-Variedad", "plain_en": "A surface where every point has a neighborhood homeomorphic to a disk; essentially, a watertight surface.", "plain_es": "Una superficie donde cada punto tiene un entorno homeomorfo a un disco; básicamente, una superficie estanca."}, {"id": "euler-char", "symbol": "χ", "term_en": "Euler Characteristic", "term_es": "Característica de Euler", "plain_en": "A topological invariant calculated as V - E + F; for a sphere-like object, it equals 2.", "plain_es": "Un invariante topológico calculado como V - E + F; para un objeto similar a una esfera, es igual a 2."}, {"id": "half-edge", "symbol": "{(u, v)}", "term_en": "Half-Edge", "term_es": "Media-Arista", "plain_en": "A directed edge that represents one side of an edge between two vertices.", "plain_es": "Una arista dirigida que representa un lado de una arista entre dos vértices."}]}</script>
 </div>
-    <nav class="tp-pager" aria-label="More in Tech and Tools Folios">
-      <span class="tp-pager-link tp-pager-empty" aria-hidden="true"></span>
-      <a class="tp-pager-link tp-pager-next" href="../../toolchain/x02/" rel="next"><span class="tp-pager-dir"><span data-en="Next Tool &rarr;" data-es="Siguiente Herramienta &rarr;">Siguiente Herramienta →</span> · X.02 (TOOL-ENG-1)</span><strong data-en="Code-First Parametric Solids &amp; Measured STEP AP242, 3MF, and GLB Round-Trip Fidelity" data-es="Sólidos Paramétricos en Código y Fidelidad Medida entre STEP AP242, 3MF y GLB">Sólidos Paramétricos en Código y Fidelidad Medida entre STEP AP242, 3MF y GLB</strong></a>
+    <nav class="tp-next" aria-label="Sigue leyendo" data-aria-en="Keep reading" data-aria-es="Sigue leyendo">
+      <a class="tp-next-card" rel="next" href="../../toolchain/x02/">
+        <span class="tp-next-media"><picture><source type="image/avif" srcset="../../../plates/x02-640.avif?v=92be9cdd 640w, ../../../plates/x02-960.avif?v=b3124763 960w, ../../../plates/x02-1280.avif?v=f70eeb9e 1280w" sizes="(min-width: 641px) 42vw, 94vw"><img class="tp-next-img" src="../../../plates/x02.jpg?v=5e763ec4" width="1280" height="720" alt="" loading="lazy" decoding="async"></picture></span>
+        <span class="tp-next-text">
+          <span class="tp-next-kicker" data-en="Next in Toolbox" data-es="Sigue en Herramientas">Sigue en Herramientas</span>
+          <strong class="tp-next-title" data-en="Designing a bracket like writing a recipe" data-es="Diseñar un soporte como quien escribe una receta">Diseñar un soporte como quien escribe una receta</strong>
+          
+          <span class="tp-next-action"><span data-en="Read" data-es="Leer">Leer</span> <span aria-hidden="true">&rarr;</span></span>
+        </span>
+      </a>
+      <p class="tp-next-minor"><a class="tp-next-all" href="../../toolchain/" data-en="All 8 toolbox pieces &rarr;" data-es="Las 8 piezas de herramientas &rarr;">Las 8 piezas de herramientas →</a></p>
     </nav>
-    <p class="tp-pager-all"><a href="../../toolchain/" data-en="All 8 Tech &amp; Tools Folios (X.01–X.08) &rarr;" data-es="Las 8 Herramientas y Folios CAD 3D (X.01–X.08) &rarr;">Las 8 Herramientas y Folios CAD 3D (X.01–X.08) →</a></p>
     <footer class="tp-footer tp-site-footer">
       <nav aria-label="Pie de página" data-aria-en="Footer" data-aria-es="Pie de página"><a href="../../">Informatico.ai</a> · <a href="../../engineering/" data-en="Engineering" data-es="Ingeniería">Ingeniería</a> · <a href="../../architecture/" data-en="Architecture" data-es="Arquitectura">Arquitectura</a> · <a href="../../physics/" data-en="Physics" data-es="Física">Física</a> · <a href="../../math/" data-en="Mathematics" data-es="Matemáticas">Matemáticas</a> · <a href="../../latest/" data-en="Latest" data-es="Lo nuevo">Lo nuevo</a> · <a href="../../bounties/" data-en="Bounties" data-es="Retos">Retos</a> · <a href="../../toolchain/" data-en="Toolbox" data-es="Herramientas">Herramientas</a> · <a href="../../timegravity/" data-en="Time &amp; Gravity" data-es="Tiempo y Gravedad">Tiempo y Gravedad</a> · <a href="../../essays/" data-en="Essays across scales" data-es="Ensayos entre escalas">Ensayos entre escalas</a> · <a href="../../atlas/" data-en="Frontier Atlas" data-es="Atlas de Fronteras">Atlas de Fronteras</a> · <a href="../../about/" data-en="About" data-es="Acerca de">Acerca de</a> · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
       <p data-en="Long-form essays with live models, in English and Spanish. For learning and research, not professional or medical advice." data-es="Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.">Ensayos de largo aliento con modelos interactivos, en inglés y español. Para aprender e investigar, no es asesoría profesional ni médica.</p>

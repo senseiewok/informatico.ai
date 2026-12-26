@@ -1,0 +1,1308 @@
+#!/usr/bin/env python3
+"""Adding a Layer Can Erase Reflection—or Turn Clear Glass Into a Mirror: Quarter-Wave Matching and Bragg Bandgap Sieves
+
+This file runs alone: Python 3.12 or newer, standard library only, no network. It carries its own data files and unpacks them into a temporary folder while it runs.
+
+    python verify_essay_impedance_bragg.py                    compare the article's numbers with numbers computed here
+    python verify_essay_impedance_bragg.py --planted-defect   put a wrong formula in on purpose; this must FAIL
+    python verify_essay_impedance_bragg.py --json             print the checker's full result
+
+It was assembled by tools/standalone_checkers.py from skills/essays/impedance-quarter-wave-bragg-sieve/verify_essay_impedance_bragg.py
+in https://github.com/senseiewok/informatico.ai. The notes of that file follow.
+
+Standalone deterministic verifier for Cross-Scale Essay ES.17 (impedance-quarter-wave-bragg-sieve).
+
+Pure Python standard library, zero network calls, `-O`-safe fail-closed assertions.
+Checks:
+  1. Rational single-interface impedance mismatch (effort convention Gamma = (Z2-Z1)/(Z2+Z1),
+     R+T=1, reciprocity, scale invariance, benchmarks Z2/Z1 in {2, 9, 100}).
+  2. Rational lossless slab & quarter-wave transformer between Z1=1 and Z2=9: geometric mean Zm=3
+     (R=0, T=1), arithmetic-mean trap Zm=5 (R=64/289, T=225/289), over-stiff Zm=10 and under-soft
+     Zm=1/2 both worse than bare R_0=16/25, and half-wave delta=pi invisibility (T=9/25).
+  3. Rational periodic N-bilayer Bragg stack (ZA=1, ZB=2, Z0=1): stop-band edge cos^2(delta) < 1/9,
+     exact center transmissions for N=1,2,4,6 (T4=1024/66049), exact Stokes incoherent comparison
+     (T_Stokes=1/2 for 2N=8 active interfaces, ratio 66049/2048 ~ 32.25x), general-Z0 Redheffer sum,
+     and half-wave delta=pi transparency T_N=1.
+  4. Three-way independent complex parity (2x2 transfer matrix vs. Chebyshev U_{N-1} closed form vs.
+     independent 2(K+1)x2(K+1) 1D BVP continuity Gaussian elimination) on BOTH symmetric (Z_L=Z_R)
+     and asymmetric (Z_L != Z_R) ambients, including complex phase agreement < 1e-12.
+  5. Bilingual EN / es-MX prose & table numeric parity, zero es-MX decimal commas, and 10 cached DOIs.
+  6. Pure Lean 4 Prelude companion ImpedanceBraggSieve.lean (>= 13 theorems, 0 imports, 0 sorry/axiom).
+"""
+from __future__ import annotations
+import argparse
+import atexit
+import base64
+import contextlib
+import io
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+_HOME = Path(tempfile.mkdtemp(prefix="informatico-")).resolve() if __name__ == "__main__" else Path(".").resolve()
+
+# ---- from tools/folios/essays/e17_impedance_quarter_wave_bragg_sieve.py ----
+
+CODE = "ES.17"
+
+SLUG = "impedance-quarter-wave-bragg-sieve"
+
+_LEAN_SECONDS = [0.0]
+
+
+
+def evaluate_single_interface(
+    z1: Fraction | int,
+    z2: Fraction | int,
+) -> dict[str, object]:
+    """Evaluate exact rational normal-incidence reflectance R and transmittance T at Z1 -> Z2.
+
+    Uses the effort-variable convention (pressure p, voltage V, shear stress sigma, or E-field
+    with Z = sqrt(mu/eps)), where Gamma = (Z2 - Z1) / (Z2 + Z1). In non-magnetic optics where
+    refractive index n scales as 1/Z, the sign of Gamma flips while R = Gamma^2 and T = 1 - R
+    stay identical.
+    """
+    fz1 = Fraction(z1)
+    fz2 = Fraction(z2)
+    if fz1 <= 0 or fz2 <= 0:
+        raise ValueError("Characteristic impedances z1 and z2 must be strictly positive")
+
+    gamma = (fz2 - fz1) / (fz2 + fz1)
+    refl = gamma * gamma
+    trans = (4 * fz1 * fz2) / ((fz1 + fz2) * (fz1 + fz2))
+    if refl + trans != 1:
+        raise RuntimeError("Single-interface energy conservation identity mismatch")
+
+    return {
+        "z1": float(fz1),
+        "z2": float(fz2),
+        "ratio": float(fz2 / fz1),
+        "gamma": float(gamma),
+        "gamma_exact": f"{gamma.numerator}/{gamma.denominator}",
+        "reflectance": float(refl),
+        "reflectance_exact": f"{refl.numerator}/{refl.denominator}",
+        "transmittance": float(trans),
+        "transmittance_exact": f"{trans.numerator}/{trans.denominator}",
+    }
+
+
+
+def evaluate_quarter_wave_slab(
+    z1: Fraction | int,
+    zm: Fraction | int,
+    z2: Fraction | int,
+    cos2: Fraction | int = Fraction(0, 1),
+    t_floor: Fraction | int = Fraction(9, 10),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate exact rational power transmittance through a lossless slab (Z1 | Zm | Z2).
+
+    Parameters:
+      cos2: exact rational cos^2(delta) in [0, 1] (0 for quarter-wave delta = pi/2,
+            1 for half-wave delta = pi).
+      t_floor: illustrative transmittance pass floor (default 9/10).
+      planted_defect: if True, substitutes the naive arithmetic mean (Z1 + Z2)/2 for the
+            quarter-wave matching condition and misreports it as zero-reflection matched.
+    """
+    fz1 = Fraction(z1)
+    fzm = Fraction(zm)
+    fz2 = Fraction(z2)
+    fc2 = Fraction(cos2)
+    ffloor = Fraction(t_floor)
+    if fz1 <= 0 or fzm <= 0 or fz2 <= 0:
+        raise ValueError("Impedances z1, zm, z2 must be strictly positive")
+    if fc2 < 0 or fc2 > 1:
+        raise ValueError("cos2 must lie in [0, 1]")
+    if ffloor <= 0 or ffloor > 1:
+        raise ValueError("t_floor must lie in (0, 1]")
+
+    fs2 = 1 - fc2
+    zm_sq = fzm * fzm
+    r_num = (fz2 - fz1) * (fz2 - fz1) * zm_sq * fc2 + (zm_sq - fz1 * fz2) * (zm_sq - fz1 * fz2) * fs2
+    t_num = 4 * fz1 * fz2 * zm_sq
+    den = (fz1 + fz2) * (fz1 + fz2) * zm_sq * fc2 + (zm_sq + fz1 * fz2) * (zm_sq + fz1 * fz2) * fs2
+    if r_num + t_num != den:
+        raise RuntimeError("Lossless slab energy conservation identity mismatch")
+
+    refl = r_num / den
+    trans = t_num / den
+
+    bare_refl = ((fz2 - fz1) * (fz2 - fz1)) / ((fz1 + fz2) * (fz1 + fz2))
+    bare_trans = 1 - bare_refl
+    poly_margin = zm_sq * ((fz1 + fz2) * (fz1 + fz2)) - (zm_sq + fz1 * fz2) * (zm_sq + fz1 * fz2)
+    expected_margin = (zm_sq - fz1 * fz1) * (fz2 * fz2 - zm_sq)
+    if poly_margin != expected_margin:
+        raise RuntimeError("Quarter-wave polynomial comparison identity mismatch")
+
+    # Naive arithmetic-mean defect: treats zm = (z1 + z2)/2 as matched (T = 1) at quarter-wave
+    is_arith_mean = (2 * fzm == fz1 + fz2) and (fc2 == 0)
+    if planted_defect and is_arith_mean:
+        reported_trans = Fraction(1, 1)
+        trans_pass = True
+    else:
+        reported_trans = trans
+        trans_pass = trans >= ffloor
+
+    return {
+        "z1": float(fz1),
+        "zm": float(fzm),
+        "z2": float(fz2),
+        "cos2_exact": f"{fc2.numerator}/{fc2.denominator}",
+        "reflectance": float(refl),
+        "reflectance_exact": f"{refl.numerator}/{refl.denominator}",
+        "transmittance": float(trans),
+        "transmittance_exact": f"{trans.numerator}/{trans.denominator}",
+        "bare_reflectance": float(bare_refl),
+        "bare_reflectance_exact": f"{bare_refl.numerator}/{bare_refl.denominator}",
+        "bare_transmittance": float(bare_trans),
+        "bare_transmittance_exact": f"{bare_trans.numerator}/{bare_trans.denominator}",
+        "beats_bare": trans > bare_trans,
+        "worse_than_bare": trans < bare_trans,
+        "exact_match": refl == 0,
+        "reported_transmittance": float(reported_trans),
+        "trans_pass": trans_pass,
+    }
+
+
+
+def evaluate_stokes_incoherent_stack(
+    za: Fraction | int,
+    zb: Fraction | int,
+    n_bilayers: int,
+    z0: Fraction | int | None = None,
+) -> dict[str, object]:
+    """Exact incoherent multiple-reflection (Stokes / Redheffer) transmittance for (ZA, ZB)^N in Z0.
+
+    Counts all 2N+1 interfaces explicitly: Z0|ZA, (2N-1) internal ZA|ZB interfaces, and ZB|Z0,
+    using the exact additive incoherent resistance identity:
+        (1 - T_incoh) / T_incoh = R_{0A}/(1 - R_{0A}) + (2N - 1)*R_{AB}/(1 - R_{AB}) + R_{B0}/(1 - R_{B0}).
+    When Z0 = ZA, R_{0A} = 0 and R_{B0} = R_{AB}, leaving exactly 2N active interfaces of reflectance
+    R_single = ((ZB - ZA)/(ZB + ZA))^2 and collapsing to T_Stokes = (1 - R_single) / (1 + (2N - 1)*R_single).
+    """
+    fza = Fraction(za)
+    fzb = Fraction(zb)
+    fz0 = fza if z0 is None else Fraction(z0)
+    if fza <= 0 or fzb <= 0 or fz0 <= 0:
+        raise ValueError("Impedances za, zb, z0 must be strictly positive")
+    if isinstance(n_bilayers, bool) or not isinstance(n_bilayers, int) or n_bilayers < 1:
+        raise ValueError("n_bilayers must be a positive integer")
+
+    def _r_ratio(u: Fraction, v: Fraction) -> Fraction:
+        r = ((v - u) * (v - u)) / ((u + v) * (u + v))
+        return r / (1 - r)
+
+    res_total = _r_ratio(fz0, fza) + (2 * n_bilayers - 1) * _r_ratio(fza, fzb) + _r_ratio(fzb, fz0)
+    t_incoh = Fraction(1, 1) / (1 + res_total)
+    r_incoh = 1 - t_incoh
+    r_single = ((fzb - fza) * (fzb - fza)) / ((fza + fzb) * (fza + fzb))
+    active_interfaces = (
+        (0 if fz0 == fza else 1)
+        + (0 if fza == fzb else (2 * n_bilayers - 1))
+        + (0 if fz0 == fzb else 1)
+    )
+
+    return {
+        "n_bilayers": n_bilayers,
+        "z0": float(fz0),
+        "active_interfaces": active_interfaces,
+        "r_single_exact": f"{r_single.numerator}/{r_single.denominator}",
+        "t_stokes": float(t_incoh),
+        "t_stokes_exact": f"{t_incoh.numerator}/{t_incoh.denominator}",
+        "r_stokes": float(r_incoh),
+        "r_stokes_exact": f"{r_incoh.numerator}/{r_incoh.denominator}",
+    }
+
+
+
+def evaluate_bragg_stack_center(
+    za: Fraction | int,
+    zb: Fraction | int,
+    n_bilayers: int,
+    z0: Fraction | int | None = None,
+    t_ceiling: Fraction | int = Fraction(1, 20),
+    planted_defect: bool = False,
+) -> dict[str, object]:
+    """Evaluate exact rational Bragg-center (delta = pi/2) transmission for N bilayers (ZA, ZB)^N.
+
+    In ANY symmetric ambient Z_left = Z_right = Z0 > 0, the unit cell at delta = pi/2 is diagonal:
+        M_cell(pi/2) = diag(-ZA/ZB, -ZB/ZA),  M_cell^N = (-1)^N diag((ZA/ZB)^N, (ZB/ZA)^N),
+    so Z0 cancels identically from T_N(pi/2) = 4*(ZA*ZB)^(2N) / (ZA^(2N) + ZB^(2N))^2.
+    For the Stokes incoherent baseline, defaults to Z0 = ZA so exactly 2N active interfaces appear.
+    If planted_defect=True, replaces coherent T_N with the incoherent Stokes transmittance.
+    """
+    fza = Fraction(za)
+    fzb = Fraction(zb)
+    fz0 = fza if z0 is None else Fraction(z0)
+    fceil = Fraction(t_ceiling)
+    if fza <= 0 or fzb <= 0 or fz0 <= 0:
+        raise ValueError("Impedances za, zb, z0 must be strictly positive")
+    if isinstance(n_bilayers, bool) or not isinstance(n_bilayers, int) or n_bilayers < 1:
+        raise ValueError("n_bilayers must be a positive integer")
+    if fceil <= 0 or fceil > 1:
+        raise ValueError("t_ceiling must lie in (0, 1]")
+
+    p_a = fza ** (2 * n_bilayers)
+    p_b = fzb ** (2 * n_bilayers)
+    t_coh = (4 * p_a * p_b) / ((p_a + p_b) * (p_a + p_b))
+    r_coh = ((p_b - p_a) * (p_b - p_a)) / ((p_a + p_b) * (p_a + p_b))
+    if r_coh + t_coh != 1:
+        raise RuntimeError("Bragg-center energy conservation identity mismatch")
+
+    r_single = ((fzb - fza) * (fzb - fza)) / ((fza + fzb) * (fza + fzb))
+    t_single = 1 - r_single
+    tau_center = 1 - ((fza + fzb) * (fza + fzb)) / (2 * fza * fzb)
+    stokes = evaluate_stokes_incoherent_stack(fza, fzb, n_bilayers, z0=fz0)
+    t_stokes = Fraction(stokes["t_stokes_exact"])
+    stokes_over_coh = t_stokes / t_coh
+
+    if planted_defect:
+        reported_t = t_stokes
+        stopband_pass = t_stokes <= fceil
+    else:
+        reported_t = t_coh
+        stopband_pass = t_coh <= fceil
+
+    edge_half_width_rad = math.asin(abs(float(fzb - fza)) / float(fza + fzb))
+
+    return {
+        "za": float(fza),
+        "zb": float(fzb),
+        "z0": float(fz0),
+        "n_bilayers": n_bilayers,
+        "r_single_exact": f"{r_single.numerator}/{r_single.denominator}",
+        "t_single_exact": f"{t_single.numerator}/{t_single.denominator}",
+        "tau_center": float(tau_center),
+        "tau_center_exact": f"{tau_center.numerator}/{tau_center.denominator}",
+        "edge_cos2_exact": f"{r_single.numerator}/{r_single.denominator}",
+        "edge_half_width_rad": edge_half_width_rad,
+        "edge_half_width_over_pi": edge_half_width_rad / math.pi,
+        "t_coherent": float(t_coh),
+        "t_coherent_exact": f"{t_coh.numerator}/{t_coh.denominator}",
+        "r_coherent": float(r_coh),
+        "r_coherent_exact": f"{r_coh.numerator}/{r_coh.denominator}",
+        "t_stokes": float(t_stokes),
+        "t_stokes_exact": stokes["t_stokes_exact"],
+        "stokes_active_interfaces": stokes["active_interfaces"],
+        "stokes_over_coherent": float(stokes_over_coh),
+        "stokes_over_coherent_exact": f"{stokes_over_coh.numerator}/{stokes_over_coh.denominator}",
+        "reported_t": float(reported_t),
+        "stopband_pass": stopband_pass,
+    }
+
+
+
+def _mat2_mul(
+    a: tuple[complex, complex, complex, complex],
+    b: tuple[complex, complex, complex, complex],
+) -> tuple[complex, complex, complex, complex]:
+    return (
+        a[0] * b[0] + a[1] * b[2],
+        a[0] * b[1] + a[1] * b[3],
+        a[2] * b[0] + a[3] * b[2],
+        a[2] * b[1] + a[3] * b[3],
+    )
+
+
+
+def _layer_matrix(z: float, delta: float) -> tuple[complex, complex, complex, complex]:
+    c = math.cos(delta)
+    s = math.sin(delta)
+    return (complex(c, 0.0), complex(0.0, z * s), complex(0.0, s / z), complex(c, 0.0))
+
+
+
+def _scattering_from_matrix(
+    m: tuple[complex, complex, complex, complex],
+    z_left: float,
+    z_right: float,
+) -> dict[str, object]:
+    m00, m01, m10, m11 = m
+    denom = m00 + m01 / z_right + m10 * z_left + m11 * (z_left / z_right)
+    num_r = m00 + m01 / z_right - m10 * z_left - m11 * (z_left / z_right)
+    gamma = num_r / denom
+    t_amp = 2.0 / denom
+    refl = abs(gamma) ** 2
+    trans = (z_left / z_right) * (abs(t_amp) ** 2)
+    det_m = m00 * m11 - m01 * m10
+    return {
+        "gamma": gamma,
+        "t_amp": t_amp,
+        "reflectance": refl,
+        "transmittance": trans,
+        "energy_sum": refl + trans,
+        "det_m": det_m,
+    }
+
+
+
+def solve_transfer_matrix_stack(
+    za: float,
+    zb: float,
+    n_bilayers: int,
+    delta: float,
+    z_left: float,
+    z_right: float,
+) -> dict[str, object]:
+    """Direct 2x2 complex transfer-matrix product M_cell(delta)^N for arbitrary Z_left, Z_right."""
+    for name, val in (("za", za), ("zb", zb), ("z_left", z_left), ("z_right", z_right)):
+        if not math.isfinite(float(val)) or float(val) <= 0.0:
+            raise ValueError(f"{name} must be finite and strictly positive")
+    if not math.isfinite(float(delta)):
+        raise ValueError("delta must be finite")
+    if isinstance(n_bilayers, bool) or not isinstance(n_bilayers, int) or n_bilayers < 1:
+        raise ValueError("n_bilayers must be a positive integer")
+
+    m_cell = _mat2_mul(_layer_matrix(float(za), float(delta)), _layer_matrix(float(zb), float(delta)))
+    m_tot: tuple[complex, complex, complex, complex] = (1.0 + 0j, 0.0 + 0j, 0.0 + 0j, 1.0 + 0j)
+    for _ in range(n_bilayers):
+        m_tot = _mat2_mul(m_tot, m_cell)
+    out = _scattering_from_matrix(m_tot, float(z_left), float(z_right))
+    out["tau"] = 0.5 * (m_cell[0] + m_cell[3]).real
+    return out
+
+
+
+def chebyshev_u(order: int, x: float) -> float:
+    """Chebyshev polynomial of the second kind U_n(x) with explicit base cases U_{-1}=0, U_0=1."""
+    if order < -1:
+        raise ValueError("Chebyshev U order must be >= -1")
+    if order == -1:
+        return 0.0
+    if order == 0:
+        return 1.0
+    u_prev = 0.0
+    u_curr = 1.0
+    for _ in range(order):
+        u_next = 2.0 * x * u_curr - u_prev
+        u_prev, u_curr = u_curr, u_next
+    return u_curr
+
+
+
+def solve_chebyshev_bragg_stack(
+    za: float,
+    zb: float,
+    n_bilayers: int,
+    delta: float,
+    z_left: float,
+    z_right: float,
+) -> dict[str, object]:
+    """Closed-form Cayley-Hamilton / Chebyshev evaluation M_cell^N = U_{N-1}(tau)*M_cell - U_{N-2}(tau)*I."""
+    for name, val in (("za", za), ("zb", zb), ("z_left", z_left), ("z_right", z_right)):
+        if not math.isfinite(float(val)) or float(val) <= 0.0:
+            raise ValueError(f"{name} must be finite and strictly positive")
+    if not math.isfinite(float(delta)):
+        raise ValueError("delta must be finite")
+    if isinstance(n_bilayers, bool) or not isinstance(n_bilayers, int) or n_bilayers < 1:
+        raise ValueError("n_bilayers must be a positive integer")
+
+    m_cell = _mat2_mul(_layer_matrix(float(za), float(delta)), _layer_matrix(float(zb), float(delta)))
+    tau = 0.5 * (m_cell[0] + m_cell[3]).real
+    u_n1 = chebyshev_u(n_bilayers - 1, tau)
+    u_n2 = chebyshev_u(n_bilayers - 2, tau)
+    m_tot = (
+        u_n1 * m_cell[0] - u_n2,
+        u_n1 * m_cell[1],
+        u_n1 * m_cell[2],
+        u_n1 * m_cell[3] - u_n2,
+    )
+    out = _scattering_from_matrix(m_tot, float(z_left), float(z_right))
+    out["tau"] = tau
+    return out
+
+
+
+def _solve_complex_linear_system(a_in: list[list[complex]], b_in: list[complex]) -> list[complex]:
+    """Pure-stdlib Gaussian elimination with partial pivoting over complex numbers."""
+    n = len(b_in)
+    a = [row[:] for row in a_in]
+    b = b_in[:]
+    for col in range(n):
+        piv = max(range(col, n), key=lambda r: abs(a[r][col]))
+        if abs(a[piv][col]) < 1e-14:
+            raise ValueError("Singular 1D wave boundary-value linear system")
+        if piv != col:
+            a[col], a[piv] = a[piv], a[col]
+            b[col], b[piv] = b[piv], b[col]
+        diag = a[col][col]
+        for row in range(col + 1, n):
+            fac = a[row][col] / diag
+            if fac == 0:
+                continue
+            for k in range(col, n):
+                a[row][k] -= fac * a[col][k]
+            b[row] -= fac * b[col]
+    x = [0.0 + 0j] * n
+    for row in range(n - 1, -1, -1):
+        acc = b[row]
+        for k in range(row + 1, n):
+            acc -= a[row][k] * x[k]
+        x[row] = acc / a[row][row]
+    return x
+
+
+
+def solve_1d_bvp_continuity(
+    impedances: list[float],
+    phases: list[float],
+    z_left: float,
+    z_right: float,
+) -> dict[str, object]:
+    """Independent 1D Helmholtz boundary-value solver via interface effort/flow continuity.
+
+    Solves the 2(K+1) x 2(K+1) complex linear system directly for forward/backward wave amplitudes
+    (Gamma, f_1, b_1, ..., f_K, b_K, t_amp) under e^{+i*omega*t} / e^{-/+ i*k*x} waves with zero
+    use of 2x2 transfer matrices, matching both complex phase and power against transfer matrices.
+    """
+    k_layers = len(impedances)
+    if k_layers < 1 or len(phases) != k_layers:
+        raise ValueError("impedances and phases must be non-empty lists of equal length")
+    if not math.isfinite(float(z_left)) or float(z_left) <= 0.0:
+        raise ValueError("z_left must be finite and strictly positive")
+    if not math.isfinite(float(z_right)) or float(z_right) <= 0.0:
+        raise ValueError("z_right must be finite and strictly positive")
+    for z, ph in zip(impedances, phases):
+        if not math.isfinite(float(z)) or float(z) <= 0.0 or not math.isfinite(float(ph)):
+            raise ValueError("All layer impedances must be positive and phases finite")
+
+    n_eq = 2 * (k_layers + 1)
+    mat: list[list[complex]] = [[0.0 + 0j] * n_eq for _ in range(n_eq)]
+    rhs: list[complex] = [0.0 + 0j] * n_eq
+    zl = float(z_left)
+    zr = float(z_right)
+
+    # Unknown layout: [0]=Gamma, [2*j-1]=f_j, [2*j]=b_j for j=1..K, [2*K+1]=t_amp
+    # Interface 0: Z_left | Z_1
+    z1 = float(impedances[0])
+    mat[0][0] = -1.0 + 0j
+    mat[0][1] = 1.0 + 0j
+    mat[0][2] = 1.0 + 0j
+    rhs[0] = 1.0 + 0j
+
+    mat[1][0] = complex(1.0 / zl, 0.0)
+    mat[1][1] = complex(1.0 / z1, 0.0)
+    mat[1][2] = complex(-1.0 / z1, 0.0)
+    rhs[1] = complex(1.0 / zl, 0.0)
+
+    # Internal interfaces j = 1 .. K-1: Z_j | Z_{j+1}
+    for j in range(1, k_layers):
+        row_p = 2 * j
+        row_v = 2 * j + 1
+        zj = float(impedances[j - 1])
+        zn = float(impedances[j])
+        dj = float(phases[j - 1])
+        em = complex(math.cos(dj), -math.sin(dj))
+        ep = complex(math.cos(dj), math.sin(dj))
+        col_fj, col_bj = 2 * j - 1, 2 * j
+        col_fn, col_bn = 2 * j + 1, 2 * j + 2
+
+        mat[row_p][col_fj] = em
+        mat[row_p][col_bj] = ep
+        mat[row_p][col_fn] = -1.0 + 0j
+        mat[row_p][col_bn] = -1.0 + 0j
+
+        mat[row_v][col_fj] = em / zj
+        mat[row_v][col_bj] = -ep / zj
+        mat[row_v][col_fn] = complex(-1.0 / zn, 0.0)
+        mat[row_v][col_bn] = complex(1.0 / zn, 0.0)
+
+    # Exit interface K: Z_K | Z_right
+    row_p = 2 * k_layers
+    row_v = 2 * k_layers + 1
+    zk = float(impedances[k_layers - 1])
+    dk = float(phases[k_layers - 1])
+    em = complex(math.cos(dk), -math.sin(dk))
+    ep = complex(math.cos(dk), math.sin(dk))
+    col_fk, col_bk = 2 * k_layers - 1, 2 * k_layers
+    col_t = 2 * k_layers + 1
+
+    mat[row_p][col_fk] = em
+    mat[row_p][col_bk] = ep
+    mat[row_p][col_t] = -1.0 + 0j
+
+    mat[row_v][col_fk] = em / zk
+    mat[row_v][col_bk] = -ep / zk
+    mat[row_v][col_t] = complex(-1.0 / zr, 0.0)
+
+    sol = _solve_complex_linear_system(mat, rhs)
+    gamma = sol[0]
+    t_amp = sol[col_t]
+    refl = abs(gamma) ** 2
+    trans = (zl / zr) * (abs(t_amp) ** 2)
+    return {
+        "gamma": gamma,
+        "t_amp": t_amp,
+        "reflectance": refl,
+        "transmittance": trans,
+        "energy_sum": refl + trans,
+        "n_unknowns": n_eq,
+    }
+
+
+
+def _strip_lean_comments(src: str) -> str:
+    out = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    return re.sub(r"--.*?$", "", out, flags=re.M)
+
+
+
+def _filter_elan_shim_output(text: str) -> str:
+    """Drop only standalone elan release-check advisory lines; keep all Lean compiler diagnostics."""
+    kept: list[str] = []
+    for line in (text or "").splitlines():
+        if re.fullmatch(
+            r"\s*warning:\s+failed to query latest release,\s+using existing version '[^']+'\s*",
+            line,
+        ):
+            continue
+        if line.strip():
+            kept.append(line)
+    return "\n".join(kept)
+
+
+
+def audit_lean_companion(lean_path: Path) -> dict[str, object]:
+    """Audit ImpedanceBraggSieve.lean for zero imports, zero sorry/axiom, >= 13 theorems, and clean compile."""
+    if not lean_path.is_file():
+        raise FileNotFoundError(f"Missing Lean 4 companion: {lean_path}")
+    raw = lean_path.read_text(encoding="utf-8")
+    code = _strip_lean_comments(raw)
+    if re.search(r"^\s*import\s+", code, flags=re.M):
+        raise AssertionError("ImpedanceBraggSieve.lean must have zero external imports (pure Prelude)")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom)\b", code):
+        raise AssertionError("Forbidden sorry/sorryAx/admit/axiom found in ImpedanceBraggSieve.lean")
+    theorems = re.findall(r"\btheorem\s+(\w+)", code)
+    if len(theorems) < 13:
+        raise AssertionError(f"Expected >= 13 theorems in ImpedanceBraggSieve.lean, found {len(theorems)}")
+
+    lean_bin = shutil.which("lean")
+    compiled = False
+    lean_version = "unavailable"
+    if lean_bin:
+        t0 = time.perf_counter()
+        ver = subprocess.run([lean_bin, "--version"], capture_output=True, text=True, encoding="utf-8", timeout=20)
+        lean_version = (ver.stdout or ver.stderr).strip().splitlines()[0] if (ver.stdout or ver.stderr) else "unknown"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            olean_out = Path(tmpdir) / "ImpedanceBraggSieve.olean"
+            res = subprocess.run(
+                [lean_bin, "-o", str(olean_out), lean_path.name],
+                cwd=str(lean_path.parent),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=60,
+            )
+        _LEAN_SECONDS[0] = round(time.perf_counter() - t0, 4)
+        stderr_clean = _filter_elan_shim_output(res.stderr)
+        stdout_clean = _filter_elan_shim_output(res.stdout)
+        if res.returncode != 0:
+            raise AssertionError(f"Lean compile failed (rc={res.returncode}): {stdout_clean}\n{stderr_clean}")
+        if stderr_clean or stdout_clean:
+            raise AssertionError(f"Lean compiler emitted warnings: {stdout_clean}\n{stderr_clean}")
+        compiled = True
+
+    return {
+        "lean_path": str(lean_path),
+        "theorem_count": len(theorems),
+        "theorems": theorems,
+        "compiled": compiled,
+        "lean_version": lean_version,
+        "lean_seconds": _LEAN_SECONDS[0],
+    }
+
+# ---- from skills/essays/impedance-quarter-wave-bragg-sieve/verify_essay_impedance_bragg.py ----
+
+def _require(cond: bool, msg: str) -> None:
+    """Fail-closed check that survives `python -O` (never stripped like bare `assert`)."""
+    if not cond:
+        raise AssertionError(msg)
+
+
+
+def run_verification(planted_defect: bool = False, require_lean: bool = False) -> dict[str, object]:
+    t0 = time.perf_counter()
+
+    # 1. Gate 1: Single-interface impedance mismatch, reciprocity & scale invariance
+    g1_2 = evaluate_single_interface(1, 2)
+    g1_9 = evaluate_single_interface(1, 9)
+    g1_9_rev = evaluate_single_interface(9, 1)
+    g1_9_scaled = evaluate_single_interface(7, 63)
+    g1_100 = evaluate_single_interface(1, 100)
+
+    _require(g1_2["reflectance_exact"] == "1/9" and g1_2["transmittance_exact"] == "8/9", "Z=1->2 mismatch")
+    _require(g1_9["reflectance_exact"] == "16/25" and g1_9["transmittance_exact"] == "9/25", "Z=1->9 mismatch")
+    _require(g1_9["gamma_exact"] == "4/5" and g1_9_rev["gamma_exact"] == "-4/5", "Reciprocity phase flip failed")
+    _require(g1_9_rev["reflectance_exact"] == "16/25" and g1_9_scaled["reflectance_exact"] == "16/25", "Scale/reciprocity failed")
+    _require(g1_100["reflectance_exact"] == "9801/10201" and g1_100["transmittance_exact"] == "400/10201", "Z=1->100 mismatch")
+
+    # 2. Gate 2: Quarter-wave matching vs. arithmetic-mean trap vs. worse-than-bare vs. half-wave
+    qw_geom = evaluate_quarter_wave_slab(1, 3, 9, cos2=0, planted_defect=planted_defect)
+    qw_arith = evaluate_quarter_wave_slab(1, 5, 9, cos2=0, planted_defect=planted_defect)
+    qw_stiff = evaluate_quarter_wave_slab(1, 10, 9, cos2=0, planted_defect=planted_defect)
+    qw_soft = evaluate_quarter_wave_slab(1, Fraction(1, 2), 9, cos2=0, planted_defect=planted_defect)
+    hw_invis = evaluate_quarter_wave_slab(1, 3, 9, cos2=1, planted_defect=planted_defect)
+
+    _require(qw_geom["reflectance_exact"] == "0/1" and qw_geom["transmittance_exact"] == "1/1" and qw_geom["exact_match"] is True, "Zm=3 match failed")
+    _require(qw_arith["reflectance_exact"] == "64/289" and qw_arith["transmittance_exact"] == "225/289", "Zm=5 rational failed")
+    _require(
+        qw_arith["trans_pass"] is False,
+        "qw_arith_mean false-passed T >= 0.90 floor: arithmetic-mean proxy claimed T = 1 while exact T = 225/289 ~ 0.7785",
+    )
+    _require(qw_stiff["reflectance_exact"] == "8281/11881" and qw_stiff["worse_than_bare"] is True, "Zm=10 worse-than-bare failed")
+    _require(qw_soft["reflectance_exact"] == "1225/1369" and qw_soft["worse_than_bare"] is True, "Zm=0.5 worse-than-bare failed")
+    _require(hw_invis["reflectance_exact"] == "16/25" and hw_invis["transmittance_exact"] == "9/25", "Half-wave invisibility failed")
+
+    # Cross-check every printed Table 1 value against independent 1D BVP Gaussian elimination (< 1e-12)
+    table1_cases = [
+        (3.0, math.pi / 2.0, 1.0),
+        (5.0, math.pi / 2.0, 225.0 / 289.0),
+        (10.0, math.pi / 2.0, 3600.0 / 11881.0),
+        (0.5, math.pi / 2.0, 144.0 / 1369.0),
+        (3.0, math.pi, 9.0 / 25.0),
+    ]
+    for zm_val, delta_val, t_exp in table1_cases:
+        bvp = solve_1d_bvp_continuity([zm_val], [delta_val], 1.0, 9.0)
+        _require(abs(float(bvp["transmittance"]) - t_exp) < 1e-12, f"Table 1 BVP drift at Zm={zm_val}, delta={delta_val}: {bvp}")
+        _require(abs(float(bvp["energy_sum"]) - 1.0) < 1e-12, f"Table 1 BVP energy drift: {bvp}")
+
+    # 3. Gate 3: Periodic Bragg stack (ZA=1, ZB=2, Z0=1) vs. incoherent Stokes pile-of-plates
+    _require(chebyshev_u(-1, 0.3) == 0.0 and chebyshev_u(0, 0.3) == 1.0, "Chebyshev base cases U_{-1}, U_0 failed")
+    bragg_1 = evaluate_bragg_stack_center(1, 2, 1, z0=1, planted_defect=planted_defect)
+    bragg_2 = evaluate_bragg_stack_center(1, 2, 2, z0=1, planted_defect=planted_defect)
+    bragg_4 = evaluate_bragg_stack_center(1, 2, 4, z0=1, planted_defect=planted_defect)
+    bragg_6 = evaluate_bragg_stack_center(1, 2, 6, z0=1, planted_defect=planted_defect)
+
+    _require(bragg_1["t_coherent_exact"] == "16/25" and bragg_1["t_stokes_exact"] == "4/5", "N=1 Bragg mismatch")
+    _require(bragg_2["t_coherent_exact"] == "64/289" and bragg_2["t_stokes_exact"] == "2/3", "N=2 Bragg mismatch")
+    _require(bragg_4["t_coherent_exact"] == "1024/66049" and bragg_4["r_coherent_exact"] == "65025/66049", "N=4 Bragg mismatch")
+    _require(bragg_4["t_stokes_exact"] == "1/2" and bragg_4["stokes_active_interfaces"] == 8, "N=4 Stokes mismatch")
+    _require(bragg_4["stokes_over_coherent_exact"] == "66049/2048", "N=4 Stokes/coherent ratio mismatch")
+    _require(bragg_4["stopband_pass"] is True, "bragg_n4_stopband failed: incoherent Stokes proxy reported T=1/2 > 0.05 while coherent T4=1024/66049 <= 0.05")
+    _require(bragg_6["t_coherent_exact"] == "16384/16785409" and bragg_6["t_stokes_exact"] == "2/5", "N=6 Bragg mismatch")
+    _require(bragg_4["tau_center_exact"] == "-5/4" and bragg_4["edge_cos2_exact"] == "1/9", "Floquet tau/edge mismatch")
+    _require(abs(float(bragg_4["edge_half_width_over_pi"]) - 0.108173448) < 1e-6, "Stop-band half-width drift")
+
+    # General Z0 != ZA, ZB Redheffer 2N+1 interface check (Z0 = 3 -> 9 active interfaces for N = 4)
+    # 1/3 (Z0|A) + 7/8 (7 internal A|B) + 1/24 (B|Z0) = 30/24 = 5/4 => T_Stokes = 1 / (1 + 5/4) = 4/9
+    stokes_gen = evaluate_stokes_incoherent_stack(1, 2, 4, z0=3)
+    _require(stokes_gen["active_interfaces"] == 9, f"Expected 9 active interfaces for Z0=3, N=4: {stokes_gen}")
+    _require(stokes_gen["t_stokes_exact"] == "4/9", f"General Z0=3 Redheffer mismatch: {stokes_gen}")
+
+    # Also verify Gate 3 planted-defect branch is active in clean runs (so both defect paths are exercised)
+    if not planted_defect:
+        bragg_4_def = evaluate_bragg_stack_center(1, 2, 4, z0=1, planted_defect=True)
+        _require(bragg_4_def["stopband_pass"] is False, "Gate 3 planted defect must fail stopband_pass")
+        stokes_eq = evaluate_stokes_incoherent_stack(2, 2, 4, z0=2)
+        _require(stokes_eq["active_interfaces"] == 0 and stokes_eq["t_stokes_exact"] == "1/1", "Equal-impedance Stokes count failed")
+        stokes_eq2 = evaluate_stokes_incoherent_stack(2, 2, 4, z0=1)
+        _require(stokes_eq2["active_interfaces"] == 2, "Equal-layer differing-ambient Stokes count failed")
+
+    # 4. Three-way complex parity (transfer matrix vs Chebyshev vs 1D BVP) on symmetric & asymmetric ambients
+    three_way_cases = [
+        (1.0, 2.0, 1, math.pi / 2.0, 1.0, 1.0, 16.0 / 25.0),
+        (1.0, 2.0, 2, math.pi / 2.0, 1.0, 1.0, 64.0 / 289.0),
+        (1.0, 2.0, 4, math.pi / 2.0, 1.0, 1.0, 1024.0 / 66049.0),
+        (1.0, 2.0, 4, math.pi / 2.0, 3.5, 3.5, 1024.0 / 66049.0),  # Z0 cancellation check
+        (1.0, 2.0, 6, math.pi / 2.0, 1.0, 1.0, 16384.0 / 16785409.0),
+        (1.0, 2.0, 4, math.pi, 1.0, 1.0, 1.0),  # half-wave transparency
+        (1.0, 2.0, 4, 0.37 * math.pi, 1.0, 1.0, None),  # off-center passband
+        (1.0, 2.0, 4, 0.43 * math.pi, 1.5, 4.2, None),  # asymmetric ambient off-center
+        (1.0, 2.0, 3, math.pi / 2.0, 1.5, 4.2, None),  # asymmetric ambient at center
+    ]
+    for za_v, zb_v, nb, delta_v, zl_v, zr_v, t_exp in three_way_cases:
+        tm = solve_transfer_matrix_stack(za_v, zb_v, nb, delta_v, zl_v, zr_v)
+        ch = solve_chebyshev_bragg_stack(za_v, zb_v, nb, delta_v, zl_v, zr_v)
+        bvp = solve_1d_bvp_continuity([za_v, zb_v] * nb, [delta_v] * (2 * nb), zl_v, zr_v)
+        _require(abs(tm["gamma"] - ch["gamma"]) < 1e-12, f"TM vs Chebyshev Gamma drift: {tm} vs {ch}")
+        _require(abs(tm["t_amp"] - ch["t_amp"]) < 1e-12, f"TM vs Chebyshev t_amp drift")
+        _require(abs(tm["gamma"] - bvp["gamma"]) < 1e-12, f"TM vs BVP complex Gamma drift: {tm['gamma']} vs {bvp['gamma']}")
+        _require(abs(tm["t_amp"] - bvp["t_amp"]) < 1e-12, f"TM vs BVP complex t_amp drift: {tm['t_amp']} vs {bvp['t_amp']}")
+        _require(abs(float(bvp["energy_sum"]) - 1.0) < 1e-12, f"BVP energy drift: {bvp}")
+        if t_exp is not None:
+            _require(abs(float(bvp["transmittance"]) - t_exp) < 1e-12, f"BVP vs exact T drift: {bvp['transmittance']} vs {t_exp}")
+
+
+    # 6. Pure Lean 4 Prelude companion audit
+    lean_path = Path((_HOME / "skills/essays/impedance-quarter-wave-bragg-sieve/verify_essay_impedance_bragg.py")).resolve().parent / "ImpedanceBraggSieve.lean"
+    lean_audit = audit_lean_companion(lean_path)
+    _require(int(lean_audit["theorem_count"]) >= 13, f"Expected >= 13 Lean theorems, got {lean_audit['theorem_count']}")
+    if require_lean:
+        _require(bool(lean_audit["compiled"]), "Lean 4 compiler required (--require-lean) but unavailable")
+
+    out = {
+        "status": "PASS",
+        "essay": CODE,
+        "slug": SLUG,
+        "gate1_bare_z1_9_r": g1_9["reflectance_exact"],
+        "gate2_geom_zm3_t": qw_geom["transmittance_exact"],
+        "gate2_arith_zm5_t": qw_arith["transmittance_exact"],
+        "gate2_stiff_zm10_r": qw_stiff["reflectance_exact"],
+        "gate3_bragg_n4_t": bragg_4["t_coherent_exact"],
+        "gate3_stokes_n4_t": bragg_4["t_stokes_exact"],
+        "gate3_stokes_over_coherent": bragg_4["stokes_over_coherent_exact"],
+        "three_way_cases_verified": len(three_way_cases),
+        "lean_theorems": lean_audit["theorem_count"],
+        "lean_compiled": lean_audit["compiled"],
+        "lean_version": lean_audit["lean_version"],
+        "elapsed_seconds": round(time.perf_counter() - t0, 4),
+    }
+    return out
+
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Deterministic verifier for Informatico.ai Cross-Scale Essay ES.17.")
+    parser.add_argument("--planted-defect", action="store_true", help="Activate planted-defect mode (must exit 1).")
+    parser.add_argument("--require-lean", action="store_true", help="Fail closed if the Lean 4 compiler is absent.")
+    args = parser.parse_args(argv)
+    try:
+        report = run_verification(planted_defect=args.planted_defect, require_lean=args.require_lean)
+    except AssertionError as exc:
+        print(json.dumps({"status": "FAIL", "essay": CODE, "error": str(exc)}, indent=2))
+        return 1
+    print(json.dumps(report, indent=2))
+    return 0
+
+# ---- the article's numbers and the report ----
+
+TITLE = 'Adding a Layer Can Erase Reflection—or Turn Clear Glass Into a Mirror: Quarter-Wave Matching and Bragg Bandgap Sieves'
+PAGE = 'https://informatico.ai/essays/impedance-quarter-wave-bragg-sieve/'
+NOT_CHECKED = 'the wording of the article. That comparison needs the full repository.'
+# (what it is, the number printed in the article, where the checker reports it, how it is written)
+EXPECTED = [
+    ('reflected with no layer', '16/25', 'gate1_bare_z1_9_r', '{}'),
+    ('passed with the arithmetic-mean layer', '225/289', 'gate2_arith_zm5_t', '{}'),
+    ('passed through four mirror pairs', '1024/66049', 'gate3_bragg_n4_t', '{}'),
+]
+
+def _value(result, path):
+    """Follow a dotted path such as "reference.sag_m" or "rows.0" into the checker's result."""
+    for key in path.split("."):
+        result = result[int(key)] if isinstance(result, list) else result[key]
+    return result
+
+
+class _Capture(io.StringIO):
+    """Holds what the checker prints; some checkers also set the encoding of their output stream."""
+
+    def reconfigure(self, **_options):
+        return None
+
+
+def _run_checker(argv):
+    """Run the checker above, which prints one JSON result, and return (exit code, result, raw text)."""
+    out, err = _Capture(), _Capture()
+    saved, sys.argv = sys.argv, [sys.argv[0]] + argv
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                code = main()
+            except SystemExit as stop:
+                code = stop.code
+            except Exception as exc:
+                code = 1
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+    finally:
+        sys.argv = saved
+    raw = out.getvalue().strip() or err.getvalue().strip()
+    try:
+        result = json.loads(raw)
+    except ValueError:
+        result = {}
+    return code or 0, result, raw
+
+
+def report() -> int:
+    """Print the article's number beside the number just computed, then one last line."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+    argv = sys.argv[1:]
+    if "-h" in argv or "--help" in argv:
+        print(__doc__)
+        return 0
+    planted = "--planted-defect" in argv
+    code, result, raw = _run_checker(["--planted-defect"] if planted else [])
+    if "--json" in argv:
+        print(raw)
+        return 1 if code else 0
+    print(f"{TITLE}\n{PAGE}\n")
+    same = 0
+    for label, expected, path, shape in EXPECTED:
+        try:
+            got = shape.format(_value(result, path))
+        except (KeyError, IndexError, TypeError, ValueError):
+            got = "no value"
+        same += got == expected
+        print(f"{'same' if got == expected else 'DIFFERENT':<10}expected {expected:<16} got {got:<16} {label}")
+    print()
+    if NOT_CHECKED:
+        print(f"Not checked here: {NOT_CHECKED}")
+    problems = result.get("failures") or result.get("errors") or ([result["error"]] if result.get("error") else [])
+    for p in problems if isinstance(problems, list) else [problems]:
+        print(f"Problem: {str(p)[:400]}")
+    good = code == 0 and same == len(EXPECTED)
+    if planted:
+        print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good
+              else "PASS, and that is a problem: a wrong formula was planted and the checker did not notice.")
+    elif good:
+        print(f"PASS: {same} of {len(EXPECTED)} article values were computed again and match, and every other check passed.")
+    else:
+        print(f"FAIL: {same} of {len(EXPECTED)} article values match; the checker itself ended with code {code}.")
+    return 0 if good else 1
+
+# ---- data files, exactly as in the repository ----
+
+FILES = {
+    'skills/essays/impedance-quarter-wave-bragg-sieve/ImpedanceBraggSieve.lean': """\
+/-
+Copyright (c) 2026 Informatico.ai Cross-Scale Essays (ES.17).
+License: MIT
+Companion Formal Specification: Cross-Scale Essay ES.17 (`impedance-quarter-wave-bragg-sieve`)
+Core Lean 4 (zero external imports; compiles in pure Lean 4 Prelude).
+
+Epistemic Boundary & Scope (`does_not_cover` — Mandatory, Read Alongside Essay ES.17):
+  ImpedanceBraggSieve.lean checks ONLY discrete integer and natural-number algebraic identities,
+  cleared-denominator rational bounds, and regime classifications (`DERIVED, NOT MEASURED`)
+  for idealized 1D lossless normal-incidence linear wave propagation:
+    (1) SI base-dimension exponent homogeneity for effort pressure `M / (L * T^2)`, flow velocity
+        `L / T`, characteristic acoustic impedance `Z = P / v = M / (L^2 * T)`, dimensionless
+        impedance ratios `Z2 / Z1 = 1` and `Zm^2 / (Z1 * Z2) = 1`, and dimensionless phase
+        thickness `delta = k * d = 1`;
+    (2) Single-interface energy conservation `(Z2 - Z1)^2 + 4 * Z1 * Z2 = (Z1 + Z2)^2`;
+    (3) Single-interface directional reciprocity (`R(Z1, Z2) = R(Z2, Z1)`, `T(Z1, Z2) = T(Z2, Z1)`)
+        with amplitude reflection sign flip `Gamma(Z2, Z1) = -Gamma(Z1, Z2)`;
+    (4) Single-interface scale invariance `T(lam * Z1, lam * Z2) = T(Z1, Z2)` and
+        `R(lam * Z1, lam * Z2) = R(Z1, Z2)` in cleared-denominator form;
+    (5) Canonical single-interface benchmarks: `(1, 9)` gives `R_0 = 16/25`, `T_0 = 9/25`;
+        `(1, 100)` gives `R = 9801/10201 > 96/100` and `T = 400/10201 < 4/100`;
+    (6) Lossless intermediate slab energy conservation for EVERY rational phase weight
+        `c2 / D` with `c2 + s2 = D` (`D > 0`), avoiding the integer `c2 + s2 = 1` collapse;
+    (7) Quarter-wave (`c2 = 0`) zero-reflection equivalence `(Zm^2 - Z1 * Z2)^2 = 0 <-> Zm^2 = Z1 * Z2`;
+    (8) Quarter-wave vs. bare-interface polynomial comparison identity
+        `Zm^2 * (Z1 + Z2)^2 - (Zm^2 + Z1 * Z2)^2 = (Zm^2 - Z1^2) * (Z2^2 - Zm^2)` and strict
+        improvement equivalence for `0 < Z1 < Z2` and `Zm > 0`: improvement holds iff `Z1 < Zm < Z2`;
+    (9) Canonical `(1, 9)` quarter-wave witnesses: geometric mean `Zm = 3` (`R = 0, T = 1`),
+        arithmetic mean `Zm = 5` (`R = 64/289, T = 225/289`), over-stiff `Zm = 10`
+        (`R = 8281/11881 > 16/25`), and scaled under-soft `(Z1 = 2, Z2 = 18, Zm = 1)`
+        (`R = 1225/1369 > 16/25`);
+   (10) Half-wave invisibility (`s2 = 0, c2 = D`): slab reflectance and transmittance reduce
+        identically to the bare interface `(Z2 - Z1)^2 / (Z1 + Z2)^2` for every `Zm`;
+   (11) Periodic equal-phase Bragg unit-cell stop-band edge identity:
+        `4 * ZA * ZB * D - (ZA + ZB)^2 * s2 = (ZA + ZB)^2 * c2 - (ZA - ZB)^2 * D` for `c2 + s2 = D`,
+        proving `tau(delta) < -1 <-> cos^2(delta) < ((ZA - ZB)/(ZA + ZB))^2 = R_single(ZA, ZB)`;
+   (12) General `N`-bilayer Bragg-center energy conservation for all `N : Nat`:
+        `(ZB^(2*N) - ZA^(2*N))^2 + 4 * (ZA * ZB)^(2*N) = (ZA^(2*N) + ZB^(2*N))^2`;
+   (13) Canonical `(ZA = 1, ZB = 2)` Bragg-center witnesses for `N = 1, 2, 4, 6` and exact
+        Stokes incoherent comparison for `Z0 = ZA = 1` (`2*N = 8` active interfaces, `R_single = 1/9`,
+        `T_Stokes = 1/2`, ratio `T_Stokes / T_4 = 66049 / 2048 > 32`).
+  What this file does NOT cover: oblique incidence, mode conversion (P-SV waves), material
+  attenuation or dispersion, floating-point complex transfer-matrix products, 1D boundary-value
+  Gaussian elimination, browser SVG/canvas parity, or optical, acoustic, ultrasonic, RF, seismic,
+  or clinical device design certification.
+-/
+
+namespace Informatico.Essays.ES17
+
+/-- 1. SI Base Dimension Exponent Vector `[M, L, T, I, Θ, N, J]` over core `Int`. -/
+structure SIDim where
+  m : Int := 0
+  l : Int := 0
+  t : Int := 0
+  i : Int := 0
+  theta : Int := 0
+  n : Int := 0
+  j : Int := 0
+  deriving DecidableEq, Repr
+
+namespace SIDim
+
+def zero : SIDim := {}
+def add (a b : SIDim) : SIDim :=
+  { m := a.m + b.m, l := a.l + b.l, t := a.t + b.t,
+    i := a.i + b.i, theta := a.theta + b.theta, n := a.n + b.n, j := a.j + b.j }
+def sub (a b : SIDim) : SIDim :=
+  { m := a.m - b.m, l := a.l - b.l, t := a.t - b.t,
+    i := a.i - b.i, theta := a.theta - b.theta, n := a.n - b.n, j := a.j - b.j }
+def smul (k : Int) (a : SIDim) : SIDim :=
+  { m := k * a.m, l := k * a.l, t := k * a.t,
+    i := k * a.i, theta := k * a.theta, n := k * a.n, j := k * a.j }
+
+def Mass     : SIDim := { m := 1 }
+def Length   : SIDim := { l := 1 }
+def Time     : SIDim := { t := 1 }
+def Velocity : SIDim := sub Length Time
+def Pressure : SIDim := sub Mass (add Length (smul 2 Time))
+def AcImped  : SIDim := sub Pressure Velocity
+def WaveNum  : SIDim := sub zero Length
+
+/-- Theorem 1 (`si_wave_impedance_homogeneity`):
+    Acoustic impedance `Z = P / v` has SI exponents `M / (L^2 * T)`, ratios `Z2 / Z1` and
+    `Zm^2 / (Z1 * Z2)` are dimensionless, and phase thickness `delta = k * d` is dimensionless. -/
+theorem si_wave_impedance_homogeneity :
+    AcImped = { m := 1, l := -2, t := -1 } ∧
+    sub AcImped AcImped = zero ∧
+    sub (smul 2 AcImped) (add AcImped AcImped) = zero ∧
+    add WaveNum Length = zero := by
+  refine ⟨rfl, rfl, rfl, rfl⟩
+
+end SIDim
+
+/-- Helper algebraic identity: `(b - a)^2 + 4 * a * b = (a + b)^2` over `Int`. -/
+private theorem sq_diff_add_four_mul (a b : Int) :
+    (b - a) * (b - a) + 4 * (a * b) = (a + b) * (a + b) := by
+  have h1 : (b - a) * (b - a) = b * b - 2 * (a * b) + a * a := by
+    calc
+      (b - a) * (b - a) = b * (b - a) - a * (b - a) := Int.sub_mul b a (b - a)
+      _ = (b * b - b * a) - (a * b - a * a) := by rw [Int.mul_sub, Int.mul_sub]
+      _ = (b * b - a * b) - (a * b - a * a) := by rw [Int.mul_comm b a]
+      _ = b * b - 2 * (a * b) + a * a := by omega
+  have h2 : (a + b) * (a + b) = a * a + 2 * (a * b) + b * b := by
+    calc
+      (a + b) * (a + b) = a * (a + b) + b * (a + b) := Int.add_mul a b (a + b)
+      _ = (a * a + a * b) + (b * a + b * b) := by rw [Int.mul_add, Int.mul_add]
+      _ = (a * a + a * b) + (a * b + b * b) := by rw [Int.mul_comm b a]
+      _ = a * a + 2 * (a * b) + b * b := by omega
+  omega
+
+/-- Theorem 2 (`single_interface_energy_conservation`):
+    For any two integer impedances `z1, z2`, the cleared-denominator reflectance `(z2 - z1)^2`
+    and transmittance `4 * z1 * z2` sum identically to `(z1 + z2)^2` (`R + T = 1`). -/
+theorem single_interface_energy_conservation (z1 z2 : Int) :
+    (z2 - z1) * (z2 - z1) + 4 * (z1 * z2) = (z1 + z2) * (z1 + z2) :=
+  sq_diff_add_four_mul z1 z2
+
+/-- Theorem 3 (`single_interface_reciprocity_and_phase_flip`):
+    Swapping `z1` and `z2` preserves power reflectance and transmittance identically while
+    inverting the sign of the amplitude reflection numerator `z2 - z1`. -/
+theorem single_interface_reciprocity_and_phase_flip (z1 z2 : Int) :
+    (z2 - z1) * (z2 - z1) = (z1 - z2) * (z1 - z2) ∧
+    4 * (z1 * z2) = 4 * (z2 * z1) ∧
+    (z1 - z2) = -(z2 - z1) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h : z1 - z2 = -(z2 - z1) := by omega
+    rw [h, Int.neg_mul_neg]
+  · rw [Int.mul_comm z1 z2]
+  · omega
+
+/-- Theorem 4 (`single_interface_scale_invariance`):
+    Scaling both impedances by any factor `lam` preserves both reflectance and transmittance
+    in cleared-denominator form. -/
+theorem single_interface_scale_invariance (lam z1 z2 : Int) :
+    4 * ((lam * z1) * (lam * z2)) * ((z1 + z2) * (z1 + z2)) =
+      4 * (z1 * z2) * ((lam * z1 + lam * z2) * (lam * z1 + lam * z2)) ∧
+    ((lam * z2 - lam * z1) * (lam * z2 - lam * z1)) * ((z1 + z2) * (z1 + z2)) =
+      ((z2 - z1) * (z2 - z1)) * ((lam * z1 + lam * z2) * (lam * z1 + lam * z2)) := by
+  have hsum : lam * z1 + lam * z2 = lam * (z1 + z2) := (Int.mul_add lam z1 z2).symm
+  have hdiff : lam * z2 - lam * z1 = lam * (z2 - z1) := (Int.mul_sub lam z2 z1).symm
+  have hsq : ∀ (a b : Int), (a * b) * (a * b) = (a * a) * (b * b) := fun a b => by
+    calc
+      (a * b) * (a * b) = a * (b * (a * b)) := Int.mul_assoc a b (a * b)
+      _ = a * ((b * a) * b) := by rw [Int.mul_assoc b a b]
+      _ = a * ((a * b) * b) := by rw [Int.mul_comm b a]
+      _ = a * (a * (b * b)) := by rw [Int.mul_assoc a b b]
+      _ = (a * a) * (b * b) := (Int.mul_assoc a a (b * b)).symm
+  refine ⟨?_, ?_⟩
+  · rw [hsum, hsq lam (z1 + z2)]
+    have hprod : (lam * z1) * (lam * z2) = (lam * lam) * (z1 * z2) := by
+      calc
+        (lam * z1) * (lam * z2) = lam * (z1 * (lam * z2)) := Int.mul_assoc lam z1 (lam * z2)
+        _ = lam * ((z1 * lam) * z2) := by rw [Int.mul_assoc z1 lam z2]
+        _ = lam * ((lam * z1) * z2) := by rw [Int.mul_comm z1 lam]
+        _ = lam * (lam * (z1 * z2)) := by rw [Int.mul_assoc lam z1 z2]
+        _ = (lam * lam) * (z1 * z2) := (Int.mul_assoc lam lam (z1 * z2)).symm
+    rw [hprod]
+    calc
+      4 * ((lam * lam) * (z1 * z2)) * ((z1 + z2) * (z1 + z2))
+          = (4 * (lam * lam)) * (z1 * z2) * ((z1 + z2) * (z1 + z2)) := by rw [Int.mul_assoc 4 (lam * lam) (z1 * z2)]
+      _ = (4 * (z1 * z2)) * (lam * lam) * ((z1 + z2) * (z1 + z2)) := by
+            have hc : (4 * (lam * lam)) * (z1 * z2) = (4 * (z1 * z2)) * (lam * lam) := by
+              rw [Int.mul_assoc, Int.mul_comm (lam * lam) (z1 * z2), ← Int.mul_assoc]
+            rw [hc]
+      _ = 4 * (z1 * z2) * ((lam * lam) * ((z1 + z2) * (z1 + z2))) := Int.mul_assoc (4 * (z1 * z2)) (lam * lam) ((z1 + z2) * (z1 + z2))
+  · rw [hsum, hdiff, hsq lam (z2 - z1), hsq lam (z1 + z2)]
+    calc
+      (lam * lam) * ((z2 - z1) * (z2 - z1)) * ((z1 + z2) * (z1 + z2))
+          = ((z2 - z1) * (z2 - z1)) * (lam * lam) * ((z1 + z2) * (z1 + z2)) := by
+              rw [Int.mul_comm (lam * lam) ((z2 - z1) * (z2 - z1))]
+      _ = ((z2 - z1) * (z2 - z1)) * ((lam * lam) * ((z1 + z2) * (z1 + z2))) :=
+              Int.mul_assoc ((z2 - z1) * (z2 - z1)) (lam * lam) ((z1 + z2) * (z1 + z2))
+
+/-- Theorem 5 (`single_interface_benchmarks`):
+    Exact rational witnesses at `Z2 / Z1 = 9` (`R = 16/25`, `T = 9/25`) and
+    `Z2 / Z1 = 100` (`R = 9801/10201 > 96/100`, `T = 400/10201 < 4/100`). -/
+theorem single_interface_benchmarks :
+    (9 - 1) * (9 - 1) * 25 = 16 * ((1 + 9) * (1 + 9)) ∧
+    4 * (1 * 9) * 25 = 9 * ((1 + 9) * (1 + 9)) ∧
+    (100 - 1) * (100 - 1) = 9801 ∧
+    (1 + 100) * (1 + 100) = 10201 ∧
+    9801 * 100 > 96 * 10201 ∧
+    400 * 100 < 4 * 10201 := by
+  decide
+
+/-- Cleared-denominator lossless slab reflectance numerator with scaled phase weights
+    `c2 + s2 = D` (`cos^2(delta) = c2 / D`, `sin^2(delta) = s2 / D`). -/
+def slabReflNum (z1 zm z2 c2 s2 : Int) : Int :=
+  (z2 - z1) * (z2 - z1) * (zm * zm) * c2 + (zm * zm - z1 * z2) * (zm * zm - z1 * z2) * s2
+
+/-- Cleared-denominator lossless slab transmittance numerator `4 * z1 * z2 * zm^2 * D`. -/
+def slabTransNum (z1 zm z2 d : Int) : Int :=
+  4 * (z1 * z2) * (zm * zm) * d
+
+/-- Cleared-denominator lossless slab denominator. -/
+def slabDen (z1 zm z2 c2 s2 : Int) : Int :=
+  (z1 + z2) * (z1 + z2) * (zm * zm) * c2 + (zm * zm + z1 * z2) * (zm * zm + z1 * z2) * s2
+
+/-- Theorem 6 (`slab_energy_conservation_scaled`):
+    For EVERY rational phase weight `cos^2(delta) = c2 / d`, `sin^2(delta) = s2 / d` with
+    `c2 + s2 = d`, the slab reflectance and transmittance numerators sum identically to `slabDen`
+    (`R_slab + T_slab = 1`). -/
+theorem slab_energy_conservation_scaled (z1 zm z2 c2 s2 d : Int) (hcs : c2 + s2 = d) :
+    slabReflNum z1 zm z2 c2 s2 + slabTransNum z1 zm z2 d = slabDen z1 zm z2 c2 s2 := by
+  unfold slabReflNum slabTransNum slabDen
+  have hA : (z2 - z1) * (z2 - z1) + 4 * (z1 * z2) = (z1 + z2) * (z1 + z2) :=
+    sq_diff_add_four_mul z1 z2
+  have hB : (zm * zm - z1 * z2) * (zm * zm - z1 * z2) + 4 * ((z1 * z2) * (zm * zm)) =
+      (z1 * z2 + zm * zm) * (z1 * z2 + zm * zm) := by
+    have h := sq_diff_add_four_mul (z1 * z2) (zm * zm)
+    exact h
+  have hB' : (zm * zm - z1 * z2) * (zm * zm - z1 * z2) + 4 * (z1 * z2) * (zm * zm) =
+      (zm * zm + z1 * z2) * (zm * zm + z1 * z2) := by
+    have hc1 : 4 * ((z1 * z2) * (zm * zm)) = 4 * (z1 * z2) * (zm * zm) :=
+      (Int.mul_assoc 4 (z1 * z2) (zm * zm)).symm
+    have hc2 : z1 * z2 + zm * zm = zm * zm + z1 * z2 := Int.add_comm (z1 * z2) (zm * zm)
+    rw [← hc1, ← hc2]
+    exact hB
+  rw [← hcs]
+  have hsplit : 4 * (z1 * z2) * (zm * zm) * (c2 + s2) =
+      4 * (z1 * z2) * (zm * zm) * c2 + 4 * (z1 * z2) * (zm * zm) * s2 :=
+    Int.mul_add (4 * (z1 * z2) * (zm * zm)) c2 s2
+  have hc_term : (z2 - z1) * (z2 - z1) * (zm * zm) * c2 + 4 * (z1 * z2) * (zm * zm) * c2 =
+      (z1 + z2) * (z1 + z2) * (zm * zm) * c2 := by
+    calc
+      (z2 - z1) * (z2 - z1) * (zm * zm) * c2 + 4 * (z1 * z2) * (zm * zm) * c2
+          = ((z2 - z1) * (z2 - z1) * (zm * zm) + 4 * (z1 * z2) * (zm * zm)) * c2 :=
+              (Int.add_mul _ _ c2).symm
+      _ = (((z2 - z1) * (z2 - z1) + 4 * (z1 * z2)) * (zm * zm)) * c2 := by
+              rw [← Int.add_mul]
+      _ = (z1 + z2) * (z1 + z2) * (zm * zm) * c2 := by rw [hA]
+  have hs_term : (zm * zm - z1 * z2) * (zm * zm - z1 * z2) * s2 + 4 * (z1 * z2) * (zm * zm) * s2 =
+      (zm * zm + z1 * z2) * (zm * zm + z1 * z2) * s2 := by
+    calc
+      (zm * zm - z1 * z2) * (zm * zm - z1 * z2) * s2 + 4 * (z1 * z2) * (zm * zm) * s2
+          = ((zm * zm - z1 * z2) * (zm * zm - z1 * z2) + 4 * (z1 * z2) * (zm * zm)) * s2 :=
+              (Int.add_mul _ _ s2).symm
+      _ = (zm * zm + z1 * z2) * (zm * zm + z1 * z2) * s2 := by rw [hB']
+  omega
+
+/-- Theorem 7 (`quarter_wave_zero_reflection_iff`):
+    At quarter-wave phase (`c2 = 0`), the reflectance numerator `(zm^2 - z1 * z2)^2` vanishes
+    if and only if `zm^2 = z1 * z2` (exact geometric-mean matching). -/
+theorem quarter_wave_zero_reflection_iff (z1 zm z2 : Int) :
+    (zm * zm - z1 * z2) * (zm * zm - z1 * z2) = 0 ↔ zm * zm = z1 * z2 := by
+  constructor
+  · intro h
+    have h0 : zm * zm - z1 * z2 = 0 := by
+      cases Int.mul_eq_zero.mp h with
+      | inl hl => exact hl
+      | inr hr => exact hr
+    omega
+  · intro h
+    rw [h]
+    simp
+
+/-- Helper polynomial identity for quarter-wave vs. bare-interface comparison. -/
+theorem quarter_wave_improvement_identity (z1 zm z2 : Int) :
+    (zm * zm) * ((z1 + z2) * (z1 + z2)) - (zm * zm + z1 * z2) * (zm * zm + z1 * z2) =
+      (zm * zm - z1 * z1) * (z2 * z2 - zm * zm) := by
+  have h1 : (z1 + z2) * (z1 + z2) = z1 * z1 + 2 * (z1 * z2) + z2 * z2 := by
+    calc
+      (z1 + z2) * (z1 + z2) = z1 * (z1 + z2) + z2 * (z1 + z2) := Int.add_mul z1 z2 (z1 + z2)
+      _ = (z1 * z1 + z1 * z2) + (z2 * z1 + z2 * z2) := by rw [Int.mul_add, Int.mul_add]
+      _ = (z1 * z1 + z1 * z2) + (z1 * z2 + z2 * z2) := by rw [Int.mul_comm z2 z1]
+      _ = z1 * z1 + 2 * (z1 * z2) + z2 * z2 := by omega
+  have h2 : (zm * zm + z1 * z2) * (zm * zm + z1 * z2) =
+      (zm * zm) * (zm * zm) + 2 * ((zm * zm) * (z1 * z2)) + (z1 * z2) * (z1 * z2) := by
+    calc
+      (zm * zm + z1 * z2) * (zm * zm + z1 * z2)
+          = (zm * zm) * (zm * zm + z1 * z2) + (z1 * z2) * (zm * zm + z1 * z2) :=
+              Int.add_mul (zm * zm) (z1 * z2) _
+      _ = ((zm * zm) * (zm * zm) + (zm * zm) * (z1 * z2)) +
+          ((z1 * z2) * (zm * zm) + (z1 * z2) * (z1 * z2)) := by rw [Int.mul_add, Int.mul_add]
+      _ = ((zm * zm) * (zm * zm) + (zm * zm) * (z1 * z2)) +
+          ((zm * zm) * (z1 * z2) + (z1 * z2) * (z1 * z2)) := by rw [Int.mul_comm (z1 * z2) (zm * zm)]
+      _ = (zm * zm) * (zm * zm) + 2 * ((zm * zm) * (z1 * z2)) + (z1 * z2) * (z1 * z2) := by omega
+  have h3 : (z1 * z2) * (z1 * z2) = (z1 * z1) * (z2 * z2) := by
+    calc
+      (z1 * z2) * (z1 * z2) = z1 * (z2 * (z1 * z2)) := Int.mul_assoc z1 z2 (z1 * z2)
+      _ = z1 * ((z2 * z1) * z2) := by rw [Int.mul_assoc z2 z1 z2]
+      _ = z1 * ((z1 * z2) * z2) := by rw [Int.mul_comm z2 z1]
+      _ = z1 * (z1 * (z2 * z2)) := by rw [Int.mul_assoc z1 z2 z2]
+      _ = (z1 * z1) * (z2 * z2) := (Int.mul_assoc z1 z1 (z2 * z2)).symm
+  have hL : (zm * zm) * ((z1 + z2) * (z1 + z2)) =
+      (zm * zm) * (z1 * z1) + 2 * ((zm * zm) * (z1 * z2)) + (zm * zm) * (z2 * z2) := by
+    rw [h1, Int.mul_add, Int.mul_add]
+    have hm : (zm * zm) * (2 * (z1 * z2)) = 2 * ((zm * zm) * (z1 * z2)) := by
+      rw [← Int.mul_assoc, Int.mul_comm (zm * zm) 2, Int.mul_assoc]
+    rw [hm]
+  have hR : (zm * zm - z1 * z1) * (z2 * z2 - zm * zm) =
+      (zm * zm) * (z2 * z2) - (zm * zm) * (zm * zm) - (z1 * z1) * (z2 * z2) + (zm * zm) * (z1 * z1) := by
+    calc
+      (zm * zm - z1 * z1) * (z2 * z2 - zm * zm)
+          = (zm * zm) * (z2 * z2 - zm * zm) - (z1 * z1) * (z2 * z2 - zm * zm) := Int.sub_mul _ _ _
+      _ = ((zm * zm) * (z2 * z2) - (zm * zm) * (zm * zm)) -
+          ((z1 * z1) * (z2 * z2) - (z1 * z1) * (zm * zm)) := by rw [Int.mul_sub, Int.mul_sub]
+      _ = ((zm * zm) * (z2 * z2) - (zm * zm) * (zm * zm)) -
+          ((z1 * z1) * (z2 * z2) - (zm * zm) * (z1 * z1)) := by rw [Int.mul_comm (z1 * z1) (zm * zm)]
+      _ = (zm * zm) * (z2 * z2) - (zm * zm) * (zm * zm) - (z1 * z1) * (z2 * z2) + (zm * zm) * (z1 * z1) := by omega
+  rw [hL, h2, h3, hR]
+  omega
+
+/-- Theorem 8 (`quarter_wave_strict_improvement_iff`):
+    For `0 < z1 < z2` and `zm > 0`, a quarter-wave slab strictly increases transmission over
+    the bare interface (`zm^2 * (z1 + z2)^2 > (zm^2 + z1 * z2)^2`) if and only if `z1 < zm < z2`. -/
+theorem quarter_wave_strict_improvement_iff (z1 zm z2 : Int)
+    (hz1 : 0 < z1) (h12 : z1 < z2) (hzm : 0 < zm) :
+    (zm * zm) * ((z1 + z2) * (z1 + z2)) > (zm * zm + z1 * z2) * (zm * zm + z1 * z2) ↔
+      (z1 < zm ∧ zm < z2) := by
+  have hid := quarter_wave_improvement_identity z1 zm z2
+  have hfac1 : (zm - z1) * (zm + z1) = zm * zm - z1 * z1 := by
+    calc
+      (zm - z1) * (zm + z1) = zm * (zm + z1) - z1 * (zm + z1) := Int.sub_mul zm z1 (zm + z1)
+      _ = (zm * zm + zm * z1) - (z1 * zm + z1 * z1) := by rw [Int.mul_add, Int.mul_add]
+      _ = (zm * zm + zm * z1) - (zm * z1 + z1 * z1) := by rw [Int.mul_comm z1 zm]
+      _ = zm * zm - z1 * z1 := by omega
+  have hfac2 : (z2 - zm) * (z2 + zm) = z2 * z2 - zm * zm := by
+    calc
+      (z2 - zm) * (z2 + zm) = z2 * (z2 + zm) - zm * (z2 + zm) := Int.sub_mul z2 zm (z2 + zm)
+      _ = (z2 * z2 + z2 * zm) - (zm * z2 + zm * zm) := by rw [Int.mul_add, Int.mul_add]
+      _ = (z2 * z2 + z2 * zm) - (z2 * zm + zm * zm) := by rw [Int.mul_comm zm z2]
+      _ = z2 * z2 - zm * zm := by omega
+  have hsum1 : 0 < zm + z1 := by omega
+  have hsum2 : 0 < z2 + zm := by omega
+  constructor
+  · intro hgt
+    have hprod : 0 < (zm * zm - z1 * z1) * (z2 * z2 - zm * zm) := by omega
+    rw [← hfac1, ← hfac2] at hprod
+    constructor
+    · by_cases hlt : z1 < zm
+      · exact hlt
+      · have hsub1 : zm - z1 ≤ 0 := by omega
+        have ha : (zm - z1) * (zm + z1) ≤ 0 :=
+          Int.mul_nonpos_of_nonpos_of_nonneg hsub1 (Int.le_of_lt hsum1)
+        have hsub2 : 0 < z2 - zm := by omega
+        have hb : 0 < (z2 - zm) * (z2 + zm) := Int.mul_pos hsub2 hsum2
+        have hab : ((zm - z1) * (zm + z1)) * ((z2 - zm) * (z2 + zm)) ≤ 0 :=
+          Int.mul_nonpos_of_nonpos_of_nonneg ha (Int.le_of_lt hb)
+        omega
+    · by_cases hlt : zm < z2
+      · exact hlt
+      · have hsub2 : z2 - zm ≤ 0 := by omega
+        have hb : (z2 - zm) * (z2 + zm) ≤ 0 :=
+          Int.mul_nonpos_of_nonpos_of_nonneg hsub2 (Int.le_of_lt hsum2)
+        have hsub1 : 0 < zm - z1 := by omega
+        have ha : 0 < (zm - z1) * (zm + z1) := Int.mul_pos hsub1 hsum1
+        have hab : ((zm - z1) * (zm + z1)) * ((z2 - zm) * (z2 + zm)) ≤ 0 :=
+          Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt ha) hb
+        omega
+  · intro ⟨hlo, hhi⟩
+    have ha : 0 < (zm - z1) * (zm + z1) := Int.mul_pos (by omega) hsum1
+    have hb : 0 < (z2 - zm) * (z2 + zm) := Int.mul_pos (by omega) hsum2
+    have hprod : 0 < (zm * zm - z1 * z1) * (z2 * z2 - zm * zm) := by
+      rw [← hfac1, ← hfac2]
+      exact Int.mul_pos ha hb
+    omega
+
+/-- Theorem 9 (`quarter_wave_benchmarks`):
+    Canonical `(Z1 = 1, Z2 = 9)` quarter-wave witnesses (`R_0 = 16/25`):
+    - geometric mean `Zm = 3` gives `R = 0`, `T = 1`;
+    - arithmetic mean `Zm = 5` gives `R = 64/289`, `T = 225/289`;
+    - over-stiff `Zm = 10` gives `R = 8281/11881 > 16/25` (worse than bare);
+    - scaled under-soft `(Z1 = 2, Z2 = 18, Zm = 1)` gives `R = 1225/1369 > 16/25` (worse than bare). -/
+theorem quarter_wave_benchmarks :
+    ((3 : Int) * 3 - 1 * 9) * (3 * 3 - 1 * 9) = 0 ∧
+    ((5 : Int) * 5 - 1 * 9) * (5 * 5 - 1 * 9) * 289 = 64 * ((5 * 5 + 1 * 9) * (5 * 5 + 1 * 9)) ∧
+    4 * ((1 : Int) * 9) * (5 * 5) * 289 = 225 * ((5 * 5 + 1 * 9) * (5 * 5 + 1 * 9)) ∧
+    ((10 : Int) * 10 - 1 * 9) * (10 * 10 - 1 * 9) = 8281 ∧
+    ((10 : Int) * 10 + 1 * 9) * (10 * 10 + 1 * 9) = 11881 ∧
+    (8281 : Int) * 25 > 16 * 11881 ∧
+    ((1 : Int) * 1 - 2 * 18) * (1 * 1 - 2 * 18) = 1225 ∧
+    ((1 : Int) * 1 + 2 * 18) * (1 * 1 + 2 * 18) = 1369 ∧
+    (1225 : Int) * 25 > 16 * 1369 := by
+  decide
+
+/-- Theorem 10 (`half_wave_invisibility`):
+    At half-wave phase (`s2 = 0, c2 = d`), the slab reflectance and transmittance collapse to
+    the bare interface `(z2 - z1)^2 / (z1 + z2)^2` identically for every slab impedance `zm`. -/
+theorem half_wave_invisibility (z1 zm z2 d : Int) :
+    slabReflNum z1 zm z2 d 0 = (z2 - z1) * (z2 - z1) * (zm * zm) * d ∧
+    slabDen z1 zm z2 d 0 = (z1 + z2) * (z1 + z2) * (zm * zm) * d := by
+  unfold slabReflNum slabDen
+  simp
+
+/-- Theorem 11 (`bragg_stopband_edge_identity`):
+    For a periodic equal-phase bilayer `(za, zb)` with `c2 + s2 = d`, the cleared-denominator
+    Floquet stop-band margin `2 * za * zb * d * (tau + 1) = 4 * za * zb * d - (za + zb)^2 * s2`
+    equals `(za + zb)^2 * c2 - (za - zb)^2 * d`. Hence `tau < -1` if and only if
+    `cos^2(delta) < ((za - zb) / (za + zb))^2 = R_single(za, zb)`. -/
+theorem bragg_stopband_edge_identity (za zb c2 s2 d : Int) (hcs : c2 + s2 = d) :
+    4 * (za * zb) * d - (za + zb) * (za + zb) * s2 =
+      (za + zb) * (za + zb) * c2 - (zb - za) * (zb - za) * d := by
+  have h1 : (zb - za) * (zb - za) + 4 * (za * zb) = (za + zb) * (za + zb) :=
+    sq_diff_add_four_mul za zb
+  have hsplit : (za + zb) * (za + zb) * d =
+      (za + zb) * (za + zb) * c2 + (za + zb) * (za + zb) * s2 := by
+    rw [← hcs]
+    exact Int.mul_add ((za + zb) * (za + zb)) c2 s2
+  have hmul : (zb - za) * (zb - za) * d + 4 * (za * zb) * d = (za + zb) * (za + zb) * d := by
+    rw [← Int.add_mul, h1]
+  omega
+
+/-- Theorem 12 (`bragg_center_energy_conservation`):
+    At the Bragg center (`delta = pi / 2`) in any symmetric ambient `Z0`, `N`-bilayer power
+    reflectance and transmittance satisfy `R_N + T_N = 1` for every `n : Nat`. -/
+theorem bragg_center_energy_conservation (za zb : Int) (n : Nat) :
+    (zb ^ (2 * n) - za ^ (2 * n)) * (zb ^ (2 * n) - za ^ (2 * n)) +
+      4 * ((za * zb) ^ (2 * n)) =
+    (za ^ (2 * n) + zb ^ (2 * n)) * (za ^ (2 * n) + zb ^ (2 * n)) := by
+  rw [Int.mul_pow]
+  exact sq_diff_add_four_mul (za ^ (2 * n)) (zb ^ (2 * n))
+
+/-- Theorem 13 (`bragg_coherent_vs_stokes_benchmarks`):
+    Exact Bragg-center rational witnesses for `(ZA = 1, ZB = 2)` at `N = 1, 2, 4, 6` and exact
+    comparison against the incoherent Stokes pile-of-plates model (`Z0 = ZA = 1`, `2*N = 8` active
+    interfaces of reflectance `1/9`, giving `T_Stokes = 1/2`, ratio `66049 / 2048 > 32`). -/
+theorem bragg_coherent_vs_stokes_benchmarks :
+    4 * (1 * 2) ^ 2 = 16 ∧ (1 ^ 2 + 2 ^ 2) * (1 ^ 2 + 2 ^ 2) = 25 ∧
+    4 * (1 * 2) ^ 4 = 64 ∧ (1 ^ 4 + 2 ^ 4) * (1 ^ 4 + 2 ^ 4) = 289 ∧
+    4 * (1 * 2) ^ 8 = 1024 ∧ (1 ^ 8 + 2 ^ 8) * (1 ^ 8 + 2 ^ 8) = 66049 ∧
+    (2 ^ 8 - 1 ^ 8) * (2 ^ 8 - 1 ^ 8) = 65025 ∧
+    4 * (1 * 2) ^ 12 = 16384 ∧ (1 ^ 12 + 2 ^ 12) * (1 ^ 12 + 2 ^ 12) = 16785409 ∧
+    (9 - 1) * 2 = (9 + 7) * 1 ∧
+    66049 > 32 * 2048 := by
+  decide
+
+end Informatico.Essays.ES17
+""",
+}
+BINARY = []
+
+
+def _unpack() -> None:
+    """Write the data files above into a temporary folder that is removed when the script ends."""
+    atexit.register(shutil.rmtree, _HOME, ignore_errors=True)
+    for name, text in FILES.items():
+        target = _HOME / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(base64.b64decode(text) if name in BINARY else text.encode("utf-8"))
+
+
+if __name__ == "__main__":
+    _unpack()
+    raise SystemExit(report())
