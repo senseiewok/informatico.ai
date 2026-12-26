@@ -25,12 +25,22 @@ else:
 n=len(A[0]); TM=R((la+.25*np.arange(n),lo+.3125*np.arange(n)),A[0]*(1-w)+A[1]*w)((np.array(g.lat),np.array(g.lon))); print("Tmin",np.round([np.nanmin(TM),np.nanmax(TM)],2))
 wrong=M.calculate_surface_pressure
 def right(e,t): return 101325.0*(1.0-0.0065*e/(t+273.15))**(9.807/(0.0065*287.0))
+def GAM(Ta,RH,Ps):  # the gamma PM-JPL itself computes, as in model.py, with the pressure given
+    cap={}; f=M.calculate_gamma
+    class Stop(Exception): pass
+    def grab(*x,**k): cap["g"]=f(*x,**k); raise Stop
+    el={"elevation_km":I["height"]/1000.0} if ver=="old" else {"elevation_m":I["height"]}
+    M.calculate_gamma=grab
+    try: M.PMJPL(geometry=g,time_UTC=T,ST_C=I["LST"]-273.15,emissivity=I["EmisWB"],NDVI=I["NDVI"],albedo=I["albedo"],Ta_C=Ta,RH=RH,Ps_Pa=Ps,Rn_Wm2=I["Rn"],Tmin_C=rt.Raster(np.float32(TM),geometry=g),GEOS5FP_connection=object(),upscale_to_daylight=True,**el)
+    except Stop: pass
+    finally: M.calculate_gamma=f
+    q=np.array(cap["g"]); print("  package gamma Pa/K",np.round(np.nanpercentile(q,[1,50,99]),2)); return cap["g"]
 names=[n for n,f in vars(M).items() if isinstance(f,types.FunctionType) and "gamma_Pa" in f.__code__.co_varnames[:f.__code__.co_argcount]]; assert len(names)==4,names
 keep={n:getattr(M,n) for n in names}
 def run(press,gamma):
     Ps=right(I["height"],I["Ta"]) if press else wrong(elevation_m=I["height"],Ta_C=I["Ta"])
     if gamma:
-        G=1013.0*Ps/((2.501-0.002361*I["Ta"])*1e6*0.622)
+        G=GAM(I["Ta"],I["RH"],Ps)
         for n in names: setattr(M,n,functools.partial(keep[n],gamma_Pa=G))
     el={"elevation_km":I["height"]/1000.0} if ver=="old" else {"elevation_m":I["height"]}
     try: r=M.PMJPL(geometry=g,time_UTC=T,ST_C=I["LST"]-273.15,emissivity=I["EmisWB"],NDVI=I["NDVI"],albedo=I["albedo"],Ta_C=I["Ta"],RH=I["RH"],Ps_Pa=Ps,Rn_Wm2=I["Rn"],Tmin_C=rt.Raster(np.float32(TM),geometry=g),GEOS5FP_connection=object(),upscale_to_daylight=True,**el)

@@ -14,7 +14,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Track page**: `T.02` (Time & Gravity, reading order 2 of 11, dated `2026-11-08`)
 - **Canonical URL**: https://informatico.ai/timegravity/t02/ (Spanish: https://informatico.ai/es-mx/timegravity/t02/)
 - **Identity**: `u·u = −c²`, so `dτ/dt = √(1 − v²/c²)`; a light clock in motion ticks `γ = 1/√(1 − v²/c²)` times slower.
-- **GPS first order**: `Δf/f = (GM/c²)(1/R − 1/a) − GM/(2ac²)` → about `+45.7 − 7.2 = +38.4 µs/day`.
+- **GPS first order**: `Δf/f = (GM/c²)(1/R − 1/a) − GM/(2ac²)` → about `+45.65 − 7.21 = +38.44 µs/day`.
 - **Double entry**: `√(1 − 3GM/ac²) / √(1 − 2GM/Rc² − Ω²R²/c²) − 1` per day must agree within `0.3 µs/day`.
 - **Uncertainty budget**: numerical sensitivities to `GM`, `a` and `R`, combined in quadrature; `c` is exact.
 - **Generator**: `python skills/timegravity/t02/make_t02.py` (writes `src/timegravity/t02/files/t02_reference.json` + `manifest.json`)

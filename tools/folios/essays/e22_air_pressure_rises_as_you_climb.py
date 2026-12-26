@@ -83,12 +83,12 @@ ESSAY: dict = {
     "card_dek_en": "One backwards conversion made mountain air thicker than sea air. Climb, then slide across a real satellite map, before and after the code is corrected.",
     "card_dek_es": "Una conversión al revés hizo el aire de la montaña más denso que el del mar. Sube y luego recorre un mapa satelital real, antes y después de corregir el código.",
     "plate_alt_en": "A satellite map of water leaving the land over the Colorado Rockies, split down the middle. The left half, as published, is darker than the right half, with the code corrected",
-    "plate_alt_es": "Un mapa satelital del agua que sale del suelo sobre las Rocosas de Colorado, partido a la mitad. La mitad izquierda, tal como se publicó, es más oscura que la derecha, con el código corregido",
+    "plate_alt_es": "Un mapa satelital del agua que la tierra y las plantas le dan al aire en las Rocosas de Colorado, partido a la mitad. La mitad izquierda, tal como se publicó, es más oscura que la derecha, con el código corregido",
     "plate_credit_en": "Map: made by us from NASA ECOSTRESS data. Contains modified Copernicus Sentinel data 2026.",
     "plate_credit_es": "Mapa: hecho por nosotros con datos ECOSTRESS de la NASA. Contiene datos modificados de Copernicus Sentinel (Contains modified Copernicus Sentinel data 2026).",
     "predict": {
-        "question_en": "You climb from a beach to Mexico City, 2240 meters up. What happens to the air pressure?",
-        "question_es": "Subes de una playa a la Ciudad de México, a 2240 metros de altura. ¿Qué le pasa a la presión del aire?",
+        "question_en": "You climb from a beach to a weather station in Mexico City, 2303 meters up. What happens to the air pressure?",
+        "question_es": "Subes de una playa a una estación meteorológica en la Ciudad de México, a 2303 metros de altura. ¿Qué le pasa a la presión del aire?",
         "answer": "b",
         "choices": [
             {"id": "a", "en": "It rises by about a third.", "es": "Sube cerca de un tercio."},
@@ -232,7 +232,7 @@ ESSAY: dict = {
                     "headers_en": ["Place", "This model", "Main map"],
                     "headers_es": ["Lugar", "Este modelo", "Mapa principal"],
                     "rows": [
-                        [("Colorado Rockies, June 2026", "Rocosas de Colorado, junio de 2026"), "36%", "17%"],
+                        [("Colorado Rockies, June 2026", "Rocosas de Colorado, junio de 2026"), "35%", "17%"],
                         [("Colorado Rockies, August 2026", "Rocosas de Colorado, agosto de 2026"), "39%", "16%"],
                         [("Mexico City and Toluca, November 2019", "Ciudad de México y Toluca, noviembre de 2019"), "29%", "11%"],
                         [("Georgia coast, May 2026", "Costa de Georgia, mayo de 2026"), "2%", "1%"],
@@ -272,11 +272,11 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "The two do not simply add up. In the June scene, correcting only the pressure lowers this model's total by 49 percent. Correcting both lowers it by 36. "
+                        "The two do not simply add up. In the June scene, correcting only the pressure lowers this model's total by 49 percent. Correcting both lowers it by 35. "
                         "Fix only the pressure and you overshoot. Apart from that 49, every corrected map and total on this page has both."
                     ),
                     "es": (
-                        "Los dos no se suman así nada más. En la escena de junio, corregir solo la presión baja el total de este modelo 49 por ciento. Corregir los dos lo baja 36. "
+                        "Los dos no se suman así nada más. En la escena de junio, corregir solo la presión baja el total de este modelo 49 por ciento. Corregir los dos lo baja 35. "
                         "Si corriges solo la presión, te pasas. Aparte de ese 49, todos los mapas y totales corregidos de esta página incluyen los dos."
                     ),
                 },
@@ -346,19 +346,37 @@ ESSAY: dict = {
                     ),
                     "es": (
                         "La presión que da el código en la montaña está mal; tres barómetros en lugares altos lo dicen. Si el mapa corregido se acerca más a la pérdida real de agua es otra pregunta, y no la podemos contestar. "
-                        "El proyecto tiene una tabla de torres en tierra que miden el agua que sale del suelo. Contra esa tabla, el error típico de este modelo empeora un poco con las dos correcciones (de 106.1 a 110.9, en las unidades de la tabla), y el de los cuatro modelos juntos mejora un poco (de 93.0 a 92.3). Quizá otra cosa del modelo tampoco cuadra."
+                        "El proyecto tiene una tabla de torres que miden el agua que la tierra y las plantas le dan al aire. Contra esa tabla, el error típico de este modelo empeora un poco con las dos correcciones (de 106.1 a 110.9, en las unidades de la tabla), y el de los cuatro modelos juntos mejora un poco (de 93.0 a 92.3). Quizá otra cosa del modelo tampoco cuadra."
                     ),
                 },
                 {
                     "type": "p",
                     "en": (
                         "So the case for the correction is the barometer, not the score. We checked four satellite passes over three places, not the whole archive. We do not know of any decision about water that this has affected. "
-                        "As of December 25, 2026, our reports to the project are written, with the corrections and tests, and not yet sent."
+                        "On December 25, 2026, we offered corrections with tests as three draft pull requests, a public way to propose a change: one for the pressure, one for the gamma that is worked out but never used, which may have been a choice, and one for some rows of the tower table that had landed on the wrong tower. The scores above use the table as published. The people who maintain the project decide whether and how to use them. As of that day, nobody on the project had reviewed them."
                     ),
                     "es": (
                         "Por eso el argumento a favor de la corrección es el barómetro, no la calificación. Revisamos cuatro pasos del satélite sobre tres lugares, no todo el archivo. No sabemos de ninguna decisión sobre el agua que esto haya afectado. "
-                        "Al 25 de diciembre de 2026, nuestros reportes para el proyecto están escritos, con las correcciones y las pruebas, y todavía no se envían."
+                        "El 25 de diciembre de 2026 ofrecimos correcciones con pruebas como tres borradores de pull request, una forma pública de proponer un cambio: uno para la presión, otro para el gamma que se calcula pero no se usa, que quizá fue una decisión, y otro para algunas filas de la tabla de torres que habían quedado en la torre equivocada. Las cifras de arriba usan la tabla tal como se publicó. Quienes mantienen el proyecto deciden si los usan y cómo. Hasta ese día, nadie del proyecto los había revisado."
                     ),
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/meteorology-conversion/pull/4",
+                    "en": "See the draft correction for the pressure",
+                    "es": "Consulta el borrador de la corrección para la presión",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/PM-JPL/pull/28",
+                    "en": "See the draft change for gamma",
+                    "es": "Consulta el borrador del cambio para gamma",
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/JPL-Evapotranspiration-Algorithms/JET3/pull/30",
+                    "en": "See the draft correction for the tower table",
+                    "es": "Consulta el borrador de la corrección para la tabla de torres",
                 },
                 {
                     "type": "link",
@@ -441,7 +459,7 @@ ESSAY: dict = {
             "doi": "10.1029/2019WR026058",
             "year": 2020,
             "role_en": "Describes the instrument and why it measures water leaving the land.",
-            "role_es": "Describe el instrumento y por qué mide el agua que sale del suelo.",
+            "role_es": "Describe el instrumento y por qué mide el agua que la tierra y las plantas le dan al aire.",
         },
         {
             "id": "ES22-MU2011",

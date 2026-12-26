@@ -55,8 +55,8 @@ _DROPCAP = (
 _PLAIN_BRIDGE = (
     'A long suspension bridge acts less like a rigid road and more like a tethered wing above '
     'water. Everyday gusts push and twist the suspended steel deck, and structural damping '
-    'settles gentle motion. Above a critical wind speed, that margin may vanish. Swirling air '
-    'starts pushing in rhythm with the natural twist of the deck, adding energy on every '
+    'settles gentle motion. Above a critical wind speed, that margin may vanish. The twisting '
+    'deck then changes how the air pushes on it, and that push feeds the next twist, adding energy on every '
     'cycle. Oscillations can grow until girders or hangers fail. Modern crossings shape '
     'streamlined box girders or open a central gap so wind passes with weaker rotational '
     'feedback. Engineers also seek stress estimates between sparse sensors along '

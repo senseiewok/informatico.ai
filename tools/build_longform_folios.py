@@ -522,6 +522,11 @@ def extract_stage_short_label(st: str) -> str:
 DRAWING_PLATES = frozenset({"a01", "a03", "a04", "a11", "a12", "e11", "m05", "m12", "m19", "p02", "p06"})
 
 
+def readout_lang(ro: dict) -> str:
+    """Both languages for a readout label that has a Spanish version."""
+    return f' data-en="{esc(ro["label"])}" data-es="{esc(ro["label_es"])}"' if ro.get("label_es") else ""
+
+
 def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = False, es_meta: dict | None = None) -> str:
     """Render the interactive plate (stepper + SVG + sliders + readouts) for any Folio."""
     fid = esc(folio["folio_id"])
@@ -631,19 +636,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-readout-barrier" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-readout-flux" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-readout-eth" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-qed-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-readout-qed" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -667,19 +672,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="out-eff" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="out-ratio" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="out-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="out-status-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="out-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -703,19 +708,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-readout-thrust" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-readout-kern" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div{' id="tp-readout-arch-r2-box" data-alert="false"' if slug == "a01" else ""} class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-readout-arch-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-arch-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-readout-arch-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -739,19 +744,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-e02-readout-tauw" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-e02-readout-plug" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-e02-readout-flow" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-e02-readout-status-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-e02-readout-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -775,19 +780,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-e05-readout-u" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-e05-readout-qult" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-e05-readout-ru" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-e05-readout-status-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-e05-readout-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -811,19 +816,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-e06-readout-tm" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-e06-readout-dm" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-e06-readout-cs" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-e06-readout-status-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-e06-readout-status" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -851,19 +856,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-{esc(slug)}-readout-0" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-{esc(slug)}-readout-1" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-{esc(slug)}-readout-2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-{esc(slug)}-readout-status-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-{esc(slug)}-readout-3" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -887,19 +892,19 @@ def render_Controls_for_pillar(pillar: str, folio: dict, lf: dict, es: bool = Fa
           </div>
           <div class="tp-readout-strip">
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[0]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[0])}>{esc(readouts[0]["label"])}</span>
               <span id="tp-readout-kappa" class="tp-readout-v">{esc(readouts[0]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[1]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[1])}>{esc(readouts[1]["label"])}</span>
               <span id="tp-readout-deff" class="tp-readout-v">{esc(readouts[1]["value"])}</span>
             </div>
             <div class="tp-readout-box">
-              <span class="tp-readout-k">{esc(readouts[2]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[2])}>{esc(readouts[2]["label"])}</span>
               <span id="tp-readout-eng-r2" class="tp-readout-v">{esc(readouts[2]["value"])}</span>
             </div>
             <div id="tp-readout-perc-box" class="tp-readout-box" data-alert="false">
-              <span class="tp-readout-k">{esc(readouts[3]["label"])}</span>
+              <span class="tp-readout-k"{readout_lang(readouts[3])}>{esc(readouts[3]["label"])}</span>
               <span id="tp-readout-perc" class="tp-readout-v">{esc(readouts[3]["value"])}</span>
             </div>
           </div>"""
@@ -2212,7 +2217,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Recorrido guiado por los seis pasos de lectura:</strong> la sección interactiva de este folio recorre con datos reales de Lean 4.36.0 cómo quitar un lema, leer etiquetas de axiomas (<code>#print axioms</code>), detectar trampas de resta en números naturales, leer <code>Challenge.lean</code> (868 bytes), correr un segundo verificador (<code>leanchecker</code>), comparar escalas en una regla logarítmica, revisar la tarjeta de confianza y conocer a quienes hicieron posible la demostración.</p>
-        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias conservan abajo su texto de referencia verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
+        <p><strong>Actos IV y V — Horizonte y fuentes:</strong> las fuentes primarias, créditos y licencias conservan abajo su texto de referencia verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     else:
@@ -2236,7 +2241,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         {es_plain_html}
         {es_deep_html}
         <p><strong>Acto III — Laboratorio interactivo:</strong> los deslizadores en tiempo real y las cuatro lentes del observatorio (superficie 3D, retrato de fase, listón de conservación y radar polar) {es_act3_clause}</p>
-        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no asesoría médica.</em></p>
+        <p><strong>Actos IV y V — Descubrimiento y fuentes:</strong> las citas primarias, entradas de cronología y notas de archivo conservan abajo su texto fuente verificable. <em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
     mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>

@@ -408,11 +408,17 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We do not know of any link or mission this has harmed. We wrote a correction with tests. As of December 25, 2026, we have not sent it yet."
+                        "We do not know of any link or mission this has harmed. On December 25, 2026, we offered a correction with a test as a draft pull request, a public way to propose a change. The people who maintain itur decide whether and how to use it. As of that day, nobody on the project had reviewed it."
                     ),
                     "es": (
-                        "No sabemos de ningún enlace o misión que esto haya dañado. Escribimos una corrección con pruebas. Al 25 de diciembre de 2026 todavía no la hemos enviado."
+                        "No sabemos de ningún enlace o misión que esto haya dañado. El 25 de diciembre de 2026 ofrecimos una corrección con una prueba como borrador de pull request, una forma pública de proponer un cambio. Quienes mantienen itur deciden si la usan y cómo. Hasta ese día, nadie del proyecto la había revisado."
                     ),
+                },
+                {
+                    "type": "link",
+                    "url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229",
+                    "en": "See the draft correction for itur",
+                    "es": "Consulta el borrador de la corrección para itur",
                 },
                 {
                     "type": "link",

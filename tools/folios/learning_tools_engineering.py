@@ -78,8 +78,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'as: rₚ/R = 28.0 / 75.0 = 0.373, or 37.3%.',
                             'step1_body_es': 'Dados τ₀ = 28.0 Pa y τᵥ = 75.0 Pa, la relación se calcula así: '
                                              'rₚ/R = 28.0 / 75.0 = 0.373, o 37.3%.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Higher Yield)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Mayor Fluencia)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Higher Yield)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Mayor Fluencia)',
                             'step2_body_en': 'If the concrete is stiffer with τ₀ = 40.0 Pa and the pump '
                                              'provides τᵥ = 100.0 Pa, the ratio becomes: rₚ/R = 40.0 / 100.0 '
                                              '= 0.40, or 40%.',
@@ -230,8 +230,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                             'step1_body_es': 'Para aire seco (ν = 1.516 × 10⁻⁵ m²/s) a f = 160 Hz: δ_v = √(ν '
                                              '/ (π × f)) = √(1.516 × 10⁻⁵ / (π × 160)) ≈ 0.000174 m, que son '
                                              '0.174 mm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Womersley Number Wo)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Número de Womersley Wo)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Womersley Number Wo)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Número de Womersley Wo)',
                             'step2_body_en': 'Using r_neck = 0.65 mm and δ_v = 0.174 mm: Wo = √2 × (r_neck / '
                                              'δ_v) = √2 × (0.65 / 0.174) ≈ 5.29.',
                             'step2_body_es': 'Usando r_neck = 0.65 mm y δ_v = 0.174 mm: Wo = √2 × (r_neck / '
@@ -383,8 +383,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '7.5 / 8.5 = 0.882, or 88.2%.',
                             'step1_body_es': 'Dado que NTU = 7.5, la efectividad es ε_s = 7.5 / (1 + 7.5) = '
                                              '7.5 / 8.5 = 0.882, o 88.2%.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (High NTU)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (NTU Alto)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (High NTU)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (NTU Alto)',
                             'step2_body_en': 'If NTU is increased to 11.0, the calculation becomes ε_s = '
                                              '11.0 / (1 + 11.0) = 11 / 12 ≈ 0.917, or 91.7%.',
                             'step2_body_es': 'Si el NTU sube a 11.0, el cálculo queda como ε_s = 11.0 / (1 + '
@@ -542,8 +542,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'S_c = (120 / 120) × 66.7 × 0.632 = 42.2 mm.',
                             'step1_body_es': 'Para Δq = 120 kPa y U_avg = 63.2%, el asentamiento asumido es '
                                              'S_c = (120 / 120) × 66.7 × 0.632 = 42.2 mm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Design Load)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Carga de Diseño)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Design Load)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Carga de Diseño)',
                             'step2_body_en': 'If Δq increases to 240 kPa, the settlement doubles to 84.4 mm. '
                                              'Now calculate the design load: P_design = 1,400 + 1.25 × (240) '
                                              '= 1,700 kN.',
@@ -700,8 +700,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '/ (2.85 × 1.54) = 0.60 / 4.389 = 0.137.',
                             'step1_body_es': 'Dados S_D1 = 0.60 g, T_M = 2.85 s y B_M = 1.54: C_s = 0.60 / '
                                              '(2.85 × 1.54) = 0.60 / 4.389 = 0.137.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Increased Intensity)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Intensidad Aumentada)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Increased Intensity)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Intensidad Aumentada)',
                             'step2_body_en': 'If the earthquake intensity S_D1 increases to 1.20 g while T_M '
                                              'and B_M stay the same: C_s = 1.20 / (2.85 × 1.54) = 1.20 / '
                                              '4.389 = 0.273.',
@@ -869,8 +869,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '(0.235 × 36) = 52.0 / 8.46 ≈ 6.15.',
                             'step1_body_es': 'Para U = 52.0 m/s, f_α = 0.235 Hz y B = 36 m: U_red = 52.0 / '
                                              '(0.235 × 36) = 52.0 / 8.46 ≈ 6.15.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Critical Speed)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Velocidad Crítica)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Critical Speed)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Velocidad Crítica)',
                             'step2_body_en': 'At the critical velocity U = 76.4 m/s, with the same f_α and '
                                              'B: U_red = 76.4 / (0.235 × 36) = 76.4 / 8.46 ≈ 9.03.',
                             'step2_body_es': 'En la velocidad crítica U = 76.4 m/s, con el mismo f_α y B: '
@@ -1032,8 +1032,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                             'step1_body_es': 'Para D = 9.8 m, el área A_t = π(9.8)² / 4 ≈ 75.43 m². Con V_L '
                                              '= 0.75% (0.0075) e i = 12.0 m, S_max = (0.0075 × 75.43) / '
                                              '(2.506 × 12.0) ≈ 0.0188 m, que son 18.8 mm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Scaling)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Escalamiento)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Scaling)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Escalamiento)',
                             'step2_body_en': 'If the Volume Loss Ratio (V_L) doubles to 1.5% while D and i '
                                              'remain constant, the S_max will also double: 18.8 mm × 2 = '
                                              '37.6 mm.',
@@ -1197,8 +1197,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'La relación de flujo es (w_rem / w₀)³ = (0.018 / 0.30)³ = '
                                              '0.06³ = 0.000216. La reducción es 1 − 0.000216 = 99.9784%, '
                                              'redondeado a 99.98%.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (90% Closure)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (90% de Cierre)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (90% Closure)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (90% de Cierre)',
                             'step2_body_en': 'Initial width w₀ = 0.30 mm. If closure is 90%, the remaining '
                                              'width w_rem is 0.03 mm. The flow ratio is (0.03 / 0.30)³ = '
                                              '(0.1)³ = 0.001. This means only 0.1% of the original flow '
@@ -1371,8 +1371,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '= 0.85 Pa/s y v_build = 1.6 m/hr. La tasa de corte por '
                                              'gravedad es ≈ 5.5 Pa/s. Como A_thix (0.85) < 5.5, la base '
                                              'cede. H_plast = (1.6/3600 * 420) / (5.5 - 0.85) ≈ 0.04 m.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (High Structuration)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Alta Estructuración)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (High Structuration)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Alta Estructuración)',
                             'step2_body_en': 'Now imagine A_thix is increased to 6.0 Pa/s while keeping '
                                              'other values the same. Compare A_thix (6.0) to the gravity '
                                              'shear rate (5.5). Since A_thix > 5.5, the material stiffens '
@@ -1532,8 +1532,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'reduction in slab-zone volume.',
                             'step1_body_es': 'Reducción = 1 − (V/V₀) = 1 − 0.35 = 0.65. Esto equivale a una '
                                              'reducción del 65% en el volumen de la zona de la losa.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (V/V₀ = 0.20)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (V/V₀ = 0.20)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (V/V₀ = 0.20)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (V/V₀ = 0.20)',
                             'step2_body_en': 'Reduction = 1 − 0.20 = 0.80. The volume is reduced by 80%, '
                                              'though compliance will increase significantly.',
                             'step2_body_es': 'Reducción = 1 − 0.20 = 0.80. El volumen se reduce en un 80%, '
@@ -1686,8 +1686,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'limit, so the system is stable.',
                             'step1_body_es': 'RoCoF_0 = 2.016 / 4.8 = 0.42 Hz/s. Esto está por debajo del '
                                              'límite de 0.50 Hz/s, por lo que el sistema es estable.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (H_virt = 5.0 s)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (H_virt = 5.0 s)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (H_virt = 5.0 s)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (H_virt = 5.0 s)',
                             'step2_body_en': 'RoCoF_0 = 2.016 / 5.0 = 0.4032 Hz/s. Since 0.4032 < 0.50, the '
                                              'stability limit is still respected.',
                             'step2_body_es': 'RoCoF_0 = 2.016 / 5.0 = 0.4032 Hz/s. Como 0.4032 < 0.50, se '
@@ -1843,8 +1843,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                             'step1_body_es': 'Dados el módulo volumétrico drenado Kd = 12.0 GPa y el módulo '
                                              'del grano sólido Ks = 36.0 GPa, el coeficiente de Biot es α = '
                                              '1 − (12.0 / 36.0) = 1 − 0.333 = 0.667.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Slip Tendency)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Tendencia al Deslizamiento)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Slip Tendency)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Tendencia al Deslizamiento)',
                             'step2_body_en': 'With k_0 = 0.72 and Δp_inj = 4.5 MPa, the model calculates a '
                                              "slip tendency τ/σ'_n = 0.404. Since the friction coefficient "
                                              'μ_f = 0.60, the fault is stable because 0.404 < 0.60.',
@@ -2012,8 +2012,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '= −S_e ψ = −0.904 × 24.0 = −21.69 kPa. Al meter esto en la '
                                              "fórmula de FS con β = 34.0°, γ = 19.0 kN/m³, c' = 2.0 kPa y φ' "
                                              '= 28.0°, obtenemos FS = 1.557.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Wetting Transition)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Transición de Humedecido)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Wetting Transition)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Transición de Humedecido)',
                             'step2_body_en': 'Rain reduces suction to ψ = 2.0 kPa. S_e changes, and the '
                                              'suction stress σ^s becomes much smaller in magnitude (closer '
                                              'to 0). This loss of capillary glue reduces the resisting '
@@ -2172,8 +2172,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '4.20 / √(1 + 400/220) = 4.20 / √2.818 = 2.502 MPa.',
                             'step1_body_es': "Para D = 400.0 mm, D_0 = 220.0 mm y B f'_t = 4.20 MPa: σ_N = "
                                              '4.20 / √(1 + 400/220) = 4.20 / √2.818 = 2.502 MPa.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Small Beam)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Viga Pequeña)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Small Beam)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Viga Pequeña)',
                             'step2_body_en': 'For D = 100.0 mm and D_0 = 220.0 mm: σ_N = 4.20 / √(1 + '
                                              '100/220) = 4.20 / √1.455 = 3.482 MPa.',
                             'step2_body_es': 'Para D = 100.0 mm y D_0 = 220.0 mm: σ_N = 4.20 / √(1 + '
@@ -2330,8 +2330,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              'equilibrio ys,SM es 2.505 m. Para una duración td = 24.0 h, el '
                                              'factor transitorio Kt es 0.7254. La profundidad real es 0.7254 '
                                              '× 2.505 m = 1.817 m.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (2h Flash Flood)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Inundación Relámpago de 2h)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (2h Flash Flood)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Inundación Relámpago de 2h)',
                             'step2_body_en': 'Using the same pier and flow (ys,SM = 2.505 m), but changing '
                                              'duration to td = 2.0 h, the transient factor Kt drops to '
                                              '0.4841. The depth is 0.4841 × 2.505 m = 1.213 m.',
@@ -2512,8 +2512,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                                              '(t^(1−m) − t_0^(1−m)), obtenemos τ_int = 3,194.83 mm². Esto '
                                              'resulta en una concentración de cloruros en el recubrimiento '
                                              'C_int = 0.4487%.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Plug-in τ)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (τ Plug-in)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Plug-in τ)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (τ Plug-in)',
                             'step2_body_en': 'Now we use the shortcut: τ_plug = D(t) Δt. Substituting the '
                                              'instantaneous value at 50 years, we get τ_plug = 2,257.12 mm². '
                                              'Comparing this to Step 1, the ratio τ_plug / τ_int is '
@@ -2702,8 +2702,8 @@ LEARNING_TOOLS_ENGINEERING: dict[str, dict] = {'e02': {'slug': 'e02',
                              'step1_body_es': 'El inicio es 2.999 unidades. Con agua a 20 °C baja a 1.559, un ahorro '
                                               'de 1.440. Luego perfeccionar la máquina reduce 1.559 a la mitad, '
                                               '0.779, y ahorra otros 0.779.',
-                             'step2_label_en': 'Step 2 · Partial Scaffold (Machine First)',
-                             'step2_label_es': 'Paso 2 · Andamiaje Parcial (Primero la Máquina)',
+                             'step2_label_en': 'Step 2 · Your Turn, With Help (Machine First)',
+                             'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Primero la Máquina)',
                              'step2_body_en': 'Start again at 2.999. A perfect machine halves it to 1.499, a saving '
                                               'of 1.499. Now cool the water: the end point must again be 0.779.',
                              'step2_body_es': 'Empieza otra vez en 2.999. Una máquina perfecta lo reduce a la mitad, '

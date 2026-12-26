@@ -177,8 +177,8 @@ EXTRA_EQUATIONS: dict[str, str] = {
     "ds² = −A(z) c² dt² + dz²,   A(z) = 1 + 2 g z / c²": (
         r"ds^2 = -A(z)\,c^2 dt^2 + dz^2, \\ A(z) = 1 + \frac{2 g z}{c^2}"
     ),
-    "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.7 µs/day − 7.2 µs/day = +38.4 µs/day": (
-        r"\frac{\Delta f}{f} \approx \frac{G M}{c^2}\left(\frac{1}{R} - \frac{1}{a}\right) - \frac{G M}{2 a c^2}, \\ \longrightarrow\; +45.7\;\mu\mathrm{s/day} - 7.2\;\mu\mathrm{s/day} = +38.4\;\mu\mathrm{s/day}"
+    "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.65 µs/day − 7.21 µs/day = +38.44 µs/day": (
+        r"\frac{\Delta f}{f} \approx \frac{G M}{c^2}\left(\frac{1}{R} - \frac{1}{a}\right) - \frac{G M}{2 a c^2}, \\ \longrightarrow\; +45.65\;\mu\mathrm{s/day} - 7.21\;\mu\mathrm{s/day} = +38.44\;\mu\mathrm{s/day}"
     ),
     "g₀₀ ≈ −(1 + 2Φ/c²),   G₀₀ = (8πG/c⁴) T₀₀,   T₀₀ ≈ ρc²   ⇒   ∇²Φ = 4πGρ": (
         r"g_{00} \approx -\left(1 + \frac{2\Phi}{c^2}\right), \quad G_{00} = \frac{8\pi G}{c^4} T_{00}, \\ T_{00} \approx \rho c^2 \Longrightarrow \nabla^2\Phi = 4\pi G\rho"

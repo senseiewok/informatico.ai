@@ -90,10 +90,10 @@ FOLIO = {
         ),
     ],
     'readouts': [
-        {'label': 'Electricity for 10 Units of Heat', 'value': 'W = 3.00 · Floor 0.51 (5.9× the floor, model)'},
-        {'label': 'Heat per Unit of Electricity', 'value': 'COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)'},
-        {'label': 'Savings If Fixed First', 'value': 'Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)'},
-        {'label': 'Which Loss Ranks First?', 'value': 'DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6'},
+        {'label': 'Electricity for 10 Units of Heat', 'label_es': 'Electricidad por 10 Unidades de Calor', 'value': 'W = 3.00 · Floor 0.51 (5.9× the floor, model)'},
+        {'label': 'Heat per Unit of Electricity', 'label_es': 'Calor por Unidad de Electricidad', 'value': 'COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)'},
+        {'label': 'Savings If Fixed First', 'label_es': 'Ahorro si se Arregla Primero', 'value': 'Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)'},
+        {'label': 'Which Loss Ranks First?', 'label_es': '¿Qué Pérdida Queda Primero?', 'value': 'DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6'},
     ],
     'spec_plate': {
         'division': 'HEATING SYSTEMS / ILLUSTRATIVE MODEL (FILING LABEL · NOT A DESIGN METHOD)',
@@ -462,18 +462,18 @@ LONGFORM_DATA = {
         'done first or last">\n'
         '            <line x1="48" y1="180" x2="352" y2="180" stroke="currentColor" stroke-opacity="0.35"/>\n'
         '            <line x1="48" y1="30" x2="48" y2="180" stroke="currentColor" stroke-opacity="0.35"/>\n'
-        '            <text x="52" y="21" font-size="10.2" font-weight="600" fill="currentColor">Electricity for 10 units of heat</text>\n'
+        '            <text x="52" y="21" font-size="10.2" font-weight="600" fill="currentColor" data-en="Electricity for 10 units of heat" data-es="Electricidad por 10 unidades de calor">Electricity for 10 units of heat</text>\n'
         '            <path id="tp-e18-real-curve" data-custom-curve="1" d="M 48.0 129.1 L 91.4 121.0 L 134.9 113.2 L 178.3 105.6 L 221.7 98.2 L 265.1 91.1 L 308.6 84.2 L 352.0 77.5" fill="none" stroke="var(--tp-prussian)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>\n'
         '            <path id="tp-e18-ideal-curve" data-custom-curve="1" d="M 48.0 161.7 L 91.4 157.5 L 134.9 153.4 L 178.3 149.5 L 221.7 145.7 L 265.1 142.0 L 308.6 138.4 L 352.0 135.0" fill="none" stroke="var(--tp-sienna)" stroke-width="1.9" stroke-dasharray="4,3" vector-effect="non-scaling-stroke"/>\n'
         '            <line id="tp-e18-floor-line" x1="48" y1="166.0" x2="352" y2="166.0" stroke="var(--tp-verdigris)" stroke-width="1.8" stroke-dasharray="2,3"/>\n'
         '            <circle id="tp-svg-eng-point" cx="221.7" cy="98.2" r="5.6" fill="var(--tp-minium)"/>\n'
-        '            <text x="48" y="193" font-size="8.4" fill="currentColor">Water 25 °C</text>\n'
+        '            <text x="48" y="193" font-size="8.4" fill="currentColor" data-en="Water 25 °C" data-es="Agua 25 °C">Water 25 °C</text>\n'
         '            <text x="352" y="193" text-anchor="end" font-size="8.4" fill="currentColor">60 °C</text>\n'
-        '            <text x="112" y="193" font-size="8.4" fill="var(--tp-prussian)">Machine</text>\n'
-        '            <text x="160" y="193" font-size="8.4" fill="var(--tp-sienna)">Perfect, no gaps</text>\n'
-        '            <text x="240" y="193" font-size="8.4" fill="var(--tp-verdigris)">Floor</text>\n'
+        '            <text x="112" y="193" font-size="8.4" fill="var(--tp-prussian)" data-en="Machine" data-es="Máquina">Machine</text>\n'
+        '            <text x="160" y="193" font-size="8.4" fill="var(--tp-sienna)" data-en="Perfect, no gaps" data-es="Perfecta, sin saltos">Perfect, no gaps</text>\n'
+        '            <text x="254" y="193" font-size="8.4" fill="var(--tp-verdigris)" data-en="Floor" data-es="Piso">Floor</text>\n'
         '            <line x1="372" y1="24" x2="372" y2="192" stroke="currentColor" stroke-opacity="0.2"/>\n'
-        '            <text x="386" y="21" font-size="10.2" font-weight="600" fill="currentColor">Saved if fixed first (outline) or last (solid)</text>\n'
+        '            <text x="386" y="21" font-size="10.2" font-weight="600" fill="currentColor" data-en="Saved if fixed first (outline) or last (solid)" data-es="Ahorro si va primero (contorno) o al final (relleno)">Saved if fixed first (outline) or last (solid)</text>\n'
         '            <rect id="tp-e18-water-first" x="404" y="104" width="54" height="72" rx="2" fill="none" stroke="var(--tp-prussian)" stroke-width="1.6"/>\n'
         '            <rect id="tp-e18-water-last" x="404" y="139" width="54" height="37" rx="2" fill="var(--tp-prussian)" fill-opacity="0.45"/>\n'
         '            <rect id="tp-e18-machine-first" x="492" y="101" width="54" height="75" rx="2" fill="none" stroke="var(--tp-sienna)" stroke-width="1.6"/>\n'
@@ -483,9 +483,9 @@ LONGFORM_DATA = {
         '            <text id="tp-e18-water-lbl" x="431" y="98" text-anchor="middle" font-size="8.8" fill="var(--tp-prussian)">1.44 / 0.75</text>\n'
         '            <text id="tp-e18-machine-lbl" x="519" y="95" text-anchor="middle" font-size="8.8" fill="var(--tp-sienna)">1.50 / 0.51</text>\n'
         '            <text id="tp-e18-gaps-lbl" x="607" y="146" text-anchor="middle" font-size="8.8" fill="var(--tp-verdigris)">0.48 / 0.27</text>\n'
-        '            <text x="431" y="190" text-anchor="middle" font-size="8.6" fill="currentColor">Water</text>\n'
-        '            <text x="519" y="190" text-anchor="middle" font-size="8.6" fill="currentColor">Machine</text>\n'
-        '            <text x="607" y="190" text-anchor="middle" font-size="8.6" fill="currentColor">Gaps</text>\n'
+        '            <text x="431" y="190" text-anchor="middle" font-size="8.6" fill="currentColor" data-en="Water" data-es="Agua">Water</text>\n'
+        '            <text x="519" y="190" text-anchor="middle" font-size="8.6" fill="currentColor" data-en="Machine" data-es="Máquina">Machine</text>\n'
+        '            <text x="607" y="190" text-anchor="middle" font-size="8.6" fill="currentColor" data-en="Gaps" data-es="Saltos">Gaps</text>\n'
         '            <text id="tp-e18-status-lbl" x="48" y="209" font-size="9.3" fill="currentColor">Water 45 °C · Outdoors 5 °C · 3.00 units used, floor 0.51 · Not a design method</text>\n'
         '          </svg>'
     ),

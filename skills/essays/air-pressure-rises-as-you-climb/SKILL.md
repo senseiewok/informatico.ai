@@ -76,4 +76,5 @@ answer moves.
 
 Which map is nearer the real water loss; the rest of the archive; cold scenes, where a second temperature input matters more. The
 model versions are the ones behind each scene, run with current versions of the packages they depend on. The effect of the second slip
-(gamma) may be a design choice. As of 2026-12-25 the reports to the project are written and not sent. NASA has not reviewed this.
+(gamma) may be a design choice. Offered to the project on 2026-12-25 as draft pull requests, not answered yet:
+[pressure](https://github.com/JPL-Evapotranspiration-Algorithms/meteorology-conversion/pull/4), [gamma](https://github.com/JPL-Evapotranspiration-Algorithms/PM-JPL/pull/28) and [the tower table](https://github.com/JPL-Evapotranspiration-Algorithms/JET3/pull/30). NASA has not reviewed this.

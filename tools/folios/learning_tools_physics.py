@@ -77,8 +77,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                             'step1_body_es': 'Para el WT, la eficiencia de acoplamiento es 0.88 (que es ≥ '
                                              '0.75) y la relación disipación-fluctuación es 1.12 (que es ≤ '
                                              '2.0). Resultado: Ciclo Acoplado Estable.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (G551D Mutation)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Mutación G551D)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (G551D Mutation)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Mutación G551D)',
                             'step2_body_en': 'For G551D, the coupling efficiency is 0.08 (which is < 0.75) '
                                              'and the cross-covariance σ_ATP,Cl is ≈ 0.05. Result: Uncoupled '
                                              'Kinetic Trap.',
@@ -232,8 +232,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              '24 μm, the velocity is v = 24 μm × 14 Hz = 336 μm/s.',
                             'step1_body_es': 'Dada una frecuencia de latido f_beat = 14 Hz y una longitud de '
                                              'onda λ = 24 μm, la velocidad es v = 24 μm × 14 Hz = 336 μm/s.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Lower Frequency)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Frecuencia Baja)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Lower Frequency)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Frecuencia Baja)',
                             'step2_body_en': 'If the frequency drops to the lower healthy bound of 12 Hz, '
                                              'the velocity becomes v = 24 μm × 12 Hz = 288 μm/s.',
                             'step2_body_es': 'Si la frecuencia cae al límite saludable inferior de 12 Hz, la '
@@ -392,8 +392,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              '= 140 × (1)^0.75 = 140 nm.',
                             'step1_body_es': 'Para un estado saludable donde w = 2.0%: ξ = 140 × (2.0 / '
                                              '2.0)^0.75 = 140 × (1)^0.75 = 140 nm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (CF Sputum)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Esputo de FC)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (CF Sputum)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Esputo de FC)',
                             'step2_body_en': 'For CF sputum where w = 8.0%: ξ = 140 × (2.0 / 8.0)^0.75 = 140 '
                                              '× (0.25)^0.75 ≈ 49.5 nm.',
                             'step2_body_es': 'Para el esputo de FC donde w = 8.0%: ξ = 140 × (2.0 / '
@@ -549,8 +549,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              'la absorción de Na+ del ENaC. La altura resultante de la PCL '
                                              'es h ≈ 7.0 μm. Como 7.0 μm ≥ 6.5 μm, el estado es '
                                              'HEALTHY_HYDRATED_PCL.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (CF Defect)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Defecto de CF)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (CF Defect)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Defecto de CF)',
                             'step2_body_en': 'With a CFTR defect and 2.5x ENaC activity, net solute '
                                              'reabsorption exceeds 1.5 μEq/(cm²·h). This causes water flux '
                                              'to drain the PCL until the height drops to 1.50 μm.',
@@ -706,8 +706,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                             'step1_body_es': 'Con ΔV = 8.0 kcal/mol, estrechar Δx de 1.10 Å a 0.95 Å reduce '
                                              'el exponente WKB del protio 2 S_E / ℏ de 22.35 a 19.30, subiendo '
                                              'T_WKB(H) 21.1× de 1.97 × 10⁻¹⁰ a 4.15 × 10⁻⁹.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Bell Curvature at 310 K)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Curvatura de Bell a 310 K)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Bell Curvature at 310 K)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Curvatura de Bell a 310 K)',
                             'step2_body_en': 'At Δx = 0.95 Å and ΔV = 8.0 kcal/mol, protium has ν̃_b = 910.9 cm⁻¹ '
                                              'and u_b(H) = 4.23 (< 2π), giving κ_tun(H) = 2.47, while heavier '
                                              'deuterium has u_b(D) = 2.99 and κ_tun(D) = 1.50.',
@@ -867,8 +867,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              '(π² × 10) = 10,000 / 98.7 ≈ 101.3 seconds.',
                             'step1_body_es': 'Si L_tube = 100 nm y D_curv = 10 nm²/s: τ_d = (100)² / (π² × '
                                              '10) = 10,000 / 98.7 ≈ 101.3 segundos.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Length Increase)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Aumento de Longitud)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Length Increase)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Aumento de Longitud)',
                             'step2_body_en': 'If the chain length increases such that L_tube becomes 200 nm '
                                              '(2×), and D_curv remains 10 nm²/s: τ_d = (200)² / (π² × 10) = '
                                              '40,000 / 98.7 ≈ 405.2 seconds. The time increased by 4×.',
@@ -1035,8 +1035,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                             'step1_body_es': 'Con una altura de h_ride = 26 mm en Modo Z, el flujo se '
                                              'acelera a 1.96 U_∞. Esto resulta en un pico de succión −C_p = '
                                              '2.84 y un coeficiente de carga total −C_L = 3.38.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (X-Mode Transition)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Transición a Modo X)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (X-Mode Transition)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Transición a Modo X)',
                             'step2_body_en': 'To increase speed on straights, the flaps flatten to δ_wing = '
                                              '6°. This transition to X-Mode sheds 38% of the aerodynamic '
                                              'drag compared to the Z-Mode configuration.',
@@ -1198,8 +1198,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                             'step1_body_es': 'Con θ_i = 0°, d = 240 nm y n_f = 2.45: Δ_OPD = 2 × 240 × '
                                              '√(2.45² − 0) = 480 × 2.45 = 1176 nm. Para el segundo orden (m '
                                              '= 2), λ_peak = 1176 / 2 = 588 nm.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Angular Shift)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Desplazamiento Angular)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Angular Shift)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Desplazamiento Angular)',
                             'step2_body_en': 'At θ_i = 28°, the system exhibits a blue shift Δλ = −10.9 nm. '
                                              'To find the new peak: λ_new = λ_peak(0°) + Δλ = 588 nm − 10.9 '
                                              'nm = 577.1 nm.',
@@ -1363,8 +1363,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              'apart.',
                             'step1_body_es': 'El folio asume una relación de carga q/q_R = 0.68. Como 0.68 '
                                              'es menor que 1.00, la gota es estable y no se rompe.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Scaling Relation)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Relación de Escalamiento)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Scaling Relation)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Relación de Escalamiento)',
                             'step2_body_en': 'Droplet size scales as d_drop ∝ Q^(1/2) K^(-1/6). If the flow '
                                              'rate Q increases while conductivity K stays constant, the '
                                              'droplet size will increase.',
@@ -1526,8 +1526,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                             'step1_body_es': 'Dados m_T = 0.55 y m_P = 0.25. Revisamos la condición |m_T| > '
                                              '|m_P|. Como 0.55 > 0.25, se cumple la condición. El número de '
                                              'Chern |C| = 1 y el sistema está en una fase topológica.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Trivial)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Trivial)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Trivial)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Trivial)',
                             'step2_body_en': 'Given m_T = 0.10 and m_P = 0.25. We check the condition |m_T| '
                                              '> |m_P|. Since 0.10 is NOT greater than 0.25, the condition '
                                              'fails. The Chern number C = 0, meaning the system is in a '
@@ -1687,8 +1687,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              'p_L = 0.03 × (0.1)^((27+1)/2) = 0.03 × (0.1)^14 = 3.0 × 10⁻¹⁶.',
                             'step1_body_es': 'Si p = 0.001 y p_th = 0.01, la razón es 0.1. Para d = 27, p_L '
                                              '= 0.03 × (0.1)^((27+1)/2) = 0.03 × (0.1)^14 = 3.0 × 10⁻¹⁶.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (d = 29)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (d = 29)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (d = 29)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (d = 29)',
                             'step2_body_en': 'Using the same p = 0.001, increasing d to 29 changes the '
                                              'exponent to (29+1)/2 = 15. Thus, p_L = 0.03 × (0.1)^15 = 3.0 × '
                                              '10⁻¹⁷.',
@@ -1836,8 +1836,8 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                              'is O(Kn), resulting in 1.0 × 10⁻⁴.',
                             'step1_body_es': 'Si −log10 Kn = 4.0, entonces Kn = 10⁻⁴. El error de '
                                              'convergencia es O(Kn), resultando en 1.0 × 10⁻⁴.',
-                            'step2_label_en': 'Step 2 · Partial Scaffold (Kn = 10⁻⁵)',
-                            'step2_label_es': 'Paso 2 · Andamiaje Parcial (Kn = 10⁻⁵)',
+                            'step2_label_en': 'Step 2 · Your Turn, With Help (Kn = 10⁻⁵)',
+                            'step2_label_es': 'Paso 2 · Te Toca, con Ayuda (Kn = 10⁻⁵)',
                             'step2_body_en': 'If you set −log10 Kn = 5.0, then Kn = 10⁻⁵. Following the '
                                              'O(Kn) scaling, the error becomes 1.0 × 10⁻⁵.',
                             'step2_body_es': 'Si ajustas −log10 Kn = 5.0, entonces Kn = 10⁻⁵. Siguiendo el '

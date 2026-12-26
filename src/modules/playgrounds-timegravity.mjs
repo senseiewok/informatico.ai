@@ -103,16 +103,16 @@ function t02(pg) {
     labelEs: "Radio Orbital",
     min: 7000,
     max: 42164,
-    step: 500,
+    step: 10,
     value: orbitKm,
     formatValue: (v) => `${Math.round(v / 1000 * 10) / 10}k km`,
     onInput: (v) => { orbitKm = v; sync(); },
   });
 
   function calc() {
-    const GM = 3.986e14;
-    const Re = 6.371e6;
-    const c = 2.998e8;
+    const GM = 3.986004418e14;
+    const Re = 6.378137e6; // equatorial radius, as in the article's kernel
+    const c = 299792458;
     const r = orbitKm * 1000;
     const gravUs = (GM / (c * c)) * (1 / Re - 1 / r) * 86400 * 1e6;
     const velUs = -(GM / (2 * c * c * r)) * 86400 * 1e6;
@@ -162,7 +162,7 @@ function t02(pg) {
     drawPanel(pg, 476, 56, 238, 286, pg.L("UNCORRECTED DRIFT", "DERIVA SIN CORREGIR"));
     const kmErr = (Math.abs(m.netUs) * 0.3).toFixed(1);
     pg.text(`${kmErr} km`, 595, 140, { align: "center", size: 32, font: "mono", color: pal.minium });
-    pg.text(pg.L("position error / day", "error de posición / día"), 595, 168, { align: "center", size: 11, color: pal.slate });
+    pg.text(pg.L("distance error / day", "error de distancia / día"), 595, 168, { align: "center", size: 11, color: pal.slate });
     pg.pill(Math.abs(orbitKm - 26560) < 1200 ? pg.L("GPS ORBIT (~26.6k km)", "ÓRBITA GPS") : pg.L("CUSTOM ORBIT", "ÓRBITA LIBRE"), 595, 272, { align: "center", fill: pal.prussian, stroke: pal.prussian, color: pal.card });
   });
 }

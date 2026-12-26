@@ -464,12 +464,12 @@ ESSAY: dict = {
                     "type": "p",
                     "en": (
                         "There is a catch, and it matters if you use the package. The formula follows one of the two streams. Our calculation shows it must be the air, so we "
-                        "used it that way. The package's help text points to the process fluid instead, the one in the tubes. Follow that advice here and the trouble hides: "
+                        "used it that way. The package's help text points to the process fluid instead, the one in the tubes, and the paper on the dam follows that one too. Do that here and the trouble hides: "
                         "the sizes the two formulas ask for differ by less than 1%. So the slip bites when the stream you follow carries much less heat per degree than the other. Here, that is the air."
                     ),
                     "es": (
                         "Hay un detalle, y te importa si usas el paquete. La fórmula sigue a uno de los dos flujos. Nuestro cálculo muestra que debe ser el aire, y así la "
-                        "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos. Si sigues ese consejo aquí, el problema se esconde: "
+                        "usamos. La ayuda del paquete señala en cambio al fluido de proceso, el que va por los tubos, y el artículo sobre la presa también sigue a ese. Si lo haces así aquí, el problema se esconde: "
                         "los tamaños que piden las dos fórmulas difieren en menos de 1%. Así que el error pesa cuando el flujo que sigues lleva mucho menos calor por grado que el otro. Aquí, ese es el aire."
                     ),
                 },
@@ -681,23 +681,23 @@ ESSAY: dict = {
                 },
                 {
                     "type": "table",
-                    "caption_en": "What we found and can offer, as of December 25, 2026.",
-                    "caption_es": "Lo que encontramos y podemos ofrecer, al 25 de diciembre de 2026.",
-                    "headers_en": ["Project", "What we found and can offer"],
-                    "headers_es": ["Proyecto", "Qué encontramos y podemos ofrecer"],
+                    "caption_en": "What we found, and what we offered, as of December 25, 2026.",
+                    "caption_es": "Lo que encontramos y lo que ofrecimos, al 25 de diciembre de 2026.",
+                    "headers_en": ["Project", "What we found and offered"],
+                    "headers_es": ["Proyecto", "Qué encontramos y ofrecimos"],
                     "rows": [
-                        [{"url": "https://github.com/CalebBell/ht", "en": "ht", "es": "ht"},
-                         ("The wrong term in this essay. We can offer the correction, a test that uses no formula, the proof, and a note on which stream the help text names.",
-                          "El término equivocado de este ensayo. Podemos ofrecer la corrección, una prueba que no usa ninguna fórmula, la demostración y una nota sobre cuál flujo señala la ayuda.")],
+                        [{"url": "https://github.com/CalebBell/ht/pull/30", "en": "ht: the draft correction", "es": "ht: el borrador de la corrección"},
+                         ("The wrong term in this essay. We offered the correction, a test that uses no formula, the proof, and a note on which stream the help text names.",
+                          "El término equivocado de este ensayo. Ofrecimos la corrección, una prueba que no usa ninguna fórmula, la demostración y una nota sobre cuál flujo señala la ayuda.")],
                         [{"url": "https://github.com/NatLabRockies/EnergyPlus", "en": "EnergyPlus", "es": "EnergyPlus"},
-                         ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. We can offer the corrections, a test, and the proofs.",
-                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Podemos ofrecer las correcciones, una prueba y las demostraciones.")],
-                        [{"url": "https://github.com/RocketPy-Team/RocketPy", "en": "RocketPy", "es": "RocketPy"},
-                         ("The point where the air's force acts on elliptical fins. We can offer the correction, a test and the proof.",
-                          "El punto donde actúa la fuerza del aire en las aletas elípticas. Podemos ofrecer la corrección, una prueba y la demostración.")],
-                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy", "en": "itur", "es": "itur"},
-                         ("Satellites below the horizon that seem to be above it. We can offer the correction, a test, the proof, and a day of real receiver data to try it on.",
-                          "Satélites bajo el horizonte que parecen estar arriba. Podemos ofrecer la corrección, una prueba, la demostración y un día de datos reales de receptores para comprobarla.")],
+                         ("Two wrong formulas in the exchanger between water loops, and two bad shortcuts when it is large for its flow. The corrections, a test and the proofs are written and not sent yet.",
+                          "Dos fórmulas equivocadas en el intercambiador entre circuitos de agua y dos atajos erróneos cuando es grande para su flujo. Las correcciones, una prueba y las demostraciones están escritas y todavía no se envían.")],
+                        [{"url": "https://github.com/RocketPy-Team/RocketPy/pull/1337", "en": "RocketPy: the draft correction", "es": "RocketPy: el borrador de la corrección"},
+                         ("The point where the air's force acts on elliptical fins. We offered the correction, a test and the proof.",
+                          "El punto donde actúa la fuerza del aire en las aletas elípticas. Ofrecimos la corrección, una prueba y la demostración.")],
+                        [{"url": "https://github.com/inigodelportillo/ITU-Rpy/pull/229", "en": "itur: the draft correction", "es": "itur: el borrador de la corrección"},
+                         ("Satellites below the horizon that seem to be above it. We offered the correction, a test and the proof, checked against a day of real receiver data.",
+                          "Satélites bajo el horizonte que parecen estar arriba. Ofrecimos la corrección, una prueba y la demostración, comprobadas con un día de datos reales de receptores.")],
                     ],
                 },
                 {
@@ -727,10 +727,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "As of December 25, 2026, none of these corrections is under review by the projects. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
+                        "As of December 25, 2026, three of these corrections are open as draft pull requests, a public way to propose a change. The people who maintain each project decide whether and how to use them. No fix has been reviewed yet. We also compared formulas of the same kind in TESPy and in the Modelica Buildings library, and found no error there. We could check all of this only because the people who build these tools let everyone read their work."
                     ),
                     "es": (
-                        "Al 25 de diciembre de 2026, ninguna de estas correcciones está en revisión en los proyectos. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
+                        "Al 25 de diciembre de 2026, tres de estas correcciones están abiertas como borradores de pull request, una forma pública de proponer un cambio. Quienes mantienen cada proyecto deciden si las usan y cómo, y ninguna se ha revisado todavía. También comparamos fórmulas del mismo tipo en TESPy y en la biblioteca Buildings de Modelica, y ahí no encontramos ningún error. Pudimos revisar todo esto solo porque quienes crean estas herramientas dejan que todos lean su trabajo."
                     ),
                 },
                 {
@@ -822,8 +822,8 @@ ESSAY: dict = {
         {
             "label_en": "The package's tests",
             "label_es": "Las pruebas del paquete",
-            "en": "The package's own tests still pass with the correction, once one expected number that matched the old formula is updated.",
-            "es": "Las pruebas del propio paquete siguen pasando con la corrección, una vez que se actualiza un número esperado que coincidía con la fórmula anterior.",
+            "en": "With the correction, one of the package's own tests fails, because its expected number matched the old formula. We update that number, and then all of them pass.",
+            "es": "Con la corrección, una de las pruebas del propio paquete falla, porque su número esperado coincidía con la fórmula anterior. Actualizamos ese número y entonces pasan todas.",
         },
         {
             "label_en": "Which side the water enters",

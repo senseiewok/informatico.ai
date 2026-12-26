@@ -40,7 +40,7 @@ class ES22VerifierParityTests(unittest.TestCase):
 
         essay = v.ESSAY
         try:
-            for old, new in (("1380", "1308"), ("36%", "63%"), ("8.3 million", "3.8 million"), ("78 percent", "87 percent"), ("within 40 minutes", "within 4 minutes"),
+            for old, new in (("1380", "1308"), ("35%", "53%"), ("8.3 million", "3.8 million"), ("78 percent", "87 percent"), ("within 40 minutes", "within 4 minutes"),
                              ("110.9", "101.9"), ("by 49 percent", "by 94 percent"), ("2303 m", "2330 m")):
                 v.ESSAY = swap(essay, old, new)
                 self.assertNotEqual(v.ESSAY, essay, old)

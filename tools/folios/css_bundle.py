@@ -3123,6 +3123,7 @@ REVAMP_CSS = r"""
     color: var(--tp-graphite);
   }
   .tp-essay-table-wrap {
+    position: relative;
     margin: 1.2rem 0 1.6rem;
     max-width: 100%;
     overflow-x: auto;
@@ -3134,6 +3135,33 @@ REVAMP_CSS = r"""
   .tp-essay-table-wrap table.tp-essay-table-names :is(th, td) {
     overflow-wrap: break-word;
     word-break: normal;
+  }
+  /* Sources: four columns do not fit a phone, so each source becomes a short stack */
+  @media (max-width: 720px) {
+    .tp-essay-table-wrap table.tp-essay-sources :is(tbody, tr, th, td) {
+      display: block;
+      width: auto;
+      min-width: 0;
+      text-align: left;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources tbody :is(th, td) {
+      border: 0;
+      padding: 0.2rem 0;
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .tp-essay-table-wrap table.tp-essay-sources tbody tr {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid var(--tp-rule);
+    }
   }
   /* A real map with a seam to drag (ES.22) */
   .tp-swipe {
