@@ -4909,73 +4909,75 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "Ussing Chamber Short-Circuit Currents (I_sc) · PCL Optical Micro-OCT",
-          "bridge": "Apical Ion Electrodiffusion ↔ Periciliary Brush Mechanical Stability",
-          "identifier": "P.04 · Electrokinetics & Osmosis",
-          "kernels": "Nernst-Planck Flux · Donnan Osmotic Pressure · Starling Water Flux"
+          "benchmarks": "Defaults (1.0, 1.0): h_PCL = 7.00 μm · Π_muc = 200.0 Pa · Π_brush,0 = 303.1 Pa · J_net = +0.50 μEq/(cm²·h)",
+          "bridge": "Apical Ion Flux ↔ Ideal 1:1 Donnan Brush Equilibrium",
+          "identifier": "P.04 · Electrokinetics & Donnan Brush Osmosis",
+          "kernels": "Exact 1:1 Donnan · de Gennes 9/4 Scaling · Steady-State Balance"
         },
         "current_edition": "REV 1.2",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-02",
         "folio_id": "P.04",
         "governing_law": "J_k = −D_k (∇c_k + (z_k F / RT) c_k ∇Φ) · dh_PCL/dt = L_p (ΔΠ_osm − ΔP_hydro)",
-        "governing_law_latex": "J_k = -D_k\\left(\\nabla c_k + \\frac{z_k F}{RT} c_k \\nabla \\Phi\\right), \\\\ \\frac{dh_{\\mathrm{PCL}}}{dt} = L_p(\\Delta \\Pi_{\\mathrm{osm}} - \\Delta P_{\\mathrm{hydro}})",
+        "governing_law_latex": "\\Pi_{\\mathrm{Donnan}}(h) = RT\\!\\left(\\sqrt{4c_s^2 + c_f(h)^2} - 2c_s\\right), \\\\ \\Pi_{\\mathrm{muc}}(w) = \\Pi_0\\!\\left(\\frac{w}{w_0}\\right)^{9/4}, \\quad c_f(h) = c_{f0}\\frac{h_0}{h}",
+        "kernel_verdict": "Checked against stdlib Donnan & bisection script",
+        "kernel_verdict_es": "Comprobado con el script stdlib Donnan y bisección",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
+        "primary_kernel": "skills/physics/p04/verify_p04_donnan_brush.py",
         "readouts": [
           {
-            "label": "PCL Height",
-            "value": "8.80 μm (Hydrated) vs 1.50 μm (CF)"
+            "label": "PCL Brush Height (Model)",
+            "value": "7.00 μm (Π_brush,0 = 303.1 Pa, model)"
           },
           {
-            "label": "Net Solute Flux",
-            "value": "+1.50 μEq/(cm²·h) (Cl- Secretory)"
+            "label": "Mucus Osmotic Pressure (Model)",
+            "value": "200.0 Pa (w = 2.00%, model)"
           },
           {
-            "label": "Hydration Status",
-            "value": "HEALTHY_HYDRATED_PCL"
+            "label": "Net Solute Flux (Model)",
+            "value": "+0.50 μEq/(cm²·h) (model)"
           },
           {
-            "label": "Reference Values",
-            "value": "STATED IN ESSAY"
+            "label": "Hydration Regime (Model)",
+            "value": "HYDRATED BRUSH (h_PCL ≥ 6.5 μm, MODEL)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.2",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Donnan osmotic equilibrium Delta Pi = 2.5 kPa, critical PCL threshold h_PCL = 7.0 um, and CSI 11 53 53 / 13 21 00 Ussing electrophysiology compliance.",
-            "summary": "REV 1.2 (Redated 2026-11-02): Verified coupled Nernst-Planck electrokinetic ion flux, Donnan swelling pressures, and Starling water flux (d h_PCL / dt = L_p (Delta Pi_osm - Delta P_hydro)) predicting catastrophic periciliary brush collapse below 7.0 um in CFTR deficit."
+            "opus": "Replaced conflicting pressures with ideal 1:1 Donnan + 9/4 model verified by verify_p04_donnan_brush.py; refreshed citations and non-clinical boundaries.",
+            "summary": "REV 1.2 (Redated 2026-11-02): Coupled ideal 1:1 Donnan pressure to 9/4 mucus scaling in a verified steady-state teaching model."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Donnan osmotic pressure Delta Pi = 2.5 kPa, critical PCL threshold h_PCL = 7 um, and CSI 11 53 53 / 13 21 00 biosafety integration.",
-            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 53 / 13 21 00 electrophysiological cell culture cleanroom plate and coupled Nernst-Planck/Donnan osmotic collapse criteria for periciliary brush desiccation."
+            "opus": "Cross-model review of electrophysiology plate.",
+            "summary": "REV 1.1 (Redated 2026-11-01): Added electrophysiology reference plate."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified trans-epithelial ion fluxes, Donnan swelling pressures, and catastrophic osmotic PCL thinning under CFTR deficiency.",
-            "summary": "REV 1.0 (Inaugural Edition 2026-11-01): Nernst-Planck electrokinetics, Donnan membrane equilibrium, and periciliary osmotic collapse."
+            "opus": "Initial edition.",
+            "summary": "REV 1.0 (Inaugural Edition 2026-11-01): Initial P.04 release."
           }
         ],
         "sidenote_1": {
-          "body": "Clinical efficacy in CF requires restoring enough apical Cl- conductance to overpower constitutive ENaC reabsorption and raise the osmotic balance above the 7 μm mechanical brush limit; below this threshold, ciliary beating cannot resume regardless of anti-inflammatory therapy.",
-          "kicker": "SIDENOTE P.04 · WHY MODULATORS MUST RESTORE OSMOTIC HEADROOM"
+          "body": "Educational physics teaching model only, not medical advice or a clinical predictor; never apply these numbers to a person's care or genotype.",
+          "kicker": "SIDENOTE P.04 · NON-CLINICAL BOUNDARY"
         },
         "sidenote_2": {
-          "body": "Button et al. showed that tethered cell-surface mucins form a grafted macromolecular brush acting as a secondary osmotic filter; when mucus layer osmotic modulus exceeds that of the PCL brush (about 300 Pa at full height in their measurements; this folio's kernel uses a 2.5 kPa threshold), water is drawn out, flattening the periciliary space.",
-          "kicker": "SIDENOTE P.04-B · DONNAN SWELLING & GRAFTED POLYMER BRUSHES (DOI 10.1103/RevModPhys.80.839)"
+          "body": "Schoch, Han, and Renaud (2008, DOI 10.1103/RevModPhys.80.839) review Nernst–Planck and Donnan nanofluidics; Pincus (1991, DOI 10.1021/ma00010a043) models charged polymer brushes. Our algebraic solver omits chain elasticity.",
+          "kicker": "SIDENOTE P.04-B · DONNAN & CHARGED BRUSHES (DOI 10.1103/RevModPhys.80.839)"
         },
         "skill": {
-          "description": "AI-agnostic physical skill for Nernst-Planck electrokinetics, Donnan membrane equilibrium, and periciliary liquid layer hydration balance.",
+          "description": "AI-agnostic skill for ideal 1:1 Donnan equilibrium and 9/4 semi-dilute brush compression.",
           "filename": "periciliary-osmotic-SKILL.md",
           "name": "periciliary-osmotic",
           "rules": [
-            "Balance apical Cl- secretion against basolateral Na/K ATPase and ENaC uptake.",
-            "Verify PCL steady-state thickness h_PCL >= 6.5 μm for healthy classification.",
-            "Flag osmotic collapse when net solute reabsorption exceeds 1.5 μEq/(cm^2*h)."
+            "State plainly that this is a physics teaching model, not medical advice; never apply its numbers to a person.",
+            "Compute ideal 1:1 Donnan pressure at T = 310 K, c_s = 150 mol/m^3, c_f0 = 8.40 mol/m^3, h_0 = 7.00 um (Pi_brush,0 = 303.1 Pa); disclose omitted elasticity.",
+            "Verify h_PCL against skills/physics/p04/verify_p04_donnan_brush.py (7.00 um at (1.0,1.0); 6.15 um at (0.5,1.0); 2.05 um at (0.0,2.5))."
           ]
         },
         "sliders": [
@@ -4998,36 +5000,36 @@
         ],
         "slug": "p04",
         "spec_plate": {
-          "body": "Coupled non-linear electrodiffusion equations balancing ion channel conductances with osmotic water permeability to establish steady-state liquid film thickness under Faraday shielded ISO Class 6 conditions.",
+          "body": "Reference laboratory context for transepithelial ion-transport assays and optical brush thickness measurements; our interactive solver below evaluates an algebraic steady-state Donnan teaching model rather than a PDE or assay fit.",
           "division": "CSI MASTERFORMAT 11 53 53 / 13 21 00",
-          "meta": "Goldman 1943 · Hodgkin & Katz 1949 · Boucher Trends Mol Med 2007 · DIN EN ISO 14644-1",
-          "title": "Ussing Chamber Transepithelial Electrophysiology & Micro-OCT Facility"
+          "meta": "Button et al. 2012 · Pincus 1991 · Schoch et al. 2008 · verify_p04_donnan_brush.py",
+          "title": "Airway Electrophysiology & Two-Gel Osmometry Reference Context"
         },
         "status_badge": "REDATED REV 1.2",
         "steps": [
-          "Stage 1 (Hydrated Epithelium): CFTR Cl^- secretion balances ENaC Na^+ absorption, maintaining PCL osmotic equilibrium (h ≈ 7.0 μm).",
-          "Stage 2 (CFTR Defect & Unchecked ENaC): Loss of Cl^- permeability and 2.5x ENaC activity creates a net hyperosmolar reabsorptive drive.",
-          "Stage 3 (Osmotic Desiccation): Trans-epithelial water flux drains the periciliary space, causing osmotic pressure to rise from 0.7 to 2.5 kPa.",
-          "Stage 4 (Grafted Brush Compression): Tethered cell-surface mucins (MUC1, MUC4, MUC16) collapse under mechanical compression, permanently disabling clearance."
+          "Stage 1 (Flux Balance): J_net = 2.00 g_Cl − 1.50 g_Na μEq/(cm²·h) (+0.50 at defaults; −3.75 at (0.0, 2.5)).",
+          "Stage 2 (Mucus Scaling): w = 2.0 exp(0.30 (0.50 − J_net)) % drives Π_muc = 200.0 (w / 2.0)^(9/4) Pa (200.0 Pa default; 3,523.0 Pa at (0.0, 2.5)).",
+          "Stage 3 (Ideal Donnan Pressure): At T = 310 K, c_s = 150 mol/m³, c_f0 = 8.40 mol/m³, Π_Donnan(7.00 μm) = 303.1 Pa.",
+          "Stage 4 (Equilibrium Height): h_PCL stays at 7.00 μm for Π_muc ≤ 303.1 Pa, then compresses to 6.15 μm at (0.5, 1.0) and 2.05 μm at (0.0, 2.5)."
         ],
-        "subtitle": "Coupled Nernst-Planck electrodiffusion, Donnan swelling pressures, and trans-epithelial liquid flux determining the critical hydration threshold of airway surfaces.",
-        "title": "Electrokinetics, Donnan Equilibrium, and the Catastrophic Osmotic Collapse of the Periciliary Layer",
+        "subtitle": "Exact ideal 1:1 Donnan counterion pressure, de Gennes 9/4 semi-dilute mucus scaling, and an algebraic steady-state teaching model of periciliary brush compression.",
+        "title": "Electrokinetics, Donnan Equilibrium, and Osmotic Compression of the Periciliary Brush",
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "18 MIN READ",
+        "word_count": "4,290 WORDS",
         "scite": {
           "doi": "10.1126/science.1223012",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 933,
+          "fetched_on": "2026-12-26",
+          "citing_publications": 1031,
           "supporting": 22,
-          "mentioning": 1034,
+          "mentioning": 1047,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 933 citing publications (22 supporting, 1,034 mentioning, 0 contrasting) on two-gel osmotic competition and periciliary brush compression in CF."
+          "summary": "Scite index entry for Button et al. 2012 (DOI 10.1126/science.1223012), checked 2026-12-26 [observed: Scite ML citation classification, accessed 2026-12-26]: 1,031 citing publications; 22 supporting, 1,047 mentioning, and 0 contrasting citation statements (multiple statements can come from one publication) and 0 retractions. These counts describe that one paper, not this folio."
         },
-        "headline": "The airway surface as a mattress and a blanket",
-        "headline_es": "Las vías respiratorias: un colchón bajo una sábana"
+        "headline": "How a tethered brush keeps airway mucus apart",
+        "headline_es": "Cómo un cepillo anclado separa el moco en las vías"
       },
       {
         "category_code": "P",

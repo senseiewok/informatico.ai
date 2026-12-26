@@ -1063,6 +1063,14 @@
     "title": "New lower bound on the Shannon capacity of C7 from circular graphs",
     "year": 2019
   },
+  "doi:10.1016/j.jcf.2024.06.002": {
+    "fetched": "2026-12-26",
+    "first_author": "Danahay",
+    "found": true,
+    "journal": "Journal of Cystic Fibrosis",
+    "title": "ETD001: A novel inhaled ENaC blocker with an extended duration of action in vivo",
+    "year": 2025
+  },
   "doi:10.1016/j.jcp.2018.10.045": {
     "fetched": "2026-11-24",
     "first_author": "Raissi",
@@ -1294,6 +1302,22 @@
     "journal": "ACS Catalysis",
     "title": "Open Catalyst 2020 (OC20) Dataset and Community Challenges",
     "year": 2021
+  },
+  "doi:10.1021/ma00010a043": {
+    "fetched": "2026-12-26",
+    "first_author": "Pincus",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "Colloid stabilization with grafted polyelectrolytes",
+    "year": 1991
+  },
+  "doi:10.1021/ma60077a009": {
+    "fetched": "2026-12-26",
+    "first_author": "de Gennes",
+    "found": true,
+    "journal": "Macromolecules",
+    "title": "Conformations of Polymers Attached to an Interface",
+    "year": 1980
   },
   "doi:10.1021/ma980922a": {
     "fetched": "2026-11-30",
@@ -1782,6 +1806,14 @@
     "journal": "EPJ Web of Conferences",
     "title": "Evaluating the moisture transfer of membranes for total heat exchanger",
     "year": 2017
+  },
+  "doi:10.1051/jphys:01977003808098300": {
+    "fetched": "2026-12-26",
+    "first_author": "Alexander",
+    "found": true,
+    "journal": "Journal de Physique",
+    "title": "Adsorption of chain molecules with a polar head a scaling description",
+    "year": 1977
   },
   "doi:10.1056/nejmra1813799": {
     "fetched": "2026-11-04",
@@ -3222,6 +3254,14 @@
     "journal": "Reviews of Modern Physics",
     "title": "The cosmological constant problem",
     "year": 1989
+  },
+  "doi:10.1103/revmodphys.80.839": {
+    "fetched": "2026-12-26",
+    "first_author": "Schoch",
+    "found": true,
+    "journal": "Reviews of Modern Physics",
+    "title": "Transport phenomena in nanofluidics",
+    "year": 2008
   },
   "doi:10.1109/focs57990.2023.00059": {
     "fetched": "2026-11-24",
@@ -8666,16 +8706,16 @@
     "unclassified": 8
   },
   "scite:10.1126/science.1223012": {
-    "citing_publications": 933,
+    "citing_publications": 1031,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Science",
-    "mentioning": 1034,
+    "mentioning": 1047,
     "retracted": false,
     "supporting": 22,
     "title": "A Periciliary Brush Promotes the Lung Health by Separating the Mucus Layer from Airway Epithelia",
-    "total_smart_citations": 1057,
+    "total_smart_citations": 1070,
     "unclassified": 1,
     "year": 2012
   },

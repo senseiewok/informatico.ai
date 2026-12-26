@@ -5192,12 +5192,93 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "p04") {
-        const cftr = v0;
-        const enac = v1;
-        if (atpOut) atpOut.textContent = `${cftr.toFixed(2)} x`;
-        if (vmOut) vmOut.textContent = `${enac.toFixed(2)} x`;
-        if (inlineAtp) inlineAtp.textContent = `CFTR factor = ${cftr.toFixed(2)}`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+        // Folio P.04 ideal 1:1 Donnan & de Gennes 9/4 two-gel algebraic teaching model
+        // (verified by skills/physics/p04/verify_p04_donnan_brush.py; not medical advice).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const gCl = Number.isFinite(raw0) ? Math.min(2.0, Math.max(0.0, raw0)) : 1.0;
+        const gNa = Number.isFinite(raw1) ? Math.min(3.0, Math.max(0.5, raw1)) : 1.0;
+        if (atpOut) atpOut.textContent = `${gCl.toFixed(1)} x`;
+        if (vmOut) vmOut.textContent = `${gNa.toFixed(1)} x`;
+        if (inlineAtp) inlineAtp.textContent = `g_Cl = ${gCl.toFixed(1)} x`;
+
+        const rtJMol = 8.314462618 * 310.0;
+        const cS = 150.0;
+        const h0Um = 7.0;
+        const cf0Mm = 8.4;
+        const jNet = 2.0 * gCl - 1.5 * gNa;
+        const wPct = 2.0 * Math.exp(0.3 * (0.5 - jNet));
+        const piMuc = 200.0 * Math.pow(wPct / 2.0, 2.25);
+        const piBrush0 = rtJMol * (Math.hypot(2.0 * cS, cf0Mm) - 2.0 * cS);
+        let hPcl = h0Um;
+        if (piMuc > piBrush0) {
+          const u = piMuc / rtJMol;
+          const cfEq = Math.sqrt(u * u + 4.0 * cS * u);
+          hPcl = cfEq > 0.0 ? Math.min(h0Um, h0Um * (cf0Mm / cfEq)) : h0Um;
+        }
+        const signJ = jNet >= 0.0 ? "+" : "−";
+        const jStr = `${signJ}${Math.abs(jNet).toFixed(2)}`;
+        const isAlert = hPcl < 3.5;
+        let regimeText;
+        if (hPcl >= 6.5) {
+          regimeText = isEs
+            ? "CEPILLO HIDRATADO (h_PCL ≥ 6.5 μm, MODELO)"
+            : "HYDRATED BRUSH (h_PCL ≥ 6.5 μm, MODEL)";
+        } else if (hPcl >= 3.5) {
+          regimeText = isEs
+            ? "COMPRESIÓN PARCIAL (3.5 ≤ h_PCL < 6.5 μm, MODELO)"
+            : "PARTIAL COMPRESSION (3.5 ≤ h_PCL < 6.5 μm, MODEL)";
+        } else {
+          regimeText = isEs
+            ? "COLAPSO OSMÓTICO (h_PCL < 3.5 μm, MODELO)"
+            : "OSMOTIC COLLAPSE (h_PCL < 3.5 μm, MODEL)";
+        }
+        if (effOut) {
+          effOut.textContent = isEs
+            ? `${hPcl.toFixed(2)} μm (Π_cepillo,0 = ${piBrush0.toFixed(1)} Pa, modelo)`
+            : `${hPcl.toFixed(2)} μm (Π_brush,0 = ${piBrush0.toFixed(1)} Pa, model)`;
+        }
+        if (ratioOut) {
+          ratioOut.textContent = isEs
+            ? `${piMuc.toFixed(1)} Pa (w = ${wPct.toFixed(2)}%, modelo)`
+            : `${piMuc.toFixed(1)} Pa (w = ${wPct.toFixed(2)}%, model)`;
+        }
+        if (outR2) {
+          outR2.textContent = isEs
+            ? `${jStr} μEq/(cm²·h) (modelo)`
+            : `${jStr} μEq/(cm²·h) (model)`;
+        }
+        if (statusOut) statusOut.textContent = regimeText;
+        const statusBox = findEl("out-status-box");
+        if (statusBox) statusBox.setAttribute("data-alert", isAlert ? "true" : "false");
+
+        const opDot = findEl("tp-p04-op-dot");
+        if (opDot) {
+          const wClamped = Math.max(0.5, Math.min(9.5, wPct));
+          const opX = 70.0 + ((wClamped - 0.5) / 9.0) * 540.0;
+          const loLog = Math.log10(20.0);
+          const hiLog = Math.log10(10000.0);
+          const lv = Math.log10(Math.max(20.0, Math.min(10000.0, piMuc)));
+          const opY = 180.0 - ((lv - loLog) / (hiLog - loLog)) * 148.0;
+          opDot.setAttribute("cx", opX.toFixed(1));
+          opDot.setAttribute("cy", opY.toFixed(1));
+          opDot.setAttribute("fill", isAlert ? "var(--tp-minium)" : (hPcl >= 6.5 ? "var(--tp-verdigris)" : "var(--tp-sienna)"));
+        }
+        const bannerText = findEl("tp-p04-banner-text");
+        if (bannerText) {
+          bannerText.textContent = isEs
+            ? `Cepillo de Donnan (modelo) · h_PCL = ${hPcl.toFixed(2)} μm · Π_muc = ${piMuc.toFixed(1)} Pa · J_net = ${jStr}`
+            : `Donnan Brush (model) · h_PCL = ${hPcl.toFixed(2)} μm · Π_muc = ${piMuc.toFixed(1)} Pa · J_net = ${jStr}`;
+        }
+        const subText = findEl("tp-p04-sub-text");
+        if (subText) {
+          subText.textContent = isEs
+            ? `Sólidos del modelo w = ${wPct.toFixed(2)}% · log Π_muc (20–10,000 Pa) · c_s = 150 mM, c_f0 = 8.40 mM`
+            : `Model mucus solids w = ${wPct.toFixed(2)}% · log Π_muc (20–10,000 Pa) · c_s = 150 mM, c_f0 = 8.40 mM`;
+        }
+        if (effOut) syncSvgStageTelemetry("p04", effOut.textContent);
         return;
       }
       if (slug === "p05") {
@@ -5500,11 +5581,12 @@ export function initPlateSolvers(scope = document) {
     const physLangRoot = (scope?.ownerDocument || document)?.documentElement;
     if (typeof MutationObserver === "function" && physLangRoot && typeof physLangRoot.nodeType === "number") {
       new MutationObserver(() => {
-        if (getActiveSlug() === "p02") updatePhys();
+        const curPhysSlug = getActiveSlug();
+        if (curPhysSlug === "p02" || curPhysSlug === "p04") updatePhys();
       }).observe(physLangRoot, { attributes: true, attributeFilter: ["lang"] });
     }
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p04" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver
