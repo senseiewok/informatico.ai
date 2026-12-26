@@ -821,14 +821,14 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "en": [
             ("VENTURI", "Converging-diverging underfloor tunnel; in the folio's model the flow reaches 1.96 times freestream speed at the throat at 26 mm ride height", "Act III"),
             ("VORTEX", "Lamb-Oseen edge vortex that seals the floor edge in the model; choking the throat below 19 mm bursts it", "Act III"),
-            ("WING", "Wing element; in the folio's account of the 2026 rules, flattening the flaps to 6 degrees (X-mode) sheds 38 percent of the drag", "Act III"),
+            ("WING", "Wing element; in the folio's illustrative model, flattening the flaps to 6 degrees (Straight Mode, early name X-mode) sheds 38 percent of the drag", "Act III"),
             ("STALL", "Separation in a choked throat; below 19 mm ride height the folio's model triggers porpoising at about 6 Hz", "Act III"),
-            ("DRAG", "Aerodynamic resistance; the folio's model sheds 38 percent of it on straights in X-mode", "Act III"),
+            ("DRAG", "Aerodynamic resistance; the folio's model sheds 38 percent of it on straights in Straight Mode", "Act III"),
             ("DOWN", "Direction of the aerodynamic load; the folio's model gives a total downforce coefficient of 3.38 at its default ride height", "Act III"),
         ],
         "es": [
             ("VENTURI", "Túnel convergente-divergente bajo el piso; en el modelo del folio el flujo alcanza 1.96 veces la velocidad libre en la garganta con 26 mm de altura de marcha", "Acto III"),
-            ("ALERON", "Elemento del ala; según el folio sobre las reglas de 2026, aplanar los flaps a 6 grados (modo X) reduce 38% de la resistencia", "Acto III"),
+            ("ALERON", "Elemento del ala; en el modelo ilustrativo del folio, aplanar los flaps a 6 grados (Straight Mode, antes modo X) reduce 38% de la resistencia", "Acto III"),
             ("VORTICE", "Torbellino de borde tipo Lamb-Oseen que sella el borde del piso en el modelo; estrangular la garganta bajo 19 mm lo revienta", "Acto III"),
             ("SUELO", "Superficie del asfalto; la altura de marcha de 26 mm fija la succión bajo el piso en el modelo del folio", "Acto III"),
             ("CARGA", "Fuerza vertical descendente; el coeficiente de carga total del modelo del folio es 3.38 con su altura de marcha inicial", "Acto III"),

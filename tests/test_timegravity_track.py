@@ -1132,6 +1132,32 @@ class TimeGravityLineEndingTests(unittest.TestCase):
         self.assertEqual(_text_writes_missing_lf(fixed), [])
 
 
+class TimeGravityDerivationBoxTests(unittest.TestCase):
+    def test_each_derivation_box_carries_its_own_page(self) -> None:
+        """A derivation box names its own page code and id, and exactly the kernels its own verifier names."""
+        for page in PAGES:
+            if not page.get("stages"):
+                continue
+            slug, code = page["slug"], page["code"]
+            named = set(re.findall(r"timegravity_kernel\w*", (ROOT / page["verifier"]).read_text(encoding="utf-8")))
+            self.assertTrue(named, f"{code}: verifier names no kernel")
+            for root in (TG, TG_ES):
+                txt = (root / slug / "index.html").read_text(encoding="utf-8")
+                m = re.search(r'<article class="tp-proof-chapter" id="([^"]+)">.*?<div class="tp-theorem-box".*?</div>', txt, re.S)
+                self.assertIsNotNone(m, f"{code}: no derivation box")
+                box = m.group(0)
+                self.assertEqual(m.group(1), f"spine-{slug}", code)
+                kicker = re.search(r'<span class="tp-kicker" data-en="([^"]*)" data-es="([^"]*)"', box)
+                for side in kicker.groups():
+                    self.assertEqual(re.findall(r"T\.\d\d", side), [code], f"{code}: kicker says {side!r}")
+                shown = set(re.findall(r"<code>tools/(timegravity_kernel\w*)\.py</code>", box))
+                self.assertEqual(shown, named, f"{code}: box lists {sorted(shown)}, verifier names {sorted(named)}")
+                for name in shown:
+                    self.assertTrue((ROOT / "tools" / f"{name}.py").is_file(), f"{code}: tools/{name}.py does not exist")
+                self.assertIn(f"<code>{page['verifier']}</code>", box, code)
+                self.assertIn("<math", box, f"{code}: no equation in the box")
+
+
 if __name__ == "__main__":
     unittest.main()
 

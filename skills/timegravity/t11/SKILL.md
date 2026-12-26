@@ -50,7 +50,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 5. `t11_reference.json` matches `manifest.json` and regenerates byte for byte.
 
 ## 5. What the instrument shows (reader side)
-- Left panel: Quantum Darwinism mutual-information curve `I(S : E_k) / H(S)` across fragment size `k / N` alongside system off-diagonal coherence `|ρ_{S,01}(k)| / |ρ_{S,01}(0)| = γ^k`. Right panel: Joos–Zeh thermal photon coherence time `τ_sc = 1 / (Λ_sc Δx²)` across `T_e` (`2.725 K` CMB vs `300 K`) for `R = 10 µm` vs `R = 1 µm` vs an electromagnetically uncoupled test mass (`α_EM = 0`).
+- Left panel: four bars for the clock's 2 × 2 reduced density matrix `ρ_S` after `N = 6` bath modes scatter; the diagonal populations hold at `0.5` while the off-diagonal coherences shrink as `(1/2) cos⁶(θ)`. Right panel: Quantum Darwinism mutual-information curve `I(S : E_k)` in bits across captured fragments `k = 0 … 6`. Sliders: scattering angle `θ` (`0`–`1.55 rad`) and sphere radius `R` (`1`–`20 µm`), which scales the readout strip's Joos–Zeh localization times at `2.725 K` and `300 K` as `R⁻⁶`.
 - Knockout: turn off pointer-commuting bath imprinting (`θ = 0`); the classical redundancy plateau flattens to `I(S : E_k) = 0`.
 
 ## 6. Exact T0–T3 truth boundary

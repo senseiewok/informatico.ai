@@ -1411,12 +1411,12 @@ function p07(pg) {
   const syncInsight = createInsightSync(pg);
 
   function calcAero() {
-    const critMm = wingMode === "z" ? 26 : 21;
+    const critMm = 19; // same stall line as the essay's model, in both wing modes
     const stalling = rideMm < critMm;
     const hEff = Math.max(14, rideMm);
     const throatSpeed = 1 + (42 / hEff) * (wingMode === "z" ? 0.62 : 0.48);
     const wingDownforce = wingMode === "z" ? 7.8 : 3.6;
-    const floorDownforce = stalling ? 10.5 * (rideMm / critMm) : 14.5 * (30 / hEff);
+    const floorDownforce = stalling ? 10.5 * (rideMm / critMm) : 14.5 * (30 / Math.max(24, hEff)) * (hEff < 24 ? 1 - 0.02 * (24 - hEff) : 1); // peaks at 24 mm
     const totalKn = clamp(wingDownforce + floorDownforce, 4, 28);
     return { critMm, stalling, throatSpeed, totalKn };
   }
@@ -1430,13 +1430,13 @@ function p07(pg) {
       );
     } else if (wingMode === "z") {
       syncInsight(
-        `Corner Z-Mode at ${rideMm} mm: closed rear flaps + fast Venturi floor suction (${a.throatSpeed.toFixed(2)}× airspeed) build ${a.totalKn.toFixed(1)} kN of downforce.`,
-        `Modo Curva (Z) a ${rideMm} mm: alerón cerrado y Venturi rápido (${a.throatSpeed.toFixed(2)}× flujo) generan ${a.totalKn.toFixed(1)} kN de carga.`
+        `Corner Mode at ${rideMm} mm: closed rear flaps + fast Venturi floor suction (${a.throatSpeed.toFixed(2)}× airspeed) build ${a.totalKn.toFixed(1)} kN of downforce.`,
+        `Corner Mode (curva) a ${rideMm} mm: alerón cerrado y Venturi rápido (${a.throatSpeed.toFixed(2)}× flujo) generan ${a.totalKn.toFixed(1)} kN de carga.`
       );
     } else {
       syncInsight(
-        `Straight X-Mode at ${rideMm} mm: active wing flattens to shed drag while underfloor Venturi maintains ${a.totalKn.toFixed(1)} kN grip.`,
-        `Modo Recta (X) a ${rideMm} mm: el alerón se aplana para bajar resistencia mientras el piso mantiene ${a.totalKn.toFixed(1)} kN de agarre.`
+        `Straight Mode at ${rideMm} mm: active wing flattens to shed drag while underfloor Venturi maintains ${a.totalKn.toFixed(1)} kN grip.`,
+        `Straight Mode (recta) a ${rideMm} mm: el alerón se aplana para bajar resistencia mientras el piso mantiene ${a.totalKn.toFixed(1)} kN de agarre.`
       );
     }
   }
@@ -1457,8 +1457,8 @@ function p07(pg) {
 
   pg.addToggleGroup({
     options: [
-      { id: "z", labelEn: "Corner (Z-Mode)", labelEs: "Curva (Modo Z)" },
-      { id: "x", labelEn: "Straight (X-Mode)", labelEs: "Recta (Modo X)" },
+      { id: "z", labelEn: "Corner Mode", labelEs: "Corner Mode (curva)" },
+      { id: "x", labelEn: "Straight Mode", labelEs: "Straight Mode (recta)" },
     ],
     value: wingMode,
     onChange: (v) => {
@@ -1610,7 +1610,7 @@ function p07(pg) {
     drawMeter(pg, rx + 14, ly + 182, rw - 28, 12, rideMm / 85, aero.stalling ? pal.minium : pal.sienna, pg.L("Ride Height", "Altura"), `${rideMm} mm`);
 
     pg.pill(
-      wingMode === "z" ? pg.L("Z-MODE · GRIP", "MODO Z · CURVA") : pg.L("X-MODE · SPEED", "MODO X · RECTA"),
+      wingMode === "z" ? pg.L("CORNER MODE", "CORNER MODE") : pg.L("STRAIGHT MODE", "STRAIGHT MODE"),
       rx + rw / 2,
       ly + 242,
       { align: "center", fill: pal.deep, stroke: pal.ruleStrong, color: pal.ink, size: 11 }

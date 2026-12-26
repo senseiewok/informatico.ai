@@ -232,17 +232,17 @@ LEARNING_TOOLS_PHYSICS: dict[str, dict] = {'p01': {'slug': 'p01',
                                    'súbita de la carga aerodinámica cuando el piso está muy cerca de la '
                                    'pista.'},
                       {'id': 'z-mode',
-                       'symbol': 'Z-Mode',
-                       'term_en': 'Z-Mode',
-                       'term_es': 'Modo Z',
+                       'symbol': 'Corner Mode',
+                       'term_en': 'Corner Mode (early name: Z-Mode)',
+                       'term_es': 'Corner Mode (antes Modo Z)',
                        'plain_en': 'The high-downforce wing configuration used during cornering to maximize '
                                    'grip.',
                        'plain_es': 'La configuración de alerones de alta carga aerodinámica que se usa en '
                                    'las curvas para maximizar el agarre.'},
                       {'id': 'x-mode',
-                       'symbol': 'X-Mode',
-                       'term_en': 'X-Mode',
-                       'term_es': 'Modo X',
+                       'symbol': 'Straight Mode',
+                       'term_en': 'Straight Mode (early name: X-Mode)',
+                       'term_es': 'Straight Mode (antes Modo X)',
                        'plain_en': 'The low-drag wing configuration used on straights to increase top speed '
                                    'by flattening the flaps.',
                        'plain_es': 'La configuración de alerones de baja resistencia que se usa en las '

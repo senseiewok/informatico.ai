@@ -5360,7 +5360,7 @@
           "Stage 3 (2026 Active Aero Corner/Z-Mode vs. Straight/X-Mode): In this illustrative model, flattening front and rear flaps to δ_wing = 6° on straights (Straight Mode, formerly X-Mode) sheds 38% drag and unloads the floor.",
           "Stage 4 (Stratford Separation & Porpoising Hopf Bifurcation, h_ride < 19 mm model): In this model, choking the throat below 19 mm disrupts vortex sealing and triggers an illustrative ~6 Hz (5–7 Hz) porpoising oscillation."
         ],
-        "subtitle": "How underfloor converging–diverging Venturi tunnels, Lamb–Oseen edge vortices, and 2026 FIA Active Aerodynamics (Z-Mode cornering vs. X-Mode drag shedding) balance −C_p suction against Hopf porpoising stall.",
+        "subtitle": "How underfloor converging–diverging Venturi tunnels, Lamb–Oseen edge vortices, and 2026 FIA Active Aerodynamics (Corner Mode vs. Straight Mode, early names Z-Mode and X-Mode) balance −C_p suction against Hopf porpoising stall.",
         "title": "Formula 1 Ground-Effect Venturi Aerodynamics, 2026 Active X/Z-Mode Wings, Outwash Vortex Sealing & Porpoising Limit Cycles",
         "volume": 4,
         "volume_code": "VOL. 04",
@@ -5915,7 +5915,7 @@
           },
           {
             "label": "Hilbert's 6th + TUR Verdict",
-            "value": "KERNEL CHECKS PASS (NOT A PROOF)"
+            "value": "CONTINUUM REGIME (Kn ≤ 0.01; MODEL LABEL, NOT A PROOF)"
           }
         ],
         "spec_plate": {
@@ -5968,7 +5968,7 @@
           "mentioning": 305,
           "contrasting": 0,
           "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 363 citing publications (5 supporting, 305 mentioning, 0 contrasting) — Primary continuum fluid mechanics anchor (Benamou & Brenier 2000, DOI 10.1007/s002110050002; Onsager reciprocity DOI 10.1103/physrev.37.405; Katz aerodynamics DOI 10.1146/annurev.fluid.38.050304.092016) united with Deng–Hani–Ma (arXiv:2503.01800)."
+          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 363 citing publications (5 supporting, 305 mentioning, 0 contrasting) — counts for Golse & Saint-Raymond 2003 (DOI 10.1007/s00222-003-0316-5), the Boltzmann-to-Navier–Stokes limit this folio cites beside the Deng–Hani–Ma preprint (arXiv:2503.01800)."
         },
         "headline": "How do atomic bounces become smooth currents?",
         "headline_es": "¿Cómo se convierten los choques de átomos en un fluido?"

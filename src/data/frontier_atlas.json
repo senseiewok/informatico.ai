@@ -1660,8 +1660,8 @@
         {
           "label_en": "Kernel pass is not a global proof",
           "label_es": "Que el núcleo pase no es prueba global",
-          "detail_en": "P.12 explicitly flags its own script verdict as KERNEL CHECKS PASS (NOT A PROOF).",
-          "detail_es": "P.12 advierte explícitamente que las comprobaciones numéricas de su guion no constituyen una demostración."
+          "detail_en": "P.12 labels its own readout MODEL LABEL, NOT A PROOF.",
+          "detail_es": "P.12 rotula su propia lectura como etiqueta del modelo, no como demostración."
         }
       ],
       "territory": "analysis_dynamics",
@@ -1844,7 +1844,7 @@
         "shallow_claim_es": "Un estado condicional de dos qubits imita evolución local sin resolver restricciones difeomórficas.",
         "defect_kind": "toy-model extrapolation",
         "verifier_catches_en": "T.07 labels finite Page–Wootters toy derivations DERIVED while check_timegravity_labels.py fences unreviewed or open gravity claims as PROPOSED or OPEN.",
-        "verifier_catches_es": "T.07 etiqueta las derivaciones finitas de Page–Wootters como DERIVADO mientras check_timegravity_labels.py acota afirmaciones abiertas o prepublicaciones como PROPUESTO o ABIERTO.",
+        "verifier_catches_es": "T.07 etiqueta las derivaciones finitas de Page–Wootters como DERIVADO mientras check_timegravity_labels.py restringe las afirmaciones de gravedad abiertas o sin revisar a PROPUESTO o ABIERTO.",
         "cli_command": "python tools/check_timegravity_labels.py"
       },
       "waits_on": "THEORY",
@@ -1968,13 +1968,13 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Conflate IR soft memory with UV quantum gravity",
-        "title_es": "Confundir memoria infrarroja con gravedad UV",
-        "shallow_claim_en": "Asymptotic BMS symmetries look like a full UV resolution if short-distance poles are skipped.",
-        "shallow_claim_es": "Las simetrías asintóticas BMS parecen resolver el ultravioleta si se omiten polos de corta distancia.",
-        "defect_kind": "UV-IR scale conflation",
+        "title_en": "Let gravity couple unequally and drop a quark color",
+        "title_es": "Acoplar la gravedad de forma desigual y quitar un color de quark",
+        "shallow_claim_en": "Gravity could pull on electrons and protons with slightly different strengths, and two quark colors would serve as well as three.",
+        "shallow_claim_es": "La gravedad podría atraer a electrones y protones con intensidades ligeramente distintas, y dos colores de quarks servirían igual que tres.",
+        "defect_kind": "species-dependent coupling and N_c = 2",
         "verifier_catches_en": "Perturbing kappa_e / kappa_p = 1 + 1e-5 and N_c = 2 produces a non-zero spin-2 soft Ward residual and non-zero chiral anomaly traces.",
-        "verifier_catches_es": "Perturbar kappa_e / kappa_p = 1 + 1e-5 y N_c = 2 produce un residuo blando de Ward de espín 2 y trazas quirales no nulos.",
+        "verifier_catches_es": "Perturbar kappa_e / kappa_p = 1 + 1e-5 y N_c = 2 produce un residuo blando de Ward de espín 2 no nulo y trazas de anomalía quiral no nulas.",
         "cli_command": "python skills/timegravity/t13/verify_t13_holonomy_soft.py --planted-defect"
       },
       "waits_on": "THEORY",
@@ -2555,9 +2555,9 @@
       "boundary_poke": {
         "title_en": "Flip sign of gravitational offset in GPS budget",
         "title_es": "Invertir el signo del término gravitacional en GPS",
-        "shallow_claim_en": "Velocity dilation alone accounts for satellite clock drift.",
-        "shallow_claim_es": "Solo la dilatación por velocidad explica la deriva de los relojes satelitales.",
-        "defect_kind": "missing GR redshift term",
+        "shallow_claim_en": "Height slows the satellite clock just as speed does, so both terms subtract.",
+        "shallow_claim_es": "La altura atrasa el reloj satelital igual que la velocidad, así que ambos términos restan.",
+        "defect_kind": "wrong-sign GR redshift term",
         "verifier_catches_en": "Flipping +45.7 us/day to -45.7 us/day drives the net offset to -52.9 us/day and fails the +38.4 us/day budget check.",
         "verifier_catches_es": "Invertir +45.7 us/día a -45.7 us/día lleva el neto a -52.9 us/día y falla la prueba frente a +38.4 us/día.",
         "cli_command": "python skills/timegravity/t02/verify_t02_gps_one_rate.py --planted-defect"
@@ -2682,7 +2682,7 @@
         "title_es": "Inyectar caída dependiente de la composición (eta = 1e-3)",
         "shallow_claim_en": "Two test bodies of different composition fall at different rates with Eötvös parameter eta = 1e-3.",
         "shallow_claim_es": "Dos cuerpos de prueba de distinta composición caerían a distinto ritmo con parámetro de Eötvös eta = 1e-3.",
-        "defect_kind": "equivalence-sign violation",
+        "defect_kind": "composition-dependent free fall",
         "verifier_catches_en": "Setting eta = 1e-3 separates the two released bodies by 4.9 mm after 1 s, failing the < 1e-12 m equivalence check.",
         "verifier_catches_es": "Fijar eta = 1e-3 separa los dos cuerpos 4.9 mm tras 1 s y falla la prueba de equivalencia (< 1e-12 m).",
         "cli_command": "python skills/timegravity/t03/verify_t03_poisson_equivalence.py --planted-defect"
@@ -2814,7 +2814,7 @@
         "shallow_claim_es": "El colapso DP sin parámetros coincide con detectores subterráneos silenciosos.",
         "defect_kind": "excluded parameter window",
         "verifier_catches_en": "Parameter-free R0 predicts ~1.4 × 10⁵ spontaneous photons vs 111-photon 95% bound; verifier rejects inverted bound orientation.",
-        "verifier_catches_es": "El R0 sin parámetros predice ~1.4 × 10⁵ fotones espontáneos frente a la cota de 111 fotones; el verificador rechaza invertir la cota.",
+        "verifier_catches_es": "El R0 sin parámetros predice ~1.4 × 10⁵ fotones espontáneos frente a la cota de 111 fotones al 95%; el verificador rechaza invertir la cota.",
         "cli_command": "python skills/timegravity/t06/verify_t06_collapse_bound.py --planted-defect"
       },
       "waits_on": "EXPERIMENT",
@@ -2877,7 +2877,7 @@
         "title_es": "Cortar el entrelazamiento de vacío en el horizonte",
         "shallow_claim_en": "A product vacuum across a causal horizon still yields a Planck thermal state on one wedge.",
         "shallow_claim_es": "Un vacío producto a través del horizonte aún produce un estado térmico de Planck en una cuña.",
-        "defect_kind": "inverted 1/M scaling",
+        "defect_kind": "severed cross-horizon entanglement",
         "verifier_catches_en": "Product state |0_L⟩ ⊗ |0_R⟩ collapses wedge entropy S(ρ_R) to 0 and fails the Planck spectrum check (deviation 0.082).",
         "verifier_catches_es": "El estado producto |0_L⟩ ⊗ |0_R⟩ colapsa la entropía S(ρ_R) a 0 y falla la prueba de Planck (desviación 0.082).",
         "cli_command": "python skills/timegravity/t08/verify_t08_horizon_thermodynamics.py --planted-defect"
@@ -2938,8 +2938,8 @@
       },
       "squeeze": null,
       "boundary_poke": {
-        "title_en": "Flip spin sign under the Kerr horizon radical",
-        "title_es": "Invertir el signo del espín bajo el radical de Kerr",
+        "title_en": "Flip the sign of χ² under the Kerr horizon radical",
+        "title_es": "Invertir el signo de χ² bajo el radical de Kerr",
         "shallow_claim_en": "Replacing √(1 − χ²) with √(1 + χ²) expands the horizon with spin instead of shrinking it.",
         "shallow_claim_es": "Reemplazar √(1 − χ²) por √(1 + χ²) agranda el horizonte con el espín en vez de encogerlo.",
         "defect_kind": "corrupted Kerr spin radical",
@@ -3311,7 +3311,7 @@
       "to": "p12",
       "edge_type": "BOUNDS",
       "note_en": "Thermodynamic uncertainty inequalities bound entropy production in stationary Markovian jump models juxtaposed with P.12's kinetic-to-continuum discussion.",
-      "note_es": "Las desigualdades de incertidumbre termodinámica acotan la producción de entropía en redes de saltos markovianos estacionarios contrapuestas con el puente cinético de P.12.",
+      "note_es": "Las desigualdades de incertidumbre termodinámica acotan la producción de entropía en redes de saltos markovianos estacionarios, yuxtapuestas con la discusión del paso cinético al continuo de P.12.",
       "citation_ref": "DOI 10.1103/PhysRevLett.114.158101"
     },
     {

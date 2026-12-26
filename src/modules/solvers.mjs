@@ -5053,7 +5053,7 @@ export function initPlateSolvers(scope = document) {
         const sup = (s) => s.replace(/[-0-9]/g, (c) => "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"["-0123456789".indexOf(c)]);
         const [mant, ex] = kn.toExponential(1).split("e");
         if (ratioOut) ratioOut.textContent = `O(Kn) = ${mant} × 10${sup(String(Number(ex)))} (MODEL SCALING)`;
-        if (statusOut) statusOut.textContent = safe ? "KERNEL CHECKS PASS (NOT A PROOF)" : "RAREFIED REGIME (Kn > 0.01): CONTINUUM LIMIT NOT REACHED";
+        if (statusOut) statusOut.textContent = safe ? "CONTINUUM REGIME (Kn ≤ 0.01; MODEL LABEL, NOT A PROOF)" : "RAREFIED REGIME (Kn > 0.01): CONTINUUM LIMIT NOT REACHED";
         return;
       }
       if (slug === "p13") {

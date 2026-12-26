@@ -63,7 +63,7 @@ PAGE: dict = {
     "next_title_en": "What sets the slope",
     "next_title_es": "Qué fija la pendiente",
     "next_built": False,
-    "prev_code": "T.00",
+    "prev_code": "T.02",
     "prev_title_en": "Everyone moves at one rate",
     "prev_title_es": "Todos avanzamos a un mismo ritmo",
     "ledger_ids": [PR, HKP, HKO, GPA, CHOU, BOTH, ZHENG, EIN, WILL],

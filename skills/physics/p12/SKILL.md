@@ -26,7 +26,7 @@ A plain-text companion to the essay at https://informatico.ai/physics/p12/ (`P.1
 - **Markovian TUR Product Q_TUR**: `2.3617 ≥ 2.0 (A = 1.5, fixed formula)`
 - **Hydrodynamic Convergence Error**: `O(Kn) = 1.0 × 10⁻⁴ (MODEL SCALING)`
 - **Chapman–Enskog Viscous σ_visc**: `6.20 × 10⁻⁴ W/(m³·K) > 0 (fixed text, not computed)`
-- **Hilbert's 6th + TUR Verdict**: `KERNEL CHECKS PASS (NOT A PROOF)`
+- **Hilbert's 6th + TUR Verdict**: `CONTINUUM REGIME (Kn ≤ 0.01; MODEL LABEL, NOT A PROOF)`
 
 ## What is and is not checked
 The reference values above are stated in the essay. No script in this repository recomputes them yet, so treat them as the essay's claims and check them against the primary source before relying on them.
@@ -36,4 +36,4 @@ The reference values above are stated in the essay. No script in this repository
 - What the essay compares against: Q_TUR = 2.3617 ≥ 2 (A = 1.5) · Kn = 10⁻⁴ ⇒ ||f_N − M_u||_L² ≤ C Kn · σ_visc = (2μ/T)S_ij S_ij > 0
 
 ## Recent research context
-- **Barato–Seifert Markovian TUR & Deng–Hani–Ma Kinetics Unite Microscopic Precision with Navier–Stokes Viscous Dissipation**: Synthesizing Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Q_TUR >= 2 for NESS Markovian jump networks with the Deng, Hani & Ma preprint (arXiv:2503.01800) and Golse & Saint-Raymond (DOI 10.1007/s00222-003-0316-5) is this folio's proposed bridge from mesoscopic fluctuations to continuum viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.
+- **Barato–Seifert Markovian TUR Beside Deng–Hani–Ma Kinetics: A Proposed Bridge from Microscopic Precision to Navier–Stokes Viscous Dissipation**: Synthesizing Barato & Seifert (2015, DOI 10.1103/PhysRevLett.114.158101) Q_TUR >= 2 for NESS Markovian jump networks with the Deng, Hani & Ma preprint (arXiv:2503.01800) and Golse & Saint-Raymond (DOI 10.1007/s00222-003-0316-5) is this folio's proposed bridge from mesoscopic fluctuations to continuum viscous entropy production sigma_visc = (2*mu/T) S_ij S_ij >= 0.

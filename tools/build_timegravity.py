@@ -245,6 +245,25 @@ PLATE_CAPTIONS = {
 }
 
 
+# The kernel each lead plate imports in timegravity/make_plates.py; None for the hub's hand-set curve.
+PLATE_KERNELS = {
+    "T.00": None,
+    "T.01": "timegravity_kernel",
+    "T.02": "timegravity_kernel",
+    "T.03": "timegravity_kernel",
+    "T.04": "timegravity_kernel_quantum",
+    "T.05": "timegravity_kernel_entangle",
+    "T.06": "timegravity_kernel_bounds",
+    "T.07": "timegravity_kernel_quantum",
+    "T.08": "timegravity_kernel_horizon",
+    "T.09": "timegravity_kernel_kerr",
+    "T.10": "timegravity_kernel_bounds",
+    "T.11": "timegravity_kernel_einselection",
+    "T.12": "timegravity_kernel_dark_clock",
+    "T.13": "timegravity_kernel_holonomy_soft",
+}
+
+
 def lead_figure(page: dict, rel_res: str, es: bool = False) -> str:
     slug = plate_slug(page)
     code = page["code"]
@@ -253,15 +272,26 @@ def lead_figure(page: dict, rel_res: str, es: bool = False) -> str:
     alt_es = f"Diagrama para {code}: {alt_body_es}. Dibujado por un script con los números de la página; sin texto ni fotografía."
     alt_txt = alt_es if es else alt_en
     fig_label = f"Diagrama principal de {code}" if es else f"Lead diagram for {code}"
-    cap_en = f"Plate {code}-V · {cap_en_body} Drawn by timegravity/make_plates.py from tools/timegravity_kernel.py."
-    cap_es = f"Lámina {code}-V · {cap_es_body} Dibujada por timegravity/make_plates.py desde tools/timegravity_kernel.py."
+    kernel = PLATE_KERNELS[code]
+    src_en = f" from tools/{kernel}.py" if kernel else ""
+    src_es = f" desde tools/{kernel}.py" if kernel else ""
+    about_en = "This plate is a deterministic drawing, not an AI-generated image and not a photograph."
+    about_es = "Esta lámina es un dibujo determinista, no una imagen generada por IA ni una fotografía."
+    if code == "T.01":
+        about_en += " The curve is the kernel's own trajectory."
+        about_es += " La curva es la trayectoria del propio núcleo."
+    if code in ("T.00", "T.01", "T.02", "T.04"):  # the plates with a shaded clock-rate column
+        about_en += " The shading exaggerates a clock-rate difference of about one part in 10^16 per meter so that it can be seen at all."
+        about_es += " El sombreado exagera una diferencia de ritmo de reloj de alrededor de una parte en 10^16 por metro para que se pueda ver."
+    cap_en = f"Plate {code}-V · {cap_en_body} Drawn by timegravity/make_plates.py{src_en}."
+    cap_es = f"Lámina {code}-V · {cap_es_body} Dibujada por timegravity/make_plates.py{src_es}."
     return f"""    <figure class="tp-editorial-figure" data-lead-figure role="group" aria-label="{a(fig_label)}">
       <img class="tp-editorial-img" src="{rel_res}/plates/{slug}.png?v={png_sha8(slug)}" width="1200" height="630" alt="{a(alt_txt)}" loading="eager" fetchpriority="high" decoding="async">
       <figcaption class="tp-editorial-caption">
         {bi("span", cap_en, cap_es)}
         <details class="tp-plate-provenance-details">
           <summary class="tp-plate-provenance-summary" data-en="About this illustration" data-es="Sobre esta ilustración">About this illustration</summary>
-          {bi("span", "This plate is a deterministic drawing, not an AI-generated image and not a photograph. The curve is the kernel's own trajectory; the shading exaggerates a clock-rate difference of about one part in 10^16 per metre so that it can be seen at all.", "Esta lámina es un dibujo determinista, no una imagen generada por IA ni una fotografía. La curva es la trayectoria del propio núcleo; el sombreado exagera una diferencia de ritmo de reloj de alrededor de una parte en 10^16 por metro para que se pueda ver.", "tp-drawn-note")}
+          {bi("span", about_en, about_es, "tp-drawn-note")}
         </details>
       </figcaption>
     </figure>"""
@@ -1385,7 +1415,7 @@ def dark_clock_instrument(page: dict) -> str:
         </div>
         <div class="tp-control-group">
           <label for="tg-ratio-t12"><span data-en="Impact-parameter ratio b₂ / b₁" data-es="Razón de parámetros de impacto b₂ / b₁">Impact-parameter ratio b₂ / b₁</span> <span data-tg-read="ratio">1001.0</span></label>
-          <input id="tg-ratio-t12" data-tg-ratio-input type="range" min="1.5" max="1001.0" step="10.0" value="1001.0" aria-describedby="tg-status-t12">
+          <input id="tg-ratio-t12" data-tg-ratio-input type="range" min="1.5" max="1001.0" step="0.5" value="1001.0" aria-describedby="tg-status-t12">
         </div>
         <div class="tg-btn-row" role="group" aria-label="Knockout and planted defect">
           <button type="button" class="tp-step-btn tp-knockout-btn" data-tg-knockout aria-pressed="false" data-en="⚡ Knockout · equal impact parameters b₂ = b₁ (common-mode Φ, Δτ = 0)" data-es="⚡ Apagado · parámetros de impacto iguales b₂ = b₁ (Φ común, Δτ = 0)">⚡ Knockout · equal impact parameters b₂ = b₁ (common-mode Φ, Δτ = 0)</button>
@@ -2189,7 +2219,7 @@ def sigma_ladder(page: dict) -> str:
     xw0, xw1 = xs(schut["hybrid_sigma_c_m"]), xs(SIGMA_ESTIMATE_M)
     parts.append(f'<rect x="{xw0:.1f}" y="{axis_y - 18}" width="{xw1 - xw0:.1f}" height="8" rx="2" fill="var(--tp-prussian)" opacity="0.3" stroke="var(--tp-prussian)" stroke-width="1" stroke-dasharray="3 2"/>')
     w_en = ("T.05 window: hybrid model at 21 µm-gap benchmark of the 2024", f"side-by-side geometry, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPOSED, model-specific)")
-    w_es = ("Ventana T.05: modelo híbrido en referencia a 21 µm de la propuesta", f"lado a lado de 2024, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPUESTO, específico del modelo)")
+    w_es = ("Ventana T.05: modelo híbrido, referencia de 21 µm de la propuesta", f"lado a lado de 2024, {schut['hybrid_sigma_c_m'] * 1e6:.1f}–{SIGMA_ESTIMATE_M * 1e6:.0f} µm (PROPUESTO, específico del modelo)")
     for i, (en_line, es_line) in enumerate(zip(w_en, w_es)):
         parts.append(f'<text x="{xw0 - 8:.1f}" y="{axis_y - 28 + 10 * i}" text-anchor="end" font-size="7.8" font-weight="700" fill="var(--tp-prussian)" data-en="{a(en_line)}" data-es="{a(es_line)}">{t(en_line)}</text>')
     # the bounds and the natural cut-off, labels staggered
@@ -3333,8 +3363,8 @@ HUMANS_DATA: dict[str, dict] = {
             },
             {
                 "icon": "horn-antenna",
-                "era_en": "1965 & 1996 · Holmdel, New Jersey & NASA Goddard",
-                "era_es": "1965 y 1996 · Holmdel, Nueva Jersey y NASA Goddard",
+                "era_en": "1965 & 1994–1996 · Holmdel, New Jersey & NASA Goddard",
+                "era_es": "1965 y 1994–1996 · Holmdel, Nueva Jersey y NASA Goddard",
                 "names_en": "Arno A. Penzias & Robert W. Wilson · John C. Mather, Dale J. Fixsen & the COBE FIRAS Team",
                 "names_es": "Arno A. Penzias y Robert W. Wilson · John C. Mather, Dale J. Fixsen y el Equipo COBE FIRAS",
                 "place_en": "Bell Labs Crawford Hill Horn Antenna & Cosmic Background Explorer",
@@ -3576,7 +3606,7 @@ HUMANS_DATA: dict[str, dict] = {
                 "place_en": "Sanford Underground Research Facility (SURF), Gran Sasso & Quantum-Sensor Arrays",
                 "place_es": "Laboratorio Subterráneo de Sanford (SURF), Gran Sasso y arreglos de sensores cuánticos",
                 "story_en": "One mile underground in South Dakota, the LUX-ZEPLIN Collaboration pushed spin-independent WIMP–nucleon cross sections down to 9.2 × 10⁻⁴⁸ cm² at 36 GeV/c² in 2023 without a positive recoil signal. To reach hypothetical dark sectors that have zero non-gravitational couplings at all, Daniel Carney, Sohitri Ghosh, Gordan Krnjaic, and Jacob Taylor proposed in 2020 using arrays of quantum-limited mechanical impulse sensors to detect passing Planck-scale dark matter purely through its Newtonian gravitational impulse.",
-                "story_es": "A una milla bajo tierra en Dakota del Sur, la colaboración LUX-ZEPLIN llevó las secciones eficaces espín-independientes WIMP–nucleón hasta 9.2 × 10⁻⁴⁸ cm² a 36 GeV/c² en 2023 sin señal de retroceso. Para alcanzar sectores oscuros hipotéticos con acoplamiento no gravitatorio nulo, Daniel Carney, Sohitri Ghosh, Gordan Krnjaic y Jacob Taylor propusieron en 2020 usar arreglos de sensores mecánicos de impulso limitados cuánticamente para detectar materia oscura a escala de Planck puramente por su impulso gravitatorio newtoniano.",
+                "story_es": "A una milla bajo tierra en Dakota del Sur, la colaboración LUX-ZEPLIN llevó las secciones eficaces WIMP–nucleón independientes del espín hasta 9.2 × 10⁻⁴⁸ cm² a 36 GeV/c² en 2023 sin señal de retroceso. Para alcanzar sectores oscuros hipotéticos con acoplamiento no gravitatorio nulo, Daniel Carney, Sohitri Ghosh, Gordan Krnjaic y Jacob Taylor propusieron en 2020 usar arreglos de sensores mecánicos de impulso limitados cuánticamente para detectar materia oscura a escala de Planck puramente por su impulso gravitatorio newtoniano.",
                 "spec_en": "LZ 9.2 × 10⁻⁴⁸ cm² (BOUND) & pure-gravity sensor proposals (PROPOSED)",
                 "spec_es": "LZ 9.2 × 10⁻⁴⁸ cm² (COTA) y propuestas puramente gravitatorias (PROPUESTO)",
                 "doi": "10.1103/PhysRevLett.131.041002",
