@@ -25,7 +25,7 @@ import build_longform_folios as B  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
-from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META, has_cards  # noqa: E402
 
 RESEARCH = ROOT / "src"
 PLATES_DIR = RESEARCH / "plates"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Law 25: Cognitive-Science Learning Architecture metadata for remaining Informatico.ai tracks:
   - Time & Gravity (T.01-T.13, 13 folios)
-  - Cross-Scale Essays (16 essays)
+  - Cross-Scale Essays (23 essays)
   - Toolchain Methodology Guides (proof-observatory, ai-loop)
 
 All Spanish (`*_es`) prompts strictly use natural Mexico City `tú`-form Spanish (`es-MX`).
@@ -41,103 +41,51 @@ def _mk(
     }
 
 
-def _simple_entry(slug: str, fid: str, title_en: str, title_es: str, core_en: str, core_es: str, key_sym: str) -> dict:
-    return _mk(
-        slug,
-        fid,
-        f"Before exploring {title_en}, what drives the main change when you drag the control?",
-        f"Antes de explorar {title_es}, ¿qué impulsa el cambio principal cuando mueves el control?",
-        ("Nothing changes until you reload the page.", "Nada cambia hasta que recargues la página."),
-        (core_en, core_es),
-        ("All variables stay frozen at zero.", "Todas las variables se quedan congeladas en cero."),
-        f"In {fid}, adjusting the primary parameter shifts the balance directly according to {key_sym}.",
-        f"En {fid}, ajustar el parámetro principal mueve el balance directamente según {key_sym}.",
-        [
-            (key_sym, "Core Quantity", "Cantidad Clave", f"The central quantity tracked in {fid}.", f"La cantidad central que rastreas en {fid}."),
-            ("Δ", "Regime Shift", "Cambio de Régimen", "Threshold where qualitative behavior flips.", "Umbral donde cambia el comportamiento cualitativo."),
-            ("T0/T1", "Evidence Tier", "Nivel de Evidencia", "Distinguishes measured facts from derived models.", "Distingue hechos medidos de modelos derivados."),
-            ("FAIL", "Boundary Knockout", "Prueba de Límite", "Verifies that violating a key assumption triggers failure.", "Verifica que romper un supuesto clave dispare una falla."),
-        ],
-        (f"Reading {fid} Step by Step", f"Leyendo {fid} Paso a Paso"),
-        (f"Start at the default operating point and note {key_sym}.", f"Empieza en el punto base y anota el valor de {key_sym}."),
-        ("Push the slider across the regime boundary and compare both readouts.", "Mueve el deslizador al otro lado del umbral y compara ambos valores."),
-        ("What should you check first when a model claim looks surprising?", "¿Qué conviene revisar primero cuando una afirmación del modelo sorprende?"),
-        ("Whether the input sits inside the valid regime and passes its boundary test.", "Si la entrada cae dentro del régimen válido y pasa su prueba de límite."),
-        ("Only the visual color of the button.", "Solo el color del botón."),
-        ("Skip straight to the conclusion without testing.", "Saltar directo a la conclusión sin probar."),
-        ("Checking the regime boundary and boundary knockout separates real signal from extrapolation.", "Revisar el umbral y la prueba de límite separa señal real de extrapolación."),
-        (
-            f"What happens if you ignore the validity boundary in {fid}?",
-            f"¿Qué pasa si ignoras el límite de validez en {fid}?",
-            "The approximation can fail or invert sign.",
-            "La aproximación puede fallar o invertir su signo.",
-            "The math stays identical everywhere.",
-            "La matemática sigue idéntica en todas partes.",
-            "Errors automatically cancel to zero.",
-            "Los errores se cancelan solos a cero.",
-            "Every model has an explicit regime where its assumptions hold.",
-            "Todo modelo tiene un régimen explícito donde sus supuestos se cumplen.",
-        ),
-        (
-            "Why compare a baseline case with a planted-defect case?",
-            "¿Por qué comparar un caso base con un defecto plantado?",
-            "To double the page length.",
-            "Para duplicar el largo de la página.",
-            "To confirm the checker can actually fail when an assumption breaks.",
-            "Para confirmar que el verificador sí falla cuando se rompe un supuesto.",
-            "Because baseline numbers never change.",
-            "Porque los números base nunca cambian.",
-            "A verifier that always passes cannot catch real errors.",
-            "Un verificador que siempre pasa no puede detectar errores reales.",
-        ),
-    )
-
-
-_SPECS: list[tuple[str, str, str, str, str, str, str]] = [
+# Pages with no quiz, glossary or worked example of their own. They used to get a stock card ("what drives the main
+# change when you drag the control?", with joke wrong answers) and a glossary that defined nothing. They now carry only
+# the slug, so the builders print the reading-mode switch and no cards. To give a page cards, write its own with _mk().
+NO_OWN_CARDS: tuple[str, ...] = (
     # Time & Gravity (13)
-    ("t01", "T.01", "clock-rate slope", "la pendiente del reloj", "Slower lower clocks bend free-fall trajectories downward at g.", "Los relojes más lentos abajo curvan la caída libre hacia abajo a g.", "g = 9.81 m/s²"),
-    ("t02", "T.02", "GPS clock balance", "el balance GPS", "Height speeds satellite clocks up while orbital speed slows them down (net +38.4 μs/day).", "La altura adelanta el reloj satelital mientras la velocidad lo atrasa (neto +38.4 μs/día).", "+38.4 μs/d"),
-    ("t03", "T.03", "Poisson potential well", "el pozo de Poisson", "More central mass deepens the 1/r potential well and steepens the time slope.", "Más masa central hunde el pozo 1/r y empina la pendiente del tiempo.", "∇²Φ = 4πGρ"),
-    ("t04", "T.04", "clock interferometer", "el interferómetro de relojes", "Differential proper time across height Δh modulates fringe visibility.", "El desfase de tiempo propio por la altura Δh modula la visibilidad.", "V = |cos(Δφ/2)|"),
-    ("t05", "T.05", "BMV entanglement phase", "la fase BMV", "Bringing superposed masses closer raises the gravitational phase φ.", "Acercar las masas en superposición eleva la fase gravitacional φ.", "Δφ = Gm²t/ħd"),
-    ("t06", "T.06", "Diósi–Penrose collapse bound", "la cota Diósi–Penrose", "Smaller smearing radius R₀ raises predicted heating past underground bounds.", "Un radio R₀ más pequeño sube el calentamiento por encima de la cota.", "R₀"),
-    ("t07", "T.07", "Page–Wootters clock", "el reloj Page–Wootters", "Conditioning on an internal clock hand slices a timeless state into evolution.", "Condicionar en una manecilla interna extrae una historia de un estado estático.", "Ĥ|Ψ⟩ = 0"),
-    ("t08", "T.08", "Hawking temperature", "la temperatura de Hawking", "Growing black hole mass cools the horizon as T ∝ 1/M.", "Aumentar la masa enfría el horizonte según T ∝ 1/M.", "T_H ∝ 1/M"),
-    ("t09", "T.09", "Kerr ringdown", "el eco de Kerr", "Higher spin a/M lowers damping so the ringdown chime lingers longer.", "Mayor giro a/M baja el amortiguamiento y prolonga el eco.", "a/M"),
-    ("t10", "T.10", "Page curve", "la curva de Page", "Unitary entanglement entropy turns downward halfway through evaporation.", "La entropía unitaria gira hacia abajo a mitad de la evaporación.", "S(t)"),
-    ("t11", "T.11", "einselection", "la einselección", "Environment coupling suppresses off-diagonal interference before pointer states.", "El entorno apaga la interferencia fuera de la diagonal antes que los estados clásicos.", "ρ_ij"),
-    ("t12", "T.12", "two-clock correlation", "la correlación entre dos relojes", "A shared passing potential leaves a correlated drift across both clocks.", "Un potencial compartido deja una deriva correlacionada en ambos relojes.", "r(τ)"),
-    ("t13", "T.13", "gravitational memory", "la memoria gravitacional", "A passing wave burst leaves a permanent tiny stretch offset behind.", "Un pulso de onda deja un pequeño estiramiento permanente atrás.", "Δh_mem"),
-    # Cross-Scale Essays (16)
-    ("barriers-pores-clocks", "ES.03", "barriers, pores & clocks", "barreras, poros y relojes", "Shrinking pore radius cuts Poiseuille flow as r⁴ while slowing diffusive transit.", "Reducir el radio del poro corta el flujo como r⁴ y frena el cruce.", "Q ∝ r⁴"),
-    ("coupled-constraints-formal-proof", "ES.06", "coupled constraints", "restricciones acopladas", "Tightening two coupled bounds narrows the shared feasible window until empty.", "Apretar dos cotas acopladas estrecha la ventana compartida hasta cerrarla.", "A ∩ B"),
-    ("cycle-affinity-tur-gates", "ES.12", "cycle affinity", "afinidad de ciclo", "Stronger thermodynamic drive buys directionality at higher dissipation cost.", "Mayor empuje termodinámico compra direccionalidad a mayor costo.", "A = Δμ/kT"),
-    ("damping-paradox-resonance-sieve", "ES.16", "damping paradox", "paradoja del amortiguamiento", "Higher damping shrinks resonance but raises vibration above √2 frequency ratio.", "Más fricción baja la resonancia pero sube la vibración sobre √2.", "r = √2"),
-    ("derived-not-measured", "ES.02", "derived vs. measured", "derivado vs. medido", "Machine-precision arithmetic still carries the full error bar of its input data.", "La aritmética exacta conserva intacta la barra de error del dato medido.", "σ_out"),
-    ("diffusive-lag-penetration-sieve", "ES.15", "diffusive lag", "retardo difusivo", "Doubling slab thickness doubles resistance but quadruples arrival lag (∝ L²).", "Duplicar el espesor duplica la resistencia pero cuadruplica el retardo (∝ L²).", "τ ∝ L²/D"),
-    ("embedding-winding-steric-sieve", "ES.13", "steric clearance", "holgura estérica", "A watertight mesh can still self-intersect without breaking Euler's count.", "Una malla hermética puede auto-intersecarse sin romper la cuenta de Euler.", "d_clear"),
-    ("four-gate-operator-sieve", "ES.10", "four-gate sieve", "criba de cuatro compuertas", "Independent physical gates multiply down to a narrow surviving parameter band.", "Las compuertas independientes multiplican su filtro hacia una banda estrecha.", "∏ p_i"),
-    ("islands-blinders-conditional-survival", "ES.05", "conditional survival", "supervivencia condicional", "Filtering rules bend entropy curves differently from unchecked growth.", "Las reglas de filtrado curvan la entropía de forma distinta al crecimiento libre.", "S_cond"),
-    ("loophole-free-parallel-horizon", "ES.07", "parallel horizon", "horizonte paralelo", "Lowering bath noise opens a clear detection window below the signal threshold.", "Bajar el ruido térmico abre una ventana clara bajo el umbral de señal.", "SNR"),
-    ("mesoscopic-floor", "ES.01", "mesoscopic floor", "piso mesoscópico", "Particle size tips the balance between thermal kicks and gravitational energy.", "El tamaño inclina la balanza entre agitación térmica y gravedad.", "k_B T"),
-    ("multipartite-witnesses-active-clocks", "ES.09", "multipartite witnesses", "testigos multipartitos", "Witness fidelity must clear the classical separability ceiling to flag entanglement.", "La fidelidad debe superar el techo clásico para señalar entrelazamiento.", "W < 0"),
-    ("porosity-throat-conductance-sieve", "ES.14", "bottleneck throats", "gargantas cuello de botella", "Pinching one series throat throttles total flow while average porosity stays high.", "Apretar una sola garganta frena el flujo aunque la porosidad media siga alta.", "G_net"),
-    ("schur-complements-nuisance-identifiability", "ES.08", "nuisance identifiability", "identificabilidad", "Differencing eliminates shared baseline drift and recovers the true slope.", "Diferenciar cancela la deriva compartida y recupera la pendiente real.", "S/N"),
-    ("seven-gate-crown-sieve", "ES.11", "seven-gate sieve", "criba de siete compuertas", "Stacking seven consistency gates shrinks the surviving fraction exponentially.", "Encadenar siete compuertas reduce la fracción viable exponencialmente.", "p⁷"),
-    ("tensegrity-microcausality-zero-modes", "ES.04", "zero modes & rigidity", "modos cero y rigidez", "Adding struts removes floppy zero modes until the frame locks rigid.", "Añadir barras elimina modos libres hasta volver rígido el marco.", "N_0"),
-    ("impedance-quarter-wave-bragg-sieve", "ES.17", "quarter-wave & Bragg sieve", "cuarto de onda y criba de Bragg", "Geometric-mean quarter-wave layers cancel reflection while periodic bilayers open a Bragg stop band.", "Una capa de cuarto de onda en media geométrica anula el reflejo y las bicapas periódicas abren una banda prohibida.", "Z_m = √(Z₁Z₂)"),
-    ("how-to-trust-this", "ES.18", "provenance DAG & planted-defect gates", "grafo de procedencia y compuertas", "Separate pure Lean 4 kernel proofs from biophysical sweeps and verify every cinema layer with fail-closed planted defects.", "Separa pruebas puras en Lean 4 de barridos biofísicos y verifica cada capa fílmica con defectos sembrados.", "AND=0"),
-    ("buckling-imperfection-snap-through-sieve", "ES.19", "buckling, Koiter knockdown & snap-through", "pandeo, abatimiento de Koiter y chasquido", "Doubling length quarters Euler load, tiny flaws slash subcritical shell capacity by fractional powers, and shallow arches snap with 3/4 energy release.", "Duplicar el largo reduce la carga de Euler a 1/4, fallas mínimas abaten cascarones subcríticos y los arcos someros saltan liberando 3/4 de energía.", "ΔΠ = 3/4"),
-    ("fracture-size-effect-fatigue-sieve", "ES.23", "fracture size effect & Paris fatigue", "efecto de escala de fractura y fatiga", "A 4:1 notch multiplies uniaxial stress 9x, Bažant Type-2 scaling drops strength to 1/√2 at D = D₀, and +25% load cuts m = 4 fatigue life by 59%.", "Una muesca 4:1 multiplica el esfuerzo 9 veces, Bažant Tipo 2 baja la resistencia a 1/√2 en D = D₀ y +25% de carga quita 59% de vida en m = 4.", "1/√(1+β)"),
-    # Toolchain Guides (2)
-    ("proof-observatory", "G.01", "Lean 4 kernel gate", "compuerta del núcleo Lean 4", "Planting a sorryAx gap or custom axiom causes the tiny kernel to veto the proof.", "Plantar sorryAx o un axioma extra hace que el núcleo rechace la prueba.", "sorryAx"),
-    ("ai-loop", "G.02", "AI loop gates", "compuertas del ciclo de IA", "Combining blind diff review with deterministic Python checks cuts defect escape sharply.", "Combinar revisión ciega con pruebas deterministas reduce la fuga de defectos.", "PASS/FAIL"),
-]
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12",
+    "t13",
+    # Cross-Scale Essays (20)
+    "barriers-pores-clocks",
+    "coupled-constraints-formal-proof",
+    "cycle-affinity-tur-gates",
+    "damping-paradox-resonance-sieve",
+    "derived-not-measured",
+    "diffusive-lag-penetration-sieve",
+    "embedding-winding-steric-sieve",
+    "four-gate-operator-sieve",
+    "islands-blinders-conditional-survival",
+    "loophole-free-parallel-horizon",
+    "mesoscopic-floor",
+    "multipartite-witnesses-active-clocks",
+    "porosity-throat-conductance-sieve",
+    "schur-complements-nuisance-identifiability",
+    "seven-gate-crown-sieve",
+    "tensegrity-microcausality-zero-modes",
+    "impedance-quarter-wave-bragg-sieve",
+    "how-to-trust-this",
+    "buckling-imperfection-snap-through-sieve",
+    "fracture-size-effect-fatigue-sieve",
+    # Toolchain guides (2)
+    "proof-observatory",
+    "ai-loop",
+)
 
-LEARNING_TOOLS_REMAINING: dict[str, dict] = {
-    slug: _simple_entry(slug, fid, ten, tes, cen, ces, sym)
-    for slug, fid, ten, tes, cen, ces, sym in _SPECS
-}
+LEARNING_TOOLS_REMAINING: dict[str, dict] = {slug: {"slug": slug} for slug in NO_OWN_CARDS}
 
 LEARNING_TOOLS_REMAINING["bigger-cooler-cools-less"] = _mk(
     "bigger-cooler-cools-less",

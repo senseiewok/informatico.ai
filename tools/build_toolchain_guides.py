@@ -22,7 +22,7 @@ import build_longform_folios as B  # noqa: E402
 from folios.plate_alts import PLATE_ALTS  # noqa: E402
 import json
 from folios.playgrounds_toolchain_meta import TOOLCHAIN_PLAYGROUNDS_META  # noqa: E402
-from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META, has_cards  # noqa: E402
 
 GUIDE_DATE_PUBLISHED = "2026-11-22"
 GUIDE_DATE_MODIFIED = "2026-11-22"

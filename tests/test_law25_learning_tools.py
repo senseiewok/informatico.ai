@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
+from folios.learning_tools_remaining import NO_OWN_CARDS  # noqa: E402
 from folio_puzzles_data import FOLIO_PUZZLES  # noqa: E402
 
 def _slug_to_rel(slug: str) -> str | None:
@@ -83,6 +84,9 @@ class Law25LearningToolsTests(unittest.TestCase):
         for slug in sorted(LAW25_PILOT_SLUGS):
             entry = LEARNING_TOOLS_META[slug]
             self.assertEqual(entry["slug"], slug)
+            if slug in NO_OWN_CARDS:  # stock cards were removed; these pages carry only the reading-mode switch
+                self.assertEqual(entry, {"slug": slug})
+                continue
             poe = entry["poe"]
             self.assertEqual(len(poe["choices"]), 3)
             self.assertEqual(sum(1 for c in poe["choices"] if c["correct"]), 1)

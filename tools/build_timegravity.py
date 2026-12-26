@@ -33,7 +33,7 @@ from folios.timegravity import (  # noqa: E402
 )
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_timegravity_meta import TIMEGRAVITY_PLAYGROUNDS_META  # noqa: E402
-from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META  # noqa: E402
+from folios.learning_tools_meta import LAW25_PILOT_SLUGS, LEARNING_TOOLS_META, has_cards  # noqa: E402
 from timegravity_kernel import (  # noqa: E402
     A_GPS, G0, G_NEWTON, GM_EARTH, R_EARTH, fall_two_bodies, gps_position_error_per_day_m, gps_schwarzschild_net, gps_terms,
     gps_uncertainty_budget, integrate, light_clock_dilation, poisson_radial,

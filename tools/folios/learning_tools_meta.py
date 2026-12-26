@@ -146,3 +146,8 @@ LEARNING_TOOLS_META.update(LEARNING_TOOLS_BOUNTIES_TOOLBOX)
 LEARNING_TOOLS_META.update(LEARNING_TOOLS_REMAINING)
 
 LAW25_PILOT_SLUGS: frozenset[str] = frozenset(LEARNING_TOOLS_META.keys())
+
+
+def has_cards(slug: str) -> bool:
+    """True when the page has a prediction card, glossary, checks and worked example written for it."""
+    return "poe" in LEARNING_TOOLS_META.get(slug, {})
