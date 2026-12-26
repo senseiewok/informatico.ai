@@ -2859,7 +2859,7 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
     _x_count = len(TOOLCHAIN_FOLIOS)
     _x_span = f"{TOOLCHAIN_FOLIOS[0]['folio_id']}–{TOOLCHAIN_FOLIOS[-1]['folio_id']}" if TOOLCHAIN_FOLIOS else "X.01–X.08"
     _es_count = len(CROSS_SCALE_ESSAYS)
-    _es_span = f"{CROSS_SCALE_ESSAYS[0]['code']}–{CROSS_SCALE_ESSAYS[-1]['code']}" if CROSS_SCALE_ESSAYS else "ES.01–ES.23"
+    _es_span = f"{CROSS_SCALE_ESSAYS[0]['code']}–{CROSS_SCALE_ESSAYS[-1]['code']}" if CROSS_SCALE_ESSAYS else "ES.01–ES.24"
     return f"""  <dialog id="tp-contents" class="tp-contents" aria-labelledby="tp-contents-title">
     <div class="tp-contents-inner">
       <div class="tp-contents-head">
@@ -7912,7 +7912,7 @@ def render_llms_txt(catalog: dict) -> str:
             lines.append(f"- [Step {step_no} · {tg['code']} {tg['seo'][0]}]({page_url('timegravity/' + tg['slug'] + '/')}): {tg['seo'][1]}")
     lines.append("")
     from folios.essays import ESSAYS as CROSS_SCALE_ESSAYS  # noqa: E402
-    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.23)")
+    lines.append("## Cross-Scale Featured Essays · Clocks, Stone, and Living Matter (ES.01–ES.24)")
     lines.append("")
     lines.append(f"- [Cross-Scale Essays]({page_url('essays/')}): {PILLAR_SEO['essays'][1]}")
     for es_doc in CROSS_SCALE_ESSAYS:

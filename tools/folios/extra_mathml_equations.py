@@ -9,6 +9,16 @@ horizontal clipping on 375x812 mobile viewports, with zero negative-space ``\\!`
 from __future__ import annotations
 
 EXTRA_EQUATIONS: dict[str, str] = {
+    # ES.24 capillary-wicking-kelvin-hysteresis-sieve
+    "ΔP = 2 γ cos θ / r ,    h_eq = 2 γ cos θ / (ρ g r) ,    ΔP_bubble = 4 γ / r": (
+        r"\Delta P = \frac{2\gamma\cos\theta}{r}, \quad h_{\mathrm{eq}} = \frac{2\gamma\cos\theta}{\rho g r}, \\ \Delta P_{\mathrm{bubble}} = \frac{4\gamma}{r}"
+    ),
+    "L(t)² = (γ r cos θ / (2 η)) t ,    τ(u) = −u − ln(1 − u) ,    t_g = 16 η γ cos θ / (ρ² g² r³)": (
+        r"L(t)^2 = \frac{\gamma r \cos\theta}{2\eta}\,t, \quad \tau(u) = -u - \ln(1 - u), \\ t_g = \frac{16\eta\gamma\cos\theta}{\rho^2 g^2 r^3}"
+    ),
+    "RH_cond = exp(−r_K / (2 r)) ,    RH_evap = exp(−r_K / r) = RH_cond² ,    RH_cond − RH_cond² = 1/4 − (RH_cond − 1/2)²": (
+        r"\mathrm{RH}_{\mathrm{cond}} = \exp\left(-\frac{r_K}{2 r}\right), \quad \mathrm{RH}_{\mathrm{evap}} = \exp\left(-\frac{r_K}{r}\right) = \mathrm{RH}_{\mathrm{cond}}^2, \\ \mathrm{RH}_{\mathrm{cond}} - \mathrm{RH}_{\mathrm{cond}}^2 = \frac{1}{4} - \left(\mathrm{RH}_{\mathrm{cond}} - \frac{1}{2}\right)^2"
+    ),
     # ES.22 air-pressure-rises-as-you-climb
     "p = p₀ (1 − L h / T)^n": (
         r"p=p_0\left(1-\frac{L\,h}{T}\right)^{n}"

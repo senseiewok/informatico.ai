@@ -7293,6 +7293,9 @@
     overflow-wrap: break-word;
     word-break: normal;
   }
+  .tp-essay-sources cite {
+    font-style: normal;
+  }
   /* Sources: four columns do not fit a phone, so each source becomes a short stack */
   @media (max-width: 720px) {
     .tp-essay-table-wrap table.tp-essay-sources :is(tbody, tr, th, td) {

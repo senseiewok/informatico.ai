@@ -623,6 +623,14 @@
     "title": "Matrix analysis of statically and kinematically indeterminate frameworks",
     "year": 1986
   },
+  "doi:10.1016/0021-9797(72)90228-7": {
+    "fetched": "2026-12-26",
+    "first_author": "Everett",
+    "found": true,
+    "journal": "Journal of Colloid and Interface Science",
+    "title": "Model studies of capillary condensation. I. Cylindrical pore model with zero contact angle",
+    "year": 1972
+  },
   "doi:10.1016/0032-0633(95)00107-7": {
     "fetched": "2026-12-24",
     "first_author": "Acton",
@@ -1071,6 +1079,14 @@
     "title": "ETD001: A novel inhaled ENaC blocker with an extended duration of action in vivo",
     "year": 2025
   },
+  "doi:10.1016/j.jcis.2008.01.009": {
+    "fetched": "2026-12-26",
+    "first_author": "Fries",
+    "found": true,
+    "journal": "Journal of Colloid and Interface Science",
+    "title": "An analytic solution of capillary rise restrained by gravity",
+    "year": 2008
+  },
   "doi:10.1016/j.jcp.2018.10.045": {
     "fetched": "2026-11-24",
     "first_author": "Raissi",
@@ -1303,6 +1319,14 @@
     "title": "Open Catalyst 2020 (OC20) Dataset and Community Challenges",
     "year": 2021
   },
+  "doi:10.1021/ja01269a058": {
+    "fetched": "2026-12-26",
+    "first_author": "Cohan",
+    "found": true,
+    "journal": "Journal of the American Chemical Society",
+    "title": "Sorption Hysteresis and the Vapor Pressure of Concave Surfaces",
+    "year": 1938
+  },
   "doi:10.1021/ma00010a043": {
     "fetched": "2026-12-26",
     "first_author": "Pincus",
@@ -1390,6 +1414,14 @@
     "journal": "Water Resources Research",
     "title": "Validity of Cubic Law for fluid flow in a deformable rock fracture",
     "year": 1980
+  },
+  "doi:10.1038/290575a0": {
+    "fetched": "2026-12-26",
+    "first_author": "Fisher",
+    "found": true,
+    "journal": "Nature",
+    "title": "The Kelvin equation and the capillary condensation of water",
+    "year": 1981
   },
   "doi:10.1038/37745": {
     "fetched": "2026-11-24",
@@ -1598,6 +1630,14 @@
     "journal": "Nature",
     "title": "Observation of thermal Hawking radiation and its temperature in an analogue black hole",
     "year": 2019
+  },
+  "doi:10.1038/s41586-020-2978-1": {
+    "fetched": "2026-12-26",
+    "first_author": "Yang",
+    "found": true,
+    "journal": "Nature",
+    "title": "Capillary condensation under atomic-scale confinement",
+    "year": 2020
   },
   "doi:10.1038/s41586-021-03250-7": {
     "fetched": "2026-11-09",
@@ -2223,6 +2263,14 @@
     "title": "LVIII. <i>The limits of economy of material in frame-structures</i>",
     "year": 1904
   },
+  "doi:10.1080/14786442308634144": {
+    "fetched": "2026-12-26",
+    "first_author": "Bosanquet",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "LV. On the flow of liquids into capillary tubes",
+    "year": 1923
+  },
   "doi:10.1080/14786445408647437": {
     "fetched": "2026-12-23",
     "first_author": "Thomson",
@@ -2238,6 +2286,14 @@
     "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
     "title": "XLV. <i>On reciprocal figures and diagrams of forces</i>",
     "year": 1864
+  },
+  "doi:10.1080/14786447108640606": {
+    "fetched": "2026-12-26",
+    "first_author": "Thomson",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "LX. On the equilibrium of vapour at a curved surface of liquid",
+    "year": 1871
   },
   "doi:10.1080/14786448208628425": {
     "fetched": "2026-11-28",
@@ -2510,6 +2566,14 @@
     "journal": "Philosophical Transactions of the Royal Society of London. Series A, Containing Papers of a Mathematical or Physical Character",
     "title": "VI. The phenomena of rupture and flow in solids",
     "year": 1921
+  },
+  "doi:10.1098/rstl.1805.0005": {
+    "fetched": "2026-12-26",
+    "first_author": "Young",
+    "found": true,
+    "journal": "Philosophical Transactions of the Royal Society of London",
+    "title": "III. An essay on the cohesion of fluids",
+    "year": 1805
   },
   "doi:10.1103/2jm3-4976": {
     "fetched": "2026-11-09",
@@ -3263,6 +3327,14 @@
     "title": "Transport phenomena in nanofluidics",
     "year": 2008
   },
+  "doi:10.1104/pp.88.3.581": {
+    "fetched": "2026-12-26",
+    "first_author": "Sperry",
+    "found": true,
+    "journal": "Plant Physiology",
+    "title": "Mechanism of Water Stress-Induced Xylem Embolism",
+    "year": 1988
+  },
   "doi:10.1109/focs57990.2023.00059": {
     "fetched": "2026-11-24",
     "first_author": "Kelley",
@@ -3366,6 +3438,14 @@
     "journal": "Journal of the American Ceramic Society",
     "title": "Penetration of Chloride Ions into Cement Pastes and Concretes",
     "year": 1972
+  },
+  "doi:10.1111/j.1469-8137.2007.02317.x": {
+    "fetched": "2026-12-26",
+    "first_author": "Choat",
+    "found": true,
+    "journal": "New Phytologist",
+    "title": "Structure and function of bordered pits: new discoveries and impacts on whole-plant hydraulic function",
+    "year": 2008
   },
   "doi:10.1111/j.1531-314x.2006.00032.x": {
     "fetched": "2026-11-20",
@@ -4382,6 +4462,14 @@
     "journal": "Proceedings of the Institution of Civil Engineers",
     "title": "THE ALLOWABLE SETTLEMENTS OF BUILDINGS.",
     "year": 1956
+  },
+  "doi:10.1680/macr.1989.41.147.51": {
+    "fetched": "2026-12-26",
+    "first_author": "Hall",
+    "found": true,
+    "journal": "Magazine of Concrete Research",
+    "title": "Water sorptivity of mortars and concretes: a review",
+    "year": 1989
   },
   "doi:10.17798/bitlisfen.1308933": {
     "fetched": "2026-12-23",

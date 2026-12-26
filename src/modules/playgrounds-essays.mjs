@@ -1505,11 +1505,305 @@ function eFractureFatigue(pg) {
   });
 }
 
+function eCapillaryKelvin(pg) {
+  // Integer tick index 0..24 (step 1) hitting exact headline landmarks:
+  //   race:    t_tilde table of 25 curated times including 0.10, 0.50, 1.00, 2.00, 2.1886 (k=11), 4.00, 10.0, 50.0, 200.0
+  //   paradox: rho_r(k) = 0.25 + 0.05*k  -> k=0: 0.25 (4x pull / 0.5x speed), k=5: 0.50, k=15: 1.00, k=24: 1.45
+  //   cohan:   RH(k)    = 0.35 + 0.025*k -> k=6: 0.50 (max 25% gap), k=10: 0.60, k=18: 0.80 (64% evap), k=22: 0.90 (81%), k=24: 0.95
+  const RACE_TIMES = [
+    0.04, 0.06, 0.10, 0.16, 0.25, 0.35, 0.50, 0.70, 1.00, 1.40, 2.00,
+    2.18862, 2.80, 3.50, 4.00, 6.00, 8.00, 10.0, 16.0, 25.0, 40.0, 50.0, 80.0, 120.0, 200.0,
+  ];
+  let ctrl = 11;
+  let mode = "race"; // "race" | "paradox" | "cohan"
+
+  function solveU(tau) {
+    if (!(tau > 0.0)) return 0.0;
+    let lo = tau;
+    let hi = tau + 1.0;
+    let z = tau < 0.2 ? Math.sqrt(2.0 * tau) : tau + (1.0 - Math.exp(-tau));
+    if (!(lo < z && z < hi)) z = 0.5 * (lo + hi);
+    for (let it = 0; it < 50; it += 1) {
+      const f = z + Math.expm1(-z) - tau;
+      if (Math.abs(f) < 1e-13 * Math.max(1.0, tau)) break;
+      if (f < 0.0) lo = z;
+      else hi = z;
+      const fp = -Math.expm1(-z);
+      const cand = fp > 1e-14 ? z - f / fp : 0.5 * (lo + hi);
+      z = (lo < cand && cand < hi) ? cand : 0.5 * (lo + hi);
+    }
+    return -Math.expm1(-z);
+  }
+
+  function curTime(v = ctrl) {
+    const idx = Math.min(RACE_TIMES.length - 1, Math.max(0, Math.round(v)));
+    return RACE_TIMES[idx];
+  }
+  function curRho(v = ctrl) { return 0.25 + 0.05 * v; }
+  function curRh(v = ctrl) { return 0.35 + 0.025 * v; }
+
+  const slider = pg.addRange({
+    labelEn: "Control (Time t̃ / Radius ρ_r / Humidity RH)",
+    labelEs: "Control (Tiempo t̃ / Radio ρ_r / Humedad RH)",
+    min: 0,
+    max: 24,
+    step: 1,
+    value: ctrl,
+    formatValue: (v) => {
+      if (mode === "paradox") return `ρ_r = ${curRho(v).toFixed(2)}`;
+      if (mode === "cohan") return `RH = ${(curRh(v) * 100).toFixed(1)}%`;
+      const tv = curTime(v);
+      return Math.abs(tv - 2.18862) < 1e-3 ? `t̃* = ${tv.toFixed(4)}` : `t̃ = ${tv.toFixed(2)}`;
+    },
+    onInput: (v) => { ctrl = v; sync(); },
+  });
+
+  pg.addToggleGroup({
+    options: [
+      { id: "race", labelEn: "Gravity Race", labelEs: "Carrera Gravedad" },
+      { id: "paradox", labelEn: "Pull vs. Speed", labelEs: "Succión vs. Rapidez" },
+      { id: "cohan", labelEn: "Cohan Loop", labelEs: "Lazo Cohan" },
+    ],
+    value: mode,
+    onChange: (v) => {
+      mode = v;
+      if (mode === "paradox") ctrl = 0;
+      else if (mode === "cohan") ctrl = 18;
+      else ctrl = 11;
+      slider.setValue(ctrl);
+      sync();
+    },
+  });
+
+  function sync() {
+    if (mode === "paradox") {
+      const r = curRho(ctrl);
+      const pull = 1.0 / r;
+      const spd = Math.sqrt(r);
+      if (Math.abs(r - 1.0) <= 0.001) {
+        pg.setInsight(
+          "At reference radius ρ_r = 1.00, Young–Laplace pull (1.00×), early Lucas–Washburn advance (1.00×), and arrival time (1.00×) all meet at baseline.",
+          "En el radio de referencia ρ_r = 1.00, la succión Young–Laplace (1.00×), el avance inicial Lucas–Washburn (1.00×) y el tiempo de llegada (1.00×) coinciden en la base."
+        );
+      } else if (r < 1.0) {
+        pg.setInsight(
+          `At narrower radius ρ_r = ${r.toFixed(2)}, Young–Laplace pull rises to ${pull.toFixed(2)}× yet early Lucas–Washburn advance slows to ${spd.toFixed(2)}× (arrival time ${(1.0 / r).toFixed(2)}×).`,
+          `En un radio más fino ρ_r = ${r.toFixed(2)}, la succión Young–Laplace sube a ${pull.toFixed(2)}× pero el avance temprano Lucas–Washburn baja a ${spd.toFixed(2)}× (tiempo de llegada ${(1.0 / r).toFixed(2)}×).`
+        );
+      } else {
+        pg.setInsight(
+          `At wider radius ρ_r = ${r.toFixed(2)}, Young–Laplace pull weakens to ${pull.toFixed(2)}× yet early Lucas–Washburn advance speeds up to ${spd.toFixed(2)}× (arrival time ${(1.0 / r).toFixed(2)}×).`,
+          `En un radio más ancho ρ_r = ${r.toFixed(2)}, la succión Young–Laplace baja a ${pull.toFixed(2)}× pero el avance temprano Lucas–Washburn sube a ${spd.toFixed(2)}× (tiempo de llegada ${(1.0 / r).toFixed(2)}×).`
+        );
+      }
+      return;
+    }
+    if (mode === "cohan") {
+      const x = curRh(ctrl);
+      const ev = x * x;
+      const gap = x - ev;
+      pg.setInsight(
+        `An open cylinder condensing at ${(x * 100).toFixed(1)}% RH holds water down to RH_evap = ${(ev * 100).toFixed(2)}% (hysteresis gap ${(gap * 100).toFixed(2)}%).`,
+        `Un cilindro abierto que condensa a ${(x * 100).toFixed(1)}% HR retiene agua hasta RH_evap = ${(ev * 100).toFixed(2)}% (brecha de histéresis ${(gap * 100).toFixed(2)}%).`
+      );
+      return;
+    }
+    const tv = curTime(ctrl);
+    const hw = solveU(tv);
+    const hn = 4.0 * solveU(tv / 64.0);
+    const stateEn = Math.abs(hn - hw) < 0.005 ? "level at crossover" : (hn > hw ? "narrow pore leads" : "wide pore leads");
+    const stateEs = Math.abs(hn - hw) < 0.005 ? "empatados en el cruce" : (hn > hw ? "gana el poro fino" : "gana el poro ancho");
+    pg.setInsight(
+      `At scaled time t̃ = ${tv.toFixed(2)}, wide pore height is ${hw.toFixed(3)} h₀ versus narrow (ρ = 1/4) height ${hn.toFixed(3)} h₀ (${stateEn}).`,
+      `En tiempo t̃ = ${tv.toFixed(2)}, el poro ancho marca ${hw.toFixed(3)} h₀ frente al poro fino (ρ = 1/4) con ${hn.toFixed(3)} h₀ (${stateEs}).`
+    );
+  }
+
+  pg.onKey((ev) => {
+    if (ev.key === "ArrowRight") { ctrl = clamp(ctrl + 1, 0, 24); slider.setValue(ctrl); sync(); return true; }
+    if (ev.key === "ArrowLeft") { ctrl = clamp(ctrl - 1, 0, 24); slider.setValue(ctrl); sync(); return true; }
+    return false;
+  });
+
+  sync();
+
+  pg.setDraw(() => {
+    const pal = pg.pal;
+    pg.clear();
+    drawPanel(
+      pg,
+      26,
+      56,
+      432,
+      286,
+      mode === "paradox"
+        ? pg.L("YOUNG–LAPLACE PULL (1/ρ_r) vs. SPEED (√ρ_r)", "SUCCIÓN (1/ρ_r) vs. RAPIDEZ (√ρ_r)")
+        : mode === "cohan"
+          ? pg.L("COHAN HYSTERESIS RH_evap = RH_cond²", "HISTÉRESIS DE COHAN RH_evap = RH_cond²")
+          : pg.L("GRAVITY RACE: WIDE (ρ=1) vs. NARROW (ρ=1/4)", "CARRERA: ANCHO (ρ=1) vs. FINO (ρ=1/4)")
+    );
+    const x0 = 56, x1 = 434, y0 = 96, y1 = 314;
+    pg.line(x0, y1, x1, y1, pal.ink, 1.4);
+    pg.line(x0, y0, x0, y1, pal.ink, 1.4);
+    const c2d = pg.c2d;
+
+    if (mode === "paradox") {
+      const r = curRho(ctrl);
+      const pull = 1.0 / r;
+      const spd = Math.sqrt(r);
+      // Pull curve (minium)
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 60; i += 1) {
+        const rv = 0.25 + (i / 60.0) * 1.20;
+        const px = x0 + ((rv - 0.25) / 1.20) * (x1 - x0);
+        const py = y1 - (Math.min(4.5, 1.0 / rv) / 4.5) * (y1 - y0);
+        if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.minium;
+      c2d.lineWidth = 3.0;
+      c2d.stroke();
+      c2d.restore();
+      // Speed curve (prussian)
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 60; i += 1) {
+        const rv = 0.25 + (i / 60.0) * 1.20;
+        const px = x0 + ((rv - 0.25) / 1.20) * (x1 - x0);
+        const py = y1 - (Math.sqrt(rv) / 4.5) * (y1 - y0);
+        if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.prussian;
+      c2d.lineWidth = 3.0;
+      c2d.stroke();
+      c2d.restore();
+
+      const mx = x0 + ((r - 0.25) / 1.20) * (x1 - x0);
+      const myP = y1 - (Math.min(4.5, pull) / 4.5) * (y1 - y0);
+      const myS = y1 - (spd / 4.5) * (y1 - y0);
+      pg.line(mx, myP, mx, myS, pal.sienna, 2.0);
+      pg.circle(mx, myP, 6.0, pal.minium, pal.card, 1.5);
+      pg.circle(mx, myS, 6.0, pal.prussian, pal.card, 1.5);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("PULL / SPEED SPLIT", "SUCCIÓN / RAPIDEZ"));
+      pg.text(`${pull.toFixed(2)}×`, 595, 134, { align: "center", size: 30, font: "mono", color: pal.minium });
+      pg.text(`${pg.L("Early speed", "Rapidez inicial")}: ${spd.toFixed(2)}×`, 595, 174, { align: "center", size: 12, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Arrive time", "Tiempo llegada")}: ${(1.0 / r).toFixed(2)}×`, 595, 200, { align: "center", size: 11, font: "mono", color: pal.slate });
+      const isUnit = Math.abs(r - 1.0) <= 0.001;
+      const col = isUnit ? pal.prussian : (r < 1.0 ? pal.minium : pal.verdigris);
+      pg.pill(
+        isUnit
+          ? pg.L("REFERENCE UNIT PORE", "PORO DE REFERENCIA")
+          : (r < 1.0 ? pg.L("HARDER PULL · SLOWER WICK", "MÁS SUCCIÓN · MÁS LENTO") : pg.L("WEAKER PULL · FASTER START", "MENOS SUCCIÓN · MÁS RÁPIDO")),
+        595,
+        272,
+        { align: "center", fill: col, stroke: col, color: pal.card }
+      );
+      return;
+    }
+
+    if (mode === "cohan") {
+      const x = curRh(ctrl);
+      const ev = x * x;
+      const gap = x - ev;
+      // Reversible diagonal (sienna dashed)
+      pg.line(x0, y1, x1, y0, pal.sienna, 2.0, [5, 4]);
+      // Cohan squared curve (prussian)
+      c2d.save();
+      c2d.beginPath();
+      for (let i = 0; i <= 60; i += 1) {
+        const xv = i / 60.0;
+        const px = x0 + xv * (x1 - x0);
+        const py = y1 - (xv * xv) * (y1 - y0);
+        if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+      }
+      c2d.strokeStyle = pal.prussian;
+      c2d.lineWidth = 3.0;
+      c2d.stroke();
+      c2d.restore();
+      const mx = x0 + x * (x1 - x0);
+      const myRev = y1 - x * (y1 - y0);
+      const myEv = y1 - ev * (y1 - y0);
+      pg.line(mx, myRev, mx, myEv, pal.minium, 2.6);
+      pg.circle(mx, myRev, 4.5, pal.sienna);
+      pg.circle(mx, myEv, 6.5, pal.verdigris, pal.card, 1.5);
+
+      drawPanel(pg, 476, 56, 238, 286, pg.L("COHAN EMPTYING RH", "VACIADO COHAN HR"));
+      pg.text(`${(ev * 100).toFixed(1)}%`, 595, 142, { align: "center", size: 32, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Condense", "Condensa")}: ${(x * 100).toFixed(1)}%`, 595, 178, { align: "center", size: 11, font: "mono", color: pal.slate });
+      pg.text(`ΔRH = ${(gap * 100).toFixed(1)}%`, 595, 202, { align: "center", size: 12, font: "mono", color: pal.minium });
+      pg.pill(
+        Math.abs(x - 0.5) < 0.01 ? pg.L("PEAK 25% GAP", "BRECHA MÁX. 25%") : pg.L("SQUARED DRYING LAG", "REZAGO CUADRÁTICO"),
+        595,
+        272,
+        { align: "center", fill: pal.verdigris, stroke: pal.verdigris, color: pal.card }
+      );
+      return;
+    }
+
+    // Mode: Gravity race (log10 time from -1.5 to 2.35)
+    const tv = curTime(ctrl);
+    const hw = solveU(tv);
+    const hn = 4.0 * solveU(tv / 64.0);
+    // Wide ceiling h = 1.0 dashed
+    const yCeil = y1 - (1.0 / 4.25) * (y1 - y0);
+    pg.line(x0, yCeil, x1, yCeil, pal.prussian, 1.4, [4, 4]);
+    // Wide curve (prussian)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i <= 64; i += 1) {
+      const lt = -1.5 + (i / 64.0) * 3.85;
+      const px = x0 + (i / 64.0) * (x1 - x0);
+      const py = y1 - (solveU(Math.pow(10.0, lt)) / 4.25) * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.prussian;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+    // Narrow curve (verdigris)
+    c2d.save();
+    c2d.beginPath();
+    for (let i = 0; i <= 64; i += 1) {
+      const lt = -1.5 + (i / 64.0) * 3.85;
+      const px = x0 + (i / 64.0) * (x1 - x0);
+      const py = y1 - ((4.0 * solveU(Math.pow(10.0, lt) / 64.0)) / 4.25) * (y1 - y0);
+      if (i === 0) c2d.moveTo(px, py); else c2d.lineTo(px, py);
+    }
+    c2d.strokeStyle = pal.verdigris;
+    c2d.lineWidth = 3.0;
+    c2d.stroke();
+    c2d.restore();
+
+    const frac = (Math.log10(tv) - (-1.5)) / 3.85;
+    const mx = x0 + Math.min(1.0, Math.max(0.0, frac)) * (x1 - x0);
+    const myW = y1 - (hw / 4.25) * (y1 - y0);
+    const myN = y1 - (hn / 4.25) * (y1 - y0);
+    pg.line(mx, y0, mx, y1, pal.minium, 1.5, [4, 3]);
+    pg.circle(mx, myW, 6.0, pal.prussian, pal.card, 1.5);
+    pg.circle(mx, myN, 6.0, pal.verdigris, pal.card, 1.5);
+
+    drawPanel(pg, 476, 56, 238, 286, pg.L("LIVE HEIGHT h / h₀", "ALTURA EN VIVO h / h₀"));
+    pg.text(`W: ${hw.toFixed(3)}`, 595, 134, { align: "center", size: 22, font: "mono", color: pal.prussian });
+    pg.text(`N: ${hn.toFixed(3)}`, 595, 170, { align: "center", size: 22, font: "mono", color: pal.verdigris });
+    pg.text(`N/W = ${(hn / Math.max(hw, 1e-9)).toFixed(2)}×`, 595, 204, { align: "center", size: 12, font: "mono", color: pal.slate });
+    const isCross = Math.abs(hn - hw) < 0.005;
+    const col = isCross ? pal.minium : (hn > hw ? pal.verdigris : pal.prussian);
+    pg.pill(
+      isCross ? pg.L("CROSSOVER t̃* = 2.189", "CRUCE t̃* = 2.189") : (hn > hw ? pg.L("NARROW OVERTAKES", "FINO REBASA") : pg.L("WIDE LEADS EARLY", "ANCHO LIDERA")),
+      595,
+      272,
+      { align: "center", fill: col, stroke: col, color: pal.card }
+    );
+  });
+}
+
 export const PLAYGROUNDS = {
   "air-pressure-rises-as-you-climb": eClimb,
   "barriers-pores-clocks": eBarriers,
   "bigger-cooler-cools-less": eBiggerCooler,
   "buckling-imperfection-snap-through-sieve": eBucklingSnap,
+  "capillary-wicking-kelvin-hysteresis-sieve": eCapillaryKelvin,
   "coupled-constraints-formal-proof": eCoupled,
   "cycle-affinity-tur-gates": eCycle,
   "damping-paradox-resonance-sieve": eDamping,
