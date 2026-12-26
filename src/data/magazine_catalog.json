@@ -403,18 +403,20 @@
         "pillar": "engineering",
         "category_code": "E",
         "title": "Counter-Current Enthalpy Recovery Exchangers: Effectiveness–NTU, Membrane Sorption, and Frost Limits",
-        "subtitle": "Coupled sensible heat and latent water-vapor transfer across selective polymer membranes, with model values of 88.2% sensible and 79.4% latent effectiveness at the default settings and a simple frost-limit estimate.",
+        "subtitle": "An explanatory heat- and moisture-transfer model, not an HVAC or building design method: balanced counter-current effectiveness (88.2% sensible and 79.4% latent at defaults) and an illustrative linear frost estimate; no number here belongs on real equipment.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
         "current_edition": "REV 1.2",
         "status_badge": "CIVIL & HVAC · REV 1.2",
-        "primary_kernel": "tools/continuum_verify.py",
+        "primary_kernel": "skills/engineering/e04/verify_e04_enthalpy_ntu.py",
+        "kernel_verdict": "Checked against stdlib ε-NTU & finite-volume BVP script",
+        "kernel_verdict_es": "Comprobado con el script stdlib ε-NTU y BVP de volumen finito",
         "governing_law": "ε = NTU / (1 + NTU) · Bi_m = h_m δ_m / D_w · CSI 23 72 23",
         "governing_law_latex": "\\varepsilon = \\frac{\\mathrm{NTU}}{1 + \\mathrm{NTU}}, \\\\ \\mathrm{Bi}_m = \\frac{h_m \\delta_m}{D_w}, \\quad \\mathrm{CSI\\;23\\;72\\;23}",
         "colophon": {
-          "identifier": "E.04 · Coupled Heat & Mass Transfer · CSI 23 72 23",
-          "kernels": "ε = NTU / (1 + NTU) (Balanced Counter-Current)",
-          "benchmarks": "Model values: ε_s = 7.5/8.5 = 88.2% · ε_l = 3.85/4.85 = 79.4%",
+          "identifier": "E.04 · Coupled Heat & Mass Transfer · Teaching Model",
+          "kernels": "ε = NTU / (1 + NTU) (Balanced Counter-Current) · Series Biot Resistance",
+          "benchmarks": "Model values: ε_s = 7.5/8.5 = 88.2% · ε_l = 3.85/4.85 = 79.4% · T_frost = −12.5 °C",
           "bridge": "Counter-Current Exchange ↔ How the Nose Warms and Humidifies Air (an analogy)"
         },
         "sliders": [
@@ -436,86 +438,92 @@
           }
         ],
         "steps": [
-          "Stage 1 (Balanced Counter-Current Flow, C_r = 1.0): At NTU = 7.5, sensible effectiveness reaches ε_s = NTU / (1 + NTU) = 7.5 / 8.5 = 88.2%.",
-          "Stage 2 (Membrane Vapor Permeation): Water vapor dissolves into and diffuses across a dense hydrophilic membrane. The page assumes a 25 μm membrane with Bi_m = 0.26, illustrative values; how well a real membrane holds back other gases depends on the product and was not modeled.",
-          "Stage 3 (Frost Threshold): Moving moisture across the membrane lowers the dew point of the exhaust stream, so frost starts at colder outdoor temperatures. The page uses a simple linear estimate, T_frost = −3.0 − 9.5 (ε_l / 79.4%) °C, which gives −12.5 °C at the defaults; it is an illustration, not a psychrometric calculation.",
-          "Stage 4 (Channel Geometry): Fully developed laminar flow between wide parallel plates has Nu ≈ 7.54 at constant wall temperature. The core pressure drop of 118 Pa at 2.1 m/s is a fixed illustrative value."
+          "Stage 1 (Balanced Counter-Current Flow, C_r = 1.0): At NTU = 7.5, sensible effectiveness reaches ε_s = NTU / (1 + NTU) = 7.5 / 8.5 = 88.2%, whereas balanced parallel flow caps below 50.0%.",
+          "Stage 2 (Membrane Vapor Permeation): Water vapor sorbs into and diffuses across a dense hydrophilic membrane. With air-equivalent diffusivity D_w across δ_m = 25 μm and assumed Bi_m = h_m δ_m / D_w = 0.26, 1/U_m = (2 + Bi_m)/h_m; cross-leakage of other gases depends on the product and is not modeled.",
+          "Stage 3 (Illustrative Frost Threshold): Transferring moisture lowers the exhaust dew point. Using unrounded ε_l,ref = 3.85 / 4.85 ≈ 79.4%, the assumed linear formula T_frost = −3.0 − 9.5 (ε_l / ε_l,ref) °C gives −12.5 °C at defaults (an illustration, not a psychrometric calculation).",
+          "Stage 4 (Laminar Channel Asymptote): Fully developed laminar flow between wide parallel plates at uniform wall temperature gives Nu ≈ 7.54 (Kays & London 1984); the 118 Pa pressure drop at 2.1 m/s is a fixed illustrative figure."
         ],
         "readouts": [
           {
-            "label": "Sensible Effectiveness (ε_s)",
-            "value": "88.2% (NTU = 7.5)"
+            "label": "Sensible Effectiveness (ε_s, Model)",
+            "label_es": "Efectividad sensible (ε_s, modelo)",
+            "value": "88.2% (NTU = 7.5, model)"
           },
           {
-            "label": "Latent Moisture Recovery (ε_l)",
-            "value": "79.4% (NTU_m = 3.85)"
+            "label": "Latent Moisture Recovery (ε_l, Model)",
+            "label_es": "Recuperación latente de humedad (ε_l, modelo)",
+            "value": "79.4% (NTU_m = 3.85, model)"
           },
           {
-            "label": "Frost-Free Outdoor Limit",
-            "value": "-12.5 °C (illustrative linear estimate; -3.0 °C sensible-only)"
+            "label": "Frost-Free Outdoor Limit (Illustrative)",
+            "label_es": "Límite exterior sin escarcha (ilustrativo)",
+            "value": "−12.5 °C (illustrative linear estimate; −3.0 °C sensible-only)"
           },
           {
-            "label": "Model Status",
-            "value": "MODEL VALUES · BALANCED FLOW (C_r = 1)"
+            "label": "Model & Scope Boundary (Fixed Text)",
+            "label_es": "Alcance del modelo (texto fijo)",
+            "value": "BALANCED C_r = 1 · TEACHING MODEL (FIXED TEXT)"
           }
         ],
         "spec_plate": {
-          "division": "CSI MASTERFORMAT 23 72 23 / 23 41 33",
-          "title": "Counter-Current Polymer-Membrane Enthalpy Core & HEPA H14 Clean-Air Module",
-          "body": "Illustrative design sketch, not a certified product: a counter-current enthalpy recovery core with a vapor-selective membrane and a separate HEPA filter stage. A low exhaust air transfer ratio (EATR) would be a design target to be measured; no value was measured for this page.",
-          "meta": "Design sketch · no Passive House or Eurovent certification and no EN 308 test stand behind this plate"
+          "division": "CONCEPT NOTE · CSI 23 72 23 / 23 41 33 FILING LABELS (NOT A SPEC)",
+          "title": "Counter-Current Polymer-Membrane Enthalpy Core Concept Note",
+          "body": "Explanatory concept note, not a certified product or HVAC design method: a counter-current enthalpy recovery core with a vapor-selective polymer membrane and a separate filtration stage. Exhaust air transfer ratio (EATR) and leakage require laboratory testing; no value was measured here, and no number belongs on real work.",
+          "meta": "Explanatory note · CSI 23 72 23 is a filing label only; no Passive House, Eurovent, ASHRAE, or EN 308 test stands behind this folio"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.04-A · AN ANALOGY: THE NOSE AS A HEAT AND MOISTURE EXCHANGER",
-          "body": "The nose warms and humidifies inhaled air and recovers some heat and water when we breathe out. That resembles an enthalpy exchanger, but it works by alternating flow over the same moist lining rather than by two streams on either side of a membrane. The comparison is an analogy offered by this folio."
+          "body": "The nose warms and humidifies inhaled air and recovers part of that heat and water on exhalation, but by alternating flow over one moist lining rather than two steady streams across a membrane. It is an analogy only."
         },
         "sidenote_2": {
-          "kicker": "SIDENOTE E.04-B · SPECIFICATION PLATE · CSI 23 72 23 / 23 41 33",
-          "body": "Design sketch of a counter-current polymer-membrane enthalpy core with a separate HEPA filter stage. Leakage and filtration figures would have to be measured; none are claimed here."
+          "kicker": "SIDENOTE E.04-B · CONCEPT NOTE · CSI 23 72 23 FILING LABEL (NOT A SPEC)",
+          "body": "Untested concept note for a counter-current polymer-membrane enthalpy core with separate filtration. Leakage, frost, and pressure drop must be measured on real hardware; none are claimed here."
         },
         "skill": {
           "filename": "counter-current-enthalpy-exchanger-SKILL.md",
           "name": "counter-current-enthalpy-exchanger",
-          "description": "AI-agnostic thermal and psychrometric engineering skill for counter-current heat and enthalpy recovery exchangers (epsilon-NTU), membrane moisture sorption, and frost-limit psychrometrics.",
+          "description": "Explanatory heat- and moisture-transfer reference (not an HVAC, mechanical, or building design method) for balanced counter-current effectiveness-NTU exchangers, membrane Biot series resistance, and an illustrative frost estimate; no number here may be used on real equipment.",
           "rules": [
-            "For balanced counter-current flow (C_min / C_max = 1), compute effectiveness epsilon = NTU / (1 + NTU).",
-            "Evaluate membrane latent NTU_m = A_tot * U_m / m_dot_da where 1/U_m = 2/h_m + delta_m / D_eff_membrane.",
-            "Check exhaust plate surface temperature T_plate_cold > T_frost(omega_exhaust) to avoid ice blockage."
+            "Explanatory teaching model only, not an HVAC, mechanical, or building design method (none of its numbers may be used on real equipment): for balanced counter-current flow (C_r = C_min / C_max = 1), compute effectiveness epsilon_cc = NTU / (1 + NTU) and contrast against parallel flow epsilon_par = (1 - exp(-2 * NTU)) / 2.",
+            "With sorption-partitioned (air-equivalent) membrane diffusivity D_w and two gas-side boundary layers 2 / h_m, evaluate series resistance 1 / U_m = 2 / h_m + delta_m / D_w = (2 + Bi_m) / h_m where Bi_m = h_m * delta_m / D_w.",
+            "Label T_frost = -3.0 - 9.5 * (epsilon_l / epsilon_l_ref) with epsilon_l_ref = 3.85 / 4.85 as an uncalibrated linear teaching illustration, not a psychrometric frost calculation or code check."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.2",
             "date": "2026-11-14",
-            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Unverified compliance claims on the specification plate (Passive House, Eurovent, EN 308), the \"zero pathogen crossover\" and \">99.6% aerosol\" claims were withdrawn as unsourced. A chronology entry that dated the 1960 Journal of Applied Mechanics record to 1986 was corrected, the invented 1915 and 1955 scenes were replaced with plain dates, and the frost limit is now labeled as an illustrative linear estimate.",
-            "opus": "Review: every DOI in the folio was checked in Crossref and the Scite index on 2026-11-14, and the repository names with the GitHub API. No simulation or test was run for this folio; the effectiveness values follow from epsilon = NTU / (1 + NTU)."
+            "summary": "REV 1.2 (Redated 2026-11-14): Grounding revision. Unverified compliance claims on the specification plate (Passive House, Eurovent, EN 308), plus zero-pathogen-crossover and >99.6% aerosol claims, were withdrawn as unsourced; the 1960 Journal of Applied Mechanics record date was corrected; the invented 1915 and 1955 scenes were replaced with plain dates; and the −12.5 °C frost figure was labeled an illustrative linear estimate.",
+            "opus": "Review: DOIs checked in Crossref and Scite on 2026-11-14 (tallies refreshed 2026-12-26); subsequent improve pass added verify_e04_enthalpy_ntu.py checking the balanced ε-NTU limit, finite-volume BVP, Biot series resistance, and linear frost illustration (no hardware test claimed)."
           },
           {
             "edition": "REV 1.1",
             "date": "2026-11-02",
-            "summary": "REV 1.1 (Redated 2026-11-02): Verified Kays & London counter-current enthalpy recovery (epsilon = NTU / (1 + NTU), CSI 23 72 23) and selective vapor permeation across polymer membranes.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): checked that epsilon_s = 88.2% (NTU = 7.5) and epsilon_l = 79.4% follow from the page formula. The word \"Verified\" in this note and the note below is withdrawn in REV 1.2, and the -12.5 °C frost limit is an illustrative estimate, not a verified result."
+            "summary": "REV 1.1 (Redated 2026-11-02): Added counter-current enthalpy recovery (epsilon = NTU / (1 + NTU)) and membrane vapor permeation discussion.",
+            "opus": "Arithmetic check that epsilon_s = 88.2% (NTU = 7.5) and epsilon_l = 79.4% (NTU_m = 3.85) follow from NTU / (1 + NTU); earlier \"Verified\" wording withdrawn in REV 1.2."
           },
           {
             "edition": "REV 1.0",
             "date": "2026-11-01",
-            "summary": "REV 1.0 (Published 2026-11-01): Initial publication of counter-current membrane enthalpy recovery and frost-limit psychrometrics.",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified balanced counter-current limit lim_{C_r -> 1} ε(NTU, C_r) = NTU / (1 + NTU) = 88.24%."
+            "summary": "REV 1.0 (Published 2026-11-01): Initial 5-Act monograph on counter-current membrane enthalpy recovery and frost thresholds.",
+            "opus": "Initial edition; earlier \"Verified\" wording withdrawn in REV 1.2."
           }
         ],
         "volume": 2,
         "volume_code": "VOL. 02",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
+        "reading_time": "20 MIN READ",
+        "word_count": "~4,550 WORDS",
         "scite": {
           "doi": "10.1115/1.3644004",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 2942,
-          "supporting": 19,
-          "mentioning": 1078,
+          "fetched_on": "2026-12-26",
+          "citing_publications": 2274,
+          "total_smart_citations": 1267,
+          "supporting": 21,
+          "mentioning": 1207,
           "contrasting": 0,
+          "unclassified": 39,
           "retracted": false,
-          "summary": "Scite index entry for the Compact Heat Exchangers record by Kays (DOI 10.1115/1.3644004), as recorded 2026-11-08: 2,942 citing publications (19 supporting, 1,078 mentioning, 0 contrasting) and no retraction notice. These counts describe that one record, not this folio."
+          "summary": "Scite index entry [observed: Scite ML citation classification, accessed 2026-12-26; Nicholson et al. 2021, DOI 10.1162/qss_a_00146] for the Journal of Applied Mechanics record of Compact Heat Exchangers by Kays (DOI 10.1115/1.3644004): 2,274 citing publications (distinct from 1,267 indexed citation statements: 21 supporting, 1,207 mentioning, 0 contrasting, 39 unclassified) and no retraction notice. Counts describe that 1960 record, not this folio's teaching model."
         },
         "headline": "How stale air warms the fresh air coming in",
         "headline_es": "El aire que sale le deja su calor al que entra"

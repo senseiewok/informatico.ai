@@ -7137,6 +7137,20 @@
     "total_smart_citations": 4681,
     "unclassified": 9
   },
+  "scite:10.1051/epjconf/201714302080": {
+    "citing_publications": 2,
+    "contrasting": 0,
+    "fetched": "2026-12-26",
+    "found": true,
+    "journal": "EPJ Web of Conferences",
+    "mentioning": 1,
+    "retracted": false,
+    "supporting": 0,
+    "title": "Evaluating the moisture transfer of membranes for total heat exchanger",
+    "total_smart_citations": 1,
+    "unclassified": 0,
+    "year": 2017
+  },
   "scite:10.1061/(ASCE)0733-9399(1994)120:8(1718)": {
     "citing_publications": 195,
     "contrasting": 0,
@@ -8490,16 +8504,16 @@
     "unclassified": 1
   },
   "scite:10.1103/physrevresearch.2.023068": {
-    "citing_publications": 741,
+    "citing_publications": 873,
     "contrasting": 0,
-    "fetched": "2026-11-21",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Physical Review Research",
-    "mentioning": 524,
+    "mentioning": 557,
     "retracted": false,
     "supporting": 2,
     "title": "Dedalus: A flexible framework for numerical simulations with spectral methods",
-    "total_smart_citations": 526,
+    "total_smart_citations": 559,
     "unclassified": 0,
     "year": 2020
   },
@@ -8673,16 +8687,16 @@
     "year": 1958
   },
   "scite:10.1115/1.3644004": {
-    "citing_publications": 2942,
+    "citing_publications": 2274,
     "contrasting": 0,
-    "fetched": "2026-11-08",
+    "fetched": "2026-12-26",
     "found": true,
     "journal": "Journal of Applied Mechanics",
-    "mentioning": 1078,
+    "mentioning": 1207,
     "retracted": false,
-    "supporting": 19,
+    "supporting": 21,
     "title": "Compact Heat Exchangers",
-    "total_smart_citations": 1136,
+    "total_smart_citations": 1267,
     "unclassified": 39,
     "year": 1960
   },

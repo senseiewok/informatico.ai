@@ -4289,17 +4289,119 @@ export function initPlateSolvers(scope = document) {
         return;
       }
       if (slug === "e04") {
-        const ntuS = v0;
-        const ntuM = v1;
-        if (phiLabel) phiLabel.textContent = `NTU = ${ntuS.toFixed(1)}`;
-        if (radLabel) radLabel.textContent = `NTU_m = ${ntuM.toFixed(2)}`;
-        if (inlinePhi) inlinePhi.textContent = `NTU = ${ntuS.toFixed(1)}`;
-        const epsS = (ntuS / (1.0 + ntuS)) * 100.0;
-        const epsL = (ntuM / (1.0 + ntuM)) * 100.0;
-        const tFrost = -3.0 - 9.5 * (epsL / 79.4);
-        if (kappaOut) kappaOut.textContent = `${epsS.toFixed(1)}% (NTU = ${ntuS.toFixed(1)})`;
-        if (deffOut) deffOut.textContent = `${epsL.toFixed(1)}% (NTU_m = ${ntuM.toFixed(2)})`;
-        if (outR2) outR2.textContent = `${tFrost.toFixed(1)} °C (illustrative linear estimate; -3.0 °C sensible-only)`;
+        // Folio E.04 balanced counter-current enthalpy recovery teaching model (C_r = 1, parity with
+        // skills/engineering/e04/verify_e04_enthalpy_ntu.py; explanatory model, not an HVAC design method).
+        const ntuS = Number.isFinite(p0) ? Math.min(12.0, Math.max(1.0, p0)) : 7.5;
+        const ntuM = Number.isFinite(p1) ? Math.min(8.0, Math.max(0.5, p1)) : 3.85;
+        const doc = scope?.ownerDocument || document;
+        const langAttr = (doc?.documentElement?.getAttribute?.("lang") || "en").toLowerCase();
+        const isEs = langAttr.startsWith("es");
+        const ntuSStr = ntuS.toFixed(1);
+        const ntuMStr = ntuM.toFixed(2);
+        if (phiLabel) phiLabel.textContent = `NTU = ${ntuSStr}`;
+        if (radLabel) radLabel.textContent = `NTU_m = ${ntuMStr}`;
+        if (inlinePhi) {
+          const inlineTxt = `NTU = ${ntuSStr}`;
+          inlinePhi.textContent = inlineTxt;
+          inlinePhi.setAttribute("aria-valuenow", ntuSStr);
+          inlinePhi.setAttribute(
+            "aria-valuetext",
+            isEs
+              ? `Unidades de transferencia sensible NTU igual a ${ntuSStr}`
+              : `Sensible transfer units NTU equals ${ntuSStr}`
+          );
+        }
+        const epsS = ntuS / (1.0 + ntuS);
+        const epsL = ntuM / (1.0 + ntuM);
+        const epsLRef = 3.85 / 4.85;
+        const tFrost = -3.0 - 9.5 * (epsL / epsLRef);
+        const fmtDegC = (tVal) => {
+          const mag = Math.abs(tVal).toFixed(1);
+          if (Number(mag) === 0) return mag;
+          return tVal < 0.0 ? `−${mag}` : mag;
+        };
+        const epsSPct = (epsS * 100.0).toFixed(1);
+        const epsLPct = (epsL * 100.0).toFixed(1);
+        const tFrostStr = fmtDegC(tFrost);
+        const r0Txt = isEs
+          ? `${epsSPct}% (NTU = ${ntuSStr}, modelo)`
+          : `${epsSPct}% (NTU = ${ntuSStr}, model)`;
+        const r1Txt = isEs
+          ? `${epsLPct}% (NTU_m = ${ntuMStr}, modelo)`
+          : `${epsLPct}% (NTU_m = ${ntuMStr}, model)`;
+        const r2Txt = isEs
+          ? `${tFrostStr} °C (estimación lineal ilustrativa; −3.0 °C sólo sensible)`
+          : `${tFrostStr} °C (illustrative linear estimate; −3.0 °C sensible-only)`;
+        const r3Txt = isEs
+          ? "FLUJO BALANCEADO C_r = 1 · MODELO EDUCATIVO (TEXTO FIJO)"
+          : "BALANCED C_r = 1 · TEACHING MODEL (FIXED TEXT)";
+        if (kappaOut) kappaOut.textContent = r0Txt;
+        if (deffOut) deffOut.textContent = r1Txt;
+        if (outR2) outR2.textContent = r2Txt;
+        if (percOut) percOut.textContent = r3Txt;
+        if (percBox) percBox.setAttribute("data-alert", "false");
+
+        const mapX = (uVal) => 60.0 + (Math.min(12.0, Math.max(0.0, uVal)) / 12.0) * 560.0;
+        const mapY = (eVal) => 185.0 - 152.0 * Math.min(1.0, Math.max(0.0, eVal));
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const ccCurve = findEl("tp-e04-cc-curve");
+        if (ccCurve) {
+          const pts = [];
+          for (let idx = 0; idx <= 24; idx += 1) {
+            const u = 0.5 * idx;
+            const e = u / (1.0 + u);
+            pts.push(`${idx === 0 ? "M" : "L"} ${mapX(u).toFixed(1)} ${mapY(e).toFixed(1)}`);
+          }
+          ccCurve.setAttribute("d", pts.join(" "));
+        }
+        const parCurve = findEl("tp-e04-par-curve");
+        if (parCurve) {
+          const pts = [];
+          for (let idx = 0; idx <= 24; idx += 1) {
+            const u = 0.5 * idx;
+            const e = 0.5 * (1.0 - Math.exp(-2.0 * u));
+            pts.push(`${idx === 0 ? "M" : "L"} ${mapX(u).toFixed(1)} ${mapY(e).toFixed(1)}`);
+          }
+          parCurve.setAttribute("d", pts.join(" "));
+        }
+        const sensDot = findEl("tp-e04-sens-dot");
+        if (sensDot) {
+          sensDot.setAttribute("cx", mapX(ntuS).toFixed(1));
+          sensDot.setAttribute("cy", mapY(epsS).toFixed(1));
+        }
+        const latDot = findEl("tp-e04-lat-dot");
+        if (latDot) {
+          latDot.setAttribute("cx", mapX(ntuM).toFixed(1));
+          latDot.setAttribute("cy", mapY(epsL).toFixed(1));
+        }
+        const sensTxt = findEl("tp-e04-sens-text");
+        if (sensTxt) {
+          sensTxt.textContent = isEs
+            ? `Sensible a contracorriente ε_s = ${epsSPct}% (NTU = ${ntuSStr}, modelo)`
+            : `Sensible Counter-Current ε_s = ${epsSPct}% (NTU = ${ntuSStr}, model)`;
+        }
+        const latTxt = findEl("tp-e04-lat-text");
+        if (latTxt) {
+          latTxt.textContent = isEs
+            ? `Latente en membrana ε_l = ${epsLPct}% (NTU_m = ${ntuMStr}, modelo)`
+            : `Latent Membrane ε_l = ${epsLPct}% (NTU_m = ${ntuMStr}, model)`;
+        }
+        const statusTxt = findEl("tp-e04-status-text");
+        if (statusTxt) {
+          statusTxt.textContent = isEs
+            ? `Tope flujo paralelo ε_máx = 50.0% · Escarcha est. ${tFrostStr} °C (ilustrativo)`
+            : `Parallel-Flow Ceiling ε_max = 50.0% · Frost Est. ${tFrostStr} °C (illustrative)`;
+        }
+        const svgTitle = findEl("tp-e04-svg-title");
+        if (svgTitle) {
+          svgTitle.textContent = isEs
+            ? "Efectividad a contracorriente balanceada NTU / (1 + NTU) frente al tope de 50% en flujo paralelo de NTU 0 a 12"
+            : "Balanced counter-current effectiveness NTU / (1 + NTU) versus 50% parallel-flow ceiling across NTU 0 to 12";
+        }
+        syncSvgStageTelemetry(
+          "e04",
+          isEs ? `Efectividad sensible (ε_s): ${r0Txt}` : `Sensible Effectiveness (ε_s): ${r0Txt}`
+        );
         return;
       }
       if (slug === "e07") {
@@ -5049,8 +5151,22 @@ export function initPlateSolvers(scope = document) {
     };
     engPhiInput.addEventListener("input", updateEng);
     engRadiusInput.addEventListener("input", updateEng);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("tp-lang-change", () => {
+        const active = getActiveSlug() || "e01";
+        if (active === "e04" || active === "e18") updateEng();
+      });
+    }
+    const engDocEl = (scope?.ownerDocument || document)?.documentElement;
+    if (typeof MutationObserver === "function" && engDocEl && engDocEl.nodeType === 1) {
+      const obs = new MutationObserver(() => {
+        const active = getActiveSlug() || "e01";
+        if (active === "e04" || active === "e18") updateEng();
+      });
+      obs.observe(engDocEl, { attributes: true, attributeFilter: ["lang"] });
+    }
     const initEngSlug = getActiveSlug() || "e01";
-    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e07") updateEng();
+    if (["e01", "e10", "e12", "e16", "e17", "e18"].includes(initEngSlug) || initEngSlug === "e03" || initEngSlug === "e04" || initEngSlug === "e07") updateEng();
   }
 
   // 6. Physics Solvers (P.01-P.06)
