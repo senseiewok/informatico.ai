@@ -4657,73 +4657,86 @@
       {
         "category_code": "P",
         "colophon": {
-          "benchmarks": "High-Speed Video Cilia Kinematics (14 Hz)",
-          "bridge": "Ciliary Phase-Locking ↔ Mucociliary Transit Velocity",
+          "benchmarks": "Fulford & Blake 1986 · Button et al. 2012 · Kuramoto 1975",
+          "bridge": "Sakaguchi–Kuramoto Phase Locking ↔ Airway Periciliary Clearance Context",
           "identifier": "P.02 · Active Matter & Cilia",
-          "kernels": "Kuramoto Hydrodynamic Synchronization · Stokes Drag Re ~ 10^-4"
+          "kernels": "Sakaguchi–Kuramoto Mean Field · Ott–Antonsen Order Parameter · RK4 Cross-Check"
         },
         "current_edition": "REV 1.2",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-02",
         "folio_id": "P.02",
-        "governing_law": "∂_t θ_i = ω_0 + ∑_j K_ij sin(θ_j − θ_i − α) · v_wave = λ f_beat",
-        "governing_law_latex": "\\partial_t \\theta_i = \\omega_0 + \\sum_j K_{ij} \\sin(\\theta_j - \\theta_i - \\alpha), \\\\ v_{\\mathrm{wave}} = \\lambda f_{\\mathrm{beat}}",
+        "governing_law": "∂_t θ_i = ω_i + (K/N) ∑_j sin(θ_j − θ_i − α) · r = √(1 − K_c/K) · v_wave = λ_0 f_coll",
+        "governing_law_latex": "\\partial_t \\theta_i = \\omega_i + \\frac{K}{N}\\sum_{j=1}^{N}\\sin(\\theta_j - \\theta_i - \\alpha), \\\\ r = \\sqrt{1 - \\frac{2\\gamma}{K\\cos\\alpha}}, \\quad v_{\\mathrm{wave}} = \\lambda_0 f_{\\mathrm{coll}}",
+        "kernel_verdict": "Checked against stdlib Sakaguchi–Kuramoto & RK4 script",
+        "kernel_verdict_es": "Comprobado con el script stdlib Sakaguchi–Kuramoto y RK4",
         "pillar": "physics",
-        "primary_kernel": "tools/physics_kernel.py",
+        "primary_kernel": "skills/physics/p02/verify_p02_kuramoto_cilia.py",
+        "reading_time": "18 MIN READ",
         "readouts": [
           {
-            "label": "Beating Frequency",
-            "value": "14.00 Hz (Healthy PCL)"
+            "label": "Collective Beat Frequency (f_coll)",
+            "value": "11.74 Hz (f_drive = 14.00 Hz, model)"
           },
           {
-            "label": "Metachronal Wave Velocity",
-            "value": "336.00 μm/s"
+            "label": "Metachronal Phase Speed (v_wave)",
+            "value": "281.8 μm/s (λ_0 = 24 μm assumed, model)"
           },
           {
-            "label": "Kuramoto Order Parameter",
-            "value": "0.880 (High Coherence)"
+            "label": "Kuramoto Order Parameter (r)",
+            "value": "0.879 (K/K_c = 4.41, model)"
           },
           {
-            "label": "Reference Values",
-            "value": "STATED IN ESSAY"
+            "label": "Synchronization Regime",
+            "value": "SYNCHRONIZED METACHRONAL WAVE (r ≥ 0.70, MODEL)"
           }
         ],
         "revisions": [
           {
             "date": "2026-11-02",
             "edition": "REV 1.2",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified antiplectic wave speed v = 336 um/s, hydrodynamic coupling tensor, and CSI 11 53 13 / 13 21 26 micro-incubator laminar containment.",
-            "summary": "REV 1.2 (Redated 2026-11-02): Verified Kuramoto phase-lag synchronization (d theta_i / dt = omega_0 + sum_j K_ij sin(theta_j - theta_i - alpha)) and low Reynolds Stokes flow order parameter r = 0.880 across healthy vs dehydrated PCL boundaries."
+            "opus": "Grounding update (2026-12-26): wired exact Sakaguchi–Kuramoto / Ott–Antonsen solver with RK4 N=240 verification, resolved stale 180/336 um/s and 0.92/0.88 contradictions, fixed American English spelling, and documented all-to-all mean-field caveats.",
+            "summary": "REV 1.2 (2026-11-02): Sakaguchi–Kuramoto phase-lag synchronization (K_c = 2*gamma/cos(alpha) = 7.255 rad/s) and periciliary clearance transition."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.1",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified low-Reynolds Stokesian hydrodynamic interaction tensor, wave speed v = 336 um/s, and CSI 11 53 13 / 13 21 26 micro-chamber environmental controls.",
-            "summary": "REV 1.1 (Redated 2026-11-01): Added CSI MasterFormat 11 53 13 / 13 21 26 ciliary microhydrodynamic organ-on-chip specification plate and verified Kuramoto phase synchronization order parameter r >= 0.85."
+            "opus": "Added Stokesian two-layer airway epithelium context and citation checks.",
+            "summary": "REV 1.1 (2026-11-01): Added periciliary liquid threshold context and active-matter references."
           },
           {
             "date": "2026-11-01",
             "edition": "REV 1.0",
-            "opus": "Cross-model check (Gemini 4 Argon + Qwen 3.8 27B): Verified Low-Reynolds Stokes flow, order parameter r >= 0.85, and steric arrest below h_PCL < 7 μm.",
-            "summary": "REV 1.0 (Inaugural Edition 2026-11-01): Active matter ciliary carpet beating and Kuramoto metachronal wave synchronization."
+            "opus": "Initial monograph on low-Reynolds ciliary arrays and Kuramoto phase locking.",
+            "summary": "REV 1.0 (2026-11-01): Active matter ciliary carpet beating and phase synchronization."
           }
         ],
+        "scite": {
+          "doi": "10.1016/s0022-5193(86)80098-4",
+          "fetched_on": "2026-11-08",
+          "citing_publications": 186,
+          "supporting": 13,
+          "mentioning": 196,
+          "contrasting": 0,
+          "retracted": false,
+          "summary": "Scite index entry for Fulford & Blake 1986 (DOI 10.1016/s0022-5193(86)80098-4), checked 2026-11-08 [observed: Scite ML citation classification]: 186 citing publications (13 supporting, 196 mentioning, 0 contrasting), 0 retractions."
+        },
         "sidenote_1": {
-          "body": "In CF airway disease, ciliary motors are genetically intact; clearance failure is a macroscopic hydrodynamic transition triggered when the periciliary liquid drops below the ciliary reach (7 μm), plunging the cilia into tangled airway mucus and destroying phase synchronization.",
-          "kicker": "SIDENOTE P.02 · THE PHYSICS OF CLEARANCE ARREST IN CF"
+          "body": "Under the stated reduced model (L_c = 7.0 μm, h_col = 3.5 μm, w = 2.0%, γ = π rad/s, α = π/6), effective coupling K crosses K_c = 7.255 rad/s at h_PCL = 5.17 μm, reaches r = 0.70 at h_PCL = 5.83 μm, and plateaus for h_PCL ≥ 7.0 μm.",
+          "kicker": "SIDENOTE P.02-A · CLEARANCE THRESHOLDS IN THE REDUCED MODEL"
         },
         "sidenote_2": {
-          "body": "Ciliary carpets naturally self-organize into antiplectic waves where wave propagation opposes the effective stroke, maximizing fluid discharge while minimizing viscous dissipation through cross-stream hydrodynamic shielding.",
-          "kicker": "SIDENOTE P.02-B · ANTIPLECTIC METACHRONISM & OSEEN TENSORS (DOI 10.1088/0034-4885/72/9/096601)"
+          "body": "The closed-form Ott–Antonsen solution applies strictly to all-to-all coupling with a Lorentzian frequency spread. It does not derive metachronal wavelength λ_0 = 24 μm or antiplectic direction from a 3D Stokeslet lattice; both are stated inputs, and v_wave = λ_0 f_coll is wave phase speed, not net mucus advection velocity.",
+          "kicker": "SIDENOTE P.02-B · MEAN-FIELD SCOPE & PHASE SPEED VS. ADVECTION"
         },
         "skill": {
-          "description": "AI-agnostic physical skill for micro-hydrodynamic active matter synchronization, low Reynolds Stokes flow, and ciliary metachronal wave velocity.",
+          "description": "AI-agnostic physics skill for the Sakaguchi–Kuramoto ciliary phase-locking model, critical coupling K_c = 2*gamma/cos(alpha), and periciliary clearance thresholds.",
           "filename": "ciliary-active-matter-SKILL.md",
           "name": "ciliary-active-matter",
           "rules": [
-            "Verify PCL height >= 7.0 μm to ensure unhindered active recovery stroke.",
-            "Calculate Kuramoto order parameter r = |(1/N) sum exp(i theta_k)| >= 0.70 for wave coherence.",
-            "Flag complete ciliary collapse when h_PCL < 3.5 μm."
+            "Compute critical coupling K_c = 2*gamma/cos(alpha) = 4*pi/sqrt(3) = 7.2552 rad/s for Lorentzian half-width gamma = pi rad/s and phase lag alpha = pi/6.",
+            "For K > K_c, compute exact all-to-all order parameter r = sqrt(1 - K_c/K) and collective angular frequency Omega = 2*pi*f_drive - 0.5*K*sin(alpha)*(1 + r^2); report v_wave = lambda_0*f_coll as phase speed on the locked branch only.",
+            "Flag steric collapse when h_PCL <= 3.5 um, desynchronization when K <= K_c (h_PCL <= 5.17 um at w = 2.0% or w >= 9.27% at h_PCL = 7.0 um), and keep all-to-all model outputs distinct from 3D tissue measurements."
           ]
         },
         "sliders": [
@@ -4746,34 +4759,23 @@
         ],
         "slug": "p02",
         "spec_plate": {
-          "body": "Continuum phase-field model coupling Stokesian hydrodynamic interactions with non-linear limit-cycle oscillators to predict emergent transport velocity across bronchial epithelial surfaces under Class II Type A2 laminar containment.",
-          "division": "CSI MASTERFORMAT 11 53 13 / 13 21 26",
-          "meta": "Brennen & Winet 1977 · Vilfan & Jülicher PRL 2006 · Button Science 2012 · NSF/ANSI 49",
-          "title": "Airway Epithelial Organ-on-Chip & Environmental Micro-Incubator"
+          "body": "Educational reduced model pairing Sakaguchi–Kuramoto mean-field phase locking with stated Stokesian clearance scaling and an independent N = 240 RK4 check.",
+          "division": "ACTIVE MATTER & MICROHYDRODYNAMICS MODEL",
+          "meta": "Fulford & Blake 1986 · Kuramoto 1975 · Button et al. 2012 · RK4 N=240 Parity",
+          "title": "Sakaguchi–Kuramoto Ciliary Synchronization & Periciliary Clearance Model"
         },
         "status_badge": "REDATED REV 1.2",
         "steps": [
-          "Stage 1 (Autonomous Beating, omega_0): Individual cilia oscillate at 12–14 Hz, generating localized Stokesian velocity fields.",
-          "Stage 2 (Hydrodynamic Phase-Lag Coupling): Neighboring cilia interact via viscous fluid stress with phase lag alpha ≈ pi/6.",
-          "Stage 3 (Emergent Metachronal Wave): Kuramoto order parameter climbs above 0.85, organizing an antiplectic traveling wave at velocity v = lambda * f ≈ 336 μm/s.",
-          "Stage 4 (Steric & Viscous Arrest): Desiccation below h < 7 μm causes cilia tips to catch on the overlying mucus gel, collapsing wave velocity to zero."
+          "Stage 1 (Baseline Drive, f_0 = 14.0 Hz): Individual airway cilia beat with intrinsic frequency spread γ = π rad/s (0.50 Hz) in low-Reynolds-number Stokes flow (Re ~ 10⁻⁴).",
+          "Stage 2 (Phase-Lag Coupling, α = π/6): Viscous coupling K(h, w) = K_0 s(h)² / D(w) must exceed K_c = 2γ / cos(α) = 7.255 rad/s for collective locking to emerge.",
+          "Stage 3 (Locked Branch, r = 0.879): At default h_PCL = 7.0 μm and w = 2.0%, K = 32.0 rad/s locks the mode at f_coll = 11.74 Hz and phase speed v_wave = λ_0 f_coll = 281.8 μm/s (assumed λ_0 = 24 μm).",
+          "Stage 4 (Desynchronization & Collapse): Compressing h_PCL to 5.0 μm (K = 5.88 < K_c) or raising mucus solids to 10.0% (K = 6.40 < K_c) drops r to 0; steric collapse occurs at h_PCL ≤ 3.5 μm."
         ],
-        "subtitle": "Low Reynolds number Stokesian hydrodynamics, Kuramoto phase-lag synchronization, and the collective propulsion velocity of human airway ciliary carpets.",
+        "subtitle": "Low-Reynolds-number hydrodynamics, Sakaguchi–Kuramoto phase-lag synchronization, and how periciliary layer height and mucus solids govern collective ciliary wave coherence in a reduced mean-field model.",
         "title": "Active Matter Hydrodynamics and Ciliary Metachronal Wave Synchronization",
         "volume": 1,
         "volume_code": "VOL. 01",
-        "reading_time": "22 MIN READ",
-        "word_count": "4,650 WORDS",
-        "scite": {
-          "doi": "10.1016/s0022-5193(86)80098-4",
-          "fetched_on": "2026-11-08",
-          "citing_publications": 186,
-          "supporting": 13,
-          "mentioning": 196,
-          "contrasting": 0,
-          "retracted": false,
-          "summary": "Scite Smart Citation Index (verified 2026-11-08): 0 retractions; 186 citing publications (13 supporting, 196 mentioning, 0 contrasting) on mucociliary metachronal wave hydrodynamics and Blake Stokeslet arrays."
-        },
+        "word_count": "3,400 WORDS",
         "headline": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios"
       },

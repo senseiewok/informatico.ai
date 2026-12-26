@@ -4829,12 +4829,110 @@ export function initPlateSolvers(scope = document) {
       const statusOut = document.getElementById("out-status");
 
       if (slug === "p02") {
-        const hPcl = v0;
-        const solids = v1;
+        // Folio P.02 reduced Sakaguchi-Kuramoto / Ott-Antonsen all-to-all Lorentzian model
+        // (parity with skills/physics/p02/verify_p02_kuramoto_cilia.py).
+        const doc = scope?.ownerDocument || document;
+        const findEl = (id) => scope?.querySelector?.(`#${id}`) || doc.getElementById(id);
+        const langAttr = doc?.documentElement?.getAttribute?.("lang") || "";
+        const isEs = langAttr.toLowerCase().startsWith("es");
+        const hPcl = Number.isFinite(raw0) ? Math.min(10.0, Math.max(2.0, raw0)) : 7.0;
+        const solids = Number.isFinite(raw1) ? Math.min(10.0, Math.max(1.0, raw1)) : 2.0;
         if (atpOut) atpOut.textContent = `${hPcl.toFixed(1)} μm`;
         if (vmOut) vmOut.textContent = `${solids.toFixed(1)} %`;
         if (inlineAtp) inlineAtp.textContent = `h_PCL = ${hPcl.toFixed(1)} μm`;
-        // The readouts on this page are the essay's stated reference values; this lab does not model them, so it only updates the slider labels.
+
+        const lC = 7.0;
+        const hCol = 3.5;
+        const f0 = 14.0;
+        const gamma = Math.PI;
+        const alpha = Math.PI / 6.0;
+        const k0 = 32.0;
+        const lam0 = 24.0;
+        const s = Math.min(1.0, Math.max(0.0, (hPcl - hCol) / (lC - hCol)));
+        const drag = (1.0 + 0.20 * Math.pow(solids / 2.0, 2)) / 1.20;
+        const kEff = (k0 * s * s) / drag;
+        const kC = (2.0 * gamma) / Math.cos(alpha);
+        const kRatio = kEff / kC;
+        const fDrive = (f0 * s) / drag;
+
+        let rOrder = 0.0;
+        let fColl = 0.0;
+        let vWave = 0.0;
+        let regime = "";
+        if (hPcl <= hCol || s <= 0.0) {
+          regime = isEs
+            ? "COLAPSO ESTÉRICO (h_PCL ≤ 3.5 μm, MODELO)"
+            : "STERIC COLLAPSE (h_PCL ≤ 3.5 μm, MODEL)";
+        } else if (kEff <= kC) {
+          regime = isEs
+            ? "DESINCRONIZADA (K ≤ K_c, MODELO)"
+            : "DESYNCHRONIZED (K ≤ K_c, MODEL)";
+        } else {
+          rOrder = Math.sqrt(1.0 - kC / kEff);
+          const omega = 2.0 * Math.PI * fDrive - 0.5 * kEff * Math.sin(alpha) * (1.0 + rOrder * rOrder);
+          fColl = omega / (2.0 * Math.PI);
+          vWave = lam0 * fColl;
+          regime = rOrder >= 0.70
+            ? (isEs ? "ONDA METACRÓNICA SINCRONIZADA (r ≥ 0.70, MODELO)" : "SYNCHRONIZED METACHRONAL WAVE (r ≥ 0.70, MODEL)")
+            : (isEs ? "COHERENCIA PARCIAL (0 < r < 0.70, MODELO)" : "PARTIAL COHERENCE (0 < r < 0.70, MODEL)");
+        }
+
+        const modWord = isEs ? "modelo" : "model";
+        const unlockedWord = isEs ? "desacoplada" : "unlocked";
+        const assumedWord = isEs ? "asumida" : "assumed";
+        const noWaveWord = isEs ? "sin onda coherente" : "no coherent wave";
+        if (effOut) {
+          effOut.textContent = rOrder > 0.0
+            ? `${fColl.toFixed(2)} Hz (f_drive = ${fDrive.toFixed(2)} Hz, ${modWord})`
+            : `0.00 Hz (f_drive = ${fDrive.toFixed(2)} Hz, ${unlockedWord}, ${modWord})`;
+        }
+        if (ratioOut) {
+          ratioOut.textContent = rOrder > 0.0
+            ? `${vWave.toFixed(1)} μm/s (λ_0 = 24 μm ${assumedWord}, ${modWord})`
+            : `0.0 μm/s (${noWaveWord}, ${modWord})`;
+        }
+        if (outR2) {
+          outR2.textContent = `${rOrder.toFixed(3)} (K/K_c = ${kRatio.toFixed(2)}, ${modWord})`;
+        }
+        if (statusOut) statusOut.textContent = regime;
+
+        const mucusH = 24.0 + (solids - 1.0) * 1.5;
+        const mucusBottom = 148.0 - (hPcl - 2.0) * 8.0;
+        const mucusY = mucusBottom - mucusH;
+        const mucusBar = findEl("tp-p02-mucus-bar");
+        if (mucusBar) {
+          mucusBar.setAttribute("y", mucusY.toFixed(1));
+          mucusBar.setAttribute("height", mucusH.toFixed(1));
+          mucusBar.setAttribute("fill-opacity", Math.min(0.42, 0.12 + 0.03 * solids).toFixed(2));
+        }
+        const amp = rOrder > 0.0 ? 4.0 + 14.0 * rOrder : 0.0;
+        const baseY = mucusBottom + 10.0;
+        const hi = (baseY - amp).toFixed(1);
+        const lo = (baseY + amp).toFixed(1);
+        const by = baseY.toFixed(1);
+        const wavePath = findEl("tp-p02-wave-path");
+        if (wavePath) {
+          wavePath.setAttribute(
+            "d",
+            `M 80 ${by} Q 112.5 ${hi} 145 ${by} Q 177.5 ${lo} 210 ${by} ` +
+            `Q 242.5 ${hi} 275 ${by} Q 307.5 ${lo} 340 ${by} ` +
+            `Q 372.5 ${hi} 405 ${by} Q 437.5 ${lo} 470 ${by} ` +
+            `Q 502.5 ${hi} 535 ${by} Q 567.5 ${lo} 600 ${by}`
+          );
+        }
+        const bannerText = findEl("tp-p02-banner-text");
+        if (bannerText) {
+          bannerText.textContent = isEs
+            ? `Sakaguchi–Kuramoto (modelo) · r = ${rOrder.toFixed(3)} · f_coll = ${fColl.toFixed(2)} Hz · v_wave = ${vWave.toFixed(1)} μm/s`
+            : `Sakaguchi–Kuramoto (model) · r = ${rOrder.toFixed(3)} · f_coll = ${fColl.toFixed(2)} Hz · v_wave = ${vWave.toFixed(1)} μm/s`;
+        }
+        const subText = findEl("tp-p02-sub-text");
+        if (subText) {
+          subText.textContent = isEs
+            ? `h_PCL = ${hPcl.toFixed(1)} μm · sólidos w = ${solids.toFixed(1)}% · K/K_c = ${kRatio.toFixed(2)} (α = π/6, λ_0 = 24 μm asumida)`
+            : `h_PCL = ${hPcl.toFixed(1)} μm · solids w = ${solids.toFixed(1)}% · K/K_c = ${kRatio.toFixed(2)} (α = π/6, λ_0 = 24 μm assumed)`;
+        }
+        if (effOut) syncSvgStageTelemetry("p02", effOut.textContent);
         return;
       }
       if (slug === "p03") {
@@ -5153,7 +5251,7 @@ export function initPlateSolvers(scope = document) {
     physAtpInput.addEventListener("input", updatePhys);
     physVmInput.addEventListener("input", updatePhys);
     const initPhysSlug = getActiveSlug() || "p01";
-    if (initPhysSlug === "p01" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
+    if (initPhysSlug === "p01" || initPhysSlug === "p02" || initPhysSlug === "p05" || initPhysSlug === "p08" || initPhysSlug === "p13") updatePhys();
   }
 
   // 7. Engineering & Construction E.02: Herschel-Bulkley Concrete Pumping Solver

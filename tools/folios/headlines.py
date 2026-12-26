@@ -286,8 +286,8 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "p02": {
         "headline_en": "Tiny hairs that coordinate without nerves",
         "headline_es": "Pelitos diminutos que se coordinan sin nervios",
-        "support_en": "Because these tiny hairs have no nerves connecting them, they coordinate purely through the liquid between them.",
-        "support_es": "Estos pelitos no tienen cables ni nervios que los dirijan; se coordinan únicamente a través del líquido que los rodea.",
+        "support_en": "A clear watery cushion about seven microns deep gives each hair room to stand upright and complete its stroke cleanly.",
+        "support_es": "Un colchón de agua de unas siete micras permite que cada cilio se estire por completo.",
     },
     "p03": {
         "headline_en": "Mucus as a dense, tangled fishing net",
