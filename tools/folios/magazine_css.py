@@ -741,10 +741,6 @@ MAGAZINE_CSS = """
     margin: 0 0 0.9rem;
   }
 
-  #tp-folio-mount .tp-hero > :is(.tg-hero-lineage, .tg-boundary-banner, .tp-toolchain-boundary-banner) {
-    max-width: 62rem;
-  }
-
   .tp-body main :is(.tp-essay-eq-mathml, .tg-equation--mathml, .tp-theorem-eq--mathml) {
     justify-content: flex-start;
     padding-inline: 0;
@@ -763,13 +759,453 @@ MAGAZINE_CSS = """
     padding-left: 0;
   }
 
-  #tp-folio-mount > :is(.tp-editorial-figure, .tg-step-rail, .tg-jump-bar) {
-    max-width: none;
-  }
-
   /* The intro is as wide as the text below it */
   #tp-folio-mount .tp-hero > :is(.tp-standfirst, .tp-why-matters-lead, .tz-dignity-stamp) {
     max-width: 37.5rem;
   }
+
+  /* One page, three widths, one left edge: text 600px, wide 768px, page 1200px. */
+  .tp-body {
+    --mag-page: 75rem;
+    --mag-wide: 48rem;
+    --mag-text: 37.5rem;
+    --mag-pad: clamp(1.1rem, 2.4vw, 2.75rem);
+  }
+
+  /* The special pages keep their own width */
+  .tp-body:is(.tp-page-cover, .tp-page-hub, .tp-page-folio):not(.cc-page, .sf-page, .fa-page, .foc-page, .tp-page-city-tool) :is(.tp-shell, .tp-masthead-inner) {
+    box-sizing: border-box;
+    max-width: min(100%, calc(var(--mag-page) + 2 * var(--mag-pad)));
+  }
+
+  #tp-folio-mount > :is(.tp-editorial-figure, .tp-essay-lead-plate, .tg-step-rail, .tg-jump-bar) {
+    max-width: var(--mag-page);
+  }
+
+  #tp-folio-mount > :is(.tp-playground, .tp-lt-gloss, .tp-deep-lab-drawer, .tp-es-dossier),
+  #tp-folio-mount .tp-hero > :is(.tg-hero-lineage, .tg-boundary-banner, .tp-toolchain-boundary-banner) {
+    max-width: var(--mag-wide);
+  }
+
+  #tp-folio-mount :is(.tp-editorial-figure, .tp-essay-lead-plate) figcaption,
+  #tp-folio-mount .tp-prose :is(.tp-essay-eq-note, .tp-method-subtitle, .tp-pullquote) {
+    max-width: var(--mag-text);
+  }
+
+  #tp-folio-mount .tp-folio-layout:has(> .tp-rail) {
+    border-bottom: 0;
+  }
+
+  #tp-folio-mount .tp-folio-layout:not(:has(> .tp-rail), .tp-folio-layout--post-m12p) {
+    display: block;
+    max-width: var(--mag-wide);
+  }
+
+  @media (min-width: 1100px) {
+    #tp-folio-mount .tp-folio-layout:has(> .tp-rail) {
+      grid-template-columns: minmax(0, var(--mag-wide)) minmax(16rem, 24rem);
+      column-gap: 3rem;
+      justify-content: start;
+    }
+  }
+
+  /* Side notes: each holds still beside its own share of the article, then leaves before the next one */
+  @media screen and (min-width: 1100px) {
+    #tp-folio-mount .tp-folio-layout > .tp-rail:has(> .tp-rail-note) {
+      display: grid;
+      grid-auto-rows: minmax(max-content, 1fr);
+      gap: 2rem;
+      align-self: stretch;
+      align-items: stretch;
+    }
+  }
+
+  @media screen and (min-width: 1100px) and (min-height: 700px) {
+    #tp-folio-mount .tp-rail-note > * {
+      position: sticky;
+      top: calc(var(--tp-sticky-stack, 7rem) + 1.5rem);
+    }
+  }
+
+  /* A faster opening */
+  #tp-folio-mount .tp-hero {
+    padding-top: clamp(1.2rem, 2.6vw, 2.25rem);
+  }
+
+  #tp-folio-mount .tp-hero .tp-kicker {
+    margin-bottom: 0.9rem;
+  }
+
+  #tp-folio-mount .tp-hero :is(.tp-h1, .tp-headline-eyebrow) {
+    max-width: 20ch;
+    margin-bottom: 1.1rem;
+    font-size: clamp(2.2rem, 5vw, 4.25rem);
+    line-height: 1.04;
+  }
+
+  #tp-folio-mount .tp-hero .tp-headline-eyebrow + .tp-h1 {
+    max-width: var(--mag-text);
+    margin-bottom: 1.1rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  #tp-folio-mount .tp-hero .tp-standfirst {
+    font-size: clamp(1.2rem, 1.6vw, 1.4rem);
+  }
+
+  #tp-folio-mount .tp-hero :is(.tp-why-matters-lead, .tz-dignity-stamp) {
+    margin-top: 1.1rem;
+  }
+
+  #tp-folio-mount :is(.tp-editorial-figure, .tp-essay-lead-plate) {
+    margin-top: clamp(1.5rem, 2.6vw, 2.25rem);
+  }
+
+  /* Reading text: 17px on a phone, 18px on a desktop */
+  #tp-folio-mount :is(.tp-prose, .tp-essay-sec) > p:not(.tp-essay-eq-note, .tg-ai-line),
+  #tp-folio-mount .tp-prose :is(.tp-plain-bridge-box, .tp-analogy-box, .tp-discovery-news-box, .tp-proof-stage-block, .tp-proof-chapter, .tp-counterfactual-proof, .tp-worked-verification-chapter, .tp-transfer-chapter) > p,
+  #tp-folio-mount .tp-prose .tp-walkthrough-box li {
+    max-width: var(--mag-text);
+    font-size: clamp(1.0625rem, 1rem + 0.28vw, 1.125rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  #tp-folio-mount :is(.tp-prose, .tp-essay-sec) > p {
+    margin-bottom: 1.25em;
+  }
+
+  /* One bar on a phone, two that touch on a desktop, one thin line for progress */
+  @media (max-width: 860px) {
+    .tp-page-folio:not(.cc-page, .sf-page) :is(.tp-act-jump-bar, .tp-essay-jump-bar) {
+      position: static;
+    }
+  }
+
+  @media (min-width: 981px) {
+    .tp-body .tg-jump-bar {
+      top: var(--tp-masthead-h, calc(3.5rem + 1px));
+      z-index: 25;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tp-page-folio .tp-masthead > #tp-reading-progress {
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: var(--tp-ink);
+        transform-origin: 0 50%;
+        animation: tp-read linear both;
+        animation-timeline: scroll(root block);
+        pointer-events: none;
+      }
+    }
+  }
+
+  .tp-body main :is(.tp-puzzle-atelier, .tp-bounty-crucible, .tp-bounty-card, .tp-symbolic-physics-lab, .tp-oss-physics-radar) {
+    scroll-margin-top: 0.5rem;
+  }
+
+  /* On a phone the lead picture reaches both edges; its caption keeps the text edge */
+  @media (max-width: 640px) {
+    #tp-folio-mount > :is(.tp-editorial-figure[data-lead-figure], .tp-essay-lead-plate) {
+      max-width: none;
+      margin-inline: -0.95rem;
+    }
+
+    #tp-folio-mount > :is(.tp-editorial-figure[data-lead-figure], .tp-essay-lead-plate) figcaption {
+      padding-inline: 0.95rem;
+    }
+  }
+
+  /* White space before a section, and a quieter pause */
+  .tp-body #tp-folio-mount .tp-prose h2 {
+    max-width: var(--mag-wide);
+    margin: clamp(4rem, 7vw, 5.5rem) 0 1.25rem;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tp-body #tp-folio-mount .tp-prose > h2:first-child,
+  .tp-body #tp-folio-mount .tp-prose > .tp-essay-sec:first-child > h2 {
+    margin-top: 0;
+  }
+
+  .tp-body .tp-pullquote {
+    margin-block: clamp(2.75rem, 5vw, 3.75rem);
+  }
+
+  .tp-body .tp-pullquote p {
+    max-width: 28ch;
+    font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+    line-height: 1.25;
+  }
+
+  /* Last loose edges */
+  .tp-body main .tp-pg-bridge {
+    justify-content: flex-start;
+  }
+
+  .tp-body main .tp-pg-bridge-btn {
+    width: auto;
+    text-align: left;
+  }
+
+  .tp-body main .tp-essay-table-wrap :is(th, td):first-child {
+    padding-left: 0;
+  }
+
+  .tp-body main :is(.tp-essay-eq-code, .tp-essay-lean) {
+    padding-inline: 0;
+    background: none;
+  }
+
+  .tp-body main .tp-essay-eq-label {
+    font: 500 0.88rem/1.4 var(--tp-font-ui);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tp-slate);
+  }
+
+  .tp-body main .tp-rack-thumb-wrap {
+    margin: 0 0 0.7rem;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tp-body main .tp-rack-card {
+    background: var(--tp-stone);
+  }
+
+  /* The next article: picture first in size, a title no larger than a section title */
+  .tp-body .tp-next-card:not([data-no-picture]) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2rem;
+  }
+
+  .tp-body .tp-next-img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .tp-body .tp-next-title {
+    margin-top: 0.6rem;
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  @media (max-width: 640px) {
+    .tp-body .tp-next-card:not([data-no-picture]) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+  }
+
+  /* The article's title style on the cover, the sections, Latest and Specials */
+  .tp-body main :is(.tp-cover-hero, .tp-pillar-hero) .tp-h1 {
+    margin-bottom: 1.1rem;
+    font-family: var(--tp-font-ui);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .tp-body main .tp-pillar-hero .tp-h1 {
+    max-width: 20ch;
+    font-size: clamp(2.2rem, 5vw, 4.25rem);
+    line-height: 1.04;
+  }
+
+  .tp-body main .tp-cover-hero .tp-h1 {
+    max-width: 22ch;
+    font-size: clamp(2.2rem, 3.6vw, 3.25rem);
+    line-height: 1.06;
+  }
+
+  .tp-body main .tp-pillar-hero .tp-standfirst {
+    max-width: var(--mag-text);
+  }
+
+  .tp-body main :is(.tp-front-name, .tp-issue-rack-head .tp-h2, .tp-series-rack .tp-h2) {
+    font-family: var(--tp-font-ui);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    text-transform: none;
+  }
+
+  .tp-body main .tp-front-name a {
+    color: var(--tp-ink);
+  }
+
+  .tp-body main :is(.tp-front-title, .tp-spotlight-slide-title, a.tp-latest-title, .tp-rack-title, .tp-front-link, .tp-coming-title, .tp-more-title) {
+    font-family: var(--tp-font-ui);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .tp-body main a.tp-latest-title {
+    display: block;
+  }
+
+  .tp-body main :is(.tp-kicker, .tp-this-week-label) {
+    font: 500 0.88rem/1.4 var(--tp-font-ui);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tp-slate);
+  }
+
+  @media (min-width: 861px) {
+    .tp-page-cover .tp-cover-hero {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  /* A section page opens with one large story, then three even columns */
+  @media (min-width: 981px) {
+    .tp-page-hub main .tp-rack-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem 2rem;
+    }
+
+    .tp-page-hub #all-essays .tp-rack-card:first-child:not(.tp-rack-card-noimg, .tp-rack-card-textonly) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 2rem;
+    }
+
+    .tp-page-hub #all-essays .tp-rack-card:first-child:not(.tp-rack-card-noimg, .tp-rack-card-textonly) > :not(.tp-rack-thumb-wrap) {
+      grid-column: 2;
+    }
+
+    .tp-page-hub #all-essays .tp-rack-card:first-child .tp-rack-thumb-wrap {
+      grid-row: 1 / -1;
+      margin: 0;
+    }
+
+    .tp-page-hub #all-essays .tp-rack-card:first-child .tp-rack-title {
+      font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+      line-height: 1.12;
+    }
+  }
+
+  /* Latest: the month holds at the left, a picture and a story in each row */
+  .tp-page-latest main .tp-latest-month {
+    max-width: none;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--tp-ink);
+  }
+
+  .tp-page-latest main .tp-latest-list .tp-latest-item {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1rem;
+    max-width: none;
+    padding: 1.3rem 0;
+  }
+
+  .tp-page-latest main .tp-latest-list .tp-latest-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .tp-page-latest main .tp-latest-item > * {
+    grid-column: 2;
+  }
+
+  .tp-page-latest main .tp-latest-item > .tp-latest-pic {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+
+  .tp-page-latest main .tp-latest-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .tp-page-latest main .tp-latest-list a.tp-latest-title {
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.18;
+  }
+
+  .tp-page-latest main .tp-latest-line {
+    max-width: var(--mag-text);
+  }
+
+  @media (min-width: 981px) {
+    .tp-page-latest main .tp-latest-month {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+
+    .tp-page-latest main .tp-latest-month > .tp-this-week-label {
+      position: sticky;
+      top: calc(var(--tp-masthead-h) + 1.1rem);
+      align-self: start;
+      margin: 0;
+    }
+
+    .tp-page-latest main .tp-latest-list .tp-latest-item {
+      grid-template-columns: 17.5rem minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+  }
+
+  /* Small repairs seen in the pictures of the new pages */
+  .tp-body main .tp-eq-chip {
+    text-align: left;
+  }
+
+  .tp-body main .tp-cross-scale-showcase .tp-h2 {
+    font-family: var(--tp-font-ui);
+    font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+  }
+
+  .tp-body main a.tp-text-link {
+    font-family: var(--tp-font-ui);
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .tp-newest:has(+ .fa-hub-callout) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+
+  /* A column title keeps its words whole; a table too wide for a phone slides inside its own frame */
+  .tp-body main .tp-essay-table-wrap thead th {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  /* On the section page the building stands in the opening, finished, and leaves with it: the pictures below need the room */
+  body[data-build-shadow].tp-page-hub::before,
+  body[data-build-shadow].tp-page-hub::after {
+    position: absolute;
+    inset: calc(100svh - min(100svh - 4rem, 840px, 92vw)) max(4vw, calc((100vw - var(--mag-page)) / 2)) auto auto;
+    animation: none;
+  }
+}
+
+@keyframes tp-read {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 """.replace("LIGHT {", LIGHT + " {").replace("PASSAGES", ", ".join(PASSAGES)).replace("PLAIN)", ", ".join(PLAIN) + ")")

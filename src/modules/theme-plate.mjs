@@ -184,39 +184,52 @@ export function initThemePlate(scope = document) {
     });
   }
 
-  if (typeof window !== "undefined" && document.body && document.body.dataset.scrollProgressBound !== "true") {
-    document.body.dataset.scrollProgressBound = "true";
-    const updateScrollProgress = () => {
-      const docEl = document.documentElement;
-      const scrollTop = window.scrollY || docEl.scrollTop || 0;
-      const maxScroll = Math.max(1, docEl.scrollHeight - docEl.clientHeight);
-      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)).toFixed(1) + "%";
-      docEl.style.setProperty("--tp-scroll-pct", pct);
+  const sectionBar = typeof window === "undefined" ? null : document.querySelector(".tp-act-jump-bar, .tp-essay-jump-bar, .tg-jump-bar");
+  // The Golf GTI, MINI and Sagrada pages keep their own script.
+  if (sectionBar && sectionBar.dataset.markBound !== "true" && !document.body.matches(".cc-page, .sf-page")) {
+    sectionBar.dataset.markBound = "true";
+    const items = [...sectionBar.querySelectorAll('a[href^="#"]')]
+      .map((link) => ({ link, target: document.getElementById(link.getAttribute("href").slice(1)) }))
+      .filter((item) => item.target);
+    let current = null;
+    let queued = false;
+    const mark = () => {
+      queued = false;
+      const line = window.innerHeight * 0.35;
+      let best = null;
+      let bestTop = -Infinity;
+      items.forEach((item) => {
+        if (!item.target.getClientRects().length) return; // inside a closed part
+        const top = item.target.getBoundingClientRect().top;
+        if (top <= line && top > bestTop) {
+          best = item;
+          bestTop = top;
+        }
+      });
+      if (best === current) return;
+      if (current) {
+        current.link.classList.remove("is-active");
+        current.link.removeAttribute("aria-current");
+      }
+      current = best;
+      if (!best) return;
+      best.link.classList.add("is-active");
+      best.link.setAttribute("aria-current", "location");
+      // Slides the bar sideways so the marked word shows. Never moves the page.
+      if (getComputedStyle(sectionBar).position === "sticky" && !sectionBar.contains(document.activeElement)) {
+        const bar = sectionBar.getBoundingClientRect();
+        const word = best.link.getBoundingClientRect();
+        if (word.left < bar.left || word.right > bar.right - 40) sectionBar.scrollLeft += word.left - bar.left - 16;
+      }
     };
-    window.addEventListener("scroll", updateScrollProgress, { passive: true });
-    updateScrollProgress();
-  }
-
-  if (typeof window !== "undefined" && "IntersectionObserver" in window) {
-    const rootScope = scope || document;
-    const actHeadings = rootScope.querySelectorAll("h2[id^='act']");
-    const actPills = rootScope.querySelectorAll(".tp-act-jump-bar .tp-act-pill");
-    if (actHeadings.length > 0 && actPills.length > 0) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting && entry.target.id) {
-              const targetHref = "#" + entry.target.id;
-              actPills.forEach((p) => {
-                p.classList.toggle("is-active", p.getAttribute("href") === targetHref);
-              });
-            }
-          });
-        },
-        { rootMargin: "-15% 0px -70% 0px", threshold: 0 }
-      );
-      actHeadings.forEach((h) => obs.observe(h));
-    }
+    const ask = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(mark);
+    };
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask, { passive: true });
+    mark();
   }
 
   const params = new URLSearchParams(window.location.search);

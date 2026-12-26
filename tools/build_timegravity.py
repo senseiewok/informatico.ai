@@ -3825,7 +3825,7 @@ def sidenotes(page: dict) -> str:
           {bi("h3", page["central_number_en"], page["central_number_es"], "tp-spec-title")}
           <p class="tp-spec-meta"><code>{page['verifier']}</code> · PASS · <code>--planted-defect</code> → FAIL</p>
         </div>"""
-    return "\n".join(notes + [spec])
+    return B.rail_notes(*notes, spec)
 
 
 def sources_list(page: dict) -> str:
@@ -4078,8 +4078,8 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
 {hub_cta(rel_res) if not slug else ""}
 {boundary_banner(compact=bool(slug))}
     </section>
-{step_rail(page, rel_res)}
 {lead_figure(page, rel_res, es)}
+{step_rail(page, rel_res)}
     <nav class="tg-jump-bar" aria-label="Sections of this page">
 {jump_html}
     </nav>

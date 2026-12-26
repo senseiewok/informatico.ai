@@ -4518,8 +4518,8 @@ REVAMP_CSS = r"""
   /* In-page jumps (jump-bar pills, #anchors, source links) land below what is stuck to the top of the screen:
      the masthead, plus the one bar a page type keeps under it. Outside any layer, so it replaces the
      scroll-padding-top that styles.css sets for the older shared header. Heights are the bars' own:
-     masthead 3.5rem + 1px border; act bar 3.4rem; essay bar 3.7rem; the Cult Classics generation rail and the
-     Sagrada era rail end 7.4rem down; the Time & Gravity bar sticks from 981px up and ends 7.2rem down.
+     masthead 3.5rem + 1px border; section bar 2.75rem links + 1px line (on a phone it scrolls away with the page; on
+     Time & Gravity pages it sticks from 981px up); the Cult Classics and Sagrada rails end 7.4rem down.
      tests/test_mobile_contents_browser.py measures the real bars against these. */
   html:has(.tp-body) {
     --tp-masthead-h: calc(3.5rem + 1px);
@@ -4527,12 +4527,9 @@ REVAMP_CSS = r"""
     scroll-padding-top: calc(var(--tp-sticky-stack) + 0.75rem);
   }
 
-  html:has(.tp-act-jump-bar) {
-    --tp-sticky-stack: calc(var(--tp-masthead-h) + 3.4rem);
-  }
-
+  html:has(.tp-act-jump-bar),
   html:has(.tp-essay-jump-bar) {
-    --tp-sticky-stack: calc(var(--tp-masthead-h) + 3.7rem);
+    --tp-sticky-stack: calc(var(--tp-masthead-h) + 2.75rem + 1px);
   }
 
   html:has(.cc-gen-rail),
@@ -4542,7 +4539,13 @@ REVAMP_CSS = r"""
 
   @media (min-width: 981px) {
     html:has(.tg-jump-bar) {
-      --tp-sticky-stack: 7.2rem;
+      --tp-sticky-stack: calc(var(--tp-masthead-h) + 2.75rem + 1px);
+    }
+  }
+
+  @media (max-width: 860px) {
+    html:has(.tp-page-folio:not(.cc-page, .sf-page) :is(.tp-act-jump-bar, .tp-essay-jump-bar)) {
+      --tp-sticky-stack: var(--tp-masthead-h);
     }
   }
 """

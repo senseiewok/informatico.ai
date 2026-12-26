@@ -97,10 +97,13 @@ def plate_src(prefix: str, slug: str) -> str:
 # one column on a phone and 275 to 350 px wide from 641 px up (measured at 768, 1100, 1351 and 1920 px).
 PLATE_VARIANT_WIDTHS = (640, 960, 1280)
 PLATE_SIZES = {
-    "tp-editorial-img": "(min-width: 1350px) 1280px, 95vw",
-    "tp-next-img": "(min-width: 641px) 42vw, 94vw",
-    "tp-rack-thumb": "(min-width: 641px) 350px, 94vw",
+    "tp-editorial-img": "(min-width: 1290px) 1200px, (min-width: 641px) 95vw, 100vw",
+    "tp-next-img": "(min-width: 1290px) 430px, (min-width: 641px) 52vw, 94vw",
+    "tp-rack-thumb": "(min-width: 981px) 380px, (min-width: 641px) 47vw, 94vw",
+    "tp-latest-img": "(min-width: 981px) 280px, 104px",
 }
+# The first card of a section page is the lead story, drawn about 780 px wide
+LEAD_CARD_SIZES = "(min-width: 981px) 780px, (min-width: 641px) 47vw, 94vw"
 _IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
 _PLATE_JPG_RE = re.compile(r'(?<![\w-])src="([^"]*?)([A-Za-z0-9_-]+)\.jpg\?v=[0-9a-f]+"')  # not data-src=
 _PICTURE_BLOCK_RE = re.compile(r"(<picture>.*?</picture>)", re.S)
@@ -127,6 +130,8 @@ def picturize_plates(html: str) -> str:
         sizes = next((v for k, v in PLATE_SIZES.items() if k in cls.group(1).split()), None)
         if sizes is None:
             return tag
+        if " data-lead-card" in tag:
+            sizes = LEAD_CARD_SIZES
         prefix, slug = src.group(1), src.group(2)
         parts = []
         for width in PLATE_VARIANT_WIDTHS:
@@ -153,6 +158,12 @@ def picturized(render):
 
 def esc(text: str) -> str:
     return html.escape(str(text), quote=True)
+
+
+def rail_notes(*notes: str) -> str:
+    """One wrapper per side note. The wrapper is the note's own stretch of the page: without it, notes held by
+    position: sticky pile up on each other at the end of the article."""
+    return "\n".join(f'        <div class="tp-rail-note">{n.strip()}</div>' for n in notes if n and n.strip())
 
 
 def plain_headline(slug: str) -> tuple[str, str] | None:
@@ -1992,6 +2003,11 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         <p><em>Investigación científica y educativa abierta, no es asesoría profesional.</em></p>
       </div>
     </details>"""
+    spec_html = f"""<div class="tp-spec-plate">
+          <span class="tp-spec-tag" data-en="Governing law" data-es="Ley gobernante">Governing law</span>
+          <h3 class="tp-spec-title">{esc(folio["governing_law"])}</h3>{spec_gloss_html}
+          <p class="tp-spec-meta">{esc(decf_title(col["benchmarks"]))}</p>
+        </div>"""
     mount_html = f"""<div id="tp-folio-mount" data-folio-id="{esc(fid)}" data-folio-slug="{esc(slug)}"{plate_prefix_attr}>
     <section class="tp-hero">
       <p class="tp-kicker"><span data-en="{esc(pillar_en)}" data-es="{esc(pillar_es)}">{esc(pillar_en)}</span> · {esc(fid)} · <span data-en="{rt_en}" data-es="{rt_es}">{rt_en}</span></p>
@@ -2052,13 +2068,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 {(f'''      </div>
 
       <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
-        {sn1_html}
-        {sn2_html}
-        <div class="tp-spec-plate">
-          <span class="tp-spec-tag" data-en="Governing law" data-es="Ley gobernante">Governing law</span>
-          <h3 class="tp-spec-title">{esc(folio["governing_law"])}</h3>{spec_gloss_html}
-          <p class="tp-spec-meta">{esc(decf_title(col["benchmarks"]))}</p>
-        </div>
+{rail_notes(sn1_html, sn2_html, spec_html)}
       </aside>
     </section>
 
@@ -2096,13 +2106,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
       </div>
 {("" if slug == "m12" else f'''
       <aside class="tp-rail" aria-label="Folio {esc(fid)} margin notes">
-        {sn1_html}
-        {sn2_html}
-        <div class="tp-spec-plate">
-          <span class="tp-spec-tag" data-en="Governing law" data-es="Ley gobernante">Governing law</span>
-          <h3 class="tp-spec-title">{esc(folio["governing_law"])}</h3>{spec_gloss_html}
-          <p class="tp-spec-meta">{esc(decf_title(col["benchmarks"]))}</p>
-        </div>
+{rail_notes(sn1_html, sn2_html, spec_html)}
       </aside>''')}
     </section>
 
@@ -2657,10 +2661,11 @@ def render_site_footer(rel_res: str) -> str:
 HUB_EAGER_CARDS = 3
 
 
-def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_prefix: str, active_slug: str = "", eager: int = 0) -> str:
+def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_prefix: str, active_slug: str = "", eager: int = 0, lead: bool = False) -> str:
     cards = []
     for i, f in enumerate(folios):
         slug = f["slug"]
+        lead_attr = " data-lead-card" if lead and i == 0 else ""
         rt_en, rt_es = short_reading_time(slug)
         cur = ' aria-current="page"' if slug == active_slug else ""
         loading = "eager" if i < eager else "lazy"
@@ -2672,7 +2677,7 @@ def render_rack_cards(pillar: str, folios: list[dict], href_prefix: str, plate_p
         # A folio with no plate on disk gets a text-only card on purpose: never an empty image box.
         has_plate = plate_exists(slug)
         thumb = (
-            f'\n          <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb" src="{plate_src(plate_prefix, slug)}" width="640" height="360" loading="{loading}" decoding="async" alt="{esc(alt)}"></span>'
+            f'\n          <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb" src="{plate_src(plate_prefix, slug)}" width="640" height="360" loading="{loading}" decoding="async" alt="{esc(alt)}"{lead_attr}></span>'
             if has_plate
             else ""
         )
@@ -3052,7 +3057,7 @@ def render_pillar_hub(pillar: str, folios: list[dict], catalog: dict, lang: str 
     head = render_head(seo_title, seo_desc, f"{pillar}/", "website", image,
                        rel_root, rel_res, _ld("CollectionPage", title_es if es else title_en, seo_desc, canon, lang,
                                               image=image, crumbs=crumbs), lang, extra_css=extra_css)
-    cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=HUB_EAGER_CARDS)
+    cards = render_rack_cards(pillar, folios, "./", "../plates/", eager=HUB_EAGER_CARDS, lead=True)
     n = len(folios)
     steps = _tg_steps()
     if pillar == "architecture":
@@ -4824,13 +4829,13 @@ def render_bounty_folio_page(bounty: dict, catalog: dict, lang: str = "en") -> s
       </div>
 
       <aside class="tp-rail" aria-label="Bounty {esc(fid)} margin notes">
-        <div class="tp-sidenote"><span class="tp-sidenote-id" data-en="{esc(sn1['kicker'])}" data-es="{esc(sn1_es.get('kicker', sn1['kicker']))}">{esc(sn1['kicker'])}</span><p data-en="{esc(sn1['body'])}" data-es="{esc(sn1_es.get('body', sn1['body']))}">{linkify_citations(esc(sn1['body']))}</p></div>
-        <div class="tp-sidenote"><span class="tp-sidenote-id" data-en="{esc(sn2['kicker'])}" data-es="{esc(sn2_es.get('kicker', sn2['kicker']))}">{esc(sn2['kicker'])}</span><p data-en="{esc(sn2['body'])}" data-es="{esc(sn2_es.get('body', sn2['body']))}">{linkify_citations(esc(sn2['body']))}</p></div>
-        <div class="tp-spec-plate">
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id" data-en="{esc(sn1['kicker'])}" data-es="{esc(sn1_es.get('kicker', sn1['kicker']))}">{esc(sn1['kicker'])}</span><p data-en="{esc(sn1['body'])}" data-es="{esc(sn1_es.get('body', sn1['body']))}">{linkify_citations(esc(sn1['body']))}</p></div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id" data-en="{esc(sn2['kicker'])}" data-es="{esc(sn2_es.get('kicker', sn2['kicker']))}">{esc(sn2['kicker'])}</span><p data-en="{esc(sn2['body'])}" data-es="{esc(sn2_es.get('body', sn2['body']))}">{linkify_citations(esc(sn2['body']))}</p></div></div>
+        <div class="tp-rail-note"><div class="tp-spec-plate">
           <span class="tp-spec-tag" data-en="Governing law &amp; verifier" data-es="Ley gobernante y verificador">Governing law &amp; verifier</span>
           <h3 class="tp-spec-title">{esc(bounty['governing_law'])}</h3>
           <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · <span data-en="{esc(bounty.get('pass_pill_en', 'T0/T1 PASS'))}" data-es="{esc(bounty.get('pass_pill_es', 'T0/T1 PASS'))}">{esc(bounty['pass_pill_en'])}</span></p>
-        </div>
+        </div></div>
       </aside>
     </section>{lt_b_json}
 </div>
@@ -6160,13 +6165,13 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
       </div>
 
       <aside class="tp-rail" aria-label="Toolbox {esc(fid)} margin notes">
-        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn1_disp['kicker'])}</span>{linkify_citations(esc(sn1_disp['body']))}</div>
-        <div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn2_disp['kicker'])}</span>{linkify_citations(esc(sn2_disp['body']))}</div>
-        <div class="tp-spec-plate">
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn1_disp['kicker'])}</span>{linkify_citations(esc(sn1_disp['body']))}</div></div>
+        <div class="tp-rail-note"><div class="tp-sidenote"><span class="tp-sidenote-id">{esc(sn2_disp['kicker'])}</span>{linkify_citations(esc(sn2_disp['body']))}</div></div>
+        <div class="tp-rail-note"><div class="tp-spec-plate">
           <span class="tp-spec-tag" data-en="Governing law &amp; verifier" data-es="Ley gobernante y verificador">Governing law &amp; verifier</span>
           <h3 class="tp-spec-title">{esc(tool['governing_law'])}</h3>
           <p class="tp-spec-meta"><code>{esc(verifier_rel)}</code> · <span data-en="{esc(tool['pass_pill_en'])}" data-es="{esc(tool['pass_pill_es'])}">{esc(tool['pass_pill_en'])}</span></p>
-        </div>
+        </div></div>
       </aside>
     </section>{lt_t_json}
 </div>

@@ -3827,7 +3827,7 @@ def render_sidenotes(essay: dict) -> str:
           {bi("p", sn["en"], sn["es"])}
         </div>"""
         )
-    return "\n".join(notes)
+    return B.rail_notes(*notes)
 
 
 def render_essay_cards(essays: list[dict], rel_res: str, is_es: bool = False) -> str:
