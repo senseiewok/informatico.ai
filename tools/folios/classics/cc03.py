@@ -243,8 +243,8 @@ KIND_LABEL = {
 }
 
 HERO = {
-    "kicker_en": "Cult Classics · CC.03 · Applied Mechanics",
-    "kicker_es": "Clásicos de culto · CC.03 · Mecánica aplicada",
+    "kicker_en": "Special · Applied Mechanics",
+    "kicker_es": "Especial · Mecánica aplicada",
     "title_en": "Wheels at the Corners",
     "title_es": "Ruedas en las esquinas",
     "dek_en": "From the 1959 transverse blueprint to the F56 John Cooper Works Hot Chili and North American lineup, told one engineering move at a time.",

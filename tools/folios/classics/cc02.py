@@ -302,8 +302,8 @@ KIND_LABEL = {
 }
 
 HERO = {
-    "kicker_en": "Cult Classics · CC.02 · Architecture, Craft & Stereotomy",
-    "kicker_es": "Clásicos de Culto · CC.02 · Arquitectura, Oficio y Estereotomía",
+    "kicker_en": "Special · Architecture, Craft & Stereotomy",
+    "kicker_es": "Especial · Arquitectura, Oficio y Estereotomía",
     "title_en": "One Stone Forest, Eight Moves",
     "title_es": "Un bosque de piedra, ocho hitos",
     "dek_en": "Five generations across 144 years of the Sagrada Família (1882–2026), told one structural and human move at a time.",

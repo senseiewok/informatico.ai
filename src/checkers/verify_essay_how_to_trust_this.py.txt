@@ -314,6 +314,10 @@ def _value(result, path):
     return result
 
 
+# Errors that mean the program itself broke, not that a check said no.
+CRASHES = (NameError, ImportError, AttributeError, TypeError, LookupError, OSError)
+
+
 class _Capture(io.StringIO):
     """Holds what the checker prints; some checkers also set the encoding of their output stream."""
 
@@ -333,7 +337,7 @@ def _run_checker(argv):
                 code = stop.code
             except Exception as exc:
                 code = 1
-                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
+                out = io.StringIO(json.dumps({"error": f"{type(exc).__name__}: {exc}", "crashed": isinstance(exc, CRASHES)}))
     finally:
         sys.argv = saved
     raw = out.getvalue().strip() or err.getvalue().strip()
@@ -374,7 +378,7 @@ def report() -> int:
     for p in problems if isinstance(problems, list) else [problems]:
         print(f"Problem: {str(p)[:400]}")
     good = code == 0 and same == len(EXPECTED)
-    if planted and (result.get("error") or not result):
+    if planted and result.get("crashed"):
         print("BROKEN: the checker stopped before it could judge the planted formula.")
     elif planted:
         print("FAIL, as it should: a wrong formula was planted and the checker caught it." if not good

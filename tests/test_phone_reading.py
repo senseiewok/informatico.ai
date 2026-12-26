@@ -163,7 +163,7 @@ class PhoneReadingBrowserTests(unittest.TestCase):
                     self.page.goto("about:blank")
                     self.page.goto(self.base + route)
                     if "essays" in route:  # nothing folds there: no switch, and the links still open the closed data lab
-                        self.page.wait_for_selector(".tp-pg-bar button")
+                        self.page.wait_for_selector(".tp-playground canvas")
                         self.assertEqual(self.page.locator(".tp-depth-btn").count(), 0)
                     else:
                         self.page.wait_for_selector(".tp-depth-btn")

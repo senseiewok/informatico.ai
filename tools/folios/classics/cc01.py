@@ -278,8 +278,8 @@ KIND_LABEL = {
 }
 
 HERO = {
-    "kicker_en": "Cult Classics · CC.01 · Chassis Engineering & Powertrain",
-    "kicker_es": "Clásicos de Culto · CC.01 · Ingeniería de Chasis y Tren Motriz",
+    "kicker_en": "Special · Chassis Engineering & Powertrain",
+    "kicker_es": "Especial · Ingeniería de Chasis y Tren Motriz",
     "title_en": "One Brief, Eight Answers",
     "title_es": "Un reto, ocho respuestas",
     "dek_en": "Fifty years of the Golf GTI (1976–2026), told one mechanical engineering move at a time.",

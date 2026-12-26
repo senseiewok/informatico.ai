@@ -160,7 +160,7 @@ class ContentsTests(unittest.TestCase):
     def test_dialog_and_footer_labels_are_translated(self) -> None:
         for path in ("es-mx/", "es-mx/latest", "es-mx/math/m01"):
             text = page(path)
-            for english in ("City tools", "Cult Classics", "Architecture Cult Classics", "Time and Gravity steps", "Footer"):
+            for english in ("City tools", "Engineering specials", "Architecture specials", "Time and Gravity steps", "Footer"):
                 self.assertNotIn(f' aria-label="{english}"', text, path)
 
     def test_everyday_words_find_the_newest_stories(self) -> None:

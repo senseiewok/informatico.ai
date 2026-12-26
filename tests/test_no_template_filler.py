@@ -155,7 +155,7 @@ class TemplateFillerTests(unittest.TestCase):
     def test_section_i1_opens_with_the_folios_own_material(self) -> None:
         for lang, pages in self.pages.items():
             for slug, text in pages.items():
-                self.assertEqual('id="ch-i-1-' in text, slug == "e18", f"{lang}/{slug}")
+                self.assertIn('id="ch-i-1-', text, f"{lang}/{slug}: links to § I.1 keep working")
                 self.assertEqual(len(re.findall(r"<h3[^>]*>(?:§|&sect;) I\.1 ", text)), 1, f"{lang}/{slug}: one § I.1")
 
     def test_no_heading_is_left_without_a_body(self) -> None:

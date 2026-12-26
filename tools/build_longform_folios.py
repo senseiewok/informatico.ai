@@ -1798,7 +1798,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
         )
     )
 
-    timeline_no = "I.2" if act1_subchapter_html else "I.1"  # the timeline leads Act I when the folio has no § I.1
+    timeline_no = "I.2" if "<h3" in act1_subchapter_html else "I.1"  # the timeline leads Act I when the folio has no § I.1
 
     try:
         from tools.law_glosses import resolve_law_gloss
@@ -2142,6 +2142,7 @@ PILLAR_NAV_LABELS = {
     "physics": ("Physics", "Física"),
     "math": ("Mathematics", "Matemáticas"),
     "latest": ("Latest", "Lo nuevo"),
+    "specials": ("Specials", "Especiales"),
     "bounties": ("Bounties", "Retos"),
     "toolchain": ("Toolbox", "Herramientas"),
     "timegravity": ("Time & Gravity", "Tiempo y Gravedad"),
@@ -2438,16 +2439,16 @@ def render_contents_dialog(rel_res: str, catalog: dict, active_slug: str = "", a
             </ol>
           </section>"""
     eng_series_html = f"""
-          <section class="tp-contents-series" aria-label="Cult Classics" data-aria-en="Cult Classics" data-aria-es="Clásicos de culto">
-            <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Applied Mechanics · Cult Classics" data-es="Mecánica Aplicada · Clásicos de Culto">Applied Mechanics · Cult Classics</a></h3>
+          <section class="tp-contents-series" aria-label="Engineering specials" data-aria-en="Engineering specials" data-aria-es="Especiales de ingeniería">
+            <h3><a href="{_href(rel_res, 'engineering/#cult-classics-eng')}" data-en="Engineering · Specials" data-es="Ingeniería · Especiales">Engineering · Specials</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.01 golf gti one brief eight answers un reto ocho respuestas"><a href="{_href(rel_res, 'engineering/golf-gti/')}"{' aria-current="page"' if active_slug == "golf-gti" else ""}><span class="tp-contents-id">CC.01</span> <span class="tp-contents-title" data-en="One Brief, Eight Answers: the Golf GTI" data-es="Un reto, ocho respuestas: el Golf GTI">One Brief, Eight Answers: the Golf GTI</span></a></li>
             <li data-contents-bounty-item data-search="cc.03 mini jcw john cooper works hot chili wheels at the corners ruedas en las esquinas brands hatch"><a href="{_href(rel_res, 'engineering/mini-jcw/')}"{' aria-current="page"' if active_slug == "mini-jcw" else ""}><span class="tp-contents-id">CC.03</span> <span class="tp-contents-title" data-en="Wheels at the Corners: MINI to F56 JCW" data-es="Ruedas en las esquinas: del Mini al F56 JCW">Wheels at the Corners: MINI to F56 JCW</span></a></li>
             </ol>
           </section>"""
     arch_series_html = f"""
-          <section class="tp-contents-series" aria-label="Architecture Cult Classics" data-aria-en="Architecture Cult Classics" data-aria-es="Clásicos de culto de arquitectura">
-            <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Cult Classics" data-es="Arquitectura · Clásicos de Culto">Architecture · Cult Classics</a></h3>
+          <section class="tp-contents-series" aria-label="Architecture specials" data-aria-en="Architecture specials" data-aria-es="Especiales de arquitectura">
+            <h3><a href="{_href(rel_res, 'architecture/sagrada-familia/')}" data-en="Architecture · Specials" data-es="Arquitectura · Especiales">Architecture · Specials</a></h3>
             <ol>
             <li data-contents-bounty-item data-search="cc.02 sagrada familia one stone forest eight moves un bosque de piedra ocho hitos"><a href="{_href(rel_res, 'architecture/sagrada-familia/')}"{' aria-current="page"' if active_slug == "sagrada-familia" else ""}><span class="tp-contents-id">CC.02</span> <span class="tp-contents-title" data-en="One Stone Forest, Eight Moves: La Sagrada Família" data-es="Un bosque de piedra, ocho hitos: Sagrada Família">One Stone Forest, Eight Moves: La Sagrada Família</span></a></li>
             </ol>
@@ -2591,7 +2592,7 @@ def render_breadcrumb(rel_res: str, pillar: str, folio: dict | None = None) -> s
 def render_site_footer(rel_res: str) -> str:
     links = " · ".join(
         f'<a href="{_href(rel_res, p + "/")}" data-en="{esc(PILLAR_NAV_LABELS[p][0])}" data-es="{esc(PILLAR_NAV_LABELS[p][1])}">{esc(PILLAR_NAV_LABELS[p][0])}</a>'
-        for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
+        for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "atlas", "about")
     )
     return f"""    <footer class="tp-footer tp-site-footer">
       <nav aria-label="Footer" data-aria-en="Footer" data-aria-es="Pie de página"><a href="{_href(rel_res)}">Informatico.ai</a> · {links} · <a href="https://github.com/senseiewok/informatico.ai" target="_blank" rel="noopener noreferrer" data-en="GitHub" data-es="GitHub">GitHub</a></nav>
@@ -2658,6 +2659,8 @@ def next_item(rel_res: str, path: str, slug: str, title_en: str, title_es: str, 
     """A neighbour as its plain headline and the first sentence of its own "Why it matters", in both languages or not at all."""
     line = {"line_en": first_sentence(decf(why[0])), "line_es": first_sentence(decf(why[1]))}
     entry = HEADLINES.get(slug)
+    if entry and not (line["line_en"] and line["line_es"]):  # that sentence is too long for a card: use the one behind the headline
+        line = {f"line_{k}": v if isinstance(v, str) else v[-1] for k, v in (("en", entry["support_en"]), ("es", entry["support_es"]))}
     if not entry:
         return {"href": _href(rel_res, path), "title_en": title_en, "title_es": title_es, "image": next_plate(rel_res, slug), **line}
     return {"href": _href(rel_res, path), "title_en": entry["headline_en"], "title_es": entry["headline_es"],
@@ -2865,7 +2868,7 @@ def render_timegravity_series_rack(rel_res: str) -> str:
 
 
 def render_cult_classics_rack(rel_res: str, section_id: str = "cult-classics") -> str:
-    """Applied mechanics showcase on / and /engineering/: the Cult Classics features (CC.01 & CC.03)."""
+    """Applied mechanics showcase on / and /engineering/: the specials (CC.01 & CC.03)."""
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
     _t1, d1_en, _t1_es, d1_es = CC01.SEO
@@ -2877,8 +2880,7 @@ def render_cult_classics_rack(rel_res: str, section_id: str = "cult-classics") -
     heading_id = f"{section_id}-heading"
     return f"""
     <section class="tp-issue-rack tp-series-rack" aria-labelledby="{heading_id}" id="{section_id}">
-      <p class="tp-kicker" data-en="Applied Mechanics · Cult Classics · CC.01 &amp; CC.03" data-es="Mecánica Aplicada · Clásicos de Culto · CC.01 y CC.03">Applied Mechanics · Cult Classics · CC.01 &amp; CC.03</p>
-      <h2 id="{heading_id}" class="tp-h2" data-en="Cult Classics · Engineering on Wheels" data-es="Clásicos de Culto · Ingeniería sobre ruedas">Cult Classics · Engineering on Wheels</h2>
+      <h2 id="{heading_id}" class="tp-h2" data-en="Specials" data-es="Especiales">Specials</h2>
       <div class="tp-rack-grid">
         <a class="tp-rack-card tp-rack-card-classic" href="{href1}" data-folio-slug="cc01">
           <span class="tp-rack-thumb-wrap"><img class="tp-rack-thumb tp-rack-thumb-series" src="{plate1}?v={_png_sha8('cc01')}" width="1200" height="630" loading="lazy" decoding="async" alt="Schematic hatchback silhouettes for CC.01"></span>
@@ -2904,7 +2906,7 @@ def render_architecture_classics_rack(rel_res: str) -> str:
     plate = _href(rel_res, "plates/cc02.png")
     return f"""
     <section class="tp-issue-rack tp-series-rack" aria-labelledby="cult-classics-arch-heading" id="cult-classics-arch">
-      <p class="tp-kicker" data-en="Architecture Showcase · Cult Classics · CC.02" data-es="Vitrina de Arquitectura · Clásicos de Culto · CC.02">Architecture Showcase · Cult Classics · CC.02</p>
+      <p class="tp-kicker" data-en="Special" data-es="Especial">Special</p>
       <h2 id="cult-classics-arch-heading" class="tp-h2"><a href="{href}" data-en="{esc(t_en)}" data-es="{esc(t_es)}">{esc(t_en)}</a></h2>
       <div class="tp-rack-grid">
         <a class="tp-rack-card tp-rack-card-classic" href="{href}" data-folio-slug="cc02">
@@ -6131,8 +6133,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.02",
         "folio_id": "CC.02",
-        "disc_en": "Cult Classics · Architecture",
-        "disc_es": "Clásicos de Culto · Arquitectura",
+        "disc_en": "Special · Architecture",
+        "disc_es": "Especial · Arquitectura",
         "href": "architecture/sagrada-familia/",
         "plate_kind": "png",
         "plate_slug": "cc02",
@@ -6207,8 +6209,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.01",
         "folio_id": "CC.01",
-        "disc_en": "Cult Classics · Applied Mechanics",
-        "disc_es": "Clásicos de Culto · Mecánica Aplicada",
+        "disc_en": "Special · Engineering",
+        "disc_es": "Especial · Ingeniería",
         "href": "engineering/golf-gti/",
         "plate_kind": "png",
         "plate_slug": "cc01",
@@ -6226,8 +6228,8 @@ INFORMATICO_SPOTLIGHT_ROTATION: tuple[dict, ...] = (
     {
         "code": "CC.03",
         "folio_id": "CC.03",
-        "disc_en": "Cult Classics · Applied Mechanics",
-        "disc_es": "Clásicos de Culto · Mecánica Aplicada",
+        "disc_en": "Special · Engineering",
+        "disc_es": "Especial · Ingeniería",
         "href": "engineering/mini-jcw/",
         "plate_kind": "png",
         "plate_slug": "cc03",
@@ -6312,7 +6314,7 @@ COVER_SECTION_NAMES: dict[str, tuple[str, str]] = {
     "bounties": ("Unsolved puzzles", "Problemas sin resolver"),
     "toolchain": ("For makers: 3D tools", "Para creadores: herramientas 3D"),
     "timegravity": ("Time & gravity, step by step", "Tiempo y gravedad, paso a paso"),
-    "classics": ("Classic designs explained", "Diseños clásicos explicados"),
+    "classics": ("Specials", "Especiales"),
     # The /essays/ hub ("Cross-Scale Essays: Clocks, Stone, and Living Matter"): its own words, without the label.
     "essays": (
         "Clocks, stone and living matter: the same math at different scales",
@@ -6909,7 +6911,7 @@ def render_cover_more_row() -> str:
     )
     rows.append(
         f"""        <li class="tp-more-item">
-          <span class="tp-more-title" data-en="{esc(sec['classics'][0])}" data-es="{esc(sec['classics'][1])}">{esc(sec['classics'][0])}</span>
+          <a class="tp-more-title" href="specials/" data-en="{esc(sec['classics'][0])}" data-es="{esc(sec['classics'][1])}">{esc(sec['classics'][0])}</a>
           <ul class="tp-more-links">
 {classics}
           </ul>
@@ -7433,6 +7435,7 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append(("", newest_all))
     import build_latest  # noqa: E402
     entries.append(("latest/", build_latest.latest_articles(catalog)[0]["date"]))
+    entries.append(("specials/", "2026-12-25"))
     for pillar, folios in catalog["pillars"].items():
         entries.append((f"{pillar}/", max(_folio_lastmod(f) for f in folios)))
         for f in folios:
@@ -7460,7 +7463,7 @@ def render_research_sitemap(catalog: dict) -> str:
     entries.append(("essays/", essays_date))
     for es_doc in CROSS_SCALE_ESSAYS:
         entries.append((f"essays/{es_doc['slug']}/", es_doc.get("date") or es_doc.get("published", essays_date)))
-    # Cult Classics (CC.xx): standalone features, no shelf page yet (tools/folios/classics/).
+    # Specials (CC.xx): standalone features, gathered on /specials/ (tools/folios/classics/).
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc02 as CC02  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
@@ -7540,7 +7543,8 @@ def render_llms_txt(catalog: dict) -> str:
     lines = [f"# {BRAND}", "", f"> {d_en}", "",
              f"Every essay, Time & Gravity series page, bounty folio, and 3D CAD toolbox folio is also in Mexican Spanish under {page_url('', 'es')}. Public open-source repository ({skill_count} SKILL.md companions, {_verifier_count()} Python verifiers that must fail under a planted defect, 14-step Time & Gravity ledger & verifiers, {len(BOUNTY_FOLIOS)} Bounty Crucible harnesses & {len(TOOLCHAIN_FOLIOS)} Tech & Tools 3D CAD generators): https://github.com/senseiewok/informatico.ai . For learning and research, not professional or medical advice.", "",
              *WELCOME_FOR_AGENTS, "",
-             "## Latest", "", f"- [Latest essays, newest first]({page_url('latest/')}): {PILLAR_SEO['latest'][1]}", ""]
+             "## Latest", "", f"- [Latest essays, newest first]({page_url('latest/')}): {PILLAR_SEO['latest'][1]}",
+             f"- [Specials]({page_url('specials/')}): {PILLAR_SEO['specials'][1]}", ""]
     for pillar, folios in catalog["pillars"].items():
         lines.append(f"## {PILLAR_TITLES[pillar]}")
         lines.append("")
@@ -7593,7 +7597,7 @@ def render_llms_txt(catalog: dict) -> str:
     from folios.classics import cc01 as CC01  # noqa: E402
     from folios.classics import cc02 as CC02  # noqa: E402
     from folios.classics import cc03 as CC03  # noqa: E402
-    lines.append("## Cult Classics · Engineering & Architecture Stories (CC.01–CC.03)")
+    lines.append("## Specials · Engineering & Architecture Stories (CC.01–CC.03)")
     lines.append("")
     lines.append(f"- [{CC01.CODE} {CC01.SEO[0]}]({page_url(SPECIAL_FEATURES[CC01.SLUG] + '/' + CC01.SLUG + '/')}): {CC01.SEO[1]}")
     lines.append(f"- [{CC02.CODE} {CC02.SEO[0]}]({page_url(SPECIAL_FEATURES[CC02.SLUG] + '/' + CC02.SLUG + '/')}): {CC02.SEO[1]}")
@@ -7619,10 +7623,10 @@ def render_llms_txt(catalog: dict) -> str:
 def render_not_found() -> str:
     """The informatico.ai 404 page. Served at any depth, so every address in it is absolute; never indexed."""
     links = " · ".join(
-        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{p}/">{esc(PILLAR_NAV_LABELS[p][0])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     links_es = " · ".join(
-        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "bounties", "toolchain", "timegravity", "essays", "about")
+        f'<a href="/{ES_PREFIX}{p}/">{esc(PILLAR_NAV_LABELS[p][1])}</a>' for p in ("engineering", "architecture", "physics", "math", "latest", "specials", "bounties", "toolchain", "timegravity", "essays", "about")
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -7887,6 +7891,10 @@ def main() -> None:
     # Render the Latest page (/latest/ and /es-mx/latest/)
     import build_latest  # noqa: E402
     build_latest.write_pages(catalog)
+
+    # Render the Specials page (/specials/ and /es-mx/specials/)
+    import build_specials  # noqa: E402
+    build_specials.write_pages(catalog)
 
     # Render About page (/about/ and /es-mx/about/)
     adir = res_dir / "about"

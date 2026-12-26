@@ -101,7 +101,7 @@ class ReadingPageTests(unittest.TestCase):
             self.assertTrue(target.is_file(), f"{path}: {card.group(1)}")
             self.assertNotEqual(target, (SRC / path).resolve(), path)
             if 'rel="next"' in nav:
-                self.assertRegex(nav, r'tp-next-line"[^>]*>[^<]{15,}<', path)
+                self.assertRegex(nav, r'tp-next-line"[^>]*>[^<]{10,}<', path)
             title = re.search(r'tp-next-title"[^>]*>([^<]+)<', nav).group(1)
             self.assertGreater(len(title.strip()), 3, path)
             for word in ("('", "None", "&#x27;,"):

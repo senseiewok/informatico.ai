@@ -17,6 +17,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/latest/"/>
   </url>
   <url>
+    <loc>https://informatico.ai/specials/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/specials/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/specials/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/specials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/specials/"/>
+  </url>
+  <url>
     <loc>https://informatico.ai/engineering/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/engineering/"/>
@@ -1119,6 +1127,14 @@
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/latest/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/latest/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/latest/"/>
+  </url>
+  <url>
+    <loc>https://informatico.ai/es-mx/specials/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://informatico.ai/specials/"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://informatico.ai/es-mx/specials/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://informatico.ai/es-mx/specials/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://informatico.ai/specials/"/>
   </url>
   <url>
     <loc>https://informatico.ai/es-mx/engineering/</loc>

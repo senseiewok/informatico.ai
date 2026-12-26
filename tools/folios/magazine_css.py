@@ -655,5 +655,84 @@ MAGAZINE_CSS = """
       flex-direction: column;
     }
   }
+
+  /* Specials: two large pictures a row, a plain title under each */
+  .tp-specials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.6rem, 5vw, 4.6rem) clamp(1.5rem, 3vw, 3rem);
+    margin: 2.4rem 0 4.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tp-special {
+    position: relative;
+    min-width: 0;
+  }
+
+  .tp-special-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: left center;
+    margin-bottom: 1rem;
+  }
+
+  .tp-special-head {
+    margin: 0.3rem 0 0.5rem;
+  }
+
+  .tp-body a.tp-special-title {
+    font-family: var(--tp-font-ui);
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--tp-ink);
+    text-decoration: none;
+  }
+
+  /* The picture opens the page too */
+  .tp-special-title::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .tp-body a.tp-special-title:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .tp-special-line {
+    max-width: 52ch;
+    margin: 0;
+    line-height: 1.55;
+    color: var(--tp-graphite);
+  }
+
+  .tp-special-credit {
+    position: relative;
+    z-index: 1;
+    margin: 0.5rem 0 0;
+    font-family: var(--tp-font-ui);
+    font-size: 0.78rem;
+  }
+
+  .tp-body .tp-special-credit a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: var(--tp-slate);
+  }
+
+  @media (max-width: 720px) {
+    .tp-specials {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }
 """.replace("LIGHT {", LIGHT + " {").replace("PASSAGES", ", ".join(PASSAGES)).replace("PLAIN)", ", ".join(PLAIN) + ")")

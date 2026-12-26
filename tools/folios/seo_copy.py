@@ -443,6 +443,12 @@ PILLAR_SEO: dict[str, tuple[str, str, str, str]] = {
         "Lo nuevo: ensayos recientes | Informatico.ai",
         "Todos los ensayos en el orden en que se publicaron, del más nuevo al más antiguo: ingeniería, arquitectura, física y matemáticas.",
     ),
+    "specials": (
+        "Specials: Cars, a Basilica and Time | Informatico.ai",
+        "Features built one at a time: the Sagrada Família, the Golf GTI, the MINI JCW and a step-by-step series on time and gravity, each with live models.",
+        "Especiales: autos, una basílica y el tiempo | Informatico.ai",
+        "Páginas hechas una por una: la Sagrada Família, el Golf GTI, el MINI JCW y una serie paso a paso sobre tiempo y gravedad, con modelos interactivos.",
+    ),
     "engineering": (
         "Civil Engineering & Construction Essays | Informatico.ai",
         "Eighteen interactive essays on civil engineering and construction: concrete pumping, 3D printing, bridges, tunnel boring machines and geomechanics.",

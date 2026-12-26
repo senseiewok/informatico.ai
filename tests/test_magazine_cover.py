@@ -497,7 +497,8 @@ class CoverFrontsTests(unittest.TestCase):
                 line = item.find("span", "tp-more-desc")
                 self.assertEqual((line.attrs["data-en"], line.attrs["data-es"]), desc, rel)
             classics = items[3]
-            label = classics.find("span", "tp-more-title")
+            label = classics.find("a", "tp-more-title")
+            self.assertEqual(label.attrs["href"], "specials/", rel)
             self.assertEqual((label.attrs["data-en"], label.attrs["data-es"]), names["classics"], rel)
             links = classics.find("ul", "tp-more-links").find_all("a")
             self.assertEqual([a.attrs["href"] for a in links], ["engineering/golf-gti/", "architecture/sagrada-familia/", "engineering/mini-jcw/"], rel)
