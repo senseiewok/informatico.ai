@@ -146,8 +146,9 @@ FOLIO = {'folio_id': 'M.08',
 LONGFORM_DATA = {'reading_time': '9 MIN READ',
  'word_count': '2,320 WORDS',
  'scite': _SCITE,
- 'act1_title': "Act I — From Hermann Grassmann's Laws of Color Mixing to Erwin Schrödinger's "
-               'Riemannian Color Metrics',
+ 'act1_title': (
+     'Act I — Every color in three coordinates'
+ ),
  'act1_dropcap': 'In 1853 Hermann Grassmann, a teacher in Stettin, published a study on color '
                  'mixing in Annalen der Physik und Chemie responding to optical experiments by '
                  'Hermann von Helmholtz. Grassmann separated every color impression into three '
@@ -387,6 +388,9 @@ ES_TRANSLATION = {'title_es': 'Geometría Diferencial Riemanniana de la Percepci
  'bridge_es': 'Completa la tríada del color del Volumen IV con A.07 y P.08. El parecido con la '
               'métrica de Shahshahani en el ortante positivo es solo una analogía matemática, sin '
               'afirmaciones biológicas ni clínicas.',
+ 'act1_title_es': (
+     'Acto I — Cada color en tres coordenadas'
+ ),
  'act1_dropcap_es': 'En 1853, Hermann Grassmann, profesor en Stettin, publicó en Annalen der Physik und Chemie un estudio sobre la mezcla de colores en respuesta a experimentos ópticos de Hermann von Helmholtz. Grassmann dividió cada impresión cromática en tres momentos matemáticos: brillo, matiz y mezcla incolora, de modo que la mezcla aditiva actúa como un mapa lineal hacia tres coordenadas. La luz solar abarca un arcoíris continuo, pero la visión diurna compara luces mediante solo tres clases de conos. Entre 1891 y 1892, Helmholtz propuso un elemento de línea diferencial tridimensional para traducir umbrales pequeños en distancias geométricas. Tras tres décadas de olvido, Erwin Schrödinger retomó ese programa en tres memorias de 1920, separando la coincidencia afín inferior de una métrica riemanniana superior.',
  'act1_body_es': 'Proyectar un espacio continuo de ondas sobre tres señales deja un núcleo de dimensión infinita, así que espectros distintos coinciden cuando su diferencia cae en él (Grassmann 1853, DOI 10.1002/andp.18531650505). Schrödinger (1920, DOI 10.1002/andp.19203682202; Roberti & Peruzzi 2023, DOI 10.1007/s00407-023-00317-x) distinguió la métrica afín inferior de la métrica riemanniana superior de umbrales locales. En 1942, MacAdam midió 25 elipses a 15 mililamberts que ningún mapa proyectivo del diagrama de 1931 vuelve círculos iguales (DOI 10.1364/JOSA.32.000247).',
  'act1_stakes_es': 'Stiles (1946, DOI 10.1088/0959-5309/58/1/305) ponderó el elemento de Helmholtz (Peruzzi & Roberti 2023, DOI 10.1007/s00407-023-00304-2) con fracciones desiguales de Fechner y señaló brechas frente a MacAdam. La industria adoptó luego CIEDE2000 sobre CIELAB (Luo, Cui & Rigg 2001, DOI 10.1002/col.1049), pero Bujack et al. (2022, DOI 10.1073/pnas.2119753119) mostraron que las métricas riemannianas sobreestiman intervalos amplios por rendimientos decrecientes.',

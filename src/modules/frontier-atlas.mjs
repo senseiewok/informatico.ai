@@ -233,7 +233,7 @@ const I18N = {
       "d=4 density Δ₄": "densidad d=4 Δ₄",
       "exponent β in exp(-c·log^β N)": "exponente β en exp(-c·log^β N)",
       "growth base c in c^n": "base de crecimiento c en c^n",
-      "zero-density coeff A(σ) at σ=3/4": "coef. de densidad cero A(σ) en σ=3/4",
+      "zero-density exponent A, uniform in σ": "exponente de densidad de ceros A, uniforme en σ",
       "zero-error capacity Θ(C₇)": "capacidad de error cero Θ(C₇)",
       "vertices for R(5, 5)": "vértices para R(5, 5)",
       "colors χ(ℝ²)": "colores χ(ℝ²)",

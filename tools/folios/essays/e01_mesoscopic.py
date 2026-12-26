@@ -428,9 +428,10 @@ ESSAY: dict = {
                         "Picture two spheres of matter, each invisible to the unaided eye yet composed of billions "
                         "of bound atoms. The first is a monocrystalline diamond microsphere of mass 10⁻¹⁴ kg and "
                         "density 3510 kg/m³, giving a radius of 0.879 µm. In tabletop quantum-gravity proposals "
-                        "following Bose et al. (2017) and Schut et al. (2024), that diamond drops inside a 4.0 K "
+                        "following Bose et al. (2017) and Schut et al. (2024), that diamond drops inside a "
                         "cryogenic chamber evacuated to 10⁻¹⁵ Pa while a magnetic gradient splits its center of mass "
-                        "into two spatial branches separated by Δx = 250 µm for 2.5 s. The second object is an "
+                        "into two spatial branches separated by Δx = 250 µm for 2.5 s. This essay works the case at "
+                        "4.0 K. The second object is an "
                         "uncharged dielectric nanoparticle 100 nm in diameter (radius 50 nm, mass 5.50 × 10⁻¹⁹ kg "
                         "at density 1050 kg/m³) immersed in water at 310.15 K (37 °C) inside an entangled polymer "
                         "hydrogel, the canonical probe of Mason and Weitz (1995) and Lai et al. (2009)."
@@ -440,7 +441,8 @@ ESSAY: dict = {
                         "millones de átomos enlazados. La primera es una microesfera monocristalina de diamante con "
                         "masa de 10⁻¹⁴ kg y densidad de 3510 kg/m³, lo que fija un radio de 0.879 µm. En las propuestas "
                         "de gravedad cuántica de mesa que siguen a Bose et al. (2017) y Schut et al. (2024), ese "
-                        "diamante cae dentro de una cámara criogénica a 4.0 K evacuada a 10⁻¹⁵ Pa mientras un gradiente "
+                        "diamante cae dentro de una cámara criogénica evacuada a 10⁻¹⁵ Pa (este ensayo trabaja el caso "
+                        "a 4.0 K) mientras un gradiente "
                         "magnético divide su centro de masa en dos ramas espaciales separadas por Δx = 250 µm durante "
                         "2.5 s. El segundo objeto es una nanopartícula dieléctrica neutra de 100 nm de diámetro (radio "
                         "de 50 nm, masa de 5.50 × 10⁻¹⁹ kg a densidad de 1050 kg/m³) inmersa en agua a 310.15 K (37 °C) "
@@ -1144,7 +1146,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES01-DANIA2024",
-            "citation": "Dania, L., Bykov, D. S., Goschin, M., Teller, M., Kassid, A., & Northup, T. E. — Ultrahigh quality factor of a levitated nanomechanical oscillator, Physical Review Letters 132(13), 133602",
+            "citation": "Dania, L., Bykov, D. S., Goschin, F., Teller, M., Kassid, A., & Northup, T. E. — Ultrahigh quality factor of a levitated nanomechanical oscillator, Physical Review Letters 132(13), 133602",
             "doi": "10.1103/physrevlett.132.133602",
             "year": 2024,
             "role_en": "Verifies linear free-molecular Epstein gas damping down to 7 × 10⁻¹¹ mbar at quality factors above 10¹⁰.",

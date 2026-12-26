@@ -194,16 +194,19 @@ LONGFORM_DATA = {
     'parent_folios': ['M.03', 'M.06'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Combinatorial Packing & M.06 Graph Complexity Bounds',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Five Confusable Letters on a Pentagon Dial',
+    'act1_title': (
+        'Act I — Five letters that blur into their neighbors'
+    ),
     'act1_dropcap': (
-        'In autumn 1956, at Bell Laboratories in Murray Hill, Claude Shannon sketched a puzzle around a simple '
-        'five-letter telegraph dial. Suppose five symbols sit in a ring, and transmission blurs each letter into '
-        'its two nearest neighbors. If you send one letter at a time, at most two symbols remain completely safe from '
-        'confusion. Pairing two letters might seem able to double those safe choices from two to '
-        'four. Yet Shannon noticed five two-letter pairs that stay mutually distinct even under neighbor blur. That '
-        'single extra message raised the zero-error rate above two per use. For twenty-three years, nobody knew '
-        'whether longer blocks could beat the square root of five, or how to place an upper ceiling on the ring. '
-        'Today that same gap still blocks mathematicians on a seven-letter dial, where the true limit remains unsolved.'
+        'In September 1956, Claude Shannon published a puzzle about a channel that is never allowed a mistake. '
+        'One of his examples had just five letters. Suppose five symbols sit in a ring, and transmission blurs '
+        'each letter into its two nearest neighbors. If you send one letter at a time, at most two symbols remain '
+        'completely safe from confusion. Pairing two letters might seem able to double those safe choices from '
+        'two to four. Yet Shannon noticed five two-letter pairs that stay mutually distinct even under neighbor '
+        'blur. That single extra message raised the zero-error rate above two per use. For twenty-three years, '
+        'nobody knew whether longer blocks could beat the square root of five, or how to place an upper ceiling '
+        'on the ring. Today that same gap still blocks mathematicians on a seven-letter ring, where the true '
+        'limit remains unsolved.'
     ),
     'act1_plain_bridge': (
         'In plain words, imagine a noisy channel where each sent letter can arrive slightly shifted to the letter '
@@ -240,40 +243,29 @@ LONGFORM_DATA = {
         '"Pairing two blurred letters turns a five-point ring into five clear pairs—yet on a seven-point ring, '
         'sixty-plus years of combinatorics have not closed the gap between known codes and Lovász\'s cone."'
     ),
-    'chronology': [
-        (
-            '1956',
-            'Claude Shannon defines zero-error channel capacity via strong graph products and exhibits the five-word '
-            'two-letter code on the five-cycle (DOI 10.1109/TIT.1956.1056798).'
-        ),
-        (
-            '1979',
-            'László Lovász introduces the semidefinite theta function to establish the exact capacity of the five-cycle '
-            '(DOI 10.1109/TIT.1979.1055985); Willem Haemers separates capacity from theta on the twenty-seven-vertex '
-            'Schläfli complement using matrix rank (DOI 10.1109/TIT.1979.1056027).'
-        ),
-        (
-            '1981',
-            'Martin Grötschel, László Lovász, and Alexander Schrijver show that Lovász theta is computable in '
-            'polynomial time via the ellipsoid method (DOI 10.1007/BF02579273).'
-        ),
-        (
-            '1998',
-            'Noga Alon demonstrates that zero-error capacity is not additive under disjoint union of graphs '
-            '(DOI 10.1007/PL00009824).'
-        ),
-        (
-            '2002–2003',
-            'Aleksander Vesel and Janez Žerovnik find thirty-three independent words in the third power and one '
-            'hundred eight in the fourth power of the seven-cycle (DOI 10.1016/S0020-0190(01)00229-0); Tom Bohman and '
-            'Ron Holzman establish nontrivial lower bounds for odd-cycle complements (DOI 10.1109/TIT.2002.808128).'
-        ),
-        (
-            '2019',
-            'Sven Polak and Alexander Schrijver locate an independent set of three hundred sixty-seven codewords in the '
-            'fifth strong power of the seven-cycle (DOI 10.1016/j.ipl.2018.11.006).'
-        ),
-    ],
+    'chronology': [('1956',
+          'Claude Shannon defines zero-error channel capacity via strong graph products and exhibits the five-word '
+          'two-letter code on the five-cycle (DOI 10.1109/TIT.1956.1056798).'),
+         ('1971',
+          'Leonard Baumert and colleagues establish thirty-three independent words in the third power of the '
+          'seven-cycle, as the table in Polak and Schrijver credits them (DOI 10.1016/j.ipl.2018.11.006).'),
+         ('1979',
+          'László Lovász introduces the semidefinite theta function to establish the exact capacity of the '
+          'five-cycle (DOI 10.1109/TIT.1979.1055985); Willem Haemers separates capacity from theta on the '
+          'twenty-seven-vertex Schläfli complement using matrix rank (DOI 10.1109/TIT.1979.1056027).'),
+         ('1981',
+          'Martin Grötschel, László Lovász, and Alexander Schrijver show that Lovász theta is computable in '
+          'polynomial time via the ellipsoid method (DOI 10.1007/BF02579273).'),
+         ('1998',
+          'Noga Alon demonstrates that zero-error capacity is not additive under disjoint union of graphs (DOI '
+          '10.1007/PL00009824).'),
+         ('2002–2003',
+          'Aleksander Vesel and Janez Žerovnik find one hundred eight independent words in the fourth power of the '
+          'seven-cycle (DOI 10.1016/S0020-0190(01)00229-0); Tom Bohman and Ron Holzman establish nontrivial lower '
+          'bounds for odd-cycle complements (DOI 10.1109/TIT.2002.808128).'),
+         ('2019',
+          'Sven Polak and Alexander Schrijver locate an independent set of three hundred sixty-seven codewords in '
+          'the fifth strong power of the seven-cycle (DOI 10.1016/j.ipl.2018.11.006).')],
     'act2_title': 'Act II — Cross-Field Intuition: The Round Dinner Table, the Umbrella Cone & Matrix Rank',
     'act2_analogy': (
         'Everyday analogy: Picture five dinner guests seated around a circular table where anyone speaking drowns '
@@ -336,7 +328,7 @@ LONGFORM_DATA = {
         ),
         (
             'Experiment 3 (Asymptotic Sandwich on Higher Odd Cycles): Step n to 9, 11, and 13 to compare α = (n−1)/2, '
-            'our verified square-power packings (18 on C_9^2, 26 on C_11^2, 38 on C_13^2), ϑ(C_n), and α* = n/2, '
+            'our verified square-power packings (18 on C_9^2, 27 on C_11^2, 39 on C_13^2), ϑ(C_n), and α* = n/2, '
             'alongside the explicit rank-7 Haemers separation on the 27-vertex Schläfli complement checked offline by '
             'verify_m13_shannon_capacity.py.'
         ),
@@ -493,7 +485,21 @@ ES_TRANSLATION = {
         'Extiende M.03 y M.06 al límite de error cero de Shannon: cierra C_5 en √5, separa Schläfli mediante rango 7 '
         'y deja explícita la brecha abierta en C_7.'
     ),
- 'act1_dropcap_es': 'En el otoño de 1956, en los Laboratorios Bell de Murray Hill, Claude Shannon esbozó un acertijo basado en un sencillo disco telegráfico de cinco letras. Supón que cinco símbolos están dispuestos en un anillo y que la transmisión confunde cada letra con sus dos vecinos más cercanos. Si envías una letra a la vez, a lo sumo dos símbolos quedan completamente a salvo de confusiones. Agrupar dos letras en pares podría parecer una forma de duplicar esas opciones seguras de dos a cuatro. Sin embargo, Shannon notó que existen cinco pares de dos letras que se mantienen mutuamente distintos incluso bajo la confusión de los vecinos. Ese único mensaje extra elevó la tasa de error cero por encima de dos por uso. Durante veintitrés años, nadie supo si bloques más largos podrían superar la raíz cuadrada de cinco, o cómo establecer un límite superior para el anillo. Hoy en día, esa misma brecha sigue frenando a los matemáticos en un disco de siete letras, donde el límite real permanece sin resolver.',
+    'act1_title_es': (
+        'Acto I — Cinco letras que se confunden con sus vecinas'
+    ),
+ 'act1_dropcap_es': (
+     'En septiembre de 1956, Claude Shannon publicó un acertijo sobre un canal al que no se le permite ningún '
+     'error. Uno de sus ejemplos tenía solo cinco letras. Supón que cinco símbolos están dispuestos en un '
+     'anillo y que la transmisión confunde cada letra con sus dos vecinos más cercanos. Si envías una letra a '
+     'la vez, a lo sumo dos símbolos quedan completamente a salvo de confusiones. Agrupar dos letras en pares '
+     'podría parecer una forma de duplicar esas opciones seguras de dos a cuatro. Sin embargo, Shannon notó '
+     'que existen cinco pares de dos letras que se mantienen mutuamente distintos incluso bajo la confusión de '
+     'los vecinos. Ese único mensaje extra elevó la tasa de error cero por encima de dos por uso. Durante '
+     'veintitrés años, nadie supo si bloques más largos podrían superar la raíz cuadrada de cinco, o cómo '
+     'establecer un límite superior para el anillo. Hoy en día, esa misma brecha sigue frenando a los '
+     'matemáticos en un anillo de siete letras, donde el límite real permanece sin resolver.'
+ ),
  'act1_body_es': 'Shannon formalizó este problema de empaquetamiento en su artículo de 1956 sobre la capacidad de error cero (DOI 10.1109/TIT.1956.1056798). Dos símbolos de entrada comparten una arista en el grafo de confusibilidad siempre que un canal pueda convertir ambos en la misma salida recibida. Enviar bloques de longitud k sin errores significa elegir vértices en el grafo producto fuerte de k veces, de modo que no haya dos palabras elegidas que difieran solo por vecinos confusibles en cada posición. En el ciclo de cinco, agrupar dos posiciones eleva el conjunto seguro máximo de dos a cinco palabras. Dos décadas después, László Lovász (1979, DOI 10.1109/TIT.1979.1055985) construyó una representación de cono ortonormal en el espacio euclidiano que ajustó la capacidad del ciclo de cinco entre el código de cinco pares y un techo geométrico idéntico.',
  'act1_stakes_es': 'Ese techo geométrico parecía tan preciso que Lovász se preguntó si su función theta podría ser igual a la capacidad de error cero en cualquier grafo, y si la capacidad siempre se multiplicaba a través de grafos separados. Meses después, Willem Haemers (1979, DOI 10.1109/TIT.1979.1056027) respondió negativamente a ambas preguntas utilizando un límite algebraico de rango de matriz en veintisiete líneas de una superficie cúbica. Posteriormente, Grötschel, Lovász y Schrijver (1981, DOI 10.1007/BF02579273) demostraron que la theta de Lovász puede computarse en tiempo polinomial mediante el método del elipsoide, aun cuando la independencia exacta y la capacidad siguen siendo computacionalmente intratables. Mientras tanto, Bohman y Holzman (2003, DOI 10.1109/TIT.2002.808128) elevaron los límites inferiores en los complementos de ciclos impares, mientras que Vesel y Žerovnik (2002, DOI 10.1016/S0020-0190(01)00229-0) y Polak y Schrijver (2019, DOI 10.1016/j.ipl.2018.11.006) aumentaron el límite inferior en el ciclo de siete sin alcanzar la theta de Lovász.',
  'pullquote_es': '"Agrupar en pares dos letras confundibles convierte un anillo de cinco puntos en cinco pares claros; sin embargo, en un anillo de siete puntos, más de sesenta años de combinatoria no han cerrado la brecha entre los códigos conocidos y el cono de Lovász."',
@@ -519,7 +525,7 @@ ES_TRANSLATION = {
  'walkthrough_es': [
      'Experimento 1 (Cierre en el ciclo de cinco C_5): Establece la longitud del ciclo impar n = 5 y mueve la longitud del bloque k de k = 1 a k = 2. Observa cómo la tasa alcanzable salta de α(C_5) = 2.000000 a √5 = 2.236068, reduciendo a cero la brecha abierta frente a ϑ(C_5) = 2.236068.',
      'Experimento 2 (La brecha abierta del ciclo de siete en C_7): Cambia la longitud del ciclo impar a n = 7 y sube la longitud del bloque desde k = 1 (tasa 3.000000) pasando por k = 2 (√10 ≈ 3.162278) hasta k = 5 (367^(1/5) ≈ 3.257866 según Polak & Schrijver 2019). Observa la brecha restante de 0.059801 por debajo de ϑ(C_7) = 3.317667.',
-     'Experimento 3 (Sándwich asintótico en ciclos impares superiores): Ajusta n a 9, 11 y 13 para comparar α = (n−1)/2, nuestros empaques de potencia cuadrada verificados (18 en C_9^2, 26 en C_11^2, 38 en C_13^2), ϑ(C_n) y α* = n/2, junto con la separación explícita de rango 7 de Haemers en el complemento de Schläfli de 27 vértices verificado offline mediante verify_m13_shannon_capacity.py.',
+     'Experimento 3 (Sándwich asintótico en ciclos impares superiores): Ajusta n a 9, 11 y 13 para comparar α = (n−1)/2, nuestros empaques de potencia cuadrada verificados (18 en C_9^2, 27 en C_11^2, 39 en C_13^2), ϑ(C_n) y α* = n/2, junto con la separación explícita de rango 7 de Haemers en el complemento de Schläfli de 27 vértices verificado offline mediante verify_m13_shannon_capacity.py.',
  ],
  'distill_diagram_es': {
      'analogy_title': 'Cinco invitados en dos rondas simultáneas',

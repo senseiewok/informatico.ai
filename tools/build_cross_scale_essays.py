@@ -3773,7 +3773,7 @@ def render_sources(essay: dict) -> str:
         )
     rows_html = "\n".join(rows)
     return f"""        <section id="sources" class="tp-essay-sec">
-          <h2 class="tp-h2" data-en="Primary Sources &amp; Offline DOI Ledger" data-es="Fuentes Primarias y Registro DOI sin Conexión">Primary Sources &amp; Offline DOI Ledger</h2>
+          <h2 class="tp-h2" data-en="Sources" data-es="Fuentes">Sources</h2>
           <div class="tp-essay-table-wrap">
             <table class="tp-telemetry-benchmark-table tp-essay-sources">
               <thead>
@@ -3930,6 +3930,15 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         if LEARNING_TOOLS_META[slug].get("glossary"):  # a page without its own words gets no list
             lt_gloss = f'      <section class="tp-lt-card tp-lt-gloss" data-lt-gloss="{a(slug)}" aria-label="Key concepts glossary" data-aria-en="Key concepts glossary" data-aria-es="Glosario de ideas clave"></section>\n'
         lt_json = f'      <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
+    # The plain headline is the large line and the technical title stays the h1 under it, as on the folios.
+    headline_html = ""
+    if essay.get("headline_en"):
+        headline_html = bi("p", essay["headline_en"], essay["headline_es"], "tp-headline-eyebrow") + "\n        "
+    # An essay with a plain deck shows it under the title; its technical standfirst then opens the specialists' fold.
+    deck_en, deck_es = essay.get("deck_en") or essay["standfirst_en"], essay.get("deck_es") or essay["standfirst_es"]
+    lab_note_html = ""
+    if essay.get("deck_en"):
+        lab_note_html = "          " + bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-method-subtitle") + "\n"
     return f"""{head}
 <body class="tp-body tp-page-folio tp-page-cross-essay">
 {B.render_masthead(rel_res, essay["pillar"], lang)}
@@ -3944,9 +3953,9 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
     </nav>
     <div id="tp-folio-mount" data-folio-id="{a(essay['code'])}" data-folio-slug="{a(slug)}">
       <section class="tp-hero">
-        <p class="tp-kicker">{bi("span", essay["kicker_en"], essay["kicker_es"])} · {bi("span", essay["reading_time_en"], essay["reading_time_es"])}</p>
-        <h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
-{series_html}        {bi("p", essay["standfirst_en"], essay["standfirst_es"], "tp-standfirst")}
+        <p class="tp-kicker">{bi("span", f"Essay · {essay['code']}", f"Ensayo · {essay['code']}")} · {bi("span", essay["reading_time_en"].split(" · ")[0], essay["reading_time_es"].split(" · ")[0])}</p>
+        {headline_html}<h1 class="tp-h1" data-en="{a(essay['title_en'])}" data-es="{a(essay['title_es'])}">{t(essay['title_en'])}</h1>
+{series_html}        {bi("p", deck_en, deck_es, "tp-standfirst")}
         <div class="tz-dignity-stamp" role="note" aria-label="{aria_bound}">
           {bound_html}
         </div>
@@ -3971,11 +3980,11 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
       </section>
 {lt_gloss}      <details class="tp-deep-lab-drawer" data-deep-lab-slug="{a(slug)}" data-no-auto-open="true">
         <summary class="tp-deep-lab-summary">
-          <span class="tp-deep-lab-title" data-en="Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders" data-es="Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos">{'Laboratorio Profundo · Observatorio y Deslizadores Cuantitativos' if is_es else 'Deep Lab · Cross-Scale Observatory &amp; Quantitative Sliders'}</span>
+          <span class="tp-deep-lab-title" data-en="The full model, for specialists" data-es="El modelo completo, para especialistas">{'El modelo completo, para especialistas' if is_es else 'The full model, for specialists'}</span>
           <span class="tp-deep-lab-hint" data-en="For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry" data-es="Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría">{'Para investigación e ingeniería: instrumento SVG acoplado, deslizadores y telemetría' if is_es else 'For researchers &amp; engineers: full coupled SVG instrument, sliders &amp; telemetry'}</span>
         </summary>
         <div class="tp-deep-lab-body">
-{render_instrument(essay, is_es=is_es)}
+{lab_note_html}{render_instrument(essay, is_es=is_es)}
         </div>
       </details>
 {lt_json}
@@ -4001,58 +4010,30 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
 """
 
 
-# The seven movements in writing order: first essay, one past the last, spoken label (EN, ES), kicker (EN, ES) and
-# heading (EN, ES), already HTML-escaped. The hub shows them newest first. The last one is open: a new essay joins it.
+# The seven groups in writing order: first essay, one past the last, and a plain name (EN, ES) that says what the
+# essays in it are about. The hub shows them newest first. The last one is open: a new essay joins it.
 MOVEMENTS = (
-    (0, 3,
-     "Movement I: Floors, Ledgers & Clocks",
-     "Movimiento I: Pisos, Registros y Relojes",
-     "Movement I · ES.01–ES.03 · Thermal Baths, Epistemic Ledgers &amp; Markov Clocks",
-     "Movimiento I · ES.01–ES.03 · Baños Térmicos, Registros Epistémicos y Relojes Markovianos",
-     "Floors, Ledgers, and Dissipative Clocks",
-     "Pisos, Registros y Relojes Disipativos"),
-    (3, 6,
-     "Movement II: Frames, Horizons & Timeless Operators",
-     "Movimiento II: Celosías, Horizontes y Operadores Atemporales",
-     "Movement II · ES.04–ES.06 · Rigidity, Horizons &amp; Coupled Formal Proof",
-     "Movimiento II · ES.04–ES.06 · Rigidez, Horizontes y Prueba Formal Acoplada",
-     "Frames, Horizons, and One Timeless Operator",
-     "Celosías, Horizontes y un Operador Atemporal"),
-    (6, 9,
-     "Movement III: Parallel Horizons, Quantum Islands & Epistemic Boundaries",
-     "Movimiento III: Horizontes Paralelos, Islas Cuánticas y Fronteras Epistémicas",
-     "Movement III · ES.07–ES.09 · Parallel Horizons, Schur Identifiability &amp; Multipartite Clocks",
-     "Movimiento III · ES.07–ES.09 · Horizontes Paralelos, Identificabilidad de Schur y Relojes Multipartitos",
-     "The Parallel Horizon, Nuisance-Orthogonal Identifiability, and Multipartite Quantum Clocks",
-     "El Horizonte Paralelo, la Identificabilidad Ortogonal y los Relojes Cuánticos Multipartitos"),
-    (9, 12,
-     "Movement IV · Coda & Crown",
-     "Movimiento IV · Coda y Corona",
-     "Movement IV · Coda &amp; Crown · ES.10–ES.12",
-     "Movimiento IV · Coda y Corona · ES.10–ES.12",
-     "Signed Biharmonic Sieves, Chiral Locking, and Irreversible Cycle Gates",
-     "Cribas Biarmónicas, Bloqueo Quiral y Compuertas Cíclicas Irreversibles"),
-    (12, 15,
-     "Movement V · Embedding, Throats, Diffusive Lag & Sieves",
-     "Movimiento V · Inmersión, Gargantas, Rezago Difusivo y Cribas",
-     "Movement V · Spatial Geometry, Spanning Throats &amp; Diffusive Lag · ES.13–ES.15",
-     "Movimiento V · Geometría Espacial, Gargantas y Rezago Difusivo · ES.13–ES.15",
-     "Polyhedral Winding Chambers, Bottleneck Throats, and Diffusive Lag Sieves",
-     "Cámaras de Devanado Poliedral, Gargantas Cuello de Botella y Cribas de Rezago Difusivo"),
-    (15, 18,
-     "Movement VI · Damping Paradoxes, Critical Coupling & Resonance",
-     "Movimiento VI · Paradojas de Amortiguamiento, Acoplamiento Crítico y Resonancia",
-     "Movement VI · Damping Paradoxes, Impedance Matching &amp; Grounded Cinema · ES.16–ES.18",
-     "Movimiento VI · Amortiguamiento, Impedancia y Cine Verificable · ES.16–ES.18",
-     "Damping Crossovers, Bragg Bandgaps, and Verifiable Science Cinema",
-     "Cruces de Amortiguamiento, Bandas de Bragg y Cine Científico Verificable"),
-    (18, None,
-     "Movement VII · Nonlinear Stability, Fracture & Fatigue",
-     "Movimiento VII · Estabilidad No Lineal, Fractura y Fatiga",
-     "Movement VII · Nonlinear Stability, Snap-Through, Formulas Put Right, and Fracture &amp; Fatigue · ES.19–{last}",
-     "Movimiento VII · Estabilidad No Lineal, Chasquido, Fórmulas Corregidas, Fractura y Fatiga · ES.19–{last}",
-     "Buckling Cliffs, Quasibrittle Size Effect, and Fatigue Sieves",
-     "Precipicios de Pandeo, Efecto de Escala Cuasifrágil y Cribas de Fatiga"),
+    (0, 3, "Diamonds, labels and clocks", "Diamantes, etiquetas y relojes"),
+    (3, 6, "Frames, horizons and an equation with no time", "Armazones, horizontes y una ecuación sin tiempo"),
+    (6, 9, "Proposed tabletop tests of gravity", "Pruebas de mesa propuestas para la gravedad"),
+    (9, 12, "Filters for ideas, and gates that run one way", "Filtros para ideas y compuertas de un solo sentido"),
+    (12, 15, "Shapes, bottlenecks and waiting times", "Formas, cuellos de botella y tiempos de espera"),
+    (15, 18, "Shaking, waves and how we check our work", "Vibraciones, ondas y cómo comprobamos nuestro trabajo"),
+    (18, None, "Things that snap or crack, and three answers that must never happen",
+     "Cosas que saltan o se agrietan, y tres respuestas que nunca deberían pasar"),
+)
+
+
+# The hub opens on the three stories a reader can hold at once; each clause is that essay's own title, retold.
+HUB_STANDFIRST_EN = (
+    "A cooler that cools less as it grows. A satellite that never sets. Air pressure that rises as you climb. "
+    "Three of these essays each follow one answer that must never happen. The rest show how the same mathematical "
+    "structures connect falling clocks, stone vaults and living pores. The newest are first."
+)
+HUB_STANDFIRST_ES = (
+    "Un enfriador que enfría menos al crecer. Un satélite que nunca se oculta. Una presión del aire que aumenta conforme subes la montaña. "
+    "Tres de estos ensayos siguen, cada uno, una respuesta que nunca debería pasar. Los demás muestran cómo las mismas "
+    "estructuras matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos. Los más nuevos van primero."
 )
 
 
@@ -4073,15 +4054,16 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     ld = B._ld("CollectionPage", seo_t.replace(f" | {BRAND}", ""), seo_d, canon, lang, image=image, crumbs=crumbs)
     head = B.render_head(seo_t, seo_d, path, "website", image, rel_root, rel_res, ld, lang)
     racks = []
-    for first, stop, aria_en, aria_es, kick_en, kick_es, head_en, head_es in reversed(MOVEMENTS):
-        group = newest_first(essays[first:stop])
+    for first, stop, head_en, head_es in reversed(MOVEMENTS):
+        members = essays[first:stop]
+        group = newest_first(members)
         if not group:
             continue
-        kick_en, kick_es = (k.replace("{last}", essays[-1]["code"]) for k in (kick_en, kick_es))
-        racks.append(f"""    <section class="tp-issue-rack" aria-label="{aria_es if is_es else aria_en}">
+        codes = f"{members[0]['code']}–{members[-1]['code']}"
+        racks.append(f"""    <section class="tp-issue-rack" aria-label="{a(head_es if is_es else head_en)}">
       <div class="tp-section-head">
-        <p class="tp-kicker" data-en="{kick_en}" data-es="{kick_es}">{kick_en}</p>
-        <h2 class="tp-h2" data-en="{head_en}" data-es="{head_es}">{head_en}</h2>
+        <p class="tp-kicker">{t(codes)}</p>
+        <h2 class="tp-h2" data-en="{a(head_en)}" data-es="{a(head_es)}">{t(head_en)}</h2>
       </div>
       <div class="tp-rack-grid">
 {render_essay_cards(group, rel_res, is_es=is_es)}
@@ -4090,6 +4072,13 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     racks_html = "\n".join(racks)
     newest_slug = newest_first(essays)[0]["slug"]
     n = len(essays)
+    # The three stories that share a series line, each named by its own title and linked from the top of the hub.
+    stories = [e for e in essays if e.get("series_en")]
+    story_links = " · ".join(
+        f'<a class="tp-text-link" href="{a(e["slug"])}/" data-en="{a(essay_headline(e)[0])}" data-es="{a(essay_headline(e)[1])}">{t(essay_headline(e)[0])}</a>'
+        for e in stories)
+    stories_html = (f'      <p class="tp-essay-series"><span data-en="The three stories:" data-es="Las tres historias:">The three stories:</span> {story_links}</p>\n'
+                    if len(stories) == 3 else "")
     aria_crumb = "Ruta de navegación" if is_es else "Breadcrumb"
 
     return f"""{head}
@@ -4106,13 +4095,13 @@ def render_essays_hub(essays: list[dict], catalog: dict, lang: str = "en") -> st
     <section class="tp-hero">
       <p class="tp-kicker" data-en="{n} essays" data-es="{n} ensayos">{n} essays</p>
       <h1 class="tp-h1" data-en="Essays Across Scales: Clocks, Stone, and Living Matter" data-es="Ensayos entre Escalas: Relojes, Piedra y Materia Viva">Essays Across Scales: Clocks, Stone, and Living Matter</h1>
-      <p class="tp-standfirst" data-en="Essays on how the same mathematical structures connect falling clocks, stone vaults and living pores. The newest are first." data-es="Ensayos sobre cómo las mismas estructuras matemáticas conectan relojes en caída, bóvedas de piedra y poros vivos. Los más nuevos van primero.">Essays on how the same mathematical structures connect falling clocks, stone vaults and living pores. The newest are first.</p>
+      {bi("p", HUB_STANDFIRST_EN, HUB_STANDFIRST_ES, "tp-standfirst")}
       <div class="tp-series-rack-ctas">
         <a class="tp-cta tp-cta-primary" href="{newest_slug}/" data-en="Start with the newest" data-es="Empieza por lo más nuevo">Start with the newest</a>
         <a class="tp-cta" href="how-to-trust-this/" data-en="How we check our work" data-es="Cómo comprobamos nuestro trabajo">How we check our work</a>
         <a class="tp-cta" href="../timegravity/" data-en="Time &amp; Gravity, in 14 steps" data-es="Tiempo y Gravedad, en 14 pasos">Time &amp; Gravity, in 14 steps</a>
       </div>
-    </section>
+{stories_html}    </section>
 {racks_html}
     <section class="tp-specialists" aria-labelledby="for-specialists">
       <h2 id="for-specialists" class="tp-h2" data-en="For specialists" data-es="Para especialistas">For specialists</h2>

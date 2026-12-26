@@ -934,7 +934,7 @@ PAGE: dict = {
         ("Hackermüller, L., Hornberger, K., Brezger, B., Zeilinger, A., & Arndt, M. (2004). Decoherence of matter waves by thermal emission of radiation. Nature, 427, 711–714.", "10.1038/nature02276"),
         ("Romero-Isart, O. (2011). Quantum superposition of massive objects and collapse models. Physical Review A, 84(5), 052121.", "10.1103/PhysRevA.84.052121"),
         ("Sellner, S., et al. (BASE Collaboration) (2017). Improved limit on the directly measured antiproton lifetime. New Journal of Physics, 19, 083023.", "10.1088/1367-2630/aa7e73"),
-        ("Dania, L., Bykov, D. S., Goschin, M., Teller, M., Kassid, A., & Northup, T. E. (2024). Ultrahigh quality factor of a levitated nanomechanical oscillator. Physical Review Letters, 132(13), 133602.", "10.1103/PhysRevLett.132.133602"),
+        ("Dania, L., Bykov, D. S., Goschin, F., Teller, M., Kassid, A., & Northup, T. E. (2024). Ultrahigh quality factor of a levitated nanomechanical oscillator. Physical Review Letters, 132(13), 133602.", "10.1103/PhysRevLett.132.133602"),
         ("Magrini, L., Rosenzweig, P., Bach, C., Deutschmann-Olek, A., Hofer, S. G., Hong, S., Kiesel, N., Kugi, A., & Aspelmeyer, M. (2021). Real-time optimal quantum control of mechanical motion at room temperature. Nature, 595, 373–377.", "10.1038/s41586-021-03602-3"),
     ],
 }

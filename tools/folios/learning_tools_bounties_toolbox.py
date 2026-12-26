@@ -33,10 +33,10 @@ LEARNING_TOOLS_BOUNTIES_TOOLBOX: dict[str, dict] = {'b01': {'slug': 'b01',
                        'symbol': '√N + N^(1/4) + 1',
                        'term_en': 'Erdős-Turán-Lindström Bound',
                        'term_es': 'Límite de Erdős-Turán-Lindström',
-                       'plain_en': 'The theoretical maximum number of elements a Sidon set can have within a '
-                                   'range N.',
-                       'plain_es': 'El máximo teórico de elementos que puede tener un conjunto de Sidon '
-                                   'dentro de un rango N.'}],
+                       'plain_en': 'A proven ceiling on how many elements a Sidon set can have within a range N; '
+                                   'the true maximum can be lower.',
+                       'plain_es': 'Un techo demostrado para la cantidad de elementos que puede tener un conjunto '
+                                   'de Sidon dentro de un rango N; el máximo real puede ser menor.'}],
 },
  'b02': {'slug': 'b02',
          'folio_id': 'B.02',

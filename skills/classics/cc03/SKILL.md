@@ -37,7 +37,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 | Disc brake transient thermal distribution & convective cooling | Adamowicz & Grzes 2011, Applied Thermal Engineering 31(14–15) · https://doi.org/10.1016/j.applthermaleng.2011.05.016 |
 | Twin-scroll turbine exhaust-pulse modeling | Chiong et al. 2016, Energy 115 · https://doi.org/10.1016/j.energy.2016.09.041 |
 | Brake-based torque vectoring | Kakalis et al. 2008, SAE Int. J. Passeng. Cars · https://doi.org/10.4271/2008-01-0596 |
-| Downsized turbo & supercharged spark-ignition reviews | Hu et al. 2016 · https://doi.org/10.1177/1468087415599866 ; Hu et al. 2017 · https://doi.org/10.1177/0954407016636971 |
+| Downsized turbo & supercharged spark-ignition reviews | Hu et al. 2015 · https://doi.org/10.1177/1468087415599866 ; Hu et al. 2016 · https://doi.org/10.1177/0954407016636971 |
 | Brands Hatch Indy `1.208 mi` lap records & MINI CHALLENGE UK times | Mini 7 Racing Club (`mini7.co.uk/lap-records`); MINI CHALLENGE Stats (`minichallengestats.co.uk`) |
 | US SAE `228 hp` / `280 lb-ft` vs. metric `231 PS` / `380 Nm` & FMVSS 108 | MINI USA (`miniusa.com/model/john-cooper-works.html`); BMW Group (`newsroom.bmwgroup.com`); Wikipedia `Horsepower` & `FMVSS 108` |
 

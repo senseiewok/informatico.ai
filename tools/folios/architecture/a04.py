@@ -196,6 +196,7 @@ FOLIO = {
 
 LONGFORM_DATA = {
     'reading_time': '10 MIN READ',
+    'act1_title': 'Act I — From Plug-In City to the Centre Pompidou',
     'word_count': '2,410 WORDS',
     'scite': _SCITE_RECORD,
     'history_lead': (
@@ -217,7 +218,7 @@ LONGFORM_DATA = {
         'Rogers, or Kaplický are not yet documented here. At the Centre Pompidou, Rice and Arup '
         'evolved a friction collar into the cast-steel gerberette, leaving floors of about 48 m '
         'column-free (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI '
-        '10.1080/14786446408643663) gave bar-count rules for stiff frames, and Calladine (1978, '
+        '10.1080/14786446408643668) gave bar-count rules for stiff frames, and Calladine (1978, '
         'DOI 10.1016/0020-7683(78)90052-5) with Pellegrino & Calladine (1986, DOI '
         '10.1016/0020-7683(86)90014-4) extended them to b − 3j + 6 = s − m. Readers could '
         'simulate frames in compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh '
@@ -305,9 +306,9 @@ LONGFORM_DATA = {
         'approved for real buildings.'
     ),
     'sources': [
-        'Maxwell, J. C. (1864). XLV. On reciprocal figures and diagrams of forces. The London, Edinburgh, and '
-        'Dublin Philosophical Magazine and Journal of Science, 27(182), 250–261. DOI: '
-        '10.1080/14786446408643663.',
+        'Maxwell, J. C. (1864). L. On the calculation of the equilibrium and stiffness of frames. The London, '
+        'Edinburgh, and Dublin Philosophical Magazine and Journal of Science, 27(182), 294–299. DOI: '
+        '10.1080/14786446408643668.',
         'Cook, P., Chalk, W., Crompton, D., Greene, D., Herron, R., & Webb, M. (1961–1974 / 1999). Archigram. '
         'Princeton Architectural Press.',
         'Beslioglu, B. (2014). The Critical Approach of "Plug" in Re-Conceptualisation of Architectural Program. '
@@ -405,7 +406,7 @@ LONGFORM_DATA = {
         'Rogers, or Kaplický are not yet documented here. At the Centre Pompidou, Rice and Arup '
         'evolved a friction collar into the cast-steel gerberette, leaving floors of about 48 m '
         'column-free (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI '
-        '10.1080/14786446408643663) gave bar-count rules for stiff frames, and Calladine (1978, '
+        '10.1080/14786446408643668) gave bar-count rules for stiff frames, and Calladine (1978, '
         'DOI 10.1016/0020-7683(78)90052-5) with Pellegrino & Calladine (1986, DOI '
         '10.1016/0020-7683(86)90014-4) extended them to b − 3j + 6 = s − m; Scite citation '
         'tallies here use Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Readers could '
@@ -523,6 +524,7 @@ ES_TRANSLATION = {
         'de Archigram a la palanca gerberette del Centro Pompidou y módulos reemplazables; ninguna '
         'cifra aquí puede usarse en una estructura real.'
     ),
+    'act1_title_es': 'Acto I — De Plug-In City al Centre Pompidou',
     'why_es': (
         'En un sube y baja, un adulto cerca del pivote equilibra a un niño sentado más lejos. '
         'Una gerberette trabaja con esa palanca: la losa apoya en un brazo corto interior y un '
@@ -546,7 +548,7 @@ ES_TRANSLATION = {
         '10.1016/0020-7683(86)90014-4) son texto fijo, no un método de diseño estructural.'
     ),
  'act1_dropcap_es': 'En Londres, en 1961, Peter Cook, David Greene y Michael Webb publicaron el primer número de formato tabloide de Archigram, y Warren Chalk, Dennis Crompton y Ron Herron se unieron al grupo para 1963. Los muros de ladrillo permanecían rígidos mientras la vida urbana seguía cambiando. En 1964, Cook dibujó Plug-In City y Herron dibujó Walking City, imaginando grúas que elevaban cápsulas habitacionales reemplazables sobre una estructura de acero duradera. Siete años después, en París, Renzo Piano, Richard Rogers y el ingeniero Peter Rice ganaron el concurso del Centre Pompidou. Fuera de la fachada de vidrio retranqueada, soportes de acero fundido pivotaban sobre columnas perimetrales, sosteniendo cerchas de piso sobre brazos internos cortos, mientras que tirantes de tensión exteriores anclaban sus extremos externos. Las escaleras, las tuberías de agua y los ductos de aire se trasladaron al perímetro del edificio. Este folio es una explicación, no un método de diseño estructural, y ninguno de sus números puede usarse en una estructura real.',
- 'act1_body_es': 'Los números de Archigram de 1961–1974 mostraron estructuras duraderas que soportaban piezas reemplazables (Cook et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829); los vínculos de enseñanza directa con Foster, Rogers o Kaplický aún no están documentados aquí. En el Centre Pompidou, Rice y Arup evolucionaron un collarín de fricción hacia la gerberette de acero fundido, dejando plantas de unos 48 m libres de columnas (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI 10.1080/14786446408643663) estableció reglas de conteo de barras para marcos rígidos, y Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) junto con Pellegrino & Calladine (1986, DOI 10.1016/0020-7683(86)90014-4) las extendieron a b − 3j + 6 = s − m; los recuentos de citas de Scite aquí utilizan Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Puedes simular marcos en compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh et al. 2015, DOI 10.1016/j.cad.2015.01.006); este folio es una explicación no probada, no un método de diseño, y ningún número aquí puede usarse en una estructura real.',
+ 'act1_body_es': 'Los números de Archigram de 1961–1974 mostraron estructuras duraderas que soportaban piezas reemplazables (Cook et al. 1999; Beslioglu 2014, DOI 10.4995/vlc.2014.1829); los vínculos de enseñanza directa con Foster, Rogers o Kaplický aún no están documentados aquí. En el Centre Pompidou, Rice y Arup evolucionaron un collarín de fricción hacia la gerberette de acero fundido, dejando plantas de unos 48 m libres de columnas (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91). Maxwell (1864, DOI 10.1080/14786446408643668) estableció reglas de conteo de barras para marcos rígidos, y Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) junto con Pellegrino & Calladine (1986, DOI 10.1016/0020-7683(86)90014-4) las extendieron a b − 3j + 6 = s − m; los recuentos de citas de Scite aquí utilizan Nicholson et al. (2021, DOI 10.1162/qss_a_00146). Puedes simular marcos en compas-dev/compas (https://github.com/compas-dev/compas; Akbarzadeh et al. 2015, DOI 10.1016/j.cad.2015.01.006); este folio es una explicación no probada, no un método de diseño, y ningún número aquí puede usarse en una estructura real.',
  'act1_stakes_es': 'Integrar ductos, tuberías y cableado en mampostería o concreto vincula servicios de corta vida útil con una estructura de larga vida. Brand adaptó las capas de corte de Duffy: la estructura puede durar entre 30 y 300 años, la piel unos 20 años, los servicios entre 7 y 15 años, y los planes de espacio entre 3 y 30 años (Brand 1994), lo cual es consistente con lo planteado por Habraken sobre soportes y relleno (Habraken 2021, DOI 10.4324/9781003014713). Sin las verificaciones de Maxwell–Calladine (Pellegrino & Calladine 1986, DOI 10.1016/0020-7683(86)90014-4), los voladizos podrían permitir mecanismos no deseados.',
  'pullquote_es': 'Archigram dibujó cápsulas reemplazables en 1964 (Beslioglu 2014, DOI 10.4995/vlc.2014.1829); en el Centre Pompidou, Piano, Rogers y Rice colocaron las gerberettes y los ductos en el exterior para que los pisos de unos 48 m permanecieran abiertos (Rice 1994; Hamzeian 2018, DOI 10.1201/9780429506208-91).',
  'act2_analogy_es': 'En un subibaja de parque, un adulto sentado cerca del pivote equilibra a un niño sentado más lejos. El soporte gerberette usa esa idea de palanca: la cercha de piso se apoya en un brazo interno corto, mientras que un tirante exterior sujeta el extremo externo. Dónde termina la comparación: un subibaja de madera es una sola tabla sobre un perno, mientras que un soporte fundido resiste el cortante y la torsión, y un marco 3D podría balancearse lateralmente sin arriostramiento.',

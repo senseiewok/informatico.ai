@@ -223,22 +223,25 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
+    'why_it_matters': (
+        'When the pores in a masonry wall stop connecting, moisture stays trapped inside, where crystallizing salts '
+        'can build stresses high enough to spall the stone surface. In filters and foundation drains, fine silt can '
+        'clog pore throats in a similar way and hold water back.'
+    ),
     'reading_time': '10 MIN READ',
     'word_count': '2,540 WORDS',
     'scite': dict(FOLIO['scite']),
-    'act1_title': 'Act I — From the Fountains of Dijon to Percolating Pore Networks in Stone and Mortar',
+    'act1_title': "Act I — Darcy's sand columns and the fountains of Dijon",
     'act1_dropcap': (
-        'In 1856 the French engineer Henry Darcy published his report on the public water '
-        'fountains of Dijon, including experiments on water flowing downward through vertical '
-        'columns of sand. He found that discharge grows in proportion to the drop in water '
-        'head across the sand bed and falls in inverse proportion to the bed thickness. '
-        'Nearly a century later, Hendrik Brinkman added internal fluid shearing to Darcy\'s '
-        'porous drag. One equation could then link open channel flow to a dense swarm of '
-        'solid grains. Still, friction could not explain why some packed stones let water '
-        'pass while others trap moisture. In 1957 Simon Broadbent and John Hammersley '
-        'named that geometric question percolation, asking when random open passages connect '
-        'from one face of a solid to the other. On a regular grid, connectivity vanishes '
-        'abruptly below a critical open fraction.'
+        'In 1856, the French engineer Henry Darcy published his report on the public water fountains of Dijon, with '
+        'experiments on water flowing downward through vertical columns of sand. He found that the flow grows in '
+        'proportion to the drop in water head across the sand bed and shrinks as the bed gets thicker. But why do '
+        'some packed stones let water pass at all, while others trap moisture? Nearly a century later, Hendrik '
+        "Brinkman added internal fluid shearing to Darcy's porous drag, so that one equation could link flow in an "
+        'open channel to flow through a dense swarm of solid grains. Friction still could not answer the question. '
+        'In 1957, Simon Broadbent and John Hammersley named it percolation and asked when random open passages '
+        'connect from one face of a solid to the other. On a regular grid, the answer is abrupt. Below a critical '
+        'open fraction, the connection vanishes.'
     ),
     'act1_plain_bridge': (
         'Think of how water seeps through a kitchen sponge, a sandy garden bed, or an antique '
@@ -253,16 +256,17 @@ LONGFORM_DATA = {
         'grid rules do not replace laboratory testing on actual stone and mortar.'
     ),
     'act1_body': (
-        'Modeling fluid transport in disordered porous media brings Darcy\'s (1856) head-loss '
-        'law, Brinkman\'s viscous shear term (Crossref date 1949, DOI 10.1007/BF02120313), and '
-        'Broadbent and Hammersley\'s percolation processes (1957, DOI 10.1017/S0305004100032680) '
-        'together. Below, this page pairs Brinkman\'s boundary-layer length with a simplified '
-        'Carman–Kozeny permeability under unit Kozeny constant and equal effective and bulk '
-        'viscosities. In real fibrous and granular beds, dimensionless permeability varies '
-        'with packing arrangement and solid fraction (Jackson & James 1986, DOI '
-        '10.1002/cjce.5450640302). This folio is an explanation, not a design method, and '
-        'none of its numbers may be used on a real structure. On general meshes, Scroggs et '
-        'al. (2022, DOI 10.1145/3524456) construct divergence- and curl-conforming finite-element '
+        'This page sets the two ideas side by side. One is drag: water slows near every solid surface, over a short '
+        "distance that Brinkman's equation sets. The other is connection: on the page's square grid, once the open "
+        "fraction falls below 0.5927, the open cells no longer form a path across, and the model's conductivity "
+        "drops to zero.\n\nModeling fluid transport in disordered porous media brings Darcy's (1856) head-loss law, "
+        "Brinkman's viscous shear term (Crossref date 1949, DOI 10.1007/BF02120313), and Broadbent and Hammersley's "
+        "percolation processes (1957, DOI 10.1017/S0305004100032680) together. Below, this page pairs Brinkman's "
+        'boundary-layer length with a simplified Carman–Kozeny permeability under unit Kozeny constant and equal '
+        'effective and bulk viscosities. In real fibrous and granular beds, dimensionless permeability varies with '
+        'packing arrangement and solid fraction (Jackson & James 1986, DOI 10.1002/cjce.5450640302). This folio is '
+        'an explanation, not a design method, and none of its numbers may be used on a real structure. On general '
+        'meshes, Scroggs et al. (2022, DOI 10.1145/3524456) construct divergence- and curl-conforming finite-element '
         'degree-of-freedom maps in FEniCS/dolfinx; no finite-element simulation was run here.'
     ),
     'act1_stakes': (
@@ -278,8 +282,8 @@ LONGFORM_DATA = {
         'pore, salt, and hygrothermal data.'
     ),
     'pullquote': (
-        '"In the two-dimensional lattice model on this page, below the open fraction '
-        'phi_c = 0.5927 the network no longer spans the grid, and model conductivity drops to zero."'
+        "On this page's grid, once fewer than 59.27 percent of the cells are open, no path crosses it and the flow "
+        'stops.'
     ),
     'chronology': [
         (
@@ -443,15 +447,17 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Las columnas de arena de Darcy y las fuentes de Dijon',
     'title_es': 'Continuo Poroso de Stokes–Brinkman, Descomposición de Helmholtz–Hodge y Percolación',
     'subtitle_es': (
         'Cómo se equilibran el esfuerzo cortante viscoso y el arrastre de Darcy en caliza '
         'porosa, morteros de cal y estratos granulares. Explicación física, no un método de diseño.'
     ),
     'why_es': (
-        'Al verter agua caliente sobre café molido en un cono de papel aparecen ambas barreras: '
-        'el roce junto a cada grano frena el paso, y compactar demasiado cierra los canales; '
-        'a diferencia del café húmedo, la red del modelo es rígida.'
+        'Cuando los poros de un muro de mampostería dejan de conectarse, la humedad queda atrapada adentro, donde '
+        'las sales que cristalizan pueden generar esfuerzos capaces de desprender la superficie de la piedra. En '
+        'filtros y drenes de cimentación, el limo fino puede tapar las gargantas de los poros de forma parecida y '
+        'retener el agua.'
     ),
     'plain_es': (
         'En 1856, Henry Darcy publicó su informe sobre las fuentes públicas de Dijon y midió '
@@ -472,10 +478,38 @@ ES_TRANSLATION = {
         'y rocas y morteros reales exigen micro-CT y ensayos (DOI 10.1002/2015WR017937; DOI '
         '10.3989/mc.2025.379124). Este folio no es un método de diseño.'
     ),
- 'act1_dropcap_es': 'En 1856, Henry Darcy publicó su informe sobre las fuentes de agua de Dijon, detallando el flujo descendente en columnas de arena. Notó que el caudal aumenta con la caída de la carga hidráulica y disminuye según el espesor del lecho. Casi un siglo después, Hendrik Brinkman integró el cizallamiento interno del fluido al arrastre de Darcy, vinculando el flujo en canales abiertos con enjambres densos de granos. Sin embargo, la fricción no explicaba por qué algunas piedras compactadas filtran agua y otras no. En 1957, Simon Broadbent y John Hammersley definieron esto como percolación, analizando cuándo los pasajes azarosos conectan las caras de un sólido. En cuadrículas regulares, la conectividad cae abruptamente bajo una fracción abierta crítica.',
- 'act1_body_es': 'El modelado de fluidos en medios porosos desordenados integra la ley de Darcy (1856), el cizallamiento viscoso de Brinkman (Crossref date 1949, DOI 10.1007/BF02120313) y la percolación de Broadbent y Hammersley (1957, DOI 10.1017/S0305004100032680). Aquí se vincula la longitud de la capa límite de Brinkman con una permeabilidad simplificada de Carman–Kozeny (constante de Kozeny unitaria y viscosidades efectiva y global iguales). En lechos reales, la permeabilidad adimensional depende del empaque y la fracción sólida (Jackson & James 1986, DOI 10.1002/cjce.5450640302). Este folio es educativo, no un método de diseño; no uses sus valores en estructuras reales. En mallas generales, Scroggs et al. (2022, DOI 10.1145/3524456) crean mapas de grados de libertad de elementos finitos conformes a la divergencia y al rotacional en FEniCS/dolfinx; aquí no se hicieron simulaciones de elementos finitos.',
+ 'act1_dropcap_es': (
+     'En 1856, el ingeniero francés Henry Darcy publicó su informe sobre las fuentes públicas de Dijon, con '
+     'experimentos de agua que bajaba por columnas verticales de arena. Encontró que el caudal crece en '
+     'proporción a la caída de carga hidráulica a través del lecho de arena y disminuye conforme el lecho es más '
+     'grueso. Pero ¿por qué algunas piedras compactas dejan pasar el agua y otras atrapan la humedad? Casi un '
+     'siglo después, Hendrik Brinkman sumó el cizallamiento interno del fluido al arrastre de Darcy, y así una '
+     'sola ecuación pudo unir el flujo en un canal abierto con el flujo a través de un enjambre denso de granos '
+     'sólidos. La fricción seguía sin responder la pregunta. En 1957, Simon Broadbent y John Hammersley la '
+     'llamaron percolación y preguntaron cuándo los pasajes abiertos al azar conectan una cara de un sólido con '
+     'la otra. En una cuadrícula regular, la respuesta es abrupta. Por debajo de una fracción abierta crítica, la '
+     'conexión desaparece.'
+ ),
+ 'act1_body_es': (
+     'Esta página pone las dos ideas lado a lado. Una es el arrastre: el agua se frena cerca de cada superficie '
+     'sólida, a lo largo de una distancia corta que fija la ecuación de Brinkman. La otra es la conexión: en la '
+     'cuadrícula cuadrada de la página, cuando la fracción abierta baja de 0.5927, las celdas abiertas ya no '
+     'forman un camino de lado a lado y la conductividad del modelo cae a cero.\n\nEl modelado de fluidos en medios '
+     'porosos desordenados integra la ley de Darcy (1856), el cizallamiento viscoso de Brinkman (Crossref date '
+     '1949, DOI 10.1007/BF02120313) y la percolación de Broadbent y Hammersley (1957, DOI '
+     '10.1017/S0305004100032680). Aquí se vincula la longitud de la capa límite de Brinkman con una permeabilidad '
+     'simplificada de Carman–Kozeny (constante de Kozeny unitaria y viscosidades efectiva y global iguales). En '
+     'lechos reales, la permeabilidad adimensional depende del empaque y la fracción sólida (Jackson & James '
+     '1986, DOI 10.1002/cjce.5450640302). Este folio es educativo, no un método de diseño; no uses sus valores en '
+     'estructuras reales. En mallas generales, Scroggs et al. (2022, DOI 10.1145/3524456) crean mapas de grados '
+     'de libertad de elementos finitos conformes a la divergencia y al rotacional en FEniCS/dolfinx; aquí no se '
+     'hicieron simulaciones de elementos finitos.'
+ ),
  'act1_stakes_es': 'El agua en los poros afecta la durabilidad de la mampostería. Mediante resonancia magnética y microscopía óptica en arenisca con sales, Shahidzadeh-Bonn et al. (2010, DOI 10.1103/PhysRevE.81.066110) observaron que el sulfato de sodio hidratado crece rápido sobre microcristales anhidros, generando tensiones que superan la resistencia a la tracción de la piedra; el cloruro de sodio no causó daños. El mortero también influye: Parra-Fernández y Varas-Muriel (2025, DOI 10.3989/mc.2025.379124) hallaron que la cal aérea es la más porosa y débil, el cemento la más fuerte y menos permeable, y la cal hidráulica es intermedia. Evaluar un muro real exige datos medidos de poros, sales e higrotérmicos.',
- 'pullquote_es': '"En el modelo de red 2D de esta página, bajo la fracción abierta phi_c = 0.5927 la red deja de abarcar la cuadrícula y la conductividad cae a cero".',
+ 'pullquote_es': (
+     'En la cuadrícula de esta página, cuando menos de 59.27 por ciento de las celdas están abiertas, ningún '
+     'camino la cruza y el flujo se detiene.'
+ ),
  'act2_analogy_es': 'Verter agua caliente en un filtro de café muestra ambas barreras. El café sin compactar deja canales conectados, pero el arrastre viscoso en cada grano ralentiza la infusión cerca de las superficies sólidas. Si compactas demasiado el café, los canales se cierran y el agua se acumula en bolsas aisladas en vez de gotear. La analogía termina en la deformación: el café húmedo se hincha y compacta bajo presión, mientras que la cuadrícula rígida de este folio tiene una fracción abierta fija.',
  'act2_plain_primer_es': 'Dos deslizadores controlan el modelo interactivo y actualizan las primeras tres tarjetas. La Fracción de Porosidad de Vacío ajusta la proporción de sitios abiertos (45% al 92%). Sobre el umbral de la cuadrícula cuadrada, los sitios se conectan y la longitud de Brinkman y la conductividad efectiva son positivas; si bajas del umbral, la conductividad cae a cero. La Escala del Radio del Capilar / Garganta del Poro define el radio del grano o fibra en nanómetros en la fórmula de permeabilidad, ajustando la longitud de Brinkman sin alterar la conductividad. La cuarta tarjeta, la División de Helmholtz-Hodge, es una definición fija y no se calcula aquí.',
  'act2_intuition_es': 'El solucionador del navegador evalúa el arrastre hidrodinámico y la conectividad como expresiones independientes. Primero, al combinar la longitud de apantallamiento de Brinkman (1949, DOI 10.1007/BF02120313) delta_B = sqrt(mu_eff kappa / mu) con la permeabilidad de Carman–Kozeny kappa(phi) = d_f^2 phi^3 / [16 c_K (1 - phi)^2] (asumiendo c_K = 1, mu_eff = mu y d_f = 2 a_f), se obtiene sqrt(kappa) = a_f phi^(3/2) / [2 (1 - phi)] (da (27 sqrt(2) / 35) × 12 nm = 13.09 nm con phi = 0.720, a_f = 12.0 nm). Segundo, la percolación en red cuadrada 2D tiene un umbral p_c = 0.59274621(13) (Newman & Ziff 2000, DOI 10.1103/PhysRevLett.85.4104), redondeado a phi_c = 0.5927. Sobre phi_c, se usa la ley de potencia D_eff / D_0 = ((phi - phi_c) / (1 - phi_c))^1.30 (0.220 D_0 con phi = 0.720, independiente de a_f), y 0.000 D_0 para phi <= phi_c. En redes cúbicas 3D, conecta hasta p_c = 0.3116077(2) (Wang et al. 2013, DOI 10.1103/PhysRevE.87.052107). La descomposición de Helmholtz–Hodge u = -nabla Phi + nabla x Psi (cf. Chorin 1968, DOI 10.1090/S0025-5718-1968-0242392-2) es una identidad de referencia; no se resuelve el campo de velocidad.',

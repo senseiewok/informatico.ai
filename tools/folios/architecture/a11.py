@@ -41,7 +41,7 @@ FOLIO = {'folio_id': 'A.11',
               'value': 0.16,
               'unit': 'f/L = '}],
  'steps': ['Stage 1 (2D Airy Stress Surface): In 2D membrane models (tension-positive), σ_xx = Φ_yy, '
-           'σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870) linked '
+           'σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) linked '
            'plane frames to polyhedra and stress functions; Thrust Network Analysis (Block & '
            'Ochsendorf 2007) projects 3D vault forces onto a 2D Airy surface.',
            'Stage 2 (3D Reciprocal Polyhedra Γ ↔ Γ^*): Separately, 3D polyhedral graphic statics '
@@ -79,8 +79,9 @@ FOLIO = {'folio_id': 'A.11',
  'sidenote_1': {'kicker': 'SIDENOTE A.11-A · ANALOGY · SOAP FOAM & GUASTAVINO TILE VAULTS',
                 'body': 'Rafael Guastavino and his son emigrated from Spain in 1881 and built '
                         'hundreds of thin timbrel tile vaults in the United States (López López et '
-                        'al. 2023, DOI 10.3390/buildings13082052). 3D polyhedral graphic statics '
-                        'came a century later and played no part in their work. The soap-foam '
+                        'al. 2023, DOI 10.3390/buildings13082052). Rankine described force diagrams in '
+                        'three dimensions in 1864; the 3D polyhedral method this page explains '
+                        '(Akbarzadeh et al. 2015) was published more than a century later. The soap-foam '
                         'picture is an analogy for static force balance under one load case.'},
  'sidenote_2': {'kicker': 'SIDENOTE A.11-B · DAYTIME SKY-COOLING & TOOLBOX X.03',
                 'body': 'Mandal et al. (2018, DOI 10.1126/science.aat9513) reported porous '
@@ -177,7 +178,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                       '10.1016/j.cad.2015.01.006), checked 2026-11-08: 93 citing publications (0 '
                       'supporting, 55 mentioning, 0 contrasting) and no retraction notice. The '
                       "counts describe that paper, not this folio's model."},
- 'act1_title': 'Act I — How Thin Masonry Vaults Stand in Compression',
+ 'act1_title': "Act I — Maxwell's force diagrams and Guastavino's tile vaults",
  'act1_dropcap': 'In 1864, James Clerk Maxwell published a paper on reciprocal figures and diagrams '
                  'of forces. He showed that when a drawing of a flat frame is the projection of a '
                  'closed polyhedron, the bars can carry balanced internal forces. Six years later, '
@@ -207,7 +208,7 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
               '(The Stone Skeleton, 1995, DOI 10.1017/cbo9781107050310), while López López et al. '
               '(2023, DOI 10.3390/buildings13082052) document historic Guastavino tile vaults. Real '
               'vaults span three dimensions, where 2D slices are only approximations. Maxwell '
-              '(1864, DOI 10.1080/14786446408643663; 1870) linked plane frames to polyhedra and 2D '
+              '(1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) linked plane frames to polyhedra and 2D '
               'Airy stress surfaces, and Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) '
               "revisited Maxwell's frame-stiffness count. Block and Ochsendorf (2007) used "
               'horizontal force projections in Thrust Network Analysis for 3D vaults, whereas '
@@ -230,8 +231,9 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
               'modeled load, and a concave 2D Airy surface marks compressive stresses in the model. '
               'Neither is a design check for a real vault."',
  'chronology': [('1864–1870',
-                 'James Clerk Maxwell (1864, DOI 10.1080/14786446408643663; 1870) links plane '
-                 'frames in equilibrium to polyhedra and stress functions.'),
+                 'James Clerk Maxwell links plane frames in equilibrium to polyhedra (1864, DOI '
+                 '10.1080/14786446408643663) and then to stress functions (1870, DOI '
+                 '10.1017/S0080456800026351).'),
                 ('1881 onward',
                  'Rafael Guastavino and his son emigrate from Spain and build hundreds of timbrel '
                  'tile vaults in the United States (López López et al. 2023, DOI '
@@ -326,9 +328,15 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
  'cf_bridge': 'Explanatory Architecture Monograph (A.01 + A.02 → A.11; separate arch kit in '
               'Toolbox X.03): Introduces 2D Airy concavity, 3D dual polyhedra, and exterior roof '
               'sky-cooling arithmetic; not a structural design method.',
- 'sources': ['Maxwell, J. C. (1864). XLV. On reciprocal figures and diagrams of forces. The '
+ 'sources': ['Rankine, W. J. M. (1864). XVII. Principle of the equilibrium of polyhedral '
+             'frames. The London, Edinburgh, and Dublin Philosophical Magazine and Journal of '
+             'Science, 27(180), 92. DOI: 10.1080/14786446408643629.',
+             'Maxwell, J. C. (1864). XLV. On reciprocal figures and diagrams of forces. The '
              'London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science, '
              '27(182), 250–261. DOI: 10.1080/14786446408643663.',
+             'Maxwell, J. C. (1870). On Reciprocal Figures, Frames, and Diagrams of Forces. '
+             'Transactions of the Royal Society of Edinburgh, 26(1), 1–40. DOI: '
+             '10.1017/S0080456800026351.',
              'Akbarzadeh, M., Van Mele, T., & Block, P. (2015). On the equilibrium of funicular '
              'polyhedral frames and convex polyhedral force diagrams. Computer-Aided Design, 63, '
              '118–128. DOI: 10.1016/j.cad.2015.01.006.',
@@ -431,6 +439,7 @@ ES_TRANSLATION = {'title_es': 'Estática Gráfica Poliédrica 3D y Superficies d
  'subtitle_es': 'Modelo explicativo que conecta superficies de Airy en 2D, poliedros recíprocos '
                 '3D y un cálculo hipotético de enfriamiento radiativo en azotea; no es un método '
                 'de diseño estructural.',
+ 'act1_title_es': 'Acto I — Los diagramas de fuerzas de Maxwell y las bóvedas tabicadas de los Guastavino',
  'why_es': 'Como una espuma de jabón con celdas cerradas en equilibrio, un diagrama poliédrico '
            'cerrado expresa equilibrio nodal para una carga idealizada. Dónde termina la analogía: '
            'una bóveda real aún puede pandearse, deslizarse o colapsar si cambian las cargas o '
@@ -465,7 +474,7 @@ ES_TRANSLATION = {'title_es': 'Estática Gráfica Poliédrica 3D y Superficies d
             'X.03 (/es-mx/toolchain/x03/) ofrece un kit aparte de arco de siete dovelas en STEP '
             'AP242.',
  'act1_dropcap_es': 'En 1864, James Clerk Maxwell publicó un artículo sobre figuras recíprocas y diagramas de fuerzas. Demostró que cuando el dibujo de un marco plano es la proyección de un poliedro cerrado, las barras pueden soportar fuerzas internas equilibradas. Seis años después, Maxwell interpretó ese poliedro elevado como una superficie de esfuerzo de Airy para marcos bidimensionales. Las bóvedas de mampostería se basan en un principio de equilibrio similar. La piedra y la teja de barro resisten mucho mejor la compresión que la tensión, por lo que una bóveda curva se mantiene en pie cuando la gravedad se desplaza a través de ella mediante compresión. Rafael Guastavino y su hijo emigraron de España en 1881 y construyeron cientos de bóvedas tabicadas delgadas en todo Estados Unidos. López López y sus colegas documentaron esas bóvedas en 2023. Este folio explica cómo la geometría de Maxwell del siglo XIX se conecta con los poliedros de fuerzas tridimensionales y un cálculo independiente de enfriamiento radiativo para techos. Es una explicación, no un método de diseño estructural.',
- 'act1_body_es': 'En el Folio A.01 examinamos la cadena colgante de Hooke y los teoremas de límite plástico de Heyman (The Stone Skeleton, 1995, DOI 10.1017/cbo9781107050310), mientras que López López et al. (2023, DOI 10.3390/buildings13082052) documentan las bóvedas históricas de teja de Guastavino. Las bóvedas reales se extienden en tres dimensiones, donde los cortes 2D son solo aproximaciones. Maxwell (1864, DOI 10.1080/14786446408643663; 1870) vinculó los marcos planos con los poliedros y las superficies de esfuerzo de Airy 2D, y Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) revisó el conteo de rigidez de marcos de Maxwell. Block y Ochsendorf (2007) utilizaron proyecciones de fuerza horizontal en el Análisis de Red de Empujes (Thrust Network Analysis) para bóvedas 3D, mientras que Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) extendieron la estática gráfica a diagramas de fuerza poliédricos 3D; el grupo de la ETH Zurich también desarrolla el marco de trabajo de código abierto COMPAS (https://github.com/compas-dev/compas). Por separado, este folio combina esa explicación con un cálculo de enfriamiento radiativo exclusivo para techos, citando a Raman et al. (2014, DOI 10.1038/nature13883) y Mandal et al. (2018, DOI 10.1126/science.aat9513), y remite a un kit de arco de 7 dovelas independiente en Toolbox X.03 (/toolchain/x03/). Este folio es una explicación, no un método de diseño, y ninguno de sus valores no probados puede usarse en una estructura real.',
+ 'act1_body_es': 'En el Folio A.01 examinamos la cadena colgante de Hooke y los teoremas de límite plástico de Heyman (The Stone Skeleton, 1995, DOI 10.1017/cbo9781107050310), mientras que López López et al. (2023, DOI 10.3390/buildings13082052) documentan las bóvedas históricas de teja de Guastavino. Las bóvedas reales se extienden en tres dimensiones, donde los cortes 2D son solo aproximaciones. Maxwell (1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) vinculó los marcos planos con los poliedros y las superficies de esfuerzo de Airy 2D, y Calladine (1978, DOI 10.1016/0020-7683(78)90052-5) revisó el conteo de rigidez de marcos de Maxwell. Block y Ochsendorf (2007) utilizaron proyecciones de fuerza horizontal en el Análisis de Red de Empujes (Thrust Network Analysis) para bóvedas 3D, mientras que Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) extendieron la estática gráfica a diagramas de fuerza poliédricos 3D; el grupo de la ETH Zurich también desarrolla el marco de trabajo de código abierto COMPAS (https://github.com/compas-dev/compas). Por separado, este folio combina esa explicación con un cálculo de enfriamiento radiativo exclusivo para techos, citando a Raman et al. (2014, DOI 10.1038/nature13883) y Mandal et al. (2018, DOI 10.1126/science.aat9513), y remite a un kit de arco de 7 dovelas independiente en Toolbox X.03 (/toolchain/x03/). Este folio es una explicación, no un método de diseño, y ninguno de sus valores no probados puede usarse en una estructura real.',
  'act1_stakes_es': 'Las losas planas de concreto reforzado soportan la gravedad mediante flexión y dependen de barras de acero para resistir la tensión, donde la humedad y la carbonatación pueden causar corrosión con el tiempo. Las bóvedas funiculares no reforzadas buscan reducir el volumen de material dentro de la propia bóveda: Küpfer et al. (2025, DOI 10.1088/1755-1315/1554/1/012083) informan que un piso funicular no reforzado publicado utiliza aproximadamente un tercio del material de una losa plana convencional. El empuje lateral sigue requiriendo tirantes o soportes, y la durabilidad a largo plazo es una advertencia que este folio no resuelve.',
  'pullquote_es': '"En la estática gráfica 3D, un poliedro de fuerzas cerrado expresa el equilibrio nodal para una carga modelada, y una superficie de Airy 2D cóncava marca los esfuerzos de compresión en el modelo. Ninguno de los dos es una verificación de diseño para una bóveda real."',
  'act2_analogy_es': 'Imagina un grupo de burbujas de jabón que descansan dentro de un marco de alambre. Cada celda de burbuja está cerrada por todos lados, por lo que las tensiones superficiales se encuentran en equilibrio en cada costura. Invierte esa imagen geométrica: las tensiones se convierten en empujes de compresión a lo largo de los nervios de piedra, y las celdas cerradas codifican fuerzas equilibradas en cada unión. Aquí es donde termina la analogía: las películas de jabón soportan una tensión uniforme sin pandearse, deslizarse ni sufrir asentamientos en los soportes. Una bóveda de piedra real aún podría articularse, deslizarse, aplastarse o colapsar bajo cargas vivas desiguales, incluso cuando una celda de fuerza idealizada esté cerrada.',
@@ -476,7 +485,7 @@ ES_TRANSLATION = {'title_es': 'Estática Gráfica Poliédrica 3D y Superficies d
  'act4_deepening_es': 'Este folio no ejecutó ninguna simulación de COMPAS; podrías usar COMPAS para probar el cierre poliédrico y exportar archivos STEP AP242, 3MF, DXF o GLB. Las advertencias abiertas antes de cualquier uso real incluyen el comportamiento sísmico, el asentamiento de los apoyos, el ensamblaje sin cimbra y el intemperismo de los recubrimientos radiativos de 8–13 μm (Raman et al. 2014, DOI 10.1038/nature13883; Mandal et al. 2018, DOI 10.1126/science.aat9513).',
  'disc_body_es': 'Este folio explica los poliedros de fuerza recíproca 3D (Akbarzadeh et al. 2015, DOI 10.1016/j.cad.2015.01.006) junto con un cálculo independiente de enfriamiento radiativo solo para el techo, citando a Raman et al. (2014, DOI 10.1038/nature13883) y recubrimientos porosos de P(VdF-HFP) de Mandal et al. (2018, DOI 10.1126/science.aat9513). Bajo las suposiciones establecidas (intercambio con el cielo de 134.0 W/m² a temperatura del aire, h_comb = 13.9 W/(m²·K)), el modelo estima 98.4 W/m² y aproximadamente −7.08 °C. Por separado, Küpfer et al. (2025) reportan un piso funicular no reforzado que utiliza aproximadamente un tercio del material de una losa plana. Es solo un modelo explicativo, no un método de diseño.',
  'steps_es': [
-     'Etapa 1 (Superficie de Esfuerzo de Airy 2D): En modelos de membrana 2D (tensión positiva), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870) vinculó los marcos planos con los poliedros y las funciones de esfuerzo; el Análisis de Redes de Empuje (Block & Ochsendorf 2007) proyecta las fuerzas de una bóveda 3D sobre una superficie de Airy 2D.',
+     'Etapa 1 (Superficie de Esfuerzo de Airy 2D): En modelos de membrana 2D (tensión positiva), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) vinculó los marcos planos con los poliedros y las funciones de esfuerzo; el Análisis de Redes de Empuje (Block & Ochsendorf 2007) proyecta las fuerzas de una bóveda 3D sobre una superficie de Airy 2D.',
      'Etapa 2 (Poliedros Recíprocos 3D Γ ↔ Γ^*): Por separado, la estática gráfica poliédrica 3D (Akbarzadeh, Van Mele & Block 2015, DOI 10.1016/j.cad.2015.01.006) mapea cada barra perpendicular a una cara de celda de fuerza cerrada, con la fuerza axial proporcional al área de la cara (N_i ∝ A_i^*); el cierre de la celda significa que las fuerzas nodales están equilibradas.',
      'Etapa 3 (Concavidad y Límite de Seguridad): Un Hessiano definido negativo (Φ_xx < 0, Φ_yy < 0, det(H_Φ) > 0) significa que el modelo 2D es compresivo bajo un caso de carga. Este folio es una explicación, no un método de diseño; ninguno de sus números no probados (incluyendo t = 52 mm o det(H_Φ) = +1.84) puede usarse en una estructura real.',
      'Etapa 4 (Combinación Independiente de Enfriamiento Celeste Exterior): Solo para un techo expuesto (no un piso), asumiendo un recubrimiento de P(VdF-HFP) (Mandal et al. 2018, DOI 10.1126/science.aat9513) con R_solar = 0.96 bajo 890 W/m², se absorben 35.6 W/m². Con un intercambio con el cielo ilustrativo global de 134.0 W/m² a T_a = 303.15 K y un h_comb asumido de 13.9 W/(m²·K), q_net(T_a) = 98.4 W/m² y ΔT_eq ≈ −7.08 °C. Toolbox X.03 (/toolchain/x03/) tiene un kit independiente de arco de 7 dovelas en STEP AP242.',
@@ -505,7 +514,7 @@ ES_TRANSLATION = {'title_es': 'Estática Gráfica Poliédrica 3D y Superficies d
  },
  'sidenote_1_es': {
      'kicker': 'NOTA A.11-A · ANALOGÍA · ESPUMA DE JABÓN Y BÓVEDAS DE TEJA DE GUASTAVINO',
-     'body': 'Rafael Guastavino y su hijo emigraron de España en 1881 y construyeron cientos de bóvedas tabicadas delgadas en los Estados Unidos (López López et al. 2023, DOI 10.3390/buildings13082052). La estática gráfica poliédrica 3D llegó un siglo después y no tuvo ninguna participación en su trabajo. La imagen de la espuma de jabón es una analogía para el equilibrio de fuerzas estáticas bajo un caso de carga.',
+     'body': 'Rafael Guastavino y su hijo emigraron de España en 1881 y construyeron cientos de bóvedas tabicadas delgadas en los Estados Unidos (López López et al. 2023, DOI 10.3390/buildings13082052). Rankine describió diagramas de fuerzas en tres dimensiones en 1864; el método poliédrico 3D que explica esta página (Akbarzadeh et al. 2015) se publicó más de un siglo después. La imagen de la espuma de jabón es una analogía para el equilibrio de fuerzas estáticas bajo un caso de carga.',
  },
  'sidenote_2_es': {
      'kicker': 'NOTA A.11-B · ENFRIAMIENTO CELESTE DIURNO Y TOOLBOX X.03',

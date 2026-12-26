@@ -55,13 +55,23 @@ PAGE: dict = {
     "title_en": "Where Infrared Gravity Meets Gauge Theory",
     "title_es": "Donde la Gravedad Infrarroja Toca las Teorías Gauge",
     "standfirst_en": (
+        "In low Earth orbit, a satellite carried a cylinder of platinum-rhodium and a cylinder of titanium in free fall, and the instrument that compared them found no difference it could measure. Why does gravity pull on everything alike, when electricity "
+        "sorts matter into positive, negative and neutral? This last step shows how far the long-range rules of physics "
+        "answer that, and where they stop."
+    ),
+    "standfirst_es": (
+        "En órbita terrestre baja, un satélite llevó en caída libre un cilindro de platino-rodio y otro de titanio, y el instrumento que los comparaba no encontró ninguna diferencia que pudiera medir. ¿Por qué la gravedad tira de todo por igual, cuando la "
+        "electricidad separa la materia en positiva, negativa y neutra? Este último paso muestra hasta dónde responden eso "
+        "las reglas de largo alcance de la física, y dónde se detienen."
+    ),
+    "lab_standfirst_en": (
         "At Planckian energies the microscopic quantum structure of spacetime remains unknown, yet in the long-wavelength infrared limit "
         "Lorentz invariance and gauge consistency place exact algebraic locks across gravity and particle physics. Weinberg's soft theorems "
         "force every massless spin-2 field to couple universally to energy-momentum, Strominger and Zhiboedov's infrared triangle ties "
         "soft gravitons to permanent gravitational-wave memory across free-falling clocks and mirrors, and one-loop mixed gauge–gravitational "
         "anomaly cancellation joins chiral gauge traces to require N_c = 3 quark colours once the hypercharges take their observed values."
     ),
-    "standfirst_es": (
+    "lab_standfirst_es": (
         "A energías de la escala de Planck la estructura cuántica microscópica del espaciotiempo sigue sin conocerse, pero en el límite "
         "infrarrojo de gran longitud de onda la invariancia de Lorentz y la consistencia gauge imponen candados algebraicos exactos entre "
         "la gravedad y la física de partículas. Los teoremas blandos de Weinberg obligan a todo campo sin masa de espín 2 a acoplarse de "
@@ -83,8 +93,8 @@ PAGE: dict = {
     "generator": "skills/timegravity/t13/make_t13.py",
     "skill": "skills/timegravity/t13/SKILL.md",
     "skill_filename": "timegravity-t13-holonomy-soft.SKILL.md",
-    "open_question_en": "Infrared consistency fixes universal gravitational coupling, permanent wave memory, and chiral anomaly cancellation from below—what laboratory witness across sub-millimetre superpositions or optical–nuclear clock networks will first test where classical spacetime gives way above?",
-    "open_question_es": "La consistencia infrarroja fija desde abajo el acoplamiento gravitacional universal, la memoria permanente de ondas y la cancelación de anomalías quirales: ¿qué testigo experimental en superposiciones submilimétricas o redes de relojes ópticos y nucleares pondrá a prueba primero dónde cede el espaciotiempo clásico por arriba?",
+    "open_question_en": "The long-range rules fix how gravity couples, the memory a passing wave leaves, and the anomaly cancellation. Which laboratory test, with sub-millimeter superpositions or networks of optical and nuclear clocks, will first show where classical spacetime gives way?",
+    "open_question_es": "Las reglas de largo alcance fijan cómo se acopla la gravedad, la memoria que deja una onda al pasar y la cancelación de anomalías. ¿Qué prueba de laboratorio, con superposiciones submilimétricas o redes de relojes ópticos y nucleares, mostrará primero dónde cede el espaciotiempo clásico?",
     "ledger_ids": [
         MICRO, EOT08, ABB16, ISI21, LVK25, LEE20, LEE21, TAN20, DIOSI87, PENROSE96, BOSE17, SCH24,
         W64, W65, ADL69, DEL72, AGW84, CHR91, FAV09, STR16, HUB20, ZH24, TOOBY25,
@@ -165,13 +175,13 @@ PAGE: dict = {
          "kicker_en": "In Plain Words · Extra-Easy Explanation",
          "kicker_es": "En Palabras Sencillas · Explicación Extra Fácil",
          "paras": [
-             P(T("Why are there long-range electric forces (spin 1) and gravitational forces (spin 2) in nature, yet no long-range spin-3 force—and why "
-                 "can electricity have positive, negative, and neutral particles while gravity pulls every particle in proportion to its energy? "
+             P(T("Nature has long-range electric forces (spin 1) and long-range gravity (spin 2), yet no long-range spin-3 force. "
+                 "Electricity has positive, negative and neutral particles, while gravity pulls every particle in proportion to its energy. Why? "
                  "Because a massless particle moving at the speed of light has only two transverse polarization directions, while four-dimensional "
                  "spacetime vectors have four components.",
-                 "¿Por qué existen en la naturaleza fuerzas eléctricas de largo alcance (espín 1) y fuerzas gravitacionales (espín 2), pero ninguna "
-                 "fuerza macroscópica de espín 3, y por qué la electricidad admite partículas positivas, negativas y neutras mientras la gravedad tira "
-                 "de cada partícula en proporción exacta a su energía? Porque una partícula sin masa que viaja a la velocidad de la luz solo tiene dos "
+                 "En la naturaleza existen fuerzas eléctricas de largo alcance (espín 1) y gravedad de largo alcance (espín 2), pero ninguna "
+                 "fuerza macroscópica de espín 3. La electricidad admite partículas positivas, negativas y neutras, mientras que la gravedad tira "
+                 "de cada partícula en proporción exacta a su energía. ¿Por qué? Porque una partícula sin masa que viaja a la velocidad de la luz solo tiene dos "
                  "polarizaciones transversales, mientras que los cuadrivectores del espaciotiempo tienen cuatro componentes.")),
              P(T("For physics to make the same predictions for every moving observer, the extra longitudinal components must cancel out of every "
                  "collision. For spin 1, they cancel whenever total electric charge before the collision equals total charge after. For spin 2, the "

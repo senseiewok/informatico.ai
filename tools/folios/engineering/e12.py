@@ -24,18 +24,17 @@ _SCITE_RECORD = {
 }
 
 _DROPCAP = (
-    'Along tidal rivers in Southeast Asia, mangrove trees full of fireflies flash together at '
-    'dusk without any conductor. In 1968, John and Elisabeth Buck studied how neighboring '
-    'insects adjust their timing to reach one shared rhythm. In 1975, Yoshiki Kuramoto wrote a '
-    'compact model showing how coupled oscillators lock into step. Power engineers now face a '
-    'related timing question across continental electricity networks. For a century, heavy '
-    'spinning steel turbines inside steam and water plants steadied grid frequency near sixty '
-    'cycles per second. Solar panels and batteries supply clean power without spinning metal, so '
-    'sudden generator losses move grid frequency faster. Software can make battery converters '
-    'mimic rotating machines and guard safe frequency bounds, provided the underlying computer '
-    'chip behaves as specified. This folio is an explanation, not a power-grid, inverter, or '
-    'protection-relay design method, and none of its assumed model numbers may be used on a real '
-    'power system or structure.'
+    'Along tidal rivers in Southeast Asia, mangrove trees full of fireflies flash together at dusk without any '
+    'conductor. A continental power grid has to hold a shared rhythm too, near sixty cycles per second. What '
+    'keeps that rhythm steady when a generator suddenly drops out, and part of the power comes from sources with '
+    'nothing that spins? In 1968, John and Elisabeth Buck studied how neighboring fireflies adjust their timing '
+    'to reach one shared rhythm. In 1975, Yoshiki Kuramoto wrote a compact model showing how coupled oscillators '
+    'lock into step. For a century, heavy spinning steel turbines inside steam and water plants steadied the '
+    "grid's frequency. Solar panels and batteries supply clean power without spinning metal, so a sudden "
+    'generator loss moves the frequency faster. Software can make battery converters mimic rotating machines and '
+    'guard safe frequency bounds, provided the underlying computer chip behaves as specified. This folio is an '
+    'explanation, not a power-grid, inverter, or protection-relay design method, and none of its assumed model '
+    'numbers may be used on a real power system or structure.'
 )
 
 _PLAIN_BRIDGE = (
@@ -214,6 +213,11 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
+    'why_it_matters': (
+        'When a grid with little spinning metal loses a generator or a major line, its frequency falls quickly. '
+        'Programming battery inverters to behave like spinning machines is one way engineers try to keep the lights '
+        'on.'
+    ),
     'reading_time': '11 MIN READ',
     'word_count': '2,780 WORDS',
     'parent_folios': ['E.06', 'P.02', 'M.07'],
@@ -222,30 +226,30 @@ LONGFORM_DATA = {
         '& M.07 Optimal Control'
     ),
     'scite': dict(_SCITE_RECORD),
-    'act1_title': (
-        'Act I — Synchronized Fireflies, Low-Inertia Grids & Assumed Hardware Boundaries'
-    ),
+    'act1_title': 'Act I — How fireflies and power grids keep time',
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
-        'Buck & Buck (1968, DOI 10.1126/science.159.3821.1319) analyzed synchronous firefly '
-        'flashing, Kuramoto (1975, DOI 10.1007/BFb0013365) modeled coupled-oscillator '
-        'entrainment, and Milano et al. (2018, DOI 10.23919/PSCC.2018.8450880) surveyed '
-        'low-inertia power grids. First, Virtual Synchronous Machine (VSM) inverters emulate a '
-        'generator swing equation (Zhong & Weiss 2011, DOI 10.1109/TIE.2010.2048839), related to '
-        'lossless and overdamped smart-grid synchronization models in Dörfler, Chertkov & Bullo '
-        '(2013, DOI 10.1073/pnas.1212134110; Scite ML classification observed 2026-12-01, '
-        'Nicholson et al. 2021, DOI 10.1162/qss_a_00146: 1,043 citing publications, '
-        'statement tallies 11 supporting, 894 mentioning, 5 contrasting, 0 retractions). PyPSA/PyPSA (Brown, Hörsch & Schlachtberger 2018, '
-        'DOI 10.5334/jors.188) models network dispatch rather than the reduced swing ODE solved '
-        'here. Second, Control Barrier Functions (Ames, Xu, Grizzle & Tabuada 2017, '
-        'DOI 10.1109/TAC.2016.2638961; related optimal-control examples in Limebeer et al. 2014, '
-        'DOI 10.1080/00207179.2014.900705, and Chao Sun et al. 2015, '
-        'DOI 10.1109/tcst.2014.2359176) keep the modeled state inside a safe set while the '
-        'quadratic program stays feasible. Third, Kami (Choi et al. 2017, DOI 10.1145/3110268) '
-        'and Erbsen et al. (2021, DOI 10.1145/3453483.3454065) verify small base-integer RISC-V '
-        'systems in Coq (now Rocq); a verified grid protection relay processor is an unbuilt '
-        'assumption, and this folio is not a design method.'
+        'This page takes three steps. First, battery inverters can be programmed to follow the same equation of '
+        'motion as a spinning generator, which gives the grid a kind of inertia made in software. Second, a '
+        'mathematical safety filter, called a control barrier function, checks each command and nudges a risky one '
+        'back inside safe limits, for as long as a safe command exists. Third, the filter runs on a chip, and '
+        'researchers check small processor designs with proof software. No verified processor for a protection relay '
+        'has been built; this page assumes one.\n\nBuck & Buck (1968, DOI 10.1126/science.159.3821.1319) analyzed '
+        'synchronous firefly flashing, Kuramoto (1975, DOI 10.1007/BFb0013365) modeled coupled-oscillator '
+        'entrainment, and Milano et al. (2018, DOI 10.23919/PSCC.2018.8450880) surveyed low-inertia power grids. '
+        'First, Virtual Synchronous Machine (VSM) inverters emulate a generator swing equation (Zhong & Weiss 2011, '
+        'DOI 10.1109/TIE.2010.2048839), related to lossless and overdamped smart-grid synchronization models in '
+        'Dörfler, Chertkov & Bullo (2013, DOI 10.1073/pnas.1212134110; Scite ML classification observed 2026-12-01, '
+        'Nicholson et al. 2021, DOI 10.1162/qss_a_00146: 1,043 citing publications, statement tallies 11 supporting, '
+        '894 mentioning, 5 contrasting, 0 retractions). PyPSA/PyPSA (Brown, Hörsch & Schlachtberger 2018, DOI '
+        '10.5334/jors.188) models network dispatch rather than the reduced swing ODE solved here. Second, Control '
+        'Barrier Functions (Ames, Xu, Grizzle & Tabuada 2017, DOI 10.1109/TAC.2016.2638961; related optimal-control '
+        'examples in Limebeer et al. 2014, DOI 10.1080/00207179.2014.900705, and Chao Sun et al. 2015, DOI '
+        '10.1109/tcst.2014.2359176) keep the modeled state inside a safe set while the quadratic program stays '
+        'feasible. Third, Kami (Choi et al. 2017, DOI 10.1145/3110268) and Erbsen et al. (2021, DOI '
+        '10.1145/3453483.3454065) verify small base-integer RISC-V systems in Coq (now Rocq); a verified grid '
+        'protection relay processor is an unbuilt assumption, and this folio is not a design method.'
     ),
     'act1_stakes': (
         'When grid frequency falls past emergency thresholds, under-frequency relays disconnect '
@@ -259,9 +263,8 @@ LONGFORM_DATA = {
         'grid dynamics outside the theorem.'
     ),
     'pullquote': (
-        '"In this reduced model, a Control Barrier Function bounds simulated frequency excursions '
-        'while feasible, whereas a machine-checked protection-relay processor remains an open '
-        'engineering assumption rather than an existing artifact."'
+        "With 4.8 seconds of software inertia, this page's model grid dips to 59.82 Hz after a generator loss; with "
+        '1.2 seconds, to 59.28.'
     ),
     'chronology': [
         (
@@ -507,6 +510,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Cómo llevan el ritmo las luciérnagas y las redes eléctricas',
     'title_es': (
         'Seguridad del Silicio a la Red Eléctrica: Funciones de Barrera de Control, Redes '
         'Renovables Sincronizadas y el Argumento por un Relevador Verificado'
@@ -517,10 +521,9 @@ ES_TRANSLATION = {
         'precedentes RISC-V en Coq.'
     ),
     'why_es': (
-        'Como luciérnagas ribereñas que acompasan su destello mientras una barrera vial corrige '
-        'el rumbo, este modelo ilustra inercia virtual y filtrado CBF. Donde termina la '
-        'analogía: las luciérnagas no manejan megawatts ni límites de corriente, y no existe '
-        'un relevador comercial con prueba formal.'
+        'Cuando una red con poco metal girando pierde un generador o una línea troncal, su frecuencia cae rápido. '
+        'Programar los inversores de las baterías para que se comporten como máquinas giratorias es una de las '
+        'formas en que los ingenieros buscan evitar apagones.'
     ),
     'plain_es': (
         'Imagina una red eléctrica continental como una bicicleta tándem pedaleada por miles de '
@@ -551,10 +554,51 @@ ES_TRANSLATION = {
         'factibilidad y potencia disponible; verificar el procesador de un relevador real sigue '
         'abierto y ninguna cifra aquí dimensiona equipos reales.'
     ),
- 'act1_dropcap_es': 'A lo largo de los ríos mareales del sudeste asiático, los manglares llenos de luciérnagas brillan al unísono al anochecer, sin necesidad de un director. En 1968, John y Elisabeth Buck estudiaron cómo los insectos vecinos ajustan su tiempo para alcanzar un ritmo compartido. En 1975, Yoshiki Kuramoto escribió un modelo compacto que muestra cómo los osciladores acoplados se sincronizan. Hoy en día, los ingenieros eléctricos enfrentan una pregunta de sincronización similar en las redes eléctricas continentales. Durante un siglo, las pesadas turbinas de acero que giran en las plantas de vapor y agua estabilizaron la frecuencia de la red cerca de los sesenta ciclos por segundo. Los paneles solares y las baterías suministran energía limpia sin piezas metálicas giratorias, por lo que las pérdidas repentinas de generadores afectan la frecuencia de la red con mayor rapidez. El software puede hacer que los convertidores de baterías imiten a las máquinas rotativas y protejan los límites seguros de frecuencia, siempre y cuando el chip de computadora subyacente se comporte según lo especificado. Este folleto es una explicación, no un método de diseño de redes eléctricas, inversores o relevadores de protección, y ninguno de sus valores de modelo asumidos debe usarse en un sistema o estructura eléctrica real.',
- 'act1_body_es': 'Buck & Buck (1968, DOI 10.1126/science.159.3821.1319) analizaron el parpadeo sincrónico de las luciérnagas, Kuramoto (1975, DOI 10.1007/BFb0013365) modeló el arrastre de osciladores acoplados, y Milano et al. (2018, DOI 10.23919/PSCC.2018.8450880) estudiaron las redes eléctricas de baja inercia. Primero, los inversores de Máquina Sincrónica Virtual (VSM) emulan la ecuación de oscilación de un generador (Zhong & Weiss 2011, DOI 10.1109/TIE.2010.2048839), lo cual está relacionado con los modelos de sincronización de redes inteligentes sin pérdidas y sobreamortiguados en Dörfler, Chertkov & Bullo (2013, DOI 10.1073/pnas.1212134110; clasificación de Scite ML observada el 2026-12-01, Nicholson et al. 2021, DOI 10.1162/qss_a_00146: 1,043 publicaciones que citan, el recuento de declaraciones es de 11 que apoyan, 894 que mencionan, 5 que contrastan y 0 retractaciones). PyPSA/PyPSA (Brown, Hörsch & Schlachtberger 2018, DOI 10.5334/jors.188) modela el despacho de red en lugar de la ODE de oscilación reducida que se resuelve aquí. Segundo, las Funciones de Barrera de Control (Ames, Xu, Grizzle & Tabuada 2017, DOI 10.1109/TAC.2016.2638961; ejemplos de control óptimo relacionados en Limebeer et al. 2014, DOI 10.1080/00207179.2014.900705, y Chao Sun et al. 2015, DOI 10.1109/tcst.2014.2359176) mantienen el estado modelado dentro de un conjunto seguro mientras el programa cuadrático siga siendo factible. Tercero, Kami (Choi et al. 2017, DOI 10.1145/3110268) y Erbsen et al. (2021, DOI 10.1145/3453483.3454065) verifican sistemas RISC-V pequeños de enteros base en Coq (ahora Rocq); un procesador de relevador de protección de red verificado es una suposición no construida, y este folleto no es un método de diseño.',
+ 'act1_dropcap_es': (
+     'A lo largo de los ríos de marea del sudeste asiático, manglares llenos de luciérnagas destellan al unísono '
+     'al anochecer, sin que nadie las dirija. Una red eléctrica continental también tiene que sostener un ritmo '
+     'compartido, cerca de sesenta ciclos por segundo. ¿Qué mantiene firme ese ritmo cuando un generador se '
+     'desconecta de golpe y parte de la energía viene de fuentes en las que nada gira? En 1968, John y Elisabeth '
+     'Buck estudiaron cómo las luciérnagas vecinas ajustan su tiempo hasta llegar a un solo ritmo. En 1975, '
+     'Yoshiki Kuramoto escribió un modelo compacto que muestra cómo los osciladores acoplados entran en paso. '
+     'Durante un siglo, las pesadas turbinas de acero que giran en las plantas de vapor y de agua estabilizaron '
+     'la frecuencia de la red. Los paneles solares y las baterías entregan energía limpia sin metal que gire, así '
+     'que la pérdida repentina de un generador mueve la frecuencia más rápido. El software puede hacer que los '
+     'convertidores de las baterías imiten a las máquinas giratorias y cuiden los límites seguros de frecuencia, '
+     'siempre que el chip en el que corre se comporte como se especificó. Este folio es una explicación, no un '
+     'método de diseño eléctrico, de inversores ni de relevadores, y ninguno de sus números puede usarse en una '
+     'red o estructura real.'
+ ),
+ 'act1_body_es': (
+     'Esta página avanza en tres pasos. Primero, los inversores de las baterías pueden programarse para seguir la '
+     'misma ecuación de movimiento que un generador giratorio, lo que le da a la red una inercia hecha con '
+     'software. Segundo, un filtro matemático de seguridad, llamado función de barrera de control, revisa cada '
+     'orden y regresa las riesgosas al margen seguro, mientras exista una orden segura. Tercero, ese filtro corre '
+     'en un chip, y hay investigadores que revisan diseños pequeños de procesadores con software de pruebas '
+     'formales. No se ha construido un procesador verificado para un relevador de protección; esta página lo '
+     'supone.\n\nBuck & Buck (1968, DOI 10.1126/science.159.3821.1319) analizaron el parpadeo sincrónico de las '
+     'luciérnagas, Kuramoto (1975, DOI 10.1007/BFb0013365) modeló el arrastre de osciladores acoplados, y Milano '
+     'et al. (2018, DOI 10.23919/PSCC.2018.8450880) estudiaron las redes eléctricas de baja inercia. Primero, los '
+     'inversores de Máquina Sincrónica Virtual (VSM) emulan la ecuación de oscilación de un generador (Zhong & '
+     'Weiss 2011, DOI 10.1109/TIE.2010.2048839), lo cual está relacionado con los modelos de sincronización de '
+     'redes inteligentes sin pérdidas y sobreamortiguados en Dörfler, Chertkov & Bullo (2013, DOI '
+     '10.1073/pnas.1212134110; clasificación de Scite ML observada el 2026-12-01, Nicholson et al. 2021, DOI '
+     '10.1162/qss_a_00146: 1,043 publicaciones que citan, el recuento de declaraciones es de 11 que apoyan, 894 '
+     'que mencionan, 5 que contrastan y 0 retractaciones). PyPSA/PyPSA (Brown, Hörsch & Schlachtberger 2018, DOI '
+     '10.5334/jors.188) modela el despacho de red en lugar de la ODE de oscilación reducida que se resuelve aquí. '
+     'Segundo, las Funciones de Barrera de Control (Ames, Xu, Grizzle & Tabuada 2017, DOI '
+     '10.1109/TAC.2016.2638961; ejemplos de control óptimo relacionados en Limebeer et al. 2014, DOI '
+     '10.1080/00207179.2014.900705, y Chao Sun et al. 2015, DOI 10.1109/tcst.2014.2359176) mantienen el estado '
+     'modelado dentro de un conjunto seguro mientras el programa cuadrático siga siendo factible. Tercero, Kami '
+     '(Choi et al. 2017, DOI 10.1145/3110268) y Erbsen et al. (2021, DOI 10.1145/3453483.3454065) verifican '
+     'sistemas RISC-V pequeños de enteros base en Coq (ahora Rocq); un procesador de relevador de protección de '
+     'red verificado es una suposición no construida, y este folio no es un método de diseño.'
+ ),
  'act1_stakes_es': 'Cuando la frecuencia de la red cae por debajo de los umbrales de emergencia, los relevadores de baja frecuencia desconectan el equipo para evitar daños en la turbina o el transformador, y los disparos en cascada pueden interrumpir el servicio regional (Milano et al. 2018, DOI 10.23919/PSCC.2018.8450880). A medida que las máquinas sincrónicas se retiran, la tasa de cambio inicial de la frecuencia tras una pérdida de potencia escala inversamente con la inercia restante, reduciendo los márgenes de respuesta. Debido a que los algoritmos de protección se ejecutan en hardware digital, las pruebas de hardware verificadas por máquina buscan descartar errores de lógica de especificación a RTL bajo las suposiciones de prueba establecidas, mientras dejan fuera del teorema los defectos de fabricación, la deriva del sensor analógico, la saturación de corriente del convertidor y la dinámica de la red no modelada.',
- 'pullquote_es': '"En este modelo reducido, una Función de Barrera de Control limita las excursiones de frecuencia simuladas mientras sea factible, mientras que un procesador de relevador de protección verificado por máquina sigue siendo una suposición de ingeniería abierta y no un artefacto existente."',
+ 'pullquote_es': (
+     'Con 4.8 segundos de inercia por software, la red del modelo de esta página cae a 59.82 Hz tras perder un '
+     'generador; con 1.2 segundos, a 59.28.'
+ ),
  'act2_analogy_es': 'En la orilla de un río oscuro, las luciérnagas vecinas ajustan el tiempo de sus destellos para sincronizarse, mientras que la barrera de seguridad curva de una carretera devuelve una rueda que se desvía al carril. Los inversores formadores de red cumplen la función de ese ritmo compartido, y una Función de Barrera de Control actúa como el límite del carril dentro del software de control. Dónde termina la analogía: las luciérnagas no transportan corrientes de megavatios ni tienen límites de corriente de convertidor, una barrera de seguridad de acero no puede quedarse sin reserva de energía de batería, y las pruebas de Coq publicadas cubren núcleos RISC-V pequeños de enteros base en lugar de relevadores de protección de subestaciones comerciales.',
  'act2_plain_primer_es': 'Dos deslizadores controlan el cálculo reducido de bus único que aparece abajo. La Constante de Inercia Sincrónica Virtual ajusta el momento sintético de uno a ocho segundos, lo que reduce la caída inicial de frecuencia tras una pérdida asumida del generador. Después, la Tasa de Barrera CBF ajusta la tasa del filtro de seguridad de medio a cinco por segundo, definiendo qué tan cerca puede llegar la frecuencia a la línea de disparo asumida antes de que el modelo solicite potencia de reserva adicional.',
  'act2_intuition_es': 'Mezclando Zhong & Weiss (2011, DOI 10.1109/TIE.2010.2048839) con Ames et al. (2017, DOI 10.1109/TAC.2016.2638961) en una reducción didáctica de barra única, una pérdida asumida ΔP = 1.2 GW a f_0 = 60 Hz sobre una base asumida S_base = 125/7 ≈ 17.86 GW da K = f_0 ΔP / (2 S_base) = 2.016 Hz y un RoCoF_0 inicial = 2.016 / H_virt Hz/s. Por lo tanto, que RoCoF_0 < 0.50 Hz/s requiere H_virt > 4.032 s (4.2 s es el primer paso del deslizador que supera los 0.2 s a 0.48 Hz/s, mientras que 4.0 s da 0.504 Hz/s). Asumiendo que las reservas rápidas cierran el déficit linealmente durante T_d = 6/7 ≈ 0.857 s y estableciendo un límite de disparo ilustrativo f_trip = 59.1 Hz con h(f) = f − 59.1 Hz, el navegador integra df/dt = max(−RoCoF_0(1 − t/T_d), −α_CBF(f − 59.1)) en 240 pasos de Euler hacia adelante (lo que coincide con la ODE exacta a trozos con un margen de 0.003 Hz en la cuadrícula del deslizador). Ni 0.50 Hz/s ni 59.1 Hz son valores de diseño de código de red.',

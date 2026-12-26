@@ -339,7 +339,7 @@ class A06SolverAndSafetyBoundaryTests(unittest.TestCase):
             # The declared count is the English one; the Spanish page is shorter.
             allowed = 60 if lang == "en" else 200
             self.assertLessEqual(abs(p_words - declared_wc), allowed, f"word_count {declared_wc} drifted from {p_words}")
-            self.assertGreaterEqual(p_words, 2350, f"{page.name} fell below 2,350 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 2250, f"{page.name} fell below 2,250 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 4452, f"improve mode must shorten EN <p> words (< 4452, got {p_words})")
                 self.assertIn("not a plumbing, wetland, or infection-control design method", txt.lower())

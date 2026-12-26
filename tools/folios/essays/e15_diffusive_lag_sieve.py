@@ -579,7 +579,7 @@ ESSAY: dict = {
                     "en": (
                         "Essay ES.13 asked whether an object fits through a winding chamber without collision. Essay ES.14 "
                         "asked how much steady flux crosses a connected pore network once paths stay open. This essay asks "
-                        "the third Movement V question: how long does a pulse of salt, pore pressure, moisture, or reactive "
+                        "the third question of this group: how long does a pulse of salt, pore pressure, moisture, or reactive "
                         "solute take to cross a slab, and does it survive to reach the far wall? This page is a mathematical "
                         "and physical explanation, not a concrete-cover code, slope-warning method, building-envelope "
                         "specification, or clinical dosing tool; none of its dimensionless numbers may be used on a real "
@@ -588,7 +588,7 @@ ESSAY: dict = {
                     "es": (
                         "El ensayo ES.13 preguntó si un cuerpo cabe por una cámara curva sin chocar. El ensayo ES.14 "
                         "preguntó cuánto flujo estacionario cruza una red porosa conectada. Este ensayo formula la tercera "
-                        "pregunta del Movimiento V: ¿cuánto tarda un pulso de sal, presión de poro, humedad o soluto reactivo "
+                        "pregunta de este grupo: ¿cuánto tarda un pulso de sal, presión de poro, humedad o soluto reactivo "
                         "en cruzar una capa, y logra sobrevivir hasta la pared lejana? Esta página es una explicación "
                         "matemática y física, no una norma de recubrimiento de concreto, método de alerta de laderas, "
                         "especificación de muros ni herramienta clínica; ninguno de sus números adimensionales debe usarse "

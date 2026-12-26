@@ -192,7 +192,8 @@ class TimeGravityTrackTests(unittest.TestCase):
             txt = path.read_text(encoding="utf-8")
             self.assertIn(boundary, txt, f"{path} lacks the fixed boundary line")
             for cls in ('data-tg-instrument="slope"', 'class="tg-worldline"', "data-tg-knockout", "data-tg-flip",
-                        'class="tp-plain-bridge-box"', 'class="tp-analogy-box"', 'class="tp-distill-figure"',
+                        # the plain-words box sits in the hero, under the standfirst and before the model
+                        'class="tp-plain-bridge-box tp-why-matters-lead"', 'class="tp-analogy-box"', 'class="tp-distill-figure"',
                         'class="tp-distill-svg"', 'class="tp-proof-spine"', 'class="tg-ai-line"', 'class="tg-change-box"',
                         'class="tg-open-question"', 'class="tp-skill-box"', 'class="tp-table tg-ledger-table"',
                         'timegravity-slope.mjs', 'timegravity.css', 'aria-live="polite"'):

@@ -111,7 +111,7 @@ FOLIO = {
             'Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical '
             'closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin '
             'β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic '
-            'lineage: Salvati, Kolokotroni, and Kotopouleas 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic '
+            'lineage: Salvati et al. 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic '
             'record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight '
             'isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them '
             'with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt '
@@ -175,7 +175,7 @@ FOLIO = {
         'meta': (
             'Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · '
             'Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 '
-            '(DOI 10.1016/j.buildenv.2005.01.013) · Salvati, Kolokotroni & Kotopouleas 2022 '
+            '(DOI 10.1016/j.buildenv.2005.01.013) · Salvati et al. 2022 '
             '(DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 '
             '(DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · '
             'Assumed model values, not measurements'
@@ -293,11 +293,11 @@ LONGFORM_DATA = {
         'infrared energy all night long.'
     ),
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Shaded Stone, Mirror-Glass Glare, and the Day-Night Canyon Trade-Off',
+    'act1_title': 'Act I — From a glass avenue into a lime-washed street',
     'act1_dropcap': (
         'Step off a wide glass-lined avenue into a narrow lime-washed courtyard street on a clear summer '
         'afternoon and your body registers relief within two paces, even when a thermometer held in the breeze '
-        'barely budges. Air temperature tells less than half the thermal story outdoors. Human skin and clothing '
+        'barely budges. Air temperature tells only part of the thermal story outdoors. Human skin and clothing '
         'exchange hundreds of watts per square meter with every surrounding surface: overhead sun, glowing stone '
         'or asphalt underfoot, opposite walls, and the cold upper sky. Wide glass avenues expose walkers to direct '
         'sunshine while mirror-like curtain walls bounce upper-story rays downward onto dark pavement. Squeeze a '
@@ -327,13 +327,13 @@ LONGFORM_DATA = {
         '138 mentioning, 0 contrasting) studied radiative exchange in an urban street canyon; Fazia Ali-Toudert '
         'and Helmut Mayer (2006, Building and Environment, DOI 10.1016/j.buildenv.2005.01.013; 1,128 citing '
         'publications, 41 supporting, 474 mentioning, 1 contrasting) analyzed aspect ratio, orientation, and '
-        'outdoor thermal comfort in hot and dry climate; Agnese Salvati, Maria Kolokotroni, and Alkis Kotopouleas '
+        'outdoor thermal comfort in hot and dry climate; Agnese Salvati and colleagues '
         '(2022, Building and Environment, DOI 10.1016/j.buildenv.2021.108459; 168 citing publications, 8 '
         'supporting, 55 mentioning, 0 contrasting) studied reflective materials, canyon albedo, and urban '
-        'microclimate; Carlos-Antonio Domínguez-Torres and Amalio Domínguez-Delgado (2024, Building Simulation, '
+        'microclimate; Carlos-Antonio Domínguez-Torres and Antonio Domínguez-Delgado (2024, Building Simulation, '
         'DOI 10.1007/s12273-024-1153-2; 10 citing publications, 0 supporting, 5 mentioning, 0 contrasting) '
         'studied the impact of radiative cooling on the energy performance of courtyards in Mediterranean climate; '
-        'and Kai Zhou, Ernesto Antonini, and Jacopo Gaspari (2025, Energies, DOI 10.3390/en18205433; 13 citing '
+        'and Xu Zhou, Ernesto Antonini, and Jacopo Gaspari (2025, Energies, DOI 10.3390/en18205433; 13 citing '
         'publications, 0 supporting, 2 mentioning, 0 contrasting) reviewed courtyard microclimate and building '
         'thermal performance under hot weather conditions. Because this run read bibliographic index records and '
         'Scite citation tallies rather than subscription full texts—and noting explicitly that Oke (1981) and '
@@ -369,7 +369,7 @@ LONGFORM_DATA = {
         ),
         (
             '2022',
-            'Salvati, Kolokotroni, and Kotopouleas analyze reflective materials, canyon albedo, and outdoor/indoor '
+            'Salvati et al. analyze reflective materials, canyon albedo, and outdoor/indoor '
             'microclimates in Building and Environment (DOI 10.1016/j.buildenv.2021.108459).'
         ),
         (
@@ -544,17 +544,18 @@ LONGFORM_DATA = {
             'Environment, 41(2), 94–108. DOI: 10.1016/j.buildenv.2005.01.013.'
         ),
         (
-            'Salvati, A., Kolokotroni, M., & Kotopouleas, A. (2022). Impact of reflective materials on urban '
+            'Salvati, A., Kolokotroni, M., Kotopouleas, A., Watkins, R., Giridharan, R., & Nikolopoulou, M. (2022). '
+            'Impact of reflective materials on urban '
             'canyon albedo, outdoor and indoor microclimates. Building and Environment, 207, 108459. '
             'DOI: 10.1016/j.buildenv.2021.108459.'
         ),
         (
             'Domínguez-Torres, C.-A., & Domínguez-Delgado, A. (2024). Impact of radiative cooling on the energy '
-            'performance of courtyards in Mediterranean climate. Building Simulation, 17(12), 2131–2156. '
+            'performance of courtyards in Mediterranean climate. Building Simulation, 17(9), 1491–1513. '
             'DOI: 10.1007/s12273-024-1153-2.'
         ),
         (
-            'Zhou, K., Antonini, E., & Gaspari, J. (2025). Impact of Courtyard Microclimate on Building Thermal '
+            'Zhou, X., Antonini, E., & Gaspari, J. (2025). Impact of Courtyard Microclimate on Building Thermal '
             'Performance Under Hot Weather Conditions: A Review. Energies, 18(20), 5433. '
             'DOI: 10.3390/en18205433.'
         ),
@@ -635,6 +636,7 @@ ES_TRANSLATION = {
         'encalados equilibran la sombra diurna del peatón con el escape infrarrojo nocturno, cotejada con dos '
         'solucionadores independientes mientras el viento 3D y la humedad siguen abiertos.'
     ),
+    'act1_title_es': 'Acto I — De una avenida de cristal a una calle encalada',
     'why_es': (
         'Al pasar al mediodía de una avenida ancha de cristal y asfalto a una calle sombreada con muros de cal '
         'sientes al instante menos calor radiante en la piel, pero si el callejón se vuelve demasiado angosto '
@@ -659,7 +661,7 @@ ES_TRANSLATION = {
     'deep_es': (
         'Los seis referentes bibliográficos—Oke (1981, DOI 10.1002/joc.3370010304), Harman, Best y Belcher '
         '(2004, DOI 10.1023/a:1026029822517), Ali-Toudert y Mayer (2006, DOI 10.1016/j.buildenv.2005.01.013), '
-        'Salvati, Kolokotroni y Kotopouleas (2022, DOI 10.1016/j.buildenv.2021.108459), Domínguez-Torres y '
+        'Salvati et al. (2022, DOI 10.1016/j.buildenv.2021.108459), Domínguez-Torres y '
         'Domínguez-Delgado (2024, DOI 10.1007/s12273-024-1153-2) y Zhou, Antonini y Gaspari (2025, DOI '
         '10.3390/en18205433), los cuales se citan aquí estrictamente por su tema bibliográfico tras consultar sus '
         'registros de índice y conteos de Scite sin retracciones el 2026-12-20 (anotando que Oke 1981 y '
@@ -680,7 +682,7 @@ ES_TRANSLATION = {
     'act1_dropcap_es': (
         'Sal de una avenida ancha forrada de cristal hacia una calle de patio encalada en una tarde despejada de '
         'verano y tu piel siente alivio en dos pasos, incluso cuando un termómetro a la sombra del viento casi no '
-        'cambia. La temperatura del aire cuenta menos de la mitad de la historia térmica al aire libre. Tu piel y '
+        'cambia. La temperatura del aire cuenta solo una parte de la historia térmica al aire libre. Tu piel y '
         'tu ropa intercambian cientos de watts por metro cuadrado con todas las superficies vecinas: el sol '
         'directo, la piedra o el asfalto bajo tus pies, las fachadas opuestas y la bóveda fría del cielo. Las '
         'avenidas anchas de vidrio exponen al peatón al sol directo mientras los muros cortina reflejantes '
@@ -701,13 +703,13 @@ ES_TRANSLATION = {
         'menciones, 0 contrastantes) estudiaron el intercambio radiativo en un cañón urbano; Fazia Ali-Toudert y '
         'Helmut Mayer (2006, Building and Environment, DOI 10.1016/j.buildenv.2005.01.013; 1,128 publicaciones '
         'citantes, 41 de apoyo, 474 menciones, 1 contrastante) evaluaron la relación de aspecto, la orientación y '
-        'el confort térmico exterior en clima cálido y seco; Agnese Salvati, Maria Kolokotroni y Alkis Kotopouleas '
+        'el confort térmico exterior en clima cálido y seco; Agnese Salvati y colegas '
         '(2022, Building and Environment, DOI 10.1016/j.buildenv.2021.108459; 168 publicaciones citantes, 8 de '
         'apoyo, 55 menciones, 0 contrastantes) estudiaron materiales reflejantes, el albedo del cañón y el '
-        'microclima urbano; Carlos-Antonio Domínguez-Torres y Amalio Domínguez-Delgado (2024, Building Simulation, '
+        'microclima urbano; Carlos-Antonio Domínguez-Torres y Antonio Domínguez-Delgado (2024, Building Simulation, '
         'DOI 10.1007/s12273-024-1153-2; 10 publicaciones citantes, 0 de apoyo, 5 menciones, 0 contrastantes) '
         'estudiaron el impacto del enfriamiento radiativo en el desempeño energético de patios en clima '
-        'mediterráneo; y Kai Zhou, Ernesto Antonini y Jacopo Gaspari (2025, Energies, DOI 10.3390/en18205433; '
+        'mediterráneo; y Xu Zhou, Ernesto Antonini y Jacopo Gaspari (2025, Energies, DOI 10.3390/en18205433; '
         '13 publicaciones citantes, 0 de apoyo, 2 menciones, 0 contrastantes) revisaron el microclima de patios y '
         'el desempeño térmico de edificios bajo clima cálido. Como esta corrida consultó registros bibliográficos '
         'y conteos de Scite sin leer textos completos bajo suscripción—dejando constancia expresa de la cita '
@@ -853,7 +855,7 @@ ES_TRANSLATION = {
             'Etapa 2 (Rebote espejo hacia abajo en muro cortina frente a dispersión mate en patio): Imponer el '
             'cierre óptico ρ_spec + ρ_diff + a_ext + τ_win = 1 en cada franja cierra la potencia solar entrante '
             'W(I_b sin β_⊥ + I_d) frente a absorción exterior, transmisión interior y escape al cielo con margen '
-            'menor a 10⁻¹⁰ W/m (linaje del tema: Salvati, Kolokotroni y Kotopouleas 2022, DOI '
+            'menor a 10⁻¹⁰ W/m (linaje del tema: Salvati et al. 2022, DOI '
             '10.1016/j.buildenv.2021.108459; registro bibliográfico consultado). Los muros mates encalados '
             '(ρ_diff = 0.50, a_ext = 0.50) dispersan la luz alta de forma isótropa logrando un albedo efectivo '
             'α_eff = 0.169 en W = 8.0 m, β_⊥ = 60°. Al cambiarlos por fachadas especulares (ρ_spec = 0.42, '

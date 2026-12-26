@@ -246,7 +246,9 @@ LONGFORM_DATA = {
     'parent_folios': ['M.03', 'M.04', 'M.15'],
     'lineage_mode': 'CONTINUATION · Extends M.03 Cap Sets, M.04 Additive Entropy & M.15 Extremal Thresholds',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Equally Spaced Footsteps, Curved Spheres, and a Seventy-Year Log Barrier',
+    'act1_title': (
+        'Act I — Pebbles with no evenly spaced trio'
+    ),
     'act1_dropcap': (
         'Paul Erdős and Pál Turán asked in nineteen thirty-six how many integer pebbles can sit along a chalk '
         'number line without three landing an equal stride apart. Pick one, two, four, and five, and no pebble '
@@ -432,9 +434,9 @@ LONGFORM_DATA = {
     ],
     'act4_title': 'Act IV — Imagining Humanity’s Future: Physical-Space Decoupling, Finite Witnesses & Open Exponents',
     'act4_human_ai': (
-        'Across additive combinatorics and theoretical computer science, Kelley and Meka’s 2023 physical-space '
-        'argument connected pseudorandomness against low-depth communication protocols with classical number-theoretic '
-        'density increments. Because their proof replaces delicate multi-dimensional Fourier inversion with '
+        'Kelley and Meka’s 2023 argument first developed new analytic techniques in the finite-field setting and '
+        'then adapted them to the integers, as their abstract describes. Because their proof replaces delicate '
+        'multi-dimensional Fourier inversion with '
         'elementary Hölder norm raising, convolution sifting, and subspace spreadness—expounded directly on integer '
         'intervals by Bloom and Sisask (2023, DOI 10.2140/ent.2023.2.15) alongside the additive-entropy tools of '
         'Polynomial Freiman–Ruzsa (Folio M.04) and cap-set polynomial methods (Folio M.03)—each algebraic reduction '
@@ -443,19 +445,20 @@ LONGFORM_DATA = {
     'act4_deepening': (
         'Under the Tier T0–T1 evidence discipline of this monograph, three epistemic layers remain strictly '
         'distinguished. First, our zero-dependency Python script skills/math/m16/verify_m16_progression_bounds.py '
-        'recomputes exact r_3(1..24) (with independent power-set cross-checks through N = 14), materializes carry-free '
-        'Behrend sets B(d, m) for d ∈ [2..5], m ∈ [2..4] to check zero nontrivial 3-APs directly, evaluates exact '
-        'integer shell histograms across the full slider domain d ∈ [2..8], m ∈ [2..6], and checks the odd-modulus '
-        'cyclic DFT identity T(A) = (1/M) ∑ Â(r)² conj(Â(2r mod M)) across N = 3..24 (max residual < 1.25 × 10⁻¹⁴, '
-        'asserted < 10⁻¹²), failing deterministically under --planted-defect when base b = d, L¹ hyperplanes, '
-        'conj(Â(r)), or step-1 omissions are injected. Second, the asymptotic bounds of Behrend (1946), Elkin '
-        '(2011), Roth (1953), Bourgain (1999), Sanders (2011), Kelley & Meka (2023, exp(−c (log N)^(1/12)) N), and '
-        'Bloom & Sisask (2023 Essential Number Theory β = 1/12 exposition; preprint arXiv:2309.02353 β = 1/9) are '
-        'reported from their primary texts without re-deriving quasi-polynomial sifting in our finite script. Third, '
-        'narrowing the gap between valid upper exponents (currently β = 1/9) and lower constructions (β = 1/2) '
-        'inside exp(−c (log N)^β) N—and deciding whether spherical shells achieve the true asymptotic order—remains '
-        'OPEN: any progression-free construction achieving exp(−c (log N)^β) N with β < 1/2 would beat spherical '
-        'shells, while any density-increment bound with β > 1/9 narrows the frontier from above.'
+        'recomputes exact r_3(1..24) (with independent power-set cross-checks through N = 14), materializes '
+        'carry-free Behrend sets B(d, m) for d ∈ [2..5], m ∈ [2..4] to check zero nontrivial 3-APs directly, '
+        'evaluates exact integer shell histograms across the full slider domain d ∈ [2..8], m ∈ [2..6], and '
+        'checks the odd-modulus cyclic DFT identity T(A) = (1/M) ∑ Â(r)² conj(Â(2r mod M)) across N = 3..24 (max '
+        'residual < 1.25 × 10⁻¹⁴, asserted < 10⁻¹²), failing deterministically under --planted-defect when base b '
+        '= d, L¹ hyperplanes, conj(Â(r)), or step-1 omissions are injected. Second, the asymptotic bounds of '
+        'Behrend (1946), Elkin (2011), Roth (1953), Bourgain (1999), Sanders (2011), Kelley & Meka (2023, exp(−c '
+        '(log N)^(1/12)) N), and Bloom & Sisask (2023 Essential Number Theory β = 1/12 exposition; preprint '
+        'arXiv:2309.02353 β = 1/9) are reported from their primary texts without re-deriving quasi-polynomial '
+        'sifting in our finite script. Third, narrowing the gap between valid upper exponents (β = 1/9 from Bloom '
+        'and Sisask; a 2026 preprint by Rushil Raghavan, arXiv:2603.27045, reports 1/6 up to a log log factor, '
+        'not checked here) and lower constructions (β = 1/2) inside exp(−c (log N)^β) N—and deciding whether '
+        'spherical shells achieve the true asymptotic order—remains OPEN: any progression-free construction '
+        'achieving exp(−c (log N)^β) N with β < 1/2 would beat spherical shells, while any density-increment bound with β > 1/9 improves on the Bloom and Sisask exponent, and one with β > 1/6 would also go past the 2026 preprint.'
     ),
     'cf_bridge': 'Extends M.03/M.04/M.15 · Strict Euclidean convexity, carry-free radix projection and sifting increments',
     'sources': [
@@ -502,7 +505,7 @@ LONGFORM_DATA = {
         ),
         (
             'Kelley, Z., & Meka, R. (2023). Strong Bounds for 3-Progressions. 2023 IEEE 64th Annual Symposium on '
-            'Foundations of Computer Science (FOCS), 933–947 (preprint arXiv:2302.05537). '
+            'Foundations of Computer Science (FOCS), 933–973 (preprint arXiv:2302.05537). '
             'DOI: 10.1109/focs57990.2023.00059.'
         ),
         (
@@ -622,6 +625,9 @@ ES_TRANSLATION = {
         'esféricos de Behrend sin acarreos en base 2d − 1 e identidades cíclicas de Fourier en Z_{2N+1}, marcando '
         'abierta la brecha asintótica β ∈ [1/9, 1/2].'
     ),
+    'act1_title_es': (
+        'Acto I — Piedritas sin ningún trío equiespaciado'
+    ),
  'act1_dropcap_es': 'Paul Erdős y Pál Turán se preguntaron en mil novecientos treinta y seis cuántas piedritas enteras pueden colocarse a lo largo de una recta numérica de tiza sin que tres de ellas queden a la misma distancia entre sí. Elige el uno, dos, cuatro y cinco, y verás que ninguna piedrita queda exactamente a la mitad entre otras dos. Pero si agregas el tres, seis, siete u ocho, aparecerá inmediatamente un trío espaciado uniformemente. Erdős y Turán plantearon la hipótesis de que cualquier subconjunto que mantenga una proporción positiva fija de los números enteros debe contener eventualmente un trío así. Diez años después, en Melbourne, Felix Behrend organizó conjuntos libres de progresiones a lo largo de capas esféricas delgadas en dimensiones altas. Debido a que la curvatura redonda se aleja de cualquier cuerda recta, no hay tres puntos distintos en una sola esfera que puedan compartir una línea. Klaus Roth resolvió la cuestión de la densidad positiva en mil novecientos cincuenta y tres mediante ondas armónicas, y Zander Kelley junto con Raghu Meka alcanzaron límites superiores cuasi-polinomiales en dos mil veintitrés.',
  'act1_body_es': 'Erdős y Turán iniciaron este programa cuantitativo en el Journal of the London Mathematical Society (1936, DOI 10.1112/jlms/s1-11.4.261), registrando valores pequeños exactos junto con la construcción de ceros y unos en base tres atribuida allí a George Szekeres. Raphaël Salem y Donald Spencer (1942, DOI 10.1073/pnas.28.12.561) refutaron los techos de ley de potencia sublineales construyendo subconjuntos libres de progresiones que crecían más rápido que cualquier exponente fijo menor a uno. Cuatro años después, en la Universidad de Melbourne, Felix Adalbert Behrend (1946, DOI 10.1073/pnas.32.12.331) reemplazó los bloques de dígitos planos por puntos de una red entera situados en una sola esfera euclidiana. Al proyectar esas coordenadas a través de un radix amplio, eliminó los acarreos de dígitos y obtuvo conjuntos libres de progresiones con una pérdida de densidad sub-polinomial.',
  'act1_stakes_es': 'Siete años después de Behrend, Klaus Friedrich Roth (1953, DOI 10.1112/jlms/s1-28.1.104) adaptó el método del círculo de Hardy y Littlewood para obtener un límite superior de densidad recíproco doble logarítmico. Endre Szemerédi (1975, DOI 10.4064/aa-27-1-199-245) extendió la densidad asintótica cero a progresiones de cualquier longitud finita. Décadas más tarde, Ben Green y Terence Tao (2008, DOI 10.4007/annals.2008.167.481; Scite registra 909 publicaciones que lo citan y declaraciones de citas clasificadas con 6 de apoyo, 946 de mención y 1 de contraste, con cero retracciones [observado: clasificación de citas de Scite ML, accedido 2026-11-24]) encontraron progresiones arbitrariamente largas en los números primos. Jean Bourgain (1999, DOI 10.1007/s000390050105), Tom Sanders (2011, DOI 10.4007/annals.2011.174.1.20) y Thomas Bloom con Olof Sisask (2020, arXiv:2007.03528) perfeccionaron el denominador logarítmico, antes de que Zander Kelley y Raghu Meka (2023, DOI 10.1109/focs57990.2023.00059) obtuvieran un decaimiento cuasi-polinomial explícito con un exponente de un doceavo, expuesto por Bloom y Sisask (2023, DOI 10.2140/ent.2023.2.15) y refinado a un noveno en arXiv:2309.02353.',
@@ -630,8 +636,27 @@ ES_TRANSLATION = {
  'act2_plain_primer_es': 'Dos deslizadores de enteros controlan tu mesa de trabajo. El Límite de Dígitos va del dos al ocho, estableciendo la altura de la coordenada y el radix del ábaco expandido y sin acarreos. La Dimensión de la Capa abarca de dos a seis coordenadas, llevando el intervalo más allá de los once millones. Al arrastrar cualquier deslizador, se actualizan las primeras dos tarjetas de lectura, la curva de la capa, ambas barras de comparación, la línea del principio del palomar y la etiqueta de estado superior, mientras que la tercera y cuarta lectura, junto con los ocho pies de figura, permanecen fijos.',
  'act2_intuition_es': 'Sea r_3(N) la cardinalidad máxima |A| de un subconjunto A ⊆ {1, …, N} que no contenga tres enteros distintos x, y, z tales que x + z = 2y. En el conjunto de Cantor ternario desplazado C_3(N) = {1 + ∑_{i≥0} ε_i 3^i ≤ N : ε_i ∈ {0, 1}} (registrado de Szekeres en Erdős & Turán 1936), duplicar y_i ∈ {0, 1} produce 2(y − 1) con dígitos restringidos a {0, 2}, mientras que (x − 1) + (z − 1) tiene dígitos en {0, 1, 2} que son iguales a 0 solo cuando x_i = z_i = 0 e iguales a 2 solo cuando x_i = z_i = 1, lo que obliga a que x = z = y sin acarreos. Ese referente fractal da |C_3(3^m)| = 2^m = N^(log_3 2) ≈ N^0.63093, pero intervalos pequeños ya lo superan: según el recálculo mediante branch-and-bound con máscara de bits en verify_m16_progression_bounds.py (y verificado mediante búsqueda exhaustiva del conjunto potencia hasta N = 14), C_3(N) coincide con r_3(N) en N = 1..8 y N = 10..19 (incluyendo r_3(14) = 8), pero queda rezagado en N = 9, donde {1, 2, 4, 8, 9} alcanza r_3(9) = 5 > |C_3(9)| = 4, y en N = 20..24, donde {1, 2, 6, 7, 9, 14, 15, 18, 20} llega a r_3(20) = 9 > 8 y {1, 2, 5, 7, 11, 16, 18, 19, 23, 24} llega a r_3(24) = 10 > 8. Behrend (1946) generalizó la evitación de acarreos a m coordenadas x ∈ {0, …, d − 1}^m codificadas en base b = 2d − 1 mediante φ(x) = 1 + ∑_{i=0}^{m−1} x_i (2d − 1)^i ∈ {1, …, (2d − 1)^m}: debido a que 0 ≤ x_i + z_i ≤ 2d − 2 < b y 0 ≤ 2y_i ≤ 2d − 2 < b, la igualdad entera φ(x) + φ(z) = 2φ(y) obliga a la igualdad por coordenadas x + z = 2y en R^m. Restringir x a la capa euclidiana modal ‖x‖_2² = R*² entre los m(d − 1)² + 1 radios posibles 0, …, m(d − 1)² produce S_m(R*²) ≥ ⌈d^m / (m(d − 1)² + 1)⌉ puntos por el principio del palomar, mientras que la identidad del paralelogramo ‖x‖_2² + ‖z‖_2² − 2‖(x + z)/2‖_2² = (1/2)‖x − z‖_2² > 0 para x ≠ z descarta cualquier punto medio no trivial y = (x + z)/2 en la misma esfera.',
  'act2_deepening_es': 'En las parametrizaciones estándar del límite de Behrend (nuestra derivación sigue a Behrend 1946), elegir m ≈ √(2 log_2 N) y 2d − 1 = ⌊N^(1/m)⌋ (de modo que d ≈ (1/2) · 2^(√((1/2) log_2 N)) y (2d − 1)^m ≤ N) equilibra la penalización por acarreo (d / (2d − 1))^m ≈ 2^(−m) frente al divisor de la capa cuadrático en d, m(d − 1)² + 1, resultando en r_3(N) ≥ N · 2^(−2√2 √(log_2 N) − O(log log N)); Elkin (2011, DOI 10.1007/s11856-011-0061-1) y Green con Wolf (2010, DOI 10.1007/978-0-387-68361-4_9) reemplazaron una sola esfera por un anillo delgado para ganar un factor extra Θ(√(log N)) manteniendo el exponente β = 1/2 dentro de exp(−c (log N)^β). Mientras que Roth (1953, DOI 10.1112/jlms/s1-28.1.104) integró sumas exponenciales continuas en [0, 1] para acotar r_3(N) = O(N / log log N), nuestro verificador discretiza esa comprobación de ortogonalidad en el grupo cíclico impar finito Z_M de orden M = 2N + 1: debido a que 2 ≤ x + z ≤ 2N < M, la congruencia x + z ≡ 2y (mod M) coincide con la igualdad entera x + z = 2y, y el hecho de que gcd(2, M) = 1 hace que r ↦ 2r (mod M) sea una biyección. Escribiendo Â(r) = ∑_{x∈A} e^(−2πi r x / M), la ortogonalidad de caracteres produce T(A) = (1/M) ∑_{r=0}^{M−1} Â(r)² conj(Â(2r mod M)), donde el cuadrado complejo Â(r)² (nunca |Â(r)|², que cuenta x − z ≡ 2y) acopla r con 2r. Cuando A no tiene 3-APs no triviales, T(A) = |A|; al aislar r = 0 donde Â(0) = |A| y aplicar Parseval ∑_{r=1}^{M−1} |Â(r)|² = |A|(M − |A|), obtenemos nuestro piso de sesgo lineal finito max_{r≠0} |Â(r)| ≥ ||A|² − M| / (M − |A|) junto con el piso de raíz cuadrática media de Parseval √(|A|(M − |A|)/(M − 1)). En N = 20 (M = 41, |A| extremal = 9), nuestro script mide max_{r≠0} |Â(r)| = 5.146830, por encima tanto del 2.683282 de Parseval como del piso lineal 1.250000 (el piso lineal supera al de Parseval una vez que (|A|² − M)² / (M − |A|)² > |A|(M − |A|) / (M − 1), a escala |A| ≫ M^(2/3)). Después de que Bourgain (1999) y Sanders (2011) aprovecharan los conjuntos de Bohr de multifrecuencia, Kelley y Meka (2023, DOI 10.1109/focs57990.2023.00059) usaron el desacoplamiento de Hölder, el cribado en espacio físico y subespacios extendidos para obtener exp(−c (log N)^(1/12)) N (c > 0), expuesto en β = 1/12 por Bloom y Sisask (2023, DOI 10.2140/ent.2023.2.15) y refinado a β = 1/9 en el preprint arXiv:2309.02353 (combinado para N ≥ 3 con el límite inferior de Behrend en nuestro encabezado principal).',
- 'act4_human_ai_es': 'En la combinatoria aditiva y la informática teórica, el argumento de espacio físico de Kelley y Meka de 2023 conectó la pseudoaleatoriedad frente a protocolos de comunicación de baja profundidad con los incrementos de densidad numéricos clásicos. Debido a que su prueba reemplaza la delicada inversión de Fourier multidimensional con la elevación de la norma de Hölder elemental, el cribado por convolución y la extensión de subespacios —expuesto directamente en intervalos enteros por Bloom y Sisask (2023, DOI 10.2140/ent.2023.2.15) junto con las herramientas de entropía aditiva de Polynomial Freiman–Ruzsa (Folio M.04) y los métodos polinómicos de cap-set (Folio M.03)— cada reducción algebraica se separa limpiamente en lemas de grupos finitos verificables y cronogramas de parámetros explícitos.',
- 'act4_deepening_es': 'Bajo la disciplina de evidencia Tier T0–T1 de esta monografía, tres capas epistémicas permanecen estrictamente distinguidas. Primero, nuestro script de Python sin dependencias skills/math/m16/verify_m16_progression_bounds.py recalcula r_3(1..24) exactos (con verificaciones independientes del conjunto potencia hasta N = 14), materializa conjuntos de Behrend sin acarreos B(d, m) para d ∈ [2..5], m ∈ [2..4] para verificar directamente la ausencia de 3-APs no triviales, evalúa histogramas exactos de capas enteras en todo el dominio del deslizador d ∈ [2..8], m ∈ [2..6], y verifica la identidad de la DFT cíclica de módulo impar T(A) = (1/M) ∑ Â(r)² conj(Â(2r mod M)) para N = 3..24 (residuo máximo < 1.25 × 10⁻¹⁴, afirmado < 10⁻¹²), fallando determinísticamente bajo --planted-defect cuando se inyectan la base b = d, hiperplanos L¹, conj(Â(r)) u omisiones del paso 1. Segundo, los límites asintóticos de Behrend (1946), Elkin (2011), Roth (1953), Bourgain (1999), Sanders (2011), Kelley & Meka (2023, exp(−c (log N)^(1/12)) N) y Bloom & Sisask (2023 exposición de Essential Number Theory β = 1/12; preprint arXiv:2309.02353 β = 1/9) se reportan de sus textos primarios sin rederivar el cribado cuasi-polinomial en nuestro script finito. Tercero, reducir la brecha entre los exponentes superiores válidos (actualmente β = 1/9) y las construcciones inferiores (β = 1/2) dentro de exp(−c (log N)^β) N —y decidir si las capas esféricas alcanzan el orden asintótico real— permanece ABIERTO: cualquier construcción libre de progresiones que alcance exp(−c (log N)^β) N con β < 1/2 superaría a las capas esféricas, mientras que cualquier límite de incremento de densidad con β > 1/9 estrecharía la frontera desde arriba.',
+ 'act4_human_ai_es': 'El argumento de Kelley y Meka de 2023 desarrolló primero técnicas analíticas nuevas en el caso de campos finitos y luego las adaptó a los enteros, como lo describe su resumen. Debido a que su prueba reemplaza la delicada inversión de Fourier multidimensional con la elevación de la norma de Hölder elemental, el cribado por convolución y la extensión de subespacios —expuesto directamente en intervalos enteros por Bloom y Sisask (2023, DOI 10.2140/ent.2023.2.15) junto con las herramientas de entropía aditiva de Polynomial Freiman–Ruzsa (Folio M.04) y los métodos polinómicos de cap-set (Folio M.03)— cada reducción algebraica se separa limpiamente en lemas de grupos finitos verificables y cronogramas de parámetros explícitos.',
+ 'act4_deepening_es': (
+     'Bajo la disciplina de evidencia Tier T0–T1 de esta monografía, tres capas epistémicas permanecen '
+     'estrictamente distinguidas. Primero, nuestro script de Python sin dependencias '
+     'skills/math/m16/verify_m16_progression_bounds.py recalcula r_3(1..24) exactos (con verificaciones '
+     'independientes del conjunto potencia hasta N = 14), materializa conjuntos de Behrend sin acarreos B(d, '
+     'm) para d ∈ [2..5], m ∈ [2..4] para verificar directamente la ausencia de 3-APs no triviales, evalúa '
+     'histogramas exactos de capas enteras en todo el dominio del deslizador d ∈ [2..8], m ∈ [2..6], y '
+     'verifica la identidad de la DFT cíclica de módulo impar T(A) = (1/M) ∑ Â(r)² conj(Â(2r mod M)) para N = '
+     '3..24 (residuo máximo < 1.25 × 10⁻¹⁴, afirmado < 10⁻¹²), fallando determinísticamente bajo '
+     '--planted-defect cuando se inyectan la base b = d, hiperplanos L¹, conj(Â(r)) u omisiones del paso 1. '
+     'Segundo, los límites asintóticos de Behrend (1946), Elkin (2011), Roth (1953), Bourgain (1999), Sanders '
+     '(2011), Kelley & Meka (2023, exp(−c (log N)^(1/12)) N) y Bloom & Sisask (2023 exposición de Essential '
+     'Number Theory β = 1/12; preprint arXiv:2309.02353 β = 1/9) se reportan de sus textos primarios sin '
+     'rederivar el cribado cuasi-polinomial en nuestro script finito. Tercero, reducir la brecha entre los '
+     'exponentes superiores válidos (β = 1/9 de Bloom y Sisask; un preprint de 2026 de Rushil Raghavan, '
+     'arXiv:2603.27045, reporta 1/6 salvo un factor log log, sin revisar aquí) y las construcciones inferiores '
+     '(β = 1/2) dentro de exp(−c (log N)^β) N —y decidir si las capas esféricas alcanzan el orden asintótico '
+     'real— permanece ABIERTO: cualquier construcción libre de progresiones que alcance exp(−c (log N)^β) N '
+     'con β < 1/2 superaría a las capas esféricas, mientras que cualquier límite de incremento de densidad con β > 1/9 mejora el exponente de Bloom y Sisask, y uno con β > 1/6 superaría también al preprint de 2026.'
+ ),
  'disc_body_es': 'Setenta años después de que Klaus Roth (1953, DOI 10.1112/jlms/s1-28.1.104) estableciera r_3(N) = O(N / log log N), Zander Kelley y Raghu Meka (2023, DOI 10.1109/focs57990.2023.00059, arXiv:2302.05537) evitaron la inversión de Fourier de alto orden mediante el desacoplamiento de Hölder en espacio físico y el cribado para establecer r_3(N) ≤ exp(−c (log N)^(1/12)) N, expuesto por Thomas Bloom y Olof Sisask (2023, DOI 10.2140/ent.2023.2.15) y refinado al exponente 1/9 en el preprint arXiv:2309.02353 hacia el exponente de capa esférica β = 1/2 de Behrend de 1946.',
  'steps_es': [
      'Etapa 1 (Umbrales Extremales Pequeños y Salidas del Cantor Ternario, 1936): Paul Erdős y Pál Turán (1936, DOI 10.1112/jlms/s1-11.4.261) introdujeron r_3(N), el tamaño máximo de un subconjunto de {1, …, N} que no contenga tres términos distintos en progresión aritmética x + z = 2y, y registraron la construcción en base 3 {0, 1} (atribuida allí a G. Szekeres), escrita aquí como C_3(N) de escala N^(log_3 2) ≈ N^0.63093. La búsqueda exhaustiva en verify_m16_progression_bounds.py recalcula r_3(1..24) y señala dónde los conjuntos óptimos superan a C_3(N): en N = 9, el testigo {1, 2, 4, 8, 9} da r_3(9) = 5 > |C_3(9)| = 4; en N = 14, r_3(14) = |C_3(14)| = 8; en N = 20, {1, 2, 6, 7, 9, 14, 15, 18, 20} da r_3(20) = 9 > 8; y en N = 24, r_3(24) = 10 > 8.',

@@ -1070,8 +1070,7 @@ ESSAY: dict = {
                         "branches accumulate Newtonian action phase Δφ_pair / 2 = (M / ħ) ΔΦ_grav t, where "
                         "ΔΦ_grav = G m_src (1 / D − 1 / √(D² + Δx²)). What changes when each delocalized mass also carries "
                         "an active internal two-level quantum clock prepared in (|g⟩ + |e⟩) / √2 at transition frequency "
-                        "ω_clock? As shown by Zych, Costa, Pikovski, and Brukner (2011), recently tested in optical-ion "
-                        "proper-time protocols by Sorci et al. (2026), and extended to gravitationally induced entanglement "
+                        "ω_clock? As shown by Zych, Costa, Pikovski, and Brukner (2011), recently worked out in theory for optical ion clocks by Sorci et al. (2026), and extended to gravitationally induced entanglement "
                         "with massive clocks by Tobar, Aspelmeyer, and Zych (2026), general-relativistic time dilation "
                         "Δτ = ΔΦ_grav t / c² entangles the internal clock state with the spatial path, modulating spatial "
                         "interferometric visibility as V_clock(t) = |cos(ΔΦ_clock / 2)| with "
@@ -1082,7 +1081,7 @@ ESSAY: dict = {
                         "cuyas ramas acumulan fase de acción newtoniana Δφ_pair / 2 = (M / ħ) ΔΦ_grav t, con "
                         "ΔΦ_grav = G m_src (1 / D − 1 / √(D² + Δx²)). ¿Qué cambia cuando cada masa deslocalizada porta "
                         "además un reloj cuántico interno activo en (|g⟩ + |e⟩) / √2 a frecuencia ω_clock? Como demostraron "
-                        "Zych, Costa, Pikovski y Brukner (2011), exploraron en relojes iónicos ópticos Sorci et al. (2026) y "
+                        "Zych, Costa, Pikovski y Brukner (2011), exploraron en teoría para relojes iónicos ópticos Sorci et al. (2026) y "
                         "extendieron al entrelazamiento gravitatorio con relojes masivos Tobar, Aspelmeyer y Zych (2026), la "
                         "dilatación relativista del tiempo propio Δτ = ΔΦ_grav t / c² entrelaza el reloj interno con la "
                         "trayectoria espacial, modulando la visibilidad según V_clock(t) = |cos(ΔΦ_clock / 2)| con "
@@ -1370,11 +1369,11 @@ ESSAY: dict = {
         },
         {
             "id": "ES09-SORCI2026",
-            "citation": "Sorci, J., et al. — Quantum signatures of proper time in optical ion clocks, Physical Review Letters",
+            "citation": "Sorci, G., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. — Quantum signatures of proper time in optical ion clocks, Physical Review Letters 136(16), 163602",
             "doi": "10.1103/qhj9-pc2b",
             "year": 2026,
-            "role_en": "Demonstrates quantum proper-time interferometric signatures in trapped optical ion clock transitions.",
-            "role_es": "Muestra firmas interferométricas cuánticas de tiempo propio en transiciones ópticas de relojes de iones.",
+            "role_en": "Shows in theory that trapped-ion optical clocks could reveal quantum signatures of proper time; no measurement is reported.",
+            "role_es": "Muestra en teoría que los relojes ópticos de iones atrapados podrían revelar firmas cuánticas del tiempo propio; no reporta ninguna medición.",
         },
         {
             "id": "ES09-TOBAR2026",

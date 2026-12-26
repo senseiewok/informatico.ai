@@ -115,7 +115,11 @@ FOLIO = {'category_code': 'P',
  'volume_code': 'VOL. 04',
  'word_count': '2,990 WORDS'}
 
-LONGFORM_DATA = {'reading_time': '12 MIN READ',
+LONGFORM_DATA = {'why_it_matters': (
+                     'This grip lets a driver take sharp turns at highway speeds without sliding off the road. If the car runs '
+                     'too close to the pavement, the suction disappears and a harsh rhythmic bouncing begins.'
+                 ),
+                 'reading_time': '12 MIN READ',
  'word_count': '2,990 WORDS',
  'scite': {'doi': '10.1146/annurev.fluid.38.050304.092016',
            'fetched_on': '2026-11-08',
@@ -130,36 +134,37 @@ LONGFORM_DATA = {'reading_time': '12 MIN READ',
                       'shear layers, and ride-height stall.'},
  'act1_title': "Act I — From Colin Chapman's Lotus 78 Venturi Tunnels to 2026 Formula 1 Active "
                'X/Z-Mode Aerodynamics',
- 'act1_dropcap': 'In the damp autumn of 1977, Colin Chapman and Peter Wright paced the cold '
-                 'drafting floor of Team Lotus at Ketteringham Hall in Norfolk, staring intently '
-                 'at a wooden scale model mounted in their wind tunnel. Race cars had grown '
-                 'massive inverted wings on tall struts, but those towering wings created immense '
-                 'drag, choking straightaway speed and guzzling precious fuel. Chapman wondered if '
-                 'the track itself could complete a hidden circuit. What if the entire underside '
-                 'of the chassis were sculpted into an inverted aircraft profile, using the moving '
-                 'asphalt to pinch and accelerate incoming air? By enclosing the sidepods into '
-                 'converging and diverging tunnels, they turned the underbody into a continuous '
-                 'vacuum engine. The resulting Lotus 78 and championship-winning Lotus 79 flew '
-                 'mere millimeters above the ground, pulling the chassis down with unbelievable '
-                 'cornering tenacity while slicing cleanly through the headwind like a polished '
-                 'arrow.',
- 'act1_body': 'When sliding physical skirts were outlawed on safety grounds, race engineers '
-              'learned to seal the underfloor low-pressure plenum hydrodynamically using '
-              'co-rotating Lamb–Oseen floor-edge vortices (circulation Gamma_v = oint u . dl) and '
-              'front-wing outwash structures that deflect turbulent tire-wake squirt away from the '
-              'diffuser throat (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). Yet when ground-effect Venturi tunnels '
-              'returned to the global racing stage in 2022, a violent nonlinear aero-elastic '
-              'instability re-emerged: porpoising. Below a critical ride height h_crit ~ 18–20 mm, '
-              'adverse pressure gradients in the expanding rear diffuser trigger boundary-layer '
-              'separation; downforce suddenly collapses, the stiff titanium heave springs push the '
-              'chassis upward, underbody flow reattaches, and the car locks into a 5–7 Hz limit '
-              'cycle. Under the landmark 2026 FIA Formula 1 Technical Regulations, teams pair '
-              'sculpted Venturi tunnels with full-time Active Aerodynamics—switching between '
-              'high-downforce Z-Mode in corners and low-drag X-Mode on straights—monitored during testing using Stokes-shifted UV and visible fluorescent '
-              'flow-visualization dye waves.',
- 'pullquote': '"A Formula 1 ground-effect floor is an inverted Venturi wing flying twenty '
-              'millimetres above a moving boundary: two millimetres too high leaks the sealing '
-              'edge vortex; two millimetres too low triggers diffuser stall and porpoising."',
+ 'act1_dropcap': (
+     'The floor of a Formula 1 car flies a couple of centimeters above the track. Too high, and the swirl of air that seals its edges leaks. A few millimeters too low, and the flow under the car breaks away and the car starts to bounce. How low can a car run before the suction that holds '
+     'it down gives out? In 1977, Colin Chapman and Peter Wright of Team Lotus introduced cars that used the floor this way. Race cars had grown massive inverted wings on tall struts, and those wings created so '
+     'much drag that they choked straightaway speed and burned fuel. Chapman and Wright shaped the whole '
+     'underside of the car like an inverted wing instead, and used the moving asphalt to pinch and speed up the '
+     'air passing beneath. By enclosing the sidepods into tunnels that narrow and then widen, they turned the '
+     'underbody into a source of suction. The Lotus 78, and the Lotus 79 that won the championship, ran mere '
+     'millimeters above the ground and were pulled down onto it.'
+ ),
+ 'act1_body': (
+     'After sliding skirts were outlawed on safety grounds, race engineers learned to seal the low-pressure region '
+     'under the floor with air instead, using vortices that spin along the floor edges. Ground-effect tunnels '
+     'returned to racing in 2022, and an instability came back with them: porpoising. Below a critical ride '
+     'height of about 18 to 20 mm, the air separates from the surface in the expanding rear of the floor. '
+     'Downforce collapses, the stiff springs push the car upward, the flow reattaches, and the cycle repeats five '
+     'to seven times a second.\n\nIn technical terms, the seal comes from co-rotating Lamb–Oseen floor-edge '
+     'vortices (circulation Gamma_v = oint u . dl) and front-wing outwash structures that deflect turbulent '
+     'tire-wake squirt away from the diffuser throat (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI '
+     '10.1115/1.2110263). Yet when ground-effect Venturi tunnels returned to the global racing stage in 2022, a '
+     'violent nonlinear aero-elastic instability re-emerged: porpoising. Below a critical ride height h_crit ~ '
+     '18–20 mm, adverse pressure gradients in the expanding rear diffuser trigger boundary-layer separation; '
+     'downforce suddenly collapses, the stiff titanium heave springs push the chassis upward, underbody flow '
+     'reattaches, and the car locks into a 5–7 Hz limit cycle. Under the 2026 FIA Formula 1 Technical '
+     'Regulations, teams pair sculpted Venturi tunnels with full-time Active Aerodynamics—switching between '
+     'high-downforce Z-Mode in corners and low-drag X-Mode on straights—monitored during testing using '
+     'Stokes-shifted UV and visible fluorescent flow-visualization dye waves.'
+ ),
+ 'pullquote': (
+     "In this page's model, downforce peaks with the floor 24 mm above the track, and below 19 mm the airflow "
+     'stalls and the car bounces.'
+ ),
  'chronology': [('1738',
                  'Daniel Bernoulli formulates Hydrodynamica, linking fluid kinetic energy density '
                  '1/2 rho U^2 to static pressure drop.'),
@@ -382,9 +387,10 @@ ES_TRANSLATION = {'title_es': 'Aerodinámica Venturi de Efecto Suelo en Fórmula
  'subtitle_es': 'Cómo los túneles Venturi convergentes-divergentes bajo el piso, los vórtices de '
                 'borde de Lamb–Oseen y la aerodinámica activa FIA 2026 equilibran la succión −C_p '
                 'frente a la oscilación de porpoising.',
- 'why_es': 'Si acercas el dorso curvo de una cuchara a un chorro de agua, la velocidad del flujo '
-           'la succiona hacia el chorro (efecto Bernoulli); si toca el borde y bloquea el paso, la '
-           'succión desaparece y la cuchara rebota rítmicamente.',
+ 'why_es': (
+     'Ese agarre deja que el piloto tome curvas muy cerradas a alta velocidad sin derrapar. Si el auto baja '
+     'demasiado, la succión se pierde de golpe y empieza un rebote violento y rítmico.'
+ ),
  'bridge_es': 'La aceleración en gargantas Venturi y la desaglomeración por vórtices de corte '
               'gobiernan el diseño fluidodinámico de inhaladores de polvo seco y nebulizadores de '
               'malla vibrante para terapias pulmonares.',
@@ -402,10 +408,42 @@ ES_TRANSLATION = {'title_es': 'Aerodinámica Venturi de Efecto Suelo en Fórmula
             'llamada porpoising. Hoy en día, los ingenieros combinan túneles de viento con modelos '
             'de aprendizaje automático en computadora para predecir este umbral y diseñar alerones '
             'activos inteligentes que estabilizan el auto al instante.',
- 'act1_dropcap_es': 'En el húmedo otoño de 1977, Colin Chapman y Peter Wright recorrían el frío estudio de diseño del Team Lotus en Ketteringham Hall, Norfolk, observando fijamente un modelo a escala de madera montado en su túnel de viento. Los autos de carrera habían desarrollado enormes alas invertidas sobre puntales altos, pero estas alas generaban una resistencia inmensa, limitando la velocidad en las rectas y consumiendo combustible preciado. Chapman se preguntó si la pista misma podría completar un circuito oculto. ¿Qué pasaría si toda la parte inferior del chasis estuviera esculpida con un perfil aeronáutico invertido, utilizando el asfalto en movimiento para comprimir y acelerar el aire entrante? Al encerrar los pontones laterales en túneles convergentes y divergentes, convirtieron la parte inferior del cuerpo en un motor de vacío continuo. El resultante Lotus 78 y el Lotus 79, ganador del campeonato, volaban a escasos milímetros del suelo, succionando el chasis hacia abajo con una estabilidad en curva sorprendente, mientras atravesaban el viento frontal con la limpieza de una flecha pulida.',
- 'act1_body_es': 'Cuando los faldones físicos deslizantes fueron prohibidos por razones de seguridad, los ingenieros de carreras aprendieron a sellar el pleno de baja presión del piso hidrodinámicamente utilizando vórtices de borde de piso de Lamb–Oseen corrotantes (circulación Gamma_v = oint u . dl) y estructuras de outwash en el ala delantera que desvían la estela turbulenta de los neumáticos lejos de la garganta del difusor (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI 10.1115/1.2110263). Sin embargo, cuando los túneles Venturi de efecto suelo regresaron a la escena mundial de las carreras en 2022, resurgió una inestabilidad aeroelástica no lineal violenta: el porpoising. Por debajo de una altura de conducción crítica h_crit ~ 18–20 mm, los gradientes de presión adversos en el difusor trasero en expansión provocan la separación de la capa límite; la carga aerodinámica colapsa repentinamente, los rígidos resortes de heave de titanio empujan el chasis hacia arriba, el flujo inferior se vuelve a adherir y el auto queda atrapado en un ciclo límite de 5–7 Hz. Bajo las normativas técnicas de la FIA Formula 1 de 2026, los equipos combinan túneles Venturi esculpidos con Aerodinámica Activa de tiempo completo —alternando entre el Z-Mode de alta carga aerodinámica en las curvas y el X-Mode de baja resistencia en las rectas— monitoreados durante las pruebas mediante ondas de colorante fluorescente visible y UV con desplazamiento de Stokes para la visualización del flujo.',
+ 'act1_dropcap_es': (
+     'El piso de un auto de Fórmula 1 vuela a un par de centímetros de la pista. Demasiado alto, y se fuga el remolino de aire que sella sus bordes. Unos milímetros de más hacia abajo, y el flujo bajo el auto se desprende y el auto empieza a rebotar. ¿Qué tan bajo puede correr un auto '
+     'antes de que falle la succión que lo pega al suelo? En 1977, Colin Chapman y Peter Wright, del Team Lotus, presentaron autos que usaban así el piso. Los autos de carreras habían desarrollado enormes alas invertidas '
+     'sobre puntales altos, y esas alas generaban tanta resistencia que limitaban la velocidad en las rectas y '
+     'gastaban combustible. Chapman y Wright le dieron a toda la parte inferior del auto la forma de un ala '
+     'invertida, y usaron el asfalto en movimiento para estrechar y acelerar el aire que pasa por debajo. Al '
+     'encerrar los pontones laterales en túneles que primero se estrechan y luego se abren, convirtieron el fondo '
+     'del auto en una fuente de succión. El Lotus 78, y el Lotus 79 que ganó el campeonato, corrían a escasos '
+     'milímetros del suelo, jalados hacia él.'
+ ),
+ 'act1_body_es': (
+     'Después de que se prohibieron los faldones deslizantes por razones de seguridad, los ingenieros de carreras '
+     'aprendieron a sellar con aire la zona de baja presión bajo el piso, usando vórtices que giran a lo largo de '
+     'sus bordes. Los túneles de efecto suelo regresaron a las carreras en 2022, y con ellos volvió una '
+     'inestabilidad: el porpoising. Por debajo de una altura crítica de unos 18 a 20 mm, el aire se desprende de '
+     'la superficie en la parte trasera del piso, donde el conducto se ensancha. La carga aerodinámica se '
+     'desploma, los resortes rígidos empujan el auto hacia arriba, el flujo se vuelve a adherir y el ciclo se '
+     'repite de cinco a siete veces por segundo.\n\nEn términos técnicos, el sello lo forman vórtices de borde de piso de Lamb–Oseen corrotantes (circulación Gamma_v = '
+     'oint u . dl) y estructuras de outwash en el ala delantera que desvían la estela turbulenta de los '
+     'neumáticos lejos de la garganta del difusor (Zhang, Toet & Zerihan, Applied Mechanics Reviews, DOI '
+     '10.1115/1.2110263). Sin embargo, cuando los túneles Venturi de efecto suelo regresaron a la escena mundial '
+     'de las carreras en 2022, resurgió una inestabilidad aeroelástica no lineal violenta: el porpoising. Por '
+     'debajo de una altura de conducción crítica h_crit ~ 18–20 mm, los gradientes de presión adversos en el '
+     'difusor trasero en expansión provocan la separación de la capa límite; la carga aerodinámica colapsa '
+     'repentinamente, los rígidos resortes de heave de titanio empujan el chasis hacia arriba, el flujo inferior '
+     'se vuelve a adherir y el auto queda atrapado en un ciclo límite de 5–7 Hz. Bajo las normativas técnicas de '
+     'la FIA Formula 1 de 2026, los equipos combinan túneles Venturi esculpidos con Aerodinámica Activa de tiempo '
+     'completo —alternando entre el Z-Mode de alta carga aerodinámica en las curvas y el X-Mode de baja '
+     'resistencia en las rectas— monitoreados durante las pruebas mediante ondas de colorante fluorescente '
+     'visible y UV con desplazamiento de Stokes para la visualización del flujo.'
+ ),
  'act1_stakes_es': 'Rastrear este camino revela cómo la física de fluidos clásica se encuentra con límites modernos severos. En 1797, Giovanni Battista Venturi descubrió que el agua que fluye a través de una tubería restringida acelera mientras su presión lateral cae, recuperándose aguas abajo en una conicidad suave. Daniel Bernoulli y Leonhard Euler codificaron esta ley de conservación no viscosa, pero el aire real posee viscosidad. A velocidades de carrera que superan las doscientas millas por hora, las moléculas de aire se adhieren a las superficies de fibra de carbono, creando una capa límite lenta. Cuando los aerodinamistas reducen la altura libre por debajo de los veinte milímetros para buscar la máxima carga aerodinámica, el gradiente de presión adverso en el difusor trasero en expansión se vuelve demasiado pronunciado para que la fatigada capa límite pueda ascender. El flujo se separa violentamente, destruyendo la succión en una fracción de segundo. Este colapso abrupto es la razón por la cual las aproximaciones sin fricción no son suficientes en las carreras; el éxito requiere dominar las capas de cizalladura viscosas inestables, la ruptura del vórtice y el resorte aeroelástico no lineal.',
- 'pullquote_es': '"Un piso de efecto suelo de Fórmula 1 es un ala Venturi invertida que vuela a veinte milímetros sobre un límite móvil: dos milímetros más arriba y se filtra el vórtice de sellado del borde; dos milímetros más abajo y se provoca la entrada en pérdida del difusor y el porpoising."',
+ 'pullquote_es': (
+     'En el modelo de esta página, la carga aerodinámica es máxima con el piso a 24 mm de la pista; por debajo de '
+     '19 mm el flujo se desprende y el auto rebota.'
+ ),
  'act2_analogy_es': 'Sostén una cuchara de acero inoxidable ligeramente por el mango y acerca su parte posterior curva a un flujo suave de agua que salga de una llave de cocina. El agua que se mueve rápidamente cae en presión y atrae la cuchara curva directamente hacia el flujo. Si empujas la cuchara demasiado cerca y obstruyes la boquilla de la llave, el flujo de agua se desprende, la succión desaparece y la cuchara rebota, vibrando repetidamente en una danza de saltos rápidos: una miniatura de escritorio exacta del porpoising de un auto de carreras.',
  'act2_plain_primer_es': 'Analicemos paso a paso cómo nuestras dos perillas de ajuste físico controlan este comportamiento. La primera perilla es la Altura de la Garganta del Piso. Cuando bajas el auto hacia la pista, comprimes el canal inferior como si apretaras una manguera de jardín. El aire entrante debe pasar por la garganta más estrecha mucho más rápido, creando una succión más profunda que empuja los neumáticos con fuerza contra el asfalto. La segunda perilla es el Ángulo del Flap del Ala Activa. En las curvas cerradas, las alas se mantienen verticales en modo de alta carga aerodinámica, guiando el aire limpiamente hacia la parte inferior del cuerpo y fijando las ruedas al suelo. Cuando el auto alcanza una recta, las alas se aplanan en modo de baja resistencia para atravesar el aire con mucha menos oposición. Pero si bajas demasiado la altura de conducción, el aire no puede expandirse suavemente hacia atrás. El flujo se estanca, la succión colapsa y el chasis rebota violentamente sobre sus resortes.',
  'act2_intuition_es': 'A medida que la altura de conducción h_ride disminuye de 55 mm hacia 22 mm, la conservación de la masa a través de la garganta convergente del fondo plano acelera la velocidad del flujo U_throat / U_inf, amplificando el coeficiente de carga aerodinámica -C_L(h) aproximadamente como (h_ride / L_chord)^(-alpha). Simultáneamente, un vórtice longitudinal en el borde del fondo con velocidad azimutal u_theta(r) = (Gamma_v / (2 pi r)) (1 - exp(-r^2 / r_c^2)) actúa como una cortina de fluido impermeable que evita que el aire ambiente de alta presión penetre bajo el fondo. Sin embargo, si h_ride cae por debajo del umbral del espesor de desplazamiento de la capa límite h_crit ~ 19 mm, el gradiente de presión adverso dP/dx en el difusor trasero excede el criterio de separación turbulenta de Stratford: el vórtice se rompe, la carga aerodinámica cae más del 30% en milisegundos y la ecuación de heave acoplada m z_ddot + c_a(z) z_dot + k_s z = -1/2 rho U^2 A C_L(z, delta_wing) experimenta una bifurcación de Hopf supercrítica hacia un porpoising autosostenido. Al introducir series temporales de sensores láser de altura y tomas de presión en la regresión simbólica MilesCranmer/PySR (https://github.com/MilesCranmer/PySR, DOI 10.48550/arXiv.2305.01582) y en el descubrimiento de PDE dispersas de dynamicslab/pysindy (DOI 10.1073/pnas.1517384113), los ingenieros de pista podrían recuperar los límites de entrada en pérdida en forma cerrada y cambiar los elementos activos del ala delantera y trasera del Z-Mode de alta carga al X-Mode de baja resistencia en milisegundos.',

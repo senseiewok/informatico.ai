@@ -1158,14 +1158,14 @@ class AboutBuildersTests(unittest.TestCase):
         en = (
             f"{total} long-form essays and 6 Grand-Challenge & Open-Problem monographs. Each one tells the human story, "
             "builds the everyday intuition, and hands you a live model and a plain-text AI SKILL.md to push, pull and test. "
-            f"{verifiers} verifiers across the Toolbox, Time and Gravity and the cross-scale essays can be run from a clone "
-            "and must fail under a planted defect."
+            f"{verifiers} verifiers can be run from a clone; the {B._defect_verifier_count()} in the Toolbox, Time and Gravity "
+            "and the cross-scale essays must fail under a planted defect."
         )
         es = (
             f"{total} ensayos de largo aliento y 6 monografías de grandes retos y problemas abiertos. Cada uno cuenta la "
             "historia humana, construye la intuición cotidiana y te entrega un modelo vivo y un SKILL.md en texto plano para "
-            f"probar. {verifiers} verificadores de la Caja de Herramientas, Tiempo y Gravedad y los ensayos entre escalas se "
-            "ejecutan desde un clon y deben fallar ante un defecto plantado."
+            f"probar. {verifiers} verificadores se ejecutan desde un clon; los {B._defect_verifier_count()} de la Caja de "
+            "Herramientas, Tiempo y Gravedad y los ensayos entre escalas deben fallar ante un defecto plantado."
         )
         for rel, lang in (("about/index.html", "en"), ("es-mx/about/index.html", "es")):
             root = page(rel)

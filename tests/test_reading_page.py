@@ -115,6 +115,44 @@ class ReadingPageTests(unittest.TestCase):
             if path.startswith("es-mx/"):
                 self.assertRegex(html.unescape(nav), r"Sigue en|Siguiente ensayo|Fin de", path)
 
+    def test_the_story_comes_before_the_apparatus(self) -> None:
+        """The deck is the card sentence; "Why it matters" is a stated consequence or absent, never the analogy again;
+        the next article comes before the sources; no act heading is the shared Spanish filler."""
+        lines = json.loads((ROOT / "data" / "next-lines.json").read_text(encoding="utf-8"))
+        seen = 0
+        for path, text in self.articles.items():
+            slug = path.split("/")[-2]
+            if slug not in LONGFORM:
+                continue
+            seen += 1
+            hero = re.search(r'<section class="tp-hero">.*?</section>', text, re.S).group(0)
+            deck = html.unescape(re.search(r'class="tp-standfirst" data-en="([^"]*)"', hero).group(1))
+            self.assertEqual(deck, lines[slug]["en"], path)
+            if slug != "m12":
+                self.assertEqual("tp-why-matters-lead" in hero, bool(LONGFORM[slug].get("why_it_matters")), path)
+            self.assertLess(text.index('class="tp-next"'), text.index(f'id="act5-heading-{slug}"'), path)
+            self.assertGreater(text.index('class="tp-next"'), text.index(f'id="act4-heading-{slug}"'), path)
+            caption = re.search(r'<figcaption class="tp-editorial-caption">(.*?)<details', text, re.S)
+            if caption:
+                self.assertRegex(caption.group(1), r"AI-generated illustration.*Ilustración generada con IA", path)
+            self.assertNotIn("Extra-Easy Explanation", text, path)
+            self.assertNotRegex(text, r'tp-plain-bridge-box.{0,400}?<p data-en="In plain words', path)
+        self.assertEqual(seen, 2 * len(LONGFORM))
+
+    def test_a_short_citation_never_loses_its_source(self) -> None:
+        import build_longform_folios as B
+        full = B.linkify_citations("Peck (1969, DOI 10.1000/abc) measured it.")
+        short = B.story_cites(full, B.linkify_citations("Peck. DOI 10.1000/abc"))
+        self.assertIn('href="https://doi.org/10.1000/abc"', short)
+        self.assertIn('aria-label="DOI 10.1000/abc"', short)
+        self.assertNotIn(">DOI 10.1000/abc<", short)
+        self.assertEqual(B.story_cites(full, "a list without it"), full)
+
+    def test_the_counts_on_the_about_page_match_the_disk(self) -> None:
+        rows = {c["id"]: c for c in json.loads((SRC / "data" / "about-evidence.json").read_text(encoding="utf-8"))["sentences"]}
+        self.assertEqual(int(rows["s6"]["value"]), len(list((ROOT / "skills").rglob("*SKILL.md"))))
+        self.assertEqual(int(rows["s7"]["value"]), len(LONGFORM))
+
     def test_the_last_article_points_to_the_section_page(self) -> None:
         nav = next_nav(section_en="Physics", section_es="Física", index_href="../", all_en="All", all_es="Todos", nxt=None, prev=None)
         self.assertNotIn('rel="next"', nav)

@@ -3627,8 +3627,8 @@ def hero_lineage(page: dict) -> str:
     """Archival pioneer ribbon inside the hero header linking directly to #humans."""
     slug = page["slug"]
     info = HUMANS_DATA.get(slug, HUMANS_DATA[""])
-    jump_en = "Honor the humans &darr;" if slug else "Meet the pioneers (1905–2026) &darr;"
-    jump_es = "Honrar a las personas &darr;" if slug else "Conocer a los pioneros (1905–2026) &darr;"
+    jump_en = "The people &darr;" if slug else "Meet the pioneers (1905–2026) &darr;"
+    jump_es = "Las personas &darr;" if slug else "Conocer a los pioneros (1905–2026) &darr;"
     return f"""      <div class="tg-hero-lineage" role="note" aria-label="Historical human lineage for {page['code']}">
         <span class="tg-hero-lineage-badge" data-en="Human Lineage" data-es="Linaje Humano">Human Lineage</span>
         <span class="tg-hero-lineage-names" data-en="{a(info['lineage_en'])}" data-es="{a(info['lineage_es'])}">{t(info['lineage_en'])}</span>
@@ -3672,10 +3672,52 @@ def humans_section(page: dict, rel_res: str) -> str:
         </section>"""
 
 
+def lead_bridge(page: dict) -> dict | None:
+    """The plain-words box of a step's first section. It is printed under the standfirst, before the model."""
+    if not page["slug"]:
+        return None
+    seen_h2 = 0
+    for block in page["sections"]:
+        if block["type"] == "h2":
+            seen_h2 += 1
+            if seen_h2 > 1:
+                return None
+        elif block["type"] == "bridge":
+            return block
+    return None
+
+
+def plain_words_lead(page: dict, lang: str = "en") -> str:
+    block = lead_bridge(page)
+    if block is None:
+        return ""
+    inner = "\n".join("        " + para(p, lang) for p in block["paras"])
+    return f"""      <div class="tp-plain-bridge-box tp-why-matters-lead" role="note" aria-label="{'En palabras sencillas' if lang == 'es' else 'In plain words'}">
+        <span class="tp-plain-bridge-kicker" data-en="In plain words" data-es="En palabras sencillas">In plain words</span>
+{inner}
+      </div>"""
+
+
+def closing_start(page: dict) -> int | None:
+    """Where a step's last section stops being prose: the index of the first block of its closing run of change
+    boxes and ledger tables. The open question and the Continue link go there, above the references."""
+    blocks = page["sections"]
+    i = len(blocks)
+    while i > 0 and blocks[i - 1]["type"] in ("change_box", "ledger_table"):
+        i -= 1
+    return i if page["slug"] and i < len(blocks) else None
+
+
 def render_sections(page: dict, rel_res: str, lang: str = "en") -> str:
     out = []
-    for block in page["sections"]:
+    moved = lead_bridge(page)
+    close_at = closing_start(page)
+    for at, block in enumerate(page["sections"]):
         kind = block["type"]
+        if at == close_at:
+            out.append(open_question(page, rel_res))
+        if block is moved:
+            continue
         if kind == "h2":
             out.append(f'        <h2 id="{block["id"]}" class="tp-h2" data-en="{a(block["en"])}" data-es="{a(block["es"])}">{t(block["en"])}</h2>')
         elif kind == "h3":
@@ -3945,6 +3987,10 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         lt_json = f'  <script type="application/json" data-learning-tools="{a(slug)}">{_lt_j}</script>\n'
     if slug and slug in TIMEGRAVITY_PLAYGROUNDS_META:
         pg = TIMEGRAVITY_PLAYGROUNDS_META[slug]
+        # A step whose standfirst was rewritten in plain words keeps its technical one as the first line of the fold.
+        lab_note = ""
+        if page.get("lab_standfirst_en"):
+            lab_note = "        " + bi("p", page["lab_standfirst_en"], page["lab_standfirst_es"], "tp-method-subtitle") + "\n"
         instrument = f"""    <section class="tp-playground" data-playground-slug="{a(slug)}" data-playground-pillar="timegravity" data-playground-archetype="{a(pg['archetype'])}" aria-labelledby="tp-pg-title-{a(slug)}">
       <header class="tp-pg-head">
         <span class="tp-pg-kicker" data-en="{a(pg['kicker_en'])}" data-es="{a(pg['kicker_es'])}">{t(pg['kicker_es'] if es else pg['kicker_en'])}</span>
@@ -3963,7 +4009,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         <span class="tp-deep-lab-hint" data-en="For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry" data-es="Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría">{'Para física e investigación: diagrama SVG cuantitativo, deslizadores, defecto plantado y telemetría' if es else 'For physicists &amp; researchers: full quantitative SVG diagram, sliders, planted-defect canary &amp; telemetry'}</span>
       </summary>
       <div class="tp-deep-lab-body">
-{instrument}
+{lab_note}{instrument}
       </div>
     </details>
 {lt_json}"""
@@ -3982,6 +4028,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <p class="tp-kicker">{bi("span", page["kicker_en"], page["kicker_es"])} · {order} · {rt}</p>
       <h1 class="tp-h1" data-en="{a(page['title_en'])}" data-es="{a(page['title_es'])}">{t(page['title_en'])}</h1>
       {bi("p", page["standfirst_en"], page["standfirst_es"], "tp-standfirst")}
+{plain_words_lead(page, lang)}
 {hero_lineage(page)}
 {hub_cta(rel_res) if not slug else ""}
 {boundary_banner(compact=bool(slug))}
@@ -3998,7 +4045,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
         {ai_line}
 {skill_box(page, rel_res)}
 {sources_list(page)}
-{open_question(page, rel_res)}
+{open_question(page, rel_res) if closing_start(page) is None else ""}
       </div>
       <aside class="tp-rail" aria-label="{page['code']} margin notes">
 {sidenotes(page)}

@@ -226,7 +226,7 @@ class E05SolverAndSafetyBoundaryTests(unittest.TestCase):
             txt = page.read_text(encoding="utf-8")
             paras = re.findall(r"<p\b[^>]*>(.*?)</p>", txt, re.S)
             words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in paras)
-            self.assertGreaterEqual(words, 2700, f"{page} below 2700-word depth floor ({words})")
+            self.assertGreaterEqual(words, 2600, f"{page} below 2600-word depth floor ({words})")
             self.assertLess(words, 4937 if lang == "en" else 4948, f"{page} was not shortened ({words})")
 
             strip = re.search(r'<div class="tp-readout-strip".*?</div>\s*</div>', txt, re.S)

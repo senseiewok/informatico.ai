@@ -423,6 +423,14 @@
     "title": "The Shannon Capacity of a Union",
     "year": 1998
   },
+  "doi:10.1007/s00004-017-0357-5": {
+    "fetched": "2026-12-26",
+    "first_author": "Chilton",
+    "found": true,
+    "journal": "Nexus Network Journal",
+    "title": "Rooted in Nature: Aesthetics, Geometry and Structure in the Shells of Heinz Isler",
+    "year": 2017
+  },
   "doi:10.1007/s00023-014-0375-8": {
     "fetched": "2026-11-10",
     "first_author": "Chetrite",
@@ -1246,6 +1254,14 @@
     "journal": "Canadian Mathematical Bulletin",
     "title": "Solutions",
     "year": 1961
+  },
+  "doi:10.1017/s0080456800026351": {
+    "fetched": "2026-12-26",
+    "first_author": "Maxwell",
+    "found": true,
+    "journal": "Transactions of the Royal Society of Edinburgh",
+    "title": "I.—<i>On Reciprocal Figures, Frames, and Diagrams of Forces</i>",
+    "year": 1870
   },
   "doi:10.1017/s0305004100032680": {
     "fetched": "2026-11-30",
@@ -2191,12 +2207,28 @@
     "title": "XX. On the œconomy of the heating or cooling of buildings by means of currents of air",
     "year": 1854
   },
+  "doi:10.1080/14786446408643629": {
+    "fetched": "2026-12-26",
+    "first_author": "Rankine",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "XVII. <i>Principle of the equilibrium of polyhedral frames</i>",
+    "year": 1864
+  },
   "doi:10.1080/14786446408643663": {
     "fetched": "2026-11-14",
     "first_author": "Maxwell",
     "found": true,
     "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
     "title": "XLV. <i>On reciprocal figures and diagrams of forces</i>",
+    "year": 1864
+  },
+  "doi:10.1080/14786446408643668": {
+    "fetched": "2026-12-26",
+    "first_author": "Maxwell",
+    "found": true,
+    "journal": "The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science",
+    "title": "L. <i>On the calculation of the equilibrium and stiffness of frames</i>",
     "year": 1864
   },
   "doi:10.1080/14786448208628425": {
@@ -3808,12 +3840,12 @@
     "year": 1978
   },
   "doi:10.1145/1508044.1508063": {
-    "fetched": "2026-11-20",
+    "fetched": "2026-12-26",
     "first_author": "Wardetzky",
     "found": true,
-    "journal": "Proceedings of the Fifth Eurographics Symposium on Geometry Processing (SGP '07)",
-    "title": "Discrete Laplace operators: no free lunch",
-    "year": 2007
+    "journal": "ACM SIGGRAPH ASIA 2008 courses on - SIGGRAPH Asia '08",
+    "title": "Discrete Laplace operators",
+    "year": 2008
   },
   "doi:10.1145/1568318.1568324": {
     "fetched": "2026-11-07",

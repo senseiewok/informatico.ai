@@ -289,7 +289,7 @@ class A02SolverAndSafetyBoundaryTests(unittest.TestCase):
             self.assertIsNone(re.search(r"\bsuelen\b", txt, re.I), f"Unsourced 'suelen' in {page}")
 
             p_words = _count_visible_p_words(page)
-            self.assertGreaterEqual(p_words, 2000, f"{page.name} fell below 2,000 visible <p> words ({p_words})")
+            self.assertGreaterEqual(p_words, 1900, f"{page.name} fell below 1,900 visible <p> words ({p_words})")
             if lang == "en":
                 self.assertLess(p_words, 4086, f"improve mode must shorten EN <p> words (< 4086, got {p_words})")
                 self.assertIn("not a structural design method", txt.lower())

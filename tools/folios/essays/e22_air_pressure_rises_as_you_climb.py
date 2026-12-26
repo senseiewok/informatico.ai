@@ -359,8 +359,8 @@ ESSAY: dict = {
                 {
                     "type": "link",
                     "url": "https://github.com/JPL-Evapotranspiration-Algorithms/PM-JPL/pull/28",
-                    "en": "See the draft change for gamma",
-                    "es": "Consulta el borrador del cambio para gamma",
+                    "en": "See the proposed change for gamma",
+                    "es": "Consulta el cambio propuesto para gamma",
                 },
                 {
                     "type": "link",

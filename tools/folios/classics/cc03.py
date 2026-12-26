@@ -162,15 +162,15 @@ SOURCES = {
         "url": "https://en.wikipedia.org/wiki/Brands_Hatch",
     },
     "hu2016": {
-        "short": "Hu et al. 2016",
+        "short": "Hu et al. 2015",
         "kind": "paper",
-        "label": "Hu, Akehurst & Brace (2016). Novel approaches to improve the gas exchange process of downsized turbocharged spark-ignition engines: A review. International Journal of Engine Research 17(6), 595–618",
+        "label": "Hu, Akehurst & Brace (2015). Novel approaches to improve the gas exchange process of downsized turbocharged spark-ignition engines: A review. International Journal of Engine Research 17(6), 595–618",
         "url": "https://doi.org/10.1177/1468087415599866",
     },
     "hu2017": {
-        "short": "Hu et al. 2017",
+        "short": "Hu et al. 2016",
         "kind": "paper",
-        "label": "Hu, Turner, Akehurst, Brace & Copeland (2017). Observations on and potential trends for mechanically supercharging a downsized passenger car engine: a review. Proc. IMechE Part D 231(4), 435–456",
+        "label": "Hu, Turner, Akehurst, Brace & Copeland (2016). Observations on and potential trends for mechanically supercharging a downsized passenger car engine: a review. Proc. IMechE Part D 231(4), 435–456",
         "url": "https://doi.org/10.1177/0954407016636971",
     },
     "chiong2016": {
@@ -282,27 +282,33 @@ HERO_TRIBUTE = {
 
 OPENING = [
     {
-        "en": "In 1959 the British Motor Corporation launched a 3.05-meter saloon engineered by Alec Issigonis and Alex Moulton with a "
-              "transverse engine sitting directly over an integrated-sump transmission. That layout left 80% of the floorpan area "
-              "free for four adults and luggage. Formula One constructor John Cooper saw something else in the 2,036 mm wheelbase "
-              "and 580–686 kg shell: a chassis with minimal body roll that kept momentum through tight bends.",
-        "es": "En 1959 la British Motor Corporation presentó un sedán de 3.05 metros diseñado por Alec Issigonis y Alex Moulton con el "
-              "motor transversal montado directamente sobre una transmisión en el mismo cárter. Ese arreglo dejó 80 % del piso para "
-              "cuatro adultos y equipaje. El constructor de Fórmula 1 John Cooper vio otra ventaja en la batalla de 2,036 mm "
-              "y los 580–686 kg: un chasis con mínima inclinación que conservaba velocidad en curvas cerradas.",
-        "src": ["wiki-mini", "wiki-issigonis", "wiki-cooper"],
+        "en": "In 1959 the British Motor Corporation launched a saloon just 3.05 meters long with room for four adults and "
+              "their luggage. Its engineers, Alec Issigonis and Alex Moulton, turned the engine sideways and sat it directly "
+              "over a transmission that shared its sump, which left 80% of the floorpan area free. Why does a car with a "
+              "wheel pushed out to each corner hold on so well in a bend?",
+        "es": "En 1959 la British Motor Corporation presentó un sedán de apenas 3.05 metros de largo con lugar para cuatro "
+              "adultos y su equipaje. Sus ingenieros, Alec Issigonis y Alex Moulton, giraron el motor de lado y lo montaron "
+              "directamente sobre una transmisión que compartía su cárter, lo que dejó libre 80 % del piso. ¿Por qué un auto "
+              "con una rueda empujada a cada esquina se agarra tan bien en una curva?",
+        "src": ["wiki-mini", "wiki-issigonis"],
     },
     {
-        "en": "Cooper pressed BMC management to commission 1,000 homologation units of a tuned 997 cc car in 1961, adding "
-              "twin SU carburetors and front disc brakes when small saloons still ran drums. Between 1959 and 2000 roughly "
-              "5.38 million classic Minis left the line, and when BMW took the marque forward at Plant Oxford in 2001, the "
-              "John Cooper Works name grew from a dealer pulley kit into the factory F56 B48 flagship featured under "
-              "the clamshell bonnet below.",
-        "es": "Cooper convenció a la directiva de BMC de aprobar 1,000 unidades de homologación de un 997 cc preparado en "
-              "1961, sumando dos carburadores SU y frenos delanteros de disco cuando los compactos aún llevaban tambor. "
-              "Entre 1959 y 2000 se fabricaron unos 5.38 millones de Mini clásicos, y cuando BMW retomó la marca en la "
-              "planta de Oxford en 2001, el nombre John Cooper Works pasó de un kit de polea en agencia al modelo de "
-              "fábrica F56 B48 que vive bajo el cofre de almeja de esta página.",
+        "en": "Two-thirds of the car’s length sat between its axles. Besides the room inside, Formula One constructor John Cooper saw, in the 2,036 mm wheelbase and 580–686 kg shell, a chassis with minimal body roll that kept momentum through "
+              "tight bends. In 1961 he pressed BMC management to commission 1,000 homologation units of a tuned 997 cc car, "
+              "adding twin SU carburetors and front disc brakes when small saloons still ran drums.",
+        "es": "Dos terceras partes del largo del auto quedaban entre sus ejes. Además del espacio interior, el constructor de Fórmula 1 John Cooper vio en la batalla de 2,036 mm y los 580–686 kg un chasis con mínima inclinación que conservaba "
+              "velocidad en curvas cerradas. En 1961 convenció a la directiva de BMC de aprobar 1,000 unidades de "
+              "homologación de un 997 cc preparado, con dos carburadores SU y frenos delanteros de disco cuando los "
+              "compactos aún llevaban tambor.",
+        "src": ["wiki-mini", "wiki-cooper"],
+    },
+    {
+        "en": "Between 1959 and 2000 roughly 5.38 million classic Minis left the line. BMW took the marque forward at Plant "
+              "Oxford in 2001, and the John Cooper Works name grew from a dealer pulley kit into the factory F56 featured "
+              "under the clamshell bonnet below.",
+        "es": "Entre 1959 y 2000 se fabricaron unos 5.38 millones de Mini clásicos. BMW retomó la marca en la planta de "
+              "Oxford en 2001, y el nombre John Cooper Works pasó de un kit de polea en agencia al F56 de fábrica que vive "
+              "bajo el cofre de almeja de esta página.",
         "src": ["wiki-mini", "wiki-jcw"],
     },
 ]
@@ -339,12 +345,12 @@ CARDS = [
                    "engine with a Roots supercharger, six-speed Getrag manual and central exhaust—pushing the battery under the "
                    "boot floor. In North America (both the US and Mexico), the supercharged Hardtop 2 Door set the core "
                    "JCW dealer-kit template: an 11% smaller pulley and head work to 200 bhp in 2003, 210 bhp with 380 cc/min "
-                   "injectors in 2004, and 444 US-bound cars among the 2,000-unit 2006 GP Kit (218 PS, −40 kg).",
+                   "injectors in 2004, and the 2,000-unit 2006 GP Kit (218 PS, about 40 kg lighter).",
         "body_es": "BMW trasladó el ensamble a Planta Oxford y construyó el Cooper S (R53) dibujado por Frank Stephenson "
                    "con un 1.6 litros Tritec supercargado, caja Getrag manual de seis cambios y escape central, enviando la "
                    "batería bajo la cajuela. Tanto en Estados Unidos como en México, el modelo fijó la receta inicial de JCW: "
-                   "polea 11 % menor para dar 200 bhp en 2003, 210 bhp con inyectores de 380 cc/min en 2004 y 444 unidades "
-                   "norteamericanas dentro de las 2,000 del GP Kit 2006 (218 PS, −40 kg).",
+                   "polea 11 % menor para dar 200 bhp en 2003, 210 bhp con inyectores de 380 cc/min en 2004 y las 2,000 "
+                   "unidades del GP Kit 2006 (218 PS, unos 40 kg menos).",
         "plate": [
             ("Dimensions", "Dimensiones", "3,655 mm Cooper S · 2,466 mm wheelbase", "wiki-hatch"),
             ("JCW 200 / 210 kits", "Kits JCW 200 / 210", "11% smaller pulley · 380 cc/min injectors", "wiki-jcw"),
@@ -402,12 +408,14 @@ CARDS = [
         "id": "f66", "gen": "F66/J01", "years": "2024– · Two paths",
         "move_en": "380 Nm petrol dual-clutch alongside 258 hp electric torque",
         "move_es": "Doble embrague de gasolina con 380 Nm junto a 258 hp eléctricos",
-        "body_en": "In November 2024, MINI split the fourth generation across two factories and regulations. The Oxford-built F66 "
+        "body_en": "MINI built the fourth generation in two factories, the petrol F66 at Oxford and the electric J01 in China, "
+                   "and in November 2024 it announced the John Cooper Works versions of both. The Oxford-built F66 "
                    "petrol JCW (sold across Europe, Mexico, and MINI USA at 228 hp / 280 lb-ft, 0–60 mph in 5.9 s and 155 mph) "
                    "raises B48 torque to 380 Nm through a 7-speed DCT (no manual), reaching 0–100 km/h in 6.1 s and 250 km/h. "
                    "Alongside it in Mexico and Europe sits the China-built J01 JCW Electric (190 kW / 258 hp, 350 Nm, 5.9 s), "
                    "which is not imported by MINI USA.",
-        "body_es": "En noviembre de 2024, MINI dividió la cuarta generación entre dos plantas y mercados. El F66 JCW de gasolina "
+        "body_es": "MINI fabricó la cuarta generación en dos plantas, el F66 de gasolina en Oxford y el J01 eléctrico en China, "
+                   "y en noviembre de 2024 anunció las versiones John Cooper Works de ambos. El F66 JCW de gasolina "
                    "armado en Oxford (comercializado en Europa, México y MINI USA con 228 hp / 280 lb-ft, 0–60 mph en 5.9 s y "
                    "155 mph) eleva el par del B48 a 380 Nm con doble embrague de 7 velocidades (sin caja manual) y logra 0–100 km/h "
                    "en 6.1 s y 250 km/h. Junto a él en México y Europa vive el J01 JCW eléctrico armado en China (190 kW / "
@@ -540,12 +548,14 @@ PARTS = [
         "title_en": "Two Architectures", "title_es": "Dos arquitecturas",
         "opener": [
             {
-                "en": "Rather than force electric batteries and a two-liter turbo onto one floorpan, MINI split the fourth "
-                      "generation in November 2024. The Oxford-built petrol F66 JCW pushes B48 torque from 320 Nm to 380 Nm "
+                "en": "Rather than force electric batteries and a two-liter turbo onto one floorpan, MINI made the fourth "
+                      "generation as two different cars, and in November 2024 it announced a John Cooper Works version of "
+                      "each. The Oxford-built petrol F66 JCW pushes B48 torque from 320 Nm to 380 Nm "
                       "(280 lb-ft in US sheets) through a dual-clutch transmission, while the J01 JCW Electric pairs 190 kW "
                       "(258 hp) and 350 Nm of instant pull with a 20 kW boost function—available in Mexico and Europe but not the US.",
-                "es": "En lugar de forzar baterías y un dos litros turbo sobre un mismo piso, MINI dividió la cuarta "
-                      "generación en noviembre de 2024. El F66 JCW de gasolina ensamblado en Oxford sube el par de 320 Nm a "
+                "es": "En lugar de forzar baterías y un dos litros turbo sobre un mismo piso, MINI hizo la cuarta "
+                      "generación como dos autos distintos, y en noviembre de 2024 anunció una versión John Cooper Works de "
+                      "cada uno. El F66 JCW de gasolina ensamblado en Oxford sube el par de 320 Nm a "
                       "380 Nm (280 lb-ft en ficha EE. UU.) con doble embrague, mientras que el J01 JCW eléctrico entrega 190 kW "
                       "(258 hp) y 350 Nm con impulso extra de 20 kW—disponible en México y Europa pero no en Estados Unidos.",
                 "src": ["bmw-jcw-2024", "miniusa-jcw", "wiki-hatch"],
@@ -592,8 +602,8 @@ INDUCTION = {
         ("Packaging & cost", "Costo y empaque", "consumes shaft power; battery moved to boot", "consume trabajo del eje; batería en cajuela", "exhaust heat load in tight nose", "carga térmica en escape compacto", "larger displacement needs dedicated cooling ducts", "mayor cilindrada exige ductos frontales dedicados"),
         ("In MINI JCW history", "En el linaje JCW", "200 / 210 bhp kits; 2006 GP 218 PS", "Kits 200 / 210 bhp; GP 2006 218 PS", "2008 factory JCW 208 bhp; 2013 GP2 218 hp", "JCW fábrica 2008 208 bhp; GP2 2013 218 hp", "F56 231 PS / 320 Nm; GP3 306 PS; F66 380 Nm", "F56 231 PS / 320 Nm; GP3 306 PS; F66 380 Nm"),
     ],
-    "note_en": "Mechanisms summarized from three peer-reviewed engine studies (Hu et al. 2016; Hu et al. 2017; Chiong et al. 2016). None of those papers tested a Mini.",
-    "note_es": "Mecanismos resumidos de tres estudios arbitrados sobre motores (Hu et al. 2016; Hu et al. 2017; Chiong et al. 2016). Ninguno probó un Mini.",
+    "note_en": "Mechanisms summarized from three peer-reviewed engine studies (Hu et al. 2015; Hu et al. 2016; Chiong et al. 2016). None of those papers tested a Mini.",
+    "note_es": "Mecanismos resumidos de tres estudios arbitrados sobre motores (Hu et al. 2015; Hu et al. 2016; Chiong et al. 2016). Ninguno probó un Mini.",
     "src": ["hu2016", "hu2017", "chiong2016", "wiki-hatch", "wiki-jcw", "bmw-jcw-2024"],
 }
 
@@ -649,7 +659,7 @@ NORTH_AMERICA = {
          "Both Oxford F66 petrol JCW and J01 Electric (190 kW / 258 hp)", "Tanto F66 gasolina de Oxford como J01 eléctrico (190 kW / 258 hp)",
          "Both Oxford F66 and J01 JCW Electric", "Tanto F66 de Oxford como J01 JCW eléctrico"),
         ("Emissions & Classic ADO15 era", "Emisiones y época clásica ADO15",
-         "SULEV B46 sibling variant; Austin/Morris 850 ended before 1968 FMVSS 108 rules", "Variante hermana SULEV B46; Austin/Morris 850 cesó ante FMVSS 108 de 1968",
+         "SULEV B46 sibling variant; US sales of the classic Mini ended when stricter federal safety standards arrived in 1968", "Variante hermana SULEV B46; la venta del Mini clásico en Estados Unidos terminó cuando llegaron normas federales de seguridad más estrictas en 1968",
          "B48 calibration; local CKD/classic era history diverged from US cutoff", "Calibración B48; historia de importación distinta al corte de 1968 en EE. UU.",
          "Euro 6 / WLTP OPF particulate filter", "Euro 6 / filtro de partículas OPF WLTP"),
     ],
@@ -716,11 +726,11 @@ LAPS_TEXT = {
 # ---------------------------------------------------------------------------------------------------------------
 LOAD_SCIENCE = {
     "intro_en": "“Wheels at the corners” is not a slogan; it is lever-arm arithmetic. As cornering g rises, weight shifts from "
-                "the inside tire to the outside tire by ΔF_z = m_axle · g · a_y · h_cg / t_track. Because a tire loses "
-                "peak grip slightly faster on the overloaded side than it gains on the unloaded side, total axle grip drops.",
+                "the inside tire to the outside tire by ΔF_z = m_axle · g · a_y · h_cg / t_track. Because the loaded outside "
+                "tire gains less grip than the unloaded inside tire loses, total axle grip drops.",
     "intro_es": "“Ruedas en las esquinas” no es un lema; es aritmética de palancas. Al aumentar la aceleración lateral en curva, "
                 "se transfiere peso de la llanta interior a la exterior según ΔF_z = m_axle · g · a_y · h_cg / t_track. Como "
-                "el neumático pierde eficiencia más rápido en el lado sobrecargado de lo que gana en el descargado, el "
+                "la llanta exterior, más cargada, gana menos agarre del que pierde la interior descargada, el "
                 "agarre total del eje cae.",
     "science_en": "Why track width and anti-roll split govern yaw balance: Ricco and colleagues (2020) model how varying the "
                   "front-to-total anti-roll moment distribution controls steady-state cornering and yaw rate through "

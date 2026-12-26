@@ -548,6 +548,22 @@ MAGAZINE_CSS = """
     padding-inline: 0;
   }
 
+  .tp-body .tp-method-subtitle {
+    max-width: 68ch;
+    margin: 1rem 0 1.5rem;
+    font-size: 1rem;
+  }
+
+  .tp-body .tp-cite-short {
+    font-size: 0.78em;
+    white-space: nowrap;
+  }
+
+  /* Inside an article the next card sits in the reading column, before the sources. */
+  .tp-prose > .tp-next {
+    margin: clamp(3rem, 6vw, 5rem) 0;
+  }
+
   /* The next article */
   .tp-next {
     margin: clamp(4.5rem, 9vw, 7rem) 0 3rem;

@@ -221,7 +221,7 @@ LONGFORM_DATA = {
     'act1_body': (
         'What do real homes show? Manuel Lämmle and colleagues (2023, DOI 10.1002/ente.202300379) measured heat pumps in existing homes, and we read much of '
         'that paper. Among the 58 systems they re-examined, the median air-source machine delivered 3.3 units of '
-        'room heat per unit of electricity over a year. Homes with radiators had a median of 3.2 and homes with '
+        'room heat per unit of electricity over a year. The paper also sorts the same systems by how heat reaches the room: homes with radiators had a median of 3.2 and homes with '
         'floor heating 4.2, which the authors put down mainly to water temperature: 38.9 °C on average for radiators and 33.2 °C for floors. For a wider view, Iain Staffell, Dan Brett, Nigel Brandon, and Adam Hawkes (2012, DOI 10.1039/c2ee22653g) reviewed domestic heat pumps; we read the abstract only.'
         '\n\n'
         'Simon Jurkschat and colleagues (2023, DOI 10.3390/en16217352) studied measurements from 100 apartment '
@@ -569,7 +569,7 @@ ES_TRANSLATION = {
     'act1_body_es': (
         '¿Qué muestran las casas reales? Manuel Lämmle y colegas (2023, DOI 10.1002/ente.202300379) midieron bombas de calor en viviendas existentes, '
         'y leímos buena parte de ese artículo. Entre los 58 sistemas que volvieron a examinar, la mediana de los '
-        'equipos de aire fue de 3.3 unidades de calor por unidad de electricidad a lo largo de un año. Las casas con '
+        'equipos de aire fue de 3.3 unidades de calor por unidad de electricidad a lo largo de un año. El artículo también agrupa los mismos sistemas según cómo llega el calor al cuarto: las casas con '
         'radiadores tuvieron una mediana de 3.2 y las de piso radiante, 4.2; el grupo lo atribuye sobre todo a la '
         'temperatura del agua: 38.9 °C en promedio con radiadores y 33.2 °C con piso radiante. Para una mirada más amplia, Iain Staffell, Dan Brett, Nigel Brandon y Adam Hawkes (2012, DOI 10.1039/c2ee22653g) revisaron las bombas de calor domésticas; solo leímos el resumen.'
         '\n\n'

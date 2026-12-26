@@ -375,6 +375,7 @@ ES_TRANSLATION = {
         'Explicación de acústica arquitectónica, no un método de diseño: cómo la ley de Sabine, la '
         'absorción logarítmica de Eyring y los casetones primos de Schroeder modelan la reverberación.'
     ),
+    'act1_title_es': 'Acto I — Los cojines de Wallace Sabine en Harvard y el habla reverberante',
     'why_es': (
         'Escuchar en una sala con eco es como leer con lentes empañados: los reflejos tempranos apoyan cada '
         'sílaba y los tardíos la vuelven borrosa, aunque el ruido de fondo también limita el habla.'
@@ -398,7 +399,8 @@ ES_TRANSLATION = {
         'Acoustics de 1922, Sabine hizo sonar un tubo de órgano, cortó el aire y cronometró cuánto tardaba '
         'en apagarse el tono. Repitió esa medición de noche mientras traían cojines de un auditorio vecino. '
         'Añadir cojines acortó el decaimiento paso a paso, vinculando volumen y absorción con la caída del '
-        'sonido. Más tarde se estudió cómo dispersar reflejos en techos curvos. Este folio es una '
+        'sonido. Más tarde, los especialistas en acústica se preguntaron cómo un techo escalonado podría '
+        'dispersar el sonido en lugar de concentrar ecos marcados. Este folio es una '
         'explicación acústica, no un método de diseño arquitectónico ni acústico, y ninguna de sus cifras '
         'puede usarse en una sala ni estructura real.'
     ),

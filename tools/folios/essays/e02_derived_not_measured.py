@@ -391,8 +391,8 @@ DEFAULT_EPISTEMIC_BENCHMARK: dict = {
             "label": "BOUND",
             "row_ids": ["T06-DONADI2021"],
             "parent_id": None,
-            "en": "Underground germanium counting in 2021 observed 0 excess X-ray bursts, setting a lower bound on R0 that rules out parameter-free collapse.",
-            "es": "El conteo subterráneo en germanio en 2021 observó 0 ráfagas de rayos X en exceso, fijando una cota inferior sobre R0 que descarta el colapso sin parámetros.",
+            "en": "Underground germanium counting reported in 2021 observed 0 excess X-ray bursts, setting a lower bound on R0 that rules out parameter-free collapse.",
+            "es": "El conteo subterráneo en germanio reportado en 2021 observó 0 ráfagas de rayos X en exceso, fijando una cota inferior sobre R0 que descarta el colapso sin parámetros.",
         },
         {
             "id": "CLM-05-XENONNT-YOUNG",
@@ -812,7 +812,7 @@ ESSAY: dict = {
                         "absence, and each carries a different obligation to reality. The first absence is an unbuilt "
                         "or unobserved phenomenon, which our ledger caps at PROPOSED. Neither the 2017 Bose–Marletto–Vedral "
                         "interferometer at 10^-14 kg nor the 2025 theoretical counter-arguments by Joseph Aziz and "
-                        "Richard Howl (DOI 10.1038/s41586-025-09595-7) or Sebastián Trillo and Miguel Navascués "
+                        "Richard Howl (DOI 10.1038/s41586-025-09595-7) or David Trillo and Miguel Navascués "
                         "(DOI 10.1103/physrevd.111.l121101) represent laboratory observations; they are competing "
                         "mathematical proposals about what classical or quantum fields would do if the apparatus existed."
                     ),
@@ -824,7 +824,7 @@ ESSAY: dict = {
                         "realidad. La primera ausencia es un fenómeno no construido o no observado, que nuestro registro "
                         "acota en PROPUESTO. Ni el interferómetro de Bose–Marletto–Vedral de 2017 a 10^-14 kg ni los "
                         "contraargumentos teóricos de 2025 de Joseph Aziz y Richard Howl (DOI 10.1038/s41586-025-09595-7) "
-                        "o Sebastián Trillo y Miguel Navascués (DOI 10.1103/physrevd.111.l121101) representan "
+                        "o David Trillo y Miguel Navascués (DOI 10.1103/physrevd.111.l121101) representan "
                         "observaciones de laboratorio; son propuestas matemáticas rivales sobre lo que harían campos "
                         "clásicos o cuánticos si el aparato existiera."
                     ),
@@ -1018,8 +1018,9 @@ ESSAY: dict = {
                         "data-tg-parent pointer to T05-LEE2020 rather than MEASURED or a standalone BOUND? Because "
                         "the Eöt-Wash team fitted Yukawa exponentials exp(-r / lambda) to their 95 private torsion "
                         "runs, never the error-function kernel erf(r / (2 * sigma)). By contrast, when Sandro Donadi "
-                        "and colleagues operated an underground high-purity germanium detector at Gran Sasso in 2021 "
-                        "(DOI 10.1038/s41567-020-1008-4) and recorded 0 excess spontaneous X-ray bursts to rule out "
+                        "and colleagues reported, in a paper dated 2021 (DOI 10.1038/s41567-020-1008-4), a search with "
+                        "an underground high-purity germanium detector at Gran Sasso and recorded 0 excess spontaneous "
+                        "X-ray bursts to rule out "
                         "parameter-free Diósi–Penrose collapse, that collaboration analyzed its own raw pulse shapes "
                         "against that exact kernel, earning BOUND. And when the XENONnT Collaboration published its "
                         "1 to 140 keV electronic-recoil collapse search in 2026 (Elena Aprile et al., "
@@ -1032,8 +1033,9 @@ ESSAY: dict = {
                         "puntero explícito data-tg-parent hacia T05-LEE2020 en lugar de MEDIDO o una COTA autónoma? "
                         "Porque el equipo de Eöt-Wash ajustó exponenciales de Yukawa exp(-r / lambda) a sus 95 corridas "
                         "privadas de torsión, jamás el kernel de función error erf(r / (2 * sigma)). En contraste, "
-                        "cuando Sandro Donadi y colegas operaron un detector subterráneo de germanio de alta pureza en "
-                        "Gran Sasso en 2021 (DOI 10.1038/s41567-020-1008-4) y registraron 0 ráfagas espontáneas de "
+                        "cuando Sandro Donadi y colegas reportaron, en un artículo fechado en 2021 (DOI "
+                        "10.1038/s41567-020-1008-4), una búsqueda con un detector subterráneo de germanio de alta pureza "
+                        "en Gran Sasso y registraron 0 ráfagas espontáneas de "
                         "rayos X en exceso para descartar el colapso de Diósi–Penrose sin parámetros, esa colaboración "
                         "analizó sus propios pulsos crudos frente a ese kernel exacto, ganando COTA. Y cuando la "
                         "Colaboración XENONnT publicó su búsqueda de colapso por retroceso electrónico de 1 a 140 keV "
@@ -1409,7 +1411,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES02-TRILLO2025",
-            "citation": "Trillo, S. & Navascués, M. Diósi–Penrose model of classical gravity predicts gravitationally induced entanglement. Phys. Rev. D 111, L121101 (2025).",
+            "citation": "Trillo, D. & Navascués, M. Diósi–Penrose model of classical gravity predicts gravitationally induced entanglement. Phys. Rev. D 111, L121101 (2025).",
             "doi": "10.1103/physrevd.111.l121101",
             "year": 2025,
             "role_en": "Young 2025 smeared-gravity hybrid entanglement model (erf(r / 2*sigma) / r), capped at PROPOSED.",

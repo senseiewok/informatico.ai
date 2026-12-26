@@ -34,12 +34,22 @@ PAGE: dict = {
     "title_en": "The Equation with No Time",
     "title_es": "La Ecuación sin Tiempo",
     "standfirst_en": (
+        "Imagine a photograph of a whole room, with a wall clock in it and a pendulum swinging. Nothing in the photograph "
+        "moves. So how can an equation with no time in it describe clocks that tick? This page builds a small model of the "
+        "answer that Page and Wootters gave, and shows that the answer depends on which part you call the clock."
+    ),
+    "standfirst_es": (
+        "Imagina una fotografía de todo un cuarto, con un reloj de pared y un péndulo oscilando. Nada en la fotografía se "
+        "mueve. Entonces, ¿cómo puede una ecuación sin tiempo describir relojes que avanzan? Esta página construye un modelo "
+        "pequeño de la respuesta que dieron Page y Wootters, y muestra que esa respuesta depende de a qué parte le llames reloj."
+    ),
+    "lab_standfirst_en": (
         "Canonical quantum gravity hands physics an equation with no time in it: Ĥ|Ψ⟩⟩ = 0. Page and Wootters showed how a "
         "clock inside the state can still read time: condition the stationary whole on the clock, and the rest evolves exactly "
         "as Schrödinger says. This page builds that toy on two small subsystems, checks it against the closed form, and shows "
         "that a different choice of clock gives a different time, or none."
     ),
-    "standfirst_es": (
+    "lab_standfirst_es": (
         "La gravedad cuántica canónica le entrega a la física una ecuación sin tiempo: Ĥ|Ψ⟩⟩ = 0. Page y Wootters mostraron cómo "
         "un reloj dentro del estado aún puede leer el tiempo: condiciona el todo estacionario al reloj, y el resto evoluciona "
         "exactamente como dice Schrödinger. Esta página construye ese juguete con dos subsistemas pequeños, lo comprueba contra "
@@ -112,13 +122,12 @@ PAGE: dict = {
          "kicker_en": "In Plain Words · Extra-Easy Explanation",
          "kicker_es": "En Palabras Sencillas · Explicación Extra Fácil",
          "paras": [
-             P(T("Imagine a photograph of a whole room, with a wall clock in it and a pendulum swinging. The photograph does not change. "
-                 "Yet if you look at the part of the photograph where the clock says one o'clock, the pendulum is here; where the clock says "
-                 "two, the pendulum is there. The photograph has no time in it, and still, relative to the clock, the pendulum moves. "
-                 "That is the whole idea of this page.",
-                 "Imagina una fotografía de todo un cuarto, con un reloj de pared y un péndulo oscilando. La fotografía no cambia. Y aun así, "
-                 "si miras la parte de la fotografía donde el reloj marca la una, el péndulo está aquí; donde marca las dos, el péndulo está "
-                 "allá. La fotografía no tiene tiempo adentro, y aun así, respecto al reloj, el péndulo se mueve. Esa es toda la idea de esta página.")),
+             P(T("The photograph does not change. Yet look at the part of it where the clock says one o'clock: the pendulum is here. "
+                 "Where the clock says two, the pendulum is there. The photograph has no time in it, and still, relative to the clock, "
+                 "the pendulum moves. That is the whole idea of this page.",
+                 "La fotografía no cambia. Pero mira la parte donde el reloj marca la una: el péndulo está aquí. Donde marca las dos, "
+                 "el péndulo está allá. La fotografía no tiene tiempo adentro, y aun así, respecto al reloj, el péndulo se mueve. "
+                 "Esa es toda la idea de esta página.")),
              P(T("Now imagine you decided to use the pendulum as the clock and the wall clock as the thing being watched. The story is "
                  "different. And if you chose to read the wall clock by its color instead of its hands, nothing in the photograph would move at "
                  "all. Which part is the clock is a choice, and that choice is where the open question lives.",

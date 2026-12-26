@@ -145,8 +145,9 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                       '2026-11-08]: 2,512 citing publications (0 supporting, 708 mentioning, '
                       '0 contrasting) and 0 retractions. These counts describe that one paper, '
                       'not this folio.'},
- 'act1_title': "Act I — Cool Fact & Human Story: Why Quantum Computers Threaten Today's Internet "
-               'Locks, and Why Cryptographers Turned to 768-Dimensional Lattices',
+ 'act1_title': (
+     'Act I — Traffic recorded today, opened years later'
+ ),
  'act1_dropcap': 'Mathematician Peter Shor circulated a paper in 1994 showing that a large enough '
                  'quantum computer could factor huge integers in polynomial time. That result '
                  'shook the foundation of internet privacy. Everyday bank logins, software '
@@ -400,6 +401,9 @@ ES_TRANSLATION = {'title_es': 'Criptografía post-cuántica en retículos: NIST 
             'no una garantía.',
  'bridge_es': 'Monografía de retículos post-cuánticos del Volumen VII (continúa M.03 y M.14): '
               'encapsulamiento Module-LWE y cotas de parámetros de FIPS 203.',
+ 'act1_title_es': (
+     'Acto I — Tráfico grabado hoy, abierto años después'
+ ),
  'act1_dropcap_es': 'El matemático Peter Shor distribuyó un artículo en 1994 que demostraba que una computadora cuántica lo suficientemente grande podría factorizar números enteros enormes en tiempo polinomial. Ese resultado sacudió los cimientos de la privacidad en internet. Los inicios de sesión bancarios cotidianos, las actualizaciones de software y los mensajes privados dependen de la dificultad de la factorización o de los logaritmos discretos. Hoy no existe ninguna máquina cuántica capaz de romper claves criptográficas; sin embargo, el tráfico cifrado que se graba ahora podría almacenarse y abrirse años después si llegara a existir una. Ante esa amenaza latente, los criptógrafos buscaron un cerrojo que no tuviera ningún ciclo periódico oculto que una transformada cuántica de Fourier pudiera aprovechar. Después de treinta años de criptanálisis público, el National Institute of Standards and Technology publicó un estándar en 2024 basado en rejillas de alta dimensión y un ruido pequeño y deliberado. La geometría y la aleatoriedad controlada asumieron la tarea que antes correspondía a la multiplicación de números primos.',
  'act1_body_es': 'En agosto de 2024, el National Institute of Standards and Technology publicó el FIPS 203, el Mecanismo de Encapsulamiento de Claves Basado en Retículos de Módulos (ML-KEM). Se basa en el problema de Aprendizaje con Errores (Learning With Errors) de Oded Regev (Journal of the ACM, DOI 10.1145/1568318.1568324), con código de fuente abierta en https://github.com/open-quantum-safe/liboqs. El FIPS 203 fija el grado polinomial en 256 y el módulo primo en 3329 en tres conjuntos de parámetros: ML-KEM-512, ML-KEM-768 y ML-KEM-1024, para las categorías de seguridad 1, 3 y 5. En el ML-KEM-768, la clave pública oculta un vector polinomial secreto corto dentro de una rejilla de 768 dimensiones perturbada por un ruido binomial centrado y pequeño. Su seguridad reside en la presunta dificultad de los problemas de retículos de módulos. Regev demostró que el LWE simple es, al menos, tan difícil, bajo una reducción cuántica, como ciertos problemas de retículos en el peor de los casos, aunque nadie ha probado una dificultad incondicional.',
  'act1_stakes_es': "El tráfico cifrado que se graba hoy en redes públicas podría leerse décadas después si su intercambio de claves falla, un riesgo conocido como 'cosechar ahora, descifrar después' (harvest-now, decrypt-later). Migrar los protocolos a ML-KEM implica equilibrar tres restricciones: las claves deben caber en los paquetes de red estándar, la aritmética debe tardar microsegundos en celulares y servidores, y los fallos de descifrado deben seguir siendo poco comunes. Un ruido más amplio oculta mejor el secreto frente a la reducción de retículos, pero demasiado ruido hace que los receptores legítimos descifren la clave incorrecta.",

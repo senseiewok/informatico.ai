@@ -508,7 +508,7 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Closing Movement IV (ES.10–ES.12), this essay turns the lens from gravity scales to the universal "
+                        "Closing the group ES.10–ES.12, this essay turns the lens from gravity scales to the universal "
                         "thermodynamics of cyclic gates. Building on Lars Onsager's 1931 reciprocity law (DOI 10.1103/physrev.37.405), "
                         "Udo Seifert's stochastic thermodynamics (DOI 10.1088/0034-4885/75/12/126001), and the thermodynamic uncertainty "
                         "bounds of Barato and Seifert (DOI 10.1103/physrevlett.114.158101) and Gingrich et al. (DOI 10.1103/physrevlett.116.120601), "
@@ -516,7 +516,7 @@ ESSAY: dict = {
                         "fuel-burning gating, what exact measurements can?"
                     ),
                     "es": (
-                        "Al cerrar el Movimiento IV (ES.10–ES.12), este ensayo enfoca la termodinámica universal de las compuertas "
+                        "Al cerrar el grupo ES.10–ES.12, este ensayo enfoca la termodinámica universal de las compuertas "
                         "cíclicas. Apoyados en la reciprocidad de Lars Onsager de 1931 (DOI 10.1103/physrev.37.405), la termodinámica "
                         "estocástica de Udo Seifert (DOI 10.1088/0034-4885/75/12/126001) y las cotas de incertidumbre termodinámica "
                         "de Barato y Seifert (DOI 10.1103/physrevlett.114.158101) y Gingrich et al. (DOI 10.1103/physrevlett.116.120601), "

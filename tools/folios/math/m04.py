@@ -219,17 +219,18 @@ LONGFORM_DATA = {
     'reading_time': '9 MIN READ',
     'word_count': '2,270 WORDS',
     'scite': _SCITE,
+    'act1_title': (
+        'Act I — When a table of sums barely grows'
+    ),
     'act1_dropcap': (
-        'Timothy Gowers, Ben Green, Freddie Manners, and Terence Tao posted a short manuscript in '
-        'November 2023 that settled a long-standing question attributed to Katalin Marton about '
-        'binary tables of zeros and ones. Take a finite list of binary strings and add every string '
-        'to every other string coordinate by coordinate without carries. Usually that pairwise table '
-        'explodes into many fresh strings. When it grows by only a modest factor instead, the '
-        'original list cannot be truly scattered across space. Older combinatorial methods trapped '
-        'the list inside a huge collection of shifted subspaces whose count grew faster than any '
-        'fixed power of the expansion factor. Marton asked whether a plain polynomial count of '
-        'shifted subspaces already covers the whole table. Replacing raw point counts with Shannon '
-        'information answered yes in characteristic two.'
+        'Write down a list of strings of zeros and ones, and add every string to every other, digit by digit, '
+        'without carrying. Usually that table of sums explodes into many fresh strings. When it grows by only a '
+        'modest factor instead, how orderly must the original list have been? It cannot be truly scattered. Older '
+        'methods could only trap such a list inside a huge collection of shifted subspaces, a count that grew '
+        'faster than any fixed power of the growth factor. Katalin Marton is credited with asking whether a plain '
+        'polynomial count of shifted subspaces already covers it. In November 2023 Timothy Gowers, Ben Green, '
+        'Freddie Manners, and Terence Tao posted a short manuscript that answered yes for these binary strings. '
+        'Their move was to stop counting points and to measure Shannon information instead.'
     ),
     'act1_plain_bridge': (
         'In plain words, this puzzle asks how closely a messy collection of points must resemble a '
@@ -244,15 +245,16 @@ LONGFORM_DATA = {
         'This folio makes no claim about data compression, streaming, or encryption.'
     ),
     'act1_body': (
-        'Terence Tao (2010, DOI 10.1017/S0963548309990642) recast sumset bounds into discrete '
-        'Shannon entropy, and Tom Sanders (2012, DOI 10.2140/apde.2012.5.627) gave quasi-polynomial '
-        'coset-progression bounds. Gowers, Green, Manners, and Tao (Annals of Mathematics 2025, DOI '
-        '10.4007/annals.2025.201.2.5; arXiv:2311.05762) settled Marton\'s conjecture in '
-        'characteristic two, noting in their abstract an extension to odd characteristic. The '
-        'repository https://github.com/teorth/pfr reports its Lean 4 formalization and second stage '
-        'completed, while https://github.com/teorth/equational_theories (launched 25 September 2024 '
-        'per its README) tracks 4,694 magma laws across 22,028,942 ordered pairs. Neither repo was '
-        'built here.'
+        'The proof did not stay on paper. A public project set out to check it by computer in the Lean 4 proof '
+        'assistant, and its README reports that formalization complete. A second project maps which of several '
+        'thousand algebraic rules imply which others. Neither project was built or run for this page.\n\nTerence '
+        'Tao (2010, DOI 10.1017/S0963548309990642) recast sumset bounds into discrete Shannon entropy, and Tom '
+        'Sanders (2012, DOI 10.2140/apde.2012.5.627) gave quasi-polynomial coset-progression bounds. Gowers, '
+        'Green, Manners, and Tao (Annals of Mathematics 2025, DOI 10.4007/annals.2025.201.2.5; arXiv:2311.05762) '
+        "settled Marton's conjecture in characteristic two, noting in their abstract an extension to odd "
+        'characteristic. The repository https://github.com/teorth/pfr reports its Lean 4 formalization and second '
+        'stage completed, while https://github.com/teorth/equational_theories (launched 25 September 2024 per its '
+        'README) tracks 4,694 magma laws across 22,028,942 ordered pairs. Neither repo was built here.'
     ),
     'act1_stakes': (
         'A blueprint splits a proof into small lemmas on a dependency graph for parallel '
@@ -499,8 +501,31 @@ ES_TRANSLATION = {
         'en K = 2.4 dan ⌊2·K¹²⌋ = 73,040 y ⌊2·K¹¹⌋ = 30,433), y teorth/equational_theories reporta '
         '4,694 × 4,693 = 22,028,942 pares; ningún repositorio Lean se compiló aquí.'
     ),
- 'act1_dropcap_es': 'En noviembre de 2023, Timothy Gowers, Ben Green, Freddie Manners y Terence Tao resolvieron una vieja pregunta de Katalin Marton sobre tablas binarias. Toma una lista finita de cadenas binarias y súmalas coordenada a coordenada sin acarreos: si la tabla crece por un factor moderado, la lista no puede estar dispersa. Métodos previos requerían subespacios desplazados que crecían superpolinomialmente; Marton preguntó si bastaba un conteo polinomial. Cambiar conteos de puntos por entropía de Shannon dio un "sí" en característica dos.',
- 'act1_body_es': 'Terence Tao (2010, DOI 10.1017/S0963548309990642) reformuló límites de conjuntos suma con entropía de Shannon, y Tom Sanders (2012, DOI 10.2140/apde.2012.5.627) dio límites cuasipolinomiales de cosets. Gowers, Green, Manners y Tao (Annals of Mathematics 2025, DOI 10.4007/annals.2025.201.2.5; arXiv:2311.05762) resolvieron la conjetura de Marton en característica dos y sugieren extenderla a impar. https://github.com/teorth/pfr reporta lista su formalización Lean 4 y segunda etapa; https://github.com/teorth/equational_theories (25 de septiembre de 2024) rastrea 4,694 leyes de magma en 22,028,942 pares ordenados. Ningún repositorio se compiló aquí.',
+    'act1_title_es': (
+        'Acto I — Cuando una tabla de sumas apenas crece'
+    ),
+ 'act1_dropcap_es': (
+     'Escribe una lista de cadenas de ceros y unos, y suma cada cadena con cada una de las demás, dígito por '
+     'dígito y sin acarreos. Lo normal es que esa tabla de sumas estalle en muchas cadenas nuevas. Cuando solo '
+     'crece por un factor moderado, ¿qué tan ordenada tenía que estar la lista original? No puede estar de '
+     'verdad dispersa. Los métodos anteriores solo lograban encerrarla en una colección enorme de subespacios '
+     'desplazados, cuya cantidad crecía más rápido que cualquier potencia fija del factor de crecimiento. A '
+     'Katalin Marton se le atribuye la pregunta de si basta una cantidad polinomial de subespacios desplazados para cubrir la lista. En noviembre de 2023, Timothy Gowers, Ben Green, Freddie Manners y Terence Tao difundieron '
+     'un manuscrito corto que respondió que sí para estas cadenas binarias. Su jugada fue dejar de contar '
+     'puntos y medir información de Shannon.'
+ ),
+ 'act1_body_es': (
+     'La demostración no se quedó en el papel. Un proyecto público se propuso revisarla por computadora en el '
+     'asistente de pruebas Lean 4, y su README reporta esa formalización como terminada. Un segundo proyecto '
+     'estudia cuáles de varios miles de reglas algebraicas implican a cuáles otras. Ninguno de los dos se '
+     'compiló ni se ejecutó para esta página.\n\nTerence Tao (2010, DOI 10.1017/S0963548309990642) reformuló '
+     'límites de conjuntos suma con entropía de Shannon, y Tom Sanders (2012, DOI 10.2140/apde.2012.5.627) dio '
+     'límites cuasipolinomiales de cosets. Gowers, Green, Manners y Tao (Annals of Mathematics 2025, DOI '
+     '10.4007/annals.2025.201.2.5; arXiv:2311.05762) resolvieron la conjetura de Marton en característica dos '
+     'y sugieren extenderla a impar. https://github.com/teorth/pfr reporta lista su formalización Lean 4 y '
+     'segunda etapa; https://github.com/teorth/equational_theories (25 de septiembre de 2024) rastrea 4,694 '
+     'leyes de magma en 22,028,942 pares ordenados. Ningún repositorio se compiló aquí.'
+ ),
  'act1_stakes_es': 'Un esquema divide la demostración en lemas pequeños dentro de un grafo de dependencias para formalizar en paralelo. El núcleo de Lean rechaza pasos inválidos, pero los humanos deben juzgar si las definiciones formales coinciden con la intención matemática.',
  'pullquote_es': 'Cambiar la cardinalidad del conjunto suma por la entropía de Shannon convierte una pregunta de recubrimiento combinatorio en una cadena de desigualdades de información.',
  'act2_analogy_es': 'Alisar una sábana arrugada. Jalar un pliegue solo lo mueve de lugar, pero una plancha caliente relaja la tela al instante. Límite de la analogía: la tela obedece a la fricción; la entropía de Shannon suma pesos de probabilidad finitos.',

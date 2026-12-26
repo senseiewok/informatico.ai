@@ -153,7 +153,7 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                       '10.1016/j.cemconcomp.2015.11.002), fetched 2026-11-30: 154 citing '
                       'publications (0 supporting, 46 mentioning, 0 contrasting) and no retraction '
                       'notice. These counts describe that one paper, not this folio.'},
- 'act1_title': 'Act I — From Bingham Plasticity to Concrete Slickline Pumping & Tremie Placement',
+ 'act1_title': 'Act I — Paint and wet clay that stand until pushed hard',
  'act1_dropcap': "Eugene Bingham's 1922 book Fluidity and Plasticity examined a familiar puzzle "
                  'in house paints and wet clay suspensions. Under a light push they stand like '
                  'solids; past a critical stress, they yield and flow. Bingham called that '
@@ -366,7 +366,8 @@ DISPATCH = {'kicker': 'DISPATCH · CONCRETE PUMPING TRIBOLOGY',
 META_3D = ('Herschel–Bulkley Cylindrical Plug-Core Dome',
  'X/Z: Pipe Cross-Section Radius r/R · Y: Axial Plug & Annular Shear Velocity u(r)')
 
-ES_TRANSLATION = {'title_es': 'Reología de Esfuerzo de Fluencia de Herschel–Bulkley: Bombeo de Concreto de Alto '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — Pinturas y arcillas que no fluyen hasta que las empujas con fuerza',
+                  'title_es': 'Reología de Esfuerzo de Fluencia de Herschel–Bulkley: Bombeo de Concreto de Alto '
              'Desempeño y Colocación Tremie',
  'subtitle_es': 'Cómo la reología de esfuerzo de fluencia de Bingham y de Herschel y Bulkley '
                 'describe las caídas de presión en tuberías, los núcleos de flujo tapón y el '

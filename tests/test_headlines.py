@@ -100,13 +100,15 @@ def hero(slug: str, prefix: str) -> Node:
 
 
 def support_zone_nodes(slug: str, prefix: str) -> dict[str, list[Node]]:
-    """The three places a support may be quoted from, by kind: the technical <h1>, the subtitle and the
-    plain-words box."""
+    """The places a support may be quoted from, by kind: the technical <h1>, the deck, the technical subtitle
+    and the plain-words box."""
     root = page(essay_rel(slug, prefix))
     mount = root.by_id("tp-folio-mount")
     return {
         "h1": root.find_all("h1"),
         "standfirst": hero(slug, prefix).find_all("p", "tp-standfirst"),
+        # An article's technical subtitle is the first line of its "For builders" drawer.
+        "subtitle": mount.find_all("p", "tp-method-subtitle"),
         "plain": mount.find_all("div", "tp-plain-bridge-box"),
     }
 
@@ -363,7 +365,9 @@ class HeadlineSurfaceTests(unittest.TestCase):
         h1 = hero(slug, "").find("h1")
         return h1.attrs["data-en"], h1.attrs["data-es"]
 
-    def test_card_title_is_the_headline_and_the_technical_title_sits_beneath(self) -> None:
+    def test_card_title_is_the_headline_with_one_plain_sentence_beneath(self) -> None:
+        """An article card shows the headline and the article's own card sentence. Open-problem and toolbox cards,
+        which have no card sentence yet, keep the technical title there."""
         seen: dict[str, int] = {}
         for rel, lang in self.HUBS:
             for card in page(rel).find_all("a", "tp-rack-card"):
@@ -379,11 +383,15 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 self.assertEqual(title.attrs["data-en"], entry["headline_en"], f"{rel}: {slug}")
                 self.assertEqual(title.attrs["data-es"], entry["headline_es"], f"{rel}: {slug}")
                 self.assertEqual(title.text(), entry[f"headline_{lang}"], f"{rel}: {slug}")
-                self.assertEqual(dek.classes, ["tp-rack-dek", "tp-rack-dek-tech"], f"{rel}: {slug}")
-                tech_en, tech_es = self._technical(slug)
-                self.assertEqual((dek.attrs["data-en"], dek.attrs["data-es"]), (tech_en, tech_es), f"{rel}: {slug}")
-                self.assertEqual(dek.text(), tech_es if lang == "es" else tech_en, f"{rel}: {slug}")
-                # In this order: headline, then the technical title straight after it, then the meta line.
+                if slug in B.NEXT_LINES:
+                    self.assertEqual(dek.classes, ["tp-rack-dek"], f"{rel}: {slug}")
+                    dek_en, dek_es = B.NEXT_LINES[slug]["en"], B.NEXT_LINES[slug]["es"]
+                else:
+                    self.assertEqual(dek.classes, ["tp-rack-dek", "tp-rack-dek-tech"], f"{rel}: {slug}")
+                    dek_en, dek_es = self._technical(slug)
+                self.assertEqual((dek.attrs["data-en"], dek.attrs["data-es"]), (dek_en, dek_es), f"{rel}: {slug}")
+                self.assertEqual(dek.text(), dek_es if lang == "es" else dek_en, f"{rel}: {slug}")
+                # In this order: headline, then the line beneath it straight after it, then the meta line.
                 order = [c.classes[0] for c in card.elements() if "tp-rack-thumb-wrap" not in c.classes]
                 # (Open-problem and toolbox hub cards keep their meta line first in the markup; CSS order places it.)
                 family = (
@@ -441,7 +449,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                     card = cards[slug]
                     link = head if head.tag == "a" else head.find("a")
                     self.assertEqual(card.find("strong", "tp-rack-title").text(), link.text(), f"{rel}: {slug}")
-                    self.assertEqual(card.find("span", "tp-rack-dek-tech").text(), tech.text(), f"{rel}: {slug}")
+                    self.assertEqual(card.find("span", "tp-rack-dek").text(), B.NEXT_LINES[slug][lang], f"{rel}: {slug}")
         self.assertEqual(len(seen), 2 * 4 * 4)
         self.assertEqual(len(set(seen)), 4 * 4)
 
@@ -516,7 +524,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
 
     def test_a_card_and_the_cover_feature_of_one_essay_show_the_same_technical_title(self) -> None:
         """The cover feature takes the technical title from the essay record, not from its own rotation list.
-        The card is the essay's card on its own section's hub; an open problem or a tool also has a feature
+        Every essay has a card on its own section's hub; an open problem or a tool also has a feature
         card there, whose small line ends with the same title."""
         for rel, lang in self.COVERS:
             root = page(rel)
@@ -527,7 +535,7 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 hub = page(hub_rel)
                 for card in hub.find_all("a", "tp-rack-card"):
                     if card.attrs.get("data-folio-slug") in HEADLINES:
-                        on_cards[card.attrs["data-folio-slug"]] = card.find("span", "tp-rack-dek-tech")
+                        on_cards[card.attrs["data-folio-slug"]] = self._technical(card.attrs["data-folio-slug"])
                 for card in hub.find_all("article", "tp-bounty-card"):
                     slug = card.find("h3", "tp-bounty-title").find("a").attrs["href"].rstrip("/").rpartition("/")[2]
                     fronts[slug] = card.find("p", "tp-bounty-tech")
@@ -539,9 +547,9 @@ class HeadlineSurfaceTests(unittest.TestCase):
                 if slug not in HEADLINES:
                     continue
                 tech = slide.find("p", "tp-spotlight-tech")
-                for key in ("data-en", "data-es"):
+                for at, key in enumerate(("data-en", "data-es")):
                     compared += 1
-                    self.assertEqual(tech.attrs[key], on_cards[slug].attrs[key], f"{rel}: {slug}")
+                    self.assertEqual(tech.attrs[key], on_cards[slug][at], f"{rel}: {slug}")
                     if slug in fronts:
                         self.assertTrue(fronts[slug].attrs[key].endswith(" · " + tech.attrs[key]), f"{rel}: {slug}")
             self.assertGreaterEqual(compared, 6, rel)
@@ -710,7 +718,7 @@ class TechnicalTitleNotClippedBrowserTests(unittest.TestCase):
     ROUTES = (
         ("", ".tp-front-lead .tp-front-tech, .tp-front-item .tp-front-tech", ".tp-front-lead, .tp-front-item", 16),
     ) + tuple(
-        (hub, ".tp-rack-card .tp-rack-dek-tech", ".tp-rack-card", 6)
+        (hub, ".tp-rack-card .tp-rack-dek", ".tp-rack-card", 6)
         for hub in ("engineering/", "architecture/", "physics/", "math/", "bounties/", "toolchain/")
     )
 

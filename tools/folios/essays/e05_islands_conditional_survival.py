@@ -666,11 +666,12 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Begin with Don Page's two 1993 theorems (DERIVED mathematical physics). In Physical Review "
-                        "Letters 71, 1291 (1993), Page derived that if a bipartite Hilbert space of total dimension "
+                        "Begin with Don Page's two 1993 results (DERIVED mathematical physics). In Physical Review "
+                        "Letters 71, 1291 (1993), Page conjectured that if a bipartite Hilbert space of total dimension "
                         "m · n (with m ≤ n) sits in a Haar-random pure state, the average von Neumann entropy of "
                         "the smaller m-dimensional subsystem is S_Page(m, n) = Σ_{j=n+1}^{mn} (1 / j) − (m − 1) / (2n) "
-                        "nats. Four months later, in Physical Review Letters 71, 3743 (1993), he applied that "
+                        "nats; others proved the formula afterwards. Later that year, in Physical Review Letters 71, "
+                        "3743 (1993), he applied that "
                         "counting law to an evaporating black hole: if evaporation is globally unitary, radiation "
                         "entropy cannot climb Hawking's line k ln 2 past the halfway point where the black hole's "
                         "remaining coarse-grained dimension 2^(N−k) drops below the radiation's dimension 2^k. On "
@@ -681,11 +682,12 @@ ESSAY: dict = {
                         "1 / 2 = 0.500 nat Haar deficit at large N) and likewise hit 0 nats at k = 6."
                     ),
                     "es": (
-                        "Comencemos con los dos teoremas de Don Page de 1993 (física matemática DERIVADA). En "
-                        "Physical Review Letters 71, 1291 (1993), Page derivó que si un espacio de Hilbert "
+                        "Comencemos con los dos resultados de Don Page de 1993 (física matemática DERIVADA). En "
+                        "Physical Review Letters 71, 1291 (1993), Page conjeturó que si un espacio de Hilbert "
                         "bipartito de dimensión m · n (con m ≤ n) ocupa un estado puro aleatorio de Haar, la "
                         "entropía media de von Neumann del subsistema menor es S_Page(m, n) = Σ_{j=n+1}^{mn} "
-                        "(1 / j) − (m − 1) / (2n) nats. Cuatro meses después, en Physical Review Letters 71, 3743 "
+                        "(1 / j) − (m − 1) / (2n) nats; otros demostraron la fórmula después. Ese mismo año, en "
+                        "Physical Review Letters 71, 3743 "
                         "(1993), aplicó ese conteo a un agujero negro en evaporación: si la evolución global es "
                         "unitaria, la entropía de la radiación no puede seguir la recta de Hawking k ln 2 más allá "
                         "de la mitad, donde la dimensión restante 2^(N−k) cae por debajo de 2^k. En nuestro banco "

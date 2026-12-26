@@ -185,7 +185,7 @@ class BuiltPages(unittest.TestCase):
             self.assertIn('data-es="Ingeniería">Ingeniería</a>', es_html, path)
             self.assertIn('id="tp-lang-toggle" class="tp-tool-btn" type="button" aria-pressed="true" aria-label="EN — Read in English" title="English">EN</button>', es_html, path)
             if path.count("/") == 2 and path.split("/")[1] not in SPECIAL_FEATURES:  # folio-only interface parts
-                self.assertIn('data-es="Por qué importa">Por qué importa</span>', es_html, path)
+                self.assertIn('data-es="En palabras sencillas">En palabras sencillas</span>', es_html, path)
                 self.assertIn('data-es="I · Historia">I · Historia</a>', es_html, path)
                 if (es_file.parents[3] / "plates" / f"{es_file.parent.name}.jpg").is_file():  # A.15 has no plate (2026-11-28)
                     self.assertIn('data-es="Sobre esta ilustración">Sobre esta ilustración</summary>', es_html, path)

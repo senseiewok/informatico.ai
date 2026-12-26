@@ -39,17 +39,15 @@ _SCITE_RECORD = {
 }
 
 _DROPCAP = (
-    "On November 7, 1940, engineer Robert Scanlan's future textbook case unfolded over Puget "
-    'Sound as the first Tacoma Narrows Bridge deck twisted apart in steady autumn wind. '
-    'Four months after opening day, the span collapsed. '
-    'The suspended steel roadway rolled at about two tenths of a cycle per second in wind of '
-    'about nineteen meters per second before falling into the water. '
-    'Classrooms blamed forced resonance with wake eddies, yet shedding cycled about five '
-    'times faster than the twisting deck. '
-    'In 1971, Scanlan and John Tomko measured aerodynamic deck coefficients, and in 1991 '
-    'Yusuf Billah and Scanlan clarified how self-excited torsional flutter drove the failure. '
-    'This folio is an explanation, not a bridge, structural, or wind design method, and none '
-    'of its assumed model numbers may be used on a real bridge or structure.'
+    'On November 7, 1940, four months after opening day, the first Tacoma Narrows Bridge twisted apart over '
+    'Puget Sound. The wind was steady, about nineteen meters per second, and the suspended steel roadway rolled '
+    'back and forth about once every five seconds before falling into the water. Why would a steady wind make a '
+    "bridge twist harder and harder? Classrooms blamed forced resonance with the eddies shed in the deck's wake. "
+    'Yet those eddies cycled about five times faster than the twisting deck. In 1971, Robert Scanlan and John '
+    'Tomko measured how the air pushes on a moving deck, and in 1991 Yusuf Billah and Scanlan clarified what '
+    "drove the failure: the twisting was self-excited, with the deck's own motion drawing energy from the wind. "
+    'This folio is an explanation, not a bridge, structural, or wind design method, and none of its assumed '
+    'model numbers may be used on a real bridge or structure.'
 )
 
 _PLAIN_BRIDGE = (
@@ -243,28 +241,31 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
+    'why_it_matters': (
+        "Above a critical wind speed, a deck's twisting can grow until girders or hangers fail. Modern crossings "
+        'shape the deck or open a gap down its middle so that the wind feeds the twist less.'
+    ),
     'reading_time': '10 MIN READ',
     'word_count': '2,570 WORDS',
     'scite': dict(_SCITE_RECORD),
-    'act1_title': (
-        'Act I — From Tacoma Narrows to Twin-Box Girders & Proposed Virtual Sensing'
-    ),
+    'act1_title': 'Act I — The day Tacoma Narrows twisted apart',
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
-        'Scanlan and Tomko (1971, DOI 10.1061/JMCEA3.0001526; 1,027 citing publications in '
-        'Scite, checked 2026-12-19) measured flutter derivatives on wind-tunnel deck models. '
-        'Billah and Scanlan (1991, DOI 10.1119/1.16590) showed why forced resonance failed on '
-        'Tacoma Narrows: self-excited torsional flutter drove the span. Wind-tunnel studies on '
+        'Modern crossings are shaped to weaken that feedback. Some use streamlined box girders. Others open a gap '
+        'down the middle of the deck, and wind-tunnel studies of such twin-box decks suggest the slot may change the '
+        'timing of the air pressure on the deck. Watching a span several kilometers long is a separate problem, '
+        'because the sensors sit at separate points with long stretches between them.\n\nScanlan and Tomko (1971, DOI '
+        '10.1061/JMCEA3.0001526; 1,027 citing publications in Scite, checked 2026-12-19) measured flutter '
+        'derivatives on wind-tunnel deck models. Billah and Scanlan (1991, DOI 10.1119/1.16590) showed why forced '
+        'resonance failed on Tacoma Narrows: self-excited torsional flutter drove the span. Wind-tunnel studies on '
         'twin-box decks suggest a central slot may alter pressure phase (Yang et al. 2015, DOI '
-        '10.1061/(ASCE)BE.1943-5592.0000645). Monitoring kilometer-scale spans faces discrete '
-        'sensor spacing, as on Tsing Ma (Chan et al. 2006, DOI '
-        '10.1016/j.engstruct.2005.09.018). Raissi, Perdikaris, and Karniadakis (2019, DOI '
-        '10.1016/j.jcp.2018.10.045; 30,872 citing publications) added equation residuals to '
-        'network loss, tested on plates by Al-Adly and Kripakaran (2024, DOI '
-        '10.1017/dce.2024.4). Whether sparse gauges could estimate weld stress on a bridge is '
-        'not yet verified; CSI 05 12 00 and AASHTO Load and Resistance Factor Design (LRFD) '
-        'name scope only.'
+        '10.1061/(ASCE)BE.1943-5592.0000645). Monitoring kilometer-scale spans faces discrete sensor spacing, as on '
+        'Tsing Ma (Chan et al. 2006, DOI 10.1016/j.engstruct.2005.09.018). Raissi, Perdikaris, and Karniadakis '
+        '(2019, DOI 10.1016/j.jcp.2018.10.045; 30,872 citing publications) added equation residuals to network loss, '
+        'tested on plates by Al-Adly and Kripakaran (2024, DOI 10.1017/dce.2024.4). Whether sparse gauges could '
+        'estimate weld stress on a bridge is not yet verified; CSI 05 12 00 and AASHTO Load and Resistance Factor '
+        'Design (LRFD) name scope only.'
     ),
     'act1_stakes': (
         'Static wind rules treat gusts as steady drag and miss how a flexing girder may alter '
@@ -276,10 +277,7 @@ LONGFORM_DATA = {
         'physics-guided models might help focus inspection under stated assumptions, though '
         'that untested aim is not verified.'
     ),
-    'pullquote': (
-        '"When aerodynamic torsional derivative A_2*(K) crosses from negative to positive, wind '
-        'stops resisting deck twist and feeds energy into each oscillation cycle."'
-    ),
+    'pullquote': "Above a critical wind speed, the wind stops resisting the deck's twist and feeds energy into every swing.",
     'chronology': [
         (
             '1940',
@@ -544,6 +542,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — El día que el Tacoma Narrows se retorció hasta caer',
     'title_es': (
         'Flameo Aeroelástico de Puentes Colgantes de Gran Claro, Derivadas de Scanlan y '
         'Gemelos Digitales PINN'
@@ -554,9 +553,8 @@ ES_TRANSLATION = {
         'monitoreo.'
     ),
     'why_es': (
-        'Sacar la palma por la ventanilla del auto e inclinarla hace que el viento tuerza más '
-        'la muñeca; un doble cajón ranurado puede atenuar ese giro. La analogía termina en el '
-        'apoyo: el brazo gira en un hombro, mientras los cables acoplan flexión y torsión.'
+        'Por encima de una velocidad crítica del viento, la torsión del tablero puede crecer hasta que fallen las vigas o las péndolas. Los cruces modernos perfilan el tablero o le abren una ranura central para que el viento alimente '
+        'menos ese giro.'
     ),
     'plain_es': (
         'Un puente colgante actúa menos como calzada fija y más como un ala sujeta sobre el '
@@ -587,30 +585,31 @@ ES_TRANSLATION = {
         'y 1.42 % son textos fijos ilustrativos no calculados.'
     ),
     'act1_dropcap_es': (
-        'El 7 de noviembre de 1940, sobre Puget Sound, el tablero del primer puente de Tacoma '
-        'Narrows se retorció hasta caer bajo viento otoñal constante, cuatro meses después de '
-        'abrir. La calzada colgante de acero osciló cerca de dos décimas de ciclo por segundo '
-        'con viento de unos diecinueve metros por segundo antes de desplomarse al agua. Muchas '
-        'aulas culparon a una resonancia forzada con los remolinos de la estela, aunque ese '
-        'desprendimiento ocurría cinco veces más rápido que el giro del puente. En 1971, Robert '
-        'Scanlan y John Tomko midieron coeficientes aerodinámicos de tableros, y en 1991 Yusuf '
-        'Billah y Scanlan aclararon cómo el flameo torsional autoexcitado impulsó la falla. '
-        'Este folio es una explicación, no un método de diseño estructural, eólico ni de '
-        'puentes, y ninguno de sus números supuestos puede usarse en un puente o estructura '
-        'real.'
+        'El 7 de noviembre de 1940, cuatro meses después de abrir, el primer puente de Tacoma Narrows se retorció '
+        'hasta romperse sobre Puget Sound. El viento era constante, de unos diecinueve metros por segundo, y la '
+        'calzada colgante de acero giraba de un lado a otro más o menos una vez cada cinco segundos antes de caer al '
+        'agua. ¿Por qué un viento constante haría que un puente se torciera cada vez más? En las aulas se culpó a una '
+        'resonancia forzada con los remolinos que se desprenden en la estela del tablero. Pero esos remolinos se '
+        'sucedían unas cinco veces más rápido que el giro del tablero. En 1971, Robert Scanlan y John Tomko midieron '
+        'cómo empuja el aire sobre un tablero en movimiento, y en 1991 Yusuf Billah y Scanlan aclararon qué impulsó '
+        'la falla: la torsión era autoexcitada, y el propio movimiento del tablero tomaba energía del viento. Este '
+        'folio es una explicación, no un método de diseño estructural, eólico ni de puentes, y ninguno de sus '
+        'números supuestos puede usarse en un puente o estructura real.'
     ),
     'act1_body_es': (
-        'Scanlan y Tomko (1971, DOI 10.1061/JMCEA3.0001526; 1,027 citas en Scite al 2026-12-19) '
-        'midieron derivadas de flameo en túnel de viento, y Billah y Scanlan (1991, DOI '
-        '10.1119/1.16590) explicaron el flameo torsional autoexcitado de Tacoma Narrows. En '
-        'doble cajón, una ranura central puede alterar la fase de presiones (Yang et al. 2015, '
-        'DOI 10.1061/(ASCE)BE.1943-5592.0000645). En claros kilométricos los sensores son '
-        'discretos, como en Tsing Ma (Chan et al. 2006, DOI 10.1016/j.engstruct.2005.09.018). '
-        'Raissi, Perdikaris y Karniadakis (2019, DOI 10.1016/j.jcp.2018.10.045; 30,872 citas) '
-        'sumaron residuos físicos a la pérdida neuronal, enfoque probado en placas por Al-Adly '
-        'y Kripakaran (2024, DOI 10.1017/dce.2024.4). No se ha comprobado si pocos sensores '
-        'estiman esfuerzos en soldaduras de puentes; CSI 05 12 00 y AASHTO LRFD solo nombran el '
-        'ámbito.'
+        'Los cruces modernos se diseñan para debilitar esa retroalimentación. Algunos usan cajones de perfil '
+        'aerodinámico. Otros abren una ranura a lo largo del centro del tablero, y los estudios en túnel de viento '
+        'de esos tableros de doble cajón sugieren que la ranura puede cambiar el momento en que la presión del aire '
+        'actúa sobre el tablero. Vigilar un claro de varios kilómetros es otro problema, porque los sensores están '
+        'en puntos separados, con tramos largos entre uno y otro.\n\nScanlan y Tomko (1971, DOI '
+        '10.1061/JMCEA3.0001526; 1,027 citas en Scite al 2026-12-19) midieron derivadas de flameo en túnel de '
+        'viento, y Billah y Scanlan (1991, DOI 10.1119/1.16590) explicaron el flameo torsional autoexcitado de '
+        'Tacoma Narrows. En doble cajón, una ranura central puede alterar la fase de presiones (Yang et al. 2015, '
+        'DOI 10.1061/(ASCE)BE.1943-5592.0000645). En claros kilométricos los sensores son discretos, como en Tsing '
+        'Ma (Chan et al. 2006, DOI 10.1016/j.engstruct.2005.09.018). Raissi, Perdikaris y Karniadakis (2019, DOI '
+        '10.1016/j.jcp.2018.10.045; 30,872 citas) sumaron residuos físicos a la pérdida neuronal, enfoque probado en '
+        'placas por Al-Adly y Kripakaran (2024, DOI 10.1017/dce.2024.4). No se ha comprobado si pocos sensores '
+        'estiman esfuerzos en soldaduras de puentes; CSI 05 12 00 y AASHTO LRFD solo nombran el ámbito.'
     ),
     'act1_stakes_es': (
         'Las reglas estáticas tratan las ráfagas como arrastre fijo y omiten cómo una viga '
@@ -623,9 +622,8 @@ ES_TRANSLATION = {
         'explícitos, objetivo aún no probado.'
     ),
     'pullquote_es': (
-        '"Cuando la derivada torsional aerodinámica A_2*(K) pasa de negativa a positiva, el '
-        'viento deja de resistir el giro del tablero e inyecta energía en cada ciclo de '
-        'oscilación."'
+        'Por encima de una velocidad crítica, el viento deja de frenar el giro del tablero y le mete energía en cada '
+        'oscilación.'
     ),
     'act2_analogy_es': (
         'Saca la palma plana por la ventanilla de un auto bajo flujo constante. Si inclinas '

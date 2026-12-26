@@ -227,7 +227,7 @@ PAGE: dict = {
         ("Pound, R. V., & Rebka, G. A. (1960). Apparent weight of photons. Physical Review Letters, 4(7), 337–341.", "10.1103/PhysRevLett.4.337"),
         ("Margalit, Y., et al. (2015). A self-interfering clock as a \"which path\" witness. Science, 349(6253), 1205–1208.", "10.1126/science.aac6498"),
         ("Paczos, J., Foo, J., & Zych, M. (2025). Witnessing mass-energy equivalence with trapped atom interferometers. Quantum, 9, 1827.", "10.22331/q-2025-08-08-1827"),
-        ("Sorci, M., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. (2026). Quantum signatures of proper time in optical ion clocks. Physical Review Letters, 136, 163602.", "10.1103/qhj9-pc2b"),
+        ("Sorci, G., Foo, J., Leibfried, D., Sanner, C., & Pikovski, I. (2026). Quantum signatures of proper time in optical ion clocks. Physical Review Letters, 136, 163602.", "10.1103/qhj9-pc2b"),
         ("Giacomini, F., Castro-Ruiz, E., & Brukner, Č. (2019). Quantum mechanics and the covariance of physical laws in quantum reference frames. Nature Communications, 10, 494.", "10.1038/s41467-018-08155-0"),
     ],
 }

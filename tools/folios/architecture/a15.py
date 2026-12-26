@@ -190,7 +190,7 @@ LONGFORM_DATA = {
         'Cable roofs and courtyard canopies carry only pull, so an engineer could not draw their shape first and check forces later. '
         'Under stated assumptions, fixing each cable\'s pull per meter turns that coupled puzzle into one direct linear solve.'
     ),
-    'act1_title': 'Act I — A Net Has No Shape Until You Choose Its Forces',
+    'act1_title': 'Act I — A net with no shape of its own',
     'act1_dropcap': (
         'Hang a fishing net by its edges and gravity pulls it into a soft bowl; pull those edges harder and the bowl flattens. '
         'A tension net has no fixed shape of its own. '
@@ -385,6 +385,7 @@ ES_TRANSLATION = {
         'una red tensada en un sistema lineal, resuelto en una red modelo cuadrada de 30 m '
         '(10 × 10 celdas con 10 kN/m de densidad de fuerza y 0.30 kN/m² de carga) cuyo centro baja 1.974 m con todas las barras a tensión.'
     ),
+    'act1_title_es': 'Acto I — Una red sin forma propia',
     'why_es': (
         'Las cubiertas de cables solo trabajan a tensión, así que no se puede dibujar primero su forma y revisar las fuerzas después. '
         'Fijar el jalón por metro de cada cable convierte ese problema geométrico acoplado en un solo sistema lineal directo.'

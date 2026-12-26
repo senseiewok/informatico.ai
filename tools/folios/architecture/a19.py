@@ -275,7 +275,7 @@ LONGFORM_DATA = {
         'Like the load-limiting torsion bar inside a car seatbelt, a woven bamboo-and-pin joint yields a few '
         'milliradians early to dissipate a wind gust before a rigid bolt splits the hollow culm wall lengthwise.'
     ),
-    'act1_title': 'Act I — Hollow Stalks, Woven Bindings, and Why Stiffer Hardware Can Snap a Frame',
+    'act1_title': 'Act I — Why hollow bamboo fails at its joints',
     'act1_dropcap': (
         'In 2019, Chaokun Hong and colleagues surveyed centuries of raw bamboo joinery alongside modern steel '
         'connectors, asking why a round hollow stalk resists heavy loads yet fails so easily at its joints. Along '
@@ -384,7 +384,7 @@ LONGFORM_DATA = {
     ),
     'act2_plain_primer': (
         'Two sliders drive the technical observatory below. Peak Wind Gust Speed sets the lateral storm squall '
-        'pushing against the eave, from a brisk 15 m/s breeze up to a severe 55 m/s gust. Joint Yield Moment sets '
+        'pushing against the eave, from a strong 15 m/s wind up to a severe 55 m/s gust. Joint Yield Moment sets '
         'the turning effort where each woven lashing and pin fuse begins to slip, from a loose 0.50 kN·m binding up '
         'to a rigid 2.40 kN·m bolt. Watch the second readout compare peak joint moment against the assumed 1.60 kN·m '
         'culm-splitting ceiling, while the third readout tracks frame drift against the 50.00 mrad sway limit.'
@@ -416,8 +416,7 @@ LONGFORM_DATA = {
         'with assumed rotational stiffness K_f = 25.0 kN·m/rad, and the knee-brace connection with initial '
         'rotational stiffness K_j = 120.0 kN·m/rad, yield moment M_y, and post-yield kinematic hardening ratio '
         'α_h = 0.06. Below the yield rotation θ_y = M_y / K_j, both paths remain elastic, so bay drift is '
-        'θ = M_corner / (K_f + K_j) and the joint carries 120 / 145 = 82.8% of the corner moment. At a moderate '
-        '25 m/s breeze (M_corner = 0.744 kN·m), a woven joint with M_y = 1.15 kN·m stays elastic at θ = 5.13 mrad '
+        'θ = M_corner / (K_f + K_j) and the joint carries 120 / 145 = 82.8% of the corner moment. In a 25 m/s gust (90 km/h; M_corner = 0.744 kN·m), well below the storm cases, a woven joint with M_y = 1.15 kN·m stays elastic at θ = 5.13 mrad '
         '(13.3 mm sway) and M_j = 0.616 kN·m.'
         '\n\n'
         'Once M_corner exceeds (K_f + K_j) θ_y, a ductile joint with M_y < M_split = 1.60 kN·m enters its '
@@ -623,6 +622,7 @@ ES_TRANSLATION = {
         'cómo los amarres tejidos y pasadores esbeltos fluyen debajo del umbral de rajadura de una caña hueca de '
         'bambú ante ráfagas, revisada por dos métodos mientras la aeroelasticidad 3D y la humedad quedan abiertas.'
     ),
+    'act1_title_es': 'Acto I — Por qué el bambú hueco falla en sus uniones',
     'why_es': (
         'Como el limitador de carga de un cinturón de seguridad, una junta tejida cede unos milirradianes a tiempo '
         'para disipar la ráfaga antes de que un herraje rígido raje a lo largo la pared hueca del bambú.'
@@ -724,7 +724,7 @@ ES_TRANSLATION = {
     ),
     'act2_plain_primer_es': (
         'Dos deslizadores gobiernan el panel técnico inferior. Ráfaga Máxima de Viento ajusta el empuje lateral '
-        'sobre el alero, desde una brisa fresca de 15 m/s hasta una tormenta severa de 55 m/s. Momento de Fluencia '
+        'sobre el alero, desde un viento fuerte de 15 m/s hasta una tormenta severa de 55 m/s. Momento de Fluencia '
         'ajusta el giro donde cada amarre tejido y pasador empieza a ceder, desde un atado suelto de 0.50 kN·m '
         'hasta un perno rígido de 2.40 kN·m. Observa en la segunda lectura cómo se compara el momento de la junta '
         'contra el tope supuesto de rajadura de 1.60 kN·m, y en la tercera cómo responde el giro frente a 50.00 mrad.'
@@ -745,8 +745,7 @@ ES_TRANSLATION = {
         'rotacional supuesta K_f = 25.0 kN·m/rad, y la junta del tornapunta con rigidez inicial K_j = 120.0 '
         'kN·m/rad, momento de fluencia M_y y razón de endurecimiento cinemático posfluencia α_h = 0.06. Debajo del '
         'giro de fluencia θ_y = M_y / K_j, ambas ramas siguen elásticas, así que la deriva vale '
-        'θ = M_corner / (K_f + K_j) y la junta toma 120 / 145 = 82.8% del momento de esquina. Con una brisa '
-        'moderada de 25 m/s (M_corner = 0.744 kN·m), una junta tejida con M_y = 1.15 kN·m permanece elástica en '
+        'θ = M_corner / (K_f + K_j) y la junta toma 120 / 145 = 82.8% del momento de esquina. Con una ráfaga de 25 m/s (90 km/h; M_corner = 0.744 kN·m), muy por debajo de los casos de tormenta, una junta tejida con M_y = 1.15 kN·m permanece elástica en '
         'θ = 5.13 mrad (13.3 mm de desplazamiento) y M_j = 0.616 kN·m.'
         '\n\n'
         'Cuando M_corner rebasa (K_f + K_j) θ_y, una unión dúctil con M_y < M_split = 1.60 kN·m entra en su meseta '

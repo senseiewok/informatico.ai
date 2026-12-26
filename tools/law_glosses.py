@@ -230,8 +230,8 @@ LAW_GLOSSES: dict[str, dict[str, str]] = {
         "es": "el cálculo de entropía acota cuán cerca queda un conjunto de duplicación pequeña de un subgrupo, junto a deducción ecuacional automatizada sobre millones de pares de magmas",
     },
     "m05": {
-        "en": "deductive closure with algebraic rules searches geometric constructions while a vanishing Cayley–Menger determinant checks whether five distances embed in three-dimensional space",
-        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras el determinante de Cayley–Menger verifica si cinco distancias encajan en tres dimensiones",
+        "en": "deductive closure with algebraic rules searches geometric constructions while the Cayley–Menger determinant of five points must come out as zero if all their distances are to fit in three-dimensional space",
+        "es": "el cierre deductivo con reglas algebraicas busca construcciones geométricas mientras que el determinante de Cayley–Menger de cinco puntos debe dar cero para que todas sus distancias quepan en el espacio tridimensional",
     },
     "m06": {
         "en": "fine-grained reductions link sub-cubic shortest-path algorithms to 3SUM hardness, paired with step-level process reward models that score intermediate reasoning",

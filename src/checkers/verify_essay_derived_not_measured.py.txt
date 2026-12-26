@@ -411,8 +411,8 @@ DEFAULT_EPISTEMIC_BENCHMARK: dict = {
             "label": "BOUND",
             "row_ids": ["T06-DONADI2021"],
             "parent_id": None,
-            "en": "Underground germanium counting in 2021 observed 0 excess X-ray bursts, setting a lower bound on R0 that rules out parameter-free collapse.",
-            "es": "El conteo subterráneo en germanio en 2021 observó 0 ráfagas de rayos X en exceso, fijando una cota inferior sobre R0 que descarta el colapso sin parámetros.",
+            "en": "Underground germanium counting reported in 2021 observed 0 excess X-ray bursts, setting a lower bound on R0 that rules out parameter-free collapse.",
+            "es": "El conteo subterráneo en germanio reportado en 2021 observó 0 ráfagas de rayos X en exceso, fijando una cota inferior sobre R0 que descarta el colapso sin parámetros.",
         },
         {
             "id": "CLM-05-XENONNT-YOUNG",

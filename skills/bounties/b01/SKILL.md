@@ -10,7 +10,7 @@ compatibility: Claude Code, GitHub Copilot, Cursor, Google Antigravity, OpenAI C
 - **Bounty Folio**: `B.01` (`BOUNTY-M1` · `REV 1.3`, Redated `2026-11-15`)
 - **Canonical URL**: https://informatico.ai/bounties/b01/ (Spanish: https://informatico.ai/es-mx/bounties/b01/)
 - **Prize / Challenge**: GRAND CHALLENGE B.01 (M-1) · ERDŐS #30 (OPEN) · AIMO ARCHIVED
-- **Official Registry**: [Erdős Problems Registry (#30 / #155 — Open)](https://www.erdosproblems.com/30)
+- **Official Registry**: [Erdős Problems Registry (#30 — Open)](https://www.erdosproblems.com/30)
 - **Governing Equation**: `∀ i ≤ j, k ≤ l: a_i + a_j = a_k + a_l ⇒ (i,j) = (k,l) · |A ∩ [1,N]| < √N + N^(1/4) + 1`
 - **Proof harness (computes the reference results; supports --planted-defect)**: `python bounties/bounty_m1_erdos_sidon_lean4.py`
 - **Primary Scite Anchor DOI**: https://doi.org/10.1112/jlms/s1-16.4.212 (Scite Report: https://scite.ai/reports/10.1112/jlms/s1-16.4.212)

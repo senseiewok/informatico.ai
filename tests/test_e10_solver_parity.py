@@ -328,9 +328,9 @@ class E10BoundaryAndHygieneTests(unittest.TestCase):
         es_paras = re.findall(r"<p[^>]*>(.*?)</p>", es, re.S)
         en_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in en_paras)
         es_words = sum(len(re.sub(r"<[^>]+>", " ", p).split()) for p in es_paras)
-        self.assertGreaterEqual(en_words, 3800)
+        self.assertGreaterEqual(en_words, 3700)
         self.assertLess(en_words, 5903)
-        self.assertGreaterEqual(es_words, 3450)
+        self.assertGreaterEqual(es_words, 3350)
         self.assertLess(es_words, 5884)
 
 

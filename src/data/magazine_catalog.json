@@ -1536,7 +1536,7 @@
           "Stage 1 (Biot–Willis 3D Effective Stress, Continuing E.05): Whereas Terzaghi's 1D soil limit treats solid grains as incompressible (α → 1), stiff porous sandstone with drained bulk modulus K_d = 12.0 GPa and solid mineral grain modulus K_s = 36.0 GPa carries part of the hydrostatic stress in its grain skeleton, yielding α = 1 − K_d / K_s = 0.667 (Biot 1941, DOI 10.1063/1.1712886; Biot & Willis 1957, DOI 10.1115/1.4011606).",
           "Stage 2 (Skempton Undrained Pore-Pressure Response B): Under compression-positive geomechanics (Δp_u = +B Δσ_mean), Skempton (1954, DOI 10.1680/geot.1954.4.4.143) and Rice & Cleary (1976, DOI 10.1029/RG014i002p00227) write B = (1/K_d − 1/K_s) / [1/K_d − 1/K_s + φ(1/K_f − 1/K_s)]. For φ = 0.20 and brine bulk modulus K_f = 2.2 GPa, B = 0.394; replacing brine with compressible supercritical CO2 (K_f = 0.20 GPa) lowers B to 0.053 in the folio model.",
           "Stage 3 (Mohr–Coulomb Fault Slip Margin & Stress-Regime Contrast): On a cohesionless fault dipping 60° (fault-plane angle β = 30° from vertical σ_v, normal 30° from σ_h; σ_v = 50.0 MPa, hydrostatic p_0 = 20.0 MPa, μ_f = 0.60, α_fault = 1.0, and uncoupled total stress σ_h = k_0 σ_v), a sedimentary stress ratio k_0 = 0.72 gives σ_n = 39.50 MPa, τ = 6.062 MPa, and Δp_crit = 9.40 MPa; at Δp_inj = 4.5 MPa, slip tendency τ/σ'_n = 0.404 stays below 0.60. In a critically stressed crystalline basement (k_0 = 0.60), Δp_crit drops to 0.57 MPa and Δp_inj = 4.5 MPa raises τ/σ'_n to 0.825 (> 0.60).",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in stiff porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and compressible supercritical CO2 lowers undrained B while keeping overpressure moderate (Vilarrasa & Carrera 2015, DOI 10.1073/pnas.1413284112), fault slip tendency remains below μ_f; this hypothesis is falsified in any site where pore pressure reaches critically stressed basement faults (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), drives σ'_n ≤ 0, or where coupled poroelastic stress transfer pushes |τ|/σ'_n ≥ μ_f."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in stiff porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and overpressure stays moderate, fault slip tendency remains below μ_f. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) argue that CO2 dissolution and brine flow across the caprock help reduce overpressure; the lower undrained B of supercritical CO2 is a result of this page's model, not of their abstract. This hypothesis is falsified in any site where pore pressure reaches critically stressed basement faults (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), drives σ'_n ≤ 0, or where coupled poroelastic stress transfer pushes |τ|/σ'_n ≥ μ_f."
         ],
         "readouts": [
           {
@@ -1564,7 +1564,7 @@
         },
         "sidenote_1": {
           "kicker": "SIDENOTE E.13-A · OPEN SCIENTIFIC DEBATE · SEDIMENTARY RESERVOIRS VS. BASEMENT FAULTS",
-          "body": "Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) warned that large-scale geologic carbon dioxide injection into brittle continental-interior rocks carries a substantial probability of triggering small-to-moderate earthquakes that could threaten caprock seal integrity. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) countered that soft sedimentary basins are less critically stressed than crystalline basement, while brine displacement and dissolution limit overpressure. Ellsworth (2013, DOI 10.1126/science.1225942) documented how deep wastewater injection near basement faults drove midcontinent seismicity, showing why basal fault proximity governs operational risk."
+          "body": "Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) warned that large-scale geologic carbon dioxide injection into brittle continental-interior rocks carries a substantial probability of triggering small-to-moderate earthquakes that could threaten caprock seal integrity. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) countered that sedimentary formations, softer than the crystalline basement, are rarely critically stressed, while CO2 dissolution and brine flow across the caprock reduce overpressure. Ellsworth (2013, DOI 10.1126/science.1225942) documented how deep wastewater injection near basement faults drove midcontinent seismicity, showing why basal fault proximity governs operational risk."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE E.13-B · MATRIX α, FAULT α_fault & UNCOUPLED TOTAL-STRESS CAVEAT",
@@ -1655,7 +1655,7 @@
           "Stage 1 (van Genuchten–Mualem Water Retention, Continuing E.05): Above the water table (ψ = u_a − u_w ≥ 0 kPa), van Genuchten (1980, DOI 10.2136/sssaj1980.03615995004400050002x) sets S_e(ψ) = [1 + (α_vG ψ)^n]^(−m) with m = 1 − 1/n (n > 1), and Mualem (1976, DOI 10.1029/WR012i003p00513) gives K_r(S_e) = S_e^(1/2) [1 − (1 − S_e^(1/m))^m]^2. In silty loam (α_vG = 0.02 kPa^−1, n = 1.60, m = 0.375) at ψ = 24.0 kPa, S_e = 0.904 and K_r = 0.1662.",
           "Stage 2 (Lu–Godt–Wu Suction Stress σ^s & Pore-Exponent Split): Lu, Godt & Wu (2010, DOI 10.1029/2009WR008646) write σ' = (σ − u_a) − σ^s with closed-form σ^s(ψ) = −S_e(ψ) ψ ≤ 0 (compression-positive). For silty loam (1 < n ≤ 2), |σ^s| grows monotonically (−21.69 kPa at ψ = 24.0 kPa; −65.34 kPa at ψ = 120.0 kPa). For clean sand (n = 2.68 > 2, α_vG = 0.145 kPa^−1), |σ^s| peaks at ψ_peak = 7.964 kPa (−4.52 kPa) and drops to −2.08 kPa at ψ = 40.0 kPa (fixed offline reference).",
           "Stage 3 (Infinite-Slope Wetting Collapse While Still Unsaturated): Under Lu & Godt (2008, DOI 10.1029/2008WR006976) with steady uniform suction at z = 2.0 m, γ = 19.0 kN/m^3, c' = 2.0 kPa, and φ' = 28.0°, a silty-loam slope at β = 34.0° (> φ') gives FS = 1.557 at ψ = 24.0 kPa, drops below 1.0 near ψ = 3.27 kPa, reaches FS = 0.962 at ψ = 2.0 kPa, and hits FS = 0.902 at ψ = 0 kPa (not for real slopes).",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes with β > φ', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores (Iverson 2000, DOI 10.1029/2000WR900090), hysteresis, or root cohesion governs field failure."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow unsaturated hillslopes with β > φ', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c' = 0, φ' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores, hysteresis, or root cohesion governs field failure; it also omits the transient rain infiltration treated by Iverson (2000, DOI 10.1029/2000WR900090)."
         ],
         "readouts": [
           {
@@ -1772,7 +1772,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (From Griffith LEFM to Hillerborg's Fictitious Crack Zone): Griffith (1921, DOI 10.1098/rsta.1921.0006) showed that a sharp crack in a brittle solid grows when stored elastic energy release matches surface energy, scaling nominal strength as D^(−1/2). Concrete is not ideally brittle: ahead of a visible notch, microcracking and aggregate bridging form a finite Fracture Process Zone (FPZ). Hillerborg, Modéer, and Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modeled this softening zone via tensile strength f'_t, initial fracture energy G_f, and characteristic length l_ch = E' G_f / (f'_t)^2 (424.5 mm at E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m).",
+          "Stage 1 (From Griffith LEFM to Hillerborg's Fictitious Crack Zone): Griffith (1921, DOI 10.1098/rsta.1921.0006) showed that a sharp crack in a brittle solid grows when stored elastic energy release matches surface energy, scaling nominal strength as D^(−1/2). Concrete is not ideally brittle: ahead of a visible notch, microcracking and aggregate bridging form a finite Fracture Process Zone (FPZ). Hillerborg, Modéer, and Petersson (1976, DOI 10.1016/0008-8846(76)90007-7) modeled this softening zone via tensile strength f'_t, the total fracture energy G_F, and a characteristic length E' G_F / (f'_t)^2. This page puts the smaller initial energy G_f into the same formula, l_ch = E' G_f / (f'_t)^2, which gives 424.5 mm at E' = 34.0 GPa, f'_t = 3.20 MPa, G_f = 127.84 N/m.",
           "Stage 2 (Bažant Type II Size Effect Law & Brittleness Number β_B): For geometrically similar notched members (notch ratio α_0 = a_0 / D > 0), Bažant (1984, DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) matched plastic yield at small D against LEFM at large D via σ_N(D) = B f'_t / √(1 + β_B), with brittleness number β_B = D / D_0. Using illustrative calibration B f'_t = 4.20 MPa and D_0 = 220.0 mm, a 100 mm laboratory beam reaches σ_N = 3.482 MPa (82.9% of B f'_t, β_B = 0.455), while a 400 mm beam drops to 2.502 MPa (59.6%, β_B = 1.818) and log–log slope s = −β_B / [2(1 + β_B)] steepens from −0.156 to −0.323.",
           "Stage 3 (Bažant–Kazemi Regression for G_f and Process-Zone Length c_f): Bažant and Kazemi (1990, DOI 10.1007/BF00047063) inverted the size-effect curve into a linear relation Y = 1 / σ_N^2 = C D + A, where G_f = (B f'_t)^2 D_0 g(α_0) / E' and effective FPZ length c_f = D_0 g(α_0) / g'(α_0). With LEFM geometry factors g(α_0) = 1.12 and g'(α_0) = 3.80 at D_0 = 220.0 mm, the model yields G_f = 127.84 N/m and c_f = 64.84 mm. Doubling D_0 to 440.0 mm (a tougher aggregate mix at fixed B f'_t) raises G_f to 255.68 N/m, c_f to 129.68 mm, and 400 mm beam nominal strength to 3.040 MPa.",
           "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in geometrically similar notched concrete beams without distributed shear reinforcement, nominal failure stress declines along σ_N = B f'_t (1 + D / D_0)^(−1/2) toward Griffith D^(−1/2) scaling as structural depth grows; at D = 2000 mm (D_0 = 220 mm, β_B = 9.091), modeled σ_N falls to 1.322 MPa (31.5%, slope −0.450), whereas ignoring (1 + D / D_0) overpredicts capacity by 3.177× at 4.20 MPa. This Type II hypothesis is falsified in unnotched Type I beams governed by Weibull boundary-layer strength (Bažant & Yu 2009, DOI 10.1061/(ASCE)0733-9399(2009)135:2(78)), in heavily stirrup-confined or steel-fiber members that arrest localization, or where aggregate size d_a is comparable to D."
@@ -1798,7 +1798,7 @@
         "spec_plate": {
           "division": "CONCRETE FRACTURE / CSI 03 30 00 (FILING LABEL · DESIGN STUDY)",
           "title": "Bažant Type II Notched Concrete Fracture & Brittleness Scaling Screening Envelope",
-          "body": "Illustrative closed-form fracture-scaling study, not a structural code check (ACI 318 / fib Model Code) or member design: tracks Type II geometrically similar notched specimens (notch ratio α_0 > 0, LEFM shape factors g(α_0) = 1.12 and g'(α_0) = 3.80, E' = 34.0 GPa, B f'_t = 4.20 MPa, f'_t = 3.20 MPa). Holding B f'_t, E', g(α_0), and g'(α_0) constant while sweeping transitional size D_0 scales initial fracture energy G_f, process-zone length c_f, and Hillerborg l_ch linearly with D_0, comparing tougher versus more brittle mixes at constant small-scale plastic strength. Unnotched Type I members, stirrup reinforcement, and full-scale testing fall outside this reduced 2-slider curve.",
+          "body": "Illustrative closed-form fracture-scaling study, not a structural code check (ACI 318 / fib Model Code) or member design: tracks Type II geometrically similar notched specimens (notch ratio α_0 > 0, LEFM shape factors g(α_0) = 1.12 and g'(α_0) = 3.80, E' = 34.0 GPa, B f'_t = 4.20 MPa, f'_t = 3.20 MPa). Holding B f'_t, E', g(α_0), and g'(α_0) constant while sweeping transitional size D_0 scales initial fracture energy G_f, process-zone length c_f, and the characteristic length l_ch linearly with D_0, comparing tougher versus more brittle mixes at constant small-scale plastic strength. Unnotched Type I members, stirrup reinforcement, and full-scale testing fall outside this reduced 2-slider curve.",
           "meta": "Primary anchors: Griffith 1921 (DOI 10.1098/rsta.1921.0006) · Hillerborg et al. 1976 (DOI 10.1016/0008-8846(76)90007-7) · Bažant 1984 (DOI 10.1061/(ASCE)0733-9399(1984)110:4(518)) · Bažant & Kazemi 1990 (DOI 10.1007/BF00047063) · Model values, not laboratory test data"
         },
         "sidenote_1": {
@@ -1816,7 +1816,7 @@
           "rules": [
             "Enforce strictly positive finite parameters D, D_0, B*f_t, E', f_t, g(alpha_0), and g'(alpha_0) inside geometrically similar notched Type II members (alpha_0 = a_0 / D > 0).",
             "Compute nominal strength via Bazant Type II Size Effect Law sigma_N = B*f_t / sqrt(1 + D/D_0) with brittleness number beta_B = D / D_0 and log-log slope s = -beta_B / (2*(1 + beta_B)), avoiding scale-invariant plastic extrapolation.",
-            "Check unit identity (MPa^2 * mm / GPa = N/m) when evaluating initial Mode I fracture energy G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', effective FPZ length c_f = D_0 * g(alpha_0) / g'(alpha_0), and Hillerborg characteristic length l_ch = E' * G_f / f_t^2 (mm).",
+            "Check unit identity (MPa^2 * mm / GPa = N/m) when evaluating initial Mode I fracture energy G_f = (B*f_t)^2 * D_0 * g(alpha_0) / E', effective FPZ length c_f = D_0 * g(alpha_0) / g'(alpha_0), and the characteristic length l_ch = E' * G_f / f_t^2 (mm), which is Hillerborg's formula evaluated with the initial energy G_f in place of his total fracture energy G_F.",
             "Frame Type II size-effect scaling as a Tier T1-T2 structural screening hypothesis that stops at unnotched Type I beams, stirrup-confined or fiber-reinforced shear members, and code design checks."
           ]
         },
@@ -1893,7 +1893,7 @@
           "Stage 1 (Shields Incipient Motion & Logarithmic Critical Velocity V_c): Forensic analysis of 503 United States bridge failures from 1989 to 2000 by Wardhana and Hadipriono (2003, DOI 10.1061/(ASCE)0887-3828(2003)17:3(144)) attributed 266 failures (52.88%) to hydraulic flood, scour, and debris forces. Under Shields incipient-motion mechanics (documented by Buffington 1999, DOI 10.1061/(ASCE)0733-9429(1999)125:4(376)) and Melville (1997, DOI 10.1061/(ASCE)0733-9429(1997)123:2(125)), cohesionless quartz grains (specific gravity s = 2.65, d_50 = 2.00 mm, θ_c = 0.045) reach critical shear velocity u_*c = √(θ_c (s − 1) g d_50) = 0.03817 m/s and depth-averaged threshold velocity V_c = 5.75 u_*c log_10(5.53 y_1 / d_50) = 0.860 m/s at approach depth y_1 = 3.00 m.",
           "Stage 2 (Sheppard–Melville Equilibrium Scour vs. Froude-Only HEC-18 CSU): Sheppard, Melville, and Demir (2014, DOI 10.1061/(ASCE)HY.1943-7900.0000800) evaluated 23 pier-scour formulas across 569 laboratory and 928 field records (filtered to 441 laboratory and 791 field datasets), merging clear-water factors into y_s,SM = 2.5 a* f_1 f_2 f_3 with f_1 = tanh((y_1 / a*)^0.4), f_2 = max(0, 1 − 1.2 [ln(V_1 / V_c)]^2), and f_3 = (a* / d_50) / [0.4 (a* / d_50)^1.2 + 10.6 (a* / d_50)^(−0.13)]. For a* = 2.00 m (f_1 = 0.8262, f_3 = 0.6263), near-threshold flow V_1 / V_c = 0.45 gives y_s,SM,eq = 0.608 m versus Froude-based CSU y_s,CSU,eq = 1.629 m (2.682× higher because CSU omits V_c), whereas near the clear-water peak V_1 / V_c = 0.85 gives y_s,SM,eq = 2.505 m versus y_s,CSU,eq = 2.142 m.",
           "Stage 3 (Melville & Chiew Equilibrium Time Scale t_e and Transient Factor K_t): Melville and Chiew (1999, DOI 10.1061/(ASCE)0733-9429(1999)125:1(59)) showed that clear-water horseshoe-vortex scour approaches equilibrium over time scale t_e (days) = 30.89 (a* / V_1) (V_1 / V_c − 0.4) (y_1 / a*)^0.25 for y_1 / a* <= 6.0 (where empirical constant 30.89 = 2.669 × 10^6 / 86,400 days·s^(−1) converts dimensionless t* = V_1 t_e,sec / a* with a* in m and V_1 in m/s), with temporal fraction K_t(t_d) = exp(−0.03 |(V_c / V_1) ln((t_d / 24) / t_e)|^1.6) for t_d / 24 < t_e (clamped to 1.0 once t_d / 24 >= t_e). At V_1 / V_c = 0.85 (V_1 = 0.731 m/s), t_e = 42.09 days (1,010.1 h): a 2.0 h flash flood reaches K_t = 0.4841 (y_s = 1.213 m), and a 24.0 h storm reaches K_t = 0.7254 (y_s = 1.817 m). Applying a relation fitted to steady laboratory flows to a 2.00 m pier and to a flood duration is an extrapolation.",
-          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Conditions): Hypothesis (Tier T1–T2): in uniform cohesionless sand or fine gravel around an unskewed circular pier under single-peak clear-water flow (0.45 <= V_1 / V_c <= 1.00), transient scour depth follows y_s(t_d) = K_t(t_d) y_s,SM,eq, excavating roughly half of equilibrium depth within two hours yet remaining below steady-state equilibrium across 24-hour floods (1.817 m vs. 2.505 m S/M and 2.142 m CSU). This hypothesis is falsified under live-bed sediment transport (V_1 / V_c > 1.0), in graded armored riverbeds where horseshoe vortices breach surface armor into finer sub-layers (\"armor-break\" scour, Kabiri-Samani, Fathi & Farooq 2026, DOI 10.2478/johh-2026-0004), across multi-flood deposition-erosion sequences (Link et al. 2020, DOI 10.1061/(ASCE)HY.1943-7900.0001696), or when woody debris rafts widen the effective pier obstruction."
+          "Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Conditions): Hypothesis (Tier T1–T2): in uniform cohesionless sand or fine gravel around an unskewed circular pier under single-peak clear-water flow (0.45 <= V_1 / V_c <= 1.00), transient scour depth follows y_s(t_d) = K_t(t_d) y_s,SM,eq, excavating roughly half of equilibrium depth within two hours yet remaining below steady-state equilibrium across 24-hour floods (1.817 m vs. 2.505 m S/M and 2.142 m CSU). This hypothesis is falsified under live-bed sediment transport (V_1 / V_c > 1.0), in beds with a coarse armor layer over finer sediment, which this uniform-grain model does not describe (Kabiri-Samani, Fathi & Farooq 2026, DOI 10.2478/johh-2026-0004, tested clear-water scour at piers with an armor layer under steady and unsteady flow), across multi-flood deposition-erosion sequences (Link et al. 2020, DOI 10.1061/(ASCE)HY.1943-7900.0001696), or when woody debris rafts widen the effective pier obstruction."
         ],
         "readouts": [
           {
@@ -1987,7 +1987,7 @@
         "governing_law_latex": "\\frac{\\partial C}{\\partial t} = D(t)\\frac{\\partial^2 C}{\\partial x^2}, \\quad D(s) = D_0\\left(\\frac{t_0}{s}\\right)^m, \\\\ \\tau_{\\mathrm{int}}(t) = \\frac{D_0 t_0^m}{1 - m}\\left(t^{1-m} - t_0^{1-m}\\right), \\\\ C(x, \\Delta t) = C_0 + (C_s - C_0)\\,\\mathrm{erfc}\\left(\\frac{x}{2\\sqrt{\\tau_{\\mathrm{int}}(t)}}\\right)",
         "colophon": {
           "identifier": "E.17 · Marine Concrete Chloride Diffusion & Aging Integral · REV 1.0",
-          "kernels": "Fickian Semi-Infinite Error Function · Kirchhoff Time-Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
+          "kernels": "Fickian Semi-Infinite Error Function · Rescaled-Time Integral τ_int · Rannacher–Crank–Nicolson PDE Check",
           "benchmarks": "Model values (assumed x_c = 50.0 mm, t_0 = 28.0 d, D_0 = 10.0 × 10⁻¹² m²/s = 315.576 mm²/yr, C_0 = 0.05%, C_s = 0.80%, assumed marker C_ref = 0.40%, m = 0.30, Δt = 50.0 yr): C_int = 0.4487% (FD 0.4487%) vs. plug-in C_plug = 0.3926% · Δt_int* = 32.57 yr vs. plug-in 53.26 yr (1.635×) · 25-yr plateau C_plat = 0.4558%",
           "bridge": "Continues E.01/E.09/E.15/E.16 · An explanation of a simplified model, not a design method"
         },
@@ -2943,7 +2943,7 @@
         "volume": 3,
         "volume_code": "VOL. 03",
         "reading_time": "10 MIN READ",
-        "word_count": "2,540 WORDS",
+        "word_count": "2,480 WORDS",
         "scite": {
           "doi": "10.1201/9781420012514",
           "fetched_on": "2026-11-30",
@@ -2996,7 +2996,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1976; Coelho 2015, DOI 10.4000/ambiances.606), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.",
+          "Stage 1 (Corridor Spectral Filtering, λ ≈ 582 nm): In Casa Gilardi (1975–1977; Zanco 2001), daylight passing yellow glazing loses short-wave blue light; about 582 nm is an illustrative dominant wavelength.",
           "Stage 2 (Kubelka–Munk Scattering): For K/S = 0.48, Kubelka's infinite-thickness equation (1948, DOI 10.1364/JOSA.38.000448) gives R_∞ = 1 + K/S − √((K/S)² + 2 K/S) = 0.389, assuming a matte Lambertian layer.",
           "Stage 3 (Enclosure Inter-Reflection): Following the diffuse radiosity balance (Goral et al. 1984, DOI 10.1145/800031.808601), a one-parameter enclosure series with effective return factor F_12 = 0.61 gives gain 1 / (1 − R_∞ F_12) − 1 ≈ +31.1% (multiplier 1.311) at R_∞ = 0.389—an illustrative model value, not a measured color shift.",
           "Stage 4 (Torres de Satélite Parallax & Albers Contrast): Built by Barragán and Mathias Goeritz (1957–58; Pelletier 2008, DOI 10.1111/j.1531-314X.2008.00234.x), the towers—the tallest about 52 m—shift silhouette from moving cars while juxtaposed planes illustrate relational contrast (Albers 1963)."
@@ -3079,7 +3079,7 @@
         "slug": "a08",
         "pillar": "architecture",
         "category_code": "A",
-        "title": "AI-Designed Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes",
+        "title": "Daytime Radiative Sky-Cooling Photonic Roofs (8–13 μm Window) & Stefan Phase-Change Envelopes",
         "subtitle": "An architectural and building-physics explanation, not a roof or cooling design method, of how selective sky-radiating roofs and phase-change ceilings could exchange daytime heat.",
         "date_published": "2026-11-02",
         "date_redated": "2026-11-14",
@@ -3172,8 +3172,8 @@
         ],
         "volume": 4,
         "volume_code": "VOL. 04",
-        "reading_time": "11 MIN READ",
-        "word_count": "2,640 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,540 WORDS",
         "scite": {
           "doi": "10.1038/nature13883",
           "fetched_on": "2026-12-01",
@@ -3335,7 +3335,7 @@
         "colophon": {
           "identifier": "A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model",
           "kernels": "Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ",
-          "benchmarks": "Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.37 · γ_2 = 16.2° · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
+          "benchmarks": "Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.26 · γ_2 = 16.2° · SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)",
           "bridge": "Completes A.04/A.03/M.05"
         },
         "sliders": [
@@ -3359,13 +3359,13 @@
         "steps": [
           "Stage 1 (Kawasaki & Maekawa Flat-Foldable Vertex, Continuing M.05): Four rigid zero-thickness facets meet at a degree-4 vertex obeying Kawasaki alternating-angle sums (π) and Maekawa parity (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), leaving 1 DOF in the ideal sheet (Miura 1985).",
           "Stage 2 (Spherical Vertex Dihedral Coupling): Under stated assumptions (γ_1 = θ), tan(γ_2/2) = cos α · tan(θ/2) estimates γ_2 about 16.2° at θ = 36.0°, α = 64.0° (4.4° at 10.0°, 40.4° at 80.0°); thick panels require offset hinges (Tachi 2011, DOI 10.1201/b10971-24).",
-          "Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest use a distinct fold-angle parametrization; this folio estimates cos φ = sin α · cos(θ/2) (φ about 31.3°) and ν_xy = −tan² φ about −0.37 at default settings.",
+          "Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest use a different fold angle, the tilt of each facet, which is half the fold angle on this page's slider. This folio estimates cos φ = sin α · cos(γ_2/2) (φ about 27.2°) and ν_xy = −tan² φ, about −0.26 at default settings. That value is for stretching the sheet along one of its two in-plane directions; stretching it along the other gives the reciprocal, about −3.80.",
           "Stage 4 (Illustrative Solar Shading Rule, Continuing A.03/A.04): Assuming SHGC_glass = 0.60 and η_shade = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) estimates 0.19 (−68.4%) at 36.0° (0.10 at 10.0°, 0.51 at 80.0°); published simulations (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241) motivate this untested caveat, and cooling or daylight is not yet computed."
         ],
         "readouts": [
           {
             "label": "In-Plane Poisson Ratio (ν_xy)",
-            "value": "−0.37 (Model, −tan² φ)"
+            "value": "−0.26 (Model, −tan² φ)"
           },
           {
             "label": "Effective Facade SHGC (Model)",
@@ -3393,16 +3393,16 @@
           "name": "kinetic-origami-miura-facade",
           "description": "Explanatory companion for Miura-ori rigid origami kinematics, Kawasaki flat-foldability, Schenk-Guest negative Poisson ratio (nu_xy = -tan^2(phi)), and illustrative solar shading; explanation only, not a facade or structural design method.",
           "rules": [
-            "This folio is an explanation, not a facade or structural design method; none of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, nu_xy = -0.37, SHGC = 0.19) may be used on a real building or structure.",
+            "This folio is an explanation, not a facade or structural design method; none of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, nu_xy = -0.26, SHGC = 0.19) may be used on a real building or structure.",
             "Check Kawasaki's flat-foldability condition sum(alpha_even) = sum(alpha_odd) = pi and Maekawa's mountain-valley parity |M - V| = 2 at each interior degree-4 vertex in an ideal zero-thickness sheet (Hull 2020, DOI 10.1017/9781108778633).",
-            "Under stated assumptions, evaluate cos(phi) = sin(alpha) * cos(theta / 2), tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi), and estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct parametrization and this untested caveat leaves daylight and cooling not verified."
+            "Under stated assumptions, evaluate tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), cos(phi) = sin(alpha) * cos(gamma_2 / 2), nu_xy = -tan^2(phi), and estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct parametrization and this untested caveat leaves daylight and cooling not verified."
           ]
         },
         "revisions": [
           {
             "edition": "REV 1.1",
             "date": "2026-11-14",
-            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated assumptions, and withdrawing untested cooling, wind, and zero-jam claims.",
+            "summary": "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated assumptions, and withdrawing untested cooling, wind, and zero-jam claims. Corrected 2026-12-25: that ν_xy used the slider fold θ inside cos φ where the smaller fold γ_2 belongs; with cos φ = sin α · cos(γ_2/2) the default is about ν_xy = −0.26.",
             "opus": "Review: references checked by DOI in Crossref and Scite; arithmetic recomputed from the stated formulas."
           },
           {
@@ -3414,8 +3414,8 @@
         ],
         "volume": 5,
         "volume_code": "VOL. 05",
-        "reading_time": "11 MIN READ",
-        "word_count": "2,640 WORDS",
+        "reading_time": "10 MIN READ",
+        "word_count": "2,600 WORDS",
         "scite": {
           "doi": "10.1073/pnas.1217998110",
           "fetched_on": "2026-12-01",
@@ -3473,7 +3473,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (2D Airy Stress Surface): In 2D membrane models (tension-positive), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870) linked plane frames to polyhedra and stress functions; Thrust Network Analysis (Block & Ochsendorf 2007) projects 3D vault forces onto a 2D Airy surface.",
+          "Stage 1 (2D Airy Stress Surface): In 2D membrane models (tension-positive), σ_xx = Φ_yy, σ_yy = Φ_xx, σ_xy = −Φ_xy. Maxwell (1864, DOI 10.1080/14786446408643663; 1870, DOI 10.1017/S0080456800026351) linked plane frames to polyhedra and stress functions; Thrust Network Analysis (Block & Ochsendorf 2007) projects 3D vault forces onto a 2D Airy surface.",
           "Stage 2 (3D Reciprocal Polyhedra Γ ↔ Γ^*): Separately, 3D polyhedral graphic statics (Akbarzadeh, Van Mele & Block 2015, DOI 10.1016/j.cad.2015.01.006) maps each bar perpendicular to a closed force-cell face, with axial force proportional to face area (N_i ∝ A_i^*); cell closure means nodal forces balance.",
           "Stage 3 (Concavity & Safety Boundary): Negative-definite Hessian (Φ_xx < 0, Φ_yy < 0, det(H_Φ) > 0) means the 2D model is compressive under one load case. This folio is an explanation, not a design method; none of its untested numbers (including t = 52 mm or det(H_Φ) = +1.84) may be used on a real structure.",
           "Stage 4 (Separate Exterior Sky-Cooling Pairing): For an exposed roof only (not a floor), assuming a P(VdF-HFP) coating (Mandal et al. 2018, DOI 10.1126/science.aat9513) with R_solar = 0.96 under 890 W/m² absorbs 35.6 W/m². With a lumped illustrative sky exchange of 134.0 W/m² at T_a = 303.15 K and assumed h_comb = 13.9 W/(m²·K), q_net(T_a) = 98.4 W/m² and ΔT_eq ≈ −7.08 °C. Toolbox X.03 (/toolchain/x03/) has a separate 7-voussoir arch STEP AP242 kit."
@@ -3504,7 +3504,7 @@
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.11-A · ANALOGY · SOAP FOAM & GUASTAVINO TILE VAULTS",
-          "body": "Rafael Guastavino and his son emigrated from Spain in 1881 and built hundreds of thin timbrel tile vaults in the United States (López López et al. 2023, DOI 10.3390/buildings13082052). 3D polyhedral graphic statics came a century later and played no part in their work. The soap-foam picture is an analogy for static force balance under one load case."
+          "body": "Rafael Guastavino and his son emigrated from Spain in 1881 and built hundreds of thin timbrel tile vaults in the United States (López López et al. 2023, DOI 10.3390/buildings13082052). Rankine described force diagrams in three dimensions in 1864; the 3D polyhedral method this page explains (Akbarzadeh et al. 2015) was published more than a century later. The soap-foam picture is an analogy for static force balance under one load case."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE A.11-B · DAYTIME SKY-COOLING & TOOLBOX X.03",
@@ -3731,7 +3731,7 @@
           }
         ],
         "steps": [
-          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International Association for Shell Structures (published 1961; surveyed in Tang 2015, DOI 10.1260/0266-3511.30.1.1), Swiss engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging cloth stiffened and inverted so gravity tension paths become compression paths.",
+          "Stage 1 (Inverted-Hanging Cloth & Pneumatic Form-Finding): In his 1959 Madrid lecture to the International Association for Shell Structures (published 1961; described in Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5), Swiss engineer Heinz Isler grouped physical shell form-finding into molded earth hills, inflated membranes, and hanging cloth stiffened and inverted so gravity tension paths become compression paths.",
           "Stage 2 (Idealized Spherical-Cap Geometry & Uniform-Projection Membrane Stress): As an analytical explanation—distinct from Deitingen Süd's three-point free-edge wing shells—the model assumes a spherical cap of span L = 31.6 m and assumed rise f = 4.2 m (R = 31.82 m, rim half-angle φ_0 = 29.8°). At t = 90.0 mm, assumed density ρ = 2,400 kg/m³, standard gravity g = 9.80665 m/s², and assumed superimposed load 1.20 kN/m², uniform plan-projected load is q = 3.318 kN/m² (omitting rim slope sec φ_0 = 1.152 and edge bending), giving Laplace–Young crown compression σ_mem = q R / (2 t) = 0.587 MPa.",
           "Stage 3 (Zoelly Classical Elastic Buckling & Mixed-Model Disclosure): Because σ_mem = 0.587 MPa is under 2% of an assumed 35 MPa reference concrete strength, crushing does not govern this idealized model. Pairing plan-projected cap stress with R. Zoelly's 1915 closed-sphere linear-elastic radial-pressure formula at E_c = 30.0 GPa and assumed ν = 0.20 gives p_cr^cl = 282.9 kN/m²—an upper bound omitting creep, cracking (Ramm & Mehlhorn 1991, DOI 10.1016/0141-0296(91)90050-M), asymmetric snow, and edge bending.",
           "Stage 4 (Illustrative Knockdown Curve & Tier T2 Hypothesis): Hutchinson (1967, DOI 10.1115/1.3607667), Gerasimidis et al. (2018, DOI 10.1115/1.4040455), and Abbasi, Derveni, and Reis (2023, DOI 10.1115/1.4056801) study why inward dimples reduce spherical shell buckling loads below Zoelly's classical value. Evaluating this folio's own assumed empirical-style function γ_kd = 0.14 + 0.32 exp(−0.1 √(R/t)) (not a code rule) at R/t = 353.5 gives γ_kd = 0.189, p_cr^act = 53.4 kN/m², and ratio λ_b = 16.1 against an assumed illustrative floor λ_b = 3.0. Hypothesis (Tier T2 model): inward-dimple elastic snap-through governs model reserve rather than crushing; falsified on a physical shell if creep, cracking, uneven snow, or deeper dimples push collapse below λ_b = 3.0. None of these numbers may be used on a real structure."
@@ -3757,12 +3757,12 @@
         "spec_plate": {
           "division": "MODEL PLATE · IDEALIZED SPHERICAL-CAP BUCKLING EXPLANATION (NOT A DESIGN SPEC)",
           "title": "Idealized Funicular Spherical-Cap Shell Model (90 mm Crown Reference)",
-          "body": "Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by Heinz Isler's 90 mm Deitingen Süd shells, whose three-point free-edge wing geometry is not a spherical cap. This is an explanation, not a design method, and none of its numbers may be used on a real structure.",
+          "body": "Explanatory model of an idealized spherical cap (L = 31.6 m, assumed f = 4.2 m, R = 31.82 m, t = 90.0 mm) comparing Zoelly classical elastic buckling against an assumed imperfection knockdown curve. Inspired by Heinz Isler's Deitingen Süd shells (90 mm thick at the free edge), whose three-point free-edge wing geometry is not a spherical cap. This is an explanation, not a design method, and none of its numbers may be used on a real structure.",
           "meta": "References: Ramm & Mehlhorn 1991 (DOI 10.1016/0141-0296(91)90050-M) · Hutchinson 1967 (DOI 10.1115/1.3607667) · Abbasi et al. 2023 (DOI 10.1115/1.4056801) · Tang 2015 (DOI 10.1260/0266-3511.30.1.1) · Model values, not measurements"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.13-A · DEITINGEN SÜD (1968) VS. SPHERICAL-CAP IDEALIZATION",
-          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point concrete wings (Tang 2015, DOI 10.1260/0266-3511.30.1.1). This folio borrows only the 31.6 m span scale and 90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces that a uniform spherical-cap formula does not model."
+          "body": "Heinz Isler's Deitingen Süd motorway canopies in Switzerland (1968) span 31.6 m across triangular three-point concrete wings (Chilton & Chuang 2017, DOI 10.1007/s00004-017-0357-5). This folio borrows only the 31.6 m span scale and 90.0 mm reference thickness for an idealized closed-form spherical cap; free-edge wing shells carry edge forces that a uniform spherical-cap formula does not model."
         },
         "sidenote_2": {
           "kicker": "SIDENOTE A.13-B · INWARD DIMPLES VS. OUTWARD BUMPS (ABBASI ET AL. 2023)",
@@ -4337,7 +4337,7 @@
         ],
         "steps": [
           "Stage 1 (Hottel Crossed-String Enclosure & Floor Sky-View Geometry): Subdividing left wall, street floor, and right wall of an idealized H = 12.0 m 2D street canyon into 12 strips each (36 strips total) gives exact pairwise view factors F_{i→j} = (|p_1−q_1| + |p_2−q_2| − |p_2−q_1| − |p_1−q_2|) / (2 L_i) satisfying reciprocity to 10⁻¹⁵ and row closure ∑_j F_{i→j} + F_{i→S} = 1 (topic lineage: Harman, Best, and Belcher 2004, DOI 10.1023/a:1026029822517; bibliographic record read). At default width W = 8.0 m (aspect ratio H/W = 1.50) and cross-canyon solar altitude β_⊥ = 60°, the floor-average sky-view factor equals ψ_sky = √(1 + [H/W]²) − H/W = 0.3028 while the left cornice casts shadow across x_sh = H cot 60° = 6.928 m, shading 86.6% of the street floor and 100% of the central walkway [0.35 W, 0.65 W].",
-          "Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic lineage: Salvati, Kolokotroni, and Kotopouleas 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt (ρ_diff = 0.08, a_ext = 0.92) folds direct beam radiation downward into geometric shadow, cutting α_eff to 0.046 and raising walkway T_mrt by +3.30 °C at 60° and +6.81 °C at β_⊥ = 45° (48.73 vs. 41.91 °C under 100% floor shade).",
+          "Stage 2 (Specular Curtain-Wall Down-Bounce vs. Diffuse Courtyard Scatter): Enforcing surface optical closure ρ_spec + ρ_diff + a_ext + τ_win = 1 on every strip closes incoming shortwave power W(I_b sin β_⊥ + I_d) against exterior absorption, window transmission, and sky escape within 10⁻¹⁰ W/m (topic lineage: Salvati et al. 2022, DOI 10.1016/j.buildenv.2021.108459; bibliographic record read). Matte lime-washed walls (ρ_diff = 0.50, a_ext = 0.50) scatter upper-wall sunlight isotropically so canyon effective albedo reaches α_eff = 0.169 at W = 8.0 m, β_⊥ = 60°. Replacing them with specular curtain walls (ρ_spec = 0.42, ρ_diff = 0.06, a_ext = 0.30, τ_win = 0.22) and dark asphalt (ρ_diff = 0.08, a_ext = 0.92) folds direct beam radiation downward into geometric shadow, cutting α_eff to 0.046 and raising walkway T_mrt by +3.30 °C at 60° and +6.81 °C at β_⊥ = 45° (48.73 vs. 41.91 °C under 100% floor shade).",
           "Stage 3 (Nonlinear Stefan–Boltzmann Balance & Wide-Avenue Overheat): Coupling absorbed shortwave q_sw,i with ε = 0.92 gray longwave enclosure radiosity, daytime convection (h_c = 10.5 W/[m²·K] at assumed T_air = 34.0 °C), and substrate conductance to an assumed 27.0 °C thermal-mass core yields daytime surface temperatures and 8-point walkway standing-cylinder Mean Radiant Temperature T_mrt (topic lineage: Ali-Toudert and Mayer 2006, DOI 10.1016/j.buildenv.2005.01.013; Zhou, Antonini, and Gaspari 2025, DOI 10.3390/en18205433; bibliographic records read). At W = 8.0 m, β_⊥ = 60°, courtyard pavers settle at 39.93 °C and walkway T_mrt stays at 47.51 °C ≤ 50.00 °C (model bound). Widening to a W = 20.0 m glass avenue (H/W = 0.60, 34.6% shade) heats dark asphalt to 60.26 °C and lifts walkway T_mrt to 64.82 °C (+17.31 °C above the 8.0 m courtyard), while unshaded bright stone at 20.0 m reaches 69.20 °C from upward shortwave scatter.",
           "Stage 4 (Nocturnal Sky-View Purge vs. Narrow-Alley Infrared Trap): After sunset (q_sw = 0, assumed T_air,night = 23.0 °C, stored thermal-mass core T_core,night = 29.5 °C, clear-sky emissivity ε_sky,night = 0.72), the street floor cools by radiating infrared energy through its sky-view wedge ψ_sky (topic lineage: Oke 1981, DOI 10.1002/joc.3370010304; Domínguez-Torres and Domínguez-Delgado 2024, DOI 10.1007/s12273-024-1153-2; bibliographic records read). At W = 8.0 m (ψ_sky = 0.3028), net nocturnal floor radiative loss is 34.78 W/m² ≥ 30.00 W/m² (cooling stone to 23.62 °C). Narrowing the canyon to W = 4.0 m (H/W = 3.00, ψ_sky = 0.1623) traps warm wall infrared so floor purge drops to 19.02 W/m² < 30.00 W/m² (floor 24.94 °C); omitting 3D wind advection, evapotranspiration, transient storage, and humidity restricts this model strictly to mathematical explanation."
         ],
@@ -4363,7 +4363,7 @@
           "division": "EXPLANATORY MODEL · URBAN CANYON RADIATIVE GEOMETRY (NOT A DESIGN SPEC)",
           "title": "Stratified 36-Strip 2D Courtyard Canyon vs. Specular Curtain-Wall Radiosity (12.0 m Wall Model)",
           "body": "An explanation of a simplified steady-state 2D radiative enclosure model (not an architectural, urban-planning, or HVAC design method; none of its assumed numbers may be used on a real building, street, or structure, or as clinical heat-safety advice) contrasting matte lime-washed courtyard facades and pale stone paving against specular solar-control glass curtain walls and dark asphalt across H = 12.0 m street canyons. Figures omit 3D intersection wind channeling, tree transpiration, transient diurnal thermal-wave phase lag, air-conditioning waste heat rejection, and sweat humidity limits.",
-          "meta": "Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 (DOI 10.1016/j.buildenv.2005.01.013) · Salvati, Kolokotroni & Kotopouleas 2022 (DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 (DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · Assumed model values, not measurements"
+          "meta": "Topic-lineage bibliography (index records read only): Oke 1981 (DOI 10.1002/joc.3370010304) · Harman, Best & Belcher 2004 (DOI 10.1023/a:1026029822517) · Ali-Toudert & Mayer 2006 (DOI 10.1016/j.buildenv.2005.01.013) · Salvati et al. 2022 (DOI 10.1016/j.buildenv.2021.108459) · Domínguez-Torres & Domínguez-Delgado 2024 (DOI 10.1007/s12273-024-1153-2) · Zhou, Antonini & Gaspari 2025 (DOI 10.3390/en18205433) · Assumed model values, not measurements"
         },
         "sidenote_1": {
           "kicker": "SIDENOTE A.18-A · SPECULAR DOWN-BOUNCE VS. THE UNSHADED HIGH-ALBEDO REVERSAL",
@@ -6736,7 +6736,7 @@
         "slug": "m06",
         "pillar": "math",
         "category_code": "M",
-        "title": "Sub-Cubic Fine-Grained Reductions (3SUM → APSP) and Step-Level Process Supervision (PRM800K)",
+        "title": "Fine-Grained Complexity of 3SUM and All-Pairs Shortest Paths, and Step-Level Process Supervision (PRM800K)",
         "subtitle": "Ryan Williams's circuit-complexity algorithm for All-Pairs Shortest Paths, a repository README's statement of a polynomial improvement for APSP and 3SUM, and OpenAI's step-level process-supervision paper. Comparisons with proof search or genomics are this folio's own analogies.",
         "date_published": "2026-11-01",
         "date_redated": "2026-11-14",
@@ -7416,7 +7416,7 @@
         "skill": {
           "filename": "kakeya-3d-guth-maynard-zero-density-SKILL.md",
           "name": "kakeya-3d-guth-maynard-zero-density",
-          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 repository READMEs.",
+          "description": "AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl 3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 repository READMEs.",
           "rules": [
             "Distinguish Kakeya delta-tube volume estimates in R^3 (arXiv:2502.17655, which states dim_H(K) = dim_M(K) = 3) from cylinder scaling |T| = (pi/4) delta^2 under the stated assumptions.",
             "Evaluate zero-density estimates E(sigma) (omitting o(1)): Guth-Maynard (30/13)(1 - sigma) with 30/13 ≈ 2.3077, Huxley (12/5)(1 - sigma) with 12/5 = 2.400, and Ingham 3(1 - sigma)/(2 - sigma), crossing at sigma = 7/10.",

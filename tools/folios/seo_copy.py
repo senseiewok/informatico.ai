@@ -580,7 +580,7 @@ BOUNTY_SEO: dict[str, tuple[str, str, str, str]] = {
     ),
     "b04": (
         "Zero-Rebar Vaults and Sky-Cooling: Prize Context",
-        "How Maxwell polyhedral graphic statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
+        "How Rankine and Maxwell’s polyhedral statics in COMPAS and 8–13 μm sky-cooling roofs model zero-rebar vaults; model values only, not a prize entry.",
         "Bóvedas sin Acero y Enfriamiento: Contexto de Premios",
         "Una explicación de la estática gráfica poliédrica en COMPAS y cubiertas de enfriamiento de 8–13 μm para bóvedas sin acero; solo valores de modelo.",
     ),

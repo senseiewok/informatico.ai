@@ -336,7 +336,7 @@ class X06VerifierParityTests(unittest.TestCase):
         self.assertIn("Enrico Betti", f["act1_dropcap_es"])
         self.assertIn("costuras abiertas", f["act1_stakes_es"])
         self.assertNotIn("autointersecadas", f["act1_stakes_es"])
-        self.assertIn("(2004)", f["sources"][2])
+        self.assertIn("(2005)", f["sources"][2])
         for lang, prefix in (("en", ""), ("es", "es-mx/")):
             zones = support_zones("x06", prefix)
             for quote in supports("x06", lang):

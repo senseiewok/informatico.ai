@@ -564,9 +564,9 @@ ESSAY: dict = {
                         "expansion of cosh(y / ell_B) recovers classical parabolic Poiseuille shear u(y) = G (H^2 - y^2) / (2 eta). "
                         "When the solid matrix is tight (ell_B << H), velocity flattens into uniform Darcy plug flow "
                         "u_plug = G kappa / eta everywhere except inside a razor-thin boundary skin of thickness ell_B against "
-                        "the walls—the exact wall-lubrication physics analyzed for pumped concrete pipelines by Dimitri Feys, "
-                        "Geert De Schutter, Kamal H. Khayat, and Ronny Verhoeven in 2016 (DOI 10.1016/j.cemconcomp.2015.11.002) "
-                        "and for solute and water transport across hydrated microbial biofilms by Philip S. Stewart in 2003 "
+                        "the walls. A thin sheared layer at the wall also matters in pumped concrete pipelines, studied by "
+                        "Dimitri Feys, Kamal H. Khayat, and Rami Khatib in 2016 (DOI 10.1016/j.cemconcomp.2015.11.002), "
+                        "and Philip S. Stewart examined solute and water transport across hydrated microbial biofilms in 2003 "
                         "(DOI 10.1128/jb.185.5.1485-1491.2003)."
                     ),
                     "es": (
@@ -578,10 +578,10 @@ ESSAY: dict = {
                         "(ell_B >> H), el desarrollo de Taylor de cosh(y / ell_B) recupera el flujo parabólico clásico de "
                         "Poiseuille u(y) = G (H^2 - y^2) / (2 eta). Cuando la matriz sólida es cerrada (ell_B << H), la velocidad "
                         "se aplana en un flujo tapón uniforme de Darcy u_plug = G kappa / eta salvo dentro de una capa límite de "
-                        "espesor ell_B pegada a las paredes, exactamente la física de capa lubricante estudiada en tuberías de "
-                        "concreto bombeado por Dimitri Feys, Geert De Schutter, Kamal H. Khayat y Ronny Verhoeven en 2016 (DOI "
-                        "10.1016/j.cemconcomp.2015.11.002) y en el transporte a través de biopelículas hidratadas por Philip S. "
-                        "Stewart en 2003 (DOI 10.1128/jb.185.5.1485-1491.2003)."
+                        "espesor ell_B pegada a las paredes. Una capa delgada de cortante junto a la pared también importa en "
+                        "las tuberías de concreto bombeado, que estudiaron Dimitri Feys, Kamal H. Khayat y Rami Khatib en 2016 "
+                        "(DOI 10.1016/j.cemconcomp.2015.11.002), y Philip S. Stewart examinó el transporte a través de "
+                        "biopelículas hidratadas en 2003 (DOI 10.1128/jb.185.5.1485-1491.2003)."
                     ),
                 },
                 {
@@ -723,8 +723,7 @@ ESSAY: dict = {
                         "research. A first-principles thermodynamic distinction is essential here: CFTR is an ATP-gated ion "
                         "channel, NOT an active ion pump. Once its transmembrane pore opens, chloride anions flow passively down "
                         "their electrochemical gradient at roughly 10^7 ions per second without consuming ATP per ion. Why, then, "
-                        "does an ion channel burn chemical fuel at all? In 2006 László Csanády, Paola Vergani, David C. Gadsby, "
-                        "and Angus C. Nairn answered that question quantitatively from single-channel dwell-time histograms and "
+                        "does an ion channel burn chemical fuel at all? In 2006 László Csanády, Angus C. Nairn, and David C. Gadsby answered that question quantitatively from single-channel dwell-time histograms and "
                         "activation enthalpies (DOI 10.1085/jgp.200609558): binding and irreversible hydrolysis of 1 ATP molecule "
                         "(Delta_mu_ATP ≈ 20 k_B T, cycle affinity A = 20) drive an asymmetric, non-equilibrium conformational "
                         "gating clock!"
@@ -738,8 +737,7 @@ ESSAY: dict = {
                         "primeros principios: CFTR es un canal iónico compuertado por ATP, NO una bomba activa de iones. Una vez "
                         "abierto su poro transmembranal, los aniones cloruro fluyen pasivamente a favor de su gradiente "
                         "electroquímico a cerca de 10^7 iones por segundo sin consumir ATP por ion. ¿Por qué entonces quema "
-                        "combustible químico un canal pasivo? En 2006 László Csanády, Paola Vergani, David C. Gadsby y Angus C. "
-                        "Nairn respondieron cuantitativamente mediante histogramas de tiempos de apertura y entalpías de "
+                        "combustible químico un canal pasivo? En 2006 László Csanády, Angus C. Nairn y David C. Gadsby respondieron cuantitativamente mediante histogramas de tiempos de apertura y entalpías de "
                         "activación (DOI 10.1085/jgp.200609558): la unión e hidrólisis irreversible de 1 molécula de ATP "
                         "(Delta_mu_ATP ≈ 20 k_B T, afinidad cíclica A = 20) impulsan un reloj conformacional irreversible fuera "
                         "del equilibrio."
@@ -899,7 +897,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES03-FEYS2016",
-            "citation": "Feys, D., De Schutter, G., Khayat, K. H., & Verhoeven, R. (2016). How do concrete rheology, tribology, flow rate and pipe radius influence pumping pressure? Cement and Concrete Composites, 66, 38–46.",
+            "citation": "Feys, D., Khayat, K. H., & Khatib, R. (2016). How do concrete rheology, tribology, flow rate and pipe radius influence pumping pressure? Cement and Concrete Composites, 66, 38–46.",
             "doi": "10.1016/j.cemconcomp.2015.11.002",
             "year": 2016,
             "role_en": "Quantifies wall shear lubrication layers vs. plug core transport in pumped structural concrete pipes.",
@@ -915,7 +913,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES03-CSANADY2006",
-            "citation": "Csanády, L., Vergani, P., Gadsby, D. C., & Nairn, A. C. (2006). Thermodynamics of CFTR channel gating: A spreading conformational change initiates an irreversible gating cycle. Journal of General Physiology, 128(5), 523–533.",
+            "citation": "Csanády, L., Nairn, A. C., & Gadsby, D. C. (2006). Thermodynamics of CFTR channel gating: A spreading conformational change initiates an irreversible gating cycle. Journal of General Physiology, 128(5), 523–533.",
             "doi": "10.1085/jgp.200609558",
             "year": 2006,
             "role_en": "Shows CFTR uses ATP hydrolysis to drive an irreversible non-equilibrium gating cycle while Cl- flows passively.",
@@ -923,7 +921,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES03-VEIT2020",
-            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Hussein, M., Frenkiel, S., Berthiaume, Y., & Lukacs, G. L. (2020). Allosteric folding correction of F508del and rare CFTR mutants by elexacaftor-tezacaftor-ivacaftor (Trikafta) combination. JCI Insight, 5(18), e139983.",
+            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Hussein, M., Frenkiel, S., Matouk, E., Velkov, T., & Lukacs, G. L. (2020). Allosteric folding correction of F508del and rare CFTR mutants by elexacaftor-tezacaftor-ivacaftor (Trikafta) combination. JCI Insight, 5(18), e139983.",
             "doi": "10.1172/jci.insight.139983",
             "year": 2020,
             "role_en": "Shows cooperative multi-domain allosteric stabilization lowering kinetic folding barriers of misfolded CFTR.",

@@ -228,6 +228,7 @@ _HUMAN_AI = (
 
 LONGFORM_DATA = {
     'reading_time': '9 MIN READ',
+    'act1_title': 'Act I — Rainbow bridges woven from short logs',
     'history_lead': _DROPCAP,
     'history_body': _ACT1_BODY,
     'pullquote': (
@@ -254,7 +255,7 @@ LONGFORM_DATA = {
         (
             '2009–2011',
             'Douthe & Baverel; Gelez, Aubry & Vaudeville',
-            'Model nexorade geometry by dynamic relaxation (DOI 10.1016/j.compstruc.2009.06.011) and test nexorade stiffness (DOI 10.1260/0266-3511.26.4.331).',
+            'Model nexorade geometry by dynamic relaxation (DOI 10.1016/j.compstruc.2009.06.011) and propose analytical methods for the bending resistance and stiffness of a simple nexorade (DOI 10.1260/0266-3511.26.4.331).',
         ),
         (
             '2026',
@@ -327,7 +328,7 @@ LONGFORM_DATA = {
         'That geometry carries a real mechanical cost. '
         'Each crossing pushes sideways across the supporting bar rather than straight down along the wood grain. '
         'Cutting a seating notch also trims wood depth right where bending grows sharpest. '
-        'Moving the lap inward widens the covered opening while raising the bending lever arm inside each bar. '
+        'Moving the lap inward widens the central opening, shortens the overall reach of the ring, and raises the bending lever arm inside each bar. '
         'Every figure on this page illustrates that balance and never sizes real timber.'
     ),
     'act1_body': _ACT1_BODY,
@@ -365,7 +366,9 @@ LONGFORM_DATA = {
         'For fixed V_lap, M_lap = V_lap L λ (1 − λ) peaks as λ approaches 0.50. Because wood is '
         'weak in perpendicular tension, re-entrant notches govern detailing. In the assumed Euler '
         'estimate (K_φ = 142 kN·m/rad, N_cr = 1,280 kN, N_d = 342 kN), joint flexibility lowers '
-        'buckling capacity (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331).'
+        'buckling capacity. That result is this page\'s own assumed estimate; Gelez, Aubry, and '
+        'Vaudeville (2011, DOI 10.1260/0266-3511.26.4.331) propose analytical methods for the bending '
+        'resistance and stiffness of a nexorade.'
     ),
     'act4_deepening': (
         'Untested proposal, not current practice: a dynamic-relaxation solver (Douthe and Baverel '
@@ -410,6 +413,7 @@ ES_TRANSLATION = {
         'Explicación arquitectónica y estática, no un método de diseño estructural: cómo cada '
         'viga corta apoya sobre su vecina y por qué ninguna cifra aquí puede usarse en una estructura real.'
     ),
+    'act1_title_es': 'Acto I — Puentes de madera con troncos cortos entrelazados',
     'why_es': (
         'Si cuatro cuchillos entrelazados sobre una taza se apoyan más lejos de la punta, cada '
         'hoja se flexiona con mayor palanca. Donde termina la comparación: los cuchillos solo se '
@@ -424,7 +428,7 @@ ES_TRANSLATION = {
         'Esa geometría tiene un costo mecánico. '
         'Cada apoyo empuja de lado sobre la viga inferior en lugar de bajar por el grano. '
         'Tallar una muesca de asiento también reduce el peralte justo donde crece la flexión. '
-        'Mover el traslape hacia adentro amplía el claro cubierto mientras eleva el brazo de palanca en cada barra. '
+        'Mover el traslape hacia adentro amplía el hueco central, acorta el alcance total del anillo y eleva el brazo de palanca en cada barra. '
         'Este folio es una explicación, no un método de diseño estructural, y ninguna cifra dimensiona madera real.'
     ),
     'deep_es': (
@@ -442,7 +446,7 @@ ES_TRANSLATION = {
  'act2_analogy_es': 'Entrelaza cuatro cuchillos en una taza y empújalos desde las puntas: cada hoja se flexiona más. Límite: los cuchillos usan fricción; la madera entallada tiene fibras cortadas que pueden hendirse.',
  'act2_plain_primer_es': 'El deslizador 1 varía λ (0.15 a 0.45), subiendo M de 3.50 a 6.80 kN·m (18.4 kN). El 2 varía V_lap de 8.0 a 32.0 kN (1.52 a 11.82 kN·m). La lectura 3 usa un sustituto ilustrativo de 0.640 (cruza 1.000 sobre 28.75 kN en λ = 0.25), no cortante Eurocode 5.',
  'act2_intuition_es': 'Un bucle recíproco acopla flexión, cortante y rigidez de unión (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331). Un paso e_z = 85 mm eleva el abanico. Con L = 1.493 m, V_lap en a = λL da M_lap = V_lap a (1 − λ), igual a carga nodal P = V_lap (1 − λ). Para V_lap = 18.4 kN y λ = 0.25: a = 0.373 m, M_lap = 5.15 kN·m. Eurocode 5 (EN 1995-1-1) revisa τ_d ≤ k_v f_{v,d}. Las entalladuras concentran hendimiento (Jockwer, Steiger, and Frangi 2014, DOI 10.1061/(ASCE)ST.1943-541X.0000838); Dietsch and Brandner (2015, DOI 10.1016/j.conbuildmat.2015.04.028) revisan tornillos autorroscantes.',
- 'act2_deepening_es': 'Con V_lap fijo, M_lap = V_lap L λ (1 − λ) alcanza máximo en λ ≈ 0.50. La baja tracción perpendicular hace que las muescas dominen. En la estimación asumida (K_φ = 142 kN·m/rad, N_cr = 1,280 kN, N_d = 342 kN), la flexibilidad baja el pandeo (Gelez, Aubry, and Vaudeville 2011, DOI 10.1260/0266-3511.26.4.331).',
+ 'act2_deepening_es': 'Con V_lap fijo, M_lap = V_lap L λ (1 − λ) alcanza máximo en λ ≈ 0.50. La baja tracción perpendicular hace que las muescas dominen. En la estimación asumida (K_φ = 142 kN·m/rad, N_cr = 1,280 kN, N_d = 342 kN), la flexibilidad baja el pandeo. Ese resultado es una estimación asumida de esta página; Gelez, Aubry y Vaudeville (2011, DOI 10.1260/0266-3511.26.4.331) proponen métodos analíticos para la resistencia a flexión y la rigidez de una nexorade.',
  'act4_human_ai_es': 'Inclinar una barra mueve a sus vecinas (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011). Puedes combinar compas-dev/compas (https://github.com/compas-dev/compas; DOI 10.1016/j.cad.2015.01.006) con FEniCS/dolfinx (Scroggs et al. 2022, DOI 10.1145/3524456); aquí no se ejecutaron.',
  'act4_deepening_es': 'Propuesta no probada: acoplar relajación dinámica (Douthe and Baverel 2009, DOI 10.1016/j.compstruc.2009.06.011) con fresadoras que eviten nudos. Todo techo real exige ingeniería EN 1995-1-1.',
  'disc_body_es': 'Según Popovic Larsen (2007, DOI 10.4324/9780080556000), Douthe & Baverel (2009, DOI 10.1016/j.compstruc.2009.06.011) y Asefi & Bahremandi-Tolou (2019, DOI 10.1016/j.jobe.2019.100867), este modelo evalúa M_lap = 5.15 kN·m; no lo uses en estructuras reales.',

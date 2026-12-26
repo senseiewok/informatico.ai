@@ -94,9 +94,11 @@ FOLIO = {
         ),
         (
             'Stage 4 (Open Hypothesis, Tier T1–T2, and Falsification Condition): Hypothesis (Tier T1–T2): in stiff '
-            'porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and compressible '
-            'supercritical CO2 lowers undrained B while keeping overpressure moderate (Vilarrasa & Carrera 2015, '
-            'DOI 10.1073/pnas.1413284112), fault slip tendency remains below μ_f; this hypothesis is falsified in any '
+            'porous sedimentary storage reservoirs where stress ratio k_0 keeps Δp_inj < Δp_crit and overpressure '
+            'stays moderate, fault slip tendency remains below μ_f. Vilarrasa & Carrera (2015, '
+            'DOI 10.1073/pnas.1413284112) argue that CO2 dissolution and brine flow across the caprock help reduce '
+            'overpressure; the lower undrained B of supercritical CO2 is a result of this page\'s model, not of their '
+            'abstract. This hypothesis is falsified in any '
             'site where pore pressure reaches critically stressed basement faults (Zoback & Gorelick 2012, '
             'DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), drives σ\'_n ≤ 0, or where '
             'coupled poroelastic stress transfer pushes |τ|/σ\'_n ≥ μ_f.'
@@ -131,8 +133,8 @@ FOLIO = {
             'Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) warned that large-scale geologic carbon dioxide '
             'injection into brittle continental-interior rocks carries a substantial probability of triggering small-to-moderate '
             'earthquakes that could threaten caprock seal integrity. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; '
-            'reply DOI 10.1073/pnas.1511302112) countered that soft sedimentary basins are less critically stressed than '
-            'crystalline basement, while brine displacement and dissolution limit overpressure. Ellsworth (2013, '
+            'reply DOI 10.1073/pnas.1511302112) countered that sedimentary formations, softer than the '
+            'crystalline basement, are rarely critically stressed, while CO2 dissolution and brine flow across the caprock reduce overpressure. Ellsworth (2013, '
             'DOI 10.1126/science.1225942) documented how deep wastewater injection near basement faults drove midcontinent '
             'seismicity, showing why basal fault proximity governs operational risk.'
         ),
@@ -203,25 +205,28 @@ FOLIO = {
 }
 
 LONGFORM_DATA = {
+    'why_it_matters': (
+        'If injection pressure reaches a brittle fault that is already close to its breaking point, the fault can '
+        'slip and produce an earthquake. Zoback and Gorelick argued that such earthquakes could breach the caprock '
+        'seals above the stored carbon dioxide.'
+    ),
     'reading_time': '14 MIN READ',
     'word_count': '3,500 WORDS',
     'parent_folios': ['E.01', 'E.05'],
     'lineage_mode': 'CONTINUATION · Continues E.01 Porous Continuum & E.05 Terzaghi Effective Stress',
     'scite': dict(_SCITE),
-    'act1_title': 'Act I — Cool Fact & Human Story: Why Rock Grains Share the Load When Fluid Is Pumped Underground',
+    'act1_title': 'Act I — What pumping fluid underground does to a fault',
     'act1_dropcap': (
-        'In 1925, Karl Terzaghi explained how a saturated clay settles by assuming that every mineral grain and every '
-        'drop of pore water is completely rigid, so fluid carries all of a sudden load before slowly draining away '
-        '(Folio E.05). Sixteen years later, in 1941, the Belgian-American applied physicist Maurice Anthony Biot asked '
-        'what happens in three dimensions when the porous rock skeleton itself is stiff—like deep sandstone—and both the '
-        'solid mineral grains and the pore fluid compress under stress (Journal of Applied Physics, DOI 10.1063/1.1712886). '
-        'Biot wrote down a linear three-dimensional theory of consolidation in which fluid pressure and solid elastic '
-        'strain are two halves of one coupled system. In 1954, Alec Skempton measured how much undrained pore pressure '
-        'jumps when confining stress rises on soils and rocks (Géotechnique, DOI 10.1680/geot.1954.4.4.143), and in 1957 '
-        'Biot and Willis identified the measurable elastic coefficients linking bulk rock stiffness K_d to solid grain '
-        'stiffness K_s (Journal of Applied Mechanics, DOI 10.1115/1.4011606). Today, that century-old mathematical '
-        'framework sits at the center of one of civil and geo-environmental engineering\'s sharpest debates: can '
-        'compressed carbon dioxide be injected two kilometers underground for decades without waking dormant faults?'
+        'In Oklahoma and other midcontinent basins, wastewater pumped deep underground raised the fluid pressure '
+        'along faults in the crystalline basement, and regional earthquake rates shifted. William L. Ellsworth '
+        'documented the pattern in 2013. The same question is now asked of plans to inject compressed carbon dioxide '
+        'two kilometers underground for decades: how much extra pressure can deep rock take before a fault slips? In '
+        '2012, Mark D. Zoback and Steven M. Gorelick argued that injecting large volumes into brittle continental '
+        'interiors carries a high likelihood of triggering small-to-moderate earthquakes. In 2015, Víctor Vilarrasa '
+        'and Jesús Carrera countered that sedimentary formations are softer than the crystalline basement and rarely '
+        'critically stressed. Both sides rely on the same physics. Rock that far down is not a hollow tank. It '
+        'is closer to a hard, wet sandstone sponge, and the load on it is shared between the grains and the fluid in '
+        'the pores.'
     ),
     'act1_plain_bridge': (
         'In plain words, deep underground rock is not a hollow tank; it is more like a hard, wet sandstone sponge '
@@ -235,17 +240,29 @@ LONGFORM_DATA = {
         'using an illustrative closed-form model rather than a site measurement.'
     ),
     'act1_body': (
-        'Two decades after Biot and Willis (1957), James R. Rice and Michael P. Cleary reformulated linear poroelasticity '
-        'in terms of drained and undrained Poisson ratios, fluid bulk modulus K_f, and Skempton\'s pore-pressure '
-        'coefficient B (Reviews of Geophysics, 1976, DOI 10.1029/RG014i002p00227). Their formulation clarifies why the '
-        'phase of the pore fluid itself changes the mechanical coupling: in a sandstone with drained bulk modulus '
-        'K_d = 12.0 GPa, solid quartz grain modulus K_s = 36.0 GPa, and porosity φ = 0.20, the Biot–Willis coefficient is '
-        'α = 1 − K_d / K_s = 0.667. When the pores hold saline brine (K_f = 2.2 GPa), Skempton\'s coefficient is B = 0.394, '
-        'meaning an undrained increase in mean compressive stress Δσ_mean raises pore pressure by Δp_u = +0.394 Δσ_mean. '
-        'When compressible supercritical carbon dioxide (K_f = 0.20 GPa) displaces brine in the model, B drops to 0.053. '
-        'Meanwhile, along an open or damaged fault cutting the reservoir or underlying crystalline rock, conservative '
-        'Mohr–Coulomb stability screening sets the fault effective-stress coefficient to the Terzaghi limit α_fault = 1.0, '
-        'distinct from the intact rock-matrix value α = 0.667.'
+        'The sponge picture has a history. In 1925, Karl Terzaghi explained how a saturated clay settles by assuming '
+        'that every mineral grain and every drop of pore water is completely rigid, so the fluid carries all of a '
+        'sudden load before slowly draining away.\n\nIn 1941, the Belgian-American applied physicist Maurice Anthony '
+        'Biot asked what happens in three dimensions when the porous rock skeleton itself is stiff, like deep '
+        'sandstone, and both the solid grains and the pore fluid compress under stress. He wrote down a theory in '
+        'which fluid pressure and the elastic strain of the solid are two halves of one coupled system. In 1954, '
+        'Alec Skempton measured how much the pore pressure jumps when the confining stress on undrained soils and '
+        "rocks rises.\n\nBiot's linear three-dimensional theory of consolidation appeared in the Journal of Applied "
+        "Physics (1941, DOI 10.1063/1.1712886) and Skempton's measurements in Géotechnique (1954, DOI "
+        '10.1680/geot.1954.4.4.143). In 1957, Biot and Willis identified the measurable elastic coefficients linking '
+        'bulk rock stiffness K_d to solid grain stiffness K_s (Journal of Applied Mechanics, DOI 10.1115/1.4011606). '
+        "Terzaghi's clay is the subject of Folio E.05.\n\nTwo decades after Biot and Willis (1957), James R. Rice and "
+        'Michael P. Cleary reformulated linear poroelasticity in terms of drained and undrained Poisson ratios, '
+        "fluid bulk modulus K_f, and Skempton's pore-pressure coefficient B (Reviews of Geophysics, 1976, DOI "
+        '10.1029/RG014i002p00227). Their formulation clarifies why the phase of the pore fluid itself changes the '
+        'mechanical coupling: in a sandstone with drained bulk modulus K_d = 12.0 GPa, solid quartz grain modulus '
+        'K_s = 36.0 GPa, and porosity φ = 0.20, the Biot–Willis coefficient is α = 1 − K_d / K_s = 0.667. When the '
+        "pores hold saline brine (K_f = 2.2 GPa), Skempton's coefficient is B = 0.394, meaning an undrained increase "
+        'in mean compressive stress Δσ_mean raises pore pressure by Δp_u = +0.394 Δσ_mean. When compressible '
+        'supercritical carbon dioxide (K_f = 0.20 GPa) displaces brine in the model, B drops to 0.053. Meanwhile, '
+        'along an open or damaged fault cutting the reservoir or underlying crystalline rock, conservative '
+        'Mohr–Coulomb stability screening sets the fault effective-stress coefficient to the Terzaghi limit α_fault '
+        '= 1.0, distinct from the intact rock-matrix value α = 0.667.'
     ),
     'act1_stakes': (
         'The stakes of poroelastic fault mechanics span both industrial decarbonization and seismic hazard. In 2012, '
@@ -255,15 +272,14 @@ LONGFORM_DATA = {
         '(DOI 10.1126/science.1225942) how deep wastewater disposal in Oklahoma and other midcontinent basins elevated '
         'pore pressure along critically stressed crystalline basement faults, shifting regional earthquake rates. In '
         '2015, Víctor Vilarrasa and Jesús Carrera countered in PNAS (DOI 10.1073/pnas.1413284112; reply DOI '
-        '10.1073/pnas.1511302112) that soft sedimentary aquifers have higher stress ratios k_0 and lower stiffness '
-        'than crystalline basement, while low CO2 viscosity and brine migration restrain pressure buildup near the '
-        'wellbore. Separating where those two regimes meet—in a quantitative, falsifiable screening model—is the goal '
+        '10.1073/pnas.1511302112) that sedimentary formations are softer than the crystalline basement and rarely critically stressed, '
+        'while CO2 dissolving into brine and brine flowing across the caprock reduce overpressure.'
+        ' Separating where those two regimes meet—in a quantitative, falsifiable screening model—is the goal '
         'of this folio.'
     ),
     'pullquote': (
-        '"Rock grains carry part of the load inside an intact sandstone matrix (α = 0.667), yet an open fault plane '
-        'feels nearly the full fluid pressure (α_fault = 1.0)—and that contrast separates a quiet sedimentary basin '
-        'from a critically stressed basement fault."'
+        "In this page's model, the sedimentary-basin fault holds up to 9.40 MPa of added pressure; the critically "
+        'stressed basement fault slips at 0.57 MPa.'
     ),
     'chronology': [
         (
@@ -292,8 +308,9 @@ LONGFORM_DATA = {
         ),
         (
             '2015',
-            'Vilarrasa & Carrera (DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) argue that soft '
-            'sedimentary storage formations remain less critically stressed and experience lower overpressure than basement rock.'
+            'Vilarrasa & Carrera (DOI 10.1073/pnas.1413284112; reply DOI 10.1073/pnas.1511302112) argue that sedimentary '
+            'formations, softer than the crystalline basement, are rarely critically stressed, that the least stable moment comes at '
+            'the start of injection, and that CO2 dissolution and brine flow through the caprock reduce overpressure.'
         ),
     ],
     'act2_title': 'Act II — Cross-Field Intuition: Sandstone Sponges, Fluid Cushions & Fault Clamping',
@@ -479,8 +496,9 @@ DISPATCH = {
         'Whether large-scale CO2 storage reactivates faults hinges on stress regime and fluid compressibility: '
         'Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) and Ellsworth (2013, DOI 10.1126/science.1225942) '
         'highlight critically stressed basement faults (Δp_crit = 0.57 MPa at k_0 = 0.60 in this model), whereas '
-        'Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) emphasize softer sedimentary basins (Δp_crit = 9.40 MPa '
-        'at k_0 = 0.72) and low-viscosity CO2 behavior (B = 0.053 vs. 0.394 brine).'
+        'Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) argue that softer sedimentary formations are rarely '
+        'critically stressed (Δp_crit = 9.40 MPa at k_0 = 0.72 in this model). The contrast between B = 0.053 for '
+        'compressible CO2 and B = 0.394 for brine is this page\'s own calculation, not theirs.'
     ),
 }
 
@@ -490,6 +508,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Lo que le hace a una falla inyectar fluido bajo tierra',
     'title_es': 'Poroelasticidad 3D de Biot, Acoplamiento de Skempton y Margen de Deslizamiento de Fallas en Almacenamiento de CO2',
     'subtitle_es': (
         'Continuación de los Folios E.01 y E.05: estudio geomecánico ilustrativo que acopla el coeficiente de Biot '
@@ -497,9 +516,9 @@ ES_TRANSLATION = {
         'entre cuencas sedimentarias y basamento cristalino.'
     ),
     'why_es': (
-        'Como una esponja rígida de piedra prensada bajo dos kilómetros de roca, un yacimiento profundo reparte el peso '
-        'entre sus granos y el fluido de sus poros; mantener la presión de inyección bajo el umbral de fricción evita '
-        'deslizar fallas en el modelo del folio.'
+        'Si la presión de inyección alcanza una falla frágil que ya está cerca de su límite, la falla puede '
+        'deslizarse y producir un sismo. Zoback y Gorelick argumentaron que esos sismos podrían romper los sellos de '
+        'roca que cubren el dióxido de carbono almacenado.'
     ),
     'plain_es': (
         'En palabras sencillas, la roca profunda del subsuelo no es un tanque hueco, sino una esponja dura de arenisca '
@@ -526,22 +545,63 @@ ES_TRANSLATION = {
         'El contraste entre el coeficiente de matriz intacta α = 0.667 y el límite de Terzaghi en falla abierta α_fault = 1.0 '
         'separa los márgenes de almacenamiento sedimentario del deslizamiento en basamento críticamente esforzado (modelo ilustrativo).'
     ),
- 'act1_dropcap_es': 'En 1925, Karl Terzaghi explicó cómo se asienta una arcilla saturada al asumir que cada grano mineral y cada gota de agua de poro son completamente rígidos, por lo que el fluido soporta toda la carga repentina antes de drenarse lentamente (Folio E.05). Dieciséis años después, en 1941, el físico aplicado belga-estadounidense Maurice Anthony Biot se preguntó qué sucede en tres dimensiones cuando el propio esqueleto de roca porosa es rígido —como en la arenisca profunda— y tanto los granos minerales sólidos como el fluido de poro se comprimen bajo tensión (Journal of Applied Physics, DOI 10.1063/1.1712886). Biot formuló una teoría lineal tridimensional de consolidación en la que la presión del fluido y la deformación elástica del sólido son dos mitades de un mismo sistema acoplado. En 1954, Alec Skempton midió cuánto salta la presión de poro no drenada cuando aumenta la tensión de confinamiento en suelos y rocas (Géotechnique, DOI 10.1680/geot.1954.4.4.143), y en 1957 Biot y Willis identificaron los coeficientes elásticos medibles que vinculan la rigidez global de la roca K_d con la rigidez del grano sólido K_s (Journal of Applied Mechanics, DOI 10.1115/1.4011606). Hoy en día, ese marco matemático centenario es el eje de uno de los debates más intensos de la ingeniería civil y geoambiental: ¿puede el dióxido de carbono comprimido inyectarse a dos kilómetros bajo tierra durante décadas sin activar fallas inactivas?',
- 'act1_body_es': 'Dos décadas después de Biot y Willis (1957), James R. Rice y Michael P. Cleary reformularon la poroelasticidad lineal en términos de razones de Poisson drenadas y no drenadas, el módulo de compresibilidad del fluido K_f y el coeficiente de presión de poro de Skempton B (Reviews of Geophysics, 1976, DOI 10.1029/RG014i002p00227). Su formulación aclara por qué la fase del fluido de poro altera el acoplamiento mecánico: en una arenisca con un módulo de compresibilidad drenado K_d = 12.0 GPa, un módulo del grano de cuarzo sólido K_s = 36.0 GPa y una porosidad φ = 0.20, el coeficiente de Biot–Willis es α = 1 − K_d / K_s = 0.667. Cuando los poros contienen salmuera (K_f = 2.2 GPa), el coeficiente de Skempton es B = 0.394, lo que significa que un incremento no drenado en la tensión compresiva media Δσ_mean eleva la presión de poro en Δp_u = +0.394 Δσ_mean. Cuando el dióxido de carbono supercrítico compresible (K_f = 0.20 GPa) desplaza la salmuera en el modelo, B cae a 0.053. Mientras tanto, a lo largo de una falla abierta o dañada que atraviesa el reservorio o la roca cristalina subyacente, un análisis de estabilidad conservador de Mohr–Coulomb establece el coeficiente de tensión efectiva de la falla en el límite de Terzaghi α_fault = 1.0, distinto del valor de la matriz de roca intacta α = 0.667.',
- 'act1_stakes_es': 'Lo que está en juego en la mecánica de fallas poroelásticas abarca tanto la descarbonización industrial como el peligro sísmico. En 2012, Mark D. Zoback y Steven M. Gorelick argumentaron en PNAS (DOI 10.1073/pnas.1202473109) que la inyección de grandes volúmenes de CO2 en interiores continentales frágiles conlleva una alta probabilidad de provocar sismos de magnitud pequeña a moderada que podrían perforar los sellos de la roca sello suprayacente. En 2013, William L. Ellsworth documentó en Science (DOI 10.1126/science.1225942) cómo la eliminación profunda de aguas residuales en Oklahoma y otras cuencas del centro del continente elevó la presión de poro a lo largo de fallas del basamento cristalino críticamente tensionadas, alterando las tasas regionales de sismicidad. En 2015, Víctor Vilarrasa y Jesús Carrera respondieron en PNAS (DOI 10.1073/pnas.1413284112; respuesta DOI 10.1073/pnas.1511302112) que los acuíferos sedimentarios blandos tienen razones de tensión k_0 más altas y menor rigidez que el basamento cristalino, mientras que la baja viscosidad del CO2 y la migración de la salmuera limitan la acumulación de presión cerca del pozo. Separar dónde se encuentran esos dos regímenes —en un modelo de análisis cuantitativo y falsable— es el objetivo de este folio.',
- 'pullquote_es': '"Los granos de roca soportan parte de la carga dentro de una matriz de arenisca intacta (α = 0.667), pero un plano de falla abierto siente casi la totalidad de la presión del fluido (α_fault = 1.0); ese contraste es lo que diferencia a una cuenca sedimentaria tranquila de una falla del basamento críticamente tensionada".',
+ 'act1_dropcap_es': (
+     'En Oklahoma y otras cuencas del centro del continente, las aguas residuales inyectadas a gran profundidad '
+     'elevaron la presión del fluido a lo largo de fallas del basamento cristalino, y las tasas regionales de '
+     'sismos cambiaron. William L. Ellsworth documentó el patrón en 2013. Hoy se hace la misma pregunta a los '
+     'planes de inyectar dióxido de carbono comprimido a dos kilómetros bajo tierra durante décadas: ¿cuánta '
+     'presión de más aguanta la roca profunda antes de que una falla se deslice? En 2012, Mark D. Zoback y Steven '
+     'M. Gorelick argumentaron que inyectar grandes volúmenes en interiores continentales frágiles conlleva una '
+     'alta probabilidad de provocar sismos de pequeños a moderados. En 2015, Víctor Vilarrasa y Jesús Carrera '
+     'respondieron que las formaciones sedimentarias son más blandas que el basamento cristalino y rara vez están '
+     'en estado crítico de esfuerzos. Las dos partes se apoyan en la misma física. La roca a esa profundidad no es un tanque hueco. Se parece más a una esponja dura y mojada de arenisca, y la carga que soporta se '
+     'reparte entre los granos y el fluido de los poros.'
+ ),
+ 'act1_body_es': (
+     'La imagen de la esponja tiene historia. En 1925, Karl Terzaghi explicó cómo se asienta una arcilla saturada '
+     'suponiendo que cada grano mineral y cada gota de agua de poro son completamente rígidos, de modo que el '
+     'fluido carga todo el peso repentino antes de drenar poco a poco.\n\nEn 1941, el físico aplicado '
+     'belga-estadounidense Maurice Anthony Biot se preguntó qué pasa en tres dimensiones cuando el propio '
+     'esqueleto de la roca porosa es rígido, como en la arenisca profunda, y tanto los granos sólidos como el '
+     'fluido de los poros se comprimen bajo esfuerzo. Escribió una teoría en la que la presión del fluido y la '
+     'deformación elástica del sólido son dos mitades de un mismo sistema acoplado. En 1954, Alec Skempton midió '
+     'cuánto salta la presión de poro cuando aumenta el esfuerzo de confinamiento sobre suelos y rocas sin '
+     'drenaje.\n\nLa teoría lineal tridimensional de consolidación de Biot apareció en el Journal of Applied '
+     'Physics (1941, DOI 10.1063/1.1712886) y las mediciones de Skempton en Géotechnique (1954, DOI '
+     '10.1680/geot.1954.4.4.143). En 1957, Biot y Willis identificaron los coeficientes elásticos medibles que '
+     'vinculan la rigidez global de la roca K_d con la rigidez del grano sólido K_s (Journal of Applied '
+     'Mechanics, DOI 10.1115/1.4011606). La arcilla de Terzaghi es el tema del Folio E.05.\n\nDos décadas después '
+     'de Biot y Willis (1957), James R. Rice y Michael P. Cleary reformularon la poroelasticidad lineal en '
+     'términos de razones de Poisson drenadas y no drenadas, el módulo de compresibilidad del fluido K_f y el '
+     'coeficiente de presión de poro de Skempton B (Reviews of Geophysics, 1976, DOI 10.1029/RG014i002p00227). Su '
+     'formulación aclara por qué la fase del fluido de poro altera el acoplamiento mecánico: en una arenisca con '
+     'un módulo de compresibilidad drenado K_d = 12.0 GPa, un módulo del grano de cuarzo sólido K_s = 36.0 GPa y '
+     'una porosidad φ = 0.20, el coeficiente de Biot–Willis es α = 1 − K_d / K_s = 0.667. Cuando los poros '
+     'contienen salmuera (K_f = 2.2 GPa), el coeficiente de Skempton es B = 0.394, lo que significa que un '
+     'incremento no drenado en la tensión compresiva media Δσ_mean eleva la presión de poro en Δp_u = +0.394 '
+     'Δσ_mean. Cuando el dióxido de carbono supercrítico compresible (K_f = 0.20 GPa) desplaza la salmuera en el '
+     'modelo, B cae a 0.053. Mientras tanto, a lo largo de una falla abierta o dañada que atraviesa el reservorio '
+     'o la roca cristalina subyacente, un análisis de estabilidad conservador de Mohr–Coulomb establece el '
+     'coeficiente de tensión efectiva de la falla en el límite de Terzaghi α_fault = 1.0, distinto del valor de '
+     'la matriz de roca intacta α = 0.667.'
+ ),
+ 'act1_stakes_es': 'Lo que está en juego en la mecánica de fallas poroelásticas abarca tanto la descarbonización industrial como el peligro sísmico. En 2012, Mark D. Zoback y Steven M. Gorelick argumentaron en PNAS (DOI 10.1073/pnas.1202473109) que la inyección de grandes volúmenes de CO2 en interiores continentales frágiles conlleva una alta probabilidad de provocar sismos de magnitud pequeña a moderada que podrían perforar los sellos de la roca sello suprayacente. En 2013, William L. Ellsworth documentó en Science (DOI 10.1126/science.1225942) cómo la eliminación profunda de aguas residuales en Oklahoma y otras cuencas del centro del continente elevó la presión de poro a lo largo de fallas del basamento cristalino críticamente tensionadas, alterando las tasas regionales de sismicidad. En 2015, Víctor Vilarrasa y Jesús Carrera respondieron en PNAS (DOI 10.1073/pnas.1413284112; respuesta DOI 10.1073/pnas.1511302112) que las formaciones sedimentarias son más blandas que el basamento cristalino y rara vez están en estado crítico de esfuerzos, mientras que la disolución del CO2 en la salmuera y el paso de salmuera a través de la roca sello reducen la sobrepresión. Separar dónde se encuentran esos dos regímenes —en un modelo de análisis cuantitativo y falsable— es el objetivo de este folio.',
+ 'pullquote_es': (
+     'En el modelo de esta página, la falla de la cuenca sedimentaria aguanta hasta 9.40 MPa de presión añadida; '
+     'la falla del basamento en estado crítico se desliza con 0.57 MPa.'
+ ),
  'act2_analogy_es': 'Imagina que presionas dos esponjas sujetas en una prensa: un bloque de espuma cerámica rígida lleno de agua y otro lleno de gas de refresco carbonatado, mientras que una unión de madera inclinada dentro del bloque se mantiene cerrada solo por fricción. Cuando bombees presión extra en los poros, el fluido empujará hacia afuera la unión inclinada. Si la prensa aprieta fuerte por los lados (una razón de tensión horizontal k_0 alta), la unión se resiste a deslizarse incluso bajo varios megapascales de presión de inyección; si la prensa lateral está floja (una k_0 baja en un basamento críticamente tensionado), un pequeño aumento de presión permite que la unión se deslice.',
  'act2_plain_primer_es': "Este banco interactivo de geomecánica muestra dos parámetros principales del modelo de análisis. El primer deslizador es la Sobrepresión del Reservorio de Inyección (Δp_inj, de 0.0 a 20.0 MPa), que añade presión de fluido por encima de la línea base hidrostática ambiental de 20.0 MPa a aproximadamente 2 km de profundidad. Al aumentar Δp_inj, reduces la tensión normal efectiva σ'_n que sujeta una falla sin cohesión con un buzamiento de 60° y reduces el margen de fractura hidráulica por tensión frente a la tensión principal mínima min(σ_v, σ_h). El segundo deslizador es la Razón de Tensión Horizontal a Vertical (k_0 = σ_h / σ_v, de 0.56 a 1.20), que define qué tan fuerte aprieta la corteza horizontalmente en relación con la sobrecarga vertical de 50.0 MPa. Si arrastras k_0 hacia abajo, hasta 0.60, estás modelando una falla del basamento críticamente tensionada donde la sobrepresión crítica Δp_crit cae de 9.40 MPa a 0.57 MPa; si arrastras k_0 por encima de 1.0, entras en un régimen de falla inversa donde la sobrecarga vertical σ_v se convierte en la tensión principal mínima.",
  'act2_intuition_es': "En la poroelasticidad 3D isotrópica de Biot, la matriz de arenisca intacta comparte el esfuerzo hidrostático entre los granos minerales y el fluido de poro mediante α = 1 − K_d / K_s = 1 − 12/36 = 0.667. Bajo una carga no drenada (Δp_u = +B Δσ_mean, con compresión positiva), Rice & Cleary (1976) expresan el coeficiente de Skempton como B = (1/K_d − 1/K_s) / [1/K_d − 1/K_s + φ(1/K_f − 1/K_s)], lo que resulta en B = 0.394 para salmuera (K_f = 2.2 GPa) y B = 0.053 para CO2 supercrítico (K_f = 0.20 GPa) con φ = 0.20. En una falla sin cohesión con un buzamiento de 60° (ángulo del plano de falla β = 30° respecto a la vertical σ_v = 50.0 MPa, p_0 = 20.0 MPa, fricción μ_f = 0.60), al resolver el tensor de esfuerzos 2D con un esfuerzo horizontal total desacoplado σ_h = k_0 σ_v, se obtiene σ_n = ½(σ_v + σ_h) − ½(σ_v − σ_h)cos(2β) y |τ| = |½(σ_v − σ_h)sin(2β)|. Al aplicar el esfuerzo efectivo de falla abierta de Terzaghi (α_fault = 1.0), se obtiene σ'_n = σ_n − α_fault(p_0 + Δp_inj) y la sobrepresión crítica Δp_crit = (σ_n − |τ|/μ_f)/α_fault − p_0. Fíjate en el límite del modelo: el índice de trayectoria de esfuerzo poroelástico lateral η_poro = α(1 − 2ν)/(1 − ν) = 0.444 se reporta de forma pasiva, mientras que σ_h = k_0 σ_v se mantiene desacoplado de Δp_inj.",
  'act2_deepening_es': "Separar el acoplamiento de Biot de la matriz intacta α del esfuerzo efectivo de Terzaghi en el plano de la falla α_fault = 1.0 evita un error físico sutil. Si un analista sustituye por error la α = 0.667 de la matriz en el esfuerzo normal del plano de la falla σ'_n = σ_n − α(p_0 + Δp_inj), el modelo amortigua artificialmente la falla en un 33% de la presión de poro, inflando la sobrepresión crítica predicha para k_0 = 0.72 de 9.40 MPa a 24.09 MPa y ocultando el riesgo real de deslizamiento en un basamento críticamente estresado (donde k_0 = 0.60 falla realmente a Δp_crit = 0.57 MPa, no a 10.85 MPa). Al mismo tiempo, omitir la acumulación de esfuerzo total poroelástico η_poro Δp_inj en σ_h hace que esta herramienta de cribado de forma cerrada sea conservadora respecto al cierre (clamping) de fallas normales durante la inyección, recordando a los especialistas que el diseño real de reservorios requiere una simulación de geomecánica y flujo multifásico 3D acoplado. En regímenes de falla inversa (k_0 > 1.0), el esfuerzo horizontal excede la sobrecarga vertical, por lo que min(σ_v, σ_h) cambia a σ_v = 50.0 MPa para el cribado de fractura hidráulica, y |τ| permanece no negativo mediante el valor absoluto de ½(σ_v − σ_h)sin(2β).",
  'act4_human_ai_es': 'El almacenamiento geológico de carbono y los reservorios geotérmicos se encuentran bajo el suelo y las ciudades donde la gente vive y extrae agua subterránea. Hacer que las matemáticas de gestión de presión del subsuelo sean transparentes —separando qué cargan los granos de roca intactos (α = 0.667), cómo la compresibilidad del fluido de poro modula la respuesta no drenada (B = 0.394 para salmuera frente a 0.053 para CO2 supercrítico) y cuándo una falla alcanza la fricción μ_f— permite que ingenieros civiles, reguladores y scripts de verificación de IA inspeccionen los supuestos línea por línea antes de que se perfore un pozo. Este folio plantea una hipótesis de Nivel T1–T2 abierta y dependiente del sitio, en lugar de una promesa generalizada de seguridad.',
  'act4_deepening_es': "En el debate entre Zoback & Gorelick (2012) y Vilarrasa & Carrera (2015), ambas partes se basan en la misma física de Biot y Mohr–Coulomb; difieren en qué parámetros geológicos dominan a escala continental. Bajo la hipótesis de Nivel T1–T2 aquí expuesta, los reservorios sedimentarios porosos rígidos con relaciones de esfuerzo horizontal moderadas (k_0 = 0.72) y una sobrepresión de inyección modesta (Δp_inj < Δp_crit = 9.40 MPa) permanecen por debajo del deslizamiento de Mohr–Coulomb, favorecidos por el bajo acoplamiento de Skempton del CO2 supercrítico (B = 0.053). Esa hipótesis se falsifica explícitamente en cualquier sitio donde las plumas de presión de poro migren hacia abajo hasta alcanzar fallas del basamento críticamente estresadas (k_0 ≤ 0.60, donde Δp_crit ≤ 0.57 MPa o es negativa antes de la inyección), donde la presión total de poro supere el min(σ_v, σ_h) en fractura tensil, o donde la transferencia de corte poroelástica acoplada impulse |τ|/σ'_n ≥ μ_f. El uso de verificadores de Python abiertos junto con controles negativos explícitos asegura que los modelos de cribado nunca oculten estos límites de falla.",
- 'disc_body_es': 'Que el almacenamiento de CO2 a gran escala reactive fallas depende del régimen de esfuerzos y la compresibilidad del fluido: Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) y Ellsworth (2013, DOI 10.1126/science.1225942) destacan las fallas del basamento críticamente estresadas (Δp_crit = 0.57 MPa con k_0 = 0.60 en este modelo), mientras que Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) enfatizan las cuencas sedimentarias más blandas (Δp_crit = 9.40 MPa con k_0 = 0.72) y el comportamiento del CO2 de baja viscosidad (B = 0.053 frente a 0.394 de la salmuera).',
+ 'disc_body_es': 'Que el almacenamiento de CO2 a gran escala reactive fallas depende del régimen de esfuerzos y la compresibilidad del fluido: Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) y Ellsworth (2013, DOI 10.1126/science.1225942) destacan las fallas del basamento críticamente estresadas (Δp_crit = 0.57 MPa con k_0 = 0.60 en este modelo), mientras que Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) argumentan que las formaciones sedimentarias, más blandas, rara vez están críticamente estresadas (Δp_crit = 9.40 MPa con k_0 = 0.72 en este modelo). El contraste entre B = 0.053 para el CO2 compresible y B = 0.394 para la salmuera es un cálculo de esta página, no de ellos.',
  'steps_es': [
      'Etapa 1 (Esfuerzo efectivo 3D de Biot–Willis, continuación de E.05): Mientras que el límite de suelo 1D de Terzaghi trata los granos sólidos como incompresibles (α → 1), la arenisca porosa rígida con un módulo volumétrico drenado K_d = 12.0 GPa y un módulo de grano mineral sólido K_s = 36.0 GPa soporta parte del esfuerzo hidrostático en su esqueleto de granos, resultando en α = 1 − K_d / K_s = 0.667 (Biot 1941, DOI 10.1063/1.1712886; Biot & Willis 1957, DOI 10.1115/1.4011606).',
      'Etapa 2 (Respuesta de presión de poro no drenada de Skempton B): Bajo una geomecánica de compresión positiva (Δp_u = +B Δσ_mean), Skempton (1954, DOI 10.1680/geot.1954.4.4.143) y Rice & Cleary (1976, DOI 10.1029/RG014i002p00227) definen B = (1/K_d − 1/K_s) / [1/K_d − 1/K_s + φ(1/K_f − 1/K_s)]. Para φ = 0.20 y un módulo volumétrico de salmuera K_f = 2.2 GPa, B = 0.394; al sustituir la salmuera por CO2 supercrítico compresible (K_f = 0.20 GPa), B baja a 0.053 en el modelo del folio.',
      "Etapa 3 (Margen de deslizamiento de falla de Mohr–Coulomb y contraste de régimen de esfuerzos): En una falla sin cohesión con un buzamiento de 60° (ángulo del plano de falla β = 30° respecto a la vertical σ_v, normal a 30° de σ_h; σ_v = 50.0 MPa, p_0 hidrostático = 20.0 MPa, μ_f = 0.60, α_fault = 1.0 y esfuerzo total desacoplado σ_h = k_0 σ_v), una relación de esfuerzo sedimentario k_0 = 0.72 da σ_n = 39.50 MPa, τ = 6.062 MPa y Δp_crit = 9.40 MPa; a Δp_inj = 4.5 MPa, la tendencia al deslizamiento τ/σ'_n = 0.404 se mantiene por debajo de 0.60. En un basamento cristalino críticamente estresado (k_0 = 0.60), Δp_crit cae a 0.57 MPa y Δp_inj = 4.5 MPa eleva τ/σ'_n a 0.825 (> 0.60).",
-     "Etapa 4 (Hipótesis abierta, Nivel T1–T2 y condición de falsificación): Hipótesis (Nivel T1–T2): en reservorios de almacenamiento sedimentarios porosos rígidos donde la relación de esfuerzo k_0 mantiene Δp_inj < Δp_crit y el CO2 supercrítico compresible reduce la B no drenada mientras mantiene la sobrepresión moderada (Vilarrasa & Carrera 2015, DOI 10.1073/pnas.1413284112), la tendencia al deslizamiento de la falla permanece por debajo de μ_f; esta hipótesis se falsifica en cualquier sitio donde la presión de poro alcance fallas del basamento críticamente estresadas (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), impulse σ'_n ≤ 0, o donde la transferencia de esfuerzo poroelástica acoplada empuje |τ|/σ'_n ≥ μ_f.",
+     "Etapa 4 (Hipótesis abierta, Nivel T1–T2 y condición de falsificación): Hipótesis (Nivel T1–T2): en reservorios de almacenamiento sedimentarios porosos rígidos donde la relación de esfuerzo k_0 mantiene Δp_inj < Δp_crit y la sobrepresión se mantiene moderada, la tendencia al deslizamiento de la falla permanece por debajo de μ_f. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112) argumentan que la disolución del CO2 y el paso de salmuera a través de la roca sello ayudan a reducir la sobrepresión; la B no drenada más baja del CO2 supercrítico es un resultado del modelo de esta página, no de su resumen. Esta hipótesis se falsifica en cualquier sitio donde la presión de poro alcance fallas del basamento críticamente estresadas (Zoback & Gorelick 2012, DOI 10.1073/pnas.1202473109; Ellsworth 2013, DOI 10.1126/science.1225942), impulse σ'_n ≤ 0, o donde la transferencia de esfuerzo poroelástica acoplada empuje |τ|/σ'_n ≥ μ_f.",
  ],
  'rules_es': [
      'Calcula el coeficiente de Biot-Willis de la matriz intacta alpha = 1 - K_d / K_s (requiriendo 0 < K_d < K_s) y el coeficiente no drenado de Skempton B = (1/K_d - 1/K_s) / [1/K_d - 1/K_s + phi*(1/K_f - 1/K_s)] bajo la convención de signo de compresión positiva delta_p_u = +B * delta_sigma_mean.',
@@ -567,7 +627,7 @@ ES_TRANSLATION = {
  },
  'sidenote_1_es': {
      'kicker': 'NOTA LATERAL E.13-A · DEBATE CIENTÍFICO ABIERTO · RESERVORIOS SEDIMENTARIOS VS. FALLAS DEL BASAMENTO',
-     'body': 'Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) advirtieron que la inyección de dióxido de carbono geológico a gran escala en rocas frágiles del interior continental conlleva una probabilidad sustancial de provocar sismos de magnitud pequeña a moderada que podrían amenazar la integridad del sello de la roca sello. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; respuesta DOI 10.1073/pnas.1511302112) argumentaron que las cuencas sedimentarias blandas están menos críticamente estresadas que el basamento cristalino, mientras que el desplazamiento y la disolución de la salmuera limitan la sobrepresión. Ellsworth (2013, DOI 10.1126/science.1225942) documentó cómo la inyección profunda de aguas residuales cerca de fallas del basamento provocó sismicidad en el centro del continente, demostrando por qué la proximidad a la falla basal rige el riesgo operativo.',
+     'body': 'Zoback & Gorelick (2012, DOI 10.1073/pnas.1202473109) advirtieron que la inyección de dióxido de carbono geológico a gran escala en rocas frágiles del interior continental conlleva una probabilidad sustancial de provocar sismos de magnitud pequeña a moderada que podrían amenazar la integridad del sello de la roca sello. Vilarrasa & Carrera (2015, DOI 10.1073/pnas.1413284112; respuesta DOI 10.1073/pnas.1511302112) argumentaron que las formaciones sedimentarias, más blandas que el basamento cristalino, rara vez están en estado crítico de esfuerzos, mientras que la disolución del CO2 y el paso de salmuera a través de la roca sello reducen la sobrepresión. Ellsworth (2013, DOI 10.1126/science.1225942) documentó cómo la inyección profunda de aguas residuales cerca de fallas del basamento provocó sismicidad en el centro del continente, demostrando por qué la proximidad a la falla basal rige el riesgo operativo.',
  },
  'sidenote_2_es': {
      'kicker': 'NOTA LATERAL E.13-B · α DE MATRIZ, α_fault DE FALLA Y ADVERTENCIA DE ESFUERZO TOTAL DESACOPLADO',

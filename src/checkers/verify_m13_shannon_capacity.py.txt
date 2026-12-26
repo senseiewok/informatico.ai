@@ -25,7 +25,8 @@ Mathematical definitions and primary anchors:
     locking Theta(C_5) = vartheta(C_5) = sqrt(5).
   - Open gap on C_7:
         alpha(C_7^{oxtimes 2}) = 10 => Theta(C_7) >= sqrt(10) ~ 3.162278 (explicit witness verified here),
-        alpha(C_7^{oxtimes 3}) >= 33, alpha(C_7^{oxtimes 4}) >= 108 (Vesel & Zerovnik 2002, DOI 10.1016/S0020-0190(01)00229-0),
+        alpha(C_7^{oxtimes 3}) = 33 (Baumert et al. 1971, as credited in Polak & Schrijver 2019, Table 1),
+        alpha(C_7^{oxtimes 4}) >= 108 (Vesel & Zerovnik 2002, DOI 10.1016/S0020-0190(01)00229-0),
         alpha(C_7^{oxtimes 5}) >= 367 => Theta(C_7) >= 367^(1/5) ~ 3.257866 <= vartheta(C_7) ~ 3.317667 (Polak & Schrijver 2019, DOI 10.1016/j.ipl.2018.11.006).
     The exact value of Theta(C_7) remains OPEN.
   - Haemers minrank separation on the complement of the Schlafli graph (Haemers 1979, DOI 10.1109/TIT.1979.1056027):
@@ -60,17 +61,17 @@ C9_SQ_WITNESS: tuple[tuple[int, int], ...] = tuple(
 )
 
 C11_SQ_WITNESS: tuple[tuple[int, int], ...] = (
-    (0, 1), (0, 3), (0, 5), (0, 10), (1, 8), (2, 0), (2, 2), (2, 4), (2, 6),
-    (3, 9), (4, 0), (4, 3), (4, 5), (4, 7), (5, 9), (6, 1), (6, 3), (6, 7),
-    (7, 5), (7, 10), (8, 3), (8, 8), (9, 1), (9, 6), (9, 10), (10, 8),
+    (0, 0), (0, 2), (1, 4), (1, 6), (1, 8), (2, 0), (2, 2), (3, 4), (3, 6),
+    (3, 8), (4, 1), (4, 10), (5, 3), (5, 5), (5, 7), (6, 0), (6, 9), (7, 2),
+    (7, 4), (7, 6), (8, 8), (8, 10), (9, 1), (9, 3), (9, 5), (10, 7), (10, 9),
 )
 
 C13_SQ_WITNESS: tuple[tuple[int, int], ...] = (
-    (0, 0), (0, 5), (0, 7), (1, 3), (1, 9), (1, 11), (2, 1), (2, 5), (2, 7),
-    (3, 3), (3, 9), (3, 11), (4, 0), (4, 5), (4, 7), (5, 3), (5, 11), (6, 1),
-    (6, 5), (6, 7), (6, 9), (7, 3), (7, 12), (8, 1), (8, 6), (8, 8), (8, 10),
-    (9, 4), (9, 12), (10, 2), (10, 6), (10, 8), (10, 10), (11, 0), (11, 4),
-    (12, 2), (12, 9), (12, 11),
+    (0, 0), (0, 2), (0, 4), (1, 6), (1, 8), (1, 10), (2, 1), (2, 3), (2, 12),
+    (3, 5), (3, 7), (3, 9), (4, 0), (4, 2), (4, 11), (5, 4), (5, 6), (5, 8),
+    (6, 1), (6, 10), (6, 12), (7, 3), (7, 5), (7, 7), (8, 0), (8, 9), (8, 11),
+    (9, 2), (9, 4), (9, 6), (10, 8), (10, 10), (10, 12), (11, 1), (11, 3), (11, 5),
+    (12, 7), (12, 9), (12, 11),
 )
 
 SQUARE_WITNESSES: dict[int, tuple[tuple[int, int], ...]] = {
@@ -223,16 +224,21 @@ def verify_odd_cycle_gram_psd(n: int) -> dict[str, Any]:
 
 
 def verify_odd_cycle_square_witnesses() -> dict[str, Any]:
-    """Verify explicit strong-product independent sets for C_5^2, C_7^2, C_9^2, C_11^2, and C_13^2."""
+    """Verify explicit strong-product independent sets for C_5^2, C_7^2, C_9^2, C_11^2, and C_13^2.
+
+    Each witness has the maximum size floor((n^2 - n) / 4) = 5, 10, 18, 27, 39 (Baumert et al. 1971, Theorem 2,
+    as cited in Polak & Schrijver 2019, Table 1). The upper bound is a short count: two neighboring rows of
+    C_n^2 together hold an independent set of C_n, so at most (n - 1) / 2 points, and each row is in two pairs.
+    """
     summary: dict[str, Any] = {}
     all_ok = True
-    for n, expected_min in ((5, 5), (7, 10), (9, 18), (11, 26), (13, 38)):
+    for n, expected_min in ((5, 5), (7, 10), (9, 18), (11, 27), (13, 39)):
         witness = SQUARE_WITNESSES[n]
         indep_ok = is_strong_product_independent(n, witness)
         alpha_single = (n - 1) // 2
         rate = math.sqrt(len(witness))
         beats_single = rate > alpha_single
-        ok = indep_ok and len(witness) >= expected_min and beats_single
+        ok = indep_ok and len(witness) >= expected_min and len(witness) <= (n * n - n) // 4 and beats_single
         all_ok = all_ok and ok
         summary[f"C_{n}_sq"] = {
             "size": len(witness),

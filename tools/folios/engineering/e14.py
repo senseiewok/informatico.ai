@@ -80,8 +80,9 @@ FOLIO = {
             'Stage 4 (Open Hypothesis, Tier T1–T2, & Falsification Condition): Hypothesis (Tier T1–T2): in shallow '
             'unsaturated hillslopes with β > φ\', storm slip below FS = 1.0 tracks the loss of S_e ψ during wetting before '
             'u_w turns positive, whereas setting Bishop χ = 1.0 on dry clean sand (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c\' = 0, '
-            'φ\' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores (Iverson 2000, '
-            'DOI 10.1029/2000WR900090), hysteresis, or root cohesion governs field failure.'
+            'φ\' = 32°, β = 36°) inflates FS from 0.936 to 2.320. Falsified where 3D convergence, macropores, '
+            'hysteresis, or root cohesion governs field failure; it also omits the transient rain infiltration treated '
+            'by Iverson (2000, DOI 10.1029/2000WR900090).'
         ),
     ],
     'readouts': [
@@ -220,11 +221,11 @@ LONGFORM_DATA = {
             '4 contrasting, 541 unclassified) with no retraction notice. These counts describe that paper, not this folio.'
         ),
     },
-    'act1_title': 'Act I — Cool Fact & Human Story: Why Damp Sand Castles Stand and Steep Hills Slip Before Flooding',
+    'act1_title': 'Act I — Why damp sand castles stand',
     'act1_dropcap': (
         'Anyone who shapes a damp sand castle at low tide sees an everyday puzzle of soil mechanics right on the beach. '
-        'Dry beach sand pours out into a flat cone near 32 degrees, and completely submerged sand slumps flat under water, '
-        'yet damp sand stands in vertical walls. Capillary water held under tension between neighboring grains pulls them '
+        'Dry beach sand pours out into a cone near 32 degrees. Under water it settles into much the same slope, and a sand castle\'s walls collapse. '
+        'Yet damp sand stands in vertical walls. Capillary water held under tension between neighboring grains pulls them '
         'inward above the groundwater table. In 1976, Yechezkel Mualem linked pore-size distribution to unsaturated water '
         'flow, and in 1980 Martinus van Genuchten turned that integral into a smooth closed-form retention curve. '
         'Meanwhile, Delwyn Fredlund, Norbert Morgenstern, and R. A. Widger formalized shear strength in unsaturated soils '
@@ -371,8 +372,9 @@ LONGFORM_DATA = {
         'Under this Tier T1–T2 hypothesis, shallow unsaturated slopes with β > φ\' rely on S_e ψ to stay above FS = 1.0 '
         'and lose equilibrium during wetting before positive pore pressure forms, while clean sands (n > 2) also lose '
         'capillary strength upon drying. This 1D steady-suction model is falsified where 3D topographic convergence, '
-        'preferential macropore flow (Iverson 2000, DOI 10.1029/2000WR900090), wetting-drying hysteresis, bedrock '
-        'exfiltration, or root cohesion governs slip timing. Pairing the Python verifier with its χ = 1.0 planted defect '
+        'preferential macropore flow, wetting-drying hysteresis, bedrock '
+        'exfiltration, or root cohesion governs slip timing, and it omits the transient rain infiltration treated by '
+        'Iverson (2000, DOI 10.1029/2000WR900090). Pairing the Python verifier with its χ = 1.0 planted defect '
         'rejects dry-sand stability illusions automatically.'
     ),
     'cf_bridge': 'Continues E.05/E.13',
@@ -462,6 +464,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Por qué se sostienen los castillos de arena húmeda',
     'title_es': 'Esfuerzo de Succión en Suelos No Saturados, Retención de van Genuchten–Mualem e Inestabilidad de Laderas',
     'subtitle_es': (
         'Continuación de los Folios E.05 y E.13: modelo geotécnico explicativo —no un método de diseño de taludes ni de '
@@ -490,7 +493,8 @@ ES_TRANSLATION = {
         'FS = 0.962 en ψ = 2.0 kPa (Lu y Godt 2008, DOI 10.1029/2008WR006976). En arena limpia fija (n = 2.68, '
         'α_vG = 0.145 kPa^−1, γ = 18.0 kN/m^3), |σ^s| alcanza 4.52 kPa en ψ = 7.964 kPa y cae a 2.08 kPa en ψ = 40.0 kPa '
         '(FS = 0.936 a β = 36°, frente a 2.320 con χ = 1.0). Hipótesis T1–T2 explicativa (no de diseño), falsada donde '
-        'flujo 3D, macroporos (Iverson 2000, DOI 10.1029/2000WR900090), histéresis o raíces gobiernen la falla.'
+        'flujo 3D, macroporos, histéresis o raíces gobiernen la falla; además omite la infiltración transitoria de '
+        'lluvia que trata Iverson (2000, DOI 10.1029/2000WR900090).'
     ),
     'bridge_es': (
         'Ponderar la succión mátrica con S_e (σ^s = −S_e ψ) separa la falla por humedecimiento en limos de la pérdida de puentes '
@@ -498,8 +502,8 @@ ES_TRANSLATION = {
     ),
     'act1_dropcap_es': (
         'Quien moldea un castillo de arena húmeda en marea baja observa de cerca una paradoja cotidiana de la mecánica de '
-        'suelos en la playa. La arena seca cae formando un cono tendido cerca de treinta y dos grados, y la arena '
-        'sumergida se desploma bajo el agua, pero la arena húmeda se sostiene en paredes verticales. El agua capilar bajo '
+        'suelos en la playa. La arena seca cae formando un cono de cerca de treinta y dos grados. Bajo el agua se asienta con una pendiente muy parecida, y los muros de un castillo de arena se desmoronan. '
+        'En cambio, la arena húmeda se sostiene en paredes verticales. El agua capilar bajo '
         'tensión entre granos vecinos los atrae hacia adentro por encima del nivel freático. En 1976, Yechezkel Mualem '
         'vinculó la geometría de los poros con el flujo no saturado, y en 1980 Martinus van Genuchten expresó esa curva '
         'de retención en forma cerrada. A la par, Delwyn Fredlund, Norbert Morgenstern y R. A. Widger formularon en 1978 '
@@ -570,9 +574,10 @@ ES_TRANSLATION = {
     'act4_deepening_es': (
         'Bajo esta hipótesis de Nivel T1–T2, las laderas superficiales con β > φ\' dependen de S_e ψ para sostener FS > 1.0 '
         'y pierden equilibrio al humedecerse antes de surgir presión positiva, mientras las arenas limpias (n > 2) también '
-        'pierden succión al secarse. Este modelo 1D estacionario queda refutado donde la convergencia topográfica 3D, los '
-        'macroporos (Iverson 2000, DOI 10.1029/2000WR900090), la histéresis, la exfiltración del lecho rocoso o las '
-        'raíces gobiernen la falla. El defecto inducido χ = 1.0 en Python rechaza ilusiones de estabilidad en arena seca.'
+        'pierden succión al secarse. Este modelo 1D de succión estacionaria queda refutado donde la convergencia topográfica 3D, el '
+        'flujo preferencial por macroporos, la histéresis de humedecimiento y secado, la exfiltración del lecho rocoso o '
+        'la cohesión de las raíces gobiernen el momento del deslizamiento, y omite la infiltración transitoria de lluvia '
+        'que trata Iverson (2000, DOI 10.1029/2000WR900090). El defecto inducido χ = 1.0 en Python rechaza ilusiones de estabilidad en arena seca.'
     ),
     'disc_body_es': (
         '¿Por qué fallan las laderas empinadas no saturadas antes de que el agua en los poros se vuelva positiva, mientras '
@@ -606,8 +611,9 @@ ES_TRANSLATION = {
             'Etapa 4 (Hipótesis Abierta, Nivel T1–T2 y Refutación): Hipótesis (Nivel T1–T2): en laderas superficiales con '
             'β > φ\', la caída bajo FS = 1.0 sigue la pérdida de S_e ψ antes de u_w positiva, mientras que fijar χ = 1.0 '
             'en arena limpia seca (ψ = 40.0 kPa, γ = 18.0 kN/m^3, c\' = 0, φ\' = 32°, β = 36°) infla el FS de 0.936 a '
-            '2.320. Queda refutada donde flujo 3D, macroporos (Iverson 2000, DOI 10.1029/2000WR900090), histéresis o '
-            'raíces gobiernen la falla.'
+            '2.320. Queda refutada donde flujo 3D, macroporos, histéresis o '
+            'raíces gobiernen la falla; además omite la infiltración transitoria de lluvia que trata Iverson (2000, DOI '
+            '10.1029/2000WR900090).'
         ),
     ],
     'rules_es': [

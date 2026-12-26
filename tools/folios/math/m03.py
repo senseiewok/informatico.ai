@@ -244,17 +244,19 @@ LONGFORM_DATA = {
     'reading_time': '9 MIN READ',
     'word_count': '2,320 WORDS',
     'scite': _SCITE,
+    'act1_title': (
+        'Act I — Twenty cards and no matching trio'
+    ),
     'act1_dropcap': (
-        'In 1970, Italian mathematician Giuseppe Pellegrino studied a deck-sized grid of '
-        'eighty-one points across four ternary traits and asked a deceptive question. How many '
-        'cards from the tabletop game Set can lie face up together without forming a single '
-        'matching trio? Each card shows four traits with three choices apiece. Three cards form '
-        'a forbidden line whenever each trait is shared or distinct across the trio. Pellegrino '
-        'found that twenty cards can sit safely on the cloth, whereas any twenty-first card '
-        'forces a matching line somewhere on the table. Extending that parlor puzzle to higher '
-        'dimensions became the cap set problem, a central question of additive combinatorics. As '
-        'dimensions grow, candidate subsets multiply faster than brute-force computer search '
-        'could possibly inspect, so the asymptotic growth rate stayed open for decades.'
+        'Twenty cards from the game Set can lie face up on a table with no matching trio among them. Deal a '
+        'twenty-first, any card at all, and a trio appears somewhere. How many cards can lie together before a '
+        'pattern like that is forced? Each card shows four traits with three choices apiece, and three cards form '
+        'a trio whenever each trait is either shared by all three or different on all three. The Italian '
+        'mathematician Giuseppe Pellegrino found the limit of twenty in 1970. He was studying points in a '
+        'finite geometry rather than a deck, and the card game, designed a few years later, turned out to live in '
+        'the same kind of space. Give the cards more traits and the puzzle becomes the cap set problem, a central question '
+        'of additive combinatorics. The candidate sets then multiply faster than brute-force computer search '
+        'could inspect, so the growth rate stayed open for decades.'
     ),
     'act1_plain_bridge': (
         'In plain words, the cap set problem asks how many items you can put together before an '
@@ -270,14 +272,18 @@ LONGFORM_DATA = {
         'this folio claims no gain for any communication system.'
     ),
     'act1_body': (
-        'Ernie Croot, Vsevolod Lev, and Péter Pál Pach (2017, DOI 10.4007/annals.2017.185.1.7) '
-        'introduced a polynomial method for progression-free sets in (Z/4Z)ⁿ. Jordan Ellenberg '
-        'and Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) soon adapted it to F_qⁿ, '
-        'bounding cap sets in F₃ⁿ by o(2.756ⁿ). Seven years later, Romera-Paredes et al. (Nature '
-        '2023, DOI 10.1038/s41586-023-06924-6) reported FunSearch evolving Python priority '
-        'functions to construct a 512-point cap set in F₃⁸. Novikov et al. (arXiv:2506.13131) '
-        'then reported 48 complex products for 4×4 matrices, vs 49 from Strassen (1969, DOI '
-        '10.1007/BF02165411).'
+        'In 2023 a Google DeepMind system called FunSearch reported a set of 512 points for the version with '
+        'eight traits. It did not search for the set directly. It evolved short Python programs that score which '
+        'point to pick next, while an arithmetic checker threw out any candidate that contained a line. A second '
+        'system, AlphaEvolve, reported a way to multiply two four-by-four tables of complex numbers with 48 '
+        'multiplications, where a method from 1969 needs 49. This page reports both results from their sources '
+        'and has not verified them independently.\n\nErnie Croot, Vsevolod Lev, and Péter Pál Pach (2017, DOI '
+        '10.4007/annals.2017.185.1.7) introduced a polynomial method for progression-free sets in (Z/4Z)ⁿ. Jordan '
+        'Ellenberg and Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) soon adapted it to F_qⁿ, bounding '
+        'cap sets in F₃ⁿ by o(2.756ⁿ). Six years later, Romera-Paredes et al. (Nature 2023, DOI '
+        '10.1038/s41586-023-06924-6) reported FunSearch evolving Python priority functions to construct a '
+        '512-point cap set in F₃⁸. Novikov et al. (arXiv:2506.13131) then reported 48 complex products for 4×4 '
+        'matrices, vs 49 from Strassen (1969, DOI 10.1007/BF02165411).'
     ),
     'act1_stakes': (
         'Pairing a generative model with an arithmetic checker tests every candidate set against '
@@ -555,8 +561,36 @@ ES_TRANSLATION = {
         '(arXiv:2506.13131) reporta un tensor bilineal de rango 48 sobre ℂ; ningún sistema se '
         'reprodujo aquí.'
     ),
- 'act1_dropcap_es': 'En 1970, Giuseppe Pellegrino analizó una cuadrícula de 81 puntos con cuatro rasgos ternarios: ¿cuántas cartas de Set caben boca arriba sin formar un trío coincidente? Tres cartas forman una línea prohibida si cada rasgo es igual o distinto en las tres. Pellegrino probó que caben veinte, pero la veintiuna fuerza una línea. Extender el reto a dimensiones mayores creó el problema del cap set en combinatoria aditiva, donde el espacio candidato supera la fuerza bruta y la tasa asintótica sigue abierta.',
- 'act1_body_es': 'Ernie Croot, Vsevolod Lev y Péter Pál Pach (2017, DOI 10.4007/annals.2017.185.1.7) propusieron un método polinomial para conjuntos libres de progresiones en (Z/4Z)ⁿ. Jordan Ellenberg y Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) lo adaptaron a F_qⁿ, acotando los conjuntos cap en F₃ⁿ por o(2.756ⁿ). Siete años después, Romera-Paredes et al. (Nature 2023, DOI 10.1038/s41586-023-06924-6) reportaron que FunSearch evolucionó funciones de prioridad en Python para crear un conjunto cap de 512 puntos en F₃⁸. Novikov et al. (arXiv:2506.13131) informaron luego sobre 48 productos complejos para matrices de 4×4, superando los 49 de Strassen (1969, DOI 10.1007/BF02165411).',
+    'act1_title_es': (
+        'Acto I — Veinte cartas y ningún trío coincidente'
+    ),
+ 'act1_dropcap_es': (
+     'Veinte cartas del juego Set pueden quedar boca arriba sobre la mesa sin que haya entre ellas un solo '
+     'trío coincidente. Reparte la carta veintiuna, la que sea, y en algún lugar aparece un trío. ¿Cuántas '
+     'cartas puedes juntar antes de que un patrón así sea inevitable? Cada carta muestra cuatro rasgos con '
+     'tres opciones cada uno, y tres cartas forman un trío cuando cada rasgo es igual en las tres o distinto '
+     'en las tres. El matemático italiano Giuseppe Pellegrino encontró ese límite de veinte en 1970. Él '
+     'estudiaba puntos de una geometría finita, no una baraja; el juego de cartas, diseñado pocos años '
+     'después, resultó vivir en el mismo tipo de espacio. Dale más rasgos a las cartas y el acertijo se convierte en '
+     'el problema del conjunto cap, una pregunta central de la combinatoria aditiva. Ahí los conjuntos '
+     'candidatos se multiplican más rápido de lo que una búsqueda por fuerza bruta puede revisar, y la tasa de '
+     'crecimiento siguió abierta durante décadas.'
+ ),
+ 'act1_body_es': (
+     'En 2023, un sistema de Google DeepMind llamado FunSearch reportó un conjunto de 512 puntos para la '
+     'versión con ocho rasgos. No buscó el conjunto directamente. Hizo evolucionar programas cortos en Python '
+     'que califican cada punto para decidir cuál agregar después, mientras un verificador aritmético descartaba cualquier candidato '
+     'que contuviera una línea. Un segundo sistema, AlphaEvolve, reportó una manera de multiplicar dos tablas '
+     'de cuatro por cuatro de números complejos con 48 multiplicaciones, donde un método de 1969 necesita 49. '
+     'Esta página reporta ambos resultados a partir de sus fuentes y no los ha verificado de forma '
+     'independiente.\n\nErnie Croot, Vsevolod Lev y Péter Pál Pach (2017, DOI 10.4007/annals.2017.185.1.7) '
+     'propusieron un método polinomial para conjuntos libres de progresiones en (Z/4Z)ⁿ. Jordan Ellenberg y '
+     'Dion Gijswijt (2017, DOI 10.4007/annals.2017.185.1.8) lo adaptaron a F_qⁿ, acotando los conjuntos cap en '
+     'F₃ⁿ por o(2.756ⁿ). Seis años después, Romera-Paredes et al. (Nature 2023, DOI '
+     '10.1038/s41586-023-06924-6) reportaron que FunSearch evolucionó funciones de prioridad en Python para '
+     'crear un conjunto cap de 512 puntos en F₃⁸. Novikov et al. (arXiv:2506.13131) informaron luego sobre 48 '
+     'productos complejos para matrices de 4×4, superando los 49 de Strassen (1969, DOI 10.1007/BF02165411).'
+ ),
  'act1_stakes_es': 'Vincular un modelo generativo con un verificador aritmético permite validar que cada conjunto candidato evite líneas antes de conservarlo. Romera-Paredes et al. sugieren que los programas de prioridad son más fáciles de inspeccionar que las listas de coordenadas brutas, aunque la transferencia a otros dominios sigue sin probarse.',
  'pullquote_es': 'FunSearch busca el programa que construye el conjunto cap, no el conjunto mismo; sus autores indican que estos programas son más fáciles de interpretar que las soluciones brutas.',
  'act2_analogy_es': 'Imagina plantar manzanos en un huerto sin que tres troncos compartan línea de visión. Cavar al azar bloquea el terreno, pero una regla de colocación simple mantiene la visibilidad. Límite de la analogía: las filas del huerto están en un espacio euclidiano plano, mientras que las coordenadas ternarias se envuelven módulo tres.',

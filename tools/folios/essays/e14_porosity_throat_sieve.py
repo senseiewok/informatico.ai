@@ -541,6 +541,13 @@ ESSAY: dict = {
         "racional, laplacianos de Kirchhoff de 4 nodos y 11 teoremas en Lean 4, este ensayo muestra por qué la porosidad global "
         "oculta gargantas en serie, sumideros aislados y derivaciones térmicas en paralelo."
     ),
+    "deck_en": (
+        "Pinch a pipe along a short stretch and it keeps almost all its open space but loses most of its flow. "
+        "The narrowest point decides, not the average."
+    ),
+    "deck_es": (
+        "Si estrechas un tubo en un tramo corto, el tubo conserva casi todo su espacio abierto, pero pierde la mayor parte de su flujo. Decide el punto más estrecho, no el promedio."
+    ),
     "card_dek_en": (
         "Series–parallel Wiener gap, r⁴ throat collapse (92.5% void yet 60.0% flow loss), Kirchhoff Rayleigh jump, and 11 Lean 4 theorems."
     ),
@@ -560,32 +567,50 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "A limestone core taken from a damp cellar wall can hold nearly a quarter of its volume as open space and "
-                        "still pass water slowly, while a neighboring mortar sample with the same open fraction drains briskly. "
-                        "A single summary number—bulk porosity, average cross-sectional area, or mean edge conductance—counts how "
-                        "much room sits inside a material without asking whether those pockets connect or where the narrowest waist "
-                        "pinches shut. This essay is a mathematical and physical explanation, not a hydraulic, structural, thermal, "
-                        "or clinical design method; none of its illustrative numbers may be used on a real pipe, wall, soil slope, "
-                        "or medical care decision."
+                        "Picture a wide hall, nine meters long, that ends at a one-meter doorway opened only halfway. Measure the "
+                        "average floor width over all ten meters and you get a roomy number. Yet the crowd clears the building only "
+                        "as fast as people can file through that doorway. So here is the question for this essay: when something "
+                        "has to flow through a material, why does the amount of open room inside it say so little about how much "
+                        "gets through? A single summary number, whether bulk porosity, average cross-sectional area or mean edge "
+                        "conductance, counts how much room sits inside a material without asking whether those pockets connect or "
+                        "where the narrowest waist pinches shut. This essay is a mathematical and physical explanation, not a "
+                        "hydraulic, structural, thermal, or clinical design method; none of its illustrative numbers may be used on "
+                        "a real pipe, wall, soil slope, or medical care decision."
                     ),
                     "es": (
-                        "Un núcleo de piedra caliza extraído de un muro húmedo puede guardar casi una cuarta parte de su volumen como "
-                        "espacio abierto y aun así dejar pasar el agua despacio, mientras un mortero vecino con la misma fracción vacía "
-                        "drena con rapidez. Un número resumen —porosidad global, área media o conductancia promedio— cuenta cuánto "
-                        "espacio cabe dentro de un material sin preguntar si esos huecos se conectan ni dónde se estrecha la cintura "
-                        "mínima. Este ensayo es una explicación matemática y física, no un método de diseño hidráulico, estructural, "
-                        "térmico ni clínico; ninguno de sus números ilustrativos puede usarse en tuberías, muros, laderas ni decisiones médicas."
+                        "Imagina un pasillo ancho, de nueve metros de largo, que termina en una puerta de un metro abierta solo a la "
+                        "mitad. Mide el ancho promedio del piso a lo largo de los diez metros y obtienes una cifra holgada. Aun así, "
+                        "la gente sale del edificio solo tan rápido como logra cruzar esa puerta. De ahí la pregunta de este ensayo: "
+                        "cuando algo tiene que fluir a través de un material, ¿por qué la cantidad de espacio abierto que hay adentro "
+                        "dice tan poco sobre cuánto logra pasar? Un número resumen, sea la porosidad global, el área media o la "
+                        "conductancia promedio, cuenta cuánto espacio cabe dentro de un material sin preguntar si esos huecos se "
+                        "conectan ni dónde se estrecha la cintura mínima. Este ensayo es una explicación matemática y física, no un "
+                        "método de diseño hidráulico, estructural, térmico ni clínico; ninguno de sus números ilustrativos puede "
+                        "usarse en tuberías, muros, laderas ni decisiones médicas."
+                    ),
+                },
+                {
+                    "type": "p",
+                    "en": (
+                        "Stone shows the same thing. A limestone core taken from a damp cellar wall can hold nearly a quarter of its "
+                        "volume as open space and still pass water slowly, while a neighboring mortar sample with the same open "
+                        "fraction drains briskly."
+                    ),
+                    "es": (
+                        "La piedra muestra lo mismo. Un núcleo de piedra caliza extraído de un muro húmedo puede guardar casi una "
+                        "cuarta parte de su volumen como espacio abierto y aun así dejar pasar el agua despacio, mientras un mortero "
+                        "vecino con la misma fracción vacía drena con rapidez."
                     ),
                 },
                 {
                     "type": "bridge",
-                    "kicker_en": "In Plain Words · Series Chokes vs. Parallel Bypasses",
-                    "kicker_es": "En Palabras Sencillas · Gargantas en Serie frente a Derivaciones en Paralelo",
+                    "kicker_en": "In plain words",
+                    "kicker_es": "En palabras sencillas",
                     "title_en": "In series, the narrowest throat sets the pace; in parallel, the widest shortcut sets the leak",
                     "title_es": "En serie manda la garganta más angosta; en paralelo manda el atajo más ancho",
                     "paras": [
                         (
-                            "In plain words: how a fluid, heat flux, or electric current crosses a mixed material depends on whether "
+                            "How a fluid, heat flux, or electric current crosses a mixed material depends on whether "
                             "the easy and hard regions sit one after another or side by side. When flow must pass through regions in "
                             "series, resistances add together. One short tight section can choke the whole path even when nine tenths "
                             "of the route stays wide open. When flow can split across paths in parallel, conductances add together "
@@ -594,13 +619,13 @@ ESSAY: dict = {
                             "the difference. The interactive observatory above lets you test both layouts with two sliders: the throat "
                             "radius ratio r₂ / r₁ on a ten-percent constriction, and a side cross-throat conductance g₁₂ inside a "
                             "four-node pore bridge.",
-                            "En palabras sencillas: la forma en que un fluido, un flujo de calor o una corriente cruzan un material "
+                            "La forma en que un fluido, un flujo de calor o una corriente cruzan un material "
                             "mixto depende de si las zonas fáciles y difíciles están una tras otra o lado a lado. Cuando el flujo pasa "
                             "en serie, las resistencias se suman. Un tramo corto y estrecho puede frenar toda la ruta aunque nueve "
                             "décimas partes sigan anchas. Cuando el flujo se reparte en paralelo, las conductancias se suman. Un solo "
                             "puente delgado a través de un muro aislado puede dejar escapar más calor que las otras nueve décimas "
                             "aisladas. Un promedio aritmético ordinario mezcla ambos arreglos en un mismo número y oculta el contraste. "
-                            "El observatorio interactivo superior permite probar ambos con dos controles: la razón de radios r₂ / r₁ "
+                            "El observatorio interactivo de arriba te deja probar ambos con dos controles: la razón de radios r₂ / r₁ "
                             "en un estrechamiento del diez por ciento, y la conductancia cruzada g₁₂ en un puente de cuatro nodos.",
                         ),
                     ],
@@ -613,20 +638,16 @@ ESSAY: dict = {
                     "title_es": "Un pasillo ancho que termina en una puerta angosta — y dónde se detiene la analogía",
                     "paras": [
                         (
-                            "Walk down a wide nine-meter hall that ends at a one-meter doorway opened only halfway. Measuring the "
-                            "average floor width over all ten meters gives a roomy number, yet the crowd clears the building only as "
-                            "fast as people file through the doorway. Add a side cross-hallway linking two unequal corridors—each "
-                            "wide on one half and tight on the other—and walkers can switch from the first wide half to the second "
+                            "Return to the hall and its half-open door. Add a side cross-hallway linking two unequal corridors, each "
+                            "wide on one half and tight on the other, and walkers can switch from the first wide half to the second "
                             "wide half, lifting total throughput without enlarging the outer walls. Where the picture stops: a doorway "
                             "lets people through roughly in proportion to its open width, and human crowds can jam or suffer "
                             "Braess-type slowdowns when a shortcut creates merging conflicts. Idealized steady laminar flow in a "
                             "circular pipe scales much faster—with the fourth power of radius (r⁴)—and passive linear resistor "
                             "networks obey Rayleigh monotonicity, meaning adding a positive conducting edge cannot reduce steady "
                             "source-to-sink conductance.",
-                            "Camine por un pasillo ancho de nueve metros que termina en una puerta de un metro abierta solo a la mitad. "
-                            "Medir el ancho promedio del piso a lo largo de los diez metros arroja una cifra holgada, pero el grupo "
-                            "sale tan rápido como logra cruzar esa puerta. Si abre un pasillo transversal entre dos corredores "
-                            "desiguales —cada uno ancho en una mitad y estrecho en la otra—, las personas pueden cruzar de la primera "
+                            "Vuelve al pasillo y a su puerta entreabierta. Si abres un pasillo transversal entre dos corredores "
+                            "desiguales, cada uno ancho en una mitad y estrecho en la otra, las personas pueden cruzar de la primera "
                             "mitad ancha a la segunda mitad ancha y aumentar el paso sin ensanchar los muros exteriores. Dónde se "
                             "detiene la imagen: una puerta deja pasar personas casi en proporción a su ancho abierto, y las multitudes "
                             "pueden atascarse o sufrir frenos tipo Braess al abrir un atajo. En cambio, el flujo laminar estacionario "
@@ -842,11 +863,11 @@ ESSAY: dict = {
                     "title_es": "ES.13 audita si una superficie se sumerge sin cruces; ES.14 audita si una ruta continua conduce",
                     "paras": [
                         (
-                            "In Movement V, Essay ES.13 examined static spatial embedding and local wall clearance, whereas ES.14 "
+                            "Essay ES.13 examined static spatial embedding and local wall clearance, whereas ES.14 "
                             "examines how connectivity and series-versus-parallel arrangement govern steady transport. Both reveal "
                             "the same structural blind spot: global volume integrals and arithmetic averages smear out a local "
                             "pinch or a thin bypass.",
-                            "En el Movimiento V, el Ensayo ES.13 examinó la inmersión espacial estática y la holgura local, mientras "
+                            "El Ensayo ES.13 examinó la inmersión espacial estática y la holgura local, mientras "
                             "que ES.14 examina cómo la conectividad y el arreglo en serie o en paralelo gobiernan el transporte "
                             "estacionario. Ambos revelan el mismo punto ciego: las integrales globales y los promedios aritméticos "
                             "diluyen un estrangulamiento local o una derivación delgada.",
@@ -1130,7 +1151,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES14-ISEBAERT2016",
-            "citation": "Isebaert, A., Van Parys, L., & Cnudde, V. — An empirical method for the estimation of permeability in natural hydraulic lime mortars, Materials and Structures 49, 4399–4410",
+            "citation": "Isebaert, A., De Boever, W., Cnudde, V., & Van Parys, L. — An empirical method for the estimation of permeability in natural hydraulic lime mortars, Materials and Structures 49(11), 4853–4865",
             "doi": "10.1617/s11527-016-0829-1",
             "year": 2016,
             "role_en": "Reference on permeability estimation in natural hydraulic lime mortars.",

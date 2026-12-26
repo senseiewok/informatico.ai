@@ -251,10 +251,7 @@ LONGFORM_DATA = {
         'Low-frequency hum from fans and ducts passes through thin walls unless narrow internal '
         'passages turn that oscillating air motion into trace heat.'
     ),
-    'act1_title': (
-        "Act I — Helmholtz Resonators, Rayleigh's Viscothermal Layers, and Deep-Subwavelength "
-        'Metamaterials'
-    ),
+    'act1_title': "Act I — Helmholtz's hollow vessels with narrow necks",
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
@@ -476,6 +473,7 @@ META_3D = (
 )
 
 ES_TRANSLATION = {
+    'act1_title_es': 'Acto I — Los recipientes huecos de cuello estrecho de Helmholtz',
     'title_es': (
         'Arreglos de Metamateriales Acústicos Sub-Longitud de Onda de Helmholtz y '
         'Amortiguamiento Viscotérmico'

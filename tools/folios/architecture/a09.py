@@ -149,7 +149,7 @@ LONGFORM_DATA = {'reading_time': '11 MIN READ',
                       '10.1364/JOSA.11.000233): 2,504 citing publications (distinct from statement '
                       'tallies: 48 supporting, 1,478 mentioning, 0 contrasting) and no retraction '
                       'notice. Counts describe that 1925 paper, not this wood model.'},
- 'act1_title': 'Act I — Completing Folios A.02, E.04 & A.08: Wood Bilayers That Bend With Humidity',
+ 'act1_title': 'Act I — Pine cone scales that open in dry air',
  'act1_dropcap': 'In 1925, Ukrainian-born engineer Stephen Timoshenko derived a curvature formula '
                  'for two bonded metal strips that expand unequally when heated. Seventy-two years '
                  'later, Colin Dawson, Julian Vincent, and Anne-Marie Rocca showed in Nature how '
@@ -380,6 +380,7 @@ ES_TRANSLATION = {'title_es': 'Pieles Arquitectónicas Programables de Madera Hi
  'subtitle_es': 'Completando los Folios A.02, E.04 y A.08: un modelo explicativo —no un método de '
                 'diseño estructural— que adapta la fórmula bicapa de Stephen Timoshenko (1925) a '
                 'láminas de madera que se curvan con la humedad.',
+ 'act1_title_es': 'Acto I — Escamas de piña que se abren con el aire seco',
  'why_es': 'Al mojar una tira gruesa de papel y pegarla contra otra seca, el par se curva igual '
            'que las escamas muertas de una piña de pino bajo lluvia y sol. Las chapas de madera '
            'con vetas cruzadas usan ese principio. Dónde termina la analogía: en exterior aparecen '

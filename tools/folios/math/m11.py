@@ -191,7 +191,7 @@ FOLIO = {
         'description': (
             'AI-agnostic harmonic analysis and analytic number theory skill for the Wang-Zahl '
             '3D Kakeya preprint (dim_H(K) = 3 as stated there), the Guth-Maynard 30/13 Riemann '
-            'zero-density estimate vs Ingham (1940) and Huxley (1971), and reading Lean 4 '
+            'zero-density estimate vs Ingham (1940) and Huxley (1972), and reading Lean 4 '
             'repository READMEs.'
         ),
         'rules': [
@@ -256,11 +256,13 @@ LONGFORM_DATA = {
     'lineage_mode': 'CONTINUATION · Continues M.02 Riemann Zeta Zero-Density in Lean 4 & P.08 Wave Interference',
     'scite': _SCITE,
     'why_it_matters': (
-        'Pointing a thin rod in every spatial direction takes almost no volume, yet a 2025 '
-        'preprint suggests the set still keeps dimension three. Alongside it, a separate '
-        'zero-density estimate sharpens classical bounds on prime-linked zeros.'
+        'Pointing a thin rod in every spatial direction takes almost no volume, yet a 2025 preprint, followed in '
+        '2026 by a shorter peer-reviewed proof, says the set still keeps dimension three. Alongside it, a '
+        'separate zero-density estimate sharpens classical bounds on prime-linked zeros.'
     ),
-    'act1_title': 'Act I — Turning a Needle in Almost No Area, and Two Independent Estimates',
+    'act1_title': (
+        'Act I — Turning a needle in almost no area'
+    ),
     'act1_dropcap': (
         'In 1917, Sōichi Kakeya asked how small a flat patch of ground could be while still '
         'letting a unit needle turn completely around. At first glance, a round coin might seem '
@@ -287,18 +289,18 @@ LONGFORM_DATA = {
         'illustrate how analysts bound crowding.'
     ),
     'act1_body': (
-        'Two separate papers appeared between May 2024 and February 2025. Larry Guth and James '
-        'Maynard posted new large-value estimates for Dirichlet polynomials (arXiv:2405.20552; '
-        'Annals of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Their zero-density '
-        'estimate lowers the uniform 12/5 slope of Martin Huxley (1971, DOI 10.1007/BF01418933) '
-        "to 30/13, improves past Albert Ingham's 1940 estimate (DOI 10.1093/qmath/os-11.1.201) "
-        'above abscissa seven-tenths — including the long-standing pinch at three-quarters — '
-        'and yields prime estimates in short intervals with exponent 17/30. Separately, in '
-        'February 2025 Hong Wang and Joshua Zahl posted a preprint (arXiv:2502.17655, not '
-        'verified here) giving volume estimates that deduce Hausdorff dimension three for Kakeya '
-        'sets in three-space. Neither work appears in the https://github.com/anthropics/formal-math '
-        'README read on 2026-11-14, which describes zeta23 on critical-line zeros after Brian '
-        'Conrey (1989, DOI 10.1515/crll.1989.399.1).'
+        'Two separate papers appeared between May 2024 and February 2025. Larry Guth and James Maynard posted new '
+        'large-value estimates for Dirichlet polynomials (arXiv:2405.20552; Annals of Mathematics, 2026, DOI '
+        '10.4007/annals.2026.203.2.6). Their zero-density estimate lowers the uniform 12/5 slope of Martin Huxley '
+        "(1972, DOI 10.1007/BF01418933) to 30/13, improves past Albert Ingham's 1940 estimate (DOI "
+        '10.1093/qmath/os-11.1.201) above abscissa seven-tenths — including the long-standing pinch at '
+        'three-quarters — and yields prime estimates in short intervals with exponent 17/30. Separately, in '
+        'February 2025 Hong Wang and Joshua Zahl posted a preprint (arXiv:2502.17655, not verified here) giving '
+        'volume estimates that deduce Hausdorff dimension three for Kakeya sets in three-space; a shorter, '
+        'peer-reviewed proof by Larry Guth, Wang and Zahl followed in 2026 (DOI 10.1112/mtk.70138), also not '
+        'checked here. Neither the Guth–Maynard paper nor the Wang–Zahl preprint appears in the '
+        'https://github.com/anthropics/formal-math README read on 2026-11-14, which describes zeta23 on '
+        'critical-line zeros after Brian Conrey (1989, DOI 10.1515/crll.1989.399.1).'
     ),
     'act1_stakes': (
         'Both papers place estimates on concentration by different tools. Bounding zeta zeros '
@@ -312,27 +314,21 @@ LONGFORM_DATA = {
         'of Dirichlet polynomials (Guth–Maynard) are independent estimates linked by one theme: '
         'limits on concentration."'
     ),
-    'chronology': [
-        (
-            '1917–1940',
-            'Kakeya poses the needle problem; Besicovitch constructs measure-zero planar sets; '
-            'Albert Ingham publishes his 1940 zero-density estimate holding at three-quarters.',
-        ),
-        (
-            '1971–1989',
-            'Martin Huxley derives the uniform 12/5 zero-density slope; Brian Conrey proves that more than two-fifths of zeta zeros lie on the critical line.',
-        ),
-        (
-            '2024–2026',
-            'Larry Guth and James Maynard (arXiv:2405.20552; Annals of Mathematics, 2026) '
-            'obtain the 30/13 zero-density estimate and 17/30 short-interval prime exponent.',
-        ),
-        (
-            '2025',
-            'Hong Wang and Joshua Zahl post a preprint (arXiv:2502.17655) with volume estimates '
-            'for three-dimensional Kakeya sets.',
-        ),
-    ],
+    'chronology': [('1917–1940',
+          'Kakeya poses the needle problem; Besicovitch constructs measure-zero planar sets; Albert Ingham '
+          'publishes his 1940 zero-density estimate holding at three-quarters.'),
+         ('1972–1989',
+          'Martin Huxley derives the uniform 12/5 zero-density slope; Brian Conrey proves that more than '
+          'two-fifths of zeta zeros lie on the critical line.'),
+         ('2024–2026',
+          'Larry Guth and James Maynard (arXiv:2405.20552; Annals of Mathematics, 2026) obtain the 30/13 '
+          'zero-density estimate and 17/30 short-interval prime exponent.'),
+         ('2025',
+          'Hong Wang and Joshua Zahl post a preprint (arXiv:2502.17655) with volume estimates for '
+          'three-dimensional Kakeya sets.'),
+         ('2026',
+          'Larry Guth, Hong Wang and Joshua Zahl publish a shorter, peer-reviewed proof of the three-dimensional '
+          'Kakeya conjecture in Mathematika (DOI 10.1112/mtk.70138).')],
     'act2_title': 'Act II — Cross-Field Intuition: Tube Multiplicity and Zero-Density Slopes',
     'act2_analogy': (
         'Push hundreds of slender clear glass rods through a soft clay ball on a workbench so '
@@ -382,8 +378,7 @@ LONGFORM_DATA = {
         '0.7200), and crosses Huxley at σ = 3/4 = 0.75 at 3/5 = 0.6000 while Guth–Maynard drops '
         'to 15/26 ≈ 0.5769. Pairing Ingham below 0.70 with Guth–Maynard above 0.70 keeps the '
         'global slope at 30/13, consistent with short-interval prime length x^(17/30+o(1)) '
-        '(1 − 13/30 = 17/30 ≈ 0.5667; not a prime-gap bound, and the Riemann Hypothesis remains '
-        'unverified).'
+        '(1 − 13/30 = 17/30 ≈ 0.5667; this is not a prime-gap bound).'
     ),
     'walkthrough': [
         (
@@ -436,7 +431,7 @@ LONGFORM_DATA = {
         '(Preprint arXiv:2405.20552, 2024.)',
         'Ingham, A. E. (1940). On the estimation of N(σ, T). The Quarterly Journal of '
         'Mathematics, os-11(1). DOI: 10.1093/qmath/os-11.1.201.',
-        'Huxley, M. N. (1971). On the difference between consecutive primes. Inventiones '
+        'Huxley, M. N. (1972). On the difference between consecutive primes. Inventiones '
         'Mathematicae, 15(2), 164–170. DOI: 10.1007/BF01418933.',
         'Conrey, J. B. (1989). More than two fifths of the zeros of the Riemann zeta function '
         'are on the critical line. Journal für die reine und angewandte Mathematik, 399, '
@@ -470,8 +465,9 @@ DISPATCH = {
     'body': (
         'A preprint by Hong Wang and Joshua Zahl (arXiv:2502.17655) gives volume estimates '
         'for Kakeya sets in ℝ³, and Larry Guth and James Maynard (Annals of Mathematics, DOI '
-        '10.4007/annals.2026.203.2.6) lower the zero-density estimate to 30/13 below Huxley\'s '
-        '12/5 (DOI 10.1007/BF01418933) and Ingham\'s 1940 bound (DOI 10.1093/qmath/os-11.1.201).'
+        '10.4007/annals.2026.203.2.6) lower the uniform zero-density exponent from Huxley\'s '
+        '12/5 (DOI 10.1007/BF01418933) to 30/13, which falls below Ingham\'s 1940 bound (DOI '
+        '10.1093/qmath/os-11.1.201) only for σ above 7/10.'
     ),
 }
 
@@ -488,14 +484,13 @@ ES_TRANSLATION = {
     'subtitle_es': (
         'Continuando los Folios M.02 y P.08: el preprint de Hong Wang y Joshua Zahl '
         '(arXiv:2502.17655) expone estimaciones de dimensión de Hausdorff tres en tres '
-        'dimensiones, y Larry Guth y James Maynard (Annals of Mathematics, 2026) mejoran el '
-        'exponente de densidad de ceros a 30/13 frente a Ingham (1940). Son resultados '
+        'dimensiones, y Larry Guth y James Maynard (Annals of Mathematics, 2026) bajan la estimación de densidad de ceros a 30/13, por debajo de la cota de Ingham (1940) en tres cuartos. Son resultados '
         'independientes unidos aquí por analogía.'
     ),
     'why_es': (
-        'Apuntar una aguja en todas las direcciones requiere un volumen casi nulo, pero el '
-        'preprint de Wang y Zahl plantea dimensión tres; este folio no afirma efectos sobre '
-        'resonancias magnéticas.'
+        'Apuntar una aguja en todas las direcciones requiere un volumen casi nulo, pero el preprint de Wang y '
+        'Zahl de 2025, seguido en 2026 por una demostración más corta y arbitrada con Larry Guth, plantea '
+        'dimensión tres; este folio no afirma efectos sobre resonancias magnéticas.'
     ),
     'plain_es': (
         'Imagina girar un palo de escoba dentro de un pasillo estrecho con pequeñas maniobras de '
@@ -519,17 +514,35 @@ ES_TRANSLATION = {
         'La pendiente 30/13 mejora 12/5 y supera a Ingham para σ > 0.70; ninguno aparece en el '
         'README de anthropics/formal-math consultado el 2026-11-14.'
     ),
+    'act1_title_es': (
+        'Acto I — Girar una aguja en casi nada de área'
+    ),
  'act1_dropcap_es': 'En 1917, Sōichi Kakeya se preguntó qué tan pequeño podía ser un parche plano de terreno y aun así permitir que una aguja unitaria girara completamente. A primera vista, una moneda redonda parecería difícil de superar. Sin embargo, Abram Besicovitch demostró en esa época y en los años 20 que los deslizamientos de ida y vuelta permiten que la aguja recorra cada ángulo dentro de un área arbitrariamente pequeña. En el límite, un conjunto planar que contenga cada dirección puede incluso tener un área cero. Si llevas esa pregunta a una habitación, surge un acertijo más profundo sobre líneas delgadas que apuntan hacia cada punto de una esfera circundante. Incluso cuando un conjunto de agujas tridimensional ocupa un volumen cero, ¿podría su geometría fina aplanarse hacia una hoja, o debe su dimensión seguir siendo tres? Dos estimaciones independientes en 2024 y 2025 estudiaron cómo los tubos direccionales llenan el espacio y cómo las sumas de conteo de primos evitan acumularse al mismo tiempo.',
- 'act1_body_es': 'Dos artículos independientes aparecieron entre mayo de 2024 y febrero de 2025. Larry Guth y James Maynard publicaron nuevas estimaciones de valores grandes para polinomios de Dirichlet (arXiv:2405.20552; Annals of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Su estimación de densidad cero reduce la pendiente uniforme de 12/5 de Martin Huxley (1971, DOI 10.1007/BF01418933) a 30/13, mejora la estimación de 1940 de Albert Ingham (DOI 10.1093/qmath/os-11.1.201) por encima de la abscisa de siete décimas —incluyendo el prolongado estrangulamiento en tres cuartos— y produce estimaciones de primos en intervalos cortos con un exponente de 17/30. Por otro lado, en febrero de 2025, Hong Wang y Joshua Zahl publicaron un preprint (arXiv:2502.17655, no verificado aquí) que ofrece estimaciones de volumen que deducen una dimensión de Hausdorff de tres para los conjuntos de Kakeya en el espacio tridimensional. Ninguno de los trabajos aparece en el README de https://github.com/anthropics/formal-math consultado el 2026-11-14, el cual describe zeta23 sobre los ceros de la línea crítica siguiendo a Brian Conrey (1989, DOI 10.1515/crll.1989.399.1).',
+ 'act1_body_es': (
+     'Dos artículos independientes aparecieron entre mayo de 2024 y febrero de 2025. Larry Guth y James '
+     'Maynard publicaron nuevas estimaciones de valores grandes para polinomios de Dirichlet '
+     '(arXiv:2405.20552; Annals of Mathematics, 2026, DOI 10.4007/annals.2026.203.2.6). Su estimación de '
+     'densidad cero reduce la pendiente uniforme de 12/5 de Martin Huxley (1972, DOI 10.1007/BF01418933) a '
+     '30/13, mejora la estimación de 1940 de Albert Ingham (DOI 10.1093/qmath/os-11.1.201) por encima de la '
+     'abscisa de siete décimas —incluyendo el prolongado estrangulamiento en tres cuartos— y produce '
+     'estimaciones de primos en intervalos cortos con un exponente de 17/30. Por otro lado, en febrero de '
+     '2025, Hong Wang y Joshua Zahl publicaron un preprint (arXiv:2502.17655, no verificado aquí) que ofrece '
+     'estimaciones de volumen que deducen una dimensión de Hausdorff de tres para los conjuntos de Kakeya en '
+     'el espacio tridimensional; en 2026 siguió una demostración más corta y arbitrada de Larry Guth, Wang y '
+     'Zahl (DOI 10.1112/mtk.70138), tampoco verificada aquí. Ni el artículo de Guth y Maynard ni el preprint '
+     'de Wang y Zahl aparecen en el README de https://github.com/anthropics/formal-math consultado el '
+     '2026-11-14, el cual describe zeta23 sobre los ceros de la línea crítica siguiendo a Brian Conrey (1989, '
+     'DOI 10.1515/crll.1989.399.1).'
+ ),
  'act1_stakes_es': 'Ambos artículos establecen estimaciones sobre la concentración mediante herramientas distintas. Acotar los ceros de zeta fuera de la línea crítica implica preguntar qué tan seguido los polinomios de Dirichlet pueden crecer considerablemente; la geometría de Kakeya pregunta cuánto pueden solaparse los tubos delgados sin perder la dimensión. Lean 4 podría verificar tales argumentos en principio, aunque ninguno de los artículos estaba listado en el README de anthropics/formal-math consultado el 2026-11-14.',
  'pullquote_es': '"Empacar agujas en cada dirección del espacio (Wang–Zahl) y acotar los valores grandes de los polinomios de Dirichlet (Guth–Maynard) son estimaciones independientes vinculadas por un mismo tema: los límites de la concentración".',
  'act2_analogy_es': 'Empuja cientos de varillas delgadas de vidrio transparente a través de una bola de arcilla blanda sobre una mesa de trabajo, de modo que cada varilla apunte en una dirección diferente. Cerca del núcleo, las varillas vecinas se cruzan y comparten espacio. Si intentas presionar ese manojo erizado contra un panel de vidrio delgado sin perder las direcciones, las puntas exteriores se abren nuevamente en tres dimensiones. Donde termina la analogía: las varillas de vidrio tienen un grosor fijo y se traban, mientras que los conjuntos matemáticos de Kakeya pueden tener un volumen cero bajo los supuestos establecidos.',
  'act2_plain_primer_es': 'Dos deslizadores independientes controlan la consola simulada de abajo, reflejando dos estimaciones separadas en lugar de un sistema acoplado. El Diámetro del Tubo de Kakeya ajusta el ancho del cilindro unitario desde cinco milésimas hasta un décimo, actualizando la escala aproximada del conteo direccional y una comparación de losa plana, mientras mantiene la dimensión tres como texto fijo del preprint. La Abscisa de la Franja Crítica ajusta la posición desde cincuenta y dos centésimas hasta noventa y ocho centésimas, comparando las estimaciones de densidad cero de Guth–Maynard, Ingham y Huxley, con los términos subpolinomiales omitidos y advertencias claras en las Lecturas tres y cuatro.',
  'act2_intuition_es': 'Bajo los supuestos establecidos de un cilindro circular de longitud unitaria y diámetro δ (radio δ/2) en ℝ³, el volumen de un solo tubo es |T| = (π/4)δ² con aproximadamente ⌊1/δ²⌋ direcciones separadas por δ en la esfera, por lo que las sumas de volumen nominal se mantienen cerca de π/4 ≈ 0.7854, mientras que una placa plana de radio unitario y espesor δ se reduce como πδ (0.0628 cuando δ = 0.020). En arXiv:2502.17655, Wang y Zahl presentan estimaciones de volumen para tubos-δ en ℝ³ evitando la agrupación convexa, sugiriendo que |⋃ T_i| ≳ δ^ε ∑ |T_i| y dim_H(K) = dim_M(K) = 3 (no verificado en este navegador). Por separado, Guth y Maynard (DOI 10.4007/annals.2026.203.2.6) estiman con qué frecuencia ∑_{n≤N} a_n n^(−it) alcanza aproximadamente N^(3/4) para los ceros de zeta y los primos.',
- 'act2_deepening_es': 'Omitiendo las advertencias de o(1) para comparar las estimaciones principales de densidad de ceros E(σ) en σ ∈ [1/2, 1], la línea uniforme de Huxley E_Hux(σ) = (12/5)(1−σ) y la línea uniforme de Guth–Maynard E_GM(σ) = (30/13)(1−σ) descienden linealmente hasta 0 en σ = 1, con 30/13 ≈ 2.3077 por debajo de 12/5 = 2.400 en todo el intervalo [1/2, 1). Frente a la estimación cóncava de Ingham E_Ing(σ) = 3(1−σ)/(2−σ) (DOI 10.1093/qmath/os-11.1.201), Ingham se mantiene más baja en [1/2, 7/10), coincide con E_GM en σ = 7/10 = 0.70 en 9/13 ≈ 0.6923 (por debajo de Huxley 18/25 = 0.7200), y cruza a Huxley en σ = 3/4 = 0.75 en 3/5 = 0.6000 mientras que Guth–Maynard cae a 15/26 ≈ 0.5769. Al combinar a Ingham por debajo de 0.70 con Guth–Maynard por encima de 0.70, la pendiente global se mantiene en 30/13, lo cual es consistente con la longitud de primos en intervalos cortos x^(17/30+o(1)) (1 − 13/30 = 17/30 ≈ 0.5667; no es un límite de brecha de primos, y la Hipótesis de Riemann sigue sin verificarse).',
+ 'act2_deepening_es': 'Omitiendo las advertencias de o(1) para comparar las estimaciones principales de densidad de ceros E(σ) en σ ∈ [1/2, 1], la línea uniforme de Huxley E_Hux(σ) = (12/5)(1−σ) y la línea uniforme de Guth–Maynard E_GM(σ) = (30/13)(1−σ) descienden linealmente hasta 0 en σ = 1, con 30/13 ≈ 2.3077 por debajo de 12/5 = 2.400 en todo el intervalo [1/2, 1). Frente a la estimación cóncava de Ingham E_Ing(σ) = 3(1−σ)/(2−σ) (DOI 10.1093/qmath/os-11.1.201), Ingham se mantiene más baja en [1/2, 7/10), coincide con E_GM en σ = 7/10 = 0.70 en 9/13 ≈ 0.6923 (por debajo de Huxley 18/25 = 0.7200), y cruza a Huxley en σ = 3/4 = 0.75 en 3/5 = 0.6000 mientras que Guth–Maynard cae a 15/26 ≈ 0.5769. Al combinar a Ingham por debajo de 0.70 con Guth–Maynard por encima de 0.70, la pendiente global se mantiene en 30/13, lo cual es consistente con la longitud de primos en intervalos cortos x^(17/30+o(1)) (1 − 13/30 = 17/30 ≈ 0.5667; esto no es una cota para la distancia entre primos).',
  'act4_human_ai_es': 'Ni Wang–Zahl (arXiv:2502.17655) ni Guth–Maynard (arXiv:2405.20552) aparecen todavía en el README de https://github.com/anthropics/formal-math consultado el 2026-11-14. En esa fecha, el README describe a zeta23 como una formalización en Lean 4 de Alpöge–Furman, https://github.com/teorth/pfr describe una formalización en Lean 4 de Freiman–Ruzsa polinomial, y https://github.com/deepseek-ai/DeepSeek-Prover-V2 sugiere cómo las herramientas automatizadas podrían ayudar en la búsqueda de lemas en Lean 4.',
  'act4_deepening_es': 'Convertir las estimaciones de análisis armónico multiescala en código de Lean 4 podría requerir planos de dependencias extensos. Cualquier uso en procesamiento de señales dependería de algoritmos independientes probados con sus propias advertencias; este folio no hace ninguna afirmación sobre escáneres médicos. En 2026 Larry Guth, Hong Wang y Joshua Zahl publicaron una demostración más corta y revisada por pares de la conjetura de Kakeya en tres dimensiones (DOI 10.1112/mtk.70138), no verificada aquí. Quedan preguntas abiertas sobre si las estimaciones de Kakeya podrían extenderse a ℝ⁴ y hasta qué punto la pendiente de densidad de ceros podría bajar de 30/13 ≈ 2.3077 hacia 2.',
- 'disc_body_es': 'Un preprint de Hong Wang y Joshua Zahl (arXiv:2502.17655) presenta estimaciones de volumen para conjuntos de Kakeya en ℝ³, y Larry Guth y James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) reducen la estimación de densidad de ceros a 30/13, por debajo de los 12/5 de Huxley (DOI 10.1007/BF01418933) y del límite de 1940 de Ingham (DOI 10.1093/qmath/os-11.1.201).',
+ 'disc_body_es': 'Un preprint de Hong Wang y Joshua Zahl (arXiv:2502.17655) presenta estimaciones de volumen para conjuntos de Kakeya en ℝ³, y Larry Guth y James Maynard (Annals of Mathematics, DOI 10.4007/annals.2026.203.2.6) bajan el exponente uniforme de densidad de ceros de los 12/5 de Huxley (DOI 10.1007/BF01418933) a 30/13, que queda por debajo de la cota de 1940 de Ingham (DOI 10.1093/qmath/os-11.1.201) solo cuando σ es mayor que 7/10.',
  'steps_es': [
      'Etapa 1 (El conjunto de aguja de Besicovitch y la pregunta de Kakeya en 3D): Un segmento unitario puede girar dentro de un conjunto planar de área arbitrariamente pequeña, y un conjunto que contenga todas las direcciones puede tener medida cero; sin embargo, la conjetura de Kakeya en 3D cuestiona si la dimensión de Hausdorff en ℝ³ debe permanecer en 3.',
      'Etapa 2 (Wang–Zahl 2025, arXiv:2502.17655): En un preprint (aún no verificado aquí), Hong Wang y Joshua Zahl presentan estimaciones de volumen para tubos-δ en ℝ³ que evitan la agrupación convexa, deduciendo que la dimensión de Minkowski y la de Hausdorff son 3.',

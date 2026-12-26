@@ -218,28 +218,30 @@ FOLIO = {
 }
 
 _DROPCAP = (
-    'In the 1670s, Robert Hooke printed a Latin anagram at the end of A Description of '
-    'Helioscopes, and Some Other Instruments in London. Its solution appeared after his death '
-    'in 1705: as hangs the flexible line, so but inverted will stand the rigid arch. Hang a '
-    'heavy chain between two supports, and gravity pulls each link along a curve of tension. '
-    'Turn that hanging curve upside down in cut stone, and the blocks press against one another '
-    'in compression instead of bending. An unreinforced stone vault stands while an equilibrium '
-    'line of thrust stays within the stonework. Uneven roof weight or spreading supports shift '
-    'that internal force path toward one face. This folio explains that balance with a teaching '
-    'model. It is an explanation, not a structural design method, and none of its numbers may '
-    'be used on a real structure.'
+    'In the 1670s, Robert Hooke printed a Latin anagram at the end of A Description of Helioscopes, '
+    'and Some Other Instruments in London. Its solution was published in 1705, after his death: as '
+    'hangs the flexible line, so but inverted will stand the rigid arch. That one sentence answers a '
+    'plain question: why does an arch of cut stone, with no steel in it, stay up? Hang a heavy chain '
+    'between two supports, and gravity pulls each link along a curve of tension. Turn that hanging '
+    'curve upside down in cut stone, and the blocks press against one another in compression instead '
+    'of bending. The vault stands as long as that line of pressing force, the thrust line, stays '
+    'within the stonework. Uneven roof weight or spreading supports shift it toward one face. This '
+    'folio explains that balance with a teaching model. It is an explanation, not a structural design '
+    'method, and none of its numbers may be used on a real structure.'
 )
 
 _ACT1_BODY = (
-    'James Clerk Maxwell published On reciprocal figures and diagrams of forces in 1864 '
-    '(DOI 10.1080/14786446408643663), pairing a form drawing with a closed force polygon. In '
-    '1966, Jacques Heyman applied plastic limit theorems to masonry in The Stone Skeleton '
-    '(DOI 10.1016/0020-7683(66)90018-7), expanded in his 1995 book '
-    '(DOI 10.1017/CBO9781107050310): under zero tensile strength, high compressive strength, '
-    'and no sliding, a vault stands if an equilibrium thrust line lies inside the stone. '
-    'Akbarzadeh, Van Mele, and Block (2015, DOI 10.1016/j.cad.2015.01.006) extend reciprocal '
-    'diagrams to funicular polyhedral frames; compas-dev/compas (https://github.com/compas-dev/compas) '
-    'was not run here.'
+    'Two later works stand behind the model on this page. In 1864, James Clerk Maxwell published On '
+    'reciprocal figures and diagrams of forces, pairing a form drawing with a closed force polygon. '
+    'In 1966, Jacques Heyman applied plastic limit theorems to masonry in The Stone Skeleton: under '
+    'zero tensile strength, high compressive strength, and no sliding, a vault stands if an '
+    'equilibrium thrust line lies inside the stone.'
+    '\n\n'
+    'The sources: Maxwell (1864, DOI 10.1080/14786446408643663); Heyman (1966, DOI '
+    '10.1016/0020-7683(66)90018-7), expanded in his 1995 book (DOI 10.1017/CBO9781107050310). '
+    'Akbarzadeh, Van Mele, and Block (2015, DOI 10.1016/j.cad.2015.01.006) extend reciprocal diagrams '
+    'to funicular polyhedral frames; compas-dev/compas (https://github.com/compas-dev/compas) was not '
+    'run here.'
 )
 
 _INTUITION_LEAD = (
@@ -263,11 +265,11 @@ _HUMAN_AI = (
 
 LONGFORM_DATA = {
     'reading_time': '10 MIN READ',
+    'act1_title': "Act I — Hooke's anagram and the hanging chain",
     'why_it_matters': (
-        'A hanging chain droops into tension under its own weight; invert that curve in cut '
-        'stone, and each block presses its neighbor in compression without steel reinforcement. '
-        'Where that picture stops: real vaults face asymmetric roof loads and support movements '
-        'that shift thrust off center, and this teaching model sizes no real structure.'
+        'If a support spreads or the roof load becomes uneven, the thrust line moves off center. Past the '
+        'middle third of the stone, the joint on the opposite face starts to gap open, and four hinges '
+        'let the arch fold.'
     ),
     'history_lead': _DROPCAP,
     'history_body': _ACT1_BODY,
@@ -428,11 +430,11 @@ ES_TRANSLATION = {
         'bóveda de piedra se sostiene cuando su línea de empuje queda dentro de la mampostería, '
         'revisada con la regla del tercio medio y un nodo de arranque ilustrativo.'
     ),
+    'act1_title_es': 'Acto I — El anagrama de Hooke y la cadena colgante',
     'why_es': (
-        'Una cadena colgante adopta por gravedad una curva de tracción; al invertirla en piedra '
-        'tallada, cada dovela comprime a su vecina sin acero. Donde termina la comparación: una '
-        'bóveda real recibe cargas asimétricas y movimientos de estribos, y este modelo '
-        'didáctico no dimensiona estructuras reales.'
+        'Si un apoyo se abre o la carga del techo queda dispareja, la línea de empuje se sale del centro. '
+        'Más allá del tercio central de la piedra, la junta de la cara opuesta empieza a abrirse, y con '
+        'cuatro rótulas el arco se pliega.'
     ),
     'plain_es': (
         'Para imaginar cómo se sostiene una bóveda de piedra, apoyen dos libros gruesos uno '
@@ -456,8 +458,33 @@ ES_TRANSLATION = {
         'de ISO 13788) es texto ilustrativo fijo sin cálculo de ISO 10211; ninguna cifra aquí '
         'puede usarse en una estructura real.'
     ),
- 'act1_dropcap_es': 'En la década de 1670, Robert Hooke publicó un anagrama latino en A Description of Helioscopes, revelado en 1705: un arco rígido se sostiene como una cadena invertida. Una cadena colgante trabaja en tensión; invertida en piedra, los bloques trabajan a compresión. Una bóveda sin refuerzo es estable si la línea de empuje queda dentro de la mampostería. Este modelo es educativo, no un método de diseño, y no debe usarse en obras reales.',
- 'act1_body_es': 'James Clerk Maxwell ligó forma y polígonos de fuerzas (1864, DOI 10.1080/14786446408643663). Jacques Heyman aplicó límites plásticos a mampostería (1966, DOI 10.1016/0020-7683(66)90018-7; 1995, DOI 10.1017/CBO9781107050310): sin tracción ni deslizamiento, la bóveda resiste si el empuje queda en la piedra. Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) llevaron esto a marcos poliédricos funiculares; compas-dev/compas (https://github.com/compas-dev/compas) no se usó aquí.',
+ 'act1_dropcap_es': (
+     'En la década de 1670, Robert Hooke imprimió en Londres un anagrama en latín al final de A '
+     'Description of Helioscopes, and Some Other Instruments. La solución se publicó en 1705, después '
+     'de su muerte: como cuelga la línea flexible, así, invertida, se sostendrá el arco rígido. Esa '
+     'sola frase responde una pregunta sencilla: ¿por qué se queda en pie un arco de piedra tallada '
+     'que no lleva acero? Cuelga una cadena pesada entre dos apoyos y la gravedad jala cada eslabón a '
+     'lo largo de una curva de tensión. Voltea esa curva en piedra tallada y los bloques se aprietan '
+     'unos contra otros en compresión, en lugar de flexionarse. La bóveda se sostiene mientras esa '
+     'línea de fuerza, la línea de empuje, queda dentro de la mampostería. Un techo con peso disparejo '
+     'o unos apoyos que se abren la desplazan hacia una cara. Este folio explica ese equilibrio con un '
+     'modelo didáctico. Es una explicación, no un método de diseño estructural, y ninguna de sus '
+     'cifras puede usarse en una estructura real.'
+ ),
+ 'act1_body_es': (
+     'Dos trabajos posteriores respaldan el modelo de esta página. En 1864, James Clerk Maxwell '
+     'publicó On reciprocal figures and diagrams of forces, donde empareja el dibujo de la forma con '
+     'un polígono cerrado de fuerzas. En 1966, Jacques Heyman aplicó los teoremas de límite plástico a '
+     'la mampostería en The Stone Skeleton: sin resistencia a la tracción, con alta resistencia a la '
+     'compresión y sin deslizamiento, una bóveda se sostiene si una línea de empuje en equilibrio '
+     'queda dentro de la piedra.'
+     '\n\n'
+     'Las fuentes: Maxwell (1864, DOI 10.1080/14786446408643663); Heyman (1966, DOI '
+     '10.1016/0020-7683(66)90018-7), ampliado en su libro de 1995 (DOI 10.1017/CBO9781107050310). '
+     'Akbarzadeh, Van Mele y Block (2015, DOI 10.1016/j.cad.2015.01.006) llevaron esto a marcos '
+     'poliédricos funiculares; compas-dev/compas (https://github.com/compas-dev/compas) no se usó '
+     'aquí.'
+ ),
  'act1_stakes_es': 'Cargas desiguales o estribos movidos desplazan el empuje. Superar t/6 = 100 mm abre juntas secas; t/2 = 300 mm crea una bisagra (Heyman, DOI 10.1017/CBO9781107050310). En el salmer, mampostería hacia suelo frío puede bajar la superficie al punto de rocío (ISO 13788).',
  'pullquote_es': 'Como cuelga la línea flexible, así, invertida, se sostendrá el arco rígido.',
  'act2_analogy_es': 'Carga una bolsa del súper al pecho: el peso baja en compresión. Extiende el brazo y tu espalda baja se tensa. La piedra seca tolera excentricidad dentro del tercio medio. Límite: tus músculos resisten tensión; las juntas secas dependen solo de peso, fricción y estribos.',

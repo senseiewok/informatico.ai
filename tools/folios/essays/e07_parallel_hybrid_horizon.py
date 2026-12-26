@@ -871,15 +871,13 @@ ESSAY: dict = {
                             "Across all three pillars of Informatico.ai, feasible physical designs live inside narrow islands "
                             "carved by opposing power-law walls rather than unconstrained optima. Here a T⁻¹/² gas floor and "
                             "a T⁶ / T⁹ photon wall carve a 2.04 K valley while a D_min,cc Casimir wall and a 2.2109 σ torsion-recast "
-                            "ceiling bound the 28.29 µm to 73.14 µm corridor; in masonry vaults (Folio A.01), thrust lines must "
-                            "stay inside the middle-third Heyman kernel; and in airway mucus hydrogels studied around CFTR "
+                            "ceiling bound the 28.29 µm to 73.14 µm corridor; in masonry vaults (Folio A.01), the classical elastic rule keeps thrust lines inside the middle third of each joint; and in airway mucus hydrogels studied around CFTR "
                             "anion transport in cystic fibrosis biophysics, nanoparticles face steric mesh-exclusion walls "
                             "at large radii and mucoadhesive electrostatic trapping at high surface charge.",
                             "En los tres pilares de Informatico.ai, los diseños físicamente viables habitan islas estrechas "
                             "esculpidas por muros opuestos de ley de potencias. Aquí un piso gaseoso T⁻¹/² y un muro fotónico "
                             "T⁶ / T⁹ fijan un valle a 2.04 K mientras el piso de Casimir D_min,cc y el techo de torsión 2.2109 σ "
-                            "acotan el corredor de 28.29 µm a 73.14 µm; en bóvedas de piedra (Folio A.01), el empuje debe "
-                            "permanecer en el núcleo central de Heyman; y en hidrogeles de moco estudiados junto al canal CFTR "
+                            "acotan el corredor de 28.29 µm a 73.14 µm; en bóvedas de piedra (Folio A.01), la regla elástica clásica mantiene la línea de empuje dentro del tercio medio de cada junta; y en hidrogeles de moco estudiados junto al canal CFTR "
                             "en biofísica de fibrosis quística, las nanopartículas enfrentan exclusión estérica por tamaño y "
                             "atrapamiento electrostático por carga superficial.",
                         ),

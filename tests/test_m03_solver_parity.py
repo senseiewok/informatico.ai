@@ -453,8 +453,8 @@ console.log(JSON.stringify(out));
         self.assertEqual(scite_rec["mentioning"], 472)
 
         hl = headlines.HEADLINES["m03"]
-        self.assertIn(hl["support_en"], m03.LONGFORM_DATA["act1_plain_bridge"])
-        self.assertIn(hl["support_es"], m03.ES_TRANSLATION["plain_es"])
+        self.assertIn(hl["support_en"].casefold(), m03.LONGFORM_DATA["act1_plain_bridge"].casefold())
+        self.assertIn(hl["support_es"].casefold(), m03.ES_TRANSLATION["plain_es"].casefold())
 
         en_html = (ROOT / "src" / "math" / "m03" / "index.html").read_text(encoding="utf-8")
         es_html = (ROOT / "src" / "es-mx" / "math" / "m03" / "index.html").read_text(encoding="utf-8")

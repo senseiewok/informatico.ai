@@ -221,8 +221,7 @@ LONGFORM_DATA = {
     'word_count': '2,580 WORDS',
     'scite': FOLIO['scite'],
     'act1_title': (
-        "Act I — From Lev Pontryagin's Maximum Principle to Hybrid Race-Car Pacing "
-        '& Neural PDE Operators'
+        'Act I — Steering when the levers hit their stops'
     ),
     'act1_dropcap': (
         'Lev Pontryagin, Vladimir Boltyanskii, Revaz Gamkrelidze, and Evgenii Mishchenko studied '
@@ -552,6 +551,9 @@ ES_TRANSLATION = {
     'bridge_es': (
         'Monografía educativa independiente, no un método de diseño vehicular ni clínico, sin '
         'asesoría médica ni de ingeniería.'
+    ),
+    'act1_title_es': (
+        'Acto I — Dirigir cuando las palancas llegan al tope'
     ),
  'act1_dropcap_es': 'Lev Pontryagin, Vladimir Boltyanskii, Revaz Gamkrelidze y Evgenii Mishchenko estudiaron cómo dirigir una máquina cuando las palancas de control llegan a sus topes. El cálculo de variaciones clásico, desarrollado desde Leonhard Euler y Joseph-Louis Lagrange en adelante, busca variaciones interiores suaves donde los pequeños ajustes se mantienen abiertos. Las máquinas reales tienen límites. Las válvulas alcanzan topes mecánicos, los motores de tracción llegan a techos de potencia y los paquetes de baterías tienen una energía almacenada finita. En su libro de 1962, The Mathematical Theory of Optimal Processes, Pontryagin y sus coautores emparejaron cada variable de estado con un coestado adjunto. En términos sencillos, ese coestado actúa como una tasa de cambio de la energía almacenada a lo largo de un trayecto. Pesa el empuje inmediato frente a la carga necesaria más adelante, decidiendo dónde la potencia total cede el paso a la moderación o al frenado. Esta página es una explicación, no un método de diseño de vehículos, y ninguno de sus números debe usarse en un auto real.',
  'act1_body_es': 'Perantoni y Limebeer (2014, DOI 10.1080/00423114.2014.889315) resolvieron el control de tiempo mínimo de vuelta en la Fórmula Uno mediante transcripción directa en una pista curvilínea. Limebeer, Perantoni y Rao (2014, DOI 10.1080/00207179.2014.900705) aplicaron la colocación ortogonal a los sistemas de recuperación de energía cinética e híbrida térmica. Salazar et al. (2017, DOI 10.1109/TCST.2016.2642830) derivaron una política analítica de división de potencia para el tiempo mínimo de vuelta, y Duhr et al. (2021, DOI 10.1016/j.apenergy.2020.115980) combinaron un modelo convexo de tren motriz y caja de cambios con optimización convexa, programación dinámica y el principio del mínimo de Pontryagin. El deslizador abarca de 120 a 350 kilovatios (se reportan 350 kilovatios para 2026, aunque el texto de la FIA no está verificado aquí) basándose en un presupuesto asumido de 4.0 megajulios. La combinación de Operadores Neuronales de Fourier (Li et al. 2020, arXiv:2010.08895, DOI 10.48550/arXiv.2010.08895) con el control híbrido no ha sido probada.',

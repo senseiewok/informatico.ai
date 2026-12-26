@@ -278,6 +278,9 @@ LONGFORM_DATA = {
         'level two holds zero weight-two cusp forms; diagram barrier figures are '
         'illustrative model values.'
     ),
+    'act1_title': (
+        'Act I — A note in the margin of Diophantus'
+    ),
     'act1_dropcap': (
         'Around 1637, a traditional date, the French lawyer and mathematician Pierre de '
         'Fermat wrote a Latin note in the narrow margin of his copy of Diophantus\'s '
@@ -643,6 +646,9 @@ ES_TRANSLATION = {
         'artículos. El repositorio anthropics/fermats-last-theorem reporta 29,511 páginas '
         'en Lean 4, y anthropics/formal-math atribuye a "Claude" un algoritmo 2^o(n) para '
         '#3-SAT en eth junto a vp-vnp; este sitio no ha compilado ninguno.'
+    ),
+    'act1_title_es': (
+        'Acto I — Una nota al margen de Diofanto'
     ),
  'act1_dropcap_es': 'Hacia 1637, Pierre de Fermat anotó en latín al margen de la Arithmetica de Diofanto que ningún cubo ni potencia superior se divide en dos potencias iguales. Afirmó tener una demostración maravillosa que no cabía en el margen. Su hijo Samuel publicó la edición en 1670, y el enunciado resistió más de tres siglos y medio sin demostración general.',
  'act1_body_es': 'El avance llegó al vincular ecuaciones enteras con curvas elípticas y formas modulares. En los 80, Gerhard Frey notó que un contraejemplo en una potencia prima impar definiría una curva elíptica semiestable demasiado inusual para ser modular. Tras la prueba de Ken Ribet de la conjetura épsilon (1986, publicada en 1990), Andrew Wiles trabajó siete años en la modularidad de Taniyama-Shimura para curvas semiestables. Un vacío en 1993 fue corregido por Wiles y Richard Taylor en 1994; ambos artículos salieron en 1995 (Annals of Mathematics, DOI 10.2307/2118559 y DOI 10.2307/2118560). En 2026, https://github.com/anthropics/fermats-last-theorem publicó fuentes Lean 4 (29,511 páginas), usando partes del proyecto del Imperial College London de Kevin Buzzard (https://github.com/ImperialCollegeLondon/FLT). Son declaraciones del repositorio; este sitio no ha compilado ni verificado el código.',

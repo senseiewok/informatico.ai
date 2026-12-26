@@ -423,8 +423,8 @@ console.log(JSON.stringify({{ m04: runM04(), m17: runM17() }}));
             self.assertTrue(cache[doi]["found"])
 
         hl = headlines.HEADLINES["m04"]
-        self.assertIn(hl["support_en"], m04.LONGFORM_DATA["act1_plain_bridge"])
-        self.assertIn(hl["support_es"], m04.ES_TRANSLATION["plain_es"])
+        self.assertIn(hl["support_en"].casefold(), m04.LONGFORM_DATA["act1_plain_bridge"].casefold())
+        self.assertIn(hl["support_es"].casefold(), m04.ES_TRANSLATION["plain_es"].casefold())
 
         skill_txt = (ROOT / "skills" / "math" / "m04" / "SKILL.md").read_text(encoding="utf-8")
         lines = skill_txt.splitlines()

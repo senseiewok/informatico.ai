@@ -1075,7 +1075,7 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "Opening Movement V on spatial geometry and transport sieves, this essay connects primary literature on "
+                        "Opening a group of essays on spatial geometry and transport sieves, this essay connects primary literature on "
                         "triangle–triangle intersection testing (Möller, 1997, DOI 10.1080/10867651.1997.10487472), inside-outside "
                         "segmentation with generalized winding numbers (Jacobson, Kavan, and Sorkine-Hornung, 2013, "
                         "DOI 10.1145/2461912.2461916), and mesh arrangements for solid geometry (Zhou, Grinspun, Zorin, and "
@@ -1085,7 +1085,7 @@ ESSAY: dict = {
                         "DOI 10.1021/ma980922a), and airway periciliary brush separation (Button et al., 2012, DOI 10.1126/science.1223012)."
                     ),
                     "es": (
-                        "Al abrir el Movimiento V sobre geometría espacial y cribas de transporte, este ensayo vincula la literatura "
+                        "Al abrir un grupo de ensayos sobre geometría espacial y cribas de transporte, este ensayo vincula la literatura "
                         "sobre pruebas de intersección entre triángulos (Möller, 1997, DOI 10.1080/10867651.1997.10487472), "
                         "segmentación interior-exterior con números de devanado generalizados (Jacobson, Kavan y Sorkine-Hornung, "
                         "2013, DOI 10.1145/2461912.2461916) y arreglos de mallas para geometría sólida (Zhou, Grinspun, Zorin y "

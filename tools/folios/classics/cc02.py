@@ -1,8 +1,9 @@
 """CC.02 · One Stone Forest, Eight Moves — La Sagrada Família as an Engineering & Human Story (single source of truth).
 
 Every factual claim on the page sits beside a primary source verified on 2026-11-15: official Basílica de la Sagrada
-Família pages (live HTTP 200), Ingenia / Royal Academy of Engineering reporting, 24 peer-reviewed articles checked in
-Crossref and Scite on 2026-11-15 (zero retractions), and 9 non-ShareAlike Wikimedia Commons photographs (PD / CC0 / CC BY).
+Família pages (live HTTP 200), Ingenia / Royal Academy of Engineering reporting, 24 scholarly works (22 journal articles,
+one book chapter, one conference abstract) looked up in Crossref and Scite on 2026-12-26 (no retraction notice found), and
+9 non-ShareAlike Wikimedia Commons photographs (PD / CC0 / CC BY).
 
 - Model inputs for interactive benches live in tools/folios/classics/cc02_mechanics.py and are marked MODEL.
 - Comparative architectural and mechanics papers (Collins 1963, Heyman 1966, Block et al. 2006, Pedreschi 2007,
@@ -124,7 +125,7 @@ SOURCES = {
     "gomezramio2014": {
         "short": "Gómez-Ramió 2014",
         "kind": "paper",
-        "label": "Gómez-Ramió, Cavalaro & Aguado (2014). The Trencadís Mosaic on the Pinnacles of the Sagrada Familia Cathedral. International Journal of Architectural Heritage 8(5), 760–782",
+        "label": "Gómez-Ramió, Cavalaro & Aguado (2014, online). The Trencadís Mosaic on the Pinnacles of the Sagrada Familia Cathedral. International Journal of Architectural Heritage 9(5), 594–604",
         "url": "https://doi.org/10.1080/15583058.2013.834089",
     },
     "rodriguez2017": {
@@ -173,7 +174,7 @@ SOURCES = {
         "short": "Eyring 1930",
         "kind": "paper",
         "label": "Eyring, C. F. (1930). Reverberation Time in “Dead” Rooms. Journal of the Acoustical Society of America 1(2A), 217–241",
-        "url": "https://doi.org/10.1121/1.1901884",
+        "url": "https://doi.org/10.1121/1.1915175",
     },
     "collins1963": {
         "short": "Collins 1963",
@@ -333,8 +334,8 @@ HERO_TRIBUTE = {
 
 OPENING = [
     {
-        "en": "On February 20, 2026, cranes high above Barcelona’s Eixample set the final 4.5 m × 4.5 m × 4.9 m upper arm onto a 17 m ceramic-and-glass cross atop the Tower of Jesus Christ, completing its exterior silhouette at 172.5 m ahead of the June 10, 2026 centenary inauguration—one hundred years to the day after Antoni Gaudí died, roughly 5.2 m below Montjuïc hill (177.7 m).",
-        "es": "El 20 de febrero de 2026, las grúas sobre el Eixample de Barcelona colocaron el brazo superior de 4.5 m × 4.5 m × 4.9 m en una cruz de cerámica y vidrio de 17 m sobre la torre de Jesucristo, cerrando su perfil exterior a 172.5 m rumbo a la inauguración centenaria del 10 de junio de 2026: a cien años de la muerte de Antoni Gaudí, unos 5.2 m por debajo de Montjuïc (177.7 m).",
+        "en": "On February 20, 2026, cranes high above Barcelona’s Eixample set the final 4.5 m × 4.5 m × 4.9 m upper arm onto a 17 m ceramic-and-glass cross atop the Tower of Jesus Christ. It completed the tower’s exterior silhouette at 172.5 m, roughly 5.2 m below Montjuïc hill (177.7 m), ahead of the June 10, 2026 centenary inauguration, one hundred years to the day after Antoni Gaudí died. How does one workshop carry an unfinished design across 144 years?",
+        "es": "El 20 de febrero de 2026, las grúas sobre el Eixample de Barcelona colocaron el brazo superior de 4.5 m × 4.5 m × 4.9 m en una cruz de cerámica y vidrio de 17 m sobre la torre de Jesucristo. Con él, el perfil exterior de la torre quedó completo a 172.5 m, unos 5.2 m por debajo de Montjuïc (177.7 m), rumbo a la inauguración centenaria del 10 de junio de 2026, a cien años de la muerte de Antoni Gaudí. ¿Cómo sostiene un taller una obra inconclusa durante 144 años?",
         "src": ["sf-history", "sf-cross-2026", "sf-inauguration-2026"],
     },
     {
@@ -376,8 +377,8 @@ GENERATIONS_RELAY = [
         "hands_es": "Domènec Sugrañes (director 1926–1936) y Francesc de Paula Quintana (director de obra desde 1939), junto a discípulos y modelistas.",
         "challenge_en": "When the July 1936 Civil War fire destroyed drawings and photographs and smashed the 1:10 and 1:25 plaster models, public debate questioned whether the temple could continue.",
         "challenge_es": "Cuando el incendio de julio de 1936 destruyó planos y fotografías y rompió las maquetas de yeso 1:10 y 1:25, se dudó si la obra podría seguir.",
-        "gift_en": "Rescued the broken gypsum pieces from the ashes and painstakingly matched straight-line rulings and photos—showing how ruled geometry preserved the whole temple inside palm-sized fragments.",
-        "gift_es": "Rescataron los fragmentos de yeso entre las cenizas y recompusieron sus ejes reglados y fotografías, mostrando que la geometría reglada conservaba el templo entero en piezas pequeñas.",
+        "gift_en": "Rescued the broken gypsum pieces from the ashes and painstakingly matched straight-line rulings and photos—showing how ruled geometry let small fragments describe whole surfaces.",
+        "gift_es": "Rescataron los fragmentos de yeso entre las cenizas y recompusieron sus ejes reglados y fotografías, mostrando cómo la geometría reglada permitía que piezas pequeñas describieran superficies enteras.",
         "elevation": "Workshop reconstruction → Passion foundations",
         "src": ["sf-history", "gomez2009", "burry1996"],
     },
@@ -443,8 +444,8 @@ CARDS = [
         "years": "1882–1883",
         "title_en": "Inheriting a stone footprint with spatial eyes trained in metal",
         "title_es": "Heredar una huella de piedra con ojos educados en metal",
-        "body_en": "Diocesan architect Francisco de Paula del Villar laid the cornerstone on March 19, 1882, in classic Neo-Gothic style before technical disagreements led to his departure. When 31-year-old Antoni Gaudí took direction in 1883, the crypt piers were already rising—fixing a footprint he could not erase. Born in Reus in 1852, Gaudí had spent his boyhood cutting copper sheet into 3D vessels beside his smith father from 1860 onward, while bouts of rheumatism kept him observing plants and light at the family farmhouse rather than running with other children.",
-        "body_es": "El arquitecto diocesano Francisco de Paula del Villar colocó la primera piedra el 19 de marzo de 1882 en clave neogótica antes de dejar la obra por diferencias técnicas. Cuando Antoni Gaudí asumió el proyecto en 1883 a los 31 años, la cripta ya emergía del suelo y fijaba la huella del templo. Nacido en Reus en 1852, Gaudí aprendió desde 1860 a doblar láminas planas en volúmenes 3D en el taller de su padre calderero mientras períodos de reumatismo lo mantenían observando formas vivas y luz en el campo familiar.",
+        "body_en": "Bishop Urquinaona laid the cornerstone on March 19, 1882, for a Neo-Gothic design by diocesan architect Francisco de Paula del Villar, who later left over technical disagreements. When 31-year-old Antoni Gaudí took direction in 1883, the crypt piers were already rising—fixing a footprint he could not erase. Born in Reus in 1852, Gaudí had spent his boyhood cutting copper sheet into 3D vessels beside his smith father from 1860 onward, while bouts of rheumatism kept him observing plants and light at the family farmhouse rather than running with other children.",
+        "body_es": "El obispo Urquinaona colocó la primera piedra el 19 de marzo de 1882 para un proyecto neogótico del arquitecto diocesano Francisco de Paula del Villar, quien después dejó la obra por diferencias técnicas. Cuando Antoni Gaudí asumió el proyecto en 1883 a los 31 años, la cripta ya emergía del suelo y fijaba la huella del templo. Nacido en Reus en 1852, Gaudí aprendió desde 1860 a doblar láminas planas en volúmenes 3D en el taller de su padre calderero mientras períodos de reumatismo lo mantenían observando formas vivas y luz en el campo familiar.",
         "plate": [
             ("First cornerstone laid", "Primera piedra colocada", "1882-03-19 (Bishop Urquinaona)", "sf-history"),
             ("Gaudí takes over", "Gaudí asume la dirección", "1883 (age 31)", "sf-gaudi"),
@@ -462,8 +463,8 @@ CARDS = [
         "years": "1884–1914",
         "title_en": "Letting gravity draw the structure upside down",
         "title_es": "Dejar que la gravedad dibuje la estructura boca abajo",
-        "body_en": "On the Nativity facade and in his parallel 1:10 polyfunicular model (over 4 m tall) for Colònia Güell, Gaudí suspended silk cords weighed with lead-shot bags calibrated to ~1:10,000 of full structural load. Because a loose cord carries zero bending moment, flipping its reflection upward turns pure tension into compression arches—omitting external flying buttresses. Before Gaudí’s death in 1926, only one bell tower stood complete: Saint Barnabas (1925), leaving his disciples a full-scale built key for pinnacle mosaic and structural geometry.",
-        "body_es": "Mientras alzaba la fachada del Nacimiento y su maqueta polifunicular paralela a escala 1:10 (más de 4 m de altura) para la Colònia Güell, Gaudí colgó cordeles con saquitos de perdigones calibrados a ~1:10,000 de las cargas reales. Como un hilo flexible no resiste flexión, invertir su reflejo convierte la tensión pura en compresión pura y elimina arbotantes externos. Antes de morir en 1926, solo vio terminada una torre —San Bernabé (1925)—, dejando una clave construida para sus discípulos.",
+        "body_en": "While the Nativity facade rose, Gaudí hung cords weighted with lead-shot bags, calibrated to ~1:10,000 of full structural load, in a parallel 1:10 polyfunicular model (over 4 m tall) for Colònia Güell. Because a loose cord carries zero bending moment, flipping its reflection upward turns pure tension into compression arches—omitting external flying buttresses. Before Gaudí’s death in 1926, only one bell tower stood complete: Saint Barnabas (1925), leaving his disciples a full-scale built key for pinnacle mosaic and structural geometry.",
+        "body_es": "Mientras se alzaba la fachada del Nacimiento, Gaudí colgó cordeles con saquitos de perdigones, calibrados a ~1:10,000 de las cargas reales, en una maqueta polifunicular paralela a escala 1:10 (más de 4 m de altura) para la Colònia Güell. Como un hilo flexible no resiste flexión, invertir su reflejo convierte la tensión pura en compresión pura y elimina arbotantes externos. Antes de morir en 1926, solo vio terminada una torre —San Bernabé (1925)—, dejando una clave construida para sus discípulos.",
         "plate": [
             ("Funicular test scale", "Escala del ensayo funicular", "1:10 chords · ~1:10,000 weights", "huerta2006"),
             ("Governing curve", "Curva rectora", "y = a·cosh(x/a) (MODEL)", "heyman1966"),
@@ -487,7 +488,7 @@ CARDS = [
             ("Workers’ children school", "Escuelas para hijos de obreros", "1909 thin-brick conoid", "adell2005"),
             ("Four ruled families", "Cuatro familias regladas", "Hyperboloid, hypar, helicoid, conoid", "sf-booklets"),
             ("Column rule & tree", "Regla de columna y giro", "H_total = 2n m · 1:10 ratio", "barrios2006"),
-            ("Naturalistic canopies", "Óptica de bosque", "Scale-invariant nave spectra", "dyakova2025"),
+            ("Naturalistic design", "Diseño naturalista", "Image statistics closer to natural scenes", "dyakova2025"),
         ],
         "inline_media": "photo-1909-escoles",
         "egg": False,
@@ -500,8 +501,8 @@ CARDS = [
         "years": "1936–1952",
         "title_en": "Reassembling a century’s geometry from shattered gypsum",
         "title_es": "Reconstruir la geometría de un siglo desde yeso roto",
-        "body_en": "During the July 1936 Civil War vandalism, workshop drawings and archival glass plates burned while the 1:10 and 1:25 plaster models were smashed across the floor. From 1939, site director Francesc de Paula Quintana and collaborators gathered every retrievable plaster shard alongside surviving published photographs. Because Gaudí had built vaults from quadrics governed by r²(z) = a² + (a²/c²)z² rather than freehand arcs, even a small broken fragment preserved the throat axis and slope ratios needed to reconstruct entire bays.",
-        "body_es": "Durante el vandalismo de julio de 1936 ardieron planos y placas fotográficas mientras las maquetas de yeso 1:10 y 1:25 acababan destrozadas. Desde 1939, el director Francesc de Paula Quintana y sus colaboradores recogieron cada fragmento posible junto a fotografías publicadas. Como Gaudí trazó bóvedas con cuádricas regladas r²(z) = a² + (a²/c²)z² y no con arcos arbitrarios, hasta un fragmento roto conservaba las razones de garganta necesarias para reconstruir bóvedas completas.",
+        "body_en": "During the July 1936 Civil War vandalism, workshop drawings and archival glass plates burned while the 1:10 and 1:25 plaster models were smashed across the floor. From 1939, site director Francesc de Paula Quintana and collaborators gathered every retrievable plaster shard alongside surviving published photographs. Because Gaudí had built vaults from quadrics governed by r²(z) = a² + (a²/c²)z² rather than freehand arcs, even a small broken fragment preserved the throat axis and slope ratios needed to reconstruct the surface it came from.",
+        "body_es": "Durante el vandalismo de julio de 1936 ardieron planos y placas fotográficas mientras las maquetas de yeso 1:10 y 1:25 acababan destrozadas. Desde 1939, el director Francesc de Paula Quintana y sus colaboradores recogieron cada fragmento posible junto a fotografías publicadas. Como Gaudí trazó bóvedas con cuádricas regladas r²(z) = a² + (a²/c²)z² y no con arcos arbitrarios, hasta un fragmento roto conservaba las razones de garganta necesarias para reconstruir la superficie de la que venía.",
         "plate": [
             ("Workshop destruction", "Destrucción del obrador", "July 1936 fire & shattered casts", "sf-history"),
             ("Reconstruction lead", "Director de reconstrucción", "Francesc de Paula Quintana (1939)", "sf-history"),
@@ -519,8 +520,8 @@ CARDS = [
         "years": "1954–1985",
         "title_en": "Exposing the structural skeleton and opening the studio to all",
         "title_es": "Exponer el esqueleto estructural y abrir el taller al público",
-        "body_en": "Work began on the western Passion facade foundations in 1954, exposing six bone-like slanted stone struts following the outer thrust resultant outside the stained-glass envelope—with the museum opening in 1961 to share the technical logic with visitors. Joint directors Isidre Puig i Boada and Lluís Bonet i Garí completed the Passion bell towers in 1976 while research into dense self-compacting concrete and trencadís ceramic glazing sealed the intricate ruled ribs and pinnacles.",
-        "body_es": "En 1954 comenzaron los cimientos de la fachada de la Pasión, exponiendo seis contrafuertes óseos inclinados sobre la línea de empuje, mientras el museo abría en 1961 para divulgar la lógica técnica al público. Los codirectores Isidre Puig i Boada y Lluís Bonet i Garí completaron las torres de la Pasión en 1976, mientras el hormigón autocompactante y el trencadís cerámico resolvían armados densos y coronamientos impermeables.",
+        "body_en": "Work began on the western Passion facade foundations in 1954, exposing six bone-like slanted stone struts following the outer thrust resultant outside the stained-glass envelope—with the museum opening in 1961 to share the technical logic with visitors. Joint directors Isidre Puig i Boada and Lluís Bonet i Garí completed the Passion bell towers in 1976. Self-compacting concrete came to the site later, for tightly reinforced ruled ribs, and trencadís ceramic glazing sealed the pinnacles.",
+        "body_es": "En 1954 comenzaron los cimientos de la fachada de la Pasión, exponiendo seis contrafuertes óseos inclinados sobre la línea de empuje, mientras el museo abría en 1961 para divulgar la lógica técnica al público. Los codirectores Isidre Puig i Boada y Lluís Bonet i Garí completaron las torres de la Pasión en 1976. El hormigón autocompactante llegó a la obra después, para armados densos, y el trencadís cerámico dio coronamientos impermeables.",
         "plate": [
             ("Passion foundations", "Cimientos de la Pasión", "1954 (towers finished 1976)", "sf-history"),
             ("Public learning", "Divulgación técnica", "Site Museum founded 1961", "sf-history"),
@@ -538,8 +539,8 @@ CARDS = [
         "years": "1979–2010",
         "title_en": "Turning Boolean intersections into stone light and reverberant song",
         "title_es": "Convertir intersecciones booleanas en luz y música resonante",
-        "body_en": "In 1979 Cambridge graduate Mark Burry joined Barcelona’s elderly disciples to examine the 1936 shards, later working under head architect Jordi Bonet i Armengol (named 1985) to deploy parametric aerospace surfacing software and 5-axis diamond-wire saws. Closing the 45 m nave vaults for consecration on November 7, 2010 awakened Joan Vila-Grau’s seasonal stained-glass palette—cool blue-green east toward the Nativity morning sun, glowing amber-crimson west at Passion sunset—alongside Blancafort’s 1,492-pipe presbytery organ and acoustic designs informed by Gaudí’s tubular bell studies.",
-        "body_es": "En 1979 el arquitecto Mark Burry trabajó junto a los discípulos mayores examinando los yesos de 1936 y, bajo la dirección de Jordi Bonet i Armengol (1985), adaptó software paramétrico aeroespacial y sierras de hilo diamantado de 5 ejes. Cerrar las bóvedas de 45 m en la consagración del 7 de noviembre de 2010 despertó la paleta solar de vitrales de Joan Vila-Grau —verde y azul al alba en el Nacimiento, ámbar y rojo al poniente en la Pasión— junto al órgano Blancafort de 1,492 tubos y estudios acústicos.",
+        "body_en": "In 1979 Cambridge graduate Mark Burry joined Barcelona’s elderly disciples to examine the 1936 shards, later working under head architect Jordi Bonet i Armengol (named 1985) to deploy parametric aerospace surfacing software and 5-axis diamond-wire saws. Closing the 45 m nave vaults for consecration on November 7, 2010 awakened Joan Vila-Grau’s seasonal stained-glass palette—cool blue-green east toward the Nativity morning sun, glowing amber-crimson west at Passion sunset—alongside Blancafort’s 1,492-pipe presbytery organ.",
+        "body_es": "En 1979 el arquitecto Mark Burry trabajó junto a los discípulos mayores examinando los yesos de 1936 y, bajo la dirección de Jordi Bonet i Armengol (1985), adaptó software paramétrico aeroespacial y sierras de hilo diamantado de 5 ejes. Cerrar las bóvedas de 45 m en la consagración del 7 de noviembre de 2010 despertó la paleta solar de vitrales de Joan Vila-Grau —verde y azul al alba en el Nacimiento, ámbar y rojo al poniente en la Pasión— junto al órgano Blancafort de 1,492 tubos.",
         "plate": [
             ("Parametric reconstruction", "Reconstrucción paramétrica", "Burry 1979 · Bonet 1985", "burry1996"),
             ("Nave vault consecration", "Consagración de la nave", "2010-11-07 (Benedict XVI)", "sf-history"),
@@ -600,7 +601,7 @@ VALUE_ES = {
     "1909 thin-brick conoid": "Conoide en ladrillo fino de 1909",
     "Hyperboloid, hypar, helicoid, conoid": "Hiperboloide, paraboloide, helicoide, conoide",
     "H_total = 2n m · 1:10 ratio": "H_total = 2n m · razón 1:10",
-    "Scale-invariant nave spectra": "Espectros invariantes en la nave",
+    "Image statistics closer to natural scenes": "Estadísticas de imagen más cercanas a escenas naturales",
     "July 1936 fire & shattered casts": "Incendio de julio 1936 y yesos rotos",
     "Francesc de Paula Quintana (1939)": "Francesc de Paula Quintana (1939)",
     "Small fragments encode (a, c)": "Pequeños fragmentos codifican (a, c)",
@@ -630,7 +631,7 @@ PARTS = [
         "title_en": "Stone, Copper & Inverted Gravity",
         "title_es": "Piedra, cobre y gravedad invertida",
         "years": "1882–1914",
-        "pull_en": "What hangs in pure tension stands in pure compression—giving builders without computers an analog physics engine in silk and shot.",
+        "pull_en": "What hangs in pure tension stands in pure compression—giving builders without computers an analog physics engine in cord and shot.",
         "pull_es": "Lo que cuelga en tensión pura se sostiene en compresión pura: dando a constructores sin computadoras un motor físico analógico en hilo y plomo.",
         "opener": [
             {
@@ -662,8 +663,8 @@ PARTS = [
                 "src": ["sf-booklets", "adell2005"],
             },
             {
-                "en": "Each nave pier twists two star prisms in opposite directions—passing cleanly from n = 6, 8, 10, or 12 points up to 2n flutes across a shaft 10·D_in tall and a total height of 2n meters. In 2025, computational vision measurements of nave photographs revealed scale-invariant spatial frequency spectra closely matching natural forest canopies.",
-                "es": "Cada pilar gira dos prismas estrellados en sentidos opuestos —pasando de n = 6, 8, 10 o 12 puntas al doble de estrías a lo largo de un fuste de 10·D_int y altura total 2n metros—. En 2025, un análisis estadístico de imágenes de la nave detectó espectros espaciales invariantes de escala semejantes a copas de bosque.",
+                "en": "Each nave pier twists two star prisms in opposite directions—passing cleanly from n = 6, 8, 10, or 12 points up to 2n flutes across a shaft 10·D_in tall and a total height of 2n meters. In 2025, a study of photographs of Gaudí’s buildings found image statistics more similar to natural scenes than those of nearby contemporary buildings.",
+                "es": "Cada pilar gira dos prismas estrellados en sentidos opuestos —pasando de n = 6, 8, 10 o 12 puntas al doble de estrías a lo largo de un fuste de 10·D_int y altura total 2n metros—. En 2025, un estudio de fotografías de edificios de Gaudí encontró estadísticas de imagen más parecidas a las de escenas naturales que las de edificios contemporáneos cercanos.",
                 "src": ["barrios2006", "dyakova2025"],
             },
         ],
@@ -676,8 +677,8 @@ PARTS = [
         "title_en": "Ashes, Shards & Stubborn Fidelity",
         "title_es": "Cenizas, yesos y fidelidad tenaz",
         "years": "1936–1985",
-        "pull_en": "Because every plaster shell obeyed a ruled quadratic formula, broken shards carried the equation of the whole cathedral inside a handful of gypsum.",
-        "pull_es": "Como cada bóveda obedecía una ley cuádrica reglada, hasta los añicos de yeso conservaron la ecuación entera de la catedral dentro de un puñado de polvo.",
+        "pull_en": "Because every plaster shell obeyed a ruled quadratic formula, a broken shard could still carry the equation of the surface it came from.",
+        "pull_es": "Como cada bóveda obedecía una ley cuádrica reglada, hasta un añico de yeso podía conservar la ecuación de la superficie de la que venía.",
         "opener": [
             {
                 "en": "In July 1936, fire gutted Gaudí’s studio and left his plaster scale models in fragments across the floor. From 1939 onward, site director Francesc de Paula Quintana led disciples, artisans, and later joint leaders Isidre Puig i Boada and Lluís Bonet i Garí to sift the debris and rebuild the models—choosing patient faithfulness over abandoning a century-long promise.",
@@ -685,8 +686,8 @@ PARTS = [
                 "src": ["sf-history", "burry1996"],
             },
             {
-                "en": "On the western Passion facade begun in 1954, builders laid the inclined compression struts bare outside the glass and opened the site museum in 1961 so citizens could inspect the geometry directly. As construction scaled past manual wood strings, high-flow self-compacting concrete and trencadís ceramic mosaics allowed dense reinforced hyperboloids and weatherproof pinnacles.",
-                "es": "En la fachada de la Pasión iniciada en 1954 expusieron los tirantes pétreos inclinados fuera del vitral y abrieron el museo en 1961 para enseñar la geometría a la ciudad. Al crecer la escala, el hormigón autocompactante y el trencadís cerámico resolvieron armados densos y pináculos duraderos.",
+                "en": "On the western Passion facade begun in 1954, builders laid the inclined compression struts bare outside the glass and opened the site museum in 1961 so citizens could inspect the geometry directly. Trencadís ceramic mosaics made the pinnacles weatherproof. Decades later, as construction scaled past manual wood strings, high-flow self-compacting concrete allowed dense reinforced hyperboloids.",
+                "es": "En la fachada de la Pasión iniciada en 1954 expusieron los tirantes pétreos inclinados fuera del vitral y abrieron el museo en 1961 para enseñar la geometría a la ciudad. El trencadís cerámico dio pináculos resistentes a la intemperie. Décadas después, al crecer la escala, el concreto autocompactante resolvió los armados densos.",
                 "src": ["gomez2009", "rodriguez2017"],
             },
         ],
@@ -703,13 +704,13 @@ PARTS = [
         "pull_es": "Desde sierras de cinco ejes y luz de vitrales hasta piedra pretensada a 172.5 m: la tecnología sirvió al relevo humano compartido.",
         "opener": [
             {
-                "en": "Arriving in 1979 as a young architect, Mark Burry worked beside Gaudí’s elderly disciples to parameterize the plaster shard rulings under head architect Jordi Bonet i Armengol (1985), guiding five-axis diamond-wire stone cutters to close the 45 m nave vaults for consecration on November 7, 2010. Artist Joan Vila-Grau bathed those white columns in directional sunrise blue-greens and sunset reds, while Blancafort’s 1,492-pipe organ realized reverberant music rooted in Gaudí’s bell studies.",
-                "es": "Llegado en 1979 siendo un joven arquitecto, Mark Burry colaboró con los discípulos ancianos para parametrizar las reglas de los fragmentos bajo el director Jordi Bonet i Armengol (1985), guiando sierras CNC de cinco ejes hasta consagrar las bóvedas de 45 m el 7 de noviembre de 2010. Joan Vila-Grau bañó esas columnas en luz direccional y el órgano Blancafort de 1,492 tubos encarnó los estudios acústicos del templo.",
+                "en": "Arriving in 1979 as a young architect, Mark Burry worked beside Gaudí’s elderly disciples to parameterize the plaster shard rulings under head architect Jordi Bonet i Armengol (1985), guiding five-axis diamond-wire stone cutters to close the 45 m nave vaults for consecration on November 7, 2010. Artist Joan Vila-Grau bathed those white columns in directional sunrise blue-greens and sunset reds, while Blancafort’s 1,492-pipe organ brought music into the stone nave.",
+                "es": "Llegado en 1979 siendo un joven arquitecto, Mark Burry colaboró con los discípulos ancianos para parametrizar las reglas de los fragmentos bajo el director Jordi Bonet i Armengol (1985), guiando sierras CNC de cinco ejes hasta consagrar las bóvedas de 45 m el 7 de noviembre de 2010. Joan Vila-Grau bañó esas columnas en luz direccional y el órgano Blancafort de 1,492 tubos llevó la música a la nave de piedra.",
                 "src": ["burry1996", "gomez2009", "zhaoburry2024"],
             },
             {
-                "en": "To erect six central spires up to 172.5 m without crushing 1882 footings under solid masonry weight, head architect Jordi Faulí (from 2012) and Arup engineer Tristram Carfrae joined Catalan ceramicists and quarries like Brinscall (UK) to assemble hollow post-tensioned stone panels—pre-assembled 54 m above the nave floor, lit with the 138 m Virgin Mary star (2021), 135 m Evangelists (2023), and crowned February 20, 2026 for the June 10 centenary.",
-                "es": "Para alzar seis cimborrios hasta 172.5 m sin sobrecargar cimientos de 1882, el director Jordi Faulí (desde 2012) y Tristram Carfrae (Arup) unieron canteras como Brinscall y ceramistas catalanes en paneles huecos de piedra pretensada —preensamblados a 54 m sobre el suelo—, encendiendo la estrella de María (138 m, 2021), los Evangelistas (135 m, 2023) y coronando la cruz el 20 de febrero de 2026 rumbo al centenario.",
+                "en": "To erect six central spires up to 172.5 m without crushing 1882 footings under solid masonry weight, head architect Jordi Faulí (from 2012) and Arup engineer Tristram Carfrae used post-tensioned stone panels made off site and lifted into place, with some of the stone coming from Brinscall in England. The 138 m Virgin Mary star was lit in 2021 and the 135 m Evangelist towers were finished in 2023. The modules of the cross were pre-assembled on a platform 54 m above the central nave, and its upper arm was set in place on February 20, 2026.",
+                "es": "Para alzar seis cimborrios hasta 172.5 m sin sobrecargar los cimientos de 1882, el director Jordi Faulí (desde 2012) y el ingeniero Tristram Carfrae (Arup) usaron paneles de piedra postensada, hechos fuera de la obra e izados a su lugar, con parte de la piedra traída de Brinscall, en Inglaterra. La estrella de María (138 m) se encendió en 2021 y las torres de los Evangelistas (135 m) se terminaron en 2023. Los módulos de la cruz se preensamblaron en una plataforma a 54 m sobre la nave central, y su brazo superior se colocó el 20 de febrero de 2026.",
                 "src": ["ingenia-arup", "sf-cross-2026", "sf-inauguration-2026"],
             },
         ],
@@ -1321,8 +1322,8 @@ RELAY_TEXT = {
     "kicker_es": "Cinco Generaciones · Observatorio de Continuidad Humana 1882–2026+",
     "title_en": "How Five Generations Carried One Work Across 144 Years",
     "title_es": "Cómo cinco generaciones sostuvieron una obra durante 144 años",
-    "intro_en": "Seldom in human history do grandparents lay foundations knowing neither they nor their grandchildren will see the cross installed. Select each generation (1882–2026+) to trace who held the site, what historical break threatened to end it, and what geometric or structural gift they left for builders yet unborn.",
-    "intro_es": "Pocas veces en la historia una generación coloca cimientos sabiendo que ni sus nietos verán coronar la aguja. Selecciona cada generación (1882–2026+) para explorar quién cuidó la obra, qué ruptura histórica amenazó con detenerla y qué legado geométrico dejó a quienes vendrían después.",
+    "intro_en": "The people who laid these foundations could not know whether even their grandchildren would see the cross installed. Select each generation (1882–2026+) to trace who held the site, what historical break threatened to end it, and what geometric or structural gift they left for builders yet unborn.",
+    "intro_es": "Quienes pusieron estos cimientos no podían saber si siquiera sus nietos verían colocada la cruz. Selecciona cada generación (1882–2026+) para explorar quién cuidó la obra, qué ruptura histórica amenazó con detenerla y qué legado geométrico dejó a quienes vendrían después.",
 }
 
 ATELIER_TEXT = {
@@ -1348,10 +1349,10 @@ COL_BENCH_TEXT = {
 SHARD_BENCH_TEXT = {
     "kicker_en": "1936 Workshop Rescue · Why Ruled Surfaces Survive Fire",
     "kicker_es": "Rescate del Obradoiro de 1936 · Por Qué Sobrevive lo Reglado",
-    "title_en": "Recovering an Entire 3 m Vault from a 35 cm Plaster Shard",
-    "title_es": "Recuperar una bóveda de 3 m desde un fragmento de yeso de 35 cm",
-    "intro_en": "When Francesc Quintana and later Mark Burry measured broken gypsum slivers from the July 1936 fire, why could a palm-sized 0.35 m piece rebuild the upper vault? Scrub the caliper perturbation δr (0 to 2.0 mm): because a one-sheet hyperboloid obeys r²(z) = a² + (a²/c²)·z², two chord measurements lock onto global parameters (a, c), whereas local freeform curve fitting drifts by 311.6 mm at the rim.",
-    "intro_es": "Cuando Francesc Quintana y después Mark Burry midieron restos rotos de yeso tras el incendio de 1936, ¿por qué bastaba una pieza de 0.35 m para reconstruir la bóveda superior? Desliza el error de calibrador δr (0 a 2.0 mm): como el hiperboloide obedece r²(z) = a² + (a²/c²)·z², dos cuerdas determinan (a, c) globalmente, mientras una extrapolación libre se desvía 311.6 mm en la corona.",
+    "title_en": "Recovering a 3 m Vault from a 35 cm Band",
+    "title_es": "Recuperar una bóveda de 3 m desde una franja de 35 cm",
+    "intro_en": "When Francesc Quintana and later Mark Burry measured broken gypsum slivers from the July 1936 fire, why could a band 0.35 m tall at full size, about 3.5 cm on a 1:10 model, rebuild the upper vault? Scrub the caliper perturbation δr (0 to 2.0 mm): because a one-sheet hyperboloid obeys r²(z) = a² + (a²/c²)·z², two chord measurements lock onto global parameters (a, c), whereas local freeform curve fitting drifts by 311.6 mm at the rim.",
+    "intro_es": "Cuando Francesc Quintana y después Mark Burry midieron restos rotos de yeso tras el incendio de 1936, ¿por qué bastaba una franja de 0.35 m a tamaño real, unos 3.5 cm en una maqueta 1:10, para reconstruir la bóveda superior? Desliza el error de calibrador δr (0 a 2.0 mm): como el hiperboloide obedece r²(z) = a² + (a²/c²)·z², dos cuerdas determinan (a, c) globalmente, mientras una extrapolación libre se desvía 311.6 mm en la corona.",
 }
 
 TOWER_BENCH_TEXT = {
@@ -1368,7 +1369,7 @@ LIGHT_BENCH_TEXT = {
     "kicker_es": "Acimut Solar, Vitrales y Acústica del Órgano",
     "title_en": "East-to-West Stained-Glass Chromatics & Eyring Reverberation",
     "title_es": "Cromatismo solar de oriente a poniente y reverberación de Eyring",
-    "intro_en": "Scrub the solar hour from dawn to sunset across the nave section: morning sunlight enters the eastern Nativity glass in cool blues and greens conceived with glassmaster Joan Vila-Grau, noon light drops down through hyperboloid ceiling oculi, and sunset warms the western Passion glass in amber and crimson—resonating beside the 1,492-pipe Blancafort organ and tubular bell concepts.",
+    "intro_en": "Scrub the solar hour from dawn to sunset across the nave section: morning sunlight enters the eastern Nativity glass in cool blues and greens conceived with glassmaster Joan Vila-Grau, noon light drops down through hyperboloid ceiling oculi, and sunset warms the western Passion glass in amber and crimson—resonating beside the 1,492-pipe Blancafort organ.",
     "intro_es": "Desliza la hora solar del alba al ocaso sobre la nave: el sol de mañana entra por los vitrales del Nacimiento en tonos azules y verdes diseñados con Joan Vila-Grau, el mediodía desciende por óculos hiperboloides y la tarde tiñe los vitrales de la Pasión en ámbar y carmesí, resonando junto al órgano Blancafort de 1,492 tubos.",
 }
 
@@ -1386,8 +1387,8 @@ RULED_COMPARE = {
         ("Slope at steeper haunches", "Pendiente en riñones", "More arch weight missed", "Subestima el peso de tramos inclinados", "Carries full arc length near springing", "Integra toda la longitud de arco en arranques"),
         ("Concentrated crown load", "Carga puntual en clave", "Sharp angle change", "Cambio brusco de pendiente", "Explicit crown slope kink Δy′ = W_top / H", "Quiebre de pendiente Δy′ = W_top / H"),
     ],
-    "note_en": "Equilibrium identity checked against Heyman (1966) masonry rules; Huerta (2006) reviews Gaudí’s hanging models; Colònia Güell portico hyperboloids are surveyed in Cortés et al. (2019). Neither paper states one uniform nave span.",
-    "note_es": "Identidad de equilibrio comprobada frente a Heyman (1966); Huerta (2006) analiza las maquetas funiculares de Gaudí; los paraboloides de la Colònia Güell se estudian en Cortés et al. (2019). Ninguna fuente fija un solo claro único para toda la nave.",
+    "note_en": "Equilibrium identity checked against Heyman (1966) masonry rules; Huerta (2006) reviews Gaudí’s hanging models; Colònia Güell portico hyperbolic paraboloids are surveyed in Cortés et al. (2019). Neither paper states one uniform nave span.",
+    "note_es": "Identidad de equilibrio comprobada frente a Heyman (1966); Huerta (2006) analiza las maquetas funiculares de Gaudí; los paraboloides hiperbólicos del pórtico de la Colònia Güell se estudian en Cortés et al. (2019). Ninguna fuente fija un solo claro único para toda la nave.",
     "src": ["heyman1966", "huerta2006", "cortes2019"],
 }
 
@@ -1474,8 +1475,8 @@ CLOSING = [
 ]
 
 FOOTER_NOTE = {
-    "en": "Independent educational monograph. Basílica dates, heights, and succession milestones are attributed to Basílica de la Sagrada Família; post-tensioned stone panel systems are attributed to Ingenia / Arup; all 24 peer-reviewed articles were checked in Crossref and Scite on 2026-11-15 with zero retractions. Values labeled MODEL illustrate mechanisms only and are not engineering calculations for construction.",
-    "es": "Monografía educativa independiente. Fechas, alturas y relevos se atribuyen a Basílica de la Sagrada Família; la ingeniería de paneles pretensados a Ingenia / Arup; los 24 artículos arbitrados se verificaron en Crossref y Scite el 2026-11-15 sin retractaciones. Los valores marcados MODELO ilustran mecanismos únicamente y no constituyen cálculo ni dictamen de obra.",
+    "en": "Independent educational monograph. Basílica dates, heights, and succession milestones are attributed to Basílica de la Sagrada Família; post-tensioned stone panel systems are attributed to Ingenia / Arup; all 24 cited works (22 journal articles, one book chapter and one conference abstract) were looked up in Crossref and Scite on 2026-12-26, and we found no retraction notice for any of them. Values labeled MODEL illustrate mechanisms only and are not engineering calculations for construction.",
+    "es": "Monografía educativa independiente. Fechas, alturas y relevos se atribuyen a Basílica de la Sagrada Família; la ingeniería de paneles pretensados a Ingenia / Arup; las 24 obras citadas (22 artículos de revista, un capítulo de libro y un resumen de congreso) se consultaron en Crossref y Scite el 2026-12-26, y no encontramos ningún aviso de retractación. Los valores marcados MODELO ilustran mecanismos únicamente y no constituyen cálculo ni dictamen de obra.",
 }
 
 BANNED = [

@@ -35,11 +35,20 @@ PAGE: dict = {
     "title_en": "Everyone Moves at One Rate",
     "title_es": "Todos Avanzamos a un Mismo Ritmo",
     "standfirst_en": (
+        "The clocks on GPS satellites are set before launch to run slow. In orbit, height makes each one run fast by about "
+        "45.7 microseconds a day and speed makes it run slow by about 7.2. Why does moving slow a clock, and what would one "
+        "day without the correction cost?"
+    ),
+    "standfirst_es": (
+        "Los relojes de los satélites GPS se ajustan antes del lanzamiento para que se atrasen. En órbita, la altura hace que cada uno se adelante unos 45.7 microsegundos por día y la rapidez hace que se atrase unos 7.2. ¿Por qué moverse frena un reloj, "
+        "y cuánto costaría un día sin la corrección?"
+    ),
+    "lab_standfirst_en": (
         "A clock that moves ticks slower, by exactly the Lorentz factor, and no clock can opt out: the four-velocity of "
         "every body has the same norm, c. The GPS constellation is that identity run as infrastructure. This page recomputes "
         "the satellite clock correction from three constants, two different ways, and shows what one uncorrected day would cost."
     ),
-    "standfirst_es": (
+    "lab_standfirst_es": (
         "Un reloj que se mueve avanza más lento, exactamente por el factor de Lorentz, y ningún reloj puede quedarse fuera: la "
         "cuatrivelocidad de todo cuerpo tiene la misma norma, c. La constelación GPS es esa identidad convertida en "
         "infraestructura. Esta página recalcula la corrección del reloj satelital a partir de tres constantes, de dos maneras "

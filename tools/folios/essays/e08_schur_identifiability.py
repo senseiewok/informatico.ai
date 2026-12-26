@@ -1315,7 +1315,7 @@ ESSAY: dict = {
         },
         {
             "id": "ES08-VEIT2020",
-            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Husmoller, N., & Lukacs, G. L. — Allosteric folding correction of F508del and rare mutants by elexacaftor-tezacaftor-ivacaftor combination, JCI Insight 5(18), e139983",
+            "citation": "Veit, G., Roldan, A., Hancock, M. A., Da Fonte, D. F., Xu, H., Hussein, M., Frenkiel, S., Matouk, E., Velkov, T., & Lukacs, G. L. — Allosteric folding correction of F508del and rare CFTR mutants by elexacaftor-tezacaftor-ivacaftor (Trikafta) combination, JCI Insight 5(18), e139983",
             "doi": "10.1172/jci.insight.139983",
             "year": 2020,
             "role_en": "Provides the 2-site cooperative rescue paradigm whose Schur Fisher information jumps 10.14× on a 2-D checkerboard.",

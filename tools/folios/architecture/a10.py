@@ -85,7 +85,7 @@ FOLIO = {
         'identifier': 'A.10 · Kinetic Origami & Auxetic Mashrabiya Facades · Teaching Model',
         'kernels': 'Miura-Ori Spherical Vertex Law · Simplified Auxetic ν_xy = −tan² φ',
         'benchmarks': (
-            'Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.37 · γ_2 = 16.2° · '
+            'Model values: α = 64.0° · θ = 36.0° ⇒ ν_xy = −0.26 · γ_2 = 16.2° · '
             'SHGC = 0.19 (assumed SHGC_glass = 0.60, η_shade = 0.845)'
         ),
         'bridge': 'Completes A.04/A.03/M.05',
@@ -123,9 +123,11 @@ FOLIO = {
         ),
         (
             'Stage 3 (Simplified Auxetic Poisson Ratio, cf. Schenk & Guest 2013, '
-            'DOI 10.1073/pnas.1217998110): Schenk & Guest use a distinct fold-angle '
-            'parametrization; this folio estimates cos φ = sin α · cos(θ/2) (φ about 31.3°) '
-            'and ν_xy = −tan² φ about −0.37 at default settings.'
+            'DOI 10.1073/pnas.1217998110): Schenk & Guest use a different fold angle, the tilt of '
+            'each facet, which is half the fold angle on this page\'s slider. This folio estimates '
+            'cos φ = sin α · cos(γ_2/2) (φ about 27.2°) and ν_xy = −tan² φ, about −0.26 at default '
+            'settings. That value is for stretching the sheet along one of its two in-plane '
+            'directions; stretching it along the other gives the reciprocal, about −3.80.'
         ),
         (
             'Stage 4 (Illustrative Solar Shading Rule, Continuing A.03/A.04): Assuming '
@@ -137,7 +139,7 @@ FOLIO = {
         ),
     ],
     'readouts': [
-        {'label': 'In-Plane Poisson Ratio (ν_xy)', 'value': '−0.37 (Model, −tan² φ)'},
+        {'label': 'In-Plane Poisson Ratio (ν_xy)', 'value': '−0.26 (Model, −tan² φ)'},
         {'label': 'Effective Facade SHGC (Model)', 'value': '0.19 (Model, −68.4% vs Bare Glazing)'},
         {'label': 'Coupled Dihedral Angle (γ_2)', 'value': '16.2° (Model, γ_1 = θ)'},
         {
@@ -175,7 +177,7 @@ FOLIO = {
             (
                 'This folio is an explanation, not a facade or structural design method; none '
                 'of its assumed model numbers (about alpha = 64 deg, theta = 36 deg, '
-                'nu_xy = -0.37, SHGC = 0.19) may be used on a real building or structure.'
+                'nu_xy = -0.26, SHGC = 0.19) may be used on a real building or structure.'
             ),
             (
                 "Check Kawasaki's flat-foldability condition sum(alpha_even) = sum(alpha_odd) = pi "
@@ -183,8 +185,8 @@ FOLIO = {
                 'in an ideal zero-thickness sheet (Hull 2020, DOI 10.1017/9781108778633).'
             ),
             (
-                "Under stated assumptions, evaluate cos(phi) = sin(alpha) * cos(theta / 2), "
-                'tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi), and '
+                "Under stated assumptions, evaluate tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), "
+                'cos(phi) = sin(alpha) * cos(gamma_2 / 2), nu_xy = -tan^2(phi), and '
                 'estimated SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 or -68.4% at 36 deg), '
                 'noting Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) use a distinct '
                 'parametrization and this untested caveat leaves daylight and cooling not verified.'
@@ -199,7 +201,10 @@ FOLIO = {
                 "REV 1.1 (Redated 2026-11-14): Grounding revision replacing an unsourced desk "
                 "scene and JAXA/1980 attribution with Miura's 1985 ISAS report, recomputing "
                 'about ν_xy = −0.37, γ_2 = 16.2°, and estimated SHGC = 0.19 under stated '
-                'assumptions, and withdrawing untested cooling, wind, and zero-jam claims.'
+                'assumptions, and withdrawing untested cooling, wind, and zero-jam claims. '
+                'Corrected 2026-12-25: that ν_xy used the slider fold θ inside cos φ where the '
+                'smaller fold γ_2 belongs; with cos φ = sin α · cos(γ_2/2) the default is about '
+                'ν_xy = −0.26.'
             ),
             'opus': (
                 'Review: references checked by DOI in Crossref and Scite; arithmetic recomputed '
@@ -222,24 +227,21 @@ FOLIO = {
     ],
     'volume': 5,
     'volume_code': 'VOL. 05',
-    'reading_time': '11 MIN READ',
-    'word_count': '2,640 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,600 WORDS',
     'scite': _SCITE_RECORD,
 }
 
 LONGFORM_DATA = {
-    'reading_time': '11 MIN READ',
-    'word_count': '2,640 WORDS',
+    'reading_time': '10 MIN READ',
+    'word_count': '2,600 WORDS',
     'parent_folios': ['A.04', 'A.03', 'M.05'],
     'lineage_mode': (
         'REFERENCE_COMPLETION · Completes A.04 High-Tech Exoskeletons, A.03 Daylighting & '
         'M.05 Distance Rigidity'
     ),
     'scite': _SCITE_RECORD,
-    'act1_title': (
-        'Act I — Continuing A.04 Exoskeletons, A.03 Daylighting & M.05 Rigidity: '
-        'Origami Kinematics for Adaptive Solar Screens'
-    ),
+    'act1_title': "Act I — Miura's fold for spacecraft solar membranes",
     'act1_dropcap': _DROPCAP,
     'act1_plain_bridge': _PLAIN_BRIDGE,
     'act1_body': (
@@ -317,7 +319,7 @@ LONGFORM_DATA = {
         'force_b_title': 'Parallelogram Sector Angle (α_sec)',
         'force_b_sub': 'Sweeps 52° to 78°; shifts ν_xy and coupled dihedral γ_2',
         'threshold_title': 'Explanatory Kinematic State (Not for Design)',
-        'threshold_pass': 'Model at 36°, 64°: ν_xy = −0.37, γ_2 = 16.2°, SHGC = 0.19',
+        'threshold_pass': 'Model at 36°, 64°: ν_xy = −0.26, γ_2 = 16.2°, SHGC = 0.19',
         'threshold_fail': 'Thick panels bind without Tachi hinge offsets; wind untested',
     },
     'act2_intuition': (
@@ -326,8 +328,8 @@ LONGFORM_DATA = {
         '|M − V| = 2 (Hull 2020, DOI 10.1017/9781108778633). Under stated assumptions (γ_1 = θ), '
         'spherical geometry gives tan(γ_2/2) = cos α · tan(θ/2). Schenk & Guest (2013, '
         'DOI 10.1073/pnas.1217998110) derive negative in-plane Poisson ratios under their own '
-        'fold-angle convention; this folio uses cos φ = sin α · cos(θ/2) with ν_xy = −tan² φ < 0. '
-        'At α = 64.0° and θ = 36.0°, φ is about 31.3°, ν_xy is about −0.37, and γ_2 is about '
+        'fold-angle convention; this folio uses cos φ = sin α · cos(γ_2/2) with ν_xy = −tan² φ < 0. '
+        'At α = 64.0° and θ = 36.0°, φ is about 27.2°, ν_xy is about −0.26, and γ_2 is about '
         '16.2°. Mixing assumed constants SHGC_glass = 0.60 and η_shade = 0.845 into '
         'SHGC = 0.60 · (1 − 0.845 · cos θ) estimates 0.19 (−68.4% vs 0.60 bare glazing). '
         'Separately, Meloni et al. (2023, DOI 10.1016/j.scs.2023.104740) simulated Miura-fold '
@@ -337,7 +339,7 @@ LONGFORM_DATA = {
     ),
     'act2_deepening': (
         'At fixed θ = 36.0°, sweeping α from 52.0° to 78.0° changes estimated ν_xy from about '
-        '−0.78 (γ_2 = 22.6°) to −0.16 (γ_2 = 7.7°). Sweeping θ from 10.0° to 80.0° at α = 64.0° '
+        '−0.67 (γ_2 = 22.6°) to −0.05 (γ_2 = 7.7°). Sweeping θ from 10.0° to 80.0° at α = 64.0° '
         'shifts estimated SHGC from 0.10 (−83.2%) to 0.51 (−14.7%) and γ_2 from 4.4° to 40.4°, '
         'while Readout 4 displays fixed text (1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)). Real '
         'panels require offset hinges (Tachi 2011, DOI 10.1201/b10971-24) and mockup '
@@ -352,7 +354,7 @@ LONGFORM_DATA = {
         ),
         (
             'Experiment 2 (Sector Angle α_sec): Hold θ = 36.0° and sweep α from 52.0° '
-            '(ν_xy = −0.78, γ_2 = 22.6°) to 78.0° (ν_xy = −0.16, γ_2 = 7.7°).'
+            '(ν_xy = −0.67, γ_2 = 22.6°) to 78.0° (ν_xy = −0.05, γ_2 = 7.7°).'
         ),
         (
             'Experiment 3 (Fixed Readout & Non-Design Caveat): Observe that Readout 4 stays '
@@ -419,11 +421,11 @@ LONGFORM_DATA = {
         '              <circle cx="-5" cy="32" r="5" fill="var(--tp-minium)"/>\n'
         '            </g>\n'
         '            <text x="52" y="26" font-size="10.5" font-weight="600" fill="currentColor">Miura-Ori Degree-4 Vertex &amp; Solar Screen Model</text>\n'
-        '            <text id="tp-a10-svg-cell-text" x="52" y="206" font-size="10" fill="var(--tp-verdigris)">ν_xy = −tan² φ ≈ −0.37 (Model) · SHGC = 0.19 (Model)</text>\n'
+        '            <text id="tp-a10-svg-cell-text" x="52" y="206" font-size="10" fill="var(--tp-verdigris)">ν_xy = −tan² φ ≈ −0.26 (Model) · SHGC = 0.19 (Model)</text>\n'
         '            <line x1="355" y1="24" x2="355" y2="195" stroke="currentColor" stroke-opacity="0.2"/>\n'
         '            <text x="372" y="26" font-size="10" font-weight="600" fill="currentColor">Simplified ν_xy(θ, α) Curve (θ = 10°–80°)</text>\n'
-        '            <path id="tp-a10-poisson-curve" data-custom-curve="1" d="M 380.0 77.9 L 415.0 79.8 L 450.0 83.1 L 485.0 87.9 L 520.0 94.7 L 555.0 103.9 L 590.0 116.4 L 625.0 133.5" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>\n'
-        '            <circle id="tp-a10-op-dot" cx="471.0" cy="85.8" r="6" fill="var(--tp-minium)"/>\n'
+        '            <path id="tp-a10-poisson-curve" data-custom-curve="1" d="M 380.0 77.4 L 415.0 77.8 L 450.0 78.4 L 485.0 79.4 L 520.0 80.7 L 555.0 82.4 L 590.0 84.8 L 625.0 88.1" fill="none" stroke="var(--tp-prussian)" stroke-width="2.6"/>\n'
+        '            <circle id="tp-a10-op-dot" cx="471.0" cy="78.9" r="6" fill="var(--tp-minium)"/>\n'
         '            <text x="382" y="55" font-size="9.5" fill="var(--tp-prussian)">Spherical Law: tan(γ₂/2) = cos α · tan(γ₁/2)</text>\n'
         '            <text id="tp-a10-shgc-text" x="382" y="206" font-size="10" fill="var(--tp-verdigris)">Model Solar Heat Gain vs Bare Glazing: −68.4%</text>\n'
         '          </svg>'
@@ -454,7 +456,7 @@ DISPATCH = {
     'body': (
         'Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) showed that a Miura-folded sheet has '
         "a negative in-plane Poisson ratio. Continuing Folios A.04, A.03, and M.05, this untested "
-        'parameterization estimates about ν_xy = −0.37, γ_2 = 16.2°, and assumed SHGC = 0.19 at '
+        'parameterization estimates about ν_xy = −0.26, γ_2 = 16.2°, and assumed SHGC = 0.19 at '
         'θ = 36.0°, α = 64.0°; model values only, not verified for real structures.'
     ),
 }
@@ -474,6 +476,7 @@ ES_TRANSLATION = {
         'un método de diseño estructural ni de fachadas, sobre cómo el pliegue de Koryo Miura '
         '(1985) y los metamateriales plegados de Schenk y Guest (2013) motivan celosías solares.'
     ),
+    'act1_title_es': 'Acto I — El plegado de Miura para membranas solares espaciales',
     'why_es': (
         'Comparada con un recibo arrugado, una guía de carreteras doblada con pliegues Miura-ori '
         'abre todas sus caras en un solo movimiento al jalar dos esquinas opuestas. Donde termina '
@@ -496,9 +499,9 @@ ES_TRANSLATION = {
         'Cada vértice interior cumple las reglas de Kawasaki y Maekawa (Hull 2020, '
         'DOI 10.1017/9781108778633), dejando un grado de libertad en el modelo rígido ideal '
         '(Miura 1985). Schenk y Guest (2013, DOI 10.1073/pnas.1217998110) usan otra definición '
-        'angular; este folio escribe cos φ = sen α · cos(θ/2), tan(γ_2/2) = cos α · tan(θ/2) '
-        '(γ_1 = θ) y ν_xy = −tan² φ, dando ν_xy = −0.37 y γ_2 = 16.2° a θ = 36.0°, α = 64.0° '
-        '(ν_xy pasa de −0.78 a −0.16 entre α = 52.0° y 78.0°). Con constantes supuestas '
+        'angular; este folio escribe tan(γ_2/2) = cos α · tan(θ/2) (γ_1 = θ), '
+        'cos φ = sen α · cos(γ_2/2) y ν_xy = −tan² φ, dando ν_xy = −0.26 y γ_2 = 16.2° a θ = 36.0°, α = 64.0° '
+        '(ν_xy pasa de −0.67 a −0.05 entre α = 52.0° y 78.0°). Con constantes supuestas '
         'SHGC_vidrio = 0.60 y η_sombra = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) da 0.10 a '
         '10.0°, 0.19 (−68.4%) a 36.0° y 0.51 a 80.0°, mientras la tarjeta 4 muestra texto fijo '
         '(1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)). Paneles reales requieren bisagras '
@@ -511,25 +514,25 @@ ES_TRANSLATION = {
  'pullquote_es': '"En una hoja Miura-ori ideal, los vértices grado 4 coordinan el plegado (Miura 1985; Schenk & Guest 2013); los paneles reales exigen bisagras desplazadas (Tachi 2011)."',
  'act2_analogy_es': 'Jala dos esquinas de un mapa Miura: se abre sin trabarse. Límite: los paneles reales son gruesos, necesitan bisagras desplazadas y enfrentan viento, polvo y dilatación.',
  'act2_plain_primer_es': 'El deslizador 1 varía θ (10.0° a 80.0°), cambiando el SHGC estimado de 0.10 a 0.19 (36.0°) y 0.51. El 2 varía α (52.0° a 78.0°), moviendo γ_2 y Poisson negativo. Readout 4 es texto fijo.',
- 'act2_intuition_es': 'Como en A.04 (m = 1) y M.05, cuatro paralelogramos con ángulo α cumplen ∑ α_even = ∑ α_odd = π y |M − V| = 2 (Hull 2020, DOI 10.1017/9781108778633). Con γ_1 = θ, tan(γ_2/2) = cos α · tan(θ/2). Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) derivan Poisson negativo; aquí cos φ = sin α · cos(θ/2) y ν_xy = −tan² φ < 0. Para α = 64.0°, θ = 36.0°: φ ≈ 31.3°, ν_xy ≈ −0.37, γ_2 ≈ 16.2°. Con SHGC_glass = 0.60 y η_shade = 0.845, SHGC = 0.60·(1 − 0.845 cos θ) = 0.19 (−68.4%). Meloni et al. (2023, DOI 10.1016/j.scs.2023.104740) reportan −61% a −90% en irradiancia y Kahramanoğlu & Çakıcı Alp (2023, DOI 10.1016/j.jobe.2023.106241) simulan confort visual; aquí no se simuló luz ni energía.',
- 'act2_deepening_es': 'Con θ = 36.0°, α de 52.0° a 78.0° cambia ν_xy de −0.78 (γ_2 = 22.6°) a −0.16 (7.7°). θ de 10.0° a 80.0° (α = 64.0°) mueve SHGC de 0.10 (−83.2%) a 0.51 (−14.7%) y γ_2 de 4.4° a 40.4°; Lectura 4 es fija (1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)). Paneles reales piden bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24) y maquetas (Attia 2017, DOI 10.5339/connect.2017.qgbc.6).',
+ 'act2_intuition_es': 'Como en A.04 (m = 1) y M.05, cuatro paralelogramos con ángulo α cumplen ∑ α_even = ∑ α_odd = π y |M − V| = 2 (Hull 2020, DOI 10.1017/9781108778633). Con γ_1 = θ, tan(γ_2/2) = cos α · tan(θ/2). Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) derivan Poisson negativo; aquí cos φ = sin α · cos(γ_2/2) y ν_xy = −tan² φ < 0. Para α = 64.0°, θ = 36.0°: φ ≈ 27.2°, ν_xy ≈ −0.26, γ_2 ≈ 16.2°. Con SHGC_glass = 0.60 y η_shade = 0.845, SHGC = 0.60·(1 − 0.845 cos θ) = 0.19 (−68.4%). Meloni et al. (2023, DOI 10.1016/j.scs.2023.104740) reportan −61% a −90% en irradiancia y Kahramanoğlu & Çakıcı Alp (2023, DOI 10.1016/j.jobe.2023.106241) simulan confort visual; aquí no se simuló luz ni energía.',
+ 'act2_deepening_es': 'Con θ = 36.0°, α de 52.0° a 78.0° cambia ν_xy de −0.67 (γ_2 = 22.6°) a −0.05 (7.7°). θ de 10.0° a 80.0° (α = 64.0°) mueve SHGC de 0.10 (−83.2%) a 0.51 (−14.7%) y γ_2 de 4.4° a 40.4°; Lectura 4 es fija (1 DOF IN IDEAL RIGID SHEET (FIXED TEXT)). Paneles reales piden bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24) y maquetas (Attia 2017, DOI 10.5339/connect.2017.qgbc.6).',
  'act4_human_ai_es': 'Con A.03, A.04 y Miura-ori (Schenk & Guest 2013, DOI 10.1073/pnas.1217998110), podrías acoplar radiancia y deslumbramiento (Meloni et al. 2023, DOI 10.1016/j.scs.2023.104740; Kahramanoğlu & Çakıcı Alp 2023, DOI 10.1016/j.jobe.2023.106241). Aquí no se ejecutaron simulaciones.',
  'act4_deepening_es': 'Fachadas reales enfrentan bisagras desplazadas (Tachi 2011, DOI 10.1201/b10971-24), viento, polvo y mantenimiento como en Al Bahar (Attia 2017, DOI 10.5339/connect.2017.qgbc.6).',
- 'disc_body_es': 'Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) prueban Poisson negativo en Miura-ori. Siguiendo A.04, A.03 y M.05, este modelo estima ν_xy = −0.37, γ_2 = 16.2° y SHGC = 0.19 en θ = 36.0°, α = 64.0°; valores no verificados en obra.',
+ 'disc_body_es': 'Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) prueban Poisson negativo en Miura-ori. Siguiendo A.04, A.03 y M.05, este modelo estima ν_xy = −0.26, γ_2 = 16.2° y SHGC = 0.19 en θ = 36.0°, α = 64.0°; valores no verificados en obra.',
  'steps_es': [
      'Etapa 1 (Vértice plano de Kawasaki & Maekawa, continuando M.05): Cuatro facetas rígidas sin espesor convergen en un vértice de grado 4 que cumple las sumas de Kawasaki (π) y la paridad de Maekawa (|M − V| = 2; Hull 2020, DOI 10.1017/9781108778633), con 1 grado de libertad (DOF) en la lámina ideal (Miura 1985).',
      'Etapa 2 (Acoplamiento diedro de vértice esférico): Bajo los supuestos (γ_1 = θ), tan(γ_2/2) = cos α · tan(θ/2) estima γ_2 ≈ 16.2° con θ = 36.0°, α = 64.0° (4.4° a 10.0°, 40.4° a 80.0°); los paneles gruesos requieren bisagras con desplazamiento (Tachi 2011, DOI 10.1201/b10971-24).',
-     'Etapa 3 (Coeficiente de Poisson auxético, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk & Guest usan otra parametrización; este folio estima cos φ = sin α · cos(θ/2) (φ ≈ 31.3°) y ν_xy = −tan² φ ≈ −0.37 en la configuración predeterminada.',
+     'Etapa 3 (Coeficiente de Poisson auxético, cf. Schenk & Guest 2013, DOI 10.1073/pnas.1217998110): Schenk y Guest usan otro ángulo de pliegue, la inclinación de cada faceta, que es la mitad del ángulo de pliegue del deslizador de esta página. Este folio estima cos φ = sin α · cos(γ_2/2) (φ ≈ 27.2°) y ν_xy = −tan² φ, cerca de −0.26 en la configuración predeterminada. Ese valor corresponde a estirar la hoja en una de sus dos direcciones en el plano; si la estiras en la otra, obtienes el recíproco, cerca de −3.80.',
      'Etapa 4 (Regla ilustrativa de sombreado solar, continuando A.03/A.04): Asumiendo SHGC_glass = 0.60 y η_shade = 0.845, SHGC = 0.60 · (1 − 0.845 cos θ) estima 0.19 (−68.4%) a 36.0° (0.10 a 10.0°, 0.51 a 80.0°). Simulaciones de Meloni et al. 2023 (DOI 10.1016/j.scs.2023.104740) y Kahramanoğlu & Çakıcı Alp 2023 (DOI 10.1016/j.jobe.2023.106241) motivan esta advertencia; no se calculó la luz natural ni el enfriamiento.',
  ],
  'rules_es': [
-     'Este folio es explicativo, no un método de diseño; no uses sus valores de modelo (α = 64°, θ = 36°, ν_xy = -0.37, SHGC = 0.19) en edificios o estructuras reales.',
+     'Este folio es explicativo, no un método de diseño; no uses sus valores de modelo (α = 64°, θ = 36°, ν_xy = -0.26, SHGC = 0.19) en edificios o estructuras reales.',
      'Revisa la plegabilidad de Kawasaki sum(alpha_even) = sum(alpha_odd) = pi y la paridad de Maekawa |M - V| = 2 en cada vértice interior de grado 4 de una lámina ideal sin espesor (Hull 2020, DOI 10.1017/9781108778633).',
-     'Evalúa cos(phi) = sin(alpha) * cos(theta / 2), tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), nu_xy = -tan^2(phi) y SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 o -68.4% a 36°). Considera que Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) usan otra parametrización y que la luz natural y el enfriamiento no están verificados.',
+     'Evalúa tan(gamma_2 / 2) = cos(alpha) * tan(theta / 2), cos(phi) = sin(alpha) * cos(gamma_2 / 2), nu_xy = -tan^2(phi) y SHGC = 0.60 * (1 - 0.845 * cos(theta)) (0.19 o -68.4% a 36°). Considera que Schenk & Guest (2013, DOI 10.1073/pnas.1217998110) usan otra parametrización y que la luz natural y el enfriamiento no están verificados.',
  ],
  'walkthrough_es': [
      'Experimento 1 (Ángulo de plegado θ_fold): Varía θ de 10.0° a 80.0° con α = 64.0° para comparar el SHGC estimado: 0.10 (−83.2%, γ_2 = 4.4°), 0.19 (−68.4%, γ_2 = 16.2° a 36.0°) y 0.51 (−14.7%, γ_2 = 40.4°).',
-     'Experimento 2 (Ángulo de sector α_sec): Mantén θ = 36.0° y varía α de 52.0° (ν_xy = −0.78, γ_2 = 22.6°) a 78.0° (ν_xy = −0.16, γ_2 = 7.7°).',
+     'Experimento 2 (Ángulo de sector α_sec): Mantén θ = 36.0° y varía α de 52.0° (ν_xy = −0.67, γ_2 = 22.6°) a 78.0° (ν_xy = −0.05, γ_2 = 7.7°).',
      'Experimento 3 (Lectura fija y advertencia): Fíjate que la Lectura 4 es texto fijo en los 972 estados del deslizador; la Placa B es una superficie 3D ilustrativa no calibrada ni verificada en hardware. No uses estos números para dimensionar fachadas reales.',
  ],
  'distill_diagram_es': {
@@ -540,7 +543,7 @@ ES_TRANSLATION = {
      'force_b_title': 'Ángulo de sector (α_sec)',
      'force_b_sub': 'Varía de 52° a 78°; desplaza ν_xy y el diedro γ_2',
      'threshold_title': 'Estado cinemático explicativo (No apto para diseño)',
-     'threshold_pass': 'Modelo a 36°, 64°: ν_xy = −0.37, γ_2 = 16.2°, SHGC = 0.19',
+     'threshold_pass': 'Modelo a 36°, 64°: ν_xy = −0.26, γ_2 = 16.2°, SHGC = 0.19',
      'threshold_fail': 'Paneles gruesos se traban sin los desplazamientos de Tachi; el viento no ha sido probado',
  },
  'sidenote_1_es': {

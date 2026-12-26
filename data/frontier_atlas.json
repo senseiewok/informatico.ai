@@ -88,7 +88,7 @@
       "summary_en": "Shows how a tiny independent type kernel replays proof terms and why reading the theorem statement and #print axioms output always comes first.",
       "summary_es": "Muestra cómo un núcleo pequeño e independiente reproduce términos de prueba y por qué leer el enunciado y #print axioms siempre va primero.",
       "href": "math/m12/",
-      "primary_doi": "10.2307/2118559",
+      "primary_doi": null,
       "source_ref": "Lean 4.36.0 · nanoda comparator",
       "checks": [
         {
@@ -154,7 +154,7 @@
       "summary_es": "Formaliza en Lean 4 las ecuaciones de cancelación de anomalías del Modelo Estándar junto con verificaciones de entrelazamiento en redes tensoriales.",
       "href": "bounties/b06/",
       "primary_doi": "10.1016/j.cpc.2024.109457",
-      "source_ref": "Tooby-Smith (2024) · PhysLean",
+      "source_ref": "Tooby-Smith (2025) · PhysLean",
       "checks": [
         {
           "type": "formal_proof",
@@ -414,7 +414,7 @@
       "summary_es": "Relaciones exactas de trabajo comprobadas con pinzas ópticas en moléculas individuales conectan la mecánica estadística con compuertas disipativas.",
       "href": "physics/p01/",
       "primary_doi": "10.1103/PhysRevLett.95.130602",
-      "source_ref": "Collin et al. (PRL 2005)",
+      "source_ref": "Harada & Sasa (PRL 2005)",
       "checks": [
         {
           "type": "replicated_measurement",
@@ -471,15 +471,15 @@
         "R1",
         "R3"
       ],
-      "title_en": "Fine-Grained Reductions (3SUM → APSP) & Step Checks",
-      "title_es": "Reducciones de Grano Fino (3SUM → APSP) y Pasos",
-      "short_en": "3SUM → APSP",
-      "short_es": "3SUM → APSP",
-      "summary_en": "Williams & Williams established that sub-cubic All-Pairs Shortest Paths would imply sub-quadratic 3SUM; step-level verifiers check intermediate derivations.",
-      "summary_es": "Williams y Williams demostraron que caminos más cortos subcúbicos implicarían 3SUM subcuadrático; supervisores paso a paso auditan derivaciones intermedias.",
+      "title_en": "Fine-Grained Complexity (3SUM, APSP) & Step Checks",
+      "title_es": "Complejidad de Grano Fino (3SUM, APSP) y Pasos",
+      "short_en": "3SUM · APSP",
+      "short_es": "3SUM · APSP",
+      "summary_en": "Ryan Williams (2018) gave a faster All-Pairs Shortest Paths algorithm, and a 2026 preprint by Alman and Vassilevska Williams reports polynomial savings for both 3SUM and APSP, which this site has not checked; step-level verifiers check intermediate derivations.",
+      "summary_es": "Ryan Williams (2018) dio un algoritmo más rápido para los caminos más cortos entre todos los pares, y un preprint de 2026 de Alman y Vassilevska Williams reporta ahorros polinomiales para 3SUM y APSP, que este sitio no ha comprobado; los verificadores paso a paso revisan las derivaciones intermedias.",
       "href": "math/m06/",
       "primary_doi": "10.1137/15M1024524",
-      "source_ref": "Williams & Williams (SICOMP 2018)",
+      "source_ref": "Williams (SICOMP 2018)",
       "checks": [
         {
           "type": "source_quote",
@@ -493,8 +493,8 @@
       "verifier_gap": {
         "search_signal": 55,
         "checker_coverage": 82,
-        "note_en": "The conditional reduction is exact; unconditional lower bounds on 3SUM remain open.",
-        "note_es": "La reducción condicional es exacta; las cotas inferiores incondicionales para 3SUM siguen abiertas."
+        "note_en": "Unconditional lower bounds on 3SUM remain open.",
+        "note_es": "Las cotas inferiores incondicionales para 3SUM siguen abiertas."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -830,7 +830,7 @@
       "summary_es": "Puente entre escalas que aplica umbrales de percolación (phi_c = 0.5927) y longitud de Brinkman a concreto, suelos y moco bronquial.",
       "href": "engineering/e01/",
       "primary_doi": "10.1103/PhysRevLett.85.4104",
-      "source_ref": "Folio E.01 · Martys et al.",
+      "source_ref": "Folio E.01 · Newman & Ziff (PRL 2000)",
       "checks": [
         {
           "type": "own_script",
@@ -1034,15 +1034,15 @@
       "title_es": "Prepublicación Kakeya 3D y Densidad de Ceros Guth–Maynard",
       "short_en": "Kakeya 30/13",
       "short_es": "Kakeya 30/13",
-      "summary_en": "Tracks Guth–Maynard's 30/13 zero-density advance (beating Ingham's 12/5) and Wang–Zahl's 3D Kakeya preprint while marking preprint status explicitly.",
-      "summary_es": "Registra el avance 30/13 de Guth–Maynard (mejor que 12/5 de Ingham) y la prepublicación Kakeya 3D de Wang–Zahl marcando explícitamente su estado.",
+      "summary_en": "Tracks Guth–Maynard's 30/13 zero-density advance (beating Huxley's 12/5) and Wang–Zahl's 3D Kakeya preprint while marking preprint status explicitly.",
+      "summary_es": "Registra el avance 30/13 de Guth–Maynard (mejor que 12/5 de Huxley) y la prepublicación Kakeya 3D de Wang–Zahl marcando explícitamente su estado.",
       "href": "math/m11/",
-      "primary_doi": "10.4007/annals.2015.182.1.9",
+      "primary_doi": "10.4007/annals.2026.203.2.6",
       "source_ref": "Guth–Maynard (arXiv:2405.20552) · Wang–Zahl (arXiv:2502.17655)",
       "checks": [
         {
           "type": "source_quote",
-          "ref": "Guth 2015 DOI 10.4007/annals.2015.182.1.9 + arXiv:2405.20552"
+          "ref": "Guth–Maynard DOI 10.4007/annals.2026.203.2.6 (arXiv:2405.20552)"
         },
         {
           "type": "own_script",
@@ -1062,12 +1062,12 @@
         "ceiling_value": 2.3077,
         "ceiling_label_en": "Guth–Maynard 30/13",
         "ceiling_label_es": "Guth–Maynard 30/13",
-        "unit": "zero-density coeff A(σ) at σ=3/4",
+        "unit": "zero-density exponent A, uniform in σ",
         "scale_min": 1.9,
         "scale_max": 2.5,
         "closed": false,
-        "note_en": "Guth–Maynard lowered the leading exponent at σ = 3/4 from Ingham's 12/5 = 2.4000 to 30/13 ≈ 2.3077; the Density Hypothesis aims for 2.0.",
-        "note_es": "Guth–Maynard bajó el coeficiente en σ = 3/4 de 12/5 = 2.4000 (Ingham) a 30/13 ≈ 2.3077; la Hipótesis de Densidad apunta a 2.0."
+        "note_en": "Guth–Maynard lowered the zero-density exponent that holds for every σ from Huxley's 12/5 = 2.4000 to 30/13 ≈ 2.3077; the Density Hypothesis aims for 2.0.",
+        "note_es": "Guth–Maynard bajó el exponente de densidad de ceros válido para toda σ de los 12/5 = 2.4000 de Huxley a 30/13 ≈ 2.3077; la Hipótesis de Densidad apunta a 2.0."
       },
       "boundary_poke": {
         "title_en": "Promote a preprint to PROVED_MEASURED",
@@ -1181,8 +1181,8 @@
       "summary_en": "Estimates logical qubit footprints (2d^2 physical qubits) needed to tackle strongly correlated nitrogenase chemistry below 1.0 kcal/mol.",
       "summary_es": "Estima la huella de qubits lógicos (2d^2 físicos) necesaria para abordar la química de nitrogenasa bajo 1.0 kcal/mol.",
       "href": "physics/p11/",
-      "primary_doi": "10.1103/PhysRevLett.100.013904",
-      "source_ref": "Haldane–Raghu / Fowler surface-code estimates",
+      "primary_doi": "10.1103/PhysRevA.86.032324",
+      "source_ref": "Fowler et al. (Phys. Rev. A 2012) surface-code estimates",
       "checks": [
         {
           "type": "own_script",
@@ -1190,7 +1190,7 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.1103/PhysRevLett.100.013904"
+          "ref": "DOI 10.1103/PhysRevA.86.032324"
         }
       ],
       "verifier_gap": {
@@ -1468,7 +1468,7 @@
       "summary_es": "El huso de Moser descartó 3 colores, de Grey asistido por SAT subió el piso a 5 y los mosaicos hexagonales fijan el techo en 7.",
       "href": "math/m17/",
       "primary_doi": "10.1007/s00454-019-00058-1",
-      "source_ref": "Moser · de Grey (2018) · Hexagonal Tiling",
+      "source_ref": "Exoo & Ismailescu (2020) · Moser · de Grey (2018) · Hexagonal Tiling",
       "checks": [
         {
           "type": "sat_checker",
@@ -1546,7 +1546,7 @@
       "summary_en": "Pairs an active $1,000 open question on the error term of h(N) ≈ √N with exact collision-free B₂ set checks and Lean 4 formalization targets.",
       "summary_es": "Une una pregunta abierta de $1,000 sobre el término de error de h(N) ≈ √N con verificación exacta sin colisiones y metas en Lean 4.",
       "href": "bounties/b01/",
-      "primary_doi": "10.4007/annals.2015.182.1.9",
+      "primary_doi": "10.1112/jlms/s1-16.4.212",
       "source_ref": "Erdős–Turán · Carter–Hunter–O'Bryant",
       "checks": [
         {
@@ -1555,7 +1555,7 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.4007/annals.2015.182.1.9"
+          "ref": "DOI 10.1112/jlms/s1-16.4.212"
         }
       ],
       "verifier_gap": {
@@ -1624,8 +1624,8 @@
       "summary_en": "Examines proposed hard-sphere Boltzmann-to-Navier–Stokes limits alongside thermodynamic uncertainty bounds and neural surrogates.",
       "summary_es": "Examina derivaciones propuestas de esferas duras de Boltzmann a Navier–Stokes junto con cotas termodinámicas y sustitutos neuronales.",
       "href": "physics/p12/",
-      "primary_doi": "10.1103/PhysRevLett.114.158101",
-      "source_ref": "Barato–Seifert (PRL 2015) · Deng et al. (preprint)",
+      "primary_doi": "10.1007/s00222-003-0316-5",
+      "source_ref": "Golse & Saint-Raymond (Invent. Math.) · Barato–Seifert (PRL 2015) · Deng et al. (preprint)",
       "checks": [
         {
           "type": "own_script",
@@ -1633,7 +1633,7 @@
         },
         {
           "type": "source_quote",
-          "ref": "DOI 10.1103/PhysRevLett.114.158101"
+          "ref": "DOI 10.1007/s00222-003-0316-5"
         }
       ],
       "verifier_gap": {
@@ -1723,8 +1723,8 @@
       "barrier_es": "Alcanzar vidas lógicas de 10^-16 exige fidelidad sostenida bajo umbral y baja correlación de fallos.",
       "failures": [
         {
-          "label_en": "XPRIZE finalist window closed May 2026",
-          "label_es": "Ventana XPRIZE cerrada en mayo 2026",
+          "label_en": "XPRIZE wildcard entry closed March 2026",
+          "label_es": "Registro Wildcard de XPRIZE cerrado en marzo de 2026",
           "detail_en": "B.02 separates concluded competition entry windows from ongoing rolling Unitary Foundation microgrants.",
           "detail_es": "B.02 distingue la ventana cerrada del certamen de las microbecas vigentes de Unitary Foundation."
         }
@@ -1883,12 +1883,12 @@
       "summary_en": "Tabletop witness protocols test whether Newtonian coupling between two mesoscopic masses can generate entanglement or admits classical-hybrid models.",
       "summary_es": "Protocolos de mesa prueban si el acoplamiento gravitacional entre dos masas mesoscópicas genera entrelazamiento o admite híbridos clásicos.",
       "href": "timegravity/t05/",
-      "primary_doi": "10.1038/s41567-020-1008-4",
+      "primary_doi": "10.1103/PhysRevLett.119.240401",
       "source_ref": "Marletto–Vedral · Bose et al. · T.05",
       "checks": [
         {
           "type": "source_quote",
-          "ref": "DOI 10.1038/s41567-020-1008-4"
+          "ref": "DOI 10.1103/PhysRevLett.119.240401"
         },
         {
           "type": "own_script",
@@ -2028,8 +2028,8 @@
       "verifier_gap": {
         "search_signal": 45,
         "checker_coverage": 78,
-        "note_en": "Explicit zero-density inequalities check cleanly on finite boxes; the Riemann Hypothesis itself stays open.",
-        "note_es": "Las desigualdades explícitas de densidad se revisan en cajas finitas; la Hipótesis de Riemann sigue abierta."
+        "note_en": "Explicit zero-density inequalities check cleanly on finite boxes; such checks do not settle the Riemann Hypothesis, whose November 2026 Lean proof is covered in M.12.",
+        "note_es": "Las desigualdades explícitas de densidad se revisan en cajas finitas; esas revisiones no resuelven la Hipótesis de Riemann, cuya demostración en Lean de noviembre de 2026 se trata en M.12."
       },
       "squeeze": null,
       "boundary_poke": {
@@ -2049,8 +2049,8 @@
         {
           "label_en": "Halász–Montgomery plateau",
           "label_es": "Meseta de Halász–Montgomery",
-          "detail_en": "Ingham's 12/5 exponent stood for decades before Guth–Maynard's 30/13 advance.",
-          "detail_es": "El exponente 12/5 de Ingham resistió décadas antes del avance 30/13 de Guth–Maynard."
+          "detail_en": "Huxley's 12/5 exponent stood for decades before Guth–Maynard's 30/13 advance.",
+          "detail_es": "El exponente 12/5 de Huxley resistió décadas antes del avance 30/13 de Guth–Maynard."
         }
       ],
       "territory": "foundations_logic",

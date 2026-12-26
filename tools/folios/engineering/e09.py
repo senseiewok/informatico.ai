@@ -148,8 +148,7 @@ LONGFORM_DATA = {'reading_time': '10 MIN READ',
                       '10.1016/j.ecoleng.2008.12.036), fetched 2026-11-08: 1,593 citing '
                       'publications (17 supporting, 817 mentioning, 4 contrasting) and no '
                       'retraction notice. These counts describe that one paper, not this folio.'},
- 'act1_title': 'Act I — Picking Up the Thread from E.01 & E.07: From Roman Pozzolanic Seawalls to '
-               'Living Self-Healing Concrete',
+ 'act1_title': 'Act I — From Roman volcanic ash to bacteria in concrete',
  'act1_dropcap': 'Concrete is strong in compression and weak in tension, so it cracks and lets '
                  'water and salts reach embedded steel (Van Tittelboom & De Belie 2013, DOI '
                  '10.3390/ma6062182). In the first century BCE, Vitruvius described how volcanic '
@@ -393,7 +392,8 @@ DISPATCH = {'kicker': 'FRONTIER CIVIL MATERIALS DISPATCH · CONTINUING E.01 & E.
 META_3D = ('Lucas–Washburn Capillary & Calcite Self-Healing Fissure',
  'X: Crack Width Coordinate w · Z: Capillary Depth z(t) · Y: CaCO₃ Mineralization & CWI Recovery')
 
-ES_TRANSLATION = {'title_es': 'Concreto Autocurativo Bacteriano y Cristalino: Imbibición Capilar de Lucas–Washburn, '
+ES_TRANSLATION = {'act1_title_es': 'Acto I — De la ceniza volcánica romana a las bacterias en el concreto',
+                  'title_es': 'Concreto Autocurativo Bacteriano y Cristalino: Imbibición Capilar de Lucas–Washburn, '
              'Precipitación de Calcita de Fick–Michaelis–Menten y Gemelos Digitales de Ondas Coda',
  'subtitle_es': 'Continuando los Folios E.01 y E.07: cómo esporas de Bacillus (Jonkers et al. 2010) '
                 'y aditivos cristalinos (Van Tittelboom & De Belie 2013) pueden sellar '

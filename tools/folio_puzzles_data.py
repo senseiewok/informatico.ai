@@ -659,7 +659,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "title_es": "Folio A.07 · Crucigrama de la Tectónica Cromática de Luis Barragán",
         "en": [
             ("BARRAGAN", "Architect who received the Pritzker Prize in 1980 and worked with saturated color and Mexican sunlight", "Act I"),
-            ("GILARDI", "House in Tacubaya, Mexico City, completed in 1976, where a corridor lit through yellow glass leads to an indoor pool", "Act I"),
+            ("GILARDI", "Barragán house in San Miguel Chapultepec, Mexico City, dated 1975–1977 by the Barragan Foundation, where a corridor lit through yellow glass leads to an indoor pool", "Act I"),
             ("ALBERS", "Josef, who showed in Interaction of Color (1963) through classroom exercises that the same color can look different", "Act I"),
             ("PINK", "Rosa Mexicano, one of the saturated colors Barragán and Chucho Reyes Ferreira worked with; the folio's 615 nm dominant wavelength is illustrative", "Act III"),
             ("STUCCO", "Matte wall surface; the folio models lime scattering with Kubelka-Munk and assumes Lambertian surfaces", "Act III"),
@@ -667,7 +667,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         ],
         "es": [
             ("BARRAGAN", "Arquitecto mexicano que recibió el Premio Pritzker en 1980 y trabajó con color saturado y la luz de México", "Acto I"),
-            ("GILARDI", "Casa de Tacubaya, Ciudad de México, terminada en 1976, donde un corredor iluminado por vidrio amarillo conduce a una alberca interior", "Acto I"),
+            ("GILARDI", "Casa de Barragán en San Miguel Chapultepec, Ciudad de México, fechada en 1975–1977 por la Barragan Foundation, donde un corredor iluminado por vidrio amarillo conduce a una alberca interior", "Acto I"),
             ("ALBERS", "Autor de La interacción del color (1963), quien mostró en ejercicios de clase que un mismo color puede verse distinto", "Acto I"),
             ("ESTUCO", "Acabado mate de cal; el folio modela su dispersión con Kubelka-Munk y supone superficies lambertianas", "Acto III"),
             ("ROSA", "Tono (rosa mexicano) con el que trabajaron Barragán y Chucho Reyes Ferreira; los 615 nm del folio son un valor ilustrativo", "Acto III"),
@@ -1082,7 +1082,7 @@ RAW_PUZZLE_SPECS: dict[str, dict[str, Any]] = {
         "en": [
             ("MIURA", "Koryo, whose 1985 fold, paired with Schenk and Guest's metamaterial analysis, motivates this explanatory model", "Act I"),
             ("CREASE", "Fold line between facets; the ideal model treats facets as zero-thickness and rigid, so motion happens at creases", "Act III"),
-            ("AUXETIC", "Having a negative Poisson ratio; Schenk and Guest showed Miura-ori is auxetic, while this folio's simplified rule gives -0.37 at 36 and 64 degrees", "Act III"),
+            ("AUXETIC", "Having a negative Poisson ratio; Schenk and Guest showed Miura-ori is auxetic, while this folio's simplified rule gives -0.26 at 36 and 64 degrees", "Act III"),
             ("SOLAR", "Heat from the sun; the folio's illustrative rule gives a solar heat gain coefficient of 0.19 at 36 degrees, with energy savings not computed", "Act III"),
             ("VERTEX", "Point where four creases meet; alternate sector angles sum to pi under Kawasaki's flat-foldability condition", "Act III"),
             ("FOLD", "Single-degree-of-freedom motion of the ideal zero-thickness Miura-ori model", "Act III"),
