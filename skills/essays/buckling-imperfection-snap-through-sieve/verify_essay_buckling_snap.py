@@ -28,7 +28,9 @@ import re
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e19_buckling_imperfection_snap_through_sieve import (  # noqa: E402
@@ -233,9 +235,10 @@ def run_verification(
         _require(evaluate_koiter_symmetric_param(Fraction(1, 4), 1, planted_defect=True)["floor_pass"] is True, "Gate 2 defect branch inactive")
         _require(evaluate_shallow_arch_snap_summary(Fraction(2, 5), planted_defect=True)["reported_stable"] is True, "Gate 3 defect branch inactive")
 
-    # 4. Bilingual parity & offline DOI cache
-    parity = _check_bilingual_parity()
-    doi_count = _check_cached_dois()
+    if IN_REPO:
+        # 4. Bilingual parity & offline DOI cache
+        parity = _check_bilingual_parity()
+        doi_count = _check_cached_dois()
 
     # 5. Pure Lean 4 Prelude companion audit
     lean_path = Path(__file__).resolve().parent / "BucklingSnapSieve.lean"
@@ -244,7 +247,7 @@ def run_verification(
     if require_lean:
         _require(bool(lean_audit["compiled"]), "Lean 4 compiler required (--require-lean) but unavailable")
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
@@ -256,13 +259,17 @@ def run_verification(
         "gate3_q_snap_sq": snap["q_snap_sq_exact"],
         "gate3_delta_pi": snap["delta_pi_exact"],
         "finite_angle_cases_verified": len(table3_expected) + 1,
-        "bilingual_blocks_checked": parity["checked_blocks"],
-        "cached_dois": doi_count,
         "lean_theorems": lean_audit["theorem_count"],
         "lean_compiled": lean_audit["compiled"],
         "lean_version": lean_audit["lean_version"],
         "elapsed_seconds": round(time.perf_counter() - t0, 4),
     }
+    if IN_REPO:
+        out.update({
+            "bilingual_blocks_checked": parity["checked_blocks"],
+            "cached_dois": doi_count,
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

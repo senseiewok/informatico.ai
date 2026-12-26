@@ -30,7 +30,9 @@ import re
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e17_impedance_quarter_wave_bragg_sieve import (  # noqa: E402
@@ -220,9 +222,10 @@ def run_verification(planted_defect: bool = False, require_lean: bool = False) -
         if t_exp is not None:
             _require(abs(float(bvp["transmittance"]) - t_exp) < 1e-12, f"BVP vs exact T drift: {bvp['transmittance']} vs {t_exp}")
 
-    # 5. Bilingual parity & offline DOI cache
-    parity = _check_bilingual_parity()
-    doi_count = _check_cached_dois()
+    if IN_REPO:
+        # 5. Bilingual parity & offline DOI cache
+        parity = _check_bilingual_parity()
+        doi_count = _check_cached_dois()
 
     # 6. Pure Lean 4 Prelude companion audit
     lean_path = Path(__file__).resolve().parent / "ImpedanceBraggSieve.lean"
@@ -231,7 +234,7 @@ def run_verification(planted_defect: bool = False, require_lean: bool = False) -
     if require_lean:
         _require(bool(lean_audit["compiled"]), "Lean 4 compiler required (--require-lean) but unavailable")
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
@@ -243,13 +246,17 @@ def run_verification(planted_defect: bool = False, require_lean: bool = False) -
         "gate3_stokes_n4_t": bragg_4["t_stokes_exact"],
         "gate3_stokes_over_coherent": bragg_4["stokes_over_coherent_exact"],
         "three_way_cases_verified": len(three_way_cases),
-        "bilingual_blocks_checked": parity["checked_blocks"],
-        "cached_dois": doi_count,
         "lean_theorems": lean_audit["theorem_count"],
         "lean_compiled": lean_audit["compiled"],
         "lean_version": lean_audit["lean_version"],
         "elapsed_seconds": round(time.perf_counter() - t0, 4),
     }
+    if IN_REPO:
+        out.update({
+            "bilingual_blocks_checked": parity["checked_blocks"],
+            "cached_dois": doi_count,
+        })
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:

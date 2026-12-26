@@ -20,7 +20,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e12_cycle_affinity_gates import (  # noqa: E402
@@ -146,7 +148,8 @@ def run_verification(planted_defect: bool = False) -> dict:
     t0 = time.perf_counter()
     syn = evaluate_cycle_affinity_gates(planted_defect=planted_defect)
     kernel_s = time.perf_counter() - t0 - _LEAN_SECONDS[0]
-    assert kernel_s < 2.0, f"Pure Python kernel exceeded 2.0 s budget: {kernel_s:.3f} s"
+    if IN_REPO:  # a speed budget for our own machines, not a fact about the article
+        assert kernel_s < 2.0, f"Pure Python kernel exceeded 2.0 s budget: {kernel_s:.3f} s"
 
     r_eq = syn["ring_eq"]
     r_lim = syn["ring_lim"]
@@ -205,74 +208,77 @@ def run_verification(planted_defect: bool = False) -> dict:
     if lean["lean_available"]:
         _chk(bool(lean["compiled"]), "CycleAffinityGates.lean failed Lean 4 compilation")
 
-    # 4. Metadata, SEO, word budget, bilingual numeric parity, and offline DOI cache checks
-    _chk(ESSAY["code"] == CODE and ESSAY["slug"] == SLUG and ESSAY["plate_slug"] == PLATE_SLUG, "ESSAY keys mismatch")
-    t_en, d_en, t_es, d_es = ESSAY["seo"]
-    for t_str in (t_en, t_es):
-        _chk(18 <= len(t_str) <= 52, f"SEO title length out of 18..52: {len(t_str)} {t_str!r}")
-    for d_str in (d_en, d_es):
-        _chk(110 <= len(d_str) <= 158 and d_str.endswith("."), f"SEO desc budget failed: {len(d_str)} {d_str!r}")
-        _chk(not FORMULA_RE.search(d_str), f"Formula char in SEO desc: {d_str!r}")
-        _chk(not MEDICAL_RE.search(d_str), f"Medical term in SEO desc: {d_str!r}")
-        last_word = re.findall(r"[\wÀ-ÿ]+", d_str)[-1].lower()
-        _chk(last_word not in DANGLING_WORDS, f"Dangling end word in SEO desc: {d_str!r}")
+    if IN_REPO:
+        # 4. Metadata, SEO, word budget, bilingual numeric parity, and offline DOI cache checks
+        _chk(ESSAY["code"] == CODE and ESSAY["slug"] == SLUG and ESSAY["plate_slug"] == PLATE_SLUG, "ESSAY keys mismatch")
+        t_en, d_en, t_es, d_es = ESSAY["seo"]
+        for t_str in (t_en, t_es):
+            _chk(18 <= len(t_str) <= 52, f"SEO title length out of 18..52: {len(t_str)} {t_str!r}")
+        for d_str in (d_en, d_es):
+            _chk(110 <= len(d_str) <= 158 and d_str.endswith("."), f"SEO desc budget failed: {len(d_str)} {d_str!r}")
+            _chk(not FORMULA_RE.search(d_str), f"Formula char in SEO desc: {d_str!r}")
+            _chk(not MEDICAL_RE.search(d_str), f"Medical term in SEO desc: {d_str!r}")
+            last_word = re.findall(r"[\wÀ-ÿ]+", d_str)[-1].lower()
+            _chk(last_word not in DANGLING_WORDS, f"Dangling end word in SEO desc: {d_str!r}")
 
-    pairs = _collect_bilingual_pairs(ESSAY)
-    cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
-    source_dois = [s["doi"].lower() for s in ESSAY["sources"]]
-    _chk(tuple(source_dois) == EXPECTED_DOIS, f"Unexpected source DOIs: {source_dois}")
+        pairs = _collect_bilingual_pairs(ESSAY)
+        cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
+        source_dois = [s["doi"].lower() for s in ESSAY["sources"]]
+        _chk(tuple(source_dois) == EXPECTED_DOIS, f"Unexpected source DOIs: {source_dois}")
     def _fold(s: str) -> str:
         return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode("ascii").lower()
-    for src in ESSAY["sources"]:
-        doi = src["doi"].lower()
-        entry = cache.get(f"doi:{doi}", {})
-        _chk(bool(entry.get("found")), f"Uncached DOI {doi}")
-        _chk(entry.get("year") == src.get("year"), f"Year mismatch for {doi}: {entry.get('year')} != {src.get('year')}")
-        first_author = str(entry.get("first_author") or "")
-        _chk(bool(first_author) and _fold(first_author) in _fold(src["citation"]), f"Author mismatch for {doi}")
+    if IN_REPO:
+        for src in ESSAY["sources"]:
+            doi = src["doi"].lower()
+            entry = cache.get(f"doi:{doi}", {})
+            _chk(bool(entry.get("found")), f"Uncached DOI {doi}")
+            _chk(entry.get("year") == src.get("year"), f"Year mismatch for {doi}: {entry.get('year')} != {src.get('year')}")
+            first_author = str(entry.get("first_author") or "")
+            _chk(bool(first_author) and _fold(first_author) in _fold(src["citation"]), f"Author mismatch for {doi}")
 
     # Standard Cross-Scale Essay prose word count metric: prose paragraphs only (matching ES.10/ES.11)
     en_prose_words = 0
-    for sec in ESSAY["sections"]:
-        for blk in sec["blocks"]:
-            if blk["type"] == "p":
-                en_prose_words += len(blk["en"].split())
-            elif blk["type"] in ("bridge", "analogy"):
-                for p_en, _ in blk["paras"]:
-                    en_prose_words += len(p_en.split())
-    _chk(1800 <= en_prose_words <= 2400, f"EN prose word budget out of 1800..2400: {en_prose_words}")
+    if IN_REPO:
+        for sec in ESSAY["sections"]:
+            for blk in sec["blocks"]:
+                if blk["type"] == "p":
+                    en_prose_words += len(blk["en"].split())
+                elif blk["type"] in ("bridge", "analogy"):
+                    for p_en, _ in blk["paras"]:
+                        en_prose_words += len(p_en.split())
+        _chk(1800 <= en_prose_words <= 2400, f"EN prose word budget out of 1800..2400: {en_prose_words}")
 
     cf_en_count = 0
     cf_es_count = 0
-    for field, en_txt, es_txt in pairs:
-        _chk(not DECIMAL_COMMA_RE.search(es_txt), f"es-MX decimal comma in {field}: {es_txt!r}")
-        for banned in BANNED_PHRASES:
-            _chk(banned not in en_txt.lower() and banned not in es_txt.lower(), f"Banned phrase {banned!r} in {field}")
-        for match in INLINE_DOI_RE.finditer(en_txt + " " + es_txt):
-            doi = match.group(0).rstrip(".,;)").lower()
-            _chk(doi in source_dois, f"Inline DOI {doi} missing from sources")
-        cf_en_count += len(re.findall(r"cystic fibrosis", en_txt, re.I))
-        cf_es_count += len(re.findall(r"fibrosis quística", es_txt, re.I))
-        en_nums = extract_number_tokens(en_txt)
-        es_nums = extract_number_tokens(es_txt)
-        _chk(en_nums == es_nums, f"EN/es-MX numeric parity mismatch in {field}: {en_nums} != {es_nums}")
-    _chk(cf_en_count <= 2 and cf_es_count <= 2, f"CF mentions exceed <= 2 limit: en={cf_en_count}, es={cf_es_count}")
+    if IN_REPO:
+        for field, en_txt, es_txt in pairs:
+            _chk(not DECIMAL_COMMA_RE.search(es_txt), f"es-MX decimal comma in {field}: {es_txt!r}")
+            for banned in BANNED_PHRASES:
+                _chk(banned not in en_txt.lower() and banned not in es_txt.lower(), f"Banned phrase {banned!r} in {field}")
+            for match in INLINE_DOI_RE.finditer(en_txt + " " + es_txt):
+                doi = match.group(0).rstrip(".,;)").lower()
+                _chk(doi in source_dois, f"Inline DOI {doi} missing from sources")
+            cf_en_count += len(re.findall(r"cystic fibrosis", en_txt, re.I))
+            cf_es_count += len(re.findall(r"fibrosis quística", es_txt, re.I))
+            en_nums = extract_number_tokens(en_txt)
+            es_nums = extract_number_tokens(es_txt)
+            _chk(en_nums == es_nums, f"EN/es-MX numeric parity mismatch in {field}: {en_nums} != {es_nums}")
+        _chk(cf_en_count <= 2 and cf_es_count <= 2, f"CF mentions exceed <= 2 limit: en={cf_en_count}, es={cf_es_count}")
 
-    skill_md = (ROOT / ESSAY["skill_path"]).read_text(encoding="utf-8")
-    meta = _parse_frontmatter(skill_md)
-    _chk(meta.get("name") == "essay-es12-cycle-affinity-tur-gates", "SKILL.md name mismatch")
-    _chk(meta.get("license") == "MIT", "SKILL.md license mismatch")
-    _chk(len(meta.get("description", "")) >= 40, "SKILL.md description missing or too short")
-    _chk(bool(meta.get("compatibility")), "SKILL.md compatibility missing")
-    _chk(not (ROOT / "src" / "research").exists(), "Unexpected src/research directory in informatico.ai")
+        skill_md = (ROOT / ESSAY["skill_path"]).read_text(encoding="utf-8")
+        meta = _parse_frontmatter(skill_md)
+        _chk(meta.get("name") == "essay-es12-cycle-affinity-tur-gates", "SKILL.md name mismatch")
+        _chk(meta.get("license") == "MIT", "SKILL.md license mismatch")
+        _chk(len(meta.get("description", "")) >= 40, "SKILL.md description missing or too short")
+        _chk(bool(meta.get("compatibility")), "SKILL.md compatibility missing")
+        _chk(not (ROOT / "src" / "research").exists(), "Unexpected src/research directory in informatico.ai")
 
     assert not failures, "; ".join(failures)
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
-        "en_prose_words": en_prose_words,
         "p_open_invariant": r_drv["p_open"],
         "cycle_affinity_j4_kbt": round(r_drv["affinity_kb"], 4),
         "q_tur_j4": round(r_drv["q_tur"], 4),
@@ -284,6 +290,11 @@ def run_verification(planted_defect: bool = False) -> dict:
         "lean_compiled": lean["compiled"],
         "kernel_seconds": round(kernel_s, 4),
     }
+    if IN_REPO:
+        out.update({
+            "en_prose_words": en_prose_words,
+        })
+    return out
 
 
 def main() -> int:

@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays import essay_headline, first_published, newest_first  # noqa: E402
 import build_longform_folios as B  # noqa: E402
+import standalone_checkers  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.seo_copy import BRAND, PILLAR_SEO  # noqa: E402
 from folios.playgrounds_essays_meta import ESSAYS_PLAYGROUNDS_META  # noqa: E402
@@ -3789,20 +3790,28 @@ def render_sources(essay: dict) -> str:
         </section>"""
 
 
-def render_skill_box(essay: dict, is_es: bool = False) -> str:
+def render_skill_box(essay: dict, is_es: bool = False, rel_res: str = "../..") -> str:
     sp = _skill_path(essay)
     vp = _verifier_path(essay)
     gh_skill = f"https://github.com/senseiewok/informatico.ai/blob/main/{sp}"
     gh_ver = f"https://github.com/senseiewok/informatico.ai/blob/main/{vp}"
+    fn = Path(vp).name
+    short, short_en, short_es, short_link = standalone_checkers.reproduce_href(essay["slug"], rel_res), "", "", ""
+    if short:
+        short_en = " The shorter `reproduce.py` prints only the wrong value and the right value."
+        short_es = " El archivo `reproduce.py`, más corto, muestra solo el valor equivocado y el correcto."
+        short_link = (f'\n            <a class="tp-cta" href="{a(short)}" download="reproduce.py" data-en="Download the short version (reproduce.py)" '
+                      f'data-es="Descargar la versión corta (reproduce.py)">Download the short version (reproduce.py)</a>')
     aria_skill = "SKILL.md portable y verificador en Python" if is_es else "Portable SKILL.md and Python verifier"
     return f"""        <aside class="tp-plain-bridge-box tp-essay-skill-box" aria-label="{aria_skill}">
           {bi("span", "Portable AI SKILL.md & Deterministic Python Verifier", "Compañero SKILL.md Portable y Verificador en Python", "tp-plain-bridge-kicker")}
           {bi("p",
-              f"Run `python {vp}` locally (standard library only, zero network calls) to recompute every equation on this page, and `--planted-defect` to check that the verifier fails closed when a regime or epistemic rule is broken.",
-              f"Ejecuta `python {vp}` localmente (solo biblioteca estándar, cero red) para recalcular cada ecuación de esta página, y `--planted-defect` para comprobar que el verificador falla en cerrado ante un defecto plantado.")}
+              f"Download the verifier and run `python {fn}` in any folder (one file, standard library only, zero network calls). It prints the article's numbers beside the ones it computes. Add `--planted-defect` to check that it fails when a defect is planted.{short_en}",
+              f"Descarga el verificador y ejecuta `python {fn}` en cualquier carpeta (un solo archivo, solo biblioteca estándar, cero red). Muestra los números del artículo junto a los que calcula. Agrega `--planted-defect` para comprobar que falla ante un defecto plantado.{short_es}")}
           <p class="tp-series-rack-ctas">
+            <a class="tp-cta" href="{a(standalone_checkers.href(vp, rel_res))}" download="{a(fn)}" data-en="Download the verifier ({a(fn)})" data-es="Descargar el verificador ({a(fn)})">Download the verifier ({t(fn)})</a>{short_link}
             <a class="tp-cta" href="{a(gh_skill)}" target="_blank" rel="noopener noreferrer"><code>{t(sp)}</code> →</a>
-            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer"><code>{t(vp)}</code> →</a>
+            <a class="tp-cta" href="{a(gh_ver)}" target="_blank" rel="noopener noreferrer" data-en="Read the checker (needs the full repository) →" data-es="Leer el verificador (necesita el repositorio completo) →">Read the checker (needs the full repository) →</a>
           </p>
         </aside>"""
 
@@ -3973,7 +3982,7 @@ def render_essay_page(essay: dict, essays: list[dict], catalog: dict, lang: str 
         <div class="tp-prose">
 {render_sections(essay)}
           {bi("p", essay["ai_line_en"], essay["ai_line_es"], "tg-ai-line")}
-{render_skill_box(essay, is_es=is_es)}
+{render_skill_box(essay, is_es=is_es, rel_res=rel_res)}
 {render_sources(essay)}
         </div>
         <aside class="tp-rail" aria-label="{a(aria_rail)}">
@@ -4126,6 +4135,7 @@ def write_essay_pages(catalog: dict | None = None) -> list[Path]:
     essays = load_essays()
     catalog = catalog or B.update_catalogs()
     written: list[Path] = []
+    standalone_checkers.write("skills/essays/")
 
     en_hub = RESEARCH / "essays"
     es_hub = RESEARCH / B.ES_PREFIX.strip("/") / "essays"

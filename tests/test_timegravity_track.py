@@ -213,7 +213,7 @@ class TimeGravityTrackTests(unittest.TestCase):
         self.assertIn('alt="Diagrama para T.01:', es)
         self.assertIn(">Descargar SKILL.md (timegravity-t01-time-slope-geodesic.SKILL.md)</button>", es)
         self.assertIn(">Copiar SKILL.md</button>", es)
-        self.assertIn(">Descargar verificador en Python (verify_t01_time_slope_geodesic.py)</button>", es)
+        self.assertIn(">Descargar verificador en Python (verify_t01_time_slope_geodesic.py)</a>", es)
         self.assertIn(">Línea de mundo de un cuerpo soltado en reposo", es)
         en_hub = (TG / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="tp-pager-link tp-pager-next" href="../timegravity/t0', en_hub)

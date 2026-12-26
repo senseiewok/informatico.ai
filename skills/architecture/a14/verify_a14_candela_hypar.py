@@ -23,7 +23,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "architecture" / "a14" / "index.html",
     ROOT / "src" / "es-mx" / "architecture" / "a14" / "index.html",
@@ -162,7 +164,8 @@ def main() -> int:
     if float(ref["sigma_2_mpa"]) >= 0.0:
         failures.append(f"Principal compressive stress sign error: sigma_2={ref['sigma_2_mpa']} >= 0")
 
-    failures.extend(check_html_readouts(ref))
+    if IN_REPO:
+        failures.extend(check_html_readouts(ref))
 
     payload = {
         "status": "FAIL" if failures else "PASS",

@@ -35,7 +35,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e06_coupled_constraints_proof import (  # noqa: E402
@@ -389,7 +391,8 @@ def main(argv: list[str] | None = None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     planted = "--planted-defect" in args
     try:
-        meta = verify_metadata_and_parity()
+        if IN_REPO:
+            meta = verify_metadata_and_parity()
         phys = verify_physics_and_lean(planted_defect=planted)
         payload = {
             "status": "PASS",
@@ -413,8 +416,11 @@ def main(argv: list[str] | None = None) -> int:
                 "lean_universal_quantifiers": phys["lean4_formal_spine"]["universal_quantifier_count"],
                 "lean_zero_sorry": len(phys["lean4_formal_spine"]["forbidden_tokens"]) == 0,
             },
-            "metadata_checks": meta,
         }
+        if IN_REPO:
+            payload.update({
+                "metadata_checks": meta,
+            })
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
     except AssertionError as exc:

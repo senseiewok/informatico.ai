@@ -34,7 +34,9 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 SOLVERS_JS = ROOT / "src" / "modules" / "solvers.mjs"
 PAGES = (
     ROOT / "src" / "math" / "m18" / "index.html",
@@ -397,7 +399,7 @@ def main() -> int:
         failures.append(f"Elekes-Sharir 3D line-lifting bijection check failed: {lift3}")
 
     # 5. Built HTML & JS solver parity when pages are present on disk
-    if SOLVERS_JS.is_file() and all(p.is_file() for p in PAGES):
+    if IN_REPO:
         js = SOLVERS_JS.read_text(encoding="utf-8")
         if 'slug === "m18"' not in js:
             failures.append("src/modules/solvers.mjs missing m18 branch")

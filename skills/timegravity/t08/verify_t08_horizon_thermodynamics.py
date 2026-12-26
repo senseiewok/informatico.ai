@@ -64,6 +64,7 @@ def main(argv: list[str] | None = None) -> int:
             "entropy_dev_from_planck": res["entropy_dev_from_planck"],
             "quadrature_vs_area_quarter_rel_err": res["quadrature_vs_area_quarter_rel_err"],
             "solar_hawking_temp_k": res["solar_hawking_temp_k"],
+            "solar_hawking_temp_nk": 1e9 * res["solar_hawking_temp_k"],
             "solar_s_bh_over_kb": res["solar_s_bh_over_kb"],
             "tolerance": HORIZON_TOL,
         },

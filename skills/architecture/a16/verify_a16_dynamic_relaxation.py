@@ -46,7 +46,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "architecture" / "a16" / "index.html",
     ROOT / "src" / "es-mx" / "architecture" / "a16" / "index.html",
@@ -399,7 +401,7 @@ def main() -> int:
 
     # The drawn sag field is the same one A.15 draws: its centre line must match the direct solve.
     a16_src = ROOT / "tools" / "folios" / "architecture" / "a16.py"
-    if a16_src.is_file():
+    if IN_REPO:
         mp = re.search(r'id="tp-a16-profile" points="([^"]+)"', a16_src.read_text(encoding="utf-8"))
         if not mp:
             failures.append("a16.py has no tp-a16-profile polyline")
@@ -413,7 +415,7 @@ def main() -> int:
 
     # The page's sliders use the closed form for dt_max and the A.15 sag coefficient.
     js = ROOT / "src" / "modules" / "solvers.mjs"
-    if js.is_file():
+    if IN_REPO:
         jt = js.read_text(encoding="utf-8")
         mk = re.search(r"A16_LAMBDA_COEFF\s*=\s*([0-9.]+)", jt)
         ms = re.search(r"A16_SAG_COEFF\s*=\s*([0-9.]+)", jt)
@@ -460,7 +462,8 @@ def main() -> int:
             if not re.search(pattern, str(exc)):
                 failures.append(f"Negative test {bad} raised the wrong error: {exc}")
 
-    failures.extend(check_html_readouts(ref))
+    if IN_REPO:
+        failures.extend(check_html_readouts(ref))
 
     payload = {
         "status": "FAIL" if failures else "PASS",

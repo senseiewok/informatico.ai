@@ -36,7 +36,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 PAGES = (
     ROOT / "src" / "math" / "m17" / "index.html",
     ROOT / "src" / "es-mx" / "math" / "m17" / "index.html",
@@ -396,23 +398,24 @@ def main() -> int:
         failures.append(f"Open spindle at 50.0 deg failed distinct-vertex/10-edge/12-coloring check")
 
     # 5. Check solvers.mjs constants (fail-closed)
-    js = ROOT / "src" / "modules" / "solvers.mjs"
-    if not js.is_file():
-        failures.append("Missing src/modules/solvers.mjs")
-    else:
-        jt = js.read_text(encoding="utf-8")
-        if 'slug === "m17"' not in jt:
-            failures.append('solvers.mjs is missing slug === "m17" branch')
+    if IN_REPO:
+        js = ROOT / "src" / "modules" / "solvers.mjs"
+        if not js.is_file():
+            failures.append("Missing src/modules/solvers.mjs")
         else:
-            mg = re.search(r"M17_HEX_GAP_RATIO\s*=\s*([0-9.]+)", jt)
-            md = re.search(r"M17_D_MIN\s*=\s*([0-9.]+)", jt)
-            mt = re.search(r"M17_THETA_STAR_DEG\s*=\s*([0-9.]+)", jt)
-            if not mg or not close(float(mg.group(1)), math.sqrt(7.0) / 2.0, 5e-6):
-                failures.append("solvers.mjs M17_HEX_GAP_RATIO missing or drifted")
-            if not md or not close(float(md.group(1)), d_min, 5e-6):
-                failures.append("solvers.mjs M17_D_MIN missing or drifted")
-            if not mt or not close(float(mt.group(1)), moser["theta_star_deg"], 5e-5):
-                failures.append("solvers.mjs M17_THETA_STAR_DEG missing or drifted")
+            jt = js.read_text(encoding="utf-8")
+            if 'slug === "m17"' not in jt:
+                failures.append('solvers.mjs is missing slug === "m17" branch')
+            else:
+                mg = re.search(r"M17_HEX_GAP_RATIO\s*=\s*([0-9.]+)", jt)
+                md = re.search(r"M17_D_MIN\s*=\s*([0-9.]+)", jt)
+                mt = re.search(r"M17_THETA_STAR_DEG\s*=\s*([0-9.]+)", jt)
+                if not mg or not close(float(mg.group(1)), math.sqrt(7.0) / 2.0, 5e-6):
+                    failures.append("solvers.mjs M17_HEX_GAP_RATIO missing or drifted")
+                if not md or not close(float(md.group(1)), d_min, 5e-6):
+                    failures.append("solvers.mjs M17_D_MIN missing or drifted")
+                if not mt or not close(float(mt.group(1)), moser["theta_star_deg"], 5e-5):
+                    failures.append("solvers.mjs M17_THETA_STAR_DEG missing or drifted")
 
     # 6. Negative tests with explicit expected error patterns
     for fn, arg, pattern in (
@@ -466,7 +469,8 @@ def main() -> int:
         },
     }
 
-    failures.extend(check_html_readouts(ref))
+    if IN_REPO:
+        failures.extend(check_html_readouts(ref))
 
     payload = {
         "status": "FAIL" if failures else "PASS",

@@ -24,7 +24,9 @@ import re
 import sys
 import tempfile
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
 
 
 def derive_variance_matches() -> dict[str, object]:
@@ -65,10 +67,12 @@ def compute_e11_reference_numbers(
     r_fly_mm: Fraction = Fraction(45, 1),
     lead_p_mm: Fraction = Fraction(20, 1),
     vol_frac: Fraction = Fraction(35, 100),
+    planted_defect: bool = False,
 ) -> dict[str, object]:
-    """Recompute all printed illustrative numbers in Folio E.11."""
+    """Recompute all printed illustrative numbers in Folio E.11. The planted defect divides by 3*sqrt(2)."""
     vm = derive_variance_matches()
-    pde_r_mm = float(r_min_mm) / (2.0 * math.sqrt(3.0))
+    divisor = 3.0 * math.sqrt(2.0) if planted_defect else 2.0 * math.sqrt(3.0)
+    pde_r_mm = float(r_min_mm) / divisor
     thin_ring_gain = (2.0 * math.pi * float(r_fly_mm) / float(lead_p_mm)) ** 2
     solid_disk_gain = 0.5 * thin_ring_gain
     comp_exact = Fraction(1, 1) / max(Fraction(5, 100), vol_frac)
@@ -135,32 +139,36 @@ def _check_text_literals(label: str, text: str, ref: dict[str, object], *, check
     return errors
 
 
-def verify_paths(file_map: dict[str, Path]) -> dict[str, object]:
+def verify_paths(file_map: dict[str, Path], planted_defect: bool = False) -> dict[str, object]:
     """Run all exact fraction derivations and literal checks across the supplied file map."""
-    ref = compute_e11_reference_numbers()
+    ref = compute_e11_reference_numbers(planted_defect=planted_defect)
     vm = ref["variance_matches"]
     if vm["ratio_1d_sq"] != "1/12" or vm["ratio_2d_sq"] != "3/40":
         return {"status": "FAIL", "errors": ["Exact variance fraction derivation failed"], "reference": ref}
 
     errors: list[str] = []
     checked: list[str] = []
-    for label, path in file_map.items():
-        if not path.is_file():
-            errors.append(f"{label}: file not found ({path})")
-            continue
-        txt = path.read_text(encoding="utf-8")
-        if label == "magazine_catalog.json":
-            data = json.loads(txt)
-            eng_list = (data.get("pillars") or {}).get("engineering") or []
-            e11_entries = [x for x in eng_list if isinstance(x, dict) and x.get("folio_id") == "E.11"]
-            if len(e11_entries) != 1:
-                errors.append(f"{label}: expected exactly 1 pillars.engineering entry with folio_id=='E.11', found {len(e11_entries)}")
+    # The filter length must be the variance match times the 45 mm cone radius.
+    if abs(float(ref["pde_length_mm"]) - math.sqrt(1.0 / 12.0) * 45.0) > 1e-5:
+        errors.append(f"filter length {ref['pde_length_mm']} mm is not sqrt(1/12) of the 45 mm cone radius")
+    if IN_REPO:
+        for label, path in file_map.items():
+            if not path.is_file():
+                errors.append(f"{label}: file not found ({path})")
+                continue
+            txt = path.read_text(encoding="utf-8")
+            if label == "magazine_catalog.json":
+                data = json.loads(txt)
+                eng_list = (data.get("pillars") or {}).get("engineering") or []
+                e11_entries = [x for x in eng_list if isinstance(x, dict) and x.get("folio_id") == "E.11"]
+                if len(e11_entries) != 1:
+                    errors.append(f"{label}: expected exactly 1 pillars.engineering entry with folio_id=='E.11', found {len(e11_entries)}")
+                else:
+                    slice_txt = json.dumps(e11_entries[0], ensure_ascii=False)
+                    errors.extend(_check_text_literals(label, slice_txt, ref))
             else:
-                slice_txt = json.dumps(e11_entries[0], ensure_ascii=False)
-                errors.extend(_check_text_literals(label, slice_txt, ref))
-        else:
-            errors.extend(_check_text_literals(label, txt, ref))
-        checked.append(label)
+                errors.extend(_check_text_literals(label, txt, ref))
+            checked.append(label)
 
     return {
         "status": "PASS" if not errors else "FAIL",
@@ -186,18 +194,20 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--planted-defect", action="store_true", help="Mutate a temporary copy of e11.py and verify fail-closed detection.")
     args = ap.parse_args(argv)
 
-    fmap = default_file_map(ROOT)
-    if args.planted_defect:
-        with tempfile.TemporaryDirectory() as td:
-            mut_path = Path(td) / "e11_mutated.py"
-            orig = fmap["e11.py"].read_text(encoding="utf-8")
-            mutated = orig.replace("2√3", "3√2").replace("199.86", "188.86")
-            mut_path.write_text(mutated, encoding="utf-8")
-            mut_map = dict(fmap)
-            mut_map["e11.py"] = mut_path
-            result = verify_paths(mut_map)
-    else:
-        result = verify_paths(fmap)
+    result = verify_paths({}, planted_defect=args.planted_defect)
+    if IN_REPO:  # compare the printed literals too; here the defect goes into a copy of the article source
+        fmap = default_file_map(ROOT)
+        if args.planted_defect:
+            with tempfile.TemporaryDirectory() as td:
+                mut_path = Path(td) / "e11_mutated.py"
+                orig = fmap["e11.py"].read_text(encoding="utf-8")
+                mutated = orig.replace("2√3", "3√2").replace("199.86", "188.86")
+                mut_path.write_text(mutated, encoding="utf-8")
+                mut_map = dict(fmap)
+                mut_map["e11.py"] = mut_path
+                result = verify_paths(mut_map)
+        else:
+            result = verify_paths(fmap)
 
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["status"] == "PASS" else 1

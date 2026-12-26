@@ -38,7 +38,9 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e04_tensegrity_microcausality import (  # noqa: E402
@@ -363,7 +365,8 @@ def verify_physics_and_algebra(planted_defect: bool = False) -> dict:
 def main() -> int:
     planted = "--planted-defect" in sys.argv
     try:
-        meta = verify_metadata_and_parity()
+        if IN_REPO:
+            meta = verify_metadata_and_parity()
         phys = verify_physics_and_algebra(planted_defect=planted)
 
         # Internal self-check on normal runs confirming planted_defect=True is deterministically rejected
@@ -415,8 +418,11 @@ def main() -> int:
                 "swap_ab_negativity_drift": q["swap_ab_negativity_drift"],
             },
             "planted_defect_self_test": "REJECTED_AS_EXPECTED",
-            "metadata_checks": meta,
         }
+        if IN_REPO:
+            payload.update({
+                "metadata_checks": meta,
+            })
         print(json.dumps(payload, indent=2, ensure_ascii=False))
         return 0
     except AssertionError as exc:

@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build_longform_folios as B  # noqa: E402
+import standalone_checkers  # noqa: E402
 from folios.mathml_render import get_cached_formula_mathml  # noqa: E402
 from folios.timegravity import (  # noqa: E402
     BOUNDARY_EN,
@@ -3755,7 +3756,7 @@ def sources_list(page: dict) -> str:
         </ol>"""
 
 
-def skill_box(page: dict) -> str:
+def skill_box(page: dict, rel_res: str = "../..") -> str:
     if not page.get("skill"):
         return ""
     skill_md = (ROOT / page["skill"]).read_text(encoding="utf-8")
@@ -3767,11 +3768,11 @@ def skill_box(page: dict) -> str:
             <span class="tp-skill-kicker" data-en="SKILL.md companion &amp; Python verifier · {page['code']}" data-es="Compañero SKILL.md y verificador en Python · {page['code']}">SKILL.md companion &amp; Python verifier · {page['code']}</span>
             <span class="tp-skill-compat" data-en="Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3" data-es="Compatible con Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3">Works with Claude Code · Copilot · Cursor · Antigravity · Codex · Ollama · Python 3</span>
           </div>
-          {bi("p", f"Rebuild this instrument locally and run the verifier as the acceptance gate: python {page['generator']} then python {page['verifier']} (and --planted-defect, which must fail). Then python tools/check_timegravity_labels.py.", f"Reconstruye este instrumento localmente y corre el verificador como puerta de aceptación: python {page['generator']} y luego python {page['verifier']} (y --planted-defect, que debe fallar). Después python tools/check_timegravity_labels.py.", "tp-skill-desc")}
+          {bi("p", f"Rebuild this instrument locally and run the verifier as the acceptance gate: python {page['generator']} then python {page['verifier']} (and --planted-defect, which must fail). Then python tools/check_timegravity_labels.py. Those commands need the full repository. The verifier download below is one file and runs on its own: python {py_fn}.", f"Reconstruye este instrumento localmente y corre el verificador como puerta de aceptación: python {page['generator']} y luego python {page['verifier']} (y --planted-defect, que debe fallar). Después python tools/check_timegravity_labels.py. Esos comandos necesitan el repositorio completo. El verificador que se descarga abajo es un solo archivo y corre por sí mismo: python {py_fn}.", "tp-skill-desc")}
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="{skill_fn}" data-en="Download SKILL.md ({skill_fn})" data-es="Descargar SKILL.md ({skill_fn})">Download SKILL.md ({skill_fn})</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{py_fn}" data-en="Download Python Verifier ({py_fn})" data-es="Descargar verificador en Python ({py_fn})">Download Python Verifier ({py_fn})</button>
+            {standalone_checkers.button(page["verifier"], rel_res)}
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary"><span data-en="Show the " data-es="Mostrar el código de ">Show the </span><code>SKILL.md</code><span data-en=" source" data-es=" fuente"> source</span></summary>
@@ -3779,7 +3780,7 @@ def skill_box(page: dict) -> str:
           </details>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary"><span data-en="Show the verifier " data-es="Mostrar el verificador ">Show the verifier </span><code>{py_fn}</code></summary>
-            <pre class="tp-skill-pre"><code data-py-source>{t(verify_src)}</code></pre>
+            <pre class="tp-skill-pre"><code>{t(verify_src)}</code></pre>
           </details>
         </section>"""
 
@@ -3996,7 +3997,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
       <div class="tp-prose">
 {render_sections(page, rel_res, lang)}
         {ai_line}
-{skill_box(page)}
+{skill_box(page, rel_res)}
 {sources_list(page)}
 {open_question(page, rel_res)}
       </div>
@@ -4019,6 +4020,7 @@ def render_page(page: dict, catalog: dict, lang: str = "en") -> str:
 def write_pages(catalog: dict | None = None) -> list[Path]:
     catalog = catalog or B.update_catalogs()
     written = []
+    standalone_checkers.write("skills/timegravity/")
     for page in PAGES:
         slug = page["slug"]
         rel = Path("timegravity") / slug if slug else Path("timegravity")

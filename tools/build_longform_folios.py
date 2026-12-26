@@ -57,6 +57,7 @@ from folios.seo_copy import BOUNTY_SEO, BRAND, FOLIO_SEO, HUB_SEO, PILLAR_SEO, T
 from folios.headlines import HEADLINES  # noqa: E402
 from folios.next_card import first_sentence, next_nav
 from folios.timegravity import PAGES as TIMEGRAVITY_PAGES, TRACK_DATE as TIMEGRAVITY_DATE, TRACK_MAP as TIMEGRAVITY_TRACK_MAP  # noqa: E402
+import standalone_checkers  # noqa: E402
 from toolchain_uga import BOUNDARY_EN, BOUNDARY_ES, generate_folio_assets  # noqa: E402
 
 SITE = "https://informatico.ai/"
@@ -1516,7 +1517,7 @@ def _iii2_run(py_ver_rel: str, lang: str = "en") -> str:
             "is not yet part of this repository.")
 
 
-def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: str = "en") -> dict:
+def _pillar_skill_box(fid: str, py_filename: str, verifier_rel: str, lang: str = "en", rel_res: str = "../..") -> dict:
     """The parts of the skill box that differ between a text skill and a verified one."""
     es = lang == "es"
     if py_filename:
@@ -1525,15 +1526,14 @@ def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: st
             "kicker": "Compa&ntilde;ero SKILL.md y verificador en Python" if es else "SKILL.md companion &amp; Python verifier",
             "desc": (
                 f"Entrega a cualquier agente de IA o flujo de ingeniería las ecuaciones gobernantes del Folio {esc(fid)}: un archivo portátil "
-                f"<code>SKILL.md</code>, un verificador en Python sin dependencias (<code>{esc(py_filename)}</code>) o la telemetría en vivo en JSON."
+                f"<code>SKILL.md</code>, un verificador en Python sin dependencias (<code>{esc(py_filename)}</code>) o la telemetría en vivo en JSON. "
+                f"El verificador es un solo archivo y corre por sí mismo: <code>python {esc(py_filename)}</code>."
                 if es
                 else f"Give any AI agent or engineering pipeline the governing equations of Folio {esc(fid)}: a portable "
-                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON."
+                     f"<code>SKILL.md</code>, a zero-dependency Python verifier (<code>{esc(py_filename)}</code>), or the live telemetry as JSON. "
+                     f"The verifier is one file and runs on its own: <code>python {esc(py_filename)}</code>."
             ),
-            "button": (f'\n            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" '
-                       f'data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" '
-                       f'data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>'),
-            "source": f'\n          <pre class="tp-skill-pre" hidden><code data-py-source>{esc(py_verifier_src)}</code></pre>',
+            "button": f"\n            {standalone_checkers.button(verifier_rel, rel_res)}",
         }
     return {
         "aria": "Compañero SKILL.md descargable" if es else "Downloadable SKILL.md companion",
@@ -1547,7 +1547,6 @@ def _pillar_skill_box(fid: str, py_filename: str, py_verifier_src: str, lang: st
                  f"recomputed by a script in this repository."
         ),
         "button": "",
-        "source": "",
     }
 
 
@@ -1649,7 +1648,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
 
     skill = folio["skill"]
     skill_md, py_verifier_src, py_filename = _build_pillar_skill_and_verifier(pillar, folio)
-    skill_box = _pillar_skill_box(fid, py_filename, py_verifier_src, lang=lang)
+    skill_box = _pillar_skill_box(fid, py_filename, f"skills/{pillar}/{slug}/{py_filename}", lang=lang, rel_res=rel_res)
 
     rev_buttons = []
     for idx, rev in enumerate(folio["revisions"]):
@@ -2095,7 +2094,7 @@ def render_folio_mount(pillar: str, folio: dict, rel_res: str = "../..", lang: s
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
-          </details>{skill_box["source"]}
+          </details>
         </section>
 
         <section class="tp-rev-ledger" aria-label="Folio {esc(fid)} edition history and review" data-aria-en="Folio {esc(fid)} edition history and review" data-aria-es="Historial de ediciones y revisión del Folio {esc(fid)}">
@@ -5173,7 +5172,7 @@ def render_city_tool_page(tool: dict, catalog: dict, lang: str = "en") -> str:
     files_href = f"{rel_res}/toolchain/{slug}/files"
     downloads = [("model.json", "model.json", "The model: every coefficient with its source and range", "El modelo: cada coeficiente con su fuente y rango"),
                  ("worked-example.csv", "worked-example.csv", "The worked example", "El ejemplo resuelto"),
-                 (city_twin_served_name(tool), tool["python_twin"], "The Python twin (standard library only)", "El gemelo en Python (solo biblioteca estándar)"),
+                 (city_twin_served_name(tool), tool["python_twin"], "The Python twin (standard library only; keep model.json in the same folder)", "El gemelo en Python (solo biblioteca estándar; guarda model.json en la misma carpeta)"),
                  (tool["module"], tool["module"], "The browser module (no dependencies)", "El módulo del navegador (sin dependencias)"),
                  ("downloads.json", "downloads.json", "Sizes and SHA-256 hashes of the files above", "Tamaños y hashes SHA-256 de los archivos anteriores")]
     downloads_html = "\n".join(
@@ -6054,7 +6053,7 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
         <section class="tp-bounty-proof-dossier" aria-label="Reproducible Python Generator and Byte-Level Verifier">
           <h3 data-en="&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})" data-es="&sect; V.1 &middot; Generador Fuente de Verdad ({esc(gen_rel)}) y Verificador ({esc(verifier_rel)})">&sect; V.1 &middot; Source-of-Truth Generator ({esc(gen_rel)}) &amp; Verifier ({esc(verifier_rel)})</h3>
           <p>
-            {(f"Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente:" if es else f"Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine:")}
+            {(f"Abajo se muestran completos los scripts en Python 3 que generan y verifican la Herramienta <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Como el código es la fuente de verdad, puedes inspeccionar aquí cada ecuación, búfer de vértices, entidad STEP y aserción de defecto plantado, o ejecutarlos localmente. El generador necesita el repositorio completo; el verificador que se descarga más abajo corre por sí mismo:" if es else f"Below are the complete, unabridged Python 3 scripts that generate and verify Toolbox <strong>{esc(fid)}</strong> (<code>{esc(tid)}</code>). Because code is the primary source of truth, you can inspect every equation, vertex buffer, STEP entity, and planted-defect assertion right on this page, or run them locally on your own machine. The generator needs the full repository; the verifier download below runs on its own:")}
           </p>
           <div class="tp-bounty-pills">
             <a class="tp-bounty-pill tp-bounty-pill-ext" href="https://github.com/senseiewok/informatico.ai/blob/main/{esc(gen_rel)}" target="_blank" rel="noopener noreferrer">GitHub: {esc(gen_rel)} &#8599;</a>
@@ -6080,13 +6079,12 @@ def render_toolchain_folio_page(tool: dict, catalog: dict, lang: str = "en") -> 
           <div class="tp-skill-actions">
             <button class="tp-skill-btn" type="button" data-skill-download="{esc(skill_filename)}" data-en="Download SKILL.md ({esc(skill_filename)})" data-es="Descargar SKILL.md ({esc(skill_filename)})">Download SKILL.md ({esc(skill_filename)})</button>
             <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-skill-copy="true" data-en="Copy SKILL.md" data-es="Copiar SKILL.md">Copy SKILL.md</button>
-            <button class="tp-skill-btn tp-skill-btn-secondary" type="button" data-py-download="{esc(py_filename)}" data-en="Download Python Verifier ({esc(py_filename)})" data-es="Descargar verificador Python ({esc(py_filename)})">Download Python Verifier ({esc(py_filename)})</button>
+            {standalone_checkers.button(verifier_rel, rel_res)}
           </div>
           <details class="tp-skill-source-details">
             <summary class="tp-skill-source-summary" data-en="Show the SKILL.md source" data-es="Mostrar el código fuente de SKILL.md">Show the <code>SKILL.md</code> source</summary>
             <pre class="tp-skill-pre"><code data-skill-source>{esc(skill_md)}</code></pre>
           </details>
-          <pre class="tp-skill-pre" hidden><code data-py-source>{esc(verify_py_src)}</code></pre>
         </section>
 
         <h3 data-en="&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors" data-es="&sect; V.2 &middot; Fuentes Primarias Revisadas por Pares y Especificaciones Abiertas">&sect; V.2 &middot; Primary Peer-Reviewed Sources &amp; Open Specification Anchors</h3>
@@ -7773,6 +7771,8 @@ def main() -> None:
     write_pillar_skills(catalog)
     write_bounty_skills()
     write_toolchain_skills_and_assets()
+    for area in ("architecture", "engineering", "math", "physics", "toolchain"):  # the essay and T builders write their own
+        standalone_checkers.write(f"skills/{area}/")
     sys.modules.setdefault("build_longform_folios", sys.modules[__name__])
     import build_cross_scale_essays  # noqa: E402
     build_cross_scale_essays.write_essay_pages(catalog)

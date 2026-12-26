@@ -17,7 +17,9 @@ from datetime import datetime
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no article text to compare with
 sys.path.insert(0, str(ROOT / "tools"))
 
 from folios.essays.e22_air_pressure_rises_as_you_climb import (  # noqa: E402
@@ -97,19 +99,22 @@ def run_verification(planted_defect: bool = False) -> dict:
         worst = max(worst, off)
         late = max(late, abs((datetime.fromisoformat(r["read_at_utc"]) - datetime.fromisoformat(r["satellite_at_utc"])).total_seconds()) / 60)
         table.append([_round(v) for v in (seen, pressure(h, c), pressure_package(h, c))])
-    _require([list(r[1:]) for r in _table("sec-barometer")] == table, f"barometer table: {table}")
-    _require([re.findall(r"(\d+) m", r[0][0])[0] for r in _table("sec-barometer")] == [_round(float(r["height_m"])) for r in rows], "station heights")
-    _said(f"within {late:.0f} minutes", f"no más de {late:.0f} minutos")
+    if IN_REPO:
+        _require([list(r[1:]) for r in _table("sec-barometer")] == table, f"barometer table: {table}")
+        _require([re.findall(r"(\d+) m", r[0][0])[0] for r in _table("sec-barometer")] == [_round(float(r["height_m"])) for r in rows], "station heights")
+        _said(f"within {late:.0f} minutes", f"no más de {late:.0f} minutos")
     city = next(r for r in rows if r["station"].startswith("Mexico City"))
     over = 100 * (pressure_package(float(city["height_m"]), float(city["air_temperature_c"])) / float(city["pressure_hpa"]) - 1)
-    _said(f"{over:.0f} percent too high", f"{over:.0f} por ciento")
+    if IN_REPO:
+        _said(f"{over:.0f} percent too high", f"{over:.0f} por ciento")
 
     # Statements about the climb
     sea = pressure(0, 20)
     _require(sea == pressure_package(0, 20), "the two differ at the sea")
     _require(0.22 < 1 - pressure(2303, 20) / sea < 0.28 and 0.30 < pressure_package(2303, 20) / sea - 1 < 0.37, "a quarter down, a third up")
-    _said("It falls by about a quarter.", "Baja cerca de una cuarta parte.")
-    _said("It rises by about a third.", "Sube cerca de un tercio.")
+    if IN_REPO:
+        _said("It falls by about a quarter.", "Baja cerca de una cuarta parte.")
+        _said("It rises by about a third.", "Sube cerca de un tercio.")
     _require(0.28 < 1 - pressure(3000, 20) / sea < 0.36 and 0.45 < pressure_package(3000, 20) / sea - 1 < 0.5, "3000 m prediction")
     ups = list(range(0, 4401, 100))
     for lo, hi in zip(ups, ups[1:]):
@@ -119,55 +124,64 @@ def run_verification(planted_defect: bool = False) -> dict:
     # Four satellite scenes
     s = scenes()
     _require(list(s) == ["june", "august", "mexico", "coast"], "scenes")
-    _require([list(r[1:]) for r in _table("sec-map")] == [[f"{_round(x['model'])}%", f"{_round(x['main'])}%"] for x in s.values()], "scene table")
+    if IN_REPO:
+        _require([list(r[1:]) for r in _table("sec-map")] == [[f"{_round(x['model'])}%", f"{_round(x['main'])}%"] for x in s.values()], "scene table")
     pixels = sum(x["pixels"] for x in s.values())
     _require(max(x["largest_difference"] for x in s.values()) < 0.00001, "the released code does not land on NASA's layer")
-    _said(f"every one of {pixels / 1e6:.1f} million cloud-free readings over land, to within 0.00001 millimeters a day", f"{pixels / 1e6:.1f} millones de lecturas sin nubes sobre tierra, con menos de 0.00001 milímetros al día")
-    _said(f"lowers this model's total by {_round(s['june']['model_pressure_only'])} percent. Correcting both lowers it by {_round(s['june']['model'])}.",
-          f"{_round(s['june']['model_pressure_only'])} por ciento. Corregir los dos lo baja {_round(s['june']['model'])}.")
-    _said("Fix only the pressure and you overshoot.", "Si corriges solo la presión, te pasas.")
-    _said("we made two corrections, to this line and to a second spot explained below", "hicimos dos correcciones, en esta línea y en otro punto que explicamos más abajo")
-    _said("lands within 5 hectopascals", "a no más de 5 hectopascales")
+    if IN_REPO:
+        _said(f"every one of {pixels / 1e6:.1f} million cloud-free readings over land, to within 0.00001 millimeters a day", f"{pixels / 1e6:.1f} millones de lecturas sin nubes sobre tierra, con menos de 0.00001 milímetros al día")
+        _said(f"lowers this model's total by {_round(s['june']['model_pressure_only'])} percent. Correcting both lowers it by {_round(s['june']['model'])}.",
+              f"{_round(s['june']['model_pressure_only'])} por ciento. Corregir los dos lo baja {_round(s['june']['model'])}.")
+        _said("Fix only the pressure and you overshoot.", "Si corriges solo la presión, te pasas.")
+        _said("we made two corrections, to this line and to a second spot explained below", "hicimos dos correcciones, en esta línea y en otro punto que explicamos más abajo")
+        _said("lands within 5 hectopascals", "a no más de 5 hectopascales")
     _require(planted_defect or worst < 5, f"formula is up to {worst:.1f} hPa from the barometers")
     _require(abs(s["june"]["model_pressure_only"]) > abs(s["june"]["model"]) and all(abs(x["main"]) < abs(x["model"]) for x in s.values()), "order of the changes")
 
-    # The tap grid on the page is a coarse copy of the same scenes
-    grid = json.loads((ROOT / "src" / "images" / "maps" / "grid.json").read_text(encoding="utf-8"))
+    if IN_REPO:
+        # The tap grid on the page is a coarse copy of the same scenes
+        grid = json.loads((ROOT / "src" / "images" / "maps" / "grid.json").read_text(encoding="utf-8"))
     for key in ("june", "mexico"):
-        cells = [c for c in grid[key]["cells"] if len(c) == 6]
-        _require(len(grid[key]["cells"]) == 1600 and len(cells) > 1200, f"{key} grid")
+        if IN_REPO:
+            cells = [c for c in grid[key]["cells"] if len(c) == 6]
+            _require(len(grid[key]["cells"]) == 1600 and len(cells) > 1200, f"{key} grid")
         for a, b, name in ((1, 2, "model"), (3, 4, "main")):
-            change = 100 * (sum(c[b] for c in cells) / sum(c[a] for c in cells) - 1)
-            _require(abs(change - s[key][name]) < 1.5, f"{key} grid {name}: {change:.1f} against {s[key][name]}")
+            if IN_REPO:
+                change = 100 * (sum(c[b] for c in cells) / sum(c[a] for c in cells) - 1)
+                _require(abs(change - s[key][name]) < 1.5, f"{key} grid {name}: {change:.1f} against {s[key][name]}")
 
     for name, want in MAPS_SHA256.items():
-        got = hashlib.sha256((ROOT / "src" / "images" / "maps" / name).read_bytes()).hexdigest()[:16]
-        _require(got == want, f"map {name} changed: {got}")
-    # The color scale the page prints is the one the maps were drawn with
-    js = (ROOT / "src" / "modules" / "cross-scale-essays.mjs").read_text(encoding="utf-8")
-    tops = ", ".join(f"{k}: {{ pm: {grid[k]['top']['pm']:g}, et: {grid[k]['top']['et']:g} }}" for k in ("june", "mexico"))
-    _require(f"const tops = {{ {tops} }};" in js, "color scale in the page differs from the maps")
+        if IN_REPO:
+            got = hashlib.sha256((ROOT / "src" / "images" / "maps" / name).read_bytes()).hexdigest()[:16]
+            _require(got == want, f"map {name} changed: {got}")
+    if IN_REPO:
+        # The color scale the page prints is the one the maps were drawn with
+        js = (ROOT / "src" / "modules" / "cross-scale-essays.mjs").read_text(encoding="utf-8")
+        tops = ", ".join(f"{k}: {{ pm: {grid[k]['top']['pm']:g}, et: {grid[k]['top']['et']:g} }}" for k in ("june", "mexico"))
+        _require(f"const tops = {{ {tops} }};" in js, "color scale in the page differs from the maps")
 
     # The project's own towers: one score worse, one better
     tw = json.loads((HERE / "towers.json").read_text(encoding="utf-8"))
-    _said(f"slightly worse with both corrections ({tw['model_before']} to {tw['model_after']},", f"empeora un poco con las dos correcciones (de {tw['model_before']} a {tw['model_after']},")
-    _said(f"slightly better ({tw['four_models_before']} to {tw['four_models_after']})", f"mejora un poco (de {tw['four_models_before']} a {tw['four_models_after']})")
+    if IN_REPO:
+        _said(f"slightly worse with both corrections ({tw['model_before']} to {tw['model_after']},", f"empeora un poco con las dos correcciones (de {tw['model_before']} a {tw['model_after']},")
+        _said(f"slightly better ({tw['four_models_before']} to {tw['four_models_after']})", f"mejora un poco (de {tw['four_models_before']} a {tw['four_models_after']})")
     _require(tw["model_after"] > tw["model_before"] and tw["four_models_after"] < tw["four_models_before"], "direction of the scores")
 
-    # The two languages state the same numbers
-    pairs = list(_pairs(ESSAY))
-    for en, es in pairs:
-        _require(sorted(NUM.findall(en)) == sorted(NUM.findall(es)), f"numbers differ between languages: {en[:70]!r}")
-        _require(not re.search(r"\d,\d", es), f"decimal comma in es-MX text: {es[:70]!r}")
-    _require(len(pairs) > 60, f"only {len(pairs)} text pairs found")
+    if IN_REPO:
+        # The two languages state the same numbers
+        pairs = list(_pairs(ESSAY))
+        for en, es in pairs:
+            _require(sorted(NUM.findall(en)) == sorted(NUM.findall(es)), f"numbers differ between languages: {en[:70]!r}")
+            _require(not re.search(r"\d,\d", es), f"decimal comma in es-MX text: {es[:70]!r}")
+        _require(len(pairs) > 60, f"only {len(pairs)} text pairs found")
 
-    cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
-    for src in ESSAY["sources"]:
-        if "doi" not in src:
-            _require(src["url"].startswith("https://"), f"{src['id']} has no address")
-            continue
-        rec = cache.get(f"doi:{src['doi'].lower()}") or {}
-        _require(bool(rec.get("found")) and rec["first_author"].lower() in src["citation"].lower(), f"{src['id']} differs from the citation cache")
+        cache = json.loads((ROOT / "data" / "folio-citations.cache.json").read_text(encoding="utf-8"))
+        for src in ESSAY["sources"]:
+            if "doi" not in src:
+                _require(src["url"].startswith("https://"), f"{src['id']} has no address")
+                continue
+            rec = cache.get(f"doi:{src['doi'].lower()}") or {}
+            _require(bool(rec.get("found")) and rec["first_author"].lower() in src["citation"].lower(), f"{src['id']} differs from the citation cache")
 
     body = re.sub(r"/-.*?-/", "", (HERE / "PressureWithHeight.lean").read_text(encoding="utf-8"), flags=re.S)
     _require(not re.search(r"\b(sorry|admit|axiom|native_decide)\b", body), "unfinished step in the proof file")
@@ -175,17 +189,23 @@ def run_verification(planted_defect: bool = False) -> dict:
     printed = re.findall(r"#print axioms (\S+)", body)
     _require(len(printed) == 5 and out == [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in printed], "saved Lean output")
 
-    return {
+    out = {
         "status": "PASS",
         "essay": CODE,
         "slug": SLUG,
         "barometers": len(rows),
+        "measured_formula_code_hpa": table,
+        "code_too_high_in_mexico_city_percent": round(over),
         "largest_difference_from_barometer_hpa": round(worst, 1),
         "pixels": pixels,
-        "text_pairs": len(pairs),
         "lean_theorems": len(re.findall(r"\btheorem\s+\w+", body)),
         "lean": "recorded output, not rerun",
     }
+    if IN_REPO:
+        out.update({
+            "text_pairs": len(pairs),
+        })
+    return out
 
 
 def main() -> int:

@@ -14,6 +14,10 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+_UP = Path(__file__).resolve().parents
+ROOT = _UP[min(3, len(_UP) - 1)]
+IN_REPO = (ROOT / "tools" / "folios").is_dir()  # the download has no site pages to compare with
+
 
 def laguerre_coeffs_exact(k: int, alpha: Fraction) -> list[Fraction]:
     if k == 0:
@@ -376,14 +380,12 @@ def run_verification(planted_defect: bool = False) -> dict:
     if f"{(bnds['d4_deg5']['density_upper_bound'] / lats['d4_D4']['density'] - 1) * 100:.2f}%" != "9.02%" or f"{bnds['d8_deg5']['r_cut']:.4f}" != "1.6683":
         raise AssertionError("Printed gap or r_cut mismatch")
 
-    root = Path(__file__).resolve().parents[3]
-    fsrc, ssrc = root / "tools/folios/math/m14.py", root / "src/modules/solvers.mjs"
-    if fsrc.is_file():
+    if IN_REPO:
+        fsrc, ssrc = ROOT / "tools/folios/math/m14.py", ROOT / "src/modules/solvers.mjs"
         txt = fsrc.read_text(encoding="utf-8")
         exp = [f"{v:.6f}" for v in pb.values()] + [f"{v:.6f}" for v in pd.values()] + [r[2] for r in pr] + ["9.02%", "1.6683", "quinta parte"]
         if any(x not in txt for x in exp) or "veintava parte" in txt:
             raise AssertionError("Folio m14.py drifted")
-    if ssrc.is_file():
         verify_solvers_js_table(ssrc.read_text(encoding="utf-8"), tbl)
 
     return {
