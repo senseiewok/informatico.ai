@@ -1160,7 +1160,7 @@ function eClimb(pg) {
   const CITY = 2303; // the Mexico City weather station in the article's table
   let height = CITY; // open where the two disagree
   let climbing = false;
-  let climbed = 0; // meters so far in this climb; the height shown moves in the slider's 20-meter steps
+  let climbed = 0; // meters so far in this climb; the height shown moves in 20-meter steps
   // The trail, from the beach to the summit: canvas points, evenly spaced in height.
   const trail = [[70, 336], [128, 314], [176, 280], [214, 246], [262, 214], [292, 172], [322, 130], [352, 84]];
   const spot = (h) => {
@@ -1188,7 +1188,7 @@ function eClimb(pg) {
     }
   }
   const walk = pg.addRange({
-    labelEn: "Height", labelEs: "Altura", min: 0, max: TOP, step: 20, value: height,
+    labelEn: "Height", labelEs: "Altura", min: 0, max: TOP, step: 1, value: height,
     formatValue: (v) => `${Math.round(Number(v))} m`, onInput: (v) => { climbing = false; height = Number(v); sync(); },
   });
   const go = (h) => { climbing = false; height = h; walk.setValue(h); sync(); };

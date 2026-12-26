@@ -408,10 +408,10 @@ ESSAY: dict = {
                 {
                     "type": "p",
                     "en": (
-                        "We do not know of any link or mission this has harmed. On December 25, 2026, we offered a correction with a test as a draft pull request, a public way to propose a change. The people who maintain itur decide whether and how to use it."
+                        "We do not know of any link or mission this has harmed. On December 25, 2026, we offered a correction with a test as a draft pull request, a public way to propose a change. The people who maintain itur decide whether and how to use it. As of that day, nobody on the project had reviewed it."
                     ),
                     "es": (
-                        "No sabemos de ningún enlace o misión que esto haya dañado. El 25 de diciembre de 2026 ofrecimos una corrección con una prueba como borrador de pull request, una forma pública de proponer un cambio. Quienes mantienen itur deciden si la usan y cómo."
+                        "No sabemos de ningún enlace o misión que esto haya dañado. El 25 de diciembre de 2026 ofrecimos una corrección con una prueba como borrador de pull request, una forma pública de proponer un cambio. Quienes mantienen itur deciden si la usan y cómo. Hasta ese día, nadie del proyecto la había revisado."
                     ),
                 },
                 {

@@ -158,7 +158,7 @@ def gps_uncertainty_budget(a: float = A_GPS, gm: float = GM_EARTH, r_ground: flo
 
 
 def check_gps(planted_defect: bool = False) -> dict:
-    """The T.02 verifier. Reference: about +45.7, −7.2 and +38.5 µs/day (Ashby 2003); planted defect: a sign flip."""
+    """The T.02 verifier. Reference: about +45.65, −7.21 and +38.4 µs/day (first-order terms, Ashby 2003); planted defect: a sign flip."""
     main = gps_terms(sign=-1.0 if planted_defect else +1.0)
     ref = gps_terms()
     counter = gps_schwarzschild_net()

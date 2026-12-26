@@ -187,7 +187,7 @@ PAGE: dict = {
               " Lleva la etiqueta DERIVADO: se sigue de la cinemática de 1905 por álgebra, y su fila madre MEDIDA es el experimento de "
               "transporte de relojes que midió el factor directamente."),
         ),
-        {"type": "equation", "text": "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.7 µs/day − 7.2 µs/day = +38.4 µs/day"},
+        {"type": "equation", "text": "Δf/f ≈ (GM/c²)(1/R − 1/a)  −  GM/(2 a c²)      →   +45.65 µs/day − 7.21 µs/day = +38.44 µs/day"},
         P(
             C("DERIVED", [ASHBY, GPA, HKO],
               "For a GPS satellite at a = 26,562 km the weaker potential makes its clock run fast by about 45.7 µs per day and its orbital "

@@ -1062,8 +1062,8 @@ function e04(pg) {
       pg.text(`${pg.L("Cold", "Frío")} ${TC_IN}°C`, gx + 20, mapTy(TC_IN) - 4, { size: 10, font: "mono", color: pal.prussian });
       pg.text(`${st.tcOut.toFixed(0)}°C`, gx + gw - 20, mapTy(st.tcOut) + 12, { align: "right", size: 10, font: "mono", color: pal.prussian });
     } else {
-      pg.text(`${pg.L("Cold Out", "Sal. Fría")} ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 12, { size: 10, font: "mono", color: pal.prussian });
-      pg.text(`${pg.L("In", "Ent.")} ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) - 4, { align: "right", size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("Cold Out", "Sal. Fría")} ${st.tcOut.toFixed(0)}°C`, gx + 20, mapTy(st.tcOut) + 26, { size: 10, font: "mono", color: pal.prussian });
+      pg.text(`${pg.L("In", "Ent.")} ${TC_IN}°C`, gx + gw - 20, mapTy(TC_IN) + 14, { align: "right", size: 10, font: "mono", color: pal.prussian });
     }
 
     // Right thermometer panel (x: 530..726)
@@ -1595,7 +1595,7 @@ function e06(pg) {
 // =========================================================================
 function e07(pg) {
   let deck = "flat"; // "flat" | "twin"
-  let wind = 52; // m/s
+  let wind = 40; // m/s, steady for the flat deck, as in the article's opening case
   let tPhase = 0;
 
   function stats() {
@@ -1609,13 +1609,13 @@ function e07(pg) {
     const st = stats();
     if (st.flutter) {
       pg.setInsight(
-        `Flutter onset! At ${wind} m/s (above ${st.uCrit} m/s limit), each twist of the ${deck === "flat" ? "flat deck" : "twin-box deck"} changes the wind's push in a way that feeds the next twist. The deck drives itself; no outside rhythm is needed.`,
-        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s), cada giro del tablero cambia el empuje del viento y alimenta el siguiente giro. El tablero se impulsa solo, sin un ritmo externo.`
+        `Flutter onset! At ${wind} m/s (above this toy's ${st.uCrit} m/s limit; the article's model deck uses 76.4 m/s), each twist of the ${deck === "flat" ? "flat deck" : "twin-box deck"} changes the wind's push in a way that feeds the next twist. The deck drives itself; no outside rhythm is needed.`,
+        `¡Flameo aerodinámico! A ${wind} m/s (sobre el límite de ${st.uCrit} m/s de este juguete; el tablero modelo del artículo usa 76.4 m/s), cada giro del ${deck === "flat" ? "tablero plano" : "tablero de cajones gemelos"} cambia el empuje del viento y alimenta el siguiente giro. El tablero se impulsa solo, sin un ritmo externo.`
       );
     } else {
       pg.setInsight(
-        `Steady crossing at ${wind} m/s (critical threshold: ${st.uCrit} m/s). ${deck === "twin" ? "The center gap bleeds wind pressure between the two streamlined boxes." : "Raise wind past 46 m/s to trigger flat-deck flutter."}`,
-        `Cruce estable a ${wind} m/s (límite crítico: ${st.uCrit} m/s). ${deck === "twin" ? "La ranura central deja escapar la presión entre los cajones gemelos." : "Sube el viento sobre 46 m/s para detonar el flameo."}`
+        `Steady crossing at ${wind} m/s (this toy's limit: ${st.uCrit} m/s). ${deck === "twin" ? "The center gap bleeds wind pressure between the two streamlined boxes." : "Raise wind past 46 m/s to trigger flat-deck flutter."}`,
+        `Cruce estable a ${wind} m/s (límite de este juguete: ${st.uCrit} m/s). ${deck === "twin" ? "La ranura central deja escapar la presión entre los cajones gemelos." : "Sube el viento sobre 46 m/s para detonar el flameo."}`
       );
     }
   }

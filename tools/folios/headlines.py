@@ -77,7 +77,7 @@ HEADLINES: dict[str, dict[str, str | tuple[str, ...]]] = {
     "e07": {
         "headline_en": "Why do bridges twist in the wind?",
         "headline_es": "¿Por qué el viento puede torcer un puente?",
-        "support_en": "Swirling air starts pushing in rhythm with the natural twist of the deck, adding energy on every cycle.",
+        "support_en": "The twisting deck then changes how the air pushes on it, and that push feeds the next twist, adding energy on every cycle.",
         "support_es": (
             "Las ráfagas cotidianas tuercen el tablero y el amortiguamiento del acero suele apagarlas.",
             "Sobre una velocidad crítica ese margen puede perderse",

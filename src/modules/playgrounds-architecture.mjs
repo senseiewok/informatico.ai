@@ -1548,14 +1548,15 @@ function a06(pg) {
     stages.forEach((st, idx) => {
       if (idx > 0) pg.line(st.x, topY, st.x, botY, pal.ruleStrong, 1.5, [4, 4]);
       const val = removed(Math.min(pulseProgress, (st.x + st.w - x0) / wTot));
+      const entered = pulseProgress >= (st.x - x0) / wTot;
       const cxMid = st.x + st.w / 2;
       pg.text(pg.L(st.en, st.es), cxMid, botY + 24, { align: "center", size: 11, color: pal.ink });
       const ok = val >= 85;
-      pg.pill(`${val}%`, cxMid, botY + 48, {
+      pg.pill(entered ? `${val}%` : "—", cxMid, botY + 48, {
         align: "center",
-        fill: ok ? pal.verdigris : val >= 50 ? pal.sienna : pal.minium,
+        fill: !entered ? pal.card : ok ? pal.verdigris : val >= 50 ? pal.sienna : pal.minium,
         stroke: pal.ruleStrong,
-        color: pal.card,
+        color: entered ? pal.card : pal.ink,
       });
     });
 

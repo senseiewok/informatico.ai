@@ -2136,18 +2136,22 @@
         "readouts": [
           {
             "label": "Electricity for 10 Units of Heat",
+            "label_es": "Electricidad por 10 Unidades de Calor",
             "value": "W = 3.00 · Floor 0.51 (5.9× the floor, model)"
           },
           {
             "label": "Heat per Unit of Electricity",
+            "label_es": "Calor por Unidad de Electricidad",
             "value": "COP = 3.33 · Perfect machine, no gaps, at this water 7.95 (model)"
           },
           {
             "label": "Savings If Fixed First",
+            "label_es": "Ahorro si se Arregla Primero",
             "value": "Water 1.44 · Machine 1.50 · Gaps 0.48 (sum 3.42, above the floor 2.49)"
           },
           {
             "label": "Which Loss Ranks First?",
+            "label_es": "¿Qué Pérdida Queda Primero?",
             "value": "DEPENDS ON ORDER · WATER 3, MACHINE 3, GAPS 0 OF 6"
           }
         ],

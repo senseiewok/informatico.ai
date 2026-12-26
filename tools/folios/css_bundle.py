@@ -3123,6 +3123,7 @@ REVAMP_CSS = r"""
     color: var(--tp-graphite);
   }
   .tp-essay-table-wrap {
+    position: relative;
     margin: 1.2rem 0 1.6rem;
     max-width: 100%;
     overflow-x: auto;
@@ -3144,7 +3145,12 @@ REVAMP_CSS = r"""
       text-align: left;
     }
     .tp-essay-table-wrap table.tp-essay-sources thead {
-      display: none;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
     .tp-essay-table-wrap table.tp-essay-sources tbody :is(th, td) {
       border: 0;
